@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dea2444346` · branch `main` · 2026-12-12 06:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a61d7106ba` · branch `main` · 2026-12-12 07:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -39,7 +39,7 @@
 | `ai_usage_quotas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `ai_workflows` | ADM-31: definicao persistida dos fluxos do canvas "Workflows IA". A execucao e feita por execute_ai_workflow(). | 11 colunas | migration |
 | `analytics_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `art_file_attachments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `art_file_attachments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `audit_evidence` | PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel. | 13 colunas | migration |
 | `audit_log` | Registro de auditoria para todas as alterações no sistema | 10 colunas | migration |
 | `audit_trail` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -307,7 +307,7 @@
 | `user_filter_presets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `user_known_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `user_onboarding` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| … +244 linhas — lista completa em `context.json` | | | |
+| … +245 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

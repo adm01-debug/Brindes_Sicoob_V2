@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1227,
+ "total": 1230,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 991
+  "unit": 994
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 946
+   "arquivos": 949
   },
   {
    "padrao": "e2e/",
@@ -2121,12 +2121,12 @@
   {
    "arquivo": "supabase/functions/send-transactional-email/index.test.ts",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 118,
    "testa": [
     "supabase/functions/send-transactional-email/deliver.ts",
     "supabase/functions/send-transactional-email/templates.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/sicoob-document-ingest/registration-state.test.ts",
@@ -4254,6 +4254,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/quotes/QuoteItemArtVersionsPanel.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/components/quotes/QuoteProductSelector.concurrent-save.test.tsx",
    "tipo": "unit",
    "linhas": 84,
@@ -5622,6 +5631,16 @@
     "src/services/quoteCrmSync.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "src/contexts/AuthContext.tsx",
+    "src/hooks/quotes/useQuoteItemArtVersions.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/hooks/quoteStatusMutationGuards.test.ts",
@@ -10035,6 +10054,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/services/quoteItemArtVersionService.test.ts",
+   "tipo": "unit",
+   "linhas": 193,
+   "testa": [
+    "src/services/quoteItemArtVersionService.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "tests/services/quoteReorder.test.ts",
    "tipo": "unit",
    "linhas": 160,
@@ -11056,6 +11084,7 @@
   "src/components/quotes/QuoteBuilderProductSearch.tsx": 1,
   "src/components/quotes/QuoteBuilderSummaryColumn.tsx": 5,
   "src/components/quotes/QuoteConsolidationPanel.tsx": 1,
+  "src/components/quotes/QuoteItemArtVersionsPanel.tsx": 1,
   "src/components/quotes/QuoteProductSelector.tsx": 1,
   "src/components/quotes/QuoteShareDialog.tsx": 1,
   "src/components/quotes/QuotesViewSwitcher.tsx": 1,
@@ -11119,7 +11148,7 @@
   "src/components/workflows/WorkflowEditDialog.tsx": 1,
   "src/constants/filters.ts": 1,
   "src/constants/onboarding.ts": 1,
-  "src/contexts/AuthContext.tsx": 11,
+  "src/contexts/AuthContext.tsx": 12,
   "src/contexts/CollectionsContext.tsx": 1,
   "src/contexts/OrganizationContext.tsx": 1,
   "src/contexts/ProductsContext.tsx": 3,
@@ -11161,6 +11190,7 @@
   "src/hooks/quotes/quoteVariantIdentity.ts": 1,
   "src/hooks/quotes/useQuoteConsolidations.ts": 1,
   "src/hooks/quotes/useQuoteCrmSync.ts": 1,
+  "src/hooks/quotes/useQuoteItemArtVersions.ts": 1,
   "src/hooks/quotes/useQuotes.ts": 3,
   "src/hooks/search/usePopularSearchItems.ts": 1,
   "src/hooks/search/useVoiceSearchAction.ts": 1,
@@ -11493,6 +11523,7 @@
   "src/services/magic-up/magicUpCollaborationService.ts": 1,
   "src/services/magic-up/magicUpPublicShareService.ts": 1,
   "src/services/quoteCrmSync.ts": 2,
+  "src/services/quoteItemArtVersionService.ts": 1,
   "src/services/quoteStatusTransition.ts": 1,
   "src/services/quotes/quoteVersionService.ts": 1,
   "src/services/sicoob/approvalDelegationService.ts": 1,

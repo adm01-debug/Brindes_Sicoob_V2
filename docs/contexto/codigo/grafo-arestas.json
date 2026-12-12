@@ -7013,7 +7013,16 @@
    "src/integrations/supabase/types.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/quotes/QuoteItemArtVersionsPanel.tsx": [
+   "src/components/mockup/ArtFileUpload.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/separator.tsx",
+   "src/hooks/quotes/useQuoteItemArtVersions.ts",
+   "src/services/quoteItemArtVersionService.ts"
+  ],
   "src/components/quotes/QuoteItemDetailSheet.tsx": [
+   "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/separator.tsx",
@@ -8864,6 +8873,11 @@
   ],
   "src/hooks/quotes/useQuoteCrmSync.ts": [
    "src/services/quoteCrmSync.ts"
+  ],
+  "src/hooks/quotes/useQuoteItemArtVersions.ts": [
+   "src/components/mockup/ArtFileUpload.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/services/quoteItemArtVersionService.ts"
   ],
   "src/hooks/quotes/useQuotes.ts": [
    "src/contexts/AuthContext.tsx",
@@ -11844,6 +11858,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/admin/useAuditLog.ts",
+   "src/lib/external-db/bridge.ts",
    "src/lib/external-db/index.ts",
    "src/lib/lazyWithRetry.ts",
    "src/utils/productPdfExport.ts"
@@ -13209,6 +13224,12 @@
   "src/services/quoteCrmSync.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/services/quoteItemArtVersionService.ts": [
+   "src/components/mockup/ArtFileUpload.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/private-storage.ts"
+  ],
   "src/services/quoteStatusTransition.ts": [
    "src/hooks/quotes/quoteTypes.ts",
    "src/integrations/supabase/client.ts"
@@ -13585,7 +13606,9 @@
   "supabase/functions/detect-new-device/index.ts": [
    "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/public-endpoint-guard.ts"
+   "supabase/functions/_shared/public-endpoint-guard.ts",
+   "supabase/functions/send-transactional-email/deliver.ts",
+   "supabase/functions/send-transactional-email/templates.ts"
   ],
   "supabase/functions/dispatch-notification-queue/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",

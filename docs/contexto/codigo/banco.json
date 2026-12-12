@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 731,
+ "migrations": 732,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -458,6 +458,7 @@
   "restore_record",
   "retry_failed_webhook_deliveries",
   "retry_own_sicoob_export_job",
+  "review_art_attachment",
   "revoke_sicoob_approval_delegation",
   "revoke_sicoob_invitation",
   "revoke_sicoob_user_access",
@@ -472,6 +473,7 @@
   "seed_discount_test_users",
   "seed_qa_scenario",
   "send_notification",
+  "set_art_attachment_version",
   "set_component_media_cover",
   "set_connection_failure_window_minutes",
   "set_connections_auto_test_interval",
@@ -585,6 +587,13 @@
    "evento": "update",
    "tabela": "ai_workflows",
    "funcao": "touch_ai_workflow"
+  },
+  {
+   "nome": "trg_art_attachment_version",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "art_file_attachments",
+   "funcao": "set_art_attachment_version"
   },
   {
    "nome": "update_art_files_updated_at",
@@ -4625,6 +4634,48 @@
      "default": null,
      "ref": null
     },
+    "quote_item_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "quote_items"
+    },
+    "reviewed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reviewed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "reviewer_notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "spec_snapshot": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pending_review'",
+     "ref": null
+    },
     "storage_path": {
      "tipo": "text",
      "nn": true,
@@ -4645,10 +4696,23 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "version_number": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
     }
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "art_file_attachments_select_scope",
+     "comando": "select",
+     "para": "public",
+     "tipo": "permissive"
+    },
     {
      "nome": "Users can delete their own art files",
      "comando": "delete",
@@ -4684,15 +4748,14 @@
      "comando": "update",
      "para": "public",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Users view own art files",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
    "indices": [
+    {
+     "nome": "idx_art_file_attachments_quote_item",
+     "colunas": "quote_item_id",
+     "unico": false
+    },
     {
      "nome": "idx_art_files_mockup",
      "colunas": "mockup_id",
@@ -4709,7 +4772,10 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "quote_item_id->quote_items",
+    "reviewed_by->auth"
+   ],
    "criada_em": "20260208141021_e00ee7e7-b3de-48ee-a167-1d5676607369.sql",
    "colunas_types": {
     "created_at": "string",
@@ -4723,8 +4789,15 @@
     "notes": "string | null",
     "original_name": "string",
     "quote_id": "string | null",
+    "quote_item_id": "string | null",
+    "reviewed_at": "string | null",
+    "reviewed_by": "string | null",
+    "reviewer_notes": "string | null",
+    "spec_snapshot": "Json | null",
+    "status": "string",
     "updated_at": "string",
-    "user_id": "string"
+    "user_id": "string",
+    "version_number": "number"
    },
    "drift": {
     "so_na_migration": [
@@ -4737,9 +4810,10 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
+    "trg_art_attachment_version",
     "update_art_files_updated_at"
    ],
    "sem_rls": false,
@@ -30519,7 +30593,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "quote-price-attestation",
     "sicoob-reorder",
@@ -44934,6 +45008,11 @@
   },
   {
    "nome": "retry_own_sicoob_export_job",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "review_art_attachment",
    "definida": true,
    "usada_em": 1
   },

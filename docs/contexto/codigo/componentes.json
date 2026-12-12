@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1244,
+ "total": 1245,
  "orfaos": 28,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -9797,11 +9797,15 @@
   {
    "arquivo": "src/components/mockup/ArtFileUpload.tsx",
    "exports": [
+    "ACCEPTED_EXTENSIONS",
+    "ART_FILES_BUCKET",
+    "ArtAttachmentStatus",
     "ArtFileAttachment",
-    "ArtFileUpload"
+    "ArtFileUpload",
+    "MAX_SIZE_MB"
    ],
    "export_default": null,
-   "linhas": 249,
+   "linhas": 261,
    "dominio": "components/mockup",
    "hooks_locais": [],
    "tabelas": [
@@ -9810,7 +9814,7 @@
    "edges": [
     "secure-upload"
    ],
-   "usado_por": 1,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -13421,12 +13425,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+   "exports": [
+    "QuoteItemArtVersionsPanel"
+   ],
+   "export_default": null,
+   "linhas": 216,
+   "dominio": "components/quotes",
+   "hooks_locais": [
+    "useQuoteItemArtVersions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/quotes/QuoteItemDetailSheet.tsx",
    "exports": [
     "QuoteItemDetailSheet"
    ],
    "export_default": null,
-   "linhas": 216,
+   "linhas": 224,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -15770,7 +15790,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 550,
+   "usado_por": 551,
    "orfao": false
   },
   {
@@ -15805,7 +15825,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 692,
+   "usado_por": 693,
    "orfao": false
   },
   {
@@ -16343,7 +16363,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -16727,7 +16747,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 180,
+   "usado_por": 181,
    "orfao": false
   },
   {
@@ -16962,7 +16982,7 @@
     "AdminCadastrosPage"
    ],
    "export_default": "AdminCadastrosPage",
-   "linhas": 116,
+   "linhas": 125,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -17207,7 +17227,7 @@
     "AdminProductFormPage"
    ],
    "export_default": "AdminProductFormPage",
-   "linhas": 446,
+   "linhas": 447,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuditLog"

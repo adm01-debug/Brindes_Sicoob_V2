@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dea2444346` · branch `main` · 2026-12-12 06:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a61d7106ba` · branch `main` · 2026-12-12 07:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -48,7 +48,7 @@
 | `ai_usage_quotas` | enabled | authenticated: true<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `ai_workflows` | enabled | authenticated: owner_id = auth.uid() OR public.is_supervisor_or_above(auth.uid()) | authenticated: owner_id = auth.uid() | authenticated: owner_id = auth.uid() OR public.is_supervisor_or_above(auth.uid()) | authenticated: owner_id = auth.uid() OR public.is_supervisor_or_above(auth.uid()) |
 | `analytics_events` | enabled | public: true | — | — | — |
-| `art_file_attachments` | enabled | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id<br>public: auth.uid() = user_id |
+| `art_file_attachments` | enabled | public: auth.uid() = user_id<br>public: auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_fi | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id<br>public: auth.uid() = user_id |
 | `audit_evidence` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `audit_log` | enabled | public: EXISTS ( SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin' )<br>public: user_id = auth.uid()<br>public: has_role(auth.uid(), 'admin'::app_role)<br>public: auth.uid() = user_id<br>authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role) | public: auth.uid() IS NOT NULL<br>authenticated: user_id = auth.uid() OR user_id IS NULL | — | — |
 | `audit_trail` | enabled | public: true | — | — | — |
@@ -794,6 +794,7 @@
 - `restore_record`
 - `retry_failed_webhook_deliveries`
 - `retry_own_sicoob_export_job`
+- `review_art_attachment`
 - `revoke_sicoob_approval_delegation`
 - `revoke_sicoob_invitation`
 - `revoke_sicoob_user_access`
@@ -803,6 +804,7 @@
 - `seed_discount_test_users`
 - `seed_qa_scenario`
 - `send_notification`
+- `set_art_attachment_version`
 - `set_connection_failure_window_minutes`
 - `set_connections_auto_test_interval`
 - `set_custom_kit_pinned`
@@ -912,6 +914,8 @@
 - `kit-ai-builder`
 - `kit-identity-suggest`
 - `magic-up-public-share`
+- `mcp-server`
+- `e2e-cleanup`
 
 ## Rotas protegidas no front
 
@@ -932,7 +936,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | execute | `get_sicoob_invitation` |
 | grant | anon, authenticated, service_role | execute | `search_products_semantic`, `get_public_quote_approval`, `submit_quote_response`, `submit_signed_quote_response`, `get_quote_token_by_value`, `set_postgrest_request_timeout`, `get_public_favorite_list`, `get_public_favorite_reactions`, `get_public_favorite_reactions` |
 | grant | authenticated | delete | `webhook_configs` |
-| grant | authenticated | execute | `seed_discount_test_users`, `cleanup_discount_test_data`, `get_bundle_suggestions`, `get_client_top_products`, `get_industry_top_products`, `get_industry_benchmark_stats`, `get_web_vitals_summary`, `check_hardening_status`, `get_top_favorited_products`, `get_favorites_weekly_count`, `set_connections_auto_test_interval`, `get_connections_auto_test_interval`, `set_connection_failure_window_minutes`, `get_connection_failure_window_minutes`, `get_auto_test_job_status` … +145 |
+| grant | authenticated | execute | `seed_discount_test_users`, `cleanup_discount_test_data`, `get_bundle_suggestions`, `get_client_top_products`, `get_industry_top_products`, `get_industry_benchmark_stats`, `get_web_vitals_summary`, `check_hardening_status`, `get_top_favorited_products`, `get_favorites_weekly_count`, `set_connections_auto_test_interval`, `get_connections_auto_test_interval`, `set_connection_failure_window_minutes`, `get_connection_failure_window_minutes`, `get_auto_test_job_status` … +146 |
 | grant | authenticated | insert, select | `telemetry_events`, `telemetry_logs` |
 | grant | authenticated | insert, update, delete | `audit_evidence` |
 | grant | authenticated | select | `test_suites_runs`, `sicoob_approval_delegations`, `sicoob_invitations`, `sicoob_invitation_events`, `pa_budgets`, `cooperativa_budgets`, `catalog_marketing_terms`, `catalog_marketing_term_usage`, `sicoob_rls_audit_logs`, `access_blocked_log`, `sincronizacoes_execucoes`, `espelho_fornecedores`, `espelho_transportadoras`, `espelho_colaboradores`, `monthly_health_reports` … +7 |

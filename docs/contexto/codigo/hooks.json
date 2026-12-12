@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 434,
+ "total": 435,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1744,7 +1744,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 180,
+   "usado_por": 181,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -1777,7 +1777,7 @@
     "src/components/layout/SicoobRoute.tsx",
     "src/components/layout/SidebarReorganized.tsx"
    ],
-   "coberto_por_testes": 11
+   "coberto_por_testes": 12
   },
   {
    "arquivo": "src/contexts/BICategoryFocusContext.tsx",
@@ -3596,6 +3596,30 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/quote-view/useQuoteViewData.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/quotes/useQuoteItemArtVersions.ts",
+   "hooks_exportados": [
+    "useQuoteItemArtVersions"
+   ],
+   "linhas": 97,
+   "dominio": "hooks/quotes",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useArtVersionMutations",
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/quotes/QuoteItemArtVersionsPanel.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -5860,7 +5884,7 @@
    "hooks_exportados": [
     "useDeviceDetection"
    ],
-   "linhas": 176,
+   "linhas": 175,
    "dominio": "hooks",
    "tabelas": [
     "user_known_devices"

@@ -4657,7 +4657,7 @@
    "modulo": "components/mockup",
    "arquivos": 42,
    "testes": 0,
-   "linhas": 6500,
+   "linhas": 6512,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4756,11 +4756,14 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/quotes",
     "hooks",
     "hooks/mockup",
+    "hooks/quotes",
     "pages",
     "pages/magic-up",
-    "pages/mockup-generator"
+    "pages/mockup-generator",
+    "services"
    ],
    "depende_de_modulos": [
     "components/products",
@@ -6036,13 +6039,13 @@
   },
   {
    "modulo": "components/quotes",
-   "arquivos": 73,
+   "arquivos": 74,
    "testes": 0,
-   "linhas": 9727,
+   "linhas": 9951,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 71,
+   "componentes": 72,
    "hooks_locais": [
     "useAIRecommendations",
     "useAuth",
@@ -6067,6 +6070,7 @@
     "useQuoteComments",
     "useQuoteFunnel",
     "useQuoteHistory",
+    "useQuoteItemArtVersions",
     "useQuoteTemplates",
     "useQuoteVersions",
     "useQuoteViewedMap",
@@ -6085,11 +6089,13 @@
     "external-db-bridge",
     "log-login-attempt",
     "quote-approval",
+    "secure-upload",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
    ],
    "tabelas": [
+    "art_file_attachments",
     "notifications",
     "order_approval_history",
     "order_audit_events",
@@ -6138,6 +6144,7 @@
     "log_rls_denial",
     "prepare_sicoob_order_confirmation",
     "request_sicoob_order_approval",
+    "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "transition_sicoob_order_status"
@@ -6194,6 +6201,7 @@
     "components/ai",
     "components/cart",
     "components/common",
+    "components/mockup",
     "components/pdf",
     "components/products",
     "components/quote",
@@ -7694,7 +7702,7 @@
    "modulo": "hooks",
    "arquivos": 231,
    "testes": 0,
-   "linhas": 38540,
+   "linhas": 38539,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10137,9 +10145,9 @@
   },
   {
    "modulo": "hooks/quotes",
-   "arquivos": 8,
+   "arquivos": 9,
    "testes": 0,
-   "linhas": 951,
+   "linhas": 1048,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10155,6 +10163,7 @@
     "useProductPrintAreasV2",
     "useQuoteConsolidations",
     "useQuoteCrmSync",
+    "useQuoteItemArtVersions",
     "useQuotes",
     "useRBAC",
     "useRealtimeSync",
@@ -10166,18 +10175,21 @@
     "usePendingQuotesCount",
     "useQuoteConsolidations",
     "useQuoteCrmSync",
+    "useQuoteItemArtVersions",
     "useQuotes"
    ],
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "secure-upload",
     "send-transactional-email",
     "sicoob-reorder",
     "sync-quote-bitrix",
     "system-healthcheck"
    ],
    "tabelas": [
+    "art_file_attachments",
     "organization_members",
     "organizations",
     "profiles",
@@ -10196,6 +10208,7 @@
     "create_organization_with_owner",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
+    "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested"
    ],
@@ -10244,6 +10257,7 @@
     "utils"
    ],
    "depende_de_modulos": [
+    "components/mockup",
     "contexts",
     "hooks",
     "integrations/supabase",
@@ -10819,7 +10833,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 14262,
+   "linhas": 14320,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11881,7 +11895,7 @@
    "modulo": "lib/external-db",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 4014,
+   "linhas": 4022,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13059,6 +13073,7 @@
     "useQuoteFunnel",
     "useQuoteHistory",
     "useQuoteInitialization",
+    "useQuoteItemArtVersions",
     "useQuoteProductSearch",
     "useQuoteTemplates",
     "useQuoteUrlPrefill",
@@ -13381,6 +13396,7 @@
     "request_sicoob_order_approval",
     "respond_discount_approval_atomic",
     "retry_own_sicoob_export_job",
+    "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "set_component_media_cover",
@@ -13603,7 +13619,7 @@
    "modulo": "pages/admin",
    "arquivos": 81,
    "testes": 4,
-   "linhas": 19879,
+   "linhas": 19889,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -16374,6 +16390,7 @@
     "useQuoteFunnel",
     "useQuoteHistory",
     "useQuoteInitialization",
+    "useQuoteItemArtVersions",
     "useQuoteProductSearch",
     "useQuoteTemplates",
     "useQuoteUrlPrefill",
@@ -16876,6 +16893,7 @@
     "reset_optimization_queue",
     "respond_discount_approval_atomic",
     "retry_own_sicoob_export_job",
+    "review_art_attachment",
     "revoke_sicoob_approval_delegation",
     "revoke_sicoob_invitation",
     "revoke_sicoob_user_access",
@@ -16992,9 +17010,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 11,
+   "arquivos": 12,
    "testes": 0,
-   "linhas": 2184,
+   "linhas": 2339,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17015,11 +17033,13 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "secure-upload",
     "sicoob-reorder",
     "sync-quote-bitrix"
    ],
    "tabelas": [
     "ai_workflows",
+    "art_file_attachments",
     "notifications",
     "order_approval_history",
     "order_audit_events",
@@ -17050,6 +17070,7 @@
     "get_sicoob_access_state",
     "log_order_audit_event",
     "record_ai_workflow_run",
+    "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested"
    ],
@@ -17080,6 +17101,7 @@
      "sync-quote-bitrix"
     ],
     "tabelas": [
+     "art_file_attachments",
      "notifications",
      "order_approval_history",
      "order_audit_events",
@@ -17107,6 +17129,7 @@
      "duplicate_order_atomic",
      "get_quote_save_idempotent_replay",
      "log_order_audit_event",
+     "review_art_attachment",
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ]
@@ -17128,6 +17151,7 @@
     "utils"
    ],
    "depende_de_modulos": [
+    "components/mockup",
     "components/workflows",
     "constants",
     "hooks/quotes",

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2460,
- "arestas": 10133,
+ "nos": 2463,
+ "arestas": 10150,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 698
+   "importado_por": 699
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 554
+   "importado_por": 555
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 489
+   "importado_por": 490
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 191
+   "importado_por": 193
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 79
+   "importado_por": 80
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -439,9 +439,19 @@
    "importado_por": 6
   },
   {
+   "modulo": "components/quotes",
+   "depende_de": 20,
+   "importado_por": 5
+  },
+  {
    "modulo": "lib/external-db",
    "depende_de": 4,
    "importado_por": 21
+  },
+  {
+   "modulo": "services",
+   "depende_de": 11,
+   "importado_por": 14
   },
   {
    "modulo": "components/catalog",
@@ -450,16 +460,6 @@
   },
   {
    "modulo": "components/common",
-   "depende_de": 10,
-   "importado_por": 14
-  },
-  {
-   "modulo": "components/quotes",
-   "depende_de": 19,
-   "importado_por": 5
-  },
-  {
-   "modulo": "services",
    "depende_de": 10,
    "importado_por": 14
   },

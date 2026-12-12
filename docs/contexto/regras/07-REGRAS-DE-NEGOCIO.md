@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dea2444346` · branch `main` · 2026-12-12 06:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a61d7106ba` · branch `main` · 2026-12-12 07:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_locations` | `location_name` | obrigatório |
 | `product_group_locations` | `is_active` | default true |
 | `product_group_locations` | `created_at` | default now() |
-| … +2108 linhas — lista completa em `context.json` | | |
+| … +2113 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -850,6 +850,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_component_media_updated_at | BEFORE UPDATE | `component_media` | `update_updated_at_column` |  |
 | sicoob_order_incidents_before_write | BEFORE INSERT OR UPDATE | `sicoob_order_incidents` | `sicoob_order_incident_before_write` |  |
 | sicoob_campaigns_before_update | BEFORE UPDATE | `sicoob_campaigns` | `sicoob_campaigns_touch_updated_at` |  |
+| trg_art_attachment_version | BEFORE INSERT | `art_file_attachments` | `set_art_attachment_version` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1044,6 +1045,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `set_component_media_cover` | componente e midia sao obrigatorios | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
 | `set_component_media_cover` | midia de imagem nao encontrada neste componente | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
 | `reconciliar_estrutura_legada` | acesso negado | `supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql` |
+| `review_art_attachment` | status de revisão inválido: % | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
+| `review_art_attachment` | arte % não encontrada | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
+| `review_art_attachment` | esta arte não está vinculada a um item de proposta | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
+| `review_art_attachment` | sem permissão para revisar esta arte | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1068,6 +1073,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `companies` | `status` | **livre (sem enum/CHECK)** | `ativo` |
 | `company_addresses` | `estado` | **livre (sem enum/CHECK)** |  |
 | `future_stock_entries` | `status` | `cancelled`, `completed`, `confirmed`, `in_transit`, `partial`, `pending` | `pending` |
+| `art_file_attachments` | `status` | `approved`, `pending_review`, `rejected`, `revision_requested` | `pending_review` |
 | `simulator_wizard_drafts` | `wizard_step` | **livre (sem enum/CHECK)** | `product` |
 | `seller_carts` | `status` | **livre (sem enum/CHECK)** | `novo` |
 | `magic_up_generations` | `status` | **livre (sem enum/CHECK)** | `draft` |
@@ -1382,7 +1388,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `alert_sent` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +11 |
-| `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +22 |
+| `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +23 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
@@ -1481,7 +1487,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `received_with_issues` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `refunded` | compara | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `status` | `regression` | compara | `src/components/admin/telemetry/RegressionGuardrailBanner.tsx` |
-| `status` | `rejected` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +15 |
+| `status` | `rejected` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +16 |
 | `status` | `rejected_singular` | compara | `src/components/quotes/QuoteApprovalNotes.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx` |
 | `status` | `revision` | compara | `src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/sicoob/orders/OrderPilotApprovalsTab.tsx` |
 | … +148 linhas — lista completa em `context.json` | | | |
@@ -1530,6 +1536,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Occasion | welcome \| year-end \| event \| birthday \| vip \| reactivation | `src/components/kit-builder/KitOccasionSelector.tsx` |
 | SortOption | recent \| price-desc \| name-asc \| usage-desc \| last-used | `src/components/kit-library/KitLibraryFilters.tsx` |
 | REACOES_DISPONIVEIS | { tipo: 'aprovado', rotulo: 'Aprovado', icone: ThumbsUp }, { tipo: 'amei', rotulo: 'Amei', icone: Heart }, { tipo: 'ajustar', rotulo: 'Pedir ajuste', icone: Wrench }, | `src/components/magic-up/MagicUpFeedbackPanel.tsx` |
+| ArtAttachmentStatus | pending_review \| approved \| rejected \| revision_requested | `src/components/mockup/ArtFileUpload.tsx` |
 | TechniqueCategory | laser \| serigrafia \| digital \| other | `src/components/mockup/techniqueColorUtils.ts` |
 | LaserTone | claro \| escuro | `src/components/mockup/techniqueColorUtils.ts` |
 | UpsellType | technique_upgrade \| add_position \| quantity_tier \| complementary | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
@@ -1884,7 +1891,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/detect-new-device/index.ts`, z.object):
   ```ts
-  { userId: z.string().uuid(), userEmail: z.string().email().max(255), deviceInfo: DeviceInfoSchema, }
+  { userId: z.string().uuid(), deviceInfo: DeviceInfoSchema, }
   ```
 - **BodySchema** (`supabase/functions/dropbox-list/index.ts`, z.object):
   ```ts
@@ -3678,6 +3685,10 @@ _nenhum item encontrado_
 - **calculateQuoteTotals(quote: Partial<Quote>, ...options: [ items: QuoteItem[], negotiationMarkup?: number, discountType?: 'percent' | 'amount')** — `src/hooks/quotes/quoteHelpers.ts`
   ```
   const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …
+  ```
+- **invalidate()** — `src/hooks/quotes/useQuoteItemArtVersions.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey }); queryClient.invalidateQueries({ queryKey: specQueryKey });
   ```
 - **recalculatePersonalization(personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,)** — `src/hooks/simulator/useWizardPricing.ts`
   ```
@@ -6108,7 +6119,7 @@ _nenhum item encontrado_
 |  aria-live= | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | ; import {   Activity,   Clock,   Copy,   Lock,   PlayCircle,   RefreshCw,   ShieldAlert,   Zap,   CheckCircle2,   XCircle, } from  | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1191 linhas — lista completa em `context.json` | |
+| … +1197 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6220,7 +6231,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8780 testes em 1011 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8813 testes em 1014 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6312,6 +6323,7 @@ _nenhum item encontrado_
 | `tests/lib/query-config.test.ts` | 19 | CACHE_TIMES · should have increasing cache durations · getStaleTimeForKey · should return TECNICAS time for tecnicas keys … |
 | `tests/lib/personalization/adapters/raw-row.adapter.test.ts` | 19 | adaptTecnicaRow · espelha PT → EN quando só PT está presente · espelha EN → PT quando só EN está presente · preserva ambos quando payload é híbrido … |
 | `tests/scripts/gates-hardening.test.ts` | 19 | contrato de autorização das edges: o resultado do authorize precisa ser usado · conta  · conta desestruturação e uso direto em condição · NÃO conta  … |
+| `tests/services/quoteItemArtVersionService.test.ts` | 19 | listQuoteItemArtVersions · busca pelo item e ordena por versao decrescente · propaga erro do banco · fetchQuoteItemCurrentSpec … |
 | `tests/utils/product-colors.test.ts` | 19 | product-colors · findKnownHex · returns exact match hex · is case-insensitive … |
 | `tests/utils/product-mapper.test.ts` | 19 | product-mapper · mapPromobrindToProduct · maps basic fields · maps category … |
 | `tests/hooks/useGlobalSearch-voice.test.ts` | 18 | Voice Action Handler Logic · navigate action · should extract route from navigate action · should handle navigate without route gracefully … |
@@ -6523,8 +6535,7 @@ _nenhum item encontrado_
 | `tests/lib/format.test.ts` | 9 | formatCurrency · should format positive values in BRL · should format zero · should format negative values … |
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
-| `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +711 linhas — lista completa em `context.json` | | |
+| … +714 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6867,6 +6878,7 @@ _nenhum item encontrado_
 | Context providers must be imported synchronously (consumers render inside them) | `src/components/layout/MainLayout.tsx` |
 | * Hierarquia: 'dev' (somente dev), 'supervisor' (dev OU supervisor), 'agente' (qualquer autenticado). */ | `src/components/layout/ProtectedRoute.tsx` |
 | para a qual não tem permissão. | `src/components/layout/sidebar/RestrictedRouteNotice.tsx` |
+| PLB-18: campos presentes somente quando a arte está ligada a um item de | `src/components/mockup/ArtFileUpload.tsx` |
 | Escape que veio de fechar um overlay (Voltar) não pode limpar o formulário | `src/components/mockup/KeyboardShortcuts.tsx` |
 | * Máximo de cores suportadas na área */ | `src/components/mockup/MultiAreaManager.tsx` |
 | Laser detection — must come before UV check since "Laser UV" exists | `src/components/mockup/techniqueColorUtils.ts` |
@@ -6924,6 +6936,8 @@ _nenhum item encontrado_
 | em duas abas tem a mesma chave, e o descarte de uma não pode apagar o | `src/components/quotes/QuoteAutoSave.tsx` |
 | * QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
 | * Estado visual dos avisos de desconto/margem, isolado do JSX. */ | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
+| A permissão de aprovar/rejeitar é decidida no banco (RPC | `src/components/quotes/QuoteItemArtVersionsPanel.tsx` |
+| pode, mas um clique sem permissão simplesmente falha com toast de erro. | `src/components/quotes/QuoteItemArtVersionsPanel.tsx` |
 | * Quando true, mostra apenas se houver pedido (silencia loading). */ | `src/components/quotes/QuoteOrderBadge.tsx` |
 | * Quando a cotação não aceita mais edição (salvando/enviada), o seletor não pode reabrir. */ | `src/components/quotes/QuoteProductSelector.tsx` |
 | quando a tela sai de fato: mudar apenas os parametros da URL (menu | `src/components/routing/GlobalExitGuard.tsx` |
@@ -7034,7 +7048,4 @@ _nenhum item encontrado_
 | O orcamento ja esta gravado: ir para o detalhe nao perde nada e nao pode | `src/hooks/useQuoteBuilderState.ts` |
 | busca e popular o cache, mescla apenas os campos de preço nos itens — sem | `src/hooks/useQuoteBuilderState.ts` |
 | - 'dev' → apenas dev | `src/hooks/useRBAC.tsx` |
-| Fetch quote items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
-| Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
-| * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
-| … +551 linhas — lista completa em `context.json` | |
+| … +555 linhas — lista completa em `context.json` | |

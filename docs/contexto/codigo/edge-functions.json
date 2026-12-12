@@ -13,6 +13,7 @@
   "crm-db-bridge",
   "detect-new-device",
   "dispatch-notification-queue",
+  "e2e-cleanup",
   "error-monitor",
   "expert-chat",
   "external-db-bridge",
@@ -21,6 +22,7 @@
   "kit-ai-builder",
   "kit-identity-suggest",
   "magic-up-public-share",
+  "mcp-server",
   "migrate-helper",
   "monthly-health-report",
   "ownership-audit",
@@ -938,7 +940,7 @@
    "nome": "detect-new-device",
    "entrada": "supabase/functions/detect-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 156,
+   "linhas": 189,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -950,6 +952,7 @@
    ],
    "rpcs": [],
    "env": [
+    "PUBLIC_APP_URL",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1071,7 +1074,7 @@
    "entrada": "supabase/functions/e2e-cleanup/index.ts",
    "arquivos": 1,
    "linhas": 672,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
@@ -1102,7 +1105,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 1
   },
   {
@@ -2347,7 +2350,7 @@
    "entrada": "supabase/functions/mcp-server/index.ts",
    "arquivos": 1,
    "linhas": 505,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [],
    "tabelas": [
     "admin_audit_log",
@@ -2374,7 +2377,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -3298,7 +3301,7 @@
    "nome": "send-transactional-email",
    "entrada": "supabase/functions/send-transactional-email/index.ts",
    "arquivos": 4,
-   "linhas": 760,
+   "linhas": 782,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 285,
+ "total": 286,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
   "lib": 189,
   "python": 12,
-  "services": 37,
+  "services": 38,
   "stores": 6,
   "utils": 34
  },
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 464,
+   "usado_por": 465,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -752,7 +752,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14190,
+   "linhas": 14248,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -761,7 +761,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 79,
+   "usado_por": 80,
    "usado_por_modulos": [
     "components/admin",
     "components/cart",
@@ -2168,6 +2168,7 @@
     "BatchQuery",
     "BatchResult",
     "BridgeResponse",
+    "CATALOG_MASTER_READ_ONLY",
     "CATALOG_READ_ONLY_MESSAGE",
     "Operation",
     "invokeBatchBridge",
@@ -2177,7 +2178,7 @@
     "invokeExternalDbSingle"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 161,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2186,10 +2187,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "hooks",
-    "lib/external-db"
+    "lib/external-db",
+    "pages/admin"
    ],
    "coberto_por_testes": 5,
    "orfao": false
@@ -4467,7 +4469,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/admin",
     "components/common",
@@ -6884,6 +6886,42 @@
     "hooks/quotes"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/quoteItemArtVersionService.ts",
+   "camada": "services",
+   "exports": [
+    "ArtReviewStatus",
+    "QuoteItemSpecSnapshot",
+    "diffSpecSnapshot",
+    "fetchQuoteItemCurrentSpec",
+    "getArtVersionDownloadUrl",
+    "listQuoteItemArtVersions",
+    "reviewQuoteItemArtVersion",
+    "uploadQuoteItemArtVersion"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "tabelas": [
+    "art_file_attachments",
+    "quote_item_personalizations"
+   ],
+   "rpcs": [
+    "review_art_attachment"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/quotes",
+    "hooks/quotes"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dea24443465d519ccff078acfdb7845702409fca",
+  "sha": "a61d7106bae1dfe3aefd1d13479fcf9a3798c5c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 06:02 UTC",
-  "files_total": 5923,
-  "code_files": 4461,
-  "code_lines": 649146
+  "generated_at": "2026-12-12 07:22 UTC",
+  "files_total": 5930,
+  "code_files": 4468,
+  "code_lines": 650318
  },
  "version": "1.3.2",
- "facts_hash": "7bbbe5635f089e3c",
+ "facts_hash": "476f43ffc09810ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1759,
-   ".tsx": 1667,
-   ".sql": 796,
+   ".ts": 1762,
+   ".tsx": 1670,
+   ".sql": 797,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -453,7 +453,9 @@
     "detect-new-device",
     "kit-ai-builder",
     "kit-identity-suggest",
-    "magic-up-public-share"
+    "magic-up-public-share",
+    "mcp-server",
+    "e2e-cleanup"
    ],
    "auth": {}
   },
@@ -8267,9 +8269,60 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
+     },
+     {
+      "name": "quote_item_id",
+      "type": "uuid REFERENCES public.quote_items(id) ON DELETE CASCADE",
+      "fk": "quote_items.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+     },
+     {
+      "name": "version_number",
+      "type": "integer NOT NULL DEFAULT 1",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+     },
+     {
+      "name": "spec_snapshot",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pending_review'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+     },
+     {
+      "name": "reviewed_by",
+      "type": "uuid REFERENCES auth.users(id)",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+     },
+     {
+      "name": "reviewer_notes",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+     },
+     {
+      "name": "reviewed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint art_file_attachments_status_check CHECK (status IN ('pending_review', 'approved', 'rejected', 'revision_requested'))"
+    ],
     "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql",
     "comment": "",
     "origin": "migration"
@@ -31221,16 +31274,6 @@
     "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
    },
    {
-    "name": "Users view own art files",
-    "table": "art_file_attachments",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
     "name": "Users insert own art files",
     "table": "art_file_attachments",
     "cmd": "INSERT",
@@ -37229,6 +37272,16 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "art_file_attachments_select_scope",
+    "table": "art_file_attachments",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = auth.uid() OR public.can_manage_quotes(auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    }
   ],
   "triggers": [
@@ -39274,6 +39327,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "name": "trg_art_attachment_version",
+    "when": "BEFORE INSERT",
+    "table": "art_file_attachments",
+    "function": "set_art_attachment_version",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    }
   ],
   "functions": {
@@ -46280,6 +46342,42 @@
      "sicoob_orders"
     ]
    },
+   "set_art_attachment_version": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.quote_item_id IS NOT NULL THEN SELECT COALESCE(MAX(version_number), 0) + 1 INTO NEW.version_number FROM public.art_file_attachments WHERE quote_item_id = NEW.quote_item_id; NEW.status := 'pending_review'; NEW.reviewed_by := NULL; NEW.reviewer_notes := NULL; NEW.reviewed_at := NULL; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "art_file_attachments"
+    ]
+   },
+   "review_art_attachment": {
+    "args": "p_attachment_id uuid, p_status text, p_notes text DEFAULT NULL",
+    "returns": "public.art_file_attachments",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_row public.art_file_attachments; v_allowed boolean; BEGIN IF p_status NOT IN ('approved', 'rejected', 'revision_requested') THEN RAISE EXCEPTION 'status de revisão inválido: %', p_status USING ERRCODE = '22023'; END IF; SELECT a.* INTO v_row FROM public.art_file_attachments a WHERE a.id = p_attachment_id; IF NOT FOUND THEN RAISE EXCEPTION 'arte % não encontrada', p_attachment_id USING ERRCODE = 'P0002'; END IF; IF v_row.quote_item_id IS NULL THEN RAISE EXCEPTION 'esta arte não está vinculada a um item de proposta' USING ERRCODE = '22023'; END IF; SELECT EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = v_row.quote_item_id AND (q.s …",
+    "raises": [
+     "status de revisão inválido: %",
+     "arte % não encontrada",
+     "esta arte não está vinculada a um item de proposta",
+     "sem permissão para revisar esta arte"
+    ],
+    "tables": [
+     "art_file_attachments",
+     "quote_items",
+     "quotes",
+     "v_allowed",
+     "v_row"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -52071,6 +52169,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "idx_art_file_attachments_quote_item",
+    "table": "art_file_attachments",
+    "columns": "quote_item_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    }
   ],
   "cron_jobs": [
@@ -52934,6 +53040,7 @@
    "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
    "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
    "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
+   "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -62415,6 +62522,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "review_art_attachment",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    }
   ],
   "raises": [
@@ -63364,6 +63479,26 @@
     "src": "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql"
    },
    {
+    "function": "review_art_attachment",
+    "msg": "status de revisão inválido: %",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "function": "review_art_attachment",
+    "msg": "arte % não encontrada",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "function": "review_art_attachment",
+    "msg": "esta arte não está vinculada a um item de proposta",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "function": "review_art_attachment",
+    "msg": "sem permissão para revisar esta arte",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
     "function": "assume_igual",
     "msg": "SIC-140 FALHOU: % - obtido %, esperado %",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
@@ -63487,7 +63622,9 @@
    "table:pontos_atendimento": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:webauthn_challenges": "Desafios WebAuthn (registration/authentication) por usuario. Acesso exclusivo de service_role; RLS nega anon e authenticated.",
    "table:sicoob_order_incidents": "PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao.",
-   "table:sicoob_order_comments": "Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders."
+   "table:sicoob_order_comments": "Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders.",
+   "column:art_file_attachments.quote_item_id": "PLB-18: liga a arte ao item da proposta (nullable para manter uso legado por mockup/quote inteiro).",
+   "column:art_file_attachments.spec_snapshot": "PLB-18: copia congelada de quote_item_personalizations no momento do envio, para comparar com a especificacao atual."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -64945,6 +65082,7 @@
     "component": "QuoteViewPage",
     "tables_transitive": [
      "admin_audit_log",
+     "art_file_attachments",
      "cms_config",
      "discount_approval_requests",
      "notifications",
@@ -64984,6 +65122,7 @@
      "crm-db-bridge",
      "external-db-bridge",
      "log-login-attempt",
+     "secure-upload",
      "send-transactional-email",
      "sicoob-reorder",
      "sync-quote-bitrix",
@@ -65008,11 +65147,12 @@
      "request_discount_approval_atomic",
      "request_sicoob_order_approval",
      "respond_discount_approval_atomic",
+     "review_art_attachment",
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 177
+    "deps_count": 181
    },
    {
     "path": "",
@@ -66984,6 +67124,7 @@
      "workspace_notifications"
     ],
     "env": [
+     "PUBLIC_APP_URL",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -67067,7 +67208,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "e2e_cleanup_audit",
      "quotes",
@@ -67961,7 +68102,7 @@
     "methods": [
      "POST?"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "admin_audit_log",
      "orders",
@@ -71226,7 +71367,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1439,
+  "components_count": 1441,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -71831,6 +71972,10 @@
    {
     "name": "useQuoteCrmSync",
     "file": "src/hooks/quotes/useQuoteCrmSync.ts"
+   },
+   {
+    "name": "useQuoteItemArtVersions",
+    "file": "src/hooks/quotes/useQuoteItemArtVersions.ts"
    },
    {
     "name": "useQuotes",
@@ -74067,7 +74212,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45748,
+   "lines": 45752,
    "tables": [
     "a",
     "admin_audit_log",
@@ -74305,8 +74450,8 @@
   },
   {
    "module": "src/components",
-   "files": 1194,
-   "lines": 180009,
+   "files": 1195,
+   "lines": 180245,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -74654,8 +74799,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 348,
-   "lines": 52837,
+   "files": 349,
+   "lines": 52933,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -74933,7 +75078,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14301,
+   "lines": 14359,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -74958,7 +75103,7 @@
   {
    "module": "src/lib",
    "files": 189,
-   "lines": 25123,
+   "lines": 25131,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -75127,7 +75272,7 @@
   {
    "module": "src/pages",
    "files": 217,
-   "lines": 57505,
+   "lines": 57515,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -75397,9 +75542,10 @@
   },
   {
    "module": "src/services",
-   "files": 37,
-   "lines": 5350,
+   "files": 38,
+   "lines": 5505,
    "tables": [
+    "art_file_attachments",
     "cooperativa_budgets",
     "cooperativas",
     "cost_centers",
@@ -75449,6 +75595,7 @@
     "materialService.ts: MaterialGroup, MaterialType, MaterialComplete, materialService",
     "quoteConsolidationService.ts: ConsolidatedOrder, ConsolidationFailure, DispatchResult, dispatchQuoteConsolidation, CONSOLIDATION_CONVERTED_EVENT",
     "quoteCrmSync.ts: isQuoteEligibleForCrmSync, QuoteCrmSyncError, fetchQuoteCrmSyncEnabled, syncQuoteToCrm",
+    "quoteItemArtVersionService.ts: ArtReviewStatus, QuoteItemSpecSnapshot, listQuoteItemArtVersions, fetchQuoteItemCurrentSpec, getArtVersionDownloadUrl, uploadQuoteItemArtVersion",
     "quoteStatusTransition.ts: updateQuoteStatusAtomically, approveQuoteWithPdfAtomically",
     "ramoAtividadeService.ts: ramoAtividadeService",
     "UserService.ts: UserService",
@@ -75481,9 +75628,9 @@
     "AiWorkflowRunner.ts: ADM-31: executor das etapas do canvas \"Workflows IA\". O canvas nunca teve motor: \"Ativar\" trocava um badge e nada rodava. Aqui as etapas sao executadas em ordem, com contrato explicito por tipo: - condition: avalia `config.expression` contra o contexto acumulado; - agent: chama a edge `ai-workflow-s …",
     "quoteConsolidationService.ts: SIC-046: desdobramento da consolidação de orçamentos em pedidos. A RPC `dispatch_sicoob_quote_consolidation` converte cada orçamento do grupo via `convert_quote_to_sicoob_order` e despacha o lote; o retorno diz o que entrou e o que falhou.",
     "quoteCrmSync.ts: Sincronização do orçamento com o CRM (Bitrix24, via n8n) pela edge `sync-quote-bitrix`. Toda decisão fica no servidor: posse/escopo do vendedor, status do orçamento, IDs do CRM e do catálogo (nunca vêm do navegador) e limite de tentativas. O n8n cria ou atualiza pelo código do orçamento, então reenv …",
+    "quoteItemArtVersionService.ts: PLB-18 — versão de arte por item de proposta. Reaproveita art_file_attachments (já usado pelo ArtFileUpload para mockup/proposta inteira) adicionando granularidade por item, versionamento automático, especificação técnica congelada e fluxo de aprovação. O upload passa pela mesma quarentena (secure-u …",
     "magicUpCollaborationService.ts: magicUpCollaborationService — compartilhamento público de uma geração Magic Up. Comentários e reações do dono vivem em useMagicUpFeedback; aqui fica só o link público.",
-    "magicUpPublicShareService.ts: magicUpPublicShareService — cliente da edge `magic-up-public-share`. Página pública (sem sessão): leitura, reação e comentário por share_token.",
-    "invitationEventsService.ts: Trilha de auditoria de um convite institucional (`sicoob_invitation_events`). As RPCs que a tela já chama — `issue_sicoob_invitation`, `accept_sicoob_invitation`, `revoke_sicoob_invitation` e `revoke_sicoob_user_access` — gravam um evento por ação, e a policy `sicoob_invitation_events_authorized_rea …"
+    "magicUpPublicShareService.ts: magicUpPublicShareService — cliente da edge `magic-up-public-share`. Página pública (sem sessão): leitura, reação e comentário por share_token."
    ],
    "deps": [],
    "imports_modules": [
@@ -75504,6 +75651,7 @@
     "src/services/materialService.ts",
     "src/services/quoteConsolidationService.ts",
     "src/services/quoteCrmSync.ts",
+    "src/services/quoteItemArtVersionService.ts",
     "src/services/quoteStatusTransition.ts",
     "src/services/ramoAtividadeService.ts",
     "src/services/admin/UserService.ts",
@@ -75807,7 +75955,7 @@
   {
    "module": "supabase/functions",
    "files": 263,
-   "lines": 45302,
+   "lines": 45375,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76078,8 +76226,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 731,
-   "lines": 69645,
+   "files": 732,
+   "lines": 69787,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -76196,8 +76344,8 @@
   },
   {
    "module": "tests",
-   "files": 970,
-   "lines": 117210,
+   "files": 973,
+   "lines": 117600,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -76497,10 +76645,12 @@
    },
    "art_file_attachments": {
     "insert": [
-     "src/components/mockup/ArtFileUpload.tsx"
+     "src/components/mockup/ArtFileUpload.tsx",
+     "src/services/quoteItemArtVersionService.ts"
     ],
     "select": [
-     "src/components/mockup/ArtFileUpload.tsx"
+     "src/components/mockup/ArtFileUpload.tsx",
+     "src/services/quoteItemArtVersionService.ts"
     ],
     "delete": [
      "src/components/mockup/ArtFileUpload.tsx"
@@ -76979,6 +77129,12 @@
    },
    "device_login_notifications": {
     "insert": [
+     "supabase/functions/detect-new-device/index.ts"
+    ],
+    "select": [
+     "supabase/functions/detect-new-device/index.ts"
+    ],
+    "update": [
      "supabase/functions/detect-new-device/index.ts"
     ],
     "ref": [
@@ -78332,6 +78488,7 @@
    "quote_item_personalizations": {
     "select": [
      "src/services/QuoteService.ts",
+     "src/services/quoteItemArtVersionService.ts",
      "supabase/functions/quote-price-attestation/handler.ts",
      "supabase/functions/sicoob-reorder/index.ts",
      "supabase/functions/sync-quote-bitrix/index.ts"
@@ -79297,7 +79454,8 @@
     "updated_at"
    ],
    "art_file_attachments": [
-    "id"
+    "id",
+    "quote_item_id"
    ],
    "audit_evidence": [
     "acceptance_criterion",
@@ -79582,6 +79740,9 @@
     "ticket_medio",
     "total_pedidos",
     "valor_total_compras"
+   ],
+   "device_login_notifications": [
+    "id"
    ],
    "discount_approval_requests": [
     "created_at",
@@ -81343,6 +81504,7 @@
    ],
    "PUBLIC_APP_URL": [
     "supabase/functions/_shared/approval-delivery.ts",
+    "supabase/functions/detect-new-device/index.ts",
     "supabase/functions/send-transactional-email/index.ts"
    ],
    "PY": [
@@ -82420,6 +82582,9 @@
    "retry_own_sicoob_export_job": [
     "src/hooks/infrastructure/useExportJobs.ts"
    ],
+   "review_art_attachment": [
+    "src/services/quoteItemArtVersionService.ts"
+   ],
    "revoke_sicoob_approval_delegation": [
     "src/services/sicoob/approvalDelegationService.ts"
    ],
@@ -83012,13 +83177,15 @@
    "quotes": [
     "quote_items",
     "quote_item_personalizations",
+    "art_file_attachments",
     "quote_history",
     "discount_approval_requests",
     "quote_audit_logs",
     "quote_save_idempotency"
    ],
    "quote_items": [
-    "quote_item_personalizations"
+    "quote_item_personalizations",
+    "art_file_attachments"
    ],
    "personalization_techniques": [
     "personalization_sizes"
@@ -83788,7 +83955,7 @@
     "file": "supabase/functions/detect-new-device/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ userId: z.string().uuid(), userEmail: z.string().email().max(255), deviceInfo: DeviceInfoSchema, }",
+    "body": "{ userId: z.string().uuid(), deviceInfo: DeviceInfoSchema, }",
     "refines": [],
     "chain": []
    },
@@ -84922,6 +85089,11 @@
     "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
     "name": "REACOES_DISPONIVEIS",
     "values": "{ tipo: 'aprovado', rotulo: 'Aprovado', icone: ThumbsUp }, { tipo: 'amei', rotulo: 'Amei', icone: Heart }, { tipo: 'ajustar', rotulo: 'Pedir ajuste', icone: Wrench },"
+   },
+   {
+    "file": "src/components/mockup/ArtFileUpload.tsx",
+    "name": "ArtAttachmentStatus",
+    "values": "pending_review | approved | rejected | revision_requested"
    },
    {
     "file": "src/components/mockup/techniqueColorUtils.ts",
@@ -88338,6 +88510,14 @@
     "msg": "visoes salvas em formato invalido"
    },
    {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "msg": "Falha ao gerar link de download"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "msg": "Sem permissão ou falha ao registrar a revisão"
+   },
+   {
     "file": "src/components/quotes/QuoteKanbanBoard.tsx",
     "msg": "A aprovação final exige o PDF da proposta no detalhe do orçamento."
    },
@@ -89686,6 +89866,14 @@
     "msg": "Não foi possível sincronizar com o CRM"
    },
    {
+    "file": "src/hooks/quotes/useQuoteItemArtVersions.ts",
+    "msg": "Faça login para enviar arte"
+   },
+   {
+    "file": "src/hooks/quotes/useQuoteItemArtVersions.ts",
+    "msg": "quoteItemId é obrigatório"
+   },
+   {
     "file": "src/hooks/quotes/useQuotes.ts",
     "msg": "A recompra parcial exige uma nova seleção no catálogo para não reutilizar preço ou estoque antigos."
    },
@@ -90768,6 +90956,14 @@
    {
     "file": "src/services/quoteCrmSync.ts",
     "msg": "O CRM não confirmou a sincronização."
+   },
+   {
+    "file": "src/services/quoteItemArtVersionService.ts",
+    "msg": "Arquivo ${file.name} não passou na validação de formato/tamanho"
+   },
+   {
+    "file": "src/services/quoteItemArtVersionService.ts",
+    "msg": "Falha ao enviar ${file.name} para a quarentena de arquivos"
    },
    {
     "file": "src/services/quoteStatusTransition.ts",
@@ -92774,6 +92970,10 @@
     "text": "para a qual não tem permissão."
    },
    {
+    "file": "src/components/mockup/ArtFileUpload.tsx",
+    "text": "PLB-18: campos presentes somente quando a arte está ligada a um item de"
+   },
+   {
     "file": "src/components/mockup/KeyboardShortcuts.tsx",
     "text": "Escape que veio de fechar um overlay (Voltar) não pode limpar o formulário"
    },
@@ -93000,6 +93200,14 @@
    {
     "file": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
     "text": "* Estado visual dos avisos de desconto/margem, isolado do JSX. */"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "text": "A permissão de aprovar/rejeitar é decidida no banco (RPC"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "text": "pode, mas um clique sem permissão simplesmente falha com toast de erro."
    },
    {
     "file": "src/components/quotes/QuoteOrderBadge.tsx",
@@ -93928,6 +94136,10 @@
    {
     "file": "src/lib/external-db/bridge.ts",
     "text": "somente consultas.\" no toast e interpretava como sistema quebrado (PLA-X01)."
+   },
+   {
+    "file": "src/lib/external-db/bridge.ts",
+    "text": "* PLC-47 / EDG-05: o catálogo mestre é somente leitura por contrato"
    },
    {
     "file": "src/lib/external-db/invoke.ts",
@@ -99273,6 +99485,31 @@
     "table": "art_file_attachments",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "art_file_attachments",
+    "column": "quote_item_id",
+    "rule": "FK → quote_items.id ON DELETE CASCADE"
+   },
+   {
+    "table": "art_file_attachments",
+    "column": "version_number",
+    "rule": "default 1"
+   },
+   {
+    "table": "art_file_attachments",
+    "column": "status",
+    "rule": "default 'pending_review'"
+   },
+   {
+    "table": "art_file_attachments",
+    "column": "reviewed_by",
+    "rule": "FK → users.id"
+   },
+   {
+    "table": "art_file_attachments",
+    "column": "(tabela)",
+    "rule": "constraint art_file_attachments_status_check CHECK (status IN ('pending_review', 'approved', 'rejected', 'revision_requested'))"
    },
    {
     "table": "simulator_wizard_drafts",
@@ -113934,6 +114171,36 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/quotes/QuoteKanbanBoard.tsx",
     "field": "type",
     "value": "Column",
@@ -125972,6 +126239,12 @@
     "body": "const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …"
    },
    {
+    "file": "src/hooks/quotes/useQuoteItemArtVersions.ts",
+    "name": "invalidate",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey }); queryClient.invalidateQueries({ queryKey: specQueryKey });"
+   },
+   {
     "file": "src/hooks/simulator/useWizardPricing.ts",
     "name": "recalculatePersonalization",
     "params": "personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,",
@@ -132745,7 +133018,11 @@
    },
    {
     "file": "supabase/functions/send-transactional-email/index.test.ts",
-    "name": "renderTemplate gera corpo html/subject para os 6 eventos"
+    "name": "renderTemplate gera corpo html/subject para os 7 eventos"
+   },
+   {
+    "file": "supabase/functions/send-transactional-email/index.test.ts",
+    "name": "security_new_device mostra dispositivo e IP do alerta"
    },
    {
     "file": "supabase/functions/send-transactional-email/index.test.ts",
@@ -141802,6 +142079,30 @@
    {
     "file": "tests/components/quotes/QuoteAutoSave.transicao.test.tsx",
     "name": "apaga o rascunho novo da sessão quando o orçamento ainda não tem número"
+   },
+   {
+    "file": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+    "name": "QuoteItemArtVersionsPanel"
+   },
+   {
+    "file": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+    "name": "mostra mensagem vazia quando o item nao tem versao de arte"
+   },
+   {
+    "file": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+    "name": "envia o arquivo selecionado via upload do hook"
+   },
+   {
+    "file": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+    "name": "lista versoes com badge de status e oferece revisao para quem ainda nao foi aprovado"
+   },
+   {
+    "file": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+    "name": "mostra o aviso de especificacao divergente quando o diff nao esta vazio"
+   },
+   {
+    "file": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+    "name": "chama review do hook ao clicar em aprovar"
    },
    {
     "file": "tests/components/quotes/QuoteProductSelector.concurrent-save.test.tsx",
@@ -150994,6 +151295,34 @@
    {
     "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
     "name": "erro: mostra a mensagem da edge e não recarrega"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+    "name": "useQuoteItemArtVersions"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+    "name": "carrega versoes e especificacao atual do item"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+    "name": "nao consulta nada quando o item ainda nao existe"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+    "name": "upload usa o usuario autenticado e invalida o cache ao concluir"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+    "name": "review chama o service com status e notas e recarrega a lista"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+    "name": "diffFor delega ao service com o snapshot da versao e a spec atual"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+    "name": "upload falha sem usuario autenticado"
    },
    {
     "file": "tests/hooks/scheduled-reports/calculate-next-run.test.ts",
@@ -162136,6 +162465,82 @@
     "name": "não consulta linhas filhas quando não há orçamentos elegíveis"
    },
    {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "listQuoteItemArtVersions"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "busca pelo item e ordena por versao decrescente"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "propaga erro do banco"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "fetchQuoteItemCurrentSpec"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "retorna a especificacao tecnica atual do item"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "retorna null quando o item nao tem personalizacao registrada"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "uploadQuoteItemArtVersion"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "rejeita extensao invalida antes de chamar a quarentena"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "congela a especificacao atual em spec_snapshot ao enviar a arte"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "remove o arquivo da quarentena quando o insert falha"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "reviewQuoteItemArtVersion"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "chama a RPC review_art_attachment com os parametros certos"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "propaga erro de permissao da RPC"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "getArtVersionDownloadUrl"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "gera link assinado de curta duracao"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "diffSpecSnapshot"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "retorna vazio sem snapshot ou sem spec atual"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "retorna vazio quando nada mudou"
+   },
+   {
+    "file": "tests/services/quoteItemArtVersionService.test.ts",
+    "name": "aponta os campos que mudaram desde a versao enviada"
+   },
+   {
     "file": "tests/services/quoteReorder.test.ts",
     "name": "QuoteService.reorder"
    },
@@ -169518,16 +169923,6 @@
     "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
    },
    {
-    "name": "Users view own art files",
-    "table": "art_file_attachments",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
     "name": "Users insert own art files",
     "table": "art_file_attachments",
     "cmd": "INSERT",
@@ -175526,6 +175921,16 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "art_file_attachments_select_scope",
+    "table": "art_file_attachments",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = auth.uid() OR public.can_manage_quotes(auth.uid())) )",
+    "check": "",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    }
   ],
   "db_triggers": [
@@ -177571,6 +177976,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "name": "trg_art_attachment_version",
+    "when": "BEFORE INSERT",
+    "table": "art_file_attachments",
+    "function": "set_art_attachment_version",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    }
   ],
   "db_functions": {
@@ -184577,6 +184991,42 @@
      "sicoob_orders"
     ]
    },
+   "set_art_attachment_version": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.quote_item_id IS NOT NULL THEN SELECT COALESCE(MAX(version_number), 0) + 1 INTO NEW.version_number FROM public.art_file_attachments WHERE quote_item_id = NEW.quote_item_id; NEW.status := 'pending_review'; NEW.reviewed_by := NULL; NEW.reviewer_notes := NULL; NEW.reviewed_at := NULL; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "art_file_attachments"
+    ]
+   },
+   "review_art_attachment": {
+    "args": "p_attachment_id uuid, p_status text, p_notes text DEFAULT NULL",
+    "returns": "public.art_file_attachments",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_row public.art_file_attachments; v_allowed boolean; BEGIN IF p_status NOT IN ('approved', 'rejected', 'revision_requested') THEN RAISE EXCEPTION 'status de revisão inválido: %', p_status USING ERRCODE = '22023'; END IF; SELECT a.* INTO v_row FROM public.art_file_attachments a WHERE a.id = p_attachment_id; IF NOT FOUND THEN RAISE EXCEPTION 'arte % não encontrada', p_attachment_id USING ERRCODE = 'P0002'; END IF; IF v_row.quote_item_id IS NULL THEN RAISE EXCEPTION 'esta arte não está vinculada a um item de proposta' USING ERRCODE = '22023'; END IF; SELECT EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = v_row.quote_item_id AND (q.s …",
+    "raises": [
+     "status de revisão inválido: %",
+     "arte % não encontrada",
+     "esta arte não está vinculada a um item de proposta",
+     "sem permissão para revisar esta arte"
+    ],
+    "tables": [
+     "art_file_attachments",
+     "quote_items",
+     "quotes",
+     "v_allowed",
+     "v_row"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -185643,6 +186093,26 @@
     "src": "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql"
    },
    {
+    "function": "review_art_attachment",
+    "msg": "status de revisão inválido: %",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "function": "review_art_attachment",
+    "msg": "arte % não encontrada",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "function": "review_art_attachment",
+    "msg": "esta arte não está vinculada a um item de proposta",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "function": "review_art_attachment",
+    "msg": "sem permissão para revisar esta arte",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
     "function": "assume_igual",
     "msg": "SIC-140 FALHOU: % - obtido %, esperado %",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
@@ -186397,6 +186867,19 @@
      ],
      "default": "pending",
      "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'confirmed', 'in_transit', 'partial', 'completed', 'cancelled'))"
+    },
+    {
+     "table": "art_file_attachments",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "approved",
+      "pending_review",
+      "rejected",
+      "revision_requested"
+     ],
+     "default": "pending_review",
+     "type": "text NOT NULL DEFAULT 'pending_review'"
     },
     {
      "table": "simulator_wizard_drafts",
@@ -188293,6 +188776,7 @@
       "compara:src/components/quotes/QuoteApprovalCard.tsx",
       "compara:src/components/quotes/QuoteCard.tsx",
       "compara:src/components/quotes/QuoteConvertToOrder.tsx",
+      "compara:src/components/quotes/QuoteItemArtVersionsPanel.tsx",
       "compara:src/components/quotes/QuoteMetricsDashboard.tsx",
       "compara:src/components/quotes/QuoteRowQuickActions.tsx",
       "compara:src/components/quotes/QuoteStatusTimeline.tsx",
@@ -188310,6 +188794,7 @@
       "compara:src/pages/sicoob/PAWalletPage.tsx",
       "compara:supabase/functions/expert-chat/index.ts",
       "escreve:src/components/orders/PilotApprovalPanel.tsx",
+      "escreve:src/components/quotes/QuoteItemArtVersionsPanel.tsx",
       "escreve:src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
       "escreve:src/hooks/orders/extensions/useOrderPilotApprovals.ts",
       "escreve:src/hooks/usePasswordResetRequests.ts",
@@ -188322,6 +188807,7 @@
       "compara:src/components/dashboard/QuickActionsPanel.tsx",
       "compara:src/components/orders/PilotApprovalPanel.tsx",
       "compara:src/components/quotes/QuoteApprovalCard.tsx",
+      "compara:src/components/quotes/QuoteItemArtVersionsPanel.tsx",
       "compara:src/components/quotes/QuoteRowQuickActions.tsx",
       "compara:src/components/quotes/QuoteStatusTimeline.tsx",
       "compara:src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
@@ -190025,7 +190511,7 @@
     "rls": "enabled",
     "SELECT": [
      "public: auth.uid() = user_id",
-     "public: auth.uid() = user_id"
+     "public: auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_fi"
     ],
     "INSERT": [
      "public: auth.uid() = user_id",
@@ -194943,6 +195429,7 @@
    "restore_record",
    "retry_failed_webhook_deliveries",
    "retry_own_sicoob_export_job",
+   "review_art_attachment",
    "revoke_sicoob_approval_delegation",
    "revoke_sicoob_invitation",
    "revoke_sicoob_user_access",
@@ -194952,6 +195439,7 @@
    "seed_discount_test_users",
    "seed_qa_scenario",
    "send_notification",
+   "set_art_attachment_version",
    "set_connection_failure_window_minutes",
    "set_connections_auto_test_interval",
    "set_custom_kit_pinned",
@@ -195059,7 +195547,9 @@
    "detect-new-device",
    "kit-ai-builder",
    "kit-identity-suggest",
-   "magic-up-public-share"
+   "magic-up-public-share",
+   "mcp-server",
+   "e2e-cleanup"
   ],
   "auth_config": {},
   "grants": [
@@ -204238,6 +204728,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "review_art_attachment",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    }
   ],
   "guards": [
@@ -213046,7 +213544,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2155,
+   "lines": 2159,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -229046,9 +229544,15 @@
   },
   "src/components/mockup/ArtFileUpload.tsx": {
    "path": "src/components/mockup/ArtFileUpload.tsx",
-   "lines": 249,
+   "lines": 261,
    "exports": [
+    "const ACCEPTED_EXTENSIONS",
+    "const MAX_SIZE_MB",
+    "const ART_FILES_BUCKET",
+    "type ArtAttachmentStatus",
     "interface ArtFileAttachment",
+    "function validArtExtension",
+    "function uploadArtToQuarantine",
     "function ArtFileUpload"
    ],
    "tables": [
@@ -229079,6 +229583,12 @@
     "Falha ao remover registro",
     "Faça login para anexar arquivos"
    ],
+   "enums": [
+    {
+     "name": "ArtAttachmentStatus",
+     "values": "pending_review | approved | rejected | revision_requested"
+    }
+   ],
    "params": [
     {
      "name": "MAX_SIZE_MB",
@@ -229088,6 +229598,9 @@
      "name": "ART_FILES_BUCKET",
      "value": "\"mockup-art-files\""
     }
+   ],
+   "rule_comments": [
+    "PLB-18: campos presentes somente quando a arte está ligada a um item de"
    ],
    "doc": "ArtFileUpload — Upload de arquivos de arte vetorial (AI, EPS, PDF, SVG, CDR) vinculados a um mockup. Usa o bucket privado `mockup-art-files` com RLS por pasta de usuário.",
    "calc_fns": [
@@ -233133,9 +233646,52 @@
     "function QuoteHistoryPanel"
    ]
   },
+  "src/components/quotes/QuoteItemArtVersionsPanel.tsx": {
+   "path": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+   "lines": 216,
+   "exports": [
+    "function QuoteItemArtVersionsPanel"
+   ],
+   "errors": [
+    "Falha ao gerar link de download",
+    "Sem permissão ou falha ao registrar a revisão"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "A permissão de aprovar/rejeitar é decidida no banco (RPC",
+    "pode, mas um clique sem permissão simplesmente falha com toast de erro."
+   ],
+   "doc": "PLB-18 — versões de arte do item: upload, especificação técnica congelada, comparação com a especificação atual e fluxo de aprovação. A permissão de aprovar/rejeitar é decidida no banco (RPC review_art_attachment); aqui só evitamos oferecer o botão a quem não pode, mas um clique sem permissão simple …"
+  },
   "src/components/quotes/QuoteItemDetailSheet.tsx": {
    "path": "src/components/quotes/QuoteItemDetailSheet.tsx",
-   "lines": 216,
+   "lines": 224,
    "exports": [
     "function QuoteItemDetailSheet"
    ]
@@ -239907,7 +240463,7 @@
   },
   "src/hooks/useDeviceDetection.ts": {
    "path": "src/hooks/useDeviceDetection.ts",
-   "lines": 176,
+   "lines": 175,
    "exports": [
     "function useDeviceDetection"
    ],
@@ -248557,6 +249113,29 @@
     "useQuoteCrmSync"
    ]
   },
+  "src/hooks/quotes/useQuoteItemArtVersions.ts": {
+   "path": "src/hooks/quotes/useQuoteItemArtVersions.ts",
+   "lines": 97,
+   "exports": [
+    "interface UseQuoteItemArtVersionsReturn",
+    "function useQuoteItemArtVersions"
+   ],
+   "errors": [
+    "Faça login para enviar arte",
+    "quoteItemId é obrigatório"
+   ],
+   "doc": "PLB-18 — lista/envia/revisa versões de arte de um item de proposta e expõe a comparação entre a especificação congelada em cada versão e a especificação atual do item.",
+   "hooks": [
+    "useQuoteItemArtVersions"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidate",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey }); queryClient.invalidateQueries({ queryKey: specQueryKey });"
+    }
+   ]
+  },
   "src/hooks/quotes/useQuotes.ts": {
    "path": "src/hooks/quotes/useQuotes.ts",
    "lines": 309,
@@ -249857,7 +250436,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14190,
+   "lines": 14248,
    "exports": [
     "type Json",
     "type Database",
@@ -252623,7 +253202,7 @@
   },
   "src/lib/external-db/bridge.ts": {
    "path": "src/lib/external-db/bridge.ts",
-   "lines": 153,
+   "lines": 161,
    "exports": [
     "type Operation",
     "interface BridgeResponse",
@@ -252632,6 +253211,7 @@
     "function invokeBridge",
     "function invokeBatchBridge",
     "const CATALOG_READ_ONLY_MESSAGE",
+    "const CATALOG_MASTER_READ_ONLY",
     "function invokeExternalDb",
     "function invokeExternalDbSingle",
     "function invokeExternalDbDelete"
@@ -252653,7 +253233,8 @@
    ],
    "rule_comments": [
     "* O catálogo externo é somente consulta por contrato (`external-read-only.ts`).",
-    "somente consultas.\" no toast e interpretava como sistema quebrado (PLA-X01)."
+    "somente consultas.\" no toast e interpretava como sistema quebrado (PLA-X01).",
+    "* PLC-47 / EDG-05: o catálogo mestre é somente leitura por contrato"
    ],
    "doc": "External DB Bridge — Core invocation layer. Re-routes to the high-performance implementation in invoke.ts. Kept for backward compatibility."
   },
@@ -257827,7 +258408,7 @@
   },
   "src/pages/admin/AdminCadastrosPage.tsx": {
    "path": "src/pages/admin/AdminCadastrosPage.tsx",
-   "lines": 116,
+   "lines": 125,
    "exports": [
     "function AdminCadastrosPage"
    ]
@@ -258172,7 +258753,7 @@
   },
   "src/pages/admin/AdminProductFormPage.tsx": {
    "path": "src/pages/admin/AdminProductFormPage.tsx",
-   "lines": 446,
+   "lines": 447,
    "exports": [
     "function AdminProductFormPage"
    ],
@@ -263835,6 +264416,50 @@
    "side_effects": [
     "invoke("
    ]
+  },
+  "src/services/quoteItemArtVersionService.ts": {
+   "path": "src/services/quoteItemArtVersionService.ts",
+   "lines": 155,
+   "exports": [
+    "type ArtReviewStatus",
+    "interface QuoteItemSpecSnapshot",
+    "function listQuoteItemArtVersions",
+    "function fetchQuoteItemCurrentSpec",
+    "function getArtVersionDownloadUrl",
+    "function uploadQuoteItemArtVersion",
+    "function reviewQuoteItemArtVersion",
+    "function diffSpecSnapshot"
+   ],
+   "tables": [
+    {
+     "table": "quote_item_personalizations",
+     "op": "select"
+    },
+    {
+     "table": "art_file_attachments",
+     "op": "select"
+    },
+    {
+     "table": "art_file_attachments",
+     "op": "insert,select"
+    }
+   ],
+   "table_cols": {
+    "quote_item_personalizations": [
+     "quote_item_id"
+    ],
+    "art_file_attachments": [
+     "quote_item_id"
+    ]
+   },
+   "rpc": [
+    "review_art_attachment"
+   ],
+   "errors": [
+    "Arquivo ${file.name} não passou na validação de formato/tamanho",
+    "Falha ao enviar ${file.name} para a quarentena de arquivos"
+   ],
+   "doc": "PLB-18 — versão de arte por item de proposta. Reaproveita art_file_attachments (já usado pelo ArtFileUpload para mockup/proposta inteira) adicionando granularidade por item, versionamento automático, especificação técnica congelada e fluxo de aprovação. O upload passa pela mesma quarentena (secure-u …"
   },
   "src/services/quoteStatusTransition.ts": {
    "path": "src/services/quoteStatusTransition.ts",
@@ -270650,7 +271275,7 @@
   },
   "supabase/functions/detect-new-device/index.ts": {
    "path": "supabase/functions/detect-new-device/index.ts",
-   "lines": 156,
+   "lines": 189,
    "tables": [
     {
      "table": "user_known_devices",
@@ -270666,11 +271291,15 @@
     },
     {
      "table": "device_login_notifications",
-     "op": "insert"
+     "op": "insert,select"
     },
     {
      "table": "workspace_notifications",
      "op": "insert"
+    },
+    {
+     "table": "device_login_notifications",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -270678,9 +271307,13 @@
      "device_fingerprint",
      "id",
      "user_id"
+    ],
+    "device_login_notifications": [
+     "id"
     ]
    },
    "env": [
+    "PUBLIC_APP_URL",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -270695,7 +271328,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ userId: z.string().uuid(), userEmail: z.string().email().max(255), deviceInfo: DeviceInfoSchema, }",
+     "body": "{ userId: z.string().uuid(), deviceInfo: DeviceInfoSchema, }",
      "refines": [],
      "chain": []
     }
@@ -276607,7 +277240,7 @@
   },
   "supabase/functions/send-transactional-email/index.test.ts": {
    "path": "supabase/functions/send-transactional-email/index.test.ts",
-   "lines": 100,
+   "lines": 118,
    "is_test": true,
    "env": [
     "NOTIFICATION_FROM_EMAIL",
@@ -276617,7 +277250,8 @@
     "rate limited"
    ],
    "tests": [
-    "renderTemplate gera corpo html/subject para os 6 eventos",
+    "renderTemplate gera corpo html/subject para os 7 eventos",
+    "security_new_device mostra dispositivo e IP do alerta",
     "renderTemplate retorna null para evento desconhecido",
     "deliverTransactionalEmail degrada sem secrets",
     "deliverTransactionalEmail rejeita email inválido",
@@ -276744,7 +277378,7 @@
   },
   "supabase/functions/send-transactional-email/templates.ts": {
    "path": "supabase/functions/send-transactional-email/templates.ts",
-   "lines": 178,
+   "lines": 200,
    "exports": [
     "interface TemplateContext",
     "function renderTemplate"
@@ -282326,6 +282960,10 @@
    "path": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
    "lines": 67
   },
+  "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql": {
+   "path": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+   "lines": 142
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -287411,6 +288049,20 @@
     "apaga o rascunho restaurado depois de recarregar a página",
     "apaga a versão anterior quando a última edição ainda não foi gravada",
     "apaga o rascunho novo da sessão quando o orçamento ainda não tem número"
+   ]
+  },
+  "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx": {
+   "path": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "doc": "PLB-18: o painel lista versoes de arte do item, mostra o aviso quando a especificacao tecnica mudou desde o envio, e so oferece aprovar/rejeitar para versoes que ainda nao foram aprovadas.",
+   "tests": [
+    "QuoteItemArtVersionsPanel",
+    "mostra mensagem vazia quando o item nao tem versao de arte",
+    "envia o arquivo selecionado via upload do hook",
+    "lista versoes com badge de status e oferece revisao para quem ainda nao foi aprovado",
+    "mostra o aviso de especificacao divergente quando o diff nao esta vazio",
+    "chama review do hook ao clicar em aprovar"
    ]
   },
   "tests/components/quotes/QuoteProductSelector.concurrent-save.test.tsx": {
@@ -292528,6 +293180,21 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx": {
+   "path": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "doc": "PLB-18: o hook useQuoteItemArtVersions combina a lista de versoes com a especificacao atual (para diff), expoe upload/review como mutations e invalida ambos os caches quando qualquer um muda.",
+   "tests": [
+    "useQuoteItemArtVersions",
+    "carrega versoes e especificacao atual do item",
+    "nao consulta nada quando o item ainda nao existe",
+    "upload usa o usuario autenticado e invalida o cache ao concluir",
+    "review chama o service com status e notas e recarrega a lista",
+    "diffFor delega ao service com o snapshot da versao e a spec atual",
+    "upload falha sem usuario autenticado"
    ]
   },
   "tests/hooks/scheduled-reports/calculate-next-run.test.ts": {
@@ -299282,6 +299949,36 @@
     "não consulta linhas filhas quando não há orçamentos elegíveis"
    ]
   },
+  "tests/services/quoteItemArtVersionService.test.ts": {
+   "path": "tests/services/quoteItemArtVersionService.test.ts",
+   "lines": 193,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada: ${table}"
+   ],
+   "doc": "PLB-18: versao de arte por item de proposta — upload congela a especificacao tecnica atual (quote_item_personalizations) em spec_snapshot, listagem ordena por versao desc, review chama a RPC review_art_attachment, e diffSpecSnapshot aponta o que mudou depois do envio de cada versao.",
+   "tests": [
+    "listQuoteItemArtVersions",
+    "busca pelo item e ordena por versao decrescente",
+    "propaga erro do banco",
+    "fetchQuoteItemCurrentSpec",
+    "retorna a especificacao tecnica atual do item",
+    "retorna null quando o item nao tem personalizacao registrada",
+    "uploadQuoteItemArtVersion",
+    "rejeita extensao invalida antes de chamar a quarentena",
+    "congela a especificacao atual em spec_snapshot ao enviar a arte",
+    "remove o arquivo da quarentena quando o insert falha",
+    "reviewQuoteItemArtVersion",
+    "chama a RPC review_art_attachment com os parametros certos",
+    "propaga erro de permissao da RPC",
+    "getArtVersionDownloadUrl",
+    "gera link assinado de curta duracao",
+    "diffSpecSnapshot",
+    "retorna vazio sem snapshot ou sem spec atual",
+    "retorna vazio quando nada mudou",
+    "aponta os campos que mudaram desde a versao enviada"
+   ]
+  },
   "tests/services/quoteReorder.test.ts": {
    "path": "tests/services/quoteReorder.test.ts",
    "lines": 160,
@@ -300732,10 +301429,66 @@
   }
  },
  "git": {
-  "sha": "dea24443465d519ccff078acfdb7845702409fca",
+  "sha": "a61d7106bae1dfe3aefd1d13479fcf9a3798c5c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a61d710",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)",
+    "files": [
+     "src/lib/external-db/bridge.ts",
+     "src/pages/admin/AdminCadastrosPage.tsx",
+     "src/pages/admin/AdminProductFormPage.tsx"
+    ]
+   },
+   {
+    "sha": "c6f906c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)",
+    "files": [
+     "src/hooks/useDeviceDetection.ts",
+     "supabase/config.toml",
+     "supabase/functions/detect-new-device/index.ts",
+     "supabase/functions/send-transactional-email/index.test.ts",
+     "supabase/functions/send-transactional-email/templates.ts"
+    ]
+   },
+   {
+    "sha": "8c18647",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(plb18): versionamento de arte por item de proposta com fluxo de aprovacao (#894)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/mockup/ArtFileUpload.tsx",
+     "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+     "src/components/quotes/QuoteItemDetailSheet.tsx",
+     "src/hooks/quotes/useQuoteItemArtVersions.ts",
+     "src/integrations/supabase/types.ts",
+     "src/services/quoteItemArtVersionService.ts",
+     "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+     "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
+     "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
+     "tests/services/quoteItemArtVersionService.test.ts"
+    ]
+   },
+   {
+    "sha": "0143fa0",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(recon15): screenshot do PWA no proprio dominio e lacunas QA-30/PLA-T033 fechadas (#903)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "public/manifest.json",
+     "public/screenshot-desktop.png"
+    ]
+   },
    {
     "sha": "dea2444",
     "date": "2026-12-12",
@@ -301102,128 +301855,87 @@
      "src/pages/ClientsPage.tsx",
      "tests/lib/onboarding-tour-targets.test.ts"
     ]
-   },
-   {
-    "sha": "6b611e0",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): reconcilia 22 status com o codigo e fecha DB-43 no ledger real (#862)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "5bcd87f",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(kit): previsao de fechamento ignora reposicao com data vencida (SIC-091) (#868)",
-    "files": [
-     "src/hooks/useKitStockForecast.ts",
-     "tests/hooks/useKitStockForecast.test.ts"
-    ]
-   },
-   {
-    "sha": "224c93b",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(filtros): resultados de categoria e fornecedor passam a filtrar de verdade (FE-022) (#867)",
-    "files": [
-     "src/components/search/AdvancedSearch.tsx"
-    ]
-   },
-   {
-    "sha": "9d11907",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(kit): setas para reordenar itens sem arrastar (PLB-22) (#869)",
-    "files": [
-     "src/components/kit-builder/SelectedItemsBadges.tsx",
-     "tests/components/kit-builder/KitBuilderComponents.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    13
+    14
+   ],
+   [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "src/lib/rbac/route-matrix.ts",
     2
    ],
    [
-    "src/hooks/useDiscountApproval.ts",
+    "src/lib/external-db/bridge.ts",
     1
    ],
    [
-    "src/lib/conflict-version-error.ts",
+    "src/pages/admin/AdminCadastrosPage.tsx",
     1
    ],
    [
-    "src/lib/edge-function-error.ts",
+    "src/pages/admin/AdminProductFormPage.tsx",
     1
    ],
    [
-    "src/pages/QuoteApprovalPage.tsx",
+    "src/hooks/useDeviceDetection.ts",
     1
    ],
    [
-    "tests/lib/conflict-version-error.test.ts",
+    "supabase/config.toml",
     1
    ],
    [
-    "tests/lib/edge-function-error.test.ts",
+    "supabase/functions/detect-new-device/index.ts",
     1
    ],
    [
-    ".github/workflows/ci.yml",
+    "supabase/functions/send-transactional-email/index.test.ts",
     1
    ],
    [
-    "docs/agentes/github-ci.md",
+    "supabase/functions/send-transactional-email/templates.ts",
     1
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "scripts/db/apply-sicoob-migrations.mjs",
     1
    ],
    [
-    "src/components/sicoob/orders/OrderCommentsTab.tsx",
+    "src/components/mockup/ArtFileUpload.tsx",
     1
    ],
    [
-    "src/hooks/sicoob/useSicoobOrderComments.ts",
+    "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/components/quotes/QuoteItemDetailSheet.tsx",
     1
    ],
    [
-    "src/services/sicoob/orderService.ts",
+    "src/hooks/quotes/useQuoteItemArtVersions.ts",
     1
    ],
    [
-    "src/types/sicoob/orders.ts",
+    "src/services/quoteItemArtVersionService.ts",
     1
    ],
    [
-    "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
+    "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     1
    ],
    [
-    "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
-    1
-   ],
-   [
-    "tests/services/sicoobOrderService.test.ts",
-    1
-   ],
-   [
-    "tests/sicoob/order-comments-accessibility.test.tsx",
+    "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
     1
    ]
   ]

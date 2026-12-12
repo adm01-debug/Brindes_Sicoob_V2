@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3431)",
+   "TypeScript (3437)",
    "Markdown (980)",
-   "SQL (796)",
+   "SQL (797)",
    "JSON (299)",
    "JavaScript (182)",
    "Python (76)",
@@ -2179,6 +2179,7 @@
    "crm-db-bridge",
    "detect-new-device",
    "dispatch-notification-queue",
+   "e2e-cleanup",
    "error-monitor",
    "expert-chat",
    "external-db-bridge",
@@ -2187,6 +2188,7 @@
    "kit-ai-builder",
    "kit-identity-suggest",
    "magic-up-public-share",
+   "mcp-server",
    "migrate-helper",
    "monthly-health-report",
    "ownership-audit",

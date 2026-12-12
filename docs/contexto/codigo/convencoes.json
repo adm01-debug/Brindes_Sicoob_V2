@@ -6,22 +6,22 @@
    "src/pages (145)"
   ],
   "componentes": [
-   "src/components (1054)",
+   "src/components (1055)",
    "src/pages (177)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (322)",
+   "src/hooks (323)",
    "src/components (67)",
    "src/pages (25)"
   ],
   "servicos_logica": [
    "src/lib (189)",
-   "src/services (37)",
+   "src/services (38)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (946)",
+   "tests/ (949)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1244)"
+  ".tsx (1245)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)",
-   "fix(ci): remover --depth=1 do fetch de origin/main no gate de AGENTS.md (#893)",
-   "feat(sicoob): comentarios do pedido Sicoob em tabela propria (PLB-40) (#892)",
-   "feat(fe022): deep links do catalogo reconhecem q/categoria/fornecedor/sort (#900)",
-   "docs(lacunas): fecha 7 itens que ja existiam no codigo (ADM-09, ADM-48, FE-080, PLC-51, SIC-003, SIC-029, SIC-048) (#899)"
+   "fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)",
+   "feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)",
+   "feat(plb18): versionamento de arte por item de proposta com fluxo de aprovacao (#894)",
+   "chore(recon15): screenshot do PWA no proprio dominio e lacunas QA-30/PLA-T033 fechadas (#903)",
+   "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

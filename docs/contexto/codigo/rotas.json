@@ -9923,6 +9923,8 @@
     "useApprovalActions",
     "useApprovalLinkController",
     "useApprovalShare",
+    "useArtVersionActions",
+    "useArtVersionMutations",
     "useAuth",
     "useAuthAAL",
     "useBitrixSync",
@@ -9966,6 +9968,7 @@
     "useQuoteComments",
     "useQuoteCrmSync",
     "useQuoteHistory",
+    "useQuoteItemArtVersions",
     "useQuoteVersions",
     "useQuoteViewData",
     "useQuotes",
@@ -9999,6 +10002,7 @@
     "useQuoteComments",
     "useQuoteCrmSync",
     "useQuoteHistory",
+    "useQuoteItemArtVersions",
     "useQuoteVersions",
     "useQuoteViewData",
     "useQuotes",
@@ -10011,6 +10015,7 @@
    ],
    "tabelas": [
     "admin_audit_log",
+    "art_file_attachments",
     "cms_config",
     "discount_approval_requests",
     "notifications",
@@ -10062,6 +10067,7 @@
     "request_discount_approval_atomic",
     "request_sicoob_order_approval",
     "respond_discount_approval_atomic",
+    "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "transition_sicoob_order_status"
@@ -10070,6 +10076,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "secure-upload",
     "send-transactional-email",
     "sicoob-reorder",
     "sync-quote-bitrix",
@@ -10087,7 +10094,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 168
   },
   {
    "protegida": true,
@@ -10285,6 +10292,8 @@
     "useApprovalActions",
     "useApprovalLinkController",
     "useApprovalShare",
+    "useArtVersionActions",
+    "useArtVersionMutations",
     "useAuth",
     "useAuthAAL",
     "useBitrixSync",
@@ -10328,6 +10337,7 @@
     "useQuoteComments",
     "useQuoteCrmSync",
     "useQuoteHistory",
+    "useQuoteItemArtVersions",
     "useQuoteVersions",
     "useQuoteViewData",
     "useQuotes",
@@ -10361,6 +10371,7 @@
     "useQuoteComments",
     "useQuoteCrmSync",
     "useQuoteHistory",
+    "useQuoteItemArtVersions",
     "useQuoteVersions",
     "useQuoteViewData",
     "useQuotes",
@@ -10373,6 +10384,7 @@
    ],
    "tabelas": [
     "admin_audit_log",
+    "art_file_attachments",
     "cms_config",
     "discount_approval_requests",
     "notifications",
@@ -10424,6 +10436,7 @@
     "request_discount_approval_atomic",
     "request_sicoob_order_approval",
     "respond_discount_approval_atomic",
+    "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "transition_sicoob_order_status"
@@ -10432,6 +10445,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "secure-upload",
     "send-transactional-email",
     "sicoob-reorder",
     "sync-quote-bitrix",
@@ -10449,7 +10463,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 168
   },
   {
    "protegida": true,
