@@ -572,6 +572,10 @@ const TARGETS = [
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
   },
+  {
+    file: "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+    sha256: "583d155556f7e2f40e59b3cdb65498410a77a12a7ea94d33391d7859f9f09397",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
