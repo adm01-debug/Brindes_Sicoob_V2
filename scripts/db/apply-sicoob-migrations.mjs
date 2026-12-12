@@ -628,6 +628,14 @@ const TARGETS = [
     file: "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
     sha256: "4801b41f6eb2efb716f25663abba1043a35dcbf12bcc9c5f5237edc7c1d4a301",
   },
+  {
+    file: "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+    sha256: "3e925ae6014d5209f78c467e157fbb2e6a074fb450e4cdf5bf30d51a8cd168fd",
+  },
+  {
+    file: "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
+    sha256: "5c69ef3da9ecd306317f1b08ac57b8e76a5fabea84e2896761d81cfeb40d74ad",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
