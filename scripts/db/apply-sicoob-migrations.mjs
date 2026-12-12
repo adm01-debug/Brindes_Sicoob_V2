@@ -636,6 +636,10 @@ const TARGETS = [
     file: "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
     sha256: "5c69ef3da9ecd306317f1b08ac57b8e76a5fabea84e2896761d81cfeb40d74ad",
   },
+  {
+    file: "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
+    sha256: "38992e074bacb0a7686d1afe38a793aa2cbd8c0fecc5cacbaacf6efcf457672a",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
