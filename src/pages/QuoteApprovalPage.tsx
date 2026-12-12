@@ -4,6 +4,7 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { useQuoteApprovalToken } from "@/hooks/useQuoteApprovalToken";
+import { interpretarErroDeFuncao } from "@/lib/edge-function-error";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { QuoteApprovalCard } from "@/components/quotes/QuoteApprovalCard";
@@ -13,7 +14,7 @@ import { toast } from "sonner";
 
 export default function QuoteApprovalPage() {
   const { token } = useParams<{ token: string }>();
-  const { data: quote, isLoading, isError } = useQuoteApprovalToken(token);
+  const { data: quote, isLoading, isError, refetch } = useQuoteApprovalToken(token);
   const [pendingResponse, setPendingResponse] = useState<"approved" | "rejected" | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -61,7 +62,13 @@ export default function QuoteApprovalPage() {
       setSubmitted(true);
       toast.success("Resposta registrada com sucesso");
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Erro ao registrar");
+      // PLA-T033: a edge escreve o motivo no corpo ("Link expirado, revogado ou já
+      // respondido."); a mensagem genérica do invoke escondia isso do cliente.
+      const { mensagem, status } = await interpretarErroDeFuncao(e, "Erro ao registrar");
+      toast.error(mensagem, status === 409
+        ? { description: "Atualize a página para ver o estado atual do orçamento." }
+        : undefined);
+      if (status === 409) void refetch();
     } finally {
       setIsSubmitting(false);
     }
