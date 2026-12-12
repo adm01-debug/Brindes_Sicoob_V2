@@ -143,6 +143,12 @@ verify_jwt = false
 # `verify_jwt = true` e passa a recusar o emissor externo com 401 — foi o que a
 # sonda em producao mostrou nao acontecer hoje (chamada sem cabecalho de
 # autorizacao chega ao handler e responde 404 do slug inexistente).
+# DOC-05: chamada antes de existir sessao (o cliente coleta o IP real e
+# grava o veredito que o password_verification_hook consulta). Com
+# verify_jwt = true o gateway recusaria com 401 antes do handler.
+[functions.pre-login-ip-check]
+verify_jwt = false
+
 [functions.webhook-inbound]
 verify_jwt = false
 

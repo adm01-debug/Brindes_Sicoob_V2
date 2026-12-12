@@ -84,6 +84,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "log-login-attempt": { category: "public", rationale: "Telemetria de login (anti-bruteforce)" },
   "auth-integrity-check": { category: "dev", rationale: "Diagnóstico de login de contas de teste (Pré-flight QA); dev + aal2, só leitura" },
   "rate-limit-check": { category: "public", rationale: "Consulta de limite por IP antes do login (pré-sessão); contagem durável via RPC check_rate_limit, fail-open" },
+  "pre-login-ip-check": { category: "public", rationale: "DOC-05: coleta o IP real pré-sessão e grava veredito para o password_verification_hook consultar; fail-open na resposta ao cliente, fail-closed no hook do servidor" },
   "commemorative-dates": { category: "public", rationale: "Calendário público" },
   "categories-api": { category: "public", rationale: "Catálogo de categorias público" },
   "materials-api": { category: "public", rationale: "Catálogo de materiais público" },
