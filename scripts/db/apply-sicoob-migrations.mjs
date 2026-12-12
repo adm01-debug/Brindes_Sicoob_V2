@@ -610,7 +610,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
-    sha256: "b687d4245c36638415933a3941ed1360abd4412465537c4fa9c6492b7aad1cea",
+    sha256: "58d6442679a01ffb659bb552cc4c0025d336bb4c1ca95e97d61569c409d03963",
   },
   {
     file: "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
