@@ -15,7 +15,10 @@ export type SellerBitrixRow = {
   email: string | null;
   bitrix_seller_id: number | null;
   ativo: boolean | null;
+  color_hex?: string | null;
 };
+
+const COLOR_HEX_SHAPE = /^#[0-9A-Fa-f]{6}$/;
 
 export function normalizeSellerEmail(email: string | null | undefined): string | null {
   const normalized = (email ?? "").trim().toLowerCase();
@@ -30,6 +33,16 @@ export function resolveSellerId(rows: SellerBitrixRow[], email: string | null | 
   if (!row || row.ativo === false) return undefined;
   const id = Number(row.bitrix_seller_id);
   return Number.isSafeInteger(id) && id > 0 ? id : undefined;
+}
+
+/** Cor (hex) do vendedor no Bitrix24 para o e-mail informado; vínculo inativo, ausente ou cor inválida não conta. */
+export function resolveSellerColor(rows: SellerBitrixRow[], email: string | null | undefined): string | null {
+  const wanted = normalizeSellerEmail(email);
+  if (!wanted) return null;
+  const row = rows.find((candidate) => normalizeSellerEmail(candidate.email) === wanted);
+  if (!row || row.ativo === false) return null;
+  const color = row.color_hex ?? null;
+  return typeof color === "string" && COLOR_HEX_SHAPE.test(color) ? color : null;
 }
 
 /** Assinatura HMAC SHA-256 de `${timestamp}.${body}`, no formato `sha256=<hex>`. */

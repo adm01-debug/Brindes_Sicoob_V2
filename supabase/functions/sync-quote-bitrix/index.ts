@@ -6,10 +6,12 @@ import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
+import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 import {
   CRM_SYNC_RATE_LIMIT,
   isQuoteEligibleForCrmSync,
+  resolveSellerColor,
   resolveSellerId,
   signWebhookBody,
   type SellerBitrixRow,
@@ -190,6 +192,8 @@ Deno.serve(async (req) => {
 
   // Contexto para gravar a trilha do orçamento também quando a sincronização falha.
   let historyContext: { admin: AuthorizedAdmin; quoteId: string; userId: string } | null = null;
+  // EDG-12: mesmo admin client, com .rpc() exposto, para o reenvio automÃ¡tico registrar a falha no catch.
+  let retryAdmin: { rpc: (name: string, params: Record<string, unknown>) => PromiseLike<{ error: { message?: string } | null }> } | null = null;
 
   try {
     let rawBody: unknown;
@@ -224,8 +228,24 @@ Deno.serve(async (req) => {
       pdfPath,
     } = parsed.data;
 
-    const auth = await authorize(req, { requireRole: "agente", enforceServerSide: true });
-    if (!auth.ok) return log.respond(auth.response);
+    // EDG-12: reenvio automÃ¡tico (cron via retry-quote-bitrix-sync) chama com o segredo
+    // interno em vez de JWT de usuÃ¡rio; o papel "dev" sintÃ©tico pula a checagem de posse
+    // abaixo (o quote_id jÃ¡ veio filtrado por bitrix_sync_status=failed no banco).
+    let auth: Extract<Awaited<ReturnType<typeof authorize>>, { ok: true }>;
+    if (req.headers.has("x-sicoob-internal-secret")) {
+      const denied = await requireInternalService(req);
+      if (denied) return log.respond(denied);
+      const internalClient = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+        { auth: { persistSession: false, autoRefreshToken: false } },
+      );
+      auth = { ok: true, user: { id: "" }, role: "dev", token: "", supabaseUser: internalClient, supabaseAdmin: internalClient };
+    } else {
+      const result = await authorize(req, { requireRole: "agente", enforceServerSide: true });
+      if (!result.ok) return log.respond(result.response);
+      auth = result;
+    }
 
     const { data: quoteRow, error: quoteError } = await auth.supabaseUser
       .from("quotes")
@@ -244,8 +264,11 @@ Deno.serve(async (req) => {
         status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       }));
     }
+    // EDG-12: no reenvio automático a trilha fica em nome do dono do orçamento, não de um usuário técnico.
+    if (!auth.user.id) auth.user.id = quote.seller_id;
 
     historyContext = { admin: auth.supabaseAdmin as unknown as AuthorizedAdmin, quoteId: quote.id, userId: auth.user.id };
+    retryAdmin = auth.supabaseAdmin;
 
     if (!isQuoteEligibleForCrmSync(quote.status)) {
       throw new SyncQuoteError("Só é possível sincronizar com o CRM um orçamento já enviado ao cliente ou aprovado.", 409, "quote_status_not_eligible");
@@ -308,15 +331,18 @@ Deno.serve(async (req) => {
     // também sincronizam orçamento de agente. Falha ao ler o mapa ou o dono não aborta:
     // sincroniza sem responsável (a tabela só existe depois do APLICAR da migration 20261209180000).
     let sellerId: number | undefined;
+    let sellerColor: string | null = null;
     const { data: sellerRows, error: sellerError } = await auth.supabaseAdmin
       .from("seller_bitrix_map")
-      .select("email, bitrix_seller_id, ativo");
+      .select("email, bitrix_seller_id, ativo, color_hex");
     if (sellerError) {
       log.warn("seller_map_read_failed", { message: sellerError.message });
     } else {
       const { data: ownerData, error: ownerError } = await auth.supabaseAdmin.auth.admin.getUserById(quote.seller_id);
       if (ownerError) log.warn("quote_owner_lookup_failed", { message: ownerError.message });
-      sellerId = resolveSellerId((sellerRows ?? []) as SellerBitrixRow[], ownerData?.user?.email);
+      const rows = (sellerRows ?? []) as SellerBitrixRow[];
+      sellerId = resolveSellerId(rows, ownerData?.user?.email);
+      sellerColor = resolveSellerColor(rows, ownerData?.user?.email);
     }
     if (sellerId === undefined) {
       log.warn("seller_not_found_in_map");
@@ -463,6 +489,7 @@ Deno.serve(async (req) => {
 
     // Only include optional fields when resolved
     if (sellerId) payload.seller_id = sellerId;
+    if (sellerColor) payload.seller_color = sellerColor;
 
     // Spec v3: quote_id = código interno do gifts-store (ex: "10001/26")
     const internalQuoteId = quote.quote_number.replace(/\s+/g, "");
@@ -580,6 +607,18 @@ Deno.serve(async (req) => {
         action: "crm_sync_error",
         description: failureDescription,
       });
+    }
+    // EDG-12: reenvio automático só para falha do próprio n8n (circuito aberto ou
+    // recusa do webhook) — rejeição por regra de negócio (status, catálogo sem
+    // vínculo etc.) não some sozinha com o tempo, então não entra na fila de retry.
+    const retryable = error instanceof CircuitOpenError ||
+      (error instanceof SyncQuoteError && error.code === "crm_rejected");
+    if (historyContext && retryAdmin && retryable) {
+      const { error: retryRecordError } = await retryAdmin.rpc("record_quote_bitrix_sync_failure", {
+        p_quote_id: historyContext.quoteId,
+        p_error: failureDescription,
+      });
+      if (retryRecordError) log.warn("bitrix_sync_failure_record_failed", { message: retryRecordError.message });
     }
     if (error instanceof CircuitOpenError) {
       log.warn("circuit_breaker_open");

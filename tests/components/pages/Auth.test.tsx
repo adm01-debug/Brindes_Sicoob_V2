@@ -12,8 +12,10 @@ const mocks = vi.hoisted(() => ({
   session: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
   logLoginAttempt: vi.fn().mockResolvedValue(undefined),
   checkRateLimit: vi.fn().mockResolvedValue({ allowed: true }),
+  checkPreLoginIp: vi.fn().mockResolvedValue({ allowed: true, reason: 'ok' }),
 }));
 vi.mock('@/lib/rateLimitCheck', () => ({ checkRateLimit: mocks.checkRateLimit }));
+vi.mock('@/lib/preLoginIpCheck', () => ({ checkPreLoginIp: mocks.checkPreLoginIp }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ ...mocks.auth, signIn: mocks.signIn, signOut: mocks.signOut }) }));
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: mocks.toast }) }));
 vi.mock('@/hooks/useIPValidation', () => ({ useIPValidation: () => ({
@@ -43,6 +45,7 @@ beforeEach(() => {
   mocks.signIn.mockResolvedValue({ error: null });
   mocks.logLoginAttempt.mockResolvedValue(undefined);
   mocks.checkRateLimit.mockResolvedValue({ allowed: true });
+  mocks.checkPreLoginIp.mockResolvedValue({ allowed: true, reason: 'ok' });
 });
 describe('Entrada institucional', () => {
   it('apresenta formulário acessível e remove contas de teste e provedores não configurados', () => {
@@ -94,6 +97,19 @@ describe('Entrada institucional', () => {
       title: 'Muitas tentativas', description: 'Aguarde 42 s e tente novamente.',
     })));
     expect(mocks.checkRateLimit).toHaveBeenCalledWith('login');
+    expect(mocks.signIn).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled();
+  });
+  it('não chama o login quando o IP pré-checado é recusado (DOC-05)', async () => {
+    mocks.checkPreLoginIp.mockResolvedValue({ allowed: false, reason: 'ip_bloqueado' });
+    const user = userEvent.setup(); renderizar();
+    await user.type(screen.getByLabelText('E-mail de trabalho'), 'compras@cooperativa.example');
+    await user.type(screen.getByLabelText('Senha', { exact: true }), 'senha-sintetica');
+    await user.click(screen.getByRole('button', { name: 'Entrar', exact: true }));
+    await waitFor(() => expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'Acesso não autorizado',
+    })));
+    expect(mocks.checkPreLoginIp).toHaveBeenCalledWith('compras@cooperativa.example');
     expect(mocks.signIn).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled();
   });

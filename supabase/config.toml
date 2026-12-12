@@ -95,6 +95,12 @@ verify_jwt = false
 [functions.quote-followup-reminders]
 verify_jwt = false
 
+# EDG-12: cron sicoob-quote-bitrix-retry chama com segredo interno
+# (x-internal-secret), sem Authorization — mesmo padrao de
+# quote-followup-reminders.
+[functions.retry-quote-bitrix-sync]
+verify_jwt = false
+
 [functions.seasonal-peak-reminders]
 verify_jwt = false
 
@@ -143,7 +149,20 @@ verify_jwt = false
 # `verify_jwt = true` e passa a recusar o emissor externo com 401 — foi o que a
 # sonda em producao mostrou nao acontecer hoje (chamada sem cabecalho de
 # autorizacao chega ao handler e responde 404 do slug inexistente).
+# DOC-05: chamada antes de existir sessao (o cliente coleta o IP real e
+# grava o veredito que o password_verification_hook consulta). Com
+# verify_jwt = true o gateway recusaria com 401 antes do handler.
+[functions.pre-login-ip-check]
+verify_jwt = false
+
 [functions.webhook-inbound]
+verify_jwt = false
+
+# EDG-17: acionada pelo cron `inbound-webhook-processor` (2 em 2 min) por
+# net.http_post com `x-sicoob-internal-secret`. O handler valida o segredo
+# antes de criar cliente service_role; com verify_jwt = true o gateway
+# recusaria o cron com 401 antes de o handler ver o segredo.
+[functions.inbound-webhook-processor]
 verify_jwt = false
 
 # Gateway exige JWT; a autorizacao fina continua no proprio handler.

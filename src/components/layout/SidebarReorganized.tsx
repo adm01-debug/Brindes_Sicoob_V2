@@ -125,6 +125,18 @@ export const navGroups: NavGroup[] = [
         href: '/gestor/alertas',
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
+      {
+        icon: Palette,
+        label: 'Fila de artes (marketing)',
+        href: '/gestor/marketing/artes',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
+      },
+      {
+        icon: Palette,
+        label: 'Competência de marca',
+        href: '/gestor/marketing/competencias',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
+      },
       { icon: Building, label: 'Painel PA', href: '/dashboard-pa' },
       { icon: Users, label: 'Minha Carteira', href: '/vendedor/dashboard' },
       { icon: LayoutDashboard, label: 'Painel do vendedor', href: '/sicoob/vendas' },

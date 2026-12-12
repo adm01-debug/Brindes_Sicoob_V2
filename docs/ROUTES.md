@@ -150,6 +150,8 @@
 | `/gestor/metas` | `@/pages/sicoob/GestorMetasPage` |
 | `/gestor/alertas` | `@/pages/sicoob/GestorAlertsPage` |
 | `/gestor/auditoria` | `@/pages/sicoob/GestorAuditPage` |
+| `/gestor/marketing/artes` | `@/pages/sicoob/marketing/BrandArtworkQueuePage` |
+| `/gestor/marketing/competencias` | `@/pages/sicoob/admin/BrandCompetencesPage` |
 | `/vendedor/dashboard` | `@/pages/sicoob/vendedor/SellerDashboardPage` |
 | `/relatorios/sicoob` | `@/pages/sicoob/reports/SicoobReportsPage` |
 | `/kpis/sicoob` | `@/pages/sicoob/reports/SicoobKpiPage` |

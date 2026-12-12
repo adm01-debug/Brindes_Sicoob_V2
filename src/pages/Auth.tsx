@@ -21,6 +21,7 @@ import { useAuth, type AppRole } from '@/contexts/AuthContext';
 import { useIPValidation } from '@/hooks/useIPValidation';
 import { supabase } from '@/integrations/supabase/client';
 import { checkRateLimit } from '@/lib/rateLimitCheck';
+import { checkPreLoginIp } from '@/lib/preLoginIpCheck';
 import {
   validateLoginCredentials,
   type LoginCredentials,
@@ -576,6 +577,20 @@ export default function Auth() {
           title: 'Muitas tentativas',
           description: `Aguarde ${limit.retryAfterSeconds} s e tente novamente.`,
         });
+        return;
+      }
+
+      // DOC-05: grava o veredito de IP antes do signIn para que o
+      // password_verification_hook (servidor) já o encontre. Fail-open aqui
+      // — o hook é quem bloqueia de verdade quando a restrição está ativa.
+      const ipPreCheck = await checkPreLoginIp(data.email);
+      if (!ipPreCheck.allowed) {
+        toast({
+          variant: 'destructive',
+          title: 'Acesso não autorizado',
+          description: 'Seu IP ou localização não está autorizado a acessar o sistema.',
+        });
+        setIpBlocked(true);
         return;
       }
 

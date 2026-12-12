@@ -10,6 +10,7 @@ import {
   CRM_SYNC_RATE_LIMIT,
   isQuoteEligibleForCrmSync,
   normalizeSellerEmail,
+  resolveSellerColor,
   resolveSellerId,
   signWebhookBody,
 } from '../../supabase/functions/sync-quote-bitrix/sync-rules';
@@ -59,6 +60,27 @@ describe('responsável no Bitrix por vínculo', () => {
     expect(resolveSellerId(rows, 'quebrado@promobrindes.com.br')).toBeUndefined();
     expect(resolveSellerId(rows, undefined)).toBeUndefined();
     expect(resolveSellerId([], 'novo@promobrindes.com.br')).toBeUndefined();
+  });
+});
+
+describe('EDG-12 — cor por vendedor', () => {
+  const rows = [
+    { email: 'comercial01@promobrindes.com.br', bitrix_seller_id: 8, ativo: true, color_hex: '#1E90FF' },
+    { email: 'sem-cor@promobrindes.com.br', bitrix_seller_id: 9, ativo: true, color_hex: null },
+    { email: 'cor-invalida@promobrindes.com.br', bitrix_seller_id: 10, ativo: true, color_hex: 'azul' },
+    { email: 'inativo@promobrindes.com.br', bitrix_seller_id: 11, ativo: false, color_hex: '#FF0000' },
+  ];
+
+  it('devolve a cor hex do vendedor ativo', () => {
+    expect(resolveSellerColor(rows, 'comercial01@promobrindes.com.br')).toBe('#1E90FF');
+  });
+
+  it('sem cor, cor inválida, inativo ou sem e-mail: null', () => {
+    expect(resolveSellerColor(rows, 'sem-cor@promobrindes.com.br')).toBeNull();
+    expect(resolveSellerColor(rows, 'cor-invalida@promobrindes.com.br')).toBeNull();
+    expect(resolveSellerColor(rows, 'inativo@promobrindes.com.br')).toBeNull();
+    expect(resolveSellerColor(rows, undefined)).toBeNull();
+    expect(resolveSellerColor([], 'comercial01@promobrindes.com.br')).toBeNull();
   });
 });
 

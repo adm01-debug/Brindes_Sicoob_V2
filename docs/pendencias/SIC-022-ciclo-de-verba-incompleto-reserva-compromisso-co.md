@@ -39,3 +39,8 @@ tabela de eventos de verba (reserva, compromisso, consumo, estorno, ajuste), est
 ## Estado final
 
 - NAO INICIADO
+
+## Estado real conferido em 2026-12-12 (producao)
+
+- **RESOLVIDO**
+- Medido em producao (12/12/2026): `pa_budget_entries` tem `competencia_ano`, `competencia_mes`, `tipo`, `estado` e `valor`; os triggers `trg_pa_budget_entries_competencia` e `trg_pa_budget_entries_imutavel` travam competencia fechada e imutabilidade; existem as RPCs `pa_budget_close_competence`, `pa_budget_reconcile` e `pa_budget_move_order`. Migration `20261122120000` aplicada no ledger.

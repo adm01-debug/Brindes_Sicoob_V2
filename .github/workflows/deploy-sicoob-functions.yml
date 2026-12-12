@@ -62,6 +62,7 @@ jobs:
             send-scheduled-reports \
             connections-health-check \
             webhook-inbound \
+            inbound-webhook-processor \
             send-notification \
             trends-insights \
             quote-sync \
@@ -127,10 +128,12 @@ jobs:
             mcp-server \
             migration-health-check \
             monthly-health-report \
+            pre-login-ip-check \
             process-queue \
             process-scheduled-reports \
             quote-approval \
             rate-limit-check \
+            retry-quote-bitrix-sync \
             rls-audit \
             rls-integration-tests \
             send-digest \

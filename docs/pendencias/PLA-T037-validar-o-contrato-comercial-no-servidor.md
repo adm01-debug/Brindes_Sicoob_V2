@@ -36,3 +36,8 @@ Só falta documentar a regra (autoridade do preço, fórmula brl-v1, attestation
 
 - NAO INICIADO
 - PARCIAL em 2026-12-10 (varredura automatizada, verificado adversarialmente): Autoridade do preço: supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql:7-35 (trigger tg_quote_respects_pa_alcada) move a checagem de alçada do PA do navegador para o servidor na transição para pending/pending_singular_approval. Coerência catálogo×negociado: supabase/functions/quote-price-attestation/handler.ts (closeMoney, verifyQuoteCatalogItem, samePersonalizationSnapshot) reconsulta o catálogo externo e recusa divergência de preço/custo de personalização. Recomputação final: supabase/migrations/20260922224500_convert_quote_to_sicoob_order.sql:140-185 recalcula merchandise/personalização/markup/desconto/frete a partir de quote_items e rejeita (RAISE EXCEPTION 23514) se os totais persistidos divergirem da fórmula brl-v1.
+
+## Estado real conferido em 2026-12-12 (producao)
+
+- **RESOLVIDO**
+- Medido em producao (12/12/2026): `save_quote_atomic` deriva `total_cost = setup_cost + unit_cost x quantidade` e recusa divergencia acima da tolerancia (migration `20261204143000`, aplicada; o comentario `PLA-T037` esta dentro da funcao viva). A alcada por perfil e conferida no trigger `trg_validate_quote_real_discount` (migration `20261207430000`, aplicada), que usa o maior entre desconto em reais e percentual, aplica o padrao de 5% ao vendedor sem linha em `seller_discount_limits` e so aceita avanco acima do teto com pedido `approved` amarrado a `approved_quote_row_version`. Conferido em `pg_proc`, `pg_trigger` e `supabase_migrations.schema_migrations`.

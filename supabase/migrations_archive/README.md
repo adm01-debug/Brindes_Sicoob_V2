@@ -14,6 +14,21 @@ com o achado original da auditoria de 15/09/2026 (PR #8), que já apontava
 `src/hooks/useProducts.ts` e `src/utils/price-freshness.ts` como evidência de
 que produtos vêm do catálogo externo, não deste schema.
 
+## Duplicata de versão — `20261201210000` (1 arquivo, em `2026-12/`)
+
+Dois agentes fecharam o mesmo achado (ACL de `public.get_industry_top_products`
+reaberta pelo `DROP` + `CREATE` de `20261130120000_adm40_industry_trend_window.sql`)
+com a **mesma versão** e nomes quase iguais. A que está no ledger de produção
+(`cfmzkthhgliqelozlmwu`, `supabase_migrations.schema_migrations`, statements com
+3895 caracteres) é `revogar_public_do_get_industry_top_products`; ela permanece em
+`supabase/migrations` e é a única na `TARGETS` de `scripts/db/apply-sicoob-migrations.mjs`.
+
+A duplicata `revogar_public_get_industry_top_products` nunca foi aplicada, não
+está em `TARGETS` nem em `migrations_manifest.json`, e tem efeito idêntico
+(REVOKE PUBLIC/anon + GRANT authenticated/service_role). Fica aqui só como
+histórico: com duas versões ativas, `supabase db push` e o gate
+`check-migration-ledger-drift` acusam `versao_ativa_duplicada`.
+
 ## Escopo desta classificação (honestidade sobre o que falta)
 
 Esta arquivagem resolve apenas o cluster `20250103_*` (19 de ~503 arquivos em

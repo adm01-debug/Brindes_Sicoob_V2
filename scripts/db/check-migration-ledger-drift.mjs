@@ -87,7 +87,10 @@ export function compareLedger(local, ledger) {
       continue;
     }
     const file = active[0] ?? candidates[0];
-    const sql = Array.isArray(row.statements)
+    // `statements` é text[] no ledger: registro vazio vem como `{}` (array_length nulo),
+    // não como ausência. Sem conteúdo não há o que comparar — é `conteudo_nao_verificado`,
+    // nunca divergência.
+    const sql = Array.isArray(row.statements) && row.statements.length
       ? row.statements.map((s) => s.trim().replace(/;\s*$/, '')).join(';\n')
       : null;
     const hashMarker =

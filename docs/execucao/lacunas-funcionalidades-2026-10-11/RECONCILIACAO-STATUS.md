@@ -32,6 +32,65 @@ o vocabulário (`RESOLVIDA`→`RESOLVIDO`, `COMPLETO`→`COMPLETA`, `ORFAO`→`O
 | Histórico preservado | 148 | tabela abaixo; o texto é anterior à entrega |
 | IDs só no anexo | 22 | tabela abaixo; não existem no CSV |
 
+## Integridade de leitura do CSV — fechada em 13/12/2026
+
+`indice-lacunas.csv` tinha **686 linhas físicas** e **663 registros** legíveis por `csv.reader`
+(delimitador `;`). **23 itens da fila não eram vistos por nenhuma ferramenta que lesse o arquivo como CSV**:
+a linha trazia `;` dentro de texto sem as aspas corretas, ou aspas soltas, e o parser engolia a linha
+seguinte. Enquanto estivessem assim, esses itens não apareciam em contagem, filtro ou painel de pendências.
+
+Estado agora: **686 registros, todos com 12 colunas, nenhum invisível**. O reparo não descartou texto: a
+contagem de caracteres do arquivo, ignorando `;`, aspas e espaços, é **idêntica** antes e depois (325.236).
+
+Visíveis desde este ciclo: `PLA-T012`, `PLA-T095`, `QA-16`, `PLB-34`, `DOC-54`, `FE-082`, `ADM-04`,
+`ADM-05`, `ADM-07`, `ADM-09`, `SIC-013`, `SIC-015`, `DOC-14`, `DOC-17`, `FE-091`, `ADM-12`, `ADM-16`,
+`ADM-17`, `ADM-20`, `DB-20`, `DB-27`, `DB-28`, `DB-33`.
+
+| Defeito | Ocorrências | Tratamento |
+|---|---:|---|
+| `;` dentro de texto sem aspas (registros de 13 a 23 campos) | 101 | reparse tolerante, âncora em `prioridade` + `esforço`, reemissão dos 12 campos citados; excedente do cabeçalho vai para `funcionalidade`, excedente da cauda entra em `o_que_falta` ou `evidência` conforme o veredito encontrado |
+| aspas soltas que faziam o parser engolir a linha seguinte | 15 | as aspas passaram a texto literal (`""`) — nada foi descartado |
+| `status` descritivo fora do domínio (`RESOLVIDO - ...`, `PARCIAL - botao ...`) | 7 | `status` volta a ser o valor do domínio; a explicação foi para `o_que_falta` |
+
+Registros fora de 12 colunas: **96 → 0**; registros legíveis: **662 → 686**; IDs invisíveis: **23 → 0**.
+
+Corrigidos no ciclo anterior (dois registros que quebravam o parse em cascata):
+
+| Registro | Defeito | Correção |
+|---|---|---|
+| `DOC-05` | 11 campos: `status` descritivo consumia `prioridade`, `esforço` e o campo de impacto; a linha engolia o início de `DOC-06` | reestruturado em 12 campos; `status` = `RESOLVIDO`; o detalhe do deploy foi para `o_que_falta`; impacto restaurado da versão íntegra de 04/12/2026 (`4336dc138`) |
+| `DOC-06` | cauda com aspas soltas (`repo"""`), engolida pelo registro anterior | 12 campos, com `veredito` e `evidência` de volta em colunas próprias |
+
+## Os 23 itens que o CSV escondia — reconciliados em 13/12/2026
+
+A medição de 10/12 comparou **663** registros com os anexos; os 23 registros ilegíveis do CSV nunca entraram
+nesse cruzamento. Fechada a integridade do arquivo, os 23 foram conferidos contra o anexo e contra o código.
+Dois deles nunca tiveram bloco (`FE-082`, `FE-091` é `####` no anexo 05); os outros 21 têm bloco.
+
+`indice-lacunas-complemento.csv` (criado em 10/12, último commit `2c42db11b`) indexou 22 desses IDs com o
+status **do anexo**, antes da medição no código. Ele fica como registro histórico: o status dele é o do anexo,
+não o medido. Onde os dois divergem, vale o `indice-lacunas.csv` — e a diferença está medida abaixo.
+
+| ID | Complemento (anexo, 10/12) | CSV canônico | Prova medida no código em 13/12/2026 |
+|---|---|---|---|
+| `ADM-04` | ORFA | **RESOLVIDO** | `src/routes/config/dev.ts:56` (`/admin/qa/preflight`) e `:64` (`/admin/qa/release-evidences`); `src/routes/config/admin.ts:130` (`/admin/qa/run/:id`); `PreflightPage.tsx:174` navega para `/admin/qa/run/${run.id}` |
+| `ADM-07` | ORFA | **RESOLVIDO** | `routes/config/admin.ts:115` monta `AdminAuditPage`; `SidebarReorganized.tsx:408,411` menu "Auditoria de dados → Trilha de auditoria" |
+| `ADM-09` | NAO_INICIADA | **RESOLVIDO** | `AdminSegurancaChavesPage.tsx:11,67` monta `FullScopeGrantsPanel`; hook `useFullScopeGrants.ts:47` lê `v_full_scope_grants` |
+| `ADM-16` | ORFA | **RESOLVIDO** | `routes/config/admin.ts:106,122` (`/admin/kit-templates` e `/metricas`); `SidebarReorganized.tsx:428,432` no menu |
+| `ADM-20` | STUB/MOCK | **RESOLVIDO** | migrations `20261207160000_passkeys_webauthn.sql` e `20261209240000_webauthn_challenges_rls.sql`, edge `webauthn`, `useWebAuthn.ts`; aba em `SecurityDashboardSections.tsx:681,710` |
+| `DB-20` | STUB/MOCK | **RESOLVIDO** | `20261203030000_db20_performance_report_real_explain.sql:8,67,87` (EXPLAIN real, `REVOKE`/`GRANT`); `PerformanceReportPanel.tsx:76` chama a RPC, montado em `AdminPerformancePage.tsx:274` |
+| `DB-28` | STUB/MOCK | **RESOLVIDO** | `20261207220000_calcular_status_saude_seguranca_db28.sql` deriva o status em vez de fixar `SECURE` |
+| `DOC-17` | RESOLVIDO | **ORFA** → **RESOLVIDO** | anexo 04 ("COBERTOS", verificado em 03/12): `MainLayout.tsx:219` monta `QuickQuoteFAB` → `ExpertChatDialog`; `ProductDetail` usa `SmartRecommendations`. O componente do barrel `components/ai` não tem importador, mas as duas funções estão no ar |
+| `FE-091` | COMPLETA | **RESOLVIDO** | `OrderFilters.tsx` com popover controlado e "Aplicar" que confirma e fecha; `tests/components/orders/order-filters-apply.test.tsx` |
+| `PLB-34` | STUB/MOCK | **RESOLVIDO** | não há mais R$ 50.000 fixo em `src/`; a única menção é comentário em `approvalService.ts:238` |
+
+Os outros 13 (`PLA-T012`, `PLA-T095`, `QA-16`, `PLB-34`, `DOC-54`, `FE-082`, `ADM-05`, `SIC-013`, `SIC-015`,
+`DOC-14`, `ADM-12`, `ADM-17`, `DB-27`, `DB-33`) já batiam com o anexo ou com o veredito registrado.
+
+Ajustes feitos no `indice-lacunas.csv` por esta reconciliação: **`DOC-17`** passa de `ORFA` para `RESOLVIDO`
+(ele continua órfão como *componente*, mas a funcionalidade está entregue por outras duas superfícies). Os
+demais nove ficam como estavam — o CSV já estava medido e o complemento é que estava no status do anexo.
+
 ## Tratadas nesta rodada (13)
 
 Cada linha foi conferida no código desta `main`, não só no texto.
@@ -51,6 +110,87 @@ Cada linha foi conferida no código desta `main`, não só no texto.
 | `DB-14` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | `DROP` do enum pendente = parcial. |
 | `DB-21` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | `DROP` das três tabelas legadas pendente = parcial. |
 | `QA-54` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | desregistro dos runners pendente = parcial. |
+
+## Medido contra o banco em 13/12/2026 — 1 registro
+
+| ID | CSV antes → depois | Anexo | Prova medida em produção (`cfmzkthhgliqelozlmwu`) |
+|---|---|---|---|
+| `SIC-022` | PARCIAL → **RESOLVIDO** | RESOLVIDO (já estava) | Ledger com `20261122120000_pa_budget_full_lifecycle`; `public.pa_budget_entries` com 6 linhas; `pa_budget_close_competence` e `pa_budget_reconcile` presentes — o reconciliador confronta o agregado de `pa_budgets` por estado (reservado/comprometido/consumido) contra o livro; `trg_pa_budget_entries_competencia`, `trg_pa_budget_entries_imutavel` e `trg_recalc_pa_budget_states` com `tgenabled = O`. A tabela citada no texto do anexo (`pa_budget_audit`) **não existe**; a trilha auditável é `public.sicoob_budget_audit`, que existe. |
+
+O CSV já trazia o veredito `RESOLVIDO` e a prova de 05/12/2026; o que faltava era a coluna `status`, que continuava `PARCIAL` e por isso contava como pendência na fila.
+
+## Os P1 medidos em 13/12/2026 — 4 status corrigidos e 3 bloqueados por migration
+
+A fila de P1 tinha 23 registros `PARCIAL`. Cada um foi aberto e conferido contra o código da `main` e contra o banco de
+produção. Quatro tinham a palavra `RESOLVIDO` escrita **dentro** da coluna `funcionalidade` (resíduo de uma medição
+anterior que não chegou à coluna `status` — o mesmo defeito do `SIC-022`) e três estão com o código na `main` e a
+migration fora do banco.
+
+### Os 4 que voltaram a `RESOLVIDO`
+
+| ID | CSV antes → depois | Prova medida no código |
+|---|---|---|
+| `FE-005` | PARCIAL → **RESOLVIDO** | `src/routes/config/admin.ts:26` declara `/admin/cadastros`, com criacao em `:30` e edicao em `:34`; a sidebar aponta em `SidebarReorganized.tsx:293` e abre as abas `?tab=products/suppliers/personalizacao/ramos` em `:296-299`. |
+| `FE-010` | PARCIAL → **RESOLVIDO** | `SidebarReorganized.tsx:73` importa `canAccessSicoobPath`/`hasRequiredRole`; o grupo Sicoob declara `allowedRoles` a partir de `:96`; o filtro por rota usa `canAccessSicoobPath` em `:476`; `hasDeclaredAccess` (`:469`) mantém `adminOnly`/`devOnly` só no painel admin, onde é correto. |
+| `FE-110` | PARCIAL → **RESOLVIDO** | `src/lib/kit-builder/status.ts` define `draft/ready/shared/archived` (lista canônica do gatilho `trg_validate_kit_status`); `useCustomKitPersistence.ts:146` grava `archived`/`ready`; `useKitShare.ts:68` grava `shared`. |
+| `PLC-47` | PARCIAL → **RESOLVIDO** | Banner `catalog-read-only-alert` em `AdminProductFormPage.tsx`; prop `readOnly` em `components/admin/products/ProductFormFullscreen.tsx:34,42` desabilita o salvar (`:211`) e rotula `Somente leitura` (`:198`). |
+
+Nenhum texto foi descartado: a palavra `RESOLVIDO` que estava na coluna errada saiu de `funcionalidade` e o conteúdo
+de `o_que_falta` foi anexado à evidência, junto com a medição.
+
+### Os 3 que seguem `PARCIAL` — código na `main`, tabela fora do banco
+
+| ID | PR mergeada | Migration | Medido em produção |
+|---|---|---|---|
+| `PLB-13`/`SIC-031` | #882 (`7b132cf89`, 11/12) | `20261211080000_plb13_campanha_institucional` | ausente do ledger e `public.sicoob_campaigns` não existe |
+| `PLB-23`/`SIC-023` | #885 (`ed5dcbf4d`, 11/12) | `20261211130000_plb23_distribuicao_manual_destino` | ausente do ledger e `public.sicoob_order_item_destinations` não existe |
+| `PLB-27` | #880 (`884d96e4b`, 11/12) | `20261210120000_plb27_ocorrencias_de_pedido` | ausente do ledger e `public.sicoob_order_incidents` não existe |
+
+O ledger `supabase_migrations.schema_migrations` tem **248 versões** e nenhuma das três está nele. Ou seja: a tela existe
+na `main`, mas qualquer chamada à RPC da feature falha em produção. Elas não viram `RESOLVIDO` enquanto a migration não
+estiver aplicada — e é exatamente isso que a **#907** autoriza em `scripts/db/apply-sicoob-migrations.mjs`
+(regra 8: migration em produção só com liberação explícita).
+
+Com isso, a fila de P1 `PARCIAL` cai de **23 para 19**. Os 19 que restam estão em homologação (`PLA-T005`, `T018`,
+`T024`, `T040`, `T058`, `T088`) ou dependem de PR aberta neste stack (`SIC-026` #915, `SIC-051` #913, `EDG-12` #916,
+`PLB-43` #914, `DB-01`/`PLC-24` #907, `PLA-T097` #911).
+
+## Segunda varredura — os 18 itens que diziam "resolvido" sem estar
+
+A varredura anterior achou o defeito por inspeção manual. Agora ele foi procurado pela causa em todo o CSV: qualquer
+registro cujo **texto livre** (funcionalidade, o que falta, veredito ou evidência) afirmasse `RESOLVIDO`, `Corrigido:` ou
+`já existe` e cuja coluna `status` NÃO fosse resolvida. Deu **18 registros**. Cada um foi aberto e conferido contra o código
+da `main` e, quando cabível, contra produção.
+
+### Os 11 que estavam resolvidos de fato
+
+| ID | Antes → depois | Prova medida em 13/12/2026 |
+|---|---|---|
+| `QA-62` | NAO_INICIADA → **RESOLVIDO** | migrations `20261204120000` e `20261206233000` no repo e **no ledger de produção**; `cron.job` `sicoob-error-monitor` ativo a cada 10 min; `supabase/functions/error-monitor/index.ts:5,27` recusa chamada externa via `requireInternalService`. |
+| `ADM-18` | PARCIAL → **RESOLVIDO** | `CouponRedemptionsPanel.tsx:46` exporta o painel e `CouponManager.tsx:207` o monta; `public.redeem_coupon` **em produção** usa `FOR UPDATE` e atualiza `usage_count`. |
+| `ADM-30` | PARCIAL → **RESOLVIDO** | nenhum arquivo de `supabase/functions` cita `OPENAI_API_KEY`/`GEMINI_API_KEY`/`ANTHROPIC_API_KEY` fora de `_shared/ai-usage`; 18 módulos importam esse wrapper. |
+| `EDG-25` | PARCIAL → **RESOLVIDO** | `quote-followup-reminders/index.ts:94` grava `workspace_notifications`, `:112` chama `enqueue_notification_push` e só em `:130` marca `is_sent`. |
+| `DOC-03` | ORFA → **RESOLVIDO** | `ClientDetailPage.tsx:277` tem o botão "Perguntar ao Flow sobre este cliente" que abre `ExpertChatDialog` com `clientId`/`clientName`; teste em `tests/pages/ClientDetailPage.falha-de-consulta.test.tsx`. A tela existe e está ligada — o registro estava órfão por engano. |
+| `ADM-32` | STUB/MOCK → **RESOLVIDO** | `src/lib/external-db/catalog-quality.ts` faz varredura paginada **real** (foto, categoria, descrição, SKU duplicado); rota `/admin/qualidade-catalogo` em `routes/config/admin.ts:42`, menu em `SidebarReorganized.tsx:304` e matriz RBAC em `:162` (role `admin`, `mfaAal2`). |
+| `DOC-59` | PARCIAL → **RESOLVIDO** | `ClientsPage.tsx:294-299` importa `exportToExcel` + `buildClientExportRows` e exporta o recorte filtrado/ordenado; botão em `:398`. |
+
+### O gate de RLS que é verde só de aparência (`PLA-T024`)
+
+O job `seller-quote-rls-test` existe (`security-compliance.yml:90`) e parece fechar a lacuna, mas ele só roda em
+`workflow_dispatch` na `main` — em push ele é **pulado**. Disparei o workflow nesta auditoria (run `48970709176`):
+falhou no primeiro passo com `Configuração obrigatória do destino E2E ausente`, porque `E2E_SUPABASE_URL`,
+`E2E_SUPABASE_PROJECT_ID`, `E2E_SUPABASE_PUBLISHABLE_KEY`, `E2E_SUPABASE_SERVICE_ROLE_KEY` e a var
+`E2E_ALLOWED_PROJECT_ID` estão **vazios**. Ou seja: a matriz negativa de RLS de `sicoob_orders`
+(`scripts/test-rls-compliance.mjs:71-158`) nunca rodou contra homologação. O registro continua `PARCIAL` — e a correção
+é configuração de segredo, não código.
+
+### Os 7 que seguem com pendência real
+
+`SIC-054` (exige a regra de negócio de quando um orçamento é PA — decisão), `DB-29` (onda de remoção de `admin`/`manager`),
+`SIC-052` (trilha de exclusão de itens), `QA-54` (runner `vps-runner-GGYUs4ONWUmSZ` segue **online** no repositório),
+`PLA-X05`, `DOC-44`, `DB-14`, `DB-21`, `SIC-006`, `QA-55` — todos com falta nomeada e artefato incompleto.
+
+Depois desta passagem: `RESOLVIDO` **237 → 248**, `PARCIAL` **201 → 193**, fila P1 `PARCIAL` **23 → 19**.
 
 ## Histórico preservado (148)
 

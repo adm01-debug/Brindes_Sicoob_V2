@@ -15,6 +15,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { cooperativaCeilingQueryKey } from "@/services/sicoob/cooperativaBudgetService";
+import {
+  BudgetCompetenceButton,
+  BudgetCompetenceCell,
+  BudgetCompetenceDialog,
+  type CompetenceBudget,
+} from "@/components/admin/BudgetCompetenceDialog";
 import { format } from "date-fns";
 import type { Tables, TablesInsert } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
@@ -71,6 +77,7 @@ export default function AdminVerbasPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingBudget, setEditingBudget] = useState<BudgetRow | null>(null);
   const [isCategoryFormOpen, setIsCategoryFormOpen] = useState(false);
+  const [competenceBudget, setCompetenceBudget] = useState<CompetenceBudget | null>(null);
   const [newCategoryThreshold, setNewCategoryThreshold] = useState({ pa_id: '', category_id: '', limite_alcada: 0 });
 
   
@@ -327,6 +334,7 @@ export default function AdminVerbasPage() {
                       <TableRow>
                         <TableHead>PA</TableHead>
                         <TableHead>Período</TableHead>
+                        <TableHead>Competência</TableHead>
                         <TableHead>Verba Total</TableHead>
                         <TableHead>Consumido</TableHead>
                         <TableHead>Limite Alçada</TableHead>
@@ -335,9 +343,9 @@ export default function AdminVerbasPage() {
                     </TableHeader>
                     <TableBody>
                       {isLoading ? (
-                        <TableRow><TableCell colSpan={6} className="text-center py-8">Carregando...</TableCell></TableRow>
+                        <TableRow><TableCell colSpan={7} className="text-center py-8">Carregando...</TableCell></TableRow>
                       ) : filtered.length === 0 ? (
-                        <TableRow><TableCell colSpan={6} className="text-center py-8 text-muted-foreground">Nenhuma verba encontrada</TableCell></TableRow>
+                        <TableRow><TableCell colSpan={7} className="text-center py-8 text-muted-foreground">Nenhuma verba encontrada</TableCell></TableRow>
                       ) : (
                         filtered.map((b) => {
                           const percent = (b.verba_consumida / b.verba_total) * 100;
@@ -345,6 +353,7 @@ export default function AdminVerbasPage() {
                             <TableRow key={b.id}>
                               <TableCell><div className="font-medium">{b.postos_atendimento?.nome}</div><div className="text-xs text-muted-foreground">{b.postos_atendimento?.codigo}</div></TableCell>
                               <TableCell><Badge variant="outline">{String(b.mes).padStart(2, '0')}/{b.ano}</Badge></TableCell>
+                              <TableCell><BudgetCompetenceCell budget={b} /></TableCell>
                               <TableCell className="font-medium">R$ {b.verba_total.toLocaleString()}</TableCell>
                               <TableCell>
                                 <div className="flex flex-col gap-1 min-w-[140px]">
@@ -372,6 +381,7 @@ export default function AdminVerbasPage() {
                               <TableCell>R$ {b.limite_alcada?.toLocaleString() || "-"}</TableCell>
                               <TableCell className="text-right">
                                 <Button variant="ghost" size="icon" onClick={() => { setEditingBudget(b); setIsFormOpen(true); }} aria-label={`Editar verba de ${b.postos_atendimento?.nome}`}><Pencil className="h-4 w-4" /></Button>
+                                <BudgetCompetenceButton budget={b} onOpen={setCompetenceBudget} />
                               </TableCell>
                             </TableRow>
                           );
@@ -540,6 +550,12 @@ export default function AdminVerbasPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <BudgetCompetenceDialog
+        budget={competenceBudget}
+        onClose={() => setCompetenceBudget(null)}
+        onChanged={fetchData}
+      />
     </>
   );
 }

@@ -27,10 +27,21 @@ function montar(list: Record<string, unknown>) {
 beforeEach(() => vi.clearAllMocks());
 
 describe('parseSellerBitrixInput', () => {
-  it('normaliza e-mail e ID válidos', () => {
+  it('normaliza e-mail e ID válidos, sem cor', () => {
     expect(parseSellerBitrixInput('  Novo@PromoBrindes.com.br ', ' 20001 ')).toEqual({
-      value: { email: 'novo@promobrindes.com.br', bitrix_seller_id: 20001 },
+      value: { email: 'novo@promobrindes.com.br', bitrix_seller_id: 20001, color_hex: null },
     });
+  });
+
+  it('aceita cor hexadecimal válida', () => {
+    expect(parseSellerBitrixInput('a@b.com', '5', ' #1E90FF ')).toEqual({
+      value: { email: 'a@b.com', bitrix_seller_id: 5, color_hex: '#1E90FF' },
+    });
+  });
+
+  it('recusa cor fora do formato hexadecimal', () => {
+    expect(parseSellerBitrixInput('a@b.com', '5', 'azul')).toHaveProperty('error');
+    expect(parseSellerBitrixInput('a@b.com', '5', '#FFF')).toHaveProperty('error');
   });
 
   it.each([['sem-arroba', '5'], ['a@b.com', '0'], ['a@b.com', '-3'], ['a@b.com', '1.5'], ['a@b.com', 'abc'], ['a@b.com', '']])(
@@ -61,12 +72,18 @@ describe('SellerBitrixMapPanel', () => {
   });
 
   it('lista, desativa e remove um vínculo', () => {
-    montar({ data: [{ email: 'a@promobrindes.com.br', bitrix_seller_id: 8, ativo: true, updated_at: '2026-12-09T00:00:00Z' }] });
+    montar({ data: [{ email: 'a@promobrindes.com.br', bitrix_seller_id: 8, ativo: true, color_hex: '#1E90FF', updated_at: '2026-12-09T00:00:00Z' }] });
     expect(screen.getByText('Bitrix #8')).toBeTruthy();
+    expect(screen.getByTitle('#1E90FF')).toBeTruthy();
     fireEvent.click(screen.getByRole('switch', { name: /a@promobrindes.com.br/ }));
     expect(saveMutate).toHaveBeenCalledWith({ email: 'a@promobrindes.com.br', bitrix_seller_id: 8, ativo: false });
     fireEvent.click(screen.getByRole('button', { name: 'Remover a@promobrindes.com.br' }));
     expect(removeMutate).toHaveBeenCalledWith('a@promobrindes.com.br');
+  });
+
+  it('vínculo sem cor mostra o indicador vazio', () => {
+    montar({ data: [{ email: 'a@promobrindes.com.br', bitrix_seller_id: 8, ativo: true, color_hex: null, updated_at: '2026-12-09T00:00:00Z' }] });
+    expect(screen.getByTitle('Sem cor')).toBeTruthy();
   });
 
   it('cadastro: valida antes de salvar e envia o vínculo normalizado', () => {
@@ -79,6 +96,15 @@ describe('SellerBitrixMapPanel', () => {
 
     fireEvent.change(screen.getByLabelText('E-mail do vendedor'), { target: { value: 'Novo@PromoBrindes.com.br' } });
     fireEvent.click(screen.getByRole('button', { name: 'Salvar vínculo' }));
-    expect(saveMutate).toHaveBeenCalledWith({ email: 'novo@promobrindes.com.br', bitrix_seller_id: 10 }, expect.any(Object));
+    expect(saveMutate).toHaveBeenCalledWith({ email: 'novo@promobrindes.com.br', bitrix_seller_id: 10, color_hex: null }, expect.any(Object));
+  });
+
+  it('cadastro: envia a cor quando informada', () => {
+    montar({});
+    fireEvent.change(screen.getByLabelText('E-mail do vendedor'), { target: { value: 'novo@promobrindes.com.br' } });
+    fireEvent.change(screen.getByLabelText('ID do responsável no Bitrix'), { target: { value: '10' } });
+    fireEvent.change(screen.getByLabelText('Cor do vendedor no Bitrix (hexadecimal, opcional)'), { target: { value: '#AB12CD' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar vínculo' }));
+    expect(saveMutate).toHaveBeenCalledWith({ email: 'novo@promobrindes.com.br', bitrix_seller_id: 10, color_hex: '#AB12CD' }, expect.any(Object));
   });
 });

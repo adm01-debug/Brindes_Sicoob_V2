@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 
-const mocks = vi.hoisted(() => ({ from: vi.fn() }));
+const mocks = vi.hoisted(() => ({ from: vi.fn(), rpc: vi.fn() }));
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: mocks.from },
+  supabase: { from: mocks.from, rpc: mocks.rpc },
 }));
 
 import { sicoobBudgetService } from "@/services/sicoob/budgetService";
 
 function makeChain(result: { data: unknown; error: Error | null }) {
   const chain: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "in"]) {
+  for (const method of ["select", "eq", "in", "order"]) {
     chain[method] = vi.fn().mockReturnValue(chain);
   }
   chain.maybeSingle = vi.fn().mockResolvedValue(result);
@@ -20,6 +20,7 @@ function makeChain(result: { data: unknown; error: Error | null }) {
 
 beforeEach(() => {
   mocks.from.mockReset();
+  mocks.rpc.mockReset();
 });
 
 describe("sicoobBudgetService.getBudgets", () => {
@@ -67,5 +68,59 @@ describe("sicoobBudgetService por competência", () => {
     expect(chain.eq as Mock).toHaveBeenCalledWith("pa_id", "pa-1");
     expect(chain.eq as Mock).toHaveBeenCalledWith("ano", 2026);
     expect(chain.eq as Mock).toHaveBeenCalledWith("mes", 5);
+  });
+});
+
+describe("sicoobBudgetService conciliação tripla", () => {
+  it("apura o período pela view de conciliação", async () => {
+    const chain = makeChain({ data: [{ order_id: "pedido-1", quitado: false }], error: null });
+    mocks.from.mockReturnValue(chain);
+
+    await expect(sicoobBudgetService.listSettlementAudit({ year: 2026, month: 5 }))
+      .resolves.toEqual([{ order_id: "pedido-1", quitado: false }]);
+
+    expect(mocks.from).toHaveBeenCalledWith("sicoob_order_settlement_audit");
+    expect(chain.eq as Mock).toHaveBeenCalledWith("ano", 2026);
+    expect(chain.eq as Mock).toHaveBeenCalledWith("mes", 5);
+    expect(chain.order as Mock).toHaveBeenCalledWith("order_number", { ascending: true });
+  });
+
+  it("devolve lista vazia quando a view não retorna linhas", async () => {
+    mocks.from.mockReturnValue(makeChain({ data: null, error: null }));
+
+    await expect(sicoobBudgetService.listSettlementAudit({ year: 2026, month: 5 })).resolves.toEqual([]);
+  });
+
+  it("propaga erro da view de conciliação", async () => {
+    mocks.from.mockReturnValue(makeChain({ data: null, error: new Error("view indisponível") }));
+
+    await expect(sicoobBudgetService.listSettlementAudit({ year: 2026, month: 5 }))
+      .rejects.toThrow("view indisponível");
+  });
+
+  it("lista os bloqueios de encerramento da competência", async () => {
+    mocks.rpc.mockResolvedValue({ data: [{ motivo: "saldo_divergente" }], error: null });
+
+    await expect(sicoobBudgetService.listCloseBlockers("pa-1", { year: 2026, month: 5 }))
+      .resolves.toEqual([{ motivo: "saldo_divergente" }]);
+
+    expect(mocks.rpc).toHaveBeenCalledWith("sicoob_budget_close_blockers", {
+      p_pa_id: "pa-1",
+      p_ano: 2026,
+      p_mes: 5,
+    });
+  });
+
+  it("devolve lista vazia quando não há bloqueios", async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: null });
+
+    await expect(sicoobBudgetService.listCloseBlockers("pa-1", { year: 2026, month: 5 })).resolves.toEqual([]);
+  });
+
+  it("propaga erro ao consultar bloqueios", async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: new Error("rpc negada") });
+
+    await expect(sicoobBudgetService.listCloseBlockers("pa-1", { year: 2026, month: 5 }))
+      .rejects.toThrow("rpc negada");
   });
 });
