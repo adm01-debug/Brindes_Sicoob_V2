@@ -6,7 +6,7 @@
 // roteia (`router.ts`) e entrega ao destino interno pela mesma fila do
 // `webhook-dispatcher` — que já tem retry, breaker e log. O evento só sai de
 // 'pending' quando a entrega foi aceita pela fila (ou foi ignorado com motivo).
-import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { routeInboundEvent } from "../webhook-inbound/router.ts";
