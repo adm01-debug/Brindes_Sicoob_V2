@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfa6dba174` · branch `main` · 2026-12-12 13:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c10ff1cf6` · branch `main` · 2026-12-12 15:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5353,7 +5353,7 @@ _nenhum item encontrado_
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +331 linhas — lista completa em `context.json` | | |
+| … +332 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6223,7 +6223,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8821 testes em 1015 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8826 testes em 1016 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6527,7 +6527,7 @@ _nenhum item encontrado_
 | `tests/lib/carriers-for-destination.test.ts` | 9 | carrierOptionFromEspelho · prefere o nome fantasia · cai na razao social e depois no cnpj · marca homologada so quando homologado e true … |
 | `tests/lib/format.test.ts` | 9 | formatCurrency · should format positive values in BRL · should format zero · should format negative values … |
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
-| … +715 linhas — lista completa em `context.json` | | |
+| … +716 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

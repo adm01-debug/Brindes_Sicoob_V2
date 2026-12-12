@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dfa6dba17454938e75bcc652ad5eb17b4fabedaa",
+  "commit": "0c10ff1cf687285c34bc497255e63d23cdf5a242",
   "branch": "main",
-  "data_commit": "2026-12-12T09:01:07-03:00",
+  "data_commit": "2026-12-12T11:52:54-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0c10ff1",
+    "data": "2026-12-12",
+    "assunto": "fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)"
+   },
    {
     "sha": "dfa6dba",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "a6057f0",
     "data": "2026-12-11",
     "assunto": "chore(inventario): renova contrato da Data API [auto] (#847)"
-   },
-   {
-    "sha": "560062a",
-    "data": "2026-12-11",
-    "assunto": "chore(DOC-24): remove subsistema orfao do simulador heuristico (#886)"
    }
   ],
-  "arquivos_mudados_7d": 1190,
+  "arquivos_mudados_7d": 1171,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5939,
-  "arquivos_codigo": 3694,
-  "linhas_codigo": 572702,
+  "arquivos_total": 5940,
+  "arquivos_codigo": 3695,
+  "linhas_codigo": 572798,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 315,
   "migrations": 719,
   "cron_jobs": 45,
-  "testes": 1231,
+  "testes": 1232,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 985
@@ -860,7 +860,7 @@
   },
   "src/services": {
    "arquivos": 38,
-   "linhas": 5515
+   "linhas": 5544
   },
   "src/stores": {
    "arquivos": 6,
@@ -1039,8 +1039,8 @@
    "linhas": 1633
   },
   "tests/services": {
-   "arquivos": 21,
-   "linhas": 2635
+   "arquivos": 22,
+   "linhas": 2702
   },
   "tests/settings": {
    "arquivos": 1,

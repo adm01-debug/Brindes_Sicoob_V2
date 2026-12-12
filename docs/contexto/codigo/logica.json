@@ -792,7 +792,7 @@
     "types/sicoob",
     "utils"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -6977,10 +6977,11 @@
    "camada": "services",
    "exports": [
     "QuoteService",
-    "ROTA_ATESTADO_DE_PRECO"
+    "ROTA_ATESTADO_DE_PRECO",
+    "saveQuoteUpdate"
    ],
    "export_default": null,
-   "linhas": 598,
+   "linhas": 627,
    "tabelas": [
     "quote_item_personalizations",
     "quote_items",
@@ -7010,7 +7011,7 @@
     "pages",
     "utils"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

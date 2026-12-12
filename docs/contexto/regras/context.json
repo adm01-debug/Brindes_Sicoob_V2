@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dfa6dba17454938e75bcc652ad5eb17b4fabedaa",
+  "sha": "0c10ff1cf687285c34bc497255e63d23cdf5a242",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 13:00 UTC",
-  "files_total": 5938,
-  "code_files": 4457,
-  "code_lines": 649663
+  "generated_at": "2026-12-12 15:31 UTC",
+  "files_total": 5939,
+  "code_files": 4458,
+  "code_lines": 649759
  },
  "version": "1.3.2",
- "facts_hash": "0c3d82112fd649a0",
+ "facts_hash": "a5ec08ce8401711d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,7 +407,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1764,
+   ".ts": 1765,
    ".tsx": 1670,
    ".sql": 798,
    ".mjs": 170,
@@ -74345,7 +74345,7 @@
   {
    "module": "src/services",
    "files": 38,
-   "lines": 5515,
+   "lines": 5544,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -74390,7 +74390,7 @@
    "exports": [
     "AiWorkflowRunner.ts: WorkflowStepResult, WorkflowRunResult, aiWorkflowRunner",
     "OrderService.ts: ConvertQuoteToOrderParams, ConvertedOrder, OrderService",
-    "QuoteService.ts: ROTA_ATESTADO_DE_PRECO, QuoteService",
+    "QuoteService.ts: ROTA_ATESTADO_DE_PRECO, saveQuoteUpdate, QuoteService",
     "authIntegrityService.ts: AUTH_INTEGRITY_MAX_EMAILS, AUTH_INTEGRITY_MAX_EMAIL_LENGTH, AuthIntegrityVerdict, AuthIntegrityResult, AuthIntegrityInputError, normalizeEmails",
     "authService.ts: authService",
     "bitrixSyncService.ts: BitrixSyncLog, BitrixDealInput, invokeBitrixSync, runFullBitrixSync, fetchBitrixSyncLogs, createBitrixDeal",
@@ -75146,8 +75146,8 @@
   },
   {
    "module": "tests",
-   "files": 974,
-   "lines": 117676,
+   "files": 975,
+   "lines": 117743,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -109085,6 +109085,11 @@
     "file": "src/services/OrderService.ts",
     "name": "PILOT_IMAGE_BUCKET",
     "value": "'personalization-images'"
+   },
+   {
+    "file": "src/services/QuoteService.ts",
+    "name": "RPC_NAO_APLICADA",
+    "value": "'PGRST202'"
    },
    {
     "file": "src/services/QuoteService.ts",
@@ -161332,6 +161337,26 @@
    {
     "file": "tests/services/quoteStatusTransition.test.ts",
     "name": "vincula o PDF e a aprovação na RPC específica"
+   },
+   {
+    "file": "tests/services/quoteUpdateRpcFallback.test.ts",
+    "name": "saveQuoteUpdate (SIC-051)"
+   },
+   {
+    "file": "tests/services/quoteUpdateRpcFallback.test.ts",
+    "name": "sem chave, salva pelo caminho anterior"
+   },
+   {
+    "file": "tests/services/quoteUpdateRpcFallback.test.ts",
+    "name": "com chave e RPC aplicada, usa o caminho idempotente"
+   },
+   {
+    "file": "tests/services/quoteUpdateRpcFallback.test.ts",
+    "name": "com chave e funcao ausente no banco, nao perde a edicao"
+   },
+   {
+    "file": "tests/services/quoteUpdateRpcFallback.test.ts",
+    "name": "erro real do servidor nao vira fallback"
    },
    {
     "file": "tests/services/quoteVersionService.test.ts",
@@ -262328,9 +262353,10 @@
   },
   "src/services/QuoteService.ts": {
    "path": "src/services/QuoteService.ts",
-   "lines": 598,
+   "lines": 627,
    "exports": [
     "const ROTA_ATESTADO_DE_PRECO",
+    "function saveQuoteUpdate",
     "class QuoteService"
    ],
    "tables": [
@@ -262394,6 +262420,10 @@
     "Singular não identificada para a consolidação."
    ],
    "params": [
+    {
+     "name": "RPC_NAO_APLICADA",
+     "value": "'PGRST202'"
+    },
     {
      "name": "QUOTE_LIST_LIMIT",
      "value": "500"
@@ -298158,6 +298188,18 @@
     "vincula o PDF e a aprovação na RPC específica"
    ]
   },
+  "tests/services/quoteUpdateRpcFallback.test.ts": {
+   "path": "tests/services/quoteUpdateRpcFallback.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "saveQuoteUpdate (SIC-051)",
+    "sem chave, salva pelo caminho anterior",
+    "com chave e RPC aplicada, usa o caminho idempotente",
+    "com chave e funcao ausente no banco, nao perde a edicao",
+    "erro real do servidor nao vira fallback"
+   ]
+  },
   "tests/services/quoteVersionService.test.ts": {
    "path": "tests/services/quoteVersionService.test.ts",
    "lines": 50,
@@ -299581,10 +299623,20 @@
   }
  },
  "git": {
-  "sha": "dfa6dba17454938e75bcc652ad5eb17b4fabedaa",
+  "sha": "0c10ff1cf687285c34bc497255e63d23cdf5a242",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0c10ff1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)",
+    "files": [
+     "src/services/QuoteService.ts",
+     "tests/services/quoteUpdateRpcFallback.test.ts"
+    ]
+   },
    {
     "sha": "dfa6dba",
     "date": "2026-12-12",
@@ -300022,15 +300074,6 @@
      "src/pages/sicoob/orders/OrdersPage.tsx",
      "tests/sicoob/estados-lista-pedidos.test.ts"
     ]
-   },
-   {
-    "sha": "0ee204e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(zero-perda): mapa dos 26 componentes orfaos e o veredito de cada um (#878)",
-    "files": [
-     "docs/execucao/auditoria-zero-perda-2026-12-09.md"
-    ]
    }
   ],
   "hot_files": [
@@ -300051,8 +300094,16 @@
     3
    ],
    [
+    "src/services/QuoteService.ts",
+    2
+   ],
+   [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "tests/services/quoteUpdateRpcFallback.test.ts",
+    1
    ],
    [
     "src/hooks/quotes/useQuotes.ts",
@@ -300064,10 +300115,6 @@
    ],
    [
     "src/lib/quotes/quote-edit-key.ts",
-    1
-   ],
-   [
-    "src/services/QuoteService.ts",
     1
    ],
    [
@@ -300108,10 +300155,6 @@
    ],
    [
     "supabase/migrations_archive/2026-12/20241231000000_saved_filters.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20250102000000_gifts_production.sql",
     1
    ]
   ]

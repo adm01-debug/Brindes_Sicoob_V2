@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1231,
+ "total": 1232,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 995
+  "unit": 996
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 950
+   "arquivos": 951
   },
   {
    "padrao": "e2e/",
@@ -10090,6 +10090,16 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/services/quoteUpdateRpcFallback.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/integrations/supabase/types.ts",
+    "src/services/QuoteService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/services/quoteVersionService.test.ts",
    "tipo": "unit",
    "linhas": 50,
@@ -11346,6 +11356,7 @@
   "src/hooks/voice/types.ts": 1,
   "src/hooks/voice/webSpeechFallback.ts": 1,
   "src/integrations/supabase/client.ts": 25,
+  "src/integrations/supabase/types.ts": 1,
   "src/lib/access/dev-route-telemetry.ts": 1,
   "src/lib/access/role-policy.ts": 7,
   "src/lib/admin/ramos-slug.ts": 1,
@@ -11527,7 +11538,7 @@
   "src/routes/config/sicoob.ts": 3,
   "src/routes/config/tools.ts": 2,
   "src/services/OrderService.ts": 2,
-  "src/services/QuoteService.ts": 4,
+  "src/services/QuoteService.ts": 5,
   "src/services/authIntegrityService.ts": 2,
   "src/services/favorites/publicFavoriteListService.ts": 1,
   "src/services/magic-up/magicUpCollaborationService.ts": 1,
