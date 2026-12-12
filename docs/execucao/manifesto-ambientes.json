@@ -1,9 +1,9 @@
 {
   "versao_do_manifesto": 1,
-  "medido_em": "2026-12-12T12:12:43.642Z",
+  "medido_em": "2026-12-12T12:18:57.950Z",
   "artefato_servido": {
-    "sha": "cfcaf8e0d526c580efda5dc200361aba3377bef9",
-    "sha_curto": "cfcaf8e0d",
+    "sha": "5982e69e5d46cb37f64dc284298757b0c431cab1",
+    "sha_curto": "5982e69e5",
     "ref": "claude/chore-integracao-stack-261213-1215",
     "origem_do_sha": "git-local",
     "onde_conferir": [
@@ -180,7 +180,7 @@
     "observacao": "As que nao estao na allowlist nao sobem por deploy-sicoob-functions.yml."
   },
   "migrations": {
-    "arquivos_no_repo": 726,
+    "arquivos_no_repo": 725,
     "primeiro": "000_notification_functions_replay_guard.sql",
     "ultimo": "20261213010000_sic026_alcada_no_orcamento.sql",
     "na_allowlist_de_aplicacao": 152,
