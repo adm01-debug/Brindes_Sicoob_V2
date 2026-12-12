@@ -8053,12 +8053,12 @@
   {
    "arquivo": "tests/lib/rbac/route-matrix-consistency.test.ts",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 81,
    "testa": [
     "src/lib/access/role-policy.ts",
     "src/lib/rbac/route-matrix.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "tests/lib/rbac/route-matrix-summary.test.ts",

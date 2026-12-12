@@ -12273,7 +12273,7 @@
    "modulo": "lib/rbac",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 213,
+   "linhas": 267,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

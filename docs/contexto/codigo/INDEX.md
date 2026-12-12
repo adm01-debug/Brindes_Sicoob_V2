@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed5dcbf4dcf1edcc28b5195d974bea888159755d` (2026-12-11T22:14:34Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ceac8d579da964a6adaab9225deb324c90d619e3` (2026-12-11T22:07:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5912 |
 | arquivos_codigo | 3676 |
-| linhas_codigo | 570600 |
+| linhas_codigo | 570685 |
 | rotas | 168 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -523,13 +523,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41288 nós · 69817 arestas · 2992 comunidades · grafo do commit `ed5dcbf4`
+- 41288 nós · 69817 arestas · 2992 comunidades · grafo do commit `ceac8d57`
 - comunidades maiores: ref_lib (647), ref_integrations (563), ref_components (548), lucide-react (334), react (292), ref_node_fs (267), getCorsHeaders (240), ref_contexts (229), framer-motion (214), ref_pages (210), react-router-dom (209), date-fns (198)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (78)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (79)
 - scripts/db/apply-sicoob-migrations.mjs (32)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (16)
 - package.json (15)
@@ -537,8 +537,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_ordem.md (13)
 - scripts/automation.config.json (13)
 - src/integrations/supabase/types.ts (12)
+- src/lib/rbac/route-matrix.ts (12)
 - .github/workflows/deploy-sicoob-functions.yml (11)
-- src/lib/rbac/route-matrix.ts (11)
 - docs/agentes/cobertura-tabelas.md (9)
 - src/components/layout/SidebarReorganized.tsx (9)
 - .github/workflows/ci.yml (8)
@@ -773,6 +773,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `ceac8d5` feat(adm13): matriz RBAC cobre todas as rotas montadas no roteador (#897)
 - 2026-12-11 `ed5dcbf` feat(sicoob): distribuição manual de destino por item (PLB-23/SIC-023) (#885)
 - 2026-12-11 `c75483b` docs(execucao): atualizar SIC-053 para RESOLVIDO (PR #317 ja mergeada) (#891)
 - 2026-12-11 `1544283` fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)
@@ -787,7 +788,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `8a011d7` chore(docs): PLB-27 em andamento e ADM-18 confirmado resolvido (#881)
 - 2026-12-11 `e768c6d` chore(docs): reconciliar indice de lacunas com evidencias atuais (#879)
 - 2026-12-11 `3eb637c` feat(sicoob): estados de carregamento e vazio reais na lista de pedidos (#876)
-- 2026-12-11 `0ee204e` docs(zero-perda): mapa dos 26 componentes orfaos e o veredito de cada um (#878)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

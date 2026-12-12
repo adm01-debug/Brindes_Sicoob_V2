@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed5dcbf4dcf1edcc28b5195d974bea888159755d",
+  "sha": "ceac8d579da964a6adaab9225deb324c90d619e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-11 22:17 UTC",
+  "generated_at": "2026-12-12 01:22 UTC",
   "files_total": 5912,
   "code_files": 4450,
-  "code_lines": 648231
+  "code_lines": 648316
  },
  "version": "1.3.2",
- "facts_hash": "6ada8342f556f583",
+ "facts_hash": "db84acdd76578b5d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -74789,7 +74789,7 @@
   {
    "module": "src/lib",
    "files": 185,
-   "lines": 24888,
+   "lines": 24942,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -76027,7 +76027,7 @@
   {
    "module": "tests",
    "files": 965,
-   "lines": 116855,
+   "lines": 116886,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -117414,6 +117414,168 @@
    {
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
     "value": "authenticated",
     "kind": "escreve"
    },
@@ -117511,6 +117673,132 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -156126,6 +156414,14 @@
    {
     "file": "tests/lib/rbac/route-matrix-consistency.test.ts",
     "name": "audita toda rota Sicoob montada no roteador"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-consistency.test.ts",
+    "name": "audita TODA rota montada no roteador, não só as Sicoob"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-consistency.test.ts",
+    "name": "a guarda declarada na matriz é a guarda real do roteador"
    },
    {
     "file": "tests/lib/rbac/route-matrix-summary.test.ts",
@@ -253333,7 +253629,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 213,
+   "lines": 267,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -253410,6 +253706,141 @@
     },
     {
      "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
      "value": "authenticated",
      "kind": "escreve"
     },
@@ -253491,6 +253922,111 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -293988,13 +294524,15 @@
   },
   "tests/lib/rbac/route-matrix-consistency.test.ts": {
    "path": "tests/lib/rbac/route-matrix-consistency.test.ts",
-   "lines": 50,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "matriz RBAC de rotas (ADM-13)",
     "não lista rota que não existe no roteador",
     "audita toda rota de SICOOB_ROUTE_ACCESS com guard SicoobRoute",
-    "audita toda rota Sicoob montada no roteador"
+    "audita toda rota Sicoob montada no roteador",
+    "audita TODA rota montada no roteador, não só as Sicoob",
+    "a guarda declarada na matriz é a guarda real do roteador"
    ]
   },
   "tests/lib/rbac/route-matrix-summary.test.ts": {
@@ -299559,10 +300097,21 @@
   }
  },
  "git": {
-  "sha": "ed5dcbf4dcf1edcc28b5195d974bea888159755d",
+  "sha": "ceac8d579da964a6adaab9225deb324c90d619e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ceac8d5",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(adm13): matriz RBAC cobre todas as rotas montadas no roteador (#897)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/lib/rbac/route-matrix.ts",
+     "tests/lib/rbac/route-matrix-consistency.test.ts"
+    ]
+   },
    {
     "sha": "ed5dcbf",
     "date": "2026-12-11",
@@ -299961,21 +300510,16 @@
      "scripts/ci/verify-supabase-functions-published.mjs",
      "tests/scripts/verify-supabase-functions-published.test.ts"
     ]
-   },
-   {
-    "sha": "3b672c4",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#834)",
-    "files": [
-     "docs/agentes/servicos.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    9
+    10
+   ],
+   [
+    "src/lib/rbac/route-matrix.ts",
+    2
    ],
    [
     "src/pages/sicoob/orders/OrdersPage.tsx",
@@ -300000,6 +300544,10 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     2
+   ],
+   [
+    "tests/lib/rbac/route-matrix-consistency.test.ts",
+    1
    ],
    [
     "src/components/sicoob/orders/OrderDestinationDistributionCard.tsx",
@@ -300043,14 +300591,6 @@
    ],
    [
     "tests/hooks/sicoob/useSicoobOrder.test.tsx",
-    1
-   ],
-   [
-    "tests/lib/rbac/route-matrix-summary.test.ts",
-    1
-   ],
-   [
-    "tests/routes/sicoob-rbac-routes.test.ts",
     1
    ]
   ]
