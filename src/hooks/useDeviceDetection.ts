@@ -94,7 +94,6 @@ export function useDeviceDetection(targetUserId?: string) {
       const { data, error } = await supabase.functions.invoke('detect-new-device', {
         body: {
           userId: user.id,
-          userEmail: user.email,
           deviceInfo,
         },
       });

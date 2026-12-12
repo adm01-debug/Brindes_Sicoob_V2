@@ -171,6 +171,28 @@ export function renderTemplate(eventType: string, ctx: TemplateContext): Templat
       };
     }
 
+    case "security_new_device": {
+      const device = esc(data.device_label ?? "Dispositivo não identificado");
+      const ip = esc(data.ip_address ?? "");
+      const when = esc(data.detected_at ?? "");
+      const url = String(data.action_url ?? "");
+      return {
+        subject: "Novo login no Portal de Brindes Sicoob",
+        html: bodyShell("Novo login detectado", `
+          ${salutation(recipientName)}
+          <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Novo acesso à sua conta 🔐</h1>
+          <p style="color:#334155;">Detectamos um acesso de um dispositivo que ainda não conhecíamos nesta conta.</p>
+          <div style="background:#eef6ff;border:1px solid #bfdbfe;border-radius:8px;padding:16px;margin:16px 0;">
+            <p style="margin:0;color:#0f172a;font-weight:600;">Dispositivo: ${device}</p>
+            ${ip ? `<p style="margin:8px 0 0;color:#334155;">Endereço IP: ${ip}</p>` : ""}
+            ${when ? `<p style="margin:8px 0 0;color:#334155;">Quando: ${when}</p>` : ""}
+          </div>
+          <p style="color:#334155;">Se foi você, nenhuma ação é necessária. Se não reconhece este acesso, revise seus dispositivos conhecidos e altere sua senha.</p>
+          ${url ? actionButton("Ver dispositivos conhecidos", url) : ""}
+        `),
+      };
+    }
+
     default:
       return null;
   }
