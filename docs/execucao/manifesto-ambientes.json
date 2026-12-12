@@ -1,9 +1,9 @@
 {
   "versao_do_manifesto": 1,
-  "medido_em": "2026-12-12T12:18:57.950Z",
+  "medido_em": "2026-12-12T13:05:17.172Z",
   "artefato_servido": {
-    "sha": "5982e69e5d46cb37f64dc284298757b0c431cab1",
-    "sha_curto": "5982e69e5",
+    "sha": "6c84680eeb4a070f60a8f98825cfb7dc97add4b9",
+    "sha_curto": "6c84680ee",
     "ref": "claude/chore-integracao-stack-261213-1215",
     "origem_do_sha": "git-local",
     "onde_conferir": [
