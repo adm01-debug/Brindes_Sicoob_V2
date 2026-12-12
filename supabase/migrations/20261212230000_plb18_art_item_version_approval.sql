@@ -124,14 +124,15 @@ GRANT EXECUTE ON FUNCTION public.review_art_attachment(uuid, text, text) TO auth
 -- o revisor nunca enxergaria a arte de outra pessoa para aprovar.
 DROP POLICY IF EXISTS "Users view own art files" ON public.art_file_attachments;
 CREATE POLICY "art_file_attachments_select_scope"
-ON public.art_file_attachments FOR SELECT
+ON public.art_file_attachments FOR SELECT TO authenticated
 USING (
-  auth.uid() = user_id
+  (SELECT auth.uid()) = user_id
   OR EXISTS (
     SELECT 1 FROM public.quote_items qi
     JOIN public.quotes q ON q.id = qi.quote_id
     WHERE qi.id = art_file_attachments.quote_item_id
-      AND (q.seller_id = auth.uid() OR public.can_manage_quotes(auth.uid()))
+      AND (q.seller_id = (SELECT auth.uid())
+           OR public.can_manage_quotes((SELECT auth.uid())))
   )
 );
 

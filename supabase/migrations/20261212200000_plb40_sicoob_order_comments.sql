@@ -41,23 +41,23 @@ CREATE POLICY "sicoob_comments_insert_in_order_scope"
   ON public.sicoob_order_comments
   FOR INSERT TO authenticated
   WITH CHECK (
-    author_id = auth.uid()
+    author_id = (SELECT auth.uid())
     AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)
   );
 
 CREATE POLICY "sicoob_comments_update_self"
   ON public.sicoob_order_comments
   FOR UPDATE TO authenticated
-  USING (author_id = auth.uid())
-  WITH CHECK (author_id = auth.uid());
+  USING (author_id = (SELECT auth.uid()))
+  WITH CHECK (author_id = (SELECT auth.uid()));
 
 CREATE POLICY "sicoob_comments_delete_self_or_admin"
   ON public.sicoob_order_comments
   FOR DELETE TO authenticated
   USING (
-    author_id = auth.uid()
-    OR public.has_role(auth.uid(), 'admin'::app_role)
-    OR public.has_role(auth.uid(), 'dev'::app_role)
+    author_id = (SELECT auth.uid())
+    OR public.has_role((SELECT auth.uid()), 'admin'::app_role)
+    OR public.has_role((SELECT auth.uid()), 'dev'::app_role)
   );
 
 CREATE POLICY "sicoob_comments_deny_anon"
