@@ -119,6 +119,42 @@ Cada linha foi conferida no código desta `main`, não só no texto.
 
 O CSV já trazia o veredito `RESOLVIDO` e a prova de 05/12/2026; o que faltava era a coluna `status`, que continuava `PARCIAL` e por isso contava como pendência na fila.
 
+## Os P1 medidos em 13/12/2026 — 4 status corrigidos e 3 bloqueados por migration
+
+A fila de P1 tinha 23 registros `PARCIAL`. Cada um foi aberto e conferido contra o código da `main` e contra o banco de
+produção. Quatro tinham a palavra `RESOLVIDO` escrita **dentro** da coluna `funcionalidade` (resíduo de uma medição
+anterior que não chegou à coluna `status` — o mesmo defeito do `SIC-022`) e três estão com o código na `main` e a
+migration fora do banco.
+
+### Os 4 que voltaram a `RESOLVIDO`
+
+| ID | CSV antes → depois | Prova medida no código |
+|---|---|---|
+| `FE-005` | PARCIAL → **RESOLVIDO** | `src/routes/config/admin.ts:26` declara `/admin/cadastros`, com criacao em `:30` e edicao em `:34`; a sidebar aponta em `SidebarReorganized.tsx:293` e abre as abas `?tab=products/suppliers/personalizacao/ramos` em `:296-299`. |
+| `FE-010` | PARCIAL → **RESOLVIDO** | `SidebarReorganized.tsx:73` importa `canAccessSicoobPath`/`hasRequiredRole`; o grupo Sicoob declara `allowedRoles` a partir de `:96`; o filtro por rota usa `canAccessSicoobPath` em `:476`; `hasDeclaredAccess` (`:469`) mantém `adminOnly`/`devOnly` só no painel admin, onde é correto. |
+| `FE-110` | PARCIAL → **RESOLVIDO** | `src/lib/kit-builder/status.ts` define `draft/ready/shared/archived` (lista canônica do gatilho `trg_validate_kit_status`); `useCustomKitPersistence.ts:146` grava `archived`/`ready`; `useKitShare.ts:68` grava `shared`. |
+| `PLC-47` | PARCIAL → **RESOLVIDO** | Banner `catalog-read-only-alert` em `AdminProductFormPage.tsx`; prop `readOnly` em `components/admin/products/ProductFormFullscreen.tsx:34,42` desabilita o salvar (`:211`) e rotula `Somente leitura` (`:198`). |
+
+Nenhum texto foi descartado: a palavra `RESOLVIDO` que estava na coluna errada saiu de `funcionalidade` e o conteúdo
+de `o_que_falta` foi anexado à evidência, junto com a medição.
+
+### Os 3 que seguem `PARCIAL` — código na `main`, tabela fora do banco
+
+| ID | PR mergeada | Migration | Medido em produção |
+|---|---|---|---|
+| `PLB-13`/`SIC-031` | #882 (`7b132cf89`, 11/12) | `20261211080000_plb13_campanha_institucional` | ausente do ledger e `public.sicoob_campaigns` não existe |
+| `PLB-23`/`SIC-023` | #885 (`ed5dcbf4d`, 11/12) | `20261211130000_plb23_distribuicao_manual_destino` | ausente do ledger e `public.sicoob_order_item_destinations` não existe |
+| `PLB-27` | #880 (`884d96e4b`, 11/12) | `20261210120000_plb27_ocorrencias_de_pedido` | ausente do ledger e `public.sicoob_order_incidents` não existe |
+
+O ledger `supabase_migrations.schema_migrations` tem **248 versões** e nenhuma das três está nele. Ou seja: a tela existe
+na `main`, mas qualquer chamada à RPC da feature falha em produção. Elas não viram `RESOLVIDO` enquanto a migration não
+estiver aplicada — e é exatamente isso que a **#907** autoriza em `scripts/db/apply-sicoob-migrations.mjs`
+(regra 8: migration em produção só com liberação explícita).
+
+Com isso, a fila de P1 `PARCIAL` cai de **23 para 19**. Os 19 que restam estão em homologação (`PLA-T005`, `T018`,
+`T024`, `T040`, `T058`, `T088`) ou dependem de PR aberta neste stack (`SIC-026` #915, `SIC-051` #913, `EDG-12` #916,
+`PLB-43` #914, `DB-01`/`PLC-24` #907, `PLA-T097` #911).
+
 ## Histórico preservado (148)
 
 Status canônico à esquerda; à direita, o que o texto do anexo ainda diz. Nenhuma linha aqui é pendência nova:
