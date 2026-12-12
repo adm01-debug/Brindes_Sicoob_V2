@@ -122,7 +122,12 @@ describe('verifyPublishedFunctions', () => {
     // navegador antes do signInWithPassword para alimentar o
     // password_verification_hook — sem publicacao o login nunca chamaria a
     // função e o bloqueio por IP continuaria so pos-login.
-    expect(requiredFunctions).toHaveLength(105);
+    // -3 em 14/12/2026 (EDG-55): auditoria das 100 ACTIVE provou 3 fontes sem
+    // chamador — `cleanup-notifications` (redundante com o job
+    // cleanup-old-notifications), `quote-sync` (desativada no manifesto) e
+    // `sicoob-artwork-register` (substituida por SIC-072/quarentena). As tres
+    // viraram runtime "source-only": fonte preservada, fora da publicacao.
+    expect(requiredFunctions).toHaveLength(102);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -139,7 +144,8 @@ describe('verifyPublishedFunctions', () => {
       'send-scheduled-reports',
       'connections-health-check',
       'webhook-inbound',
-      'quote-sync',
+      // `quote-sync` saiu da publicacao em 14/12/2026 (EDG-55): esta desativada
+      // (QUOTE_SYNC_DISABLED) e virou runtime "source-only" no manifesto.
       'detect-new-device',
       'kit-ai-builder',
       'kit-identity-suggest',
