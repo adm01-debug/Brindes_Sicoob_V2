@@ -127,6 +127,17 @@ function assertAtomicQuoteResult(data: Json | null, message: string): Quote {
   return data as unknown as Quote;
 }
 
+/** PostgREST responde com este código quando a função chamada não existe no banco. */
+const RPC_NAO_APLICADA = 'PGRST202';
+
+interface QuoteSavePayload {
+  p_quote: Json;
+  p_items: Json;
+  p_quote_id: string;
+  p_expected_row_version: number;
+  p_history: Json;
+}
+
 function throwQuoteSaveError(
   error: { code?: string; message?: string } | null,
   context: string,
@@ -300,6 +311,26 @@ function registrarOrcamentoCriado(quote: Quote, itens: number) {
   void registrarEventoDeUso(EVENTO_ORCAMENTO_CRIADO, { quote_id: quote.id, itens });
 }
 
+/**
+ * Grava??o da edi??o: usa a RPC idempotente (SIC-051) quando h? chave, mas cai
+ * no caminho anterior se a fun??o ainda n?o existe no banco. As migrations s?o
+ * aplicadas por workflow e o merge pode chegar antes da aplica??o: sem este
+ * recuo, toda edi??o de or?amento falhava e o vendedor perdia o trabalho.
+ */
+export async function saveQuoteUpdate(
+  payload: QuoteSavePayload,
+  idempotencyKey?: string,
+) {
+  if (!idempotencyKey) return supabase.rpc('save_quote_atomic_attested', payload);
+  const attempt = await supabase.rpc('update_quote_atomic_idempotent_attested', {
+    ...payload,
+    p_idempotency_key: idempotencyKey,
+  });
+  if (attempt.error?.code !== RPC_NAO_APLICADA) return attempt;
+  logger.warn('Edi??o idempotente indispon?vel no banco; salvando pelo caminho anterior.');
+  return supabase.rpc('save_quote_atomic_attested', payload);
+}
+
 export class QuoteService {
   static async list(params: {
     userId: string;
@@ -465,12 +496,10 @@ export class QuoteService {
         p_expected_row_version: params.expectedRowVersion,
         p_history: history,
       };
-      const { data: updated, error: updErr } = params.idempotencyKey
-        ? await supabase.rpc('update_quote_atomic_idempotent_attested', {
-            ...savePayload,
-            p_idempotency_key: params.idempotencyKey,
-          })
-        : await supabase.rpc('save_quote_atomic_attested', savePayload);
+      const { data: updated, error: updErr } = await saveQuoteUpdate(
+        savePayload,
+        params.idempotencyKey,
+      );
 
       throwQuoteSaveError(updErr, 'Error updating quote:');
       return assertAtomicQuoteResult(updated, 'O banco não retornou o orçamento atualizado.');
