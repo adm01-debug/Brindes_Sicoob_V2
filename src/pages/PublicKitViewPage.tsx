@@ -27,7 +27,12 @@ interface KitPublicData {
   };
   seller: { full_name: string; email: string; phone: string; avatar_url: string } | null;
   organization: { name: string; logo_url: string; description: string } | null;
-  token: { id: string; client_name: string | null };
+  token: {
+    id: string;
+    client_name: string | null;
+    created_at?: string | null;
+    snapshot_version?: number | null;
+  };
 }
 
 type Kit = KitPublicData['kit'];
@@ -133,6 +138,11 @@ function KitHeader({ data }: { data: KitPublicData }) {
             </h1>
             {token.client_name && (
               <p className="text-xs text-muted-foreground">Para: {token.client_name}</p>
+            )}
+            {token.snapshot_version && token.created_at && (
+              <p className="text-xs text-muted-foreground">
+                Composição de {new Date(token.created_at).toLocaleDateString('pt-BR')}
+              </p>
             )}
           </div>
         </div>

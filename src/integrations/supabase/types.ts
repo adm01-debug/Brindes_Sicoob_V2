@@ -4130,6 +4130,8 @@ export type Database = {
           id: string
           kit_id: string
           seller_id: string
+          snapshot: Json | null
+          snapshot_version: number | null
           status: string
           token: string
           updated_at: string
@@ -4143,6 +4145,8 @@ export type Database = {
           id?: string
           kit_id: string
           seller_id: string
+          snapshot?: Json | null
+          snapshot_version?: number | null
           status?: string
           token?: string
           updated_at?: string
@@ -4156,6 +4160,8 @@ export type Database = {
           id?: string
           kit_id?: string
           seller_id?: string
+          snapshot?: Json | null
+          snapshot_version?: number | null
           status?: string
           token?: string
           updated_at?: string

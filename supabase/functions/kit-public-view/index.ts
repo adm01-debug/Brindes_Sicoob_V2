@@ -132,18 +132,53 @@ Deno.serve(async (req: Request) => {
           .eq("id", tokenData.id);
       }
 
-      // Fetch kit
-      const { data: kit, error: kitError } = await supabase
-        .from("custom_kits")
-        .select("*")
-        .eq("id", tokenData.kit_id)
-        .single();
+      // Composicao congelada no momento em que o link foi gerado: o cliente ve
+      // o que o vendedor enviou, mesmo que o kit tenha sido editado depois.
+      // Links antigos (sem snapshot) seguem lendo custom_kits ao vivo.
+      const snapshot = tokenData.snapshot as
+        | { version?: number; kit?: Record<string, unknown> }
+        | null;
 
-      if (kitError || !kit) {
-        return new Response(
-          JSON.stringify({ error: "Kit não encontrado" }),
-          { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-        );
+      let kitPayload: Record<string, unknown> | null = snapshot?.kit ?? null;
+
+      if (!kitPayload) {
+        const { data: kit, error: kitError } = await supabase
+          .from("custom_kits")
+          .select("*")
+          .eq("id", tokenData.kit_id)
+          .single();
+
+        if (kitError || !kit) {
+          return new Response(
+            JSON.stringify({ error: "Kit não encontrado" }),
+            { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          );
+        }
+
+        // Clean kit data: remove cost prices and SKUs for client view
+        const cleanItems = (kit.items_data || []).map((item: any) => ({
+          name: item.name,
+          quantity: item.quantity,
+          category: item.category || null,
+          imageUrl: item.imageUrl || item.image_url || null,
+          selectedColor: item.selectedColor || null,
+          isOptional: item.isOptional || false,
+        }));
+
+        const cleanBox = kit.box_data ? {
+          name: (kit.box_data as any).name,
+          imageUrl: (kit.box_data as any).imageUrl || (kit.box_data as any).image_url || null,
+          dimensions: (kit.box_data as any).dimensions || null,
+        } : null;
+
+        kitPayload = {
+          name: kit.name,
+          kit_type: kit.kit_type,
+          kit_quantity: kit.kit_quantity,
+          volume_usage_percent: kit.volume_usage_percent,
+          box: cleanBox,
+          items: cleanItems,
+        };
       }
 
       // Fetch seller profile
@@ -171,37 +206,16 @@ Deno.serve(async (req: Request) => {
         organization = orgData;
       }
 
-      // Clean kit data: remove cost prices and SKUs for client view
-      const cleanItems = (kit.items_data || []).map((item: any) => ({
-        name: item.name,
-        quantity: item.quantity,
-        category: item.category || null,
-        imageUrl: item.imageUrl || item.image_url || null,
-        selectedColor: item.selectedColor || null,
-        isOptional: item.isOptional || false,
-      }));
-
-      const cleanBox = kit.box_data ? {
-        name: (kit.box_data as any).name,
-        imageUrl: (kit.box_data as any).imageUrl || (kit.box_data as any).image_url || null,
-        dimensions: (kit.box_data as any).dimensions || null,
-      } : null;
-
       return new Response(
         JSON.stringify({
-          kit: {
-            name: kit.name,
-            kit_type: kit.kit_type,
-            kit_quantity: kit.kit_quantity,
-            volume_usage_percent: kit.volume_usage_percent,
-            box: cleanBox,
-            items: cleanItems,
-          },
+          kit: kitPayload,
           seller: sellerProfile,
           organization,
           token: {
             id: tokenData.id,
             client_name: tokenData.client_name,
+            created_at: tokenData.created_at,
+            snapshot_version: tokenData.snapshot_version ?? null,
           },
         }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }

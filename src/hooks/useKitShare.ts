@@ -4,6 +4,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { CUSTOM_KIT_STATUS, type CustomKitStatus } from "@/lib/kit-builder/status";
+import type { Json } from "@/integrations/supabase/types";
+import {
+  KIT_SHARE_SNAPSHOT_VERSION,
+  buildKitShareSnapshot,
+  type CustomKitSnapshotSource,
+  type KitShareSnapshot,
+} from "@/lib/kit-builder/share-snapshot";
 
 const KIT_SHARE_TOKENS_QUERY_KEY = "kit-share-tokens";
 const KIT_SHARE_SUMMARY_QUERY_KEY = "kit-share-summary";
@@ -21,9 +28,40 @@ export interface KitShareToken {
   client_name: string | null;
   client_email: string | null;
   status: string;
+  snapshot_version: number | null;
   expires_at: string | null;
   viewed_at: string | null;
   created_at: string;
+}
+
+const KIT_SNAPSHOT_COLUMNS =
+  "name, kit_type, kit_quantity, volume_usage_percent, box_data, items_data";
+
+/**
+ * Le a linha viva do kit so para congelar o que o cliente vai ver no link.
+ * Falha aqui nao pode impedir o compartilhamento: sem snapshot o link le o kit
+ * ao vivo, como todos os links gerados antes desta mudanca.
+ */
+async function captureShareSnapshot(
+  kitId: string,
+  userId: string,
+): Promise<KitShareSnapshot | null> {
+  try {
+    const { data, error } = await supabase
+      .from("custom_kits")
+      .select(KIT_SNAPSHOT_COLUMNS)
+      .eq("id", kitId)
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (error || !data) {
+      if (error) console.error("Falha ao congelar a composicao do kit:", error);
+      return null;
+    }
+    return buildKitShareSnapshot(data as unknown as CustomKitSnapshotSource);
+  } catch (err) {
+    console.error("Falha ao congelar a composicao do kit:", err);
+    return null;
+  }
 }
 
 export function useKitShare() {
@@ -46,6 +84,8 @@ export function useKitShare() {
       const expiresAt = new Date();
       expiresAt.setDate(expiresAt.getDate() + 30);
 
+      const snapshot = await captureShareSnapshot(kitId, user.id);
+
       const { data, error } = await supabase
         .from("kit_share_tokens")
         .insert({
@@ -54,6 +94,8 @@ export function useKitShare() {
           client_name: clientName || null,
           client_email: clientEmail || null,
           expires_at: expiresAt.toISOString(),
+          snapshot: snapshot ? (snapshot as unknown as Json) : null,
+          snapshot_version: snapshot ? KIT_SHARE_SNAPSHOT_VERSION : null,
         })
         .select()
         .single();
@@ -71,7 +113,7 @@ export function useKitShare() {
         .eq("status", CUSTOM_KIT_STATUS.READY);
       if (statusError) console.error("Falha ao marcar o kit como compartilhado:", statusError);
 
-      const link = `${window.location.origin}/kit/${(data as Record<string, string>).token}`;
+      const link = `${window.location.origin}/kit/${(data as { token: string }).token}`;
       toast.success("Link de apresentação gerado!");
       qc.invalidateQueries({ queryKey: [KIT_SHARE_TOKENS_QUERY_KEY, kitId] });
       qc.invalidateQueries({ queryKey: [KIT_SHARE_SUMMARY_QUERY_KEY] });
