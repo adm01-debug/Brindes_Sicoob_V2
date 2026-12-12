@@ -600,6 +600,10 @@ const TARGETS = [
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
     sha256: "93cf53cb660b4529d00116357f7d93dc3867ef6a4ca1b918b1675ed435a883f8",
   },
+  {
+    file: "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+    sha256: "b04c7dcdc1780f785aedb821c30fe3c91b33da395ff0e31e38a3021fe77ce63f",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
