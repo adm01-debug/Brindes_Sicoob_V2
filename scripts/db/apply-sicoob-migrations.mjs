@@ -568,6 +568,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
     sha256: "22599e4259000186e9d5726ba5046584f3b4193b17e2392f46139fc2a29f4dbd",
   },
+  {
+    file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+    sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
