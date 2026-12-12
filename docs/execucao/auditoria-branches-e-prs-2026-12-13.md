@@ -120,16 +120,22 @@ os 15 nomes arquivados são o mesmo conjunto (`comm -23` vazio nos dois sentidos
 `SUPERADAS_CURADAS_etapa9_261209.md`, `migrations_archive/2026-12/README.md` e `migrations_manifest.json`
 são **idênticos** (`git diff --quiet` entre os blobs). Não há nada exclusivo a recuperar.
 
+Tag de arquivo: `arquivo/2026-12-13/etapa9-arquiva-14`.
+
 **`claude/fix-sic051-idempotencia-edicao-261212-2100`** (`ef99846d2`, 12/12 21:00). Diff contra a #913
 restrito aos arquivos da feature (`quote-edit-key.ts`, `useQuoteBuilderState.ts`, `useQuotes.ts`,
 `QuoteService.ts`, `quote-edit-key.test.ts`, migration `20261212250000`): **zero**. A única diferença é
 `src/integrations/supabase/types.ts` com 59 linhas a menos — a branch de 21:00 não tem os tipos de PLB-18
 e PLB-40 que entraram na `main` depois das 06:40. É a mesma entrega com base mais velha.
 
+Tag de arquivo: `arquivo/2026-12-13/sic051-2100`.
+
 **`claude/feat-plb43-conciliacao-tripla-261212-2135`** (`776a55c0f`, 12/12 21:35). Diff contra a #914
 restrito aos arquivos da feature (`budgetCloseBlockers.ts`, `BudgetsTab.tsx`, `GestorAuditPage.tsx`,
 `budgetService.ts`, `budget-close-blockers.test.ts`, `sicoobBudgetService.test.ts`, migration
 `20261212240000`): **zero** — inclusive o commit `test(plb43)`, que a #914 já traz.
+
+Tag de arquivo: `arquivo/2026-12-13/plb43-2135`.
 
 ### Branches regressivas que ficaram atrás da `main`
 
