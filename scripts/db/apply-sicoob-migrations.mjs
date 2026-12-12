@@ -604,6 +604,10 @@ const TARGETS = [
     file: "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
     sha256: "b04c7dcdc1780f785aedb821c30fe3c91b33da395ff0e31e38a3021fe77ce63f",
   },
+  {
+    file: "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
+    sha256: "b687d4245c36638415933a3941ed1360abd4412465537c4fa9c6492b7aad1cea",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
