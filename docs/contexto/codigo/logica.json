@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 283,
+ "total": 285,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 187,
+  "lib": 189,
   "python": 12,
   "services": 37,
   "stores": 6,
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 463,
+   "usado_por": 464,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -752,7 +752,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14130,
+   "linhas": 14190,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -761,7 +761,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 77,
+   "usado_por": 79,
    "usado_por_modulos": [
     "components/admin",
     "components/cart",
@@ -777,6 +777,7 @@
     "hooks/infrastructure",
     "hooks/orders",
     "hooks/quotes",
+    "hooks/sicoob",
     "hooks/simulator",
     "integrations/supabase",
     "lib",
@@ -1658,6 +1659,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/conflict-version-error.ts",
+   "camada": "lib",
+   "exports": [
+    "MENSAGEM_CONFLITO_PADRAO",
+    "ehConflitoDeVersao",
+    "mensagemDeConflitoDeVersao"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/connection-error-copy.ts",
    "camada": "lib",
    "exports": [
@@ -1917,6 +1943,30 @@
     "services"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/edge-function-error.ts",
+   "camada": "lib",
+   "exports": [
+    "ErroDeFuncaoInterpretado",
+    "interpretarErroDeFuncao"
+   ],
+   "export_default": null,
+   "linhas": 52,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7419,9 +7469,10 @@
     "sicoobOrderService"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 401,
    "tabelas": [
     "profiles",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders"
@@ -7441,7 +7492,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/orders",
     "components/quotes",

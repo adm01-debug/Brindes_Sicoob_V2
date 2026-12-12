@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9692fea76caa5799c39e5ce1e3e347b3b88d35ad",
+  "sha": "dea24443465d519ccff078acfdb7845702409fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 03:26 UTC",
-  "files_total": 5916,
-  "code_files": 4454,
-  "code_lines": 648562
+  "generated_at": "2026-12-12 06:02 UTC",
+  "files_total": 5923,
+  "code_files": 4461,
+  "code_lines": 649146
  },
  "version": "1.3.2",
- "facts_hash": "158221210a708ca9",
+ "facts_hash": "7bbbe5635f089e3c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1754,
-   ".tsx": 1666,
-   ".sql": 795,
+   ".ts": 1759,
+   ".tsx": 1667,
+   ".sql": 796,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -24868,6 +24868,98 @@
     "comment": "",
     "origin": "migration"
    },
+   "sicoob_order_comments": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "order_id",
+      "type": "uuid NOT NULL REFERENCES public.sicoob_orders(id) ON DELETE CASCADE",
+      "fk": "sicoob_orders.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "parent_id",
+      "type": "uuid REFERENCES public.sicoob_order_comments(id) ON DELETE CASCADE",
+      "fk": "sicoob_order_comments.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "author_id",
+      "type": "uuid NOT NULL REFERENCES auth.users(id)",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "author_role",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "content",
+      "type": "text NOT NULL CHECK (length(content) > 0 AND length(content) <= 4000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "attachments",
+      "type": "jsonb DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "read_by",
+      "type": "jsonb DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "is_internal",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     },
+     {
+      "name": "edited_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
+    "comment": "Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders.",
+    "origin": "migration"
+   },
    "t_ids": {
     "columns": [
      {
@@ -37087,6 +37179,56 @@
     "using": "EXISTS ( SELECT 1 FROM public.sicoob_order_items oi JOIN public.sicoob_orders o ON o.id = oi.order_id WHERE oi.id = order_item_id )",
     "check": "",
     "src": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql"
+   },
+   {
+    "name": "sicoob_comments_select_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
+    "check": "",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_insert_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "author_id = auth.uid() AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_update_self",
+    "table": "sicoob_order_comments",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = auth.uid()",
+    "check": "author_id = auth.uid()",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_delete_self_or_admin",
+    "table": "sicoob_order_comments",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'dev'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_deny_anon",
+    "table": "sicoob_order_comments",
+    "cmd": "ALL",
+    "roles": "anon",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    }
   ],
   "triggers": [
@@ -51913,6 +52055,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql"
+   },
+   {
+    "name": "idx_sicoob_order_comments_order",
+    "table": "sicoob_order_comments",
+    "columns": "order_id, created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "idx_sicoob_order_comments_author",
+    "table": "sicoob_order_comments",
+    "columns": "author_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    }
   ],
   "cron_jobs": [
@@ -52775,6 +52933,7 @@
    "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
    "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
    "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
+   "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -53077,7 +53236,8 @@
    "sicoob_order_incidents": "enabled",
    "sicoob_order_incident_events": "enabled",
    "sicoob_campaigns": "enabled",
-   "sicoob_order_item_destinations": "enabled"
+   "sicoob_order_item_destinations": "enabled",
+   "sicoob_order_comments": "enabled"
   },
   "grants": [
    {
@@ -63326,7 +63486,8 @@
    "table:pa_singularidades": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:pontos_atendimento": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:webauthn_challenges": "Desafios WebAuthn (registration/authentication) por usuario. Acesso exclusivo de service_role; RLS nega anon e authenticated.",
-   "table:sicoob_order_incidents": "PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao."
+   "table:sicoob_order_incidents": "PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao.",
+   "table:sicoob_order_comments": "Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63806,6 +63967,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_approval_requests",
+     "sicoob_order_comments",
      "sicoob_order_history",
      "sicoob_order_invoices",
      "sicoob_order_item_logs",
@@ -64691,7 +64853,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -64713,6 +64875,7 @@
      "seller_cart_items",
      "seller_carts",
      "seller_discount_limits",
+     "sicoob_order_comments",
      "sicoob_order_item_logs",
      "sicoob_order_items",
      "sicoob_orders",
@@ -64747,7 +64910,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 186
+    "deps_count": 187
    },
    {
     "path": "",
@@ -64807,6 +64970,7 @@
      "role_permissions",
      "seller_cart_items",
      "seller_carts",
+     "sicoob_order_comments",
      "sicoob_order_item_logs",
      "sicoob_order_items",
      "sicoob_orders",
@@ -64848,7 +65012,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 176
+    "deps_count": 177
    },
    {
     "path": "",
@@ -65459,6 +65623,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_approval_requests",
+     "sicoob_order_comments",
      "sicoob_order_history",
      "sicoob_order_invoices",
      "sicoob_order_item_logs",
@@ -65906,7 +66071,7 @@
      "quote-approval"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -71756,6 +71921,10 @@
     "file": "src/hooks/sicoob/useSicoobOrder.ts"
    },
    {
+    "name": "useSicoobOrderComments",
+    "file": "src/hooks/sicoob/useSicoobOrderComments.ts"
+   },
+   {
     "name": "useSicoobOrdersOptimistic",
     "file": "src/hooks/sicoob/useSicoobOrdersOptimistic.tsx"
    },
@@ -74485,8 +74654,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 347,
-   "lines": 52764,
+   "files": 348,
+   "lines": 52837,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -74764,7 +74933,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14241,
+   "lines": 14301,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -74788,8 +74957,8 @@
   },
   {
    "module": "src/lib",
-   "files": 187,
-   "lines": 25048,
+   "files": 189,
+   "lines": 25123,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -74807,12 +74976,14 @@
     "chunk-recovery.ts: clearChunkRecoveryState, isChunkLoadError, extractChunkUrl, attemptChunkRecovery, markBootSuccessful",
     "circuit-breaker.ts: CircuitState, CircuitBreakerOptions, CircuitBreaker, getCircuitBreaker",
     "cloud-status.ts: CloudStatus, CloudStatusSnapshot, CloudNotReadyError, probeCloudStatus, getCachedCloudStatus, onCloudStatusChange",
+    "conflict-version-error.ts: MENSAGEM_CONFLITO_PADRAO, mensagemDeConflitoDeVersao, ehConflitoDeVersao",
     "connection-error-copy.ts: ErrorTone, ErrorCopy, getErrorCopy, getKindBadgeClass, getKindLabel",
     "connections-config.ts: CONSECUTIVE_FAILURE_THRESHOLD",
     "crm-db.ts: CrmQuery, CrmResponse, CrmBatchQuery, invokeCrmBatch, isUnconfiguredMessage, getCrmHttpStatus",
     "date-utils.ts: formatDate, formatDateTime, formatTime, formatDateRelative, formatDateRelativeFull, formatDateCompact",
     "diagnostics.ts: DiagnosticLog, AppHealthStatus, DiagnosticsManager, diagnostics",
     "edge-function-client.ts: invokeEdgeFunction",
+    "edge-function-error.ts: ErroDeFuncaoInterpretado, interpretarErroDeFuncao",
     "error-kind-inference.ts: inferErrorKind",
     "error-reporter.ts: isTransientEdgeRuntimeError, reportError, installGlobalErrorHandlers",
     "export-collection-pdf.ts: exportCollectionPDF",
@@ -74835,9 +75006,7 @@
     "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget",
     "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel",
     "overlay.ts: OPEN_OVERLAY_SELECTOR, hasOpenOverlay, isOverlayDismissEvent, dismissTopmostOverlay",
-    "preview-auto-reload.ts: setupPreviewAutoReload",
-    "private-storage.ts: PrivateStorageBucket, PRIVATE_STORAGE_URL_TTL_SECONDS, clearPrivateStorageUrlCache, createPrivateStorageReference, parsePrivateStorageReference, isPrivateStorageUrl",
-    "product-bounds-detector.ts: ProductBounds, detectProductBounds, clearBoundsCache"
+    "preview-auto-reload.ts: setupPreviewAutoReload"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -74882,12 +75051,14 @@
     "src/lib/chunk-recovery.ts",
     "src/lib/circuit-breaker.ts",
     "src/lib/cloud-status.ts",
+    "src/lib/conflict-version-error.ts",
     "src/lib/connection-error-copy.ts",
     "src/lib/connections-config.ts",
     "src/lib/crm-db.ts",
     "src/lib/date-utils.ts",
     "src/lib/diagnostics.ts",
     "src/lib/edge-function-client.ts",
+    "src/lib/edge-function-error.ts",
     "src/lib/error-kind-inference.ts",
     "src/lib/error-reporter.ts",
     "src/lib/export-collection-pdf.ts",
@@ -74950,15 +75121,13 @@
     "src/lib/admin/ramos-slug.ts",
     "src/lib/auth/apply-seller-scope.ts",
     "src/lib/auth/auth-debug.ts",
-    "src/lib/auth/auth-utils.ts",
-    "src/lib/auth/invoke-full-scope.ts",
-    "src/lib/auth/login-validation.ts"
+    "src/lib/auth/auth-utils.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 217,
-   "lines": 57498,
+   "lines": 57505,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -75229,7 +75398,7 @@
   {
    "module": "src/services",
    "files": 37,
-   "lines": 5296,
+   "lines": 5350,
    "tables": [
     "cooperativa_budgets",
     "cooperativas",
@@ -75260,6 +75429,7 @@
     "sicoob_budget_audit",
     "sicoob_campaigns",
     "sicoob_invitation_events",
+    "sicoob_order_comments",
     "sicoob_order_history",
     "sicoob_order_item_destinations",
     "sicoob_order_item_logs",
@@ -75440,7 +75610,7 @@
   {
    "module": "src/types",
    "files": 28,
-   "lines": 4089,
+   "lines": 4103,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -75908,8 +76078,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 730,
-   "lines": 69578,
+   "files": 731,
+   "lines": 69645,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -76026,8 +76196,8 @@
   },
   {
    "module": "tests",
-   "files": 967,
-   "lines": 116976,
+   "files": 970,
+   "lines": 117210,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78563,6 +78733,14 @@
      "src/hooks/orders/extensions/useOrderProductionReadiness.ts"
     ]
    },
+   "sicoob_order_comments": {
+    "select": [
+     "src/services/sicoob/orderService.ts"
+    ],
+    "insert": [
+     "src/services/sicoob/orderService.ts"
+    ]
+   },
    "sicoob_order_history": {
     "select": [
      "src/hooks/useSicoobOrderHistory.ts",
@@ -80387,6 +80565,9 @@
     "order_id",
     "status",
     "version"
+   ],
+   "sicoob_order_comments": [
+    "order_id"
    ],
    "sicoob_order_history": [
     "comment",
@@ -82980,6 +83161,7 @@
     "pa_budget_allocations",
     "sicoob_order_incidents",
     "sicoob_order_incident_events",
+    "sicoob_order_comments",
     "sicoob_approval_policies",
     "cost_centers",
     "sicoob_campaigns"
@@ -82997,6 +83179,7 @@
     "pa_budget_allocations",
     "sicoob_order_incidents",
     "sicoob_order_incident_events",
+    "sicoob_order_comments",
     "pa_category_thresholds",
     "pa_notification_settings",
     "pa_budget_entries",
@@ -83013,7 +83196,8 @@
     "sicoob_order_shipments",
     "pa_budget_allocations",
     "sicoob_order_incidents",
-    "sicoob_order_incident_events"
+    "sicoob_order_incident_events",
+    "sicoob_order_comments"
    ],
    "order_comments": [
     "order_comments"
@@ -83051,6 +83235,9 @@
    ],
    "sicoob_order_items": [
     "sicoob_order_item_destinations"
+   ],
+   "sicoob_order_comments": [
+    "sicoob_order_comments"
    ]
   },
   "tables_only_in_code": [
@@ -89555,6 +89742,14 @@
     "msg": "Erro ao atualizar status: "
    },
    {
+    "file": "src/hooks/sicoob/useSicoobOrderComments.ts",
+    "msg": "Pedido não informado"
+   },
+   {
+    "file": "src/hooks/sicoob/useSicoobOrderComments.ts",
+    "msg": "Usuário não autenticado"
+   },
+   {
     "file": "src/hooks/sicoob/useSicoobOrdersOptimistic.tsx",
     "msg": "Erro na sincronização"
    },
@@ -90633,6 +90828,10 @@
    {
     "file": "src/services/sicoob/fulfillmentService.ts",
     "msg": "A logística não retornou um registro válido."
+   },
+   {
+    "file": "src/services/sicoob/orderService.ts",
+    "msg": "Conteúdo do comentário é obrigatório"
    },
    {
     "file": "src/services/sicoob/orderService.ts",
@@ -106986,6 +107185,56 @@
     "rule": "default now()"
    },
    {
+    "table": "sicoob_order_comments",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "order_id",
+    "rule": "obrigatório; FK → sicoob_orders.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "parent_id",
+    "rule": "FK → sicoob_order_comments.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "author_id",
+    "rule": "obrigatório; FK → users.id"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "content",
+    "rule": "obrigatório; CHECK length(content) > 0 AND length(content) <= 4000"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "attachments",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "read_by",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "is_internal",
+    "rule": "default false"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sicoob_order_comments",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
     "table": "t_ids",
     "column": "nome",
     "rule": "PK"
@@ -109176,6 +109425,11 @@
     "file": "src/lib/cloud-status.ts",
     "name": "HIGH_LATENCY_MS",
     "value": "2000"
+   },
+   {
+    "file": "src/lib/conflict-version-error.ts",
+    "name": "CODIGO_CONFLITO",
+    "value": "\"40001\""
    },
    {
     "file": "src/lib/connections-config.ts",
@@ -116911,6 +117165,12 @@
     "file": "src/lib/diagnostics.ts",
     "field": "type",
     "value": "security",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/edge-function-error.ts",
+    "field": "status",
+    "value": "number",
     "kind": "compara"
    },
    {
@@ -150872,6 +151132,22 @@
     "name": "mostra erro quando a atualização de status falha"
    },
    {
+    "file": "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
+    "name": "useSicoobOrderComments (PLB-40)"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
+    "name": "busca comentários do sicoobOrderService quando há pedido"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
+    "name": "não consulta sem id do pedido"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
+    "name": "envia o comentário com o autor autenticado e invalida o cache"
+   },
+   {
     "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
     "name": "recálculo ao mudar a tiragem"
    },
@@ -151672,6 +151948,26 @@
     "name": "avisa quando a linha saiu mas o arquivo ficou no bucket"
    },
    {
+    "file": "tests/lib/conflict-version-error.test.ts",
+    "name": "mensagemDeConflitoDeVersao"
+   },
+   {
+    "file": "tests/lib/conflict-version-error.test.ts",
+    "name": "devolve a frase da RPC quando o código é 40001"
+   },
+   {
+    "file": "tests/lib/conflict-version-error.test.ts",
+    "name": "usa o texto padrão quando o conflito vem sem mensagem"
+   },
+   {
+    "file": "tests/lib/conflict-version-error.test.ts",
+    "name": "ignora erros que não são conflito de versão"
+   },
+   {
+    "file": "tests/lib/conflict-version-error.test.ts",
+    "name": "ehConflitoDeVersao reconhece só o 40001"
+   },
+   {
     "file": "tests/lib/connection-error-copy.test.ts",
     "name": "getErrorCopy"
    },
@@ -152150,6 +152446,30 @@
    {
     "file": "tests/lib/dev-route-telemetry.test.ts",
     "name": "engole erro da RPC (não rejeita)"
+   },
+   {
+    "file": "tests/lib/edge-function-error.test.ts",
+    "name": "interpretarErroDeFuncao"
+   },
+   {
+    "file": "tests/lib/edge-function-error.test.ts",
+    "name": "usa a mensagem que a edge escreveu no corpo"
+   },
+   {
+    "file": "tests/lib/edge-function-error.test.ts",
+    "name": "devolve o status junto para a tela decidir recarregar"
+   },
+   {
+    "file": "tests/lib/edge-function-error.test.ts",
+    "name": "cai no texto padrão quando o corpo não é JSON"
+   },
+   {
+    "file": "tests/lib/edge-function-error.test.ts",
+    "name": "preserva erro sem contexto"
+   },
+   {
+    "file": "tests/lib/edge-function-error.test.ts",
+    "name": "usa o texto padrão para objeto vazio"
    },
    {
     "file": "tests/lib/error-kind-inference.test.ts",
@@ -162154,6 +162474,22 @@
    {
     "file": "tests/services/sicoobOrderService.test.ts",
     "name": "o filtro %s continua sem recorte de etapa"
+   },
+   {
+    "file": "tests/services/sicoobOrderService.test.ts",
+    "name": "sicoobOrderService — comentários do pedido (PLB-40)"
+   },
+   {
+    "file": "tests/services/sicoobOrderService.test.ts",
+    "name": "lista comentários da tabela sicoob_order_comments, não order_comments"
+   },
+   {
+    "file": "tests/services/sicoobOrderService.test.ts",
+    "name": "grava o comentário em sicoob_order_comments com o autor e o pedido corretos"
+   },
+   {
+    "file": "tests/services/sicoobOrderService.test.ts",
+    "name": "recusa comentário vazio sem tocar o banco"
    },
    {
     "file": "tests/services/sicoobStatsCompetence.test.ts",
@@ -175140,6 +175476,56 @@
     "using": "EXISTS ( SELECT 1 FROM public.sicoob_order_items oi JOIN public.sicoob_orders o ON o.id = oi.order_id WHERE oi.id = order_item_id )",
     "check": "",
     "src": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql"
+   },
+   {
+    "name": "sicoob_comments_select_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
+    "check": "",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_insert_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "author_id = auth.uid() AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_update_self",
+    "table": "sicoob_order_comments",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = auth.uid()",
+    "check": "author_id = auth.uid()",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_delete_self_or_admin",
+    "table": "sicoob_order_comments",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'dev'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
+   },
+   {
+    "name": "sicoob_comments_deny_anon",
+    "table": "sicoob_order_comments",
+    "cmd": "ALL",
+    "roles": "anon",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    }
   ],
   "db_triggers": [
@@ -187958,6 +188344,7 @@
       "compara:src/components/admin/connections/TestAllConnectionsButton.tsx",
       "compara:src/components/admin/telemetry/BridgeCallDetailDrawer.tsx",
       "compara:src/lib/ai-error-copy.ts",
+      "compara:src/lib/edge-function-error.ts",
       "compara:src/lib/error-kind-inference.ts",
       "compara:supabase/functions/_shared/connection-test-runner.ts"
      ],
@@ -193079,6 +193466,25 @@
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
+   },
+   "sicoob_order_comments": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
+     "anon: false"
+    ],
+    "INSERT": [
+     "authenticated: author_id = auth.uid() AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
+     "anon: false"
+    ],
+    "UPDATE": [
+     "authenticated: author_id = auth.uid()",
+     "anon: false"
+    ],
+    "DELETE": [
+     "authenticated: author_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'dev'::app_role)",
+     "anon: false"
+    ]
    },
    "sicoob_order_history": {
     "rls": "enabled",
@@ -205323,6 +205729,10 @@
     "created_by",
     "updated_at"
    ],
+   "sicoob_order_comments": [
+    "created_at",
+    "updated_at"
+   ],
    "t_ids": [],
    "admin_audit_log_default": [
     "created_at"
@@ -207810,7 +208220,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "281/315 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
+   "281/316 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -239550,7 +239960,7 @@
   },
   "src/hooks/useDiscountApproval.ts": {
    "path": "src/hooks/useDiscountApproval.ts",
-   "lines": 373,
+   "lines": 384,
    "exports": [
     "interface DiscountApprovalRequest",
     "interface DiscountApprovalWithQuote",
@@ -248564,6 +248974,20 @@
     "useUpdateSicoobOrderStatus"
    ]
   },
+  "src/hooks/sicoob/useSicoobOrderComments.ts": {
+   "path": "src/hooks/sicoob/useSicoobOrderComments.ts",
+   "lines": 62,
+   "exports": [
+    "const useSicoobOrderComments"
+   ],
+   "errors": [
+    "Pedido não informado",
+    "Usuário não autenticado"
+   ],
+   "hooks": [
+    "useSicoobOrderComments"
+   ]
+  },
   "src/hooks/sicoob/useSicoobOrdersOptimistic.tsx": {
    "path": "src/hooks/sicoob/useSicoobOrdersOptimistic.tsx",
    "lines": 76,
@@ -249433,7 +249857,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14130,
+   "lines": 14190,
    "exports": [
     "type Json",
     "type Database",
@@ -249706,6 +250130,22 @@
     "invoke("
    ]
   },
+  "src/lib/conflict-version-error.ts": {
+   "path": "src/lib/conflict-version-error.ts",
+   "lines": 23,
+   "exports": [
+    "const MENSAGEM_CONFLITO_PADRAO",
+    "function mensagemDeConflitoDeVersao",
+    "function ehConflitoDeVersao"
+   ],
+   "params": [
+    {
+     "name": "CODIGO_CONFLITO",
+     "value": "\"40001\""
+    }
+   ],
+   "doc": "PLA-T033: as RPCs atômicas (`request_discount_approval_atomic`, `respond_discount_approval_atomic`, `quote_approval_with_pdf` e as de pedido) recusam com ERRCODE `40001` e uma frase pronta para o usuário — \"O orçamento foi modificado. Recarregue antes de aprovar.\". O toast genérico escondia o motivo …"
+  },
   "src/lib/connection-error-copy.ts": {
    "path": "src/lib/connection-error-copy.ts",
    "lines": 116,
@@ -249902,6 +250342,22 @@
    "side_effects": [
     "invoke("
    ]
+  },
+  "src/lib/edge-function-error.ts": {
+   "path": "src/lib/edge-function-error.ts",
+   "lines": 52,
+   "exports": [
+    "interface ErroDeFuncaoInterpretado",
+    "function interpretarErroDeFuncao"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "number",
+     "kind": "compara"
+    }
+   ],
+   "doc": "PLA-T033: o `supabase.functions.invoke` devolve `FunctionsHttpError` com a mensagem genérica \"Edge Function returned a non-2xx status code\". As edges do orçamento escrevem no corpo uma frase pronta para o usuário (\"O orçamento foi modificado. Recarregue antes de aprovar.\", \"Link expirado, revogado o …"
   },
   "src/lib/error-kind-inference.ts": {
    "path": "src/lib/error-kind-inference.ts",
@@ -256661,7 +257117,7 @@
   },
   "src/pages/QuoteApprovalPage.tsx": {
    "path": "src/pages/QuoteApprovalPage.tsx",
-   "lines": 95,
+   "lines": 102,
    "exports": [
     "function QuoteApprovalPage"
    ],
@@ -264338,7 +264794,7 @@
   },
   "src/services/sicoob/orderService.ts": {
    "path": "src/services/sicoob/orderService.ts",
-   "lines": 347,
+   "lines": 401,
    "exports": [
     "const sicoobOrderService"
    ],
@@ -264366,6 +264822,14 @@
     {
      "table": "sicoob_orders",
      "op": "select"
+    },
+    {
+     "table": "sicoob_order_comments",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_comments",
+     "op": "insert,select"
     }
    ],
    "table_cols": {
@@ -264388,6 +264852,9 @@
     "profiles": [
      "full_name",
      "user_id"
+    ],
+    "sicoob_order_comments": [
+     "order_id"
     ]
    },
    "rpc": [
@@ -264401,6 +264868,7 @@
     "sicoob-reorder"
    ],
    "errors": [
+    "Conteúdo do comentário é obrigatório",
     "Informe uma justificativa de escalação com ao menos 10 caracteres.",
     "O servidor não confirmou a revalidação segura da recompra.",
     "O status atual é obrigatório para evitar uma atualização concorrente.",
@@ -265538,7 +266006,7 @@
   },
   "src/types/sicoob/orders.ts": {
    "path": "src/types/sicoob/orders.ts",
-   "lines": 158,
+   "lines": 172,
    "exports": [
     "type OrderStatus",
     "interface StatusConfig",
@@ -265552,7 +266020,8 @@
     "interface SicoobOrderShipment",
     "interface SicoobBudget",
     "interface SicoobApprovalRequest",
-    "interface SicoobOrderItemLog"
+    "interface SicoobOrderItemLog",
+    "interface SicoobOrderComment"
    ],
    "enums": [
     {
@@ -281853,6 +282322,10 @@
    "path": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
    "lines": 194
   },
+  "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql": {
+   "path": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
+   "lines": 67
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -292153,6 +292626,17 @@
     "mostra erro quando a atualização de status falha"
    ]
   },
+  "tests/hooks/sicoob/useSicoobOrderComments.test.tsx": {
+   "path": "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "tests": [
+    "useSicoobOrderComments (PLB-40)",
+    "busca comentários do sicoobOrderService quando há pedido",
+    "não consulta sem id do pedido",
+    "envia o comentário com o autor autenticado e invalida o cache"
+   ]
+  },
   "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx": {
    "path": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
    "lines": 126,
@@ -292621,6 +293105,18 @@
     "invoke("
    ]
   },
+  "tests/lib/conflict-version-error.test.ts": {
+   "path": "tests/lib/conflict-version-error.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "mensagemDeConflitoDeVersao",
+    "devolve a frase da RPC quando o código é 40001",
+    "usa o texto padrão quando o conflito vem sem mensagem",
+    "ignora erros que não são conflito de versão",
+    "ehConflitoDeVersao reconhece só o 40001"
+   ]
+  },
   "tests/lib/connection-error-copy.test.ts": {
    "path": "tests/lib/connection-error-copy.test.ts",
    "lines": 85,
@@ -292789,6 +293285,19 @@
     "não coalesca o mesmo evento para paths diferentes",
     "recordDevRouteTelemetry — resiliência",
     "engole erro da RPC (não rejeita)"
+   ]
+  },
+  "tests/lib/edge-function-error.test.ts": {
+   "path": "tests/lib/edge-function-error.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "interpretarErroDeFuncao",
+    "usa a mensagem que a edge escreveu no corpo",
+    "devolve o status junto para a tela decidir recarregar",
+    "cai no texto padrão quando o corpo não é JSON",
+    "preserva erro sem contexto",
+    "usa o texto padrão para objeto vazio"
    ]
   },
   "tests/lib/error-kind-inference.test.ts": {
@@ -298908,7 +299417,7 @@
   },
   "tests/services/sicoobOrderService.test.ts": {
    "path": "tests/services/sicoobOrderService.test.ts",
-   "lines": 323,
+   "lines": 391,
    "is_test": true,
    "rule_comments": [
     "* Builder minimo do PostgREST: a cadeia termina no segundo `.order()`. */",
@@ -298938,7 +299447,11 @@
     "nao consulta profiles quando nenhum log tem autor",
     "sicoobOrderService.listOrders — filtro de urgências",
     "“Ver Urgências” só lista pedidos em etapa de aprovação",
-    "o filtro %s continua sem recorte de etapa"
+    "o filtro %s continua sem recorte de etapa",
+    "sicoobOrderService — comentários do pedido (PLB-40)",
+    "lista comentários da tabela sicoob_order_comments, não order_comments",
+    "grava o comentário em sicoob_order_comments com o autor e o pedido corretos",
+    "recusa comentário vazio sem tocar o banco"
    ]
   },
   "tests/services/sicoobStatsCompetence.test.ts": {
@@ -299130,7 +299643,7 @@
   },
   "tests/sicoob/order-comments-accessibility.test.tsx": {
    "path": "tests/sicoob/order-comments-accessibility.test.tsx",
-   "lines": 48,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "comentários do pedido acessíveis",
@@ -300219,10 +300732,53 @@
   }
  },
  "git": {
-  "sha": "9692fea76caa5799c39e5ce1e3e347b3b88d35ad",
+  "sha": "dea24443465d519ccff078acfdb7845702409fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "dea2444",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)",
+    "files": [
+     "src/hooks/useDiscountApproval.ts",
+     "src/lib/conflict-version-error.ts",
+     "src/lib/edge-function-error.ts",
+     "src/pages/QuoteApprovalPage.tsx",
+     "tests/lib/conflict-version-error.test.ts",
+     "tests/lib/edge-function-error.test.ts"
+    ]
+   },
+   {
+    "sha": "23dbd3a",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): remover --depth=1 do fetch de origin/main no gate de AGENTS.md (#893)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/agentes/github-ci.md"
+    ]
+   },
+   {
+    "sha": "866f890",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): comentarios do pedido Sicoob em tabela propria (PLB-40) (#892)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "src/components/sicoob/orders/OrderCommentsTab.tsx",
+     "src/hooks/sicoob/useSicoobOrderComments.ts",
+     "src/integrations/supabase/types.ts",
+     "src/services/sicoob/orderService.ts",
+     "src/types/sicoob/orders.ts",
+     "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
+     "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
+     "tests/services/sicoobOrderService.test.ts",
+     "tests/sicoob/order-comments-accessibility.test.tsx"
+    ]
+   },
    {
     "sha": "9692fea",
     "date": "2026-12-11",
@@ -300587,119 +301143,87 @@
      "src/components/kit-builder/SelectedItemsBadges.tsx",
      "tests/components/kit-builder/KitBuilderComponents.test.tsx"
     ]
-   },
-   {
-    "sha": "8a19f1e",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat: sinais de recompra na lista de pedidos do Sicoob (#873)",
-    "files": [
-     "src/pages/sicoob/orders/OrdersPage.tsx",
-     "src/pages/sicoob/orders/tsconfig.probe.41777.json",
-     "tests/sicoob/predictor-recompra-montado.test.ts"
-    ]
-   },
-   {
-    "sha": "828ac67",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "test(pricing): reativa cobertura de markup default quando o payload nao traz markup (QA-08) (#872)",
-    "files": [
-     "tests/lib/personalization/adapters/price-response.adapter.test.ts"
-    ]
-   },
-   {
-    "sha": "ede6fba",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(orfaos): corrige 3 afirmacoes falsas e cobre os 4 componentes que faltavam (#863)",
-    "files": [
-     "docs/RECUPERACAO/lote-arquivos-soltos.md",
-     "docs/execucao/auditoria-pendencias-2026-12-05/README.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    12
+    13
    ],
    [
     "src/lib/rbac/route-matrix.ts",
     2
    ],
    [
-    "src/pages/sicoob/orders/OrdersPage.tsx",
-    2
-   ],
-   [
-    "src/hooks/useCatalogState.ts",
+    "src/hooks/useDiscountApproval.ts",
     1
    ],
    [
-    "src/lib/catalog-url-aliases.ts",
+    "src/lib/conflict-version-error.ts",
     1
    ],
    [
-    "tests/lib/catalog-url-aliases.test.ts",
+    "src/lib/edge-function-error.ts",
     1
    ],
    [
-    "src/components/mobile/SmartMobileNav.tsx",
+    "src/pages/QuoteApprovalPage.tsx",
     1
    ],
    [
-    "src/lib/navigation/mobile-nav-roles.ts",
+    "tests/lib/conflict-version-error.test.ts",
     1
    ],
    [
-    "tests/lib/mobile-nav-roles.test.ts",
+    "tests/lib/edge-function-error.test.ts",
     1
    ],
    [
-    "tests/lib/rbac/route-matrix-consistency.test.ts",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/components/sicoob/orders/OrderDestinationDistributionCard.tsx",
+    "docs/agentes/github-ci.md",
     1
    ],
    [
-    "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     1
    ],
    [
-    "src/hooks/sicoob/useOrderItemDistribution.ts",
+    "src/components/sicoob/orders/OrderCommentsTab.tsx",
     1
    ],
    [
-    "src/lib/sicoob/orderDistribution.ts",
+    "src/hooks/sicoob/useSicoobOrderComments.ts",
     1
    ],
    [
-    "src/services/sicoob/orderDistributionService.ts",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
+    "src/services/sicoob/orderService.ts",
     1
    ],
    [
-    "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "src/types/sicoob/orders.ts",
     1
    ],
    [
-    "tests/lib/order-distribution.test.ts",
+    "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
     1
    ],
    [
-    "package.json",
+    "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
     1
    ],
    [
-    "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+    "tests/services/sicoobOrderService.test.ts",
+    1
+   ],
+   [
+    "tests/sicoob/order-comments-accessibility.test.tsx",
     1
    ]
   ]

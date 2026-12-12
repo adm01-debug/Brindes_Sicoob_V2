@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9692fea76caa5799c39e5ce1e3e347b3b88d35ad",
+  "commit": "dea24443465d519ccff078acfdb7845702409fca",
   "branch": "main",
-  "data_commit": "2026-12-11T23:23:46-03:00",
+  "data_commit": "2026-12-12T00:50:19-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "dea2444",
+    "data": "2026-12-12",
+    "assunto": "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)"
+   },
+   {
+    "sha": "23dbd3a",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): remover --depth=1 do fetch de origin/main no gate de AGENTS.md (#893)"
+   },
+   {
+    "sha": "866f890",
+    "data": "2026-12-12",
+    "assunto": "feat(sicoob): comentarios do pedido Sicoob em tabela propria (PLB-40) (#892)"
+   },
    {
     "sha": "9692fea",
     "data": "2026-12-11",
@@ -116,24 +131,9 @@
     "sha": "d7e46d8",
     "data": "2026-12-11",
     "assunto": "feat(simulador): alerta de estoque passa a usar o estoque real do catalogo (#874)"
-   },
-   {
-    "sha": "f26d364",
-    "data": "2026-12-11",
-    "assunto": "fix(onboarding): ancora o tour em clientes e notificacoes (FE-172) (#870)"
-   },
-   {
-    "sha": "6b611e0",
-    "data": "2026-12-11",
-    "assunto": "docs(lacunas): reconcilia 22 status com o codigo e fecha DB-43 no ledger real (#862)"
-   },
-   {
-    "sha": "5bcd87f",
-    "data": "2026-12-11",
-    "assunto": "fix(kit): previsao de fechamento ignora reposicao com data vencida (SIC-091) (#868)"
    }
   ],
-  "arquivos_mudados_7d": 1178,
+  "arquivos_mudados_7d": 1186,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/pages/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,10 +207,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 15
    },
    {
@@ -222,12 +218,16 @@
     "mudancas": 13
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 13
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
@@ -238,16 +238,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/EDGE_FUNCTIONS.md",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
    },
@@ -290,22 +286,26 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 6
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "github-actions[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5916,
-  "arquivos_codigo": 3680,
-  "linhas_codigo": 570931,
+  "arquivos_total": 5923,
+  "arquivos_codigo": 3686,
+  "linhas_codigo": 571448,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 132,
   "modulos": 148,
   "componentes": 1244,
-  "hooks": 433,
+  "hooks": 434,
   "edge_functions": 113,
-  "tabelas": 314,
-  "migrations": 730,
+  "tabelas": 315,
+  "migrations": 731,
   "cron_jobs": 45,
-  "testes": 1224,
+  "testes": 1227,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 980
@@ -835,16 +835,16 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 347,
-   "linhas": 52764
+   "arquivos": 348,
+   "linhas": 52837
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14241
+   "linhas": 14301
   },
   "src/lib": {
-   "arquivos": 187,
-   "linhas": 25048
+   "arquivos": 189,
+   "linhas": 25123
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 217,
-   "linhas": 57498
+   "linhas": 57505
   },
   "src/routes": {
    "arquivos": 9,
@@ -860,7 +860,7 @@
   },
   "src/services": {
    "arquivos": 37,
-   "linhas": 5296
+   "linhas": 5350
   },
   "src/stores": {
    "arquivos": 6,
@@ -876,7 +876,7 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 4006
+   "linhas": 4020
   },
   "src/utils": {
    "arquivos": 34,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 202,
-   "linhas": 22168
+   "arquivos": 203,
+   "linhas": 22245
   },
   "tests/integration": {
    "arquivos": 3,
@@ -979,8 +979,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 118,
-   "linhas": 12486
+   "arquivos": 120,
+   "linhas": 12574
   },
   "tests/load": {
    "arquivos": 1,
@@ -1040,7 +1040,7 @@
   },
   "tests/services": {
    "arquivos": 20,
-   "linhas": 2374
+   "linhas": 2442
   },
   "tests/settings": {
    "arquivos": 1,
@@ -1056,7 +1056,7 @@
   },
   "tests/sicoob": {
    "arquivos": 11,
-   "linhas": 696
+   "linhas": 697
   },
   "tests/sicoob-frete-tarifa-real-plb09.test.ts": {
    "arquivos": 1,
@@ -1122,7 +1122,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14130
+   "linhas": 14190
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

@@ -3921,7 +3921,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -4265,7 +4265,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -7668,6 +7668,7 @@
     "scheduled_exports",
     "sicoob_approval_requests",
     "sicoob_order_artwork_versions",
+    "sicoob_order_comments",
     "sicoob_order_history",
     "sicoob_order_invoices",
     "sicoob_order_item_logs",
@@ -10034,6 +10035,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",
@@ -10085,7 +10087,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 164
   },
   {
    "protegida": true,
@@ -10218,6 +10220,7 @@
     "quotes",
     "role_permissions",
     "seller_discount_limits",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",
@@ -10265,7 +10268,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -10394,6 +10397,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",
@@ -10445,7 +10449,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 164
   },
   {
    "protegida": true,
@@ -10593,6 +10597,7 @@
     "limit_increase_requests",
     "profiles",
     "sicoob_approval_requests",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",
@@ -10981,6 +10986,7 @@
     "quotes",
     "role_permissions",
     "seller_discount_limits",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",
@@ -11028,7 +11034,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -12403,7 +12409,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -12674,7 +12680,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -13098,6 +13104,7 @@
    "hooks_locais": [],
    "tabelas": [
     "profiles",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_order_shipments",
@@ -13166,6 +13173,7 @@
     "cooperativas",
     "postos_atendimento",
     "profiles",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",
@@ -13236,7 +13244,6 @@
     "useMutation",
     "useNavigate",
     "useOpenOrderIncident",
-    "useOrderComments",
     "useOrderDetailController",
     "useOrderIncidents",
     "useOrderInvoices",
@@ -13258,6 +13265,7 @@
     "useRelatedProducts",
     "useShipmentForm",
     "useSicoobOrder",
+    "useSicoobOrderComments",
     "useSicoobOrderDetails",
     "useSicoobOrderHistory",
     "useSicoobOrderItems",
@@ -13283,7 +13291,6 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOpenOrderIncident",
-    "useOrderComments",
     "useOrderIncidents",
     "useOrderInvoices",
     "useOrderItemDistributionBalance",
@@ -13299,6 +13306,7 @@
     "useProducts",
     "useRelatedProducts",
     "useSicoobOrder",
+    "useSicoobOrderComments",
     "useSicoobOrderDetails",
     "useSicoobOrderHistory",
     "useSicoobOrderItems",
@@ -13334,6 +13342,7 @@
     "profiles",
     "sicoob_approval_requests",
     "sicoob_order_artwork_versions",
+    "sicoob_order_comments",
     "sicoob_order_history",
     "sicoob_order_incident_events",
     "sicoob_order_incidents",
@@ -13393,7 +13402,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 154
+   "arquivos_puxados": 155
   },
   {
    "protegida": true,
@@ -13442,6 +13451,7 @@
     "cooperativas",
     "postos_atendimento",
     "profiles",
+    "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",

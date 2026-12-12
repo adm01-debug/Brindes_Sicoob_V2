@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9692fea76c` · branch `main` · 2026-12-12 03:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dea2444346` · branch `main` · 2026-12-12 06:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -277,6 +277,7 @@
 | `sicoob_kit_quote_requests` | enabled | authenticated: actor_id = auth.uid() | — | — | — |
 | `sicoob_manager_audit` | enabled | public: auth.uid() = manager_id<br>public: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `sicoob_order_artwork_versions` | enabled | authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
+| `sicoob_order_comments` | enabled | authenticated: EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)<br>anon: false | authenticated: author_id = auth.uid() AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)<br>anon: false | authenticated: author_id = auth.uid()<br>anon: false | authenticated: author_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'dev'::app_role)<br>anon: false |
 | `sicoob_order_history` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role) OR EXISTS (SELECT 1 FROM public.sicoob_orders <br>authenticated: public.sicoob_current_actor_can_read_order(order_id) | public: auth.uid() = user_id | — | — |
 | `sicoob_order_incident_events` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.sicoob_order_incidents i WHERE i.id = incident_id AND public.sicoob_current_actor_can_read_orde | — | — | — |
 | `sicoob_order_incidents` | enabled | authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
@@ -315,8 +316,7 @@
 | `user_filter_presets` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `user_known_devices` | enabled | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `user_onboarding` | enabled | public: auth.uid() = user_id<br>public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() |
-| `user_passkeys` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
-| … +15 linhas — lista completa em `context.json` | | | | | |
+| … +16 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
@@ -1346,6 +1346,7 @@ Middleware matcher (Next.js): nenhum
 | `sicoob_order_incident_events` | `created_at` |
 | `sicoob_campaigns` | `created_at`, `created_by`, `updated_at` |
 | `sicoob_order_item_destinations` | `created_at`, `created_by`, `updated_at` |
+| `sicoob_order_comments` | `created_at`, `updated_at` |
 | `admin_audit_log_default` | `created_at` |
 | `admin_audit_log_y2024` | `created_at` |
 | `admin_audit_log_y2025` | `created_at` |

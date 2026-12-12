@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1224,
+ "total": 1227,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 988
+  "unit": 991
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 943
+   "arquivos": 946
   },
   {
    "padrao": "e2e/",
@@ -5688,6 +5688,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/hooks/sicoob/useSicoobOrderComments.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
    "tipo": "unit",
    "linhas": 126,
@@ -7458,6 +7467,15 @@
    "casos": 15
   },
   {
+   "arquivo": "tests/lib/conflict-version-error.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/lib/conflict-version-error.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/lib/connection-error-copy.test.ts",
    "tipo": "unit",
    "linhas": 85,
@@ -7511,6 +7529,15 @@
     "src/lib/access/dev-route-telemetry.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/lib/edge-function-error.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/lib/edge-function-error.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/lib/error-kind-inference.test.ts",
@@ -10127,11 +10154,11 @@
   {
    "arquivo": "tests/services/sicoobOrderService.test.ts",
    "tipo": "unit",
-   "linhas": 323,
+   "linhas": 391,
    "testa": [
     "src/services/sicoob/orderService.ts"
    ],
-   "casos": 18
+   "casos": 21
   },
   {
    "arquivo": "tests/services/sicoobStatsCompetence.test.ts",
@@ -10259,7 +10286,7 @@
   {
    "arquivo": "tests/sicoob/order-comments-accessibility.test.tsx",
    "tipo": "unit",
-   "linhas": 48,
+   "linhas": 49,
    "testa": [
     "src/components/sicoob/orders/OrderCommentsTab.tsx"
    ],
@@ -11141,6 +11168,7 @@
   "src/hooks/sicoob/useDeliveryReceiptEvents.ts": 1,
   "src/hooks/sicoob/useSicoobBudget.ts": 1,
   "src/hooks/sicoob/useSicoobOrder.ts": 1,
+  "src/hooks/sicoob/useSicoobOrderComments.ts": 1,
   "src/hooks/simulator/useScenarioComparison.ts": 1,
   "src/hooks/simulator/useSimulatorWizard.ts": 3,
   "src/hooks/simulator/useUndoRedo.ts": 1,
@@ -11299,11 +11327,13 @@
   "src/lib/catalog-filter-state.ts": 1,
   "src/lib/catalog-url-aliases.ts": 1,
   "src/lib/cloud-status.ts": 2,
+  "src/lib/conflict-version-error.ts": 1,
   "src/lib/connection-error-copy.ts": 1,
   "src/lib/crm-db.ts": 4,
   "src/lib/crm/client-export.ts": 1,
   "src/lib/crm/client-sort.ts": 1,
   "src/lib/date-utils.ts": 2,
+  "src/lib/edge-function-error.ts": 1,
   "src/lib/error-kind-inference.ts": 1,
   "src/lib/error-reporter.ts": 1,
   "src/lib/external-db-prewarm.ts": 1,

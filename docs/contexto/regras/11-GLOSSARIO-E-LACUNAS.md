@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9692fea76c` · branch `main` · 2026-12-12 03:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dea2444346` · branch `main` · 2026-12-12 06:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -268,6 +268,7 @@
 | `sicoob_kit_quote_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `sicoob_manager_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sicoob_order_artwork_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `sicoob_order_comments` | Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders. | 12 colunas | migration |
 | `sicoob_order_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sicoob_order_incident_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_order_incidents` | PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao. | 17 colunas | migration |
@@ -306,8 +307,7 @@
 | `user_filter_presets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `user_known_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `user_onboarding` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `user_passkeys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| … +243 linhas — lista completa em `context.json` | | | |
+| … +244 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -638,7 +638,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 281/315 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
+- 281/316 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

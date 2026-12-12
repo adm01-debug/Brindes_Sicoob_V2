@@ -11,17 +11,17 @@
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (321)",
+   "src/hooks (322)",
    "src/components (67)",
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (187)",
+   "src/lib (189)",
    "src/services (37)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (943)",
+   "tests/ (946)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)",
+   "fix(ci): remover --depth=1 do fetch de origin/main no gate de AGENTS.md (#893)",
+   "feat(sicoob): comentarios do pedido Sicoob em tabela propria (PLB-40) (#892)",
    "feat(fe022): deep links do catalogo reconhecem q/categoria/fornecedor/sort (#900)",
-   "docs(lacunas): fecha 7 itens que ja existiam no codigo (ADM-09, ADM-48, FE-080, PLC-51, SIC-003, SIC-029, SIC-048) (#899)",
-   "feat(fe173): navegacao mobile com os atalhos Sicoob por papel (#898)",
-   "feat(adm13): matriz RBAC cobre todas as rotas montadas no roteador (#897)",
-   "feat(sicoob): distribuição manual de destino por item (PLB-23/SIC-023) (#885)"
+   "docs(lacunas): fecha 7 itens que ja existiam no codigo (ADM-09, ADM-48, FE-080, PLC-51, SIC-003, SIC-029, SIC-048) (#899)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

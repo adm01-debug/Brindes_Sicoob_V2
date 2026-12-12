@@ -15099,7 +15099,7 @@
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useAuth",
-    "useOrderComments"
+    "useSicoobOrderComments"
    ],
    "tabelas": [],
    "edges": [],
@@ -19067,7 +19067,7 @@
     "QuoteApprovalPage"
    ],
    "export_default": "QuoteApprovalPage",
-   "linhas": 95,
+   "linhas": 102,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteApprovalToken"

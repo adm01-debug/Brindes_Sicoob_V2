@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 433,
+ "total": 434,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -3112,7 +3112,7 @@
     "useOrderLogistics"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 11,
    "usado_por_arquivos": [
     "src/components/orders/OrderAuditTimeline.tsx",
     "src/components/orders/OrderComments.tsx",
@@ -3120,7 +3120,6 @@
     "src/components/orders/OrderInvoicesManager.tsx",
     "src/components/orders/OrderLogisticsTracking.tsx",
     "src/components/sicoob/orders/OrderAuditTimeline.tsx",
-    "src/components/sicoob/orders/OrderCommentsTab.tsx",
     "src/components/sicoob/orders/OrderInvoicesTab.tsx",
     "src/components/sicoob/orders/OrderPaymentsTab.tsx",
     "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
@@ -3993,6 +3992,29 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/sicoob/orders/OrderDetailPage.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/sicoob/useSicoobOrderComments.ts",
+   "hooks_exportados": [
+    "useSicoobOrderComments"
+   ],
+   "linhas": 62,
+   "dominio": "hooks/sicoob",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/sicoob/orders/OrderCommentsTab.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -5863,7 +5885,7 @@
    "hooks_exportados": [
     "useDiscountApproval"
    ],
-   "linhas": 373,
+   "linhas": 384,
    "dominio": "hooks",
    "tabelas": [
     "admin_audit_log",

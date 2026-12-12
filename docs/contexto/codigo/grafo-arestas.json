@@ -7882,7 +7882,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/contexts/AuthContext.tsx",
-   "src/hooks/orders/extensions/index.ts",
+   "src/hooks/sicoob/useSicoobOrderComments.ts",
    "src/lib/utils.ts",
    "src/services/OrderService.ts",
    "src/types/orders.ts"
@@ -8942,6 +8942,11 @@
    "src/hooks/orders/require-order-id.ts",
    "src/services/sicoob/orderService.ts"
   ],
+  "src/hooks/sicoob/useSicoobOrderComments.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/services/sicoob/orderService.ts"
+  ],
   "src/hooks/sicoob/useSicoobOrdersOptimistic.tsx": [
    "src/services/sicoob/orderService.ts",
    "src/types/sicoob/orders.ts"
@@ -9284,6 +9289,7 @@
   "src/hooks/useDiscountApproval.ts": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/conflict-version-error.ts",
    "src/lib/security/rls-denial-logger.ts"
   ],
   "src/hooks/useDropboxFiles.ts": [
@@ -11293,7 +11299,8 @@
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useQuoteApprovalToken.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/edge-function-error.ts"
   ],
   "src/pages/QuoteBuilderPage.tsx": [
    "src/components/common/UnsavedChangesDialog.tsx",
@@ -13268,6 +13275,7 @@
   ],
   "src/services/sicoob/orderService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
    "src/lib/sicoob/sla-cycle.ts",
    "src/services/sicoob/reorderIdempotency.ts",
    "src/types/sicoob/orders.ts"

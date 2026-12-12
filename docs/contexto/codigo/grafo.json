@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2457,
- "arestas": 10127,
+ "nos": 2460,
+ "arestas": 10133,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 488
+   "importado_por": 489
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 77
+   "importado_por": 79
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",

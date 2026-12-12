@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 730,
+ "migrations": 731,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -37232,6 +37232,168 @@
    "triggers": [
     "tr_protect_sicoob_order_artwork_version"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "sicoob_order_comments": {
+   "colunas": {
+    "attachments": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "author_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "author_role": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "content": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "edited_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_internal": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "order_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_orders"
+    },
+    "parent_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_comments"
+    },
+    "read_by": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_comments_delete_self_or_admin",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sicoob_comments_deny_anon",
+     "comando": "all",
+     "para": "anon",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sicoob_comments_insert_in_order_scope",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sicoob_comments_select_in_order_scope",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sicoob_comments_update_self",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_sicoob_order_comments_author",
+     "colunas": "author_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_sicoob_order_comments_order",
+     "colunas": "order_id, created_at",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "author_id->auth",
+    "order_id->sicoob_orders",
+    "parent_id->sicoob_order_comments"
+   ],
+   "criada_em": "20261212200000_plb40_sicoob_order_comments.sql",
+   "colunas_types": {
+    "attachments": "Json | null",
+    "author_id": "string",
+    "author_role": "string | null",
+    "content": "string",
+    "created_at": "string",
+    "edited_at": "string | null",
+    "id": "string",
+    "is_internal": "boolean",
+    "order_id": "string",
+    "parent_id": "string | null",
+    "read_by": "Json | null",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
