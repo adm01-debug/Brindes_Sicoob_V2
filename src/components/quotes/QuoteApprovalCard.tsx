@@ -80,14 +80,14 @@ function CommercialTerms({ paymentTerms, deliveryTime, shippingCost, notes }: Pi
 }
 
 /** EDG-29: devolve ao cliente a observação que ele mesmo registrou ao responder. */
-function ResponseBlock({ isResponded, response, notes }: Pick<QuoteApprovalCardProps, "isResponded" | "response" | "responseNotes">) {
+function ResponseBlock({ isResponded, response, responseNotes }: Pick<QuoteApprovalCardProps, "isResponded" | "response" | "responseNotes">) {
   if (!isResponded) return null;
-  if (!response && !notes) return null;
+  if (!response && !responseNotes) return null;
   const label = response === "approved" ? "aprovado" : response === "rejected" ? "recusado" : "registrada";
   return (
     <div className="rounded-lg border p-4 text-sm" aria-label="Sua resposta">
       <p className="font-medium">Sua resposta: {label}</p>
-      {notes && <p className="mt-1 text-muted-foreground">{notes}</p>}
+      {responseNotes && <p className="mt-1 text-muted-foreground">{responseNotes}</p>}
     </div>
   );
 }
@@ -138,7 +138,7 @@ export function QuoteApprovalCard(props: QuoteApprovalCardProps) {
             <Clock className="h-4 w-4" /> Válido até {new Date(validUntil).toLocaleDateString("pt-BR")}
           </p>
         )}
-        <ResponseBlock isResponded={isResponded} response={response} notes={responseNotes} />
+        <ResponseBlock isResponded={isResponded} response={response} responseNotes={responseNotes} />
         <SellerContactBlock seller={seller} />
         {!isResponded && (onApprove || onReject) && (
           <div className="grid grid-cols-2 gap-3 pt-2">
