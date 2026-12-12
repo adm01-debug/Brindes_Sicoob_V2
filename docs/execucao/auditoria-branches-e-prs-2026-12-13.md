@@ -94,3 +94,62 @@ substituída na `main` por implementação mais completa. Toda branch ficou pres
 
 Resultado: **46 → 21 branches** (as 16 restantes têm PR aberta; `main`, `contexto`, `computador_local`,
 `automation/inventario-estado` e uma do dependabot ficam por serem espelho ou rotina).
+## Terceira passagem — 30 refs remotas em 2026-12-13 (auditoria fechada)
+
+Medição confiável é `git for-each-ref refs/remotes/origin` (**30 refs** nesta data). `git branch -r`
+devolveu 686 entradas nesta sessão e não serve para contar branches. `git branch --remote` lista
+referências fantasmas de fetches interrompidos.
+
+Estado medido (`git merge-base --is-ancestor origin/<b> origin/main`):
+
+| Situação | Quantidade | Detalhe |
+|---|---:|---|
+| Incorporadas na `main` | 3 | `main`, `origin`, `computador_local` |
+| Trabalho recuperado em PR aberta desta sessão | 24 | #907, #911–#921 |
+| Rotina automática | 1 | `automation/inventario-estado` |
+| Espelho antigo | 1 | `contexto` (522 commits, história não relacionada) |
+| Dependabot (regra 8) | 1 | `dependabot/github_actions/github/codeql-action/autobuild-4.39.5` |
+
+### Três branches sem PR — conferidas byte a byte
+
+**`claude/chore-etapa9-arquiva-14-migrations-superadas-261209-2330`** (`6b409bf54`, 09/12 23:30).
+Arquiva 14 migrations em `migrations_archive/2026-12/`, cria o `README.md` do archive e o documento
+`docs/execucao/evidencias/SUPERADAS_CURADAS_etapa9_261209.md`, e mexe em `migrations_manifest.json` e
+`tests/scripts/check-migration-immutability.test.ts`. **Conteúdo absorvido integralmente pela #918**:
+os 15 nomes arquivados são o mesmo conjunto (`comm -23` vazio nos dois sentidos), e
+`SUPERADAS_CURADAS_etapa9_261209.md`, `migrations_archive/2026-12/README.md` e `migrations_manifest.json`
+são **idênticos** (`git diff --quiet` entre os blobs). Não há nada exclusivo a recuperar.
+
+**`claude/fix-sic051-idempotencia-edicao-261212-2100`** (`ef99846d2`, 12/12 21:00). Diff contra a #913
+restrito aos arquivos da feature (`quote-edit-key.ts`, `useQuoteBuilderState.ts`, `useQuotes.ts`,
+`QuoteService.ts`, `quote-edit-key.test.ts`, migration `20261212250000`): **zero**. A única diferença é
+`src/integrations/supabase/types.ts` com 59 linhas a menos — a branch de 21:00 não tem os tipos de PLB-18
+e PLB-40 que entraram na `main` depois das 06:40. É a mesma entrega com base mais velha.
+
+**`claude/feat-plb43-conciliacao-tripla-261212-2135`** (`776a55c0f`, 12/12 21:35). Diff contra a #914
+restrito aos arquivos da feature (`budgetCloseBlockers.ts`, `BudgetsTab.tsx`, `GestorAuditPage.tsx`,
+`budgetService.ts`, `budget-close-blockers.test.ts`, `sicoobBudgetService.test.ts`, migration
+`20261212240000`): **zero** — inclusive o commit `test(plb43)`, que a #914 já traz.
+
+### Branches regressivas que ficaram atrás da `main`
+
+Duas branches de 13/12 foram abertas de uma base anterior a merges do mesmo dia e por isso **apagam**
+trabalho se comparadas à `main`. Elas não são a versão correta do trabalho:
+
+| Branch | SHA | Sintoma | Versão correta |
+|---|---|---|---|
+| `claude/fix-sic026-alcada-orcamento-261213-0100` | `94bd659b3` | diff contra a `main` remove 1485 linhas (`20261212230000_plb18`, `QuoteItemArtVersionsPanel`, `useQuoteItemArtVersions`, `quoteItemArtVersionService`, `conflict-version-error`, `edge-function-error`) | `claude/feat-sic026-alcada-orcamento-261212-0650` (`08afd58b1`, 2 commits), na #915 |
+| `claude/chore-etapa9-arquiva-14-migrations-superadas-261209-2330` | `6b409bf54` | mesma natureza, porém **sem** perda de conteúdo: comparado com a #918 os arquivos são idênticos | #918 |
+
+Prova da absorção do SIC-026: o worktree da #915 tem `tests/scenarios/quote-pa-alcada.scenario.mjs` com
+147 linhas, incluindo o `CREATE TYPE public.quote_status` do segundo commit (`08afd58b1`), e a migration
+`20261213010000_sic026_alcada_no_orcamento.sql`.
+
+### O que sobra de propósito
+
+- `automation/inventario-estado` é gerado por `.github/workflows/inventario-estado-semanal.yml`; os
+  arquivos `inventario/estado/*.json` já existem na `main` e são reescritos pela rotina. Não é trabalho
+  manual perdido.
+- `dependabot/...codeql-action/autobuild-4.39.5` é bump de workflow — regra 8 do fluxo do projeto: não é
+  mergeado por agente.
+- `contexto` é espelho de história não relacionada (522 commits); não entra em PR.

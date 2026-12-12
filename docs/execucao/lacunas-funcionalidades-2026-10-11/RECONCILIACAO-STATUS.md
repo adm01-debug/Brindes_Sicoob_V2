@@ -52,6 +52,14 @@ Cada linha foi conferida no código desta `main`, não só no texto.
 | `DB-21` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | `DROP` das três tabelas legadas pendente = parcial. |
 | `QA-54` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | desregistro dos runners pendente = parcial. |
 
+## Medido contra o banco em 13/12/2026 — 1 registro
+
+| ID | CSV antes → depois | Anexo | Prova medida em produção (`cfmzkthhgliqelozlmwu`) |
+|---|---|---|---|
+| `SIC-022` | PARCIAL → **RESOLVIDO** | RESOLVIDO (já estava) | Ledger com `20261122120000_pa_budget_full_lifecycle`; `public.pa_budget_entries` com 6 linhas; `pa_budget_close_competence` e `pa_budget_reconcile` presentes — o reconciliador confronta o agregado de `pa_budgets` por estado (reservado/comprometido/consumido) contra o livro; `trg_pa_budget_entries_competencia`, `trg_pa_budget_entries_imutavel` e `trg_recalc_pa_budget_states` com `tgenabled = O`. A tabela citada no texto do anexo (`pa_budget_audit`) **não existe**; a trilha auditável é `public.sicoob_budget_audit`, que existe. |
+
+O CSV já trazia o veredito `RESOLVIDO` e a prova de 05/12/2026; o que faltava era a coluna `status`, que continuava `PARCIAL` e por isso contava como pendência na fila.
+
 ## Histórico preservado (148)
 
 Status canônico à esquerda; à direita, o que o texto do anexo ainda diz. Nenhuma linha aqui é pendência nova:
