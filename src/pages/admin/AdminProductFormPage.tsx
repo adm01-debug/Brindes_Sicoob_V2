@@ -7,6 +7,7 @@ import { useState, useEffect, Suspense, type Dispatch, type SetStateAction } fro
 import { useParams, useNavigate } from 'react-router-dom';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { invokeExternalDbSingle, fetchPromobrindProductById, getProductImageUrl, getProductPrice, getProductStock, type PromobrindProduct } from '@/lib/external-db';
+import { CATALOG_MASTER_READ_ONLY } from '@/lib/external-db/bridge';
 import { useAuditLog } from '@/hooks/admin/useAuditLog';
 import { toast } from 'sonner';
 import { type ProductFormData } from '@/components/admin/products/ProductFormSchema';
@@ -27,7 +28,7 @@ const AuditHistory = lazyWithRetry(() => import('@/components/audit/AuditHistory
  * Os produtos são mantidos no Promo Gifts V4 e chegam aqui por sincronização,
  * então esta tela é de consulta — salvar aqui sempre terminava em 403.
  */
-const CATALOG_READ_ONLY = true;
+const CATALOG_READ_ONLY = CATALOG_MASTER_READ_ONLY;
 
 type EditableProduct = PromobrindProduct & Partial<Omit<ProductFormData, keyof PromobrindProduct>> & {
   videos?: string[] | null;

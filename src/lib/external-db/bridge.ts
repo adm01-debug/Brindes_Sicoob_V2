@@ -92,6 +92,14 @@ export async function invokeBatchBridge(queries: BatchQuery[]): Promise<BatchRes
 export const CATALOG_READ_ONLY_MESSAGE =
   'O catálogo é somente leitura aqui. A alteração precisa ser feita no sistema de origem do catálogo (Promo Gifts).';
 
+/**
+ * PLC-47 / EDG-05: o catálogo mestre é somente leitura por contrato
+ * (`_shared/external-db-config.ts` mantém `PERMISSIONS.products = ['select']`).
+ * Toda entrada de UI que leva ao cadastro de produto precisa declarar isso antes
+ * do clique — o formulário abre, mas não salva.
+ */
+export const CATALOG_MASTER_READ_ONLY = true;
+
 function isCatalogReadOnlyError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
   return /CATALOG_READ_ONLY/i.test(message);

@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Package, Palette, FolderOpen, Truck, Network, Plus } from "lucide-react";
+import { Package, Palette, FolderOpen, Truck, Network, Plus, Lock } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
@@ -56,12 +56,21 @@ export default function AdminCadastrosPage() {
             </div>
           </div>
           {activeTab === "products" && (
-            <Button asChild className="gap-2">
-              <Link to="/admin/cadastros/produtos/novo">
-                <Plus className="h-4 w-4" />
-                Cadastrar produto
-              </Link>
-            </Button>
+            <div className="flex items-center gap-2">
+              <span
+                className="text-xs text-muted-foreground inline-flex items-center gap-1"
+                title="O catálogo é mantido no Promo Gifts V4; alterações entram por sincronização."
+              >
+                <Lock className="h-3.5 w-3.5" />
+                Somente leitura (sincronizado)
+              </span>
+              <Button asChild className="gap-2" title="Abre a ficha para consulta, exportação e duplicação para orçamento — não salva no catálogo.">
+                <Link to="/admin/cadastros/produtos/novo">
+                  <Plus className="h-4 w-4" />
+                  Abrir ficha de produto
+                </Link>
+              </Button>
+            </div>
           )}
         </div>
 
