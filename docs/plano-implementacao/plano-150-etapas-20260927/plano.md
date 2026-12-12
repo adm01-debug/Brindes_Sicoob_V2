@@ -3786,4 +3786,4 @@ Todos os 282 IDs históricos (250 etapas e 32 melhorias) possuem destino explíc
 
 `plano.json` é a definição estruturada; Markdown e CSV são derivados. O checklist publicado é uma definição inicial: todas as marcações permanecem pendentes. Registrar execução e assinaturas em evidência separada vinculada ao ID, sem alterar a definição silenciosamente. O validador desta versão verifica o plano inicial, não autentica pessoas nem certifica o produto.
 
-Regerar: `python3 scripts/revisao/gerar-plano-150-20260927.py`. Conferir sem escrever: `python3 scripts/revisao/gerar-plano-150-20260927.py --check`. Mudança de escopo exige revisão da definição e de todos os derivados; manter histórico das decisões e avaliações anteriores.
+Regerar: `python3 docs/historico/scripts-revisao/gerar-plano-150-20260927.py`. Conferir sem escrever: `python3 docs/historico/scripts-revisao/gerar-plano-150-20260927.py --check`. Mudança de escopo exige revisão da definição e de todos os derivados; manter histórico das decisões e avaliações anteriores.

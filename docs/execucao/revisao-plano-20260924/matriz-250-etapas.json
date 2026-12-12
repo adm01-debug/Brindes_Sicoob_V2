@@ -368,7 +368,7 @@
       "src/hooks/useAutoSave.ts",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/pages/QuoteBuilderPage.tsx",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx"
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false
   },
@@ -398,7 +398,7 @@
       "src/hooks/useAutoSave.ts",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/pages/QuoteBuilderPage.tsx",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "vitest.config.ts",
       "docs/execucao/revisao-plano-20260924/checks.json"
     ],
@@ -415,7 +415,7 @@
       "src/hooks/useAutoSave.ts",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/pages/QuoteBuilderPage.tsx",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/hooks/useKitStockForecast.ts"
     ],
     "conclusao_integral_certificada": false
@@ -842,7 +842,7 @@
       "src/hooks/useAutoSave.ts",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/pages/QuoteBuilderPage.tsx",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/services/sicoob/orderService.ts",
       "src/services/sicoob/budgetService.ts",
       "supabase/migrations/20260922224500_convert_quote_to_sicoob_order.sql"
@@ -1275,7 +1275,7 @@
       "src/hooks/useAutoSave.ts",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/pages/QuoteBuilderPage.tsx",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "docs/execucao/revisao-plano-20260924/simular-conversao-pedido-sicoob.json",
       "docs/execucao/revisao-plano-20260924/simular-documentos-sicoob.json",
       "docs/execucao/revisao-plano-20260924/simular-consolidacao-sicoob.json",

@@ -774,7 +774,7 @@ Descontados esses 6, as branches **pós-re-raiz** deixam só **3 arquivos** dist
 | arquivo | veredito |
 |---|---|
 | `src/components/intelligence/TopCategoriesCard.tsx` | removido de propósito em `c3834edc4` ("órfão substituído por `TopProductFamiliesCard`"); `git grep` confirma que **nada na `main` o importa** |
-| `scripts/revisao/pendencias-2026-09-12.cenarios.tsx` | removido em `b391d84ec` ([#263](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/263)) |
+| `docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx` | removido em `b391d84ec` ([#263](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/263)) |
 | `20261106135500_fix_cleanup_old_notifications_drop.sql` e `20261117091000_pin_custom_kit_atomically.sql` | na `main` renumeradas, mesmo slug. A da `main` é **superconjunto**: a de `cleanup_old_notifications` acrescenta o `CREATE OR REPLACE` que preserva o hardening de ACL, ausente na da branch |
 
 ### Por que contagem de commit não serve para as refs antigas

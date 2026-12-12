@@ -85,7 +85,7 @@ Já detalhados em `lote-arquivos-soltos.md`. Os que aparecem só nas refs de sna
 
 ### Outros sem consumidor (7)
 
-`scripts/ci/validate-e2e-supabase-target.mjs`, `scripts/revisao/pendencias-2026-09-12.cenarios.tsx`,
+`scripts/ci/validate-e2e-supabase-target.mjs`, `docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx`,
 `tests/scenarios/e2e-supabase-target.mjs`, `tests/{hooks,lib,components,public-approval}/*` da suíte antiga,
 `.github/pull_request_template.md` (a `main` tem o seu em `.github/`),
 `.github/workflows/verify-supabase-management-token.yml` (workflow de verificação de token; a `main`

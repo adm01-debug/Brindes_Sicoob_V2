@@ -51,14 +51,14 @@ GRUPOS = {
     'ci': [ATUAL+'ci.json', ATUAL+'resumo-codeql.json', ATUAL+'testes-dirigidos.json', '.github/workflows/e2e.yml', '.github/workflows/codeql.yml', 'playwright.config.ts', 'e2e/routes/_factories.ts', 'e2e/flows/26-complete-flow.spec.ts'],
     'redacao': ['supabase/functions/_shared/catalog-redaction.ts', 'tests/functions/catalog-redaction.test.ts', 'supabase/functions/external-db-bridge/index.ts'],
     'metricas': ['src/services/sicoob/statsService.ts', 'src/pages/sicoob/orders/OrdersPage.tsx', 'src/pages/sicoob/orders/OrderDetailPage.tsx', 'src/pages/sicoob/GestorConsolidatedOrdersPage.tsx', 'src/components/sicoob/orders/LogisticsCommandCenter.tsx'],
-    'politica': ['supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql', 'supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql', ATUAL+'simulacoes.json', 'scripts/revisao/simular-pendencias-2026-09-12.py'],
+    'politica': ['supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql', 'supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql', ATUAL+'simulacoes.json', 'docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py'],
     'financeiro': ['src/pages/sicoob/orders/OrderDetailPage.tsx', 'src/hooks/orders/extensions/index.ts', 'src/hooks/orders/extensions/useOrderInvoices.ts', 'src/services/OrderService.ts', 'supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql'],
     'logistica': ['src/components/sicoob/orders/OrderLogisticsTab.tsx', 'src/services/sicoob/fulfillmentService.ts', 'supabase/migrations/20260912090000_sicoob_fulfillment.sql', 'tests/services/sicoobFulfillmentService.test.ts'],
     'organizacao': ['src/contexts/OrganizationContext.tsx', 'src/contexts/AuthContext.tsx'],
     'rotas': ['src/routes/config/public.ts', 'src/routes/config/products.ts', 'src/routes/config/quotes.ts', 'src/routes/config/admin.ts', 'src/pages/ResetPassword.tsx'],
     'busca': ['src/hooks/useSearch.ts', 'src/components/catalog/CatalogHeader.tsx', 'src/hooks/catalog/useCatalogSearchState.ts', 'tests/hooks/useSearch.test.ts'],
-    'armazenamento': ['src/stores/useRecentlyViewedStore.ts', 'src/contexts/AuthContext.tsx', 'scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx', ATUAL+'testes-dirigidos.json'],
-    'kit': ['src/hooks/useKitAutoSave.ts', 'src/hooks/useKitStockValidation.ts', 'src/components/kit-builder/KitSummary.tsx', 'src/hooks/useKitBuilder.ts', 'tests/hooks/useKitAutoSave.test.tsx', 'tests/hooks/useKitStockValidation.test.tsx', 'scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx', ATUAL+'testes-dirigidos.json'],
+    'armazenamento': ['src/stores/useRecentlyViewedStore.ts', 'src/contexts/AuthContext.tsx', 'docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx', ATUAL+'testes-dirigidos.json'],
+    'kit': ['src/hooks/useKitAutoSave.ts', 'src/hooks/useKitStockValidation.ts', 'src/components/kit-builder/KitSummary.tsx', 'src/hooks/useKitBuilder.ts', 'tests/hooks/useKitAutoSave.test.tsx', 'tests/hooks/useKitStockValidation.test.tsx', 'docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx', ATUAL+'testes-dirigidos.json'],
     'versoes': ['src/services/quotes/quoteVersionService.ts', 'src/hooks/useQuoteVersions.ts', 'supabase/migrations/20260912100000_quote_versioning_atomic.sql', 'supabase/migrations/20260912130000_quote_versioning_family_roots.sql', 'supabase/migrations/20260912150000_quote_versioning_cycle_lock.sql', EVID+'versionamento-orcamento-atomico.json', 'tests/services/quoteVersionService.test.ts'],
     'recompra': ['src/components/orders/OneClickReorder.tsx', 'src/services/sicoob/orderService.ts', 'src/routes/config/quotes.ts'],
     'eventos': ['supabase/migrations/20260912110000_sicoob_order_status_events.sql', 'src/services/sicoob/orderService.ts', EVID+'eventos-status-sicoob.json', 'tests/services/sicoobOrderService.test.ts'],
@@ -66,9 +66,9 @@ GRUPOS = {
     'distribuicao': ['supabase/migrations/20260503000002_sicoob_consolidation_logic.sql', 'src/pages/sicoob/GestorConsolidatedOrdersPage.tsx', 'supabase/migrations/20260912090000_sicoob_fulfillment.sql'],
     'desempenho': ['src/App.tsx', 'src/components/layout/AuthenticatedShell.tsx', '.lighthouserc.cjs', ATUAL+'ci.json'],
     'configuracao': ['supabase/config.toml', 'README.md', 'docs/README.md', 'docs/plano-implementacao/README.md'],
-    'revisao': [ATUAL+'atualizacoes.txt', 'docs/plano-implementacao/plano.json', 'scripts/revisao/gerar-revisao-2026-09-12.py'],
+    'revisao': [ATUAL+'atualizacoes.txt', 'docs/plano-implementacao/plano.json', 'docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py'],
 }
-GRUPOS['kit'].append('scripts/revisao/vitest-pendencias-2026-09-12.config.ts')
+GRUPOS['kit'].append('docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts')
 
 
 def ler(path):
@@ -180,7 +180,7 @@ novos = [
 for ident, prioridade, titulo, grupo, diagnostico, ids, fechamento in novos:
     achados.append({'id': ident, 'titulo': titulo, 'prioridade': prioridade, 'evidencia_tipo': 'Simulação local delimitada' if ident != 'A19' else 'Inspeção de asserções e CI',
         'referencias': GRUPOS[grupo], 'subetapas': ids, 'diagnostico': diagnostico,
-        'reproducao': 'scripts/revisao/simular-pendencias-2026-09-12.py' if ident in ('A17','A18') else 'scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx' if ident == 'A20' else 'e2e/routes/_factories.ts',
+        'reproducao': 'docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py' if ident in ('A17','A18') else 'docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx' if ident == 'A20' else 'e2e/routes/_factories.ts',
         'condicao_fechamento': fechamento, 'estado': 'Aberto', 'validado_em_producao': False})
 
 for s in matriz['subetapas']:
