@@ -58,3 +58,8 @@ tabela de vínculo vendedor↔Bitrix no banco, corrigir `color_name`, assinar o 
 - PARCIAL (09/12/2026): feitos o vínculo vendedor ↔ Bitrix no banco, a assinatura HMAC, o botão e a trilha.
   `color_name` já estava correto. **Fila durável com worker e cron NAO feita** (decisão de custo/perímetro do dono):
   falha do n8n vira erro na tela e `sync_error` na trilha, com reenvio manual.
+
+## Estado real conferido em 2026-12-12 (producao)
+
+- **BLOQUEADA_EXTERNA**
+- Medido em producao (12/12/2026): `quotes` tem `bitrix_deal_id`, `bitrix_quote_id` e `synced_to_bitrix`, sem coluna de cor e sem job de retry. Cor por vendedor, colunas de retry e o cron `sicoob-quote-bitrix-retry` estao implementados na PR #887, que envolve migration e cron e por isso aguarda liberacao do dono (regra 8).
