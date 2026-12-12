@@ -3,6 +3,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { authorize } from '../_shared/authorize.ts';
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { renderTemplate } from '../send-transactional-email/templates.ts';
+import { deliverTransactionalEmail } from '../send-transactional-email/deliver.ts';
 
 const DeviceInfoSchema = z.object({
   fingerprint: z.string().min(1).max(256),
@@ -14,7 +16,6 @@ const DeviceInfoSchema = z.object({
 
 const BodySchema = z.object({
   userId: z.string().uuid(),
-  userEmail: z.string().email().max(255),
   deviceInfo: DeviceInfoSchema,
 });
 
@@ -53,7 +54,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       return jsonRes(corsHeaders, { error: "Invalid input", details: parsed.error.flatten().fieldErrors }, 400);
     }
 
-    const { userId, userEmail, deviceInfo } = parsed.data;
+    const { userId, deviceInfo } = parsed.data;
     if (userId !== auth.user.id) {
       return jsonRes(corsHeaders, { error: "forbidden", message: "userId não corresponde ao usuário autenticado" }, 403);
     }
@@ -107,7 +108,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
     // If new device or new IP, create notification
     if (isNewDevice || isNewIP) {
-      await supabase
+      const { data: notification } = await supabase
         .from("device_login_notifications")
         .insert({
           user_id: userId,
@@ -115,7 +116,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
           ip_address: clientIP,
           user_agent: deviceInfo.userAgent,
           email_sent: false,
-        });
+        })
+        .select("id")
+        .maybeSingle();
 
       await supabase
         .from("workspace_notifications")
@@ -135,6 +138,36 @@ Deno.serve(async (req: Request): Promise<Response> => {
             device_type: deviceInfo.deviceType,
           },
         });
+
+      // O destinatário vem do JWT, nunca do corpo: o e-mail do alerta é o da
+      // conta autenticada. Falha de envio não derruba o registro do dispositivo.
+      const recipientEmail = auth.user.email ?? "";
+      const template = renderTemplate("security_new_device", {
+        recipientName: undefined,
+        data: {
+          device_label: `${deviceInfo.browserName} no ${deviceInfo.osName}`,
+          ip_address: clientIP,
+          detected_at: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
+          action_url: `${(Deno.env.get("PUBLIC_APP_URL") ?? "").replace(/\/+$/, "")}/seguranca`,
+        },
+      });
+      if (template && recipientEmail) {
+        const delivery = await deliverTransactionalEmail({
+          eventType: "security_new_device",
+          recipientEmail,
+          subject: template.subject,
+          html: template.html,
+        });
+        if (delivery.accepted && notification?.id) {
+          await supabase
+            .from("device_login_notifications")
+            .update({ email_sent: true })
+            .eq("id", notification.id);
+        }
+        if (!delivery.accepted) {
+          console.warn("security_new_device: e-mail não confirmado", delivery.errorCode);
+        }
+      }
     }
 
     return jsonRes(corsHeaders, {

@@ -179,3 +179,14 @@ verify_jwt = false
 # share_token, validado dentro do handler — nao ha JWT para o gateway exigir.
 [functions.magic-up-public-share]
 verify_jwt = false
+
+# EDG-40: `mcp-server` autentica por `X-MCP-Key` (hash conferido em
+# `mcp_api_keys`), nunca por JWT do Supabase — clientes MCP externos nao tem
+# esse JWT. Com o padrao do CLI o gateway responderia 401 antes do handler.
+[functions.mcp-server]
+verify_jwt = false
+
+# EDG-40: `e2e-cleanup` e chamado pelo CI com `x-e2e-cleanup-token`
+# (timingSafeEqual, index.ts:224) e sem Authorization.
+[functions.e2e-cleanup]
+verify_jwt = false

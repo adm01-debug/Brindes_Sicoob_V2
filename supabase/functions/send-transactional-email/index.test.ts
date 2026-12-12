@@ -2,7 +2,7 @@
 import { renderTemplate } from "./templates.ts";
 import { deliverTransactionalEmail } from "./deliver.ts";
 
-Deno.test("renderTemplate gera corpo html/subject para os 6 eventos", () => {
+Deno.test("renderTemplate gera corpo html/subject para os 7 eventos", () => {
   for (const eventType of [
     "quote_sent",
     "quote_approved",
@@ -10,10 +10,11 @@ Deno.test("renderTemplate gera corpo html/subject para os 6 eventos", () => {
     "order_created",
     "sicoob_order_status_change",
     "sicoob_order_approval_request",
+    "security_new_device",
   ]) {
     const out = renderTemplate(eventType, {
       recipientName: "Maria Silva",
-      data: { quote_number: "Q-001", order_number: "P-001", total: 149.9, status: "envio", new_status: "em_transporte", notes: "ok", reason: "ajuste", action_url: "https://app.exemplo/pedido/1" },
+      data: { quote_number: "Q-001", order_number: "P-001", total: 149.9, status: "envio", new_status: "em_transporte", notes: "ok", reason: "ajuste", action_url: "https://app.exemplo/pedido/1", device_label: "Chrome no Windows", ip_address: "203.0.113.10", detected_at: "12/12/2026 02:55" },
     });
     assertEquals(out !== null, true, `template ${eventType} existe`);
     if (out) {
@@ -21,6 +22,23 @@ Deno.test("renderTemplate gera corpo html/subject para os 6 eventos", () => {
       assertEquals(out.subject.length > 5, true, `subject de ${eventType}`);
     }
   }
+});
+
+Deno.test("security_new_device mostra dispositivo e IP do alerta", () => {
+  const out = renderTemplate("security_new_device", {
+    recipientName: "Maria Silva",
+    data: { device_label: "Chrome no Windows", ip_address: "203.0.113.10", detected_at: "12/12/2026 02:55" },
+  });
+  assertEquals(out !== null, true);
+  if (!out) return;
+  assertEquals(out.html.includes("Chrome no Windows"), true);
+  assertEquals(out.html.includes("203.0.113.10"), true);
+  assertEquals(out.html.includes("12/12/2026 02:55"), true);
+  // Texto vindo do cliente nunca entra sem escape.
+  const hostil = renderTemplate("security_new_device", {
+    data: { device_label: "<script>alert(1)</script>", ip_address: "10.0.0.1" },
+  });
+  assertEquals(hostil?.html.includes("<script>"), false);
 });
 
 Deno.test("renderTemplate retorna null para evento desconhecido", () => {
