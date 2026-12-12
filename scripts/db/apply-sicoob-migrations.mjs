@@ -590,11 +590,11 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
-    sha256: "3e262f8e25fa370486d848e08074f960927d15550d7305ef00f33cbab8b22934",
+    sha256: "02bb95031e0ae809d1055158cdb6d7c65e10b3f21b916e5aa8b6752b76a71616",
   },
   {
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
-    sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
+    sha256: "8059b7131e8a352df84964ac4e93c2e4626db1095b62111716c0378267be68a1",
   },
   {
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
