@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fa00105b0` · branch `main` · 2026-12-12 16:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1102e295f9` · branch `main` · 2026-12-12 18:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -97,7 +97,7 @@
 | `discount_approval_requests` | enabled | authenticated: seller_id = (SELECT auth.uid()) OR public.can_manage_quote_scope((SELECT auth.uid()), quote_id) | — | — | — |
 | `e2e_cleanup_audit` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `e2e_cleanup_rate_limit` | enabled | anon: false<br>authenticated: false | anon: false<br>authenticated: false | anon: false<br>authenticated: false | anon: false<br>authenticated: false |
-| `entity_versions` | enabled | public: true | public: auth.uid() = changed_by OR changed_by IS NULL | — | — |
+| `entity_versions` | enabled | authenticated: true | authenticated: changed_by = (SELECT auth.uid()) OR changed_by IS NULL | — | — |
 | `espelho_colaboradores` | enabled | — | — | — | — |
 | `espelho_fornecedores` | enabled | — | — | — | — |
 | `espelho_transportadoras` | enabled | — | — | — | — |

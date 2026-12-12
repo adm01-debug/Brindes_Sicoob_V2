@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fa00105b0` · branch `main` · 2026-12-12 16:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1102e295f9` · branch `main` · 2026-12-12 18:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -12,8 +12,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | Tabela | Política | Comando | Roles | Modo | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
 | `notifications` | Users can delete own notifications | DELETE | public | permissive | `auth.uid() = user_id` |  |
-| `entity_versions` | Users can view versions | SELECT | public | permissive | `true` |  |
-| `entity_versions` | Users can insert versions | INSERT | public | permissive |  | `auth.uid() = changed_by OR changed_by IS NULL` |
 | `profiles` | Users can view their own profile | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can update their own profile | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can insert their own profile | INSERT | public | permissive |  | `auth.uid() = user_id` |
@@ -311,6 +309,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | Service role full access protected buckets | SELECT | service_role | permissive | `bucket_id IN ('supplier-logos', 'product-videos', 'personalization-images', 'component-media')` |  |
 | `ip_access_control` | Service role full access ip_access_control | ALL | service_role | permissive | `true` | `true` |
 | `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
+| `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | … +603 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)

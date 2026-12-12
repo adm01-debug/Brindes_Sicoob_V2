@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3fa00105b0e801fd7f8b6bfadac395a6edb9e5f4",
+  "commit": "1102e295f9192c21ebca29e998780fda0ccdec04",
   "branch": "main",
-  "data_commit": "2026-12-12T12:38:10-03:00",
+  "data_commit": "2026-12-12T14:20:39-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1102e29",
+    "data": "2026-12-12",
+    "assunto": "fix(c44): policies de entity_versions sem auth.uid() cru (#928)"
+   },
    {
     "sha": "3fa0010",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "7fb281c",
     "data": "2026-12-11",
     "assunto": "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)"
-   },
-   {
-    "sha": "a636b1b",
-    "data": "2026-12-11",
-    "assunto": "infra(ci): fixa ubuntu-24.04 nos jobs que instalam Playwright (#866)"
    }
   ],
-  "arquivos_mudados_7d": 1170,
+  "arquivos_mudados_7d": 1171,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "pasta": "src/components/quotes",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -234,12 +234,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 9
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5942,
+  "arquivos_total": 5943,
   "arquivos_codigo": 3695,
-  "linhas_codigo": 572806,
+  "linhas_codigo": 572810,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 435,
   "edge_functions": 113,
   "tabelas": 315,
-  "migrations": 721,
+  "migrations": 722,
   "cron_jobs": 45,
   "testes": 1232,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4386
+   "linhas": 4390
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1125,12 +1125,12 @@
    "linhas": 14259
   },
   {
-   "arquivo": "scripts/regras_negocio/generate.py",
-   "linhas": 2197
+   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
+   "linhas": 2199
   },
   {
-   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2195
+   "arquivo": "scripts/regras_negocio/generate.py",
+   "linhas": 2197
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",

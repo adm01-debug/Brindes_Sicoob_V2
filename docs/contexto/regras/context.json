@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3fa00105b0e801fd7f8b6bfadac395a6edb9e5f4",
+  "sha": "1102e295f9192c21ebca29e998780fda0ccdec04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 16:10 UTC",
-  "files_total": 5941,
-  "code_files": 4460,
-  "code_lines": 649934
+  "generated_at": "2026-12-12 18:03 UTC",
+  "files_total": 5942,
+  "code_files": 4461,
+  "code_lines": 649962
  },
  "version": "1.3.2",
- "facts_hash": "bac65e7330918cab",
+ "facts_hash": "27b08ffe50eecf98",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1765,
    ".tsx": 1670,
-   ".sql": 800,
+   ".sql": 801,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -27535,26 +27535,6 @@
     "src": "supabase/migrations/001_notification_system.sql"
    },
    {
-    "name": "Users can view versions",
-    "table": "entity_versions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20241231000001_entity_versions.sql"
-   },
-   {
-    "name": "Users can insert versions",
-    "table": "entity_versions",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = changed_by OR changed_by IS NULL",
-    "src": "supabase/migrations/20241231000001_entity_versions.sql"
-   },
-   {
     "name": "Users can view their own profile",
     "table": "profiles",
     "cmd": "SELECT",
@@ -36553,6 +36533,26 @@
     "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid()))) )",
     "check": "",
     "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
+    "name": "Users can view versions",
+    "table": "entity_versions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql"
+   },
+   {
+    "name": "Users can insert versions",
+    "table": "entity_versions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "changed_by = (SELECT auth.uid()) OR changed_by IS NULL",
+    "src": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql"
    }
   ],
   "triggers": [
@@ -51827,6 +51827,7 @@
    "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
    "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
    "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
+   "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -73032,7 +73033,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45805,
+   "lines": 45809,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75046,8 +75047,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 721,
-   "lines": 69075,
+   "files": 722,
+   "lines": 69099,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -165297,26 +165298,6 @@
     "src": "supabase/migrations/001_notification_system.sql"
    },
    {
-    "name": "Users can view versions",
-    "table": "entity_versions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20241231000001_entity_versions.sql"
-   },
-   {
-    "name": "Users can insert versions",
-    "table": "entity_versions",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = changed_by OR changed_by IS NULL",
-    "src": "supabase/migrations/20241231000001_entity_versions.sql"
-   },
-   {
     "name": "Users can view their own profile",
     "table": "profiles",
     "cmd": "SELECT",
@@ -174315,6 +174296,26 @@
     "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid()))) )",
     "check": "",
     "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
+    "name": "Users can view versions",
+    "table": "entity_versions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql"
+   },
+   {
+    "name": "Users can insert versions",
+    "table": "entity_versions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "changed_by = (SELECT auth.uid()) OR changed_by IS NULL",
+    "src": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql"
    }
   ],
   "db_triggers": [
@@ -189461,10 +189462,10 @@
    "entity_versions": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: true"
     ],
     "INSERT": [
-     "public: auth.uid() = changed_by OR changed_by IS NULL"
+     "authenticated: changed_by = (SELECT auth.uid()) OR changed_by IS NULL"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -211775,7 +211776,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2195,
+   "lines": 2199,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -281173,6 +281174,10 @@
    "path": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
    "lines": 52
   },
+  "supabase/migrations/20261212280000_c44_entity_versions_policies.sql": {
+   "path": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
+   "lines": 24
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -299665,10 +299670,20 @@
   }
  },
  "git": {
-  "sha": "3fa00105b0e801fd7f8b6bfadac395a6edb9e5f4",
+  "sha": "1102e295f9192c21ebca29e998780fda0ccdec04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1102e29",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(c44): policies de entity_versions sem auth.uid() cru (#928)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261212280000_c44_entity_versions_policies.sql"
+    ]
+   },
    {
     "sha": "3fa0010",
     "date": "2026-12-12",
@@ -300108,25 +300123,16 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "e768c6d",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): reconciliar indice de lacunas com evidencias atuais (#879)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    16
+    15
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    4
+    5
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
@@ -300143,6 +300149,10 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
+    1
    ],
    [
     "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
@@ -300194,10 +300204,6 @@
    ],
    [
     "docs/execucao/manifesto-ambientes.json",
-    1
-   ],
-   [
-    "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
     1
    ]
   ]
