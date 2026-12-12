@@ -47,10 +47,10 @@ GRANT SELECT ON public.sicoob_brand_competences TO authenticated;
 CREATE POLICY sicoob_brand_competences_read
 ON public.sicoob_brand_competences FOR SELECT TO authenticated
 USING (
-  user_id = auth.uid()
+  user_id = (SELECT auth.uid())
   OR EXISTS (
     SELECT 1 FROM public.user_roles ur
-     WHERE ur.user_id = auth.uid()
+     WHERE ur.user_id = (SELECT auth.uid())
        AND ur.role::text IN ('admin', 'dev', 'supervisor')
   )
 );
