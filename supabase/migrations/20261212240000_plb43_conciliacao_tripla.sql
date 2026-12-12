@@ -121,21 +121,21 @@ BEGIN
     SELECT 'pedido_entregue_sem_documento_fiscal', COUNT(*)::int, COALESCE(SUM(s.total_amount), 0)
       FROM public.sicoob_order_settlement_audit s
      WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes
-       AND s.status IN ('entregue', 'concluido')
+       AND s.status IN ('delivered', 'completed')
        AND NOT s.documento_ok
     HAVING COUNT(*) > 0
     UNION ALL
     SELECT 'recebimento_parcial_sem_quitacao', COUNT(*)::int, COALESCE(SUM(s.total_amount - s.valor_pago), 0)
       FROM public.sicoob_order_settlement_audit s
      WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes
-       AND s.status IN ('entregue', 'concluido')
+       AND s.status IN ('delivered', 'completed')
        AND s.estado_recebimento IN ('parcial', 'pendente', 'sem_alocacao')
     HAVING COUNT(*) > 0
     UNION ALL
     SELECT 'pedido_concluido_sem_baixa_financeira', COUNT(*)::int, COALESCE(SUM(s.total_amount - s.valor_pago), 0)
       FROM public.sicoob_order_settlement_audit s
      WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes
-       AND s.status = 'concluido'
+       AND s.status = 'completed'
        AND NOT s.pagamento_ok
     HAVING COUNT(*) > 0;
 END;
