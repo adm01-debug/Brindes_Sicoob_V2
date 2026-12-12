@@ -35,3 +35,18 @@ Regra aplicada: só reclassifiquei o que medi. Item não medido continua com o s
 ## Não medido nesta rodada
 
 Os demais 550+ itens PARCIAL do índice continuam com o status de 29/11. A fila por prioridade (P0/P1) tem 119 itens; medir cada um exige consulta a banco, API ou request, e a maioria dos que verifiquei estava **adiantada** em relação ao índice. Recomendação: medir por frente (Sicoob, Edge, Frontend) e reclassificar em lote, em vez de implementar item por item sobre um índice de duas semanas atrás — o risco de reimplementar o que já existe é real.
+
+### Sinal objetivo de obsolescência (mapa arquivo × índice)
+
+Extraí de `o_que_falta_hoje` de cada um dos 119 itens PARCIAL P0/P1 os caminhos de arquivo citados e testei a existência na `main` de hoje:
+
+| Situação | Itens |
+| --- | --- |
+| Todos os arquivos citados **não existem mais** | 33 |
+| Parte dos arquivos citados não existe | 24 |
+| Todos os arquivos citados existem | 12 |
+| Item cita arquivo nenhum (só prosa) | 50 |
+
+Ou seja: **57 dos 69 itens que citam arquivo apontam para caminho que já não existe** — o índice descreve uma árvore que o repositório abandonou. Cada um desses precisa ser reescrito contra a árvore atual antes de servir como ordem de trabalho; usá-lo como está geraria reimplementação do que já existe (foi exatamente o que aconteceu com FE-001, FE-005, FE-100, FE-110, EDG-03 e EDG-16 — todos já implementados).
+
+Script reproduzível: `~/projetos/_tmp/copilot/mapa.py` (lê o CSV, resolve os caminhos contra a raiz do repo e agrupa).
