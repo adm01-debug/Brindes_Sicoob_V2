@@ -36,8 +36,9 @@ async function comBancoDescartavel(executar) {
         SELECT NULLIF(current_setting('test.uid', true), '')::uuid
       $$;
       DO $$ BEGIN
-        IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname='quote_status') THEN
-          CREATE TYPE quote_status AS ENUM ('draft','pending','sent','approved','rejected','expired',
+        IF NOT EXISTS (SELECT 1 FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace
+                       WHERE t.typname='quote_status' AND n.nspname='public') THEN
+          CREATE TYPE public.quote_status AS ENUM ('draft','pending','sent','approved','rejected','expired',
             'pending_approval','pending_singular_approval','approved_singular','rejected_singular',
             'revision','viewed','converted');
         END IF;
@@ -47,7 +48,7 @@ async function comBancoDescartavel(executar) {
       CREATE TABLE IF NOT EXISTS public.quotes (
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
         seller_id uuid,
-        status quote_status NOT NULL DEFAULT 'draft',
+        status public.quote_status NOT NULL DEFAULT 'draft',
         total numeric(12,2) DEFAULT 0,
         created_at timestamptz NOT NULL DEFAULT now()
       );
