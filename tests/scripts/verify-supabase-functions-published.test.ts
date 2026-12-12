@@ -113,7 +113,10 @@ describe('verifyPublishedFunctions', () => {
     // estava publicada atras do repo (PLC-06).
     // +1 em 09/12/2026: `qa-block-monitor` (telemetria admin) tambem era
     // invocada pelo produto sem nenhum caminho de publicacao (EDG-55).
-    expect(requiredFunctions).toHaveLength(102);
+    // +1 em 13/12/2026: `inbound-webhook-processor` (EDG-17) e acionada a cada
+    // 2 min pelo cron `inbound-webhook-processor`; fora da allowlist a funcao
+    // nunca chegaria a producao e o job chamaria um endpoint inexistente.
+    expect(requiredFunctions).toHaveLength(103);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
