@@ -39,14 +39,14 @@ jobs:
         run: |
           set -euo pipefail
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/functions-before.json
-          # Ordem = prioridade quando so ha vaga parcial (teto do plano, EDG-55).
-          # Com as 4 vagas abertas por despublicar-funcoes-inertes.yml sobem estes 4:
-          # passkey, link publico do Magic Up, canvas Workflows IA e monitor de erros.
+          # Passada de prioridade (EDG-55): enquanto o teto do plano nao for resolvido, a
+          # vaga que existir vai para estas 4, que sao uso real do produto/cron — passkey,
+          # link publico do Magic Up, canvas Workflows IA e monitor de erros. As demais
+          # bloqueadas continuam no laco abaixo e reportam o 402 no fim.
+          for fn_prioridade in webauthn magic-up-public-share ai-workflow-step error-monitor; do
+            supabase functions deploy "$fn_prioridade" --project-ref "$SUPABASE_PROJECT_ID" || true
+          done
           for function_name in \
-            webauthn \
-            magic-up-public-share \
-            ai-workflow-step \
-            error-monitor \
             expert-chat \
             send-transactional-email \
             external-db-bridge \
@@ -74,6 +74,7 @@ jobs:
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \
+            webauthn \
             ai-recommendations \
             analyze-logo-colors \
             generate-ad-image \
@@ -81,6 +82,7 @@ jobs:
             generate-mockup \
             generate-product-seo \
             magic-up-score \
+            magic-up-public-share \
             market-intelligence-insights \
             semantic-search \
             voice-agent \
@@ -102,6 +104,7 @@ jobs:
             secrets-manager \
             step-up-verify \
             admin-audit-hook \
+            error-monitor \
             qa-block-monitor \
             bi-share-dossier \
             bitrix-sync \
@@ -144,6 +147,7 @@ jobs:
             system-healthcheck \
             validate-access \
             visual-search \
+            ai-workflow-step \
             health-check
           do
             # Uma função que falha (ex.: 402 do teto do plano ao CRIAR função nova)
