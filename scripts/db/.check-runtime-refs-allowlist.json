@@ -1,15 +1,6 @@
 {
     "_comment": "Exceções conhecidas em 17/09/2026 (auditoria tripla + plano de correções em docs/plano-implementacao/plano-correcoes-auditoria-50-etapas-20260917.md). Cada entrada tem migration já escrita no repositório esperando aplicação (Fase C do plano, Etapas 9-11), ou é uma decisão de arquitetura pendente registrada. Remover a entrada daqui assim que a etapa correspondente fechar — deixar aqui sem revisão é reintroduzir o mesmo risco que o script existe para evitar.",
     "entries": {
-        "roles": "decisão de arquitetura pendente — Etapa 26 do plano principal (app usa enum Postgres, não tabela)",
-        "sicoob_budgets": "possível rename para cooperativa_budgets, a confirmar — plano de correções Etapa 14",
-        "user_2fa_settings": "decisão de arquitetura pendente — Etapa 26 do plano principal",
-        "personalization_techniques": "decisão de arquitetura pendente (deveria usar catálogo externo) — Etapa 26 do plano principal",
-        "error_logs": "decisão pendente considerando Sentry já integrado — plano de correções Etapa 18",
-        "companies": "código morto em whitelabel-comparison.ts, decisão de corrigir vs remover — plano de correções Etapa 15",
-        "mockup-assets": "typo de bucket, correção mecânica pendente — plano de correções Etapa 16 (deveria ser mockup-art-files)",
-        "personalization": "typo de bucket, correção mecânica pendente — plano de correções Etapa 16 (deveria ser personalization-images)",
-        "set_config": "chamada a função pg_catalog nunca exposta via PostgREST, não é backlog de migration — plano de correções Etapa 17",
         "sicoob_order_comments": "tabela criada na migration 20261212200000 (PLB-40), ainda nao aplicada em producao - PR #892. Remover desta allowlist apos aplicar a migration e atualizar o cache de runtime refs.",
         "review_art_attachment": "funcao criada na migration 20261212230000 (PLB-18), ainda nao aplicada em producao - PR #894. Remover desta allowlist assim que a migration rodar e o cache de runtime refs for atualizado.",
         "update_quote_atomic_idempotent_attested": "RPC da migration 20261212250000 (SIC-051), pendente de aplicação em produção",
