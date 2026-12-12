@@ -47,4 +47,35 @@ describe("matriz RBAC de rotas (ADM-13)", () => {
     const foraDaMatriz = montadas.filter((p) => !matriz.has(p));
     expect(foraDaMatriz).toEqual([]);
   });
+
+  // ADM-13: a matriz só auditava o subconjunto Sicoob; 46 rotas do roteador
+  // (catálogo, orçamentos, pedidos, aliases públicos) ficavam fora e a página
+  // "Auditoria RBAC" mostrava um retrato incompleto do acesso real.
+  it("audita TODA rota montada no roteador, não só as Sicoob", () => {
+    const foraDaMatriz = [...reais].filter((p) => p !== "*" && !matriz.has(p)).sort();
+    expect(foraDaMatriz).toEqual([]);
+  });
+
+  it("a guarda declarada na matriz é a guarda real do roteador", () => {
+    const inventario = JSON.parse(readFileSync(join(RAIZ, "inventario/estado/rotas.json"), "utf8")) as {
+      rotas: { caminho: string; guardas?: string[] }[];
+    };
+    const guardaReal = (guardas: string[] | undefined): string => {
+      const g = guardas ?? [];
+      if (g.includes("DevRoute")) return "DevRoute";
+      if (g.includes("AdminRoute")) return "AdminRoute";
+      if (g.includes("SicoobRoute")) return "SicoobRoute";
+      if (g.includes("ProtectedRoute")) return "ProtectedRoute";
+      return "public";
+    };
+    // Só compara o que o inventário conhece: ele é regenerado por workflow
+    // semanal, então uma rota recém-criada pode ainda não estar lá — a
+    // cobertura acima já cobre esse caso lendo o código-fonte.
+    const divergentes = inventario.rotas
+      .filter((rota) => rota.caminho !== "*" && matriz.has(rota.caminho))
+      .filter((rota) => matriz.get(rota.caminho)!.guard !== guardaReal(rota.guardas))
+      .map((rota) => `${rota.caminho}: matriz=${matriz.get(rota.caminho)!.guard} roteador=${guardaReal(rota.guardas)}`)
+      .sort();
+    expect(divergentes).toEqual([]);
+  });
 });
