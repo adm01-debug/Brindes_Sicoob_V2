@@ -51,6 +51,7 @@ interface InitParams {
     setItems: (v: QuoteItem[]) => void;
     setItemsIfEmpty?: (v: QuoteItem[]) => void;
     setTags: (v: string[]) => void;
+    setCampaignId: (v: string) => void;
     setLoadingQuote: (v: boolean) => void;
     setQuoteLoadError?: (v: string | null) => void;
     setActiveItemIndex: (v: number | null) => void;
@@ -231,6 +232,7 @@ function applyQuoteConditions(quote: Quote, setters: QuoteSetters): void {
   setters.setTaxesPending(formatTaxList(quote.taxes_pending));
   if (quote.items) setters.setItems(quote.items);
   if (quote.tags) setters.setTags(quote.tags);
+  if (quote.campaign_id) setters.setCampaignId(quote.campaign_id);
 }
 
 function applyQuoteDelivery(quote: Quote, setters: QuoteSetters): void {

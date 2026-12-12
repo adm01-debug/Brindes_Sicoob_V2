@@ -82,6 +82,8 @@ export interface Quote {
   shipping_method?: string;
   shipping_type?: string;
   shipping_cost?: number;
+  /** PLB-13/SIC-031: campanha institucional a que o orçamento pertence (opcional). */
+  campaign_id?: string | null;
   taxes_included?: string[];
   taxes_pending?: string[];
   tax_note?: string | null;
