@@ -179,7 +179,7 @@ Mapa comando → job que o roda:
 | `npm run test:e2e:pwa` | `sicoob-ci.yml:111` |
 | `node scripts/check-codeql-sarif.mjs` | `codeql.yml:72` |
 | `npm run check:security-definer-acl` | `security-compliance.yml:55` (precisa de service_role) |
-| `AGENTS_MD_BASE=FETCH_HEAD npm run check:agents-md` (depois de `git fetch --no-tags --depth=1 origin main`) | `ci.yml` job `qualidade`, step "Integridade das instruções para agentes" |
+| `AGENTS_MD_BASE=FETCH_HEAD npm run check:agents-md` (depois de `git fetch --no-tags origin main`, sem `--depth=1` — ver nota abaixo) | `ci.yml` job `qualidade`, step "Integridade das instruções para agentes" |
 
 Rodam em nenhum workflow (não confie neles como gate, mas são úteis): `npm run typecheck` (tsc puro, e é o
 único que cobre `tsconfig.node.json`), `lint`/`lint:check`, `format:check`, `check:route-error-element`,
