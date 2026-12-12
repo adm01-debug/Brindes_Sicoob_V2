@@ -424,6 +424,7 @@ export class QuoteService {
     quote: Partial<Quote>;
     items: QuoteItem[];
     userId: string;
+    idempotencyKey?: string;
     expectedRowVersion: number;
   }): Promise<Quote> {
     try {
@@ -451,7 +452,10 @@ export class QuoteService {
         quoteId: params.quoteId,
         expectedRowVersion: params.expectedRowVersion,
       });
-      const { data: updated, error: updErr } = await supabase.rpc('save_quote_atomic_attested', {
+      // SIC-051: com chave, o servidor devolve o orçamento já gravado quando o
+      // salvamento é repetido (resposta perdida ou duplo clique), sem reexecutar
+      // a escrita. Sem chave, o caminho anterior continua valendo.
+      const savePayload = {
         p_quote: { ...updatePayload, price_attestation_id: attestationId } as Json,
         p_items: itemsPayload as Json,
         p_quote_id: params.quoteId,
@@ -460,7 +464,13 @@ export class QuoteService {
         // gravado antes, a RPC recusa a atualização em vez de sobrescrever.
         p_expected_row_version: params.expectedRowVersion,
         p_history: history,
-      });
+      };
+      const { data: updated, error: updErr } = params.idempotencyKey
+        ? await supabase.rpc('update_quote_atomic_idempotent_attested', {
+            ...savePayload,
+            p_idempotency_key: params.idempotencyKey,
+          })
+        : await supabase.rpc('save_quote_atomic_attested', savePayload);
 
       throwQuoteSaveError(updErr, 'Error updating quote:');
       return assertAtomicQuoteResult(updated, 'O banco não retornou o orçamento atualizado.');

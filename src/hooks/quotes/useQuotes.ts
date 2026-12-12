@@ -98,11 +98,24 @@ export function useQuotes() {
     }
   };
 
-  const updateQuote = async (quoteId: string, quote: Partial<Quote>, items: QuoteItem[], expectedRowVersion: number) => {
+  const updateQuote = async (
+    quoteId: string,
+    quote: Partial<Quote>,
+    items: QuoteItem[],
+    expectedRowVersion: number,
+    idempotencyKey?: string,
+  ) => {
     if (!user) return null;
     setIsLoading(true);
     try {
-      const updated = await QuoteService.update({ quoteId, quote, items, userId: user.id, expectedRowVersion });
+      const updated = await QuoteService.update({
+        quoteId,
+        quote,
+        items,
+        userId: user.id,
+        expectedRowVersion,
+        idempotencyKey,
+      });
       toast.success("Orçamento atualizado!");
       fetchQuotes();
       return updated;
