@@ -11,6 +11,7 @@
         "personalization": "typo de bucket, correção mecânica pendente — plano de correções Etapa 16 (deveria ser personalization-images)",
         "set_config": "chamada a função pg_catalog nunca exposta via PostgREST, não é backlog de migration — plano de correções Etapa 17",
         "sicoob_order_comments": "tabela criada na migration 20261212200000 (PLB-40), ainda nao aplicada em producao - PR #892. Remover desta allowlist apos aplicar a migration e atualizar o cache de runtime refs.",
-        "review_art_attachment": "funcao criada na migration 20261212230000 (PLB-18), ainda nao aplicada em producao - PR #894. Remover desta allowlist assim que a migration rodar e o cache de runtime refs for atualizado."
+        "review_art_attachment": "funcao criada na migration 20261212230000 (PLB-18), ainda nao aplicada em producao - PR #894. Remover desta allowlist assim que a migration rodar e o cache de runtime refs for atualizado.",
+        "list_quotes_due_for_bitrix_retry": "EDG-12 (PR #887) — RPC criada em supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql, ainda não aplicada em produção; usada por supabase/functions/retry-quote-bitrix-sync/index.ts. Remover assim que a migration for aplicada e o cache de inventário for renovado."
     }
 }

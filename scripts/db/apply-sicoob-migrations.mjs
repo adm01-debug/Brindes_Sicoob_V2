@@ -572,6 +572,14 @@ const TARGETS = [
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
   },
+  {
+    file: "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
+    sha256: "f517a0056678aecc9efd71a75467d6fe0f4790fdfe09f9a9ea1ff6c1767cc080",
+  },
+  {
+    file: "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
+    sha256: "eec3f03e87198d3ccb088b87805691f4eabc5888040c5a8113316f13aee2df7b",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (

@@ -136,6 +136,7 @@ export const requiredFunctions = [
   'process-scheduled-reports',
   'quote-approval',
   'rate-limit-check',
+  'retry-quote-bitrix-sync',
   'rls-audit',
   'rls-integration-tests',
   'send-digest',

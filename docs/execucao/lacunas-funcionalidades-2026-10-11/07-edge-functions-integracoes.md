@@ -35,7 +35,7 @@ Fatos estruturais:
 5. **EDG-05** — As telas de administração do catálogo (produtos, fornecedores, técnicas, imagens, vídeos, tags, materiais, kits) disparam ~81 escritas que o `external-db-bridge` recusa com `CATALOG_READ_ONLY`.
 6. **EDG-01** — Toda a IA (17 funções: chat especialista, mockup, Magic Up, busca semântica/visual, BI copilot, voz) depende de `LOVABLE_API_KEY` sem configuração confirmada no projeto canônico.
 7. **EDG-21** — E-mails de aprovação Sicoob (outbox) e OTP do step-up dependem de `RESEND_API_KEY`/`NOTIFICATION_FROM_EMAIL` "não verificados" e de homologação Slack/Resend nunca feita.
-8. **EDG-12** (atualizado 09/12/2026) — a sincronização de orçamento com o Bitrix deixou o mapa fixo de 7 e-mails: `sync-quote-bitrix/index.ts` lê `public.seller_bitrix_map` (7 vendedores ativos em produção), tem disjuntor com retry (`fetchWithBreaker`) e recusa o envio quando nenhum item tem `bitrix_product_id`. Seguem pendentes a cor por vendedor e o reenvio automático quando o n8n falha.
+8. **EDG-12** (RESOLVIDO em 11/12/2026, PR #887) — a sincronização de orçamento com o Bitrix deixou o mapa fixo de 7 e-mails: `sync-quote-bitrix/index.ts` lê `public.seller_bitrix_map` (7 vendedores ativos em produção), tem disjuntor com retry (`fetchWithBreaker`) e recusa o envio quando nenhum item tem `bitrix_product_id`. Cor por vendedor (`color_hex`/`payload.seller_color`) e reenvio automático (fila `quotes.bitrix_sync_*` + cron `sicoob-quote-bitrix-retry` + `retry-quote-bitrix-sync`) implementados; pendente de autorização do dono para merge/migration.
 9. **EDG-16** — Segredos HMAC de webhooks cadastrados pela UI vão para o banco, mas as funções só leem variáveis de ambiente: saídas sem assinatura e entradas sempre 401.
 10. **EDG-32** — `verify-email` (pública, órfã) confirma o e-mail de qualquer conta só com o UUID do usuário.
 
@@ -142,7 +142,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 95 | `sicoob-seed-debug` | Diagnóstico de auth admin (dev) | nenhum | — | ORFA | Fonte não publicável (seção 4). |
 | 96 | `sicoob-seed-qa` | Seed de contas QA | scripts/seed-qa.mjs:17 | SICOOB_QA_USER_PASSWORD | BLOQUEADA_EXTERNA | Segredo ausente no remoto (EDG-31). |
 | 97 | `step-up-verify` | Desafio step-up senha+OTP e-mail | src/hooks/useStepUpAuth.ts:64,83 | RESEND_API_KEY, NOTIFICATION_FROM_EMAIL | BLOQUEADA_EXTERNA | OTP depende do Resend (EDG-21). |
-| 98 | `sync-quote-bitrix` | Envia orçamento ao Bitrix via n8n | src/pages/quote-view/QuoteBitrixSync.ts:66 | N8N_QUOTE_WEBHOOK_URL, EXTERNAL_CRM_URL (DB/env), EXTERNAL_CRM_SERVICE_ROLE_KEY (DB/env), EXTERNAL_CRM_ANON_KEY (DB/env), EXTERNAL_PROMOBRIND_URL (DB/env), EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY (DB/env) | PARCIAL | EDG-12. |
+| 98 | `sync-quote-bitrix` | Envia orçamento ao Bitrix via n8n | src/pages/quote-view/QuoteBitrixSync.ts:66 | N8N_QUOTE_WEBHOOK_URL, EXTERNAL_CRM_URL (DB/env), EXTERNAL_CRM_SERVICE_ROLE_KEY (DB/env), EXTERNAL_CRM_ANON_KEY (DB/env), EXTERNAL_PROMOBRIND_URL (DB/env), EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY (DB/env) | RESOLVIDO | EDG-12 (PR #887). |
 | 99 | `system-healthcheck` | Saúde global (dev) | src/lib/cloud-status.ts:108 | VITE_EXTERNAL_DB_URL, VITE_CRM_BRIDGE_URL | STUB/MOCK | Auth sempre "healthy"; envs VITE_* (EDG-46). |
 | 100 | `trends-insights` | Insights de tendências (IA) | src/components/intelligence/TrendsInsightsCard.tsx:39 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Resposta fixa sem tool_call (EDG-02). |
 | 101 | `validate-access` | Valida IP/cidade no login | src/hooks/useIPValidation.ts:108 | — | OK | ip-api.com via HTTP (uso não comercial). |
@@ -201,7 +201,7 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 |---|---|---|---|---|
 | Saída `webhook-dispatcher` | Assinaturas em `outbound_webhooks` criadas pela UI (`WebhooksTab.tsx:107-110`); trigger `dispatch_quote_webhook_event` em `quotes`, `orders`, `discount_approval_requests`, `kit_share_tokens` (`20260419130037_*.sql:337-352`; corpo vigente `20260927200500_*.sql:4-110`) | Não há: chamada síncrona `extensions.http_post` com timeout de 5 s e erro engolido (`20260927200500:99-110`) | Em processo, com `sleep` de 5/30/120 s (`webhook-dispatcher/index.ts:182-239`); cron `webhook-retry-failed` a cada 10 min (`20260419132122_*.sql:144-148`); disjuntor após 5 falhas | **Quebrado**: trigger e cron não enviam `x-sicoob-internal-secret` (EDG-15) |
 | Entrada `webhook-inbound` | Endpoints em `inbound_webhook_endpoints` via UI (`WebhooksTab.tsx:125-128`); nenhum seed | Apenas registro em `inbound_webhook_events`; nenhum consumidor | Responsabilidade do emissor (500 se não gravar, `index.ts:112-114`) | Sem processamento de negócio (EDG-17) |
-| Orçamento → Bitrix `sync-quote-bitrix` | Botão na tela do orçamento (`QuoteBitrixSync.ts:66`) → `N8N_QUOTE_WEBHOOK_URL` | Não | Só disjuntor; E2E de "enfileirar para retry" está `test.skip` (`e2e/flows/p0/03-quote-blocked.spec.ts:11`) | Parcial (EDG-12) |
+| Orçamento → Bitrix `sync-quote-bitrix` | Botão na tela do orçamento (`QuoteBitrixSync.ts:66`) → `N8N_QUOTE_WEBHOOK_URL` | Sim (PR #887: cron `sicoob-quote-bitrix-retry` + `retry-quote-bitrix-sync`) | Disjuntor + fila de retry automático; E2E "enfileirar para retry" ainda `test.skip` (`e2e/flows/p0/03-quote-blocked.spec.ts:11`) | Resolvido (EDG-12, PR #887) |
 | `quote-sync` | Nenhum chamador vivo; `sync_all_pending` sem cron | Não | Não | Órfã (EDG-11) |
 | `product-webhook` | — | — | — | 410 |
 | `bitrix-sync` | Não registrado em nada | — | — | Órfã (EDG-10) |
@@ -329,17 +329,18 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-12  `sync-quote-bitrix`: fluxo ativo, porém incompleto
-- Status: PARCIAL (avançou em 2026-12-09)
+- Status: RESOLVIDO em 11/12/2026 (PR #887, pendente de autorização do dono para merge/migration)
 - Origem: E2E "orçamento é salvo localmente e enfileirado para retry" (`e2e/flows/p0/03-quote-blocked.spec.ts:11`, `test.skip`); `docs/OBSERVABILITY.md` rota crítica `quote.syncBitrix`.
-- Evidência no código (estado em `origin/main`):
+- Evidência no código (estado em `origin/main` + PR #887):
   - vínculo vendedor ↔ Bitrix deixou de ser mapa fixo: `index.ts:305-322` lê `public.seller_bitrix_map` e resolve por e-mail do dono do orçamento via `sync-rules.ts:26`; tabela medida em produção com 7 vendedores, 7 ativos (09/12/2026);
-  - cor deixou de ser descartada: `color_name` entra no nome do produto (`index.ts:359-361`);
+  - cor deixou de ser descartada: `color_name` entra no nome do produto (`index.ts:359-361`) e, com a PR #887, `seller_bitrix_map.color_hex` (validado por `CHECK`, editável em `SellerBitrixMapPanel`) vira `payload.seller_color` quando o vendedor tem cor ativa (`sync-rules.ts: resolveSellerColor`);
   - itens sem `bitrix_product_id` não são mais descartados em silêncio: o envio é recusado com `items_without_bitrix_id` e mensagem ao usuário (`index.ts:345-348`);
   - webhook passa a ser assinado: `X-Timestamp` + `X-Signature` HMAC por `signWebhookBody` quando `N8N_QUOTE_WEBHOOK_SECRET` existe (`index.ts:524-530`);
   - chamada protegida por disjuntor e retry de transporte (`fetchWithBreaker`, `index.ts:532`);
-  - `bitrix_quote_id` não é mais gravado pelo navegador: o n8n resolve criar/atualizar pelo `quote_id` interno (`index.ts:324-329`).
-- O que falta: fila durável com reenvio automático quando o n8n falha (hoje é disjuntor + nova tentativa manual), e a validação da assinatura do lado do n8n (segredo e decisão do dono).
-- Impacto no negócio: orçamento de vendedor novo entra no CRM com responsável; o que sobrou é o reenvio manual quando o n8n cai.
+  - `bitrix_quote_id` não é mais gravado pelo navegador: o n8n resolve criar/atualizar pelo `quote_id` interno (`index.ts:324-329`);
+  - reenvio automático (PR #887): falha retryable (circuito aberto ou `crm_rejected`) grava `quotes.bitrix_sync_status/attempts/last_error/next_retry_at` via `record_quote_bitrix_sync_failure` (backoff exponencial, teto 8 tentativas); cron `sicoob-quote-bitrix-retry` (10min, mesmo Vault do EDG-10) dispara a edge function `retry-quote-bitrix-sync`, que consome `list_quotes_due_for_bitrix_retry` e reinvoca `sync-quote-bitrix` com segredo interno (`x-sicoob-internal-secret`). O botão manual de sync no orçamento continua funcionando sem mudança.
+- O que falta: a validação da assinatura do lado do n8n (segredo e decisão do dono, fora do escopo desta PR).
+- Impacto no negócio: orçamento de vendedor novo entra no CRM com responsável, cor e reenvio automático quando o n8n cai — sem depender de alguém notar e clicar em "reenviar".
 - Esforço: M
 - Prioridade: P1
 
