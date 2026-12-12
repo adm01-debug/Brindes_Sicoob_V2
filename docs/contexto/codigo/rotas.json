@@ -794,7 +794,8 @@
     "get_sicoob_access_state",
     "has_role",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -5800,7 +5801,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -7706,7 +7708,8 @@
     "retry_own_sicoob_export_job",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -8019,7 +8022,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -9102,7 +9106,8 @@
     "get_sicoob_access_state",
     "log_order_audit_event",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -9884,7 +9889,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -10070,7 +10076,8 @@
     "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -10251,7 +10258,8 @@
     "respond_discount_approval_atomic",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -10275,7 +10283,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 176
+   "arquivos_puxados": 177
   },
   {
    "protegida": true,
@@ -10439,7 +10447,8 @@
     "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -10546,7 +10555,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -10727,7 +10737,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -10845,7 +10856,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -11024,7 +11036,8 @@
     "respond_discount_approval_atomic",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -11048,7 +11061,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 176
+   "arquivos_puxados": 177
   },
   {
    "protegida": true,
@@ -11128,7 +11141,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -11391,7 +11405,8 @@
     "mark_notification_read",
     "retry_own_sicoob_export_job",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",
@@ -11613,7 +11628,8 @@
     "refund_sicoob_order_payment",
     "retry_own_sicoob_export_job",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "edges": [
     "crm-db-bridge",

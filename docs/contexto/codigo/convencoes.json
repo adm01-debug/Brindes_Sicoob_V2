@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (189)",
+   "src/lib (190)",
    "src/services (38)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (949)",
+   "tests/ (950)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(sic051): idempotencia na edicao do orcamento (#913)",
+   "infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)",
    "chore(etapa9): arquiva 14 migrations superadas e libera o gate de imutabilidade para arquivamento intacto (recupera #906) (#918)",
    "docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)",
-   "fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)",
-   "feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)",
-   "feat(plb18): versionamento de arte por item de proposta com fluxo de aprovacao (#894)"
+   "fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3628,7 +3628,7 @@
    "hooks_exportados": [
     "useQuotes"
    ],
-   "linhas": 309,
+   "linhas": 322,
    "dominio": "hooks/quotes",
    "tabelas": [
     "quotes"
@@ -8503,7 +8503,7 @@
    "hooks_exportados": [
     "useQuoteBuilderState"
    ],
-   "linhas": 1195,
+   "linhas": 1214,
    "dominio": "hooks",
    "tabelas": [
     "pa_budgets"

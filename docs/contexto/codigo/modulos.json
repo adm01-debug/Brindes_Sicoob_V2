@@ -1468,7 +1468,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2018,7 +2019,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2403,7 +2405,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -3773,7 +3776,8 @@
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "set_custom_kit_pinned",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "exports",
@@ -4572,7 +4576,8 @@
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "set_custom_kit_pinned",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "exports",
@@ -5299,7 +5304,8 @@
     "retry_own_sicoob_export_job",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "exports"
@@ -5988,7 +5994,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6147,7 +6154,8 @@
     "review_art_attachment",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "proposals"
@@ -7702,7 +7710,7 @@
    "modulo": "hooks",
    "arquivos": 231,
    "testes": 0,
-   "linhas": 38539,
+   "linhas": 38558,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8699,7 +8707,8 @@
     "save_quote_atomic_idempotent_attested",
     "set_custom_kit_pinned",
     "sicoob_current_actor_approval_authority",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -10093,7 +10102,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -10147,7 +10157,7 @@
    "modulo": "hooks/quotes",
    "arquivos": 9,
    "testes": 0,
-   "linhas": 1048,
+   "linhas": 1061,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10210,7 +10220,8 @@
     "get_sicoob_access_state",
     "review_art_attachment",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -10833,7 +10844,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 14320,
+   "linhas": 14331,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11432,7 +11443,8 @@
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "set_custom_kit_pinned",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "exports",
@@ -12275,9 +12287,9 @@
   },
   {
    "modulo": "lib/quotes",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 117,
+   "linhas": 167,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13401,7 +13413,8 @@
     "save_quote_atomic_idempotent_attested",
     "set_component_media_cover",
     "set_custom_kit_pinned",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "exports",
@@ -14153,7 +14166,8 @@
     "set_connection_failure_window_minutes",
     "set_connections_auto_test_interval",
     "sicoob_pa_notification_settings_set",
-    "sicoob_pa_slack_webhook"
+    "sicoob_pa_slack_webhook",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "avatars",
@@ -15278,7 +15292,8 @@
     "get_sicoob_access_state",
     "log_quote_action",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -15465,7 +15480,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -16909,7 +16925,8 @@
     "sicoob_pa_notification_settings_set",
     "sicoob_pa_slack_webhook",
     "sicoob_transition_order_incident",
-    "transition_sicoob_order_status"
+    "transition_sicoob_order_status",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "avatars",
@@ -17012,7 +17029,7 @@
    "modulo": "services",
    "arquivos": 12,
    "testes": 0,
-   "linhas": 2339,
+   "linhas": 2349,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17072,7 +17089,8 @@
     "record_ai_workflow_run",
     "review_art_attachment",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -17131,7 +17149,8 @@
      "log_order_audit_event",
      "review_art_attachment",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ]
    },
    "importado_por_outros_modulos": [
@@ -17688,7 +17707,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -17938,7 +17958,8 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "buckets": [
     "proposals"

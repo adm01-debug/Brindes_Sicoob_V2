@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3932422ab008e57ee4a312afd9e2f77499d84c18",
+  "sha": "dfa6dba17454938e75bcc652ad5eb17b4fabedaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 12:19 UTC",
-  "files_total": 5933,
-  "code_files": 4454,
-  "code_lines": 649378
+  "generated_at": "2026-12-12 13:00 UTC",
+  "files_total": 5938,
+  "code_files": 4457,
+  "code_lines": 649663
  },
  "version": "1.3.2",
- "facts_hash": "3aa8779ebecddf83",
+ "facts_hash": "0c3d82112fd649a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1762,
+   ".ts": 1764,
    ".tsx": 1670,
-   ".sql": 797,
+   ".sql": 798,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -45476,6 +45476,25 @@
      "v_row"
     ]
    },
+   "update_quote_atomic_idempotent_attested": {
+    "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid, p_expected_row_version integer, p_history jsonb DEFAULT '[]'::jsonb, p_idempotency_key uuid DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_attestation_id uuid := NULLIF(p_quote ->> 'price_attestation_id', '')::uuid; v_quote jsonb := p_quote - 'price_attestation_id'; v_history jsonb := COALESCE(p_history, '[]'::jsonb); v_actor_id uuid := auth.uid(); v_payload_hash text; v_legacy_hash text; v_existing public.quote_save_idempotency%ROWTYPE; v_result jsonb; BEGIN IF p_quote_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'A edição do orçamento precisa do identificador.'; END IF; IF jsonb_typeof(v_quote) IS DISTINCT FROM 'object' OR jsonb_typeof(COALESCE(p_items, '[]'::jsonb)) IS DISTINCT FROM 'array' OR v_history IS NULL OR jsonb_typeof(v_history) IS DISTINCT FROM 'array' THEN RAISE EXCEPTION USING ERRC …",
+    "raises": [],
+    "tables": [
+     "p_quote_id",
+     "quote_save_idempotency",
+     "quotes",
+     "v_existing",
+     "v_legacy_hash",
+     "v_payload_hash",
+     "v_result"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -51805,6 +51824,7 @@
    "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
    "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
    "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+   "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -61291,6 +61311,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql"
    }
   ],
   "raises": [
@@ -62655,7 +62691,8 @@
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 121
    },
@@ -62898,7 +62935,8 @@
      "retry_own_sicoob_export_job",
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested",
-     "transition_sicoob_order_status"
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 155
    },
@@ -62943,7 +62981,8 @@
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 145
    },
@@ -63163,7 +63202,8 @@
      "get_sicoob_access_state",
      "log_order_audit_event",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 124
    },
@@ -63426,7 +63466,8 @@
      "refund_sicoob_order_payment",
      "retry_own_sicoob_export_job",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 142
    },
@@ -63500,7 +63541,8 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 121
    },
@@ -63796,9 +63838,10 @@
      "respond_discount_approval_atomic",
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested",
-     "transition_sicoob_order_status"
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "",
@@ -63901,7 +63944,8 @@
      "review_art_attachment",
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested",
-     "transition_sicoob_order_status"
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 181
    },
@@ -63938,7 +63982,8 @@
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 99
    },
@@ -63977,7 +64022,8 @@
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 113
    },
@@ -64015,7 +64061,8 @@
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 95
    },
@@ -64443,7 +64490,8 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 102
    },
@@ -64554,7 +64602,8 @@
      "retry_own_sicoob_export_job",
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested",
-     "transition_sicoob_order_status"
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 139
    },
@@ -65085,7 +65134,8 @@
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 85
    },
@@ -65195,7 +65245,8 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job",
      "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
+     "save_quote_atomic_idempotent_attested",
+     "update_quote_atomic_idempotent_attested"
     ],
     "deps_count": 149
    },
@@ -72963,7 +73014,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45769,
+   "lines": 45797,
    "tables": [
     "a",
     "admin_audit_log",
@@ -73551,7 +73602,7 @@
   {
    "module": "src/hooks",
    "files": 349,
-   "lines": 52933,
+   "lines": 52965,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73829,7 +73880,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14359,
+   "lines": 14370,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -73853,8 +73904,8 @@
   },
   {
    "module": "src/lib",
-   "files": 189,
-   "lines": 25131,
+   "files": 190,
+   "lines": 25181,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -74294,7 +74345,7 @@
   {
    "module": "src/services",
    "files": 38,
-   "lines": 5505,
+   "lines": 5515,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -74977,8 +75028,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 718,
-   "lines": 68795,
+   "files": 719,
+   "lines": 68908,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -75095,8 +75146,8 @@
   },
   {
    "module": "tests",
-   "files": 973,
-   "lines": 117635,
+   "files": 974,
+   "lines": 117676,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -81409,6 +81460,9 @@
    ],
    "transition_sicoob_order_status": [
     "src/services/sicoob/orderService.ts"
+   ],
+   "update_quote_atomic_idempotent_attested": [
+    "src/services/QuoteService.ts"
    ],
    "validate_mcp_key": [
     "supabase/functions/full-op-diagnostics/index.ts",
@@ -125656,6 +125710,12 @@
     "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;"
    },
    {
+    "file": "src/lib/quotes/quote-edit-key.ts",
+    "name": "gerar",
+    "params": "",
+    "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;"
+   },
+   {
     "file": "src/lib/security/file-validation.ts",
     "name": "basicValidationError",
     "params": "file: File, options: Required<ValidationOptions>",
@@ -153768,6 +153828,26 @@
    {
     "file": "tests/lib/query-config.test.ts",
     "name": "STABLE_DATA_QUERY_OPTIONS should have longer staleTime"
+   },
+   {
+    "file": "tests/lib/quote-edit-key.test.ts",
+    "name": "chave de edição do orçamento (SIC-051)"
+   },
+   {
+    "file": "tests/lib/quote-edit-key.test.ts",
+    "name": "reaproveita a chave quando o conteúdo enviado é o mesmo (retry)"
+   },
+   {
+    "file": "tests/lib/quote-edit-key.test.ts",
+    "name": "cria chave nova quando o vendedor muda o conteúdo"
+   },
+   {
+    "file": "tests/lib/quote-edit-key.test.ts",
+    "name": "separa orçamentos diferentes mesmo com conteúdo idêntico"
+   },
+   {
+    "file": "tests/lib/quote-edit-key.test.ts",
+    "name": "mantém a chave anterior quando recebe o mesmo conteúdo já guardado"
    },
    {
     "file": "tests/lib/quote-status-config.test.ts",
@@ -183115,6 +183195,25 @@
      "v_row"
     ]
    },
+   "update_quote_atomic_idempotent_attested": {
+    "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid, p_expected_row_version integer, p_history jsonb DEFAULT '[]'::jsonb, p_idempotency_key uuid DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_attestation_id uuid := NULLIF(p_quote ->> 'price_attestation_id', '')::uuid; v_quote jsonb := p_quote - 'price_attestation_id'; v_history jsonb := COALESCE(p_history, '[]'::jsonb); v_actor_id uuid := auth.uid(); v_payload_hash text; v_legacy_hash text; v_existing public.quote_save_idempotency%ROWTYPE; v_result jsonb; BEGIN IF p_quote_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'A edição do orçamento precisa do identificador.'; END IF; IF jsonb_typeof(v_quote) IS DISTINCT FROM 'object' OR jsonb_typeof(COALESCE(p_items, '[]'::jsonb)) IS DISTINCT FROM 'array' OR v_history IS NULL OR jsonb_typeof(v_history) IS DISTINCT FROM 'array' THEN RAISE EXCEPTION USING ERRC …",
+    "raises": [],
+    "tables": [
+     "p_quote_id",
+     "quote_save_idempotency",
+     "quotes",
+     "v_existing",
+     "v_legacy_hash",
+     "v_payload_hash",
+     "v_result"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -202749,6 +202848,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql"
    }
   ],
   "guards": [
@@ -211601,7 +211716,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2159,
+   "lines": 2187,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -242408,7 +242523,7 @@
   },
   "src/hooks/useQuoteBuilderState.ts": {
    "path": "src/hooks/useQuoteBuilderState.ts",
-   "lines": 1195,
+   "lines": 1214,
    "exports": [
     "function validateBudgetForSubmission",
     "function applyQuoteTransition",
@@ -247195,7 +247310,7 @@
   },
   "src/hooks/quotes/useQuotes.ts": {
    "path": "src/hooks/quotes/useQuotes.ts",
-   "lines": 309,
+   "lines": 322,
    "exports": [
     "function useQuotes"
    ],
@@ -248493,7 +248608,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14248,
+   "lines": 14259,
    "exports": [
     "type Json",
     "type Database",
@@ -252813,6 +252928,23 @@
    "lines": 9,
    "exports": [
     "function buildQuoteDraftScope"
+   ]
+  },
+  "src/lib/quotes/quote-edit-key.ts": {
+   "path": "src/lib/quotes/quote-edit-key.ts",
+   "lines": 50,
+   "exports": [
+    "interface ChaveDeEdicao",
+    "function fingerprintDeEdicao",
+    "function chaveDeEdicao"
+   ],
+   "doc": "Chave de idempotência da EDIÇÃO do orçamento (SIC-051). A criação já tinha chave; a edição não. Sem ela, uma resposta perdida entre o UPDATE no servidor e o navegador fazia o vendedor repetir o salvamento e criar itens duplicados. A chave acompanha o CONTEÚDO enviado, não o tempo: - retry do mesmo c …",
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "",
+     "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;"
+    }
    ]
   },
   "src/lib/rbac/route-matrix.ts": {
@@ -262196,7 +262328,7 @@
   },
   "src/services/QuoteService.ts": {
    "path": "src/services/QuoteService.ts",
-   "lines": 588,
+   "lines": 598,
    "exports": [
     "const ROTA_ATESTADO_DE_PRECO",
     "class QuoteService"
@@ -262246,7 +262378,8 @@
     "consolidate_sicoob_quotes",
     "get_quote_save_idempotent_replay",
     "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested"
+    "save_quote_atomic_idempotent_attested",
+    "update_quote_atomic_idempotent_attested"
    ],
    "invokes": [
     "sicoob-reorder"
@@ -280964,6 +281097,10 @@
    "path": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
    "lines": 142
   },
+  "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql": {
+   "path": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+   "lines": 113
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -292927,6 +293064,18 @@
     "STABLE_DATA_QUERY_OPTIONS should have longer staleTime"
    ]
   },
+  "tests/lib/quote-edit-key.test.ts": {
+   "path": "tests/lib/quote-edit-key.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "chave de edição do orçamento (SIC-051)",
+    "reaproveita a chave quando o conteúdo enviado é o mesmo (retry)",
+    "cria chave nova quando o vendedor muda o conteúdo",
+    "separa orçamentos diferentes mesmo com conteúdo idêntico",
+    "mantém a chave anterior quando recebe o mesmo conteúdo já guardado"
+   ]
+  },
   "tests/lib/quote-status-config.test.ts": {
    "path": "tests/lib/quote-status-config.test.ts",
    "lines": 71,
@@ -299432,10 +299581,39 @@
   }
  },
  "git": {
-  "sha": "3932422ab008e57ee4a312afd9e2f77499d84c18",
+  "sha": "dfa6dba17454938e75bcc652ad5eb17b4fabedaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "dfa6dba",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(sic051): idempotencia na edicao do orcamento (#913)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/hooks/quotes/useQuotes.ts",
+     "src/hooks/useQuoteBuilderState.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/quotes/quote-edit-key.ts",
+     "src/services/QuoteService.ts",
+     "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+     "tests/lib/quote-edit-key.test.ts"
+    ]
+   },
+   {
+    "sha": "a4cbc00",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)",
+    "files": [
+     "docs/execucao/ledger-medido-2026-12-12.md",
+     "docs/execucao/migrations-nao-aplicadas-2026-12-13.md",
+     "scripts/db/apply-sicoob-migrations.mjs"
+    ]
+   },
    {
     "sha": "3932422",
     "date": "2026-12-12",
@@ -299853,45 +300031,60 @@
     "files": [
      "docs/execucao/auditoria-zero-perda-2026-12-09.md"
     ]
-   },
-   {
-    "sha": "ab59370",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(layout): monta o overlay de ambiente global e o marca como decorativo (#877)",
-    "files": [
-     "src/components/common/GlobalMotionOverlay.tsx",
-     "src/components/layout/MainLayout.tsx",
-     "tests/layout/overlay-ambiente.test.ts"
-    ]
-   },
-   {
-    "sha": "668cec7",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat: sugestao de bundle no seletor de produto do orcamento (#875)",
-    "files": [
-     "src/components/quotes/QuoteBuilderProductSearch.tsx",
-     "tests/components/QuoteBuilderBundle.busca-unica.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    15
+    16
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
-    2
+    3
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
-    2
+    3
    ],
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "src/hooks/quotes/useQuotes.ts",
+    1
+   ],
+   [
+    "src/hooks/useQuoteBuilderState.ts",
+    1
+   ],
+   [
+    "src/lib/quotes/quote-edit-key.ts",
+    1
+   ],
+   [
+    "src/services/QuoteService.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+    1
+   ],
+   [
+    "tests/lib/quote-edit-key.test.ts",
+    1
+   ],
+   [
+    "docs/execucao/ledger-medido-2026-12-12.md",
+    1
+   ],
+   [
+    "docs/execucao/migrations-nao-aplicadas-2026-12-13.md",
+    1
    ],
    [
     "AGENTS.md",
@@ -299919,42 +300112,6 @@
    ],
    [
     "supabase/migrations_archive/2026-12/20250102000000_gifts_production.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20251215011449_730d6884-f2e8-4fe0-96e6-b03c13694aa4.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20251215164521_6de8b3bc-1a58-4a1c-bc1a-3dc254c0ba68.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20251220110803_8253265f-3b2d-4dc8-af7a-6aff4aae5e72.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20251220181526_70f76277-b962-4a6f-a7b5-f977d86e86b2.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20251227100002_secure_approval_tokens.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20251227100004_audit_log_universal.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20260107013155_66a04f90-a966-424c-a356-15f40b5f08b7.sql",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20260108173818_1d94da3e-0e58-473c-a297-989205f387a8.sql",
     1
    ]
   ]

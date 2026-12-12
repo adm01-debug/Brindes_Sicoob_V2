@@ -9756,6 +9756,7 @@
    "src/lib/quote-status-config.ts",
    "src/lib/quotes/quote-create-key.ts",
    "src/lib/quotes/quote-draft-scope.ts",
+   "src/lib/quotes/quote-edit-key.ts",
    "src/lib/taxSituation.ts",
    "src/lib/validations/index.ts",
    "src/types/quote-builder.ts",

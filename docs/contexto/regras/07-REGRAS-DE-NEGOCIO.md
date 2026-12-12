@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3932422ab0` · branch `main` · 2026-12-12 12:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfa6dba174` · branch `main` · 2026-12-12 13:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4186,6 +4186,10 @@ _nenhum item encontrado_
   ```
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   ```
+- **gerar()** — `src/lib/quotes/quote-edit-key.ts`
+  ```
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  ```
 - **basicValidationError(file: File, options: Required<ValidationOptions>)** — `src/lib/security/file-validation.ts`
   ```
   if (file.size > options.maxSizeMb * 1024 * 1024) return `Arquivo excede o limite de ${options.maxSizeMb}MB.`; const extension = `.${file.name.split(".").pop()?.toLowerCase()}`; if (!options.allowedExtensions.includes(extension)) return "Extensão de arquivo não permitida."; if (!options.allowedMimeTypes.includes(file.type)) return "Tipo de arquivo inválido."; return null;
@@ -6219,7 +6223,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8816 testes em 1014 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8821 testes em 1015 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6523,7 +6527,7 @@ _nenhum item encontrado_
 | `tests/lib/carriers-for-destination.test.ts` | 9 | carrierOptionFromEspelho · prefere o nome fantasia · cai na razao social e depois no cnpj · marca homologada so quando homologado e true … |
 | `tests/lib/format.test.ts` | 9 | formatCurrency · should format positive values in BRL · should format zero · should format negative values … |
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
-| … +714 linhas — lista completa em `context.json` | | |
+| … +715 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

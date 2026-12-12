@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3932422ab008e57ee4a312afd9e2f77499d84c18",
+  "commit": "dfa6dba17454938e75bcc652ad5eb17b4fabedaa",
   "branch": "main",
-  "data_commit": "2026-12-12T08:58:34-03:00",
+  "data_commit": "2026-12-12T09:01:07-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "dfa6dba",
+    "data": "2026-12-12",
+    "assunto": "fix(sic051): idempotencia na edicao do orcamento (#913)"
+   },
+   {
+    "sha": "a4cbc00",
+    "data": "2026-12-12",
+    "assunto": "infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)"
+   },
    {
     "sha": "3932422",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "560062a",
     "data": "2026-12-11",
     "assunto": "chore(DOC-24): remove subsistema orfao do simulador heuristico (#886)"
-   },
-   {
-    "sha": "0a34980",
-    "data": "2026-12-11",
-    "assunto": "fix(scripts): testes removem o banco junto com o container (#884)"
-   },
-   {
-    "sha": "8a011d7",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): PLB-27 em andamento e ADM-18 confirmado resolvido (#881)"
    }
   ],
-  "arquivos_mudados_7d": 1187,
+  "arquivos_mudados_7d": 1190,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,14 +149,14 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 129
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 98
+    "mudancas": 128
    },
    {
     "pasta": "src/components/products",
+    "mudancas": 96
+   },
+   {
+    "pasta": "supabase/functions/_shared",
     "mudancas": 96
    },
    {
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 28
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 14
+    "mudancas": 29
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 14
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5934,
-  "arquivos_codigo": 3692,
-  "linhas_codigo": 572530,
+  "arquivos_total": 5939,
+  "arquivos_codigo": 3694,
+  "linhas_codigo": 572702,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 435,
   "edge_functions": 113,
   "tabelas": 315,
-  "migrations": 718,
+  "migrations": 719,
   "cron_jobs": 45,
-  "testes": 1230,
+  "testes": 1231,
   "workflows": 21,
   "scripts": 139,
-  "docs_md": 983
+  "docs_md": 985
  },
  "por_pasta": {
   "docs/execucao": {
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4350
+   "linhas": 4378
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -836,15 +836,15 @@
   },
   "src/hooks": {
    "arquivos": 349,
-   "linhas": 52933
+   "linhas": 52965
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14359
+   "linhas": 14370
   },
   "src/lib": {
-   "arquivos": 189,
-   "linhas": 25131
+   "arquivos": 190,
+   "linhas": 25181
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -860,7 +860,7 @@
   },
   "src/services": {
    "arquivos": 38,
-   "linhas": 5505
+   "linhas": 5515
   },
   "src/stores": {
    "arquivos": 6,
@@ -979,8 +979,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 120,
-   "linhas": 12574
+   "arquivos": 121,
+   "linhas": 12615
   },
   "tests/load": {
    "arquivos": 1,
@@ -1122,7 +1122,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14248
+   "linhas": 14259
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1130,7 +1130,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2159
+   "linhas": 2187
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
@@ -1150,7 +1150,7 @@
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-   "linhas": 1195
+   "linhas": 1214
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

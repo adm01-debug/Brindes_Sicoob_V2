@@ -520,7 +520,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2159,
+   "linhas": 2187,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",

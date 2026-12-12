@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 718,
+ "migrations": 719,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -540,6 +540,7 @@
   "trg_workspace_notification_push",
   "trim_connection_test_history",
   "update_notification_updated_at",
+  "update_quote_atomic_idempotent_attested",
   "update_updated_at_column",
   "upsert_sicoob_order_shipment",
   "user_can_access_cooperativa",
@@ -44030,6 +44031,11 @@
   },
   {
    "nome": "transition_sicoob_order_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "update_quote_atomic_idempotent_attested",
    "definida": true,
    "usada_em": 1
   },
