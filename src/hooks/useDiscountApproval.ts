@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { logRlsDenial } from "@/lib/security/rls-denial-logger";
+import { mensagemDeConflitoDeVersao } from "@/lib/conflict-version-error";
 import type { PostgrestError } from "@supabase/supabase-js";
 
 export interface DiscountApprovalRequest {
@@ -251,7 +252,12 @@ export function useDiscountApproval() {
       return true;
     } catch (err) {
       console.error("Error requesting approval:", err);
-      toast.error("Erro ao solicitar aprovação");
+      const conflito = mensagemDeConflitoDeVersao(err);
+      if (conflito) {
+        toast.error(conflito, { description: "Recarregue o orçamento para trabalhar sobre a versão atual." });
+      } else {
+        toast.error("Erro ao solicitar aprovação");
+      }
       return false;
     }
   }, [user]);
@@ -291,7 +297,12 @@ export function useDiscountApproval() {
       return true;
     } catch (err) {
       console.error("Error responding to approval:", err);
-      toast.error("Erro ao responder solicitação");
+      const conflito = mensagemDeConflitoDeVersao(err);
+      if (conflito) {
+        toast.error(conflito, { description: "Recarregue o orçamento para trabalhar sobre a versão atual." });
+      } else {
+        toast.error("Erro ao responder solicitação");
+      }
       return false;
     }
   }, [user]);
