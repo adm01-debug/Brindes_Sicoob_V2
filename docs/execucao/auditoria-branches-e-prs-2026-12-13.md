@@ -151,6 +151,27 @@ Prova da absorção do SIC-026: o worktree da #915 tem `tests/scenarios/quote-pa
 147 linhas, incluindo o `CREATE TYPE public.quote_status` do segundo commit (`08afd58b1`), e a migration
 `20261213010000_sic026_alcada_no_orcamento.sql`.
 
+### Limpeza executada — 30 → 20 refs
+
+Nove branches foram apagadas **depois** de o SHA ficar registrado em tag enviada ao remoto. Para cada uma o
+script conferiu `git rev-parse origin/<branch>` == `git rev-parse refs/tags/<tag>` antes de chamar
+`--delete`; nenhuma saiu sem essa igualdade:
+
+| Branch apagada | Tag de arquivo no mesmo SHA |
+|---|---|
+| `claude/chore-etapa9-arquiva-14-migrations-superadas-261209-2330` | `arquivo/2026-12-13/etapa9-arquiva-14` (`6b409bf54`) |
+| `claude/fix-sic051-idempotencia-edicao-261212-2100` | `arquivo/2026-12-13/sic051-2100` (`ef99846d2`) |
+| `claude/feat-plb43-conciliacao-tripla-261212-2135` | `arquivo/2026-12-13/plb43-2135` (`776a55c0f`) |
+| `claude/chore-etapa9-arquiva-superadas-rebase-261212-0410` | `arquivo/2026-12-13/etapa9-906` (`c1ec29d6b`) — é o SHA da #906 fechada |
+| `claude/fix-sic026-alcada-orcamento-261213-0100` | `arquivo/2026-12-13/sic026-908` (`94bd659b3`) — #908 fechada |
+| `claude/feat-doc05-bloqueio-emissao-token-261212-1700` | `arquivo/2026-12-13/doc05-889` (`23910ac97`) — #889 fechada |
+| `claude/fix-plc24-ledger-13-migrations-efetivadas-261212-0350` | `arquivo/2026-12-13/plc24-905` (`091da85b9`) — #905 fechada |
+| `claude/feat-edg12-retry-cor-vendedor-261212-0000` | `arquivo/2026-12-13/edg12-887` (`5ecd0e5bb`) — #887 fechada |
+| `claude/feat-plb19-competencia-marca-261211-1200` | `arquivo/2026-12-13/plb19-883` (`896d87033`) — #883 fechada |
+
+O estado final são **20 refs**: `main`, `origin`, `computador_local`, `automation/inventario-estado`,
+`contexto`, `dependabot/...codeql-action/autobuild-4.39.5` e 14 branches com PR aberta (`#907`, `#911`–`#922`).
+
 ### O que sobra de propósito
 
 - `automation/inventario-estado` é gerado por `.github/workflows/inventario-estado-semanal.yml`; os
