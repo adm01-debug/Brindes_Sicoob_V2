@@ -592,6 +592,10 @@ const TARGETS = [
     file: "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
     sha256: "3e262f8e25fa370486d848e08074f960927d15550d7305ef00f33cbab8b22934",
   },
+  {
+    file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+    sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
