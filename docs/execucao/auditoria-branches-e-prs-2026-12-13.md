@@ -67,3 +67,30 @@ Detalhe em `docs/execucao/migrations-nao-aplicadas-2026-12-13.md`.
 alteração — é o `node_modules` montado por cópia/hardlink entre worktrees resolvendo duas cópias de React.
 A suíte de UI não é confiável localmente enquanto isso não for corrigido; a validação de front nesta rodada
 usou `tsc --noEmit`, `eslint`, `check:aschild-nesting` e os testes de `tests/lib` + `ProductFormFullscreen`.
+## Apêndice — remoção byte a byte em 2026-12-13 (segunda passagem)
+
+Cada branch abaixo foi comparada **por conteúdo final**, não por histórico: para todo arquivo que diferia do
+merge-base, comparou-se o blob da `main` com o blob da branch (`git diff origin/main:<arquivo> <branch>:<arquivo>`).
+Critério de remoção: nenhum trecho exclusivo de código na branch, ou o trecho exclusivo é versão **anterior**
+substituída na `main` por implementação mais completa. Toda branch ficou preservada na tag indicada antes da exclusão.
+
+### Branches sem nenhum conteúdo próprio
+
+| Branch removida | Tag de arquivo | SHA |
+| --- | --- | --- |
+| `claude/arquivo-sic021-autoridade-perfil-ja-incorporado-261210-1130` | `arquivo/20261213/sic021-autoridade-perfil` | `15a65e5fd` |
+
+### Branches obsoletas com evidência de conteúdo já superado
+
+| Branch removida | Tag de arquivo | SHA | Evidência |
+| --- | --- | --- | --- |
+| `claude/fix-var202-alcada-superior-030300` | `arquivo/20261213/var202-alcada-superior` | `55fdf443c` | `automation.config.json`: 193 registros contra 194 da `main`, **0 exclusivos, 0 divergentes**; o step `simular-alcada-superior-sicoob.py` já está em `ci.yml:161`; a migration `20261202170000` foi substituída por `20261207400000`, aplicada em produção |
+| `claude/arquivo-acl-industry-top-products-ja-incorporado-261210-1130` | `arquivo/20261213/acl-industry-top-products` | `c3902212c` | `TARGETS`: 77 entradas contra 138, **nenhuma exclusiva** |
+| `claude/arquivo-dedupe-comparison-price-watcher-ja-incorporado-261210-1130` | `arquivo/20261213/dedupe-comparison-price-watcher` | `d9f8caf9b` | a `main` tem o guard PLC-38 (`guardPublicEndpoint`) que a branch não tem; dedupe de notificação já presente nos dois |
+| `claude/arquivo-quicktestlogin-ja-incorporado-261210-1130` | `arquivo/20261213/quicktestlogin` | `196e407b3` | `QuickTestLogin.tsx` e `encryption.ts` foram removidos de propósito no #589 ("tinham segredo no código do front") |
+| `claude/arquivo-{cobertura-allowlist-edges,edg32-conteudo,edg41-cron-watchers-preco,manifesto-release-sha,prompt-injection-edges-ia,tmp575-simulador,tmp576b-edg41,adm34-selo-origem-bi,pr521-adm39,pr529-fe031,pr539-edg07,pr546-adm27,docs-auditoria-lacunas}-ja-incorporado-*` | `arquivo/20261213/<slug>` | ver tags | a `main` é mais nova em todos os arquivos de código divergentes (guards de credencial, `ranquearCandidatos`, `source-only` com QA-62); `error-monitor` e `qa-block-monitor` presentes na `main` com rationale mais completo |
+| `claude/feat-adm18-historico-de-cupom-261205-1537` | `arquivo/20261213/adm18-historico-cupom` | `354412fe6` | PR #701 fechada sem merge; ADM-18 entregue na `main` por `CouponRedemptionsPanel.tsx` (usado em `CouponManager.tsx:207`) + migration `20261207120000_cupom_resgate_atomico.sql` |
+| `claude/feat-edg09-creds-health-261206-1945` | `arquivo/20261213/edg09-creds-health` | `b0c9713f7` | PR #745 fechada sem merge; `creds_health` entregue na `main` em `expert-chat/index.ts:613` |
+
+Resultado: **46 → 21 branches** (as 16 restantes têm PR aberta; `main`, `contexto`, `computador_local`,
+`automation/inventario-estado` e uma do dependabot ficam por serem espelho ou rotina).
