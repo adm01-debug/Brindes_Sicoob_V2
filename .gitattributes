@@ -4,3 +4,10 @@ vendor/pptxgenjs-browser/dist/pptxgen.es.js -text
 
 # Migration já aplicada: o arquivo deve permanecer byte a byte igual ao ledger.
 supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql -whitespace
+
+# Baseline de schema: o `pg_get_functiondef` devolve o corpo da funcao com o
+# terminador original da migration que a aplicou, entao o dump tem CRLF em ~534
+# linhas. Se o Git normalizar para LF, `--check` diverge em todo clone novo
+# (arquivo LF x producao CRLF). Guardar byte a byte e o que torna o baseline
+# reproduzivel.
+supabase/schema-baseline.sql -text
