@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0c10ff1cf687285c34bc497255e63d23cdf5a242",
+  "sha": "3fa00105b0e801fd7f8b6bfadac395a6edb9e5f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 15:31 UTC",
-  "files_total": 5939,
-  "code_files": 4458,
-  "code_lines": 649759
+  "generated_at": "2026-12-12 16:10 UTC",
+  "files_total": 5941,
+  "code_files": 4460,
+  "code_lines": 649934
  },
  "version": "1.3.2",
- "facts_hash": "a5ec08ce8401711d",
+ "facts_hash": "bac65e7330918cab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1765,
    ".tsx": 1670,
-   ".sql": 798,
+   ".sql": 800,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -36505,36 +36505,6 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
-    "name": "sicoob_comments_insert_in_order_scope",
-    "table": "sicoob_order_comments",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "author_id = auth.uid() AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
-    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
-   },
-   {
-    "name": "sicoob_comments_update_self",
-    "table": "sicoob_order_comments",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = auth.uid()",
-    "check": "author_id = auth.uid()",
-    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
-   },
-   {
-    "name": "sicoob_comments_delete_self_or_admin",
-    "table": "sicoob_order_comments",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'dev'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
-   },
-   {
     "name": "sicoob_comments_deny_anon",
     "table": "sicoob_order_comments",
     "cmd": "ALL",
@@ -36545,14 +36515,44 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
+    "name": "sicoob_comments_insert_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "author_id = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
+    "name": "sicoob_comments_update_self",
+    "table": "sicoob_order_comments",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid())",
+    "check": "author_id = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
+    "name": "sicoob_comments_delete_self_or_admin",
+    "table": "sicoob_order_comments",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.uid()), 'dev'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
     "name": "art_file_attachments_select_scope",
     "table": "art_file_attachments",
     "cmd": "SELECT",
-    "roles": "public",
+    "roles": "authenticated",
     "mode": "permissive",
-    "using": "auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = auth.uid() OR public.can_manage_quotes(auth.uid())) )",
+    "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid()))) )",
     "check": "",
-    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
    }
   ],
   "triggers": [
@@ -45480,7 +45480,7 @@
     "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid, p_expected_row_version integer, p_history jsonb DEFAULT '[]'::jsonb, p_idempotency_key uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+    "src": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_attestation_id uuid := NULLIF(p_quote ->> 'price_attestation_id', '')::uuid; v_quote jsonb := p_quote - 'price_attestation_id'; v_history jsonb := COALESCE(p_history, '[]'::jsonb); v_actor_id uuid := auth.uid(); v_payload_hash text; v_legacy_hash text; v_existing public.quote_save_idempotency%ROWTYPE; v_result jsonb; BEGIN IF p_quote_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'A edição do orçamento precisa do identificador.'; END IF; IF jsonb_typeof(v_quote) IS DISTINCT FROM 'object' OR jsonb_typeof(COALESCE(p_items, '[]'::jsonb)) IS DISTINCT FROM 'array' OR v_history IS NULL OR jsonb_typeof(v_history) IS DISTINCT FROM 'array' THEN RAISE EXCEPTION USING ERRC …",
@@ -51825,6 +51825,8 @@
    "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
    "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
    "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+   "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+   "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -61327,6 +61329,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql"
    }
   ],
   "raises": [
@@ -73014,7 +73032,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45797,
+   "lines": 45805,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75028,8 +75046,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 719,
-   "lines": 68908,
+   "files": 721,
+   "lines": 69075,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -174249,36 +174267,6 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
-    "name": "sicoob_comments_insert_in_order_scope",
-    "table": "sicoob_order_comments",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "author_id = auth.uid() AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
-    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
-   },
-   {
-    "name": "sicoob_comments_update_self",
-    "table": "sicoob_order_comments",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = auth.uid()",
-    "check": "author_id = auth.uid()",
-    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
-   },
-   {
-    "name": "sicoob_comments_delete_self_or_admin",
-    "table": "sicoob_order_comments",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'dev'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
-   },
-   {
     "name": "sicoob_comments_deny_anon",
     "table": "sicoob_order_comments",
     "cmd": "ALL",
@@ -174289,14 +174277,44 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
+    "name": "sicoob_comments_insert_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "author_id = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
+    "name": "sicoob_comments_update_self",
+    "table": "sicoob_order_comments",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid())",
+    "check": "author_id = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
+    "name": "sicoob_comments_delete_self_or_admin",
+    "table": "sicoob_order_comments",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.uid()), 'dev'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+   },
+   {
     "name": "art_file_attachments_select_scope",
     "table": "art_file_attachments",
     "cmd": "SELECT",
-    "roles": "public",
+    "roles": "authenticated",
     "mode": "permissive",
-    "using": "auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = auth.uid() OR public.can_manage_quotes(auth.uid())) )",
+    "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid()))) )",
     "check": "",
-    "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
+    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
    }
   ],
   "db_triggers": [
@@ -183224,7 +183242,7 @@
     "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid, p_expected_row_version integer, p_history jsonb DEFAULT '[]'::jsonb, p_idempotency_key uuid DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+    "src": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_attestation_id uuid := NULLIF(p_quote ->> 'price_attestation_id', '')::uuid; v_quote jsonb := p_quote - 'price_attestation_id'; v_history jsonb := COALESCE(p_history, '[]'::jsonb); v_actor_id uuid := auth.uid(); v_payload_hash text; v_legacy_hash text; v_existing public.quote_save_idempotency%ROWTYPE; v_result jsonb; BEGIN IF p_quote_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'A edição do orçamento precisa do identificador.'; END IF; IF jsonb_typeof(v_quote) IS DISTINCT FROM 'object' OR jsonb_typeof(COALESCE(p_items, '[]'::jsonb)) IS DISTINCT FROM 'array' OR v_history IS NULL OR jsonb_typeof(v_history) IS DISTINCT FROM 'array' THEN RAISE EXCEPTION USING ERRC …",
@@ -188722,7 +188740,7 @@
    "art_file_attachments": {
     "rls": "enabled",
     "SELECT": [
-     "public: auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_fi"
+     "authenticated: (SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHER"
     ],
     "INSERT": [
      "public: auth.uid() = user_id"
@@ -192108,16 +192126,16 @@
      "anon: false"
     ],
     "INSERT": [
-     "authenticated: author_id = auth.uid() AND EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)",
-     "anon: false"
+     "anon: false",
+     "authenticated: author_id = (SELECT auth.uid())"
     ],
     "UPDATE": [
-     "authenticated: author_id = auth.uid()",
-     "anon: false"
+     "anon: false",
+     "authenticated: author_id = (SELECT auth.uid())"
     ],
     "DELETE": [
-     "authenticated: author_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'dev'::app_role)",
-     "anon: false"
+     "anon: false",
+     "authenticated: author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.ui"
     ]
    },
    "sicoob_order_history": {
@@ -202889,6 +202907,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "update_quote_atomic_idempotent_attested",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql"
    }
   ],
   "guards": [
@@ -211741,7 +211775,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2187,
+   "lines": 2195,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -281131,6 +281165,14 @@
    "path": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
    "lines": 113
   },
+  "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql": {
+   "path": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+   "lines": 115
+  },
+  "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql": {
+   "path": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
+   "lines": 52
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -299623,10 +299665,21 @@
   }
  },
  "git": {
-  "sha": "0c10ff1cf687285c34bc497255e63d23cdf5a242",
+  "sha": "3fa00105b0e801fd7f8b6bfadac395a6edb9e5f4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3fa0010",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+     "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
+    ]
+   },
    {
     "sha": "0c10ff1",
     "date": "2026-12-12",
@@ -300064,16 +300117,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "3eb637c",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): estados de carregamento e vazio reais na lista de pedidos (#876)",
-    "files": [
-     "src/pages/sicoob/orders/OrdersPage.tsx",
-     "tests/sicoob/estados-lista-pedidos.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -300082,11 +300125,11 @@
     16
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    3
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     3
    ],
    [
@@ -300100,6 +300143,14 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
+    1
    ],
    [
     "tests/services/quoteUpdateRpcFallback.test.ts",
@@ -300147,14 +300198,6 @@
    ],
    [
     "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-    1
-   ],
-   [
-    "scripts/check-migration-immutability.mjs",
-    1
-   ],
-   [
-    "supabase/migrations_archive/2026-12/20241231000000_saved_filters.sql",
     1
    ]
   ]

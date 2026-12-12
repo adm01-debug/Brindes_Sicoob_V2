@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0c10ff1cf687285c34bc497255e63d23cdf5a242",
+  "commit": "3fa00105b0e801fd7f8b6bfadac395a6edb9e5f4",
   "branch": "main",
-  "data_commit": "2026-12-12T11:52:54-03:00",
+  "data_commit": "2026-12-12T12:38:10-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3fa0010",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)"
+   },
    {
     "sha": "0c10ff1",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "a636b1b",
     "data": "2026-12-11",
     "assunto": "infra(ci): fixa ubuntu-24.04 nos jobs que instalam Playwright (#866)"
-   },
-   {
-    "sha": "a6057f0",
-    "data": "2026-12-11",
-    "assunto": "chore(inventario): renova contrato da Data API [auto] (#847)"
    }
   ],
-  "arquivos_mudados_7d": 1171,
+  "arquivos_mudados_7d": 1170,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 143
+    "mudancas": 141
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 86
+    "mudancas": 85
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -238,12 +238,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 9
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/EDGE_FUNCTIONS.md",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5940,
+  "arquivos_total": 5942,
   "arquivos_codigo": 3695,
-  "linhas_codigo": 572798,
+  "linhas_codigo": 572806,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 435,
   "edge_functions": 113,
   "tabelas": 315,
-  "migrations": 719,
+  "migrations": 721,
   "cron_jobs": 45,
   "testes": 1232,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4378
+   "linhas": 4386
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1130,7 +1130,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2187
+   "linhas": 2195
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
