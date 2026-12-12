@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b8d1414e9` · branch `main` · 2026-12-12 19:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf4c2fa183` · branch `main` · 2026-12-12 19:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -111,7 +111,7 @@
 | `hardening_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `health_probe_runs` | EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos. | 7 colunas | migration |
 | `inbound_webhook_endpoints` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `inbound_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `inbound_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `industry_recommendation_products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `industry_recommendations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `integration_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -188,6 +188,7 @@
 | `pontos_atendimento` | LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar. | 10 colunas | migration |
 | `portfolio_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `postos_atendimento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `pre_login_ip_checks` | DOC-05: veredito do IP coletado pela edge pre-login-ip-check antes do signInWithPassword, consumido por password_verification_hook para rejeitar a emissao do token. Janela curta (ver password_verification_hook); limpeza por pg_cron abaixo. | 5 colunas | migration |
 | `price_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `private.quote_price_attestations` | Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo. | 14 colunas | migration |
 | `product_categories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -225,7 +226,7 @@
 | `quote_number_counters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `quote_save_idempotency` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `quote_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
-| `quotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 60 colunas | migration |
+| `quotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 64 colunas | migration |
 | `rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `redis_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `request_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -244,7 +245,7 @@
 | `secret_rotation_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `security_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `seller_achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `seller_bitrix_map` | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. | 5 colunas | migration |
+| `seller_bitrix_map` | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. | 6 colunas | migration |
 | `seller_cart_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `seller_carts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `seller_discount_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -256,6 +257,7 @@
 | `sicoob_approval_policies` | Políticas versionadas por cooperativa. A ausência de política formal usa somente a base técnica conservadora. | 10 colunas | migration |
 | `sicoob_approval_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `sicoob_approval_worker_dispatches` | Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega. | 7 colunas | migration |
+| `sicoob_brand_competences` | Quem detém a competência de marca (marketing) por cooperativa. NULL em cooperative_id = competência global (ex.: marketing central). Escrita só via RPC grant/revoke_sicoob_brand_competence. | 8 colunas | migration |
 | `sicoob_budget_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `sicoob_campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `sicoob_centrais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -277,6 +279,7 @@
 | `sicoob_order_item_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_order_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `sicoob_order_payments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `sicoob_order_settlement_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | types.ts |
 | `sicoob_order_shipments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sicoob_orders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 37 colunas | migration |
 | `sicoob_performance_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -304,10 +307,7 @@
 | `user_2fa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `user_allowed_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `user_comparisons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `user_filter_presets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `user_known_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `user_onboarding` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| … +245 linhas — lista completa em `context.json` | | | |
+| … +248 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -483,6 +483,7 @@
 | rls | `espelho_transportadoras`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | rls | `sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
+| rls | `sicoob_order_settlement_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
 | rls | `sincronizacoes_execucoes`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `v_full_scope_grants`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/admin/security/keys/audit/useFullScopeGrants.ts` |
 | rls | `v_sicoob_hierarchy`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/sicoob/HierarchyPath.tsx` |
@@ -653,7 +654,9 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 283/316 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_items` …
+- `sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- 284/319 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_items` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1232,
+ "total": 1238,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 996
+  "unit": 1002
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 951
+   "arquivos": 956
   },
   {
    "padrao": "e2e/",
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 58
+   "arquivos": 59
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2174,6 +2174,15 @@
    "casos": 11
   },
   {
+   "arquivo": "supabase/functions/webhook-inbound/router.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "supabase/functions/webhook-inbound/router.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/_helpers/connection-fixtures.ts",
    "tipo": "unit",
    "linhas": 83,
@@ -3775,11 +3784,11 @@
   {
    "arquivo": "tests/components/pages/Auth.test.tsx",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 122,
    "testa": [
     "src/pages/Auth.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "tests/components/pages/FiltersPage.test.tsx",
@@ -4426,12 +4435,12 @@
   {
    "arquivo": "tests/components/SellerBitrixMapPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 111,
    "testa": [
     "src/components/admin/connections/SellerBitrixMapPanel.tsx",
     "src/hooks/useSellerBitrixMap.ts"
    ],
-   "casos": 7
+   "casos": 11
   },
   {
    "arquivo": "tests/components/settings/DndStatusBanner.test.tsx",
@@ -5216,12 +5225,12 @@
   {
    "arquivo": "tests/edge-functions/sync-quote-bitrix.test.ts",
    "tipo": "unit",
-   "linhas": 150,
+   "linhas": 172,
    "testa": [
     "src/services/quoteCrmSync.ts",
     "supabase/functions/sync-quote-bitrix/sync-rules.ts"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "tests/edge-functions/trends-insights-pagination.test.ts",
@@ -7356,6 +7365,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/lib/brand-competence-labels.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/lib/sicoob/brandCompetenceLabels.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/lib/bridge-status-events.test.ts",
    "tipo": "unit",
    "linhas": 34,
@@ -7373,6 +7391,15 @@
     "src/lib/external-db/bridge.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/lib/budget-close-blockers.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/lib/sicoob/budgetCloseBlockers.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/lib/build-custom-kit-insert.test.ts",
@@ -7981,6 +8008,16 @@
     "src/lib/personalization/rpc-validator.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/lib/preLoginIpCheck.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/lib/preLoginIpCheck.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/lib/private-storage-persistence.test.ts",
@@ -9374,7 +9411,7 @@
   {
    "arquivo": "tests/scenarios/migration-ledger.mjs",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 118,
    "testa": [
     "scripts/db/check-migration-ledger-drift.mjs"
    ],
@@ -9441,6 +9478,13 @@
    "linhas": 56,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/scenarios/quote-pa-alcada.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "tests/scenarios/reconciliacao-aprovacao.mjs",
@@ -9914,7 +9958,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 180,
+   "linhas": 189,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -10044,6 +10088,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/services/paBudgetCloseService.test.ts",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "src/services/sicoob/paBudgetCloseService.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/services/publicFavoriteListService.test.ts",
    "tipo": "unit",
    "linhas": 88,
@@ -10165,11 +10218,11 @@
   {
    "arquivo": "tests/services/sicoobBudgetService.test.ts",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 127,
    "testa": [
     "src/services/sicoob/budgetService.ts"
    ],
-   "casos": 4
+   "casos": 10
   },
   {
    "arquivo": "tests/services/sicoobDocumentIngestService.test.ts",
@@ -11355,7 +11408,7 @@
   "src/hooks/voice/retry.ts": 3,
   "src/hooks/voice/types.ts": 1,
   "src/hooks/voice/webSpeechFallback.ts": 1,
-  "src/integrations/supabase/client.ts": 25,
+  "src/integrations/supabase/client.ts": 26,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/access/dev-route-telemetry.ts": 1,
   "src/lib/access/role-policy.ts": 7,
@@ -11429,6 +11482,7 @@
   "src/lib/personalization/rpc-contracts.ts": 1,
   "src/lib/personalization/rpc-validator.ts": 1,
   "src/lib/personalization/services/pricing.service.ts": 1,
+  "src/lib/preLoginIpCheck.ts": 1,
   "src/lib/private-storage.ts": 1,
   "src/lib/push-subscription.ts": 1,
   "src/lib/qa-seed.ts": 4,
@@ -11443,6 +11497,8 @@
   "src/lib/sales/roteiro-de-objecao.ts": 1,
   "src/lib/sentry.ts": 1,
   "src/lib/sicoob-status-config.ts": 1,
+  "src/lib/sicoob/brandCompetenceLabels.ts": 1,
+  "src/lib/sicoob/budgetCloseBlockers.ts": 1,
   "src/lib/sicoob/campaignTimeline.ts": 1,
   "src/lib/sicoob/consolidation-intent.ts": 1,
   "src/lib/sicoob/invitationForm.ts": 1,
@@ -11559,6 +11615,7 @@
   "src/services/sicoob/logisticsReportService.ts": 1,
   "src/services/sicoob/managerNotificationConfigService.ts": 1,
   "src/services/sicoob/orderService.ts": 1,
+  "src/services/sicoob/paBudgetCloseService.ts": 1,
   "src/services/sicoob/salesGoalService.ts": 1,
   "src/services/sicoob/statsService.ts": 1,
   "src/services/sicoob/userService.ts": 1,
@@ -11666,7 +11723,8 @@
   "supabase/functions/visual-search/rerank.ts": 1,
   "supabase/functions/webhook-dispatcher/dispatch-policy.ts": 2,
   "supabase/functions/webhook-dispatcher/notification-configs.ts": 1,
-  "supabase/functions/webhook-inbound/inbound-policy.ts": 1
+  "supabase/functions/webhook-inbound/inbound-policy.ts": 1,
+  "supabase/functions/webhook-inbound/router.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -11771,8 +11829,10 @@
    "src/pages/sicoob/PAWalletPage.tsx",
    "src/pages/sicoob/StorePage.tsx",
    "src/pages/sicoob/StorefrontDemoPage.tsx",
+   "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
    "src/pages/sicoob/admin/CampaignsPage.tsx",
    "src/pages/sicoob/admin/CostCentersPage.tsx",
+   "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
    "src/pages/sicoob/orders/OrdersKanbanPage.tsx",
    "src/pages/sicoob/orders/OrdersPage.tsx",
    "src/pages/sicoob/orders/SellerPanelPage.tsx",
@@ -12058,6 +12118,7 @@
    "get-visitor-info",
    "github-credentials-test",
    "image-proxy",
+   "inbound-webhook-processor",
    "kit-ai-builder",
    "kit-identity-suggest",
    "kit-public-view",
@@ -12074,6 +12135,7 @@
    "migrate-helper",
    "ownership-audit",
    "ownership-repair",
+   "pre-login-ip-check",
    "process-batch-export",
    "process-queue",
    "process-scheduled-reports",
@@ -12081,6 +12143,7 @@
    "quote-public-view",
    "quote-sync",
    "rate-limit-check",
+   "retry-quote-bitrix-sync",
    "rls-audit",
    "rls-integration-tests",
    "rls-matrix-export",
@@ -12112,6 +12175,7 @@
    "src/services/materialService.ts",
    "src/services/quoteConsolidationService.ts",
    "src/services/ramoAtividadeService.ts",
+   "src/services/sicoob/brandCompetenceService.ts",
    "src/services/sicoob/campaignService.ts",
    "src/services/sicoob/costCenterService.ts",
    "src/services/sicoob/managerStatsService.ts",

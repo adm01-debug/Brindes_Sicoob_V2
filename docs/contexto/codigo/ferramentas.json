@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3440)",
-   "Markdown (985)",
-   "SQL (801)",
+   "TypeScript (3458)",
+   "Markdown (988)",
+   "SQL (809)",
    "JSON (299)",
-   "JavaScript (182)",
+   "JavaScript (183)",
    "Python (76)",
    "YAML (28)",
    "CSS (7)"
@@ -1006,6 +1006,11 @@
    "linhas": 26
   },
   {
+   "arquivo": ".github/pull_request_template.md",
+   "titulo": null,
+   "linhas": 22
+  },
+  {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Brindes Sicoob V2",
    "linhas": 172
@@ -1293,7 +1298,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 181
+   "linhas": 183
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -1408,7 +1413,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 101
+   "arquivos_md": 103
   },
   {
    "pasta": "docs/plano-implementacao",
@@ -1494,6 +1499,7 @@
    "GITHUB_FIX_REPO",
    "GITHUB_PAT",
    "GITHUB_TOKEN",
+   "INTERNAL_FUNCTION_SECRET",
    "LOG_CREDENTIAL_RESOLUTION",
    "LOG_CRM_BRIDGE_VERBOSE",
    "LOVABLE_API_KEY",
@@ -1692,6 +1698,10 @@
     "arquivos": 4
    },
    {
+    "host": "ipwho.is",
+    "arquivos": 4
+   },
+   {
     "host": "portal.invalid",
     "arquivos": 4
    },
@@ -1709,10 +1719,6 @@
    },
    {
     "host": "imagedelivery.net",
-    "arquivos": 3
-   },
-   {
-    "host": "ipwho.is",
     "arquivos": 3
    },
    {
@@ -2159,6 +2165,7 @@
    "E2E_CLEANUP_TOKEN",
    "ELEVENLABS_API_KEY",
    "GITHUB_TOKEN",
+   "INTERNAL_FUNCTION_SECRET",
    "LOVABLE_API_KEY",
    "N8N_QUOTE_WEBHOOK_URL",
    "QUOTE_SYNC_API_KEY",
@@ -2185,6 +2192,7 @@
    "external-db-bridge",
    "favorites-watcher",
    "health-check",
+   "inbound-webhook-processor",
    "kit-ai-builder",
    "kit-identity-suggest",
    "magic-up-public-share",
@@ -2192,6 +2200,7 @@
    "migrate-helper",
    "monthly-health-report",
    "ownership-audit",
+   "pre-login-ip-check",
    "process-batch-export",
    "process-queue",
    "process-scheduled-reports",
@@ -2199,6 +2208,7 @@
    "quote-approval",
    "quote-followup-reminders",
    "quote-sync",
+   "retry-quote-bitrix-sync",
    "seasonal-peak-reminders",
    "send-digest",
    "send-notification",
@@ -2229,7 +2239,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 49
+    "ocorrencias": 50
    },
    {
     "papel": "supervisor",
@@ -2564,6 +2574,8 @@
    "/demonstracao",
    "/dossie/:token",
    "/gestor/campanhas",
+   "/gestor/marketing/artes",
+   "/gestor/marketing/competencias",
    "/kit/:token",
    "/lista-publica/:token",
    "/login",
@@ -2636,6 +2648,15 @@
     ]
    },
    {
+    "rotulo": "Competência de marca",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
     "rotulo": "Convites institucionais",
     "papeis": [
      "comprador_singular",
@@ -2646,6 +2667,15 @@
    },
    {
     "rotulo": "Delegações de aprovação",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
+    "rotulo": "Fila de artes (marketing)",
     "papeis": [
      "comprador_singular",
      "dev",

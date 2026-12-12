@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (145)"
+   "src/pages (147)"
   ],
   "componentes": [
-   "src/components (1055)",
-   "src/pages (177)",
+   "src/components (1057)",
+   "src/pages (179)",
    "src/contexts (10)"
   ],
   "hooks": [
@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (190)",
-   "src/services (38)",
+   "src/lib (193)",
+   "src/services (40)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (951)",
+   "tests/ (956)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -35,7 +35,7 @@
   "docs": [
    "docs (68)",
    "(raiz) (11)",
-   ".github (1)"
+   ".github (2)"
   ]
  },
  "nomenclatura": {
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1245)"
+  ".tsx (1249)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(integracao): reune as 10 PRs da fila numa branch unica (stack destravada) (#923)",
+   "chore(pr): restaura o template de pull request removido pelo #771 (#930)",
    "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)",
    "fix(c44): policies de entity_versions sem auth.uid() cru (#928)",
-   "fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)",
-   "fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)",
-   "fix(sic051): idempotencia na edicao do orcamento (#913)"
+   "fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

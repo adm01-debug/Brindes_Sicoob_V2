@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 287,
+ "total": 292,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 190,
+  "lib": 193,
   "python": 12,
-  "services": 38,
+  "services": 40,
   "stores": 6,
   "utils": 34
  },
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 465,
+   "usado_por": 470,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -735,7 +735,7 @@
     "services/sicoob",
     "utils"
    ],
-   "coberto_por_testes": 25,
+   "coberto_por_testes": 26,
    "orfao": false
   },
   {
@@ -752,7 +752,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14259,
+   "linhas": 14300,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -892,7 +892,7 @@
     "rolesForSicoobPath"
    ],
    "export_default": null,
-   "linhas": 76,
+   "linhas": 78,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2813,7 +2813,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "usado_por_modulos": [
     "components/admin",
     "components/bi",
@@ -4423,6 +4423,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/preLoginIpCheck.ts",
+   "camada": "lib",
+   "exports": [
+    "PreLoginIpCheckResult",
+    "checkPreLoginIp"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "pre-login-ip-check"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/preview-auto-reload.ts",
    "camada": "lib",
    "exports": [
@@ -4774,7 +4800,7 @@
     "summarizeRoutes"
    ],
    "export_default": null,
-   "linhas": 267,
+   "linhas": 269,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5131,6 +5157,61 @@
    "usado_por_modulos": [
     "components/sicoob",
     "lib",
+    "pages/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sicoob/brandCompetenceLabels.ts",
+   "camada": "lib",
+   "exports": [
+    "BrandCooperativaOption",
+    "BrandProfileOption",
+    "rotuloCooperativaMarca",
+    "rotuloUsuarioMarca"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages/sicoob"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sicoob/budgetCloseBlockers.ts",
+   "camada": "lib",
+   "exports": [
+    "BudgetCloseBlocker",
+    "ConciliacaoResumo",
+    "isFechamentoBloqueado",
+    "resumoConciliacao",
+    "rotuloBloqueio",
+    "rotuloRecebimento"
+   ],
+   "export_default": null,
+   "linhas": 73,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/sicoob",
     "pages/admin"
    ],
    "coberto_por_testes": 1,
@@ -7175,6 +7256,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/sicoob/brandCompetenceService.ts",
+   "camada": "services",
+   "exports": [
+    "BrandCompetence",
+    "PendingBrandArtwork",
+    "brandCompetenceService"
+   ],
+   "export_default": null,
+   "linhas": 89,
+   "tabelas": [
+    "sicoob_brand_competences"
+   ],
+   "rpcs": [
+    "grant_sicoob_brand_competence",
+    "list_sicoob_pending_artworks_for_brand_actor",
+    "revoke_sicoob_brand_competence"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages/sicoob"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/sicoob/budgetService.ts",
    "camada": "services",
    "exports": [
@@ -7183,23 +7295,27 @@
     "sicoobBudgetService"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 130,
    "tabelas": [
     "pa_budgets",
     "postos_atendimento",
-    "sicoob_budget_audit"
+    "sicoob_budget_audit",
+    "sicoob_order_settlement_audit"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "sicoob_budget_close_blockers"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/sicoob",
     "hooks/sicoob",
+    "pages/admin",
     "pages/sicoob"
    ],
    "coberto_por_testes": 1,
@@ -7570,6 +7686,40 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/sicoob/paBudgetCloseService.ts",
+   "camada": "services",
+   "exports": [
+    "BudgetCloseBlocker",
+    "ChangeCompetenceInput",
+    "CloseBlockersResult",
+    "RPC_AUSENTE",
+    "blockerLabel",
+    "blockerValueText",
+    "changeBudgetCompetence",
+    "competenceErrorMessage",
+    "loadBudgetCloseBlockers"
+   ],
+   "export_default": null,
+   "linhas": 101,
+   "tabelas": [],
+   "rpcs": [
+    "pa_budget_close_competence",
+    "sicoob_budget_close_blockers"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/sicoob/reorderIdempotency.ts",
    "camada": "services",
    "exports": [
@@ -7782,7 +7932,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 28,
    "usado_por_modulos": [
     "components/admin",
     "components/common",

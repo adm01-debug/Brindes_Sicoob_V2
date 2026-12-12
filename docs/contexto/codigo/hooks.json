@@ -1744,7 +1744,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 181,
+   "usado_por": 182,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -9313,7 +9313,7 @@
    "hooks_exportados": [
     "useSellerBitrixMap"
    ],
-   "linhas": 77,
+   "linhas": 82,
    "dominio": "hooks",
    "tabelas": [
     "seller_bitrix_map"
@@ -10991,8 +10991,9 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 26,
+   "usado_por": 28,
    "usado_por_arquivos": [
+    "src/components/admin/BudgetCompetenceDialog.tsx",
     "src/components/admin/CouponManager.tsx",
     "src/components/admin/OwnershipRepairDialog.tsx",
     "src/components/admin/categories/CategoriesManager.tsx",
@@ -11016,6 +11017,7 @@
     "src/pages/admin/sicoob/tabs/CooperativasTab.tsx",
     "src/pages/admin/sicoob/tabs/PAsTab.tsx",
     "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
     "src/pages/sicoob/admin/CampaignsPage.tsx",
     "src/pages/sicoob/admin/CostCentersPage.tsx",
     "src/pages/sicoob/orders/OrderDetailPage.tsx"

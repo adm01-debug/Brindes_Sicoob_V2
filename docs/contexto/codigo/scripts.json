@@ -458,7 +458,7 @@
   {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 237,
+   "linhas": 242,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -520,7 +520,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2199,
+   "linhas": 2227,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -583,7 +583,7 @@
   {
    "arquivo": "scripts/db/check-migration-ledger-drift.mjs",
    "descricao": "Reconciliação bidirecional; nunca aplica arquivos nem repara o ledger. Preserva literais e corpos SQL; diferenças normalizadas exigem revisão,",
-   "linhas": 312,
+   "linhas": 315,
    "env": [],
    "npm_scripts": [],
    "workflows": [

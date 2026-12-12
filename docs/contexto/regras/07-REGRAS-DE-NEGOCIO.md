@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b8d1414e9` · branch `main` · 2026-12-12 19:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf4c2fa183` · branch `main` · 2026-12-12 19:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
-| … +603 linhas — lista completa em `context.json` | | | | | | |
+| … +605 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -462,6 +462,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quotes` | `reorder_price_changed_items` | default 0 |
 | `quotes` | `taxes_included` | default '{}'::text[] |
 | `quotes` | `taxes_pending` | default '{}'::text[] |
+| `quotes` | `bitrix_sync_status` | default 'pending'; CHECK bitrix_sync_status IN ('pending', 'synced', 'failed') |
+| `quotes` | `bitrix_sync_attempts` | default 0; CHECK bitrix_sync_attempts >= 0 |
 | `quotes` | `(tabela)` | constraint quotes_reorder_single_source_check CHECK ( reorder_source_order_id IS NULL OR reorder_source_quote_id IS NULL ) |
 | `quotes` | `(tabela)` | constraint quotes_catalog_validity_check CHECK ( catalog_valid_until IS NULL OR (catalog_revalidated_at IS NOT NULL AND catalog_valid_until > catalog_revalidated_at) ) |
 | `quotes` | `(tabela)` | constraint quotes_catalog_not_reservation_check CHECK (catalog_stock_is_reserved IS FALSE) |
@@ -615,9 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `achievements` | `requirement_type` | obrigatório |
 | `achievements` | `requirement_value` | default 0 |
 | `achievements` | `is_active` | default true |
-| `achievements` | `created_at` | default now() |
-| `seller_achievements` | `id` | PK; default gen_random_uuid() |
-| … +2079 linhas — lista completa em `context.json` | | |
+| … +2098 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -838,7 +838,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_component_media_updated_at | BEFORE UPDATE | `component_media` | `update_updated_at_column` |  |
 | sicoob_order_incidents_before_write | BEFORE INSERT OR UPDATE | `sicoob_order_incidents` | `sicoob_order_incident_before_write` |  |
 | sicoob_campaigns_before_update | BEFORE UPDATE | `sicoob_campaigns` | `sicoob_campaigns_touch_updated_at` |  |
+| trg_inbound_webhook_events_handler_status | BEFORE INSERT OR UPDATE OF PROCESSED, HANDLER_STATUS | `inbound_webhook_events` | `inbound_webhook_events_status_do_handler` |  |
 | trg_art_attachment_version | BEFORE INSERT | `art_file_attachments` | `set_art_attachment_version` |  |
+| zzzz_quote_respects_pa_alcada | BEFORE INSERT OR UPDATE OF TOTAL, STATUS | `quotes` | `quote_respects_pa_alcada` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -967,8 +969,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pa_budget_apply_state` | Saldo insuficiente na competência %/%: disponível %, solicitado %. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
 | `pa_budget_move_order` | Sem permissao para movimentar a verba do pedido %. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
 | `pa_budget_move_order` | Pedido % inexistente. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
-| `pa_budget_close_competence` | Apenas admin ou gestor de compras do PA pode fechar competência. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
-| `pa_budget_close_competence` | Verba do PA % na competência %/% não existe. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
 | `pa_budget_reconcile` | Sem permissao para conciliar a verba do PA %. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
 | `pa_budget_replace_allocations` | Pedido % nao encontrado ou sem permissao para ratear. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
 | `pa_budget_replace_allocations` | Pedido % nao encontrado ou sem permissao para ratear. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
@@ -1033,10 +1033,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `set_component_media_cover` | componente e midia sao obrigatorios | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
 | `set_component_media_cover` | midia de imagem nao encontrada neste componente | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
 | `reconciliar_estrutura_legada` | acesso negado | `supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql` |
+| `finish_inbound_webhook_event` | Resultado inválido para evento de entrada: % | `supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql` |
 | `review_art_attachment` | status de revisão inválido: % | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
 | `review_art_attachment` | arte % não encontrada | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
 | `review_art_attachment` | esta arte não está vinculada a um item de proposta | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
 | `review_art_attachment` | sem permissão para revisar esta arte | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
+| `sicoob_budget_close_blockers` | Sem permissao para conferir os bloqueios da verba do PA %. | `supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql` |
+| `pa_budget_close_competence` | Apenas admin ou gestor de compras do PA pode fechar competência. | `supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql` |
+| `pa_budget_close_competence` | Competência %/% não pode ser encerrada: %. | `supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql` |
+| `pa_budget_close_competence` | Verba do PA % na competência %/% não existe. | `supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1049,6 +1054,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `bitrix_deals` | `stage` | **livre (sem enum/CHECK)** |  |
 | `bitrix_sync_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `quotes` | `status` | **livre (sem enum/CHECK)** | `draft` |
+| `quotes` | `bitrix_sync_status` | `failed`, `pending`, `synced` | `pending` |
 | `products` | `stock_status` | **livre (sem enum/CHECK)** | `in_stock` |
 | `quote_approval_tokens` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `orders` | `status` | `aprovado_gestor`, `cancelado`, `concluido`, `em_producao`, `em_separacao`, `em_transporte`, `entregue`, `enviado_gestor`, `enviado_vendedor`, `rascunho` | `rascunho` |
@@ -1072,6 +1078,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `art_file_attachments` | `status` | `approved`, `pending_review`, `rejected`, `revision_requested` | `pending_review` |
 | `product_sync_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `external_connections` | `status` | `active`, `degraded`, `disabled`, `error`, `unconfigured` | `unconfigured` |
+| `inbound_webhook_events` | `handler_status` | `failed`, `handled`, `pending`, `skipped` |  |
 | `magic_up_campaigns` | `status` | **livre (sem enum/CHECK)** | `draft` |
 | `magic_up_public_shares` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `optimization_queue` | `status` | `blocked`, `done`, `failed`, `pending`, `running`, `skipped` | `pending` |
@@ -1149,6 +1156,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_audit_log_y2027_m01` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2027_m02` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2027_m03` | `status` | **livre (sem enum/CHECK)** |  |
+| `sicoob_order_settlement_audit` | `estado_recebimento` | **livre (sem enum/CHECK)** |  |
+| `sicoob_order_settlement_audit` | `status` | **livre (sem enum/CHECK)** |  |
 | `v_full_scope_grants` | `step_up_action` | `promote_dev`, `demote_dev`, `mcp_full_issue`, `mcp_full_escalate`, `secret_rotation`, `secret_revoke`, `mcp_key_revoke`, `mcp_key_rotate` |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1353,7 +1362,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `authenticated` | escreve | `src/lib/rbac/route-matrix.ts` |
 | `role` | `comprador_pac` | compara | `src/lib/auth/auth-utils.ts` |
 | `role` | `comprador_singular` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
-| `role` | `dev` | compara, escreve, filtra | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx`<br>… +7 |
+| `role` | `dev` | compara, escreve, filtra | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx`<br>… +8 |
 | `role` | `gerente_pa` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `gestor_compras` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `gestor_pa` | escreve | `src/services/sicoob/userService.ts` |
@@ -1376,7 +1385,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `alert_sent` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +11 |
-| `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +23 |
+| `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +24 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
@@ -1419,7 +1428,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
 | `status` | `expired` | compara, escreve | `src/components/admin/security/SuspiciousTokensPanel.tsx`<br>`src/components/admin/security/keys/McpKeyDetailsDrawer.tsx`<br>`src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/pdf/PropostaComercialTailwind.tsx`<br>… +5 |
 | `status` | `fail` | compara, escreve | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx`<br>`src/hooks/useConnectionsOverviewFilters.ts`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`supabase/functions/full-op-diagnostics/index.ts` |
-| `status` | `failed` | compara, escreve | `src/components/admin/CatalogQualityDashboard.tsx`<br>`src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/components/layout/sidebar/SidebarFooterHealth.tsx`<br>… +10 |
+| `status` | `failed` | compara, escreve | `src/components/admin/CatalogQualityDashboard.tsx`<br>`src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/components/layout/sidebar/SidebarFooterHealth.tsx`<br>… +11 |
 | `status` | `failure` | filtra | `src/pages/admin/RLSAuditPage.tsx` |
 | `status` | `falhou` | escreve | `supabase/functions/github-fix-config/index.ts` |
 | `status` | `forbidden` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
@@ -1478,7 +1487,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `rejected` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +16 |
 | `status` | `rejected_singular` | compara | `src/components/quotes/QuoteApprovalNotes.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx` |
 | `status` | `revision` | compara | `src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/sicoob/orders/OrderPilotApprovalsTab.tsx` |
-| … +148 linhas — lista completa em `context.json` | | | |
+| … +149 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2025,6 +2034,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { key_id: z.string().uuid(), name: z.string().trim().min(3).max(100).optional(), description: z.string().trim().max(1000).nullable().optional(), scopes: z .array(z.enum(KNOWN_SCOPES as unknown as [string, ...string[]])) .min(1) .max(KNOWN_SCOPES.length) .optional(), expires_at: z.string().datetime({ offset: true }).nullable().optional(), justification: z.string().trim().max(1000).optional().nullable(), confirmation_phrase: z.string().optional().nullable(), /** Token de step-up (senha + OTP) — obrigatório para escalar para FULL. */ step_up_token: z.string().min(32).max(256).optional().nullable(), }
   ```
+- **BodySchema** (`supabase/functions/pre-login-ip-check/index.ts`, z.object):
+  ```ts
+  { email: z.string().email().max(320), }
+  ```
 - **SyncQuoteSchema** (`supabase/functions/quote-sync/index.ts`, z.object):
   ```ts
   { action: z.literal('sync_quote'), data: z.object({ quoteId: z.string().uuid('quoteId must be a valid UUID'), }), }
@@ -2227,9 +2240,14 @@ _nenhum item encontrado_
 | `v_sicoob_hierarchy` | `SELECT c.id as central_id, c.name as central_name, c.primary_color as central_color, s.id as singular_id, s.nome as singular_name, s.codigo as singular_code, s.sicoob_tema_id as tema_id, t.name as tema_name, pa.id as pa_id, pa.nome as pa_name, pa.codigo as pa_code FROM public.sicoob_centrais c JOIN …` |
 | `telemetry_query_performance` | `SELECT id, operation, table_name, duration_ms, severity, error_message, user_id, created_at FROM public.query_telemetry` |
 | `catalog_marketing_term_usage` | `SELECT term.id, term.category, term.slug, term.name, term.description, term.sort_order, count(mapping.product_id)::bigint AS product_count FROM public.catalog_marketing_terms AS term LEFT JOIN public.catalog_product_marketing AS mapping ON mapping.term_id = term.id WHERE term.is_active GROUP BY term …` |
+| `sicoob_order_settlement_audit` | `WITH faturamento AS ( SELECT i.order_id, SUM(COALESCE(i.amount, 0)) AS valor_faturado FROM public.sicoob_order_invoices i GROUP BY i.order_id ), pagamento AS ( SELECT p.order_id, SUM(CASE WHEN p.status = 'paid' THEN p.amount ELSE 0 END) AS valor_pago, SUM(CASE WHEN p.status IN ('pending', 'overdue') …` |
 
 ### G.3 Funções de cálculo/decisão no código
 
+- **aplicar(fechar: boolean, ignorarDivergencias: boolean)** — `src/components/admin/BudgetCompetenceDialog.tsx`
+  ```
+  if (!budget) return; try { setBusy(true); await changeBudgetCompetence({ paId: budget.pa_id, ano: budget.ano, mes: budget.mes, fechar, ignorarDivergencias, }); toast.success(fechar ? "Competência encerrada" : "Competência reaberta"); await onChanged(); onClose(); } catch (error) { toast.error(competenceErrorMessage( error, fechar ? "Erro ao encerrar competência" : "Erro ao reabrir competência", )); } finally { setBusy(false); }
+  ```
 - **DiscountApprovalHeaderBadge()** — `src/components/admin/DiscountApprovalHeaderBadge.tsx`
   ```
   const { isAdmin } = useAuth(); const navigate = useNavigate(); const { data: count = 0 } = useQuery({ queryKey: QUERY_KEY, queryFn: async () => { const { count } = await supabase // rls-allow: admin-only via has_role; RLS filtra .from("discount_approval_requests") .select("*", { count: "exact", head: true }) .eq("status", "pending"); return count || 0; }, enabled: isAdmin, refetchInterval: 60_000, staleTime: 15_000, }); useDiscountApprovalRealtime(isAdmin); if (!isAdmin || count === 0) return nu …
@@ -4486,6 +4504,10 @@ _nenhum item encontrado_
   ```
   if (!message) return null; return ( <p id={id} role="alert" className="text-sm text-destructive"> {message} </p> );
   ```
+- **invalidate()** — `src/pages/sicoob/admin/BrandCompetencesPage.tsx`
+  ```
+  queryClient.invalidateQueries({ queryKey: ['sicoob_brand_competences'] });
+  ```
 - **invalidate()** — `src/pages/sicoob/admin/CampaignsPage.tsx`
   ```
   queryClient.invalidateQueries({ queryKey: ['sicoob_campaigns'] });
@@ -4493,6 +4515,14 @@ _nenhum item encontrado_
 - **invalidate()** — `src/pages/sicoob/admin/CostCentersPage.tsx`
   ```
   queryClient.invalidateQueries({ queryKey: ['cost_centers'] });
+  ```
+- **FeedbackDialog({ isOpen, setIsOpen, decision, feedback, setFeedback, onConfirm, isSaving, }: { isOpen: boolean; setIsOpen: (open: boole)** — `src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx`
+  ```
+  void;
+  ```
+- **invalidate()** — `src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx`
+  ```
+  queryClient.invalidateQueries({ queryKey: ['sicoob_brand_artwork_queue'] });
   ```
 - **canTransitionTo(current: OrderStatus, next: OrderStatus)** — `src/pages/sicoob/orders/OrderDetailPage.tsx`
   ```
@@ -5353,7 +5383,7 @@ _nenhum item encontrado_
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +332 linhas — lista completa em `context.json` | | |
+| … +339 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5659,7 +5689,7 @@ _nenhum item encontrado_
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
-| … +145 linhas — lista completa em `context.json` | |
+| … +147 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5791,6 +5821,7 @@ _nenhum item encontrado_
 | 100 | `supabase/functions/magic-up-public-share/index.ts` |
 | 2000 | `supabase/functions/market-intelligence-insights/index.ts` |
 | 0 | `supabase/functions/migration-health-check/index.ts` |
+| 1 | `supabase/functions/pre-login-ip-check/index.ts` |
 | 1 | `supabase/functions/process-scheduled-reports/index.ts` |
 | 1 | `supabase/functions/qa-block-monitor/index.ts` |
 | 500 | `supabase/functions/quote-followup-reminders/index.ts` |
@@ -6111,7 +6142,7 @@ _nenhum item encontrado_
 |  aria-live= | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | ; import {   Activity,   Clock,   Copy,   Lock,   PlayCircle,   RefreshCw,   ShieldAlert,   Zap,   CheckCircle2,   XCircle, } from  | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1197 linhas — lista completa em `context.json` | |
+| … +1200 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6223,7 +6254,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8826 testes em 1016 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8873 testes em 1021 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6267,6 +6298,7 @@ _nenhum item encontrado_
 | `tests/services/sicoobOrderService.test.ts` | 27 | sicoobOrderService.reorderOrder · delega a revalidação de catálogo à Edge Function autenticada · reutiliza a chave gerenciada quando a primeira resposta é perdida · preserva a chave em memória quando o sessionStorage recusa escrita … |
 | `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 26 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/hooks/useReplenishments.test.ts` | 26 | Replenishment utility functions · isReplenishment · returns true when updated_at is 1+ day after created_at · returns false when updated_at equals created_at (new product) … |
+| `tests/edge-functions/sync-quote-bitrix.test.ts` | 25 | status elegível · %s sincroniza · %s não sincroniza · o front espelha exatamente a lista do servidor … |
 | `tests/hooks/voice/retry.test.ts` | 25 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry on non-retryable error … |
 | `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
 | `tests/lib/crm-db-fixed.test.ts` | 24 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
@@ -6282,7 +6314,6 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.copyAssertions.test.tsx` | 22 | PriceFreshnessBadge — cópia pt-BR exata por variant · variant=inline (PDP / Quick View) · fresh:  · aging:  … |
 | `tests/e2e/ui-components.test.tsx` | 22 | E2E UI — Button Variants · renders  · default variant renders · E2E UI — Button Sizes … |
 | `tests/edge-functions/qa-block-monitor.test.ts` | 22 | qa-block-monitor — regras de bloqueio · sem erro, sem RLS e com telemetria recente não há bloco · erro abaixo do limite não bloqueia; no limite vira ERROR_SPIKE · qualquer violação de RLS vira RLS_VIOLATION com a contagem … |
-| `tests/edge-functions/sync-quote-bitrix.test.ts` | 22 | status elegível · %s sincroniza · %s não sincroniza · o front espelha exatamente a lista do servidor … |
 | `tests/functions/portal-access-policy.test.ts` | 22 | papéis de leitura e escrita do CRM · não dá leitura genérica a vendedor nem a agente · restringe escrita a dev e admin · nega tudo para quem não tem papel … |
 | `tests/hooks/useSearch.test.ts` | 22 | useSearch · Histórico · isola o histórico por escopo de usuário e cooperativa · adiciona termo ao histórico … |
 | `tests/hooks/useSimulatorWizard.test.ts` | 22 | WIZARD_STEPS · has exactly 4 steps in correct order · getStepIndex · returns correct indices … |
@@ -6377,6 +6408,7 @@ _nenhum item encontrado_
 | `e2e/rbac-navigation.spec.ts` | 13 | RBAC e navegação · Perfil vendedor · acessa as áreas comerciais · recebe 403 nas áreas administrativas … |
 | `supabase/functions/dispatch-notification-queue/notification-queue.test.ts` | 13 | canal padrao entrega app e e-mail quando nao ha preferencias · canais respeitam as chaves habilitadas · DND atravessa a meia-noite · DND desabilitado nunca bloqueia … |
 | `tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx` | 13 | Quick View / hosts compactos — alwaysShow=false respeita aging\|stale · variant=%s sem alwaysShow · fresh: NÃO renderiza badge · unknown: NÃO renderiza badge … |
+| `tests/components/SellerBitrixMapPanel.test.tsx` | 13 | parseSellerBitrixInput · normaliza e-mail e ID válidos, sem cor · aceita cor hexadecimal válida · recusa cor fora do formato hexadecimal … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
 | `tests/components/sicoob/OrderInvoicesTab.amount.test.ts` | 13 | parseAmountBR · lê milhar sem decimais como milhar · lê o separador decimal correto · lê milhar no formato US com centavos … |
 | `tests/hooks/useAutoSave.test.tsx` | 13 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
@@ -6390,6 +6422,7 @@ _nenhum item encontrado_
 | `tests/pages/Auth.test.ts` | 13 | Auth - Login Schema Validation · rejects empty email · rejects invalid email · rejects short password … |
 | `tests/rls/test_suites_runs.test.ts` | 13 | policies de test_suites_runs · RLS segue ligada · remove a policy antiga ALL/public sem WITH CHECK · cria uma única policy, de SELECT, para authenticated, com helper semântico … |
 | `tests/scripts/rules-checkers-detalhe.test.ts` | 13 | rules/checkers — detalhe por ocorrência · mantém as linhas com arquivo e tabela, não só o cabeçalho · corrigir uma violação e introduzir outra aparece como 1 novo + 1 resolvido · remove cor ANSI e limita o volume … |
+| `tests/services/sicoobBudgetService.test.ts` | 13 | sicoobBudgetService.getBudgets · resolve os PAs da cooperativa antes de filtrar as verbas · retorna vazio sem consultar verbas quando a cooperativa não possui PA · mantém o filtro direto por PA … |
 | `tests/unit/notification-template-parity.test.ts` | 13 | render e validação (%s) · substitui variáveis declaradas, com ou sem espaços nas chaves · variável desconhecida ou sem valor invalida o texto inteiro (cai no padrão) · chave solta ou mal formada invalida o texto … |
 | `tests/unit/lib/system/dev-gate/DevInfraGate.test.ts` | 13 | parseGateFlag · identifica valores verdadeiros · identifica valores falsos · retorna  … |
 | `tests/utils/colorSorting.test.ts` | 13 | colorSorting · sortByColorGroup · sorts by color group order (preto first, cinza last) · sorts dark before light within same group … |
@@ -6498,7 +6531,6 @@ _nenhum item encontrado_
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
-| `tests/components/SellerBitrixMapPanel.test.tsx` | 9 | parseSellerBitrixInput · normaliza e-mail e ID válidos · recusa %s / %s · SellerBitrixMapPanel … |
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/BitrixDealDialog.test.tsx` | 9 | buildDealInput (EDG-10) · criar exige título e converte valor em formato brasileiro · atualizar exige ID e ao menos um campo além da moeda padrão vazia · recusa valor negativo e moeda fora do padrão … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
@@ -6524,10 +6556,9 @@ _nenhum item encontrado_
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
 | `tests/integration/discountApprovalFlow.test.ts` | 9 | E2E: Vendedor solicita aprovação de desconto · confirma pedido, status e histórico em uma RPC e só então notifica admins · retorna false se não houver usuário autenticado · não envia notificação se nenhum admin existir … |
+| `tests/lib/brand-competence-labels.test.ts` | 9 | rotuloUsuarioMarca · usa o nome completo quando disponível · cai para o e-mail quando não há nome · cai para o id cru quando não há perfil carregado … |
 | `tests/lib/carriers-for-destination.test.ts` | 9 | carrierOptionFromEspelho · prefere o nome fantasia · cai na razao social e depois no cnpj · marca homologada so quando homologado e true … |
-| `tests/lib/format.test.ts` | 9 | formatCurrency · should format positive values in BRL · should format zero · should format negative values … |
-| `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
-| … +716 linhas — lista completa em `context.json` | | |
+| … +721 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6654,6 +6685,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/lib/external-db-prewarm.ts` |
 | `invoke(` | `src/lib/external-rpc.ts` |
 | `invoke(` | `src/lib/fetch-print-areas.ts` |
+| `invoke(` | `src/lib/preLoginIpCheck.ts` |
 | `invoke(` | `src/lib/qa-seed.ts` |
 | `invoke(` | `src/lib/rateLimitCheck.ts` |
 | `.add('theme-transitioning'` | `src/lib/theme-presets.ts` |
@@ -6752,6 +6784,7 @@ _nenhum item encontrado_
 | Registrar Service Worker para PWA (apenas em produção para evitar cache issues no preview) | `src/main.tsx` |
 | Falha de registro não deve interromper a navegação. | `src/main.tsx` |
 | * Caminho bloqueado (apenas pathname, ex: "/admin/telemetria"). */ | `src/components/access/DevAccessDeniedPage.tsx` |
+| recebimento) mora aqui, e a pagina apenas posiciona a celula e o botao. | `src/components/admin/BudgetCompetenceDialog.tsx` |
 | o incrementava, entao o limite de uso nunca era atingido. Os resgates agora | `src/components/admin/CouponRedemptionsPanel.tsx` |
 | * Visível apenas para devs. Em ambiente saudável, renderiza um banner | `src/components/admin/DevAccessAuditAlert.tsx` |
 | 🛡️ Camada de Segurança V2.0: Validação de integridade e tipo real | `src/components/admin/ImageUploadButton.tsx` |
@@ -7039,5 +7072,4 @@ _nenhum item encontrado_
 | trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
 | O orcamento ja esta gravado: ir para o detalhe nao perde nada e nao pode | `src/hooks/useQuoteBuilderState.ts` |
 | busca e popular o cache, mescla apenas os campos de preço nos itens — sem | `src/hooks/useQuoteBuilderState.ts` |
-| - 'dev' → apenas dev | `src/hooks/useRBAC.tsx` |
-| … +555 linhas — lista completa em `context.json` | |
+| … +564 linhas — lista completa em `context.json` | |

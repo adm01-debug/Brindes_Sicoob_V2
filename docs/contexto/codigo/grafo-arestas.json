@@ -263,6 +263,13 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/admin/useAccessSecurity.ts"
   ],
+  "src/components/admin/BudgetCompetenceDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/services/sicoob/paBudgetCloseService.ts",
+   "src/stores/useConfirmDialogStore.ts"
+  ],
   "src/components/admin/CatalogQualityDashboard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -7821,6 +7828,18 @@
    "src/lib/utils.ts",
    "src/services/sicoob/salesGoalService.ts"
   ],
+  "src/components/sicoob/SettlementAuditCard.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/lib/format.ts",
+   "src/lib/sicoob/budgetCloseBlockers.ts",
+   "src/services/sicoob/budgetService.ts"
+  ],
   "src/components/sicoob/SicoobStatusBadge.tsx": [
    "src/components/ui/badge.tsx",
    "src/lib/sicoob-status-config.ts",
@@ -10403,6 +10422,9 @@
   "src/lib/personalization/validators.ts": [
    "src/lib/personalization/types.ts"
   ],
+  "src/lib/preLoginIpCheck.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/lib/preview-auto-reload.ts": [
    "src/lib/chunk-recovery.ts",
    "src/lib/logger.ts"
@@ -10580,6 +10602,7 @@
    "src/lib/auth/safe-internal-path.ts",
    "src/lib/auth/sso-errors.ts",
    "src/lib/diagnostics.ts",
+   "src/lib/preLoginIpCheck.ts",
    "src/lib/rateLimitCheck.ts",
    "src/pages/auth/AuthBranding.tsx"
   ],
@@ -12059,6 +12082,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/admin/AdminVerbasPage.tsx": [
+   "src/components/admin/BudgetCompetenceDialog.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -12328,6 +12352,8 @@
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/sicoob/budgetCloseBlockers.ts",
+   "src/services/sicoob/budgetService.ts",
    "src/services/sicoob/cooperativaBudgetService.ts"
   ],
   "src/pages/admin/sicoob/tabs/CooperativasTab.tsx": [
@@ -12674,6 +12700,7 @@
   "src/pages/sicoob/GestorAuditPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/sicoob/BudgetAuditCard.tsx",
+   "src/components/sicoob/SettlementAuditCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -12813,6 +12840,19 @@
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
+  "src/pages/sicoob/admin/BrandCompetencesPage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/sicoob/brandCompetenceLabels.ts",
+   "src/services/sicoob/brandCompetenceService.ts",
+   "src/stores/useConfirmDialogStore.ts"
+  ],
   "src/pages/sicoob/admin/CampaignsPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
@@ -12846,6 +12886,16 @@
    "src/integrations/supabase/client.ts",
    "src/services/sicoob/costCenterService.ts",
    "src/stores/useConfirmDialogStore.ts"
+  ],
+  "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/services/sicoob/brandCompetenceService.ts"
   ],
   "src/pages/sicoob/orders/OrderDetailPage.tsx": [
    "src/components/orders/OneClickReorder.tsx",
@@ -13130,8 +13180,10 @@
    "src/pages/sicoob/PADashboardPage.tsx",
    "src/pages/sicoob/PAWalletPage.tsx",
    "src/pages/sicoob/SicoobInvitationsPage.tsx",
+   "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
    "src/pages/sicoob/admin/CampaignsPage.tsx",
    "src/pages/sicoob/admin/CostCentersPage.tsx",
+   "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
    "src/pages/sicoob/reports/SicoobKpiPage.tsx",
    "src/pages/sicoob/reports/SicoobReportsPage.tsx",
    "src/pages/sicoob/vendedor/SellerDashboardPage.tsx"
@@ -13254,6 +13306,9 @@
   "src/services/sicoob/approvalService.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/services/sicoob/brandCompetenceService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/services/sicoob/budgetService.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -13301,6 +13356,9 @@
    "src/lib/sicoob/sla-cycle.ts",
    "src/services/sicoob/reorderIdempotency.ts",
    "src/types/sicoob/orders.ts"
+  ],
+  "src/services/sicoob/paBudgetCloseService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/sicoob/salesGoalService.ts": [
    "src/integrations/supabase/client.ts",
@@ -13779,6 +13837,13 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/external-fetch.ts"
   ],
+  "supabase/functions/inbound-webhook-processor/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/request-id.ts",
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/webhook-inbound/router.ts"
+  ],
   "supabase/functions/kit-ai-builder/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
@@ -13902,6 +13967,10 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
+  "supabase/functions/pre-login-ip-check/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/structured-logger.ts"
+  ],
   "supabase/functions/process-batch-export/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
@@ -13980,6 +14049,12 @@
   "supabase/functions/rate-limit-check/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/rate-limit-check/contract.ts"
+  ],
+  "supabase/functions/retry-quote-bitrix-sync/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/request-id.ts",
+   "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/rls-audit/index.ts": [
    "supabase/functions/_shared/authorize.ts",
@@ -14138,6 +14213,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
    "supabase/functions/_shared/external-fetch.ts",
+   "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/_shared/zod-validate.ts",
