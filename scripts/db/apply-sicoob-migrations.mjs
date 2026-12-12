@@ -612,6 +612,14 @@ const TARGETS = [
     file: "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
     sha256: "583d155556f7e2f40e59b3cdb65498410a77a12a7ea94d33391d7859f9f09397",
   },
+  {
+    file: "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
+    sha256: "f517a0056678aecc9efd71a75467d6fe0f4790fdfe09f9a9ea1ff6c1767cc080",
+  },
+  {
+    file: "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
+    sha256: "eec3f03e87198d3ccb088b87805691f4eabc5888040c5a8113316f13aee2df7b",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (

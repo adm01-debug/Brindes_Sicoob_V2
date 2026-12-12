@@ -14,6 +14,7 @@
         "review_art_attachment": "funcao criada na migration 20261212230000 (PLB-18), ainda nao aplicada em producao - PR #894. Remover desta allowlist assim que a migration rodar e o cache de runtime refs for atualizado.",
         "update_quote_atomic_idempotent_attested": "RPC da migration 20261212250000 (SIC-051), pendente de aplicação em produção",
         "sicoob_order_settlement_audit": "view da migration 20261212240000 (PLB-43), pendente de aplicação em produção",
-        "sicoob_budget_close_blockers": "função da migration 20261212240000 (PLB-43), pendente de aplicação em produção"
+        "sicoob_budget_close_blockers": "função da migration 20261212240000 (PLB-43), pendente de aplicação em produção",
+        "list_quotes_due_for_bitrix_retry": "EDG-12 (PR #887) — RPC criada em supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql, ainda não aplicada em produção; usada por supabase/functions/retry-quote-bitrix-sync/index.ts. Remover assim que a migration for aplicada e o cache de inventário for renovado."
     }
 }

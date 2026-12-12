@@ -7,24 +7,29 @@ export interface SellerBitrixLink {
   email: string;
   bitrix_seller_id: number;
   ativo: boolean;
+  color_hex: string | null;
   updated_at: string;
 }
 
 const QUERY_KEY = ['seller-bitrix-map'] as const;
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const COLOR_HEX_SHAPE = /^#[0-9A-Fa-f]{6}$/;
 
-export type SellerBitrixInput = { email: string; bitrix_seller_id: number };
+export type SellerBitrixInput = { email: string; bitrix_seller_id: number; color_hex?: string | null };
 
 /** Valida o formulário do vínculo; devolve a mensagem de erro ou os valores normalizados. */
 export function parseSellerBitrixInput(
   emailText: string,
   idText: string,
+  colorText?: string,
 ): { error: string } | { value: SellerBitrixInput } {
   const email = emailText.trim().toLowerCase();
   if (!EMAIL_SHAPE.test(email) || email.length > 254) return { error: 'Informe um e-mail válido.' };
   const id = Number(idText.trim());
   if (!Number.isSafeInteger(id) || id <= 0) return { error: 'O ID do responsável no Bitrix deve ser um número inteiro positivo.' };
-  return { value: { email, bitrix_seller_id: id } };
+  const colorTrimmed = (colorText ?? '').trim();
+  if (colorTrimmed && !COLOR_HEX_SHAPE.test(colorTrimmed)) return { error: 'A cor deve estar no formato hexadecimal, ex: #1E90FF.' };
+  return { value: { email, bitrix_seller_id: id, color_hex: colorTrimmed || null } };
 }
 
 /** Vínculo vendedor ↔ responsável no Bitrix24 (tabela seller_bitrix_map, RLS can_manage_connections). */
@@ -38,7 +43,7 @@ export function useSellerBitrixMap() {
     queryFn: async (): Promise<SellerBitrixLink[]> => {
       const { data, error } = await supabase
         .from('seller_bitrix_map')
-        .select('email, bitrix_seller_id, ativo, updated_at')
+        .select('email, bitrix_seller_id, ativo, color_hex, updated_at')
         .order('email', { ascending: true });
       if (error) throw error;
       return data ?? [];
