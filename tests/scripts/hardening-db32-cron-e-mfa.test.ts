@@ -30,10 +30,16 @@ function ultimaDefinicao(nome: string): { arquivo: string; corpo: string } {
 }
 
 describe("DB-32 ? checks de hardening", () => {
+  // A correcao original precisa continuar existindo; as invariantes abaixo sao aplicadas
+  // sobre a ULTIMA definicao de cada funcao, entao uma migration posterior que redefina
+  // os checks nao quebra o teste - so quebra se regredir o cron ou o MFA medido.
+  it("a migration de correcao da DB-32 continua no diretorio", () => {
+    expect(readdirSync(DIR_MIGRATIONS)).toContain(ARQUIVO_CORRECAO);
+  });
+
   for (const nome of FUNCOES) {
     it(`${nome} usa o cron real cleanup-security-logs`, () => {
-      const { arquivo, corpo } = ultimaDefinicao(nome);
-      expect(arquivo).toBe(ARQUIVO_CORRECAO);
+      const { corpo } = ultimaDefinicao(nome);
       // So o corpo da funcao (o cabecalho da migration explica o nome antigo).
       const sqlBody = corpo
         .slice(corpo.indexOf("AS $$") >= 0 ? corpo.indexOf("AS $$") : corpo.indexOf("AS $function$"))
