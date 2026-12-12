@@ -29,29 +29,67 @@ o vocabulário (`RESOLVIDA`→`RESOLVIDO`, `COMPLETO`→`COMPLETA`, `ORFAO`→`O
 | Corrigidas no texto pela PR #862 | 21 | status do anexo alinhado ao CSV, com prova `arquivo:linha` |
 | Corrigidas no texto pela PR #863 | 2 | `ADM-33` e `FE-083`, ambos sobre componentes órfãos |
 | Tratadas nesta rodada | 13 | tabela abaixo, cada uma medida no código |
-| ## Integridade de leitura do CSV em 13/12/2026 — 23 registros invisiveis
+| Histórico preservado | 148 | tabela abaixo; o texto é anterior à entrega |
+| IDs só no anexo | 22 | tabela abaixo; não existem no CSV |
 
-`indice-lacunas.csv` tem **686 linhas físicas** e **663 registros** legíveis por `csv.reader`
-(delimitador `;`). A diferença não é só de formato: **23 itens da fila não são vistos por nenhuma
-ferramenta que leia o arquivo como CSV**, porque a linha tem `;` dentro de texto sem as aspas corretas e o
-parser engole a linha seguinte. Enquanto estiverem assim, esses itens não aparecem em contagem, filtro ou
-painel de pendências.
+## Integridade de leitura do CSV — fechada em 13/12/2026
 
-Invisíveis em 13/12/2026: `PLA-T012`, `PLA-T095`, `QA-16`, `PLB-34`, `DOC-54`, `FE-082`, `ADM-04`,
+`indice-lacunas.csv` tinha **686 linhas físicas** e **663 registros** legíveis por `csv.reader`
+(delimitador `;`). **23 itens da fila não eram vistos por nenhuma ferramenta que lesse o arquivo como CSV**:
+a linha trazia `;` dentro de texto sem as aspas corretas, ou aspas soltas, e o parser engolia a linha
+seguinte. Enquanto estivessem assim, esses itens não apareciam em contagem, filtro ou painel de pendências.
+
+Estado agora: **686 registros, todos com 12 colunas, nenhum invisível**. O reparo não descartou texto: a
+contagem de caracteres do arquivo, ignorando `;`, aspas e espaços, é **idêntica** antes e depois (325.236).
+
+Visíveis desde este ciclo: `PLA-T012`, `PLA-T095`, `QA-16`, `PLB-34`, `DOC-54`, `FE-082`, `ADM-04`,
 `ADM-05`, `ADM-07`, `ADM-09`, `SIC-013`, `SIC-015`, `DOC-14`, `DOC-17`, `FE-091`, `ADM-12`, `ADM-16`,
 `ADM-17`, `ADM-20`, `DB-20`, `DB-27`, `DB-28`, `DB-33`.
 
-Corrigidos neste ciclo (dois registros que quebravam o parse em cascata):
+| Defeito | Ocorrências | Tratamento |
+|---|---:|---|
+| `;` dentro de texto sem aspas (registros de 13 a 23 campos) | 101 | reparse tolerante, âncora em `prioridade` + `esforço`, reemissão dos 12 campos citados; excedente do cabeçalho vai para `funcionalidade`, excedente da cauda entra em `o_que_falta` ou `evidência` conforme o veredito encontrado |
+| aspas soltas que faziam o parser engolir a linha seguinte | 15 | as aspas passaram a texto literal (`""`) — nada foi descartado |
+| `status` descritivo fora do domínio (`RESOLVIDO - ...`, `PARCIAL - botao ...`) | 7 | `status` volta a ser o valor do domínio; a explicação foi para `o_que_falta` |
+
+Registros fora de 12 colunas: **96 → 0**; registros legíveis: **662 → 686**; IDs invisíveis: **23 → 0**.
+
+Corrigidos no ciclo anterior (dois registros que quebravam o parse em cascata):
 
 | Registro | Defeito | Correção |
 |---|---|---|
 | `DOC-05` | 11 campos: `status` descritivo consumia `prioridade`, `esforço` e o campo de impacto; a linha engolia o início de `DOC-06` | reestruturado em 12 campos; `status` = `RESOLVIDO`; o detalhe do deploy foi para `o_que_falta`; impacto restaurado da versão íntegra de 04/12/2026 (`4336dc138`) |
 | `DOC-06` | cauda com aspas soltas (`repo"""`), engolida pelo registro anterior | 12 campos, com `veredito` e `evidência` de volta em colunas próprias |
 
-Registros fora de 12 colunas: **97 → 96**; registros legíveis: **662 → 663**.
+## Os 23 itens que o CSV escondia — reconciliados em 13/12/2026
 
-Histórico preservado | 148 | tabela abaixo; o texto é anterior à entrega |
-| IDs só no anexo | 22 | tabela abaixo; não existem no CSV |
+A medição de 10/12 comparou **663** registros com os anexos; os 23 registros ilegíveis do CSV nunca entraram
+nesse cruzamento. Fechada a integridade do arquivo, os 23 foram conferidos contra o anexo e contra o código.
+Dois deles nunca tiveram bloco (`FE-082`, `FE-091` é `####` no anexo 05); os outros 21 têm bloco.
+
+`indice-lacunas-complemento.csv` (criado em 10/12, último commit `2c42db11b`) indexou 22 desses IDs com o
+status **do anexo**, antes da medição no código. Ele fica como registro histórico: o status dele é o do anexo,
+não o medido. Onde os dois divergem, vale o `indice-lacunas.csv` — e a diferença está medida abaixo.
+
+| ID | Complemento (anexo, 10/12) | CSV canônico | Prova medida no código em 13/12/2026 |
+|---|---|---|---|
+| `ADM-04` | ORFA | **RESOLVIDO** | `src/routes/config/dev.ts:56` (`/admin/qa/preflight`) e `:64` (`/admin/qa/release-evidences`); `src/routes/config/admin.ts:130` (`/admin/qa/run/:id`); `PreflightPage.tsx:174` navega para `/admin/qa/run/${run.id}` |
+| `ADM-07` | ORFA | **RESOLVIDO** | `routes/config/admin.ts:115` monta `AdminAuditPage`; `SidebarReorganized.tsx:408,411` menu "Auditoria de dados → Trilha de auditoria" |
+| `ADM-09` | NAO_INICIADA | **RESOLVIDO** | `AdminSegurancaChavesPage.tsx:11,67` monta `FullScopeGrantsPanel`; hook `useFullScopeGrants.ts:47` lê `v_full_scope_grants` |
+| `ADM-16` | ORFA | **RESOLVIDO** | `routes/config/admin.ts:106,122` (`/admin/kit-templates` e `/metricas`); `SidebarReorganized.tsx:428,432` no menu |
+| `ADM-20` | STUB/MOCK | **RESOLVIDO** | migrations `20261207160000_passkeys_webauthn.sql` e `20261209240000_webauthn_challenges_rls.sql`, edge `webauthn`, `useWebAuthn.ts`; aba em `SecurityDashboardSections.tsx:681,710` |
+| `DB-20` | STUB/MOCK | **RESOLVIDO** | `20261203030000_db20_performance_report_real_explain.sql:8,67,87` (EXPLAIN real, `REVOKE`/`GRANT`); `PerformanceReportPanel.tsx:76` chama a RPC, montado em `AdminPerformancePage.tsx:274` |
+| `DB-28` | STUB/MOCK | **RESOLVIDO** | `20261207220000_calcular_status_saude_seguranca_db28.sql` deriva o status em vez de fixar `SECURE` |
+| `DOC-17` | RESOLVIDO | **ORFA** → **RESOLVIDO** | anexo 04 ("COBERTOS", verificado em 03/12): `MainLayout.tsx:219` monta `QuickQuoteFAB` → `ExpertChatDialog`; `ProductDetail` usa `SmartRecommendations`. O componente do barrel `components/ai` não tem importador, mas as duas funções estão no ar |
+| `FE-091` | COMPLETA | **RESOLVIDO** | `OrderFilters.tsx` com popover controlado e "Aplicar" que confirma e fecha; `tests/components/orders/order-filters-apply.test.tsx` |
+| `PLB-34` | STUB/MOCK | **RESOLVIDO** | não há mais R$ 50.000 fixo em `src/`; a única menção é comentário em `approvalService.ts:238` |
+
+Os outros 13 (`PLA-T012`, `PLA-T095`, `QA-16`, `PLB-34`, `DOC-54`, `FE-082`, `ADM-05`, `SIC-013`, `SIC-015`,
+`DOC-14`, `ADM-12`, `ADM-17`, `DB-27`, `DB-33`) já batiam com o anexo ou com o veredito registrado.
+
+Ajustes feitos no `indice-lacunas.csv` por esta reconciliação: **`DOC-17`** passa de `ORFA` para `RESOLVIDO`
+(ele continua órfão como *componente*, mas a funcionalidade está entregue por outras duas superfícies). Os
+demais nove ficam como estavam — o CSV já estava medido e o complemento é que estava no status do anexo.
 
 ## Tratadas nesta rodada (13)
 
