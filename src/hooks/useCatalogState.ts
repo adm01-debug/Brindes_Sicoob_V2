@@ -2,7 +2,7 @@
  * useCatalogState — Orchestrates catalog page state & logic.
  * Unified architecture for the Sicoob Portal.
  */
-import { useState, useMemo, useEffect, useCallback, useTransition, type MouseEvent } from "react";
+import { useState, useMemo, useEffect, useCallback, useTransition, useRef, type MouseEvent } from "react";
 import { useColorEnrichment } from "@/hooks/useColorEnrichment";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useProductsCatalog } from "@/hooks/useProductsLightweight";
@@ -25,6 +25,7 @@ import { usePromoSalesRanking } from "@/hooks/usePromoSalesRanking";
 import { useSupplierSalesRanking } from "@/hooks/useSupplierSalesRanking";
 import { useCatalogFiltering } from "./useCatalogFiltering";
 import { useNoveltyProductIds } from "@/hooks/useNovelties";
+import { readCatalogUrlAliases } from "@/lib/catalog-url-aliases";
 
 // Specialized hooks
 import { useCatalogDisplay, type ViewMode, type SortOption } from "./catalog/useCatalogDisplay";
@@ -153,7 +154,9 @@ export function useCatalogState() {
   const { data: supplierSalesMap } = useSupplierSalesRanking();
   const { data: noveltyIds } = useNoveltyProductIds();
 
-  const searchQueryFromUrl = textOrEmpty(searchParams.get("search"));
+  // FE-022: produtores de deep link mandam `q`, `categoria`, `fornecedor` e `sort`.
+  const urlAliases = useMemo(() => readCatalogUrlAliases(searchParams), [searchParams]);
+  const searchQueryFromUrl = textOrEmpty(urlAliases.search || null);
 
   // Compose specialized state
   const [isPending, startTransition] = useTransition();
@@ -162,7 +165,7 @@ export function useCatalogState() {
   const selection = useCatalogSelectionState();
   
   // Data fetching
-  const debouncedServerSearch = useDebounce(textOrEmpty(searchParams.get("search")), 400);
+  const debouncedServerSearch = useDebounce(textOrEmpty(urlAliases.search || null), 400);
   const {
     data: catalogData,
     isLoading: isLoadingProducts,
@@ -198,6 +201,23 @@ export function useCatalogState() {
 
   const searchHistoryScope = buildSearchHistoryScope(user?.id, cooperativaId, paId);
   const search = useCatalogSearchState(realProducts, searchQueryFromUrl, searchHistoryScope);
+
+  // FE-022: aplica uma unica vez os filtros que vieram por nome historico no link.
+  const urlAliasesApplied = useRef(false);
+  useEffect(() => {
+    if (urlAliasesApplied.current) return;
+    urlAliasesApplied.current = true;
+    const { categories, suppliers, sortBy, viewMode } = urlAliases;
+    if (categories.length > 0 || suppliers.length > 0) {
+      filterState.setFilters((previous) => ({
+        ...previous,
+        categories: categories.length > 0 ? categories : previous.categories,
+        suppliers: suppliers.length > 0 ? suppliers : previous.suppliers,
+      }));
+    }
+    if (sortBy) display.setSortBy(sortBy);
+    if (viewMode) display.setViewMode(viewMode);
+  }, [urlAliases, filterState, display]);
 
   // Material & Category filters
   const { productIds: materialFilteredProductIds, hasFilter: hasMaterialFilter, isLoading: isLoadingMaterialFilter } = useProductsByMaterial({
