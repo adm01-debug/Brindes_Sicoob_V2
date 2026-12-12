@@ -29,7 +29,28 @@ o vocabulário (`RESOLVIDA`→`RESOLVIDO`, `COMPLETO`→`COMPLETA`, `ORFAO`→`O
 | Corrigidas no texto pela PR #862 | 21 | status do anexo alinhado ao CSV, com prova `arquivo:linha` |
 | Corrigidas no texto pela PR #863 | 2 | `ADM-33` e `FE-083`, ambos sobre componentes órfãos |
 | Tratadas nesta rodada | 13 | tabela abaixo, cada uma medida no código |
-| Histórico preservado | 148 | tabela abaixo; o texto é anterior à entrega |
+| ## Integridade de leitura do CSV em 13/12/2026 — 23 registros invisiveis
+
+`indice-lacunas.csv` tem **686 linhas físicas** e **663 registros** legíveis por `csv.reader`
+(delimitador `;`). A diferença não é só de formato: **23 itens da fila não são vistos por nenhuma
+ferramenta que leia o arquivo como CSV**, porque a linha tem `;` dentro de texto sem as aspas corretas e o
+parser engole a linha seguinte. Enquanto estiverem assim, esses itens não aparecem em contagem, filtro ou
+painel de pendências.
+
+Invisíveis em 13/12/2026: `PLA-T012`, `PLA-T095`, `QA-16`, `PLB-34`, `DOC-54`, `FE-082`, `ADM-04`,
+`ADM-05`, `ADM-07`, `ADM-09`, `SIC-013`, `SIC-015`, `DOC-14`, `DOC-17`, `FE-091`, `ADM-12`, `ADM-16`,
+`ADM-17`, `ADM-20`, `DB-20`, `DB-27`, `DB-28`, `DB-33`.
+
+Corrigidos neste ciclo (dois registros que quebravam o parse em cascata):
+
+| Registro | Defeito | Correção |
+|---|---|---|
+| `DOC-05` | 11 campos: `status` descritivo consumia `prioridade`, `esforço` e o campo de impacto; a linha engolia o início de `DOC-06` | reestruturado em 12 campos; `status` = `RESOLVIDO`; o detalhe do deploy foi para `o_que_falta`; impacto restaurado da versão íntegra de 04/12/2026 (`4336dc138`) |
+| `DOC-06` | cauda com aspas soltas (`repo"""`), engolida pelo registro anterior | 12 campos, com `veredito` e `evidência` de volta em colunas próprias |
+
+Registros fora de 12 colunas: **97 → 96**; registros legíveis: **662 → 663**.
+
+Histórico preservado | 148 | tabela abaixo; o texto é anterior à entrega |
 | IDs só no anexo | 22 | tabela abaixo; não existem no CSV |
 
 ## Tratadas nesta rodada (13)
