@@ -71,6 +71,36 @@ export const sicoobBudgetService = {
     return data ?? [];
   },
 
+  /**
+   * Conciliação tripla por pedido: documento fiscal, baixa financeira e
+   * recebimento físico. `quitado` só é verdadeiro com as três condições.
+   */
+  async listSettlementAudit(period: BudgetPeriod = currentBudgetPeriod()) {
+    const { data, error } = await supabase
+      .from("sicoob_order_settlement_audit")
+      .select(
+        "order_id, order_number, pa_id, status, total_amount, ano, mes, valor_faturado, valor_pago, valor_pendente, quantidade_alocada, quantidade_recebida, quantidade_avariada, quantidade_faltante, estado_recebimento, documento_ok, pagamento_ok, recebimento_ok, quitado",
+      )
+      .eq("ano", period.year)
+      .eq("mes", period.month)
+      .order("order_number", { ascending: true });
+
+    if (error) throw error;
+    return data ?? [];
+  },
+
+  /** Motivos que impedem encerrar a competência de uma verba. */
+  async listCloseBlockers(paId: string, period: BudgetPeriod) {
+    const { data, error } = await supabase.rpc("sicoob_budget_close_blockers", {
+      p_pa_id: paId,
+      p_ano: period.year,
+      p_mes: period.month,
+    });
+
+    if (error) throw error;
+    return data ?? [];
+  },
+
   /** Competência mais recente que possui verba registrada, para abrir a tela com dado real. */
   async getLatestBudgetAuditPeriod(): Promise<BudgetPeriod | null> {
     const { data: latestAno, error: anoError } = await supabase

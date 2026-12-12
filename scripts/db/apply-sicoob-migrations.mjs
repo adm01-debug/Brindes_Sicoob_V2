@@ -608,6 +608,10 @@ const TARGETS = [
     file: "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
     sha256: "b687d4245c36638415933a3941ed1360abd4412465537c4fa9c6492b7aad1cea",
   },
+  {
+    file: "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+    sha256: "583d155556f7e2f40e59b3cdb65498410a77a12a7ea94d33391d7859f9f09397",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
