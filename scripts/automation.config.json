@@ -437,6 +437,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/migration-ledger-drift.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-db-dump-schema-baseline",
+      "kind": "legacy",
+      "files": ["scripts/db/dump-schema-baseline.mjs"],
+      "manual": ["node", "scripts/db/dump-schema-baseline.mjs"],
+      "triggers": ["manual"],
+      "reason": "DB-01/PLC-24: reextrai supabase/schema-baseline.sql do banco oficial com pg_dump. Mesmo padrão legacy dos vizinhos de scripts/db; referências literais: docs/execucao/db01-schema-baseline-2026-12-12.md. O dispatcher não executa esta operação porque ela lê o banco de produção."
+    },
+    {
       "id": "legacy-db-classify-migrations-manifest",
       "kind": "legacy",
       "files": ["scripts/db/classify-migrations-manifest.mjs"],
