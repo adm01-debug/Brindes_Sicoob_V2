@@ -573,6 +573,10 @@ const TARGETS = [
     sha256: "4801b41f6eb2efb716f25663abba1043a35dcbf12bcc9c5f5237edc7c1d4a301",
   },
   {
+    file: "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
+    sha256: "efa00ec61c6d8dcbec3061b1547ee353a988329e2d91080ff182063677271c8f",
+  },
+  {
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
   },

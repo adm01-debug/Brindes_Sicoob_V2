@@ -135,6 +135,7 @@ export const requiredFunctions = [
   'mcp-server',
   'migration-health-check',
   'monthly-health-report',
+  'pre-login-ip-check',
   'process-queue',
   'process-scheduled-reports',
   'quote-approval',
