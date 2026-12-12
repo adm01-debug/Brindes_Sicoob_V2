@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 07:40 UTC
+
+- **functions** alterado (3): `public.can_manage_quotes(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.sicoob_actor_can_manage_consolidation(p_actor_id uuid, p_cooperative_id uuid)`
+
 ## 2026-12-11 15:49 UTC
 
 - **functions** alterado (6): `public.is_admin(_user_id uuid)`, `public.is_gestor_compras(_user_id uuid)`, `public.sicoob_actor_can_manage_fulfillment(p_actor_id uuid, p_order_id uuid)`, `public.sicoob_current_actor_can_read_order(p_order_id uuid)`, `public.user_can_access_cooperativa(p_cooperativa_id uuid)`, `public.user_is_comprador_singular(p_user_id uuid)`

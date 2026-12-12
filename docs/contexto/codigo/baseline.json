@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a61d7106bae1dfe3aefd1d13479fcf9a3798c5c1",
+  "commit": "98554cb05fa534bb3af5e7c1270704bc5505ddaf",
   "branch": "main",
-  "data_commit": "2026-12-12T05:55:59Z",
+  "data_commit": "2026-12-12T06:19:02Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "98554cb",
+    "data": "2026-12-12",
+    "assunto": "docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)"
+   },
    {
     "sha": "a61d710",
     "data": "2026-12-12",
@@ -126,42 +131,37 @@
     "sha": "e768c6d",
     "data": "2026-12-11",
     "assunto": "chore(docs): reconciliar indice de lacunas com evidencias atuais (#879)"
-   },
-   {
-    "sha": "3eb637c",
-    "data": "2026-12-11",
-    "assunto": "feat(sicoob): estados de carregamento e vazio reais na lista de pedidos (#876)"
    }
   ],
-  "arquivos_mudados_7d": 1197,
+  "arquivos_mudados_7d": 1198,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 365
+    "mudancas": 353
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 141
-   },
-   {
-    "pasta": "src/pages/admin",
-    "mudancas": 139
+    "mudancas": 142
    },
    {
     "pasta": "docs/execucao/evidencias",
     "mudancas": 130
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 102
-   },
-   {
-    "pasta": "src/components/products",
-    "mudancas": 99
+    "pasta": "src/pages/admin",
+    "mudancas": 129
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 98
+   },
+   {
+    "pasta": "src/components/products",
+    "mudancas": 96
+   },
+   {
+    "pasta": "src/components/quotes",
+    "mudancas": 89
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -169,37 +169,37 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 63
+    "mudancas": 61
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/components/kit-builder",
     "mudancas": 48
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 48
+    "pasta": "src/components/sicoob",
+    "mudancas": 43
    },
    {
-    "pasta": "src/components/sicoob",
-    "mudancas": 47
+    "pasta": "src/components/orders",
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 45
+    "mudancas": 40
    },
    {
     "pasta": "src/components/simulator",
-    "mudancas": 40
+    "mudancas": 39
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5931,
+  "arquivos_total": 5932,
   "arquivos_codigo": 3692,
   "linhas_codigo": 572478,
   "rotas": 168,
@@ -331,7 +331,7 @@
   "testes": 1230,
   "workflows": 21,
   "scripts": 139,
-  "docs_md": 980
+  "docs_md": 981
  },
  "por_pasta": {
   "docs/execucao": {

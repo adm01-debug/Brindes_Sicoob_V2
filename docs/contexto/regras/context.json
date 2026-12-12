@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a61d7106bae1dfe3aefd1d13479fcf9a3798c5c1",
+  "sha": "98554cb05fa534bb3af5e7c1270704bc5505ddaf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 07:22 UTC",
-  "files_total": 5930,
+  "generated_at": "2026-12-12 07:42 UTC",
+  "files_total": 5931,
   "code_files": 4468,
   "code_lines": 650318
  },
@@ -301429,10 +301429,20 @@
   }
  },
  "git": {
-  "sha": "a61d7106bae1dfe3aefd1d13479fcf9a3798c5c1",
+  "sha": "98554cb05fa534bb3af5e7c1270704bc5505ddaf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "98554cb",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)",
+    "files": [
+     "docs/execucao/auditoria-branches-e-prs-2026-12-13.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "a61d710",
     "date": "2026-12-12",
@@ -301843,24 +301853,12 @@
      "src/types/domain/simulator-wizard.ts",
      "tests/components/StockAlert.estoque-real.test.tsx"
     ]
-   },
-   {
-    "sha": "f26d364",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(onboarding): ancora o tour em clientes e notificacoes (FE-172) (#870)",
-    "files": [
-     "src/components/notifications/NotificationDrawer.tsx",
-     "src/constants/onboarding.ts",
-     "src/pages/ClientsPage.tsx",
-     "tests/lib/onboarding-tour-targets.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    14
+    15
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
@@ -301873,6 +301871,10 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "docs/execucao/auditoria-branches-e-prs-2026-12-13.md",
+    1
    ],
    [
     "src/lib/external-db/bridge.ts",
@@ -301932,10 +301934,6 @@
    ],
    [
     "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
-    1
-   ],
-   [
-    "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
     1
    ]
   ]

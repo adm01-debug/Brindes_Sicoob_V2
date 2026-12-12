@@ -56824,9 +56824,13 @@
             {
               "file": "supabase/migrations/20260927163021_quote_pdf_approval_atomic.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.can_approve_discount",
@@ -63886,7 +63890,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 183,
+          "code_total_files": 184,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -70476,9 +70480,13 @@
             {
               "file": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.allocate_sicoob_consolidation_by_order_pa",

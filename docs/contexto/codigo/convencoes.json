@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)",
    "fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)",
    "feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)",
    "feat(plb18): versionamento de arte por item de proposta com fluxo de aprovacao (#894)",
-   "chore(recon15): screenshot do PWA no proprio dominio e lacunas QA-30/PLA-T033 fechadas (#903)",
-   "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)"
+   "chore(recon15): screenshot do PWA no proprio dominio e lacunas QA-30/PLA-T033 fechadas (#903)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
