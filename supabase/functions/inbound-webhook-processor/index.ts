@@ -9,6 +9,8 @@
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { routeInboundEvent } from "../webhook-inbound/router.ts";
 
 const LOTE_PADRAO = 20;
@@ -70,6 +72,12 @@ Deno.serve(async (req) => {
   const headers = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers });
 
+  const log = createStructuredLogger({
+    fn: "inbound-webhook-processor",
+    requestId: getOrCreateRequestId(req),
+    req,
+  });
+
   const denied = await requireInternalService(req, "INTERNAL_FUNCTION_SECRET");
   if (denied) return denied;
 
@@ -126,7 +134,7 @@ Deno.serve(async (req) => {
       p_error: motivo,
     });
     if (finishError) {
-      console.error("Falha ao fechar evento de entrada", evento.id, finishError.message);
+      log.error("event_finish_failed", { event_id: evento.id, error: finishError.message });
       resultado.falharam += 1;
       continue;
     }
