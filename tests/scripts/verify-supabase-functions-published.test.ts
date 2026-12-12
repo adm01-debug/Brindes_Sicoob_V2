@@ -182,3 +182,8 @@ describe('verifyPublishedFunctions', () => {
     // +1 em 13/12/2026: `inbound-webhook-processor` (EDG-17) e acionada a cada
     // 2 min pelo cron `inbound-webhook-processor`; fora da allowlist a funcao
     // nunca chegaria a producao e o job chamaria um endpoint inexistente.
+    // +1 em 12/12/2026: `pre-login-ip-check` (DOC-05) coleta o IP real do
+    // navegador antes do signInWithPassword para alimentar o
+    // password_verification_hook — sem publicacao o login nunca chamaria a
+    // função e o bloqueio por IP continuaria so pos-login.
+    expect(requiredFunctions).toHaveLength(104);
