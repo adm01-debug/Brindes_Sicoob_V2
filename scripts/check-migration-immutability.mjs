@@ -21,6 +21,16 @@
  * sempre permitido — é assim que se corrige ou complementa algo que já
  * foi mesclado (ver docs/plano-melhorias-50-etapas.md, etapa 14).
  *
+ * Excecao: mover um arquivo intacto (100% de similaridade, sem edicao) para
+ * `supabase/migrations_archive/` NAO conta como remocao. E o arquivamento de
+ * migration `superada` (nunca aplicada, capacidade movida para outra) — ver
+ * docs/plano-implementacao/plano-reconciliacao-50-etapas.md, Etapa 9, e o
+ * precedente em supabase/migrations_archive/2025/README.md. O `git diff` para
+ * essa deteccao nao pode ser restrito so a MIGRATIONS_DIR: um pathspec limita
+ * os dois lados do rename a um so caminho e a dupla vira um D (removido) +
+ * um A (fora do escopo, invisivel) em vez de um R — por isso o diff abaixo
+ * roda sem pathspec e o filtro de relevancia e feito depois, em codigo.
+ *
  * Uso local:
  *   node scripts/check-migration-immutability.mjs
  *   MIGRATION_BASE_REF=origin/main node scripts/check-migration-immutability.mjs
@@ -32,7 +42,8 @@
 import { spawnSync } from "node:child_process";
 
 const ROOT = process.cwd();
-const MIGRATIONS_DIR = "supabase/migrations";
+const MIGRATIONS_DIR = "supabase/migrations/";
+const ARCHIVE_DIR = "supabase/migrations_archive/";
 
 function runGit(args) {
   return spawnSync("git", args, { cwd: ROOT, encoding: "utf8", shell: false });
@@ -76,46 +87,52 @@ if (!base) {
   process.exit(1);
 }
 
-const diff = runGit([
-  "diff",
-  "--name-status",
-  // T = troca de tipo (arquivo regular virando symlink): o conteúdo mudou e não era visto.
-  "--diff-filter=MDRT",
-  base.sha,
-  "--",
-  MIGRATIONS_DIR,
-]);
+// Sem pathspec: um rename so aparece como R quando o diff ve os dois lados.
+// Score mínimo 1% (-M1%) ainda entrega score real, so nao teto em 50% default.
+const diff = runGit(["diff", "--name-status", "--diff-filter=MDRT", "-M1%", base.sha]);
 if (diff.status !== 0) {
   console.error("❌ git diff falhou:", diff.stderr);
   process.exit(1);
 }
 
-const lines = diff.stdout
+const allLines = diff.stdout
   .split(/\r?\n/)
   .map((l) => l.trim())
   .filter(Boolean);
 
-if (lines.length === 0) {
+const violations = [];
+for (const line of allLines) {
+  const [status, ...paths] = line.split("\t");
+  const isRename = status.startsWith("R");
+  const oldPath = paths[0];
+  const newPath = isRename ? paths[1] : paths[0];
+  const touchesMigrations = oldPath.startsWith(MIGRATIONS_DIR) || newPath.startsWith(MIGRATIONS_DIR);
+  if (!touchesMigrations) continue;
+
+  if (isRename) {
+    const score = Number(status.slice(1));
+    const archivedIntact = score === 100 && newPath.startsWith(ARCHIVE_DIR);
+    if (archivedIntact) continue;
+    violations.push({ verb: "renomeado", path: `${oldPath} -> ${newPath}` });
+    continue;
+  }
+  const verb = status.startsWith("M") ? "modificado" : status.startsWith("D") ? "removido" : "tipo alterado";
+  violations.push({ verb, path: oldPath });
+}
+
+if (violations.length === 0) {
   console.log(`✅ Nenhuma migration existente em ${base.ref} foi modificada ou removida.`);
   process.exit(0);
 }
 
 console.error(
-  `❌ ${lines.length} migration(s) já presente(s) em ${base.ref} foram alteradas ou removidas — isso NÃO reaplica no banco, só gera drift entre o arquivo e o schema real:\n`,
+  `❌ ${violations.length} migration(s) já presente(s) em ${base.ref} foram alteradas ou removidas — isso NÃO reaplica no banco, só gera drift entre o arquivo e o schema real:\n`,
 );
-for (const line of lines) {
-  const [status, ...rest] = line.split(/\s+/);
-  const path = rest[rest.length - 1];
-  const verb = status.startsWith("M")
-    ? "modificado"
-    : status.startsWith("D")
-      ? "removido"
-      : status.startsWith("T")
-        ? "tipo alterado"
-        : "renomeado";
+for (const { verb, path } of violations) {
   console.error(`   ${verb.padEnd(10)} ${path}`);
 }
 console.error(
-  "\nCrie uma migration NOVA com o delta em vez de editar a existente. Ver docs/plano-melhorias-50-etapas.md (etapa 14) e docs/correcoes-validacao-2026-09-13.md.",
+  "\nCrie uma migration NOVA com o delta em vez de editar a existente. Ver docs/plano-melhorias-50-etapas.md (etapa 14) e docs/correcoes-validacao-2026-09-13.md.\n" +
+    `Para arquivar uma migration superada: git mv intacto para ${ARCHIVE_DIR} (100% de similaridade).`,
 );
 process.exit(1);

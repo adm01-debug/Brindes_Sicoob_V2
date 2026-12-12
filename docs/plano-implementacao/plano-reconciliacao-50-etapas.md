@@ -166,7 +166,7 @@ Convenções de comando: `SUPABASE_PROJECT=cfmzkthhgliqelozlmwu`; consultas via 
 - [ ] Teste de aplicação em Postgres 17 descartável com contagens iguais
 - [ ] README do baseline escrito
 
-### Etapa 9 — Classificar as migrations históricas ⏳ (parcial — 676/676 rotulados em 02/12/2026; falta a revisão de domínio)
+### Etapa 9 — Classificar as migrations históricas ✅ (os 33 `superada` arquivados em 09/12/2026; restam 238 `nunca-aplicada` + 42 `conflitante` como decisão de arquitetura, fora do escopo `superada`)
 **Status de 16/09/2026 (do autor original):** cluster `20250103_*` (19 arquivos, schema legado de gamificação) confirmado `superada` ao vivo — nenhuma de `products/categories/companies/roles/gamification_points/badges/achievements` existe no banco — e arquivado em `supabase/migrations_archive/2025/`. Clusters `20251227_*`/`20251228_*` (23 arquivos): 21 classificados `nunca-aplicada` (tabela-alvo não existe), 2 `aplicada` (`quote_comments`, `scheduled_reports` existem, mas não entraram no ledger — ver Etapa 12). Os 461 arquivos restantes não foram classificados nessa sessão.
 
 **Status de 02/12/2026 (continuação):** a parte mecânica está fechada. `scripts/db/classify-migrations-manifest.mjs`
@@ -197,7 +197,18 @@ e mandou **manter 6**; **31 passaram** e entraram nas listas curadas:
 
 Com isso o conjunto que trava o replay do `Supabase Preview` cai de **73 para 42** — e os 42 restantes
 são exatamente os 36 barrados pelo cético mais os 6 que ele mandou manter, ou seja, nenhum ficou sem
-exame. Arquivar os 31 é o que falta para o replay passar dos 42 que sobraram.
+exame.
+
+**Fechamento de 09/12/2026:** dos 15 `SUPERADAS_CURADAS`, 14 ainda estavam em `supabase/migrations/`
+(o 15º, cluster `20250103_*`, já arquivado desde 16/09). Reconferido ao vivo (só leitura, produção
+`cfmzkthhgliqelozlmwu`) que `audit_log` e `quote_approval_tokens` têm hoje exatamente as colunas das
+migrations citadas como substitutas, não as destes 14 arquivos — nenhum dos 14 está em
+`scripts/db/apply-sicoob-migrations.mjs`. Movidos para `supabase/migrations_archive/2026-12/`;
+evidência completa em `docs/execucao/evidencias/SUPERADAS_CURADAS_etapa9_261209.md`. Os 18
+`APLICADAS_POR_FORA_CURADAS` permanecem em `supabase/migrations/` (não são `superada`, o efeito já
+está no banco) e os 42 restantes do lote `conflitante` continuam travando o `Supabase Preview` —
+arquivá-los é a Etapa 9 que falta, mas é decisão de arquitetura (cada um dos 42 foi examinado e
+mantido deliberadamente pelo cético), não mecânica.
 
 O total é 676 e não 503 porque o repositório cresceu: 656 em `supabase/migrations/` mais 20 em
 `supabase/migrations_archive/`. O ledger de produção tem 195 versões, então **461 arquivos nunca foram
