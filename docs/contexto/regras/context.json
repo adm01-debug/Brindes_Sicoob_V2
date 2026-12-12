@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1102e295f9192c21ebca29e998780fda0ccdec04",
+  "sha": "6b8d1414e96c66b88257685e942c7c1b82bd279c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 18:03 UTC",
+  "generated_at": "2026-12-12 19:00 UTC",
   "files_total": 5942,
-  "code_files": 4461,
-  "code_lines": 649962
+  "code_files": 4460,
+  "code_lines": 649882
  },
  "version": "1.3.2",
- "facts_hash": "27b08ffe50eecf98",
+ "facts_hash": "b47c39f3e873db77",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -51745,7 +51745,6 @@
    "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
-   "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
@@ -75047,8 +75046,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 722,
-   "lines": 69099,
+   "files": 721,
+   "lines": 69019,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -193151,7 +193150,6 @@
    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
-   "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
@@ -280699,11 +280697,6 @@
    "lines": 80,
    "uses_service_role": true
   },
-  "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql": {
-   "path": "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
-   "lines": 80,
-   "uses_service_role": true
-  },
   "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql": {
    "path": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "lines": 146,
@@ -299670,10 +299663,19 @@
   }
  },
  "git": {
-  "sha": "1102e295f9192c21ebca29e998780fda0ccdec04",
+  "sha": "6b8d1414e96c66b88257685e942c7c1b82bd279c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6b8d141",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)",
+    "files": [
+     "supabase/migrations_archive/2026/20261201210000_revogar_public_get_industry_top_products.sql"
+    ]
+   },
    {
     "sha": "1102e29",
     "date": "2026-12-12",
@@ -300114,21 +300116,12 @@
      "scripts/revisao/simular-pendencias-2026-09-12.py",
      "scripts/revisao/simular-status-20260927.py"
     ]
-   },
-   {
-    "sha": "8a011d7",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): PLB-27 em andamento e ADM-18 confirmado resolvido (#881)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    15
+    14
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -300149,6 +300142,10 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "supabase/migrations_archive/2026/20261201210000_revogar_public_get_industry_top_products.sql",
+    1
    ],
    [
     "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
@@ -300200,10 +300197,6 @@
    ],
    [
     "docs/execucao/evidencias/SUPERADAS_CURADAS_etapa9_261209.md",
-    1
-   ],
-   [
-    "docs/execucao/manifesto-ambientes.json",
     1
    ]
   ]

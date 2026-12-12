@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1102e295f9192c21ebca29e998780fda0ccdec04` (2026-12-12T14:20:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b8d1414e96c66b88257685e942c7c1b82bd279c` (2026-12-12T15:27:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 435 |
 | edge_functions | 113 |
 | tabelas | 315 |
-| migrations | 722 |
+| migrations | 721 |
 | cron_jobs | 45 |
 | testes | 1232 |
 | workflows | 21 |
@@ -524,7 +524,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41284 nós · 69832 arestas · 2993 comunidades · grafo do commit `1102e295`
+- 41283 nós · 69832 arestas · 2992 comunidades · grafo do commit `6b8d1414`
 - comunidades maiores: ref_lib (711), ref_components (486), ref_integrations (461), @tanstack/react-query (319), lucide-react (291), react (262), ref_node_fs (259), ref_contexts (225), ref_pages (223), date-fns (209), react-router-dom (209), expert-chat/index.ts (196)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -774,6 +774,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-12 `6b8d141` fix(migrations): arquiva a versao 20261201210000 duplicada (#929)
 - 2026-12-12 `1102e29` fix(c44): policies de entity_versions sem auth.uid() cru (#928)
 - 2026-12-12 `3fa0010` fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)
 - 2026-12-12 `0c10ff1` fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)
@@ -788,7 +789,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `dea2444` fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)
 - 2026-12-12 `23dbd3a` fix(ci): remover --depth=1 do fetch de origin/main no gate de AGENTS.md (#893)
 - 2026-12-12 `866f890` feat(sicoob): comentarios do pedido Sicoob em tabela propria (PLB-40) (#892)
-- 2026-12-11 `9692fea` feat(fe022): deep links do catalogo reconhecem q/categoria/fornecedor/sort (#900)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

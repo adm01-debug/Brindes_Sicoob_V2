@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)",
    "fix(c44): policies de entity_versions sem auth.uid() cru (#928)",
    "fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)",
    "fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)",
-   "fix(sic051): idempotencia na edicao do orcamento (#913)",
-   "infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)"
+   "fix(sic051): idempotencia na edicao do orcamento (#913)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

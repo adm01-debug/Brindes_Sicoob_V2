@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1102e295f9192c21ebca29e998780fda0ccdec04",
+  "commit": "6b8d1414e96c66b88257685e942c7c1b82bd279c",
   "branch": "main",
-  "data_commit": "2026-12-12T14:20:39-03:00",
+  "data_commit": "2026-12-12T15:27:11-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b8d141",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)"
+   },
    {
     "sha": "1102e29",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "884d96e",
     "data": "2026-12-11",
     "assunto": "feat(sicoob): ocorrencias de avaria, falta e troca com protocolo e solucao (PLB-27) (#880)"
-   },
-   {
-    "sha": "7fb281c",
-    "data": "2026-12-11",
-    "assunto": "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)"
    }
   ],
-  "arquivos_mudados_7d": 1171,
+  "arquivos_mudados_7d": 1168,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -326,7 +326,7 @@
   "hooks": 435,
   "edge_functions": 113,
   "tabelas": 315,
-  "migrations": 722,
+  "migrations": 721,
   "cron_jobs": 45,
   "testes": 1232,
   "workflows": 21,
