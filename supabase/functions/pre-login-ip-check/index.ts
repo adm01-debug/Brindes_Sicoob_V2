@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 
 /**
@@ -39,7 +40,7 @@ async function getGeoInfo(ip: string): Promise<GeoInfo | null> {
   }
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("pre-login-ip-check", async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
@@ -103,4 +104,4 @@ Deno.serve(async (req: Request) => {
     console.error("Erro no pre-login-ip-check:", error);
     return new Response(JSON.stringify({ allowed: true, reason: "erro_interno" }), { headers: jsonHeaders });
   }
-});
+}));
