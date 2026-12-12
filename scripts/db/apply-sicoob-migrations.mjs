@@ -569,6 +569,30 @@ const TARGETS = [
     sha256: "22599e4259000186e9d5726ba5046584f3b4193b17e2392f46139fc2a29f4dbd",
   },
   {
+    file: "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
+    sha256: "051bcd9cb16c38f3958d75608e137ce4f5dd2542dd574b12c220c53e2147c809",
+  },
+  {
+    file: "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
+    sha256: "36e153aef0d617830e131402c33197b90ffb99780af7eff220d9f28e316f6825",
+  },
+  {
+    file: "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    sha256: "0e04b9ab6dc33651862e95a78cec90e6593dc011b6e87b34d25c6a131c69e0e7",
+  },
+  {
+    file: "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+    sha256: "f3115bea04a6e5cc6f2252a524ac4b8b94dee8e9e69884faf3ad8192ef1a6dcf",
+  },
+  {
+    file: "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
+    sha256: "ced03647dfc724908760f29222a32f8b606a245efe0bf74b03e0e93ecd8695cf",
+  },
+  {
+    file: "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
+    sha256: "3e262f8e25fa370486d848e08074f960927d15550d7305ef00f33cbab8b22934",
+  },
+  {
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
   },
