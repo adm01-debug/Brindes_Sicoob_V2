@@ -155,6 +155,43 @@ Com isso, a fila de P1 `PARCIAL` cai de **23 para 19**. Os 19 que restam estão 
 `T024`, `T040`, `T058`, `T088`) ou dependem de PR aberta neste stack (`SIC-026` #915, `SIC-051` #913, `EDG-12` #916,
 `PLB-43` #914, `DB-01`/`PLC-24` #907, `PLA-T097` #911).
 
+## Segunda varredura — os 18 itens que diziam "resolvido" sem estar
+
+A varredura anterior achou o defeito por inspeção manual. Agora ele foi procurado pela causa em todo o CSV: qualquer
+registro cujo **texto livre** (funcionalidade, o que falta, veredito ou evidência) afirmasse `RESOLVIDO`, `Corrigido:` ou
+`já existe` e cuja coluna `status` NÃO fosse resolvida. Deu **18 registros**. Cada um foi aberto e conferido contra o código
+da `main` e, quando cabível, contra produção.
+
+### Os 11 que estavam resolvidos de fato
+
+| ID | Antes → depois | Prova medida em 13/12/2026 |
+|---|---|---|
+| `QA-62` | NAO_INICIADA → **RESOLVIDO** | migrations `20261204120000` e `20261206233000` no repo e **no ledger de produção**; `cron.job` `sicoob-error-monitor` ativo a cada 10 min; `supabase/functions/error-monitor/index.ts:5,27` recusa chamada externa via `requireInternalService`. |
+| `ADM-18` | PARCIAL → **RESOLVIDO** | `CouponRedemptionsPanel.tsx:46` exporta o painel e `CouponManager.tsx:207` o monta; `public.redeem_coupon` **em produção** usa `FOR UPDATE` e atualiza `usage_count`. |
+| `ADM-30` | PARCIAL → **RESOLVIDO** | nenhum arquivo de `supabase/functions` cita `OPENAI_API_KEY`/`GEMINI_API_KEY`/`ANTHROPIC_API_KEY` fora de `_shared/ai-usage`; 18 módulos importam esse wrapper. |
+| `EDG-25` | PARCIAL → **RESOLVIDO** | `quote-followup-reminders/index.ts:94` grava `workspace_notifications`, `:112` chama `enqueue_notification_push` e só em `:130` marca `is_sent`. |
+| `DOC-03` | ORFA → **RESOLVIDO** | `ClientDetailPage.tsx:277` tem o botão "Perguntar ao Flow sobre este cliente" que abre `ExpertChatDialog` com `clientId`/`clientName`; teste em `tests/pages/ClientDetailPage.falha-de-consulta.test.tsx`. A tela existe e está ligada — o registro estava órfão por engano. |
+| `ADM-32` | STUB/MOCK → **RESOLVIDO** | `src/lib/external-db/catalog-quality.ts` faz varredura paginada **real** (foto, categoria, descrição, SKU duplicado); rota `/admin/qualidade-catalogo` em `routes/config/admin.ts:42`, menu em `SidebarReorganized.tsx:304` e matriz RBAC em `:162` (role `admin`, `mfaAal2`). |
+| `DOC-59` | PARCIAL → **RESOLVIDO** | `ClientsPage.tsx:294-299` importa `exportToExcel` + `buildClientExportRows` e exporta o recorte filtrado/ordenado; botão em `:398`. |
+
+### O gate de RLS que é verde só de aparência (`PLA-T024`)
+
+O job `seller-quote-rls-test` existe (`security-compliance.yml:90`) e parece fechar a lacuna, mas ele só roda em
+`workflow_dispatch` na `main` — em push ele é **pulado**. Disparei o workflow nesta auditoria (run `48970709176`):
+falhou no primeiro passo com `Configuração obrigatória do destino E2E ausente`, porque `E2E_SUPABASE_URL`,
+`E2E_SUPABASE_PROJECT_ID`, `E2E_SUPABASE_PUBLISHABLE_KEY`, `E2E_SUPABASE_SERVICE_ROLE_KEY` e a var
+`E2E_ALLOWED_PROJECT_ID` estão **vazios**. Ou seja: a matriz negativa de RLS de `sicoob_orders`
+(`scripts/test-rls-compliance.mjs:71-158`) nunca rodou contra homologação. O registro continua `PARCIAL` — e a correção
+é configuração de segredo, não código.
+
+### Os 7 que seguem com pendência real
+
+`SIC-054` (exige a regra de negócio de quando um orçamento é PA — decisão), `DB-29` (onda de remoção de `admin`/`manager`),
+`SIC-052` (trilha de exclusão de itens), `QA-54` (runner `vps-runner-GGYUs4ONWUmSZ` segue **online** no repositório),
+`PLA-X05`, `DOC-44`, `DB-14`, `DB-21`, `SIC-006`, `QA-55` — todos com falta nomeada e artefato incompleto.
+
+Depois desta passagem: `RESOLVIDO` **237 → 248**, `PARCIAL` **201 → 193**, fila P1 `PARCIAL` **23 → 19**.
+
 ## Histórico preservado (148)
 
 Status canônico à esquerda; à direita, o que o texto do anexo ainda diz. Nenhuma linha aqui é pendência nova:
