@@ -12239,6 +12239,30 @@ export type Database = {
           },
         ]
       }
+      sicoob_order_settlement_audit: {
+        Row: {
+          ano: number | null
+          documento_ok: boolean | null
+          estado_recebimento: string | null
+          mes: number | null
+          order_id: string | null
+          order_number: string | null
+          pa_id: string | null
+          pagamento_ok: boolean | null
+          quantidade_alocada: number | null
+          quantidade_avariada: number | null
+          quantidade_faltante: number | null
+          quantidade_recebida: number | null
+          quitado: boolean | null
+          recebimento_ok: boolean | null
+          status: string | null
+          total_amount: number | null
+          valor_faturado: number | null
+          valor_pago: number | null
+          valor_pendente: number | null
+        }
+        Relationships: []
+      }
       telemetry_query_performance: {
         Row: {
           created_at: string | null
@@ -12356,7 +12380,13 @@ export type Database = {
         Returns: string
       }
       pa_budget_close_competence: {
-        Args: { p_ano: number; p_fechar?: boolean; p_mes: number; p_pa_id: string }
+        Args: {
+          p_ano: number
+          p_fechar?: boolean
+          p_ignorar_divergencias?: boolean
+          p_mes: number
+          p_pa_id: string
+        }
         Returns: {
           alocacao_rateio: Json
           ano: number
@@ -13809,6 +13839,14 @@ export type Database = {
       sicoob_assert_current_reorder_items: {
         Args: { p_items: Json }
         Returns: string
+      }
+      sicoob_budget_close_blockers: {
+        Args: { p_ano: number; p_mes: number; p_pa_id: string }
+        Returns: {
+          motivo: string
+          pedidos: number
+          valor: number
+        }[]
       }
       sicoob_current_actor_approval_authority: {
         Args: { p_competence?: string; p_order_id: string }
