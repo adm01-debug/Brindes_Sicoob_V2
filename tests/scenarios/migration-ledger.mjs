@@ -44,6 +44,9 @@ test('compara oito dígitos, conteúdo e ausência nas duas direções', () => {
     assert.equal(compareLedger(files, ledger)[0].status, 'conteudo_divergente');
     delete ledger[0].statements;
     assert.equal(compareLedger(files, ledger)[0].status, 'conteudo_nao_verificado');
+    // O ledger real devolve text[] vazio (`{}`), não undefined: é o mesmo caso.
+    ledger[0].statements = [];
+    assert.equal(compareLedger(files, ledger)[0].status, 'conteudo_nao_verificado');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

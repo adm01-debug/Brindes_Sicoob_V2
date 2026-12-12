@@ -29,6 +29,9 @@ export const requiredFunctions = [
   // Recebe webhook externo: fora da allowlist nunca seria republicado nem
   // remedido, e a URL anunciada em `WebhooksTab` ficaria sem verificacao.
   'webhook-inbound',
+  // EDG-17: cron `inbound-webhook-processor` (2 em 2 min) consome
+  // `inbound_webhook_events` e entrega ao `webhook-dispatcher`.
+  'inbound-webhook-processor',
   // Emissores de notificacao: `send-notification` respeita
   // `notification_preferences` (DND/digest) e entrega Web Push; `trends-insights`
   // alimenta o card de tendencias. Sem allowlist, um redeploy nao os cobriria.
@@ -132,10 +135,12 @@ export const requiredFunctions = [
   'mcp-server',
   'migration-health-check',
   'monthly-health-report',
+  'pre-login-ip-check',
   'process-queue',
   'process-scheduled-reports',
   'quote-approval',
   'rate-limit-check',
+  'retry-quote-bitrix-sync',
   'rls-audit',
   'rls-integration-tests',
   'send-digest',

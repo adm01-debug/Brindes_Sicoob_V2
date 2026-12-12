@@ -84,6 +84,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "log-login-attempt": { category: "public", rationale: "Telemetria de login (anti-bruteforce)" },
   "auth-integrity-check": { category: "dev", rationale: "Diagnóstico de login de contas de teste (Pré-flight QA); dev + aal2, só leitura" },
   "rate-limit-check": { category: "public", rationale: "Consulta de limite por IP antes do login (pré-sessão); contagem durável via RPC check_rate_limit, fail-open" },
+  "pre-login-ip-check": { category: "public", rationale: "DOC-05: coleta o IP real pré-sessão e grava veredito para o password_verification_hook consultar; fail-open na resposta ao cliente, fail-closed no hook do servidor" },
   "commemorative-dates": { category: "public", rationale: "Calendário público" },
   "categories-api": { category: "public", rationale: "Catálogo de categorias público" },
   "materials-api": { category: "public", rationale: "Catálogo de materiais público" },
@@ -137,6 +138,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "sicoob-approval-notifications": {
     category: "service",
     rationale: "Worker periódico da outbox de aprovações; autentica com segredo dedicado e usa a service role somente no banco",
+    enforcedBy: "custom",
+    skipAnonBypassTest: true,
+  },
+  "inbound-webhook-processor": {
+    category: "service",
+    rationale: "EDG-17: cron `inbound-webhook-processor` — reivindica eventos de `inbound_webhook_events` com lease, roteia e entrega ao webhook-dispatcher por segredo interno",
     enforcedBy: "custom",
     skipAnonBypassTest: true,
   },
@@ -204,6 +211,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "voice-agent": { category: "authenticated", rationale: "Voice agent do user" },
   "quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410 (Bitrix24/SalesPro em desligamento); o corpo antigo sai no desligamento do Bitrix", gatewayVerifyJwt: false },
   "sync-quote-bitrix": { category: "authenticated", rationale: "Botão Sincronizar com CRM do orçamento: agente só o próprio (seller_id), supervisor/dev pelo escopo RLS; status consulta se a integração está ligada" },
+  "retry-quote-bitrix-sync": { category: "service", rationale: "pg_cron (dispatch_quote_bitrix_retry, migration 20261212020000) — reenvio automático de orçamentos com sync Bitrix falhado; reinvoca sync-quote-bitrix com o mesmo segredo interno" },
   "trends-insights": { category: "authenticated", rationale: "Insights do BI" },
   "comparison-ai-advisor": { category: "authenticated", rationale: "Conselheiro IA na comparação" },
   "market-intelligence-insights": { category: "authenticated", rationale: "BI insights" },

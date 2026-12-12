@@ -593,12 +593,40 @@ const TARGETS = [
     sha256: "3e262f8e25fa370486d848e08074f960927d15550d7305ef00f33cbab8b22934",
   },
   {
+    file: "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
+    sha256: "efa00ec61c6d8dcbec3061b1547ee353a988329e2d91080ff182063677271c8f",
+  },
+  {
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
   },
   {
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
     sha256: "93cf53cb660b4529d00116357f7d93dc3867ef6a4ca1b918b1675ed435a883f8",
+  },
+  {
+    file: "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+    sha256: "b04c7dcdc1780f785aedb821c30fe3c91b33da395ff0e31e38a3021fe77ce63f",
+  },
+  {
+    file: "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
+    sha256: "b687d4245c36638415933a3941ed1360abd4412465537c4fa9c6492b7aad1cea",
+  },
+  {
+    file: "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+    sha256: "583d155556f7e2f40e59b3cdb65498410a77a12a7ea94d33391d7859f9f09397",
+  },
+  {
+    file: "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
+    sha256: "f517a0056678aecc9efd71a75467d6fe0f4790fdfe09f9a9ea1ff6c1767cc080",
+  },
+  {
+    file: "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
+    sha256: "eec3f03e87198d3ccb088b87805691f4eabc5888040c5a8113316f13aee2df7b",
+  },
+  {
+    file: "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
+    sha256: "4801b41f6eb2efb716f25663abba1043a35dcbf12bcc9c5f5237edc7c1d4a301",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
