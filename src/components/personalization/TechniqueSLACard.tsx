@@ -23,9 +23,12 @@ import {
   Package,
   Search,
   Filter,
-  X
+  X,
+  Sparkles
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTechniqueRecommendations, type TechniqueRecommendation } from "@/hooks/useTechniqueRecommendations";
+import type { Product as RecommendationProduct, Technique as LegacyTechnique } from "@/types/simulation";
 
 interface Technique {
   id: string;
@@ -41,6 +44,8 @@ interface Technique {
 
 interface TechniqueSLACardProps {
   productId?: string;
+  /** Produto em tela: habilita as recomendacoes por material/categoria. */
+  product?: RecommendationProduct | null;
   onSelectTechnique?: (technique: Technique) => void;
   selectedTechniqueId?: string;
   quantity?: number;
@@ -158,6 +163,33 @@ function TechniqueHeader({ sortBy, setSortBy, expanded, toggle }: { sortBy: Sort
   return <CardHeader className="pb-3"><div className="flex items-center justify-between"><div><CardTitle className="flex items-center gap-2 text-lg"><Palette className="h-5 w-5 text-primary" />Técnicas de Gravação</CardTitle><CardDescription>Selecione a técnica de personalização com base no prazo e custo</CardDescription></div><div className="flex items-center gap-2"><div className="flex bg-muted rounded-lg p-1"><Button variant={sortBy === "sla" ? "secondary" : "ghost"} size="sm" className="h-7 px-2 text-xs" onClick={() => setSortBy("sla")}><Clock className="h-3 w-3 mr-1" />Prazo</Button><Button variant={sortBy === "cost" ? "secondary" : "ghost"} size="sm" className="h-7 px-2 text-xs" onClick={() => setSortBy("cost")}><DollarSign className="h-3 w-3 mr-1" />Custo</Button></div><Button variant="ghost" size="sm" onClick={toggle}>{expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}</Button></div></div></CardHeader>;
 }
 
+/** Converte a tecnica do catalogo externo no contrato legado do recomendador.
+ *  Campo ausente vira Infinity para nao gerar motivo de recomendacao falso. */
+function toLegacyTechnique(technique: Technique): LegacyTechnique {
+  return {
+    id: technique.id,
+    code: technique.code ?? "",
+    name: technique.name,
+    description: technique.description,
+    unit_cost: technique.unit_cost ?? Number.POSITIVE_INFINITY,
+    setup_cost: technique.setup_cost ?? Number.POSITIVE_INFINITY,
+    estimated_days: technique.estimated_days ?? Number.POSITIVE_INFINITY,
+    min_quantity: technique.min_quantity ?? 0,
+  };
+}
+
+function RecommendedBadge({ recommendation }: { recommendation?: TechniqueRecommendation }) {
+  if (!recommendation?.isRecommended) return null;
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Badge className="text-xs gap-1"><Sparkles className="h-3 w-3" />Recomendada</Badge>
+      </TooltipTrigger>
+      <TooltipContent><p>{recommendation.recommendationReason}</p></TooltipContent>
+    </Tooltip>
+  );
+}
+
 function MinimumQuantity({ technique, quantity, minQtyMet }: { technique: Technique; quantity: number; minQtyMet: boolean }) {
   if (!technique.min_quantity) return null;
   const message = minQtyMet ? "Quantidade mínima atendida" : `Quantidade mínima não atingida (${quantity}/${technique.min_quantity})`;
@@ -170,18 +202,18 @@ function TechniqueSLA({ technique }: { technique: Technique }) {
   return <div className="mt-3"><div className="flex items-center justify-between text-xs text-muted-foreground mb-1"><span>SLA de Entrega</span><span>{sla.label}</span></div><Progress value={Math.max(10, 100 - technique.estimated_days * 10)} className="h-1.5" /></div>;
 }
 
-function TechniqueRow({ technique, quantity, selected, onSelect }: { technique: Technique; quantity: number; selected: boolean; onSelect?: (technique: Technique) => void }) {
+function TechniqueRow({ technique, quantity, selected, onSelect, recommendation }: { technique: Technique; quantity: number; selected: boolean; onSelect?: (technique: Technique) => void; recommendation?: TechniqueRecommendation }) {
   const sla = getSLAColor(technique.estimated_days);
   const minQtyMet = !technique.min_quantity || quantity >= technique.min_quantity;
   const handleSelect = () => { if (minQtyMet) onSelect?.(technique); };
-  return <TooltipProvider><div className={cn("relative border rounded-lg p-4 transition-all cursor-pointer hover:shadow-md", selected ? "border-primary bg-primary/5 shadow-sm" : "border-border hover:border-primary/50", !minQtyMet && "opacity-60")} onClick={handleSelect}>{selected && <div className="absolute top-2 right-2"><CheckCircle2 className="h-5 w-5 text-primary" /></div>}<div className="flex items-start justify-between gap-4"><div className="flex-1 min-w-0"><div className="flex items-center gap-2 mb-1"><h4 className="font-semibold text-foreground">{technique.name}</h4>{technique.code && <Badge variant="outline" className="text-xs font-mono">{technique.code}</Badge>}</div>{technique.description && <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{technique.description}</p>}<div className="flex flex-wrap items-center gap-3 text-sm"><Tooltip><TooltipTrigger asChild><Badge variant="secondary" className={cn("gap-1", sla.color, "text-primary-foreground")}>{sla.icon}{technique.estimated_days ? `${technique.estimated_days} dias` : "N/A"}</Badge></TooltipTrigger><TooltipContent><p>Prazo estimado de produção: {sla.label}</p></TooltipContent></Tooltip><MinimumQuantity technique={technique} quantity={quantity} minQtyMet={minQtyMet} /></div></div><div className="text-right shrink-0"><div className="text-lg font-bold text-foreground">{formatCurrency(calculateTotalCost(technique, quantity))}</div><div className="text-xs text-muted-foreground">p/ {quantity} un.</div>{technique.setup_cost ? <div className="text-xs text-muted-foreground mt-1">Setup: {formatCurrency(technique.setup_cost)}</div> : null}</div></div><TechniqueSLA technique={technique} /></div></TooltipProvider>;
+  return <TooltipProvider><div className={cn("relative border rounded-lg p-4 transition-all cursor-pointer hover:shadow-md", selected ? "border-primary bg-primary/5 shadow-sm" : "border-border hover:border-primary/50", !minQtyMet && "opacity-60")} onClick={handleSelect}>{selected && <div className="absolute top-2 right-2"><CheckCircle2 className="h-5 w-5 text-primary" /></div>}<div className="flex items-start justify-between gap-4"><div className="flex-1 min-w-0"><div className="flex items-center gap-2 mb-1"><h4 className="font-semibold text-foreground">{technique.name}</h4>{technique.code && <Badge variant="outline" className="text-xs font-mono">{technique.code}</Badge>}<RecommendedBadge recommendation={recommendation} /></div>{technique.description && <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{technique.description}</p>}<div className="flex flex-wrap items-center gap-3 text-sm"><Tooltip><TooltipTrigger asChild><Badge variant="secondary" className={cn("gap-1", sla.color, "text-primary-foreground")}>{sla.icon}{technique.estimated_days ? `${technique.estimated_days} dias` : "N/A"}</Badge></TooltipTrigger><TooltipContent><p>Prazo estimado de produção: {sla.label}</p></TooltipContent></Tooltip><MinimumQuantity technique={technique} quantity={quantity} minQtyMet={minQtyMet} /></div></div><div className="text-right shrink-0"><div className="text-lg font-bold text-foreground">{formatCurrency(calculateTotalCost(technique, quantity))}</div><div className="text-xs text-muted-foreground">p/ {quantity} un.</div>{technique.setup_cost ? <div className="text-xs text-muted-foreground mt-1">Setup: {formatCurrency(technique.setup_cost)}</div> : null}</div></div><TechniqueSLA technique={technique} /></div></TooltipProvider>;
 }
 
-function TechniqueList({ techniques, quantity, selectedId, onSelect }: { techniques: Technique[]; quantity: number; selectedId?: string; onSelect?: (technique: Technique) => void }) {
-  return <CardContent className="space-y-3">{techniques.map((technique) => <TechniqueRow key={technique.id} technique={technique} quantity={quantity} selected={selectedId === technique.id} onSelect={onSelect} />)}<div className="pt-2 border-t"><p className="text-xs text-muted-foreground text-center">💡 Dica: Técnicas com menor prazo podem ter custo adicional para produção expressa</p></div></CardContent>;
+function TechniqueList({ techniques, quantity, selectedId, onSelect, recommendations, summary }: { techniques: Technique[]; quantity: number; selectedId?: string; onSelect?: (technique: Technique) => void; recommendations: ReadonlyMap<string, TechniqueRecommendation>; summary?: string }) {
+  return <CardContent className="space-y-3">{summary && <p className="text-xs text-muted-foreground flex items-center gap-1"><Sparkles className="h-3 w-3 text-primary" />{summary}</p>}{techniques.map((technique) => <TechniqueRow key={technique.id} technique={technique} quantity={quantity} selected={selectedId === technique.id} onSelect={onSelect} recommendation={recommendations.get(technique.id)} />)}<div className="pt-2 border-t"><p className="text-xs text-muted-foreground text-center">💡 Dica: Técnicas com menor prazo podem ter custo adicional para produção expressa</p></div></CardContent>;
 }
 
-export function TechniqueSLACard({ productId, onSelectTechnique, selectedTechniqueId, quantity = 100, className }: TechniqueSLACardProps) {
+export function TechniqueSLACard({ productId, product, onSelectTechnique, selectedTechniqueId, quantity = 100, className }: TechniqueSLACardProps) {
   const [isExpanded, setIsExpanded] = useState(true);
   const [sortBy, setSortBy] = useState<SortMode>("sla");
   const [searchQuery, setSearchQuery] = useState("");
@@ -206,6 +238,14 @@ export function TechniqueSLACard({ productId, onSelectTechnique, selectedTechniq
     },
   });
 
+  const { recommendedTechniques, hasRecommendations, recommendationSummary } = useTechniqueRecommendations(
+    techniques?.map(toLegacyTechnique),
+    product ?? null,
+  );
+  const recommendations: ReadonlyMap<string, TechniqueRecommendation> = new Map(
+    recommendedTechniques.map((entry) => [entry.id, entry.recommendation]),
+  );
+
   if (isLoading) return <LoadingCard className={className} />;
   if (!techniques?.length) return <EmptyCard className={className} />;
   const activeFiltersCount = Number(Boolean(searchQuery)) + Number(slaFilter !== "all") + Number(priceRange[0] > 0 || priceRange[1] < PRICE_CEILING);
@@ -216,5 +256,5 @@ export function TechniqueSLACard({ productId, onSelectTechnique, selectedTechniq
   };
   const filtered = techniques.filter((technique) => matchesSearch(technique, searchQuery) && matchesSla(technique, slaFilter) && matchesPrice(technique, quantity, priceRange));
   const sorted = sortTechniques(filtered, sortBy, quantity);
-  return <Card className={className}><TechniqueHeader sortBy={sortBy} setSortBy={setSortBy} expanded={isExpanded} toggle={() => setIsExpanded((value) => !value)} />{isExpanded && <TechniqueFilters query={searchQuery} setQuery={setSearchQuery} sla={slaFilter} setSla={setSlaFilter} priceRange={priceRange} setPriceRange={setPriceRange} quantity={quantity} activeCount={activeFiltersCount} onClear={clearFilters} />}{isExpanded && (sorted.length > 0 ? <TechniqueList techniques={sorted} quantity={quantity} selectedId={selectedTechniqueId} onSelect={onSelectTechnique} /> : <NoMatchesCard onClear={clearFilters} />)}</Card>;
+  return <Card className={className}><TechniqueHeader sortBy={sortBy} setSortBy={setSortBy} expanded={isExpanded} toggle={() => setIsExpanded((value) => !value)} />{isExpanded && <TechniqueFilters query={searchQuery} setQuery={setSearchQuery} sla={slaFilter} setSla={setSlaFilter} priceRange={priceRange} setPriceRange={setPriceRange} quantity={quantity} activeCount={activeFiltersCount} onClear={clearFilters} />}{isExpanded && (sorted.length > 0 ? <TechniqueList techniques={sorted} quantity={quantity} selectedId={selectedTechniqueId} onSelect={onSelectTechnique} recommendations={recommendations} summary={hasRecommendations ? recommendationSummary : undefined} /> : <NoMatchesCard onClear={clearFilters} />)}</Card>;
 }

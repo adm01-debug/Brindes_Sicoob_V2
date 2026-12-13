@@ -314,14 +314,15 @@ interface LoadedProductDetailProps {
   setSelectedTechnique: Dispatch<SetStateAction<PersonalizationTechnique | null | undefined>>;
 }
 
-function PersonalizationTechniquesSection({ productId, quantity, selected, onSelect }: {
+function PersonalizationTechniquesSection({ productId, quantity, selected, onSelect, recommendationProduct }: {
   productId: string; quantity: number;
   selected: PersonalizationTechnique | null | undefined;
   onSelect: Dispatch<SetStateAction<PersonalizationTechnique | null | undefined>>;
+  recommendationProduct: TechniqueSLACardProps["product"];
 }) {
   return (
     <div id="sec-tecnicas" className="pt-6 xl:pt-8 border-t border-border/60 space-y-4">
-      <TechniqueSLACard productId={productId} quantity={quantity} onSelectTechnique={onSelect} selectedTechniqueId={selected?.id} />
+      <TechniqueSLACard productId={productId} product={recommendationProduct} quantity={quantity} onSelectTechnique={onSelect} selectedTechniqueId={selected?.id} />
     </div>
   );
 }
@@ -373,7 +374,8 @@ function LoadedProductDetail({
           onOpenSupplierComparison={() => setSupplierCompareOpen(true)}
         />
 
-        <PersonalizationTechniquesSection productId={product.id} quantity={product.minQuantity || 100} selected={selectedTechnique} onSelect={setSelectedTechnique} />
+        <PersonalizationTechniquesSection productId={product.id} quantity={product.minQuantity || 100} selected={selectedTechnique} onSelect={setSelectedTechnique}
+          recommendationProduct={{ id: product.id, name: product.name, sku: product.sku, price: product.price, categoryName: product.category?.name ?? null, brand: product.supplier?.name ?? null }} />
 
         <FrequentlyBoughtTogetherCard productId={product.id} productSku={product.sku}
           className="mt-6 xl:mt-8" />
