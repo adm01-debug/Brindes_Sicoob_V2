@@ -13,8 +13,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   insertTerminal: vi.fn(),
+  insertSpy: vi.fn(),
   update: vi.fn(),
   updateTerminal: vi.fn(),
+  kitTerminal: vi.fn(),
 }));
 
 function cadeiaEncadeavel(terminal: ReturnType<typeof vi.fn>) {
@@ -22,18 +24,21 @@ function cadeiaEncadeavel(terminal: ReturnType<typeof vi.fn>) {
   no.eq = vi.fn(() => no);
   no.select = vi.fn(() => no);
   no.single = terminal;
-  no.insert = mocks.insertTerminal;
+  no.maybeSingle = terminal;
   return no;
 }
 
+mocks.insertSpy.mockImplementation(() => cadeiaEncadeavel(mocks.insertTerminal));
 mocks.update.mockImplementation(() => cadeiaEncadeavel(mocks.updateTerminal));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: vi.fn(() => ({
-      insert: vi.fn(() => cadeiaEncadeavel(mocks.insertTerminal)),
-      update: mocks.update,
-    })),
+    from: vi.fn((table: string) => {
+      const no = cadeiaEncadeavel(table === 'custom_kits' ? mocks.kitTerminal : mocks.insertTerminal);
+      no.insert = mocks.insertSpy;
+      no.update = mocks.update;
+      return no;
+    }),
   },
 }));
 
@@ -58,6 +63,17 @@ describe('useKitShare', () => {
       error: null,
     });
     mocks.updateTerminal.mockResolvedValue({ error: null });
+    mocks.kitTerminal.mockResolvedValue({
+      data: {
+        name: 'Kit Boas-Vindas',
+        kit_type: 'montado',
+        kit_quantity: 120,
+        volume_usage_percent: 62.5,
+        box_data: { name: 'Caixa kraft' },
+        items_data: [{ name: 'Caneca', quantity: 2, price: 12.4, sku: 'SKU-1' }],
+      },
+      error: null,
+    });
   });
 
   it('promove o kit de ready para shared depois de gerar o link', async () => {
@@ -70,6 +86,23 @@ describe('useKitShare', () => {
 
     expect(link).toBe(`${window.location.origin}/kit/tok-123`);
     expect(mocks.update).toHaveBeenCalledWith({ status: 'shared' });
+    expect(mocks.insertSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kit_id: 'kit-1',
+        snapshot_version: 1,
+        snapshot: expect.objectContaining({
+          version: 1,
+          kit: expect.objectContaining({
+            name: 'Kit Boas-Vindas',
+            items: [expect.objectContaining({ name: 'Caneca', quantity: 2 })],
+          }),
+        }),
+      }),
+    );
+    // A composicao congelada nunca leva custo nem SKU para o link publico.
+    const payload = mocks.insertSpy.mock.calls[0][0] as { snapshot: unknown };
+    expect(JSON.stringify(payload.snapshot)).not.toContain('SKU-1');
+    expect(JSON.stringify(payload.snapshot)).not.toContain('12.4');
   });
 
   it('nao derruba o link quando a promocao de status falha', async () => {
@@ -82,5 +115,20 @@ describe('useKitShare', () => {
     });
 
     expect(link).toBe(`${window.location.origin}/kit/tok-123`);
+  });
+
+  it('gera o link mesmo quando o kit nao pode ser lido para congelar', async () => {
+    mocks.kitTerminal.mockResolvedValue({ data: null, error: { message: 'rls' } });
+    const { result } = renderHook(() => useKitShare(), { wrapper });
+
+    let link: string | null = null;
+    await act(async () => {
+      link = await result.current.generateShareLink('kit-1');
+    });
+
+    expect(link).toBe(`${window.location.origin}/kit/tok-123`);
+    expect(mocks.insertSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ snapshot: null, snapshot_version: null }),
+    );
   });
 });

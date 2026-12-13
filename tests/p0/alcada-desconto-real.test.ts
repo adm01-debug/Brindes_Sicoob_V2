@@ -8,8 +8,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+// A migration foi superada e vive hoje no arquivo de curadoria (DB-03); o
+// teste continua lendo o corpo dela porque a regra de negócio segue valendo.
 const migration = readFileSync(
-  'supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql',
+  'supabase/migrations_archive/2026-12/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql',
   'utf8',
 );
 
