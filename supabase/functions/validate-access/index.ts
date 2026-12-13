@@ -3,7 +3,9 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 
 const AccessBodySchema = z.object({
-  ip: z.string().max(45).optional(),
+  // `ip` nao entra no schema de proposito: o IP do chamador vem sempre do
+  // cabecalho do proxy. Aceitar `body.ip` deixava o cliente declarar o proprio
+  // IP e furar a whitelist (DOC-05).
   userAgent: z.string().max(512).optional(),
 }).passthrough();
 // CORS headers are now dynamic — use getCorsHeaders(req) inside the handler
@@ -82,7 +84,8 @@ Deno.serve(async (req: Request) => {
     const rawBody = await req.json().catch(() => ({}));
     const parsedBody = AccessBodySchema.safeParse(rawBody);
     const body = parsedBody.success ? parsedBody.data : {};
-    const clientIp = body.ip || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    // IP confiavel: so o cabecalho do proxy. O cliente nao declara mais o IP.
+    const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const userAgent = body.userAgent || req.headers.get("user-agent") || "";
 
     // Buscar configurações de segurança
