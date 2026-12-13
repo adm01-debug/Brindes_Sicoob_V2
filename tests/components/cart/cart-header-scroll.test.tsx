@@ -154,3 +154,29 @@ describe("CartHeaderButton — janela baixa", () => {
     expect(screen.getByTestId("cart-drawer")).toHaveClass(panelWithoutFooter);
   });
 });
+
+describe("CartHeaderButton — troca de orçamento pelo teclado (PLB-53)", () => {
+  // O cartão de orçamento era um \`div\` com \`onClick\`: quem navega por teclado
+  // conseguia Tab até os botões de limpar/excluir, mas não conseguia escolher o
+  // orçamento. Agora o cabeçalho do cartão é um \`<button>\` de verdade.
+  it("ativa o orçamento com Enter e com Espaço a partir do seletor focado", async () => {
+    cartContext.setActiveCartId.mockClear();
+    renderWithProviders(<CartHeaderButton />, { route: "/" });
+
+    await userEvent.click(screen.getByTestId("cart-trigger"));
+
+    const seletor = await screen.findByRole("button", {
+      name: /selecionar o orçamento de cooperativa 1/i,
+    });
+    expect(seletor).toHaveAttribute("aria-pressed", "false");
+
+    seletor.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(cartContext.setActiveCartId).toHaveBeenLastCalledWith("cart-1");
+
+    seletor.focus();
+    await userEvent.keyboard(" ");
+    expect(cartContext.setActiveCartId).toHaveBeenCalledTimes(2);
+    expect(cartContext.setActiveCartId).toHaveBeenLastCalledWith("cart-1");
+  });
+});
