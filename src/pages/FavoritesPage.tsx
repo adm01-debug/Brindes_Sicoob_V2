@@ -249,6 +249,15 @@ export default function FavoritesPage() {
     }
   }, [selectedListId]);
 
+  // A queda de preço só existe nos items de lista (o legado não guarda preço salvo).
+  // Quem chega pelo link da notificação sem lista escolhida cairia numa tela que
+  // ignora o filtro: nesse caso abrimos a primeira lista do usuário.
+  useEffect(() => {
+    if (!intencao.onlyPriceDrops || selectedListId || showTrash) return;
+    const primeira = lists[0];
+    if (primeira) setSelectedListId(primeira.id);
+  }, [intencao.onlyPriceDrops, selectedListId, showTrash, lists]);
+
   // Items enriquecidos da lista remota selecionada
   const { enriched, rawItems, removeItem, updateItem, isLoading: itemsLoading } = useEnrichedFavoriteItems(selectedListId);
   const isRemoteListView = !!selectedListId && !showTrash;
@@ -694,6 +703,14 @@ export default function FavoritesPage() {
     // Lista só com favoritos indisponíveis também tem busca: com termo ativo o aviso é
     // "nenhum resultado", não a sugestão de produtos do catálogo.
     const hasAnyFavorite = productsWithVariant.length > 0 || unavailableFavorites.length > 0;
+    // Filtro de quedas ligado e nada na tela: dizer isso, em vez de sugerir o
+    // catálogo como se o usuário não tivesse favorito nenhum.
+    if (onlyPriceDrops && isRemoteListView) return <div className="text-center py-12 bg-muted/20 rounded-xl border-[1.5px] border-dashed border-primary/10">
+      <TrendingDown className="h-12 w-12 text-muted-foreground mx-auto mb-3" /><h3 className="font-display text-lg font-semibold text-foreground mb-1">
+        Nenhuma queda de preço agora</h3><p className="text-muted-foreground text-sm mb-4">
+        {activeList ? `Nenhum produto de "${activeList.name}" está mais barato do que quando você salvou.` : "Nenhum produto favorito está mais barato do que quando você salvou."}</p>
+      <Button variant="outline" size="sm" onClick={() => setOnlyPriceDrops(false)}>Ver todos os favoritos</Button>
+    </div>;
     if (hasAnyFavorite && searchQuery) return <div className="text-center py-12 bg-muted/20 rounded-xl border-[1.5px] border-dashed border-primary/10">
       <Search className="h-12 w-12 text-muted-foreground mx-auto mb-3" /><h3 className="font-display text-lg font-semibold text-foreground mb-1">
         Nenhum favorito encontrado</h3><p className="text-muted-foreground text-sm">Nenhum produto corresponde a "{searchQuery}"</p>

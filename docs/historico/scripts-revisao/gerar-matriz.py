@@ -107,7 +107,7 @@ GRUPOS = {
     'ajuda': ['src/components/ai/AIChat.tsx', PESQUISA+'dossie.md'],
     'desempenho': ['.lighthouserc.cjs', 'scripts/qa/check-bundle-budget.mjs', EVIDENCIAS+'lighthouse-login.json'],
     'privacidade': ['docs/SECURITY.md', 'src/contexts/AuthContext.tsx', 'src/hooks/useSearch.ts'],
-    'simulacoes': ['scripts/revisao/simular-lacunas.mjs', 'docs/execucao/revisao-implementacao/simulacoes.json'],
+    'simulacoes': ['docs/historico/scripts-revisao/simular-lacunas.mjs', 'docs/execucao/revisao-implementacao/simulacoes.json'],
     'revisao': ['docs/execucao/revisao-implementacao/anotacoes.txt', 'docs/execucao/revisao-implementacao/achados.json'],
 }
 
@@ -118,7 +118,7 @@ def gravar_json(nome, objeto):
     (PASTA/nome).write_text(json.dumps(objeto, ensure_ascii=False, indent=2)+'\n')
 
 def link_fonte(arquivo):
-    if arquivo.startswith(('scripts/revisao/', 'docs/')):
+    if arquivo.startswith(('docs/historico/scripts-revisao/', 'docs/')):
         return '../../../'+arquivo
     return BASE_GITHUB+arquivo
 
@@ -141,7 +141,7 @@ for grupo, arquivos in GRUPOS.items():
     for arquivo in arquivos:
         local = RAIZ/arquivo
         assert local.is_file(), f'Fonte ausente: {arquivo}'
-        if not arquivo.startswith(('docs/', 'scripts/revisao/')):
+        if not arquivo.startswith(('docs/', 'docs/historico/scripts-revisao/')):
             try:
                 versao_auditada = subprocess.check_output(
                     ['git', 'show', COMMIT+':'+arquivo], cwd=RAIZ, stderr=subprocess.DEVNULL)

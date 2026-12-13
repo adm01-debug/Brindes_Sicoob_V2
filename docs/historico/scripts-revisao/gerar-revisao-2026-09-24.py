@@ -71,7 +71,7 @@ REFS = {
  'auth': ['src/hooks/useWebAuthn.ts','src/contexts/AuthContext.tsx'],
  'usuarios': ['src/services/sicoob/userService.ts','src/pages/admin/sicoob/tabs/UserAssignmentTab.tsx'],
  'recentes': ['src/stores/useRecentlyViewedStore.ts','src/contexts/AuthContext.tsx','tests/stores/useRecentlyViewedStore.test.ts'],
- 'rascunhos': ['src/hooks/useAutoSave.ts','src/components/quotes/QuoteAutoSave.tsx','src/pages/QuoteBuilderPage.tsx','scripts/revisao/rascunhos-20260924.cenarios.tsx'],
+ 'rascunhos': ['src/hooks/useAutoSave.ts','src/components/quotes/QuoteAutoSave.tsx','src/pages/QuoteBuilderPage.tsx','docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx'],
  'previsao': ['src/hooks/useKitStockForecast.ts'],
  'design': ['src/pages/sicoob/StorefrontDemoPage.tsx','docs/execucao/revisao-implementacao-2026-09-12/validacao-navegador.json'],
  'arte': ['supabase/functions/sicoob-artwork-register/index.ts','supabase/migrations/20260912180000_sicoob_finance_artwork.sql'],

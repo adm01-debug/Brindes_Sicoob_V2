@@ -89,9 +89,9 @@ Essas lacunas não serão resolvidas apenas com aparência de loja. A direção 
 Comandos reproduzíveis, a partir da raiz do worktree:
 
 ```bash
-node scripts/revisao/simular-lacunas.mjs
-python3 scripts/revisao/gerar-matriz.py
-python3 scripts/revisao/gerar-benchmark.py
+node docs/historico/scripts-revisao/simular-lacunas.mjs
+python3 docs/historico/scripts-revisao/gerar-matriz.py
+python3 docs/historico/scripts-revisao/gerar-benchmark.py
 ```
 
 O primeiro comando confirma a presença das lacunas no código auditado; não é um gate de aprovação do produto. Após corrigi-las, suas expectativas devem ser substituídas por testes de regressão do comportamento correto. Os geradores recriam artefatos a partir dos diagnósticos curados; não inferem implementação por busca de palavras nem auditam automaticamente um commit futuro.

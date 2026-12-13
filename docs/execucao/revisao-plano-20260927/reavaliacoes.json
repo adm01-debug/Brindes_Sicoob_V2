@@ -46,7 +46,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E009": {
@@ -54,7 +54,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E026": {
@@ -62,7 +62,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E038": {
@@ -70,7 +70,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E075": {
@@ -78,7 +78,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E089": {
@@ -86,7 +86,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "T42": {
@@ -94,7 +94,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "B21": {
@@ -102,7 +102,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "B23": {
@@ -110,7 +110,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E011": {
@@ -215,7 +215,7 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E057": {
@@ -224,7 +224,7 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E085": {
@@ -233,7 +233,7 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "B16": {
@@ -242,7 +242,7 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E027": {
@@ -343,7 +343,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E061": {
@@ -351,7 +351,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "R21": {
@@ -359,7 +359,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "B06": {
@@ -367,7 +367,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ]
   },
   "E068": {
@@ -377,7 +377,7 @@
       "src/pages/QuoteViewPage.tsx",
       "src/hooks/useDiscountApproval.ts",
       "src/services/QuoteService.ts",
-      "scripts/revisao/simular-status-20260927.py"
+      "docs/historico/scripts-revisao/simular-status-20260927.py"
     ]
   },
   "E074": {

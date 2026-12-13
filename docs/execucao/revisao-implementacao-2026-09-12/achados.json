@@ -107,8 +107,8 @@
     "evidencia_tipo": "Código atual, regressões dirigidas e/ou simulações; limites no diagnóstico",
     "referencias": [
       "docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json",
-      "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
-      "scripts/revisao/vitest-pendencias-2026-09-12.config.ts",
+      "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
+      "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts",
       "src/components/kit-builder/KitSummary.tsx",
       "src/hooks/useKitAutoSave.ts",
       "src/hooks/useKitBuilder.ts",
@@ -143,8 +143,8 @@
     "evidencia_tipo": "Código atual, regressões dirigidas e/ou simulações; limites no diagnóstico",
     "referencias": [
       "docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json",
-      "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
-      "scripts/revisao/vitest-pendencias-2026-09-12.config.ts",
+      "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
+      "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts",
       "src/components/kit-builder/KitSummary.tsx",
       "src/hooks/useKitAutoSave.ts",
       "src/hooks/useKitBuilder.ts",
@@ -461,7 +461,7 @@
     "evidencia_tipo": "Código atual, regressões dirigidas e/ou simulações; limites no diagnóstico",
     "referencias": [
       "docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json",
-      "scripts/revisao/simular-pendencias-2026-09-12.py",
+      "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
       "supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql",
       "supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql"
     ],
@@ -524,7 +524,7 @@
       "supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql",
       "supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql",
       "docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json",
-      "scripts/revisao/simular-pendencias-2026-09-12.py"
+      "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py"
     ],
     "subetapas": [
       "E008.08",
@@ -539,7 +539,7 @@
       "E099.04"
     ],
     "diagnostico": "S01–S04: base técnica muda ao publicar política; edição administrativa muda conteúdo/impedimento de referência já usada; global mais recente vence específica; referência do pedido continua editável.",
-    "reproducao": "scripts/revisao/simular-pendencias-2026-09-12.py",
+    "reproducao": "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
     "condicao_fechamento": "Congelar conteúdo e referência, definir precedência específica/global, impedir mudança retroativa e repetir S01–S04 com esquema/RLS completo.",
     "estado": "Aberto",
     "validado_em_producao": false
@@ -553,7 +553,7 @@
       "supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql",
       "supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql",
       "docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json",
-      "scripts/revisao/simular-pendencias-2026-09-12.py"
+      "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py"
     ],
     "subetapas": [
       "E059.04",
@@ -565,7 +565,7 @@
       "E086.09"
     ],
     "diagnostico": "S05 altera itens de pedido confirmado para 200 mantendo total aprovado 100. S06 transfere item de pedido em análise para draft. Escritas como postgres demonstram lacuna de invariante; não demonstram permissão de UPDATE ao comprador via RLS.",
-    "reproducao": "scripts/revisao/simular-pendencias-2026-09-12.py",
+    "reproducao": "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
     "condicao_fechamento": "Preservar composição após aceite, comparar OLD/NEW.order_id e exigir revisão formal com total consistente; repetir como ator autenticado e escritor privilegiado.",
     "estado": "Aberto",
     "validado_em_producao": false
@@ -608,7 +608,7 @@
     "referencias": [
       "src/stores/useRecentlyViewedStore.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
+      "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
       "docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json"
     ],
     "subetapas": [
@@ -619,7 +619,7 @@
       "E087.08"
     ],
     "diagnostico": "S09 executa o store real e a remoção de chave utilizada pelo logout: lista continua em memória. Chave e store não contêm usuário/cooperativa; a troca de organização não possui isolamento próprio.",
-    "reproducao": "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
+    "reproducao": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
     "condicao_fechamento": "Segmentar por identidade/contexto, limpar store e timers, testar troca de organização e A→logout→B sem recarregar a SPA.",
     "estado": "Aberto",
     "validado_em_producao": false

@@ -91,7 +91,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "aceite_exigido": "API e identidade de origem impedem gravações; amostra de leitura identifica corretamente o banco mestre.",
@@ -491,7 +491,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "aceite_exigido": "Consultas prioritárias retornam opções pertinentes ou recuperação clara, sem inventar atributos.",
@@ -603,7 +603,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "aceite_exigido": "Cada falha oferece uma ação segura; carregamento e ausência de dados não ocultam indisponibilidade.",
@@ -798,7 +798,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "aceite_exigido": "Componentes possuem estados, semântica, foco e mensagens consistentes nas jornadas críticas.",
@@ -1177,7 +1177,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "aceite_exigido": "Composição respeita quantidades, mínimos, disponibilidade e embalagem; preço pode ser reproduzido por item.",
@@ -1615,7 +1615,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "aceite_exigido": "Conferência registra o que realmente chegou; confirmação indevida não encerra saldo pendente.",
@@ -1794,7 +1794,7 @@
         "L": 1
       },
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -1827,7 +1827,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "aceite_exigido": "Tentativas de acesso cruzado, alteração de ator ou manipulação de versão são negadas no servidor.",
@@ -2720,7 +2720,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -2755,7 +2755,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -2790,7 +2790,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -2825,7 +2825,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -2860,7 +2860,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -2895,7 +2895,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -2930,7 +2930,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -2967,7 +2967,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -3002,7 +3002,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -3037,7 +3037,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9432,7 +9432,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9465,7 +9465,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9498,7 +9498,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9531,7 +9531,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -9566,7 +9566,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9599,7 +9599,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9632,7 +9632,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9665,7 +9665,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9698,7 +9698,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -9731,7 +9731,7 @@
         "src/utils/product-search.ts",
         "tests/hooks/useSearch.test.ts",
         "src/components/catalog/CatalogHeader.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11231,7 +11231,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11272,7 +11272,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11313,7 +11313,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11354,7 +11354,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11395,7 +11395,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11436,7 +11436,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11477,7 +11477,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11518,7 +11518,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -11562,7 +11562,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -11603,7 +11603,7 @@
         "supabase/functions/_shared/catalog-redaction.ts",
         "supabase/functions/_shared/external-db-config.ts",
         "tests/scenarios/catalogo-somente-leitura.mjs",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14534,7 +14534,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14572,7 +14572,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14610,7 +14610,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14648,7 +14648,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14686,7 +14686,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14724,7 +14724,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14762,7 +14762,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14800,7 +14800,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14838,7 +14838,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -14876,7 +14876,7 @@
         "src/pages/Auth.tsx",
         "src/pages/auth/AuthBranding.tsx",
         "tests/components/pages/Auth.test.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -21221,7 +21221,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -21257,7 +21257,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -21293,7 +21293,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -21331,7 +21331,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -21367,7 +21367,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -21403,7 +21403,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -21439,7 +21439,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -21477,7 +21477,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -21513,7 +21513,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -21551,7 +21551,7 @@
         "src/hooks/useKitStockValidation.ts",
         "src/lib/kit-builder/types.ts",
         "src/components/kit-builder/VariantSelector.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29091,7 +29091,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29127,7 +29127,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29163,7 +29163,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -29201,7 +29201,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -29239,7 +29239,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29275,7 +29275,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29311,7 +29311,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29347,7 +29347,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29383,7 +29383,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -29419,7 +29419,7 @@
         "supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql",
         "supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql",
         "src/contexts/OrganizationContext.tsx",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -32520,7 +32520,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "Ponte simulada com erro; proposta inteira offline não percorrida.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32564,7 +32564,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "Cache existe; A05b oculta indisponibilidade como ausência de alerta.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32610,7 +32610,7 @@
       "situacao": "Atendimento não localizado ou não demonstrado",
       "diagnostico_individual": "Interrupção antes/depois de envio integral não demonstrada.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32654,7 +32654,7 @@
       "situacao": "Evidência local suficiente no escopo descrito",
       "diagnostico_individual": "Repetição de operações financeiras críticas coberta no PostgreSQL local.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32698,7 +32698,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "Guards tratam sessão; preservação completa de rascunho não homologada.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32742,7 +32742,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "Concorrência de status/verba testada; versão comercial tem A07.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32786,7 +32786,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "Lazy retry existe; retomada de rascunho após release não comprovada.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32830,7 +32830,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "RPC depende do servidor; todas as mensagens/ações offline não validadas.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32874,7 +32874,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "Erros locais melhorados; A01/A04/A05b ainda confundem o resultado.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32918,7 +32918,7 @@
       "situacao": "Implementação ou atendimento parcial",
       "diagnostico_individual": "Conciliação transacional local existe; recuperação integral de compra não demonstrada.",
       "referencias_contextuais": [
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json",
         "src/contexts/AuthContext.tsx",
         "src/components/layout/ProtectedRoute.tsx",
@@ -32968,7 +32968,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -33009,7 +33009,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -33050,7 +33050,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -33091,7 +33091,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -33132,7 +33132,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -33173,7 +33173,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -33216,7 +33216,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -33257,7 +33257,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
@@ -33298,7 +33298,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [
@@ -33341,7 +33341,7 @@
         "docs/SECURITY.md",
         "src/services/sicoob/approvalService.ts",
         "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
-        "scripts/revisao/simular-lacunas.mjs",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs",
         "docs/execucao/revisao-implementacao/simulacoes.json"
       ],
       "achados_diretos": [],
