@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Package, ArrowUpDown, Building2, FolderTree, X, Sparkles, Search, CheckSquare, Loader2 } from "lucide-react";
+import { Package, ArrowUpDown, Building2, FolderTree, X, Sparkles, Search, CheckSquare, Loader2, CalendarRange } from "lucide-react";
 import { useNoveltiesWithDetails, type NoveltyWithDetails } from "@/hooks/useNovelties";
 import type { Product } from "@/hooks/useProducts";
 import { useNoveltiesSelectionMode } from "@/hooks/useNoveltiesSelectionMode";
@@ -24,6 +24,8 @@ import { NoveltyGridCard, NoveltyTableView } from "./NoveltyCards";
 
 type ViewMode = "grid" | "list" | "table";
 type SortMode = "name" | "price-asc" | "price-desc" | "newest" | "stock" | "best-seller-supplier" | "best-seller-promo";
+
+type NoveltyPeriod = "all" | "7" | "15";
 
 type Novelty = NoveltyWithDetails;
 type NoveltySelection = ReturnType<typeof useNoveltiesSelectionMode>;
@@ -92,10 +94,19 @@ function matchesSearch(product: Novelty, query: string) {
   return values.some(value => value?.toLowerCase().includes(query));
 }
 
+function matchesPeriod(product: Novelty, period: NoveltyPeriod) {
+  if (period === "all") return true;
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const periodStart = todayStart - (Number(period) - 1) * 86400000;
+  return new Date(product.detected_at).getTime() >= periodStart;
+}
+
 interface NoveltyFilters {
   readonly searchQuery: string;
   readonly selectedSupplier: string;
   readonly selectedCategory: string;
+  readonly selectedPeriod: NoveltyPeriod;
   readonly sortMode: SortMode;
 }
 
@@ -105,11 +116,12 @@ function filterNovelties(products: readonly Novelty[], filters: NoveltyFilters) 
     .filter(product => matchesSearch(product, query))
     .filter(product => filters.selectedSupplier === "all" || product.supplier_id === filters.selectedSupplier)
     .filter(product => filters.selectedCategory === "all" || product.category_id === filters.selectedCategory)
+    .filter(product => matchesPeriod(product, filters.selectedPeriod))
     .sort((a, b) => compareNovelties(a, b, filters.sortMode));
 }
 
-function hasAnyFilter(searchQuery: string, selectedSupplier: string, selectedCategory: string) {
-  return [searchQuery.trim(), selectedSupplier === "all" ? "" : selectedSupplier, selectedCategory === "all" ? "" : selectedCategory].some(Boolean);
+function hasAnyFilter(searchQuery: string, selectedSupplier: string, selectedCategory: string, selectedPeriod: NoveltyPeriod) {
+  return [searchQuery.trim(), selectedSupplier === "all" ? "" : selectedSupplier, selectedCategory === "all" ? "" : selectedCategory, selectedPeriod === "all" ? "" : selectedPeriod].some(Boolean);
 }
 
 function reportLoadError(error: Error | null) {
@@ -195,10 +207,12 @@ interface FilterControlsProps {
   readonly categories: readonly SelectOption[];
   readonly selectedSupplier: string;
   readonly selectedCategory: string;
+  readonly selectedPeriod: NoveltyPeriod;
   readonly sortMode: SortMode;
   readonly hasActiveFilters: boolean;
   readonly onSupplierChange: (value: string) => void;
   readonly onCategoryChange: (value: string) => void;
+  readonly onPeriodChange: (value: NoveltyPeriod) => void;
   readonly onSortChange: (value: SortMode) => void;
   readonly onClear: () => void;
 }
@@ -206,6 +220,14 @@ interface FilterControlsProps {
 function FilterControls(props: FilterControlsProps) {
   return (
     <div className="flex flex-wrap items-center gap-1.5">
+      <Select value={props.selectedPeriod} onValueChange={value => props.onPeriodChange(value as NoveltyPeriod)}>
+        <SelectTrigger className="w-[150px] h-7 text-[11px] gap-1"><CalendarRange className="h-3 w-3 shrink-0" /><SelectValue placeholder="Chegada" /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="all">Todos (30 dias)</SelectItem>
+          <SelectItem value="7">Últimos 7 dias</SelectItem>
+          <SelectItem value="15">Últimos 15 dias</SelectItem>
+        </SelectContent>
+      </Select>
       <Select value={props.selectedSupplier} onValueChange={props.onSupplierChange}>
         <SelectTrigger className="w-[160px] h-7 text-[11px] gap-1"><Building2 className="h-3 w-3 shrink-0" /><SelectValue placeholder="Fornecedor" /></SelectTrigger>
         <SelectContent><SelectItem value="all">Todos fornecedores</SelectItem>{props.suppliers.map(option => <SelectItem key={option.id} value={option.id}>{option.name} ({option.count})</SelectItem>)}</SelectContent>
@@ -232,11 +254,13 @@ interface ActiveFilterBadgesProps {
   readonly query: string;
   readonly selectedSupplier: string;
   readonly selectedCategory: string;
+  readonly selectedPeriod: NoveltyPeriod;
   readonly suppliers: readonly SelectOption[];
   readonly categories: readonly SelectOption[];
   readonly onQueryChange: (value: string) => void;
   readonly onSupplierChange: (value: string) => void;
   readonly onCategoryChange: (value: string) => void;
+  readonly onPeriodChange: (value: NoveltyPeriod) => void;
 }
 
 function ActiveFilterBadges(props: ActiveFilterBadgesProps) {
@@ -245,6 +269,7 @@ function ActiveFilterBadges(props: ActiveFilterBadgesProps) {
       {props.query.trim() && <Badge role="listitem" variant="secondary" className="text-[10px] gap-0.5 cursor-pointer hover:bg-destructive/10 h-5" onClick={() => props.onQueryChange("")}><Search className="h-2.5 w-2.5" />&quot;{props.query}&quot;<X className="h-2.5 w-2.5" /></Badge>}
       {props.selectedSupplier !== "all" && <Badge role="listitem" variant="secondary" className="text-[10px] gap-0.5 cursor-pointer hover:bg-destructive/10 h-5" onClick={() => props.onSupplierChange("all")}><Building2 className="h-2.5 w-2.5" />{props.suppliers.find(option => option.id === props.selectedSupplier)?.name}<X className="h-2.5 w-2.5" /></Badge>}
       {props.selectedCategory !== "all" && <Badge role="listitem" variant="secondary" className="text-[10px] gap-0.5 cursor-pointer hover:bg-destructive/10 h-5" onClick={() => props.onCategoryChange("all")}><FolderTree className="h-2.5 w-2.5" />{props.categories.find(option => option.id === props.selectedCategory)?.name}<X className="h-2.5 w-2.5" /></Badge>}
+      {props.selectedPeriod !== "all" && <Badge role="listitem" variant="secondary" className="text-[10px] gap-0.5 cursor-pointer hover:bg-destructive/10 h-5" onClick={() => props.onPeriodChange("all")}><CalendarRange className="h-2.5 w-2.5" />Últimos {props.selectedPeriod} dias<X className="h-2.5 w-2.5" /></Badge>}
     </div>
   );
 }
@@ -295,10 +320,12 @@ function NoveltyToolbar(props: NoveltyToolbarProps) {
         categories={props.categories}
         selectedSupplier={props.selectedSupplier}
         selectedCategory={props.selectedCategory}
+        selectedPeriod={props.selectedPeriod}
         sortMode={props.sortMode}
         hasActiveFilters={props.hasActiveFilters}
         onSupplierChange={props.onSupplierChange}
         onCategoryChange={props.onCategoryChange}
+        onPeriodChange={props.onPeriodChange}
         onSortChange={props.onSortChange}
         onClear={props.onClearFilters}
       />
@@ -456,6 +483,7 @@ export function NoveltyProductGrid() {
   const [sortMode, setSortMode] = useState<SortMode>("newest");
   const [selectedSupplier, setSelectedSupplier] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedPeriod, setSelectedPeriod] = useState<NoveltyPeriod>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectionMode, setSelectionMode] = useState(false);
 
@@ -464,16 +492,17 @@ export function NoveltyProductGrid() {
   const loadingProgress = useLoadingProgress(isLoading);
   const { suppliers, categories } = useMemo(() => buildFilterOptions(products), [products]);
   const filteredProducts = useMemo(
-    () => filterNovelties(products, { searchQuery, selectedSupplier, selectedCategory, sortMode }),
-    [products, searchQuery, selectedSupplier, selectedCategory, sortMode],
+    () => filterNovelties(products, { searchQuery, selectedSupplier, selectedCategory, selectedPeriod, sortMode }),
+    [products, searchQuery, selectedSupplier, selectedCategory, selectedPeriod, sortMode],
   );
 
   const sel = useNoveltiesSelectionMode({ selectionMode, filteredProducts });
-  const hasActiveFilters = hasAnyFilter(searchQuery, selectedSupplier, selectedCategory);
+  const hasActiveFilters = hasAnyFilter(searchQuery, selectedSupplier, selectedCategory, selectedPeriod);
   const handleProductClick = useCallback((id: string) => navigate(`/produto/${id}`), [navigate]);
   const clearFilters = useCallback(() => {
     setSelectedSupplier("all");
     setSelectedCategory("all");
+    setSelectedPeriod("all");
     setSearchQuery("");
   }, []);
   const toggleSelectionMode = useCallback(() => {
@@ -506,6 +535,7 @@ export function NoveltyProductGrid() {
         categories={categories}
         selectedSupplier={selectedSupplier}
         selectedCategory={selectedCategory}
+        selectedPeriod={selectedPeriod}
         sortMode={sortMode}
         filteredCount={filteredProducts.length}
         productCount={products.length}
@@ -518,6 +548,7 @@ export function NoveltyProductGrid() {
         onQueryChange={setSearchQuery}
         onSupplierChange={setSelectedSupplier}
         onCategoryChange={setSelectedCategory}
+        onPeriodChange={setSelectedPeriod}
         onSortChange={setSortMode}
         onToggleSelection={toggleSelectionMode}
         onClearFilters={clearFilters}

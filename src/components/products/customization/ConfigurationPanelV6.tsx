@@ -7,7 +7,7 @@
  */
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Loader2, Palette, Ruler, AlertCircle, Check } from "lucide-react";
+import { Loader2, Palette, Ruler, AlertCircle, Check, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -53,11 +53,13 @@ function ColorFields({ technique, selected, onSelect }: { technique: TechniqueOp
 
 function PriceMetadata({ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; height: number }) {
   const numberOfColors = price.num_cores ?? 0;
+  const productionDays = price.faixa?.prazo_dias ?? price.faixa?.production_days ?? 0;
   return (
     <div className="text-xs text-muted-foreground space-y-0.5">
       {technique.usa_dimensao && width > 0 && height > 0 && <p>Gravação: {width} × {height} cm</p>}
       <p>Quantidade: {price.quantidade} peças</p>
       {price.faixa && <p>Faixa: {price.faixa.qtd_min} a {price.faixa.qtd_max} peças</p>}
+      {productionDays > 0 && <p className="flex items-center gap-1"><Clock className="h-3 w-3" />Prazo de produção: {productionDays} dias úteis</p>}
       {numberOfColors > 1 && <p>Cores: {numberOfColors}</p>}
     </div>
   );
@@ -78,9 +80,23 @@ function PriceBreakdown({ price }: { price: CustomizationPriceResponseV6 }) {
   );
 }
 
+function RedirectNotice({ price }: { price: CustomizationPriceResponseV6 }) {
+  if (!price.redirected_from || !price.redirected_to) return null;
+  return (
+    <div className="flex items-start gap-1.5 text-xs text-warning bg-warning/10 p-2 rounded-md border border-warning/20">
+      <AlertCircle className="h-3 w-3 flex-shrink-0 mt-0.5" />
+      <span>
+        Área redirecionada automaticamente: <strong>{price.redirected_from}</strong> → <strong>{price.redirected_to}</strong>.
+        O preço abaixo é da área compatível com as dimensões informadas.
+      </span>
+    </div>
+  );
+}
+
 function PriceResult({ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; height: number }) {
   return (
     <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 space-y-2">
+      <RedirectNotice price={price} />
       <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span className="text-sm font-semibold text-foreground">{price.nome_tabela}</span></div>
       <PriceMetadata price={price} technique={technique} width={width} height={height} />
       <PriceBreakdown price={price} />

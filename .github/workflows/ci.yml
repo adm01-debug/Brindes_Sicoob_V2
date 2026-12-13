@@ -87,9 +87,12 @@ jobs:
         # Ambos os scripts estavam no repositório sem nenhuma referência em
         # package.json ou workflow, então nunca protegiam nada. Verificados com
         # exit 0 contra a árvore atual em 2026-12-03.
+        # check:wcag-colors entrou aqui em 2026-12-12 (QA-52): era o único gate do
+        # design system fora da CI e reprovava o par brand vs background no tema claro.
         run: |
           npm run check:search-imports
           npm run check:sicoob-colors
+          npm run check:wcag-colors
 
       - name: Verificar dependências e autorização das Edge Functions
         run: |

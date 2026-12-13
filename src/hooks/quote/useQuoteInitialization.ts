@@ -141,10 +141,12 @@ function safeIdentifier(value: string | null): string | null {
 }
 
 export function parseQuoteSuggestionParams(searchParams: URLSearchParams): QuoteSuggestionParams | null {
-  if (searchParams.get("source") !== "bi-suggestions") return null;
+  const fromSuggestions = searchParams.get("source") === "bi-suggestions";
+  const singleProductId = safeIdentifier(searchParams.get("produto"));
+  if (!fromSuggestions && !singleProductId) return null;
+  const rawIds = fromSuggestions ? (searchParams.get("productIds") ?? "").split(",") : [];
   const productIds = [...new Set(
-    (searchParams.get("productIds") ?? "")
-      .split(",")
+    [...rawIds, ...(singleProductId ? [singleProductId] : [])]
       .map((id) => safeIdentifier(id))
       .filter((id): id is string => Boolean(id)),
   )].slice(0, MAX_SUGGESTED_PRODUCTS);

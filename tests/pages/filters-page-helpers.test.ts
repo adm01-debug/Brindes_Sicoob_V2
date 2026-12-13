@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { defaultFilters } from '@/components/filters/FilterPanel';
-import { applyProductFilters, deserializeFilters } from '@/pages/filters/filters-page-helpers';
+import {
+  applyProductFilters,
+  countActiveFilters,
+  deserializeFilters,
+  serializeFilters,
+} from '@/pages/filters/filters-page-helpers';
 import type { Product } from '@/types/product-catalog';
 
 function product(id: string, overrides: Partial<Product> = {}): Product {
@@ -104,5 +109,33 @@ describe('aplicação dos filtros do catálogo', () => {
     ['data comemorativa', 'a', { hasCommemorativeDateFilter: true, commemorativeDateIds: new Set(['a']) }],
   ] as const)('aplica o conjunto relacional de %s', (_label, expectedId, relations) => {
     expect(apply(products, defaultFilters, relations).map((item) => item.id)).toEqual([expectedId]);
+  });
+});
+
+describe('tiragem mínima (FE-020)', () => {
+  const products = [
+    product('1', { minQuantity: 1 }),
+    product('50', { minQuantity: 50 }),
+    product('100', { minQuantity: 100 }),
+  ];
+
+  it('descarta produto cuja tiragem mínima passa do limite pedido', () => {
+    const filters = { ...defaultFilters, minQuantity: 50 };
+    expect(apply(products, filters).map((item) => item.id)).toEqual(['1', '50']);
+  });
+
+  it('sem o filtro não remove nada', () => {
+    expect(apply(products).map((item) => item.id).sort()).toEqual(['1', '100', '50']);
+  });
+
+  it('conta o filtro no total de ativos', () => {
+    expect(countActiveFilters({ ...defaultFilters, minQuantity: 50 })).toBe(1);
+    expect(countActiveFilters(defaultFilters)).toBe(0);
+  });
+
+  it('sobrevive ao vai-e-volta da URL', () => {
+    const filters = { ...defaultFilters, minQuantity: 50 };
+    expect(deserializeFilters(serializeFilters(filters), defaultFilters).minQuantity).toBe(50);
+    expect(serializeFilters(defaultFilters).has('minQuantity')).toBe(false);
   });
 });

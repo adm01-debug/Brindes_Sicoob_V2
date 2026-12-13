@@ -19,6 +19,14 @@ export interface PublicQuoteApproval {
   payment_terms?: string | null;
   delivery_time?: string | null;
   notes?: string | null;
+  /** EDG-29: observação que o cliente escreveu ao aprovar/recusar. */
+  response_notes?: string | null;
+  /** EDG-29: contato comercial de quem montou o orçamento (`quotes.seller_id` → `profiles`). */
+  seller?: {
+    name?: string | null;
+    email?: string | null;
+    phone?: string | null;
+  } | null;
   items?: Array<{
     id: string;
     product_name: string;

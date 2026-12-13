@@ -3,7 +3,7 @@ import type { KeyboardEvent, MouseEvent, WheelEvent } from "react";
  * GalleryFullscreen — Dialog fullscreen com zoom e navegação
  */
 
-import { Play, ZoomIn, ZoomOut, ChevronLeft, ChevronRight } from "lucide-react";
+import { Play, ZoomIn, ZoomOut, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,9 @@ interface GalleryFullscreenProps {
   isPanning: boolean;
   isImageLoading: boolean;
   isAnimating: boolean;
+  rotation: number;
+  onRotate: () => void;
+  onDoubleClick: () => void;
   onZoomIn: () => void;
   onZoomOut: () => void;
   onResetZoom: () => void;
@@ -35,8 +38,8 @@ interface GalleryFullscreenProps {
   onKeyDown: (e: KeyboardEvent) => void;
 }
 
-function GalleryMedia(props: Pick<GalleryFullscreenProps, "allMedia" | "selectedIndex" | "productName" | "isVideo" | "zoom" | "pan" | "isPanning" | "isImageLoading" | "isAnimating">) {
-  const { allMedia, selectedIndex, productName, isVideo, zoom, pan, isPanning, isImageLoading, isAnimating } = props;
+function GalleryMedia(props: Pick<GalleryFullscreenProps, "allMedia" | "selectedIndex" | "productName" | "isVideo" | "zoom" | "pan" | "isPanning" | "isImageLoading" | "isAnimating" | "rotation">) {
+  const { allMedia, selectedIndex, productName, isVideo, zoom, pan, isPanning, isImageLoading, isAnimating, rotation } = props;
   if (isVideo(selectedIndex)) {
     return <video src={allMedia[selectedIndex]} controls className="w-full h-full object-contain animate-fade-in" />;
   }
@@ -53,7 +56,7 @@ function GalleryMedia(props: Pick<GalleryFullscreenProps, "allMedia" | "selected
           isAnimating && "scale-95 opacity-80",
           isImageLoading ? "opacity-40 blur-md scale-105" : "opacity-100 blur-0 scale-100",
         )}
-        style={{ transform: `scale(${zoom}) translate(${pan.x / zoom}px, ${pan.y / zoom}px)` }}
+        style={{ transform: `scale(${zoom}) translate(${pan.x / zoom}px, ${pan.y / zoom}px) rotate(${rotation}deg)` }}
         draggable={false}
       />
     </>
@@ -74,7 +77,7 @@ function GalleryNavigation({ mediaCount, onGoPrevious, onGoNext }: { mediaCount:
   );
 }
 
-function GalleryZoomControls({ isVideoSelected, zoom, onZoomOut, onZoomIn }: { isVideoSelected: boolean; zoom: number; onZoomOut: () => void; onZoomIn: () => void }) {
+function GalleryZoomControls({ isVideoSelected, zoom, onZoomOut, onZoomIn, onRotate }: { isVideoSelected: boolean; zoom: number; onZoomOut: () => void; onZoomIn: () => void; onRotate: () => void }) {
   if (isVideoSelected) return null;
   return (
     <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
@@ -84,6 +87,9 @@ function GalleryZoomControls({ isVideoSelected, zoom, onZoomOut, onZoomIn }: { i
       {zoom > 1 && <span className="text-[10px] font-semibold text-foreground px-1.5 py-0.5 rounded bg-card/90 backdrop-blur-md border border-border/50">{Math.round(zoom * 100)}%</span>}
       <Button variant="secondary" size="icon" className="h-8 w-8 rounded-full bg-card/90 backdrop-blur-md shadow-lg border border-border/50 hover:bg-card transition-all duration-200" onClick={onZoomIn} disabled={zoom >= 4} aria-label="Ampliar">
         <ZoomIn className="h-3.5 w-3.5" />
+      </Button>
+      <Button variant="secondary" size="icon" className="h-8 w-8 rounded-full bg-card/90 backdrop-blur-md shadow-lg border border-border/50 hover:bg-card transition-all duration-200" onClick={onRotate} aria-label="Rotacionar" title="Rotacionar (tecla R)">
+        <RotateCcw className="h-3.5 w-3.5" />
       </Button>
     </div>
   );
@@ -103,7 +109,7 @@ function GalleryThumbnails(props: Pick<GalleryFullscreenProps, "allMedia" | "sel
   );
 }
 
-export function GalleryFullscreen({ open, onOpenChange, allMedia, selectedIndex, productName, isVideo, zoom, pan, isPanning, isImageLoading, isAnimating, onZoomIn, onZoomOut, onResetZoom, onGoNext, onGoPrevious, onSelectIndex, onMouseDown, onMouseMove, onMouseUp, onWheel, onKeyDown }: GalleryFullscreenProps) {
+export function GalleryFullscreen({ open, onOpenChange, allMedia, selectedIndex, productName, isVideo, zoom, pan, isPanning, isImageLoading, isAnimating, rotation, onRotate, onDoubleClick, onZoomIn, onZoomOut, onResetZoom, onGoNext, onGoPrevious, onSelectIndex, onMouseDown, onMouseMove, onMouseUp, onWheel, onKeyDown }: GalleryFullscreenProps) {
   const isVideoSelected = isVideo(selectedIndex);
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) { onOpenChange(false); onResetZoom(); } }}>
@@ -115,8 +121,9 @@ export function GalleryFullscreen({ open, onOpenChange, allMedia, selectedIndex,
           onMouseUp={onMouseUp}
           onMouseLeave={onMouseUp}
           onWheel={onWheel}
+          onDoubleClick={isVideoSelected ? undefined : onDoubleClick}
         >
-          <GalleryMedia allMedia={allMedia} selectedIndex={selectedIndex} productName={productName} isVideo={isVideo} zoom={zoom} pan={pan} isPanning={isPanning} isImageLoading={isImageLoading} isAnimating={isAnimating} />
+          <GalleryMedia allMedia={allMedia} selectedIndex={selectedIndex} productName={productName} isVideo={isVideo} zoom={zoom} pan={pan} isPanning={isPanning} isImageLoading={isImageLoading} isAnimating={isAnimating} rotation={rotation} />
 
           {/* Navigation */}
           <GalleryNavigation mediaCount={allMedia.length} onGoPrevious={onGoPrevious} onGoNext={onGoNext} />
@@ -130,7 +137,7 @@ export function GalleryFullscreen({ open, onOpenChange, allMedia, selectedIndex,
           </div>
 
           {/* Zoom controls */}
-          <GalleryZoomControls isVideoSelected={isVideoSelected} zoom={zoom} onZoomOut={onZoomOut} onZoomIn={onZoomIn} />
+          <GalleryZoomControls isVideoSelected={isVideoSelected} zoom={zoom} onZoomOut={onZoomOut} onZoomIn={onZoomIn} onRotate={onRotate} />
         </div>
 
         {/* Thumbnails strip */}

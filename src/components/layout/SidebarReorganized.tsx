@@ -96,6 +96,12 @@ export const navGroups: NavGroup[] = [
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
       {
+        icon: ClipboardCheck,
+        label: 'Gestão de Compras',
+        href: '/gestor/compras',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
+      },
+      {
         icon: Mail,
         label: 'Convites institucionais',
         href: '/gestor/convites',
