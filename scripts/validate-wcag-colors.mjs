@@ -75,6 +75,8 @@ function loadTokensFromCss() {
   const names = ['brand', 'primary', 'reward', 'background', 'foreground'];
   const light = Object.fromEntries(names.map((name) => [name, parseHslToken(lightBlock, name)]));
   const dark = Object.fromEntries(names.map((name) => [name, parseHslToken(darkBlock, name)]));
+  light.brand_fg = parseHslToken(lightBlock, 'brand-foreground');
+  dark.brand_fg = parseHslToken(darkBlock, 'brand-foreground');
   dark.accent = parseHslToken(darkBlock, 'accent');
   dark.accent_fg = parseHslToken(darkBlock, 'accent-foreground');
   return { light, dark };
@@ -93,6 +95,11 @@ function buildPairs(mode) {
     label: `${token} vs background`,
     ratio: getContrastRatio(luminanceOf(theme[token]), bgLum),
   }));
+
+  pairs.push({
+    label: 'brand_foreground vs brand',
+    ratio: getContrastRatio(luminanceOf(theme.brand_fg), luminanceOf(theme.brand)),
+  });
 
   pairs.push({
     label: 'foreground vs background',
