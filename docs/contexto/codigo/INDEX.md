@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1fba415d50f1794ceda561e9a16e498120392df0` (2026-12-13T19:31:34Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `21a4d39b124f506c1745af592ef995078ac19200` (2026-12-13T20:10:06Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5997 |
 | arquivos_codigo | 3726 |
-| linhas_codigo | 577995 |
+| linhas_codigo | 578012 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -532,7 +532,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43167 nós · 73543 arestas · 3002 comunidades · grafo do commit `1fba415d`
+- 43167 nós · 73543 arestas · 3002 comunidades · grafo do commit `21a4d39b`
 - comunidades maiores: ref_lib (860), ref_components (524), schema-baseline.sql (483), ref_integrations (471), react (291), ref_node_fs (279), framer-motion (258), sonner (228), ref_pages (226), react-router-dom (212), ref_services (206), ref_contexts (194)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -783,6 +783,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `21a4d39` feat(favoritos): abre a primeira lista e mostra estado vazio quando o link de queda de preço não traz lista (#981)
 - 2026-12-13 `1fba415` fix(header): corrige rolagem horizontal de 39px em telas de 320px (PLB-53) (#979)
 - 2026-12-13 `3ba0d34` feat(plb18): arte por item no pedido Sicoob com especificacao congelada e comparacao (#968)
 - 2026-12-13 `5cdf33f` chore(edg-55): reciclar 4 vagas de funcao sem custo de plano (substitui #950) (#966)
@@ -797,7 +798,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `aabcf58` fix(docs): DOC-54 alinha o workflow de pedidos com o codigo e o banco (#970)
 - 2026-12-13 `6f45125` docs(branches): auditoria byte a byte das 13 branches sem PR e limpeza com tag de arquivo (#969)
 - 2026-12-13 `e1ef18e` chore(db): regenera manifesto e baseline do ledger apos destravar o apply (DB-01/PLC-24) (#935)
-- 2026-12-13 `c46e916` feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

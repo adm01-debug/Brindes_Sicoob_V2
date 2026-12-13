@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(favoritos): abre a primeira lista e mostra estado vazio quando o link de queda de preço não traz lista (#981)",
    "fix(header): corrige rolagem horizontal de 39px em telas de 320px (PLB-53) (#979)",
    "feat(plb18): arte por item no pedido Sicoob com especificacao congelada e comparacao (#968)",
    "chore(edg-55): reciclar 4 vagas de funcao sem custo de plano (substitui #950) (#966)",
-   "chore(qa): liga o gate de saude das Edge Functions criticas e arquiva scripts/revisao (QA-52) (#942)",
-   "fix(plb43): usa o status real do pedido Sicoob na conciliacao tripla (#932)"
+   "chore(qa): liga o gate de saude das Edge Functions criticas e arquiva scripts/revisao (QA-52) (#942)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

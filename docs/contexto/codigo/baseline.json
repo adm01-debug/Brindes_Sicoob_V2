@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1fba415d50f1794ceda561e9a16e498120392df0",
+  "commit": "21a4d39b124f506c1745af592ef995078ac19200",
   "branch": "main",
-  "data_commit": "2026-12-13T19:31:34Z",
+  "data_commit": "2026-12-13T20:10:06Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "21a4d39",
+    "data": "2026-12-13",
+    "assunto": "feat(favoritos): abre a primeira lista e mostra estado vazio quando o link de queda de preço não traz lista (#981)"
+   },
    {
     "sha": "1fba415",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "3a68ac3",
     "data": "2026-12-13",
     "assunto": "feat(novidades): filtro de período de chegada na grade de novidades (#956)"
-   },
-   {
-    "sha": "95f3ef2",
-    "data": "2026-12-13",
-    "assunto": "feat(personalizacao): exibe aviso de redirecionamento de área no preço (#955)"
    }
   ],
   "arquivos_mudados_7d": 1290,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5997,
   "arquivos_codigo": 3726,
-  "linhas_codigo": 577995,
+  "linhas_codigo": 578012,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -856,7 +856,7 @@
   },
   "src/pages": {
    "arquivos": 219,
-   "linhas": 58435
+   "linhas": 58452
   },
   "src/routes": {
    "arquivos": 9,
@@ -1197,16 +1197,16 @@
    "linhas": 813
   },
   {
+   "arquivo": "src/pages/FavoritesPage.tsx",
+   "linhas": 806
+  },
+  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 794
   },
   {
    "arquivo": "src/pages/KitLibraryPage.tsx",
    "linhas": 790
-  },
-  {
-   "arquivo": "src/pages/FavoritesPage.tsx",
-   "linhas": 789
   },
   {
    "arquivo": "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",

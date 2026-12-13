@@ -18340,7 +18340,7 @@
     "FavoritesPage"
    ],
    "export_default": "FavoritesPage",
-   "linhas": 789,
+   "linhas": 806,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalogSelection",

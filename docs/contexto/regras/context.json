@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1fba415d50f1794ceda561e9a16e498120392df0",
+  "sha": "21a4d39b124f506c1745af592ef995078ac19200",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 20:26 UTC",
+  "generated_at": "2026-12-13 20:31 UTC",
   "files_total": 5996,
   "code_files": 4489,
-  "code_lines": 654835
+  "code_lines": 654852
  },
  "version": "1.3.2",
- "facts_hash": "06397edc4011b059",
+ "facts_hash": "529f0d87dc4cf566",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -83866,7 +83866,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 58435,
+   "lines": 58452,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -273219,7 +273219,7 @@
   },
   "src/pages/FavoritesPage.tsx": {
    "path": "src/pages/FavoritesPage.tsx",
-   "lines": 789,
+   "lines": 806,
    "exports": [
     "function FavoritesPage"
    ],
@@ -318359,10 +318359,19 @@
   }
  },
  "git": {
-  "sha": "1fba415d50f1794ceda561e9a16e498120392df0",
+  "sha": "21a4d39b124f506c1745af592ef995078ac19200",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "21a4d39",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(favoritos): abre a primeira lista e mostra estado vazio quando o link de queda de preço não traz lista (#981)",
+    "files": [
+     "src/pages/FavoritesPage.tsx"
+    ]
+   },
    {
     "sha": "1fba415",
     "date": "2026-12-13",
@@ -318747,16 +318756,6 @@
      "docs/pendencias/QA-01-gate-de-cobertura-de-80-restrito-a-9-arquivos.md",
      "docs/pendencias/SIC-022-ciclo-de-verba-incompleto-reserva-compromisso-co.md"
     ]
-   },
-   {
-    "sha": "ddd90fd",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)",
-    "files": [
-     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
-     "supabase/functions/validate-access/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -318783,6 +318782,10 @@
    [
     "src/components/products/customization/ConfigurationPanelV6.tsx",
     2
+   ],
+   [
+    "src/pages/FavoritesPage.tsx",
+    1
    ],
    [
     "e2e/carrinho-320px-teclado.spec.ts",
@@ -318834,10 +318837,6 @@
    ],
    [
     "tests/components/sicoob/OrderPilotApprovalsTab.test.tsx",
-    1
-   ],
-   [
-    "tests/lib/sicoob/artworkComparison.test.ts",
     1
    ]
   ]
