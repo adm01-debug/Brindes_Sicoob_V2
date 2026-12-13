@@ -660,6 +660,10 @@ const TARGETS = [
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
+  {
+    file: "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+    sha256: "837d2b00295277ca36367a14bde7dd5f0596a181c961809f4f4364658400452c",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
