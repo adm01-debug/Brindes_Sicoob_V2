@@ -386,6 +386,7 @@
     "check:search-imports",
     "check:seller-scope",
     "check:sicoob-colors",
+    "check:wcag-colors",
     "lint:baseline",
     "test:coverage:ci",
     "test:edge",

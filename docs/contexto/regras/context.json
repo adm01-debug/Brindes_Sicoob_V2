@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ddd90fda599ed6aa168addf9a9684c9cca95ef20",
+  "sha": "9a36ce5946f22feaaee808887814922fa1a8df3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 01:14 UTC",
+  "generated_at": "2026-12-13 02:08 UTC",
   "files_total": 5983,
   "code_files": 4479,
-  "code_lines": 652501
+  "code_lines": 652508
  },
  "version": "1.3.2",
- "facts_hash": "1b35dedcbcc7a883",
+ "facts_hash": "875cf3d86a21cf53",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82423,7 +82423,7 @@
   {
    "module": "scripts",
    "files": 198,
-   "lines": 46045,
+   "lines": 46052,
    "tables": [
     "a",
     "admin_audit_log",
@@ -228287,7 +228287,7 @@
   },
   "scripts/validate-wcag-colors.mjs": {
    "path": "scripts/validate-wcag-colors.mjs",
-   "lines": 170,
+   "lines": 177,
    "errors": [
     "Seletor ",
     "Token --${name} não encontrado no bloco de src/index.css"
@@ -317329,10 +317329,34 @@
   }
  },
  "git": {
-  "sha": "ddd90fda599ed6aa168addf9a9684c9cca95ef20",
+  "sha": "9a36ce5946f22feaaee808887814922fa1a8df3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "9a36ce5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/validate-wcag-colors.mjs",
+     "src/index.css"
+    ]
+   },
+   {
+    "sha": "73dffd6",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)",
+    "files": [
+     "docs/pendencias/PLB-18-prova-t-cnica-ligada-ao-item-especifica-o-e-prop.md",
+     "docs/pendencias/PLB-40-dois-dom-nios-de-pedido-e-coment-rios-sicoob-na-.md",
+     "docs/pendencias/PLB-43-concilia-o-de-proposta-entrega-e-documento-finan.md",
+     "docs/pendencias/QA-01-gate-de-cobertura-de-80-restrito-a-9-arquivos.md",
+     "docs/pendencias/SIC-022-ciclo-de-verba-incompleto-reserva-compromisso-co.md"
+    ]
+   },
    {
     "sha": "ddd90fd",
     "date": "2026-12-12",
@@ -317755,35 +317779,6 @@
      "tests/lib/conflict-version-error.test.ts",
      "tests/lib/edge-function-error.test.ts"
     ]
-   },
-   {
-    "sha": "23dbd3a",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ci): remover --depth=1 do fetch de origin/main no gate de AGENTS.md (#893)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/agentes/github-ci.md"
-    ]
-   },
-   {
-    "sha": "866f890",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): comentarios do pedido Sicoob em tabela propria (PLB-40) (#892)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "src/components/sicoob/orders/OrderCommentsTab.tsx",
-     "src/hooks/sicoob/useSicoobOrderComments.ts",
-     "src/integrations/supabase/types.ts",
-     "src/services/sicoob/orderService.ts",
-     "src/types/sicoob/orders.ts",
-     "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
-     "tests/hooks/sicoob/useSicoobOrderComments.test.tsx",
-     "tests/services/sicoobOrderService.test.ts",
-     "tests/sicoob/order-comments-accessibility.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -317793,15 +317788,19 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    6
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     5
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "src/integrations/supabase/types.ts",
     4
+   ],
+   [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    3
+   ],
+   [
+    "docs/pendencias/SIC-022-ciclo-de-verba-incompleto-reserva-compromisso-co.md",
+    2
    ],
    [
     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
@@ -317832,39 +317831,35 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "scripts/validate-wcag-colors.mjs",
+    1
+   ],
+   [
+    "src/index.css",
+    1
+   ],
+   [
+    "docs/pendencias/PLB-18-prova-t-cnica-ligada-ao-item-especifica-o-e-prop.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLB-40-dois-dom-nios-de-pedido-e-coment-rios-sicoob-na-.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLB-43-concilia-o-de-proposta-entrega-e-documento-finan.md",
+    1
+   ],
+   [
+    "docs/pendencias/QA-01-gate-de-cobertura-de-80-restrito-a-9-arquivos.md",
+    1
+   ],
+   [
     "supabase/functions/validate-access/index.ts",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteApprovalCard.tsx",
-    1
-   ],
-   [
-    "src/hooks/useQuoteApprovalToken.ts",
-    1
-   ],
-   [
-    "supabase/functions/quote-approval/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
-    1
-   ],
-   [
-    "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/bi/useIndustryTrends.ts",
-    1
-   ],
-   [
-    "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts",
-    1
-   ],
-   [
-    "inventario/estado/edges.json",
     1
    ]
   ]

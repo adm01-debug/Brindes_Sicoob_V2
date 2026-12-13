@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ddd90fda599ed6aa168addf9a9684c9cca95ef20` (2026-12-13T00:37:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9a36ce5946f22feaaee808887814922fa1a8df3c` (2026-12-13T01:54:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5984 |
 | arquivos_codigo | 3719 |
-| linhas_codigo | 576250 |
+| linhas_codigo | 576257 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -532,8 +532,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43029 nós · 73293 arestas · 3008 comunidades · grafo do commit `ddd90fda`
-- comunidades maiores: ref_lib (865), schema-baseline.sql (483), ref_components (433), ref_integrations (413), lucide-react (401), @tanstack/react-query (323), getCorsHeaders (241), ref_npm_supabase (239), ref_node_fs (239), ref_pages (233), framer-motion (232), react (230)
+- 43034 nós · 73302 arestas · 2991 comunidades · grafo do commit `9a36ce59`
+- comunidades maiores: ref_lib (1035), schema-baseline.sql (483), ref_integrations (422), ref_components (320), lucide-react (296), react (270), ref_node_fs (266), react-router-dom (245), framer-motion (219), ref_contexts (213), expert-chat/index.ts (205), sonner (201)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -547,11 +547,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/lib/rbac/route-matrix.ts (13)
 - package.json (11)
 - scripts/automation.config.json (11)
-- .github/workflows/deploy-sicoob-functions.yml (9)
+- .github/workflows/ci.yml (9)
 - docs/ROUTES.md (9)
 - docs/agentes/cobertura-tabelas.md (9)
 - src/components/layout/SidebarReorganized.tsx (9)
-- .github/workflows/ci.yml (8)
+- .github/workflows/deploy-sicoob-functions.yml (8)
 - docs/EDGE_FUNCTIONS.md (8)
 
 ## Workflows
@@ -783,6 +783,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `9a36ce5` fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)
+- 2026-12-13 `73dffd6` docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)
 - 2026-12-13 `ddd90fd` fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)
 - 2026-12-13 `50b11e7` fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)
 - 2026-12-13 `de0bfdb` fix(bi): categoria das tendencias setoriais sai do resolver unico do BI (#949)
@@ -796,8 +798,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `6d8d0f4` chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)
 - 2026-12-12 `da4f0e3` feat(kit): congela a composicao do kit no link de apresentacao (PLA-T067) (#934)
 - 2026-12-12 `c9f0d35` feat(db): baseline de schema versionado do banco oficial (DB-01/PLC-24) (#931)
-- 2026-12-12 `bf4c2fa` chore(integracao): reune as 10 PRs da fila numa branch unica (stack destravada) (#923)
-- 2026-12-12 `33223a9` chore(pr): restaura o template de pull request removido pelo #771 (#930)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

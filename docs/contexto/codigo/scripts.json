@@ -1665,7 +1665,7 @@
   {
    "arquivo": "scripts/validate-wcag-colors.mjs",
    "descricao": "* validate-wcag-colors",
-   "linhas": 170,
+   "linhas": 177,
    "env": [],
    "npm_scripts": [
     "check:wcag-colors"

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ddd90fda599ed6aa168addf9a9684c9cca95ef20",
+  "commit": "9a36ce5946f22feaaee808887814922fa1a8df3c",
   "branch": "main",
-  "data_commit": "2026-12-13T00:37:01Z",
+  "data_commit": "2026-12-13T01:54:59Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9a36ce5",
+    "data": "2026-12-13",
+    "assunto": "fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)"
+   },
+   {
+    "sha": "73dffd6",
+    "data": "2026-12-13",
+    "assunto": "docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)"
+   },
    {
     "sha": "ddd90fd",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "98554cb",
     "data": "2026-12-12",
     "assunto": "docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)"
-   },
-   {
-    "sha": "a61d710",
-    "data": "2026-12-12",
-    "assunto": "fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)"
-   },
-   {
-    "sha": "c6f906c",
-    "data": "2026-12-12",
-    "assunto": "feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)"
    }
   ],
-  "arquivos_mudados_7d": 1241,
+  "arquivos_mudados_7d": 1246,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -234,7 +234,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
@@ -250,7 +250,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 8
    },
    {
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 6
    },
@@ -282,20 +278,24 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/execucao/manifesto-ambientes.json",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/e2e.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/agentes/servicos.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5984,
   "arquivos_codigo": 3719,
-  "linhas_codigo": 576250,
+  "linhas_codigo": 576257,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -804,7 +804,7 @@
   },
   "scripts/validate-wcag-colors.mjs": {
    "arquivos": 1,
-   "linhas": 170
+   "linhas": 177
   },
   "scripts/verify-csp-producao.mjs": {
    "arquivos": 1,
