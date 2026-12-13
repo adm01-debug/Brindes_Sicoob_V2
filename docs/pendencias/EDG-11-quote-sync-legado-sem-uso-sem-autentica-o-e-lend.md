@@ -1,7 +1,7 @@
 # EDG-11 — `quote-sync` legado: sem uso, sem autenticação e lendo a base errada
 
 - Origem: CRM / Bitrix (Edge Functions e integrações)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: endpoint exposto que pode disparar envios ao n8n/SalesPro sem controle; nenhum ganho atual.
 
 ## Estado real conferido
@@ -36,3 +36,5 @@ remover o código morto e despublicar a função quando o desligamento do Bitrix
 
 - NAO INICIADO
 - PARCIAL em 2026-12-10 (varredura automatizada, verificado adversarialmente): supabase/functions/quote-sync/index.ts:13-17 define `QUOTE_SYNC_DISABLED = true` com comentário 'Desativada em 28/11/2026: o handler não autenticava o chamador e gravava no CRM externo... Não há chamador vivo... A remoção do código vem no desligamento do Bitrix'. Linhas 120-126: toda chamada (exceto OPTIONS) retorna HTTP 410 ANTES de qualquer acesso a CRM/n8n/SalesPro — o código antigo (sem auth, lendo base via EXTERNAL_CRM_URL) ficou inalcançável. A função ainda está no allowlist de deploy (.github/workflows/deploy-sicoob-functions.yml:67), ou seja, não foi literalmente despublicada — foi desativada em runtime.
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.

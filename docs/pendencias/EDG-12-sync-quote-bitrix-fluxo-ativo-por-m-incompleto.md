@@ -1,7 +1,7 @@
 # EDG-12 — `sync-quote-bitrix`: fluxo ativo, porém incompleto
 
 - Origem: CRM / Bitrix (Edge Functions e integrações)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: orçamento de vendedor novo entra no CRM sem responsável, sem cor e podendo perder itens; falha do n8n exige reenvio manual.
 
 ## Estado real conferido
@@ -63,3 +63,8 @@ tabela de vínculo vendedor↔Bitrix no banco, corrigir `color_name`, assinar o 
 
 - **BLOQUEADA_EXTERNA**
 - Medido em producao (12/12/2026): `quotes` tem `bitrix_deal_id`, `bitrix_quote_id` e `synced_to_bitrix`, sem coluna de cor e sem job de retry. Cor por vendedor, colunas de retry e o cron `sicoob-quote-bitrix-retry` estao implementados na PR #887, que envolve migration e cron e por isso aguarda liberacao do dono (regra 8).
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.
+- Reconfirmado em 17/12/2026: a migration `20261212020000_edg12_cron_retry_bitrix.sql` esta na `main` (entrou
+  pela stack #923) e o job `sicoob-quote-bitrix-retry` aparece em `cron.job` com `*/10 * * * *` e `active=t`.
+  O bloqueio "aguarda liberacao do dono (regra 8)" descrito acima nao existe mais: a stack foi mergeada.

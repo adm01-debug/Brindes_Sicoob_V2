@@ -1,7 +1,7 @@
 # SIC-053 — Preços do orçamento sem autoridade no servidor
 
 - Origem: 6. Orçamento e versionamento (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: preço e custo do orçamento podem ser manipulados sem trava no servidor.
 
 ## Estado real conferido
@@ -67,3 +67,5 @@ RPC — conferir a parcela da personalização e um piso ou snapshot de preço d
 - **O que continua aberto não é engenharia:** a autoridade do preço **negociado** segue decisão
   comercial do dono (`auditoria-tecnica-2026-10-02.md`, dimensão 11). Enquanto ela não vier, o
   servidor valida custo de catálogo e de personalização, e agora registra o número atestado.
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO em main pela PR #317 (recupera PR #175/#290 fechadas sem merge, 12/12/2026). supabase/migrations/20261117092000_quote_price_attestation_gate.sql + supabase/functions/quote-price-attestation `.

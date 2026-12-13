@@ -1,7 +1,7 @@
 # PLC-34 — Sentry inativo na produção publicada
 
 - Origem: D. Observabilidade e segurança de borda (Planos de melhorias e correções)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: BLOQUEADA_EXTERNA | Prioridade: P2 | Esforco: P
 - Impacto no negocio: Sentry captura erro em produção; falta só a regra de alerta (ver QA-61).
 
 ## Estado real conferido (09/12/2026)
@@ -41,3 +41,5 @@ regras de alerta (Slack/PagerDuty) — mesmo item já rastreado em QA-61, decis�
 
 - NAO INICIADO
 - PARCIAL em 09/12/2026: DSN e CSP confirmados ao vivo; falta só regra de alerta (QA-61, dono).
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `BLOQUEADA_EXTERNA`, veredito `BLOQUEADA_EXTERNA`.
