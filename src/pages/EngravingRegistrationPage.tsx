@@ -64,7 +64,7 @@ export function EngravingRegistrationContent() {
         </TabsContent>
 
         <TabsContent value="manage">
-          <TechniquesManager />
+          <TechniquesManager readOnly={false} />
         </TabsContent>
       </Tabs>
     </div>
