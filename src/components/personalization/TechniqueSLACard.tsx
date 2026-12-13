@@ -5,7 +5,9 @@ import { invokeExternalDb } from "@/lib/external-db";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
+import { Slider } from "@/components/ui/slider";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { 
@@ -18,7 +20,10 @@ import {
   AlertTriangle,
   CheckCircle2,
   DollarSign,
-  Package
+  Package,
+  Search,
+  Filter,
+  X
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -68,6 +73,79 @@ function sortTechniques(techniques: Technique[], sortBy: SortMode, quantity: num
   return sorted.sort((left, right) => calculateTotalCost(left, quantity) - calculateTotalCost(right, quantity));
 }
 
+type SLAFilter = "all" | "express" | "standard" | "extended";
+
+const PRICE_CEILING = 1000;
+
+const SLA_OPTIONS: { value: SLAFilter; label: string; icon: ReactNode }[] = [
+  { value: "all", label: "Todos", icon: <Palette className="h-3 w-3" /> },
+  { value: "express", label: "Até 3 dias", icon: <Zap className="h-3 w-3" /> },
+  { value: "standard", label: "4 a 7 dias", icon: <Clock className="h-3 w-3" /> },
+  { value: "extended", label: "8 dias ou mais", icon: <AlertTriangle className="h-3 w-3" /> },
+];
+
+function formatPriceBound(value: number): string {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(value);
+}
+
+function matchesSearch(technique: Technique, query: string) {
+  if (!query) return true;
+  const search = query.trim().toLowerCase();
+  return technique.name.toLowerCase().includes(search)
+    || Boolean(technique.code?.toLowerCase().includes(search))
+    || Boolean(technique.description?.toLowerCase().includes(search));
+}
+
+function matchesSla(technique: Technique, filter: SLAFilter) {
+  if (filter === "all") return true;
+  const days = technique.estimated_days || 999;
+  if (filter === "express") return days <= 3;
+  if (filter === "standard") return days >= 4 && days <= 7;
+  return days >= 8;
+}
+
+function matchesPrice(technique: Technique, quantity: number, range: [number, number]) {
+  const total = calculateTotalCost(technique, quantity);
+  return total >= range[0] && (range[1] >= PRICE_CEILING || total <= range[1]);
+}
+
+interface TechniqueFiltersProps {
+  query: string;
+  setQuery: (value: string) => void;
+  sla: SLAFilter;
+  setSla: (value: SLAFilter) => void;
+  priceRange: [number, number];
+  setPriceRange: (value: [number, number]) => void;
+  quantity: number;
+  activeCount: number;
+  onClear: () => void;
+}
+
+function TechniqueFilters({ query, setQuery, sla, setSla, priceRange, setPriceRange, quantity, activeCount, onClear }: TechniqueFiltersProps) {
+  return <div className="px-6 pb-4 space-y-3">
+    <div className="relative">
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <Input placeholder="Buscar técnica por nome, código ou descrição..." value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9 pr-9" />
+      {query && <Button variant="ghost" size="sm" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0" onClick={() => setQuery("")} aria-label="Limpar busca"><X className="h-4 w-4" /></Button>}
+    </div>
+    <div className="flex flex-wrap items-center gap-2">
+      {SLA_OPTIONS.map((option) => <Button key={option.value} variant={sla === option.value ? "default" : "outline"} size="sm" className="h-8" onClick={() => setSla(option.value)}>{option.icon}<span className="ml-1">{option.label}</span></Button>)}
+      {activeCount > 0 && <Button variant="ghost" size="sm" className="h-8 text-muted-foreground hover:text-destructive" onClick={onClear}><X className="h-3 w-3 mr-1" />Limpar filtros ({activeCount})</Button>}
+    </div>
+    <div>
+      <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
+        <span className="flex items-center gap-1"><Filter className="h-3 w-3" />Custo total p/ {quantity} un.</span>
+        <span>{formatPriceBound(priceRange[0])} a {priceRange[1] >= PRICE_CEILING ? `${formatPriceBound(PRICE_CEILING)}+` : formatPriceBound(priceRange[1])}</span>
+      </div>
+      <Slider value={priceRange} onValueChange={(value) => setPriceRange(value as [number, number])} max={PRICE_CEILING} step={50} />
+    </div>
+  </div>;
+}
+
+function NoMatchesCard({ onClear }: { onClear: () => void }) {
+  return <CardContent className="py-8"><div className="text-center text-muted-foreground"><Palette className="h-10 w-10 mx-auto mb-3 opacity-50" /><p className="text-sm">Nenhuma técnica atende aos filtros</p><Button variant="link" size="sm" className="mt-1" onClick={onClear}>Limpar filtros</Button></div></CardContent>;
+}
+
 function LoadingCard({ className }: { className?: string }) {
   return <Card className={className}><CardHeader className="pb-3"><Skeleton className="h-6 w-48" /><Skeleton className="h-4 w-64" /></CardHeader><CardContent className="space-y-3">{[1, 2, 3].map((item) => <Skeleton key={item} className="h-24 w-full" />)}</CardContent></Card>;
 }
@@ -106,6 +184,9 @@ function TechniqueList({ techniques, quantity, selectedId, onSelect }: { techniq
 export function TechniqueSLACard({ productId, onSelectTechnique, selectedTechniqueId, quantity = 100, className }: TechniqueSLACardProps) {
   const [isExpanded, setIsExpanded] = useState(true);
   const [sortBy, setSortBy] = useState<SortMode>("sla");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [slaFilter, setSlaFilter] = useState<SLAFilter>("all");
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, PRICE_CEILING]);
 
   const { data: techniques, isLoading } = useQuery({
     queryKey: ["techniques-sla-external", productId],
@@ -127,6 +208,13 @@ export function TechniqueSLACard({ productId, onSelectTechnique, selectedTechniq
 
   if (isLoading) return <LoadingCard className={className} />;
   if (!techniques?.length) return <EmptyCard className={className} />;
-  const sorted = sortTechniques(techniques, sortBy, quantity);
-  return <Card className={className}><TechniqueHeader sortBy={sortBy} setSortBy={setSortBy} expanded={isExpanded} toggle={() => setIsExpanded((value) => !value)} />{isExpanded && <TechniqueList techniques={sorted} quantity={quantity} selectedId={selectedTechniqueId} onSelect={onSelectTechnique} />}</Card>;
+  const activeFiltersCount = Number(Boolean(searchQuery)) + Number(slaFilter !== "all") + Number(priceRange[0] > 0 || priceRange[1] < PRICE_CEILING);
+  const clearFilters = () => {
+    setSearchQuery("");
+    setSlaFilter("all");
+    setPriceRange([0, PRICE_CEILING]);
+  };
+  const filtered = techniques.filter((technique) => matchesSearch(technique, searchQuery) && matchesSla(technique, slaFilter) && matchesPrice(technique, quantity, priceRange));
+  const sorted = sortTechniques(filtered, sortBy, quantity);
+  return <Card className={className}><TechniqueHeader sortBy={sortBy} setSortBy={setSortBy} expanded={isExpanded} toggle={() => setIsExpanded((value) => !value)} />{isExpanded && <TechniqueFilters query={searchQuery} setQuery={setSearchQuery} sla={slaFilter} setSla={setSlaFilter} priceRange={priceRange} setPriceRange={setPriceRange} quantity={quantity} activeCount={activeFiltersCount} onClear={clearFilters} />}{isExpanded && (sorted.length > 0 ? <TechniqueList techniques={sorted} quantity={quantity} selectedId={selectedTechniqueId} onSelect={onSelectTechnique} /> : <NoMatchesCard onClear={clearFilters} />)}</Card>;
 }
