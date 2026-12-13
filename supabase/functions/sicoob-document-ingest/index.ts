@@ -58,6 +58,8 @@ async function removeUploadedObject(
   }
 }
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
   const preflight = handleCorsPreflightIfNeeded(req);
   if (preflight) return preflight;
@@ -89,8 +91,17 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
     const orderId = form.get('orderId');
     const purpose = form.get('purpose');
     const file = form.get('file');
+    // PLB-18: arte por item. Ausente = arte do pedido inteiro (fluxo anterior).
+    const itemId = form.get('itemId');
     if (typeof orderId !== 'string' || !/^[0-9a-f-]{36}$/i.test(orderId) || !isPurpose(purpose) || !(file instanceof File)) {
       return json(req, { error: 'Pedido, finalidade ou arquivo inválido.' }, 400);
+    }
+    if (itemId !== null && (typeof itemId !== 'string' || !UUID_PATTERN.test(itemId))) {
+      return json(req, { error: 'Item do pedido inválido.' }, 400);
+    }
+    const scopedItemId = typeof itemId === 'string' ? itemId : null;
+    if (scopedItemId && !isArtwork(purpose)) {
+      return json(req, { error: 'Arte por item só se aplica a arquivos de arte.' }, 400);
     }
 
     const { data: canManage, error: permissionError } = await userClient.rpc(
@@ -98,6 +109,17 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
       { p_order_id: orderId },
     );
     if (permissionError || canManage !== true) return json(req, { error: 'Sem acesso ao pedido.' }, 403);
+
+    if (scopedItemId) {
+      const { data: itemRow, error: itemError } = await adminClient
+        .from('sicoob_order_items')
+        .select('id')
+        .eq('id', scopedItemId)
+        .eq('order_id', orderId)
+        .maybeSingle();
+      if (itemError) throw itemError;
+      if (!itemRow) return json(req, { error: 'O item informado não pertence a este pedido.' }, 400);
+    }
     if (file.size < 1 || file.size > MAX_BYTES[purpose]) return json(req, { error: 'Arquivo vazio ou acima do limite.' }, 413);
 
     const bytes = new Uint8Array(await file.arrayBuffer());
@@ -169,6 +191,8 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
           verified_at: evidence.inspectedAt,
           verifier: 'sicoob-artwork-register',
         },
+        // Ausente no fluxo do pedido inteiro: a RPC usa DEFAULT NULL.
+        ...(scopedItemId ? { p_item_id: scopedItemId } : {}),
       });
       if (artworkError || !artworkId) throw artworkError ?? new Error('O banco não confirmou o registro da arte.');
       await removeUploadedObject(adminClient, QUARANTINE_BUCKET, quarantinePath);
