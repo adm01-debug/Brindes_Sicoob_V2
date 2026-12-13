@@ -656,6 +656,10 @@ const TARGETS = [
     file: "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
     sha256: "91185b438a188c88a5714b08317e67e06f3cdc606d164dffb07fe98bc9c4f906",
   },
+  {
+    file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+    sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
