@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `96049bdbd5a17c28458a781264a5013c2f2bdd96` (2026-12-13T03:12:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95f3ef285c4d3c638daacc5495318869dbdf6054` (2026-12-13T03:35:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5985 |
 | arquivos_codigo | 3719 |
-| linhas_codigo | 576267 |
+| linhas_codigo | 576281 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -532,8 +532,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43035 nós · 73302 arestas · 2992 comunidades · grafo do commit `96049bdb`
-- comunidades maiores: ref_lib (1035), schema-baseline.sql (483), ref_integrations (422), ref_components (320), lucide-react (296), react (270), ref_node_fs (266), react-router-dom (245), framer-motion (219), ref_contexts (213), expert-chat/index.ts (205), sonner (201)
+- 43036 nós · 73304 arestas · 3003 comunidades · grafo do commit `95f3ef28`
+- comunidades maiores: ref_lib (707), schema-baseline.sql (483), @tanstack/react-query (319), ref_integrations (313), ref_hooks (310), lucide-react (298), react-router-dom (289), react (287), ref_node_fs (256), sonner (256), ref_components (253), ref_contexts (236)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -783,6 +783,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `95f3ef2` feat(personalizacao): exibe aviso de redirecionamento de área no preço (#955)
 - 2026-12-13 `96049bd` feat(nav): adiciona Gestão de Compras ao menu do gestor (#954)
 - 2026-12-13 `3c17fc0` fix(db): revoga EXECUTE de anon/PUBLIC nas SECURITY DEFINER de PLB-18/19/27 (#953)
 - 2026-12-13 `9a36ce5` fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)
@@ -797,7 +798,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `493dc9c` fix(orcamento): aceita ?produto= na pre-carga do novo orcamento (FE-087) (#945)
 - 2026-12-13 `ed8d8a9` fix(bi): exige segredo de 16 caracteres para o link publico do dossie (VAR-224) (#943)
 - 2026-12-12 `65f034f` fix(quotes): AutoSaveTrigger aceita ref para o TooltipTrigger asChild (#937)
-- 2026-12-12 `6d8d0f4` chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

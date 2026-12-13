@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `96049bdbd5` · branch `main` · 2026-12-13 03:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95f3ef285c` · branch `main` · 2026-12-13 04:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3048,7 +3048,7 @@ _nenhum item encontrado_
   ```
 - **PriceResult({ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; h)** — `src/components/products/customization/ConfigurationPanelV6.tsx`
   ```
-  return ( <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 space-y-2"> <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span className="text-sm font-semibold text-foreground">{price.nome_tabela}</span></div> <PriceMetadata price={price} technique={technique} width={width} height={height} /> <PriceBreakdown price={price} /> </div> );
+  return ( <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 space-y-2"> <RedirectNotice price={price} /> <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span className="text-sm font-semibold text-foreground">{price.nome_tabela}</span></div> <PriceMetadata price={price} technique={technique} width={width} height={height} /> <PriceBreakdown price={price} /> </div> );
   ```
 - **PriceState({ price, loading, error, technique, width, height }: { price: CustomizationPriceResponseV6 | null; loading: boolean; err)** — `src/components/products/customization/ConfigurationPanelV6.tsx`
   ```

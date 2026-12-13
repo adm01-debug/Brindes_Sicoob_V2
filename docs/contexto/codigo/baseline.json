@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "96049bdbd5a17c28458a781264a5013c2f2bdd96",
+  "commit": "95f3ef285c4d3c638daacc5495318869dbdf6054",
   "branch": "main",
-  "data_commit": "2026-12-13T03:12:25Z",
+  "data_commit": "2026-12-13T03:35:46Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "95f3ef2",
+    "data": "2026-12-13",
+    "assunto": "feat(personalizacao): exibe aviso de redirecionamento de área no preço (#955)"
+   },
    {
     "sha": "96049bd",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "dfa6dba",
     "data": "2026-12-12",
     "assunto": "fix(sic051): idempotencia na edicao do orcamento (#913)"
-   },
-   {
-    "sha": "a4cbc00",
-    "data": "2026-12-12",
-    "assunto": "infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)"
    }
   ],
-  "arquivos_mudados_7d": 1247,
+  "arquivos_mudados_7d": 1248,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5985,
   "arquivos_codigo": 3719,
-  "linhas_codigo": 576267,
+  "linhas_codigo": 576281,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1197,
-   "linhas": 180856
+   "linhas": 180870
   },
   "src/constants": {
    "arquivos": 3,

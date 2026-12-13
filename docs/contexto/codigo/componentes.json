@@ -11658,7 +11658,7 @@
     "ConfigurationPanelV6"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 170,
    "dominio": "components/products",
    "hooks_locais": [
     "useCustomizationPriceReactive"
