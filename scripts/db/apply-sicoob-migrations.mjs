@@ -1154,8 +1154,12 @@ function latestDefiner(targets, functionName) {
     `CREATE OR REPLACE FUNCTION public.${functionName}(`,
     `CREATE FUNCTION public.${functionName}(`,
   ];
-  return [...targets].reverse().find((target) =>
-    declarations.some((declaration) => target.sql.includes(declaration)));
+  // A allowlist nao esta em ordem cronologica (migrations historicas entram no fim,
+  // para reconciliacao), entao a definicao vigente e a de maior version -- nunca a
+  // ultima posicao do array.
+  return targets
+    .filter((target) => declarations.some((declaration) => target.sql.includes(declaration)))
+    .sort((left, right) => right.version.localeCompare(left.version))[0];
 }
 
 // O corpo esperado do monitor é a função original (20260922225500) com todos os
