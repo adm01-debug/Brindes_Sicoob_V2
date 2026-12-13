@@ -76,7 +76,6 @@ function applyScalarParams(filters: FilterState, params: URLSearchParams): void 
   const singleSupplier = params.get('supplier');
   const priceMin = params.get('priceMin');
   const priceMax = params.get('priceMax');
-  const minStock = params.get('minStock');
   const sortBy = params.get('sortBy');
   if (search) filters.search = search;
   if (singleSupplier && !filters.suppliers.includes(singleSupplier)) {
@@ -84,8 +83,15 @@ function applyScalarParams(filters: FilterState, params: URLSearchParams): void 
   }
   if (priceMin || priceMax)
     filters.priceRange = [priceMin ? parseInt(priceMin) : 0, priceMax ? parseInt(priceMax) : 9999];
-  if (minStock) filters.minStock = parseInt(minStock);
   if (sortBy) filters.sortBy = sortBy;
+  applyNumericParams(filters, params);
+}
+
+function applyNumericParams(filters: FilterState, params: URLSearchParams): void {
+  const minStock = params.get('minStock');
+  const minQuantity = params.get('minQuantity');
+  if (minStock) filters.minStock = parseInt(minStock);
+  if (minQuantity) filters.minQuantity = parseInt(minQuantity);
 }
 
 function applyBooleanParams(filters: FilterState, params: URLSearchParams): void {
@@ -116,6 +122,7 @@ export function serializeFilters(filters: FilterState): URLSearchParams {
   if (filters.priceRange[0] > 0) params.set('priceMin', String(filters.priceRange[0]));
   if (filters.priceRange[1] < 9999) params.set('priceMax', String(filters.priceRange[1]));
   if (filters.minStock > 0) params.set('minStock', String(filters.minStock));
+  if ((filters.minQuantity ?? 0) > 0) params.set('minQuantity', String(filters.minQuantity));
   if (filters.sortBy !== 'name') params.set('sortBy', filters.sortBy);
   return params;
 }
@@ -147,6 +154,7 @@ export function countActiveFilters(filters: FilterState): number {
     ...individualArrays.map((values) => (values?.length ?? 0) > 0),
     filters.priceRange[0] > 0 || filters.priceRange[1] < 9999,
     filters.minStock > 0,
+    (filters.minQuantity ?? 0) > 0,
     ...BOOLEAN_FILTER_KEYS.map((key) => filters[key]),
     Boolean(filters.search),
   ];
@@ -213,6 +221,10 @@ function filterByStock(products: Product[], filters: FilterState): Product[] {
     filters.minStock > 0
       ? products.filter((product) => hasMinimumStock(product, filters.minStock))
       : products;
+  const minQuantity = filters.minQuantity ?? 0;
+  if (minQuantity > 0) {
+    result = result.filter((product) => (product.minQuantity || 0) <= minQuantity);
+  }
   if (filters.inStock) result = result.filter((product) => product.stock > 0);
   return result;
 }

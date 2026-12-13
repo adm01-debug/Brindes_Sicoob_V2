@@ -3,7 +3,7 @@
  * Salva rascunhos automaticamente no localStorage com indicador visual
  */
 
-import { useState, useEffect, useRef, type MutableRefObject } from 'react';
+import { forwardRef, useState, useEffect, useRef, type MutableRefObject } from 'react';
 import { Cloud, CloudOff, Check, Loader2, AlertCircle, Save } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
@@ -191,21 +191,20 @@ function AutoSaveDetails({
   );
 }
 
-function AutoSaveTrigger({
-  status,
-  label,
-  localStatus,
-  naoCopiado,
-  className,
-}: {
-  status: SaveStatus;
-  label: string;
-  localStatus: LocalStatus;
-  naoCopiado: boolean;
-  className?: string;
-}) {
+// forwardRef obrigatório: este componente é usado como filho de
+// `TooltipTrigger asChild`, cujo Slot repassa o ref para posicionar o tooltip.
+const AutoSaveTrigger = forwardRef<
+  HTMLDivElement,
+  {
+    status: SaveStatus;
+    label: string;
+    localStatus: LocalStatus;
+    naoCopiado: boolean;
+    className?: string;
+  }
+>(function AutoSaveTrigger({ status, label, localStatus, naoCopiado, className }, ref) {
   return (
-    <div className={cn('flex items-center gap-2', className)}>
+    <div ref={ref} className={cn('flex items-center gap-2', className)}>
       <AnimatePresence mode="wait">
         <motion.div
           key={status}
@@ -225,7 +224,7 @@ function AutoSaveTrigger({
       )}
     </div>
   );
-}
+});
 
 function AutoSaveIndicator({
   status,

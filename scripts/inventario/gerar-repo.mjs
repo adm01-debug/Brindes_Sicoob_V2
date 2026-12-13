@@ -37,6 +37,21 @@ function rgFiles(pattern, paths) {
   return executarRg(['-l', '--no-messages', pattern, ...paths.map((p) => join(RAIZ, p))])
     .split('\n').filter(Boolean).map((f) => f.slice(RAIZ.length));
 }
+// VAR-096: o nome da edge pode ser passado por constante (`const FN = 'edge'; functions.invoke(FN)`), e o padrão
+// literal acima não enxerga isso — `step-up-verify` aparecia como órfão com 4 chamadas reais em `useStepUpAuth.ts`.
+// Citação solta do nome (log, mapa, teste) não é chamada: só conta quando a constante vai para `functions.invoke(`.
+function chamadoresPorConstante(nome) {
+  const q = esc(nome);
+  const achados = [];
+  for (const arquivo of rgFiles(`['"\`]${q}['"\`]`, ['src'])) {
+    const conteudo = readFileSync(join(RAIZ, arquivo), 'utf8');
+    const ids = [...conteudo.matchAll(
+      new RegExp(`(?:const|let|var)\\s+([A-Za-z_$][\\w$]*)\\s*=\\s*['"\`]${q}['"\`]`, 'g'),
+    )].map((m) => m[1]);
+    if (ids.some((id) => new RegExp(`functions\\.invoke\\(\\s*${esc(id)}\\b`).test(conteudo))) achados.push(arquivo);
+  }
+  return achados;
+}
 
 const edges = readdirSync(FDIR, { withFileTypes: true })
   .filter((d) => d.isDirectory() && !d.name.startsWith('_') && existsSync(join(FDIR, d.name, 'index.ts')))
@@ -48,6 +63,9 @@ for (const f of edges) {
   const code = readFileSync(join(FDIR, f, 'index.ts'), 'utf8');
   const envs = [...new Set([...code.matchAll(/Deno\.env\.get\(\s*['"]([A-Z0-9_]+)['"]/g)].map((m) => m[1]))].sort();
   const src = rgFiles(`(functions\\.invoke\\(\\s*['"\`]${q}['"\`]|functions/v1/${q}\\b|['"\`]${q}['"\`]\\s*[,)])`, ['src']);
+  for (const arquivo of chamadoresPorConstante(f)) {
+    if (!src.includes(arquivo)) src.push(arquivo);
+  }
   const migrations = rgFiles(`functions/v1/${q}\\b`, ['supabase/migrations']);
   // O manifesto de autorização (`_shared/edge-authz-manifest.ts`) cita TODAS as edges pelo nome e os testes de
   // `supabase/functions/tests` também: contá-los como "chamador" fazia `sem_chamador` nunca disparar (30 edges sem uso real).

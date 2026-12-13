@@ -65,7 +65,9 @@ serve(withStructuredLogging("quote-approval", async (req) => {
       const { data, error } = await supabase.rpc('get_public_quote_approval', { _token: token });
       if (error) return json({ error: "Consulta indisponível." }, 503);
       if (!data) return json({ quote: null });
-      return json({ quote: data, approval: { status: data.status, response: data.response, responded_at: data.responded_at }, seller: null });
+      // EDG-29: o vendedor vem da projecao (public.profiles via quotes.seller_id);
+      // antes a resposta era `seller: null` fixo e o cliente ficava sem contato.
+      return json({ quote: data, approval: { status: data.status, response: data.response, responded_at: data.responded_at }, seller: data.seller ?? null });
     }
     if (!['approved', 'rejected'].includes(status) || (notes != null && (typeof notes !== 'string' || notes.length > 2000))) {
       return json({ error: "Resposta inválida." }, 400);
