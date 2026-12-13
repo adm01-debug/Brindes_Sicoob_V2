@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a68ac30480676feab0b53ea47e11e85219cce5e",
+  "commit": "39bd6c4248435c5f50c6d5f89b55277808090f74",
   "branch": "main",
-  "data_commit": "2026-12-13T03:55:08Z",
+  "data_commit": "2026-12-13T04:55:45Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "39bd6c4",
+    "data": "2026-12-13",
+    "assunto": "feat(personalizacao): busca e filtros de prazo e custo nas tecnicas de gravacao (#959)"
+   },
+   {
+    "sha": "e172a37",
+    "data": "2026-12-13",
+    "assunto": "feat(produto): rotacao e zoom por duplo-clique na galeria do produto (#958)"
+   },
+   {
+    "sha": "0852ae2",
+    "data": "2026-12-13",
+    "assunto": "feat(personalizacao): exibe prazo de producao da gravacao no painel de preco (#957)"
+   },
    {
     "sha": "3a68ac3",
     "data": "2026-12-13",
@@ -116,24 +131,9 @@
     "sha": "6b8d141",
     "data": "2026-12-12",
     "assunto": "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)"
-   },
-   {
-    "sha": "1102e29",
-    "data": "2026-12-12",
-    "assunto": "fix(c44): policies de entity_versions sem auth.uid() cru (#928)"
-   },
-   {
-    "sha": "3fa0010",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)"
-   },
-   {
-    "sha": "0c10ff1",
-    "data": "2026-12-12",
-    "assunto": "fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)"
    }
   ],
-  "arquivos_mudados_7d": 1248,
+  "arquivos_mudados_7d": 1251,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 140
+    "mudancas": 139
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 97
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 84
+    "mudancas": 83
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -226,12 +226,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
+    "arquivo": "package.json",
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5985,
   "arquivos_codigo": 3719,
-  "linhas_codigo": 576312,
+  "linhas_codigo": 576414,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1197,
-   "linhas": 180901
+   "linhas": 181003
   },
   "src/constants": {
    "arquivos": 3,

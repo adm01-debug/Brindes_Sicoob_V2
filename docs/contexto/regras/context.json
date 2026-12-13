@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3a68ac30480676feab0b53ea47e11e85219cce5e",
+  "sha": "39bd6c4248435c5f50c6d5f89b55277808090f74",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 05:22 UTC",
+  "generated_at": "2026-12-13 07:21 UTC",
   "files_total": 5984,
   "code_files": 4480,
-  "code_lines": 652637
+  "code_lines": 652739
  },
  "version": "1.3.2",
- "facts_hash": "8452b172c5ec5f36",
+ "facts_hash": "c3ec9e0b6a728dce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -73024,7 +73024,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "",
@@ -74316,7 +74316,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 159
+    "deps_count": 160
    },
    {
     "path": "",
@@ -82727,7 +82727,7 @@
   {
    "module": "src/components",
    "files": 1197,
-   "lines": 180901,
+   "lines": 181003,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -120667,6 +120667,11 @@
     "value": "76"
    },
    {
+    "file": "src/components/personalization/TechniqueSLACard.tsx",
+    "name": "PRICE_CEILING",
+    "value": "1000"
+   },
+   {
     "file": "src/components/pricing/ProductPriceSimulator.tsx",
     "name": "MAX_ENGRAVINGS",
     "value": "5"
@@ -137067,6 +137072,18 @@
     "body": "const setup = technique.setup_cost || 0; const unit = technique.unit_cost || 0; return setup + (unit * quantity);"
    },
    {
+    "file": "src/components/personalization/TechniqueSLACard.tsx",
+    "name": "formatPriceBound",
+    "params": "value: number",
+    "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\", maximumFractionDigits: 0 }).format(value);"
+   },
+   {
+    "file": "src/components/personalization/TechniqueSLACard.tsx",
+    "name": "matchesPrice",
+    "params": "technique: Technique, quantity: number, range: [number, number]",
+    "body": "const total = calculateTotalCost(technique, quantity); return total >= range[0] && (range[1] >= PRICE_CEILING || total <= range[1]);"
+   },
+   {
     "file": "src/components/personalization/TechniqueSelector.tsx",
     "name": "formatCurrency",
     "params": "value: number | null",
@@ -137298,7 +137315,7 @@
     "file": "src/components/products/customization/ConfigurationPanelV6.tsx",
     "name": "PriceMetadata",
     "params": "{ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; h",
-    "body": "const numberOfColors = price.num_cores ?? 0; return ( <div className=\"text-xs text-muted-foreground space-y-0.5\"> {technique.usa_dimensao && width > 0 && height > 0 && <p>Gravação: {width} × {height} cm</p>} <p>Quantidade: {price.quantidade} peças</p> {price.faixa && <p>Faixa: {price.faixa.qtd_min} a {price.faixa.qtd_max} peças</p>} {numberOfColors > 1 && <p>Cores: {numberOfColors}</p>} </div> );"
+    "body": "const numberOfColors = price.num_cores ?? 0; const productionDays = price.faixa?.prazo_dias ?? price.faixa?.production_days ?? 0; return ( <div className=\"text-xs text-muted-foreground space-y-0.5\"> {technique.usa_dimensao && width > 0 && height > 0 && <p>Gravação: {width} × {height} cm</p>} <p>Quantidade: {price.quantidade} peças</p> {price.faixa && <p>Faixa: {price.faixa.qtd_min} a {price.faixa.qtd_max} peças</p>} {productionDays > 0 && <p className=\"flex items-center gap-1\"><Clock className=\" …"
    },
    {
     "file": "src/components/products/customization/ConfigurationPanelV6.tsx",
@@ -246671,9 +246688,15 @@
   },
   "src/components/personalization/TechniqueSLACard.tsx": {
    "path": "src/components/personalization/TechniqueSLACard.tsx",
-   "lines": 133,
+   "lines": 221,
    "exports": [
     "function TechniqueSLACard"
+   ],
+   "params": [
+    {
+     "name": "PRICE_CEILING",
+     "value": "1000"
+    }
    ],
    "calc_fns": [
     {
@@ -246685,6 +246708,16 @@
      "name": "calculateTotalCost",
      "params": "technique: Technique, quantity: number",
      "body": "const setup = technique.setup_cost || 0; const unit = technique.unit_cost || 0; return setup + (unit * quantity);"
+    },
+    {
+     "name": "formatPriceBound",
+     "params": "value: number",
+     "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\", maximumFractionDigits: 0 }).format(value);"
+    },
+    {
+     "name": "matchesPrice",
+     "params": "technique: Technique, quantity: number, range: [number, number]",
+     "body": "const total = calculateTotalCost(technique, quantity); return total >= range[0] && (range[1] >= PRICE_CEILING || total <= range[1]);"
     }
    ]
   },
@@ -247638,7 +247671,7 @@
   },
   "src/components/products/ProductGallery.tsx": {
    "path": "src/components/products/ProductGallery.tsx",
-   "lines": 162,
+   "lines": 167,
    "exports": [
     "function ProductGallery"
    ]
@@ -248199,7 +248232,7 @@
   },
   "src/components/products/customization/ConfigurationPanelV6.tsx": {
    "path": "src/components/products/customization/ConfigurationPanelV6.tsx",
-   "lines": 170,
+   "lines": 172,
    "exports": [
     "function ConfigurationPanelV6"
    ],
@@ -248208,7 +248241,7 @@
     {
      "name": "PriceMetadata",
      "params": "{ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; h",
-     "body": "const numberOfColors = price.num_cores ?? 0; return ( <div className=\"text-xs text-muted-foreground space-y-0.5\"> {technique.usa_dimensao && width > 0 && height > 0 && <p>Gravação: {width} × {height} cm</p>} <p>Quantidade: {price.quantidade} peças</p> {price.faixa && <p>Faixa: {price.faixa.qtd_min} a {price.faixa.qtd_max} peças</p>} {numberOfColors > 1 && <p>Cores: {numberOfColors}</p>} </div> );"
+     "body": "const numberOfColors = price.num_cores ?? 0; const productionDays = price.faixa?.prazo_dias ?? price.faixa?.production_days ?? 0; return ( <div className=\"text-xs text-muted-foreground space-y-0.5\"> {technique.usa_dimensao && width > 0 && height > 0 && <p>Gravação: {width} × {height} cm</p>} <p>Quantidade: {price.quantidade} peças</p> {price.faixa && <p>Faixa: {price.faixa.qtd_min} a {price.faixa.qtd_max} peças</p>} {productionDays > 0 && <p className=\"flex items-center gap-1\"><Clock className=\" …"
     },
     {
      "name": "PriceBreakdown",
@@ -248291,7 +248324,7 @@
   },
   "src/components/products/gallery/GalleryFullscreen.tsx": {
    "path": "src/components/products/gallery/GalleryFullscreen.tsx",
-   "lines": 142,
+   "lines": 149,
    "exports": [
     "function GalleryFullscreen"
    ]
@@ -317464,10 +317497,38 @@
   }
  },
  "git": {
-  "sha": "3a68ac30480676feab0b53ea47e11e85219cce5e",
+  "sha": "39bd6c4248435c5f50c6d5f89b55277808090f74",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "39bd6c4",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(personalizacao): busca e filtros de prazo e custo nas tecnicas de gravacao (#959)",
+    "files": [
+     "src/components/personalization/TechniqueSLACard.tsx"
+    ]
+   },
+   {
+    "sha": "e172a37",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(produto): rotacao e zoom por duplo-clique na galeria do produto (#958)",
+    "files": [
+     "src/components/products/ProductGallery.tsx",
+     "src/components/products/gallery/GalleryFullscreen.tsx"
+    ]
+   },
+   {
+    "sha": "0852ae2",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(personalizacao): exibe prazo de producao da gravacao no painel de preco (#957)",
+    "files": [
+     "src/components/products/customization/ConfigurationPanelV6.tsx"
+    ]
+   },
    {
     "sha": "3a68ac3",
     "date": "2026-12-13",
@@ -317841,57 +317902,6 @@
      "docs/execucao/migrations-nao-aplicadas-2026-12-13.md",
      "scripts/db/apply-sicoob-migrations.mjs"
     ]
-   },
-   {
-    "sha": "3932422",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(etapa9): arquiva 14 migrations superadas e libera o gate de imutabilidade para arquivamento intacto (recupera #906) (#918)",
-    "files": [
-     "AGENTS.md",
-     "docs/execucao/evidencias/SUPERADAS_CURADAS_etapa9_261209.md",
-     "docs/execucao/manifesto-ambientes.json",
-     "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-     "scripts/check-migration-immutability.mjs",
-     "supabase/migrations_archive/2026-12/20241231000000_saved_filters.sql",
-     "supabase/migrations_archive/2026-12/20250102000000_gifts_production.sql",
-     "supabase/migrations_archive/2026-12/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql",
-     "supabase/migrations_archive/2026-12/20251215011449_730d6884-f2e8-4fe0-96e6-b03c13694aa4.sql",
-     "supabase/migrations_archive/2026-12/20251215164521_6de8b3bc-1a58-4a1c-bc1a-3dc254c0ba68.sql",
-     "supabase/migrations_archive/2026-12/20251220110803_8253265f-3b2d-4dc8-af7a-6aff4aae5e72.sql",
-     "supabase/migrations_archive/2026-12/20251220181526_70f76277-b962-4a6f-a7b5-f977d86e86b2.sql",
-     "supabase/migrations_archive/2026-12/20251227100002_secure_approval_tokens.sql",
-     "supabase/migrations_archive/2026-12/20251227100004_audit_log_universal.sql",
-     "supabase/migrations_archive/2026-12/20260107013155_66a04f90-a966-424c-a356-15f40b5f08b7.sql",
-     "supabase/migrations_archive/2026-12/20260108173818_1d94da3e-0e58-473c-a297-989205f387a8.sql",
-     "supabase/migrations_archive/2026-12/20260109202835_4a232f3b-350c-4aa9-ab9e-91f038c72716.sql",
-     "supabase/migrations_archive/2026-12/20260208141021_e00ee7e7-b3de-48ee-a167-1d5676607369.sql",
-     "supabase/migrations_archive/2026-12/20260503151319_ae00211e-7cf3-4fbe-ac93-5b1c5237e6b6.sql",
-     "supabase/migrations_archive/2026-12/README.md",
-     "supabase/migrations_manifest.json",
-     "tests/scripts/check-migration-immutability.test.ts"
-    ]
-   },
-   {
-    "sha": "98554cb",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)",
-    "files": [
-     "docs/execucao/auditoria-branches-e-prs-2026-12-13.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "a61d710",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)",
-    "files": [
-     "src/lib/external-db/bridge.ts",
-     "src/pages/admin/AdminCadastrosPage.tsx",
-     "src/pages/admin/AdminProductFormPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -317904,8 +317914,8 @@
     3
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    3
+    "src/components/products/customization/ConfigurationPanelV6.tsx",
+    2
    ],
    [
     "src/components/layout/SidebarReorganized.tsx",
@@ -317924,11 +317934,7 @@
     2
    ],
    [
-    "docs/execucao/auditoria-branches-e-prs-2026-12-13.md",
-    2
-   ],
-   [
-    "docs/execucao/manifesto-ambientes.json",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ],
    [
@@ -317940,11 +317946,19 @@
     2
    ],
    [
-    "src/components/novelties/NoveltyProductGrid.tsx",
+    "src/components/personalization/TechniqueSLACard.tsx",
     1
    ],
    [
-    "src/components/products/customization/ConfigurationPanelV6.tsx",
+    "src/components/products/ProductGallery.tsx",
+    1
+   ],
+   [
+    "src/components/products/gallery/GalleryFullscreen.tsx",
+    1
+   ],
+   [
+    "src/components/novelties/NoveltyProductGrid.tsx",
     1
    ],
    [
@@ -317969,10 +317983,6 @@
    ],
    [
     "docs/pendencias/PLB-40-dois-dom-nios-de-pedido-e-coment-rios-sicoob-na-.md",
-    1
-   ],
-   [
-    "docs/pendencias/PLB-43-concilia-o-de-proposta-entrega-e-documento-finan.md",
     1
    ]
   ]

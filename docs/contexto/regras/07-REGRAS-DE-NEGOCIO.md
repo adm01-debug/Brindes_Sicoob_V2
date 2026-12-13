@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a68ac3048` · branch `main` · 2026-12-13 05:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `39bd6c4248` · branch `main` · 2026-12-13 07:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2886,6 +2886,14 @@ _nenhum item encontrado_
   ```
   const setup = technique.setup_cost || 0; const unit = technique.unit_cost || 0; return setup + (unit * quantity);
   ```
+- **formatPriceBound(value: number)** — `src/components/personalization/TechniqueSLACard.tsx`
+  ```
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(value);
+  ```
+- **matchesPrice(technique: Technique, quantity: number, range: [number, number])** — `src/components/personalization/TechniqueSLACard.tsx`
+  ```
+  const total = calculateTotalCost(technique, quantity); return total >= range[0] && (range[1] >= PRICE_CEILING || total <= range[1]);
+  ```
 - **formatCurrency(value: number | null)** — `src/components/personalization/TechniqueSelector.tsx`
   ```
   if (!value) return "—"; return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
@@ -3040,7 +3048,7 @@ _nenhum item encontrado_
   ```
 - **PriceMetadata({ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; h)** — `src/components/products/customization/ConfigurationPanelV6.tsx`
   ```
-  const numberOfColors = price.num_cores ?? 0; return ( <div className="text-xs text-muted-foreground space-y-0.5"> {technique.usa_dimensao && width > 0 && height > 0 && <p>Gravação: {width} × {height} cm</p>} <p>Quantidade: {price.quantidade} peças</p> {price.faixa && <p>Faixa: {price.faixa.qtd_min} a {price.faixa.qtd_max} peças</p>} {numberOfColors > 1 && <p>Cores: {numberOfColors}</p>} </div> );
+  const numberOfColors = price.num_cores ?? 0; const productionDays = price.faixa?.prazo_dias ?? price.faixa?.production_days ?? 0; return ( <div className="text-xs text-muted-foreground space-y-0.5"> {technique.usa_dimensao && width > 0 && height > 0 && <p>Gravação: {width} × {height} cm</p>} <p>Quantidade: {price.quantidade} peças</p> {price.faixa && <p>Faixa: {price.faixa.qtd_min} a {price.faixa.qtd_max} peças</p>} {productionDays > 0 && <p className="flex items-center gap-1"><Clock className=" …
   ```
 - **PriceBreakdown({ price }: { price: CustomizationPriceResponseV6 })** — `src/components/products/customization/ConfigurationPanelV6.tsx`
   ```
@@ -5284,6 +5292,7 @@ _nenhum item encontrado_
 | `NOTES_H` | `310` | `src/components/pdf/PropostaComercialTailwind.tsx` |
 | `TABLE_HEADER_H` | `38` | `src/components/pdf/PropostaComercialTailwind.tsx` |
 | `ROW_H` | `76` | `src/components/pdf/PropostaComercialTailwind.tsx` |
+| `PRICE_CEILING` | `1000` | `src/components/personalization/TechniqueSLACard.tsx` |
 | `MAX_ENGRAVINGS` | `5` | `src/components/pricing/ProductPriceSimulator.tsx` |
 | `TIER_PROXIMITY_THRESHOLD` | `0.3` | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `TIER_HIGH_PRIORITY_THRESHOLD` | `0.15` | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
@@ -5440,8 +5449,7 @@ _nenhum item encontrado_
 | `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
-| `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +340 linhas — lista completa em `context.json` | | |
+| … +341 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

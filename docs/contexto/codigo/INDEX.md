@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a68ac30480676feab0b53ea47e11e85219cce5e` (2026-12-13T03:55:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `39bd6c4248435c5f50c6d5f89b55277808090f74` (2026-12-13T04:55:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5985 |
 | arquivos_codigo | 3719 |
-| linhas_codigo | 576312 |
+| linhas_codigo | 576414 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -532,21 +532,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43038 nós · 73307 arestas · 2997 comunidades · grafo do commit `3a68ac30`
-- comunidades maiores: ref_lib (746), ref_integrations (545), ref_components (493), schema-baseline.sql (483), lucide-react (321), ref_node_fs (276), react (242), getCorsHeaders (242), sonner (222), react-router-dom (218), ref_pages (210), expert-chat/index.ts (209)
+- 43047 nós · 73323 arestas · 2989 comunidades · grafo do commit `39bd6c42`
+- comunidades maiores: ref_lib (730), schema-baseline.sql (483), ref_components (474), @tanstack/react-query (325), lucide-react (294), getCorsHeaders (263), ref_node_fs (261), react (249), framer-motion (230), sonner (230), ref_https (225), ref_pages (221)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (84)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (83)
 - scripts/db/apply-sicoob-migrations.mjs (31)
 - src/integrations/supabase/types.ts (16)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (14)
 - supabase/functions/_shared/edge-authz-manifest.ts (14)
 - docs/pendencias/_ordem.md (13)
 - src/lib/rbac/route-matrix.ts (12)
-- package.json (11)
 - scripts/automation.config.json (11)
+- package.json (10)
 - .github/workflows/ci.yml (9)
 - docs/ROUTES.md (9)
 - docs/agentes/cobertura-tabelas.md (9)
@@ -783,6 +783,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `39bd6c4` feat(personalizacao): busca e filtros de prazo e custo nas tecnicas de gravacao (#959)
+- 2026-12-13 `e172a37` feat(produto): rotacao e zoom por duplo-clique na galeria do produto (#958)
+- 2026-12-13 `0852ae2` feat(personalizacao): exibe prazo de producao da gravacao no painel de preco (#957)
 - 2026-12-13 `3a68ac3` feat(novidades): filtro de período de chegada na grade de novidades (#956)
 - 2026-12-13 `95f3ef2` feat(personalizacao): exibe aviso de redirecionamento de área no preço (#955)
 - 2026-12-13 `96049bd` feat(nav): adiciona Gestão de Compras ao menu do gestor (#954)
@@ -795,9 +798,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `14a78ba` fix(inventario): resolve o nome da edge passado por constante (#947)
 - 2026-12-13 `039b950` docs(branches): prova byte a byte de que 9 branches orfas ja estao na main (#948)
 - 2026-12-13 `96f7a1b` docs(lacunas): reclassifica itens do indice 11-29 medidos em producao (13/12) (#946)
-- 2026-12-13 `2b602b9` fix(filtros): aplica "Tiragem Minima" na pagina /filtros (FE-020) (#944)
-- 2026-12-13 `493dc9c` fix(orcamento): aceita ?produto= na pre-carga do novo orcamento (FE-087) (#945)
-- 2026-12-13 `ed8d8a9` fix(bi): exige segredo de 16 caracteres para o link publico do dossie (VAR-224) (#943)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

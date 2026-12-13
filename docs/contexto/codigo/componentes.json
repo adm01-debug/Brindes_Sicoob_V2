@@ -11238,7 +11238,7 @@
     "TechniqueSLACard"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 221,
    "dominio": "components/personalization",
    "hooks_locais": [],
    "tabelas": [],
@@ -11658,7 +11658,7 @@
     "ConfigurationPanelV6"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 172,
    "dominio": "components/products",
    "hooks_locais": [
     "useCustomizationPriceReactive"
@@ -11806,7 +11806,7 @@
     "GalleryFullscreen"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 149,
    "dominio": "components/products",
    "hooks_locais": [],
    "tabelas": [],
@@ -12195,7 +12195,7 @@
     "ProductGallery"
    ],
    "export_default": null,
-   "linhas": 162,
+   "linhas": 167,
    "dominio": "components/products",
    "hooks_locais": [],
    "tabelas": [],
@@ -16174,7 +16174,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 295,
+   "usado_por": 296,
    "orfao": false
   },
   {
@@ -16487,7 +16487,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
