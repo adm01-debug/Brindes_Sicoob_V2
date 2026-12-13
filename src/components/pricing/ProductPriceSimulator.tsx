@@ -1,4 +1,4 @@
-import { type ElementType, useState, useCallback, useMemo } from 'react';
+import { type ElementType, useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -23,6 +23,7 @@ import { EngravingList } from './simulator/EngravingList';
 import { MultiEngravingResult } from './simulator/MultiEngravingResult';
 import { invokeExternalDb } from '@/lib/external-db';
 import { PrecoIndisponivelAlert } from './PrecoIndisponivelAlert';
+import { useSimulatorPreferences } from '@/hooks/useSimulatorPreferences';
 
 interface ProductPriceSimulatorProps {
   className?: string;
@@ -206,6 +207,31 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
   // Quantidade
   const [quantity, setQuantity] = useState(100);
 
+  // Preferencias persistidas do simulador (localStorage + profiles.preferences.simulator)
+  const { preferences, isLoaded: preferencesLoaded, setLastQuantity, setDefaultColors } = useSimulatorPreferences();
+  const preferencesApplied = useRef(false);
+  const defaultColorsRef = useRef(preferences.defaultColors);
+  useEffect(() => {
+    defaultColorsRef.current = preferences.defaultColors;
+  }, [preferences.defaultColors]);
+
+  useEffect(() => {
+    if (!preferencesLoaded || preferencesApplied.current) return;
+    preferencesApplied.current = true;
+    setQuantity(preferences.lastQuantity);
+    setCurrentColors(preferences.defaultColors);
+  }, [preferencesLoaded, preferences.lastQuantity, preferences.defaultColors]);
+
+  const handleQuantityChange = useCallback((value: number) => {
+    setQuantity(value);
+    setLastQuantity(value);
+  }, [setLastQuantity]);
+
+  const handleColorsChange = useCallback((value: number) => {
+    setCurrentColors(value);
+    setDefaultColors(value);
+  }, [setDefaultColors]);
+
   const MAX_ENGRAVINGS = 5;
 
   // Fetch real variants from external DB
@@ -274,7 +300,7 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
   const handleStartAddEngraving = useCallback(() => {
     setMode('adding');
     setCurrentTechnique(null);
-    setCurrentColors(1);
+    setCurrentColors(defaultColorsRef.current);
     setCurrentSizeOption(null);
     setCurrentTableCode(null);
   }, []);
@@ -287,7 +313,7 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
   const handleTechniqueSelect = useCallback((technique: ProductTechnique | null) => {
     setCurrentTechnique(technique);
     if (technique) {
-      setCurrentColors(1);
+      setCurrentColors(technique.maxColors ? Math.min(defaultColorsRef.current, technique.maxColors) : defaultColorsRef.current);
       setCurrentSizeOption(null);
     }
   }, []);
@@ -387,8 +413,8 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
         <ProductStep product={selectedProduct} onSelect={handleProductSelect} />
         {selectedProduct?.priceAvailable === false && <PrecoIndisponivelAlert nome={selectedProduct.name} />}
         <VariantStep visible={visibility.showVariantStep} hasSizes={hasSizes} variants={productVariants} selected={selectedVariant} onSelect={handleVariantSelect} />
-        <EngravingStep product={selectedProduct} visible={visibility.showEngravingStep} hasVariants={hasVariants} mode={mode} engravings={engravings} canAddMore={canAddMore} currentTechnique={currentTechnique} currentColors={currentColors} currentSizeOption={currentSizeOption} onRemove={handleRemoveEngraving} onStartAdd={handleStartAddEngraving} onCancel={handleCancelAddEngraving} onTechniqueSelect={handleTechniqueSelect} onColorsChange={setCurrentColors} onSizeChange={setCurrentSizeOption} onTableCodeChange={setCurrentTableCode} onConfirm={handleConfirmEngraving} />
-        <ResultStep visible={visibility.showResults} product={selectedProduct} hasVariants={hasVariants} engravings={engravings} quantity={quantity} onQuantityChange={setQuantity} onCreateQuote={handleCreateQuote} />
+        <EngravingStep product={selectedProduct} visible={visibility.showEngravingStep} hasVariants={hasVariants} mode={mode} engravings={engravings} canAddMore={canAddMore} currentTechnique={currentTechnique} currentColors={currentColors} currentSizeOption={currentSizeOption} onRemove={handleRemoveEngraving} onStartAdd={handleStartAddEngraving} onCancel={handleCancelAddEngraving} onTechniqueSelect={handleTechniqueSelect} onColorsChange={handleColorsChange} onSizeChange={setCurrentSizeOption} onTableCodeChange={setCurrentTableCode} onConfirm={handleConfirmEngraving} />
+        <ResultStep visible={visibility.showResults} product={selectedProduct} hasVariants={hasVariants} engravings={engravings} quantity={quantity} onQuantityChange={handleQuantityChange} onCreateQuote={handleCreateQuote} />
       </CardContent>
     </Card>
   );
