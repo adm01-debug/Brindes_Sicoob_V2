@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): revoga EXECUTE de anon/PUBLIC nas SECURITY DEFINER de PLB-18/19/27 (#953)",
    "fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)",
    "docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)",
    "fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)",
-   "fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)",
-   "fix(bi): categoria das tendencias setoriais sai do resolver unico do BI (#949)"
+   "fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

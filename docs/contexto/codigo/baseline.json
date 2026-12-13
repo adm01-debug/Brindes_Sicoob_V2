@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9a36ce5946f22feaaee808887814922fa1a8df3c",
+  "commit": "3c17fc05dee30192027432d216c83dae2921e535",
   "branch": "main",
-  "data_commit": "2026-12-13T01:54:59Z",
+  "data_commit": "2026-12-13T02:31:29Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c17fc0",
+    "data": "2026-12-13",
+    "assunto": "fix(db): revoga EXECUTE de anon/PUBLIC nas SECURITY DEFINER de PLB-18/19/27 (#953)"
+   },
    {
     "sha": "9a36ce5",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "3932422",
     "data": "2026-12-12",
     "assunto": "chore(etapa9): arquiva 14 migrations superadas e libera o gate de imutabilidade para arquivamento intacto (recupera #906"
-   },
-   {
-    "sha": "98554cb",
-    "data": "2026-12-12",
-    "assunto": "docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)"
    }
   ],
-  "arquivos_mudados_7d": 1246,
+  "arquivos_mudados_7d": 1247,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5984,
+  "arquivos_total": 5985,
   "arquivos_codigo": 3719,
-  "linhas_codigo": 576257,
+  "linhas_codigo": 576261,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 435,
   "edge_functions": 116,
   "tabelas": 317,
-  "migrations": 716,
+  "migrations": 717,
   "cron_jobs": 48,
   "testes": 1241,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 12,
-   "linhas": 4603
+   "linhas": 4607
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2231
+   "linhas": 2235
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9a36ce5946f22feaaee808887814922fa1a8df3c",
+  "sha": "3c17fc05dee30192027432d216c83dae2921e535",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 02:08 UTC",
-  "files_total": 5983,
-  "code_files": 4479,
-  "code_lines": 652508
+  "generated_at": "2026-12-13 02:52 UTC",
+  "files_total": 5984,
+  "code_files": 4480,
+  "code_lines": 652586
  },
  "version": "1.3.2",
- "facts_hash": "875cf3d86a21cf53",
+ "facts_hash": "00e7b0a98a5bc9c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1782,
    ".tsx": 1675,
-   ".sql": 812,
+   ".sql": 813,
    ".mjs": 172,
    ".py": 76,
    ".cjs": 7,
@@ -61218,6 +61218,7 @@
    "supabase/migrations/20261212310000_kit_share_snapshot.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+   "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -70533,6 +70534,70 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "set_art_attachment_version",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sicoob_order_incident_before_write",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "review_art_attachment",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "assert_sicoob_brand_actor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "grant_sicoob_brand_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "list_sicoob_pending_artworks_for_brand_actor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "revoke_sicoob_brand_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sicoob_actor_has_brand_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
    }
   ],
   "raises": [
@@ -82423,7 +82488,7 @@
   {
    "module": "scripts",
    "files": 198,
-   "lines": 46052,
+   "lines": 46056,
    "tables": [
     "a",
     "admin_audit_log",
@@ -84444,8 +84509,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 716,
-   "lines": 68198,
+   "files": 717,
+   "lines": 68272,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -210721,6 +210786,7 @@
    "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
    "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+   "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -220240,6 +220306,70 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "set_art_attachment_version",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sicoob_order_incident_before_write",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "review_art_attachment",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "assert_sicoob_brand_actor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "grant_sicoob_brand_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "list_sicoob_pending_artworks_for_brand_actor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "revoke_sicoob_brand_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sicoob_actor_has_brand_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
    }
   ],
   "guards": [
@@ -228882,7 +229012,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2231,
+   "lines": 2235,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -298701,6 +298831,11 @@
    "path": "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
    "lines": 74
   },
+  "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql": {
+   "path": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+   "lines": 74,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -317329,10 +317464,20 @@
   }
  },
  "git": {
-  "sha": "9a36ce5946f22feaaee808887814922fa1a8df3c",
+  "sha": "3c17fc05dee30192027432d216c83dae2921e535",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3c17fc0",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(db): revoga EXECUTE de anon/PUBLIC nas SECURITY DEFINER de PLB-18/19/27 (#953)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+    ]
+   },
    {
     "sha": "9a36ce5",
     "date": "2026-12-12",
@@ -317765,26 +317910,12 @@
      "public/manifest.json",
      "public/screenshot-desktop.png"
     ]
-   },
-   {
-    "sha": "dea2444",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)",
-    "files": [
-     "src/hooks/useDiscountApproval.ts",
-     "src/lib/conflict-version-error.ts",
-     "src/lib/edge-function-error.ts",
-     "src/pages/QuoteApprovalPage.tsx",
-     "tests/lib/conflict-version-error.test.ts",
-     "tests/lib/edge-function-error.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
+    8
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -317807,10 +317938,6 @@
     2
    ],
    [
-    "src/pages/QuoteApprovalPage.tsx",
-    2
-   ],
-   [
     "supabase/migrations_archive/README.md",
     2
    ],
@@ -317829,6 +317956,10 @@
    [
     "src/services/QuoteService.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+    1
    ],
    [
     ".github/workflows/ci.yml",
