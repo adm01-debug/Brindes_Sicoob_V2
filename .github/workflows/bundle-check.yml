@@ -12,8 +12,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  escopo:
+    name: Escopo da mudança
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      codigo: ${{ steps.calc.outputs.codigo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci
+      - name: Classificar arquivos alterados
+        id: calc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/escopo-codigo.mjs
+
   bundle-stats:
-    if: github.actor != 'Copilot'
+    needs: escopo
+    if: github.actor != 'Copilot' && needs.escopo.outputs.codigo == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

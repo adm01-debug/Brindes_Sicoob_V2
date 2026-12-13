@@ -36,8 +36,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  escopo:
+    name: Escopo da mudança
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      codigo: ${{ steps.calc.outputs.codigo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci
+      - name: Classificar arquivos alterados
+        id: calc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/escopo-codigo.mjs
+
   transacoes:
-    if: github.actor != 'Copilot'
+    needs: escopo
+    if: github.actor != 'Copilot' && needs.escopo.outputs.codigo == 'true'
     name: Verba e aprovação transacionais
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -73,7 +93,8 @@ jobs:
           python3 scripts/qa/simular-salvamento-orcamento-atomico.py
 
   experiencia:
-    if: github.actor != 'Copilot'
+    needs: escopo
+    if: github.actor != 'Copilot' && needs.escopo.outputs.codigo == 'true'
     name: Entrada e demonstração responsivas
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -159,15 +180,25 @@ jobs:
     # `branches/main/protection`). Se algum dia entrar, esta linha passa a poder
     # liberar merge sem cobertura e precisa ser repensada.
     if: always() && !cancelled() && github.actor != 'Copilot'
-    needs: [transacoes, experiencia]
+    needs: [escopo, transacoes, experiencia]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Consolidar resultado dos contratos Sicoob
         env:
+          RESULTADO_ESCOPO: ${{ needs.escopo.result }}
           RESULTADO_TRANSACOES: ${{ needs.transacoes.result }}
           RESULTADO_EXPERIENCIA: ${{ needs.experiencia.result }}
         run: |
+          if [[ "$RESULTADO_ESCOPO" != "success" ]]; then
+            echo "::error::Classificação de escopo falhou: $RESULTADO_ESCOPO"
+            exit 1
+          fi
+          # PR só de documentação: o escopo pulou os contratos de propósito; `skipped` aqui não é falha.
+          if [[ "$RESULTADO_TRANSACOES" == "skipped" && "$RESULTADO_EXPERIENCIA" == "skipped" ]]; then
+            echo "Escopo sem código (só documentação): contratos Sicoob não se aplicam a esta PR."
+            exit 0
+          fi
           if [[ "$RESULTADO_TRANSACOES" != "success" || "$RESULTADO_EXPERIENCIA" != "success" ]]; then
             echo "::error::Gates Sicoob incompletos: transações=$RESULTADO_TRANSACOES, experiência=$RESULTADO_EXPERIENCIA"
             exit 1
