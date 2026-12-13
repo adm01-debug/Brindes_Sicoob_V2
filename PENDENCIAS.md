@@ -818,3 +818,67 @@ vedada por "diff mínimo, zero churn" e pela regra 8 ("arquitetura").
 
 Decisão pendente: autorizar a troca de `<table>` por grid + reordenação no store, ou arquivar o
 wrapper.
+
+## Importação em massa de produtos — 6 módulos prontos e desligados (medido em 13/12/2026)
+
+Seis arquivos de `src/` existem, exportam e **nenhuma superfície viva os importa**. Confirmado por
+varredura reversa do grafo de imports a partir das entradas (`src/main.tsx`, `src/App.tsx`,
+`src/routes/config/*.ts`), ignorando barrels, no HEAD `c46e916`:
+
+| arquivo | estado |
+|---|---|
+| `src/components/admin/products/BulkImportDialog.tsx` | órfão |
+| `src/components/admin/products/bulk-import/StepUpload.tsx` | órfão |
+| `src/components/admin/products/bulk-import/StepMapping.tsx` | órfão |
+| `src/components/admin/products/bulk-import/StepPreview.tsx` | órfão |
+| `src/components/admin/products/bulk-import/StepComplete.tsx` | órfão |
+| `src/components/admin/products/bulk-import/types.ts` | órfão |
+
+`grep -rn "BulkImportDialog" src/` não devolve nenhum host, e não existe rota de listagem ou
+administração de catálogo onde o botão caberia (as únicas rotas de produto são `/produtos`,
+`/produto/:id`, `/admin/cadastros/produtos/novo` e `/admin/cadastros/produtos/:id`).
+
+### Por que não foi ligado
+
+O fluxo grava pelo `batch-import.ts`, que chama a ponte com `table: 'products'`,
+`operation: 'batch_insert'` (`src/lib/external-db/batch-import.ts:84-90`). Esse destino é o
+**catálogo externo `doufsxqlfjyuvxuezpln`**, que é somente leitura **imposta por código** em duas
+camadas:
+
+- `supabase/functions/_shared/external-read-only.ts:1` — *"Contrato de leitura do catálogo:
+  nenhuma permissão de usuário libera escrita."*
+- `supabase/functions/_shared/external-read-only.ts:5` — `isReadOnlyCatalogRequest` aceita apenas
+  `select`, `ping`, `rpc` e `batch` de selects.
+- `supabase/functions/_shared/external-read-only.ts:22` — o transporte recusa qualquer método que
+  não seja `GET`/`HEAD`.
+- `supabase/functions/external-db-bridge/index.ts:503-505` — devolve `403 CATALOG_READ_ONLY`.
+
+Medição real contra produção (payload vazio de propósito, nada gravado):
+
+```
+invoke external-db-bridge {"table":"products","operation":"batch_insert","data":[]}
+→ HTTP 403 {"error":"CATALOG_READ_ONLY",
+            "message":"O catálogo externo permite somente consultas.",
+            "request_id":"01a26fa3c0fd7e7195a8793fabd195b9"}
+```
+
+No banco oficial `cfmzkthhgliqelozlmwu` **não existe** tabela `products`: há 16 satélites
+(`product_categories`, `product_components`, `product_groups`, `product_sync_logs`,
+`product_views`, `catalog_*`, …), e as 34 leituras de produto espalhadas por 16 arquivos de `src/`
+apontam todas para o catálogo externo.
+
+### Decisão do dono — duas saídas, nenhuma é decisão de agente
+
+1. **Abrir escrita no catálogo externo.** Exige alterar o contrato de `external-read-only.ts`
+   (as duas camadas acima), redeploy do `external-db-bridge` por
+   `deploy-sicoob-functions.yml` e passar a gravar em `doufsxqlfjyuvxuezpln`. Barrado por
+   `AGENTS.md` §Banco ("NÃO escrever no catálogo externo `doufsxqlfjyuvxuezpln` — somente leitura
+   imposta por código") e é remoção deliberada de barreira de segurança.
+2. **Criar `public.products` no banco oficial** com RLS e migrar as 34 leituras + criar a página de
+   administração de catálogo que hoje não existe. É DDL em produção pelo fluxo de
+   `docs/agentes/banco.md` mais mudança de arquitetura — `AGENTS.md` §Fluxo Git manda deixar a PR
+   aberta e chamar o dono.
+
+Sem essa escolha, ligar os 6 módulos entregaria tela que falha com `403` no submit, o que reprova o
+critério de "funcionalidade pronta" do `AGENTS.md`. Por isso ficam registrados aqui, intactos, em
+vez de ligados.
