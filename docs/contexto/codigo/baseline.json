@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b8fb885948793f6e5246e6d7d99e314ed12b65e",
+  "commit": "95c1ee0a6efea6daf2e5acbd53f9595e1aa9d949",
   "branch": "main",
-  "data_commit": "2026-12-13T17:57:56Z",
+  "data_commit": "2026-12-13T16:28:50-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "95c1ee0",
+    "data": "2026-12-13",
+    "assunto": "fix(plb43): usa o status real do pedido Sicoob na conciliacao tripla (#932)"
+   },
    {
     "sha": "6b8fb88",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "73dffd6",
     "data": "2026-12-13",
     "assunto": "docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)"
-   },
-   {
-    "sha": "ddd90fd",
-    "data": "2026-12-13",
-    "assunto": "fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)"
    }
   ],
-  "arquivos_mudados_7d": 1224,
+  "arquivos_mudados_7d": 1222,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5990,
+  "arquivos_total": 5991,
   "arquivos_codigo": 3722,
-  "linhas_codigo": 577409,
+  "linhas_codigo": 577438,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 436,
   "edge_functions": 116,
   "tabelas": 317,
-  "migrations": 717,
+  "migrations": 718,
   "cron_jobs": 48,
   "testes": 1243,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 13,
-   "linhas": 4831
+   "linhas": 4835
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -844,7 +844,7 @@
   },
   "src/lib": {
    "arquivos": 194,
-   "linhas": 25420
+   "linhas": 25433
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -984,7 +984,7 @@
   },
   "tests/lib": {
    "arquivos": 125,
-   "linhas": 12837
+   "linhas": 12849
   },
   "tests/load": {
    "arquivos": 1,
@@ -1130,7 +1130,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2235
+   "linhas": 2239
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

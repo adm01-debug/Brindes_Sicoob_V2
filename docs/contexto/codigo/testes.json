@@ -7425,11 +7425,11 @@
   {
    "arquivo": "tests/lib/budget-close-blockers.test.ts",
    "tipo": "unit",
-   "linhas": 55,
+   "linhas": 67,
    "testa": [
     "src/lib/sicoob/budgetCloseBlockers.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "tests/lib/build-custom-kit-insert.test.ts",

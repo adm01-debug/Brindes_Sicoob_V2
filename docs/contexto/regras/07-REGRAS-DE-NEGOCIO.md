@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b8fb88594` · branch `main` · 2026-12-13 18:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c1ee0a6e` · branch `main` · 2026-12-13 19:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -894,7 +894,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_web_vitals_summary` | Access denied: admin only | `supabase/migrations/20260417170750_40444ea3-f73b-48ab-b056-23f1624bef26.sql` |
 | `_rls_test_as` | forbidden | `supabase/migrations/20260426130639_eb1f50ad-de51-4942-95a7-e7f8b03f59d8.sql` |
 | `finish_inbound_webhook_event` | Resultado inválido para evento de entrada: % | `supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql` |
-| `sicoob_budget_close_blockers` | Sem permissao para conferir os bloqueios da verba do PA %. | `supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql` |
+| `sicoob_budget_close_blockers` | Sem permissao para conferir os bloqueios da verba do PA %. | `supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/schema-baseline.sql` |
@@ -6320,7 +6320,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8918 testes em 1026 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8919 testes em 1026 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -7136,4 +7136,4 @@ _nenhum item encontrado_
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
 | trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
 | O orcamento ja esta gravado: ir para o detalhe nao perde nada e nao pode | `src/hooks/useQuoteBuilderState.ts` |
-| … +563 linhas — lista completa em `context.json` | |
+| … +564 linhas — lista completa em `context.json` | |

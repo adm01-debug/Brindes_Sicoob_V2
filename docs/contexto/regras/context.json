@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b8fb885948793f6e5246e6d7d99e314ed12b65e",
+  "sha": "95c1ee0a6efea6daf2e5acbd53f9595e1aa9d949",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 18:01 UTC",
-  "files_total": 5989,
-  "code_files": 4483,
-  "code_lines": 653734
+  "generated_at": "2026-12-13 19:41 UTC",
+  "files_total": 5990,
+  "code_files": 4484,
+  "code_lines": 653972
  },
  "version": "1.3.2",
- "facts_hash": "62064cb28f86abd3",
+ "facts_hash": "940c0f1b77a0d5cc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1784,
    ".tsx": 1675,
-   ".sql": 813,
+   ".sql": 814,
    ".mjs": 173,
    ".py": 76,
    ".cjs": 7,
@@ -49714,10 +49714,10 @@
     "args": "p_pa_id uuid, p_ano int, p_mes int",
     "returns": "TABLE (motivo text, pedidos int, valor numeric)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NOT public.user_can_access_pa(p_pa_id) THEN RAISE EXCEPTION 'Sem permissao para conferir os bloqueios da verba do PA %.', p_pa_id; END IF; RETURN QUERY SELECT 'verba_divergente'::text, 1, ABS(a.discrepancia) FROM public.sicoob_budget_audit a WHERE a.pa_id = p_pa_id AND a.ano = p_ano AND a.mes = p_mes AND ABS(COALESCE(a.discrepancia, 0)) > 0.005 UNION ALL SELECT 'pedido_entregue_sem_documento_fiscal', COUNT(*)::int, COALESCE(SUM(s.total_amount), 0) FROM public.sicoob_order_settlement_audit s WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes AND s.status IN ('entregue', 'concluido') AND NOT s.documento_ok HAVING COUNT(*) > 0 UNION ALL SELECT 'recebimento_parcial_sem_quitacao …",
+    "body": "BEGIN IF NOT public.user_can_access_pa(p_pa_id) THEN RAISE EXCEPTION 'Sem permissao para conferir os bloqueios da verba do PA %.', p_pa_id; END IF; RETURN QUERY SELECT 'verba_divergente'::text, 1, ABS(a.discrepancia) FROM public.sicoob_budget_audit a WHERE a.pa_id = p_pa_id AND a.ano = p_ano AND a.mes = p_mes AND ABS(COALESCE(a.discrepancia, 0)) > 0.005 UNION ALL SELECT 'pedido_entregue_sem_documento_fiscal', COUNT(*)::int, COALESCE(SUM(s.total_amount), 0) FROM public.sicoob_order_settlement_audit s WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes AND s.status IN ('delivered', 'completed') AND NOT s.documento_ok HAVING COUNT(*) > 0 UNION ALL SELECT 'recebimento_parcial_sem_quitaca …",
     "raises": [
      "Sem permissao para conferir os bloqueios da verba do PA %."
     ],
@@ -60497,7 +60497,7 @@
    },
    "sicoob_order_settlement_audit": {
     "body": "WITH faturamento AS ( SELECT i.order_id, SUM(COALESCE(i.amount, 0)) AS valor_faturado FROM public.sicoob_order_invoices i GROUP BY i.order_id ), pagamento AS ( SELECT p.order_id, SUM(CASE WHEN p.status = 'paid' THEN p.amount ELSE 0 END) AS valor_pago, SUM(CASE WHEN p.status IN ('pending', 'overdue') THEN p.amount ELSE 0 END) AS valor_pendente FROM public.sicoob_order_payments p GROUP BY p.order_id ), recebimento AS ( SELECT oi.order_id, SUM(a.quantity) AS quantidade_alocada, SUM(a.received_quantity) AS quantidade_recebida, SUM(a.damaged_quantity) AS quantidade_avariada, SUM(a.missing_quantity) …",
-    "src": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql"
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
    }
   },
   "sources": [
@@ -61215,6 +61215,7 @@
    "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
    "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
    "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
+   "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
    "supabase/migrations/20261212310000_kit_share_snapshot.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
@@ -70530,6 +70531,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "sicoob_order_settlement_audit",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_settlement_audit",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_budget_close_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_budget_close_competence",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_budget_close_blockers",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_budget_close_blockers",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "quote_respects_pa_alcada",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -70649,7 +70698,7 @@
    {
     "function": "sicoob_budget_close_blockers",
     "msg": "Sem permissao para conferir os bloqueios da verba do PA %.",
-    "src": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql"
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -82494,7 +82543,7 @@
   {
    "module": "scripts",
    "files": 199,
-   "lines": 46280,
+   "lines": 46284,
    "tables": [
     "a",
     "admin_audit_log",
@@ -83385,7 +83434,7 @@
   {
    "module": "src/lib",
    "files": 194,
-   "lines": 25420,
+   "lines": 25433,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -84515,8 +84564,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 717,
-   "lines": 68272,
+   "files": 718,
+   "lines": 68481,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -84634,7 +84683,7 @@
   {
    "module": "tests",
    "files": 985,
-   "lines": 118790,
+   "lines": 118802,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -102850,6 +102899,10 @@
    {
     "file": "src/lib/security/sanitize-error.ts",
     "text": "* Regra de ouro: para qualquer falha de autorização/credencial, mostre"
+   },
+   {
+    "file": "src/lib/sicoob/budgetCloseBlockers.ts",
+    "text": "em valor_pago nao pode aparecer duas vezes."
    },
    {
     "file": "src/lib/sicoob/campaignTimeline.ts",
@@ -164305,6 +164358,10 @@
    },
    {
     "file": "tests/lib/budget-close-blockers.test.ts",
+    "name": "mede a pendencia pelo que falta pagar, sem contar parcela vencida duas vezes"
+   },
+   {
+    "file": "tests/lib/budget-close-blockers.test.ts",
     "name": "resume lista vazia sem quebrar"
    },
    {
@@ -200302,10 +200359,10 @@
     "args": "p_pa_id uuid, p_ano int, p_mes int",
     "returns": "TABLE (motivo text, pedidos int, valor numeric)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NOT public.user_can_access_pa(p_pa_id) THEN RAISE EXCEPTION 'Sem permissao para conferir os bloqueios da verba do PA %.', p_pa_id; END IF; RETURN QUERY SELECT 'verba_divergente'::text, 1, ABS(a.discrepancia) FROM public.sicoob_budget_audit a WHERE a.pa_id = p_pa_id AND a.ano = p_ano AND a.mes = p_mes AND ABS(COALESCE(a.discrepancia, 0)) > 0.005 UNION ALL SELECT 'pedido_entregue_sem_documento_fiscal', COUNT(*)::int, COALESCE(SUM(s.total_amount), 0) FROM public.sicoob_order_settlement_audit s WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes AND s.status IN ('entregue', 'concluido') AND NOT s.documento_ok HAVING COUNT(*) > 0 UNION ALL SELECT 'recebimento_parcial_sem_quitacao …",
+    "body": "BEGIN IF NOT public.user_can_access_pa(p_pa_id) THEN RAISE EXCEPTION 'Sem permissao para conferir os bloqueios da verba do PA %.', p_pa_id; END IF; RETURN QUERY SELECT 'verba_divergente'::text, 1, ABS(a.discrepancia) FROM public.sicoob_budget_audit a WHERE a.pa_id = p_pa_id AND a.ano = p_ano AND a.mes = p_mes AND ABS(COALESCE(a.discrepancia, 0)) > 0.005 UNION ALL SELECT 'pedido_entregue_sem_documento_fiscal', COUNT(*)::int, COALESCE(SUM(s.total_amount), 0) FROM public.sicoob_order_settlement_audit s WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes AND s.status IN ('delivered', 'completed') AND NOT s.documento_ok HAVING COUNT(*) > 0 UNION ALL SELECT 'recebimento_parcial_sem_quitaca …",
     "raises": [
      "Sem permissao para conferir os bloqueios da verba do PA %."
     ],
@@ -200707,7 +200764,7 @@
    {
     "function": "sicoob_budget_close_blockers",
     "msg": "Sem permissao para conferir os bloqueios da verba do PA %.",
-    "src": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql"
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -201772,7 +201829,7 @@
    },
    "sicoob_order_settlement_audit": {
     "body": "WITH faturamento AS ( SELECT i.order_id, SUM(COALESCE(i.amount, 0)) AS valor_faturado FROM public.sicoob_order_invoices i GROUP BY i.order_id ), pagamento AS ( SELECT p.order_id, SUM(CASE WHEN p.status = 'paid' THEN p.amount ELSE 0 END) AS valor_pago, SUM(CASE WHEN p.status IN ('pending', 'overdue') THEN p.amount ELSE 0 END) AS valor_pendente FROM public.sicoob_order_payments p GROUP BY p.order_id ), recebimento AS ( SELECT oi.order_id, SUM(a.quantity) AS quantidade_alocada, SUM(a.received_quantity) AS quantidade_recebida, SUM(a.damaged_quantity) AS quantidade_avariada, SUM(a.missing_quantity) …",
-    "src": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql"
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
    }
   },
   "pagination": [
@@ -220449,6 +220506,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "sicoob_order_settlement_audit",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_settlement_audit",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_budget_close_competence",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_budget_close_competence",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_budget_close_blockers",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_budget_close_blockers",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "quote_respects_pa_alcada",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -229159,7 +229264,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2235,
+   "lines": 2239,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -271585,7 +271690,7 @@
   },
   "src/lib/sicoob/budgetCloseBlockers.ts": {
    "path": "src/lib/sicoob/budgetCloseBlockers.ts",
-   "lines": 73,
+   "lines": 86,
    "exports": [
     "interface BudgetCloseBlocker",
     "function rotuloBloqueio",
@@ -271593,6 +271698,9 @@
     "function isFechamentoBloqueado",
     "interface ConciliacaoResumo",
     "function resumoConciliacao"
+   ],
+   "rule_comments": [
+    "em valor_pago nao pode aparecer duas vezes."
    ],
    "doc": "PLB-43 - vocabulario da conciliacao tripla. O banco devolve os motivos de bloqueio em codigo (migration 20261212240000); a tela mostra o rotulo."
   },
@@ -299027,6 +299135,10 @@
    "path": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
    "lines": 24
   },
+  "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql": {
+   "path": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+   "lines": 209
+  },
   "supabase/migrations/20261212310000_kit_share_snapshot.sql": {
    "path": "supabase/migrations/20261212310000_kit_share_snapshot.sql",
    "lines": 24
@@ -309743,7 +309855,7 @@
   },
   "tests/lib/budget-close-blockers.test.ts": {
    "path": "tests/lib/budget-close-blockers.test.ts",
-   "lines": 55,
+   "lines": 67,
    "is_test": true,
    "tests": [
     "vocabulario da conciliacao tripla (PLB-43)",
@@ -309751,6 +309863,7 @@
     "traduz o estado de recebimento",
     "reconhece a trava de fechamento pelo codigo e pela marca da mensagem",
     "resume quitados, pendencias e valor ainda nao pago",
+    "mede a pendencia pelo que falta pagar, sem contar parcela vencida duas vezes",
     "resume lista vazia sem quebrar"
    ]
   },
@@ -317715,10 +317828,22 @@
   }
  },
  "git": {
-  "sha": "6b8fb885948793f6e5246e6d7d99e314ed12b65e",
+  "sha": "95c1ee0a6efea6daf2e5acbd53f9595e1aa9d949",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "95c1ee0",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(plb43): usa o status real do pedido Sicoob na conciliacao tripla (#932)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/lib/sicoob/budgetCloseBlockers.ts",
+     "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+     "tests/lib/budget-close-blockers.test.ts"
+    ]
+   },
    {
     "sha": "6b8fb88",
     "date": "2026-12-13",
@@ -318020,21 +318145,16 @@
     "files": [
      "docs/execucao/auditoria-branches-orfas-2026-12-12.md"
     ]
-   },
-   {
-    "sha": "96f7a1b",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): reclassifica itens do indice 11-29 medidos em producao (13/12) (#946)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/reclassificacao-2026-12-13.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     6
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
    ],
    [
     "PENDENCIAS.md",
@@ -318047,6 +318167,18 @@
    [
     "src/components/products/customization/ConfigurationPanelV6.tsx",
     2
+   ],
+   [
+    "src/lib/sicoob/budgetCloseBlockers.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+    1
+   ],
+   [
+    "tests/lib/budget-close-blockers.test.ts",
+    1
    ],
    [
     "src/components/cart/CartHeaderButton.tsx",
@@ -318094,22 +318226,6 @@
    ],
    [
     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
-    1
-   ],
-   [
-    "src/services/sicoob/paBudgetCloseService.ts",
-    1
-   ],
-   [
-    "tests/sicoob/pa-budget-reconcile.test.ts",
-    1
-   ],
-   [
-    "docs/order-workflow.md",
-    1
-   ],
-   [
-    "tests/constants/order-status-transitions.test.ts",
     1
    ]
   ]
