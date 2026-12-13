@@ -33,6 +33,14 @@
       "reason": "Chamado direto pelo job de cobertura de .github/workflows/ci.yml; o dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-prova-restore-banco",
+      "kind": "legacy",
+      "files": ["scripts/db/test-restore.mjs"],
+      "manual": ["node", "scripts/db/test-restore.mjs"],
+      "triggers": ["manual"],
+      "reason": "Prova de restore executada a mao conforme docs/RUNBOOKS/DATABASE_RESTORE.md; precisa de um Postgres descartavel, entao nao roda em CI."
+    },
+    {
       "id": "legacy-provision-webhook-dispatcher-secret",
       "kind": "legacy",
       "files": ["scripts/provision-webhook-dispatcher-secret.mjs"],
