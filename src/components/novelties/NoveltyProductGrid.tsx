@@ -96,8 +96,10 @@ function matchesSearch(product: Novelty, query: string) {
 
 function matchesPeriod(product: Novelty, period: NoveltyPeriod) {
   if (period === "all") return true;
-  const elapsedDays = Math.floor((Date.now() - new Date(product.detected_at).getTime()) / 86400000);
-  return elapsedDays <= Number(period);
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const periodStart = todayStart - (Number(period) - 1) * 86400000;
+  return new Date(product.detected_at).getTime() >= periodStart;
 }
 
 interface NoveltyFilters {
