@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c17fc05dee30192027432d216c83dae2921e535",
+  "commit": "96049bdbd5a17c28458a781264a5013c2f2bdd96",
   "branch": "main",
-  "data_commit": "2026-12-13T02:31:29Z",
+  "data_commit": "2026-12-13T03:12:25Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "96049bd",
+    "data": "2026-12-13",
+    "assunto": "feat(nav): adiciona Gestão de Compras ao menu do gestor (#954)"
+   },
    {
     "sha": "3c17fc0",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "a4cbc00",
     "data": "2026-12-12",
     "assunto": "infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)"
-   },
-   {
-    "sha": "3932422",
-    "data": "2026-12-12",
-    "assunto": "chore(etapa9): arquiva 14 migrations superadas e libera o gate de imutabilidade para arquivamento intacto (recupera #906"
    }
   ],
   "arquivos_mudados_7d": 1247,
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -316,11 +316,11 @@
  "contagens": {
   "arquivos_total": 5985,
   "arquivos_codigo": 3719,
-  "linhas_codigo": 576261,
+  "linhas_codigo": 576267,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 134,
+  "itens_menu": 135,
   "modulos": 148,
   "componentes": 1249,
   "hooks": 435,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1197,
-   "linhas": 180850
+   "linhas": 180856
   },
   "src/constants": {
    "arquivos": 3,
@@ -1178,7 +1178,7 @@
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 857
+   "linhas": 863
   },
   {
    "arquivo": "src/data/mockData.ts",

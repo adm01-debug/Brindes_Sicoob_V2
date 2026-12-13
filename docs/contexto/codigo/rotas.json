@@ -5,7 +5,7 @@
   "urls": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 134,
+  "itens_menu": 135,
   "lazy": 85
  },
  "urls": [
@@ -15110,6 +15110,20 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/quote/QuickQuoteFAB.tsx",
    "resolve_para": null
+  },
+  {
+   "rotulo": "Gestão de Compras",
+   "destino": "/gestor/compras",
+   "grupo": null,
+   "papeis": [
+    "comprador_singular",
+    "dev",
+    "gestor_compras",
+    "supervisor"
+   ],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/GestorCompras.tsx"
   },
   {
    "rotulo": "Gestão de Orçamentos",

@@ -2685,6 +2685,15 @@
     ]
    },
    {
+    "rotulo": "Gestão de Compras",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
     "rotulo": "Gestão Singular",
     "papeis": [
      "comprador_singular",
