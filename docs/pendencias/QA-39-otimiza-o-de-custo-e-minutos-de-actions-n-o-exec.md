@@ -35,7 +35,7 @@ Os 13 checks obrigatórios da `main` dependem desses mesmos workflows, então se
 
 ## O que falta (auditoria)
 
-1. Gate de escopo por PR: um job `escopo` de poucos segundos que decide se a mudança toca código; os jobs pesados passam a devolver `skipped` em segundos (o nome do check obrigatório continua sendo publicado, então nada deixa de reportar) para PR só de documentação.
+1. ~~Gate de escopo por PR~~ **IMPLEMENTADO** na PR #977 (`scripts/ci/escopo-codigo.mjs` + job `escopo` em `ci.yml`, `sicoob-ci.yml`, `e2e.yml`, `lighthouse.yml`, `bundle-check.yml`): PR só de `docs/**` e `*.md` devolve os checks obrigatórios como `skipped` em ~1 min; qualquer dúvida (evento != PR, compare com erro, truncado, job quebrado) mantém a suíte completa. Aguarda merge — é regra 8.
 2. Build compartilhado: `npm ci` + `npm run build` uma vez e artefato reusado por Qualidade contínua, Bundle e E2E. `ci.yml` sozinho é 45% do custo medido.
 3. E2E completo por label ou noturno, em vez de toda PR.
 4. Meta de custo documentada e alerta quando o consumo mensal passar do limite acordado.
@@ -43,7 +43,8 @@ Os 13 checks obrigatórios da `main` dependem desses mesmos workflows, então se
 
 ## Camadas afetadas
 
-- `.github/workflows/**` — todos os itens acima são regra 8: PR de workflow, decisão do dono
+- `.github/workflows/**` — itens 2–4 são regra 8: PR de workflow, decisão do dono
+- `scripts/ci/escopo-codigo.mjs` — classificador do item 1; roda só com `node`, sem dependência nova
 
 ## Regras de negocio
 
@@ -66,4 +67,4 @@ Os 13 checks obrigatórios da `main` dependem desses mesmos workflows, então se
 
 ## Estado final
 
-- PARCIAL — causa medida com precisão e plano fechado; otimização bloqueada pela fatura do Actions.
+- PARCIAL — causa medida com precisão; item 1 (gate de escopo) implementado e verificado em PR #977, aguardando merge; itens 2–5 pendentes, com o restante da validação bloqueado pela fatura do Actions.
