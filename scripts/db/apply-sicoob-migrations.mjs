@@ -609,7 +609,7 @@ const TARGETS = [
     sha256: "b04c7dcdc1780f785aedb821c30fe3c91b33da395ff0e31e38a3021fe77ce63f",
   },
   {
-    file: "supabase/migrations/20261213160000_plb18_arte_por_item.sql",
+    file: "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
     sha256: "f9dd63b400c9521a165aa9f7ec7b2d3a9f259ed602397c1fce9a7af5661f7b5f",
   },
   {
