@@ -8887,8 +8887,10 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/pricing/simulator/ProductSearch.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {
@@ -9532,8 +9534,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/pricing/ProductPriceSimulator.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {
@@ -9857,8 +9861,10 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/personalization/TechniqueSLACard.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {

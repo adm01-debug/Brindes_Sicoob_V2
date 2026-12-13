@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2479,
- "arestas": 10212,
+ "arestas": 10218,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 562
+   "importado_por": 563
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -333,7 +333,6 @@
   "src/components/navigation/FlowProgressBar.tsx",
   "src/components/novelties/NoveltiesSection.tsx",
   "src/components/onboarding/index.ts",
-  "src/components/personalization/ThemeCustomization.tsx",
   "src/components/personalization/index.ts",
   "src/components/pricing/index.ts",
   "src/components/product-registration/index.ts",
@@ -365,11 +364,8 @@
   "src/hooks/useProdutoPersonalizacao.ts",
   "src/hooks/useProdutoRamoAtividade.ts",
   "src/hooks/useQuotes.ts",
-  "src/hooks/useRecentProducts.ts",
   "src/hooks/useRecentlyViewed.ts",
-  "src/hooks/useSimulatorPreferences.ts",
   "src/hooks/useTechniquePricingOptions.ts",
-  "src/hooks/useTechniqueRecommendations.ts",
   "src/integrations/lovable/index.ts",
   "src/lib/export-collection-pdf.ts",
   "src/lib/feature-flags.ts",
@@ -381,7 +377,7 @@
   {
    "modulo": "hooks",
    "depende_de": 52,
-   "importado_por": 75
+   "importado_por": 76
   },
   {
    "modulo": "lib",

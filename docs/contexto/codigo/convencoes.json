@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(personalizacao): busca e filtros de prazo e custo nas tecnicas de gravacao (#959)",
-   "feat(produto): rotacao e zoom por duplo-clique na galeria do produto (#958)",
-   "feat(personalizacao): exibe prazo de producao da gravacao no painel de preco (#957)",
-   "feat(novidades): filtro de período de chegada na grade de novidades (#956)",
-   "feat(personalizacao): exibe aviso de redirecionamento de área no preço (#955)"
+   "feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)",
+   "feat(simulador): lista de produtos recentes na busca do simulador (#961)",
+   "docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)",
+   "feat(simulador-personalizacao): liga os controles de skin do resultado (#962)",
+   "feat(personalizacao): marca as tecnicas recomendadas para o produto em tela (#963)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -5899,9 +5899,11 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/useTechniqueRecommendations.ts",
    "src/lib/external-db/index.ts",
    "src/lib/utils.ts",
-   "src/types/external-db.ts"
+   "src/types/external-db.ts",
+   "src/types/simulation.ts"
   ],
   "src/components/personalization/TechniqueSelector.tsx": [
    "src/components/ui/badge.tsx",
@@ -5940,6 +5942,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/hooks/useSimulatorPreferences.ts",
    "src/lib/external-db/index.ts",
    "src/lib/utils.ts"
   ],
@@ -6028,7 +6031,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useExternalSimulator.ts"
+   "src/hooks/useExternalSimulator.ts",
+   "src/hooks/useRecentProducts.ts"
   ],
   "src/components/pricing/simulator/ProductVariantSelector.tsx": [
    "src/components/ui/badge.tsx",
@@ -11207,10 +11211,12 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/PersonalizationSimulator.tsx": [
+   "src/components/personalization/ThemeCustomization.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx"
+   "src/components/ui/label.tsx",
+   "src/lib/utils.ts"
   ],
   "src/pages/PriceSimulatorPage.tsx": [
    "src/components/pricing/ProductPriceSimulator.tsx",

@@ -12011,6 +12011,7 @@
     "useSupplierComparison",
     "useSupplierNames",
     "useSupplierPriceTiers",
+    "useTechniqueRecommendations",
     "useToast",
     "useTrackViewedProduct",
     "useUpsertFreshnessOverride",
@@ -12063,6 +12064,7 @@
     "useStockVelocity",
     "useSupplierComparison",
     "useSupplierNames",
+    "useTechniqueRecommendations",
     "useToast",
     "useUpsertFreshnessOverride",
     "useUserProfile",
@@ -12108,7 +12110,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 196
+   "arquivos_puxados": 201
   },
   {
    "protegida": true,
@@ -13810,7 +13812,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 8
+   "arquivos_puxados": 11
   },
   {
    "protegida": true,
@@ -13824,9 +13826,12 @@
    "arquivo": "src/pages/PriceSimulatorPage.tsx",
    "definida_em": "src/routes/config/tools.ts",
    "hooks": [
+    "useAuth",
+    "useAuthAAL",
     "useCallback",
     "useCategoriasTecnicas",
     "useCmsConfig",
+    "useContext",
     "useCustomizationPriceLegacy",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -13850,6 +13855,9 @@
     "useProductPrintAreasV2",
     "useQuery",
     "useQueryClient",
+    "useRecentProducts",
+    "useRef",
+    "useSimulatorPreferences",
     "useState",
     "useSyncExternalStore",
     "useTabelaPorCodigo",
@@ -13865,9 +13873,13 @@
     "useTecnicaMutations",
     "useTecnicasList",
     "useTecnicasResumo",
-    "useTecnicasUnificadas"
+    "useTecnicasUnificadas",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
     "useCategoriasTecnicas",
     "useCmsConfig",
     "useCustomizationPriceLegacy",
@@ -13887,6 +13899,8 @@
     "usePrintAreas",
     "useProductPrintAreas",
     "useProductPrintAreasV2",
+    "useRecentProducts",
+    "useSimulatorPreferences",
     "useTabelaPorCodigo",
     "useTabelaPrecoPorCodigo",
     "useTabelasPorTecnica",
@@ -13900,22 +13914,32 @@
     "useTecnicaMutations",
     "useTecnicasList",
     "useTecnicasResumo",
-    "useTecnicasUnificadas"
+    "useTecnicasUnificadas",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "tabelas": [
-    "cms_config"
+    "cms_config",
+    "profiles",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
+    "log-login-attempt",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "manager"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 137
   },
   {
    "protegida": false,

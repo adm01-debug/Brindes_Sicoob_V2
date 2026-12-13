@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1249,
- "orfaos": 28,
+ "orfaos": 27,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -11238,9 +11238,11 @@
     "TechniqueSLACard"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 261,
    "dominio": "components/personalization",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useTechniqueRecommendations"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -11258,8 +11260,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/presentation/PresentationMode.tsx",
@@ -11340,9 +11342,11 @@
     "ProductPriceSimulator"
    ],
    "export_default": "ProductPriceSimulator",
-   "linhas": 398,
+   "linhas": 424,
    "dominio": "components/pricing",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSimulatorPreferences"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -11431,10 +11435,11 @@
     "ProductSearch"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 176,
    "dominio": "components/pricing",
    "hooks_locais": [
-    "useExternalProductSearch"
+    "useExternalProductSearch",
+    "useRecentProducts"
    ],
    "tabelas": [],
    "edges": [],
@@ -18830,7 +18835,7 @@
     "PersonalizationSimulator"
    ],
    "export_default": "PersonalizationSimulator",
-   "linhas": 81,
+   "linhas": 111,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -18942,7 +18947,7 @@
     "ProductDetail"
    ],
    "export_default": "ProductDetail",
-   "linhas": 488,
+   "linhas": 490,
    "dominio": "pages",
    "hooks_locais": [
     "useFavoritesStore",

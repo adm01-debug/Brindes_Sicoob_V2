@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "39bd6c4248435c5f50c6d5f89b55277808090f74",
+  "commit": "dd706987c2058a21dce95166504dcbdb7bd56d91",
   "branch": "main",
-  "data_commit": "2026-12-13T04:55:45Z",
+  "data_commit": "2026-12-13T07:25:19Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "dd70698",
+    "data": "2026-12-13",
+    "assunto": "feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)"
+   },
+   {
+    "sha": "f6a8086",
+    "data": "2026-12-13",
+    "assunto": "feat(simulador): lista de produtos recentes na busca do simulador (#961)"
+   },
+   {
+    "sha": "6eb9780",
+    "data": "2026-12-13",
+    "assunto": "docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)"
+   },
+   {
+    "sha": "242e1c7",
+    "data": "2026-12-13",
+    "assunto": "feat(simulador-personalizacao): liga os controles de skin do resultado (#962)"
+   },
+   {
+    "sha": "36ef3eb",
+    "data": "2026-12-13",
+    "assunto": "feat(personalizacao): marca as tecnicas recomendadas para o produto em tela (#963)"
+   },
    {
     "sha": "39bd6c4",
     "data": "2026-12-13",
@@ -106,34 +131,9 @@
     "sha": "6d8d0f4",
     "data": "2026-12-12",
     "assunto": "chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)"
-   },
-   {
-    "sha": "da4f0e3",
-    "data": "2026-12-12",
-    "assunto": "feat(kit): congela a composicao do kit no link de apresentacao (PLA-T067) (#934)"
-   },
-   {
-    "sha": "c9f0d35",
-    "data": "2026-12-12",
-    "assunto": "feat(db): baseline de schema versionado do banco oficial (DB-01/PLC-24) (#931)"
-   },
-   {
-    "sha": "bf4c2fa",
-    "data": "2026-12-12",
-    "assunto": "chore(integracao): reune as 10 PRs da fila numa branch unica (stack destravada) (#923)"
-   },
-   {
-    "sha": "33223a9",
-    "data": "2026-12-12",
-    "assunto": "chore(pr): restaura o template de pull request removido pelo #771 (#930)"
-   },
-   {
-    "sha": "6b8d141",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)"
    }
   ],
-  "arquivos_mudados_7d": 1251,
+  "arquivos_mudados_7d": 1255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 139
+    "mudancas": 135
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 91
+    "mudancas": 90
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 83
+    "mudancas": 79
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": ".github/workflows/e2e.yml",
     "mudancas": 5
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/agentes/servicos.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5985,
   "arquivos_codigo": 3719,
-  "linhas_codigo": 576414,
+  "linhas_codigo": 576556,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1197,
-   "linhas": 181003
+   "linhas": 181113
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 219,
-   "linhas": 58208
+   "linhas": 58240
   },
   "src/routes": {
    "arquivos": 9,
@@ -1487,7 +1487,6 @@
    "src/components/navigation/DynamicBreadcrumbs.tsx",
    "src/components/navigation/FlowProgressBar.tsx",
    "src/components/novelties/NoveltiesSection.tsx",
-   "src/components/personalization/ThemeCustomization.tsx",
    "src/components/products/KitVisualComposition.tsx",
    "src/components/products/ProductVariations.tsx",
    "src/components/quotes/ClientPicker.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "39bd6c4248435c5f50c6d5f89b55277808090f74",
+  "sha": "dd706987c2058a21dce95166504dcbdb7bd56d91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 07:21 UTC",
+  "generated_at": "2026-12-13 07:40 UTC",
   "files_total": 5984,
   "code_files": 4480,
-  "code_lines": 652739
+  "code_lines": 652881
  },
  "version": "1.3.2",
- "facts_hash": "c3ec9e0b6a728dce",
+ "facts_hash": "001f5c1422bae33e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72970,7 +72970,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 8
+    "deps_count": 11
    },
    {
     "path": "",
@@ -72978,6 +72978,7 @@
     "component": "PriceSimulatorPage",
     "tables_transitive": [
      "cms_config",
+     "profiles",
      "seller_cart_items",
      "seller_carts",
      "system_settings",
@@ -72992,7 +72993,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 135
+    "deps_count": 138
    },
    {
     "path": "",
@@ -73024,7 +73025,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 189
+    "deps_count": 194
    },
    {
     "path": "",
@@ -74316,7 +74317,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 160
+    "deps_count": 163
    },
    {
     "path": "",
@@ -82727,7 +82728,7 @@
   {
    "module": "src/components",
    "files": 1197,
-   "lines": 181003,
+   "lines": 181113,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83548,7 +83549,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 58208,
+   "lines": 58240,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -246688,7 +246689,7 @@
   },
   "src/components/personalization/TechniqueSLACard.tsx": {
    "path": "src/components/personalization/TechniqueSLACard.tsx",
-   "lines": 221,
+   "lines": 261,
    "exports": [
     "function TechniqueSLACard"
    ],
@@ -246779,7 +246780,7 @@
   },
   "src/components/pricing/ProductPriceSimulator.tsx": {
    "path": "src/components/pricing/ProductPriceSimulator.tsx",
-   "lines": 398,
+   "lines": 424,
    "exports": [
     "function ProductPriceSimulator"
    ],
@@ -246954,7 +246955,7 @@
   },
   "src/components/pricing/simulator/ProductSearch.tsx": {
    "path": "src/components/pricing/simulator/ProductSearch.tsx",
-   "lines": 132,
+   "lines": 176,
    "exports": [
     "function ProductSearch"
    ]
@@ -273056,7 +273057,7 @@
   },
   "src/pages/PersonalizationSimulator.tsx": {
    "path": "src/pages/PersonalizationSimulator.tsx",
-   "lines": 81,
+   "lines": 111,
    "exports": [
     "function PersonalizationSimulator"
    ],
@@ -273079,7 +273080,7 @@
   },
   "src/pages/ProductDetail.tsx": {
    "path": "src/pages/ProductDetail.tsx",
-   "lines": 488,
+   "lines": 490,
    "exports": [
     "function ProductDetail"
    ],
@@ -317497,10 +317498,56 @@
   }
  },
  "git": {
-  "sha": "39bd6c4248435c5f50c6d5f89b55277808090f74",
+  "sha": "dd706987c2058a21dce95166504dcbdb7bd56d91",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "dd70698",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)",
+    "files": [
+     "src/components/pricing/ProductPriceSimulator.tsx"
+    ]
+   },
+   {
+    "sha": "f6a8086",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(simulador): lista de produtos recentes na busca do simulador (#961)",
+    "files": [
+     "src/components/pricing/simulator/ProductSearch.tsx"
+    ]
+   },
+   {
+    "sha": "6eb9780",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)",
+    "files": [
+     "PENDENCIAS.md"
+    ]
+   },
+   {
+    "sha": "242e1c7",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(simulador-personalizacao): liga os controles de skin do resultado (#962)",
+    "files": [
+     "src/pages/PersonalizationSimulator.tsx"
+    ]
+   },
+   {
+    "sha": "36ef3eb",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(personalizacao): marca as tecnicas recomendadas para o produto em tela (#963)",
+    "files": [
+     "src/components/personalization/TechniqueSLACard.tsx",
+     "src/pages/ProductDetail.tsx"
+    ]
+   },
    {
     "sha": "39bd6c4",
     "date": "2026-12-13",
@@ -317842,76 +317889,16 @@
     "files": [
      "supabase/migrations_archive/2026/20261201210000_revogar_public_get_industry_top_products.sql"
     ]
-   },
-   {
-    "sha": "1102e29",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(c44): policies de entity_versions sem auth.uid() cru (#928)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261212280000_c44_entity_versions_policies.sql"
-    ]
-   },
-   {
-    "sha": "3fa0010",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
-     "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-    ]
-   },
-   {
-    "sha": "0c10ff1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)",
-    "files": [
-     "src/services/QuoteService.ts",
-     "tests/services/quoteUpdateRpcFallback.test.ts"
-    ]
-   },
-   {
-    "sha": "dfa6dba",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(sic051): idempotencia na edicao do orcamento (#913)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/hooks/quotes/useQuotes.ts",
-     "src/hooks/useQuoteBuilderState.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/quotes/quote-edit-key.ts",
-     "src/services/QuoteService.ts",
-     "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
-     "tests/lib/quote-edit-key.test.ts"
-    ]
-   },
-   {
-    "sha": "a4cbc00",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)",
-    "files": [
-     "docs/execucao/ledger-medido-2026-12-12.md",
-     "docs/execucao/migrations-nao-aplicadas-2026-12-13.md",
-     "scripts/db/apply-sicoob-migrations.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
+    3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    "src/components/personalization/TechniqueSLACard.tsx",
+    2
    ],
    [
     "src/components/products/customization/ConfigurationPanelV6.tsx",
@@ -317934,19 +317921,27 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    2
+    "src/components/pricing/ProductPriceSimulator.tsx",
+    1
    ],
    [
-    "src/services/QuoteService.ts",
-    2
+    "src/components/pricing/simulator/ProductSearch.tsx",
+    1
    ],
    [
-    "src/components/personalization/TechniqueSLACard.tsx",
+    "PENDENCIAS.md",
+    1
+   ],
+   [
+    "src/pages/PersonalizationSimulator.tsx",
+    1
+   ],
+   [
+    "src/pages/ProductDetail.tsx",
     1
    ],
    [
@@ -317975,14 +317970,6 @@
    ],
    [
     "src/index.css",
-    1
-   ],
-   [
-    "docs/pendencias/PLB-18-prova-t-cnica-ligada-ao-item-especifica-o-e-prop.md",
-    1
-   ],
-   [
-    "docs/pendencias/PLB-40-dois-dom-nios-de-pedido-e-coment-rios-sicoob-na-.md",
     1
    ]
   ]
