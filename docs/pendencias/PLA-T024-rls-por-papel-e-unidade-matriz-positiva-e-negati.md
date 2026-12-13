@@ -1,7 +1,7 @@
 # PLA-T024 — RLS por papel e unidade (matriz positiva e negativa)
 
 - Origem: Fase 3 — Banco e Edge (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: BLOQUEADA_DECISAO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: não há prova, no ambiente real, de que uma cooperativa não lê pedidos ou verbas de outra.
 
 ## Estado real conferido
