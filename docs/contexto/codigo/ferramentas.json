@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3460)",
-   "Markdown (989)",
-   "SQL (811)",
+   "TypeScript (3462)",
+   "Markdown (991)",
+   "SQL (812)",
    "JSON (299)",
    "JavaScript (184)",
    "Python (76)",
@@ -1413,7 +1413,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 104
+   "arquivos_md": 106
   },
   {
    "pasta": "docs/plano-implementacao",

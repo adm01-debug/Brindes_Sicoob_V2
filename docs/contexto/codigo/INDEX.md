@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d8d0f45ff77b5469174ec0e9cfd796c041cda44` (2026-12-12T18:43:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ddd90fda599ed6aa168addf9a9684c9cca95ef20` (2026-12-13T00:37:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3460), Markdown (989), SQL (811), JSON (299), JavaScript (184), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3462), Markdown (991), SQL (812), JSON (299), JavaScript (184), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5979 |
-| arquivos_codigo | 3717 |
-| linhas_codigo | 575992 |
+| arquivos_total | 5984 |
+| arquivos_codigo | 3719 |
+| linhas_codigo | 576250 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,19 +46,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 435 |
 | edge_functions | 116 |
 | tabelas | 317 |
-| migrations | 715 |
+| migrations | 716 |
 | cron_jobs | 48 |
-| testes | 1239 |
+| testes | 1241 |
 | workflows | 21 |
 | scripts | 140 |
-| docs_md | 989 |
+| docs_md | 991 |
 
 ## Onde ficam as coisas
 - telas: src/pages (147)
 - componentes: src/components (1057), src/pages (179), src/contexts (10)
 - hooks: src/hooks (323), src/components (67), src/pages (25)
 - servicos_logica: src/lib (194), src/services (40), src/utils (34)
-- testes: tests/ (957), e2e/ (157), outro (63)
+- testes: tests/ (959), e2e/ (157), outro (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/db (12), scripts/rules (10)
@@ -532,8 +532,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43015 nós · 73270 arestas · 3004 comunidades · grafo do commit `6d8d0f45`
-- comunidades maiores: ref_lib (698), ref_components (643), schema-baseline.sql (483), sonner (299), @tanstack/react-query (290), lucide-react (278), ref_integrations (273), react-router-dom (269), ref_contexts (256), react (254), framer-motion (253), ref_node_fs (248)
+- 43029 nós · 73293 arestas · 3008 comunidades · grafo do commit `ddd90fda`
+- comunidades maiores: ref_lib (865), schema-baseline.sql (483), ref_components (433), ref_integrations (413), lucide-react (401), @tanstack/react-query (323), getCorsHeaders (241), ref_npm_supabase (239), ref_node_fs (239), ref_pages (233), framer-motion (232), react (230)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -545,8 +545,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/edge-authz-manifest.ts (14)
 - docs/pendencias/_ordem.md (13)
 - src/lib/rbac/route-matrix.ts (13)
-- scripts/automation.config.json (12)
 - package.json (11)
+- scripts/automation.config.json (11)
 - .github/workflows/deploy-sicoob-functions.yml (9)
 - docs/ROUTES.md (9)
 - docs/agentes/cobertura-tabelas.md (9)
@@ -779,25 +779,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (54 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (136 linhas)
-- subpastas de docs/: docs/pendencias (687), docs/execucao (104), docs/plano-implementacao (24), docs/RECUPERACAO (18), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
+- subpastas de docs/: docs/pendencias (687), docs/execucao (106), docs/plano-implementacao (24), docs/RECUPERACAO (18), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `ddd90fd` fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)
+- 2026-12-13 `50b11e7` fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)
+- 2026-12-13 `de0bfdb` fix(bi): categoria das tendencias setoriais sai do resolver unico do BI (#949)
+- 2026-12-13 `14a78ba` fix(inventario): resolve o nome da edge passado por constante (#947)
+- 2026-12-13 `039b950` docs(branches): prova byte a byte de que 9 branches orfas ja estao na main (#948)
+- 2026-12-13 `96f7a1b` docs(lacunas): reclassifica itens do indice 11-29 medidos em producao (13/12) (#946)
+- 2026-12-13 `2b602b9` fix(filtros): aplica "Tiragem Minima" na pagina /filtros (FE-020) (#944)
+- 2026-12-13 `493dc9c` fix(orcamento): aceita ?produto= na pre-carga do novo orcamento (FE-087) (#945)
+- 2026-12-13 `ed8d8a9` fix(bi): exige segredo de 16 caracteres para o link publico do dossie (VAR-224) (#943)
+- 2026-12-12 `65f034f` fix(quotes): AutoSaveTrigger aceita ref para o TooltipTrigger asChild (#937)
 - 2026-12-12 `6d8d0f4` chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)
 - 2026-12-12 `da4f0e3` feat(kit): congela a composicao do kit no link de apresentacao (PLA-T067) (#934)
 - 2026-12-12 `c9f0d35` feat(db): baseline de schema versionado do banco oficial (DB-01/PLC-24) (#931)
 - 2026-12-12 `bf4c2fa` chore(integracao): reune as 10 PRs da fila numa branch unica (stack destravada) (#923)
 - 2026-12-12 `33223a9` chore(pr): restaura o template de pull request removido pelo #771 (#930)
-- 2026-12-12 `6b8d141` fix(migrations): arquiva a versao 20261201210000 duplicada (#929)
-- 2026-12-12 `1102e29` fix(c44): policies de entity_versions sem auth.uid() cru (#928)
-- 2026-12-12 `3fa0010` fix(migrations): destrava o lote — RPC SIC-051 e guardas c44/c50 em migrations novas (#926)
-- 2026-12-12 `0c10ff1` fix: edicao de orcamento nao quebra quando a RPC idempotente ainda nao foi aplicada (#924)
-- 2026-12-12 `dfa6dba` fix(sic051): idempotencia na edicao do orcamento (#913)
-- 2026-12-12 `a4cbc00` infra(db): autorizar as 6 migrations que ficaram fora da allowlist (#907)
-- 2026-12-12 `3932422` chore(etapa9): arquiva 14 migrations superadas e libera o gate de imutabilidade para arquivamento intacto (recupera #906
-- 2026-12-12 `98554cb` docs(execucao): auditoria de branches e PRs de 2026-12-13 e status medido do SIC-061 (#910)
-- 2026-12-12 `a61d710` fix(plc47): declarar o catalogo somente leitura antes do clique em novo produto (#909)
-- 2026-12-12 `c6f906c` feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

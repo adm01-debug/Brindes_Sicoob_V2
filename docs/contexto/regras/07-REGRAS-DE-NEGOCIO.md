@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d8d0f45ff` · branch `main` · 2026-12-13 00:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ddd90fda59` · branch `main` · 2026-12-13 01:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2146,7 +2146,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **AccessBodySchema** (`supabase/functions/validate-access/index.ts`, z.object):
   ```ts
-  { ip: z.string().max(45).optional(), userAgent: z.string().max(512).optional(), }
+  { // `ip` nao entra no schema de proposito: o IP do chamador vem sempre do // cabecalho do proxy. Aceitar `body.ip` deixava o cliente declarar o proprio // IP e furar a whitelist (DOC-05). userAgent: z.string().max(512).optional(), }
   ```
 - **ImageSchema** (`supabase/functions/visual-search/index.ts`, z.object):
   ```ts
@@ -4488,7 +4488,11 @@ _nenhum item encontrado_
   ```
 - **applyScalarParams(filters: FilterState, params: URLSearchParams)** — `src/pages/filters/filters-page-helpers.ts`
   ```
-  const search = params.get('search'); const singleSupplier = params.get('supplier'); const priceMin = params.get('priceMin'); const priceMax = params.get('priceMax'); const minStock = params.get('minStock'); const sortBy = params.get('sortBy'); if (search) filters.search = search; if (singleSupplier && !filters.suppliers.includes(singleSupplier)) { filters.suppliers = [...filters.suppliers, singleSupplier]; } if (priceMin || priceMax) filters.priceRange = [priceMin ? parseInt(priceMin) : 0, price …
+  const search = params.get('search'); const singleSupplier = params.get('supplier'); const priceMin = params.get('priceMin'); const priceMax = params.get('priceMax'); const sortBy = params.get('sortBy'); if (search) filters.search = search; if (singleSupplier && !filters.suppliers.includes(singleSupplier)) { filters.suppliers = [...filters.suppliers, singleSupplier]; } if (priceMin || priceMax) filters.priceRange = [priceMin ? parseInt(priceMin) : 0, priceMax ? parseInt(priceMax) : 9999]; if (sor …
+  ```
+- **applyNumericParams(filters: FilterState, params: URLSearchParams)** — `src/pages/filters/filters-page-helpers.ts`
+  ```
+  const minStock = params.get('minStock'); const minQuantity = params.get('minQuantity'); if (minStock) filters.minStock = parseInt(minStock); if (minQuantity) filters.minQuantity = parseInt(minQuantity);
   ```
 - **applyBooleanParams(filters: FilterState, params: URLSearchParams)** — `src/pages/filters/filters-page-helpers.ts`
   ```
@@ -6308,7 +6312,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8879 testes em 1022 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8896 testes em 1024 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6570,6 +6574,7 @@ _nenhum item encontrado_
 | `tests/migrations/search-analytics-reconciliation.test.ts` | 10 | migration de reconciliação da telemetria de busca · preserva e converte as colunas legadas pelo padrão expand/contract · normaliza inserts legados sem confiar na autoria enviada pelo cliente · mantém RLS canônica e inclui asserts de pós-condição na migration transitória … |
 | `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: impede escrita quando o módulo opcional não está disponível … |
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
+| `tests/pages/filters-page-helpers.test.ts` | 10 | desserialização dos filtros do catálogo · não modifica o array de fornecedores do estado padrão · aplicação dos filtros do catálogo · aplica a opção rápida %s … |
 | `tests/rls/component-media.test.ts` | 10 | migration de component_media · mantém a RLS ligada e não mexe nas policies existentes · garante 1 capa por componente e capa só de imagem · revoga tudo de PUBLIC e anon; authenticated só DML … |
 | `tests/scripts/check-migration-immutability.test.ts` | 10 | check-migration-immutability · migration nova passa · editar migration existente reprova · remover migration existente reprova … |
 | `tests/scripts/test-suite-run-recorder.test.ts` | 10 | recordTestSuiteRun · sem LOAD_TEST_RECORD=1 não faz nenhuma chamada de rede · sem chave service_role avisa e não grava · chama a RPC registrar_test_suite_run com a chave só nos headers … |
@@ -6611,8 +6616,7 @@ _nenhum item encontrado_
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
 | `tests/integration/discountApprovalFlow.test.ts` | 9 | E2E: Vendedor solicita aprovação de desconto · confirma pedido, status e histórico em uma RPC e só então notifica admins · retorna false se não houver usuário autenticado · não envia notificação se nenhum admin existir … |
 | `tests/lib/brand-competence-labels.test.ts` | 9 | rotuloUsuarioMarca · usa o nome completo quando disponível · cai para o e-mail quando não há nome · cai para o id cru quando não há perfil carregado … |
-| `tests/lib/carriers-for-destination.test.ts` | 9 | carrierOptionFromEspelho · prefere o nome fantasia · cai na razao social e depois no cnpj · marca homologada so quando homologado e true … |
-| … +722 linhas — lista completa em `context.json` | | |
+| … +724 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7124,4 +7128,4 @@ _nenhum item encontrado_
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
 | trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
 | O orcamento ja esta gravado: ir para o detalhe nao perde nada e nao pode | `src/hooks/useQuoteBuilderState.ts` |
-| … +562 linhas — lista completa em `context.json` | |
+| … +563 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6d8d0f45ff77b5469174ec0e9cfd796c041cda44",
+  "sha": "ddd90fda599ed6aa168addf9a9684c9cca95ef20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 00:04 UTC",
-  "files_total": 5978,
-  "code_files": 4476,
-  "code_lines": 652169
+  "generated_at": "2026-12-13 01:14 UTC",
+  "files_total": 5983,
+  "code_files": 4479,
+  "code_lines": 652501
  },
  "version": "1.3.2",
- "facts_hash": "f16857a922c10225",
+ "facts_hash": "1b35dedcbcc7a883",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1781,
-   ".tsx": 1674,
-   ".sql": 811,
+   ".ts": 1782,
+   ".tsx": 1675,
+   ".sql": 812,
    ".mjs": 172,
    ".py": 76,
    ".cjs": 7,
@@ -61217,6 +61217,7 @@
    "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
    "supabase/migrations/20261212310000_kit_share_snapshot.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+   "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -79577,7 +79578,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1443,
+  "components_count": 1444,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -82422,7 +82423,7 @@
   {
    "module": "scripts",
    "files": 198,
-   "lines": 46027,
+   "lines": 46045,
    "tables": [
     "a",
     "admin_audit_log",
@@ -82661,7 +82662,7 @@
   {
    "module": "src/components",
    "files": 1197,
-   "lines": 180815,
+   "lines": 180850,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83010,7 +83011,7 @@
   {
    "module": "src/hooks",
    "files": 349,
-   "lines": 53012,
+   "lines": 53023,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -83482,7 +83483,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 58193,
+   "lines": 58208,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -84171,7 +84172,7 @@
   {
    "module": "supabase/functions",
    "files": 268,
-   "lines": 45912,
+   "lines": 45926,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -84443,8 +84444,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 715,
-   "lines": 68124,
+   "files": 716,
+   "lines": 68198,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -84561,8 +84562,8 @@
   },
   {
    "module": "tests",
-   "files": 981,
-   "lines": 118365,
+   "files": 983,
+   "lines": 118530,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -92746,7 +92747,7 @@
     "file": "supabase/functions/validate-access/index.ts",
     "name": "AccessBodySchema",
     "kind": "object",
-    "body": "{ ip: z.string().max(45).optional(), userAgent: z.string().max(512).optional(), }",
+    "body": "{ // `ip` nao entra no schema de proposito: o IP do chamador vem sempre do // cabecalho do proxy. Aceitar `body.ip` deixava o cliente declarar o proprio // IP e furar a whitelist (DOC-05). userAgent: z.string().max(512).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -103540,6 +103541,10 @@
    {
     "file": "supabase/functions/bi-copilot/index.ts",
     "text": "`body.context` era o unico campo do corpo sem validacao nenhuma (compare"
+   },
+   {
+    "file": "supabase/functions/bi-share-dossier/contract.ts",
+    "text": "cliente. 16 caracteres = 128 bits, o mínimo do próprio algoritmo."
    },
    {
     "file": "supabase/functions/bi-share-dossier/index.ts",
@@ -139400,7 +139405,13 @@
     "file": "src/pages/filters/filters-page-helpers.ts",
     "name": "applyScalarParams",
     "params": "filters: FilterState, params: URLSearchParams",
-    "body": "const search = params.get('search'); const singleSupplier = params.get('supplier'); const priceMin = params.get('priceMin'); const priceMax = params.get('priceMax'); const minStock = params.get('minStock'); const sortBy = params.get('sortBy'); if (search) filters.search = search; if (singleSupplier && !filters.suppliers.includes(singleSupplier)) { filters.suppliers = [...filters.suppliers, singleSupplier]; } if (priceMin || priceMax) filters.priceRange = [priceMin ? parseInt(priceMin) : 0, price …"
+    "body": "const search = params.get('search'); const singleSupplier = params.get('supplier'); const priceMin = params.get('priceMin'); const priceMax = params.get('priceMax'); const sortBy = params.get('sortBy'); if (search) filters.search = search; if (singleSupplier && !filters.suppliers.includes(singleSupplier)) { filters.suppliers = [...filters.suppliers, singleSupplier]; } if (priceMin || priceMax) filters.priceRange = [priceMin ? parseInt(priceMin) : 0, priceMax ? parseInt(priceMax) : 9999]; if (sor …"
+   },
+   {
+    "file": "src/pages/filters/filters-page-helpers.ts",
+    "name": "applyNumericParams",
+    "params": "filters: FilterState, params: URLSearchParams",
+    "body": "const minStock = params.get('minStock'); const minQuantity = params.get('minQuantity'); if (minStock) filters.minStock = parseInt(minStock); if (minQuantity) filters.minQuantity = parseInt(minQuantity);"
    },
    {
     "file": "src/pages/filters/filters-page-helpers.ts",
@@ -154125,6 +154136,22 @@
     "name": "devolve o produto escolhido ao orçamento e fecha o diálogo"
    },
    {
+    "file": "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx",
+    "name": "QuoteApprovalCard — EDG-29"
+   },
+   {
+    "file": "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx",
+    "name": "mostra a observação registrada pelo cliente quando o link já foi respondido"
+   },
+   {
+    "file": "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx",
+    "name": "mostra o contato do vendedor com e-mail e telefone clicáveis"
+   },
+   {
+    "file": "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx",
+    "name": "não inventa bloco de vendedor quando a projeção não traz contato"
+   },
+   {
     "file": "tests/components/quotes/QuoteAutoSave.origem.test.tsx",
     "name": "QuoteAutoSave distingue onde a edicao foi guardada"
    },
@@ -161633,6 +161660,22 @@
     "name": "não colide sugestões homônimas sem vínculo de catálogo"
    },
    {
+    "file": "tests/hooks/useQuoteInitialization.suggestions.test.ts",
+    "name": "pré-carga por produto avulso (FE-087)"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.suggestions.test.ts",
+    "name": "aceita ?produto= sem a origem de sugestões do BI"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.suggestions.test.ts",
+    "name": "junta ?produto= com a lista do BI sem duplicar"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.suggestions.test.ts",
+    "name": "ignora produto vazio, longo ou com caractere de controle"
+   },
+   {
     "file": "tests/hooks/useQuoteProductSearch.suggestions.test.ts",
     "name": "carregamento de sugestões por produto"
    },
@@ -163179,6 +163222,22 @@
    {
     "file": "tests/hooks/bi/useIndustryCategoryTrends.erro-fonte.test.tsx",
     "name": "setor que respondeu sem linha medida continua vazio e sem erro"
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts",
+    "name": "deriveCategory — fonte única de categoria do BI"
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts",
+    "name": "devolve o mesmo rótulo de resolveBICategory"
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts",
+    "name": "classifica vestuário em vez de cair em Outros"
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts",
+    "name": "mantém Outros só para o que nenhuma regra reconhece"
    },
    {
     "file": "tests/hooks/bi/useIndustryTrends.erro-crm.test.tsx",
@@ -171219,6 +171278,26 @@
    {
     "file": "tests/pages/filters-page-helpers.test.ts",
     "name": "normaliza gênero sem depender de caixa"
+   },
+   {
+    "file": "tests/pages/filters-page-helpers.test.ts",
+    "name": "tiragem mínima (FE-020)"
+   },
+   {
+    "file": "tests/pages/filters-page-helpers.test.ts",
+    "name": "descarta produto cuja tiragem mínima passa do limite pedido"
+   },
+   {
+    "file": "tests/pages/filters-page-helpers.test.ts",
+    "name": "sem o filtro não remove nada"
+   },
+   {
+    "file": "tests/pages/filters-page-helpers.test.ts",
+    "name": "conta o filtro no total de ativos"
+   },
+   {
+    "file": "tests/pages/filters-page-helpers.test.ts",
+    "name": "sobrevive ao vai-e-volta da URL"
    },
    {
     "file": "tests/pages/is-demo-mode.test.ts",
@@ -229327,7 +229406,7 @@
   },
   "scripts/inventario/gerar-repo.mjs": {
    "path": "scripts/inventario/gerar-repo.mjs",
-   "lines": 95,
+   "lines": 113,
    "tables": [
     {
      "table": "tabela",
@@ -229338,7 +229417,10 @@
     "ripgrep (rg) falhou com exit ${status}; o inventário não foi gerado.",
     "ripgrep (rg) não encontrado; o inventário não pode ser gerado com segurança."
    ],
-   "doc": "!/usr/bin/env node Inventario gerado do lado do repositorio (sem acesso ao banco): - edge functions: linhas, segredos lidos (Deno.env.get) e quem as invoca (src, migrations, outras edges, e2e, CI) - tabelas: para cada nome recebido em stdin (uma por linha), quantos .from('tabela') ha em src/ e supab …"
+   "doc": "!/usr/bin/env node Inventario gerado do lado do repositorio (sem acesso ao banco): - edge functions: linhas, segredos lidos (Deno.env.get) e quem as invoca (src, migrations, outras edges, e2e, CI) - tabelas: para cada nome recebido em stdin (uma por linha), quantos .from('tabela') ha em src/ e supab …",
+   "side_effects": [
+    "invoke("
+   ]
   },
   "scripts/inventario/gerar-rotas.mjs": {
    "path": "scripts/inventario/gerar-rotas.mjs",
@@ -248585,7 +248667,7 @@
   },
   "src/components/quotes/QuoteApprovalCard.tsx": {
    "path": "src/components/quotes/QuoteApprovalCard.tsx",
-   "lines": 121,
+   "lines": 157,
    "exports": [
     "function QuoteApprovalCard"
    ],
@@ -248659,7 +248741,7 @@
   },
   "src/components/quotes/QuoteAutoSave.tsx": {
    "path": "src/components/quotes/QuoteAutoSave.tsx",
-   "lines": 446,
+   "lines": 445,
    "exports": [
     "function createQuoteDraftId",
     "function limparRascunhoDoOrcamento",
@@ -259641,7 +259723,7 @@
   },
   "src/hooks/useQuoteApprovalToken.ts": {
    "path": "src/hooks/useQuoteApprovalToken.ts",
-   "lines": 49,
+   "lines": 57,
    "exports": [
     "interface PublicQuoteApproval",
     "function useQuoteApprovalToken"
@@ -262862,11 +262944,12 @@
   },
   "src/hooks/bi/useIndustryTrends.ts": {
    "path": "src/hooks/bi/useIndustryTrends.ts",
-   "lines": 187,
+   "lines": 188,
    "exports": [
     "interface IndustryTopProduct",
     "interface IndustryTrendItem",
     "interface IndustryTrendsResult",
+    "function deriveCategory",
     "function computeTrend",
     "function useIndustryTrends"
    ],
@@ -264126,7 +264209,7 @@
   },
   "src/hooks/quote/useQuoteInitialization.ts": {
    "path": "src/hooks/quote/useQuoteInitialization.ts",
-   "lines": 474,
+   "lines": 476,
    "exports": [
     "const QUOTE_LOAD_FAILED",
     "const QUOTE_LOAD_NOT_FOUND",
@@ -273101,7 +273184,7 @@
   },
   "src/pages/QuoteApprovalPage.tsx": {
    "path": "src/pages/QuoteApprovalPage.tsx",
-   "lines": 102,
+   "lines": 105,
    "exports": [
     "function QuoteApprovalPage"
    ],
@@ -276573,7 +276656,7 @@
   },
   "src/pages/filters/filters-page-helpers.ts": {
    "path": "src/pages/filters/filters-page-helpers.ts",
-   "lines": 420,
+   "lines": 432,
    "exports": [
     "function firstSearchValue",
     "function catalogSearchOptions",
@@ -276597,7 +276680,12 @@
     {
      "name": "applyScalarParams",
      "params": "filters: FilterState, params: URLSearchParams",
-     "body": "const search = params.get('search'); const singleSupplier = params.get('supplier'); const priceMin = params.get('priceMin'); const priceMax = params.get('priceMax'); const minStock = params.get('minStock'); const sortBy = params.get('sortBy'); if (search) filters.search = search; if (singleSupplier && !filters.suppliers.includes(singleSupplier)) { filters.suppliers = [...filters.suppliers, singleSupplier]; } if (priceMin || priceMax) filters.priceRange = [priceMin ? parseInt(priceMin) : 0, price …"
+     "body": "const search = params.get('search'); const singleSupplier = params.get('supplier'); const priceMin = params.get('priceMin'); const priceMax = params.get('priceMax'); const sortBy = params.get('sortBy'); if (search) filters.search = search; if (singleSupplier && !filters.suppliers.includes(singleSupplier)) { filters.suppliers = [...filters.suppliers, singleSupplier]; } if (priceMin || priceMax) filters.priceRange = [priceMin ? parseInt(priceMin) : 0, priceMax ? parseInt(priceMax) : 9999]; if (sor …"
+    },
+    {
+     "name": "applyNumericParams",
+     "params": "filters: FilterState, params: URLSearchParams",
+     "body": "const minStock = params.get('minStock'); const minQuantity = params.get('minQuantity'); if (minStock) filters.minStock = parseInt(minStock); if (minQuantity) filters.minQuantity = parseInt(minQuantity);"
     },
     {
      "name": "applyBooleanParams",
@@ -285352,13 +285440,17 @@
   },
   "supabase/functions/bi-share-dossier/contract.ts": {
    "path": "supabase/functions/bi-share-dossier/contract.ts",
-   "lines": 32,
+   "lines": 41,
    "exports": [
+    "const BI_SHARE_SECRET_MIN_LENGTH",
     "function resolveBiShareSecret",
     "function createBiShareUnavailableResponse",
     "function constantTimeEqual"
    ],
-   "doc": "A assinatura pública usa exclusivamente um segredo próprio, separado da service role.",
+   "rule_comments": [
+    "cliente. 16 caracteres = 128 bits, o mínimo do próprio algoritmo."
+   ],
+   "doc": "VAR-224: `BI_SHARE_SECRET` chega em qualquer tamanho pela env e o token público assina com HMAC-SHA256. Segredo de 3 caracteres produz assinatura que se adivinha por força bruta — o segredo é a única barreira entre a URL pública e o dossiê do cliente. 16 caracteres = 128 bits, o mínimo do próprio al …",
    "uses_service_role": true
   },
   "supabase/functions/bi-share-dossier/index.ts": {
@@ -291433,7 +291525,7 @@
   },
   "supabase/functions/quote-approval/index.ts": {
    "path": "supabase/functions/quote-approval/index.ts",
-   "lines": 92,
+   "lines": 94,
    "rpc": [
     "check_rate_limit",
     "get_public_quote_approval",
@@ -294440,7 +294532,7 @@
   },
   "supabase/functions/validate-access/index.ts": {
    "path": "supabase/functions/validate-access/index.ts",
-   "lines": 192,
+   "lines": 195,
    "tables": [
     {
      "table": "access_security_settings",
@@ -294477,7 +294569,7 @@
     {
      "name": "AccessBodySchema",
      "kind": "object",
-     "body": "{ ip: z.string().max(45).optional(), userAgent: z.string().max(512).optional(), }",
+     "body": "{ // `ip` nao entra no schema de proposito: o IP do chamador vem sempre do // cabecalho do proxy. Aceitar `body.ip` deixava o cliente declarar o proprio // IP e furar a whitelist (DOC-05). userAgent: z.string().max(512).optional(), }",
      "refines": [],
      "chain": []
     }
@@ -298604,6 +298696,10 @@
    "path": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "lines": 110,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql": {
+   "path": "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+   "lines": 74
   },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -303650,6 +303746,17 @@
     "devolve o produto escolhido ao orçamento e fecha o diálogo"
    ]
   },
+  "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx": {
+   "path": "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "QuoteApprovalCard — EDG-29",
+    "mostra a observação registrada pelo cliente quando o link já foi respondido",
+    "mostra o contato do vendedor com e-mail e telefone clicáveis",
+    "não inventa bloco de vendedor quando a projeção não traz contato"
+   ]
+  },
   "tests/components/quotes/QuoteAutoSave.origem.test.tsx": {
    "path": "tests/components/quotes/QuoteAutoSave.origem.test.tsx",
    "lines": 116,
@@ -305157,7 +305264,7 @@
   },
   "tests/edge-functions/public-health-and-bi-share.test.ts": {
    "path": "tests/edge-functions/public-health-and-bi-share.test.ts",
-   "lines": 48,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "contratos das Edge Functions públicas",
@@ -307673,13 +307780,17 @@
   },
   "tests/hooks/useQuoteInitialization.suggestions.test.ts": {
    "path": "tests/hooks/useQuoteInitialization.suggestions.test.ts",
-   "lines": 75,
+   "lines": 99,
    "is_test": true,
    "tests": [
     "transferência de sugestões do BI para o orçamento",
     "aceita apenas a origem esperada, deduplica e limita o payload",
     "descarta identificadores de controle e preserva dados comerciais do catálogo",
-    "não colide sugestões homônimas sem vínculo de catálogo"
+    "não colide sugestões homônimas sem vínculo de catálogo",
+    "pré-carga por produto avulso (FE-087)",
+    "aceita ?produto= sem a origem de sugestões do BI",
+    "junta ?produto= com a lista do BI sem duplicar",
+    "ignora produto vazio, longo ou com caractere de controle"
    ]
   },
   "tests/hooks/useQuoteProductSearch.suggestions.test.ts": {
@@ -308661,6 +308772,17 @@
     "falha do CRM vira isError, não setor vazio",
     "falha da RPC do setor também vira isError",
     "setor que respondeu sem linha medida continua vazio e sem erro"
+   ]
+  },
+  "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts": {
+   "path": "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "deriveCategory — fonte única de categoria do BI",
+    "devolve o mesmo rótulo de resolveBICategory",
+    "classifica vestuário em vez de cair em Outros",
+    "mantém Outros só para o que nenhuma regra reconhece"
    ]
   },
   "tests/hooks/bi/useIndustryTrends.erro-crm.test.tsx": {
@@ -312679,7 +312801,7 @@
   },
   "tests/pages/filters-page-helpers.test.ts": {
    "path": "tests/pages/filters-page-helpers.test.ts",
-   "lines": 109,
+   "lines": 142,
    "is_test": true,
    "calc_fns": [
     {
@@ -312693,7 +312815,12 @@
     "não modifica o array de fornecedores do estado padrão",
     "aplicação dos filtros do catálogo",
     "aplica a opção rápida %s",
-    "normaliza gênero sem depender de caixa"
+    "normaliza gênero sem depender de caixa",
+    "tiragem mínima (FE-020)",
+    "descarta produto cuja tiragem mínima passa do limite pedido",
+    "sem o filtro não remove nada",
+    "conta o filtro no total de ativos",
+    "sobrevive ao vai-e-volta da URL"
    ]
   },
   "tests/pages/is-demo-mode.test.ts": {
@@ -314878,7 +315005,7 @@
   },
   "tests/scripts/inventario-gerar-repo.test.ts": {
    "path": "tests/scripts/inventario-gerar-repo.test.ts",
-   "lines": 76,
+   "lines": 90,
    "is_test": true,
    "invokes": [
     "usada"
@@ -317202,10 +317329,112 @@
   }
  },
  "git": {
-  "sha": "6d8d0f45ff77b5469174ec0e9cfd796c041cda44",
+  "sha": "ddd90fda599ed6aa168addf9a9684c9cca95ef20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ddd90fd",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)",
+    "files": [
+     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
+     "supabase/functions/validate-access/index.ts"
+    ]
+   },
+   {
+    "sha": "50b11e7",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)",
+    "files": [
+     "src/components/quotes/QuoteApprovalCard.tsx",
+     "src/hooks/useQuoteApprovalToken.ts",
+     "src/pages/QuoteApprovalPage.tsx",
+     "supabase/functions/quote-approval/index.ts",
+     "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+     "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx"
+    ]
+   },
+   {
+    "sha": "de0bfdb",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(bi): categoria das tendencias setoriais sai do resolver unico do BI (#949)",
+    "files": [
+     "src/hooks/bi/useIndustryTrends.ts",
+     "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts"
+    ]
+   },
+   {
+    "sha": "14a78ba",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): resolve o nome da edge passado por constante (#947)",
+    "files": [
+     "inventario/estado/edges.json",
+     "scripts/inventario/gerar-repo.mjs",
+     "tests/scripts/inventario-gerar-repo.test.ts"
+    ]
+   },
+   {
+    "sha": "039b950",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(branches): prova byte a byte de que 9 branches orfas ja estao na main (#948)",
+    "files": [
+     "docs/execucao/auditoria-branches-orfas-2026-12-12.md"
+    ]
+   },
+   {
+    "sha": "96f7a1b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): reclassifica itens do indice 11-29 medidos em producao (13/12) (#946)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/reclassificacao-2026-12-13.md"
+    ]
+   },
+   {
+    "sha": "2b602b9",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(filtros): aplica \"Tiragem Minima\" na pagina /filtros (FE-020) (#944)",
+    "files": [
+     "src/pages/filters/filters-page-helpers.ts",
+     "tests/pages/filters-page-helpers.test.ts"
+    ]
+   },
+   {
+    "sha": "493dc9c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): aceita ?produto= na pre-carga do novo orcamento (FE-087) (#945)",
+    "files": [
+     "src/hooks/quote/useQuoteInitialization.ts",
+     "tests/hooks/useQuoteInitialization.suggestions.test.ts"
+    ]
+   },
+   {
+    "sha": "ed8d8a9",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(bi): exige segredo de 16 caracteres para o link publico do dossie (VAR-224) (#943)",
+    "files": [
+     "supabase/functions/bi-share-dossier/contract.ts",
+     "tests/edge-functions/public-health-and-bi-share.test.ts"
+    ]
+   },
+   {
+    "sha": "65f034f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(quotes): AutoSaveTrigger aceita ref para o TooltipTrigger asChild (#937)",
+    "files": [
+     "src/components/quotes/QuoteAutoSave.tsx"
+    ]
+   },
    {
     "sha": "6d8d0f4",
     "date": "2026-12-12",
@@ -317555,145 +317784,16 @@
      "tests/services/sicoobOrderService.test.ts",
      "tests/sicoob/order-comments-accessibility.test.tsx"
     ]
-   },
-   {
-    "sha": "9692fea",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(fe022): deep links do catalogo reconhecem q/categoria/fornecedor/sort (#900)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/hooks/useCatalogState.ts",
-     "src/lib/catalog-url-aliases.ts",
-     "tests/lib/catalog-url-aliases.test.ts"
-    ]
-   },
-   {
-    "sha": "ccf787b",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha 7 itens que ja existiam no codigo (ADM-09, ADM-48, FE-080, PLC-51, SIC-003, SIC-029, SIC-048) (#899)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "9496d11",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(fe173): navegacao mobile com os atalhos Sicoob por papel (#898)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/mobile/SmartMobileNav.tsx",
-     "src/lib/navigation/mobile-nav-roles.ts",
-     "tests/lib/mobile-nav-roles.test.ts"
-    ]
-   },
-   {
-    "sha": "ceac8d5",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(adm13): matriz RBAC cobre todas as rotas montadas no roteador (#897)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/lib/rbac/route-matrix.ts",
-     "tests/lib/rbac/route-matrix-consistency.test.ts"
-    ]
-   },
-   {
-    "sha": "ed5dcbf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): distribuição manual de destino por item (PLB-23/SIC-023) (#885)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/sicoob/orders/OrderDestinationDistributionCard.tsx",
-     "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-     "src/hooks/sicoob/useOrderItemDistribution.ts",
-     "src/lib/sicoob/orderDistribution.ts",
-     "src/services/sicoob/orderDistributionService.ts",
-     "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
-     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-     "tests/lib/order-distribution.test.ts"
-    ]
-   },
-   {
-    "sha": "c75483b",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(execucao): atualizar SIC-053 para RESOLVIDO (PR #317 ja mergeada) (#891)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "1544283",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "package.json",
-     "tests/hooks/sicoob/useSicoobBudget.test.tsx",
-     "tests/hooks/sicoob/useSicoobOrder.test.tsx",
-     "tests/lib/rbac/route-matrix-summary.test.ts",
-     "tests/routes/sicoob-rbac-routes.test.ts",
-     "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "9fdb092",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(testes): isolar GIT_DIR/GIT_WORK_TREE nos fixtures de git de teste (#888)",
-    "files": [
-     "tests/scenarios/migration-immutability-base.mjs",
-     "tests/scripts/rules-rotina-worktrees.test.ts"
-    ]
-   },
-   {
-    "sha": "7b132cf",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): PLB-13/SIC-031 campanha institucional (#882)",
-    "files": [
-     "docs/ROUTES.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/lib/access/role-policy.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/lib/sicoob/campaignTimeline.ts",
-     "src/pages/sicoob/admin/CampaignsPage.tsx",
-     "src/routes/config/sicoob-rbac.ts",
-     "src/services/sicoob/campaignService.ts",
-     "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
-     "tests/lib/campaign-timeline.test.ts"
-    ]
-   },
-   {
-    "sha": "884d96e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): ocorrencias de avaria, falta e troca com protocolo e solucao (PLB-27) (#880)",
-    "files": [
-     "src/components/sicoob/orders/OrderIncidentDialog.tsx",
-     "src/components/sicoob/orders/OrderIncidentsTab.tsx",
-     "src/hooks/sicoob/useOrderIncidents.ts",
-     "src/lib/sicoob/orderIncidents.ts",
-     "src/pages/sicoob/orders/OrderDetailPage.tsx",
-     "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
-     "tests/lib/order-incidents.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    14
-   ],
-   [
     "scripts/db/apply-sicoob-migrations.mjs",
     7
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    6
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -317704,15 +317804,15 @@
     4
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
-    3
-   ],
-   [
-    "supabase/migrations_archive/README.md",
+    "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
     2
    ],
    [
-    "docs/ROUTES.md",
+    "src/pages/QuoteApprovalPage.tsx",
+    2
+   ],
+   [
+    "supabase/migrations_archive/README.md",
     2
    ],
    [
@@ -317724,18 +317824,6 @@
     2
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
-    "src/lib/access/role-policy.ts",
-    2
-   ],
-   [
-    "src/routes/config/sicoob-rbac.ts",
-    2
-   ],
-   [
     "supabase/config.toml",
     2
    ],
@@ -317744,27 +317832,39 @@
     2
    ],
    [
-    "scripts/db/classify-migrations-manifest.mjs",
+    "supabase/functions/validate-access/index.ts",
     1
    ],
    [
-    "supabase/migrations_archive/2026-12/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+    "src/components/quotes/QuoteApprovalCard.tsx",
     1
    ],
    [
-    "supabase/migrations_archive/2026-12/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+    "src/hooks/useQuoteApprovalToken.ts",
     1
    ],
    [
-    "supabase/migrations_archive/2026-12/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+    "supabase/functions/quote-approval/index.ts",
     1
    ],
    [
-    "supabase/migrations_archive/2026-12/20261204231000_lembrete_sazonal_por_cron.sql",
+    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     1
    ],
    [
-    "supabase/migrations_archive/2026-12/20261206050000_revoga_process_export_queue_v3.sql",
+    "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/bi/useIndustryTrends.ts",
+    1
+   ],
+   [
+    "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
     1
    ]
   ]

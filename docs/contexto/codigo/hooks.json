@@ -2585,7 +2585,7 @@
    "hooks_exportados": [
     "useIndustryTrends"
    ],
-   "linhas": 187,
+   "linhas": 188,
    "dominio": "hooks/bi",
    "tabelas": [],
    "rpcs": [
@@ -2605,7 +2605,7 @@
     "src/lib/bi/dossierPdfGenerator.ts",
     "src/lib/bi/pptxGenerator.ts"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/bi/useSeasonalPeakNotifications.ts",
@@ -3448,7 +3448,7 @@
    "hooks_exportados": [
     "useQuoteInitialization"
    ],
-   "linhas": 474,
+   "linhas": 476,
    "dominio": "hooks/quote",
    "tabelas": [],
    "rpcs": [],
@@ -8480,7 +8480,7 @@
    "hooks_exportados": [
     "useQuoteApprovalToken"
    ],
-   "linhas": 49,
+   "linhas": 57,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

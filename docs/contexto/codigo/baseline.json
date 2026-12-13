@@ -2,11 +2,61 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d8d0f45ff77b5469174ec0e9cfd796c041cda44",
+  "commit": "ddd90fda599ed6aa168addf9a9684c9cca95ef20",
   "branch": "main",
-  "data_commit": "2026-12-12T18:43:49-03:00",
+  "data_commit": "2026-12-13T00:37:01Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ddd90fd",
+    "data": "2026-12-13",
+    "assunto": "fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)"
+   },
+   {
+    "sha": "50b11e7",
+    "data": "2026-12-13",
+    "assunto": "fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)"
+   },
+   {
+    "sha": "de0bfdb",
+    "data": "2026-12-13",
+    "assunto": "fix(bi): categoria das tendencias setoriais sai do resolver unico do BI (#949)"
+   },
+   {
+    "sha": "14a78ba",
+    "data": "2026-12-13",
+    "assunto": "fix(inventario): resolve o nome da edge passado por constante (#947)"
+   },
+   {
+    "sha": "039b950",
+    "data": "2026-12-13",
+    "assunto": "docs(branches): prova byte a byte de que 9 branches orfas ja estao na main (#948)"
+   },
+   {
+    "sha": "96f7a1b",
+    "data": "2026-12-13",
+    "assunto": "docs(lacunas): reclassifica itens do indice 11-29 medidos em producao (13/12) (#946)"
+   },
+   {
+    "sha": "2b602b9",
+    "data": "2026-12-13",
+    "assunto": "fix(filtros): aplica \"Tiragem Minima\" na pagina /filtros (FE-020) (#944)"
+   },
+   {
+    "sha": "493dc9c",
+    "data": "2026-12-13",
+    "assunto": "fix(orcamento): aceita ?produto= na pre-carga do novo orcamento (FE-087) (#945)"
+   },
+   {
+    "sha": "ed8d8a9",
+    "data": "2026-12-13",
+    "assunto": "fix(bi): exige segredo de 16 caracteres para o link publico do dossie (VAR-224) (#943)"
+   },
+   {
+    "sha": "65f034f",
+    "data": "2026-12-12",
+    "assunto": "fix(quotes): AutoSaveTrigger aceita ref para o TooltipTrigger asChild (#937)"
+   },
    {
     "sha": "6d8d0f4",
     "data": "2026-12-12",
@@ -81,63 +131,13 @@
     "sha": "c6f906c",
     "data": "2026-12-12",
     "assunto": "feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)"
-   },
-   {
-    "sha": "8c18647",
-    "data": "2026-12-12",
-    "assunto": "feat(plb18): versionamento de arte por item de proposta com fluxo de aprovacao (#894)"
-   },
-   {
-    "sha": "0143fa0",
-    "data": "2026-12-12",
-    "assunto": "chore(recon15): screenshot do PWA no proprio dominio e lacunas QA-30/PLA-T033 fechadas (#903)"
-   },
-   {
-    "sha": "dea2444",
-    "data": "2026-12-12",
-    "assunto": "fix(pla33): mostrar a mensagem real de conflito de versão ao invés de erro genérico (#902)"
-   },
-   {
-    "sha": "23dbd3a",
-    "data": "2026-12-12",
-    "assunto": "fix(ci): remover --depth=1 do fetch de origin/main no gate de AGENTS.md (#893)"
-   },
-   {
-    "sha": "866f890",
-    "data": "2026-12-12",
-    "assunto": "feat(sicoob): comentarios do pedido Sicoob em tabela propria (PLB-40) (#892)"
-   },
-   {
-    "sha": "9692fea",
-    "data": "2026-12-11",
-    "assunto": "feat(fe022): deep links do catalogo reconhecem q/categoria/fornecedor/sort (#900)"
-   },
-   {
-    "sha": "ccf787b",
-    "data": "2026-12-11",
-    "assunto": "docs(lacunas): fecha 7 itens que ja existiam no codigo (ADM-09, ADM-48, FE-080, PLC-51, SIC-003, SIC-029, SIC-048) (#899"
-   },
-   {
-    "sha": "9496d11",
-    "data": "2026-12-11",
-    "assunto": "feat(fe173): navegacao mobile com os atalhos Sicoob por papel (#898)"
-   },
-   {
-    "sha": "ceac8d5",
-    "data": "2026-12-11",
-    "assunto": "feat(adm13): matriz RBAC cobre todas as rotas montadas no roteador (#897)"
-   },
-   {
-    "sha": "ed5dcbf",
-    "data": "2026-12-11",
-    "assunto": "feat(sicoob): distribuição manual de destino por item (PLB-23/SIC-023) (#885)"
    }
   ],
-  "arquivos_mudados_7d": 1227,
+  "arquivos_mudados_7d": 1241,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 355
+    "mudancas": 354
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "src/pages/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 89
+    "mudancas": 91
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -226,11 +226,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "arquivo": "package.json",
+    "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -270,10 +270,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5979,
-  "arquivos_codigo": 3717,
-  "linhas_codigo": 575992,
+  "arquivos_total": 5984,
+  "arquivos_codigo": 3719,
+  "linhas_codigo": 576250,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 435,
   "edge_functions": 116,
   "tabelas": 317,
-  "migrations": 715,
+  "migrations": 716,
   "cron_jobs": 48,
-  "testes": 1239,
+  "testes": 1241,
   "workflows": 21,
   "scripts": 140,
-  "docs_md": 989
+  "docs_md": 991
  },
  "por_pasta": {
   "docs/execucao": {
@@ -692,7 +692,7 @@
   },
   "scripts/inventario": {
    "arquivos": 6,
-   "linhas": 1310
+   "linhas": 1328
   },
   "scripts/lib": {
    "arquivos": 8,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1197,
-   "linhas": 180815
+   "linhas": 180850
   },
   "src/constants": {
    "arquivos": 3,
@@ -836,7 +836,7 @@
   },
   "src/hooks": {
    "arquivos": 349,
-   "linhas": 53012
+   "linhas": 53023
   },
   "src/integrations": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 219,
-   "linhas": 58193
+   "linhas": 58208
   },
   "src/routes": {
    "arquivos": 9,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 268,
-   "linhas": 45912
+   "linhas": 45926
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 245,
-   "linhas": 37449
+   "arquivos": 246,
+   "linhas": 37498
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -952,7 +952,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 50,
-   "linhas": 4504
+   "linhas": 4510
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 204,
-   "linhas": 22408
+   "arquivos": 205,
+   "linhas": 22471
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1000,7 +1000,7 @@
   },
   "tests/pages": {
    "arquivos": 52,
-   "linhas": 5402
+   "linhas": 5435
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1028,7 +1028,7 @@
   },
   "tests/scripts": {
    "arquivos": 48,
-   "linhas": 5077
+   "linhas": 5091
   },
   "tests/search": {
    "arquivos": 1,

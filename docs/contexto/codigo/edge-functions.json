@@ -320,7 +320,7 @@
    "nome": "bi-share-dossier",
    "entrada": "supabase/functions/bi-share-dossier/index.ts",
    "arquivos": 2,
-   "linhas": 264,
+   "linhas": 273,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -2802,7 +2802,7 @@
    "nome": "quote-approval",
    "entrada": "supabase/functions/quote-approval/index.ts",
    "arquivos": 1,
-   "linhas": 92,
+   "linhas": 94,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -3994,7 +3994,7 @@
    "nome": "validate-access",
    "entrada": "supabase/functions/validate-access/index.ts",
    "arquivos": 1,
-   "linhas": 192,
+   "linhas": 195,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

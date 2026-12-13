@@ -13198,7 +13198,7 @@
     "QuoteApprovalCard"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 157,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -13242,7 +13242,7 @@
     "QuoteAutoSave"
    ],
    "export_default": null,
-   "linhas": 446,
+   "linhas": 445,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useAutoSave"
@@ -19121,7 +19121,7 @@
     "QuoteApprovalPage"
    ],
    "export_default": "QuoteApprovalPage",
-   "linhas": 102,
+   "linhas": 105,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteApprovalToken"
