@@ -11,7 +11,8 @@ export type AuditEventType =
   | 'PUBLISH_CMS' 
   | 'APPROVE_CHANGE'
   | 'REJECT_CHANGE'
-  | 'SECURITY_CONFIG_CHANGE';
+  | 'SECURITY_CONFIG_CHANGE'
+  | 'NEWSLETTER_SEND';
 
 interface LogAdminActionParams {
   event_type: AuditEventType;

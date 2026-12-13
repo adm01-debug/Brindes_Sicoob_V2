@@ -14,6 +14,7 @@ import { FavoritePickerFlow } from '@/components/catalog/FavoritePickerFlow';
 import { useCatalogState } from '@/hooks/useCatalogState';
 import { BannerCarousel } from '@/components/cms/BannerCarousel';
 import { PortfolioShowcase } from '@/components/cms/PortfolioShowcase';
+import { NewsletterSignupSection } from '@/components/newsletter/NewsletterSignupSection';
 import type { ExternalVariantStock } from '@/hooks/useExternalVariantStock';
 
 type CatalogState = ReturnType<typeof useCatalogState>;
@@ -285,6 +286,7 @@ export default function Index() {
             <CatalogSection catalog={catalog} />
             <PortfolioShowcase />
             <HowToBuy />
+            <NewsletterSignupSection />
           </div>
         </div>
       </div>
