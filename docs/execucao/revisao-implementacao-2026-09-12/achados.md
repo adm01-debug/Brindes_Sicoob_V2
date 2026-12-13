@@ -48,7 +48,7 @@ Erro explícito é tratado com retry. S08 reproduz lastSavedAt após resposta se
 
 **Subetapas diretamente associadas:** E027.09, E028.08, E055.09, E057.10.
 
-**Referências:** [docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json](../../../docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json), [scripts/revisao/pendencias-2026-09-12.cenarios.tsx](../../../scripts/revisao/pendencias-2026-09-12.cenarios.tsx), [scripts/revisao/vitest-pendencias-2026-09-12.config.ts](../../../scripts/revisao/vitest-pendencias-2026-09-12.config.ts), [src/components/kit-builder/KitSummary.tsx](../../../src/components/kit-builder/KitSummary.tsx), [src/hooks/useKitAutoSave.ts](../../../src/hooks/useKitAutoSave.ts), [src/hooks/useKitBuilder.ts](../../../src/hooks/useKitBuilder.ts), [src/hooks/useKitStockValidation.ts](../../../src/hooks/useKitStockValidation.ts), [tests/hooks/useKitAutoSave.test.tsx](../../../tests/hooks/useKitAutoSave.test.tsx), [tests/hooks/useKitStockValidation.test.tsx](../../../tests/hooks/useKitStockValidation.test.tsx).
+**Referências:** [docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json](../../../docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json), [docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx](../../../docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx), [docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts](../../../docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts), [src/components/kit-builder/KitSummary.tsx](../../../src/components/kit-builder/KitSummary.tsx), [src/hooks/useKitAutoSave.ts](../../../src/hooks/useKitAutoSave.ts), [src/hooks/useKitBuilder.ts](../../../src/hooks/useKitBuilder.ts), [src/hooks/useKitStockValidation.ts](../../../src/hooks/useKitStockValidation.ts), [tests/hooks/useKitAutoSave.test.tsx](../../../tests/hooks/useKitAutoSave.test.tsx), [tests/hooks/useKitStockValidation.test.tsx](../../../tests/hooks/useKitStockValidation.test.tsx).
 
 ## A05 · P0 · Estoque por variante corrigido; demanda repetida e servidor ainda incompletos
 
@@ -60,7 +60,7 @@ Variante selecionada e erro de consulta foram corrigidos. S07 reproduz demanda s
 
 **Subetapas diretamente associadas:** E055.03, E055.07, E073.08, E085.02.
 
-**Referências:** [docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json](../../../docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json), [scripts/revisao/pendencias-2026-09-12.cenarios.tsx](../../../scripts/revisao/pendencias-2026-09-12.cenarios.tsx), [scripts/revisao/vitest-pendencias-2026-09-12.config.ts](../../../scripts/revisao/vitest-pendencias-2026-09-12.config.ts), [src/components/kit-builder/KitSummary.tsx](../../../src/components/kit-builder/KitSummary.tsx), [src/hooks/useKitAutoSave.ts](../../../src/hooks/useKitAutoSave.ts), [src/hooks/useKitBuilder.ts](../../../src/hooks/useKitBuilder.ts), [src/hooks/useKitStockValidation.ts](../../../src/hooks/useKitStockValidation.ts), [tests/hooks/useKitAutoSave.test.tsx](../../../tests/hooks/useKitAutoSave.test.tsx), [tests/hooks/useKitStockValidation.test.tsx](../../../tests/hooks/useKitStockValidation.test.tsx).
+**Referências:** [docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json](../../../docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json), [docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx](../../../docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx), [docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts](../../../docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts), [src/components/kit-builder/KitSummary.tsx](../../../src/components/kit-builder/KitSummary.tsx), [src/hooks/useKitAutoSave.ts](../../../src/hooks/useKitAutoSave.ts), [src/hooks/useKitBuilder.ts](../../../src/hooks/useKitBuilder.ts), [src/hooks/useKitStockValidation.ts](../../../src/hooks/useKitStockValidation.ts), [tests/hooks/useKitAutoSave.test.tsx](../../../tests/hooks/useKitAutoSave.test.tsx), [tests/hooks/useKitStockValidation.test.tsx](../../../tests/hooks/useKitStockValidation.test.tsx).
 
 ## A06 · P1 · Métricas artificiais e erros convertidos em zero persistem em outros módulos
 
@@ -180,7 +180,7 @@ Há alçada, profile ativo e autoaprovação no servidor; falta vínculo atual e
 
 **Subetapas diretamente associadas:** E018.04, E018.05, E018.06, E064.07, E065.07.
 
-**Referências:** [docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json](../../../docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json), [scripts/revisao/simular-pendencias-2026-09-12.py](../../../scripts/revisao/simular-pendencias-2026-09-12.py), [supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql](../../../supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql), [supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql](../../../supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql).
+**Referências:** [docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json](../../../docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json), [docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py](../../../docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py), [supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql](../../../supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql), [supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql](../../../supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql).
 
 ## A16 · P1 · Consolidação não implementa distribuição e recebimento por destino
 
@@ -204,7 +204,7 @@ S01–S04: base técnica muda ao publicar política; edição administrativa mud
 
 **Subetapas diretamente associadas:** E008.08, E008.09, E018.05, E059.04, E061.02, E064.07, E066.03, E066.05, E068.03, E099.04.
 
-**Referências:** [supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql](../../../supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql), [supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql](../../../supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql), [docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json](../../../docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json), [scripts/revisao/simular-pendencias-2026-09-12.py](../../../scripts/revisao/simular-pendencias-2026-09-12.py).
+**Referências:** [supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql](../../../supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql), [supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql](../../../supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql), [docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json](../../../docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json), [docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py](../../../docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py).
 
 ## A18 · P1 · Trigger de itens não cobre pós-aprovação nem ambos os lados da transferência
 
@@ -216,7 +216,7 @@ S05 altera itens de pedido confirmado para 200 mantendo total aprovado 100. S06 
 
 **Subetapas diretamente associadas:** E059.04, E059.06, E059.10, E064.07, E069.04, E085.06, E086.09.
 
-**Referências:** [supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql](../../../supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql), [supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql](../../../supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql), [docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json](../../../docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json), [scripts/revisao/simular-pendencias-2026-09-12.py](../../../scripts/revisao/simular-pendencias-2026-09-12.py).
+**Referências:** [supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql](../../../supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql), [supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql](../../../supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql), [docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json](../../../docs/execucao/revisao-implementacao-2026-09-12/simulacoes.json), [docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py](../../../docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py).
 
 ## A19 · P1 · Asserções E2E genéricas podem aprovar uma tela sem o conteúdo esperado
 
@@ -240,4 +240,4 @@ S09 executa o store real e a remoção de chave utilizada pelo logout: lista con
 
 **Subetapas diretamente associadas:** E015.08, E025.05, E025.08, E044.09, E087.08.
 
-**Referências:** [src/stores/useRecentlyViewedStore.ts](../../../src/stores/useRecentlyViewedStore.ts), [src/contexts/AuthContext.tsx](../../../src/contexts/AuthContext.tsx), [scripts/revisao/pendencias-2026-09-12.cenarios.tsx](../../../scripts/revisao/pendencias-2026-09-12.cenarios.tsx), [docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json](../../../docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json).
+**Referências:** [src/stores/useRecentlyViewedStore.ts](../../../src/stores/useRecentlyViewedStore.ts), [src/contexts/AuthContext.tsx](../../../src/contexts/AuthContext.tsx), [docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx](../../../docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx), [docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json](../../../docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json).

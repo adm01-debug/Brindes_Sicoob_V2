@@ -1,4 +1,4 @@
-# QA-52 — Cerca de 20 scripts utilitários órfãos e o diretório `scripts/revisao/` histórico
+# QA-52 — Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` histórico
 
 - Origem: J. Scripts de QA e revisão (Testes, CI e infraestrutura)
 - Status auditoria: ORFA | Prioridade: P3 | Esforco: P

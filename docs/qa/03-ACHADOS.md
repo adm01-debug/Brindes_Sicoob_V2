@@ -918,7 +918,7 @@ Cada achado passou por um refutador adversarial independente, encarregado de der
 - **Camada:** INTERFACE / CODIGO MORTO E DUPLICACAO (src/components, src/h
 - **Evidência (código de 01/12):**
   - `src/pages/GestorApprovalsPage.tsx:39` — `export default function GestorApprovalsPage() {  // duplicata órfã; rota usa @/pages/sicoob/GestorApprovalsPage`
-  - `src/pages/PersonalizationSimulator.tsx:1` — `página sem rota; única menção fora do arquivo é scripts/revisao/gerar-matriz.py:95`
+  - `src/pages/PersonalizationSimulator.tsx:1` — `página sem rota; única menção fora do arquivo é docs/historico/scripts-revisao/gerar-matriz.py:95`
   - `src/pages/QAPage.tsx:1` — `página sem rota e sem nenhuma referência em src/, tests/ ou e2e/`
 - **Causa raiz:** Nenhum dos 119 defineRoute de src/routes/config/*.ts, nem as rotas declaradas direto em src/App.tsx, nem src/routes/clientRoutes.ts importam esses 17 arquivos de src/pages. Como o roteador usa import() com string literal (ex.: src/routes/config/quotes.ts:37), nao existe carga por glob ou por nome montado em runtime que pudesse alcanca-los — confirmado: 'grep -rn import.meta.glob src/' nao retorna nada. O caso de Quot
 - **Impacto no negócio:** Funcionalidades pagas de desenvolvimento que o usuario nunca ve: no detalhe do orcamento nao ha aba de comentarios, nem historico de alteracoes, nem lista de versoes, nem o banner de aprovacao do gestor. No admin, telas de auditoria, dashboard de negocio, promocao de usuario e formulario de produto existem no codigo e 

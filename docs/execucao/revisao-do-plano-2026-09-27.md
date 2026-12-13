@@ -120,4 +120,4 @@ Para encerrar **cada requisito**, exigir:
 - [ ] Evidência anexada com ambiente, data, resultado e limites.
 - [ ] Responsável e revisor nominais, aceite funcional/comercial/visual quando exigido.
 
-Reprodução: `python3 scripts/revisao/gerar-revisao-2026-09-27.py`; `npx vitest run --config scripts/revisao/vitest-lacunas-20260927.config.ts`; `python3 scripts/revisao/simular-status-20260927.py`. As duas últimas sondagens devem ser lidas como diagnósticos de lacunas e adaptadas após a correção, sem transformá-las em metas de comportamento desejado.
+Reprodução: `python3 docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py`; `npx vitest run --config docs/historico/scripts-revisao/vitest-lacunas-20260927.config.ts`; `python3 docs/historico/scripts-revisao/simular-status-20260927.py`. As duas últimas sondagens devem ser lidas como diagnósticos de lacunas e adaptadas após a correção, sem transformá-las em metas de comportamento desejado.

@@ -15152,7 +15152,7 @@
     "frente": "Testes, CI e infraestrutura",
     "anexo": "10-testes-ci-infra.md",
     "grupo": "J. Scripts de QA e revisão",
-    "funcionalidade": "Cerca de 20 scripts utilitários órfãos e o diretório `scripts/revisao/` histórico",
+    "funcionalidade": "Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` histórico",
     "status": "ORFA",
     "prioridade": "P3",
     "esforco": "P",
