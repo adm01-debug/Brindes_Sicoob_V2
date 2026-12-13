@@ -1,0 +1,26 @@
+{
+  "publicacao": "supabase_realtime",
+  "puballtables": false,
+  "gerado_em": "2026-12-16",
+  "fonte": "pg_publication_tables do projeto cfmzkthhgliqelozlmwu, conferido em 2026-12-16",
+  "tabelas": [
+    "custom_kits",
+    "device_login_notifications",
+    "discount_approval_requests",
+    "kit_comments",
+    "login_attempts",
+    "notifications",
+    "orders",
+    "product_views",
+    "quote_items",
+    "quotes",
+    "search_analytics",
+    "sicoob_orders"
+  ],
+  "proibidas": [
+    "integration_credentials",
+    "external_db_credentials",
+    "secrets"
+  ],
+  "proibidas_motivo": "O canal postgres_changes entrega a linha completa ao navegador; publicar tabela com segredo vaza o valor em texto puro antes de qualquer filtro de JavaScript. O banner de credenciais usa o secrets-manager por polling (src/components/admin/connections/CredentialsChangedBanner.tsx)."
+}
