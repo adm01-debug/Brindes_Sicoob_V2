@@ -20,13 +20,32 @@ import { StockRiskBadge } from "./StockRiskBadge";
 import { OtherSuppliersRow } from "./OtherSuppliersRow";
 import { ImageZoomCell } from "./ImageZoomCell";
 import { HistoricalPriceOverlay } from "./HistoricalPriceOverlay";
-import type { CompareVariantInfo } from "@/stores/useComparisonStore";
+import { useComparisonStore, type CompareVariantInfo } from "@/stores/useComparisonStore";
+import { SortableColumnsProvider, useSortableColumn } from "./SortableColumnWrapper";
+import { GripVertical } from "lucide-react";
 import type { Product, ProductColor } from "@/hooks/useProducts";
 
 interface CompareEntry {
   product: Product;
   variant?: CompareVariantInfo;
   index: number;
+}
+
+/** Cabecalho de coluna arrastavel: mantem o <th> da tabela, so o conteudo e sortable. */
+function SortableHeaderShell({ id, index, children }: { id: string; index: number; children: ReactNode }) {
+  const { setNodeRef, style, handleProps } = useSortableColumn(id);
+  return (
+    <div ref={setNodeRef} style={style} className="relative group" data-compare-product={index}>
+      <button
+        {...handleProps}
+        aria-label="Reordenar coluna"
+        className="absolute -top-1 left-0 z-10 p-1 rounded opacity-0 group-hover:opacity-100 hover:bg-muted transition-opacity cursor-grab active:cursor-grabbing"
+      >
+        <GripVertical className="h-3 w-3 text-muted-foreground" />
+      </button>
+      {children}
+    </div>
+  );
 }
 
 interface CompareTableViewProps {
@@ -72,6 +91,8 @@ export function CompareTableView({
   differencesOnly = false,
 }: CompareTableViewProps) {
   const navigate = useNavigate();
+  const reorderCompare = useComparisonStore((state) => state.reorderCompare);
+  const columnIds = entries.map((entry) => String(entry.index));
   const headerSentinelRef = useRef<HTMLDivElement | null>(null);
   const [headerStuck, setHeaderStuck] = useState(false);
   const [hoveredVariant, setHoveredVariant] = useState<Record<number, string | null>>({});
@@ -140,6 +161,7 @@ export function CompareTableView({
 
       <ScrollArea className="w-full">
         <div className="min-w-[800px]">
+          <SortableColumnsProvider ids={columnIds} onMove={reorderCompare}>
           <Table>
             <TableHeader>
               <TableRow>
@@ -155,7 +177,7 @@ export function CompareTableView({
                       transition={{ duration: 0.25 }}
                       className="min-w-[200px] text-center align-middle h-12 px-4 text-muted-foreground font-medium text-sm"
                     >
-                      <div className="relative group" data-compare-product={entry.index}>
+                      <SortableHeaderShell id={String(entry.index)} index={entry.index}>
                         <button aria-label="Remover da comparação" onClick={() => onRemove(entry.index)}
                           className="absolute -top-1 -right-1 p-1 rounded-full bg-background border border-border opacity-0 group-hover:opacity-100 transition-opacity hover:bg-destructive/20 z-10">
                           <X className="h-3 w-3 text-muted-foreground hover:text-destructive" />
@@ -200,7 +222,7 @@ export function CompareTableView({
                           )}
                           <StockRiskBadge product={entry.product} />
                         </div>
-                      </div>
+                      </SortableHeaderShell>
                     </motion.th>
                   ))}
                 </AnimatePresence>
@@ -293,6 +315,7 @@ export function CompareTableView({
               <SimpleRow label="Ações" products={products} render={(p) => <Button size="sm" onClick={() => navigate(`/produto/${p.id}`)}>Ver Detalhes</Button>} />
             </TableBody>
           </Table>
+          </SortableColumnsProvider>
         </div>
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
