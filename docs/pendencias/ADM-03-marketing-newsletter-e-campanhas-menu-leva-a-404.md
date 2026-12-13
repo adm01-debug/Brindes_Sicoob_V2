@@ -36,3 +36,19 @@ formulario publico de inscricao na newsletter; uso real das campanhas em algum p
 
 - NAO INICIADO
 - PARCIAL em 2026-12-10 (varredura automatizada, verificado adversarialmente): Rotas registradas em src/routes/config/admin.ts:74-79 (`/admin/newsletter` -> AdminNewsletterPage, `/admin/campanhas` -> AdminCampanhasPage) e itens de menu em src/components/layout/SidebarReorganized.tsx:316-317. O 404 do menu nao existe mais. Mas: nao ha formulario publico de inscricao (grep por 'newsletter'/'subscribe' em src/pages/sicoob e src/pages/public nao retornou nada), nenhuma leitura de `campaigns`/`marketing_campaigns` fora de AdminCampanhasPage.tsx (sem uso em banner/catalogo), e AdminNewsletterPage.tsx:29-52 so faz CRUD manual de `newsletter_subscribers` (import/exclusao), sem disparo de e-mail.
+
+## Remedição 2026-12-17 (verificação própria)
+
+Disparo e captacao implementados; aguardando merge.
+
+A funcionalidade nao existia de fato: nenhuma edge de envio (`newsletter-send`/`send-newsletter`/`campaign-send` = 404), nenhum formulario publico e `newsletter_subscribers`/`campaigns` com 0 linhas em producao.
+
+Implementado na PR #996 (branch `claude/feat-adm03-disparo-newsletter-261217-1100`):
+- edge `supabase/functions/send-newsletter/index.ts` (supervisor server-side, rate limit 5/h, lotes de 10, reusa `deliverTransactionalEmail`);
+- `src/components/newsletter/NewsletterSignupSection.tsx` ligado na home (`src/pages/Index.tsx`);
+- botao "Enviar campanha" em `src/pages/admin/AdminNewsletterPage.tsx` com auditoria `NEWSLETTER_SEND`;
+- migration `20261213180000_adm03_newsletter_captacao.sql` corrige a policy anon `FOR ALL` com `qual=true` (anon podia SELECT/UPDATE/DELETE na lista de leads) para `INSERT` apenas.
+
+Fica `PARCIAL` ate a PR mergear e a edge ser publicada (depende das vagas de Edge Function, #950).
+
+Medicao contra `origin/main` (88742ea9c) nesta data.
