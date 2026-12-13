@@ -44,8 +44,8 @@ function applyVoiceAction({ action, setQuery, close, navigate, onSearch }: { act
 
 function routeSearchResult({ result, navigate, setQuery, addToHistory, onSearch }: { result: SearchResult; navigate: ReturnType<typeof useNavigate>; setQuery: (query: string) => void; addToHistory: (query: string) => void; onSearch?: (query: string) => void }) {
   if (result.type === 'product') navigate(`/produto/${result.id}`);
-  else if (result.type === 'category') navigate(`/filtros?categoria=${result.id}`);
-  else if (result.type === 'supplier') navigate(`/filtros?fornecedor=${result.id}`);
+  else if (result.type === 'category') navigate(`/filtros?categories=${result.id}`);
+  else if (result.type === 'supplier') navigate(`/filtros?suppliers=${result.id}`);
   else { setQuery(result.label); onSearch?.(result.label); return; }
   addToHistory(result.label);
 }
