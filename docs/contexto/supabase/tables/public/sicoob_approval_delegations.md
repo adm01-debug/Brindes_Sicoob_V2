@@ -35,7 +35,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sicoob_approval_delegation_competencies | CHECK | `CHECK (cardinality(competencies) > 0 AND competencies <@ ARRAY['approve_order'::text, 'reject_order'::text])` |  |  | sim |
+| sicoob_approval_delegation_competencies | CHECK | `CHECK (cardinality(competencies) > 0 AND competencies <@ ARRAY['approve_order'::text, 'reject_order'::text, 'decide_artwork'::text])` |  |  | sim |
 | sicoob_approval_delegation_distinct_actors | CHECK | `CHECK (delegator_id <> delegate_id)` |  |  | sim |
 | sicoob_approval_delegation_reason | CHECK | `CHECK (length(btrim(reason)) >= 10)` |  |  | sim |
 | sicoob_approval_delegation_revocation_complete | CHECK | `CHECK (revoked_at IS NULL AND revoked_by IS NULL AND revocation_reason IS NULL OR revoked_at IS NOT NULL AND revoked_by IS NOT NULL AND length(btrim(revocation_reason)) >= 10)` |  |  | sim |

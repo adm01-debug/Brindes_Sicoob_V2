@@ -20,7 +20,12 @@ BEGIN
   IF NOT FOUND OR NOT v_artwork.is_latest OR v_artwork.status <> 'pending' THEN
     RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'A versão de arte mudou; atualize a página.';
   END IF;
-  PERFORM public.assert_sicoob_approval_actor(v_actor_id, v_artwork.order_id, v_artwork.created_by, false);
+
+  IF v_artwork.created_by = v_actor_id THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Quem envia a arte não pode decidir sobre ela.';
+  END IF;
+
+  PERFORM public.assert_sicoob_brand_actor(v_actor_id, v_artwork.order_id);
 
   PERFORM set_config('app.sicoob_artwork_operation', 'decide', true);
   UPDATE public.sicoob_order_artwork_versions

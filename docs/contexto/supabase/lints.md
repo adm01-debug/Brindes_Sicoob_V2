@@ -4,14 +4,28 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 
 | severidade | código | objeto | detalhe |
 |---|---|---|---|
+| BAIXA | fk_without_index | public.art_file_attachments.art_file_attachments_reviewed_by_fkey | FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.audit_evidence.audit_evidence_reviewed_by_fkey | FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.coupon_redemptions.coupon_redemptions_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.entity_versions.entity_versions_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.notification_templates.notification_templates_updated_by_fkey | FK sem índice nas colunas ['updated_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.pa_budget_adjustments.pa_budget_adjustments_actor_id_fkey | FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.pa_budget_entries.pa_budget_entries_actor_id_fkey | FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.pa_budget_entries.pa_budget_entries_cost_center_id_fkey | FK sem índice nas colunas ['cost_center_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.pa_budget_entries.pa_budget_entries_pa_id_fkey | FK sem índice nas colunas ['pa_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.pa_budgets.pa_budgets_fechada_por_fkey | FK sem índice nas colunas ['fechada_por']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_brand_competences.sicoob_brand_competences_granted_by_fkey | FK sem índice nas colunas ['granted_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_brand_competences.sicoob_brand_competences_revoked_by_fkey | FK sem índice nas colunas ['revoked_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_campaigns.sicoob_campaigns_cost_center_id_fkey | FK sem índice nas colunas ['cost_center_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_campaigns.sicoob_campaigns_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_campaigns.sicoob_campaigns_pa_id_fkey | FK sem índice nas colunas ['pa_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_campaigns.sicoob_campaigns_responsavel_id_fkey | FK sem índice nas colunas ['responsavel_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_order_comments.sicoob_order_comments_parent_id_fkey | FK sem índice nas colunas ['parent_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_order_incident_events.sicoob_order_incident_events_actor_id_fkey | FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_order_incidents.sicoob_order_incidents_aberto_por_fkey | FK sem índice nas colunas ['aberto_por']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_order_incidents.sicoob_order_incidents_order_item_id_fkey | FK sem índice nas colunas ['order_item_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_order_incidents.sicoob_order_incidents_resolvido_por_fkey | FK sem índice nas colunas ['resolvido_por']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.sicoob_order_item_destinations.sicoob_order_item_destinations_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.sicoob_orders.sicoob_orders_cost_center_id_fkey | FK sem índice nas colunas ['cost_center_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | policy_auth_fn_not_wrapped | public.admin_audit_log_y2026_m11.Admins can insert audit logs | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.admin_audit_log_y2026_m11.Admins can view audit logs | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

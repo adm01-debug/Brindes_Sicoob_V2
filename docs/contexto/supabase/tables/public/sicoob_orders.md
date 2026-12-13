@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
-| usada por views | public.sicoob_budget_audit |
+| usada por views | public.sicoob_budget_audit, public.sicoob_order_settlement_audit |
 
 
 ## Colunas
@@ -53,6 +53,7 @@
 | 34 | `sla_closed_at` | `timestamp with time zone` | sim |  |  |  |
 | 35 | `sla_closed_status` | `text` | sim |  |  |  |
 | 36 | `sla_closed_outcome` | `text` | sim |  |  |  |
+| 37 | `campaign_id` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -62,6 +63,7 @@
 | check_positive_total | CHECK | `CHECK (total_amount >= 0::numeric)` |  |  | sim |
 | sicoob_orders_approved_by_fkey | FOREIGN KEY | `FOREIGN KEY (approved_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 | sicoob_orders_brl_v1_reconciled | CHECK | `CHECK (pricing_formula_version <> 'brl-v1'::text OR abs(commercial_subtotal_amount - (merchandise_amount + personalization_amount + negotiation_markup_amount)) <= 0.01 AND discount_amount <= commercial_subtotal_amount AND abs(total_amount - (commercial_subtotal_amount - discount_amount + shipping_amount)) <= 0.01)` |  |  | sim |
+| sicoob_orders_campaign_id_fkey | FOREIGN KEY | `FOREIGN KEY (campaign_id) REFERENCES sicoob_campaigns(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | sicoob_orders_commercial_components_nonnegative | CHECK | `CHECK (merchandise_amount >= 0::numeric AND personalization_amount >= 0::numeric AND negotiation_markup_amount >= 0::numeric AND commercial_subtotal_amount >= 0::numeric AND discount_amount >= 0::numeric AND shipping_amount >= 0::numeric)` |  |  | sim |
 | sicoob_orders_consolidation_id_fkey | FOREIGN KEY | `FOREIGN KEY (consolidation_id) REFERENCES order_consolidations(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | sicoob_orders_cooperative_id_fkey | FOREIGN KEY | `FOREIGN KEY (cooperative_id) REFERENCES cooperativas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
@@ -85,7 +87,9 @@
 | public.sicoob_approval_requests | sicoob_approval_requests_order_id_fkey | order_id | CASCADE |
 | public.sicoob_document_registry | sicoob_document_registry_order_id_fkey | order_id | RESTRICT |
 | public.sicoob_order_artwork_versions | sicoob_order_artwork_versions_order_id_fkey | order_id | RESTRICT |
+| public.sicoob_order_comments | sicoob_order_comments_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_history | sicoob_order_history_order_id_fkey | order_id | CASCADE |
+| public.sicoob_order_incidents | sicoob_order_incidents_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_invoices | sicoob_order_invoices_order_id_fkey | order_id | RESTRICT |
 | public.sicoob_order_item_logs | sicoob_order_item_logs_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_items | sicoob_order_items_order_id_fkey | order_id | CASCADE |
@@ -104,6 +108,7 @@
 | idx_sicoob_orders_id_text | btree | id | não | sim |  | `CREATE INDEX idx_sicoob_orders_id_text ON public.sicoob_orders USING btree (id)` |
 | idx_sicoob_orders_pa_id | btree | pa_id | não | sim |  | `CREATE INDEX idx_sicoob_orders_pa_id ON public.sicoob_orders USING btree (pa_id)` |
 | idx_sicoob_orders_status | btree | status | não | sim |  | `CREATE INDEX idx_sicoob_orders_status ON public.sicoob_orders USING btree (status)` |
+| sicoob_orders_campaign_idx | btree | campaign_id | não | sim | `(campaign_id IS NOT NULL)` | `CREATE INDEX sicoob_orders_campaign_idx ON public.sicoob_orders USING btree (campaign_id) WHERE (campaign_id IS NOT NULL)` |
 | sicoob_orders_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX sicoob_orders_pkey ON public.sicoob_orders USING btree (id)` |
 | ux_sicoob_orders_one_consolidation | btree | consolidation_id, id | sim | sim | `(consolidation_id IS NOT NULL)` | `CREATE UNIQUE INDEX ux_sicoob_orders_one_consolidation ON public.sicoob_orders USING btree (consolidation_id, id) WHERE (consolidation_id IS NOT NULL)` |
 | ux_sicoob_orders_order_number | btree | order_number | sim | sim |  | `CREATE UNIQUE INDEX ux_sicoob_orders_order_number ON public.sicoob_orders USING btree (order_number)` |

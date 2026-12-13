@@ -65,6 +65,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.art_file_attachments | art_file_attachments_quote_item_id_fkey | quote_item_id | CASCADE |
 | public.quote_item_personalizations | quote_item_personalizations_quote_item_id_fkey | quote_item_id | CASCADE |
 
 

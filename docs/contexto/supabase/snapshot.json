@@ -6038,6 +6038,97 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "PLB-18: liga a arte ao item da proposta (nullable para manter uso legado por mockup/quote inteiro).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quote_item_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "version_number",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "integer"
+      },
+      {
+        "comment": "PLB-18: copia congelada de quote_item_personalizations no momento do envio, para comparar com a especificacao atual.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "spec_snapshot",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'pending_review'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reviewed_by",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reviewer_notes",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reviewed_at",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -11005,6 +11096,110 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entity_type",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entity_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "version_number",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_by",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "changed_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "change_summary",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": null,
         "generated": null,
         "identity": null,
@@ -14242,6 +14437,97 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handler",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handler_status",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handler_attempts",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handler_next_attempt_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handler_leased_until",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handler_error",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "handler_processed_at",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -15162,6 +15448,32 @@
         "schema": "public",
         "table": "kit_share_tokens",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Composicao congelada do kit apresentada ao cliente (payload publico, sem custo nem SKU). NULL nos links gerados antes de 12/12/2026.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "snapshot",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "kit_share_tokens",
+        "type": "jsonb"
+      },
+      {
+        "comment": "Versao do formato de public.kit_share_tokens.snapshot; NULL quando o link le o kit ao vivo.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "snapshot_version",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "kit_share_tokens",
+        "type": "integer"
       },
       {
         "comment": null,
@@ -24065,6 +24377,84 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "pre_login_ip_checks",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email_normalizado",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "pre_login_ip_checks",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ip",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "pre_login_ip_checks",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "allowed",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "pre_login_ip_checks",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reason",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "pre_login_ip_checks",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "checked_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "pre_login_ip_checks",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "price_history",
         "type": "uuid"
       },
@@ -29425,6 +29815,58 @@
         "type": "text"
       },
       {
+        "comment": "EDG-12: pending = nunca sincronizado ou sincronizacao manual em andamento; synced = ultima tentativa teve sucesso; failed = n8n recusou ou circuito aberto, aguardando reenvio automatico (ver bitrix_sync_next_retry_at).",
+        "default": "'pending'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_sync_status",
+        "nullable": false,
+        "position": 61,
+        "schema": "public",
+        "table": "quotes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_sync_attempts",
+        "nullable": false,
+        "position": 62,
+        "schema": "public",
+        "table": "quotes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_sync_last_error",
+        "nullable": true,
+        "position": 63,
+        "schema": "public",
+        "table": "quotes",
+        "type": "text"
+      },
+      {
+        "comment": "EDG-12: proxima tentativa automatica (backoff 2^tentativas min, teto 180min). NULL com status failed = esgotou as 8 tentativas, exige reenvio manual pelo vendedor.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_sync_next_retry_at",
+        "nullable": true,
+        "position": 64,
+        "schema": "public",
+        "table": "quotes",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -31323,6 +31765,19 @@
         "type": "uuid"
       },
       {
+        "comment": "EDG-12: cor (hex, ex: #1E90FF) do vendedor; sync-quote-bitrix manda como payload.seller_color para o n8n aplicar no responsavel no Bitrix24. NULL = sem cor definida, payload nao inclui o campo.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "color_hex",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "seller_bitrix_map",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -32715,6 +33170,110 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cooperative_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "granted_by",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "granted_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revoked_at",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revoked_by",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revocation_reason",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": null,
         "generated": null,
         "identity": null,
@@ -32816,6 +33375,214 @@
         "schema": "public",
         "table": "sicoob_budget_audit",
         "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cooperativa_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pa_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cost_center_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "responsavel_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "objetivo",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "publico_alvo",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_evento",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_limite_recebimento",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "verba_total",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_preparo_dias",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "'rascunho'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -34153,6 +34920,162 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parent_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "author_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "author_role",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "content",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "attachments",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "read_by",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_internal",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "edited_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "sicoob_order_history",
         "type": "uuid"
       },
@@ -34232,6 +35155,331 @@
         "position": 7,
         "schema": "public",
         "table": "sicoob_order_history",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "incident_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "from_status",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "to_status",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "solucao",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "note",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "actor_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_item_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "protocol",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "categoria",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'aberta'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "descricao",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evidencias",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "solucao",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "solucao_detalhe",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aberto_por",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvido_por",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvido_em",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "discordancia_motivo",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reaberto_em",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
         "type": "timestamp with time zone"
       },
       {
@@ -34376,6 +35624,149 @@
         "schema": "public",
         "table": "sicoob_order_invoices",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_item_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pa_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destination_name",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "address_snapshot",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantity",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "required_date",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "restrictions",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -34935,6 +36326,253 @@
         "schema": "public",
         "table": "sicoob_order_payments",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_number",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pa_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "total_amount",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ano",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mes",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_faturado",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_pago",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_pendente",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade_alocada",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade_recebida",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade_avariada",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade_faltante",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "estado_recebimento",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "documento_ok",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pagamento_ok",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recebimento_ok",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quitado",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "sicoob_order_settlement_audit",
+        "type": "boolean"
       },
       {
         "comment": null,
@@ -35572,6 +37210,19 @@
         "schema": "public",
         "table": "sicoob_orders",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "campaign_id",
+        "nullable": true,
+        "position": 37,
+        "schema": "public",
+        "table": "sicoob_orders",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -40388,6 +42039,61 @@
       },
       {
         "columns": [
+          "quote_item_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (quote_item_id) REFERENCES quote_items(id) ON DELETE CASCADE",
+        "name": "art_file_attachments_quote_item_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "quote_items",
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "reviewed_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (reviewed_by) REFERENCES auth.users(id)",
+        "name": "art_file_attachments_reviewed_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pending_review'::text, 'approved'::text, 'rejected'::text, 'revision_requested'::text]))",
+        "name": "art_file_attachments_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "art_file_attachments",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -42110,6 +43816,61 @@
       },
       {
         "columns": [
+          "changed_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (changed_by) REFERENCES auth.users(id)",
+        "name": "entity_versions_changed_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "entity_versions_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "entity_type",
+          "entity_id",
+          "version_number"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (entity_type, entity_id, version_number)",
+        "name": "unique_entity_version",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "entity_versions",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "source_id"
         ],
         "deferrable": false,
@@ -42832,6 +44593,40 @@
       },
       {
         "columns": [
+          "handler_attempts"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (handler_attempts >= 0)",
+        "name": "inbound_webhook_events_handler_attempts_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "handler_status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (handler_status IS NULL OR (handler_status = ANY (ARRAY['pending'::text, 'handled'::text, 'skipped'::text, 'failed'::text])))",
+        "name": "inbound_webhook_events_handler_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "inbound_webhook_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -43198,6 +44993,24 @@
         "schema": "public",
         "table": "kit_share_tokens",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "snapshot",
+          "snapshot_version"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (snapshot IS NULL OR snapshot_version IS NOT NULL AND snapshot_version >= 1)",
+        "name": "kit_share_tokens_snapshot_version_coerente",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "kit_share_tokens",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -47235,6 +49048,23 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
+        "name": "pre_login_ip_checks_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pre_login_ip_checks",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
         "name": "price_history_pkey",
         "on_delete": null,
         "on_update": null,
@@ -48971,6 +50801,40 @@
       },
       {
         "columns": [
+          "bitrix_sync_attempts"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (bitrix_sync_attempts >= 0)",
+        "name": "quotes_bitrix_sync_attempts_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "quotes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "bitrix_sync_status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (bitrix_sync_status = ANY (ARRAY['pending'::text, 'synced'::text, 'failed'::text]))",
+        "name": "quotes_bitrix_sync_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "quotes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "catalog_stock_is_reserved"
         ],
         "deferrable": false,
@@ -49761,6 +51625,23 @@
       },
       {
         "columns": [
+          "color_hex"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (color_hex IS NULL OR color_hex ~ '^#[0-9A-Fa-f]{6}$'::text)",
+        "name": "seller_bitrix_map_color_hex_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "seller_bitrix_map",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "email"
         ],
         "deferrable": false,
@@ -49959,7 +51840,7 @@
           "competencies"
         ],
         "deferrable": false,
-        "definition": "CHECK (cardinality(competencies) > 0 AND competencies <@ ARRAY['approve_order'::text, 'reject_order'::text])",
+        "definition": "CHECK (cardinality(competencies) > 0 AND competencies <@ ARRAY['approve_order'::text, 'reject_order'::text, 'decide_artwork'::text])",
         "name": "sicoob_approval_delegation_competencies",
         "on_delete": null,
         "on_update": null,
@@ -50669,6 +52550,350 @@
         "ref_table": null,
         "schema": "public",
         "table": "sicoob_approval_worker_dispatches",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "revoked_at",
+          "revoked_by",
+          "revocation_reason"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (revoked_at IS NULL AND revoked_by IS NULL AND revocation_reason IS NULL OR revoked_at IS NOT NULL AND revoked_by IS NOT NULL AND length(btrim(revocation_reason)) >= 10)",
+        "name": "sicoob_brand_competence_revocation_complete",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cooperative_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (cooperative_id) REFERENCES cooperativas(id) ON DELETE CASCADE",
+        "name": "sicoob_brand_competences_cooperative_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "cooperativas",
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "granted_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (granted_by) REFERENCES auth.users(id)",
+        "name": "sicoob_brand_competences_granted_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_brand_competences_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "revoked_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (revoked_by) REFERENCES auth.users(id)",
+        "name": "sicoob_brand_competences_revoked_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+        "name": "sicoob_brand_competences_user_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cooperativa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (cooperativa_id) REFERENCES cooperativas(id) ON DELETE CASCADE",
+        "name": "sicoob_campaigns_cooperativa_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "cooperativas",
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cost_center_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON DELETE SET NULL",
+        "name": "sicoob_campaigns_cost_center_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "cost_centers",
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "sicoob_campaigns_created_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "data_limite_recebimento",
+          "data_evento"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (data_limite_recebimento IS NULL OR data_limite_recebimento <= data_evento)",
+        "name": "sicoob_campaigns_limite_antes_evento",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(btrim(nome)) >= 3 AND char_length(btrim(nome)) <= 200)",
+        "name": "sicoob_campaigns_nome_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "objetivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (objetivo IS NULL OR char_length(objetivo) <= 2000)",
+        "name": "sicoob_campaigns_objetivo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "pa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (pa_id) REFERENCES postos_atendimento(id) ON DELETE SET NULL",
+        "name": "sicoob_campaigns_pa_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "postos_atendimento",
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_campaigns_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_preparo_dias"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_preparo_dias IS NULL OR prazo_preparo_dias > 0)",
+        "name": "sicoob_campaigns_prazo_preparo_dias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "publico_alvo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (publico_alvo IS NULL OR char_length(publico_alvo) <= 2000)",
+        "name": "sicoob_campaigns_publico_alvo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "responsavel_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (responsavel_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "sicoob_campaigns_responsavel_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['rascunho'::text, 'ativa'::text, 'encerrada'::text, 'cancelada'::text]))",
+        "name": "sicoob_campaigns_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "verba_total"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (verba_total >= 0::numeric)",
+        "name": "sicoob_campaigns_verba_total_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_campaigns",
         "type": "CHECK",
         "validated": true
       },
@@ -52035,6 +54260,97 @@
       },
       {
         "columns": [
+          "author_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (author_id) REFERENCES auth.users(id)",
+        "name": "sicoob_order_comments_author_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "content"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(content) > 0 AND length(content) <= 4000)",
+        "name": "sicoob_order_comments_content_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_id) REFERENCES sicoob_orders(id) ON DELETE CASCADE",
+        "name": "sicoob_order_comments_order_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_orders",
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "parent_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (parent_id) REFERENCES sicoob_order_comments(id) ON DELETE CASCADE",
+        "name": "sicoob_order_comments_parent_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_comments",
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_order_comments_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "order_id"
         ],
         "deferrable": false,
@@ -52086,6 +54402,256 @@
         "schema": "public",
         "table": "sicoob_order_history",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "actor_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "sicoob_order_incident_events_actor_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "incident_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (incident_id) REFERENCES sicoob_order_incidents(id) ON DELETE CASCADE",
+        "name": "sicoob_order_incident_events_incident_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_incidents",
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_order_incident_events_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "aberto_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (aberto_por) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "sicoob_order_incidents_aberto_por_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "categoria"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (categoria = ANY (ARRAY['avaria'::text, 'falta'::text, 'troca'::text, 'atraso'::text, 'divergencia'::text]))",
+        "name": "sicoob_order_incidents_categoria_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "descricao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(btrim(descricao)) >= 10 AND char_length(btrim(descricao)) <= 4000)",
+        "name": "sicoob_order_incidents_descricao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evidencias"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(evidencias) = 'array'::text AND jsonb_array_length(evidencias) <= 5)",
+        "name": "sicoob_order_incidents_evidencias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_id) REFERENCES sicoob_orders(id) ON DELETE CASCADE",
+        "name": "sicoob_order_incidents_order_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_orders",
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_item_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_item_id) REFERENCES sicoob_order_items(id) ON DELETE SET NULL",
+        "name": "sicoob_order_incidents_order_item_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_items",
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_order_incidents_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "protocol"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (protocol)",
+        "name": "sicoob_order_incidents_protocol_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "resolvido_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (resolvido_por) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "sicoob_order_incidents_resolvido_por_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "solucao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (solucao IS NULL OR (solucao = ANY (ARRAY['reposicao'::text, 'coleta'::text, 'credito'::text, 'reembolso'::text, 'sem_acao'::text])))",
+        "name": "sicoob_order_incidents_solucao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['aberta'::text, 'em_analise'::text, 'aguardando_cooperado'::text, 'resolvida'::text, 'recusada'::text, 'reaberta'::text]))",
+        "name": "sicoob_order_incidents_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -52265,6 +54831,131 @@
         "schema": "public",
         "table": "sicoob_order_invoices",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "address_snapshot"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(address_snapshot) = 'object'::text)",
+        "name": "sicoob_order_item_destinations_address_snapshot_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "created_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "name": "sicoob_order_item_destinations_created_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "destination_name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(TRIM(BOTH FROM destination_name)) > 0)",
+        "name": "sicoob_order_item_destinations_destination_name_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_item_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_item_id) REFERENCES sicoob_order_items(id) ON DELETE CASCADE",
+        "name": "sicoob_order_item_destinations_order_item_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_items",
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "pa_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (pa_id) REFERENCES postos_atendimento(id) ON DELETE RESTRICT",
+        "name": "sicoob_order_item_destinations_pa_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "postos_atendimento",
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_order_item_destinations_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "quantity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (quantity > 0)",
+        "name": "sicoob_order_item_destinations_quantity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -52849,6 +55540,25 @@
         "schema": "public",
         "table": "sicoob_orders",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "campaign_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (campaign_id) REFERENCES sicoob_campaigns(id) ON DELETE SET NULL",
+        "name": "sicoob_orders_campaign_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_campaigns",
+        "schema": "public",
+        "table": "sicoob_orders",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -54610,6 +57320,42 @@
           "jobname": "sicoob-webhook-health",
           "schedule": "*/15 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    DELETE FROM public.ai_insights_cache\n    WHERE expires_at < now();\n  ",
+          "database": "postgres",
+          "jobid": 79,
+          "jobname": "expurgo-cache-insights-ia",
+          "schedule": "41 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.limpar_pre_login_ip_checks();",
+          "database": "postgres",
+          "jobid": 80,
+          "jobname": "limpar-pre-login-ip-checks",
+          "schedule": "17 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.dispatch_quote_bitrix_retry();",
+          "database": "postgres",
+          "jobid": 81,
+          "jobname": "sicoob-quote-bitrix-retry",
+          "schedule": "*/10 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.dispatch_inbound_webhook_processor();",
+          "database": "postgres",
+          "jobid": 82,
+          "jobname": "inbound-webhook-processor",
+          "schedule": "*/2 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -54911,15 +57657,11 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.salvar_verba_pa"
@@ -55738,19 +58480,14 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.confirm_sicoob_order",
-            "public.decide_sicoob_order_artwork",
             "public.reject_sicoob_order_without_approval",
             "public.resolve_sicoob_approval_authority"
           ],
@@ -55770,6 +58507,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "assert_sicoob_approval_actor",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_actor_id uuid, p_order_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.decide_sicoob_order_artwork"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "51d2760abcd74408",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "assert_sicoob_brand_actor",
         "owner": "postgres",
         "returns": "void",
         "schema": "public",
@@ -56092,8 +58866,8 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
-              "hits": 1
+              "file": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+              "hits": 3
             }
           ],
           "code_total_files": 10,
@@ -56828,14 +59602,19 @@
             {
               "file": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.can_approve_discount",
             "public.create_quote_version_atomic_core_20261013",
-            "public.is_seller_only"
+            "public.is_seller_only",
+            "public.review_art_attachment"
           ],
           "triggers": [],
           "views": []
@@ -57230,15 +60009,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -57736,6 +60511,41 @@
         "name": "check_webhook_delivery_health",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limit integer, p_lease_seconds integer, p_max_attempts integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/inbound-webhook-processor/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "056f730432dfa640",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "claim_inbound_webhook_events",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, endpoint_id uuid, event_type text, payload jsonb, source_system text, handler_attempts integer)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -58462,15 +61272,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58579,13 +61385,22 @@
             {
               "file": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.save_quote_atomic_attested",
-            "public.save_quote_atomic_idempotent_attested"
+            "public.save_quote_atomic_idempotent_attested",
+            "public.update_quote_atomic_idempotent_attested"
           ],
           "triggers": [],
           "views": []
@@ -58678,15 +61493,11 @@
               "hits": 3
             },
             {
-              "file": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.dispatch_sicoob_quote_consolidation"
@@ -59457,9 +62268,13 @@
             {
               "file": "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
               "hits": 1
+            },
+            {
+              "file": "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59470,7 +62285,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "aab03371ab87bdac",
+        "definition_sha": "cff49e90e05def11",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59541,14 +62356,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
               "hits": 1
             },
@@ -59557,7 +62364,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59590,9 +62397,13 @@
             {
               "file": "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "69:sicoob-bitrix-sync-full"
           ],
@@ -59699,6 +62510,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "82:inbound-webhook-processor"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, vault, net"
+        ],
+        "definition": null,
+        "definition_sha": "d1342c424922e945",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dispatch_inbound_webhook_processor",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
               "hits": 1
             }
@@ -59726,6 +62574,43 @@
         "name": "dispatch_notification_queue",
         "owner": "postgres",
         "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "81:sicoob-quote-bitrix-retry"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-12: enfileira o reenvio automatico (retry-quote-bitrix-sync) dos orcamentos com bitrix_sync_status=failed e next_retry_at vencido. Le URL e segredo do Vault a cada execucao.",
+        "config": [
+          "search_path=pg_catalog, public, vault, net"
+        ],
+        "definition": null,
+        "definition_sha": "c96abac503383cba",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dispatch_quote_bitrix_retry",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -59821,15 +62706,11 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
-              "hits": 3
-            },
-            {
               "file": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [
             "64:sicoob-seasonal-peak-reminders"
           ],
@@ -60014,13 +62895,9 @@
             {
               "file": "supabase/migrations/20260923111000_schedule_secure_export_worker.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [
             "23:process-export-queue"
           ],
@@ -60090,15 +62967,11 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
-              "hits": 3
-            },
-            {
               "file": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [
             "65:sicoob-monthly-health-report"
           ],
@@ -60137,13 +63010,9 @@
             {
               "file": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60213,9 +63082,13 @@
             {
               "file": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "43:sicoob-price-watchers"
           ],
@@ -60347,6 +63220,41 @@
         "name": "dispatch_sincronizacao_cadastros",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_order_id uuid, p_destinations jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/sicoob/orderDistributionService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "01c6d83736899b92",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "distribute_sicoob_order_items",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -60649,15 +63557,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60855,15 +63759,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.confirm_sicoob_order"
@@ -60958,6 +63858,41 @@
         "name": "fill_integration_credential_metadata",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_event_id uuid, p_outcome text, p_handler text, p_error text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/inbound-webhook-processor/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "bb5f949754a3fec9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "finish_inbound_webhook_event",
+        "owner": "postgres",
+        "returns": "text",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -61473,15 +64408,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
-              "hits": 4
-            },
-            {
               "file": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
               "hits": 4
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61680,15 +64611,11 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61877,13 +64804,9 @@
             {
               "file": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
               "hits": 6
-            },
-            {
-              "file": "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
-              "hits": 7
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62474,14 +65397,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
               "hits": 1
             },
@@ -62490,7 +65405,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -62519,6 +65434,41 @@
         "name": "get_sicoob_order_approval_policy",
         "owner": "postgres",
         "returns": "TABLE(policy_id uuid, policy_version text, forbid_self_approval boolean, require_active_membership boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_order_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/sicoob/orderDistributionService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "046731ff3eb1e7a5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_sicoob_order_items_distribution_balance",
+        "owner": "postgres",
+        "returns": "TABLE(order_item_id uuid, product_name text, quantity integer, distributed_quantity integer, balance integer, destination_count integer, furthest_required_date date)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -63212,6 +66162,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_user_id uuid, p_cooperative_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/sicoob/brandCompetenceService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "0b3a242281d6b773",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "grant_sicoob_brand_competence",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -63822,10 +66807,6 @@
               "hits": 11
             },
             {
-              "file": "supabase/migrations/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20251214201605_1110a792-a1c9-43b9-9832-4cd68610e0ab.sql",
               "hits": 4
             },
@@ -63850,20 +66831,8 @@
               "hits": 4
             },
             {
-              "file": "supabase/migrations/20251215011449_730d6884-f2e8-4fe0-96e6-b03c13694aa4.sql",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20251215113936_0e13449e-e4f8-4811-8902-d69704923f5c.sql",
               "hits": 4
-            },
-            {
-              "file": "supabase/migrations/20251215164521_6de8b3bc-1a58-4a1c-bc1a-3dc254c0ba68.sql",
-              "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20251220110803_8253265f-3b2d-4dc8-af7a-6aff4aae5e72.sql",
-              "hits": 3
             },
             {
               "file": "supabase/migrations/20251220131225_6ad66331-ea04-4f49-89fe-80b0531fef66.sql",
@@ -63882,15 +66851,31 @@
               "hits": 3
             },
             {
-              "file": "supabase/migrations/20251220181526_70f76277-b962-4a6f-a7b5-f977d86e86b2.sql",
-              "hits": 3
+              "file": "supabase/migrations/20251231024259_526ec13a-dacb-4a65-a724-61688978e5fb.sql",
+              "hits": 2
             },
             {
-              "file": "supabase/migrations/20251231024259_526ec13a-dacb-4a65-a724-61688978e5fb.sql",
+              "file": "supabase/migrations/20251231024837_c924e1c3-b77f-4076-9cdc-195effdf6ea2.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20251231130817_8aeff4f3-66df-41e0-a380-c7ffe3c03f96.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20260108014732_22444765-aa2c-47b2-afb4-f942541d622d.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20260109125132_c8eb2ca4-378d-455c-b380-0f1b3b55efd6.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20260109154430_b2728cb8-f45f-418c-932f-56d27e5e3a44.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 184,
+          "code_total_files": 175,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -63951,6 +66936,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.inbound_webhook_events.trg_inbound_webhook_events_handler_status"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "0bd66b8c3fd618bb",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "inbound_webhook_events_status_do_handler",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "_template_id uuid",
@@ -64246,9 +67268,13 @@
             {
               "file": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 28,
+          "code_total_files": 29,
           "cron": [],
           "db": [
             "public._pode_ver_verba_da_cooperativa",
@@ -64599,15 +67625,11 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64682,10 +67704,6 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
               "hits": 2
             },
@@ -64696,6 +67714,10 @@
             {
               "file": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+              "hits": 1
             }
           ],
           "code_total_files": 15,
@@ -65151,7 +68173,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 34,
+          "code_total_files": 32,
           "cron": [],
           "db": [
             "public.can_manage_connections",
@@ -65299,6 +68321,82 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "80:limpar-pre-login-ip-checks"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "68596b01f47e9ed9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "limpar_pre_login_ip_checks",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limit integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/retry-quote-bitrix-sync/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-12: orcamentos com sync falhado e proxima tentativa vencida; consumida pela edge retry-quote-bitrix-sync (cron).",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "99cb3ca60e702059",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "list_quotes_due_for_bitrix_retry",
+        "owner": "postgres",
+        "returns": "TABLE(quote_id uuid)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "scripts/qa/simular-delegacao-aprovacao-sicoob.py",
               "hits": 3
             },
@@ -65328,6 +68426,41 @@
         "name": "list_sicoob_approval_delegate_candidates",
         "owner": "postgres",
         "returns": "TABLE(user_id uuid, full_name text, email text, cooperativa_id uuid, pa_id uuid)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/sicoob/brandCompetenceService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "80c6a4cc9718942b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "list_sicoob_pending_artworks_for_brand_actor",
+        "owner": "postgres",
+        "returns": "TABLE(artwork_id uuid, order_id uuid, order_number text, cooperative_id uuid, cooperative_name text, version integer, file_path text, created_by uuid, created_at timestamp with time zone)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -66383,15 +69516,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66719,7 +69848,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_pa_id uuid, p_ano integer, p_mes integer, p_fechar boolean",
+        "args": "p_pa_id uuid, p_ano integer, p_mes integer, p_fechar boolean, p_ignorar_divergencias boolean",
         "callers": {
           "code": [
             {
@@ -66729,20 +69858,24 @@
             {
               "file": "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
               "hits": 1
+            },
+            {
+              "file": "src/services/sicoob/paBudgetCloseService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "PLB-43 - encerra/reencerra a competencia da verba. Recusa encerrar com divergencia de conciliacao tripla, salvo p_ignorar_divergencias (auditado).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8a691511953376a4",
+        "definition_sha": "0a35d70c187eeaf0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67009,6 +70142,36 @@
         "name": "pa_budget_validate_allocations",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "event jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DOC-05: rejeita a emissao do token de login por senha quando o veredito de pre_login_ip_checks (coletado pela edge pre-login-ip-check) nao autorizar o IP, ou nao existir veredito fresco com a restricao ativa. Precisa ser selecionada como Password Verification Hook no Dashboard (Authentication > Hooks) -- passo manual, nao e DDL.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "8929498384c66659",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "password_verification_hook",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -67293,15 +70456,11 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -67815,9 +70974,13 @@
             {
               "file": "supabase/migrations/20261118130600_redact_public_quote_approval_costs.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_public_quote_approval"
@@ -67844,6 +71007,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.quotes.zzzz_quote_respects_pa_alcada"
+          ],
+          "views": []
+        },
+        "comment": "SIC-026: impede gravar orçamento acima da alçada do PA na etapa de orçamento, igual ao pedido.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "06a77a69d7e50bc1",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "quote_respects_pa_alcada",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_delivery_id uuid, p_resolution text, p_provider_id text, p_reason text, p_operator text",
@@ -67893,19 +71093,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -68123,9 +71315,13 @@
             {
               "file": "supabase/functions/sync-quote-bitrix/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -68136,7 +71332,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "f47f812207f7c1a5",
+        "definition_sha": "5cdc805f62a3d39e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -68146,6 +71342,45 @@
         "name": "record_quote_bitrix_sync",
         "owner": "postgres",
         "returns": "TABLE(quote_id uuid, bitrix_quote_id text, bitrix_deal_id text, synced_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_quote_id uuid, p_error text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/sync-quote-bitrix/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-12: registra falha de sync-quote-bitrix (n8n recusou ou circuito aberto) e agenda o proximo reenvio automatico com backoff exponencial (teto 8 tentativas).",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "233648f10330f987",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "record_quote_bitrix_sync_failure",
+        "owner": "postgres",
+        "returns": "TABLE(quote_id uuid, bitrix_sync_status text, bitrix_sync_attempts integer, bitrix_sync_next_retry_at timestamp with time zone)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -69026,15 +72261,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.escalate_sicoob_order_above_board_ceiling"
@@ -69434,6 +72665,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_attachment_id uuid, p_status text, p_notes text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/quoteItemArtVersionService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c0ceea3e03cdc4fe",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "review_art_attachment",
+        "owner": "postgres",
+        "returns": "art_file_attachments",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_delegation_id uuid, p_reason text",
         "callers": {
           "code": [
@@ -69465,6 +72731,41 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "revoke_sicoob_approval_delegation",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_id uuid, p_reason text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/sicoob/brandCompetenceService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "68d525382828657a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "revoke_sicoob_brand_competence",
         "owner": "postgres",
         "returns": "void",
         "schema": "public",
@@ -69667,14 +72968,23 @@
             {
               "file": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.consume_quote_price_attestation",
             "public.save_quote_atomic_attested",
-            "public.save_quote_atomic_idempotent"
+            "public.save_quote_atomic_idempotent",
+            "public.update_quote_atomic_idempotent_attested"
           ],
           "triggers": [],
           "views": []
@@ -69709,7 +73019,7 @@
             },
             {
               "file": "src/services/QuoteService.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql",
@@ -70003,6 +73313,47 @@
         "name": "send_notification",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.art_file_attachments.trg_art_attachment_version"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f60d2af820183437",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "set_art_attachment_version",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -70406,15 +73757,11 @@
               "hits": 3
             },
             {
-              "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -70474,10 +73821,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
               "hits": 1
             },
@@ -70486,13 +73829,14 @@
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.allocate_sicoob_consolidation_by_order_pa",
             "public.create_sicoob_order_consolidation",
             "public.dispatch_sicoob_order_consolidation",
             "public.dispatch_sicoob_quote_consolidation",
+            "public.distribute_sicoob_order_items",
             "public.get_sicoob_consolidation_sellers",
             "public.record_sicoob_delivery_receipt",
             "public.sicoob_actor_can_view_all_consolidation",
@@ -70646,6 +73990,7 @@
             "public.sicoob_current_actor_can_manage_fulfillment",
             "public.sicoob_current_actor_can_read_order",
             "public.sicoob_export_orders_for_actor",
+            "public.sicoob_transition_order_incident",
             "public.upsert_sicoob_order_shipment"
           ],
           "triggers": [],
@@ -70774,15 +74119,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.escalate_sicoob_order_above_board_ceiling",
@@ -70889,6 +74230,44 @@
         "language": "sql",
         "leakproof": false,
         "name": "sicoob_actor_has_active_approval_delegation",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_actor_id uuid, p_order_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.assert_sicoob_brand_actor",
+            "public.list_sicoob_pending_artworks_for_brand_actor"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "bc8021294d41177c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_actor_has_brand_competence",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -71011,6 +74390,88 @@
         "returns": "timestamp with time zone",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_pa_id uuid, p_ano integer, p_mes integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/sicoob/budgetService.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/services/sicoob/paBudgetCloseService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [
+            "public.pa_budget_close_competence"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "PLB-43 - motivo(s) que impedem encerrar a competencia: verba divergente, pedido entregue sem NF, recebimento parcial sem quitacao e pedido concluido sem baixa financeira.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7bbe3414d73d85f6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_budget_close_blockers",
+        "owner": "postgres",
+        "returns": "TABLE(motivo text, pedidos integer, valor numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.sicoob_campaigns.sicoob_campaigns_before_update"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "2f39302154ec5071",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_campaigns_touch_updated_at",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -71259,7 +74720,9 @@
           "db": [
             "public.pa_budget_allocation_write_ok",
             "public.pa_budget_id_for_order",
-            "public.pa_budget_move_order"
+            "public.pa_budget_move_order",
+            "public.sicoob_open_order_incident",
+            "public.sicoob_transition_order_incident"
           ],
           "triggers": [],
           "views": []
@@ -71502,19 +74965,85 @@
         "volatility": "stable"
       },
       {
-        "args": "p_order sicoob_orders",
+        "args": "p_order_id uuid, p_categoria text, p_descricao text, p_item_id uuid, p_evidencias jsonb",
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-              "hits": 2
-            },
+              "file": "src/hooks/sicoob/useOrderIncidents.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "764c35ddbc1b644c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_open_order_incident",
+        "owner": "postgres",
+        "returns": "sicoob_order_incidents",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_status text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.distribute_sicoob_order_items"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "eb475bf01db9d600",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "sicoob_order_distribution_editable_status",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_order sicoob_orders",
+        "callers": {
+          "code": [
             {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.confirm_sicoob_order",
@@ -71542,6 +75071,47 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.sicoob_order_incidents.sicoob_order_incidents_before_write"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "ab584e33dda628c0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_order_incident_before_write",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_pa_id uuid, p_channel text, p_webhook_url text, p_recipient_email text, p_is_active boolean",
@@ -71622,6 +75192,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_incident_id uuid, p_to_status text, p_solucao text, p_note text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/sicoob/useOrderIncidents.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "723d4238da8d7f03",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_transition_order_incident",
+        "owner": "postgres",
+        "returns": "sicoob_order_incidents",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -71630,15 +75235,11 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72715,6 +76316,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid, p_expected_row_version integer, p_history jsonb, p_idempotency_key uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/QuoteService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Edição atômica e idempotente do orçamento: mesma chave + mesmo conteúdo devolve o orçamento gravado sem nova escrita.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "132fbb97c12b20a7",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "update_quote_atomic_idempotent_attested",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -72729,10 +76365,6 @@
             {
               "file": "supabase/migrations/20251214194907_a5a0f44d-0504-411d-842a-cb07597b6ed5.sql",
               "hits": 3
-            },
-            {
-              "file": "supabase/migrations/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql",
-              "hits": 1
             },
             {
               "file": "supabase/migrations/20251214202150_2537b013-3d76-49df-b2a9-1b345cc14878.sql",
@@ -72755,19 +76387,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20251220110803_8253265f-3b2d-4dc8-af7a-6aff4aae5e72.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20251220141234_12ce9efd-dc19-41da-81d7-e7cd50562473.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20251220181321_e148d318-752b-4c4a-8bb3-da2163faab3c.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20251220181526_70f76277-b962-4a6f-a7b5-f977d86e86b2.sql",
               "hits": 1
             },
             {
@@ -72779,16 +76403,8 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20260107013155_66a04f90-a966-424c-a356-15f40b5f08b7.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260108014732_22444765-aa2c-47b2-afb4-f942541d622d.sql",
               "hits": 3
-            },
-            {
-              "file": "supabase/migrations/20260108173818_1d94da3e-0e58-473c-a297-989205f387a8.sql",
-              "hits": 1
             },
             {
               "file": "supabase/migrations/20260109154430_b2728cb8-f45f-418c-932f-56d27e5e3a44.sql",
@@ -72837,9 +76453,29 @@
             {
               "file": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20260416200125_980ed90e-0927-4d03-be42-7db5bbe12309.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260416200310_2cc4af04-9203-498c-874b-d923fcfdc7fc.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260416232134_c5bae7ef-804a-4d27-81b4-73ce0154fdc8.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260418175315_6317f072-62ee-49c8-af36-6c992764a582.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20260418183756_107f80f6-c724-4ce3-a61f-d3b256419118.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 54,
+          "code_total_files": 49,
           "cron": [],
           "db": [],
           "triggers": [
@@ -73006,13 +76642,18 @@
             {
               "file": "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.pa_budget_close_competence",
-            "public.pa_budget_reconcile"
+            "public.pa_budget_reconcile",
+            "public.sicoob_budget_close_blockers"
           ],
           "triggers": [],
           "views": []
@@ -73361,15 +77002,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -73656,11 +77293,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/pre-login-ip-check/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/validate-access/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76699,6 +80340,20 @@
       },
       {
         "columns": [
+          "quote_item_id"
+        ],
+        "definition": "CREATE INDEX idx_art_file_attachments_quote_item ON public.art_file_attachments USING btree (quote_item_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_art_file_attachments_quote_item",
+        "predicate": null,
+        "schema": "public",
+        "table": "art_file_attachments"
+      },
+      {
+        "columns": [
           "mockup_id"
         ],
         "definition": "CREATE INDEX idx_art_files_mockup ON public.art_file_attachments USING btree (mockup_id)",
@@ -78246,6 +81901,65 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX entity_versions_pkey ON public.entity_versions USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "entity_versions_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "entity_versions"
+      },
+      {
+        "columns": [
+          "changed_at"
+        ],
+        "definition": "CREATE INDEX idx_versions_date ON public.entity_versions USING btree (changed_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_versions_date",
+        "predicate": null,
+        "schema": "public",
+        "table": "entity_versions"
+      },
+      {
+        "columns": [
+          "entity_type",
+          "entity_id"
+        ],
+        "definition": "CREATE INDEX idx_versions_entity ON public.entity_versions USING btree (entity_type, entity_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_versions_entity",
+        "predicate": null,
+        "schema": "public",
+        "table": "entity_versions"
+      },
+      {
+        "columns": [
+          "entity_type",
+          "entity_id",
+          "version_number"
+        ],
+        "definition": "CREATE UNIQUE INDEX unique_entity_version ON public.entity_versions USING btree (entity_type, entity_id, version_number)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "unique_entity_version",
+        "predicate": null,
+        "schema": "public",
+        "table": "entity_versions"
+      },
+      {
+        "columns": [
           "source_id"
         ],
         "definition": "CREATE UNIQUE INDEX espelho_colaboradores_pkey ON public.espelho_colaboradores USING btree (source_id)",
@@ -79111,6 +82825,20 @@
         "method": "btree",
         "name": "idx_inbound_events_endpoint_time",
         "predicate": null,
+        "schema": "public",
+        "table": "inbound_webhook_events"
+      },
+      {
+        "columns": [
+          "handler_next_attempt_at"
+        ],
+        "definition": "CREATE INDEX idx_inbound_webhook_events_handler_queue ON public.inbound_webhook_events USING btree (handler_next_attempt_at) WHERE (handler_status = ANY (ARRAY['pending'::text, 'failed'::text]))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_inbound_webhook_events_handler_queue",
+        "predicate": "(handler_status = ANY (ARRAY['pending'::text, 'failed'::text]))",
         "schema": "public",
         "table": "inbound_webhook_events"
       },
@@ -82342,6 +86070,35 @@
       },
       {
         "columns": [
+          "email_normalizado",
+          "checked_at"
+        ],
+        "definition": "CREATE INDEX idx_pre_login_ip_checks_email_checked_at ON public.pre_login_ip_checks USING btree (email_normalizado, checked_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_pre_login_ip_checks_email_checked_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "pre_login_ip_checks"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX pre_login_ip_checks_pkey ON public.pre_login_ip_checks USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pre_login_ip_checks_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "pre_login_ip_checks"
+      },
+      {
+        "columns": [
           "product_id",
           "recorded_at"
         ],
@@ -83895,6 +87652,20 @@
       },
       {
         "columns": [
+          "bitrix_sync_next_retry_at"
+        ],
+        "definition": "CREATE INDEX idx_quotes_bitrix_sync_retry ON public.quotes USING btree (bitrix_sync_next_retry_at) WHERE ((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_quotes_bitrix_sync_retry",
+        "predicate": "((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))",
+        "schema": "public",
+        "table": "quotes"
+      },
+      {
+        "columns": [
           "created_at"
         ],
         "definition": "CREATE INDEX idx_quotes_created_at ON public.quotes USING btree (created_at DESC)",
@@ -85217,6 +88988,92 @@
       },
       {
         "columns": [
+          "cooperative_id"
+        ],
+        "definition": "CREATE INDEX idx_sicoob_brand_competence_cooperative ON public.sicoob_brand_competences USING btree (cooperative_id) WHERE (revoked_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sicoob_brand_competence_cooperative",
+        "predicate": "(revoked_at IS NULL)",
+        "schema": "public",
+        "table": "sicoob_brand_competences"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_brand_competences_pkey ON public.sicoob_brand_competences USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_brand_competences_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_brand_competences"
+      },
+      {
+        "columns": [
+          "user_id",
+          "cooperative_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_sicoob_brand_competence_active ON public.sicoob_brand_competences USING btree (user_id, cooperative_id) NULLS NOT DISTINCT WHERE (revoked_at IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_sicoob_brand_competence_active",
+        "predicate": "(revoked_at IS NULL)",
+        "schema": "public",
+        "table": "sicoob_brand_competences"
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "definition": "CREATE INDEX sicoob_campaigns_ativas_idx ON public.sicoob_campaigns USING btree (status) WHERE (status = ANY (ARRAY['rascunho'::text, 'ativa'::text]))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_campaigns_ativas_idx",
+        "predicate": "(status = ANY (ARRAY['rascunho'::text, 'ativa'::text]))",
+        "schema": "public",
+        "table": "sicoob_campaigns"
+      },
+      {
+        "columns": [
+          "cooperativa_id",
+          "data_evento"
+        ],
+        "definition": "CREATE INDEX sicoob_campaigns_coop_idx ON public.sicoob_campaigns USING btree (cooperativa_id, data_evento DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_campaigns_coop_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_campaigns"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_campaigns_pkey ON public.sicoob_campaigns USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_campaigns_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_campaigns"
+      },
+      {
+        "columns": [
           "code"
         ],
         "definition": "CREATE UNIQUE INDEX sicoob_centrais_code_key ON public.sicoob_centrais USING btree (code)",
@@ -85899,6 +89756,49 @@
       },
       {
         "columns": [
+          "author_id"
+        ],
+        "definition": "CREATE INDEX idx_sicoob_order_comments_author ON public.sicoob_order_comments USING btree (author_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sicoob_order_comments_author",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_comments"
+      },
+      {
+        "columns": [
+          "order_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_sicoob_order_comments_order ON public.sicoob_order_comments USING btree (order_id, created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sicoob_order_comments_order",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_comments"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_comments_pkey ON public.sicoob_order_comments USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_comments_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_comments"
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "definition": "CREATE INDEX idx_fk_sicoob_order_history_user_id_fkey ON public.sicoob_order_history USING btree (user_id)",
@@ -85952,6 +89852,92 @@
         "predicate": null,
         "schema": "public",
         "table": "sicoob_order_history"
+      },
+      {
+        "columns": [
+          "incident_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX sicoob_order_incident_events_incident_idx ON public.sicoob_order_incident_events USING btree (incident_id, created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_incident_events_incident_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_incident_events"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_incident_events_pkey ON public.sicoob_order_incident_events USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_incident_events_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_incident_events"
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "definition": "CREATE INDEX sicoob_order_incidents_abertas_idx ON public.sicoob_order_incidents USING btree (status) WHERE (status = ANY (ARRAY['aberta'::text, 'em_analise'::text, 'aguardando_cooperado'::text, 'reaberta'::text]))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_incidents_abertas_idx",
+        "predicate": "(status = ANY (ARRAY['aberta'::text, 'em_analise'::text, 'aguardando_cooperado'::text, 'reaberta'::text]))",
+        "schema": "public",
+        "table": "sicoob_order_incidents"
+      },
+      {
+        "columns": [
+          "order_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX sicoob_order_incidents_order_idx ON public.sicoob_order_incidents USING btree (order_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_incidents_order_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_incidents_pkey ON public.sicoob_order_incidents USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_incidents_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents"
+      },
+      {
+        "columns": [
+          "protocol"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_incidents_protocol_key ON public.sicoob_order_incidents USING btree (protocol)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_incidents_protocol_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_incidents"
       },
       {
         "columns": [
@@ -86039,6 +90025,48 @@
         "predicate": null,
         "schema": "public",
         "table": "sicoob_order_invoices"
+      },
+      {
+        "columns": [
+          "order_item_id"
+        ],
+        "definition": "CREATE INDEX idx_sicoob_order_item_destinations_item ON public.sicoob_order_item_destinations USING btree (order_item_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sicoob_order_item_destinations_item",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations"
+      },
+      {
+        "columns": [
+          "pa_id"
+        ],
+        "definition": "CREATE INDEX idx_sicoob_order_item_destinations_pa ON public.sicoob_order_item_destinations USING btree (pa_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sicoob_order_item_destinations_pa",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_item_destinations_pkey ON public.sicoob_order_item_destinations USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_item_destinations_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_item_destinations"
       },
       {
         "columns": [
@@ -86432,6 +90460,20 @@
         "method": "btree",
         "name": "idx_sicoob_orders_status",
         "predicate": null,
+        "schema": "public",
+        "table": "sicoob_orders"
+      },
+      {
+        "columns": [
+          "campaign_id"
+        ],
+        "definition": "CREATE INDEX sicoob_orders_campaign_idx ON public.sicoob_orders USING btree (campaign_id) WHERE (campaign_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_orders_campaign_idx",
+        "predicate": "(campaign_id IS NOT NULL)",
         "schema": "public",
         "table": "sicoob_orders"
       },
@@ -87605,6 +91647,12 @@
       {
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.art_file_attachments.art_file_attachments_reviewed_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.audit_evidence.audit_evidence_reviewed_by_fkey",
         "severity": "BAIXA"
       },
@@ -87612,6 +91660,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.coupon_redemptions.coupon_redemptions_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.entity_versions.entity_versions_changed_by_fkey",
         "severity": "BAIXA"
       },
       {
@@ -87648,6 +91702,78 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['fechada_por']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.pa_budgets.pa_budgets_fechada_por_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['granted_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_brand_competences.sicoob_brand_competences_granted_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['revoked_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_brand_competences.sicoob_brand_competences_revoked_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['cost_center_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_campaigns.sicoob_campaigns_cost_center_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_campaigns.sicoob_campaigns_created_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['pa_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_campaigns.sicoob_campaigns_pa_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['responsavel_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_campaigns.sicoob_campaigns_responsavel_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['parent_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_comments.sicoob_order_comments_parent_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_incident_events.sicoob_order_incident_events_actor_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['aberto_por']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_incidents.sicoob_order_incidents_aberto_por_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['order_item_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_incidents.sicoob_order_incidents_order_item_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['resolvido_por']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_incidents.sicoob_order_incidents_resolvido_por_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_item_destinations.sicoob_order_item_destinations_created_by_fkey",
         "severity": "BAIXA"
       },
       {
@@ -87993,6 +92119,12 @@
         "statements": 6,
         "statements_sha": "3ce2fffcf6e57a85",
         "version": "005"
+      },
+      {
+        "name": "entity_versions",
+        "statements": 6,
+        "statements_sha": "05d26feeb7d3d00a",
+        "version": "20241231000001"
       },
       {
         "name": null,
@@ -89425,6 +93557,132 @@
         "statements": 1,
         "statements_sha": "10d8bd32ea5a3705",
         "version": "20261209250000"
+      },
+      {
+        "name": "expurgo_cache_insights_ia",
+        "statements": 1,
+        "statements_sha": "8070e18ac8be2dfd",
+        "version": "20261209260000"
+      },
+      {
+        "name": "plb09_seed_tabela_frete_configuravel",
+        "statements": 1,
+        "statements_sha": "19f7111b83b99e37",
+        "version": "20261209280000"
+      },
+      {
+        "name": "plb09_freight_table_leitura_cooperado",
+        "statements": 1,
+        "statements_sha": "407bff9ac56311a2",
+        "version": "20261209290000"
+      },
+      {
+        "name": "plb27_ocorrencias_de_pedido",
+        "statements": 1,
+        "statements_sha": "5c5ab1e661b5e5ad",
+        "version": "20261210120000"
+      },
+      {
+        "name": "plb13_campanha_institucional",
+        "statements": 1,
+        "statements_sha": "50341f6aed2e3ae3",
+        "version": "20261211080000"
+      },
+      {
+        "name": "plb19_competencia_marca",
+        "statements": 1,
+        "statements_sha": "89100fd7792d60c9",
+        "version": "20261211120000"
+      },
+      {
+        "name": "plb23_distribuicao_manual_destino",
+        "statements": 1,
+        "statements_sha": "700da7759d23c38b",
+        "version": "20261211130000"
+      },
+      {
+        "name": "edg12_cor_vendedor_e_reenvio_automatico",
+        "statements": 1,
+        "statements_sha": "9d7dc13e9f9ca7da",
+        "version": "20261212010000"
+      },
+      {
+        "name": "edg12_cron_retry_bitrix",
+        "statements": 1,
+        "statements_sha": "95c23ffd79f33d66",
+        "version": "20261212020000"
+      },
+      {
+        "name": "edg17_roteador_webhooks_entrada",
+        "statements": 1,
+        "statements_sha": "a53d4d2746564217",
+        "version": "20261212030000"
+      },
+      {
+        "name": "doc05_bloqueio_emissao_token_por_ip",
+        "statements": 1,
+        "statements_sha": "b0776c94b8c6bc5e",
+        "version": "20261212170000"
+      },
+      {
+        "name": "plb40_sicoob_order_comments",
+        "statements": 1,
+        "statements_sha": "60c1fd13581a32f7",
+        "version": "20261212200000"
+      },
+      {
+        "name": "plb18_art_item_version_approval",
+        "statements": 1,
+        "statements_sha": "a94b766f25a04f14",
+        "version": "20261212230000"
+      },
+      {
+        "name": "plb43_conciliacao_tripla",
+        "statements": 1,
+        "statements_sha": "7fb08d513d5a6298",
+        "version": "20261212240000"
+      },
+      {
+        "name": "sic051_idempotencia_edicao_orcamento",
+        "statements": 1,
+        "statements_sha": "357bc539edc20bec",
+        "version": "20261212250000"
+      },
+      {
+        "name": "sic051_rpc_edicao_idempotente",
+        "statements": 1,
+        "statements_sha": "30e51df40e2db932",
+        "version": "20261212260000"
+      },
+      {
+        "name": "guardas_c44_c50_policies",
+        "statements": 1,
+        "statements_sha": "b146e2125278fcb7",
+        "version": "20261212270000"
+      },
+      {
+        "name": "c44_entity_versions_policies",
+        "statements": 1,
+        "statements_sha": "cdb35162ea0d2f06",
+        "version": "20261212280000"
+      },
+      {
+        "name": "kit_share_snapshot",
+        "statements": 1,
+        "statements_sha": "08a5a3d52895b3e7",
+        "version": "20261212310000"
+      },
+      {
+        "name": "sic026_alcada_no_orcamento",
+        "statements": 1,
+        "statements_sha": "4eb5d4c012be734b",
+        "version": "20261213010000"
+      },
+      {
+        "name": "revoke_execute_art_brand_incident_security_definer",
+        "statements": 1,
+        "statements_sha": "6988034f8169c64f",
+        "version": "20261213110000"
       }
     ],
     "policies": [
@@ -90256,14 +94514,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Users view own art files",
+        "name": "art_file_attachments_select_scope",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "art_file_attachments",
-        "using": "(( SELECT auth.uid() AS uid) = user_id)",
+        "using": "((( SELECT auth.uid() AS uid) = user_id) OR (EXISTS ( SELECT 1\n   FROM (quote_items qi\n     JOIN quotes q ON ((q.id = qi.quote_id)))\n  WHERE ((qi.id = art_file_attachments.quote_item_id) AND ((q.seller_id = ( SELECT auth.uid() AS uid)) OR can_manage_quotes(( SELECT auth.uid() AS uid)))))))",
         "with_check": null
       },
       {
@@ -91462,6 +95720,30 @@
         "table": "e2e_cleanup_rate_limit",
         "using": "false",
         "with_check": "false"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Users can insert versions",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "entity_versions",
+        "using": null,
+        "with_check": "((changed_by = ( SELECT auth.uid() AS uid)) OR (changed_by IS NULL))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Users can view versions",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "entity_versions",
+        "using": "true",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -94522,6 +98804,18 @@
         "with_check": "((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND is_admin(( SELECT auth.uid() AS uid))) OR (true AND (EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'supervisor'::text])))))))"
       },
       {
+        "cmd": "ALL",
+        "name": "deny_non_service_role",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "pre_login_ip_checks",
+        "using": "false",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "authenticated_read_price_history",
         "permissive": "PERMISSIVE",
@@ -96488,6 +100782,42 @@
       },
       {
         "cmd": "SELECT",
+        "name": "sicoob_brand_competences_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_brand_competences",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1\n   FROM user_roles ur\n  WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND ((ur.role)::text = ANY (ARRAY['admin'::text, 'dev'::text, 'supervisor'::text]))))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sicoob_campaigns_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "using": "user_can_access_cooperativa(cooperativa_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "sicoob_campaigns_write",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_campaigns",
+        "using": "(is_admin(( SELECT auth.uid() AS uid)) OR ((is_gestor_compras() OR user_is_comprador_singular()) AND user_can_access_cooperativa(cooperativa_id)))",
+        "with_check": "(is_admin(( SELECT auth.uid() AS uid)) OR ((is_gestor_compras() OR user_is_comprador_singular()) AND user_can_access_cooperativa(cooperativa_id)))"
+      },
+      {
+        "cmd": "SELECT",
         "name": "Authenticated read for centrais",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -96644,6 +100974,66 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "sicoob_comments_delete_self_or_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "using": "((author_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "sicoob_comments_deny_anon",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "anon"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "using": "false",
+        "with_check": "false"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "sicoob_comments_insert_in_order_scope",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "using": null,
+        "with_check": "(author_id = ( SELECT auth.uid() AS uid))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sicoob_comments_select_in_order_scope",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "using": "(EXISTS ( SELECT 1\n   FROM sicoob_orders o\n  WHERE (o.id = sicoob_order_comments.order_id)))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "sicoob_comments_update_self",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_comments",
+        "using": "(author_id = ( SELECT auth.uid() AS uid))",
+        "with_check": "(author_id = ( SELECT auth.uid() AS uid))"
+      },
+      {
         "cmd": "INSERT",
         "name": "Users can insert order history",
         "permissive": "PERMISSIVE",
@@ -96669,6 +101059,30 @@
       },
       {
         "cmd": "SELECT",
+        "name": "sicoob_order_incident_events_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_incident_events",
+        "using": "(EXISTS ( SELECT 1\n   FROM sicoob_order_incidents i\n  WHERE ((i.id = sicoob_order_incident_events.incident_id) AND sicoob_current_actor_can_read_order(i.order_id))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sicoob_order_incidents_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_incidents",
+        "using": "sicoob_current_actor_can_read_order(order_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "sicoob_invoices_read_in_order_scope",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -96677,6 +101091,18 @@
         "schema": "public",
         "table": "sicoob_order_invoices",
         "using": "sicoob_current_actor_can_read_order(order_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sicoob_order_item_destinations_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_item_destinations",
+        "using": "(EXISTS ( SELECT 1\n   FROM (sicoob_order_items oi\n     JOIN sicoob_orders o ON ((o.id = oi.order_id)))\n  WHERE (oi.id = sicoob_order_item_destinations.order_item_id)))",
         "with_check": null
       },
       {
@@ -96999,6 +101425,18 @@
         "schema": "public",
         "table": "system_settings",
         "using": "(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND is_supervisor_or_above(( SELECT auth.uid() AS uid)))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "system_settings_freight_table_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "system_settings",
+        "using": "(key = 'freight_table'::text)",
         "with_check": null
       },
       {
@@ -98633,6 +103071,15 @@
         "owned_by": "public.health_probe_runs.id",
         "schema": "public",
         "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
+        "name": "sicoob_order_incident_seq",
+        "owned_by": null,
+        "schema": "public",
+        "start_value": 1
       }
     ],
     "server": {
@@ -99767,6 +104214,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "e2e_cleanup_rate_limit",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "entity_versions",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -101127,6 +105589,21 @@
         "schema": "public"
       },
       {
+        "comment": "DOC-05: veredito do IP coletado pela edge pre-login-ip-check antes do signInWithPassword, consumido por password_verification_hook para rejeitar a emissao do token. Janela curta (ver password_verification_hook); limpeza por pg_cron abaixo.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "pre_login_ip_checks",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -101997,6 +106474,36 @@
         "schema": "public"
       },
       {
+        "comment": "Quem detém a competência de marca (marketing) por cooperativa. NULL em cooperative_id = competência global (ex.: marketing central). Escrita só via RPC grant/revoke_sicoob_brand_competence.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_brand_competences",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_campaigns",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -102147,6 +106654,21 @@
         "schema": "public"
       },
       {
+        "comment": "Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_order_comments",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -102166,7 +106688,52 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "sicoob_order_incident_events",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_order_incidents",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "sicoob_order_invoices",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_order_item_destinations",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -102759,6 +107326,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_art_attachment_version BEFORE INSERT ON art_file_attachments FOR EACH ROW EXECUTE FUNCTION set_art_attachment_version()",
+        "events": "INSERT",
+        "function": "public.set_art_attachment_version",
+        "level": "ROW",
+        "name": "trg_art_attachment_version",
+        "schema": "public",
+        "status": "enabled",
+        "table": "art_file_attachments",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_owner__art_file_attachments__user_id BEFORE INSERT ON art_file_attachments FOR EACH ROW EXECUTE FUNCTION enforce_user_id_owner()",
         "events": "INSERT",
         "function": "public.enforce_user_id_owner",
@@ -103229,6 +107807,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "inbound_webhook_endpoints",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_inbound_webhook_events_handler_status BEFORE INSERT OR UPDATE OF processed, handler_status ON inbound_webhook_events FOR EACH ROW EXECUTE FUNCTION inbound_webhook_events_status_do_handler()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.inbound_webhook_events_status_do_handler",
+        "level": "ROW",
+        "name": "trg_inbound_webhook_events_handler_status",
+        "schema": "public",
+        "status": "enabled",
+        "table": "inbound_webhook_events",
         "timing": "BEFORE"
       },
       {
@@ -104530,6 +109119,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER zzzz_quote_respects_pa_alcada BEFORE INSERT OR UPDATE OF total, status ON quotes FOR EACH ROW EXECUTE FUNCTION quote_respects_pa_alcada()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.quote_respects_pa_alcada",
+        "level": "ROW",
+        "name": "zzzz_quote_respects_pa_alcada",
+        "schema": "public",
+        "status": "enabled",
+        "table": "quotes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_sales_goals_updated_at BEFORE UPDATE ON sales_goals FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -104739,6 +109339,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER sicoob_campaigns_before_update BEFORE UPDATE ON sicoob_campaigns FOR EACH ROW EXECUTE FUNCTION sicoob_campaigns_touch_updated_at()",
+        "events": "UPDATE",
+        "function": "public.sicoob_campaigns_touch_updated_at",
+        "level": "ROW",
+        "name": "sicoob_campaigns_before_update",
+        "schema": "public",
+        "status": "enabled",
+        "table": "sicoob_campaigns",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER tr_sicoob_centrais_updated_at BEFORE UPDATE ON sicoob_centrais FOR EACH ROW EXECUTE FUNCTION handle_updated_at()",
         "events": "UPDATE",
         "function": "public.handle_updated_at",
@@ -104813,6 +109424,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "sicoob_order_artwork_versions",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER sicoob_order_incidents_before_write BEFORE INSERT OR UPDATE ON sicoob_order_incidents FOR EACH ROW EXECUTE FUNCTION sicoob_order_incident_before_write()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.sicoob_order_incident_before_write",
+        "level": "ROW",
+        "name": "sicoob_order_incidents_before_write",
+        "schema": "public",
+        "status": "enabled",
+        "table": "sicoob_order_incidents",
         "timing": "BEFORE"
       },
       {
@@ -105451,6 +110073,26 @@
         ],
         "kind": "view",
         "name": "sicoob_budget_audit",
+        "options": [
+          "security_invoker=on"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "PLB-43 - conciliacao tripla por pedido: valor faturado, valor pago e recebimento fisico. `quitado` so e verdadeiro com documento, pagamento e recebimento completos.",
+        "definition": " WITH faturamento AS (\n         SELECT i.order_id,\n            sum(COALESCE(i.amount, 0::numeric)) AS valor_faturado\n           FROM sicoob_order_invoices i\n          GROUP BY i.order_id\n        ), pagamento AS (\n         SELECT p.order_id,\n            sum(\n                CASE\n                    WHEN p.status = 'paid'::text THEN p.amount\n                    ELSE 0::numeric\n                END) AS valor_pago,\n            sum(\n                CASE\n                    WHEN p.status = ANY (ARRAY['pending'::text, 'overdue'::text]) THEN p.amount\n                    ELSE 0::numeric\n                END) AS valor_pendente\n           FROM sicoob_order_payments p\n          GROUP BY p.order_id\n        ), recebimento AS (\n         SELECT oi.order_id,\n            sum(a.quantity) AS quantidade_alocada,\n            sum(a.received_quantity) AS quantidade_recebida,\n            sum(a.damaged_quantity) AS quantidade_avariada,\n            sum(a.missing_quantity) AS quantidade_faltante\n           FROM sicoob_delivery_allocations a\n             JOIN sicoob_order_items oi ON oi.id = a.order_item_id\n          GROUP BY oi.order_id\n        ), base AS (\n         SELECT so.id AS order_id,\n            so.order_number,\n            so.pa_id,\n            so.status,\n            COALESCE(so.total_amount, 0::numeric) AS total_amount,\n            EXTRACT(year FROM so.created_at)::integer AS ano,\n            EXTRACT(month FROM so.created_at)::integer AS mes,\n            COALESCE(f.valor_faturado, 0::numeric) AS valor_faturado,\n            COALESCE(p.valor_pago, 0::numeric) AS valor_pago,\n            COALESCE(p.valor_pendente, 0::numeric) AS valor_pendente,\n            COALESCE(r.quantidade_alocada, 0::bigint) AS quantidade_alocada,\n            COALESCE(r.quantidade_recebida, 0::bigint) AS quantidade_recebida,\n            COALESCE(r.quantidade_avariada, 0::bigint) AS quantidade_avariada,\n            COALESCE(r.quantidade_faltante, 0::bigint) AS quantidade_faltante\n           FROM sicoob_orders so\n             LEFT JOIN faturamento f ON f.order_id = so.id\n             LEFT JOIN pagamento p ON p.order_id = so.id\n             LEFT JOIN recebimento r ON r.order_id = so.id\n        )\n SELECT order_id,\n    order_number,\n    pa_id,\n    status,\n    total_amount,\n    ano,\n    mes,\n    valor_faturado,\n    valor_pago,\n    valor_pendente,\n    quantidade_alocada,\n    quantidade_recebida,\n    quantidade_avariada,\n    quantidade_faltante,\n        CASE\n            WHEN quantidade_alocada = 0 THEN 'sem_alocacao'::text\n            WHEN quantidade_recebida = 0 THEN 'pendente'::text\n            WHEN (quantidade_recebida + quantidade_avariada + quantidade_faltante) >= quantidade_alocada THEN 'completo'::text\n            ELSE 'parcial'::text\n        END AS estado_recebimento,\n    abs(valor_faturado - total_amount) <= 0.005 AS documento_ok,\n    abs(valor_pago - total_amount) <= 0.005 AS pagamento_ok,\n        CASE\n            WHEN quantidade_alocada = 0 THEN false\n            WHEN (quantidade_recebida + quantidade_avariada + quantidade_faltante) >= quantidade_alocada THEN true\n            ELSE false\n        END AS recebimento_ok,\n    abs(valor_faturado - total_amount) <= 0.005 AND abs(valor_pago - total_amount) <= 0.005 AND quantidade_alocada > 0 AND (quantidade_recebida + quantidade_avariada + quantidade_faltante) >= quantidade_alocada AS quitado\n   FROM base b;",
+        "depends_on": [
+          "public.sicoob_delivery_allocations",
+          "public.sicoob_order_invoices",
+          "public.sicoob_order_items",
+          "public.sicoob_order_payments",
+          "public.sicoob_orders"
+        ],
+        "kind": "view",
+        "name": "sicoob_order_settlement_audit",
         "options": [
           "security_invoker=on"
         ],

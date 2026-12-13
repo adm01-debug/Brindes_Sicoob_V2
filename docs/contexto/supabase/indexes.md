@@ -204,6 +204,7 @@ Uso e tamanho em `stats.md`.
 | public.ai_workflows | ai_workflows_owner_idx | btree | owner_id, updated_at | não | sim |  |
 | public.ai_workflows | ai_workflows_pkey | btree | id | sim | sim |  |
 | public.art_file_attachments | art_file_attachments_pkey | btree | id | sim | sim |  |
+| public.art_file_attachments | idx_art_file_attachments_quote_item | btree | quote_item_id | não | sim |  |
 | public.art_file_attachments | idx_art_files_mockup | btree | mockup_id | não | sim |  |
 | public.art_file_attachments | idx_art_files_quote | btree | quote_id | não | sim |  |
 | public.art_file_attachments | idx_art_files_user | btree | user_id | não | sim |  |
@@ -312,6 +313,10 @@ Uso e tamanho em `stats.md`.
 | public.e2e_cleanup_audit | idx_e2e_cleanup_audit_seller_id | btree | seller_id, created_at | não | sim | `(seller_id IS NOT NULL)` |
 | public.e2e_cleanup_audit | idx_e2e_cleanup_audit_status | btree | status, created_at | não | sim |  |
 | public.e2e_cleanup_rate_limit | e2e_cleanup_rate_limit_pkey | btree | key | sim | sim |  |
+| public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
+| public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
+| public.entity_versions | idx_versions_entity | btree | entity_type, entity_id | não | sim |  |
+| public.entity_versions | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  |
 | public.espelho_colaboradores | espelho_colaboradores_pkey | btree | source_id | sim | sim |  |
 | public.espelho_colaboradores | idx_espelho_colaboradores_cargo | btree | cargo_nome, departamento_nome | não | sim |  |
 | public.espelho_colaboradores | idx_espelho_colaboradores_email | btree |  | não | sim |  |
@@ -373,6 +378,7 @@ Uso e tamanho em `stats.md`.
 | public.inbound_webhook_endpoints | inbound_webhook_endpoints_pkey | btree | id | sim | sim |  |
 | public.inbound_webhook_endpoints | inbound_webhook_endpoints_slug_key | btree | slug | sim | sim |  |
 | public.inbound_webhook_events | idx_inbound_events_endpoint_time | btree | endpoint_id, received_at | não | sim |  |
+| public.inbound_webhook_events | idx_inbound_webhook_events_handler_queue | btree | handler_next_attempt_at | não | sim | `(handler_status = ANY (ARRAY['pending'::text, 'failed'::text]))` |
 | public.inbound_webhook_events | inbound_webhook_events_pkey | btree | id | sim | sim |  |
 | public.industry_recommendation_products | industry_recommendation_products_pkey | btree | id | sim | sim |  |
 | public.industry_recommendation_products | industry_recommendation_products_rec_idx | btree | recommendation_id, position | não | sim |  |
@@ -599,6 +605,8 @@ Uso e tamanho em `stats.md`.
 | public.postos_atendimento | idx_pas_responsavel | btree | responsavel_user_id | não | sim |  |
 | public.postos_atendimento | postos_atendimento_cooperativa_id_codigo_key | btree | cooperativa_id, codigo | sim | sim |  |
 | public.postos_atendimento | postos_atendimento_pkey | btree | id | sim | sim |  |
+| public.pre_login_ip_checks | idx_pre_login_ip_checks_email_checked_at | btree | email_normalizado, checked_at | não | sim |  |
+| public.pre_login_ip_checks | pre_login_ip_checks_pkey | btree | id | sim | sim |  |
 | public.price_history | idx_price_history_product_date | btree | product_id, recorded_at | não | sim |  |
 | public.price_history | price_history_pkey | btree | id | sim | sim |  |
 | public.product_categories | idx_fk_product_categories_parent_id_fkey | btree | parent_id | não | sim |  |
@@ -708,6 +716,7 @@ Uso e tamanho em `stats.md`.
 | public.quotes | idx_fk_quotes_consolidation_id_fkey | btree | consolidation_id | não | sim |  |
 | public.quotes | idx_fk_quotes_pa_id_fkey | btree | pa_id | não | sim |  |
 | public.quotes | idx_fk_quotes_singular_id_fkey | btree | singular_id | não | sim |  |
+| public.quotes | idx_quotes_bitrix_sync_retry | btree | bitrix_sync_next_retry_at | não | sim | `((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))` |
 | public.quotes | idx_quotes_created_at | btree | created_at | não | sim |  |
 | public.quotes | idx_quotes_one_latest_version_per_family | btree |  | sim | sim | `(is_latest_version AND (deleted_at IS NULL))` |
 | public.quotes | idx_quotes_organization_id | btree | organization_id | não | sim |  |
@@ -800,6 +809,12 @@ Uso e tamanho em `stats.md`.
 | public.sicoob_approval_worker_dispatches | idx_sicoob_approval_worker_dispatch_state | btree | state, requested_at | não | sim |  |
 | public.sicoob_approval_worker_dispatches | idx_sicoob_approval_worker_queued_request | btree | request_id, requested_at | não | sim | `(state = 'queued'::text)` |
 | public.sicoob_approval_worker_dispatches | sicoob_approval_worker_dispatches_pkey | btree | id | sim | sim |  |
+| public.sicoob_brand_competences | idx_sicoob_brand_competence_cooperative | btree | cooperative_id | não | sim | `(revoked_at IS NULL)` |
+| public.sicoob_brand_competences | sicoob_brand_competences_pkey | btree | id | sim | sim |  |
+| public.sicoob_brand_competences | ux_sicoob_brand_competence_active | btree | user_id, cooperative_id | sim | sim | `(revoked_at IS NULL)` |
+| public.sicoob_campaigns | sicoob_campaigns_ativas_idx | btree | status | não | sim | `(status = ANY (ARRAY['rascunho'::text, 'ativa'::text]))` |
+| public.sicoob_campaigns | sicoob_campaigns_coop_idx | btree | cooperativa_id, data_evento | não | sim |  |
+| public.sicoob_campaigns | sicoob_campaigns_pkey | btree | id | sim | sim |  |
 | public.sicoob_centrais | sicoob_centrais_code_key | btree | code | sim | sim |  |
 | public.sicoob_centrais | sicoob_centrais_pkey | btree | id | sim | sim |  |
 | public.sicoob_delivery_allocations | idx_delivery_allocations_destination | btree | destination_id | não | sim |  |
@@ -848,16 +863,28 @@ Uso e tamanho em `stats.md`.
 | public.sicoob_order_artwork_versions | sicoob_order_artwork_versions_pkey | btree | id | sim | sim |  |
 | public.sicoob_order_artwork_versions | ux_sicoob_order_artwork_latest | btree | order_id | sim | sim | `is_latest` |
 | public.sicoob_order_artwork_versions | ux_sicoob_order_artwork_path | btree | order_id, file_path | sim | sim |  |
+| public.sicoob_order_comments | idx_sicoob_order_comments_author | btree | author_id | não | sim |  |
+| public.sicoob_order_comments | idx_sicoob_order_comments_order | btree | order_id, created_at | não | sim |  |
+| public.sicoob_order_comments | sicoob_order_comments_pkey | btree | id | sim | sim |  |
 | public.sicoob_order_history | idx_fk_sicoob_order_history_user_id_fkey | btree | user_id | não | sim |  |
 | public.sicoob_order_history | idx_sicoob_order_history_created_at | btree | created_at | não | sim |  |
 | public.sicoob_order_history | idx_sicoob_order_history_order_id | btree | order_id | não | sim |  |
 | public.sicoob_order_history | sicoob_order_history_pkey | btree | id | sim | sim |  |
+| public.sicoob_order_incident_events | sicoob_order_incident_events_incident_idx | btree | incident_id, created_at | não | sim |  |
+| public.sicoob_order_incident_events | sicoob_order_incident_events_pkey | btree | id | sim | sim |  |
+| public.sicoob_order_incidents | sicoob_order_incidents_abertas_idx | btree | status | não | sim | `(status = ANY (ARRAY['aberta'::text, 'em_analise'::text, 'aguardando_cooperado'::text, 'reaberta'::text]))` |
+| public.sicoob_order_incidents | sicoob_order_incidents_order_idx | btree | order_id, created_at | não | sim |  |
+| public.sicoob_order_incidents | sicoob_order_incidents_pkey | btree | id | sim | sim |  |
+| public.sicoob_order_incidents | sicoob_order_incidents_protocol_key | btree | protocol | sim | sim |  |
 | public.sicoob_order_invoices | idx_fk_sicoob_order_invoices_created_by_fkey | btree | created_by | não | sim |  |
 | public.sicoob_order_invoices | idx_sicoob_order_invoices_order | btree | order_id, created_at | não | sim |  |
 | public.sicoob_order_invoices | sicoob_order_invoices_document_id_key | btree | document_id | sim | sim |  |
 | public.sicoob_order_invoices | sicoob_order_invoices_order_id_invoice_number_file_type_key | btree | order_id, invoice_number, file_type | sim | sim |  |
 | public.sicoob_order_invoices | sicoob_order_invoices_pkey | btree | id | sim | sim |  |
 | public.sicoob_order_invoices | ux_sicoob_order_invoice_file_path | btree | file_path | sim | sim |  |
+| public.sicoob_order_item_destinations | idx_sicoob_order_item_destinations_item | btree | order_item_id | não | sim |  |
+| public.sicoob_order_item_destinations | idx_sicoob_order_item_destinations_pa | btree | pa_id | não | sim |  |
+| public.sicoob_order_item_destinations | sicoob_order_item_destinations_pkey | btree | id | sim | sim |  |
 | public.sicoob_order_item_logs | idx_fk_sicoob_order_item_logs_user_id_fkey | btree | user_id | não | sim |  |
 | public.sicoob_order_item_logs | idx_sicoob_order_item_logs_item_id | btree | item_id | não | sim |  |
 | public.sicoob_order_item_logs | idx_sicoob_order_item_logs_order_id | btree | order_id | não | sim |  |
@@ -886,6 +913,7 @@ Uso e tamanho em `stats.md`.
 | public.sicoob_orders | idx_sicoob_orders_id_text | btree | id | não | sim |  |
 | public.sicoob_orders | idx_sicoob_orders_pa_id | btree | pa_id | não | sim |  |
 | public.sicoob_orders | idx_sicoob_orders_status | btree | status | não | sim |  |
+| public.sicoob_orders | sicoob_orders_campaign_idx | btree | campaign_id | não | sim | `(campaign_id IS NOT NULL)` |
 | public.sicoob_orders | sicoob_orders_pkey | btree | id | sim | sim |  |
 | public.sicoob_orders | ux_sicoob_orders_one_consolidation | btree | consolidation_id, id | sim | sim | `(consolidation_id IS NOT NULL)` |
 | public.sicoob_orders | ux_sicoob_orders_order_number | btree | order_number | sim | sim |  |

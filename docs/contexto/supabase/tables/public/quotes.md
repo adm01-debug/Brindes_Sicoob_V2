@@ -76,6 +76,10 @@
 | 58 | `taxes_included` | `text[]` | não | `'{}'::text[]` |  | PLB-10: tributos já embutidos no total. Vazio = situação não declarada. |
 | 59 | `taxes_pending` | `text[]` | não | `'{}'::text[]` |  | PLB-10: tributos que só são calculados na emissão da nota fiscal. |
 | 60 | `tax_note` | `text` | sim |  |  | PLB-10: ressalva livre do vendedor sobre a tributação da proposta. |
+| 61 | `bitrix_sync_status` | `text` | não | `'pending'::text` |  | EDG-12: pending = nunca sincronizado ou sincronizacao manual em andamento; synced = ultima tentativa teve sucesso; failed = n8n recusou ou circuito aberto, aguardando reenvio automatico (ver bitrix_sync_next_retry_at). |
+| 62 | `bitrix_sync_attempts` | `integer` | não | `0` |  |  |
+| 63 | `bitrix_sync_last_error` | `text` | sim |  |  |  |
+| 64 | `bitrix_sync_next_retry_at` | `timestamp with time zone` | sim |  |  | EDG-12: proxima tentativa automatica (backoff 2^tentativas min, teto 180min). NULL com status failed = esgotou as 8 tentativas, exige reenvio manual pelo vendedor. |
 
 
 ## Constraints
@@ -83,6 +87,8 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | quotes_approved_by_fkey | FOREIGN KEY | `FOREIGN KEY (approved_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| quotes_bitrix_sync_attempts_check | CHECK | `CHECK (bitrix_sync_attempts >= 0)` |  |  | sim |
+| quotes_bitrix_sync_status_check | CHECK | `CHECK (bitrix_sync_status = ANY (ARRAY['pending'::text, 'synced'::text, 'failed'::text]))` |  |  | sim |
 | quotes_catalog_not_reservation_check | CHECK | `CHECK (catalog_stock_is_reserved IS FALSE)` |  |  | sim |
 | quotes_catalog_validity_check | CHECK | `CHECK (catalog_valid_until IS NULL OR catalog_revalidated_at IS NOT NULL AND catalog_valid_until > catalog_revalidated_at)` |  |  | sim |
 | quotes_consolidation_id_fkey | FOREIGN KEY | `FOREIGN KEY (consolidation_id) REFERENCES quote_consolidations(id)` | NO ACTION | NO ACTION | sim |
@@ -127,6 +133,7 @@
 | idx_fk_quotes_consolidation_id_fkey | btree | consolidation_id | não | sim |  | `CREATE INDEX idx_fk_quotes_consolidation_id_fkey ON public.quotes USING btree (consolidation_id)` |
 | idx_fk_quotes_pa_id_fkey | btree | pa_id | não | sim |  | `CREATE INDEX idx_fk_quotes_pa_id_fkey ON public.quotes USING btree (pa_id)` |
 | idx_fk_quotes_singular_id_fkey | btree | singular_id | não | sim |  | `CREATE INDEX idx_fk_quotes_singular_id_fkey ON public.quotes USING btree (singular_id)` |
+| idx_quotes_bitrix_sync_retry | btree | bitrix_sync_next_retry_at | não | sim | `((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))` | `CREATE INDEX idx_quotes_bitrix_sync_retry ON public.quotes USING btree (bitrix_sync_next_retry_at) WHERE ((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))` |
 | idx_quotes_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_quotes_created_at ON public.quotes USING btree (created_at DESC)` |
 | idx_quotes_one_latest_version_per_family | btree |  | sim | sim | `(is_latest_version AND (deleted_at IS NULL))` | `CREATE UNIQUE INDEX idx_quotes_one_latest_version_per_family ON public.quotes USING btree (COALESCE(parent_quote_id, id)) WHERE (is_latest_version AND (deleted_at IS NULL))` |
 | idx_quotes_organization_id | btree | organization_id | não | sim |  | `CREATE INDEX idx_quotes_organization_id ON public.quotes USING btree (organization_id)` |
@@ -208,6 +215,7 @@
 | trigger_generate_quote_number | BEFORE | INSERT | ROW | enabled | public.generate_quote_number |
 | update_quotes_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | zzz_guard_quote_price_attestation | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_quote_price_attestation |
+| zzzz_quote_respects_pa_alcada | BEFORE | INSERT OR UPDATE | ROW | enabled | public.quote_respects_pa_alcada |
 
 
 ## Grants

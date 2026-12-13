@@ -24,7 +24,11 @@ BEGIN
     SET synced_to_bitrix = true,
         synced_at = clock_timestamp(),
         bitrix_quote_id = COALESCE(NULLIF(btrim(p_bitrix_quote_id), ''), quote.bitrix_quote_id),
-        bitrix_deal_id = COALESCE(NULLIF(btrim(p_bitrix_deal_id), ''), quote.bitrix_deal_id)
+        bitrix_deal_id = COALESCE(NULLIF(btrim(p_bitrix_deal_id), ''), quote.bitrix_deal_id),
+        bitrix_sync_status = 'synced',
+        bitrix_sync_attempts = 0,
+        bitrix_sync_last_error = NULL,
+        bitrix_sync_next_retry_at = NULL
     WHERE quote.id = p_quote_id
       AND quote.deleted_at IS NULL
     RETURNING quote.id, quote.bitrix_quote_id, quote.bitrix_deal_id, quote.synced_at

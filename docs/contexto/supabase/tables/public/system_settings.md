@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -79,6 +79,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated, service_role |
 | USING | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND is_supervisor_or_above(( SELECT auth.uid() AS uid)))` |
+| WITH CHECK |  |
+
+### `system_settings_freight_table_read`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(key = 'freight_table'::text)` |
 | WITH CHECK |  |
 
 

@@ -7,6 +7,8 @@
 | public.access_security_settings | updated_by | auth.users | id | NO ACTION | NO ACTION |
 | public.admin_config_audit | changed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.ai_workflows | owner_id | auth.users | id | CASCADE | NO ACTION |
+| public.art_file_attachments | quote_item_id | public.quote_items | id | CASCADE | NO ACTION |
+| public.art_file_attachments | reviewed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.audit_evidence | reviewed_by | auth.users | id | SET NULL | NO ACTION |
 | public.audit_log | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.bitrix_sync_logs | synced_by | auth.users | id | NO ACTION | NO ACTION |
@@ -29,6 +31,7 @@
 | public.coupon_redemptions | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.device_login_notifications | device_id | public.user_known_devices | id | CASCADE | NO ACTION |
 | public.discount_approval_requests | quote_id | public.quotes | id | CASCADE | NO ACTION |
+| public.entity_versions | changed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.expert_conversations | seller_id | auth.users | id | CASCADE | NO ACTION |
 | public.expert_messages | conversation_id | public.expert_conversations | id | CASCADE | NO ACTION |
 | public.export_audit_log | job_id | public.export_jobs | id | NO ACTION | NO ACTION |
@@ -184,6 +187,15 @@
 | public.sicoob_approval_requests | authority_delegator_id | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_approval_requests | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
 | public.sicoob_approval_requests | requester_id | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_brand_competences | cooperative_id | public.cooperativas | id | CASCADE | NO ACTION |
+| public.sicoob_brand_competences | granted_by | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_brand_competences | revoked_by | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_brand_competences | user_id | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_campaigns | cooperativa_id | public.cooperativas | id | CASCADE | NO ACTION |
+| public.sicoob_campaigns | cost_center_id | public.cost_centers | id | SET NULL | NO ACTION |
+| public.sicoob_campaigns | created_by | auth.users | id | SET NULL | NO ACTION |
+| public.sicoob_campaigns | pa_id | public.postos_atendimento | id | SET NULL | NO ACTION |
+| public.sicoob_campaigns | responsavel_id | auth.users | id | SET NULL | NO ACTION |
 | public.sicoob_delivery_allocations | destination_id | public.sicoob_delivery_destinations | id | RESTRICT | NO ACTION |
 | public.sicoob_delivery_allocations | order_item_id | public.sicoob_order_items | id | RESTRICT | NO ACTION |
 | public.sicoob_delivery_destinations | consolidation_id | public.order_consolidations | id | RESTRICT | NO ACTION |
@@ -208,11 +220,23 @@
 | public.sicoob_order_artwork_versions | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_artwork_versions | decided_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_artwork_versions | order_id | public.sicoob_orders | id | RESTRICT | NO ACTION |
+| public.sicoob_order_comments | author_id | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_order_comments | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
+| public.sicoob_order_comments | parent_id | public.sicoob_order_comments | id | CASCADE | NO ACTION |
 | public.sicoob_order_history | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
 | public.sicoob_order_history | user_id | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_order_incident_events | actor_id | auth.users | id | SET NULL | NO ACTION |
+| public.sicoob_order_incident_events | incident_id | public.sicoob_order_incidents | id | CASCADE | NO ACTION |
+| public.sicoob_order_incidents | aberto_por | auth.users | id | SET NULL | NO ACTION |
+| public.sicoob_order_incidents | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
+| public.sicoob_order_incidents | order_item_id | public.sicoob_order_items | id | SET NULL | NO ACTION |
+| public.sicoob_order_incidents | resolvido_por | auth.users | id | SET NULL | NO ACTION |
 | public.sicoob_order_invoices | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_invoices | document_id | public.sicoob_document_registry | id | RESTRICT | NO ACTION |
 | public.sicoob_order_invoices | order_id | public.sicoob_orders | id | RESTRICT | NO ACTION |
+| public.sicoob_order_item_destinations | created_by | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_order_item_destinations | order_item_id | public.sicoob_order_items | id | CASCADE | NO ACTION |
+| public.sicoob_order_item_destinations | pa_id | public.postos_atendimento | id | RESTRICT | NO ACTION |
 | public.sicoob_order_item_logs | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
 | public.sicoob_order_item_logs | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_items | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
@@ -226,6 +250,7 @@
 | public.sicoob_order_shipments | delivery_photo_uploaded_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_shipments | order_id | public.sicoob_orders | id | RESTRICT | NO ACTION |
 | public.sicoob_orders | approved_by | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_orders | campaign_id | public.sicoob_campaigns | id | SET NULL | NO ACTION |
 | public.sicoob_orders | consolidation_id | public.order_consolidations | id | RESTRICT | NO ACTION |
 | public.sicoob_orders | cooperative_id | public.cooperativas | id | CASCADE | NO ACTION |
 | public.sicoob_orders | cost_center_id | public.cost_centers | id | SET NULL | NO ACTION |

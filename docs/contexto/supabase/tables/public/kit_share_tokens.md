@@ -27,6 +27,8 @@
 | 9 | `viewed_at` | `timestamp with time zone` | sim |  |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `snapshot` | `jsonb` | sim |  |  | Composicao congelada do kit apresentada ao cliente (payload publico, sem custo nem SKU). NULL nos links gerados antes de 12/12/2026. |
+| 13 | `snapshot_version` | `integer` | sim |  |  | Versao do formato de public.kit_share_tokens.snapshot; NULL quando o link le o kit ao vivo. |
 
 
 ## Constraints
@@ -35,6 +37,7 @@
 |---|---|---|---|---|---|
 | kit_share_tokens_kit_id_fkey | FOREIGN KEY | `FOREIGN KEY (kit_id) REFERENCES custom_kits(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | kit_share_tokens_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| kit_share_tokens_snapshot_version_coerente | CHECK | `CHECK (snapshot IS NULL OR snapshot_version IS NOT NULL AND snapshot_version >= 1)` |  |  | sim |
 | kit_share_tokens_token_key | UNIQUE | `UNIQUE (token)` |  |  | sim |
 
 

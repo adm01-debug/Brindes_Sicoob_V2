@@ -40,3 +40,7 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 70 | sicoob-portal-health-probe | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.probe_sicoob_portal_health();` |
 | 71 | sicoob-portal-health-collect | `2-59/5 * * * *` | sim | postgres | postgres | `SELECT public.collect_sicoob_portal_health();` |
 | 72 | sicoob-webhook-health | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.check_webhook_delivery_health();` |
+| 79 | expurgo-cache-insights-ia | `41 3 * * *` | sim | postgres | postgres | `     DELETE FROM public.ai_insights_cache     WHERE expires_at < now();   ` |
+| 80 | limpar-pre-login-ip-checks | `17 * * * *` | sim | postgres | postgres | `SELECT public.limpar_pre_login_ip_checks();` |
+| 81 | sicoob-quote-bitrix-retry | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_quote_bitrix_retry();` |
+| 82 | inbound-webhook-processor | `*/2 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_inbound_webhook_processor();` |

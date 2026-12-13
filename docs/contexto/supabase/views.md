@@ -54,6 +54,98 @@ SELECT pb.pa_id,
   GROUP BY pb.id, pa.nome;
 ```
 
+## public.sicoob_order_settlement_audit (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=on |
+| depende de | public.sicoob_delivery_allocations, public.sicoob_order_invoices, public.sicoob_order_items, public.sicoob_order_payments, public.sicoob_orders |
+| populada | n/a |
+| comentário | PLB-43 - conciliacao tripla por pedido: valor faturado, valor pago e recebimento fisico. `quitado` so e verdadeiro com documento, pagamento e recebimento completos. |
+
+
+```sql
+WITH faturamento AS (
+         SELECT i.order_id,
+            sum(COALESCE(i.amount, 0::numeric)) AS valor_faturado
+           FROM sicoob_order_invoices i
+          GROUP BY i.order_id
+        ), pagamento AS (
+         SELECT p.order_id,
+            sum(
+                CASE
+                    WHEN p.status = 'paid'::text THEN p.amount
+                    ELSE 0::numeric
+                END) AS valor_pago,
+            sum(
+                CASE
+                    WHEN p.status = ANY (ARRAY['pending'::text, 'overdue'::text]) THEN p.amount
+                    ELSE 0::numeric
+                END) AS valor_pendente
+           FROM sicoob_order_payments p
+          GROUP BY p.order_id
+        ), recebimento AS (
+         SELECT oi.order_id,
+            sum(a.quantity) AS quantidade_alocada,
+            sum(a.received_quantity) AS quantidade_recebida,
+            sum(a.damaged_quantity) AS quantidade_avariada,
+            sum(a.missing_quantity) AS quantidade_faltante
+           FROM sicoob_delivery_allocations a
+             JOIN sicoob_order_items oi ON oi.id = a.order_item_id
+          GROUP BY oi.order_id
+        ), base AS (
+         SELECT so.id AS order_id,
+            so.order_number,
+            so.pa_id,
+            so.status,
+            COALESCE(so.total_amount, 0::numeric) AS total_amount,
+            EXTRACT(year FROM so.created_at)::integer AS ano,
+            EXTRACT(month FROM so.created_at)::integer AS mes,
+            COALESCE(f.valor_faturado, 0::numeric) AS valor_faturado,
+            COALESCE(p.valor_pago, 0::numeric) AS valor_pago,
+            COALESCE(p.valor_pendente, 0::numeric) AS valor_pendente,
+            COALESCE(r.quantidade_alocada, 0::bigint) AS quantidade_alocada,
+            COALESCE(r.quantidade_recebida, 0::bigint) AS quantidade_recebida,
+            COALESCE(r.quantidade_avariada, 0::bigint) AS quantidade_avariada,
+            COALESCE(r.quantidade_faltante, 0::bigint) AS quantidade_faltante
+           FROM sicoob_orders so
+             LEFT JOIN faturamento f ON f.order_id = so.id
+             LEFT JOIN pagamento p ON p.order_id = so.id
+             LEFT JOIN recebimento r ON r.order_id = so.id
+        )
+ SELECT order_id,
+    order_number,
+    pa_id,
+    status,
+    total_amount,
+    ano,
+    mes,
+    valor_faturado,
+    valor_pago,
+    valor_pendente,
+    quantidade_alocada,
+    quantidade_recebida,
+    quantidade_avariada,
+    quantidade_faltante,
+        CASE
+            WHEN quantidade_alocada = 0 THEN 'sem_alocacao'::text
+            WHEN quantidade_recebida = 0 THEN 'pendente'::text
+            WHEN (quantidade_recebida + quantidade_avariada + quantidade_faltante) >= quantidade_alocada THEN 'completo'::text
+            ELSE 'parcial'::text
+        END AS estado_recebimento,
+    abs(valor_faturado - total_amount) <= 0.005 AS documento_ok,
+    abs(valor_pago - total_amount) <= 0.005 AS pagamento_ok,
+        CASE
+            WHEN quantidade_alocada = 0 THEN false
+            WHEN (quantidade_recebida + quantidade_avariada + quantidade_faltante) >= quantidade_alocada THEN true
+            ELSE false
+        END AS recebimento_ok,
+    abs(valor_faturado - total_amount) <= 0.005 AND abs(valor_pago - total_amount) <= 0.005 AND quantidade_alocada > 0 AND (quantidade_recebida + quantidade_avariada + quantidade_faltante) >= quantidade_alocada AS quitado
+   FROM base b;
+```
+
 ## public.telemetry_query_performance (view)
 
 | campo | valor |

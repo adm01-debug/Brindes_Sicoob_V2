@@ -23,6 +23,7 @@
 | 3 | `ativo` | `boolean` | não | `true` |  |  |
 | 4 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 5 | `updated_by` | `uuid` | sim |  |  |  |
+| 6 | `color_hex` | `text` | sim |  |  | EDG-12: cor (hex, ex: #1E90FF) do vendedor; sync-quote-bitrix manda como payload.seller_color para o n8n aplicar no responsavel no Bitrix24. NULL = sem cor definida, payload nao inclui o campo. |
 
 
 ## Constraints
@@ -30,6 +31,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | seller_bitrix_map_bitrix_seller_id_check | CHECK | `CHECK (bitrix_seller_id > 0)` |  |  | sim |
+| seller_bitrix_map_color_hex_check | CHECK | `CHECK (color_hex IS NULL OR color_hex ~ '^#[0-9A-Fa-f]{6}$'::text)` |  |  | sim |
 | seller_bitrix_map_email_check | CHECK | `CHECK (email = lower(btrim(email)) AND length(email) >= 5 AND length(email) <= 254 AND POSITION(('@'::text) IN (email)) > 1)` |  |  | sim |
 | seller_bitrix_map_pkey | PRIMARY KEY | `PRIMARY KEY (email)` |  |  | sim |
 

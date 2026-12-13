@@ -35,7 +35,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ai_usage_logs](tables/public/ai_usage_logs.md) | table | sim | 3 | 13 | não |  |
 | [public.ai_usage_quotas](tables/public/ai_usage_quotas.md) | table | sim | 4 | 6 | não |  |
 | [public.ai_workflows](tables/public/ai_workflows.md) | table | sim | 4 | 11 | não | ADM-31: definicao persistida dos fluxos do canvas "Workflows IA". A execucao e feita por execute_ai_workflow(). |
-| [public.art_file_attachments](tables/public/art_file_attachments.md) | table | sim | 4 | 13 | não |  |
+| [public.art_file_attachments](tables/public/art_file_attachments.md) | table | sim | 4 | 20 | não |  |
 | [public.audit_evidence](tables/public/audit_evidence.md) | table | sim | 2 | 13 | não | PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel. |
 | [public.audit_log](tables/public/audit_log.md) | table | sim | 2 | 10 | não |  |
 | [public.bitrix_clients](tables/public/bitrix_clients.md) | table | sim | 1 | 16 | não |  |
@@ -71,6 +71,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.discount_approval_requests](tables/public/discount_approval_requests.md) | table | sim | 1 | 15 | sim |  |
 | [public.e2e_cleanup_audit](tables/public/e2e_cleanup_audit.md) | table | sim | 1 | 16 | não |  |
 | [public.e2e_cleanup_rate_limit](tables/public/e2e_cleanup_rate_limit.md) | table | sim | 8 | 4 | não |  |
+| [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
 | [public.espelho_colaboradores](tables/public/espelho_colaboradores.md) | table | sim | 1 | 13 | não | DAT-02: copia somente leitura de Dep. Pessoal V3 colaboradores + cargos + departamentos. Sem dado sensivel (LGPD). |
 | [public.espelho_fornecedores](tables/public/espelho_fornecedores.md) | table | sim | 1 | 28 | não | DAT-01: copia somente leitura de Singu V2 companies(is_supplier) + suppliers. Dono continua sendo o Singu. |
 | [public.espelho_transportadoras](tables/public/espelho_transportadoras.md) | table | sim | 1 | 24 | não | DAT-01: copia somente leitura de Singu V2 companies(is_carrier) + carriers. Alimenta a estimativa de frete. |
@@ -90,7 +91,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.hardening_health_snapshots](tables/public/hardening_health_snapshots.md) | table | sim | 1 | 7 | não |  |
 | [public.health_probe_runs](tables/public/health_probe_runs.md) | table | sim | 1 | 7 | não | EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos. |
 | [public.inbound_webhook_endpoints](tables/public/inbound_webhook_endpoints.md) | table | sim | 1 | 14 | não |  |
-| [public.inbound_webhook_events](tables/public/inbound_webhook_events.md) | table | sim | 2 | 9 | não |  |
+| [public.inbound_webhook_events](tables/public/inbound_webhook_events.md) | table | sim | 2 | 16 | não |  |
 | [public.industry_recommendation_products](tables/public/industry_recommendation_products.md) | table | sim | 2 | 9 | não |  |
 | [public.industry_recommendations](tables/public/industry_recommendations.md) | table | sim | 2 | 10 | não |  |
 | [public.integration_credentials](tables/public/integration_credentials.md) | table | sim | 4 | 9 | não |  |
@@ -98,7 +99,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 1 | 7 | não |  |
 | [public.kit_collaborators](tables/public/kit_collaborators.md) | table | sim | 4 | 8 | não |  |
 | [public.kit_comments](tables/public/kit_comments.md) | table | sim | 4 | 9 | sim |  |
-| [public.kit_share_tokens](tables/public/kit_share_tokens.md) | table | sim | 1 | 11 | não |  |
+| [public.kit_share_tokens](tables/public/kit_share_tokens.md) | table | sim | 1 | 13 | não |  |
 | [public.kit_templates](tables/public/kit_templates.md) | table | sim | 4 | 18 | não |  |
 | [public.kit_variants](tables/public/kit_variants.md) | table | sim | 4 | 11 | não |  |
 | [public.limit_increase_requests](tables/public/limit_increase_requests.md) | table | sim | 4 | 11 | não |  |
@@ -161,6 +162,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.pontos_atendimento](tables/public/pontos_atendimento.md) | table | sim | 4 | 10 | não | LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
 | [public.portfolio_items](tables/public/portfolio_items.md) | table | sim | 4 | 11 | não |  |
 | [public.postos_atendimento](tables/public/postos_atendimento.md) | table | sim | 4 | 11 | não |  |
+| [public.pre_login_ip_checks](tables/public/pre_login_ip_checks.md) | table | sim | 1 | 6 | não | DOC-05: veredito do IP coletado pela edge pre-login-ip-check antes do signInWithPassword, consumido por password_verification_hook para rejeitar a emissao do token. Janela curta (ver password_verification_hook); limpeza por pg_cron abaixo. |
 | [public.price_history](tables/public/price_history.md) | table | sim | 1 | 5 | não |  |
 | [public.product_categories](tables/public/product_categories.md) | table | sim | 5 | 11 | não |  |
 | [public.product_component_location_techniques](tables/public/product_component_location_techniques.md) | table | sim | 4 | 8 | não |  |
@@ -194,7 +196,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quote_items](tables/public/quote_items.md) | table | sim | 4 | 31 | não |  |
 | [public.quote_save_idempotency](tables/public/quote_save_idempotency.md) | table | sim | 2 | 5 | não |  |
 | [public.quote_templates](tables/public/quote_templates.md) | table | sim | 4 | 19 | não |  |
-| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 60 | sim |  |
+| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 64 | sim |  |
 | [public.request_rate_limits](tables/public/request_rate_limits.md) | table | sim | 2 | 8 | não |  |
 | [public.rls_denial_log](tables/public/rls_denial_log.md) | table | sim | 4 | 16 | não |  |
 | [public.role_migration_batches](tables/public/role_migration_batches.md) | table | sim | 4 | 14 | não |  |
@@ -208,7 +210,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scheduled_reports](tables/public/scheduled_reports.md) | table | sim | 4 | 12 | não |  |
 | [public.search_analytics](tables/public/search_analytics.md) | table | sim | 2 | 8 | sim | Telemetria imutável de buscas: authenticated possui apenas SELECT/INSERT sujeitos à RLS. |
 | [public.secret_rotation_log](tables/public/secret_rotation_log.md) | table | sim | 2 | 8 | não |  |
-| [public.seller_bitrix_map](tables/public/seller_bitrix_map.md) | table | sim | 4 | 5 | não | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. |
+| [public.seller_bitrix_map](tables/public/seller_bitrix_map.md) | table | sim | 4 | 6 | não | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. |
 | [public.seller_cart_items](tables/public/seller_cart_items.md) | table | sim | 1 | 14 | não |  |
 | [public.seller_carts](tables/public/seller_carts.md) | table | sim | 1 | 10 | não |  |
 | [public.seller_discount_limits](tables/public/seller_discount_limits.md) | table | sim | 4 | 7 | não |  |
@@ -219,6 +221,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_approval_policies](tables/public/sicoob_approval_policies.md) | table | sim | 1 | 10 | não | Políticas versionadas por cooperativa. A ausência de política formal usa somente a base técnica conservadora. |
 | [public.sicoob_approval_requests](tables/public/sicoob_approval_requests.md) | table | sim | 3 | 14 | não |  |
 | [public.sicoob_approval_worker_dispatches](tables/public/sicoob_approval_worker_dispatches.md) | table | sim | 1 | 7 | não | Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega. |
+| [public.sicoob_brand_competences](tables/public/sicoob_brand_competences.md) | table | sim | 1 | 8 | não | Quem detém a competência de marca (marketing) por cooperativa. NULL em cooperative_id = competência global (ex.: marketing central). Escrita só via RPC grant/revoke_sicoob_brand_competence. |
+| [public.sicoob_campaigns](tables/public/sicoob_campaigns.md) | table | sim | 2 | 16 | não |  |
 | [public.sicoob_centrais](tables/public/sicoob_centrais.md) | table | sim | 4 | 8 | não |  |
 | [public.sicoob_delivery_allocations](tables/public/sicoob_delivery_allocations.md) | table | sim | 1 | 8 | não |  |
 | [public.sicoob_delivery_destinations](tables/public/sicoob_delivery_destinations.md) | table | sim | 1 | 6 | não |  |
@@ -229,13 +233,17 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_kit_quote_requests](tables/public/sicoob_kit_quote_requests.md) | table | sim | 1 | 6 | não |  |
 | [public.sicoob_manager_audit](tables/public/sicoob_manager_audit.md) | table | sim | 1 | 7 | não |  |
 | [public.sicoob_order_artwork_versions](tables/public/sicoob_order_artwork_versions.md) | table | sim | 1 | 13 | não |  |
+| [public.sicoob_order_comments](tables/public/sicoob_order_comments.md) | table | sim | 5 | 12 | não | Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders. |
 | [public.sicoob_order_history](tables/public/sicoob_order_history.md) | table | sim | 2 | 7 | não |  |
+| [public.sicoob_order_incident_events](tables/public/sicoob_order_incident_events.md) | table | sim | 1 | 8 | não |  |
+| [public.sicoob_order_incidents](tables/public/sicoob_order_incidents.md) | table | sim | 1 | 17 | não | PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao. |
 | [public.sicoob_order_invoices](tables/public/sicoob_order_invoices.md) | table | sim | 1 | 11 | não |  |
+| [public.sicoob_order_item_destinations](tables/public/sicoob_order_item_destinations.md) | table | sim | 1 | 11 | não |  |
 | [public.sicoob_order_item_logs](tables/public/sicoob_order_item_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.sicoob_order_items](tables/public/sicoob_order_items.md) | table | sim | 1 | 18 | não |  |
 | [public.sicoob_order_payments](tables/public/sicoob_order_payments.md) | table | sim | 1 | 17 | não |  |
 | [public.sicoob_order_shipments](tables/public/sicoob_order_shipments.md) | table | sim | 1 | 13 | não |  |
-| [public.sicoob_orders](tables/public/sicoob_orders.md) | table | sim | 4 | 36 | sim |  |
+| [public.sicoob_orders](tables/public/sicoob_orders.md) | table | sim | 4 | 37 | sim |  |
 | [public.sicoob_performance_reports](tables/public/sicoob_performance_reports.md) | table | sim | 1 | 8 | não |  |
 | [public.sicoob_quote_reorder_requests](tables/public/sicoob_quote_reorder_requests.md) | table | sim | 1 | 7 | não |  |
 | [public.sicoob_reorder_requests](tables/public/sicoob_reorder_requests.md) | table | sim | 1 | 7 | não |  |
@@ -247,7 +255,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.step_up_audit_log](tables/public/step_up_audit_log.md) | table | sim | 1 | 11 | não |  |
 | [public.step_up_challenges](tables/public/step_up_challenges.md) | table | sim | 1 | 14 | não |  |
 | [public.step_up_tokens](tables/public/step_up_tokens.md) | table | sim | 1 | 10 | não |  |
-| [public.system_settings](tables/public/system_settings.md) | table | sim | 4 | 7 | não |  |
+| [public.system_settings](tables/public/system_settings.md) | table | sim | 5 | 7 | não |  |
 | [public.telemetry_events](tables/public/telemetry_events.md) | table | sim | 2 | 9 | não |  |
 | [public.telemetry_logs](tables/public/telemetry_logs.md) | table | sim | 2 | 7 | não |  |
 | [public.test_suites_runs](tables/public/test_suites_runs.md) | table | sim | 1 | 5 | não |  |

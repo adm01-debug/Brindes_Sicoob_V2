@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.sicoob_order_settlement_audit |
 
 
 ## Colunas
@@ -51,6 +52,8 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.sicoob_delivery_allocations | sicoob_delivery_allocations_order_item_id_fkey | order_item_id | RESTRICT |
+| public.sicoob_order_incidents | sicoob_order_incidents_order_item_id_fkey | order_item_id | SET NULL |
+| public.sicoob_order_item_destinations | sicoob_order_item_destinations_order_item_id_fkey | order_item_id | CASCADE |
 
 
 ## Índices

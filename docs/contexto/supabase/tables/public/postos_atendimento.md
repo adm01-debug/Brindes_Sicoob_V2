@@ -54,8 +54,10 @@
 | public.profiles | profiles_pa_id_fkey | pa_id | SET NULL |
 | public.quotes | quotes_pa_id_fkey | pa_id | NO ACTION |
 | public.sicoob_approval_delegations | sicoob_approval_delegations_pa_id_fkey | pa_id | NO ACTION |
+| public.sicoob_campaigns | sicoob_campaigns_pa_id_fkey | pa_id | SET NULL |
 | public.sicoob_delivery_destinations | sicoob_delivery_destinations_pa_id_fkey | pa_id | RESTRICT |
 | public.sicoob_invitations | sicoob_invitations_pa_id_fkey | pa_id | RESTRICT |
+| public.sicoob_order_item_destinations | sicoob_order_item_destinations_pa_id_fkey | pa_id | RESTRICT |
 | public.sicoob_orders | sicoob_orders_pa_id_fkey | pa_id | CASCADE |
 
 

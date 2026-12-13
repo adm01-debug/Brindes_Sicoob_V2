@@ -43,6 +43,7 @@
 | public.pa_budget_allocations | pa_budget_allocations_cost_center_id_fkey | cost_center_id | RESTRICT |
 | public.pa_budget_entries | pa_budget_entries_cost_center_id_fkey | cost_center_id | SET NULL |
 | public.pa_budgets | pa_budgets_cost_center_id_fkey | cost_center_id | SET NULL |
+| public.sicoob_campaigns | sicoob_campaigns_cost_center_id_fkey | cost_center_id | SET NULL |
 | public.sicoob_orders | sicoob_orders_cost_center_id_fkey | cost_center_id | SET NULL |
 
 

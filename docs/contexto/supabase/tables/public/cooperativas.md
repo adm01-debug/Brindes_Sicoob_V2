@@ -58,6 +58,8 @@
 | public.quotes | quotes_singular_id_fkey | singular_id | NO ACTION |
 | public.sicoob_approval_delegations | sicoob_approval_delegations_cooperative_id_fkey | cooperative_id | NO ACTION |
 | public.sicoob_approval_policies | sicoob_approval_policies_cooperative_id_fkey | cooperative_id | CASCADE |
+| public.sicoob_brand_competences | sicoob_brand_competences_cooperative_id_fkey | cooperative_id | CASCADE |
+| public.sicoob_campaigns | sicoob_campaigns_cooperativa_id_fkey | cooperativa_id | CASCADE |
 | public.sicoob_invitation_events | sicoob_invitation_events_cooperative_id_fkey | cooperative_id | RESTRICT |
 | public.sicoob_invitations | sicoob_invitations_cooperative_id_fkey | cooperative_id | RESTRICT |
 | public.sicoob_orders | sicoob_orders_cooperative_id_fkey | cooperative_id | CASCADE |
