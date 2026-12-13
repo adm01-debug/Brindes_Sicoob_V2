@@ -171,6 +171,7 @@ export const campaignService = {
   /** Orcamentos que apontam para esta campanha, do mais recente para o mais antigo. */
   async listLinkedQuotes(campaignId: string): Promise<CampaignQuoteLink[]> {
     const { data, error } = await db
+      // rls-allow: tela administrativa de campanhas; a RLS de quotes aplica papel e organizacao
       .from('quotes')
       .select(QUOTE_LINK_COLUMNS)
       .eq('campaign_id', campaignId)
@@ -183,6 +184,7 @@ export const campaignService = {
   /** Contagem por campanha em uma unica consulta (evita N+1 na tabela). */
   async countQuotesByCampaign(): Promise<Record<string, number>> {
     const { data, error } = await db
+      // rls-allow: contagem da tela administrativa de campanhas; a RLS de quotes filtra
       .from('quotes')
       .select(QUOTE_LINK_COLUMNS)
       .not('campaign_id', 'is', null)
@@ -197,6 +199,7 @@ export const campaignService = {
   /** Orcamentos ainda sem campanha, para alimentar o seletor de vinculo. */
   async listUnlinkedQuotes(limit = 200): Promise<CampaignQuoteLink[]> {
     const { data, error } = await db
+      // rls-allow: seletor de vinculo da tela administrativa; a RLS de quotes filtra
       .from('quotes')
       .select(QUOTE_LINK_COLUMNS)
       .is('campaign_id', null)
@@ -208,6 +211,7 @@ export const campaignService = {
 
   async linkQuote(quoteId: string, campaignId: string): Promise<void> {
     const { error } = await db
+      // rls-allow: vinculo de orcamento pela tela administrativa; a RLS de quotes valida o alvo
       .from('quotes')
       .update({ campaign_id: campaignId })
       .eq('id', quoteId);
@@ -215,6 +219,7 @@ export const campaignService = {
   },
 
   async unlinkQuote(quoteId: string): Promise<void> {
+    // rls-allow: desvinculo pela tela administrativa; a RLS de quotes valida o alvo
     const { error } = await db.from('quotes').update({ campaign_id: null }).eq('id', quoteId);
     if (error) throw new Error(error.message);
   },
