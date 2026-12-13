@@ -78,9 +78,23 @@ function PriceBreakdown({ price }: { price: CustomizationPriceResponseV6 }) {
   );
 }
 
+function RedirectNotice({ price }: { price: CustomizationPriceResponseV6 }) {
+  if (!price.redirected_from || !price.redirected_to) return null;
+  return (
+    <div className="flex items-start gap-1.5 text-xs text-warning bg-warning/10 p-2 rounded-md border border-warning/20">
+      <AlertCircle className="h-3 w-3 flex-shrink-0 mt-0.5" />
+      <span>
+        Área redirecionada automaticamente: <strong>{price.redirected_from}</strong> → <strong>{price.redirected_to}</strong>.
+        O preço abaixo é da área compatível com as dimensões informadas.
+      </span>
+    </div>
+  );
+}
+
 function PriceResult({ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; height: number }) {
   return (
     <div className="p-3 rounded-lg bg-primary/5 border border-primary/20 space-y-2">
+      <RedirectNotice price={price} />
       <div className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span className="text-sm font-semibold text-foreground">{price.nome_tabela}</span></div>
       <PriceMetadata price={price} technique={technique} width={width} height={height} />
       <PriceBreakdown price={price} />
