@@ -6838,7 +6838,7 @@
     "useKitShareSummary",
     "useKitShareTokens"
    ],
-   "linhas": 173,
+   "linhas": 215,
    "dominio": "hooks",
    "tabelas": [
     "custom_kits",

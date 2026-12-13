@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 292,
+ "total": 293,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 193,
+  "lib": 194,
   "python": 12,
   "services": 40,
   "stores": 6,
@@ -752,7 +752,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14300,
+   "linhas": 14306,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -761,7 +761,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "usado_por_modulos": [
     "components/admin",
     "components/cart",
@@ -3063,6 +3063,35 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/kit-builder/share-snapshot.ts",
+   "camada": "lib",
+   "exports": [
+    "CustomKitSnapshotSource",
+    "KIT_SHARE_SNAPSHOT_VERSION",
+    "KitShareSnapshot",
+    "KitShareSnapshotBox",
+    "KitShareSnapshotItem",
+    "KitShareSnapshotKit",
+    "buildKitShareSnapshot"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

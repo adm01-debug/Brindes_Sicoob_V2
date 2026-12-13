@@ -9091,7 +9091,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -9640,7 +9640,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 172
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,

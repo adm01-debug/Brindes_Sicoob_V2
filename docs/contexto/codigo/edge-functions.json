@@ -1964,7 +1964,7 @@
    "nome": "kit-public-view",
    "entrada": "supabase/functions/kit-public-view/index.ts",
    "arquivos": 1,
-   "linhas": 223,
+   "linhas": 237,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

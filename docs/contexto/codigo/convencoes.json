@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (193)",
+   "src/lib (194)",
    "src/services (40)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (956)",
+   "tests/ (957)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)",
+   "feat(kit): congela a composicao do kit no link de apresentacao (PLA-T067) (#934)",
    "feat(db): baseline de schema versionado do banco oficial (DB-01/PLC-24) (#931)",
    "chore(integracao): reune as 10 PRs da fila numa branch unica (stack destravada) (#923)",
-   "chore(pr): restaura o template de pull request removido pelo #771 (#930)",
-   "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)",
-   "fix(c44): policies de entity_versions sem auth.uid() cru (#928)"
+   "chore(pr): restaura o template de pull request removido pelo #771 (#930)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

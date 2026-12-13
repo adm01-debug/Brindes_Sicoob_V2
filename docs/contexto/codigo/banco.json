@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 728,
+ "migrations": 715,
  "seeds": [],
  "avisos": [
-  "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -15034,6 +15034,20 @@
      "default": null,
      "ref": null
     },
+    "snapshot": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "snapshot_version": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "status": {
      "tipo": "text",
      "nn": true,
@@ -15091,6 +15105,8 @@
     "id": "string",
     "kit_id": "string",
     "seller_id": "string",
+    "snapshot": "Json | null",
+    "snapshot_version": "number | null",
     "status": "string",
     "token": "string",
     "updated_at": "string",
@@ -18143,7 +18159,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+   "criada_em": "20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
    "colunas_types": {
     "created_at": "string",
     "generated_at": "string",
@@ -23194,7 +23210,7 @@
     "pa_budget_id->pa_budgets",
     "pa_id->postos_atendimento"
    ],
-   "criada_em": "20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+   "criada_em": "20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
    "colunas_types": {
     "actor_id": "string | null",
     "ano": "number",
@@ -24046,12 +24062,6 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Supervisores leem pa_singularidades legada",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -24884,12 +24894,6 @@
      "nome": "Anyone can view points of service",
      "comando": "select",
      "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Supervisores leem pontos_atendimento legada",
-     "comando": "select",
-     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -38139,7 +38143,7 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": null
+     "ref": "order_consolidations"
     },
     "cooperative_id": {
      "tipo": "uuid",
@@ -38366,11 +38370,6 @@
      "unico": false
     },
     {
-     "nome": "idx_sicoob_orders_consolidation",
-     "colunas": "consolidation_id",
-     "unico": false
-    },
-    {
      "nome": "idx_sicoob_orders_cooperative_id",
      "colunas": "cooperative_id",
      "unico": false
@@ -38421,7 +38420,6 @@
     "approved_by->auth",
     "campaign_id->sicoob_campaigns",
     "consolidation_id->order_consolidations",
-    "consolidation_id->quote_consolidations",
     "cooperative_id->cooperativas",
     "cost_center_id->cost_centers",
     "created_by->auth",

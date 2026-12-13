@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c9f0d351193888f1519af417046abb70b01dbebb",
+  "sha": "6d8d0f45ff77b5469174ec0e9cfd796c041cda44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 21:38 UTC",
-  "files_total": 5975,
-  "code_files": 4487,
-  "code_lines": 654084
+  "generated_at": "2026-12-13 00:04 UTC",
+  "files_total": 5978,
+  "code_files": 4476,
+  "code_lines": 652169
  },
  "version": "1.3.2",
- "facts_hash": "c460adaeed3a58da",
+ "facts_hash": "f16857a922c10225",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1779,
+   ".ts": 1781,
    ".tsx": 1674,
-   ".sql": 810,
+   ".sql": 811,
    ".mjs": 172,
    ".py": 76,
    ".cjs": 7,
@@ -9439,6 +9439,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "snapshot",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "snapshot_version",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -23621,98 +23635,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "pa_budget_adjustments": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid DEFAULT gen_random_uuid() NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "pa_budget_id",
-      "type": "uuid NOT NULL",
-      "fk": "pa_budgets.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "pa_id",
-      "type": "uuid NOT NULL",
-      "fk": "postos_atendimento.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "ano",
-      "type": "integer NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "mes",
-      "type": "integer NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "campo",
-      "type": "text NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "valor_anterior",
-      "type": "numeric(14,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "valor_novo",
-      "type": "numeric(14,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "actor_id",
-      "type": "uuid",
-      "fk": "users.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "observacoes",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamp with time zone DEFAULT now() NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     }
-    ],
-    "constraints": [
-     "CONSTRAINT pa_budget_adjustments_campo_valido CHECK ((campo = ANY (ARRAY['verba_total'::text, 'limite_alcada'::text, 'observacoes'::text, 'criacao'::text])))",
-     "CONSTRAINT pa_budget_adjustments_mudou CHECK (((campo <> 'criacao'::text) OR (valor_novo IS NOT NULL) OR (valor_anterior IS NULL)))",
-     "constraint pa_budget_adjustments_pkey PRIMARY KEY (id)",
-     "constraint pa_budget_adjustments_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON DELETE SET NULL",
-     "constraint pa_budget_adjustments_pa_budget_id_fkey FOREIGN KEY (pa_budget_id) REFERENCES public.pa_budgets(id) ON DELETE CASCADE",
-     "constraint pa_budget_adjustments_pa_id_fkey FOREIGN KEY (pa_id) REFERENCES public.postos_atendimento(id) ON DELETE CASCADE"
-    ],
-    "src": "supabase/schema-baseline.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "sincronizacoes_execucoes": {
     "columns": [
      {
@@ -24280,82 +24202,6 @@
     "comment": "DAT-02: copia somente leitura de Dep. Pessoal V3 colaboradores + cargos + departamentos. Sem dado sensivel (LGPD).",
     "origin": "migration"
    },
-   "monthly_health_reports": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid DEFAULT gen_random_uuid() NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "period",
-      "type": "text NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "status",
-      "type": "text NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "metrics",
-      "type": "jsonb DEFAULT '{}'::jsonb NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "recipients",
-      "type": "text[] DEFAULT '{}'::text[] NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "generated_at",
-      "type": "timestamp with time zone DEFAULT now() NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "sent_at",
-      "type": "timestamp with time zone",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "provider_message_id",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamp with time zone DEFAULT now() NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/schema-baseline.sql"
-     }
-    ],
-    "constraints": [
-     "CONSTRAINT monthly_health_reports_period_format CHECK ((period ~ '^[0-9]{4}-[0-9]{2}$'::text))",
-     "CONSTRAINT monthly_health_reports_status_check CHECK ((status = ANY (ARRAY['Healthy'::text, 'Degraded'::text, 'Critical'::text])))",
-     "constraint monthly_health_reports_period_unique UNIQUE (period)",
-     "constraint monthly_health_reports_pkey PRIMARY KEY (id)"
-    ],
-    "src": "supabase/schema-baseline.sql",
-    "comment": "DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue.",
-    "origin": "migration"
-   },
    "ai_workflows": {
     "columns": [
      {
@@ -24748,6 +24594,174 @@
     ],
     "src": "supabase/schema-baseline.sql",
     "comment": "EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos.",
+    "origin": "migration"
+   },
+   "monthly_health_reports": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid DEFAULT gen_random_uuid() NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "period",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "metrics",
+      "type": "jsonb DEFAULT '{}'::jsonb NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "recipients",
+      "type": "text[] DEFAULT '{}'::text[] NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "generated_at",
+      "type": "timestamp with time zone DEFAULT now() NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "sent_at",
+      "type": "timestamp with time zone",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "provider_message_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamp with time zone DEFAULT now() NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT monthly_health_reports_period_format CHECK ((period ~ '^[0-9]{4}-[0-9]{2}$'::text))",
+     "CONSTRAINT monthly_health_reports_status_check CHECK ((status = ANY (ARRAY['Healthy'::text, 'Degraded'::text, 'Critical'::text])))",
+     "constraint monthly_health_reports_period_unique UNIQUE (period)",
+     "constraint monthly_health_reports_pkey PRIMARY KEY (id)"
+    ],
+    "src": "supabase/schema-baseline.sql",
+    "comment": "DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue.",
+    "origin": "migration"
+   },
+   "pa_budget_adjustments": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid DEFAULT gen_random_uuid() NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "pa_budget_id",
+      "type": "uuid NOT NULL",
+      "fk": "pa_budgets.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "pa_id",
+      "type": "uuid NOT NULL",
+      "fk": "postos_atendimento.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "ano",
+      "type": "integer NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "mes",
+      "type": "integer NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "campo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "valor_anterior",
+      "type": "numeric(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "valor_novo",
+      "type": "numeric(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "actor_id",
+      "type": "uuid",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "observacoes",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamp with time zone DEFAULT now() NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/schema-baseline.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT pa_budget_adjustments_campo_valido CHECK ((campo = ANY (ARRAY['verba_total'::text, 'limite_alcada'::text, 'observacoes'::text, 'criacao'::text])))",
+     "CONSTRAINT pa_budget_adjustments_mudou CHECK (((campo <> 'criacao'::text) OR (valor_novo IS NOT NULL) OR (valor_anterior IS NULL)))",
+     "constraint pa_budget_adjustments_pkey PRIMARY KEY (id)",
+     "constraint pa_budget_adjustments_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+     "constraint pa_budget_adjustments_pa_budget_id_fkey FOREIGN KEY (pa_budget_id) REFERENCES public.pa_budgets(id) ON DELETE CASCADE",
+     "constraint pa_budget_adjustments_pa_id_fkey FOREIGN KEY (pa_id) REFERENCES public.postos_atendimento(id) ON DELETE CASCADE"
+    ],
+    "src": "supabase/schema-baseline.sql",
+    "comment": "",
     "origin": "migration"
    },
    "qa_block_monitor_runs": {
@@ -33418,26 +33432,6 @@
     "using": "bucket_id = 'qa-evidences' AND public.is_supervisor_or_above(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql"
-   },
-   {
-    "name": "Supervisores leem pa_singularidades legada",
-    "table": "pa_singularidades",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
-    "check": "",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "name": "Supervisores leem pontos_atendimento legada",
-    "table": "pontos_atendimento",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
-    "check": "",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
    },
    {
     "name": "sicoob_brand_competences_read",
@@ -48777,22 +48771,6 @@
      "vault"
     ]
    },
-   "dispatch_sicoob_monthly_health_report": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Relatorio mensal de saude nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || ' …",
-    "raises": [],
-    "tables": [
-     "v_internal_secret",
-     "v_project_url",
-     "v_request_id",
-     "vault"
-    ]
-   },
    "dispatch_sicoob_error_monitor": {
     "args": "",
     "returns": "bigint",
@@ -48835,36 +48813,6 @@
      "cfg",
      "city_whitelist",
      "ip_whitelist"
-    ]
-   },
-   "get_client_seasonality_para_lembrete": {
-    "args": "_client_id text, _months integer DEFAULT 24",
-    "returns": "TABLE(year integer, month integer, quotes_count integer, total_revenue numeric, avg_ticket numeric)",
-    "lang": "sql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
-    "raises": [],
-    "tables": [
-     "q",
-     "quotes"
-    ]
-   },
-   "dispatch_seasonal_peak_reminders": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
-    "raises": [],
-    "tables": [
-     "v_internal_secret",
-     "v_project_url",
-     "v_request_id",
-     "vault"
     ]
    },
    "tg_quote_respects_pa_alcada": {
@@ -48913,23 +48861,6 @@
      "vault"
     ]
    },
-   "apply_optimization_action": {
-    "args": "_action jsonb, _dry_run boolean DEFAULT false",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF NOT (public.has_role(auth.uid(), 'admin') OR COALESCE(auth.role(), '') = 'service_role') THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_mat …",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "exists_now",
-     "jsonb_array_elements_text",
-     "pg_matviews"
-    ]
-   },
    "touch_ai_workflow": {
     "args": "",
     "returns": "trigger",
@@ -48974,37 +48905,6 @@
      "v_redemption_id"
     ]
    },
-   "claim_scheduled_notification": {
-    "args": "",
-    "returns": "SETOF public.scheduled_notifications",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_id uuid; BEGIN UPDATE public.scheduled_notifications SET status = 'uncertain', error_code = 'lease_expirado', lease_token = NULL, lease_expires_at = NULL, updated_at = clock_timestamp() WHERE status = 'sending' AND lease_expires_at <= clock_timestamp(); SELECT id INTO v_id FROM public.scheduled_notifications WHERE status IN ('scheduled', 'failed') AND scheduled_for <= now() AND COALESCE(retry_count, 0) < 5 ORDER BY scheduled_for, id FOR UPDATE SKIP LOCKED LIMIT 1; IF v_id IS NULL THEN RETURN; END IF; RETURN QUERY UPDATE public.scheduled_notifications SET status = 'sending', retry_count = COALESCE(retry_count, 0) + 1, last_attempt = clock_timestamp(), lease_token = gen_random_uuid() …",
-    "raises": [],
-    "tables": [
-     "SKIP",
-     "scheduled_notifications",
-     "v_id"
-    ]
-   },
-   "finish_scheduled_notification": {
-    "args": "p_id uuid, p_lease_token uuid, p_outcome text, p_error_code text DEFAULT NULL::text, p_provider_response jsonb DEFAULT NULL::jsonb",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, retry_count = CASE WHEN p_outcome = 'failed' THEN GREATEST(COALESCE(retry_cou …",
-    "raises": [
-     "Resultado de entrega invalido.",
-     "Codigo de erro invalido."
-    ],
-    "tables": [
-     "scheduled_notifications"
-    ]
-   },
    "build_pending_digests": {
     "args": "",
     "returns": "TABLE(digests_criados integer, usuarios_avaliados integer)",
@@ -49035,36 +48935,6 @@
      "v_project_url",
      "v_request_id",
      "vault"
-    ]
-   },
-   "sicoob_order_exceeds_board_ceiling": {
-    "args": "p_order public.sicoob_orders",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT COALESCE( ( SELECT c.alcada_superior_threshold > 0 AND p_order.total_amount > c.alcada_superior_threshold FROM public.cooperativas c WHERE c.id = p_order.cooperative_id ), false );",
-    "raises": [],
-    "tables": [
-     "cooperativas"
-    ]
-   },
-   "escalate_sicoob_order_above_board_ceiling": {
-    "args": "p_order_id uuid, p_expected_status text, p_reason text DEFAULT NULL::text",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_reason text; v_request_id uuid; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuário não autenticado.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de continuar.'; END IF; IF NOT public.sicoob_order_exceeds_board_ceiling(v_order) THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAG …",
-    "raises": [],
-    "tables": [
-     "p_expected_status",
-     "sicoob_approval_requests",
-     "sicoob_orders",
-     "v_order",
-     "v_request_id"
     ]
    },
    "dispatch_bitrix_sync_full": {
@@ -49126,32 +48996,6 @@
      "workspace_notifications"
     ]
    },
-   "dispatch_sicoob_quote_consolidation": {
-    "args": "p_consolidation_id uuid, p_dispatch boolean DEFAULT true",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_prev_sub text := COALESCE(current_setting('request.jwt.claim.sub', true), ''); v_prev_claims text := COALESCE(current_setting('request.jwt.claims', true), ''); v_quote record; v_order_id uuid; v_order_number text; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_reason text; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidaç …",
-    "raises": [
-     "Usuário autenticado e consolidação são obrigatórios.",
-     "Consolidação não encontrada.",
-     "Usuário fora da alçada da Singular.",
-     "A consolidação já foi desdobrada ou encerrada.",
-     "A consolidação não possui orçamentos.",
-     "Orçamento sem vendedor responsável.",
-     "Nenhum orçamento pôde ser convertido em pedido."
-    ],
-    "tables": [
-     "convert_quote_to_sicoob_order",
-     "quote_consolidations",
-     "quotes",
-     "v_expected",
-     "v_group",
-     "v_order_id"
-    ]
-   },
    "check_webhook_delivery_health": {
     "args": "",
     "returns": "jsonb",
@@ -49209,6 +49053,52 @@
      "v_has_factor"
     ]
    },
+   "dispatch_sicoob_monthly_health_report": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Relatorio mensal de saude nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || ' …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
+   "get_client_seasonality_para_lembrete": {
+    "args": "_client_id text, _months integer DEFAULT 24",
+    "returns": "TABLE(year integer, month integer, quotes_count integer, total_revenue numeric, avg_ticket numeric)",
+    "lang": "sql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
+    "raises": [],
+    "tables": [
+     "q",
+     "quotes"
+    ]
+   },
+   "dispatch_seasonal_peak_reminders": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "registrar_ajuste_verba_pa": {
     "args": "",
     "returns": "trigger",
@@ -49241,6 +49131,67 @@
      "user_roles"
     ]
    },
+   "claim_scheduled_notification": {
+    "args": "",
+    "returns": "SETOF public.scheduled_notifications",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; BEGIN UPDATE public.scheduled_notifications SET status = 'uncertain', error_code = 'lease_expirado', lease_token = NULL, lease_expires_at = NULL, updated_at = clock_timestamp() WHERE status = 'sending' AND lease_expires_at <= clock_timestamp(); SELECT id INTO v_id FROM public.scheduled_notifications WHERE status IN ('scheduled', 'failed') AND scheduled_for <= now() AND COALESCE(retry_count, 0) < 5 ORDER BY scheduled_for, id FOR UPDATE SKIP LOCKED LIMIT 1; IF v_id IS NULL THEN RETURN; END IF; RETURN QUERY UPDATE public.scheduled_notifications SET status = 'sending', retry_count = COALESCE(retry_count, 0) + 1, last_attempt = clock_timestamp(), lease_token = gen_random_uuid() …",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "scheduled_notifications",
+     "v_id"
+    ]
+   },
+   "finish_scheduled_notification": {
+    "args": "p_id uuid, p_lease_token uuid, p_outcome text, p_error_code text DEFAULT NULL::text, p_provider_response jsonb DEFAULT NULL::jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, retry_count = CASE WHEN p_outcome = 'failed' THEN GREATEST(COALESCE(retry_cou …",
+    "raises": [
+     "Resultado de entrega invalido.",
+     "Codigo de erro invalido."
+    ],
+    "tables": [
+     "scheduled_notifications"
+    ]
+   },
+   "sicoob_order_exceeds_board_ceiling": {
+    "args": "p_order public.sicoob_orders",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE( ( SELECT c.alcada_superior_threshold > 0 AND p_order.total_amount > c.alcada_superior_threshold FROM public.cooperativas c WHERE c.id = p_order.cooperative_id ), false );",
+    "raises": [],
+    "tables": [
+     "cooperativas"
+    ]
+   },
+   "escalate_sicoob_order_above_board_ceiling": {
+    "args": "p_order_id uuid, p_expected_status text, p_reason text DEFAULT NULL::text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_reason text; v_request_id uuid; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuário não autenticado.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de continuar.'; END IF; IF NOT public.sicoob_order_exceeds_board_ceiling(v_order) THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAG …",
+    "raises": [],
+    "tables": [
+     "p_expected_status",
+     "sicoob_approval_requests",
+     "sicoob_orders",
+     "v_order",
+     "v_request_id"
+    ]
+   },
    "enqueue_optimization": {
     "args": "_title text, _description text DEFAULT NULL::text, _category text DEFAULT 'performance'::text, _priority integer DEFAULT 100, _action jsonb DEFAULT NULL::jsonb",
     "returns": "uuid",
@@ -49255,6 +49206,49 @@
     "tables": [
      "new_id",
      "optimization_queue"
+    ]
+   },
+   "apply_optimization_action": {
+    "args": "_action jsonb, _dry_run boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF NOT (public.has_role(auth.uid(), 'admin') OR COALESCE(auth.role(), '') = 'service_role') THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_mat …",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "exists_now",
+     "jsonb_array_elements_text",
+     "pg_matviews"
+    ]
+   },
+   "dispatch_sicoob_quote_consolidation": {
+    "args": "p_consolidation_id uuid, p_dispatch boolean DEFAULT true",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_prev_sub text := COALESCE(current_setting('request.jwt.claim.sub', true), ''); v_prev_claims text := COALESCE(current_setting('request.jwt.claims', true), ''); v_quote record; v_order_id uuid; v_order_number text; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_reason text; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidaç …",
+    "raises": [
+     "Usuário autenticado e consolidação são obrigatórios.",
+     "Consolidação não encontrada.",
+     "Usuário fora da alçada da Singular.",
+     "A consolidação já foi desdobrada ou encerrada.",
+     "A consolidação não possui orçamentos.",
+     "Orçamento sem vendedor responsável.",
+     "Nenhum orçamento pôde ser convertido em pedido."
+    ],
+    "tables": [
+     "convert_quote_to_sicoob_order",
+     "quote_consolidations",
+     "quotes",
+     "v_expected",
+     "v_group",
+     "v_order_id"
     ]
    },
    "registrar_test_suite_run": {
@@ -55118,22 +55112,6 @@
     "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
    },
    {
-    "name": "idx_pba_budget",
-    "table": "pa_budget_adjustments",
-    "columns": "pa_budget_id, created_at DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "name": "idx_pba_pa_competencia",
-    "table": "pa_budget_adjustments",
-    "columns": "pa_id, ano, mes",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
     "name": "idx_sincronizacoes_execucoes_recente",
     "table": "sincronizacoes_execucoes",
     "columns": "fonte, alvo, iniciado_em DESC",
@@ -55190,14 +55168,6 @@
     "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
    },
    {
-    "name": "idx_monthly_health_reports_period_desc",
-    "table": "monthly_health_reports",
-    "columns": "period DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
     "name": "ai_workflows_owner_idx",
     "table": "ai_workflows",
     "columns": "owner_id, updated_at DESC",
@@ -55220,14 +55190,6 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261207120000_cupom_resgate_atomico.sql"
-   },
-   {
-    "name": "idx_scheduled_notif_due",
-    "table": "scheduled_notifications",
-    "columns": "scheduled_for, id",
-    "unique": false,
-    "where": "WHERE status IN ('scheduled', 'failed')",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
    },
    {
     "name": "idx_user_passkeys_user_id",
@@ -55260,14 +55222,6 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql"
-   },
-   {
-    "name": "idx_sicoob_orders_consolidation",
-    "table": "sicoob_orders",
-    "columns": "consolidation_id",
-    "unique": false,
-    "where": "WHERE consolidation_id IS NOT NULL",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
    },
    {
     "name": "idx_monthly_health_reports_period_desc",
@@ -61195,43 +61149,31 @@
    "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
    "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
-   "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-   "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
    "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
-   "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
    "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
    "supabase/migrations/20261203040000_plb10_tributos_declarados_na_proposta.sql",
    "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
-   "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
    "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
    "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
    "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
-   "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
    "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
-   "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql",
    "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
    "supabase/migrations/20261207120000_cupom_resgate_atomico.sql",
-   "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
    "supabase/migrations/20261207160000_passkeys_webauthn.sql",
    "supabase/migrations/20261207170000_digest_notificacoes_produtor.sql",
    "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
-   "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
    "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql",
    "supabase/migrations/20261207220000_calcular_status_saude_seguranca_db28.sql",
-   "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
    "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
    "supabase/migrations/20261207250000_plax02_evidencias_de_auditoria.sql",
    "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql",
-   "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
    "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
-   "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
    "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
    "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql",
    "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
-   "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
    "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
    "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
    "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
@@ -61251,8 +61193,6 @@
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
    "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
-   "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
-   "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
@@ -61275,6 +61215,7 @@
    "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
    "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
    "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
+   "supabase/migrations/20261212310000_kit_share_snapshot.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
@@ -61560,7 +61501,6 @@
    "pa_budget_allocations": "enabled",
    "industry_recommendations": "enabled",
    "industry_recommendation_products": "enabled",
-   "pa_budget_adjustments": "enabled",
    "sincronizacoes_execucoes": "enabled",
    "espelho_fornecedores": "enabled",
    "espelho_transportadoras": "enabled",
@@ -61571,6 +61511,7 @@
    "audit_evidence": "enabled",
    "health_probe_runs": "enabled",
    "monthly_health_reports": "enabled",
+   "pa_budget_adjustments": "enabled",
    "qa_block_monitor_runs": "enabled",
    "seller_bitrix_map": "enabled",
    "sicoob_order_incidents": "enabled",
@@ -68537,70 +68478,6 @@
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    },
    {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_budget_adjustments",
-    "objkind": "table",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "pa_budget_adjustments",
-    "objkind": "table",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "insert",
-    "object": "pa_budget_adjustments",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "salvar_verba_pa",
-    "objkind": "function",
-    "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "salvar_verba_pa",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "sicoob_actor_can_approve",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "sicoob_actor_can_approve",
-    "objkind": "function",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "sicoob_actor_can_approve",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
-   },
-   {
     "kind": "grant",
     "privs": "select",
     "object": "sincronizacoes_execucoes",
@@ -68727,70 +68604,6 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select, insert, update",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
    },
    {
     "kind": "revoke",
@@ -68883,70 +68696,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "tg_quote_respects_pa_alcada",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -68995,38 +68744,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "dispatch_error_monitor",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -69055,22 +68772,6 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql"
    },
    {
     "kind": "revoke",
@@ -69147,54 +68848,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "scheduled_notifications",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select, insert, update, delete",
-    "object": "scheduled_notifications",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "claim_scheduled_notification",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "claim_scheduled_notification",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "finish_scheduled_notification",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "finish_scheduled_notification",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "webauthn_challenges",
     "objkind": "table",
     "roles": "anon, authenticated",
@@ -69263,54 +68916,6 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "check_hardening_status",
-    "objkind": "function",
-    "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_hardening_status",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "sicoob_order_exceeds_board_ceiling",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "sicoob_order_exceeds_board_ceiling",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "escalate_sicoob_order_above_board_ceiling",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "escalate_sicoob_order_above_board_ceiling",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
    },
    {
     "kind": "revoke",
@@ -69451,22 +69056,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "dispatch_sicoob_quote_consolidation",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "dispatch_sicoob_quote_consolidation",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "check_webhook_delivery_health",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -69495,22 +69084,6 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
    },
    {
     "kind": "revoke",
@@ -70327,166 +69900,6 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
    },
    {
     "kind": "revoke",
@@ -72288,13 +71701,13 @@
    "table:espelho_fornecedores": "DAT-01: copia somente leitura de Singu V2 companies(is_supplier) + suppliers. Dono continua sendo o Singu.",
    "table:espelho_transportadoras": "DAT-01: copia somente leitura de Singu V2 companies(is_carrier) + carriers. Alimenta a estimativa de frete.",
    "table:espelho_colaboradores": "DAT-02: copia somente leitura de Dep. Pessoal V3 colaboradores + cargos + departamentos. Sem dado sensivel (LGPD).",
-   "table:monthly_health_reports": "DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue.",
    "column:quotes.taxes_included": "PLB-10: tributos já embutidos no total. Vazio = situação não declarada.",
    "column:quotes.taxes_pending": "PLB-10: tributos que só são calculados na emissão da nota fiscal.",
    "column:quotes.tax_note": "PLB-10: ressalva livre do vendedor sobre a tributação da proposta.",
    "table:ai_workflows": "ADM-31: definicao persistida dos fluxos do canvas \"Workflows IA\". A execucao e feita por execute_ai_workflow().",
    "table:audit_evidence": "PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel.",
    "table:health_probe_runs": "EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos.",
+   "table:monthly_health_reports": "DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue.",
    "table:qa_block_monitor_runs": "QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry().",
    "table:notification_channels": "Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK).",
    "table:notification_templates": "Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin().",
@@ -72313,7 +71726,9 @@
    "table:pre_login_ip_checks": "DOC-05: veredito do IP coletado pela edge pre-login-ip-check antes do signInWithPassword, consumido por password_verification_hook para rejeitar a emissao do token. Janela curta (ver password_verification_hook); limpeza por pg_cron abaixo.",
    "table:sicoob_order_comments": "Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders.",
    "column:art_file_attachments.quote_item_id": "PLB-18: liga a arte ao item da proposta (nullable para manter uso legado por mockup/quote inteiro).",
-   "column:art_file_attachments.spec_snapshot": "PLB-18: copia congelada de quote_item_personalizations no momento do envio, para comparar com a especificacao atual."
+   "column:art_file_attachments.spec_snapshot": "PLB-18: copia congelada de quote_item_personalizations no momento do envio, para comparar com a especificacao atual.",
+   "column:kit_share_tokens.snapshot": "Composicao congelada do kit apresentada ao cliente (payload publico, sem custo nem SKU). NULL nos links gerados antes de 12/12/2026.",
+   "column:kit_share_tokens.snapshot_version": "Versao do formato de public.kit_share_tokens.snapshot; NULL quando o link le o kit ao vivo."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -72975,7 +72390,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "",
@@ -72997,7 +72412,7 @@
      "increment_kit_template_usage",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -83007,7 +82422,7 @@
   {
    "module": "scripts",
    "files": 198,
-   "lines": 46001,
+   "lines": 46027,
    "tables": [
     "a",
     "admin_audit_log",
@@ -83246,7 +82661,7 @@
   {
    "module": "src/components",
    "files": 1197,
-   "lines": 180812,
+   "lines": 180815,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83595,7 +83010,7 @@
   {
    "module": "src/hooks",
    "files": 349,
-   "lines": 52970,
+   "lines": 53012,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -83873,7 +83288,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14411,
+   "lines": 14417,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -83897,8 +83312,8 @@
   },
   {
    "module": "src/lib",
-   "files": 193,
-   "lines": 25308,
+   "files": 194,
+   "lines": 25420,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -84067,7 +83482,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 58183,
+   "lines": 58193,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -84756,7 +84171,7 @@
   {
    "module": "supabase/functions",
    "files": 268,
-   "lines": 45898,
+   "lines": 45912,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -85028,8 +84443,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 728,
-   "lines": 70390,
+   "files": 715,
+   "lines": 68124,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -85146,8 +84561,8 @@
   },
   {
    "module": "tests",
-   "files": 980,
-   "lines": 118227,
+   "files": 981,
+   "lines": 118365,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85898,6 +85313,7 @@
      "src/hooks/useCustomKitPersistence.ts",
      "src/hooks/useDuplicateKitDetector.ts",
      "src/hooks/useKitAutoSave.ts",
+     "src/hooks/useKitShare.ts",
      "src/hooks/useKitTemplates.ts",
      "src/pages/KitBuilderPage.tsx",
      "src/pages/KitLibraryPage.tsx",
@@ -102503,6 +101919,10 @@
    },
    {
     "file": "src/hooks/useKitShare.ts",
+    "text": "Falha aqui nao pode impedir o compartilhamento: sem snapshot o link le o kit"
+   },
+   {
+    "file": "src/hooks/useKitShare.ts",
     "text": "Falha aqui nao pode derrubar o link ja gerado."
    },
    {
@@ -104746,10 +104166,6 @@
     "text": "*nunca** toca em notificação de negócio."
    },
    {
-    "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-    "text": "pedido ate o teto segue exatamente a regra anterior."
-   },
-   {
     "file": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
     "text": "INTO cfg FROM public.access_security_settings ORDER BY updated_at DESC LIMIT 1;"
    },
@@ -104760,14 +104176,6 @@
    {
     "file": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
     "text": "pedido ate o teto segue exatamente a regra anterior."
-   },
-   {
-    "file": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
-    "text": "FROM todas ORDER BY tabela, codigo NULLS FIRST, id LIMIT 200"
-   },
-   {
-    "file": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
-    "text": "FROM todas ORDER BY tabela, codigo NULLS FIRST, id LIMIT 200"
    },
    {
     "file": "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
@@ -118602,76 +118010,6 @@
     "rule": "constraint industry_recommendation_products_recommendation_id_fkey FOREIGN KEY (recommendation_id) REFERENCES public.industry_recommendations(id) ON DELETE CASCADE"
    },
    {
-    "table": "pa_budget_adjustments",
-    "column": "id",
-    "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "pa_budget_id",
-    "rule": "obrigatório; FK → pa_budgets.id ON DELETE CASCADE"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "pa_id",
-    "rule": "obrigatório; FK → postos_atendimento.id ON DELETE CASCADE"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "ano",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "mes",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "campo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "actor_id",
-    "rule": "FK → users.id ON DELETE SET NULL"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT pa_budget_adjustments_campo_valido CHECK ((campo = ANY (ARRAY['verba_total'::text, 'limite_alcada'::text, 'observacoes'::text, 'criacao'::text])))"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT pa_budget_adjustments_mudou CHECK (((campo <> 'criacao'::text) OR (valor_novo IS NOT NULL) OR (valor_anterior IS NULL)))"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "(tabela)",
-    "rule": "constraint pa_budget_adjustments_pkey PRIMARY KEY (id)"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "(tabela)",
-    "rule": "constraint pa_budget_adjustments_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON DELETE SET NULL"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "(tabela)",
-    "rule": "constraint pa_budget_adjustments_pa_budget_id_fkey FOREIGN KEY (pa_budget_id) REFERENCES public.pa_budgets(id) ON DELETE CASCADE"
-   },
-   {
-    "table": "pa_budget_adjustments",
-    "column": "(tabela)",
-    "rule": "constraint pa_budget_adjustments_pa_id_fkey FOREIGN KEY (pa_id) REFERENCES public.postos_atendimento(id) ON DELETE CASCADE"
-   },
-   {
     "table": "sincronizacoes_execucoes",
     "column": "id",
     "rule": "default gen_random_uuid()"
@@ -118825,61 +118163,6 @@
     "table": "espelho_colaboradores",
     "column": "(tabela)",
     "rule": "constraint espelho_colaboradores_pkey PRIMARY KEY (source_id)"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "id",
-    "rule": "default gen_random_uuid()"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "period",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "status",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "metrics",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "recipients",
-    "rule": "default '{}'::text[]"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "generated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT monthly_health_reports_period_format CHECK ((period ~ '^[0-9]{4}-[0-9]{2}$'::text))"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT monthly_health_reports_status_check CHECK ((status = ANY (ARRAY['Healthy'::text, 'Degraded'::text, 'Critical'::text])))"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "(tabela)",
-    "rule": "constraint monthly_health_reports_period_unique UNIQUE (period)"
-   },
-   {
-    "table": "monthly_health_reports",
-    "column": "(tabela)",
-    "rule": "constraint monthly_health_reports_pkey PRIMARY KEY (id)"
    },
    {
     "table": "ai_workflows",
@@ -119165,6 +118448,131 @@
     "table": "health_probe_runs",
     "column": "(tabela)",
     "rule": "constraint health_probe_runs_pkey PRIMARY KEY (id)"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "id",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "period",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "metrics",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "recipients",
+    "rule": "default '{}'::text[]"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "generated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT monthly_health_reports_period_format CHECK ((period ~ '^[0-9]{4}-[0-9]{2}$'::text))"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT monthly_health_reports_status_check CHECK ((status = ANY (ARRAY['Healthy'::text, 'Degraded'::text, 'Critical'::text])))"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "(tabela)",
+    "rule": "constraint monthly_health_reports_period_unique UNIQUE (period)"
+   },
+   {
+    "table": "monthly_health_reports",
+    "column": "(tabela)",
+    "rule": "constraint monthly_health_reports_pkey PRIMARY KEY (id)"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "id",
+    "rule": "default gen_random_uuid()"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "pa_budget_id",
+    "rule": "obrigatório; FK → pa_budgets.id ON DELETE CASCADE"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "pa_id",
+    "rule": "obrigatório; FK → postos_atendimento.id ON DELETE CASCADE"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "ano",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "mes",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "campo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "actor_id",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pa_budget_adjustments_campo_valido CHECK ((campo = ANY (ARRAY['verba_total'::text, 'limite_alcada'::text, 'observacoes'::text, 'criacao'::text])))"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pa_budget_adjustments_mudou CHECK (((campo <> 'criacao'::text) OR (valor_novo IS NOT NULL) OR (valor_anterior IS NULL)))"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "constraint pa_budget_adjustments_pkey PRIMARY KEY (id)"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "constraint pa_budget_adjustments_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "constraint pa_budget_adjustments_pa_budget_id_fkey FOREIGN KEY (pa_budget_id) REFERENCES public.pa_budgets(id) ON DELETE CASCADE"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "constraint pa_budget_adjustments_pa_id_fkey FOREIGN KEY (pa_id) REFERENCES public.postos_atendimento(id) ON DELETE CASCADE"
    },
    {
     "table": "qa_block_monitor_runs",
@@ -122617,6 +122025,11 @@
     "file": "src/lib/external-db/products-lightweight.ts",
     "name": "LIGHTWEIGHT_INITIAL_BURST",
     "value": "4"
+   },
+   {
+    "file": "src/lib/kit-builder/share-snapshot.ts",
+    "name": "KIT_SHARE_SNAPSHOT_VERSION",
+    "value": "1"
    },
    {
     "file": "src/lib/kit-builder/volume-calculator.ts",
@@ -142376,10 +141789,6 @@
     "line": "clock_timestamp() + interval '5 minutes',"
    },
    {
-    "file": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
-    "line": "lease_expires_at = clock_timestamp() + interval '60 seconds',"
-   },
-   {
     "file": "supabase/migrations/20261207160000_passkeys_webauthn.sql",
     "line": "expires_at timestamptz NOT NULL DEFAULT now() + interval '5 minutes',"
    },
@@ -142390,10 +141799,6 @@
    {
     "file": "supabase/migrations/20261207170000_digest_notificacoes_produtor.sql",
     "line": "ELSE now() - interval '24 hours' END AS janela"
-   },
-   {
-    "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-    "line": "AND created_at > now() - interval '20 hours'"
    },
    {
     "file": "supabase/migrations/20261207220000_calcular_status_saude_seguranca_db28.sql",
@@ -160956,6 +160361,10 @@
     "name": "nao derruba o link quando a promocao de status falha"
    },
    {
+    "file": "tests/hooks/useKitShare.test.tsx",
+    "name": "gera o link mesmo quando o kit nao pode ser lido para congelar"
+   },
+   {
     "file": "tests/hooks/useKitStockForecast.test.ts",
     "name": "calculateKitStockForecast"
    },
@@ -166878,6 +166287,26 @@
    {
     "file": "tests/lib/kit-builder-volume.test.ts",
     "name": "returns appropriate labels"
+   },
+   {
+    "file": "tests/lib/kit-share-snapshot.test.ts",
+    "name": "buildKitShareSnapshot"
+   },
+   {
+    "file": "tests/lib/kit-share-snapshot.test.ts",
+    "name": "congela a composicao e o volume apresentados ao cliente"
+   },
+   {
+    "file": "tests/lib/kit-share-snapshot.test.ts",
+    "name": "nao leva custo, SKU nem id interno do item"
+   },
+   {
+    "file": "tests/lib/kit-share-snapshot.test.ts",
+    "name": "preserva a cor escolhida e aceita item incompleto sem quebrar"
+   },
+   {
+    "file": "tests/lib/kit-share-snapshot.test.ts",
+    "name": "aguenta kit sem itens, sem caixa e com campos nulos"
    },
    {
     "file": "tests/lib/kit-status-ciclo-vida.test.ts",
@@ -179372,14 +178801,6 @@
     "call": "notify_hardening_regression"
    },
    {
-    "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-    "call": "notify"
-   },
-   {
-    "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-    "call": "notify_hardening_regression"
-   },
-   {
     "file": "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql",
     "call": "invoke("
    },
@@ -184312,26 +183733,6 @@
     "using": "bucket_id = 'qa-evidences' AND public.is_supervisor_or_above(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql"
-   },
-   {
-    "name": "Supervisores leem pa_singularidades legada",
-    "table": "pa_singularidades",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
-    "check": "",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "name": "Supervisores leem pontos_atendimento legada",
-    "table": "pontos_atendimento",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
-    "check": "",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
    },
    {
     "name": "sicoob_brand_competences_read",
@@ -199671,22 +199072,6 @@
      "vault"
     ]
    },
-   "dispatch_sicoob_monthly_health_report": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Relatorio mensal de saude nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || ' …",
-    "raises": [],
-    "tables": [
-     "v_internal_secret",
-     "v_project_url",
-     "v_request_id",
-     "vault"
-    ]
-   },
    "dispatch_sicoob_error_monitor": {
     "args": "",
     "returns": "bigint",
@@ -199729,36 +199114,6 @@
      "cfg",
      "city_whitelist",
      "ip_whitelist"
-    ]
-   },
-   "get_client_seasonality_para_lembrete": {
-    "args": "_client_id text, _months integer DEFAULT 24",
-    "returns": "TABLE(year integer, month integer, quotes_count integer, total_revenue numeric, avg_ticket numeric)",
-    "lang": "sql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
-    "raises": [],
-    "tables": [
-     "q",
-     "quotes"
-    ]
-   },
-   "dispatch_seasonal_peak_reminders": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
-    "raises": [],
-    "tables": [
-     "v_internal_secret",
-     "v_project_url",
-     "v_request_id",
-     "vault"
     ]
    },
    "tg_quote_respects_pa_alcada": {
@@ -199807,23 +199162,6 @@
      "vault"
     ]
    },
-   "apply_optimization_action": {
-    "args": "_action jsonb, _dry_run boolean DEFAULT false",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF NOT (public.has_role(auth.uid(), 'admin') OR COALESCE(auth.role(), '') = 'service_role') THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_mat …",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "exists_now",
-     "jsonb_array_elements_text",
-     "pg_matviews"
-    ]
-   },
    "touch_ai_workflow": {
     "args": "",
     "returns": "trigger",
@@ -199868,37 +199206,6 @@
      "v_redemption_id"
     ]
    },
-   "claim_scheduled_notification": {
-    "args": "",
-    "returns": "SETOF public.scheduled_notifications",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_id uuid; BEGIN UPDATE public.scheduled_notifications SET status = 'uncertain', error_code = 'lease_expirado', lease_token = NULL, lease_expires_at = NULL, updated_at = clock_timestamp() WHERE status = 'sending' AND lease_expires_at <= clock_timestamp(); SELECT id INTO v_id FROM public.scheduled_notifications WHERE status IN ('scheduled', 'failed') AND scheduled_for <= now() AND COALESCE(retry_count, 0) < 5 ORDER BY scheduled_for, id FOR UPDATE SKIP LOCKED LIMIT 1; IF v_id IS NULL THEN RETURN; END IF; RETURN QUERY UPDATE public.scheduled_notifications SET status = 'sending', retry_count = COALESCE(retry_count, 0) + 1, last_attempt = clock_timestamp(), lease_token = gen_random_uuid() …",
-    "raises": [],
-    "tables": [
-     "SKIP",
-     "scheduled_notifications",
-     "v_id"
-    ]
-   },
-   "finish_scheduled_notification": {
-    "args": "p_id uuid, p_lease_token uuid, p_outcome text, p_error_code text DEFAULT NULL::text, p_provider_response jsonb DEFAULT NULL::jsonb",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, retry_count = CASE WHEN p_outcome = 'failed' THEN GREATEST(COALESCE(retry_cou …",
-    "raises": [
-     "Resultado de entrega invalido.",
-     "Codigo de erro invalido."
-    ],
-    "tables": [
-     "scheduled_notifications"
-    ]
-   },
    "build_pending_digests": {
     "args": "",
     "returns": "TABLE(digests_criados integer, usuarios_avaliados integer)",
@@ -199929,36 +199236,6 @@
      "v_project_url",
      "v_request_id",
      "vault"
-    ]
-   },
-   "sicoob_order_exceeds_board_ceiling": {
-    "args": "p_order public.sicoob_orders",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT COALESCE( ( SELECT c.alcada_superior_threshold > 0 AND p_order.total_amount > c.alcada_superior_threshold FROM public.cooperativas c WHERE c.id = p_order.cooperative_id ), false );",
-    "raises": [],
-    "tables": [
-     "cooperativas"
-    ]
-   },
-   "escalate_sicoob_order_above_board_ceiling": {
-    "args": "p_order_id uuid, p_expected_status text, p_reason text DEFAULT NULL::text",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_reason text; v_request_id uuid; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuário não autenticado.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de continuar.'; END IF; IF NOT public.sicoob_order_exceeds_board_ceiling(v_order) THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAG …",
-    "raises": [],
-    "tables": [
-     "p_expected_status",
-     "sicoob_approval_requests",
-     "sicoob_orders",
-     "v_order",
-     "v_request_id"
     ]
    },
    "dispatch_bitrix_sync_full": {
@@ -200020,32 +199297,6 @@
      "workspace_notifications"
     ]
    },
-   "dispatch_sicoob_quote_consolidation": {
-    "args": "p_consolidation_id uuid, p_dispatch boolean DEFAULT true",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_prev_sub text := COALESCE(current_setting('request.jwt.claim.sub', true), ''); v_prev_claims text := COALESCE(current_setting('request.jwt.claims', true), ''); v_quote record; v_order_id uuid; v_order_number text; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_reason text; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidaç …",
-    "raises": [
-     "Usuário autenticado e consolidação são obrigatórios.",
-     "Consolidação não encontrada.",
-     "Usuário fora da alçada da Singular.",
-     "A consolidação já foi desdobrada ou encerrada.",
-     "A consolidação não possui orçamentos.",
-     "Orçamento sem vendedor responsável.",
-     "Nenhum orçamento pôde ser convertido em pedido."
-    ],
-    "tables": [
-     "convert_quote_to_sicoob_order",
-     "quote_consolidations",
-     "quotes",
-     "v_expected",
-     "v_group",
-     "v_order_id"
-    ]
-   },
    "check_webhook_delivery_health": {
     "args": "",
     "returns": "jsonb",
@@ -200103,6 +199354,52 @@
      "v_has_factor"
     ]
    },
+   "dispatch_sicoob_monthly_health_report": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Relatorio mensal de saude nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || ' …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
+   "get_client_seasonality_para_lembrete": {
+    "args": "_client_id text, _months integer DEFAULT 24",
+    "returns": "TABLE(year integer, month integer, quotes_count integer, total_revenue numeric, avg_ticket numeric)",
+    "lang": "sql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
+    "raises": [],
+    "tables": [
+     "q",
+     "quotes"
+    ]
+   },
+   "dispatch_seasonal_peak_reminders": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "registrar_ajuste_verba_pa": {
     "args": "",
     "returns": "trigger",
@@ -200135,6 +199432,67 @@
      "user_roles"
     ]
    },
+   "claim_scheduled_notification": {
+    "args": "",
+    "returns": "SETOF public.scheduled_notifications",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; BEGIN UPDATE public.scheduled_notifications SET status = 'uncertain', error_code = 'lease_expirado', lease_token = NULL, lease_expires_at = NULL, updated_at = clock_timestamp() WHERE status = 'sending' AND lease_expires_at <= clock_timestamp(); SELECT id INTO v_id FROM public.scheduled_notifications WHERE status IN ('scheduled', 'failed') AND scheduled_for <= now() AND COALESCE(retry_count, 0) < 5 ORDER BY scheduled_for, id FOR UPDATE SKIP LOCKED LIMIT 1; IF v_id IS NULL THEN RETURN; END IF; RETURN QUERY UPDATE public.scheduled_notifications SET status = 'sending', retry_count = COALESCE(retry_count, 0) + 1, last_attempt = clock_timestamp(), lease_token = gen_random_uuid() …",
+    "raises": [],
+    "tables": [
+     "SKIP",
+     "scheduled_notifications",
+     "v_id"
+    ]
+   },
+   "finish_scheduled_notification": {
+    "args": "p_id uuid, p_lease_token uuid, p_outcome text, p_error_code text DEFAULT NULL::text, p_provider_response jsonb DEFAULT NULL::jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, retry_count = CASE WHEN p_outcome = 'failed' THEN GREATEST(COALESCE(retry_cou …",
+    "raises": [
+     "Resultado de entrega invalido.",
+     "Codigo de erro invalido."
+    ],
+    "tables": [
+     "scheduled_notifications"
+    ]
+   },
+   "sicoob_order_exceeds_board_ceiling": {
+    "args": "p_order public.sicoob_orders",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE( ( SELECT c.alcada_superior_threshold > 0 AND p_order.total_amount > c.alcada_superior_threshold FROM public.cooperativas c WHERE c.id = p_order.cooperative_id ), false );",
+    "raises": [],
+    "tables": [
+     "cooperativas"
+    ]
+   },
+   "escalate_sicoob_order_above_board_ceiling": {
+    "args": "p_order_id uuid, p_expected_status text, p_reason text DEFAULT NULL::text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_reason text; v_request_id uuid; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuário não autenticado.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de continuar.'; END IF; IF NOT public.sicoob_order_exceeds_board_ceiling(v_order) THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAG …",
+    "raises": [],
+    "tables": [
+     "p_expected_status",
+     "sicoob_approval_requests",
+     "sicoob_orders",
+     "v_order",
+     "v_request_id"
+    ]
+   },
    "enqueue_optimization": {
     "args": "_title text, _description text DEFAULT NULL::text, _category text DEFAULT 'performance'::text, _priority integer DEFAULT 100, _action jsonb DEFAULT NULL::jsonb",
     "returns": "uuid",
@@ -200149,6 +199507,49 @@
     "tables": [
      "new_id",
      "optimization_queue"
+    ]
+   },
+   "apply_optimization_action": {
+    "args": "_action jsonb, _dry_run boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF NOT (public.has_role(auth.uid(), 'admin') OR COALESCE(auth.role(), '') = 'service_role') THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_mat …",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "exists_now",
+     "jsonb_array_elements_text",
+     "pg_matviews"
+    ]
+   },
+   "dispatch_sicoob_quote_consolidation": {
+    "args": "p_consolidation_id uuid, p_dispatch boolean DEFAULT true",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_prev_sub text := COALESCE(current_setting('request.jwt.claim.sub', true), ''); v_prev_claims text := COALESCE(current_setting('request.jwt.claims', true), ''); v_quote record; v_order_id uuid; v_order_number text; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_reason text; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidaç …",
+    "raises": [
+     "Usuário autenticado e consolidação são obrigatórios.",
+     "Consolidação não encontrada.",
+     "Usuário fora da alçada da Singular.",
+     "A consolidação já foi desdobrada ou encerrada.",
+     "A consolidação não possui orçamentos.",
+     "Orçamento sem vendedor responsável.",
+     "Nenhum orçamento pôde ser convertido em pedido."
+    ],
+    "tables": [
+     "convert_quote_to_sicoob_order",
+     "quote_consolidations",
+     "quotes",
+     "v_expected",
+     "v_group",
+     "v_order_id"
     ]
    },
    "registrar_test_suite_run": {
@@ -203429,18 +202830,6 @@
      "type": "text"
     },
     {
-     "table": "monthly_health_reports",
-     "column": "status",
-     "enum": "",
-     "allowed": [
-      "Critical",
-      "Degraded",
-      "Healthy"
-     ],
-     "default": "",
-     "type": "text NOT NULL"
-    },
-    {
      "table": "ai_workflows",
      "column": "status",
      "enum": "",
@@ -203475,6 +202864,18 @@
      ],
      "default": "pendente",
      "type": "text DEFAULT 'pendente'::text NOT NULL"
+    },
+    {
+     "table": "monthly_health_reports",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "Critical",
+      "Degraded",
+      "Healthy"
+     ],
+     "default": "",
+     "type": "text NOT NULL"
     },
     {
      "table": "sicoob_order_incidents",
@@ -208700,7 +208101,6 @@
     "SELECT": [
      "public: true",
      "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))",
-     "authenticated: public.is_supervisor_or_above((SELECT auth.uid()))",
      "public: (EXISTS ( SELECT 1 FROM public.user_roles WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRA"
     ],
     "INSERT": [
@@ -208831,7 +208231,6 @@
     "SELECT": [
      "public: true",
      "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))",
-     "authenticated: public.is_supervisor_or_above((SELECT auth.uid()))",
      "public: (EXISTS ( SELECT 1 FROM public.user_roles WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRA"
     ],
     "INSERT": [
@@ -211201,24 +210600,16 @@
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
    "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
-   "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-   "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
    "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
-   "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
    "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
    "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
-   "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
    "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
-   "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
    "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
-   "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql",
    "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
-   "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
    "supabase/migrations/20261207160000_passkeys_webauthn.sql",
    "supabase/migrations/20261207170000_digest_notificacoes_produtor.sql",
-   "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
    "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
    "supabase/migrations/20261207250000_plax02_evidencias_de_auditoria.sql",
    "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql",
@@ -211226,7 +210617,6 @@
    "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
    "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql",
    "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
-   "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
    "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
    "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
    "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
@@ -211242,8 +210632,6 @@
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
    "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
-   "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
-   "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
@@ -218719,70 +218107,6 @@
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    },
    {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_budget_adjustments",
-    "objkind": "table",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "pa_budget_adjustments",
-    "objkind": "table",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "insert",
-    "object": "pa_budget_adjustments",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "salvar_verba_pa",
-    "objkind": "function",
-    "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "salvar_verba_pa",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "sicoob_actor_can_approve",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "sicoob_actor_can_approve",
-    "objkind": "function",
-    "roles": "anon, authenticated",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "sicoob_actor_can_approve",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
-   },
-   {
     "kind": "grant",
     "privs": "select",
     "object": "sincronizacoes_execucoes",
@@ -218909,70 +218233,6 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select, insert, update",
-    "object": "monthly_health_reports",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "dispatch_sicoob_monthly_health_report",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
    },
    {
     "kind": "revoke",
@@ -219065,70 +218325,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "get_client_seasonality_para_lembrete",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "dispatch_seasonal_peak_reminders",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "tg_quote_respects_pa_alcada",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -219177,38 +218373,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "process_export_queue_v3",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "dispatch_error_monitor",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -219237,22 +218401,6 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql"
    },
    {
     "kind": "revoke",
@@ -219329,54 +218477,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "scheduled_notifications",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "select, insert, update, delete",
-    "object": "scheduled_notifications",
-    "objkind": "table",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "claim_scheduled_notification",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "claim_scheduled_notification",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "finish_scheduled_notification",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "finish_scheduled_notification",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "webauthn_challenges",
     "objkind": "table",
     "roles": "anon, authenticated",
@@ -219445,54 +218545,6 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "check_hardening_status",
-    "objkind": "function",
-    "roles": "PUBLIC, anon",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_hardening_status",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "sicoob_order_exceeds_board_ceiling",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "sicoob_order_exceeds_board_ceiling",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "escalate_sicoob_order_above_board_ceiling",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "escalate_sicoob_order_above_board_ceiling",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql"
    },
    {
     "kind": "revoke",
@@ -219633,22 +218685,6 @@
    {
     "kind": "revoke",
     "privs": "all",
-    "object": "dispatch_sicoob_quote_consolidation",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "dispatch_sicoob_quote_consolidation",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
     "object": "check_webhook_delivery_health",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -219677,22 +218713,6 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "PUBLIC, anon, authenticated",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "apply_optimization_action",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
    },
    {
     "kind": "revoke",
@@ -220509,166 +219529,6 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "singulares",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pa_singularidades",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "pontos_atendimento",
-    "objkind": "table",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "authenticated",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "reconciliar_estrutura_legada",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql"
    },
    {
     "kind": "revoke",
@@ -222713,9 +221573,6 @@
    "industry_recommendation_products": [
     "created_at"
    ],
-   "pa_budget_adjustments": [
-    "created_at"
-   ],
    "sincronizacoes_execucoes": [],
    "espelho_fornecedores": [
     "created_at",
@@ -222728,9 +221585,6 @@
    "espelho_colaboradores": [
     "created_at",
     "updated_at"
-   ],
-   "monthly_health_reports": [
-    "created_at"
    ],
    "ai_workflows": [
     "created_at",
@@ -222745,6 +221599,12 @@
     "updated_at"
    ],
    "health_probe_runs": [],
+   "monthly_health_reports": [
+    "created_at"
+   ],
+   "pa_budget_adjustments": [
+    "created_at"
+   ],
    "qa_block_monitor_runs": [],
    "seller_bitrix_map": [
     "updated_at",
@@ -223441,6 +222301,11 @@
     "numeric(12,2)"
    ],
    [
+    "coupon_redemptions",
+    "discount_amount",
+    "numeric(14,2)"
+   ],
+   [
     "pa_budget_adjustments",
     "valor_anterior",
     "numeric(14,2)"
@@ -223448,11 +222313,6 @@
    [
     "pa_budget_adjustments",
     "valor_novo",
-    "numeric(14,2)"
-   ],
-   [
-    "coupon_redemptions",
-    "discount_amount",
     "numeric(14,2)"
    ],
    [
@@ -229943,7 +228803,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2227,
+   "lines": 2231,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -230205,7 +229065,7 @@
   },
   "scripts/db/classify-migrations-manifest.mjs": {
    "path": "scripts/db/classify-migrations-manifest.mjs",
-   "lines": 407,
+   "lines": 429,
    "exports": [
     "const SUPERADAS_CURADAS",
     "const APLICADAS_POR_FORA_CURADAS",
@@ -230228,7 +229088,10 @@
     "sejam superados, apenas não foram auditados\". Este script fecha a parte",
     "antes de tudo, porque um arquivo que não aplica não pode ser chamado de"
    ],
-   "doc": "!/usr/bin/env node Etapa 9 do `docs/plano-implementacao/plano-reconciliacao-50-etapas.md`: rotula cada migration do repositório com exatamente um dos quatro rótulos do plano e grava `supabase/migrations_manifest.json` com SHA-256 por arquivo. Continua, não substitui, o que o agente de 16/09/2026 com …"
+   "doc": "!/usr/bin/env node Etapa 9 do `docs/plano-implementacao/plano-reconciliacao-50-etapas.md`: rotula cada migration do repositório com exatamente um dos quatro rótulos do plano e grava `supabase/migrations_manifest.json` com SHA-256 por arquivo. Continua, não substitui, o que o agente de 16/09/2026 com …",
+   "side_effects": [
+    "notify_hardening_regression"
+   ]
   },
   "scripts/db/compare-types-api.mjs": {
    "path": "scripts/db/compare-types-api.mjs",
@@ -245074,7 +243937,7 @@
   },
   "src/components/kit-builder/KitShareLinkDialog.tsx": {
    "path": "src/components/kit-builder/KitShareLinkDialog.tsx",
-   "lines": 245,
+   "lines": 248,
    "exports": [
     "function KitShareLinkDialog"
    ],
@@ -258229,7 +257092,7 @@
   },
   "src/hooks/useKitShare.ts": {
    "path": "src/hooks/useKitShare.ts",
-   "lines": 173,
+   "lines": 215,
    "exports": [
     "interface KitShareToken",
     "function useKitShare",
@@ -258238,6 +257101,10 @@
     "function useKitShareSummary"
    ],
    "tables": [
+    {
+     "table": "custom_kits",
+     "op": "select"
+    },
     {
      "table": "kit_share_tokens",
      "op": "insert,select"
@@ -258297,6 +257164,7 @@
     }
    ],
    "rule_comments": [
+    "Falha aqui nao pode impedir o compartilhamento: sem snapshot o link le o kit",
     "Falha aqui nao pode derrubar o link ja gerado."
    ],
    "hooks": [
@@ -266887,7 +265755,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14300,
+   "lines": 14306,
    "exports": [
     "type Json",
     "type Database",
@@ -270305,6 +269173,26 @@
    "rule_comments": [
     "confirmação não pode tentar gravar de novo: o conflito não se resolve"
    ]
+  },
+  "src/lib/kit-builder/share-snapshot.ts": {
+   "path": "src/lib/kit-builder/share-snapshot.ts",
+   "lines": 112,
+   "exports": [
+    "const KIT_SHARE_SNAPSHOT_VERSION",
+    "interface KitShareSnapshotItem",
+    "interface KitShareSnapshotBox",
+    "interface KitShareSnapshotKit",
+    "interface KitShareSnapshot",
+    "interface CustomKitSnapshotSource",
+    "function buildKitShareSnapshot"
+   ],
+   "params": [
+    {
+     "name": "KIT_SHARE_SNAPSHOT_VERSION",
+     "value": "1"
+    }
+   ],
+   "doc": "Composicao congelada do kit no link de apresentacao (PLA-T067). O link publico lia `custom_kits` ao vivo: editar o kit depois de enviar o link mostrava ao cliente outra composicao — item trocado, cor ou quantidade diferente — sem que ele soubesse. O snapshot grava, no momento da geracao, exatamente …"
   },
   "src/lib/kit-builder/status.ts": {
    "path": "src/lib/kit-builder/status.ts",
@@ -274193,7 +273081,7 @@
   },
   "src/pages/PublicKitViewPage.tsx": {
    "path": "src/pages/PublicKitViewPage.tsx",
-   "lines": 332,
+   "lines": 342,
    "exports": [
     "function PublicKitViewPage"
    ],
@@ -290419,7 +289307,7 @@
   },
   "supabase/functions/kit-public-view/index.ts": {
    "path": "supabase/functions/kit-public-view/index.ts",
-   "lines": 223,
+   "lines": 237,
    "tables": [
     {
      "table": "kit_share_tokens",
@@ -299334,27 +298222,9 @@
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql": {
-   "path": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-   "lines": 170,
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql": {
-   "path": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-   "lines": 128,
-   "rule_comments": [
-    "pedido ate o teto segue exatamente a regra anterior."
-   ],
-   "uses_service_role": true
-  },
   "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql": {
    "path": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
    "lines": 268,
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql": {
-   "path": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
-   "lines": 169,
    "uses_service_role": true
   },
   "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql": {
@@ -299383,11 +298253,6 @@
    "path": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
    "lines": 479
   },
-  "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql": {
-   "path": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
-   "lines": 158,
-   "uses_service_role": true
-  },
   "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql": {
    "path": "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
    "lines": 61
@@ -299406,19 +298271,9 @@
    "lines": 43,
    "uses_service_role": true
   },
-  "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql": {
-   "path": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
-   "lines": 21,
-   "uses_service_role": true
-  },
   "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql": {
    "path": "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
    "lines": 86,
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql": {
-   "path": "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql",
-   "lines": 140,
    "uses_service_role": true
   },
   "supabase/migrations/20261207010000_workflows_ia_persistidos.sql": {
@@ -299429,14 +298284,6 @@
   "supabase/migrations/20261207120000_cupom_resgate_atomico.sql": {
    "path": "supabase/migrations/20261207120000_cupom_resgate_atomico.sql",
    "lines": 137
-  },
-  "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql": {
-   "path": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
-   "lines": 132,
-   "temporal": [
-    "lease_expires_at = clock_timestamp() + interval '60 seconds',"
-   ],
-   "uses_service_role": true
   },
   "supabase/migrations/20261207160000_passkeys_webauthn.sql": {
    "path": "supabase/migrations/20261207160000_passkeys_webauthn.sql",
@@ -299459,17 +298306,6 @@
    "path": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
    "lines": 45
   },
-  "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql": {
-   "path": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-   "lines": 336,
-   "temporal": [
-    "AND created_at > now() - interval '20 hours'"
-   ],
-   "side_effects": [
-    "notify",
-    "notify_hardening_regression"
-   ]
-  },
   "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql": {
    "path": "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql",
    "lines": 47,
@@ -299487,11 +298323,6 @@
     "ELSIF v_audited_at < now() - interval '7 days' THEN",
     "WHERE changed_at > now() - interval '24 hours';"
    ]
-  },
-  "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql": {
-   "path": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-   "lines": 215,
-   "uses_service_role": true
   },
   "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql": {
    "path": "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
@@ -299515,10 +298346,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql": {
-   "path": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
-   "lines": 176
-  },
   "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql": {
    "path": "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
    "lines": 85,
@@ -299526,10 +298353,6 @@
     "v_janela interval := interval '15 minutes';"
    ],
    "uses_service_role": true
-  },
-  "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql": {
-   "path": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
-   "lines": 110
   },
   "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql": {
    "path": "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
@@ -299547,11 +298370,6 @@
   "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql": {
    "path": "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
    "lines": 13,
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql": {
-   "path": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
-   "lines": 148,
    "uses_service_role": true
   },
   "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql": {
@@ -299662,22 +298480,6 @@
   "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql": {
    "path": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
    "lines": 95,
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql": {
-   "path": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
-   "lines": 196,
-   "rule_comments": [
-    "FROM todas ORDER BY tabela, codigo NULLS FIRST, id LIMIT 200"
-   ],
-   "uses_service_role": true
-  },
-  "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql": {
-   "path": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
-   "lines": 191,
-   "rule_comments": [
-    "FROM todas ORDER BY tabela, codigo NULLS FIRST, id LIMIT 200"
-   ],
    "uses_service_role": true
   },
   "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql": {
@@ -299792,6 +298594,10 @@
   },
   "supabase/migrations/20261212280000_c44_entity_versions_policies.sql": {
    "path": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
+   "lines": 24
+  },
+  "supabase/migrations/20261212310000_kit_share_snapshot.sql": {
+   "path": "supabase/migrations/20261212310000_kit_share_snapshot.sql",
    "lines": 24
   },
   "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql": {
@@ -308202,13 +307008,14 @@
   },
   "tests/hooks/useKitShare.test.tsx": {
    "path": "tests/hooks/useKitShare.test.tsx",
-   "lines": 87,
+   "lines": 135,
    "is_test": true,
    "doc": "Catraca: o ciclo de vida do kit precisa refletir o uso real. Origem: item FE-110 de `docs/execucao/lacunas-funcionalidades-2026-10-11`. Gerar link de apresentacao promovia o kit para \"shared\"; sem isso ele ficava eternamente em \"ready\" (o status \"shared\" existia so na lista canonica). Kit arquivado …",
    "tests": [
     "useKitShare",
     "promove o kit de ready para shared depois de gerar o link",
-    "nao derruba o link quando a promocao de status falha"
+    "nao derruba o link quando a promocao de status falha",
+    "gera o link mesmo quando o kit nao pode ser lido para congelar"
    ]
   },
   "tests/hooks/useKitStockForecast.test.ts": {
@@ -311373,6 +310180,19 @@
     "returns appropriate labels"
    ]
   },
+  "tests/lib/kit-share-snapshot.test.ts": {
+   "path": "tests/lib/kit-share-snapshot.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "doc": "Catraca PLA-T067: o link de apresentacao tem de mostrar a composicao que o vendedor enviou, nao o kit como ele esta hoje. O snapshot tambem e o payload publico, entao custo e SKU nunca podem entrar nele.",
+   "tests": [
+    "buildKitShareSnapshot",
+    "congela a composicao e o volume apresentados ao cliente",
+    "nao leva custo, SKU nem id interno do item",
+    "preserva a cor escolhida e aceita item incompleto sem quebrar",
+    "aguenta kit sem itens, sem caixa e com campos nulos"
+   ]
+  },
   "tests/lib/kit-status-ciclo-vida.test.ts": {
    "path": "tests/lib/kit-status-ciclo-vida.test.ts",
    "lines": 34,
@@ -312996,10 +311816,11 @@
   },
   "tests/p0/alcada-desconto-real.test.ts": {
    "path": "tests/p0/alcada-desconto-real.test.ts",
-   "lines": 33,
+   "lines": 35,
    "is_test": true,
    "rule_comments": [
-    "* EXT-AUD10-01 (P0) — alçada de desconto furada."
+    "* EXT-AUD10-01 (P0) — alçada de desconto furada.",
+    "teste continua lendo o corpo dela porque a regra de negócio segue valendo."
    ],
    "doc": "EXT-AUD10-01 (P0) — alçada de desconto furada. O trigger `validate_quote_real_discount()` ignorava `discount_amount` e não aplicava teto a vendedor sem linha em `seller_discount_limits`, embora a tela anuncie o padrão de 5%. A migration 20261207290000 fecha os dois furos.",
    "tests": [
@@ -318381,10 +317202,54 @@
   }
  },
  "git": {
-  "sha": "c9f0d351193888f1519af417046abb70b01dbebb",
+  "sha": "6d8d0f45ff77b5469174ec0e9cfd796c041cda44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6d8d0f4",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)",
+    "files": [
+     "scripts/db/classify-migrations-manifest.mjs",
+     "supabase/migrations_archive/2026-12/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+     "supabase/migrations_archive/2026-12/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+     "supabase/migrations_archive/2026-12/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+     "supabase/migrations_archive/2026-12/20261204231000_lembrete_sazonal_por_cron.sql",
+     "supabase/migrations_archive/2026-12/20261206050000_revoga_process_export_queue_v3.sql",
+     "supabase/migrations_archive/2026-12/20261207000000_executor_fila_otimizacoes.sql",
+     "supabase/migrations_archive/2026-12/20261207140000_fila_notificacoes_agendadas.sql",
+     "supabase/migrations_archive/2026-12/20261207190000_corrigir_checks_hardening_db32.sql",
+     "supabase/migrations_archive/2026-12/20261207230000_fe092_teto_alcada_superior.sql",
+     "supabase/migrations_archive/2026-12/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+     "supabase/migrations_archive/2026-12/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
+     "supabase/migrations_archive/2026-12/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+     "supabase/migrations_archive/2026-12/20261209200000_reconciliacao_estrutura_legada.sql",
+     "supabase/migrations_archive/2026-12/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
+     "supabase/migrations_archive/README.md",
+     "tests/p0/alcada-desconto-real.test.ts"
+    ]
+   },
+   {
+    "sha": "da4f0e3",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(kit): congela a composicao do kit no link de apresentacao (PLA-T067) (#934)",
+    "files": [
+     "docs/pendencias/PLA-T067-persist-ncia-e-compartilhamento-de-kits.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/kit-builder/KitShareLinkDialog.tsx",
+     "src/hooks/useKitShare.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/kit-builder/share-snapshot.ts",
+     "src/pages/PublicKitViewPage.tsx",
+     "supabase/functions/kit-public-view/index.ts",
+     "supabase/migrations/20261212310000_kit_share_snapshot.sql",
+     "tests/hooks/useKitShare.test.tsx",
+     "tests/lib/kit-share-snapshot.test.ts"
+    ]
+   },
    {
     "sha": "c9f0d35",
     "date": "2026-12-12",
@@ -318819,33 +317684,6 @@
      "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
      "tests/lib/order-incidents.test.ts"
     ]
-   },
-   {
-    "sha": "7fb281c",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)",
-    "files": [
-     "src/components/admin/FreightTableEditor.tsx",
-     "src/components/kit-builder/FreightEstimator.tsx",
-     "src/lib/freight-estimate.ts",
-     "src/pages/admin/AdminUsuariosPage.tsx",
-     "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
-     "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
-     "tests/lib/freight-estimate-bands.test.ts",
-     "tests/migrations/plb09-freight-table.test.ts"
-    ]
-   },
-   {
-    "sha": "a636b1b",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "infra(ci): fixa ubuntu-24.04 nos jobs que instalam Playwright (#866)",
-    "files": [
-     ".github/workflows/e2e.yml",
-     ".github/workflows/lighthouse.yml",
-     ".github/workflows/sicoob-ci.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -318855,19 +317693,23 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
+    7
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    5
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
     "src/lib/rbac/route-matrix.ts",
     3
+   ],
+   [
+    "supabase/migrations_archive/README.md",
+    2
    ],
    [
     "docs/ROUTES.md",
@@ -318902,31 +317744,27 @@
     2
    ],
    [
-    ".gitattributes",
+    "scripts/db/classify-migrations-manifest.mjs",
     1
    ],
    [
-    "docs/execucao/db01-schema-baseline-2026-12-12.md",
+    "supabase/migrations_archive/2026-12/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
     1
    ],
    [
-    "scripts/automation.config.json",
+    "supabase/migrations_archive/2026-12/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
     1
    ],
    [
-    "scripts/db/dump-schema-baseline.mjs",
+    "supabase/migrations_archive/2026-12/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
     1
    ],
    [
-    "supabase/schema-baseline.sql",
+    "supabase/migrations_archive/2026-12/20261204231000_lembrete_sazonal_por_cron.sql",
     1
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    1
-   ],
-   [
-    "docs/execucao/candidato-release-2026-12-13.md",
+    "supabase/migrations_archive/2026-12/20261206050000_revoga_process_export_queue_v3.sql",
     1
    ]
   ]

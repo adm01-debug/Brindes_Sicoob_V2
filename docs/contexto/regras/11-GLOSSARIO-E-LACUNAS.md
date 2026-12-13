@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9f0d35119` · branch `main` · 2026-12-12 21:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d8d0f45ff` · branch `main` · 2026-12-13 00:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -119,7 +119,7 @@
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `kit_collaborators` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `kit_comments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `kit_share_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `kit_share_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `kit_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `kit_variants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `limit_increase_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |

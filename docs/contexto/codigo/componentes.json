@@ -8728,7 +8728,7 @@
     "KitShareLinkDialog"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 248,
    "dominio": "components/kit-builder",
    "hooks_locais": [
     "useKitShare",
@@ -19073,7 +19073,7 @@
     "PublicKitViewPage"
    ],
    "export_default": "PublicKitViewPage",
-   "linhas": 332,
+   "linhas": 342,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

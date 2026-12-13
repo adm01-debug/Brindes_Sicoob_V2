@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1238,
+ "total": 1239,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 1002
+  "unit": 1003
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 956
+   "arquivos": 957
   },
   {
    "padrao": "e2e/",
@@ -6447,11 +6447,11 @@
   {
    "arquivo": "tests/hooks/useKitShare.test.tsx",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 135,
    "testa": [
     "src/hooks/useKitShare.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "tests/hooks/useKitStockForecast.test.ts",
@@ -7812,6 +7812,15 @@
    "casos": 19
   },
   {
+   "arquivo": "tests/lib/kit-share-snapshot.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/lib/kit-builder/share-snapshot.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/lib/kit-status-ciclo-vida.test.ts",
    "tipo": "unit",
    "linhas": 34,
@@ -8494,7 +8503,7 @@
   {
    "arquivo": "tests/p0/alcada-desconto-real.test.ts",
    "tipo": "unit",
-   "linhas": 33,
+   "linhas": 35,
    "testa": [],
    "casos": 3
   },
@@ -11460,6 +11469,7 @@
   "src/lib/kit-builder/index.ts": 4,
   "src/lib/kit-builder/price-calculator.ts": 2,
   "src/lib/kit-builder/saida-da-tela.ts": 1,
+  "src/lib/kit-builder/share-snapshot.ts": 1,
   "src/lib/kit-builder/status.ts": 2,
   "src/lib/kit-builder/types.ts": 3,
   "src/lib/kit-builder/volume-calculator.ts": 1,

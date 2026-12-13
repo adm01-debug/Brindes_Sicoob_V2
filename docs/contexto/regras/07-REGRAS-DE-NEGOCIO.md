@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9f0d35119` · branch `main` · 2026-12-12 21:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d8d0f45ff` · branch `main` · 2026-12-13 00:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quotes` | quotes_update_scope | UPDATE | authenticated | permissive | `public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR organization_id IN (SELECT public.get_user_org_ids(auth.uid())))) OR seller_id = auth.uid()` | `public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR organization_id IN (SELECT public.get_user_org_ids(auth.uid())))) OR seller_id = auth.uid()` |
 | `quotes` | quotes_delete_scope | DELETE | authenticated | permissive | `public.can_view_all_sales() OR seller_id = auth.uid()` |  |
 | `quote_templates` | qtemplates_select_scope | SELECT | authenticated | permissive | `public.can_view_all_sales() OR seller_id = auth.uid()` |  |
-| … +870 linhas — lista completa em `context.json` | | | | | | |
+| … +868 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1184,10 +1184,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `espelho_fornecedores` | `status` | **livre (sem enum/CHECK)** |  |
 | `espelho_transportadoras` | `status` | **livre (sem enum/CHECK)** |  |
 | `espelho_colaboradores` | `status` | **livre (sem enum/CHECK)** |  |
-| `monthly_health_reports` | `status` | `Critical`, `Degraded`, `Healthy` |  |
 | `ai_workflows` | `status` | `active`, `draft`, `paused` | `draft` |
 | `ai_workflows` | `last_run_status` | `error`, `partial`, `success` |  |
 | `audit_evidence` | `status` | `descartado`, `pendente`, `validado` | `pendente` |
+| `monthly_health_reports` | `status` | `Critical`, `Degraded`, `Healthy` |  |
 | `sicoob_order_incidents` | `status` | `aberta`, `aguardando_cooperado`, `em_analise`, `reaberta`, `recusada`, `resolvida` | `aberta` |
 | `sicoob_order_incident_events` | `from_status` | **livre (sem enum/CHECK)** |  |
 | `sicoob_order_incident_events` | `to_status` | **livre (sem enum/CHECK)** |  |
@@ -5437,7 +5437,7 @@ _nenhum item encontrado_
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +339 linhas — lista completa em `context.json` | | |
+| … +340 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5743,7 +5743,7 @@ _nenhum item encontrado_
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
-| … +147 linhas — lista completa em `context.json` | |
+| … +145 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6308,7 +6308,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8873 testes em 1021 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8879 testes em 1022 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6612,7 +6612,7 @@ _nenhum item encontrado_
 | `tests/integration/discountApprovalFlow.test.ts` | 9 | E2E: Vendedor solicita aprovação de desconto · confirma pedido, status e histórico em uma RPC e só então notifica admins · retorna false se não houver usuário autenticado · não envia notificação se nenhum admin existir … |
 | `tests/lib/brand-competence-labels.test.ts` | 9 | rotuloUsuarioMarca · usa o nome completo quando disponível · cai para o e-mail quando não há nome · cai para o id cru quando não há perfil carregado … |
 | `tests/lib/carriers-for-destination.test.ts` | 9 | carrierOptionFromEspelho · prefere o nome fantasia · cai na razao social e depois no cnpj · marca homologada so quando homologado e true … |
-| … +721 linhas — lista completa em `context.json` | | |
+| … +722 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6811,8 +6811,6 @@ _nenhum item encontrado_
 | `notify_hardening_regression` | `supabase/migrations/20261118130100_enable_scoped_business_realtime.sql` |
 | `notify_singular_quote_decision` | `supabase/migrations/20261123090000_notify_singular_quote_decision.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql` |
-| `notify` | `supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql` |
-| `notify_hardening_regression` | `supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql` |
 | `invoke(` | `supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql` |
 | `notify` | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
@@ -7093,6 +7091,7 @@ _nenhum item encontrado_
 | A regra mora no servidor: quando a validação não responde, o acesso | `src/hooks/useIPValidation.ts` |
 | lados usarem exatamente a mesma regra de string. | `src/hooks/useKitAutoSave.ts` |
 | Sair da tela não pode descartar a gravação agendada. | `src/hooks/useKitAutoSave.ts` |
+| Falha aqui nao pode impedir o compartilhamento: sem snapshot o link le o kit | `src/hooks/useKitShare.ts` |
 | Falha aqui nao pode derrubar o link ja gerado. | `src/hooks/useKitShare.ts` |
 | * Exportada para que a regra de disponibilidade seja testada sem rede. */ | `src/hooks/useKitStockForecast.ts` |
 | * Hook para validação de estoque dos itens do Kit Builder | `src/hooks/useKitStockValidation.ts` |
@@ -7125,5 +7124,4 @@ _nenhum item encontrado_
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
 | trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
 | O orcamento ja esta gravado: ir para o detalhe nao perde nada e nao pode | `src/hooks/useQuoteBuilderState.ts` |
-| busca e popular o cache, mescla apenas os campos de preço nos itens — sem | `src/hooks/useQuoteBuilderState.ts` |
-| … +564 linhas — lista completa em `context.json` | |
+| … +562 linhas — lista completa em `context.json` | |
