@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1241,
+ "total": 1243,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 1005
+  "unit": 1007
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 959
+   "arquivos": 961
   },
   {
    "padrao": "e2e/",
@@ -2994,13 +2994,13 @@
   {
    "arquivo": "tests/components/cart/cart-header-scroll.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 183,
    "testa": [
     "src/components/cart/CartHeaderButton.tsx",
     "src/components/ui/scroll-area.tsx",
     "src/hooks/useSellerCarts.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "tests/components/cart/CouponInput.test.tsx",
@@ -4727,6 +4727,17 @@
     "src/components/products/useStockChartData.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/constants/order-status-transitions.test.ts",
+   "tipo": "unit",
+   "linhas": 156,
+   "testa": [
+    "src/constants/orders.ts",
+    "src/types/orders.ts",
+    "src/types/sicoob/orders.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/contexts/AuthContext.test.tsx",
@@ -10421,6 +10432,15 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/sicoob/pa-budget-reconcile.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/services/sicoob/paBudgetCloseService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/sicoob/predictor-recompra-montado.test.ts",
    "tipo": "unit",
    "linhas": 25,
@@ -11248,6 +11268,7 @@
   "src/components/workflows/WorkflowEditDialog.tsx": 1,
   "src/constants/filters.ts": 1,
   "src/constants/onboarding.ts": 1,
+  "src/constants/orders.ts": 1,
   "src/contexts/AuthContext.tsx": 12,
   "src/contexts/CollectionsContext.tsx": 1,
   "src/contexts/OrganizationContext.tsx": 1,
@@ -11644,7 +11665,7 @@
   "src/services/sicoob/logisticsReportService.ts": 1,
   "src/services/sicoob/managerNotificationConfigService.ts": 1,
   "src/services/sicoob/orderService.ts": 1,
-  "src/services/sicoob/paBudgetCloseService.ts": 1,
+  "src/services/sicoob/paBudgetCloseService.ts": 2,
   "src/services/sicoob/salesGoalService.ts": 1,
   "src/services/sicoob/statsService.ts": 1,
   "src/services/sicoob/userService.ts": 1,
@@ -11656,9 +11677,9 @@
   "src/types/advancedFilters.ts": 1,
   "src/types/crm.ts": 1,
   "src/types/domain/simulator-wizard.ts": 1,
-  "src/types/orders.ts": 2,
+  "src/types/orders.ts": 3,
   "src/types/product-catalog.ts": 7,
-  "src/types/sicoob/orders.ts": 3,
+  "src/types/sicoob/orders.ts": 4,
   "src/types/stock.ts": 4,
   "src/types/tecnica-unificada.ts": 1,
   "src/utils/campaignExport.ts": 1,

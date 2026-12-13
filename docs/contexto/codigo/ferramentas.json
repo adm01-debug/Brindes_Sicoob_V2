@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3462)",
-   "Markdown (991)",
+   "TypeScript (3464)",
+   "Markdown (993)",
    "SQL (813)",
    "JSON (299)",
-   "JavaScript (184)",
+   "JavaScript (185)",
    "Python (76)",
    "YAML (28)",
    "CSS (7)"
@@ -1039,7 +1039,7 @@
   {
    "arquivo": "PENDENCIAS.md",
    "titulo": "Pendências de CI — adm01-debug/Brindes_Sicoob_V2",
-   "linhas": 821
+   "linhas": 885
   },
   {
    "arquivo": "README.md",
@@ -1174,7 +1174,7 @@
   {
    "arquivo": "docs/DR.md",
    "titulo": "🆘 Plano de Recuperação de Desastres (DR)",
-   "linhas": 37
+   "linhas": 47
   },
   {
    "arquivo": "docs/E2E_SMOKE_COVERAGE.md",
@@ -1388,8 +1388,8 @@
   },
   {
    "arquivo": "docs/order-workflow.md",
-   "titulo": "Workflow de Pedidos - Documentação Técnica",
-   "linhas": 35
+   "titulo": "Workflow de Pedidos — Documentação Técnica",
+   "linhas": 107
   },
   {
    "arquivo": "docs/plano-melhorias-50-etapas.md",
@@ -1414,7 +1414,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 106
+   "arquivos_md": 107
   },
   {
    "pasta": "docs/plano-implementacao",
@@ -1446,7 +1446,7 @@
   },
   {
    "pasta": "docs/RUNBOOKS",
-   "arquivos_md": 2
+   "arquivos_md": 3
   },
   {
    "pasta": "docs/architecture",

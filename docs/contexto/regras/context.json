@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e1ef18ed86e6d31a8a437fc717bca08d42d27a74",
+  "sha": "6b8fb885948793f6e5246e6d7d99e314ed12b65e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 16:19 UTC",
-  "files_total": 5984,
-  "code_files": 4480,
-  "code_lines": 652983
+  "generated_at": "2026-12-13 18:01 UTC",
+  "files_total": 5989,
+  "code_files": 4483,
+  "code_lines": 653734
  },
  "version": "1.3.2",
- "facts_hash": "2b2e207ad0800349",
+ "facts_hash": "62064cb28f86abd3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,10 +407,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1782,
+   ".ts": 1784,
    ".tsx": 1675,
    ".sql": 813,
-   ".mjs": 172,
+   ".mjs": 173,
    ".py": 76,
    ".cjs": 7,
    ".js": 6
@@ -74554,13 +74554,14 @@
      "get_sicoob_access_state",
      "list_sicoob_approval_delegate_candidates",
      "pa_budget_close_competence",
+     "pa_budget_reconcile",
      "revoke_sicoob_approval_delegation",
      "salvar_verba_pa",
      "sicoob_budget_close_blockers",
      "sicoob_pa_notification_settings_set",
      "sicoob_pa_slack_webhook"
     ],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "/clientes/:id",
@@ -82492,8 +82493,8 @@
   },
   {
    "module": "scripts",
-   "files": 198,
-   "lines": 46058,
+   "files": 199,
+   "lines": 46280,
    "tables": [
     "a",
     "admin_audit_log",
@@ -83553,7 +83554,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 58240,
+   "lines": 58435,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -83824,7 +83825,7 @@
   {
    "module": "src/services",
    "files": 40,
-   "lines": 5764,
+   "lines": 5864,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -84632,8 +84633,8 @@
   },
   {
    "module": "tests",
-   "files": 983,
-   "lines": 118556,
+   "files": 985,
+   "lines": 118790,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -90033,6 +90034,7 @@
     "scripts/db/audit-core-rls.mjs",
     "scripts/db/dump-schema-baseline.mjs",
     "scripts/db/supabase-sql-client.mjs",
+    "scripts/db/test-restore.mjs",
     "scripts/supabase_snapshot/snapshot.py",
     "tests/rls/critical-tables-rls.test.ts",
     "tests/scripts/db-scripts-hardening.test.ts",
@@ -90850,7 +90852,8 @@
     "src/services/sicoob/paBudgetCloseService.ts"
    ],
    "pa_budget_reconcile": [
-    "src/components/sicoob/BudgetEntriesDialog.tsx"
+    "src/components/sicoob/BudgetEntriesDialog.tsx",
+    "src/services/sicoob/paBudgetCloseService.ts"
    ],
    "pa_budget_replace_allocations": [
     "src/services/sicoob/costCenterService.ts"
@@ -95023,6 +95026,30 @@
    {
     "file": "scripts/db/supabase-sql-client.mjs",
     "msg": "SUPABASE_DB_URL inválida."
+   },
+   {
+    "file": "scripts/db/test-restore.mjs",
+    "msg": "docker ${args[0]} falhou (exit ${result.status}): ${detail}"
+   },
+   {
+    "file": "scripts/db/test-restore.mjs",
+    "msg": "nenhuma contagem lida de ${label}"
+   },
+   {
+    "file": "scripts/db/test-restore.mjs",
+    "msg": "o Postgres descartável não ficou pronto"
+   },
+   {
+    "file": "scripts/db/test-restore.mjs",
+    "msg": "pg_restore falhou (exit ${result.status}): ${stderr.slice(-400)}"
+   },
+   {
+    "file": "scripts/db/test-restore.mjs",
+    "msg": "restore parcial: nenhuma tabela em public (exit ${result.status})\\n${sample}"
+   },
+   {
+    "file": "scripts/db/test-restore.mjs",
+    "msg": "versão de servidor inesperada: ${out.trim()}"
    },
    {
     "file": "scripts/deploy/publicar-funcoes.mjs",
@@ -132677,6 +132704,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/services/sicoob/paBudgetCloseService.ts",
+    "field": "estado",
+    "value": "reservado",
+    "kind": "escreve"
+   },
+   {
     "file": "src/services/sicoob/statsService.ts",
     "field": "status",
     "value": "pending",
@@ -152139,6 +152172,14 @@
     "name": "não reserva o rodapé quando o orçamento ativo está sem itens"
    },
    {
+    "file": "tests/components/cart/cart-header-scroll.test.tsx",
+    "name": "CartHeaderButton — troca de orçamento pelo teclado (PLB-53)"
+   },
+   {
+    "file": "tests/components/cart/cart-header-scroll.test.tsx",
+    "name": "ativa o orçamento com Enter e com Espaço a partir do seletor focado"
+   },
+   {
     "file": "tests/components/catalog/CatalogStorefrontExperience.test.tsx",
     "name": "experiência comercial do catálogo"
    },
@@ -155341,6 +155382,58 @@
    {
     "file": "tests/components/ui/Tooltip.test.tsx",
     "name": "renders tooltip component"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "workflow principal (orders) — src/constants/orders.ts"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "percorre a cadeia completa até concluido"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "recusa pular etapa"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "permite a devolução para correção e o cancelamento em qualquer etapa ativa"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "trata estados terminais, status repetido e status desconhecido"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "bate com o mapa gravado no banco"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "workflow Sicoob (sicoob_orders) — src/types/sicoob/orders.ts"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "percorre a cadeia completa até completed"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "recusa pular etapa"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "mantém as rotas de exceção (alçada superior, legado logístico e reenvio)"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "trata estados terminais, status repetido e status desconhecido"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "tem rótulo de UI para todo status do mapa"
+   },
+   {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "bate com o mapa gravado no banco"
    },
    {
     "file": "tests/contexts/AuthContext.test.tsx",
@@ -175705,6 +175798,26 @@
    {
     "file": "tests/sicoob/order-comments-accessibility.test.tsx",
     "name": "não apresenta violações automáticas de acessibilidade no estado inicial"
+   },
+   {
+    "file": "tests/sicoob/pa-budget-reconcile.test.ts",
+    "name": "reconcileDiff"
+   },
+   {
+    "file": "tests/sicoob/pa-budget-reconcile.test.ts",
+    "name": "verba conciliada nao lista divergencia"
+   },
+   {
+    "file": "tests/sicoob/pa-budget-reconcile.test.ts",
+    "name": "aponta qual estado divergiu e em quanto"
+   },
+   {
+    "file": "tests/sicoob/pa-budget-reconcile.test.ts",
+    "name": "diferenca negativa aparece com sinal"
+   },
+   {
+    "file": "tests/sicoob/pa-budget-reconcile.test.ts",
+    "name": "residuo de ponto flutuante nao conta como divergencia"
    },
    {
     "file": "tests/sicoob/predictor-recompra-montado.test.ts",
@@ -205529,6 +205642,9 @@
      ],
      "SP": [
       "escreve:src/lib/bi/demoClient.ts"
+     ],
+     "reservado": [
+      "escreve:src/services/sicoob/paBudgetCloseService.ts"
      ]
     },
     "sla_status": {
@@ -210485,6 +210601,7 @@
    "scripts/db/apply-sicoob-migrations.mjs",
    "scripts/db/check-live-api-inventory.mjs",
    "scripts/db/check-runtime-refs.mjs",
+   "scripts/db/test-restore.mjs",
    "scripts/deno-test.mjs",
    "scripts/e2e-cleanup.mjs",
    "scripts/e2e-target.mjs",
@@ -229402,6 +229519,33 @@
     }
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/db/test-restore.mjs": {
+   "path": "scripts/db/test-restore.mjs",
+   "lines": 222,
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "errors": [
+    "docker ${args[0]} falhou (exit ${result.status}): ${detail}",
+    "nenhuma contagem lida de ${label}",
+    "o Postgres descartável não ficou pronto",
+    "pg_restore falhou (exit ${result.status}): ${stderr.slice(-400)}",
+    "restore parcial: nenhuma tabela em public (exit ${result.status})\\n${sample}",
+    "versão de servidor inesperada: ${out.trim()}"
+   ],
+   "rule_comments": [
+    "o relatório publica apenas contagens agregadas."
+   ],
+   "doc": "!/usr/bin/env node PLC-27/QA-65: prova de restauração do banco canônico. Faz dump lógico com hash, restaura num Postgres descartável de mesma major e compara a contagem de linhas de todas as tabelas de `public`. Nunca escreve no banco de origem. O dump contém dado de produção: é apagado no fim por p …",
+   "calc_fns": [
+    {
+     "name": "total",
+     "params": "map",
+     "body": "[...map.values()].reduce((sum, value) => sum + value, 0);"
+    }
+   ],
+   "uses_service_role": true
   },
   "scripts/deploy/contrato-publicacao.mjs": {
    "path": "scripts/deploy/contrato-publicacao.mjs",
@@ -275784,7 +275928,7 @@
   },
   "src/pages/admin/sicoob/tabs/BudgetsTab.tsx": {
    "path": "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
-   "lines": 572,
+   "lines": 767,
    "exports": [
     "function calcularTotais",
     "const BudgetsTab"
@@ -281384,7 +281528,7 @@
   },
   "src/services/sicoob/paBudgetCloseService.ts": {
    "path": "src/services/sicoob/paBudgetCloseService.ts",
-   "lines": 101,
+   "lines": 201,
    "exports": [
     "interface BudgetCloseBlocker",
     "interface CloseBlockersResult",
@@ -281394,16 +281538,29 @@
     "function loadBudgetCloseBlockers",
     "interface ChangeCompetenceInput",
     "function changeBudgetCompetence",
-    "function competenceErrorMessage"
+    "function competenceErrorMessage",
+    "interface BudgetReconcileRow",
+    "interface ReconcileDiff",
+    "function reconcileDiff",
+    "interface ReconcileResult",
+    "function loadBudgetReconciliation"
    ],
    "rpc": [
     "pa_budget_close_competence",
+    "pa_budget_reconcile",
     "sicoob_budget_close_blockers"
    ],
    "params": [
     {
      "name": "RPC_AUSENTE",
      "value": "\"PGRST202\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "reservado",
+     "kind": "escreve"
     }
    ],
    "doc": "PLB-43 - encerramento da competencia da verba do PA. O fechamento nao e mais um UPDATE do cliente: `pa_budget_close_competence` so encerra a competencia quando a conciliacao tripla fecha (documento fiscal, pagamento e recebimento fisico). Este servico transporta a decisao e os bloqueios calculados p …"
@@ -302765,14 +302922,16 @@
   },
   "tests/components/cart/cart-header-scroll.test.tsx": {
    "path": "tests/components/cart/cart-header-scroll.test.tsx",
-   "lines": 157,
+   "lines": 183,
    "is_test": true,
    "tests": [
     "ScrollArea",
     "repassa viewportClassName ao elemento que realmente rola",
     "CartHeaderButton — janela baixa",
     "limita o painel e deixa a lista ceder altura para o rodapé",
-    "não reserva o rodapé quando o orçamento ativo está sem itens"
+    "não reserva o rodapé quando o orçamento ativo está sem itens",
+    "CartHeaderButton — troca de orçamento pelo teclado (PLB-53)",
+    "ativa o orçamento com Enter e com Espaço a partir do seletor focado"
    ]
   },
   "tests/components/catalog/CatalogStorefrontExperience.test.tsx": {
@@ -304552,6 +304711,32 @@
    "tests": [
     "Tooltip",
     "renders tooltip component"
+   ]
+  },
+  "tests/constants/order-status-transitions.test.ts": {
+   "path": "tests/constants/order-status-transitions.test.ts",
+   "lines": 156,
+   "is_test": true,
+   "errors": [
+    "Mapa v_transitions não encontrado em ${migrationFile}"
+   ],
+   "rule_comments": [
+    "* Existe para que a regra do front e a regra do banco não possam divergir: o"
+   ],
+   "tests": [
+    "workflow principal (orders) — src/constants/orders.ts",
+    "percorre a cadeia completa até concluido",
+    "recusa pular etapa",
+    "permite a devolução para correção e o cancelamento em qualquer etapa ativa",
+    "trata estados terminais, status repetido e status desconhecido",
+    "bate com o mapa gravado no banco",
+    "workflow Sicoob (sicoob_orders) — src/types/sicoob/orders.ts",
+    "percorre a cadeia completa até completed",
+    "recusa pular etapa",
+    "mantém as rotas de exceção (alçada superior, legado logístico e reenvio)",
+    "trata estados terminais, status repetido e status desconhecido",
+    "tem rótulo de UI para todo status do mapa",
+    "bate com o mapa gravado no banco"
    ]
   },
   "tests/contexts/AuthContext.test.tsx": {
@@ -316435,6 +316620,18 @@
     "não apresenta violações automáticas de acessibilidade no estado inicial"
    ]
   },
+  "tests/sicoob/pa-budget-reconcile.test.ts": {
+   "path": "tests/sicoob/pa-budget-reconcile.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "reconcileDiff",
+    "verba conciliada nao lista divergencia",
+    "aponta qual estado divergiu e em quanto",
+    "diferenca negativa aparece com sinal",
+    "residuo de ponto flutuante nao conta como divergencia"
+   ]
+  },
   "tests/sicoob/predictor-recompra-montado.test.ts": {
    "path": "tests/sicoob/predictor-recompra-montado.test.ts",
    "lines": 25,
@@ -317518,10 +317715,97 @@
   }
  },
  "git": {
-  "sha": "e1ef18ed86e6d31a8a437fc717bca08d42d27a74",
+  "sha": "6b8fb885948793f6e5246e6d7d99e314ed12b65e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6b8fb88",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(carrinho): permite trocar de orçamento pelo teclado (#978)",
+    "files": [
+     "src/components/cart/CartHeaderButton.tsx",
+     "tests/components/cart/cart-header-scroll.test.tsx"
+    ]
+   },
+   {
+    "sha": "f140bd4",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "infra: prova de restore do banco com script repetível e runbook (#975)",
+    "files": [
+     "docs/DR.md",
+     "docs/RUNBOOKS/DATABASE_RESTORE.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/PLA-T008-ensaiar-backup-e-recupera-o.md",
+     "docs/pendencias/PLC-27-backup-l-gico-e-teste-de-restaura-o-nunca-execut.md",
+     "docs/pendencias/QA-65-restore-nunca-testado-backup-l-gico-e-runbooks-d.md",
+     "docs/pendencias/QA-66-alega-es-de-dr-n-o-verificadas-pitr-versionament.md",
+     "scripts/automation.config.json",
+     "scripts/db/test-restore.mjs"
+    ]
+   },
+   {
+    "sha": "6759f17",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(qa): registra o bloqueio de fatura do Actions e o custo real por PR (QA-39) (#976)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/QA-39-otimiza-o-de-custo-e-minutos-de-actions-n-o-exec.md"
+    ]
+   },
+   {
+    "sha": "c9af648",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra o bloqueio da importacao em massa de produtos (#967)",
+    "files": [
+     "PENDENCIAS.md"
+    ]
+   },
+   {
+    "sha": "14cb02f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): corrige as medicoes de PLB-23 e PLB-13 contra producao (#974)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "5e8112f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): tela de conciliacao da competencia de verbas (PLA-T088) (#971)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+     "src/services/sicoob/paBudgetCloseService.ts",
+     "tests/sicoob/pa-budget-reconcile.test.ts"
+    ]
+   },
+   {
+    "sha": "aabcf58",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(docs): DOC-54 alinha o workflow de pedidos com o codigo e o banco (#970)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/order-workflow.md",
+     "tests/constants/order-status-transitions.test.ts"
+    ]
+   },
+   {
+    "sha": "6f45125",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(branches): auditoria byte a byte das 13 branches sem PR e limpeza com tag de arquivo (#969)",
+    "files": [
+     "docs/execucao/auditoria-branches-bytexbyte-2026-12-13.md"
+    ]
+   },
    {
     "sha": "e1ef18e",
     "date": "2026-12-13",
@@ -317745,191 +318029,15 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-11-29/reclassificacao-2026-12-13.md"
     ]
-   },
-   {
-    "sha": "2b602b9",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(filtros): aplica \"Tiragem Minima\" na pagina /filtros (FE-020) (#944)",
-    "files": [
-     "src/pages/filters/filters-page-helpers.ts",
-     "tests/pages/filters-page-helpers.test.ts"
-    ]
-   },
-   {
-    "sha": "493dc9c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): aceita ?produto= na pre-carga do novo orcamento (FE-087) (#945)",
-    "files": [
-     "src/hooks/quote/useQuoteInitialization.ts",
-     "tests/hooks/useQuoteInitialization.suggestions.test.ts"
-    ]
-   },
-   {
-    "sha": "ed8d8a9",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(bi): exige segredo de 16 caracteres para o link publico do dossie (VAR-224) (#943)",
-    "files": [
-     "supabase/functions/bi-share-dossier/contract.ts",
-     "tests/edge-functions/public-health-and-bi-share.test.ts"
-    ]
-   },
-   {
-    "sha": "65f034f",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(quotes): AutoSaveTrigger aceita ref para o TooltipTrigger asChild (#937)",
-    "files": [
-     "src/components/quotes/QuoteAutoSave.tsx"
-    ]
-   },
-   {
-    "sha": "6d8d0f4",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)",
-    "files": [
-     "scripts/db/classify-migrations-manifest.mjs",
-     "supabase/migrations_archive/2026-12/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-     "supabase/migrations_archive/2026-12/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-     "supabase/migrations_archive/2026-12/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
-     "supabase/migrations_archive/2026-12/20261204231000_lembrete_sazonal_por_cron.sql",
-     "supabase/migrations_archive/2026-12/20261206050000_revoga_process_export_queue_v3.sql",
-     "supabase/migrations_archive/2026-12/20261207000000_executor_fila_otimizacoes.sql",
-     "supabase/migrations_archive/2026-12/20261207140000_fila_notificacoes_agendadas.sql",
-     "supabase/migrations_archive/2026-12/20261207190000_corrigir_checks_hardening_db32.sql",
-     "supabase/migrations_archive/2026-12/20261207230000_fe092_teto_alcada_superior.sql",
-     "supabase/migrations_archive/2026-12/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
-     "supabase/migrations_archive/2026-12/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
-     "supabase/migrations_archive/2026-12/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
-     "supabase/migrations_archive/2026-12/20261209200000_reconciliacao_estrutura_legada.sql",
-     "supabase/migrations_archive/2026-12/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
-     "supabase/migrations_archive/README.md",
-     "tests/p0/alcada-desconto-real.test.ts"
-    ]
-   },
-   {
-    "sha": "da4f0e3",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(kit): congela a composicao do kit no link de apresentacao (PLA-T067) (#934)",
-    "files": [
-     "docs/pendencias/PLA-T067-persist-ncia-e-compartilhamento-de-kits.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/kit-builder/KitShareLinkDialog.tsx",
-     "src/hooks/useKitShare.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/kit-builder/share-snapshot.ts",
-     "src/pages/PublicKitViewPage.tsx",
-     "supabase/functions/kit-public-view/index.ts",
-     "supabase/migrations/20261212310000_kit_share_snapshot.sql",
-     "tests/hooks/useKitShare.test.tsx",
-     "tests/lib/kit-share-snapshot.test.ts"
-    ]
-   },
-   {
-    "sha": "c9f0d35",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(db): baseline de schema versionado do banco oficial (DB-01/PLC-24) (#931)",
-    "files": [
-     ".gitattributes",
-     "docs/execucao/db01-schema-baseline-2026-12-12.md",
-     "scripts/automation.config.json",
-     "scripts/db/dump-schema-baseline.mjs",
-     "supabase/schema-baseline.sql"
-    ]
-   },
-   {
-    "sha": "bf4c2fa",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(integracao): reune as 10 PRs da fila numa branch unica (stack destravada) (#923)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "docs/ROUTES.md",
-     "docs/execucao/auditoria-branches-e-prs-2026-12-13.md",
-     "docs/execucao/candidato-release-2026-12-13.md",
-     "docs/execucao/encerramento-lacunas-p1-2026-12-12.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/RECONCILIACAO-STATUS.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/execucao/manifesto-ambientes.json",
-     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
-     "docs/pendencias/EDG-12-sync-quote-bitrix-fluxo-ativo-por-m-incompleto.md",
-     "docs/pendencias/PLA-T024-rls-por-papel-e-unidade-matriz-positiva-e-negati.md",
-     "docs/pendencias/PLA-T037-validar-o-contrato-comercial-no-servidor.md",
-     "docs/pendencias/SIC-022-ciclo-de-verba-incompleto-reserva-compromisso-co.md",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/db/check-migration-ledger-drift.mjs",
-     "src/components/admin/BudgetCompetenceDialog.tsx",
-     "src/components/admin/connections/SellerBitrixMapPanel.tsx",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/components/sicoob/SettlementAuditCard.tsx",
-     "src/hooks/useSellerBitrixMap.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/access/role-policy.ts",
-     "src/lib/preLoginIpCheck.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/lib/sicoob/brandCompetenceLabels.ts",
-     "src/lib/sicoob/budgetCloseBlockers.ts",
-     "src/pages/Auth.tsx",
-     "src/pages/admin/AdminVerbasPage.tsx",
-     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
-     "src/pages/sicoob/GestorAuditPage.tsx",
-     "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
-     "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
-     "src/routes/config/sicoob-rbac.ts",
-     "src/services/sicoob/brandCompetenceService.ts",
-     "src/services/sicoob/budgetService.ts",
-     "src/services/sicoob/paBudgetCloseService.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/inbound-webhook-processor/index.ts",
-     "supabase/functions/pre-login-ip-check/index.ts",
-     "supabase/functions/retry-quote-bitrix-sync/index.ts",
-     "supabase/functions/sync-quote-bitrix/index.ts",
-     "supabase/functions/sync-quote-bitrix/sync-rules.ts",
-     "supabase/functions/webhook-inbound/router.test.ts",
-     "supabase/functions/webhook-inbound/router.ts",
-     "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
-     "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
-     "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
-     "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
-     "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
-     "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
-     "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
-     "supabase/migrations_archive/2026-12/20261201210000_revogar_public_get_industry_top_products.sql",
-     "supabase/migrations_archive/README.md",
-     "tests/components/SellerBitrixMapPanel.test.tsx",
-     "tests/components/pages/Auth.test.tsx",
-     "tests/edge-functions/sync-quote-bitrix.test.ts",
-     "tests/lib/brand-competence-labels.test.ts",
-     "tests/lib/budget-close-blockers.test.ts",
-     "tests/lib/preLoginIpCheck.test.ts",
-     "tests/scenarios/migration-ledger.mjs",
-     "tests/scenarios/quote-pa-alcada.scenario.mjs",
-     "tests/scripts/verify-supabase-functions-published.test.ts",
-     "tests/services/paBudgetCloseService.test.ts",
-     "tests/services/sicoobBudgetService.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    2
+    6
    ],
    [
-    "scripts/db/classify-migrations-manifest.mjs",
+    "PENDENCIAS.md",
     2
    ],
    [
@@ -317941,63 +318049,67 @@
     2
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
-    "docs/pendencias/SIC-022-ciclo-de-verba-incompleto-reserva-compromisso-co.md",
-    2
-   ],
-   [
-    "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
-    2
-   ],
-   [
-    "supabase/migrations_archive/README.md",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
+    "src/components/cart/CartHeaderButton.tsx",
     1
    ],
    [
-    "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md",
+    "tests/components/cart/cart-header-scroll.test.tsx",
     1
    ],
    [
-    "scripts/db/migration-ledger-baseline.json",
+    "docs/DR.md",
     1
    ],
    [
-    "supabase/migrations_manifest.json",
+    "docs/RUNBOOKS/DATABASE_RESTORE.md",
     1
    ],
    [
-    "src/components/compare/CompareTableView.tsx",
+    "docs/pendencias/PLA-T008-ensaiar-backup-e-recupera-o.md",
     1
    ],
    [
-    "src/components/compare/SortableColumnWrapper.tsx",
+    "docs/pendencias/PLC-27-backup-l-gico-e-teste-de-restaura-o-nunca-execut.md",
     1
    ],
    [
-    "src/stores/useComparisonStore.ts",
+    "docs/pendencias/QA-65-restore-nunca-testado-backup-l-gico-e-runbooks-d.md",
     1
    ],
    [
-    "tests/stores/useComparisonStore.test.ts",
+    "docs/pendencias/QA-66-alega-es-de-dr-n-o-verificadas-pitr-versionament.md",
     1
    ],
    [
-    "src/components/pricing/ProductPriceSimulator.tsx",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "src/components/pricing/simulator/ProductSearch.tsx",
+    "scripts/db/test-restore.mjs",
+    1
+   ],
+   [
+    "docs/pendencias/QA-39-otimiza-o-de-custo-e-minutos-de-actions-n-o-exec.md",
+    1
+   ],
+   [
+    "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+    1
+   ],
+   [
+    "src/services/sicoob/paBudgetCloseService.ts",
+    1
+   ],
+   [
+    "tests/sicoob/pa-budget-reconcile.test.ts",
+    1
+   ],
+   [
+    "docs/order-workflow.md",
+    1
+   ],
+   [
+    "tests/constants/order-status-transitions.test.ts",
     1
    ]
   ]

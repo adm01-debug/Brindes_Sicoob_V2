@@ -12366,7 +12366,8 @@
    "src/integrations/supabase/types.ts",
    "src/lib/sicoob/budgetCloseBlockers.ts",
    "src/services/sicoob/budgetService.ts",
-   "src/services/sicoob/cooperativaBudgetService.ts"
+   "src/services/sicoob/cooperativaBudgetService.ts",
+   "src/services/sicoob/paBudgetCloseService.ts"
   ],
   "src/pages/admin/sicoob/tabs/CooperativasTab.tsx": [
    "src/components/ui/button.tsx",

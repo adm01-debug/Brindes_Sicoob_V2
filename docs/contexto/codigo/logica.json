@@ -7719,20 +7719,26 @@
    "camada": "services",
    "exports": [
     "BudgetCloseBlocker",
+    "BudgetReconcileRow",
     "ChangeCompetenceInput",
     "CloseBlockersResult",
     "RPC_AUSENTE",
+    "ReconcileDiff",
+    "ReconcileResult",
     "blockerLabel",
     "blockerValueText",
     "changeBudgetCompetence",
     "competenceErrorMessage",
-    "loadBudgetCloseBlockers"
+    "loadBudgetCloseBlockers",
+    "loadBudgetReconciliation",
+    "reconcileDiff"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 201,
    "tabelas": [],
    "rpcs": [
     "pa_budget_close_competence",
+    "pa_budget_reconcile",
     "sicoob_budget_close_blockers"
    ],
    "edges": [],
@@ -7741,11 +7747,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/admin"
+    "components/admin",
+    "pages/admin"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

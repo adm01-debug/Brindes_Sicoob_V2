@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (959)",
+   "tests/ (961)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -29,7 +29,7 @@
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/revisao (14)",
-   "scripts/db (12)",
+   "scripts/db (13)",
    "scripts/rules (10)"
   ],
   "docs": [
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(db): regenera manifesto e baseline do ledger apos destravar o apply (DB-01/PLC-24) (#935)",
-   "feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)",
-   "feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)",
-   "feat(simulador): lista de produtos recentes na busca do simulador (#961)",
-   "docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)"
+   "fix(carrinho): permite trocar de orçamento pelo teclado (#978)",
+   "infra: prova de restore do banco com script repetível e runbook (#975)",
+   "chore(qa): registra o bloqueio de fatura do Actions e o custo real por PR (QA-39) (#976)",
+   "docs(pendencias): registra o bloqueio da importacao em massa de produtos (#967)",
+   "chore(docs): corrige as medicoes de PLB-23 e PLB-13 contra producao (#974)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

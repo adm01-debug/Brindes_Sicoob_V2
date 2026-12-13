@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1ef18ed86e6d31a8a437fc717bca08d42d27a74",
+  "commit": "6b8fb885948793f6e5246e6d7d99e314ed12b65e",
   "branch": "main",
-  "data_commit": "2026-12-13T15:48:08Z",
+  "data_commit": "2026-12-13T17:57:56Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b8fb88",
+    "data": "2026-12-13",
+    "assunto": "fix(carrinho): permite trocar de orçamento pelo teclado (#978)"
+   },
+   {
+    "sha": "f140bd4",
+    "data": "2026-12-13",
+    "assunto": "infra: prova de restore do banco com script repetível e runbook (#975)"
+   },
+   {
+    "sha": "6759f17",
+    "data": "2026-12-13",
+    "assunto": "chore(qa): registra o bloqueio de fatura do Actions e o custo real por PR (QA-39) (#976)"
+   },
+   {
+    "sha": "c9af648",
+    "data": "2026-12-13",
+    "assunto": "docs(pendencias): registra o bloqueio da importacao em massa de produtos (#967)"
+   },
+   {
+    "sha": "14cb02f",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): corrige as medicoes de PLB-23 e PLB-13 contra producao (#974)"
+   },
+   {
+    "sha": "5e8112f",
+    "data": "2026-12-13",
+    "assunto": "feat(sicoob): tela de conciliacao da competencia de verbas (PLA-T088) (#971)"
+   },
+   {
+    "sha": "aabcf58",
+    "data": "2026-12-13",
+    "assunto": "fix(docs): DOC-54 alinha o workflow de pedidos com o codigo e o banco (#970)"
+   },
+   {
+    "sha": "6f45125",
+    "data": "2026-12-13",
+    "assunto": "docs(branches): auditoria byte a byte das 13 branches sem PR e limpeza com tag de arquivo (#969)"
+   },
    {
     "sha": "e1ef18e",
     "data": "2026-12-13",
@@ -91,57 +131,17 @@
     "sha": "ddd90fd",
     "data": "2026-12-13",
     "assunto": "fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)"
-   },
-   {
-    "sha": "50b11e7",
-    "data": "2026-12-13",
-    "assunto": "fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)"
-   },
-   {
-    "sha": "de0bfdb",
-    "data": "2026-12-13",
-    "assunto": "fix(bi): categoria das tendencias setoriais sai do resolver unico do BI (#949)"
-   },
-   {
-    "sha": "14a78ba",
-    "data": "2026-12-13",
-    "assunto": "fix(inventario): resolve o nome da edge passado por constante (#947)"
-   },
-   {
-    "sha": "039b950",
-    "data": "2026-12-13",
-    "assunto": "docs(branches): prova byte a byte de que 9 branches orfas ja estao na main (#948)"
-   },
-   {
-    "sha": "96f7a1b",
-    "data": "2026-12-13",
-    "assunto": "docs(lacunas): reclassifica itens do indice 11-29 medidos em producao (13/12) (#946)"
-   },
-   {
-    "sha": "2b602b9",
-    "data": "2026-12-13",
-    "assunto": "fix(filtros): aplica \"Tiragem Minima\" na pagina /filtros (FE-020) (#944)"
-   },
-   {
-    "sha": "493dc9c",
-    "data": "2026-12-13",
-    "assunto": "fix(orcamento): aceita ?produto= na pre-carga do novo orcamento (FE-087) (#945)"
-   },
-   {
-    "sha": "ed8d8a9",
-    "data": "2026-12-13",
-    "assunto": "fix(bi): exige segredo de 16 caracteres para o link publico do dossie (VAR-224) (#943)"
    }
   ],
-  "arquivos_mudados_7d": 1212,
+  "arquivos_mudados_7d": 1224,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 354
+    "mudancas": 353
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 134
+    "mudancas": 136
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "pasta": "src/components/quotes",
@@ -192,14 +192,14 @@
     "mudancas": 41
    },
    {
-    "pasta": "src/components/compare",
+    "pasta": "src/components/simulator",
     "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 78
+    "mudancas": 80
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -222,12 +222,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5985,
-  "arquivos_codigo": 3719,
-  "linhas_codigo": 576658,
+  "arquivos_total": 5990,
+  "arquivos_codigo": 3722,
+  "linhas_codigo": 577409,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 317,
   "migrations": 717,
   "cron_jobs": 48,
-  "testes": 1241,
+  "testes": 1243,
   "workflows": 21,
-  "scripts": 140,
-  "docs_md": 991
+  "scripts": 141,
+  "docs_md": 993
  },
  "por_pasta": {
   "docs/execucao": {
@@ -611,8 +611,8 @@
    "linhas": 89
   },
   "scripts/db": {
-   "arquivos": 12,
-   "linhas": 4609
+   "arquivos": 13,
+   "linhas": 4831
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 219,
-   "linhas": 58240
+   "linhas": 58435
   },
   "src/routes": {
    "arquivos": 9,
@@ -860,7 +860,7 @@
   },
   "src/services": {
    "arquivos": 40,
-   "linhas": 5764
+   "linhas": 5864
   },
   "src/stores": {
    "arquivos": 6,
@@ -924,7 +924,11 @@
   },
   "tests/components": {
    "arquivos": 246,
-   "linhas": 37498
+   "linhas": 37524
+  },
+  "tests/constants": {
+   "arquivos": 1,
+   "linhas": 156
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -1055,8 +1059,8 @@
    "linhas": 43
   },
   "tests/sicoob": {
-   "arquivos": 11,
-   "linhas": 697
+   "arquivos": 12,
+   "linhas": 749
   },
   "tests/sicoob-frete-tarifa-real-plb09.test.ts": {
    "arquivos": 1,
@@ -1201,6 +1205,10 @@
    "linhas": 789
   },
   {
+   "arquivo": "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+   "linhas": 767
+  },
+  {
    "arquivo": "src/pages/sicoob/SicoobInvitationsPage.tsx",
    "linhas": 758
   },
@@ -1215,15 +1223,11 @@
   {
    "arquivo": "src/components/security/SecurityDashboardSections.tsx",
    "linhas": 737
-  },
-  {
-   "arquivo": "src/hooks/useCommercialIntelligence.ts",
-   "linhas": 727
   }
  ],
  "qualidade": {
   "any": 510,
-  "console_log": 526,
+  "console_log": 533,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

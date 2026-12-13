@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e1ef18ed86` · branch `main` · 2026-12-13 16:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b8fb88594` · branch `main` · 2026-12-13 18:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1541,7 +1541,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `rejected` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +16 |
 | `status` | `rejected_singular` | compara | `src/components/quotes/QuoteApprovalNotes.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx` |
 | `status` | `revision` | compara | `src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/sicoob/orders/OrderPilotApprovalsTab.tsx` |
-| … +149 linhas — lista completa em `context.json` | | | |
+| … +150 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -6042,6 +6042,12 @@ _nenhum item encontrado_
 | Runtime sem suporte a fetch. | `scripts/db/supabase-sql-client.mjs` |
 | SUPABASE_ACCESS_TOKEN não definido. | `scripts/db/supabase-sql-client.mjs` |
 | SUPABASE_DB_URL inválida. | `scripts/db/supabase-sql-client.mjs` |
+| docker ${args[0]} falhou (exit ${result.status}): ${detail} | `scripts/db/test-restore.mjs` |
+| nenhuma contagem lida de ${label} | `scripts/db/test-restore.mjs` |
+| o Postgres descartável não ficou pronto | `scripts/db/test-restore.mjs` |
+| pg_restore falhou (exit ${result.status}): ${stderr.slice(-400)} | `scripts/db/test-restore.mjs` |
+| restore parcial: nenhuma tabela em public (exit ${result.status})\n${sample} | `scripts/db/test-restore.mjs` |
+| versão de servidor inesperada: ${out.trim()} | `scripts/db/test-restore.mjs` |
 | Falha ao listar funções após a publicação. | `scripts/deploy/publicar-funcoes.mjs` |
 | Funções não publicadas:  | `scripts/deploy/publicar-funcoes.mjs` |
 | Informe --projeto (ou SUPABASE_PROJECT_ID). | `scripts/deploy/publicar-funcoes.mjs` |
@@ -6202,13 +6208,7 @@ _nenhum item encontrado_
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Falha ao atualizar cache | `src/components/admin/connections/RefreshFromDbButton.tsx` |
-| Tempo esgotado | `src/components/admin/connections/RetestButton.tsx` |
-|              className= | `src/components/admin/connections/SaveSecretConfirmDialog.tsx` |
-|        className={cn(          | `src/components/admin/connections/SecretErrorAlert.tsx` |
-|  aria-live= | `src/components/admin/connections/SecretField.tsx` |
-|  className= | `src/components/admin/connections/SecretField.tsx` |
-|  aria-live= | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1202 linhas — lista completa em `context.json` | |
+| … +1208 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6320,7 +6320,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8898 testes em 1024 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8918 testes em 1026 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6477,6 +6477,7 @@ _nenhum item encontrado_
 | `tests/components/SellerBitrixMapPanel.test.tsx` | 13 | parseSellerBitrixInput · normaliza e-mail e ID válidos, sem cor · aceita cor hexadecimal válida · recusa cor fora do formato hexadecimal … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
 | `tests/components/sicoob/OrderInvoicesTab.amount.test.ts` | 13 | parseAmountBR · lê milhar sem decimais como milhar · lê o separador decimal correto · lê milhar no formato US com centavos … |
+| `tests/constants/order-status-transitions.test.ts` | 13 | workflow principal (orders) — src/constants/orders.ts · percorre a cadeia completa até concluido · recusa pular etapa · permite a devolução para correção e o cancelamento em qualquer etapa ativa … |
 | `tests/hooks/useAutoSave.test.tsx` | 13 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
 | `tests/hooks/useConnectionTester.test.tsx` | 13 | webhook_outbound · useConnectionTester · Timeout: preserva error_kind, timeout_ms, latency e dispara toast  · Network error: kind preservado e toast  … |
 | `tests/hooks/useProductMatch-gaps.test.ts` | 13 | FIX 1: useSupplierComparison — price zero guard · should not produce Infinity when base product price is 0 · FIX 2: name similarity edge cases · should NOT match empty-named products as complementary … |
@@ -6623,8 +6624,7 @@ _nenhum item encontrado_
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
-| `tests/integration/discountApprovalFlow.test.ts` | 9 | E2E: Vendedor solicita aprovação de desconto · confirma pedido, status e histórico em uma RPC e só então notifica admins · retorna false se não houver usuário autenticado · não envia notificação se nenhum admin existir … |
-| … +724 linhas — lista completa em `context.json` | | |
+| … +726 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

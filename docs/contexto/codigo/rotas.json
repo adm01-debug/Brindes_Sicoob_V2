@@ -3597,6 +3597,7 @@
     "get_sicoob_access_state",
     "list_sicoob_approval_delegate_candidates",
     "pa_budget_close_competence",
+    "pa_budget_reconcile",
     "revoke_sicoob_approval_delegation",
     "salvar_verba_pa",
     "sicoob_budget_close_blockers",
@@ -3620,7 +3621,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -4068,6 +4069,7 @@
    "rpcs": [
     "cooperativa_verba_distribuida",
     "pa_budget_close_competence",
+    "pa_budget_reconcile",
     "salvar_verba_pa",
     "sicoob_budget_close_blockers"
    ],
@@ -8203,6 +8205,7 @@
     "cooperativa_verba_distribuida",
     "get_sicoob_access_state",
     "pa_budget_close_competence",
+    "pa_budget_reconcile",
     "salvar_verba_pa",
     "sicoob_budget_close_blockers"
    ],
@@ -8219,7 +8222,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
