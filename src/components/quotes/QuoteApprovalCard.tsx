@@ -21,6 +21,9 @@ interface QuoteApprovalCardProps {
   deliveryTime?: string | null;
   shippingCost?: number | null;
   notes?: string | null;
+  response?: "approved" | "rejected" | null;
+  responseNotes?: string | null;
+  seller?: PublicQuoteApproval["seller"];
 }
 
 const PUBLIC_STATUS_LABELS: Record<string, string> = {
@@ -76,9 +79,40 @@ function CommercialTerms({ paymentTerms, deliveryTime, shippingCost, notes }: Pi
   );
 }
 
+/** EDG-29: devolve ao cliente a observação que ele mesmo registrou ao responder. */
+function ResponseBlock({ isResponded, response, responseNotes }: Pick<QuoteApprovalCardProps, "isResponded" | "response" | "responseNotes">) {
+  if (!isResponded) return null;
+  if (!response && !responseNotes) return null;
+  const label = response === "approved" ? "aprovado" : response === "rejected" ? "recusado" : "registrada";
+  return (
+    <div className="rounded-lg border p-4 text-sm" aria-label="Sua resposta">
+      <p className="font-medium">Sua resposta: {label}</p>
+      {responseNotes && <p className="mt-1 text-muted-foreground">{responseNotes}</p>}
+    </div>
+  );
+}
+
+/** EDG-29: contato comercial do vendedor da PA que montou o orçamento. */
+function SellerContactBlock({ seller }: Pick<QuoteApprovalCardProps, "seller">) {
+  if (!seller) return null;
+  if (!seller.name && !seller.email && !seller.phone) return null;
+  return (
+    <div className="rounded-lg bg-muted/50 p-4 text-sm" aria-label="Contato do vendedor">
+      <p className="font-medium">Fale com quem montou este orçamento</p>
+      {seller.name && <p className="text-muted-foreground">{seller.name}</p>}
+      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+        {seller.email && <a className="underline underline-offset-2" href={`mailto:${seller.email}`}>{seller.email}</a>}
+        {seller.phone && (
+          <a className="underline underline-offset-2" href={`tel:${seller.phone.replace(/[^\d+]/g, "")}`}>{seller.phone}</a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function QuoteApprovalCard(props: QuoteApprovalCardProps) {
   const { quoteNumber, clientName, total, validUntil, status, onApprove, onReject, isResponded,
-    items, paymentTerms, deliveryTime, shippingCost, notes } = props;
+    items, paymentTerms, deliveryTime, shippingCost, notes, response, responseNotes, seller } = props;
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
@@ -104,6 +138,8 @@ export function QuoteApprovalCard(props: QuoteApprovalCardProps) {
             <Clock className="h-4 w-4" /> Válido até {new Date(validUntil).toLocaleDateString("pt-BR")}
           </p>
         )}
+        <ResponseBlock isResponded={isResponded} response={response} responseNotes={responseNotes} />
+        <SellerContactBlock seller={seller} />
         {!isResponded && (onApprove || onReject) && (
           <div className="grid grid-cols-2 gap-3 pt-2">
             <Button variant="outline" onClick={onReject} className="border-destructive/50 text-destructive hover:bg-destructive/10">
