@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 718,
+ "migrations": 719,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -104,6 +104,7 @@
  "views": [
   "catalog_marketing_term_usage",
   "sicoob_budget_audit",
+  "sicoob_order_artwork_version_changes",
   "sicoob_order_settlement_audit",
   "telemetry_query_performance",
   "v_color_hierarchy",
@@ -36549,12 +36550,33 @@
      "default": "true",
      "ref": null
     },
+    "mockup_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "order_id": {
      "tipo": "uuid",
      "nn": true,
      "pk": false,
      "default": null,
      "ref": "sicoob_orders"
+    },
+    "personalization_snapshot": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sicoob_order_item_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "status": {
      "tipo": "text",
@@ -36592,13 +36614,23 @@
      "unico": false
     },
     {
+     "nome": "idx_fk_sicoob_order_artwork_versions_mockup_fkey",
+     "colunas": "mockup_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_sicoob_order_artwork_item",
+     "colunas": "sicoob_order_item_id, version DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_sicoob_order_artwork_order",
      "colunas": "order_id, version DESC",
      "unico": false
     },
     {
-     "nome": "ux_sicoob_order_artwork_latest",
-     "colunas": "order_id",
+     "nome": "ux_sicoob_order_artwork_latest_scope",
+     "colunas": "order_id, COALESCE(sicoob_order_item_id, order_id",
      "unico": true
     },
     {
@@ -36610,7 +36642,9 @@
    "fks": [
     "created_by->auth",
     "decided_by->auth",
-    "order_id->sicoob_orders"
+    "mockup_id->generated_mockups",
+    "order_id->sicoob_orders",
+    "sicoob_order_item_id->sicoob_order_items"
    ],
    "criada_em": "20260912180000_sicoob_finance_artwork.sql",
    "colunas_types": {
@@ -36624,7 +36658,10 @@
     "id": "string",
     "identity_snapshot": "Json",
     "is_latest": "boolean",
+    "mockup_id": "string | null",
     "order_id": "string",
+    "personalization_snapshot": "Json | null",
+    "sicoob_order_item_id": "string | null",
     "status": "string",
     "version": "number"
    },
@@ -37705,8 +37742,9 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
+    "sicoob-document-ingest",
     "sicoob-reorder"
    ],
    "triggers": [

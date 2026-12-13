@@ -15338,7 +15338,7 @@
     "OrderPilotApprovalsTab"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 282,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useOrderPilotApprovals"
@@ -16393,7 +16393,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 158,
    "orfao": false
   },
   {

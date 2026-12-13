@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2480,
- "arestas": 10220,
+ "nos": 2481,
+ "arestas": 10222,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -45,11 +45,11 @@
    "importado_por": 173
   },
   {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 157
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 158
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
+   "arquivo": "src/components/ui/dialog.tsx",
    "importado_por": 157
   },
   {
@@ -302,6 +302,19 @@
   "docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_filtros_20261013.cjs",
   "docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py",
   "docs/execucao/revisao-plano-20261001/reproduzir-status-fora-escopo.py",
+  "docs/historico/scripts-revisao/gerar-benchmark.py",
+  "docs/historico/scripts-revisao/gerar-matriz.py",
+  "docs/historico/scripts-revisao/gerar-plano-150-20260927.py",
+  "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py",
+  "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py",
+  "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py",
+  "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx",
+  "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
+  "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
+  "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
+  "docs/historico/scripts-revisao/simular-lacunas.mjs",
+  "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
+  "docs/historico/scripts-revisao/simular-status-20260927.py",
   "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/edge/copilot-analyze.index.ts",
   "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/edge/copilot-quote-context.index.ts",
   "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/edge/copilot-suggest.index.ts",

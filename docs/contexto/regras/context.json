@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95c1ee0a6efea6daf2e5acbd53f9595e1aa9d949",
+  "sha": "1fba415d50f1794ceda561e9a16e498120392df0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 19:41 UTC",
-  "files_total": 5990,
-  "code_files": 4484,
-  "code_lines": 653972
+  "generated_at": "2026-12-13 20:26 UTC",
+  "files_total": 5996,
+  "code_files": 4489,
+  "code_lines": 654835
  },
  "version": "1.3.2",
- "facts_hash": "940c0f1b77a0d5cc",
+ "facts_hash": "06397edc4011b059",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1784,
+   ".ts": 1788,
    ".tsx": 1675,
-   ".sql": 814,
+   ".sql": 815,
    ".mjs": 173,
    ".py": 76,
    ".cjs": 7,
@@ -21495,6 +21495,27 @@
       "fk": "",
       "generated": "",
       "src": "supabase/schema-baseline.sql"
+     },
+     {
+      "name": "mockup_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "personalization_snapshot",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sicoob_order_item_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -28096,6 +28117,126 @@
      },
      {
       "name": "verba_total",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "sicoob_order_artwork_version_changes": {
+    "columns": [
+     {
+      "name": "created_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "file_changed",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "has_previous",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "is_latest",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "mockup_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "order_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "previous_file_sha256",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "previous_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "previous_personalization_snapshot",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "previous_status",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "previous_version",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sicoob_order_item_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "specification_changed",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "version",
       "type": "number | null",
       "fk": "",
       "generated": "",
@@ -46043,27 +46184,6 @@
      "v_artwork"
     ]
    },
-   "create_sicoob_order_artwork_version": {
-    "args": "p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_artwork_id uuid; v_existing public.sicoob_order_artwork_versions%ROWTYPE; v_version integer; v_order_status text; BEGIN IF auth.jwt() ->> 'role' IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'O registro da arte exige o verificador interno.'; END IF; IF p_actor_id IS NULL OR NOT public.sicoob_actor_can_manage_fulfillment(p_actor_id, p_order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Você não pode enviar arte para este pedido.'; END IF; IF p_file_path NOT LIKE p_order_id::text || '/artwork/%' OR p_file_sha256 !~ '^[0-9a-f]{64}$' OR jsonb_typeof(p_identity_snapshot) IS DISTINCT FROM 'object' OR p_identity_snapshot ->> 'bucket …",
-    "raises": [],
-    "tables": [
-     "p_actor_id",
-     "p_file_path",
-     "p_file_sha256",
-     "sicoob_order_artwork_versions",
-     "sicoob_orders",
-     "v_artwork_id",
-     "v_existing",
-     "v_order_status",
-     "v_version"
-    ]
-   },
    "protect_sicoob_order_artwork_version": {
     "args": "",
     "returns": "trigger",
@@ -49778,6 +49898,27 @@
      "v_competence",
      "v_limit",
      "v_pa_id"
+    ]
+   },
+   "create_sicoob_order_artwork_version": {
+    "args": "p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_artwork_id uuid; v_existing public.sicoob_order_artwork_versions%ROWTYPE; v_version integer; v_order_status text; BEGIN IF auth.jwt() ->> 'role' IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'O registro da arte exige o verificador interno.'; END IF; IF p_actor_id IS NULL OR NOT public.sicoob_actor_can_manage_fulfillment(p_actor_id, p_order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Você não pode enviar arte para este pedido.'; END IF; IF p_file_path NOT LIKE p_order_id::text || '/artwork/%' OR p_file_sha256 !~ '^[0-9a-f]{64}$' OR jsonb_typeof(p_identity_snapshot) IS DISTINCT FROM 'object' OR p_identity_snapshot ->> 'bucket …",
+    "raises": [],
+    "tables": [
+     "p_actor_id",
+     "p_file_path",
+     "p_file_sha256",
+     "sicoob_order_artwork_versions",
+     "sicoob_orders",
+     "v_artwork_id",
+     "v_existing",
+     "v_order_status",
+     "v_version"
     ]
    },
    "apply_local_quote_approval_response_core_20261013": {
@@ -55432,6 +55573,30 @@
     "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    },
    {
+    "name": "idx_sicoob_order_artwork_item",
+    "table": "sicoob_order_artwork_versions",
+    "columns": "sicoob_order_item_id, version DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "name": "idx_fk_sicoob_order_artwork_versions_mockup_fkey",
+    "table": "sicoob_order_artwork_versions",
+    "columns": "mockup_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "name": "ux_sicoob_order_artwork_latest_scope",
+    "table": "sicoob_order_artwork_versions",
+    "columns": "order_id, COALESCE(sicoob_order_item_id, order_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
     "name": "admin_audit_log_default_action_idx",
     "table": "admin_audit_log_default",
     "columns": "action",
@@ -60498,6 +60663,10 @@
    "sicoob_order_settlement_audit": {
     "body": "WITH faturamento AS ( SELECT i.order_id, SUM(COALESCE(i.amount, 0)) AS valor_faturado FROM public.sicoob_order_invoices i GROUP BY i.order_id ), pagamento AS ( SELECT p.order_id, SUM(CASE WHEN p.status = 'paid' THEN p.amount ELSE 0 END) AS valor_pago, SUM(CASE WHEN p.status IN ('pending', 'overdue') THEN p.amount ELSE 0 END) AS valor_pendente FROM public.sicoob_order_payments p GROUP BY p.order_id ), recebimento AS ( SELECT oi.order_id, SUM(a.quantity) AS quantidade_alocada, SUM(a.received_quantity) AS quantidade_recebida, SUM(a.damaged_quantity) AS quantidade_avariada, SUM(a.missing_quantity) …",
     "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   "sicoob_order_artwork_version_changes": {
+    "body": "SELECT cur.id, cur.order_id, cur.sicoob_order_item_id, cur.version, cur.status, cur.is_latest, cur.mockup_id, prev.id AS previous_id, prev.version AS previous_version, prev.status AS previous_status, prev.file_sha256 AS previous_file_sha256, prev.personalization_snapshot AS previous_personalization_snapshot, (prev.id IS NOT NULL) AS has_previous, (prev.id IS NOT NULL AND prev.file_sha256 IS DISTINCT FROM cur.file_sha256) AS file_changed, ( prev.id IS NOT NULL AND prev.personalization_snapshot IS DISTINCT FROM cur.personalization_snapshot ) AS specification_changed, cur.created_at FROM public.s …",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
    }
   },
   "sources": [
@@ -61220,6 +61389,7 @@
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+   "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -70647,6 +70817,54 @@
     "objkind": "function",
     "roles": "PUBLIC, anon",
     "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_artwork_version_changes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "protect_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "require_sicoob_artwork_before_production",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
    }
   ],
   "raises": [
@@ -72794,8 +73012,10 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "sicoob_order_artwork_version_changes",
      "sicoob_order_artwork_versions",
      "sicoob_order_invoices",
+     "sicoob_order_items",
      "sicoob_order_payments",
      "system_settings",
      "user_onboarding",
@@ -72861,8 +73081,10 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_budget_audit",
+     "sicoob_order_artwork_version_changes",
      "sicoob_order_artwork_versions",
      "sicoob_order_invoices",
+     "sicoob_order_items",
      "sicoob_order_payments",
      "sicoob_order_settlement_audit",
      "sicoob_orders",
@@ -77183,7 +77405,8 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "sicoob_document_registry"
+     "sicoob_document_registry",
+     "sicoob_order_items"
     ],
     "env": [
      "SICOOB_MALWARE_SCANNER_TOKEN",
@@ -82298,8 +82521,8 @@
   },
   {
    "module": "docs",
-   "files": 41,
-   "lines": 7017,
+   "files": 59,
+   "lines": 9136,
    "tables": [
     "copilot_contacts",
     "copilot_conversations",
@@ -82322,6 +82545,18 @@
     "sicoob_relatorio_20261013.py: ler, gravar_csv, url, link, cell",
     "sicoob_simular_rls_20261013.py: executar, sql",
     "reproduzir-status-fora-escopo.py: run, sql",
+    "gerar-matriz.py: _historical_excepthook, _garantir_commit, ler_json, gravar_json, link_fonte",
+    "gerar-plano-150-20260927.py: tabela_csv",
+    "gerar-revisao-2026-09-12.py: _garantir_commit, ler, salvar, sha, texto_celula, referencia",
+    "gerar-revisao-2026-09-24.py: _historical_excepthook, ler_json, salvar_json, escrever_csv",
+    "gerar-revisao-2026-09-27.py: _historical_excepthook, ler, gravar, csv_gravar, _garantir_commit",
+    "simular-lacunas-orcamento-20260928.py: command, sql, salvar",
+    "simular-pendencias-2026-09-12.py: _require_docker, comando, sql, consulta, novo_pedido, preparar",
+    "simular-status-20260927.py: _require_docker, sql",
+    "vitest-lacunas-20260927.config.ts: defineConfig",
+    "vitest-lacunas-20260928.config.ts: defineConfig",
+    "vitest-pendencias-2026-09-12.config.ts: mergeConfig",
+    "vitest-rascunhos-20260924.config.ts: defineConfig",
     "useCopilotQuote.ts: CooperaField, CooperaState, QuoteContext, SuggestedProduct, UseCopilotQuoteReturn, useCopilotQuote",
     "validar-plano.py: carregar, exigir, visitar, ancestrais"
    ],
@@ -82334,19 +82569,30 @@
     "comparar-tipos.cjs: Compara o contrato TypeScript do snapshot com os metadados reais da API."
    ],
    "deps": [
+    "@tanstack/react-query",
+    "@testing-library/react",
     "child_process",
     "fs",
     "https:",
+    "node:assert",
     "node:fs",
     "node:path",
+    "node:url",
+    "node:vm",
     "path",
     "react",
     "sonner",
+    "typescript",
+    "vitest",
     "vm"
    ],
    "imports_modules": [
     "home",
-    "src/lib"
+    "src/components",
+    "src/hooks",
+    "src/lib",
+    "src/services",
+    "src/stores"
    ],
    "file_list": [
     "docs/execucao/auditoria-20260922/auditar-wrappers.cjs",
@@ -82384,6 +82630,24 @@
     "docs/execucao/evidencias/sicoob_rodada_20260916c.sql",
     "docs/execucao/evidencias/sicoob_seguranca_rls_20260916.sql",
     "docs/execucao/revisao-plano-20261001/reproduzir-status-fora-escopo.py",
+    "docs/historico/scripts-revisao/gerar-benchmark.py",
+    "docs/historico/scripts-revisao/gerar-matriz.py",
+    "docs/historico/scripts-revisao/gerar-plano-150-20260927.py",
+    "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py",
+    "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py",
+    "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py",
+    "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx",
+    "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
+    "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+    "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
+    "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
+    "docs/historico/scripts-revisao/simular-lacunas.mjs",
+    "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
+    "docs/historico/scripts-revisao/simular-status-20260927.py",
+    "docs/historico/scripts-revisao/vitest-lacunas-20260927.config.ts",
+    "docs/historico/scripts-revisao/vitest-lacunas-20260928.config.ts",
+    "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts",
+    "docs/historico/scripts-revisao/vitest-rascunhos-20260924.config.ts",
     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/e003-baseline/queries.sql",
     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/edge/copilot-analyze.index.ts",
@@ -82394,8 +82658,8 @@
   },
   {
    "module": "e2e",
-   "files": 157,
-   "lines": 12640,
+   "files": 159,
+   "lines": 12749,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -82407,6 +82671,7 @@
     "test-user.ts: getTestUserEmail, getTestUserPassword, getTestPrefix, e2eScope, e2eName, isE2eName",
     "_mocks.ts: mockEdgeFunctionFailure, mockExternalDbOffline, mockCrmBridgeOffline, mockBitrixWebhookFail, mockAllEdgeFunctions5xx, mockSessionExpired",
     "auth.ts: LoginCreds, Role, loginViaUI, loginAs, logout, expectAuthenticated",
+    "cart-public-mock.ts: envProductionUrl, projectRefOf, fakeSession, installFakeSession, LONG_LIST_LENGTH, ACTIVE_CART_ITEMS",
     "catalog-fixture.ts: installCatalogFixture",
     "cleanup-client.ts: CleanupResponse, CleanupConfig, loadCleanupConfig, RetryPolicy, loadRetryPolicy, PurgeOpts",
     "crm-company-fixture.ts: CrmCompany, SeededCart, fetchFirstCrmCompany, ensureSeededCart",
@@ -82448,6 +82713,7 @@
     "e2e/admin-verbas-audit.spec.ts",
     "e2e/audit-validation.spec.ts",
     "e2e/auth.spec.ts",
+    "e2e/carrinho-320px-teclado.spec.ts",
     "e2e/cart-scroll-janela-baixa.spec.ts",
     "e2e/discount-approval.spec.ts",
     "e2e/editor-permissions.spec.ts",
@@ -82518,11 +82784,10 @@
     "e2e/flows/p0/08-password-recovery.spec.ts",
     "e2e/flows/p0/_mocks.ts",
     "e2e/helpers/auth.ts",
+    "e2e/helpers/cart-public-mock.ts",
     "e2e/helpers/catalog-fixture.ts",
     "e2e/helpers/cleanup-client.ts",
-    "e2e/helpers/crm-company-fixture.ts",
-    "e2e/helpers/e2e-resources.ts",
-    "e2e/helpers/evidence.ts"
+    "e2e/helpers/crm-company-fixture.ts"
    ]
   },
   {
@@ -82542,8 +82807,8 @@
   },
   {
    "module": "scripts",
-   "files": 199,
-   "lines": 46284,
+   "files": 181,
+   "lines": 44166,
    "tables": [
     "a",
     "admin_audit_log",
@@ -82621,7 +82886,6 @@
     "@playwright/test",
     "@supabase/supabase-js",
     "@tanstack/react-query",
-    "@testing-library/react",
     "axe-core",
     "braces",
     "child_process",
@@ -82640,10 +82904,10 @@
     "node:events",
     "node:fs",
     "node:module",
-    "node:os"
+    "node:os",
+    "node:path"
    ],
    "imports_modules": [
-    "(raiz)",
     "_shared",
     "lib/pid-lock",
     "lib/pid-lock.mjs",
@@ -82654,8 +82918,6 @@
     "src/lib",
     "src/pages",
     "src/routes",
-    "src/services",
-    "src/stores",
     "src/types",
     "src/views"
    ],
@@ -82782,7 +83044,7 @@
   {
    "module": "src/components",
    "files": 1197,
-   "lines": 181175,
+   "lines": 181275,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83131,7 +83393,7 @@
   {
    "module": "src/hooks",
    "files": 349,
-   "lines": 53023,
+   "lines": 53094,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -83223,6 +83485,7 @@
     "seller_discount_limits",
     "sicoob_approval_requests",
     "sicoob_delivery_receipt_events",
+    "sicoob_order_artwork_version_changes",
     "sicoob_order_artwork_versions",
     "sicoob_order_history",
     "sicoob_order_incident_events",
@@ -83409,7 +83672,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14417,
+   "lines": 14461,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -83433,8 +83696,8 @@
   },
   {
    "module": "src/lib",
-   "files": 194,
-   "lines": 25433,
+   "files": 195,
+   "lines": 25554,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -84292,7 +84555,7 @@
   {
    "module": "supabase/functions",
    "files": 268,
-   "lines": 45926,
+   "lines": 45951,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -84564,8 +84827,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 718,
-   "lines": 68481,
+   "files": 719,
+   "lines": 68787,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -84682,8 +84945,8 @@
   },
   {
    "module": "tests",
-   "files": 985,
-   "lines": 118802,
+   "files": 986,
+   "lines": 118888,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -87236,6 +87499,11 @@
      "src/pages/sicoob/GestorAuditPage.tsx"
     ]
    },
+   "sicoob_order_artwork_version_changes": {
+    "select": [
+     "src/hooks/orders/extensions/useOrderPilotApprovals.ts"
+    ]
+   },
    "sicoob_order_artwork_versions": {
     "select": [
      "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
@@ -87288,9 +87556,11 @@
    },
    "sicoob_order_items": {
     "select": [
+     "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
      "src/hooks/sicoob/useAIOrderPredictor.ts",
      "src/pages/sicoob/reports/SicoobKpiPage.tsx",
      "src/services/sicoob/orderService.ts",
+     "supabase/functions/sicoob-document-ingest/index.ts",
      "supabase/functions/sicoob-reorder/index.ts"
     ]
    },
@@ -89075,11 +89345,14 @@
    "sicoob_invitation_events": [
     "invitation_id"
    ],
-   "sicoob_order_artwork_versions": [
-    "feedback",
-    "file_path",
+   "sicoob_order_artwork_version_changes": [
+    "has_previous",
     "id",
-    "identity_snapshot",
+    "order_id",
+    "previous_file_sha256",
+    "previous_personalization_snapshot"
+   ],
+   "sicoob_order_artwork_versions": [
     "is_latest",
     "order_id",
     "status",
@@ -89132,6 +89405,7 @@
     "personalization_snapshot",
     "product_id",
     "product_name",
+    "product_sku",
     "quantity",
     "size_code",
     "unit_price",
@@ -90402,10 +90676,10 @@
    ],
    "VITE_SUPABASE_URL": [
     "e2e/audit-validation.spec.ts",
-    "e2e/cart-scroll-janela-baixa.spec.ts",
     "e2e/editor-permissions.spec.ts",
     "e2e/flows/20-all-features-smoke.spec.ts",
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
+    "e2e/helpers/cart-public-mock.ts",
     "e2e/validate-supabase-target.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/check-edge-functions-health.mjs",
@@ -94545,6 +94819,26 @@
     "msg": "Módulo local ausente: "
    },
    {
+    "file": "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
+    "msg": "quota-sintetica"
+   },
+   {
+    "file": "docs/historico/scripts-revisao/simular-lacunas.mjs",
+    "msg": "Dependência não simulada: ${nome}"
+   },
+   {
+    "file": "docs/historico/scripts-revisao/simular-lacunas.mjs",
+    "msg": "Rede proibida nesta simulação"
+   },
+   {
+    "file": "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
+    "msg": "PostgreSQL descartável não iniciou"
+   },
+   {
+    "file": "docs/historico/scripts-revisao/simular-status-20260927.py",
+    "msg": "PostgreSQL descartável não iniciou."
+   },
+   {
     "file": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
     "msg": "Erro ao gerar contexto de orçamento. Tente novamente."
    },
@@ -95343,26 +95637,6 @@
    {
     "file": "scripts/release/gerar-manifesto-ambientes.mjs",
     "msg": "verify-supabase-functions-published.mjs sem requiredFunctions"
-   },
-   {
-    "file": "scripts/revisao/rascunhos-20260924.cenarios.tsx",
-    "msg": "quota-sintetica"
-   },
-   {
-    "file": "scripts/revisao/simular-lacunas.mjs",
-    "msg": "Dependência não simulada: ${nome}"
-   },
-   {
-    "file": "scripts/revisao/simular-lacunas.mjs",
-    "msg": "Rede proibida nesta simulação"
-   },
-   {
-    "file": "scripts/revisao/simular-pendencias-2026-09-12.py",
-    "msg": "PostgreSQL descartável não iniciou"
-   },
-   {
-    "file": "scripts/revisao/simular-status-20260927.py",
-    "msg": "PostgreSQL descartável não iniciou."
    },
    {
     "file": "scripts/supabase_snapshot/test_snapshot.py",
@@ -120972,6 +121246,11 @@
     "value": "'Nenhuma baixa registrada.'"
    },
    {
+    "file": "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
+    "name": "WHOLE_ORDER_SCOPE",
+    "value": "\"__order__\""
+   },
+   {
     "file": "src/components/simulator/wizard/StepProduct.tsx",
     "name": "ITEM_HEIGHT",
     "value": "100"
@@ -129059,6 +129338,12 @@
     "field": "status",
     "value": "pending",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
+    "field": "status",
+    "value": "approved",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/quotes/quoteTypes.ts",
@@ -142713,6 +142998,22 @@
   ],
   "tests": [
    {
+    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "Regressões das lacunas S07–S09, com dependências simuladas"
+   },
+   {
+    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "S07: agrega duas linhas antes de comparar com o estoque da variante"
+   },
+   {
+    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "S08: update com zero linhas afetadas é tratado como falha"
+   },
+   {
+    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "S09: reset de logout limpa o escopo, memória e armazenamento"
+   },
+   {
     "file": "e2e/admin-conexoes-credentials-active-products.spec.ts",
     "name": "Admin Conexões — credenciais preenchidas → cards ativos + produtos reais (E2E)"
    },
@@ -142807,6 +143108,18 @@
    {
     "file": "e2e/auth.spec.ts",
     "name": "rejeita credenciais inválidas e permanece em /login"
+   },
+   {
+    "file": "e2e/carrinho-320px-teclado.spec.ts",
+    "name": "Carrinho em 320 px e por teclado"
+   },
+   {
+    "file": "e2e/carrinho-320px-teclado.spec.ts",
+    "name": "em 320 px o painel cabe na tela e não cria rolagem horizontal"
+   },
+   {
+    "file": "e2e/carrinho-320px-teclado.spec.ts",
+    "name": "abre com Enter e troca de orçamento pelo teclado"
    },
    {
     "file": "e2e/cart-scroll-janela-baixa.spec.ts",
@@ -144055,22 +144368,6 @@
    {
     "file": "e2e/routes/sicoob/vendas-access.spec.ts",
     "name": "Non-vendedor role accessing /sicoob/vendas shows Forbidden page and back button works"
-   },
-   {
-    "file": "scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "Regressões das lacunas S07–S09, com dependências simuladas"
-   },
-   {
-    "file": "scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "S07: agrega duas linhas antes de comparar com o estoque da variante"
-   },
-   {
-    "file": "scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "S08: update com zero linhas afetadas é tratado como falha"
-   },
-   {
-    "file": "scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "S09: reset de logout limpa o escopo, memória e armazenamento"
    },
    {
     "file": "src/components/products/__tests__/ProductGridLoading.test.tsx",
@@ -169759,6 +170056,38 @@
    {
     "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
     "name": "acusa apenas o que o próprio orçamento prova que falta"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "readArtworkSpecification"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "le os tres formatos historicos do snapshot"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "trata snapshot vazio ou sem tecnica como sem personalizacao"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "descreve a especificacao em linguagem de negocio"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "compareArtworkVersions"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "detecta troca de arquivo e de area congelada"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "sem mudanca de especificacao quando so o arquivo muda"
+   },
+   {
+    "file": "tests/lib/sicoob/artworkComparison.test.ts",
+    "name": "marca tecnica removida e adicionada"
    },
    {
     "file": "tests/lib/sicoob/managerNotificationConfigService.test.ts",
@@ -196688,27 +197017,6 @@
      "v_artwork"
     ]
    },
-   "create_sicoob_order_artwork_version": {
-    "args": "p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_artwork_id uuid; v_existing public.sicoob_order_artwork_versions%ROWTYPE; v_version integer; v_order_status text; BEGIN IF auth.jwt() ->> 'role' IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'O registro da arte exige o verificador interno.'; END IF; IF p_actor_id IS NULL OR NOT public.sicoob_actor_can_manage_fulfillment(p_actor_id, p_order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Você não pode enviar arte para este pedido.'; END IF; IF p_file_path NOT LIKE p_order_id::text || '/artwork/%' OR p_file_sha256 !~ '^[0-9a-f]{64}$' OR jsonb_typeof(p_identity_snapshot) IS DISTINCT FROM 'object' OR p_identity_snapshot ->> 'bucket …",
-    "raises": [],
-    "tables": [
-     "p_actor_id",
-     "p_file_path",
-     "p_file_sha256",
-     "sicoob_order_artwork_versions",
-     "sicoob_orders",
-     "v_artwork_id",
-     "v_existing",
-     "v_order_status",
-     "v_version"
-    ]
-   },
    "protect_sicoob_order_artwork_version": {
     "args": "",
     "returns": "trigger",
@@ -200425,6 +200733,27 @@
      "v_pa_id"
     ]
    },
+   "create_sicoob_order_artwork_version": {
+    "args": "p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_artwork_id uuid; v_existing public.sicoob_order_artwork_versions%ROWTYPE; v_version integer; v_order_status text; BEGIN IF auth.jwt() ->> 'role' IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'O registro da arte exige o verificador interno.'; END IF; IF p_actor_id IS NULL OR NOT public.sicoob_actor_can_manage_fulfillment(p_actor_id, p_order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Você não pode enviar arte para este pedido.'; END IF; IF p_file_path NOT LIKE p_order_id::text || '/artwork/%' OR p_file_sha256 !~ '^[0-9a-f]{64}$' OR jsonb_typeof(p_identity_snapshot) IS DISTINCT FROM 'object' OR p_identity_snapshot ->> 'bucket …",
+    "raises": [],
+    "tables": [
+     "p_actor_id",
+     "p_file_path",
+     "p_file_sha256",
+     "sicoob_order_artwork_versions",
+     "sicoob_orders",
+     "v_artwork_id",
+     "v_existing",
+     "v_order_status",
+     "v_version"
+    ]
+   },
    "apply_local_quote_approval_response_core_20261013": {
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
@@ -201830,6 +202159,10 @@
    "sicoob_order_settlement_audit": {
     "body": "WITH faturamento AS ( SELECT i.order_id, SUM(COALESCE(i.amount, 0)) AS valor_faturado FROM public.sicoob_order_invoices i GROUP BY i.order_id ), pagamento AS ( SELECT p.order_id, SUM(CASE WHEN p.status = 'paid' THEN p.amount ELSE 0 END) AS valor_pago, SUM(CASE WHEN p.status IN ('pending', 'overdue') THEN p.amount ELSE 0 END) AS valor_pendente FROM public.sicoob_order_payments p GROUP BY p.order_id ), recebimento AS ( SELECT oi.order_id, SUM(a.quantity) AS quantidade_alocada, SUM(a.received_quantity) AS quantidade_recebida, SUM(a.damaged_quantity) AS quantidade_avariada, SUM(a.missing_quantity) …",
     "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   "sicoob_order_artwork_version_changes": {
+    "body": "SELECT cur.id, cur.order_id, cur.sicoob_order_item_id, cur.version, cur.status, cur.is_latest, cur.mockup_id, prev.id AS previous_id, prev.version AS previous_version, prev.status AS previous_status, prev.file_sha256 AS previous_file_sha256, prev.personalization_snapshot AS previous_personalization_snapshot, (prev.id IS NOT NULL) AS has_previous, (prev.id IS NOT NULL AND prev.file_sha256 IS DISTINCT FROM cur.file_sha256) AS file_changed, ( prev.id IS NOT NULL AND prev.personalization_snapshot IS DISTINCT FROM cur.personalization_snapshot ) AS specification_changed, cur.created_at FROM public.s …",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
    }
   },
   "pagination": [
@@ -203410,6 +203743,22 @@
      "type": "text"
     },
     {
+     "table": "sicoob_order_artwork_version_changes",
+     "column": "previous_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string | null"
+    },
+    {
+     "table": "sicoob_order_artwork_version_changes",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string | null"
+    },
+    {
      "table": "sicoob_order_settlement_audit",
      "column": "estado_recebimento",
      "enum": "",
@@ -204479,6 +204828,7 @@
       "compara:src/components/quotes/QuoteVersionCompare.tsx",
       "compara:src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
       "compara:src/components/sicoob/orders/OrderProductionReadiness.tsx",
+      "compara:src/hooks/orders/extensions/useOrderProductionReadiness.ts",
       "compara:src/hooks/quotes/useQuotes.ts",
       "compara:src/hooks/usePilotApprovals.ts",
       "compara:src/hooks/useQuoteFunnel.ts",
@@ -209879,6 +210229,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "sicoob_order_artwork_version_changes": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "sicoob_order_artwork_versions": {
     "rls": "enabled",
     "SELECT": [
@@ -210621,6 +210978,13 @@
     ]
    },
    {
+    "table": "sicoob_order_artwork_version_changes",
+    "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "files": [
+     "src/hooks/orders/extensions/useOrderPilotApprovals.ts"
+    ]
+   },
+   {
     "table": "sicoob_order_settlement_audit",
     "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "files": [
@@ -210991,6 +211355,7 @@
    "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+   "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -220622,6 +220987,54 @@
     "objkind": "function",
     "roles": "PUBLIC, anon",
     "src": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_artwork_version_changes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "create_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "create_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "create_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "protect_sicoob_order_artwork_version",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "require_sicoob_artwork_before_production",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
    }
   ],
   "guards": [
@@ -222151,6 +222564,9 @@
    "t_ids": [],
    "catalog_marketing_term_usage": [],
    "sicoob_budget_audit": [],
+   "sicoob_order_artwork_version_changes": [
+    "created_at"
+   ],
    "sicoob_order_settlement_audit": [],
    "telemetry_query_performance": [
     "created_at"
@@ -223885,6 +224301,13 @@
    },
    {
     "kind": "rls",
+    "msg": "`sicoob_order_artwork_version_changes`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "where": [
+     "src/hooks/orders/extensions/useOrderPilotApprovals.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`sicoob_order_settlement_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/services/sicoob/budgetService.ts"
@@ -224427,9 +224850,11 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`sicoob_order_artwork_version_changes.previous_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "284/319 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_items` …",
+   "285/320 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_items` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -224809,6 +225234,194 @@
     "def sql"
    ]
   },
+  "docs/historico/scripts-revisao/gerar-benchmark.py": {
+   "path": "docs/historico/scripts-revisao/gerar-benchmark.py",
+   "lines": 55,
+   "doc": "!/usr/bin/env python3"
+  },
+  "docs/historico/scripts-revisao/gerar-matriz.py": {
+   "path": "docs/historico/scripts-revisao/gerar-matriz.py",
+   "lines": 262,
+   "exports": [
+    "def _historical_excepthook",
+    "def _garantir_commit",
+    "def ler_json",
+    "def gravar_json",
+    "def link_fonte"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "docs/historico/scripts-revisao/gerar-plano-150-20260927.py": {
+   "path": "docs/historico/scripts-revisao/gerar-plano-150-20260927.py",
+   "lines": 180,
+   "exports": [
+    "def tabela_csv"
+   ],
+   "rule_comments": [
+    "*Versão 1.0 — {plano['data']}. Somente planejamento: 150 etapas e 900 itens de checklist pendentes.**"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py": {
+   "path": "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py",
+   "lines": 357,
+   "exports": [
+    "def _garantir_commit",
+    "def ler",
+    "def salvar",
+    "def sha",
+    "def texto_celula",
+    "def referencia"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py": {
+   "path": "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py",
+   "lines": 211,
+   "exports": [
+    "def _historical_excepthook",
+    "def ler_json",
+    "def salvar_json",
+    "def escrever_csv"
+   ],
+   "rule_comments": [
+    "Somente requisitos realmente reavaliados abaixo recebem um diagnóstico individual novo."
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py": {
+   "path": "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py",
+   "lines": 165,
+   "exports": [
+    "def _historical_excepthook",
+    "def ler",
+    "def gravar",
+    "def csv_gravar",
+    "def _garantir_commit"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx": {
+   "path": "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx",
+   "lines": 123,
+   "doc": "Sondas de auditoria: cada cenário prova um estado (lacuna ainda aberta ou já corrigida) contra o código real; nenhum aprova comportamento por si só."
+  },
+  "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx": {
+   "path": "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
+   "lines": 124,
+   "doc": "Sondas de auditoria: passar reproduz uma limitação, não aprova o comportamento."
+  },
+  "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx": {
+   "path": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+   "lines": 87,
+   "is_test": true,
+   "doc": "Regressões dirigidas para as lacunas S07–S09 encontradas na auditoria.",
+   "tests": [
+    "Regressões das lacunas S07–S09, com dependências simuladas",
+    "S07: agrega duas linhas antes de comparar com o estoque da variante",
+    "S08: update com zero linhas afetadas é tratado como falha",
+    "S09: reset de logout limpa o escopo, memória e armazenamento"
+   ]
+  },
+  "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx": {
+   "path": "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
+   "lines": 47,
+   "errors": [
+    "quota-sintetica"
+   ],
+   "doc": "Sondas de auditoria: passar significa reproduzir a lacuna descrita, não aprovar a funcionalidade."
+  },
+  "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py": {
+   "path": "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
+   "lines": 45,
+   "exports": [
+    "def command",
+    "def sql",
+    "def salvar"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
+  "docs/historico/scripts-revisao/simular-lacunas.mjs": {
+   "path": "docs/historico/scripts-revisao/simular-lacunas.mjs",
+   "lines": 144,
+   "errors": [
+    "Dependência não simulada: ${nome}",
+    "Rede proibida nesta simulação"
+   ],
+   "rule_comments": [
+    "setter[0] = lastSavedAt: deve permanecer vazio quando há erro (fix confirmado)"
+   ],
+   "doc": "!/usr/bin/env node",
+   "temporal": [
+    "}, { filename: arquivo, timeout: 5000 });"
+   ]
+  },
+  "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py": {
+   "path": "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
+   "lines": 169,
+   "exports": [
+    "def _require_docker",
+    "def comando",
+    "def sql",
+    "def consulta",
+    "def novo_pedido",
+    "def preparar",
+    "def registrar"
+   ],
+   "errors": [
+    "PostgreSQL descartável não iniciou"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "VALUES ('{COOP}','local-v1',now()-interval '2 days');\"\"\")",
+    "VALUES (NULL,'global-v1',now()-interval '1 day');\"\"\")",
+    "r = subprocess.run([\"docker\", \"info\"], capture_output=True, timeout=5)"
+   ]
+  },
+  "docs/historico/scripts-revisao/simular-status-20260927.py": {
+   "path": "docs/historico/scripts-revisao/simular-status-20260927.py",
+   "lines": 96,
+   "exports": [
+    "def _require_docker",
+    "def sql"
+   ],
+   "errors": [
+    "PostgreSQL descartável não iniciou."
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "r = subprocess.run([\"docker\", \"info\"], capture_output=True, timeout=5)"
+   ]
+  },
+  "docs/historico/scripts-revisao/vitest-lacunas-20260927.config.ts": {
+   "path": "docs/historico/scripts-revisao/vitest-lacunas-20260927.config.ts",
+   "lines": 11,
+   "exports": [
+    "default defineConfig"
+   ]
+  },
+  "docs/historico/scripts-revisao/vitest-lacunas-20260928.config.ts": {
+   "path": "docs/historico/scripts-revisao/vitest-lacunas-20260928.config.ts",
+   "lines": 11,
+   "exports": [
+    "default defineConfig"
+   ]
+  },
+  "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts": {
+   "path": "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts",
+   "lines": 21,
+   "exports": [
+    "default mergeConfig"
+   ],
+   "doc": "Mantém reproduções de defeitos fora da suíte normal de aprovação do produto."
+  },
+  "docs/historico/scripts-revisao/vitest-rascunhos-20260924.config.ts": {
+   "path": "docs/historico/scripts-revisao/vitest-rascunhos-20260924.config.ts",
+   "lines": 11,
+   "exports": [
+    "default defineConfig"
+   ]
+  },
   "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/e003-baseline/queries.sql": {
    "path": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/e003-baseline/queries.sql",
    "lines": 238
@@ -225113,31 +225726,29 @@
     "rejeita credenciais inválidas e permanece em /login"
    ]
   },
+  "e2e/carrinho-320px-teclado.spec.ts": {
+   "path": "e2e/carrinho-320px-teclado.spec.ts",
+   "lines": 90,
+   "is_test": true,
+   "temporal": [
+    "await expect(gatilho).toBeVisible({ timeout: 30_000 });",
+    "await expect(navMobile).toBeVisible({ timeout: 30_000 });"
+   ],
+   "tests": [
+    "Carrinho em 320 px e por teclado",
+    "em 320 px o painel cabe na tela e não cria rolagem horizontal",
+    "abre com Enter e troca de orçamento pelo teclado"
+   ]
+  },
   "e2e/cart-scroll-janela-baixa.spec.ts": {
    "path": "e2e/cart-scroll-janela-baixa.spec.ts",
-   "lines": 375,
+   "lines": 161,
    "is_test": true,
-   "env": [
-    "VITE_SUPABASE_URL"
-   ],
-   "params": [
-    {
-     "name": "LONG_LIST_LENGTH",
-     "value": "3"
-    },
-    {
-     "name": "ACTIVE_CART_ITEMS",
-     "value": "5"
-    }
-   ],
    "rule_comments": [
-    "limite do banco por vendedor",
-    "prévia mostra no máximo 5 itens",
     "Rolar até o último orçamento não pode empurrar o CTA para fora."
    ],
    "temporal": [
-    "await expect(trigger).toBeVisible({ timeout: 30_000 });",
-    "expires_in: 7200,"
+    "await expect(trigger).toBeVisible({ timeout: 30_000 });"
    ],
    "tests": [
     "Carrinho em janela baixa",
@@ -226572,6 +227183,42 @@
     "timeout: 8_000,",
     "{ timeout: 10_000, message: 'aguardando gate MFA ou conteúdo administrativo' },",
     "{ timeout: 10_000, message: `aguardando restauração da sessão ${role}` },"
+   ]
+  },
+  "e2e/helpers/cart-public-mock.ts": {
+   "path": "e2e/helpers/cart-public-mock.ts",
+   "lines": 233,
+   "exports": [
+    "function envProductionUrl",
+    "function projectRefOf",
+    "function fakeSession",
+    "function installFakeSession",
+    "const LONG_LIST_LENGTH",
+    "const ACTIVE_CART_ITEMS",
+    "function makeCart",
+    "function makeItem",
+    "function mockBackend"
+   ],
+   "env": [
+    "VITE_SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "LONG_LIST_LENGTH",
+     "value": "3"
+    },
+    {
+     "name": "ACTIVE_CART_ITEMS",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "limite do banco por vendedor",
+    "prévia mostra no máximo 5 itens"
+   ],
+   "doc": "Harness compartilhado dos specs públicos que exercitam o painel do carrinho com a rede mockada (sessão sintética, REST/Edge/Auth respondidos no browser). Extraído de `cart-scroll-janela-baixa.spec.ts` quando o ensaio de 320 px e teclado (PLB-53) passou a precisar do mesmo cenário: duplicar 190 linha …",
+   "temporal": [
+    "expires_in: 7200,"
    ]
   },
   "e2e/helpers/catalog-fixture.ts": {
@@ -229245,7 +229892,7 @@
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
-   "lines": 242,
+   "lines": 239,
    "exports": [
     "const requiredFunctions",
     "function verifyPublishedFunctions"
@@ -229264,7 +229911,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2239,
+   "lines": 2243,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -231200,194 +231847,6 @@
     "apontar. Nao e a regra de escrita — migration no oficial e exatamente o"
    ],
    "doc": "PLA-T001 / PLA-T097: manifesto único de referência e ambientes. O que está decidido sobre este sistema vive espalhado — publicador em `docs/DEPLOYMENT.md`, projeto canônico em `supabase/config.toml`, catálogo somente leitura em `scripts/e2e-target.mjs`, allowlist de edges em `scripts/ci/verify-supab …"
-  },
-  "scripts/revisao/gerar-benchmark.py": {
-   "path": "scripts/revisao/gerar-benchmark.py",
-   "lines": 55,
-   "doc": "!/usr/bin/env python3"
-  },
-  "scripts/revisao/gerar-matriz.py": {
-   "path": "scripts/revisao/gerar-matriz.py",
-   "lines": 262,
-   "exports": [
-    "def _historical_excepthook",
-    "def _garantir_commit",
-    "def ler_json",
-    "def gravar_json",
-    "def link_fonte"
-   ],
-   "doc": "!/usr/bin/env python3"
-  },
-  "scripts/revisao/gerar-plano-150-20260927.py": {
-   "path": "scripts/revisao/gerar-plano-150-20260927.py",
-   "lines": 180,
-   "exports": [
-    "def tabela_csv"
-   ],
-   "rule_comments": [
-    "*Versão 1.0 — {plano['data']}. Somente planejamento: 150 etapas e 900 itens de checklist pendentes.**"
-   ],
-   "doc": "!/usr/bin/env python3"
-  },
-  "scripts/revisao/gerar-revisao-2026-09-12.py": {
-   "path": "scripts/revisao/gerar-revisao-2026-09-12.py",
-   "lines": 357,
-   "exports": [
-    "def _garantir_commit",
-    "def ler",
-    "def salvar",
-    "def sha",
-    "def texto_celula",
-    "def referencia"
-   ],
-   "doc": "!/usr/bin/env python3"
-  },
-  "scripts/revisao/gerar-revisao-2026-09-24.py": {
-   "path": "scripts/revisao/gerar-revisao-2026-09-24.py",
-   "lines": 211,
-   "exports": [
-    "def _historical_excepthook",
-    "def ler_json",
-    "def salvar_json",
-    "def escrever_csv"
-   ],
-   "rule_comments": [
-    "Somente requisitos realmente reavaliados abaixo recebem um diagnóstico individual novo."
-   ],
-   "doc": "!/usr/bin/env python3"
-  },
-  "scripts/revisao/gerar-revisao-2026-09-27.py": {
-   "path": "scripts/revisao/gerar-revisao-2026-09-27.py",
-   "lines": 165,
-   "exports": [
-    "def _historical_excepthook",
-    "def ler",
-    "def gravar",
-    "def csv_gravar",
-    "def _garantir_commit"
-   ],
-   "doc": "!/usr/bin/env python3"
-  },
-  "scripts/revisao/lacunas-20260927.cenarios.tsx": {
-   "path": "scripts/revisao/lacunas-20260927.cenarios.tsx",
-   "lines": 123,
-   "doc": "Sondas de auditoria: cada cenário prova um estado (lacuna ainda aberta ou já corrigida) contra o código real; nenhum aprova comportamento por si só."
-  },
-  "scripts/revisao/lacunas-20260928.cenarios.tsx": {
-   "path": "scripts/revisao/lacunas-20260928.cenarios.tsx",
-   "lines": 124,
-   "doc": "Sondas de auditoria: passar reproduz uma limitação, não aprova o comportamento."
-  },
-  "scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx": {
-   "path": "scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx",
-   "lines": 87,
-   "is_test": true,
-   "doc": "Regressões dirigidas para as lacunas S07–S09 encontradas na auditoria.",
-   "tests": [
-    "Regressões das lacunas S07–S09, com dependências simuladas",
-    "S07: agrega duas linhas antes de comparar com o estoque da variante",
-    "S08: update com zero linhas afetadas é tratado como falha",
-    "S09: reset de logout limpa o escopo, memória e armazenamento"
-   ]
-  },
-  "scripts/revisao/rascunhos-20260924.cenarios.tsx": {
-   "path": "scripts/revisao/rascunhos-20260924.cenarios.tsx",
-   "lines": 47,
-   "errors": [
-    "quota-sintetica"
-   ],
-   "doc": "Sondas de auditoria: passar significa reproduzir a lacuna descrita, não aprovar a funcionalidade."
-  },
-  "scripts/revisao/simular-lacunas-orcamento-20260928.py": {
-   "path": "scripts/revisao/simular-lacunas-orcamento-20260928.py",
-   "lines": 45,
-   "exports": [
-    "def command",
-    "def sql",
-    "def salvar"
-   ],
-   "doc": "!/usr/bin/env python3"
-  },
-  "scripts/revisao/simular-lacunas.mjs": {
-   "path": "scripts/revisao/simular-lacunas.mjs",
-   "lines": 144,
-   "errors": [
-    "Dependência não simulada: ${nome}",
-    "Rede proibida nesta simulação"
-   ],
-   "rule_comments": [
-    "setter[0] = lastSavedAt: deve permanecer vazio quando há erro (fix confirmado)"
-   ],
-   "doc": "!/usr/bin/env node",
-   "temporal": [
-    "}, { filename: arquivo, timeout: 5000 });"
-   ]
-  },
-  "scripts/revisao/simular-pendencias-2026-09-12.py": {
-   "path": "scripts/revisao/simular-pendencias-2026-09-12.py",
-   "lines": 169,
-   "exports": [
-    "def _require_docker",
-    "def comando",
-    "def sql",
-    "def consulta",
-    "def novo_pedido",
-    "def preparar",
-    "def registrar"
-   ],
-   "errors": [
-    "PostgreSQL descartável não iniciou"
-   ],
-   "doc": "!/usr/bin/env python3",
-   "temporal": [
-    "VALUES ('{COOP}','local-v1',now()-interval '2 days');\"\"\")",
-    "VALUES (NULL,'global-v1',now()-interval '1 day');\"\"\")",
-    "r = subprocess.run([\"docker\", \"info\"], capture_output=True, timeout=5)"
-   ]
-  },
-  "scripts/revisao/simular-status-20260927.py": {
-   "path": "scripts/revisao/simular-status-20260927.py",
-   "lines": 96,
-   "exports": [
-    "def _require_docker",
-    "def sql"
-   ],
-   "errors": [
-    "PostgreSQL descartável não iniciou."
-   ],
-   "doc": "!/usr/bin/env python3",
-   "temporal": [
-    "r = subprocess.run([\"docker\", \"info\"], capture_output=True, timeout=5)"
-   ]
-  },
-  "scripts/revisao/vitest-lacunas-20260927.config.ts": {
-   "path": "scripts/revisao/vitest-lacunas-20260927.config.ts",
-   "lines": 11,
-   "exports": [
-    "default defineConfig"
-   ]
-  },
-  "scripts/revisao/vitest-lacunas-20260928.config.ts": {
-   "path": "scripts/revisao/vitest-lacunas-20260928.config.ts",
-   "lines": 11,
-   "exports": [
-    "default defineConfig"
-   ]
-  },
-  "scripts/revisao/vitest-pendencias-2026-09-12.config.ts": {
-   "path": "scripts/revisao/vitest-pendencias-2026-09-12.config.ts",
-   "lines": 21,
-   "exports": [
-    "default mergeConfig"
-   ],
-   "doc": "Mantém reproduções de defeitos fora da suíte normal de aprovação do produto."
-  },
-  "scripts/revisao/vitest-rascunhos-20260924.config.ts": {
-   "path": "scripts/revisao/vitest-rascunhos-20260924.config.ts",
-   "lines": 11,
-   "exports": [
-    "default defineConfig"
-   ]
   },
   "scripts/rules/diff.mjs": {
    "path": "scripts/rules/diff.mjs",
@@ -252434,12 +252893,18 @@
   },
   "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx": {
    "path": "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
-   "lines": 182,
+   "lines": 282,
    "exports": [
     "function OrderPilotApprovalsTab"
    ],
    "errors": [
     "Por favor, forneça um feedback para rejeição ou revisão."
+   ],
+   "params": [
+    {
+     "name": "WHOLE_ORDER_SCOPE",
+     "value": "\"__order__\""
+    }
    ],
    "status_values": [
     {
@@ -264531,27 +264996,47 @@
   },
   "src/hooks/orders/extensions/useOrderPilotApprovals.ts": {
    "path": "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
-   "lines": 113,
+   "lines": 177,
    "exports": [
     "interface OrderPilotApproval",
+    "interface OrderArtworkItem",
+    "const artworkQueryKey",
     "function useOrderPilotApprovals"
    ],
    "tables": [
     {
+     "table": "sicoob_order_artwork_version_changes",
+     "op": "select"
+    },
+    {
      "table": "sicoob_order_artwork_versions",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_items",
      "op": "select"
     }
    ],
    "table_cols": {
-    "sicoob_order_artwork_versions": [
-     "feedback",
-     "file_path",
+    "sicoob_order_artwork_version_changes": [
+     "has_previous",
      "id",
-     "identity_snapshot",
-     "is_latest",
      "order_id",
-     "status",
-     "version"
+     "previous_file_sha256",
+     "previous_personalization_snapshot"
+    ],
+    "sicoob_order_artwork_versions": [
+     "order_id"
+    ],
+    "sicoob_order_items": [
+     "color_name",
+     "id",
+     "order_id",
+     "personalization_snapshot",
+     "product_name",
+     "product_sku",
+     "quantity",
+     "size_code"
     ]
    },
    "rpc": [
@@ -264598,7 +265083,7 @@
   },
   "src/hooks/orders/extensions/useOrderProductionReadiness.ts": {
    "path": "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
-   "lines": 34,
+   "lines": 41,
    "exports": [
     "type LatestArtworkDecision",
     "const productionReadinessQueryKey",
@@ -264623,6 +265108,11 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "compara"
     }
    ],
    "hooks": [
@@ -266269,7 +266759,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14306,
+   "lines": 14350,
    "exports": [
     "type Json",
     "type Database",
@@ -271677,6 +272167,19 @@
    "side_effects": [
     "invoke("
    ]
+  },
+  "src/lib/sicoob/artworkComparison.ts": {
+   "path": "src/lib/sicoob/artworkComparison.ts",
+   "lines": 121,
+   "exports": [
+    "type ArtworkSpecificationEntry",
+    "type ArtworkSpecSnapshot",
+    "function readArtworkSpecification",
+    "function describeArtworkSpecification",
+    "type ArtworkVersionComparison",
+    "function compareArtworkVersions"
+   ],
+   "doc": "PLB-18: a especificacao tecnica congelada junto da versao de arte precisa ser legivel e comparavel. O snapshot do item aceita tres formatos historicos (array de personalizacoes, objeto com `personalizations` e objeto unico), e todos precisam render o mesmo resultado."
   },
   "src/lib/sicoob/brandCompetenceLabels.ts": {
    "path": "src/lib/sicoob/brandCompetenceLabels.ts",
@@ -284368,7 +284871,7 @@
   },
   "supabase/functions/_shared/edge-authz-manifest.ts": {
    "path": "supabase/functions/_shared/edge-authz-manifest.ts",
-   "lines": 265,
+   "lines": 266,
    "exports": [
     "type AuthzCategory",
     "interface AuthzEntry",
@@ -293749,14 +294252,22 @@
   },
   "supabase/functions/sicoob-document-ingest/index.ts": {
    "path": "supabase/functions/sicoob-document-ingest/index.ts",
-   "lines": 240,
+   "lines": 264,
    "tables": [
+    {
+     "table": "sicoob_order_items",
+     "op": "select"
+    },
     {
      "table": "sicoob_document_registry",
      "op": "select"
     }
    ],
    "table_cols": {
+    "sicoob_order_items": [
+     "id",
+     "order_id"
+    ],
     "sicoob_document_registry": [
      "byte_size",
      "detected_mime",
@@ -299155,6 +299666,11 @@
   "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql": {
    "path": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
    "lines": 74,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261213170000_plb18_arte_por_item.sql": {
+   "path": "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
+   "lines": 306,
    "uses_service_role": true
   },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
@@ -312189,6 +312705,21 @@
     "acusa apenas o que o próprio orçamento prova que falta"
    ]
   },
+  "tests/lib/sicoob/artworkComparison.test.ts": {
+   "path": "tests/lib/sicoob/artworkComparison.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "readArtworkSpecification",
+    "le os tres formatos historicos do snapshot",
+    "trata snapshot vazio ou sem tecnica como sem personalizacao",
+    "descreve a especificacao em linguagem de negocio",
+    "compareArtworkVersions",
+    "detecta troca de arquivo e de area congelada",
+    "sem mudanca de especificacao quando so o arquivo muda",
+    "marca tecnica removida e adicionada"
+   ]
+  },
   "tests/lib/sicoob/managerNotificationConfigService.test.ts": {
    "path": "tests/lib/sicoob/managerNotificationConfigService.test.ts",
    "lines": 53,
@@ -314183,7 +314714,7 @@
   },
   "tests/scenarios/edge-runtime-contract.scenario.mjs": {
    "path": "tests/scenarios/edge-runtime-contract.scenario.mjs",
-   "lines": 74,
+   "lines": 80,
    "params": [
     {
      "name": "MANIFEST",
@@ -315345,7 +315876,7 @@
   },
   "tests/scripts/edge-runtime-contract.test.ts": {
    "path": "tests/scripts/edge-runtime-contract.test.ts",
-   "lines": 120,
+   "lines": 128,
    "is_test": true,
    "params": [
     {
@@ -315873,7 +316404,7 @@
   },
   "tests/scripts/verify-supabase-functions-published.test.ts": {
    "path": "tests/scripts/verify-supabase-functions-published.test.ts",
-   "lines": 189,
+   "lines": 195,
    "is_test": true,
    "rule_comments": [
     "CORS por requisicao (#596) e rate limit antes da auditoria (#595)."
@@ -317828,10 +318359,135 @@
   }
  },
  "git": {
-  "sha": "95c1ee0a6efea6daf2e5acbd53f9595e1aa9d949",
+  "sha": "1fba415d50f1794ceda561e9a16e498120392df0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1fba415",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(header): corrige rolagem horizontal de 39px em telas de 320px (PLB-53) (#979)",
+    "files": [
+     "e2e/carrinho-320px-teclado.spec.ts",
+     "e2e/cart-scroll-janela-baixa.spec.ts",
+     "e2e/helpers/cart-public-mock.ts",
+     "src/components/layout/Header.tsx"
+    ]
+   },
+   {
+    "sha": "3ba0d34",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(plb18): arte por item no pedido Sicoob com especificacao congelada e comparacao (#968)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
+     "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
+     "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/sicoob/artworkComparison.ts",
+     "supabase/functions/sicoob-document-ingest/index.ts",
+     "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
+     "tests/components/sicoob/OrderPilotApprovalsTab.test.tsx",
+     "tests/lib/sicoob/artworkComparison.test.ts"
+    ]
+   },
+   {
+    "sha": "5cdf33f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(edg-55): reciclar 4 vagas de funcao sem custo de plano (substitui #950) (#966)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml",
+     ".github/workflows/despublicar-funcoes-inertes.yml",
+     "docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md",
+     "scripts/ci/verify-supabase-functions-published.mjs",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "tests/scenarios/edge-runtime-contract.scenario.mjs",
+     "tests/scripts/edge-runtime-contract.test.ts",
+     "tests/scripts/verify-supabase-functions-published.test.ts"
+    ]
+   },
+   {
+    "sha": "e794c95",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(qa): liga o gate de saude das Edge Functions criticas e arquiva scripts/revisao (QA-52) (#942)",
+    "files": [
+     ".github/workflows/edge-published-drift.yml",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/RECUPERACAO/branches.md",
+     "docs/RECUPERACAO/capacidades.md",
+     "docs/RECUPERACAO/cobertura-refs.md",
+     "docs/RECUPERACAO/evidencias.md",
+     "docs/RECUPERACAO/itens.md",
+     "docs/RECUPERACAO/lote-arquivos-soltos.md",
+     "docs/RECUPERACAO/orfaos-refs-arquivadas.md",
+     "docs/RECUPERACAO/prs.md",
+     "docs/RECUPERACAO/reauditoria.md",
+     "docs/execucao/auditoria-pendencias-2026-12-05/README.md",
+     "docs/execucao/auditoria-planejamento-2026-10-13/inventario-documentos.json",
+     "docs/execucao/auditoria-planejamento-2026-10-13/revisao-682-registros.json",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/README.md",
+     "docs/execucao/revisao-do-plano-2026-09-24.md",
+     "docs/execucao/revisao-do-plano-2026-09-27.md",
+     "docs/execucao/revisao-implementacao-2026-09-11.md",
+     "docs/execucao/revisao-implementacao-2026-09-12.md",
+     "docs/execucao/revisao-implementacao-2026-09-12/achados.json",
+     "docs/execucao/revisao-implementacao-2026-09-12/achados.md",
+     "docs/execucao/revisao-implementacao-2026-09-12/fontes.json",
+     "docs/execucao/revisao-implementacao-2026-09-12/matriz.json",
+     "docs/execucao/revisao-implementacao-2026-09-12/matriz.md",
+     "docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json",
+     "docs/execucao/revisao-implementacao/fontes.json",
+     "docs/execucao/revisao-implementacao/matriz.json",
+     "docs/execucao/revisao-implementacao/matriz.md",
+     "docs/execucao/revisao-plano-20260924/benchmark-32.json",
+     "docs/execucao/revisao-plano-20260924/benchmark-32.md",
+     "docs/execucao/revisao-plano-20260924/matriz-250-etapas.json",
+     "docs/execucao/revisao-plano-20260924/matriz-250-etapas.md",
+     "docs/execucao/revisao-plano-20260927/benchmark-32.json",
+     "docs/execucao/revisao-plano-20260927/benchmark-32.md",
+     "docs/execucao/revisao-plano-20260927/matriz-250-etapas.json",
+     "docs/execucao/revisao-plano-20260927/matriz-250-etapas.md",
+     "docs/execucao/revisao-plano-20260927/reavaliacoes.json",
+     "docs/execucao/revisao-plano-20260927/sondas-lacunas.json",
+     "docs/execucao/revisao-plano-20260928/fontes-sha256.json",
+     "docs/execucao/revisao-plano-20260928/matriz-150.json",
+     "docs/execucao/revisao-plano-20260928/matriz-150.md",
+     "docs/execucao/revisao-plano-20261001/matriz-150.json",
+     "docs/execucao/revisao-plano-20261001/matriz-150.md",
+     "docs/historico/scripts-revisao/README.md",
+     "docs/historico/scripts-revisao/gerar-benchmark.py",
+     "docs/historico/scripts-revisao/gerar-matriz.py",
+     "docs/historico/scripts-revisao/gerar-plano-150-20260927.py",
+     "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py",
+     "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py",
+     "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py",
+     "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx",
+     "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
+     "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+     "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
+     "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
+     "docs/historico/scripts-revisao/simular-lacunas.mjs",
+     "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
+     "docs/historico/scripts-revisao/simular-status-20260927.py",
+     "docs/historico/scripts-revisao/vitest-lacunas-20260927.config.ts",
+     "docs/historico/scripts-revisao/vitest-lacunas-20260928.config.ts",
+     "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts",
+     "docs/historico/scripts-revisao/vitest-rascunhos-20260924.config.ts",
+     "docs/pendencias/PLA-T009-proveni-ncia-das-evid-ncias-heran-a-de-producao-.md",
+     "docs/pendencias/QA-52-cerca-de-20-scripts-utilit-rios-rf-os-e-o-diret-.md",
+     "docs/pendencias/_ordem.md",
+     "docs/plano-implementacao/plano-150-etapas-20260927/plano.md",
+     "docs/qa/03-ACHADOS.md",
+     "scripts/automation.config.json"
+    ]
+   },
    {
     "sha": "95c1ee0",
     "date": "2026-12-13",
@@ -318101,59 +318757,19 @@
      "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
      "supabase/functions/validate-access/index.ts"
     ]
-   },
-   {
-    "sha": "50b11e7",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(aprovacao): projecao publica devolve a observacao do cliente e o contato do vendedor (EDG-29) (#940)",
-    "files": [
-     "src/components/quotes/QuoteApprovalCard.tsx",
-     "src/hooks/useQuoteApprovalToken.ts",
-     "src/pages/QuoteApprovalPage.tsx",
-     "supabase/functions/quote-approval/index.ts",
-     "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
-     "tests/components/quotes/QuoteApprovalCard.edg29.test.tsx"
-    ]
-   },
-   {
-    "sha": "de0bfdb",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(bi): categoria das tendencias setoriais sai do resolver unico do BI (#949)",
-    "files": [
-     "src/hooks/bi/useIndustryTrends.ts",
-     "tests/hooks/bi/useIndustryTrends.categoria-resolver.test.ts"
-    ]
-   },
-   {
-    "sha": "14a78ba",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(inventario): resolve o nome da edge passado por constante (#947)",
-    "files": [
-     "inventario/estado/edges.json",
-     "scripts/inventario/gerar-repo.mjs",
-     "tests/scripts/inventario-gerar-repo.test.ts"
-    ]
-   },
-   {
-    "sha": "039b950",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(branches): prova byte a byte de que 9 branches orfas ja estao na main (#948)",
-    "files": [
-     "docs/execucao/auditoria-branches-orfas-2026-12-12.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    6
+    7
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
     2
    ],
    [
@@ -318169,63 +318785,59 @@
     2
    ],
    [
-    "src/lib/sicoob/budgetCloseBlockers.ts",
+    "e2e/carrinho-320px-teclado.spec.ts",
     1
    ],
    [
-    "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+    "e2e/cart-scroll-janela-baixa.spec.ts",
     1
    ],
    [
-    "tests/lib/budget-close-blockers.test.ts",
+    "e2e/helpers/cart-public-mock.ts",
     1
    ],
    [
-    "src/components/cart/CartHeaderButton.tsx",
+    "src/components/layout/Header.tsx",
     1
    ],
    [
-    "tests/components/cart/cart-header-scroll.test.tsx",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     1
    ],
    [
-    "docs/DR.md",
+    "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
     1
    ],
    [
-    "docs/RUNBOOKS/DATABASE_RESTORE.md",
+    "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
     1
    ],
    [
-    "docs/pendencias/PLA-T008-ensaiar-backup-e-recupera-o.md",
+    "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
     1
    ],
    [
-    "docs/pendencias/PLC-27-backup-l-gico-e-teste-de-restaura-o-nunca-execut.md",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "docs/pendencias/QA-65-restore-nunca-testado-backup-l-gico-e-runbooks-d.md",
+    "src/lib/sicoob/artworkComparison.ts",
     1
    ],
    [
-    "docs/pendencias/QA-66-alega-es-de-dr-n-o-verificadas-pitr-versionament.md",
+    "supabase/functions/sicoob-document-ingest/index.ts",
     1
    ],
    [
-    "scripts/automation.config.json",
+    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
     1
    ],
    [
-    "scripts/db/test-restore.mjs",
+    "tests/components/sicoob/OrderPilotApprovalsTab.test.tsx",
     1
    ],
    [
-    "docs/pendencias/QA-39-otimiza-o-de-custo-e-minutos-de-actions-n-o-exec.md",
-    1
-   ],
-   [
-    "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+    "tests/lib/sicoob/artworkComparison.test.ts",
     1
    ]
   ]

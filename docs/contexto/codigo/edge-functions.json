@@ -3555,13 +3555,14 @@
    "nome": "sicoob-document-ingest",
    "entrada": "supabase/functions/sicoob-document-ingest/index.ts",
    "arquivos": 4,
-   "linhas": 437,
+   "linhas": 461,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
    "tabelas": [
-    "sicoob_document_registry"
+    "sicoob_document_registry",
+    "sicoob_order_items"
    ],
    "rpcs": [
     "create_sicoob_order_artwork_version",

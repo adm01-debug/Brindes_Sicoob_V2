@@ -16,21 +16,21 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (194)",
+   "src/lib (195)",
    "src/services (40)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (961)",
-   "e2e/ (157)",
+   "tests/ (962)",
+   "e2e/ (159)",
    "outro (63)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/revisao (14)",
    "scripts/db (13)",
-   "scripts/rules (10)"
+   "scripts/rules (10)",
+   "scripts/lib (8)"
   ],
   "docs": [
    "docs (68)",
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (48%)",
+  "servicos": "camelCase (49%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(plb43): usa o status real do pedido Sicoob na conciliacao tripla (#932)",
-   "fix(carrinho): permite trocar de orçamento pelo teclado (#978)",
-   "infra: prova de restore do banco com script repetível e runbook (#975)",
-   "chore(qa): registra o bloqueio de fatura do Actions e o custo real por PR (QA-39) (#976)",
-   "docs(pendencias): registra o bloqueio da importacao em massa de produtos (#967)"
+   "fix(header): corrige rolagem horizontal de 39px em telas de 320px (PLB-53) (#979)",
+   "feat(plb18): arte por item no pedido Sicoob com especificacao congelada e comparacao (#968)",
+   "chore(edg-55): reciclar 4 vagas de funcao sem custo de plano (substitui #950) (#966)",
+   "chore(qa): liga o gate de saude das Edge Functions criticas e arquiva scripts/revisao (QA-52) (#942)",
+   "fix(plb43): usa o status real do pedido Sicoob na conciliacao tripla (#932)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

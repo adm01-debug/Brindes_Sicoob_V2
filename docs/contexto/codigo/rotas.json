@@ -7686,6 +7686,7 @@
     "role_permissions",
     "scheduled_exports",
     "sicoob_approval_requests",
+    "sicoob_order_artwork_version_changes",
     "sicoob_order_artwork_versions",
     "sicoob_order_comments",
     "sicoob_order_history",
@@ -11706,8 +11707,10 @@
     "role_permissions",
     "scheduled_exports",
     "sicoob_budget_audit",
+    "sicoob_order_artwork_version_changes",
     "sicoob_order_artwork_versions",
     "sicoob_order_invoices",
+    "sicoob_order_items",
     "sicoob_order_payments",
     "sicoob_order_settlement_audit",
     "sicoob_orders",
@@ -11839,8 +11842,10 @@
     "order_templates",
     "orders",
     "profiles",
+    "sicoob_order_artwork_version_changes",
     "sicoob_order_artwork_versions",
     "sicoob_order_invoices",
+    "sicoob_order_items",
     "sicoob_order_payments",
     "user_roles",
     "workspace_notifications"
@@ -13482,6 +13487,7 @@
     "postos_atendimento",
     "profiles",
     "sicoob_approval_requests",
+    "sicoob_order_artwork_version_changes",
     "sicoob_order_artwork_versions",
     "sicoob_order_comments",
     "sicoob_order_history",
@@ -13543,7 +13549,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 155
+   "arquivos_puxados": 156
   },
   {
    "protegida": true,

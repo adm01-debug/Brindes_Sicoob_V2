@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3464)",
-   "Markdown (993)",
-   "SQL (814)",
+   "TypeScript (3468)",
+   "Markdown (994)",
+   "SQL (815)",
    "JSON (299)",
    "JavaScript (185)",
    "Python (76)",
@@ -661,12 +661,15 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/check-edge-functions-health.mjs",
     "scripts/check-edge-published-source.mjs",
     "scripts/ci/edge-published-drift-gate.mjs"
    ],
    "npm_scripts": [],
    "secrets": [
-    "SUPABASE_ACCESS_TOKEN"
+    "SUPABASE_ACCESS_TOKEN",
+    "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_URL"
    ],
    "actions": [
     "actions/checkout",
@@ -1463,6 +1466,10 @@
   {
    "pasta": "docs/externo",
    "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/historico",
+   "arquivos_md": 1
   }
  ],
  "changelog_topo": "[Unreleased]",
@@ -1596,6 +1603,7 @@
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
    "SUPABASE_SERVICE_ROLE_KEY",
+   "VITE_SUPABASE_ANON_KEY",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_URL"
   ]

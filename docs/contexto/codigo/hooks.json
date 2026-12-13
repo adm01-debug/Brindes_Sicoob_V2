@@ -3326,10 +3326,12 @@
    "hooks_exportados": [
     "useOrderPilotApprovals"
    ],
-   "linhas": 113,
+   "linhas": 177,
    "dominio": "hooks/orders",
    "tabelas": [
-    "sicoob_order_artwork_versions"
+    "sicoob_order_artwork_version_changes",
+    "sicoob_order_artwork_versions",
+    "sicoob_order_items"
    ],
    "rpcs": [
     "decide_sicoob_order_artwork"
@@ -3354,7 +3356,7 @@
    "hooks_exportados": [
     "useOrderProductionReadiness"
    ],
-   "linhas": 34,
+   "linhas": 41,
    "dominio": "hooks/orders",
    "tabelas": [
     "sicoob_order_artwork_versions"
@@ -3365,9 +3367,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/hooks/orders/extensions/index.ts"
+    "src/hooks/orders/extensions/index.ts",
+    "src/hooks/orders/extensions/useOrderPilotApprovals.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -4642,7 +4645,7 @@
    "canais_realtime": [],
    "usado_por": 2,
    "usado_por_arquivos": [
-    "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+    "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
     "src/components/quotes/QuoteAutoSave.tsx"
    ],
    "coberto_por_testes": 1
@@ -6900,7 +6903,7 @@
    "canais_realtime": [],
    "usado_por": 2,
    "usado_por_arquivos": [
-    "scripts/revisao/lacunas-20260928.cenarios.tsx",
+    "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
     "src/components/kit-builder/KitStockForecastCard.tsx"
    ],
    "coberto_por_testes": 1

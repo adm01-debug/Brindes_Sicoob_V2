@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 141,
+ "total": 127,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -197,7 +197,9 @@
    "npm_scripts": [
     "check:edge-health"
    ],
-   "workflows": [],
+   "workflows": [
+    "edge-published-drift.yml"
+   ],
    "orfao": false
   },
   {
@@ -458,7 +460,7 @@
   {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 242,
+   "linhas": 239,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -520,7 +522,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2239,
+   "linhas": 2243,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -1226,132 +1228,6 @@
     "release:manifesto",
     "release:manifesto:conferir"
    ],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-benchmark.py",
-   "descricao": "Relaciona as 32 melhorias do benchmark ao plano original e à revisão.\"\"\"",
-   "linhas": 55,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-matriz.py",
-   "descricao": "Gera a revisão dos 1.000 requisitos sem alterar o checklist oficial.\"\"\" Converte FileNotFoundError/KeyError/AssertionError históricos em aviso; re-lança outros erros.\"\"\"",
-   "linhas": 262,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-plano-150-20260927.py",
-   "descricao": "Gera e verifica o plano documental, sem executar etapas ou acessar o banco.\"\"\"",
-   "linhas": 180,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-revisao-2026-09-12.py",
-   "descricao": "Materializa a revisão longitudinal sem baixar itens do plano oficial.\"\"\"",
-   "linhas": 357,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-revisao-2026-09-24.py",
-   "descricao": "Gera a matriz documental preservando evidência histórica e limites da revisão atual.\"\"\" Converte erros históricos de divergência em aviso; re-lança outros erros.\"\"\"",
-   "linhas": 211,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-revisao-2026-09-27.py",
-   "descricao": "Consolida avaliações explícitas sem promover diagnóstico histórico a ensaio atual.\"\"\" Converte erros históricos de divergência em aviso; re-lança outros erros.\"\"\"",
-   "linhas": 165,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/simular-lacunas-orcamento-20260928.py",
-   "descricao": "Sonda local: resultados positivos reproduzem lacunas, não aprovam o produto.\"\"\"",
-   "linhas": 45,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/simular-lacunas.mjs",
-   "descricao": "* Reproduz achados da revisão com módulos reais e dependências simuladas, sem rede. */",
-   "linhas": 144,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/simular-pendencias-2026-09-12.py",
-   "descricao": "Reproduz lacunas da revisão; sucesso do script NÃO significa produto aprovado.",
-   "linhas": 169,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/simular-status-20260927.py",
-   "descricao": "Sondas isoladas: confirmação da lacuna é sucesso da sonda, não do produto.\"\"\" Pula graciosamente se o daemon Docker não estiver acessível (ex: CI sem Docker).\"\"\"",
-   "linhas": 96,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/vitest-lacunas-20260927.config.ts",
-   "descricao": null,
-   "linhas": 11,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/vitest-lacunas-20260928.config.ts",
-   "descricao": null,
-   "linhas": 11,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/vitest-pendencias-2026-09-12.config.ts",
-   "descricao": "* Mantém reproduções de defeitos fora da suíte normal de aprovação do produto. */",
-   "linhas": 21,
-   "env": [],
-   "npm_scripts": [],
-   "workflows": [],
-   "orfao": false
-  },
-  {
-   "arquivo": "scripts/revisao/vitest-rascunhos-20260924.config.ts",
-   "descricao": null,
-   "linhas": 11,
-   "env": [],
-   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },

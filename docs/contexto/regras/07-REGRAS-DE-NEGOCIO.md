@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c1ee0a6e` · branch `main` · 2026-12-13 19:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1fba415d50` · branch `main` · 2026-12-13 20:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1210,6 +1210,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_audit_log_y2027_m01` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2027_m02` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2027_m03` | `status` | **livre (sem enum/CHECK)** |  |
+| `sicoob_order_artwork_version_changes` | `previous_status` | **livre (sem enum/CHECK)** |  |
+| `sicoob_order_artwork_version_changes` | `status` | **livre (sem enum/CHECK)** |  |
 | `sicoob_order_settlement_audit` | `estado_recebimento` | **livre (sem enum/CHECK)** |  |
 | `sicoob_order_settlement_audit` | `status` | **livre (sem enum/CHECK)** |  |
 | `v_full_scope_grants` | `step_up_action` | `promote_dev`, `demote_dev`, `mcp_full_issue`, `mcp_full_escalate`, `secret_rotation`, `secret_revoke`, `mcp_key_revoke`, `mcp_key_rotate` |  |
@@ -1439,7 +1441,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `alert_sent` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +11 |
-| `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +24 |
+| `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +25 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
@@ -2295,6 +2297,7 @@ _nenhum item encontrado_
 | `telemetry_query_performance` | `SELECT id, operation, table_name, duration_ms, severity, error_message, user_id, created_at FROM public.query_telemetry` |
 | `catalog_marketing_term_usage` | `SELECT term.id, term.category, term.slug, term.name, term.description, term.sort_order, count(mapping.product_id) AS product_count FROM (public.catalog_marketing_terms term LEFT JOIN public.catalog_product_marketing mapping ON ((mapping.term_id = term.id))) WHERE term.is_active GROUP BY term.id` |
 | `sicoob_order_settlement_audit` | `WITH faturamento AS ( SELECT i.order_id, SUM(COALESCE(i.amount, 0)) AS valor_faturado FROM public.sicoob_order_invoices i GROUP BY i.order_id ), pagamento AS ( SELECT p.order_id, SUM(CASE WHEN p.status = 'paid' THEN p.amount ELSE 0 END) AS valor_pago, SUM(CASE WHEN p.status IN ('pending', 'overdue') …` |
+| `sicoob_order_artwork_version_changes` | `SELECT cur.id, cur.order_id, cur.sicoob_order_item_id, cur.version, cur.status, cur.is_latest, cur.mockup_id, prev.id AS previous_id, prev.version AS previous_version, prev.status AS previous_status, prev.file_sha256 AS previous_file_sha256, prev.personalization_snapshot AS previous_personalization_ …` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -5336,6 +5339,7 @@ _nenhum item encontrado_
 | `BUCKET_DOCUMENTOS` | `'sicoob-order-documents'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `SEM_INFORMACAO` | `'—'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `LISTA_VAZIA` | `'Nenhuma baixa registrada.'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
+| `WHOLE_ORDER_SCOPE` | `"__order__"` | `src/components/sicoob/orders/OrderPilotApprovalsTab.tsx` |
 | `ITEM_HEIGHT` | `100` | `src/components/simulator/wizard/StepProduct.tsx` |
 | `ROW_GAP` | `12` | `src/components/simulator/wizard/StepProduct.tsx` |
 | `COLUMNS` | `3` | `src/components/simulator/wizard/StepProduct.tsx` |
@@ -5448,8 +5452,7 @@ _nenhum item encontrado_
 | `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
 | `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
-| `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
-| … +341 linhas — lista completa em `context.json` | | |
+| … +342 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5909,6 +5912,11 @@ _nenhum item encontrado_
 | Mensagem | Arquivo |
 |---|---|
 | Módulo local ausente:  | `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_filtros_20261013.cjs` |
+| quota-sintetica | `docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx` |
+| Dependência não simulada: ${nome} | `docs/historico/scripts-revisao/simular-lacunas.mjs` |
+| Rede proibida nesta simulação | `docs/historico/scripts-revisao/simular-lacunas.mjs` |
+| PostgreSQL descartável não iniciou | `docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py` |
+| PostgreSQL descartável não iniciou. | `docs/historico/scripts-revisao/simular-status-20260927.py` |
 | Erro ao gerar contexto de orçamento. Tente novamente. | `docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts` |
 | Nenhuma conversa selecionada para gerar orçamento. | `docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts` |
 | Não foi possível obter o contexto de orçamento. | `docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts` |
@@ -6109,11 +6117,6 @@ _nenhum item encontrado_
 | scripts/e2e-target.mjs sem FORBIDDEN_PROJECT_IDS | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | supabase/config.toml sem project_id | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | verify-supabase-functions-published.mjs sem requiredFunctions | `scripts/release/gerar-manifesto-ambientes.mjs` |
-| quota-sintetica | `scripts/revisao/rascunhos-20260924.cenarios.tsx` |
-| Dependência não simulada: ${nome} | `scripts/revisao/simular-lacunas.mjs` |
-| Rede proibida nesta simulação | `scripts/revisao/simular-lacunas.mjs` |
-| PostgreSQL descartável não iniciou | `scripts/revisao/simular-pendencias-2026-09-12.py` |
-| PostgreSQL descartável não iniciou. | `scripts/revisao/simular-status-20260927.py` |
 | O teste offline não permite consultas ao banco | `scripts/supabase_snapshot/test_snapshot.py` |
 | banco indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
 | catálogo indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
@@ -6320,7 +6323,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8919 testes em 1026 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8930 testes em 1028 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6624,7 +6627,7 @@ _nenhum item encontrado_
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
-| … +726 linhas — lista completa em `context.json` | | |
+| … +728 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

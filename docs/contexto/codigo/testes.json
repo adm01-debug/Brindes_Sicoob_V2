@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 1243,
+ "total": 1246,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 166,
+  "e2e": 168,
   "pytest": 2,
   "qa": 53,
-  "unit": 1007
+  "unit": 1008
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 961
+   "arquivos": 962
   },
   {
    "padrao": "e2e/",
-   "arquivos": 157
+   "arquivos": 159
   },
   {
    "padrao": "outro",
@@ -36,6 +36,18 @@
   }
  ],
  "arquivos": [
+  {
+   "arquivo": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/useKitAutoSave.ts",
+    "src/hooks/useKitStockValidation.ts",
+    "src/lib/kit-builder/index.ts",
+    "src/stores/useRecentlyViewedStore.ts"
+   ],
+   "casos": 3
+  },
   {
    "arquivo": "e2e/admin-conexoes-credentials-active-products.spec.ts",
    "tipo": "e2e",
@@ -72,9 +84,16 @@
    "casos": 7
   },
   {
+   "arquivo": "e2e/carrinho-320px-teclado.spec.ts",
+   "tipo": "e2e",
+   "linhas": 90,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "e2e/cart-scroll-janela-baixa.spec.ts",
    "tipo": "e2e",
-   "linhas": 375,
+   "linhas": 161,
    "testa": [],
    "casos": 2
   },
@@ -462,6 +481,13 @@
    "linhas": 346,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "e2e/helpers/cart-public-mock.ts",
+   "tipo": "e2e",
+   "linhas": 233,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "e2e/helpers/catalog-fixture.ts",
@@ -1537,18 +1563,6 @@
    "linhas": 164,
    "testa": [],
    "casos": 0
-  },
-  {
-   "arquivo": "scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx",
-   "tipo": "unit",
-   "linhas": 87,
-   "testa": [
-    "src/hooks/useKitAutoSave.ts",
-    "src/hooks/useKitStockValidation.ts",
-    "src/lib/kit-builder/index.ts",
-    "src/stores/useRecentlyViewedStore.ts"
-   ],
-   "casos": 3
   },
   {
    "arquivo": "scripts/supabase_snapshot/test_snapshot.py",
@@ -8266,6 +8280,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/lib/sicoob/artworkComparison.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/lib/sicoob/artworkComparison.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/lib/sicoob/managerNotificationConfigService.test.ts",
    "tipo": "unit",
    "linhas": 53,
@@ -9385,7 +9408,7 @@
   {
    "arquivo": "tests/scenarios/edge-runtime-contract.scenario.mjs",
    "tipo": "contrato",
-   "linhas": 74,
+   "linhas": 80,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -9779,7 +9802,7 @@
   {
    "arquivo": "tests/scripts/edge-runtime-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 120,
+   "linhas": 128,
    "testa": [],
    "casos": 6
   },
@@ -9997,7 +10020,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 195,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -11547,6 +11570,7 @@
   "src/lib/sales/roteiro-de-objecao.ts": 1,
   "src/lib/sentry.ts": 1,
   "src/lib/sicoob-status-config.ts": 1,
+  "src/lib/sicoob/artworkComparison.ts": 1,
   "src/lib/sicoob/brandCompetenceLabels.ts": 1,
   "src/lib/sicoob/budgetCloseBlockers.ts": 1,
   "src/lib/sicoob/campaignTimeline.ts": 1,

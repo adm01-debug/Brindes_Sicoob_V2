@@ -1,13 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 293,
+ "total": 285,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 194,
-  "python": 12,
+  "lib": 195,
+  "python": 3,
   "services": 40,
   "stores": 6,
   "utils": 34
@@ -116,261 +116,6 @@
     "subprocess",
     "sys",
     "unicodedata"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-benchmark.py",
-   "camada": "python",
-   "exports": [],
-   "linhas": 55,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "json",
-    "pathlib"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-matriz.py",
-   "camada": "python",
-   "exports": [
-    "_garantir_commit",
-    "_historical_excepthook",
-    "gravar_json",
-    "ler_json",
-    "link_fonte"
-   ],
-   "linhas": 262,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "collections",
-    "csv",
-    "hashlib",
-    "html",
-    "json",
-    "pathlib",
-    "subprocess",
-    "sys",
-    "traceback"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-plano-150-20260927.py",
-   "camada": "python",
-   "exports": [
-    "tabela_csv"
-   ],
-   "linhas": 180,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "argparse",
-    "collections",
-    "csv",
-    "io",
-    "json",
-    "pathlib"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-revisao-2026-09-12.py",
-   "camada": "python",
-   "exports": [
-    "_garantir_commit",
-    "ler",
-    "referencia",
-    "salvar",
-    "sha",
-    "texto_celula"
-   ],
-   "linhas": 357,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "collections",
-    "copy",
-    "csv",
-    "hashlib",
-    "html",
-    "json",
-    "pathlib",
-    "subprocess",
-    "sys"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-revisao-2026-09-24.py",
-   "camada": "python",
-   "exports": [
-    "_historical_excepthook",
-    "escrever_csv",
-    "ler_json",
-    "salvar_json"
-   ],
-   "linhas": 211,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "collections",
-    "csv",
-    "json",
-    "pathlib",
-    "re",
-    "sys",
-    "traceback"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/gerar-revisao-2026-09-27.py",
-   "camada": "python",
-   "exports": [
-    "_garantir_commit",
-    "_historical_excepthook",
-    "csv_gravar",
-    "gravar",
-    "ler"
-   ],
-   "linhas": 165,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "collections",
-    "csv",
-    "hashlib",
-    "json",
-    "pathlib",
-    "subprocess",
-    "sys",
-    "traceback"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/simular-lacunas-orcamento-20260928.py",
-   "camada": "python",
-   "exports": [
-    "command",
-    "salvar",
-    "sql"
-   ],
-   "linhas": 45,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "json",
-    "pathlib",
-    "postgres_ready",
-    "subprocess",
-    "sys",
-    "uuid"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/simular-pendencias-2026-09-12.py",
-   "camada": "python",
-   "exports": [
-    "_require_docker",
-    "comando",
-    "consulta",
-    "novo_pedido",
-    "preparar",
-    "registrar",
-    "sql"
-   ],
-   "linhas": 169,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "datetime",
-    "hashlib",
-    "json",
-    "pathlib",
-    "subprocess",
-    "sys",
-    "time",
-    "uuid"
-   ],
-   "rotas_http": 0,
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "scripts/revisao/simular-status-20260927.py",
-   "camada": "python",
-   "exports": [
-    "_require_docker",
-    "sql"
-   ],
-   "linhas": 96,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "json",
-    "pathlib",
-    "subprocess",
-    "sys",
-    "time",
-    "uuid"
    ],
    "rotas_http": 0,
    "usado_por": 0,
@@ -752,7 +497,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14306,
+   "linhas": 14350,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5187,6 +4932,34 @@
     "components/sicoob",
     "lib",
     "pages/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sicoob/artworkComparison.ts",
+   "camada": "lib",
+   "exports": [
+    "ArtworkSpecSnapshot",
+    "ArtworkSpecificationEntry",
+    "ArtworkVersionComparison",
+    "compareArtworkVersions",
+    "describeArtworkSpecification",
+    "readArtworkSpecification"
+   ],
+   "export_default": null,
+   "linhas": 121,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/sicoob"
    ],
    "coberto_por_testes": 1,
    "orfao": false
