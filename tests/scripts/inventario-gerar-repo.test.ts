@@ -72,4 +72,18 @@ describe('inventario/gerar-repo — chamadores das edges', () => {
     });
     expect(result.status, result.stderr).toBe(0);
   });
+
+  // VAR-096: `const FN = "edge"` + `functions.invoke(FN)` é chamada real; o padrão literal não a via e a edge
+  // aparecia como órfã no inventário (caso real: step-up-verify, 4 chamadas em useStepUpAuth.ts).
+  it_('nome passado por constante conta como chamador; citação solta não', () => {
+    const root = repo();
+    writeFileSync(join(root, 'src/por-constante.ts'), 'const FN = "so-teste";\nawait supabase.functions.invoke(FN);');
+    writeFileSync(join(root, 'src/mapa.ts'), 'export const MAPA = { "so-manifesto": { tela: "/x" } };');
+    run(root);
+    const data = edges(root);
+    expect(data.edge_functions['so-teste'].chamada_em.src).toBe(1);
+    expect(data.edge_functions['so-teste'].sem_chamador).toBe(false);
+    expect(data.edge_functions['so-manifesto'].sem_chamador).toBe(true);
+    expect(data.sem_chamador_no_repo).toEqual(['so-manifesto']);
+  });
 });
