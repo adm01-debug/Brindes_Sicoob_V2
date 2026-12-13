@@ -6,7 +6,19 @@
 
 ## Estado real conferido
 
-**Medido em 12/12/2026 — PARCIAL, com o fluxo de apply destravado.** O ledger remoto tem
+**Medido em 13/12/2026 (remedição sobre a `main` com as 9 PRs recém-mergeadas).** Paridade real:
+**270 versões no ledger × 767 arquivos** no repositório. Pelo pooler `aws-0-us-east-1`, o manifesto
+foi regenerado sobre o inventário de produção e classifica os 767 arquivos
+(`aplicada=439`, `nunca-aplicada=238`, `superada=47`, `conflitante=43`), com **0 entradas apontando
+para arquivo inexistente e 0 sha divergente** — a divergência de 14 caminhos que derrubava dois jobs
+da #935 veio do manifesto de 12/12 apontar `supabase/migrations/...` para arquivos que o próprio
+merge da #933 já tinha movido para `supabase/migrations_archive/`, não de arquivo faltando.
+
+A baseline do drift foi refeita sobre o mesmo inventário: o check sai verde com **476 pendências
+conhecidas** (era 489), `0 nova`, `0 resolvida`, `0 resolução inválida`. As 14 regressões a menos são
+exatamente as migrações que entraram no ledger entre 12 e 13/12.
+
+**Medido em 12/12/2026.** O ledger remoto tem
 **268 versões** e o repositório tem **764 arquivos** em `supabase/migrations/`
 (`supabase/migrations_manifest.json`, regenerado nesta data: `aplicada=447`,
 `nunca-aplicada=241`, `conflitante=43`, `superada=33`).

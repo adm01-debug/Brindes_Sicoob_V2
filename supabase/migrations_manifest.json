@@ -1,16 +1,16 @@
 {
   "gerado_por": "scripts/db/classify-migrations-manifest.mjs",
   "etapa": "Etapa 9 de docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-  "medido_em": "2026-12-12T20:30:27.636Z",
+  "medido_em": "2026-12-13T15:04:51.198Z",
   "projeto": "cfmzkthhgliqelozlmwu",
-  "total": 764,
+  "total": 767,
   "por_rotulo": {
-    "aplicada": 447,
-    "superada": 33,
+    "aplicada": 439,
+    "superada": 47,
     "conflitante": 43,
-    "nunca-aplicada": 241
+    "nunca-aplicada": 238
   },
-  "no_ledger": 268,
+  "no_ledger": 270,
   "rotulos": {
     "aplicada": "o efeito está no banco — ou a versão está no ledger, ou todo objeto que declara existe",
     "superada": "objeto não existe e a capacidade mudou de lugar; exige evidência curada em SUPERADAS_CURADAS",
@@ -7102,21 +7102,21 @@
     },
     {
       "versao": "20261202160000",
-      "caminho": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+      "arquivada": true,
       "sha256": "0a2625e5764da247fa0754a4e5712cac01b4379f67cdeaf503e0fc35bea608e6",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 6 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "tabela pa_budget_adjustments e funcao salvar_verba_pa existem em producao com a trilha do ajuste (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 6,
       "conflitos": []
     },
     {
       "versao": "20261202170000",
-      "caminho": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+      "arquivada": true,
       "sha256": "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 1 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "funcao sicoob_actor_can_approve existe em producao (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 1,
       "conflitos": []
     },
@@ -7132,11 +7132,11 @@
     },
     {
       "versao": "20261203020000",
-      "caminho": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+      "arquivada": true,
       "sha256": "50c7d8edcba7f1940fe8ab0fb06384b6b976d881eb56a40747391bc1a4373c26",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 4 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "tabela monthly_health_reports existe e o cron sicoob-monthly-health-report esta agendado (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 4,
       "conflitos": []
     },
@@ -7192,11 +7192,11 @@
     },
     {
       "versao": "20261204231000",
-      "caminho": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261204231000_lembrete_sazonal_por_cron.sql",
+      "arquivada": true,
       "sha256": "46e6b0084f3e6d99c806c490b10920cdcb6bca8c88b376c30801ee529c620477",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 2 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "funcoes dispatch_seasonal_peak_reminders e get_client_seasonality_para_lembrete existem, cron sicoob-seasonal-peak-reminders ativo (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 2,
       "conflitos": []
     },
@@ -7242,11 +7242,11 @@
     },
     {
       "versao": "20261206050000",
-      "caminho": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261206050000_revoga_process_export_queue_v3.sql",
+      "arquivada": true,
       "sha256": "1accbf3991f6e6fe1ec74c095a28beb41cfc1d389c9e192bdd6c01fc0f7760f0",
-      "rotulo": "nunca-aplicada",
-      "porque": "não declara objeto nomeado (DML, GRANT, COMMENT ou DROP) — efeito não verificável pelo catálogo",
+      "rotulo": "superada",
+      "porque": "funcao process_export_queue_v3 existe com EXECUTE revogado de anon e authenticated, que e o efeito do arquivo (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 0,
       "conflitos": []
     },
@@ -7262,11 +7262,11 @@
     },
     {
       "versao": "20261207000000",
-      "caminho": "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261207000000_executor_fila_otimizacoes.sql",
+      "arquivada": true,
       "sha256": "0347e3242b14640833f787da4d3767454ef2d4a472f6ba82242474d21324d527",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 2 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "funcoes apply_optimization_action e enqueue_optimization existem em producao com a logica do arquivo (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 2,
       "conflitos": []
     },
@@ -7292,11 +7292,11 @@
     },
     {
       "versao": "20261207140000",
-      "caminho": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261207140000_fila_notificacoes_agendadas.sql",
+      "arquivada": true,
       "sha256": "2290f87849f9bb151bf3c3cfcc1f69ba43615d943093989aec56ee3b4f48d918",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 4 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "tabela scheduled_notifications existe, claim/finish_scheduled_notification existem e o cron scheduled-reports-worker esta ativo (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 4,
       "conflitos": []
     },
@@ -7332,11 +7332,11 @@
     },
     {
       "versao": "20261207190000",
-      "caminho": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261207190000_corrigir_checks_hardening_db32.sql",
+      "arquivada": true,
       "sha256": "3c3ef7a09b93cecb472ffaa0a04a73db3b27651eacef5c685975387394f4db72",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 3 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "funcoes snapshot_hardening_status, check_hardening_status e notify_hardening_regression existem em producao (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 3,
       "conflitos": []
     },
@@ -7362,11 +7362,11 @@
     },
     {
       "versao": "20261207230000",
-      "caminho": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261207230000_fe092_teto_alcada_superior.sql",
+      "arquivada": true,
       "sha256": "e4c847cc8af131ba8edb42afb809c4a0c2c3ce43a7f3457b1c931779a5d56623",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 3 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "confirm_sicoob_order, escalate_sicoob_order_above_board_ceiling e sicoob_order_exceeds_board_ceiling existem e citam board_ceiling/teto (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 3,
       "conflitos": []
     },
@@ -7402,11 +7402,11 @@
     },
     {
       "versao": "20261207270000",
-      "caminho": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+      "arquivada": true,
       "sha256": "9aeed921cfd06b5c2ffeb3c3c7ecc7987e94134328edb0dc48a859f066f78170",
-      "rotulo": "nunca-aplicada",
-      "porque": "1 de 3 objetos não existem em produção: índice idx_sicoob_orders_consolidation",
+      "rotulo": "superada",
+      "porque": "dispatch_sicoob_quote_consolidation existe e desdobra por consolidation_id, coluna presente em sicoob_orders (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 3,
       "conflitos": []
     },
@@ -7422,11 +7422,11 @@
     },
     {
       "versao": "20261207290000",
-      "caminho": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
+      "arquivada": true,
       "sha256": "0e6bde6b323e490e6c1b6e846fd2718707364b43ceaa7b7b4a8653b3eafb4815",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 1 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "validate_quote_real_discount existe em producao; o conteudo do arquivo esta contido em 20261207430000 (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 1,
       "conflitos": []
     },
@@ -7462,11 +7462,11 @@
     },
     {
       "versao": "20261207350000",
-      "caminho": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+      "arquivada": true,
       "sha256": "8797ceabab301ebe68e21e09ed80b5afec89332a4761d126dad8dc4e454ffc8d",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 2 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "reedicao sem wrapper transacional de 20261207000000: mesmas funcoes, presentes em producao (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 2,
       "conflitos": []
     },
@@ -7662,21 +7662,21 @@
     },
     {
       "versao": "20261209200000",
-      "caminho": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261209200000_reconciliacao_estrutura_legada.sql",
+      "arquivada": true,
       "sha256": "5edf8f019136c3747e0acb9f43be0d3476612abcfc124a93c1ad2ef75934980a",
-      "rotulo": "nunca-aplicada",
-      "porque": "2 de 3 objetos não existem em produção: policy pa_singularidades::Supervisores leem pa_singularidades legada, policy pontos_atendimento::Supervisores leem pontos_atendimento legada",
+      "rotulo": "superada",
+      "porque": "funcao reconciliar_estrutura_legada existe em producao (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 3,
       "conflitos": []
     },
     {
       "versao": "20261209210000",
-      "caminho": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
-      "arquivada": false,
+      "caminho": "supabase/migrations_archive/2026-12/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
+      "arquivada": true,
       "sha256": "a4dde9b6f21c2f307172e875c1675a218b9ec3e68f06ff1ce1becfe47b52f059",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 1 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "superada",
+      "porque": "reedicao sem DROP POLICY de 20261209200000: mesma funcao, presente em producao (prova em supabase/migrations_archive/README.md, secao 2026-12)",
       "objetos_declarados": 1,
       "conflitos": []
     },
@@ -7903,6 +7903,16 @@
       "conflitos": []
     },
     {
+      "versao": "20261212310000",
+      "caminho": "supabase/migrations/20261212310000_kit_share_snapshot.sql",
+      "arquivada": false,
+      "sha256": "ea0a8d5f2473534b5ed4a965593f87b7fe7ffca401bcad0dcdb2450bb437c426",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
       "versao": "20261213010000",
       "caminho": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
       "arquivada": false,
@@ -7910,6 +7920,26 @@
       "rotulo": "aplicada",
       "porque": "versão presente no ledger de produção",
       "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261213040000",
+      "caminho": "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+      "arquivada": false,
+      "sha256": "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 1 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261213110000",
+      "caminho": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+      "arquivada": false,
+      "sha256": "91185b438a188c88a5714b08317e67e06f3cdc606d164dffb07fe98bc9c4f906",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
       "conflitos": []
     }
   ]
