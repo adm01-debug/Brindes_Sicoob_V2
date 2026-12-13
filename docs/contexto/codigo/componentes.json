@@ -10480,7 +10480,7 @@
     "NoveltyProductGrid"
    ],
    "export_default": null,
-   "linhas": 556,
+   "linhas": 587,
    "dominio": "components/novelties",
    "hooks_locais": [
     "useComparisonStore",

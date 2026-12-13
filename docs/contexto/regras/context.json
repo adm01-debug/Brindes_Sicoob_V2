@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95f3ef285c4d3c638daacc5495318869dbdf6054",
+  "sha": "3a68ac30480676feab0b53ea47e11e85219cce5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 04:16 UTC",
+  "generated_at": "2026-12-13 05:22 UTC",
   "files_total": 5984,
   "code_files": 4480,
-  "code_lines": 652606
+  "code_lines": 652637
  },
  "version": "1.3.2",
- "facts_hash": "fe223209f64f57cb",
+ "facts_hash": "8452b172c5ec5f36",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82727,7 +82727,7 @@
   {
    "module": "src/components",
    "files": 1197,
-   "lines": 180870,
+   "lines": 180901,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -245846,7 +245846,7 @@
   },
   "src/components/novelties/NoveltyProductGrid.tsx": {
    "path": "src/components/novelties/NoveltyProductGrid.tsx",
-   "lines": 556,
+   "lines": 587,
    "exports": [
     "function NoveltyProductGrid"
    ],
@@ -317464,10 +317464,19 @@
   }
  },
  "git": {
-  "sha": "95f3ef285c4d3c638daacc5495318869dbdf6054",
+  "sha": "3a68ac30480676feab0b53ea47e11e85219cce5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3a68ac3",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(novidades): filtro de período de chegada na grade de novidades (#956)",
+    "files": [
+     "src/components/novelties/NoveltyProductGrid.tsx"
+    ]
+   },
    {
     "sha": "95f3ef2",
     "date": "2026-12-13",
@@ -317883,19 +317892,6 @@
      "src/pages/admin/AdminCadastrosPage.tsx",
      "src/pages/admin/AdminProductFormPage.tsx"
     ]
-   },
-   {
-    "sha": "c6f906c",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(edg27+edg40): email real de alerta de novo dispositivo e gateway sem JWT em mcp-server/e2e-cleanup (#904)",
-    "files": [
-     "src/hooks/useDeviceDetection.ts",
-     "supabase/config.toml",
-     "supabase/functions/detect-new-device/index.ts",
-     "supabase/functions/send-transactional-email/index.test.ts",
-     "supabase/functions/send-transactional-email/templates.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317940,12 +317936,12 @@
     2
    ],
    [
-    "supabase/config.toml",
+    "src/services/QuoteService.ts",
     2
    ],
    [
-    "src/services/QuoteService.ts",
-    2
+    "src/components/novelties/NoveltyProductGrid.tsx",
+    1
    ],
    [
     "src/components/products/customization/ConfigurationPanelV6.tsx",
