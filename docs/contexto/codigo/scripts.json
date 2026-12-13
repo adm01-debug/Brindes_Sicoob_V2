@@ -617,7 +617,7 @@
   {
    "arquivo": "scripts/db/classify-migrations-manifest.mjs",
    "descricao": "Etapa 9 do `docs/plano-implementacao/plano-reconciliacao-50-etapas.md`: rotula cada migration do repositório com exatamente um dos quatro rótulos do",
-   "linhas": 429,
+   "linhas": 431,
    "env": [],
    "npm_scripts": [
     "check:migrations-manifest"

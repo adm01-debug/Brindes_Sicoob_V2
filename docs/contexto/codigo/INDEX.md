@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c46e916471a91404339db289a21ce24935d566ad` (2026-12-13T14:05:18Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1ef18ed86e6d31a8a437fc717bca08d42d27a74` (2026-12-13T15:48:08Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5985 |
 | arquivos_codigo | 3719 |
-| linhas_codigo | 576656 |
+| linhas_codigo | 576658 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -532,8 +532,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43060 nós · 73361 arestas · 3010 comunidades · grafo do commit `c46e9164`
-- comunidades maiores: ref_lib (796), ref_integrations (518), schema-baseline.sql (483), react (448), ref_components (321), ref_hooks (282), lucide-react (265), ref_node_fs (264), getCorsHeaders (245), react-router-dom (234), framer-motion (227), cors.ts (213)
+- 43060 nós · 73362 arestas · 3010 comunidades · grafo do commit `e1ef18ed`
+- comunidades maiores: ref_lib (796), ref_integrations (518), schema-baseline.sql (483), react (448), ref_components (321), ref_node_fs (282), ref_hooks (282), lucide-react (265), react-router-dom (234), getCorsHeaders (231), framer-motion (227), sonner (208)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -783,6 +783,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `e1ef18e` chore(db): regenera manifesto e baseline do ledger apos destravar o apply (DB-01/PLC-24) (#935)
 - 2026-12-13 `c46e916` feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)
 - 2026-12-13 `dd70698` feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)
 - 2026-12-13 `f6a8086` feat(simulador): lista de produtos recentes na busca do simulador (#961)
@@ -797,7 +798,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `96049bd` feat(nav): adiciona Gestão de Compras ao menu do gestor (#954)
 - 2026-12-13 `3c17fc0` fix(db): revoga EXECUTE de anon/PUBLIC nas SECURITY DEFINER de PLB-18/19/27 (#953)
 - 2026-12-13 `9a36ce5` fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)
-- 2026-12-13 `73dffd6` docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
