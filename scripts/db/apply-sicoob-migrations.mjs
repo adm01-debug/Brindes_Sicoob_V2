@@ -609,6 +609,10 @@ const TARGETS = [
     sha256: "b04c7dcdc1780f785aedb821c30fe3c91b33da395ff0e31e38a3021fe77ce63f",
   },
   {
+    file: "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
+    sha256: "f9dd63b400c9521a165aa9f7ec7b2d3a9f259ed602397c1fce9a7af5661f7b5f",
+  },
+  {
     file: "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
     sha256: "58d6442679a01ffb659bb552cc4c0025d336bb4c1ca95e97d61569c409d03963",
   },
@@ -641,8 +645,20 @@ const TARGETS = [
     sha256: "38992e074bacb0a7686d1afe38a793aa2cbd8c0fecc5cacbaacf6efcf457672a",
   },
   {
+    file: "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+    sha256: "0e74ece2b5b994c3d307e70acf830ade418938a60afd23a8596423b2d10f43ab",
+  },
+  {
     file: "supabase/migrations/20261212310000_kit_share_snapshot.sql",
     sha256: "ea0a8d5f2473534b5ed4a965593f87b7fe7ffca401bcad0dcdb2450bb437c426",
+  },
+  {
+    file: "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+    sha256: "91185b438a188c88a5714b08317e67e06f3cdc606d164dffb07fe98bc9c4f906",
+  },
+  {
+    file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+    sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

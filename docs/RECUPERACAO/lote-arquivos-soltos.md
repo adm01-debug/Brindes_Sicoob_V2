@@ -81,7 +81,7 @@ histórica substituída:
   (`quota`: 9 arquivos, `realtime`: 74, `search_analytics`: 4); `storage_acl`, `views_notifications` e
   `access_log` não têm simulador nem teste, mas são verificações de RLS/policy executadas por SQL
   direto, não código de produto.
-- `scripts/revisao/pendencias-2026-09-12.cenarios.tsx` — anotação de revisão datada, sem consumidor.
+- `docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx` — anotação de revisão datada, sem consumidor.
 
 Nenhum script funcional de produto foi perdido nesta varredura: os 53 são ferramentas de
 desenvolvimento/infra de versões anteriores.

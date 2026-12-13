@@ -664,7 +664,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 658 | QA-47 | P3 | NAO_INICIADA | Documentação de CI e runbook "CI vermelha" desatualizados ou inexistentes |
 | 659 | QA-48 | P3 | ORFA | Scripts npm quebrados ou ilusórios |
 | 660 | QA-50 | P3 | PARCIAL | Hooks Husky contraditos pela regra `--no-verify` |
-| 661 | QA-52 | P3 | ORFA | Cerca de 20 scripts utilitários órfãos e o diretório `scripts/revisao/` históric |
+| 661 | QA-52 | P3 | ORFA | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
 | 662 | QA-53 | P3 | NAO_INICIADA | Infraestrutura como código (Terraform) não aplicável |
 | 663 | QA-55 | P3 | PARCIAL | `braces` vendorizado como mitigação temporária, sem critério de saída |
 | 664 | QA-59 | P3 | PARCIAL | Branch Protection Sentinel só audita depois do fato |

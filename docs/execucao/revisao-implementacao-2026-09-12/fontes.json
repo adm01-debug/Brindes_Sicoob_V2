@@ -368,7 +368,7 @@
     "papel": "Referência contextual ou evidência dirigida; ver diagnóstico e limites, não comprovação automática."
   },
   {
-    "arquivo": "scripts/revisao/gerar-revisao-2026-09-12.py",
+    "arquivo": "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py",
     "sha256": "0ad95a01f59f412d28c4271e284471eabc13b8738dfe86a4cb7d8e64f76eb364",
     "bytes": 35262,
     "conteudo_igual_ao_commit_codigo": false,
@@ -376,7 +376,7 @@
     "papel": "Referência contextual ou evidência dirigida; ver diagnóstico e limites, não comprovação automática."
   },
   {
-    "arquivo": "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
+    "arquivo": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
     "sha256": "305375b396c490a598de6723822751a02e2f33f5352db46ab50b827729b7f70f",
     "bytes": 3953,
     "conteudo_igual_ao_commit_codigo": false,
@@ -384,7 +384,7 @@
     "papel": "Referência contextual ou evidência dirigida; ver diagnóstico e limites, não comprovação automática."
   },
   {
-    "arquivo": "scripts/revisao/simular-lacunas.mjs",
+    "arquivo": "docs/historico/scripts-revisao/simular-lacunas.mjs",
     "sha256": "3346d1a8189444ec6ea6766a6add89bf6f5540bd44032093d3382ff4d58651cb",
     "bytes": 6922,
     "conteudo_igual_ao_commit_codigo": true,
@@ -392,7 +392,7 @@
     "papel": "Referência contextual ou evidência dirigida; ver diagnóstico e limites, não comprovação automática."
   },
   {
-    "arquivo": "scripts/revisao/simular-pendencias-2026-09-12.py",
+    "arquivo": "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
     "sha256": "b08e176984e5776fe0df25c0a1ea5b5dd9404a482ae3c77c1a3250d206beeb2f",
     "bytes": 8029,
     "conteudo_igual_ao_commit_codigo": false,
@@ -400,7 +400,7 @@
     "papel": "Referência contextual ou evidência dirigida; ver diagnóstico e limites, não comprovação automática."
   },
   {
-    "arquivo": "scripts/revisao/vitest-pendencias-2026-09-12.config.ts",
+    "arquivo": "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts",
     "sha256": "1748a09890b7a2e5d7241a49eb1abc0c7cf68f13f0306e0df49df4c87bc14186",
     "bytes": 797,
     "conteudo_igual_ao_commit_codigo": false,

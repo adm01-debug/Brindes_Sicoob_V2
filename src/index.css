@@ -85,11 +85,11 @@ html[data-scroll-locked] body {
 
     /* ===== MARCA / AÇÃO (TURQUESA SICOOB — #00AE9D — predominante) ===== */
     /* Uso: CTAs principais, hero, ações de conversão, cor protagonista. */
-    --brand: 175 100% 34%;
-    --brand-hover: 175 100% 30%;
-    --brand-active: 175 100% 26%;
-    --brand-glow: 175 100% 42%;
-    --brand-foreground: 190 100% 13%;
+    --brand: 175 100% 24%;
+    --brand-hover: 175 100% 21%;
+    --brand-active: 175 100% 18%;
+    --brand-glow: 175 100% 26%;
+    --brand-foreground: 0 0% 100%;
     --brand-soft: 175 100% 38%;
 
     /* ===== CORES SECUNDÁRIAS (VERDE MÉDIO — #00875A) ===== */
@@ -112,7 +112,7 @@ html[data-scroll-locked] body {
     --surface: 220 14% 98%;
     --surface-hover: 220 14% 95%;
     --text-secondary: 220 12% 42%;
-    --interactive: 175 100% 34%; /* Turquesa Sicoob */
+    --interactive: 175 100% 24%; /* Turquesa Sicoob */
     --divider: 220 14% 86%;
 
     /* ===== ACCENT (ROXO SICOOB — #5C2D91 — detalhes) ===== */
@@ -151,10 +151,10 @@ html[data-scroll-locked] body {
     --cart-foreground: 0 0% 100%;
 
     /* ===== ORANGE (alias retrocompatível — agora aponta para Turquesa Sicoob) ===== */
-    --orange: 175 100% 34%;
-    --orange-hover: 175 100% 30%;
-    --orange-active: 175 100% 26%;
-    --orange-glow: 175 100% 42%;
+    --orange: 175 100% 24%;
+    --orange-hover: 175 100% 21%;
+    --orange-active: 175 100% 18%;
+    --orange-glow: 175 100% 26%;
     --orange-foreground: 0 0% 100%;
 
     /* ===== HIGHLIGHT COLORS ===== */
@@ -165,7 +165,7 @@ html[data-scroll-locked] body {
     /* ===== BORDAS E INPUTS ===== */
     --border: 190 30% 15% / 0.12;
     --input: 190 30% 15% / 0.08;
-    --ring: 175 100% 34%;
+    --ring: 175 100% 24%;
 
     --radius: 1rem;
 

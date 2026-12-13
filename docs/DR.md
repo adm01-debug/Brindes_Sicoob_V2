@@ -13,7 +13,7 @@ Este documento estabelece os procedimentos e métricas de recuperação para o s
 
 *   **Banco de Dados (Supabase)**:
     *   Backups automáticos diários gerenciados pela plataforma.
-    *   Snapshots PITR (Point-in-Time Recovery) ativos para os últimos 7 dias.
+    *   Snapshots PITR (Point-in-Time Recovery) ativos para os últimos 7 dias. **Não verificado**: a API de gestão respondeu 403 para o token disponível em 2026-12-13; a existência dos snapshots precisa ser confirmada no painel (ver §4).
     *   Logs de transações replicados em tempo real.
 *   **Storage (Arquivos)**:
     *   Versioning ativo em buckets de orçamentos e artes.
@@ -32,5 +32,15 @@ Este documento estabelece os procedimentos e métricas de recuperação para o s
 3.  Re-executar webhooks de entrada (n8n logs) para preencher o gap de dados entre o restore e o tempo atual.
 
 ## 4. Testes de DR
-*   Simulação semestral de restauração de banco de dados em ambiente de `staging`.
+
+*   **Backup lógico + restore: executado em 2026-12-13** contra produção. Dump de 23,1 MB
+    (sha256 `c9720dd379713b3817f931b5287cad9afb29f4607c837b1a7a6e7d89e02b594b`), restore em Postgres 17
+    descartável em 24 s, **305/305 tabelas** (`public` + `auth` + `storage`) e **371.501/371.501 linhas**.
+    Reproduzível por `node scripts/db/test-restore.mjs` — procedimento em
+    `docs/RUNBOOKS/DATABASE_RESTORE.md`.
+*   **Restore completo (banco + Auth + Storage) em projeto isolado: não executado.** Auth e Storage
+    não fazem parte do dump lógico.
+*   **PITR: não verificado** (403 na API de gestão). Enquanto isso, o RPO comprovado é o intervalo
+    entre dumps, não 24 h garantidas.
+*   Simulação semestral de restauração: ainda não agendada.
 *   Verificação de integridade de secrets e chaves de integração.

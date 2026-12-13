@@ -89,6 +89,32 @@ describe('useComparisonStore — variant selection', () => {
     expect(useComparisonStore.getState().canAddMore).toBe(true);
   });
 
+  it('reorderCompare move a coluna e persiste a nova ordem', () => {
+    act(() => {
+      useComparisonStore.getState().addToCompare('p1', greenVariant);
+      useComparisonStore.getState().addToCompare('p2', blueVariant);
+      useComparisonStore.getState().addToCompare('p3');
+    });
+    act(() => { useComparisonStore.getState().reorderCompare(0, 2); });
+    expect(useComparisonStore.getState().compareIds).toEqual(['p2', 'p3', 'p1']);
+    expect(useComparisonStore.getState().compareItems[2]?.variant?.variant_id).toBe('var-green');
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    expect(stored.map((i: { productId: string }) => i.productId)).toEqual(['p2', 'p3', 'p1']);
+  });
+
+  it('reorderCompare ignora indice invalido e mesma posicao', () => {
+    act(() => {
+      useComparisonStore.getState().addToCompare('p1');
+      useComparisonStore.getState().addToCompare('p2');
+    });
+    act(() => {
+      useComparisonStore.getState().reorderCompare(1, 1);
+      useComparisonStore.getState().reorderCompare(0, 9);
+      useComparisonStore.getState().reorderCompare(-1, 0);
+    });
+    expect(useComparisonStore.getState().compareIds).toEqual(['p1', 'p2']);
+  });
+
   it('migrates old string[] format from localStorage', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(['old-1', 'old-2']));
     // Force re-create store by resetting — in real app this happens on page load

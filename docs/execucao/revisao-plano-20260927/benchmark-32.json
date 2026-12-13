@@ -111,7 +111,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -321,13 +321,13 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
     "diagnostico_em_20260924": "Autosave de kit tem confirmação de linha; rascunho de orçamento usa autosave_new comum e falha sem expor erro ao consumidor.",
     "evidencias_alteradas_desde_base_anterior": [
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts"
     ],
@@ -414,13 +414,13 @@
       "src/hooks/useAutoSave.ts",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/pages/QuoteBuilderPage.tsx",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx"
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
     "diagnostico_em_20260924": "Resumos e ações fixas existem; verificar foco, sobreposição e contexto da solicitação completa.",
     "evidencias_alteradas_desde_base_anterior": [
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts"
     ],
@@ -438,7 +438,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -490,7 +490,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",

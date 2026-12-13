@@ -19,8 +19,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  escopo:
+    name: Escopo da mudança
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      codigo: ${{ steps.calc.outputs.codigo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci
+      - name: Classificar arquivos alterados
+        id: calc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/escopo-codigo.mjs
+
   qualidade:
-    if: github.actor != 'Copilot'
+    needs: escopo
+    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
     name: Segurança, contratos e build
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -87,9 +107,12 @@ jobs:
         # Ambos os scripts estavam no repositório sem nenhuma referência em
         # package.json ou workflow, então nunca protegiam nada. Verificados com
         # exit 0 contra a árvore atual em 2026-12-03.
+        # check:wcag-colors entrou aqui em 2026-12-12 (QA-52): era o único gate do
+        # design system fora da CI e reprovava o par brand vs background no tema claro.
         run: |
           npm run check:search-imports
           npm run check:sicoob-colors
+          npm run check:wcag-colors
 
       - name: Verificar dependências e autorização das Edge Functions
         run: |
@@ -225,7 +248,8 @@ jobs:
   # o alimenta não estava no `setupFiles` do Vitest. Job separado para rodar em
   # paralelo com `qualidade` (o mesmo comando lá dentro dobraria o tempo do job).
   strict-ref:
-    if: github.actor != 'Copilot'
+    needs: escopo
+    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
     name: Gate de ref warnings do React
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -39,12 +39,18 @@ jobs:
         run: |
           set -euo pipefail
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/functions-before.json
+          # Passada de prioridade (EDG-55): enquanto o teto do plano nao for resolvido, a
+          # vaga que existir vai para estas 4, que sao uso real do produto/cron — passkey,
+          # link publico do Magic Up, canvas Workflows IA e monitor de erros. As demais
+          # bloqueadas continuam no laco abaixo e reportam o 402 no fim.
+          for fn_prioridade in webauthn magic-up-public-share ai-workflow-step error-monitor; do
+            supabase functions deploy "$fn_prioridade" --project-ref "$SUPABASE_PROJECT_ID" || true
+          done
           for function_name in \
             expert-chat \
             send-transactional-email \
             external-db-bridge \
             sicoob-approval-reconciliation \
-            sicoob-artwork-register \
             sicoob-document-ingest \
             sicoob-kit-quote \
             sicoob-reorder \
@@ -65,7 +71,6 @@ jobs:
             inbound-webhook-processor \
             send-notification \
             trends-insights \
-            quote-sync \
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \
@@ -104,7 +109,6 @@ jobs:
             bi-share-dossier \
             bitrix-sync \
             categories-api \
-            cleanup-notifications \
             cnpj-lookup \
             collections-public-react \
             commemorative-dates \

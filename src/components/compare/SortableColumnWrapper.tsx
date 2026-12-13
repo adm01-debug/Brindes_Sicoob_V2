@@ -19,18 +19,26 @@ interface SortableColumnProps {
   children: ReactNode;
 }
 
-function SortableColumn({ id, children }: SortableColumnProps) {
+/** Sortable de uma coluna, para aplicar em qualquer no (inclusive dentro de <th>). */
+export function useSortableColumn(id: string) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.5 : 1,
+  return {
+    setNodeRef,
+    style: {
+      transform: CSS.Transform.toString(transform),
+      transition,
+      opacity: isDragging ? 0.5 : 1,
+    },
+    handleProps: { ...attributes, ...listeners },
   };
+}
+
+function SortableColumn({ id, children }: SortableColumnProps) {
+  const { setNodeRef, style, handleProps } = useSortableColumn(id);
   return (
     <div ref={setNodeRef} style={style} className="relative group">
       <button
-        {...attributes}
-        {...listeners}
+        {...handleProps}
         className="absolute top-1 left-1 z-10 p-1 rounded opacity-0 group-hover:opacity-100 hover:bg-muted transition-opacity cursor-grab active:cursor-grabbing"
         aria-label="Reordenar coluna"
       >
@@ -73,6 +81,37 @@ export function SortableColumnWrapper({ ids, onReorder, children, className }: S
             </SortableColumn>
           ))}
         </div>
+      </SortableContext>
+    </DndContext>
+  );
+}
+
+interface SortableColumnsProviderProps {
+  ids: string[];
+  onMove: (fromIndex: number, toIndex: number) => void;
+  children: ReactNode;
+}
+
+/** Contexto de drag horizontal sem container proprio, para tabelas (<thead>/<th>). */
+export function SortableColumnsProvider({ ids, onMove, children }: SortableColumnsProviderProps) {
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  );
+
+  const handleDragEnd = (e: DragEndEvent) => {
+    const { active, over } = e;
+    if (!over || active.id === over.id) return;
+    const oldIdx = ids.indexOf(String(active.id));
+    const newIdx = ids.indexOf(String(over.id));
+    if (oldIdx < 0 || newIdx < 0) return;
+    onMove(oldIdx, newIdx);
+  };
+
+  return (
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+      <SortableContext items={ids} strategy={horizontalListSortingStrategy}>
+        {children}
       </SortableContext>
     </DndContext>
   );

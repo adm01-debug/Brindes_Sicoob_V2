@@ -1061,7 +1061,7 @@
       "constatacao": "Sondas históricas de falhas coexistem com testes novos de invariantes.",
       "pendencia": "Converter as sondas superadas em regressões de comportamento esperado sem contá-las como teste verde.",
       "fontes": [
-        "scripts/revisao/lacunas-20260928.cenarios.tsx",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
         "docs/execucao/revisao-plano-20260928/sondas.json",
         "src/services/quoteStatusTransition.ts",
         "src/hooks/quotes/useQuotes.ts",
@@ -1182,7 +1182,7 @@
         "src/services/QuoteService.ts",
         "supabase/migrations/20260927190000_atomic_quote_save.sql",
         "scripts/qa/simular-salvamento-orcamento-atomico.py",
-        "scripts/revisao/simular-lacunas-orcamento-20260928.py",
+        "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
         "docs/execucao/revisao-plano-20260928/sondas-sql.json"
       ],
       "origens": [
@@ -1209,7 +1209,7 @@
         "src/services/QuoteService.ts",
         "supabase/migrations/20260927190000_atomic_quote_save.sql",
         "scripts/qa/simular-salvamento-orcamento-atomico.py",
-        "scripts/revisao/lacunas-20260928.cenarios.tsx",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
         "docs/execucao/revisao-plano-20260928/sondas.json"
       ],
       "origens": [
@@ -1236,7 +1236,7 @@
         "src/services/QuoteService.ts",
         "supabase/migrations/20260927190000_atomic_quote_save.sql",
         "scripts/qa/simular-salvamento-orcamento-atomico.py",
-        "scripts/revisao/simular-lacunas-orcamento-20260928.py",
+        "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
         "docs/execucao/revisao-plano-20260928/sondas-sql.json"
       ],
       "origens": [
@@ -1290,7 +1290,7 @@
         "src/services/QuoteService.ts",
         "supabase/migrations/20260927190000_atomic_quote_save.sql",
         "scripts/qa/simular-salvamento-orcamento-atomico.py",
-        "scripts/revisao/lacunas-20260928.cenarios.tsx",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
         "docs/execucao/revisao-plano-20260928/sondas.json"
       ],
       "origens": [
@@ -1342,7 +1342,7 @@
         "src/services/QuoteService.ts",
         "supabase/migrations/20260927190000_atomic_quote_save.sql",
         "scripts/qa/simular-salvamento-orcamento-atomico.py",
-        "scripts/revisao/simular-lacunas-orcamento-20260928.py",
+        "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
         "docs/execucao/revisao-plano-20260928/sondas-sql.json"
       ],
       "origens": [
@@ -1454,7 +1454,7 @@
         "src/components/quotes/QuoteAutoSave.tsx",
         "src/hooks/useAutoSave.ts",
         "src/contexts/AuthContext.tsx",
-        "scripts/revisao/lacunas-20260928.cenarios.tsx",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
         "docs/execucao/revisao-plano-20260928/sondas.json"
       ],
       "origens": [
@@ -1481,7 +1481,7 @@
         "src/components/quotes/QuoteAutoSave.tsx",
         "src/hooks/useAutoSave.ts",
         "src/contexts/AuthContext.tsx",
-        "scripts/revisao/lacunas-20260928.cenarios.tsx",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
         "docs/execucao/revisao-plano-20260928/sondas.json"
       ],
       "origens": [
@@ -1665,7 +1665,7 @@
         "src/components/quotes/QuoteAutoSave.tsx",
         "src/hooks/useAutoSave.ts",
         "src/contexts/AuthContext.tsx",
-        "scripts/revisao/lacunas-20260928.cenarios.tsx",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
         "docs/execucao/revisao-plano-20260928/sondas.json"
       ],
       "origens": [
@@ -3083,7 +3083,7 @@
         "src/services/sicoob/logisticsReportService.ts",
         "src/services/sicoob/fulfillmentService.ts",
         "src/pages/sicoob/LogisticsReportPage.tsx",
-        "scripts/revisao/lacunas-20260928.cenarios.tsx",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
         "docs/execucao/revisao-plano-20260928/sondas.json"
       ],
       "origens": [

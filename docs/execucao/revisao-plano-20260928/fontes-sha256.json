@@ -163,12 +163,12 @@
       "bytes": 8448
     },
     {
-      "arquivo": "scripts/revisao/lacunas-20260928.cenarios.tsx",
+      "arquivo": "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
       "sha256": "155c0a908abae44fc60cf14dc2644cc9aaa69e6d23f8408c976eaac6ce25269c",
       "bytes": 5580
     },
     {
-      "arquivo": "scripts/revisao/simular-lacunas-orcamento-20260928.py",
+      "arquivo": "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
       "sha256": "81b98192502111a8612e91750e34e13f5f7386e2995f74f916fb90831a33aeef",
       "bytes": 2637
     },

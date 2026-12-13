@@ -38,6 +38,7 @@ interface ComparisonActions {
   toggleCompare: (productId: string, variant?: CompareVariantInfo) => { added: boolean; isFull: boolean };
   isInCompare: (productId: string, variantId?: string | null) => boolean;
   clearCompare: () => void;
+  reorderCompare: (fromIndex: number, toIndex: number) => void;
   getCompareVariant: (productId: string) => CompareVariantInfo | undefined;
 }
 
@@ -120,6 +121,17 @@ export const useComparisonStore = create<ComparisonStore>((set, get) => {
       }
       saveToStorage(next);
       set(applyState(next));
+    },
+
+    reorderCompare: (fromIndex: number, toIndex: number) => {
+      const items = [...get().compareItems];
+      if (fromIndex === toIndex) return;
+      if (fromIndex < 0 || toIndex < 0 || fromIndex >= items.length || toIndex >= items.length) return;
+      const [moved] = items.splice(fromIndex, 1);
+      if (!moved) return;
+      items.splice(toIndex, 0, moved);
+      saveToStorage(items);
+      set(applyState(items));
     },
 
     removeByIndex: (index: number) => {

@@ -1,26 +1,26 @@
 {
   "commit_codigo": "cfbcd8f14f023d385ae4329a3ac037c1b19c7b17",
   "ambiente": "Vitest/jsdom local; módulos reais com dependências simuladas",
-  "comando": "npx vitest run --config scripts/revisao/vitest-pendencias-2026-09-12.config.ts --reporter=json --outputFile=/tmp/sicoob-audit-20260912/vitest.json",
+  "comando": "npx vitest run --config docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts --reporter=json --outputFile=/tmp/sicoob-audit-20260912/vitest.json",
   "regressoes_aprovadas": 37,
   "lacunas_reproduzidas": 3,
   "falhas_do_executor": 0,
   "limites": "S07 usa duas linhas sintéticas do mesmo SKU; não demonstra que a interface permite criá-las. S08 simula resposta sem linhas; não acessa banco real. S09 executa remoção da chave usada no logout; não simula sessão inteira. Reproduções de falhas estão fora do glob da suíte normal; somente a configuração explícita de auditoria as executa.",
   "resultados": [
     {
-      "arquivo": "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
+      "arquivo": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
       "cenario": "Lacunas reproduzidas em módulos reais, com dependências simuladas S07: duas linhas de seis unidades aceitam o mesmo estoque de dez",
       "resultado": "passed",
       "natureza": "lacuna reproduzida"
     },
     {
-      "arquivo": "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
+      "arquivo": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
       "cenario": "Lacunas reproduzidas em módulos reais, com dependências simuladas S08: update com zero linhas afetadas ainda anuncia kit salvo",
       "resultado": "passed",
       "natureza": "lacuna reproduzida"
     },
     {
-      "arquivo": "scripts/revisao/pendencias-2026-09-12.cenarios.tsx",
+      "arquivo": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx",
       "cenario": "Lacunas reproduzidas em módulos reais, com dependências simuladas S09: remover a chave no logout não limpa o store de vistos em memória",
       "resultado": "passed",
       "natureza": "lacuna reproduzida"

@@ -333,7 +333,9 @@ export function montarManifesto(arquivos, inventario, { root = ROOT, agora } = {
     .map((f) => {
       const sql = readFileSync(join(root, f.path), 'utf8');
       const declarados = objetosDeclarados(sql);
-      const conflitos = f.archived ? [] : conflitosComProducao(sql, inventario);
+      // Mede sempre: o veredito curado de `rotular` já vence o conflito, e arquivar
+      // o arquivo não pode apagar a Medição que ele existe para registrar.
+      const conflitos = conflitosComProducao(sql, inventario);
       const { rotulo, porque } = rotular({
         versao: f.version,
         declarados,

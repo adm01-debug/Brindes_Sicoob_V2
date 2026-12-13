@@ -226,7 +226,7 @@
       "src/hooks/useSearch.ts"
     ],
     "simulacoes": [
-      "scripts/revisao/simular-lacunas.mjs",
+      "docs/historico/scripts-revisao/simular-lacunas.mjs",
       "docs/execucao/revisao-implementacao/simulacoes.json"
     ],
     "revisao": [
@@ -806,9 +806,9 @@
       "url": "../../../docs/execucao/evidencias/lighthouse-login.json"
     },
     {
-      "arquivo": "scripts/revisao/simular-lacunas.mjs",
+      "arquivo": "docs/historico/scripts-revisao/simular-lacunas.mjs",
       "sha256": "3346d1a8189444ec6ea6766a6add89bf6f5540bd44032093d3382ff4d58651cb",
-      "url": "../../../scripts/revisao/simular-lacunas.mjs"
+      "url": "../../../docs/historico/scripts-revisao/simular-lacunas.mjs"
     },
     {
       "arquivo": "docs/execucao/revisao-implementacao/simulacoes.json",
