@@ -44,6 +44,18 @@ describe('vocabulario da conciliacao tripla (PLB-43)', () => {
     expect(resumo).toEqual({ pedidos: 3, quitados: 1, pendentes: 2, valorPendente: 200 });
   });
 
+  it('mede a pendencia pelo que falta pagar, sem contar parcela vencida duas vezes', () => {
+    const resumo = resumoConciliacao([
+      // Entregue, faturado, parcela vencida: 600 ainda nao pagos.
+      { quitado: false, total_amount: 1000, valor_pago: 400, valor_pendente: 600 },
+      // Pago por inteiro, mas sem recebimento: pendencia de conciliacao sem valor em aberto.
+      { quitado: false, total_amount: 500, valor_pago: 500, valor_pendente: 0 },
+      { quitado: true, total_amount: 200, valor_pago: 200, valor_pendente: 0 },
+    ]);
+
+    expect(resumo).toEqual({ pedidos: 3, quitados: 1, pendentes: 2, valorPendente: 600 });
+  });
+
   it('resume lista vazia sem quebrar', () => {
     expect(resumoConciliacao(undefined)).toEqual({
       pedidos: 0,
