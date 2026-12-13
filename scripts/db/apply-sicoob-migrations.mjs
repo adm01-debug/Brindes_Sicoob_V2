@@ -644,6 +644,10 @@ const TARGETS = [
     file: "supabase/migrations/20261212310000_kit_share_snapshot.sql",
     sha256: "ea0a8d5f2473534b5ed4a965593f87b7fe7ffca401bcad0dcdb2450bb437c426",
   },
+  {
+    file: "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+    sha256: "91185b438a188c88a5714b08317e67e06f3cdc606d164dffb07fe98bc9c4f906",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
