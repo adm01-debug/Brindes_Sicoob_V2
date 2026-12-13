@@ -67,13 +67,21 @@ describe('contrato de runtime — manifesto real', () => {
     // manifesto, sem voltar ao runtime canônico.
     // `qa-block-monitor` saiu da lista ao ter a lógica real restaurada (QA-62); ele
     // segue fora da allowlist de publicação até o dono decidir publicá-lo.
+    // Em 14/12/2026 (EDG-55) entraram três fontes sem chamador medida — ver
+    // docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md:
+    // `cleanup-notifications` (o job cleanup-old-notifications já roda a RPC
+    // direto), `quote-sync` (QUOTE_SYNC_DISABLED) e `sicoob-artwork-register`
+    // (substituída por SIC-072/quarentena em sicoob-document-ingest).
     expect(somenteFonte).toEqual([
+      'cleanup-notifications',
       'cleanup-novelties',
       'e2e-auth-test',
       'generate-mockup-nanobanana',
       'migrate-helper',
       'product-webhook',
       'quote-public-view',
+      'quote-sync',
+      'sicoob-artwork-register',
       'sicoob-seed-debug',
       'verify-email',
     ]);

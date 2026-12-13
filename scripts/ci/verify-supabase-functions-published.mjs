@@ -6,7 +6,6 @@ export const requiredFunctions = [
   'send-transactional-email',
   'external-db-bridge',
   'sicoob-approval-reconciliation',
-  'sicoob-artwork-register',
   'sicoob-document-ingest',
   'sicoob-kit-quote',
   'sicoob-reorder',
@@ -39,7 +38,6 @@ export const requiredFunctions = [
   'trends-insights',
   // Publicadas com verify_jwt=false e sem autenticação no handler até 28/11/2026
   // (auditoria, dimensão 3): sem caminho oficial, a correção não chegava ao ar.
-  'quote-sync',
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
@@ -111,7 +109,6 @@ export const requiredFunctions = [
   'bi-share-dossier',
   'bitrix-sync',
   'categories-api',
-  'cleanup-notifications',
   'cnpj-lookup',
   'collections-public-react',
   'commemorative-dates',

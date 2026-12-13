@@ -58,7 +58,11 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
     .sort();
   // Trava a lista: tirar uma daqui é publicar a função, e isso tem de ser uma
   // decisão escrita, não um efeito colateral de edição no manifesto.
+  // Ordem alfabética: a lista abaixo é comparada com a saída ordenada.
   assert.deepEqual(somenteFonte, [
+    // EDG-55: provadas sem chamador real (repo, 628 pg_proc, 40 cron.job) e
+    // retiradas do runtime para reciclar vaga. Fonte preservada.
+    'cleanup-notifications',
     // Stubs inertes (respondem 410): fonte preservada, fora do runtime.
     'cleanup-novelties',
     // Preservadas para uso local/dev; retiradas do runtime por capacidade.
@@ -67,6 +71,8 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
     'migrate-helper',
     'product-webhook',
     'quote-public-view',
+    'quote-sync',
+    'sicoob-artwork-register',
     'sicoob-seed-debug',
     'verify-email',
   ]);
