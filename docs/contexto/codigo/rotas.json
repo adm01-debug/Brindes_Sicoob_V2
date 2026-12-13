@@ -5487,6 +5487,10 @@
     "useQuery",
     "useRef",
     "useRelatedProducts",
+    "useSensor",
+    "useSensors",
+    "useSortable",
+    "useSortableColumn",
     "useState",
     "useSupplierComparison",
     "useSyncExternalStore",
@@ -5509,6 +5513,7 @@
     "useProductsContext",
     "useProductsContextSafe",
     "useRelatedProducts",
+    "useSortableColumn",
     "useSupplierComparison"
    ],
    "tabelas": [
@@ -5531,7 +5536,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "protegida": false,

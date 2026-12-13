@@ -10518,11 +10518,11 @@
   {
    "arquivo": "tests/stores/useComparisonStore.test.ts",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 126,
    "testa": [
     "src/stores/useComparisonStore.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "tests/stores/useConfirmDialogStore.test.ts",
@@ -11906,6 +11906,7 @@
    "src/components/catalog/useCatalogSelection.ts",
    "src/components/compare/ComparisonHighlights.tsx",
    "src/components/compare/FocusModeToggle.tsx",
+   "src/components/compare/SortableColumnWrapper.tsx",
    "src/components/dashboard/widget-filters/useInfiniteScroll.ts",
    "src/components/expert/chat/useExpertChat.ts",
    "src/components/filters/filter-panel/useFilterPanelState.ts",

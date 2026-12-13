@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd706987c2058a21dce95166504dcbdb7bd56d91` (2026-12-13T07:25:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c46e916471a91404339db289a21ce24935d566ad` (2026-12-13T14:05:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,14 +36,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5985 |
 | arquivos_codigo | 3719 |
-| linhas_codigo | 576556 |
+| linhas_codigo | 576656 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
 | itens_menu | 135 |
 | modulos | 148 |
 | componentes | 1249 |
-| hooks | 435 |
+| hooks | 436 |
 | edge_functions | 116 |
 | tabelas | 317 |
 | migrations | 717 |
@@ -56,7 +56,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (147)
 - componentes: src/components (1057), src/pages (179), src/contexts (10)
-- hooks: src/hooks (323), src/components (67), src/pages (25)
+- hooks: src/hooks (323), src/components (68), src/pages (25)
 - servicos_logica: src/lib (194), src/services (40), src/utils (34)
 - testes: tests/ (959), e2e/ (157), outro (63)
 - edge_functions: supabase/functions
@@ -77,7 +77,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/catalog | 0 | 0 | 10 | 144 | 9 | 17 |
 | components/collections | 0 | 0 | 15 | 19 | 4 | 5 |
 | components/common | 0 | 0 | 30 | 24 | 5 | 3 |
-| components/compare | 0 | 0 | 25 | 14 | 3 | 3 |
+| components/compare | 0 | 0 | 25 | 15 | 3 | 3 |
 | components/dashboard | 0 | 0 | 10 | 20 | 6 | 14 |
 | components/dev | 0 | 0 | 7 | 6 | 3 | 2 |
 | components/effects | 0 | 0 | 5 | 2 | 0 | 0 |
@@ -88,7 +88,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/inventory | 0 | 0 | 16 | 17 | 2 | 1 |
 | components/kit-builder | 0 | 0 | 42 | 26 | 6 | 10 |
 | components/kit-library | 0 | 0 | 6 | 5 | 3 | 4 |
-| components/layout | 0 | 0 | 20 | 373 | 23 | 98 |
+| components/layout | 0 | 0 | 20 | 374 | 23 | 98 |
 | components/magic-up | 0 | 0 | 21 | 17 | 5 | 8 |
 | components/mockup | 0 | 0 | 42 | 31 | 7 | 5 |
 | components/notifications | 0 | 0 | 7 | 14 | 3 | 5 |
@@ -118,7 +118,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/simulator | 0 | 0 | 9 | 10 | 2 | 1 |
 | hooks/tecnicas | 0 | 0 | 6 | 20 | 2 | 0 |
 | hooks/voice | 0 | 0 | 10 | 1 | 1 | 1 |
-| lib | 0 | 0 | 73 | 339 | 28 | 89 |
+| lib | 0 | 0 | 73 | 340 | 28 | 89 |
 | lib/auth | 0 | 0 | 10 | 6 | 3 | 2 |
 | lib/bi | 0 | 0 | 7 | 9 | 1 | 2 |
 | lib/external-db | 0 | 0 | 19 | 3 | 2 | 0 |
@@ -128,12 +128,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sicoob | 0 | 0 | 13 | 0 | 0 | 0 |
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 48 | 86 | 71 | 434 | 40 | 122 |
+| pages | 48 | 86 | 71 | 435 | 40 | 122 |
 | pages/admin | 50 | 54 | 81 | 205 | 35 | 115 |
 | pages/quotes | 0 | 1 | 1 | 6 | 5 | 9 |
 | pages/sicoob | 24 | 27 | 27 | 48 | 8 | 53 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
-| routes/config | 0 | 0 | 8 | 530 | 61 | 195 |
+| routes/config | 0 | 0 | 8 | 531 | 61 | 195 |
 | services | 0 | 0 | 12 | 6 | 9 | 19 |
 | services/sicoob | 0 | 0 | 22 | 0 | 2 | 25 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -524,7 +524,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 16 — ex.: avatars, categories_tree_visual, contacts
 - tabelas_com_drift_migration_vs_types: 36 — ex.: admin_settings, cms_config, collections
 - rpcs_sem_definicao: 10 — ex.: fn_get_customization_price, fn_get_product_customization_options, get_active_commemorative_dates
-- componentes_orfaos: 27 — ex.: src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx, src/components/admin/products/CategorySelect.tsx
+- componentes_orfaos: 26 — ex.: src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx, src/components/admin/products/CategorySelect.tsx
 - componentes_com_nome_duplicado: 39 — ex.: BreadcrumbItem, BulkAction, CardSkeleton
 - scripts_orfaos: 0
 - env_usadas_nao_declaradas: 13 — ex.: BASE_URL, DEV, MODE
@@ -532,13 +532,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43056 nós · 73350 arestas · 3060 comunidades · grafo do commit `dd706987`
-- comunidades maiores: ref_integrations (567), ref_components (526), ref_lib (491), schema-baseline.sql (483), ref_hooks (382), lucide-react (367), react (298), ref_node_fs (266), getCorsHeaders (244), framer-motion (236), react-router-dom (228), ref_pages (215)
+- 43060 nós · 73361 arestas · 3010 comunidades · grafo do commit `c46e9164`
+- comunidades maiores: ref_lib (796), ref_integrations (518), schema-baseline.sql (483), react (448), ref_components (321), ref_hooks (282), lucide-react (265), ref_node_fs (264), getCorsHeaders (245), react-router-dom (234), framer-motion (227), cors.ts (213)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (79)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (78)
 - scripts/db/apply-sicoob-migrations.mjs (31)
 - src/integrations/supabase/types.ts (16)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (14)
@@ -783,6 +783,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-13 `c46e916` feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)
 - 2026-12-13 `dd70698` feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)
 - 2026-12-13 `f6a8086` feat(simulador): lista de produtos recentes na busca do simulador (#961)
 - 2026-12-13 `6eb9780` docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)
@@ -797,7 +798,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `3c17fc0` fix(db): revoga EXECUTE de anon/PUBLIC nas SECURITY DEFINER de PLB-18/19/27 (#953)
 - 2026-12-13 `9a36ce5` fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)
 - 2026-12-13 `73dffd6` docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)
-- 2026-12-13 `ddd90fd` fix(doc05): validate-access deixa de aceitar o IP declarado pelo cliente (#951)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

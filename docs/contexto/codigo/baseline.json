@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dd706987c2058a21dce95166504dcbdb7bd56d91",
+  "commit": "c46e916471a91404339db289a21ce24935d566ad",
   "branch": "main",
-  "data_commit": "2026-12-13T07:25:19Z",
+  "data_commit": "2026-12-13T14:05:18Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c46e916",
+    "data": "2026-12-13",
+    "assunto": "feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)"
+   },
    {
     "sha": "dd70698",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "65f034f",
     "data": "2026-12-12",
     "assunto": "fix(quotes): AutoSaveTrigger aceita ref para o TooltipTrigger asChild (#937)"
-   },
-   {
-    "sha": "6d8d0f4",
-    "data": "2026-12-12",
-    "assunto": "chore(db): curar e arquivar 14 reedicoes ja efetivas no banco (#933)"
    }
   ],
-  "arquivos_mudados_7d": 1255,
+  "arquivos_mudados_7d": 1218,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 135
+    "mudancas": 134
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -192,14 +192,14 @@
     "mudancas": 41
    },
    {
-    "pasta": "src/components/simulator",
+    "pasta": "src/components/compare",
     "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -316,14 +316,14 @@
  "contagens": {
   "arquivos_total": 5985,
   "arquivos_codigo": 3719,
-  "linhas_codigo": 576556,
+  "linhas_codigo": 576656,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 135,
   "modulos": 148,
   "componentes": 1249,
-  "hooks": 435,
+  "hooks": 436,
   "edge_functions": 116,
   "tabelas": 317,
   "migrations": 717,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1197,
-   "linhas": 181113
+   "linhas": 181175
   },
   "src/constants": {
    "arquivos": 3,
@@ -864,7 +864,7 @@
   },
   "src/stores": {
    "arquivos": 6,
-   "linhas": 569
+   "linhas": 581
   },
   "src/test": {
    "arquivos": 1,
@@ -1088,7 +1088,7 @@
   },
   "tests/stores": {
    "arquivos": 5,
-   "linhas": 338
+   "linhas": 364
   },
   "tests/test-utils.tsx": {
    "arquivos": 1,
@@ -1480,7 +1480,6 @@
    "src/components/common/GlassElements.tsx",
    "src/components/common/ImageWithFallback.tsx",
    "src/components/common/StatusTimeline.tsx",
-   "src/components/compare/SortableColumnWrapper.tsx",
    "src/components/effects/SkeletonTransition.tsx",
    "src/components/filters/FilterSection.tsx",
    "src/components/layout/PageHeader.tsx",

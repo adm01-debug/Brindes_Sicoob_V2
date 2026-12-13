@@ -3554,6 +3554,7 @@
    "src/components/compare/ImageZoomCell.tsx",
    "src/components/compare/OtherSuppliersRow.tsx",
    "src/components/compare/PriceSparkline.tsx",
+   "src/components/compare/SortableColumnWrapper.tsx",
    "src/components/compare/StockRiskBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

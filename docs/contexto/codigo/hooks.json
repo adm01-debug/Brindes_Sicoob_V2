@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 435,
+ "total": 436,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1128,6 +1128,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/ComparePage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/compare/SortableColumnWrapper.tsx",
+   "hooks_exportados": [
+    "useSortableColumn"
+   ],
+   "linhas": 119,
+   "dominio": "components/compare",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useSensor",
+    "useSensors",
+    "useSortable"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compare/CompareTableView.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -10950,7 +10972,7 @@
    "hooks_exportados": [
     "useComparisonStore"
    ],
-   "linhas": 175,
+   "linhas": 187,
    "dominio": "stores",
    "tabelas": [],
    "rpcs": [],

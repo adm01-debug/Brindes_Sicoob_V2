@@ -12,7 +12,7 @@
   ],
   "hooks": [
    "src/hooks (323)",
-   "src/components (67)",
+   "src/components (68)",
    "src/pages (25)"
   ],
   "servicos_logica": [
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)",
    "feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)",
    "feat(simulador): lista de produtos recentes na busca do simulador (#961)",
    "docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)",
-   "feat(simulador-personalizacao): liga os controles de skin do resultado (#962)",
-   "feat(personalizacao): marca as tecnicas recomendadas para o produto em tela (#963)"
+   "feat(simulador-personalizacao): liga os controles de skin do resultado (#962)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

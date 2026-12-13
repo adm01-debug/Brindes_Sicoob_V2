@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dd706987c2058a21dce95166504dcbdb7bd56d91",
+  "sha": "c46e916471a91404339db289a21ce24935d566ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 07:40 UTC",
+  "generated_at": "2026-12-13 14:37 UTC",
   "files_total": 5984,
   "code_files": 4480,
-  "code_lines": 652881
+  "code_lines": 652981
  },
  "version": "1.3.2",
- "facts_hash": "001f5c1422bae33e",
+ "facts_hash": "b627dfccb7e551b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72033,7 +72033,7 @@
      "get_top_compared_products",
      "get_user_recent_comparisons"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -79835,6 +79835,10 @@
     "file": "src/components/compare/FocusModeToggle.tsx"
    },
    {
+    "name": "useSortableColumn",
+    "file": "src/components/compare/SortableColumnWrapper.tsx"
+   },
+   {
     "name": "useInfiniteScroll",
     "file": "src/components/dashboard/widget-filters/useInfiniteScroll.ts"
    },
@@ -82728,7 +82732,7 @@
   {
    "module": "src/components",
    "files": 1197,
-   "lines": 181113,
+   "lines": 181175,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83968,7 +83972,7 @@
   {
    "module": "src/stores",
    "files": 6,
-   "lines": 569,
+   "lines": 581,
    "tables": [],
    "exports": [
     "oracleVoiceBridge.ts: useOracleVoiceBridge",
@@ -84629,7 +84633,7 @@
   {
    "module": "tests",
    "files": 983,
-   "lines": 118530,
+   "lines": 118556,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -175832,6 +175836,14 @@
    },
    {
     "file": "tests/stores/useComparisonStore.test.ts",
+    "name": "reorderCompare move a coluna e persiste a nova ordem"
+   },
+   {
+    "file": "tests/stores/useComparisonStore.test.ts",
+    "name": "reorderCompare ignora indice invalido e mesma posicao"
+   },
+   {
+    "file": "tests/stores/useComparisonStore.test.ts",
     "name": "migrates old string[] format from localStorage"
    },
    {
@@ -241313,7 +241325,7 @@
   },
   "src/components/compare/CompareTableView.tsx": {
    "path": "src/components/compare/CompareTableView.tsx",
-   "lines": 349,
+   "lines": 372,
    "exports": [
     "function CompareTableView"
    ],
@@ -241635,11 +241647,16 @@
   },
   "src/components/compare/SortableColumnWrapper.tsx": {
    "path": "src/components/compare/SortableColumnWrapper.tsx",
-   "lines": 80,
+   "lines": 119,
    "exports": [
-    "function SortableColumnWrapper"
+    "function useSortableColumn",
+    "function SortableColumnWrapper",
+    "function SortableColumnsProvider"
    ],
-   "doc": "SortableColumnWrapper (C6 #4) — Wrapper com drag-and-drop horizontal para reordenar colunas. Usa @dnd-kit/sortable; persiste ordem via callback onReorder."
+   "doc": "SortableColumnWrapper (C6 #4) — Wrapper com drag-and-drop horizontal para reordenar colunas. Usa @dnd-kit/sortable; persiste ordem via callback onReorder.",
+   "hooks": [
+    "useSortableColumn"
+   ]
   },
   "src/components/compare/StockRiskBadge.tsx": {
    "path": "src/components/compare/StockRiskBadge.tsx",
@@ -281638,7 +281655,7 @@
   },
   "src/stores/useComparisonStore.ts": {
    "path": "src/stores/useComparisonStore.ts",
-   "lines": 175,
+   "lines": 187,
    "exports": [
     "interface CompareVariantInfo",
     "interface CompareItem",
@@ -316495,7 +316512,7 @@
   },
   "tests/stores/useComparisonStore.test.ts": {
    "path": "tests/stores/useComparisonStore.test.ts",
-   "lines": 100,
+   "lines": 126,
    "is_test": true,
    "tests": [
     "useComparisonStore — variant selection",
@@ -316506,6 +316523,8 @@
     "toggleCompare with variant stores and removes",
     "toggleCompare returns isFull when at capacity",
     "clearCompare removes all items and variants",
+    "reorderCompare move a coluna e persiste a nova ordem",
+    "reorderCompare ignora indice invalido e mesma posicao",
     "migrates old string[] format from localStorage"
    ]
   },
@@ -317498,10 +317517,22 @@
   }
  },
  "git": {
-  "sha": "dd706987c2058a21dce95166504dcbdb7bd56d91",
+  "sha": "c46e916471a91404339db289a21ce24935d566ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c46e916",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)",
+    "files": [
+     "src/components/compare/CompareTableView.tsx",
+     "src/components/compare/SortableColumnWrapper.tsx",
+     "src/stores/useComparisonStore.ts",
+     "tests/stores/useComparisonStore.test.ts"
+    ]
+   },
    {
     "sha": "dd70698",
     "date": "2026-12-13",
@@ -317880,15 +317911,6 @@
     "files": [
      ".github/pull_request_template.md"
     ]
-   },
-   {
-    "sha": "6b8d141",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): arquiva a versao 20261201210000 duplicada (#929)",
-    "files": [
-     "supabase/migrations_archive/2026/20261201210000_revogar_public_get_industry_top_products.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -317925,6 +317947,22 @@
     2
    ],
    [
+    "src/components/compare/CompareTableView.tsx",
+    1
+   ],
+   [
+    "src/components/compare/SortableColumnWrapper.tsx",
+    1
+   ],
+   [
+    "src/stores/useComparisonStore.ts",
+    1
+   ],
+   [
+    "tests/stores/useComparisonStore.test.ts",
+    1
+   ],
+   [
     "src/components/pricing/ProductPriceSimulator.tsx",
     1
    ],
@@ -317954,22 +317992,6 @@
    ],
    [
     "src/components/novelties/NoveltyProductGrid.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "scripts/validate-wcag-colors.mjs",
-    1
-   ],
-   [
-    "src/index.css",
     1
    ]
   ]

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2479,
- "arestas": 10218,
+ "arestas": 10219,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -320,7 +320,6 @@
   "src/components/common/GlassElements.tsx",
   "src/components/common/ImageWithFallback.tsx",
   "src/components/common/StatusTimeline.tsx",
-  "src/components/compare/SortableColumnWrapper.tsx",
   "src/components/effects/SkeletonTransition.tsx",
   "src/components/effects/index.ts",
   "src/components/filters/FilterSection.tsx",
