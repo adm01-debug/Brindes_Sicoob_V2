@@ -10507,7 +10507,10 @@ export type Database = {
           id: string
           identity_snapshot: Json
           is_latest: boolean
+          mockup_id: string | null
           order_id: string
+          personalization_snapshot: Json | null
+          sicoob_order_item_id: string | null
           status: string
           version: number
         }
@@ -10522,7 +10525,10 @@ export type Database = {
           id?: string
           identity_snapshot: Json
           is_latest?: boolean
+          mockup_id?: string | null
           order_id: string
+          personalization_snapshot?: Json | null
+          sicoob_order_item_id?: string | null
           status?: string
           version: number
         }
@@ -10537,11 +10543,28 @@ export type Database = {
           id?: string
           identity_snapshot?: Json
           is_latest?: boolean
+          mockup_id?: string | null
           order_id?: string
+          personalization_snapshot?: Json | null
+          sicoob_order_item_id?: string | null
           status?: string
           version?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "sicoob_order_artwork_versions_item_fkey"
+            columns: ["sicoob_order_item_id"]
+            isOneToOne: false
+            referencedRelation: "sicoob_order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sicoob_order_artwork_versions_mockup_fkey"
+            columns: ["mockup_id"]
+            isOneToOne: false
+            referencedRelation: "generated_mockups"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sicoob_order_artwork_versions_order_id_fkey"
             columns: ["order_id"]
@@ -12247,6 +12270,27 @@ export type Database = {
             referencedColumns: ["pa_id"]
           },
         ]
+      }
+      sicoob_order_artwork_version_changes: {
+        Row: {
+          created_at: string | null
+          file_changed: boolean | null
+          has_previous: boolean | null
+          id: string | null
+          is_latest: boolean | null
+          mockup_id: string | null
+          order_id: string | null
+          previous_file_sha256: string | null
+          previous_id: string | null
+          previous_personalization_snapshot: Json | null
+          previous_status: string | null
+          previous_version: number | null
+          sicoob_order_item_id: string | null
+          specification_changed: boolean | null
+          status: string | null
+          version: number | null
+        }
+        Relationships: []
       }
       sicoob_order_settlement_audit: {
         Row: {

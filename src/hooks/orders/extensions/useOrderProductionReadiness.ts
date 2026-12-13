@@ -14,15 +14,22 @@ export function useOrderProductionReadiness(orderId?: string) {
     queryKey: productionReadinessQueryKey(orderId),
     queryFn: async (): Promise<LatestArtworkDecision> => {
       if (!orderId) return null;
+      // PLB-18: cada escopo (pedido inteiro ou item) tem a sua versao vigente,
+      // entao a consulta devolve uma linha por escopo em vez de uma por pedido.
       const { data, error } = await supabase
         .from('sicoob_order_artwork_versions')
         .select('status, version')
         .eq('order_id', orderId)
-        .eq('is_latest', true)
-        .maybeSingle();
+        .eq('is_latest', true);
 
       if (error) throw error;
-      return data as LatestArtworkDecision;
+      const versions = (data || []) as NonNullable<LatestArtworkDecision>[];
+      if (versions.length === 0) return null;
+
+      const blocker = versions.find(item => item.status !== 'approved');
+      if (blocker) return blocker;
+
+      return versions.reduce((latest, item) => (item.version > latest.version ? item : latest));
     },
     enabled: Boolean(orderId),
     staleTime: 4 * 60_000,
