@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ca888a7ec` · branch `main` · 2026-12-13 23:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `88742ea9c8` · branch `main` · 2026-12-14 01:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quotes` | quotes_update_scope | UPDATE | authenticated | permissive | `public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR organization_id IN (SELECT public.get_user_org_ids(auth.uid())))) OR seller_id = auth.uid()` | `public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR organization_id IN (SELECT public.get_user_org_ids(auth.uid())))) OR seller_id = auth.uid()` |
 | `quotes` | quotes_delete_scope | DELETE | authenticated | permissive | `public.can_view_all_sales() OR seller_id = auth.uid()` |  |
 | `quote_templates` | qtemplates_select_scope | SELECT | authenticated | permissive | `public.can_view_all_sales() OR seller_id = auth.uid()` |  |
-| … +868 linhas — lista completa em `context.json` | | | | | | |
+| … +869 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_location_techniques` | `group_location_id` | obrigatório; FK → product_group_locations.id ON DELETE CASCADE |
 | `product_group_location_techniques` | `technique_id` | obrigatório |
 | `product_group_location_techniques` | `technique_code` | obrigatório |
-| … +2816 linhas — lista completa em `context.json` | | |
+| … +2827 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1542,8 +1542,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `regression` | compara | `src/components/admin/telemetry/RegressionGuardrailBanner.tsx` |
 | `status` | `rejected` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +16 |
 | `status` | `rejected_singular` | compara | `src/components/quotes/QuoteApprovalNotes.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx` |
-| `status` | `revision` | compara | `src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/sicoob/orders/OrderPilotApprovalsTab.tsx` |
-| … +150 linhas — lista completa em `context.json` | | | |
+| `status` | `resolvida` | compara | `src/components/sicoob/orders/OrderIncidentsTab.tsx` |
+| … +151 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3760,6 +3760,10 @@ _nenhum item encontrado_
 - **invalidate()** — `src/hooks/quotes/useQuoteItemArtVersions.ts`
   ```
   queryClient.invalidateQueries({ queryKey }); queryClient.invalidateQueries({ queryKey: specQueryKey });
+  ```
+- **invalidateIncidentViews(queryClient: ReturnType<typeof useQueryClient>, orderId?: string)** — `src/hooks/sicoob/useOrderIncidents.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.byOrder(orderId) }); queryClient.invalidateQueries({ queryKey: orderItemOutcomesKeys.byOrder(orderId) }); queryClient.invalidateQueries({ queryKey: ['sicoob_order_history', orderId] });
   ```
 - **recalculatePersonalization(personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,)** — `src/hooks/simulator/useWizardPricing.ts`
   ```
@@ -6211,7 +6215,7 @@ _nenhum item encontrado_
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Falha ao atualizar cache | `src/components/admin/connections/RefreshFromDbButton.tsx` |
-| … +1208 linhas — lista completa em `context.json` | |
+| … +1210 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7044,6 +7048,7 @@ _nenhum item encontrado_
 | Mesma regra das policies de escrita de cooperativa_budgets: papel estrito | `src/components/sicoob/CooperativaCeilingCard.tsx` |
 | Verba zerada é limite esgotado, não ausência de cadastro (migration | `src/components/sicoob/orders/OrderBudgetIntelligence.tsx` |
 | Status que ja comprometem verba: o rateio nao pode ficar defasado neles, | `src/components/sicoob/orders/OrderCostCenterAllocation.tsx` |
+| reposicao, o credito ou o reembolso foram aplicados. | `src/components/sicoob/orders/OrderIncidentsTab.tsx` |
 | 1024 * 1024) { toast.error("O comprovante deve ter no máximo 5 MB."); return; } | `src/components/sicoob/orders/OrderLogisticsTab.tsx` |
 | Separar a decisão do componente mantém a regra testável e a complexidade | `src/components/sicoob/orders/utils/amount.ts` |
 | ciclomática do formulário sob o limite. | `src/components/sicoob/orders/utils/amount.ts` |
@@ -7138,5 +7143,4 @@ _nenhum item encontrado_
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
 | trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
-| O orcamento ja esta gravado: ir para o detalhe nao perde nada e nao pode | `src/hooks/useQuoteBuilderState.ts` |
-| … +564 linhas — lista completa em `context.json` | |
+| … +565 linhas — lista completa em `context.json` | |

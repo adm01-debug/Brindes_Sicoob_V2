@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 720,
+ "migrations": 721,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -531,6 +531,8 @@
   "sicoob_order_incident_before_write",
   "sicoob_pa_notification_settings_set",
   "sicoob_pa_slack_webhook",
+  "sicoob_register_incident_item_outcome",
+  "sicoob_revoke_incident_item_outcome",
   "sicoob_transition_order_incident",
   "snapshot_hardening_status",
   "soft_delete_record",
@@ -37446,6 +37448,115 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "sicoob_order_item_incident_outcomes": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "incident_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_incidents"
+    },
+    "order_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_orders"
+    },
+    "order_item_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_items"
+    },
+    "quantidade": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revoked_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revoked_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "solucao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_afetado": {
+     "tipo": "numeric(12,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_item_incident_outcomes_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "sicoob_item_incident_outcomes_order_idx",
+     "colunas": "order_id, order_item_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "incident_id->sicoob_order_incidents",
+    "order_id->sicoob_orders",
+    "order_item_id->sicoob_order_items",
+    "revoked_by->auth"
+   ],
+   "criada_em": "20261213130000_plb27_baixa_ocorrencia_por_item.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "sicoob_order_item_logs": {
    "colunas": {
     "action": {
@@ -44391,6 +44502,16 @@
   },
   {
    "nome": "sicoob_pa_slack_webhook",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "sicoob_register_incident_item_outcome",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "sicoob_revoke_incident_item_outcome",
    "definida": true,
    "usada_em": 1
   },

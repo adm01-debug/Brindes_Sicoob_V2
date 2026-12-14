@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0ca888a7ece6398f1c65f884bb8cd9860da637b4",
+  "commit": "88742ea9c8435d16bf87c3e7ca1d0e9c86d90b52",
   "branch": "main",
-  "data_commit": "2026-12-13T22:35:21Z",
+  "data_commit": "2026-12-13T20:49:27-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "88742ea",
+    "data": "2026-12-13",
+    "assunto": "feat(sicoob): baixa por item na ocorrencia resolvida (PLB-27) (#972)"
+   },
    {
     "sha": "0ca888a",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "36ef3eb",
     "data": "2026-12-13",
     "assunto": "feat(personalizacao): marca as tecnicas recomendadas para o produto em tela (#963)"
-   },
-   {
-    "sha": "39bd6c4",
-    "data": "2026-12-13",
-    "assunto": "feat(personalizacao): busca e filtros de prazo e custo nas tecnicas de gravacao (#959)"
    }
   ],
-  "arquivos_mudados_7d": 1285,
+  "arquivos_mudados_7d": 1281,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 137
+    "mudancas": 138
    },
    {
     "pasta": "src/pages/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5999,
+  "arquivos_total": 6000,
   "arquivos_codigo": 3727,
-  "linhas_codigo": 578086,
+  "linhas_codigo": 578403,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -325,8 +325,8 @@
   "componentes": 1249,
   "hooks": 436,
   "edge_functions": 116,
-  "tabelas": 317,
-  "migrations": 720,
+  "tabelas": 318,
+  "migrations": 721,
   "cron_jobs": 48,
   "testes": 1246,
   "workflows": 21,
@@ -824,7 +824,7 @@
   },
   "src/components": {
    "arquivos": 1197,
-   "linhas": 181275
+   "linhas": 181493
   },
   "src/constants": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/hooks": {
    "arquivos": 349,
-   "linhas": 53094
+   "linhas": 53193
   },
   "src/integrations": {
    "arquivos": 3,
@@ -1235,7 +1235,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 85
+  "arquivos_acima_500_linhas": 86
  },
  "todos": [
   {

@@ -15239,12 +15239,15 @@
     "OrderIncidentsTab"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 509,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useAuth",
     "useOpenOrderIncident",
     "useOrderIncidents",
+    "useOrderItemIncidentOutcomes",
+    "useRegisterIncidentItemOutcome",
+    "useRevokeIncidentItemOutcome",
     "useTransitionOrderIncident"
    ],
    "tabelas": [],

@@ -3866,16 +3866,22 @@
    "hooks_exportados": [
     "useOpenOrderIncident",
     "useOrderIncidents",
+    "useOrderItemIncidentOutcomes",
+    "useRegisterIncidentItemOutcome",
+    "useRevokeIncidentItemOutcome",
     "useTransitionOrderIncident"
    ],
-   "linhas": 166,
+   "linhas": 265,
    "dominio": "hooks/sicoob",
    "tabelas": [
     "sicoob_order_incident_events",
-    "sicoob_order_incidents"
+    "sicoob_order_incidents",
+    "sicoob_order_item_incident_outcomes"
    ],
    "rpcs": [
     "sicoob_open_order_incident",
+    "sicoob_register_incident_item_outcome",
+    "sicoob_revoke_incident_item_outcome",
     "sicoob_transition_order_incident"
    ],
    "edges": [],
