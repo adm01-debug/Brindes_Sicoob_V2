@@ -127,13 +127,14 @@ describe("useIPValidation", () => {
     expect(r!.currentIP).toBeNull();
   });
 
-  it("logLoginAttempt envia o IP resolvido pela edge", async () => {
+  it("logLoginAttempt não declara IP (a edge deriva dos cabeçalhos)", async () => {
     mockFunctionsInvoke({ data: null, error: null });
     const { result } = renderHookWithProviders(() => useIPValidation());
     await act(async () => {
       await result.current.logLoginAttempt("a@b.com", "u-1", true);
     });
     const chamada = (supabase.functions.invoke as unknown as Mock).mock.calls.find(([nome]) => nome === "log-login-attempt");
-    expect(chamada![1].body).toMatchObject({ email: "a@b.com", ip_address: "1.2.3.4", success: true });
+    expect(chamada![1].body).toMatchObject({ email: "a@b.com", success: true });
+    expect(chamada![1].body).not.toHaveProperty("ip_address");
   });
 });
