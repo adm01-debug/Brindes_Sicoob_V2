@@ -3999,20 +3999,34 @@
     },
     {
       "caminho": "/admin/validade-precos",
-      "origem": "src/routes/config/dev.ts",
-      "grupo": "devRoutes",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
       "guardas": [
         "ProtectedRoute",
         "AuthenticatedShell",
         "MainLayout",
-        "DevRoute"
+        "AdminRoute"
       ],
       "montada_no_app": true,
       "condicional": false,
       "arquivo": "src/pages/admin/PriceFreshnessSettings.tsx",
       "importado": "@/pages/admin/PriceFreshnessSettings",
       "redireciona": null,
-      "menu": null,
+      "menu": [
+        {
+          "href": "/admin/validade-precos",
+          "rotulo": "Validade de preços",
+          "grupo": "Admin",
+          "grupo_id": "admin",
+          "pai": "Regras de neg?cio",
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
       "arquivos_lidos": 8,
       "hooks": [
         "useAllFreshnessOverrides",

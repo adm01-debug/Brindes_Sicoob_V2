@@ -722,11 +722,19 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P1
 
 ### QA-66  Alegações de DR não verificadas (PITR, versionamento de buckets, replicação)
-- Status: BLOQUEADA_EXTERNA
+- Status: PARCIAL — alegacoes agora medidas; resta a janela do PITR no painel
 - Origem: `docs/DR.md:14-20`
-- Evidência: o documento afirma "PITR ativos para os últimos 7 dias" (`:16`), "Versioning ativo em buckets" (`:19`) e "Replicação regional automática" (`:20`). O PITR é um complemento pago do Supabase e não há captura de tela ou consulta que comprove (Etapa 5, `plano-reconciliacao…:120`, `[ ] PITR confirmado ativo`). O Supabase Storage não oferece versionamento nativo, então a alegação provavelmente está incorreta. Não foi possível consultar o projeto nesta sessão (Management API 401).
-- O que falta: confirmação no painel do Supabase (custo e plano) e a correção do `DR.md`.
-- Impacto no negócio: a diretoria pode contar com uma proteção de dados que não foi contratada.
+- Evidência (medida em 2026-12-14, `node scripts/db/check-dr-claims.mjs` → exit 1):
+  - **Versionamento de buckets: CONTRADITA** — `storage.buckets.versioning_status` é `DISABLED` nos **14 buckets**.
+  - **Replicação regional: CONTRADITA** — `pg_stat_replication` = 0 e `pg_subscription` = 0.
+  - **PITR: INDETERMINADA** — o mecanismo existe (`archive_mode=on`, `archive_command=/usr/bin/admin-mgr wal-push`, `48.752` WAL arquivados, `75` falhas com último fail em 2026-10-31), mas a janela de 7 dias e o addon só aparecem na Management API. O token `sbp_` do arquivo de credenciais responde `401 Invalid access token` (rotacionado ou revogado), então a confirmação continua no painel.
+- O que foi entregue:
+  - `scripts/db/dr-claims.lib.mjs` — regra pura que classifica cada alegação em `CONFIRMADA`/`CONTRADITA`/`INDETERMINADA`.
+  - `scripts/db/check-dr-claims.mjs` — mede `pg_settings`, `pg_stat_archiver`, `storage.buckets` e `pg_stat_replication`/`pg_subscription`; sai 1 quando o documento contradiz o banco (2 se faltar `SUPABASE_DB_URL`).
+  - `tests/scripts/check-dr-claims.test.ts` — 9 casos.
+  - `docs/DR.md` §2 corrigido: versionamento e replicação deixaram de ser afirmados como existentes; nova §2.1 com a tabela medida e o comando; §3-A registra que não há failover; §5 traz o `update` para ligar versionamento nos 5 buckets de documento/arte, com o custo declarado.
+- O que falta: confirmar o addon de PITR e a janela de retenção no painel (custo/plano); decidir se liga o versionamento (§5).
+- Impacto no negócio: a diretoria não conta mais com duas proteções que não existiam; o versionamento passou a ser uma decisão de custo explícita em vez de uma frase no documento.
 - Esforço: P
 - Prioridade: P1
 

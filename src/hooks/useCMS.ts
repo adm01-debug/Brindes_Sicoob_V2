@@ -1,5 +1,5 @@
 
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 
@@ -65,4 +65,13 @@ export function useCMS() {
       sectionsQuery.refetch();
     },
   };
+}
+
+/** Invalida o cache do CMS para que o site reflita edições do admin sem recarregar. */
+export function useInvalidarCms() {
+  const queryClient = useQueryClient();
+  return () =>
+    queryClient.invalidateQueries({ queryKey: ["cms-sections"] }).then(() =>
+      queryClient.invalidateQueries({ queryKey: ["cms-banners"] }),
+    );
 }
