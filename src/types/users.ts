@@ -11,6 +11,10 @@ export interface UserWithRole {
   role: AppRole;
   created_at: string;
   is_active: boolean | null;
+  /** DAT-02: vem do espelho do Departamento Pessoal, casado por email corporativo. */
+  cargo_nome?: string | null;
+  departamento_nome?: string | null;
+  matricula?: string | null;
 }
 
 export interface Profile {

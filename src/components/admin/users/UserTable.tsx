@@ -36,12 +36,24 @@ function UserActions({ user, currentUserId, updatingUserId, onEditUser, onChange
   );
 }
 
+function ColaboradorCell({ user }: { user: UserWithRole }) {
+  if (!user.cargo_nome) {
+    return <span className="text-xs text-muted-foreground/70" title="Sem colaborador correspondente no espelho do Departamento Pessoal">—</span>;
+  }
+  return (
+    <>
+      <div className="leading-tight">{user.cargo_nome}</div>
+      {user.departamento_nome && <div className="text-xs text-muted-foreground/80">{user.departamento_nome}</div>}
+    </>
+  );
+}
+
 function UserRow(props: UserRowProps) {
   const { user } = props;
   return (
     <TableRow>
       <TableCell className="font-medium"><div className="flex items-center gap-3"><Avatar className="h-8 w-8"><AvatarImage src={user.avatar_url || undefined} alt={user.full_name || ""} /><AvatarFallback className="text-xs bg-muted">{(user.full_name || "?").charAt(0).toUpperCase()}</AvatarFallback></Avatar><div className="flex items-center gap-2">{user.full_name || "Sem nome"}{user.user_id === props.currentUserId && <Badge variant="outline" className="text-xs">Você</Badge>}</div></div></TableCell>
-      <TableCell className="text-muted-foreground">{user.email || "-"}</TableCell><TableCell><RoleBadge role={user.role} /></TableCell><TableCell><Badge variant={user.is_active !== false ? "outline" : "secondary"}>{user.is_active !== false ? "Ativo" : "Inativo"}</Badge></TableCell><TableCell className="text-muted-foreground">{new Date(user.created_at).toLocaleDateString("pt-BR")}</TableCell><TableCell className="text-right"><UserActions {...props} /></TableCell>
+      <TableCell className="text-muted-foreground">{user.email || "-"}</TableCell><TableCell className="text-muted-foreground"><ColaboradorCell user={user} /></TableCell><TableCell><RoleBadge role={user.role} /></TableCell><TableCell><Badge variant={user.is_active !== false ? "outline" : "secondary"}>{user.is_active !== false ? "Ativo" : "Inativo"}</Badge></TableCell><TableCell className="text-muted-foreground">{new Date(user.created_at).toLocaleDateString("pt-BR")}</TableCell><TableCell className="text-right"><UserActions {...props} /></TableCell>
     </TableRow>
   );
 }
@@ -55,6 +67,7 @@ export function UserTable({ users, currentUserId, updatingUserId, onEditUser, on
         <TableRow>
           <TableHead>Usuário</TableHead>
           <TableHead>Email</TableHead>
+          <TableHead>Cargo / Departamento</TableHead>
           <TableHead>Role</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Criado em</TableHead>
