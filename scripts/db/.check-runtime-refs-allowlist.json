@@ -33,8 +33,6 @@
     "can_decide_limit_increase": "RPC criada na migration 20261126121000_limit_increase_decision.sql (PR #458) — ainda não aplicada ao Supabase remoto (DDL em produção); retirar após aplicar e atualizar o inventário",
     "decide_limit_increase_request": "RPC criada na migration 20261126121000_limit_increase_decision.sql (PR #458) — ainda não aplicada ao Supabase remoto (DDL em produção); retirar após aplicar e atualizar o inventário",
     "sicoob_pa_notification_settings_set": "RPC criada na migration 20261126160000_sicoob_escopo_gerente_papeis_reais.sql (PR #466) — ainda não aplicada ao Supabase remoto (DDL em produção); retirar após aplicar e atualizar o inventário",
-    "sicoob_pa_slack_webhook": "idem sicoob_pa_notification_settings_set: mesma migration e mesma pendência de aplicação (PR #466)",
-    "industry_recommendations": "tabela criada na migration 20261130130000_adm39_industry_recommendations.sql (ADM-39, PR #521) — ainda não aplicada ao Supabase remoto (DDL em produção); retirar após aplicar e atualizar o inventário",
-    "industry_recommendation_products": "idem industry_recommendations: mesma migration e mesma pendência de aplicação (PR #521)"
+    "sicoob_pa_slack_webhook": "idem sicoob_pa_notification_settings_set: mesma migration e mesma pendência de aplicação (PR #466)"
     }
 }

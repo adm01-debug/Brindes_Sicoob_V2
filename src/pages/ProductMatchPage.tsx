@@ -10,9 +10,6 @@ import { PageSEO } from '@/components/seo/PageSEO';
 import { useProducts, type Product } from '@/hooks/useProducts';
 import { useProductMatch, type MatchFilters, type MatchResult } from '@/hooks/useProductMatch';
 import { MOCK_MATCH_PRODUCTS } from '@/data/mock-match-products';
-import { isDemoMode } from './trends/is-demo-mode';
-import { EmptyState } from '@/components/ui/EmptyState';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -21,76 +18,6 @@ import { ProductSearchPanel } from './product-match/ProductSearchPanel';
 import { SelectedProductCard, MatchCard, MATCH_TYPE_CONFIG } from './product-match/MatchCards';
 import { cn } from '@/lib/utils';
 import { Search, Target, Package, Zap, Sparkles } from 'lucide-react';
-
-/** Sem catalogo real e sem modo demo nao ha o que mostrar: a tela explica o motivo. */
-function semCatalogoParaMostrar(dbProducts: Product[], demo: boolean): boolean {
-  return !demo && dbProducts.length === 0;
-}
-
-/** Catalogo real quando ha; ficticio so em modo demo; nada em caso de falha. */
-function escolherProdutos(dbProducts: Product[], demo: boolean): Product[] {
-  if (dbProducts.length > 0) return dbProducts;
-  return demo ? MOCK_MATCH_PRODUCTS : [];
-}
-
-/**
- * Carregando, falha e vazio do catalogo externo. Sem isto a pagina caia no
- * catalogo ficticio e apresentava produto inventado como produto real.
- */
-function MatchSemCatalogo({
-  isLoading,
-  isError,
-  error,
-  onRetry,
-}: {
-  isLoading: boolean;
-  isError: boolean;
-  error: Error | null;
-  onRetry: () => void;
-}) {
-  if (isLoading)
-    return (
-      <div className="space-y-3" data-testid="match-catalogo-carregando">
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-[420px]" />
-      </div>
-    );
-  if (isError) {
-    const configuracaoFaltando = /CATALOG_NOT_CONFIGURED|CATALOG_READ_ONLY/.test(
-      error?.message ?? '',
-    );
-    return (
-      <div role="alert" data-testid="match-catalogo-erro">
-        <EmptyState
-          variant="products"
-          title={
-            configuracaoFaltando
-              ? 'Catálogo temporariamente indisponível'
-              : 'Não foi possível carregar o catálogo'
-          }
-          description={
-            configuracaoFaltando
-              ? 'A consulta aos produtos ainda precisa ser configurada. Fale com a equipe responsável.'
-              : 'Houve uma falha na consulta aos produtos. Nenhum produto é exibido para não misturar dado real com exemplo.'
-          }
-          action={configuracaoFaltando ? undefined : { label: 'Tentar novamente', onClick: onRetry }}
-          className="min-h-[420px]"
-        />
-      </div>
-    );
-  }
-  return (
-    <div data-testid="match-catalogo-vazio">
-      <EmptyState
-        variant="products"
-        title="Catálogo sem itens no momento"
-        description="O catálogo respondeu sem produtos, então não há base para calcular match."
-        action={{ label: 'Tentar novamente', onClick: onRetry }}
-        className="min-h-[420px]"
-      />
-    </div>
-  );
-}
 
 export default function ProductMatchPage() {
   const navigate = useNavigate();
@@ -101,19 +28,8 @@ export default function ProductMatchPage() {
     onlyInStock: false,
   });
 
-  const {
-    data: dbProducts = [],
-    isLoading,
-    isError,
-    error,
-    refetch,
-  } = useProducts({ limit: 500 });
-  // O catalogo ficticio agora exige ?demo=1, como em src/pages/trends/is-demo-mode.ts.
-  // Antes o fallback era incondicional: catalogo externo fora do ar ou vazio e a tela
-  // mostrava 96 produtos inventados, com preco e SKU plausiveis, como se fossem o
-  // catalogo real — indistinguivel de dado verdadeiro para quem vende.
-  const demo = isDemoMode();
-  const allProducts = useMemo(() => escolherProdutos(dbProducts, demo), [dbProducts, demo]);
+  const { data: dbProducts = [] } = useProducts({ limit: 500 });
+  const allProducts = dbProducts.length > 0 ? dbProducts : MOCK_MATCH_PRODUCTS;
   const { matches } = useProductMatch(selectedProduct, allProducts, filters);
 
   const categories = useMemo(() => {
@@ -144,33 +60,13 @@ export default function ProductMatchPage() {
     });
   }, []);
 
-  const seo = (
-    <PageSEO
-      title="Match de Produtos"
-      description="Encontre produtos idênticos, semelhantes e complementares para venda cruzada."
-      path="/match"
-    />
-  );
-
-  if (semCatalogoParaMostrar(dbProducts, demo)) {
-    return (
-      <>
-        {seo}
-        <div className="mx-auto max-w-[1600px] space-y-4 p-3">
-          <MatchSemCatalogo
-            isLoading={isLoading}
-            isError={isError}
-            error={error}
-            onRetry={() => void refetch()}
-          />
-        </div>
-      </>
-    );
-  }
-
   return (
     <>
-      {seo}
+      <PageSEO
+        title="Match de Produtos"
+        description="Encontre produtos idênticos, semelhantes e complementares para venda cruzada."
+        path="/match"
+      />
 
       <div className="max-w-[1600px] mx-auto space-y-4 animate-fade-in">
         {/* Header */}
