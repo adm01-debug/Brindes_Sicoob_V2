@@ -12,7 +12,7 @@
 |----------------|-------------------|-------------------------|
 | Login/Registro | `src/pages/Auth.tsx` | Supabase Auth |
 | Contexto de Auth | `src/contexts/AuthContext.tsx` | React Context, Supabase |
-| Rota Protegida | `src/components/auth/ProtectedRoute.tsx`, `src/components/layout/ProtectedRoute.tsx` | React Router DOM |
+| Rota Protegida | `src/components/layout/ProtectedRoute.tsx`, `src/components/layout/ProtectedRoute.tsx` | React Router DOM |
 | Recuperação de Senha | `src/components/auth/ForgotPasswordForm.tsx` | Supabase Auth |
 | Reset de Senha | `src/pages/ResetPassword.tsx` | Supabase Auth |
 | Aprovação de Reset (Admin) | `src/components/admin/PasswordResetApproval.tsx` | Supabase, React Query |
@@ -454,7 +454,7 @@
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
 | Página de Pedidos | `src/pages/OrdersPage.tsx` | React, TanStack Table |
-| Hook | `src/hooks/useOrders.ts` | Supabase, React Query |
+| Hook | `src/hooks/orders/useOrders.ts` | Supabase, React Query |
 | Tabelas: `orders`, `order_items`, `order_history` | Supabase Database | PostgreSQL |
 
 ---
@@ -690,14 +690,14 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 | Back Button | `src/components/common/BackButton.tsx` | React |
 | Confirm Dialog | `src/components/common/ConfirmDialog.tsx` | React |
 | Dark Mode Toggle | `src/components/common/DarkModeToggle.tsx` | React |
-| Empty State | `src/components/common/EmptyState.tsx` | React |
+| Empty State | `src/components/ui/EmptyState.tsx` | React |
 | Enhanced Stats Card | `src/components/common/EnhancedStatsCard.tsx` | React |
 | Image With Fallback | `src/components/common/ImageWithFallback.tsx` | React |
-| Loading Overlay | `src/components/common/LoadingOverlay.tsx` | React |
+| Loading Overlay | `src/components/loading/LoadingOverlay.tsx` | React |
 | Status Timeline | `src/components/common/StatusTimeline.tsx` | React |
-| Sticky Filter Bar | `src/components/common/StickyFilterBar.tsx` | React |
+| Sticky Filter Bar | `src/components/filters/StickyFilterBar.tsx` | React |
 | Swipe Actions | `src/components/common/SwipeActions.tsx` | React |
-| Urgency Badge | `src/components/common/UrgencyBadge.tsx` | React |
+| Urgency Badge | `src/components/ui/UrgencyBadge.tsx` | React |
 | Social Proof | `src/components/common/SocialProof.tsx` | React |
 | Spotlight Aprimorado | `src/components/common/EnhancedSpotlight.tsx` | React |
 | Contextual Tooltips | `src/components/common/ContextualTooltips.tsx` | React |
@@ -797,7 +797,7 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 ### 19.1 Error Boundaries
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
-| Error Boundary | `src/components/errors/ErrorBoundary.tsx` | React |
+| Error Boundary | `src/components/common/ErrorBoundary.tsx` | React |
 | Enhanced Boundary | `src/components/errors/EnhancedErrorBoundary.tsx` | React |
 | Page Error Boundary | `src/components/errors/PageErrorBoundary.tsx` | React |
 | Route Error Boundary | `src/components/errors/RouteErrorBoundary.tsx` | React |
@@ -964,9 +964,9 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 | Scenario Comparison | `src/components/simulator/ScenarioComparison.tsx` | React |
 | Smart Product Search | `src/components/simulator/SmartProductSearch.tsx` | React |
 | Stock Alert | `src/components/simulator/StockAlert.tsx` | React |
-| Technique Card | `src/components/simulator/TechniqueCard.tsx` | React |
+| Technique Card | `src/components/products/customization/TechniqueCard.tsx` | React |
 | Technique Selection Card | `src/components/simulator/TechniqueSelectionCard.tsx` | React |
-| Upsell++ | `src/components/simulator/UpsellPlusPlus.tsx` | React |
+| Upsell++ | `src/components/pricing/simulator/upsell/UpsellPlusPlus.tsx` | React |
 | Export Actions | `src/components/simulator/ExportActions.tsx` | React |
 | Mockup Preview | `src/components/simulator/MockupPreview.tsx` | React |
 | Hook Simulation | `src/hooks/useSimulation.ts` | Supabase |
@@ -1045,7 +1045,7 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 | Header Button | `src/components/cart/CartHeaderButton.tsx` | React |
 | Company Picker | `src/components/cart/CartCompanyPicker.tsx` | React |
 | Hook Seller Carts | `src/hooks/useSellerCarts.ts` | Supabase |
-| Hook Cart Templates | `src/hooks/useCartTemplates.ts` | Supabase |
+| Hook Cart Templates | `src/hooks/cart/useCartTemplates.ts` | Supabase |
 | Tabela: `cart_templates` | Supabase Database | PostgreSQL |
 
 ---
@@ -1056,7 +1056,7 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
 | Componente Histórico | `src/components/audit/AuditHistory.tsx` | React |
-| Hook | `src/hooks/useAuditLog.ts` | Supabase |
+| Hook | `src/hooks/admin/useAuditLog.ts` | Supabase |
 | Tabela: `audit_log` | Supabase Database | PostgreSQL |
 
 ---
@@ -1293,3 +1293,103 @@ Painel estratégico com KPIs, rankings e narrativa de IA acionável a partir das
 ---
 
 *Documento gerado para referência em novos projetos. Atualizado em: 03/03/2026*
+
+---
+
+## Arquivos citados aqui que não existem neste repositório
+
+Medição de 2026-12-17. Este inventário é de uma era anterior do projeto e cita caminhos que este
+repositório nunca teve. Verificação em duas etapas, ambas por comando:
+
+1. `git cat-file --batch-check` contra **todas as 25 refs remotas** (`refs/remotes/origin/*`, incluindo
+   branches de outros agentes): **nenhum** destes arquivos existe em qualquer branch — não é trabalho
+   perdido em worktree ou branch não mergeada;
+2. busca pelo símbolo exportado em `src/` e `supabase/functions/`: separa o que mudou de lugar do que
+   nunca existiu.
+
+Os paths que apenas mudaram de lugar já foram corrigidos nas tabelas acima (11 ocorrências). O restante
+está abaixo para que nenhuma auditoria futura volte a tratar estes nomes como funcionalidade existente.
+
+| Path citado | Situação |
+|---|---|
+| `src/components/admin/ProductImportCSV.tsx` | nunca existiu em nenhuma branch |
+| `src/components/analytics/UserBehaviorTracking.tsx` | sem equivalente; não há módulo de telemetria de comportamento no front |
+| `src/components/common/ContextualOnboarding.tsx` | tour existe em `src/components/onboarding/` |
+| `src/components/common/ContextualTooltips.tsx` | nunca existiu em nenhuma branch |
+| `src/components/common/DarkModeToggle.tsx` | tema é aplicado por `src/contexts/ThemeContext.tsx`; não há toggle dedicado |
+| `src/components/common/EnhancedStatsCard.tsx` | sem equivalente; cards usam `src/components/ui/card` |
+| `src/components/common/SwipeActions.tsx` | nunca existiu em nenhuma branch |
+| `src/components/errors/PageErrorBoundary.tsx` | nunca existiu em nenhuma branch |
+| `src/components/errors/RouteErrorBoundary.tsx` | nunca existiu em nenhuma branch |
+| `src/components/filters/AdvancedFilterPanel.tsx` | painel avançado existe em `src/components/filters/` |
+| `src/components/filters/ColorFamilyFilter.tsx` | família de cor é campo do catálogo, não filtro |
+| `src/components/filters/PresetManager.tsx` | nunca existiu em nenhuma branch |
+| `src/components/filters/QuickFiltersBar.tsx` | filtros rápidos existem em `src/pages/filters/` |
+| `src/components/inventory/StockBadge.tsx` | nunca existiu em nenhuma branch |
+| `src/components/inventory/StockFilterChips.tsx` | nunca existiu em nenhuma branch |
+| `src/components/layout/HeaderActionsMenu.tsx` | ações de cabeçalho estão em `src/components/layout/Header.tsx` |
+| `src/components/loading/SkeletonLoading.tsx` | skeletons usam `src/components/ui/skeleton.tsx` |
+| `src/components/mockup/GenerateButton.tsx` | nunca existiu em nenhuma branch |
+| `src/components/products/AddFutureStockDialog.tsx` | nunca existiu em nenhuma branch |
+| `src/components/quotes/QuoteProposalPreview.tsx` | sem equivalente confirmado (PDF de proposta não vive em `src/lib`) |
+| `src/components/quotes/QuoteQRCode.tsx` | nunca existiu em nenhuma branch |
+| `src/components/simulator/DecisionMatrixChart.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/ExportActions.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/MarginCalculatorCard.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/MarginThermometer.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/MockupPreview.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/MultiProductComparison.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/MultiTechniqueSelector.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/NicheRecommendationBadge.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/OptimalQuantityHighlight.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/ProductLocationSelector.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/ProductQuantityCard.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/RecentSimulationsQuickAccess.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/ResultsComparisonCards.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/ScenarioComparison.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/SmartProductSearch.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/components/simulator/TechniqueSelectionCard.tsx` | o simulador atual vive em `src/components/pricing/simulator/`; estes nomes são de uma versão anterior |
+| `src/contexts/ComparisonContext.tsx` | comparações idem, pela edge `comparisons-public-react` |
+| `src/contexts/FavoritesContext.tsx` | favoritos são persistidos no banco e servidos pela edge `favorites-public-react` |
+| `src/contexts/RecentlyViewedContext.tsx` | nunca existiu em nenhuma branch |
+| `src/hooks/use-mobile.tsx` | breakpoint mobile resolvido por Tailwind |
+| `src/hooks/useAutoSave.tsx` | nunca existiu em nenhuma branch |
+| `src/hooks/useBitrixSync.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useBitrixSyncAsync.ts` | sync Bitrix vive em `src/hooks/useBitrixSync*` (arquivo real com outro nome) |
+| `src/hooks/useCaptcha.ts` | **não existe CAPTCHA no código** — ver `docs/pendencias/DOC-14-*` |
+| `src/hooks/useClickOutside.ts` | sem equivalente confirmado |
+| `src/hooks/useConfirmDialog.tsx` | nunca existiu em nenhuma branch |
+| `src/hooks/useCopyToClipboard.ts` | sem equivalente confirmado |
+| `src/hooks/useDebouncedSearch.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useFutureStock.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useGamification.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useGravacao.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useKeyPress.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useKeyboardNavigation.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useLocalStorage.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useMediaQuery.ts` | sem equivalente confirmado |
+| `src/hooks/usePagination.ts` | sem equivalente confirmado; a lista do catálogo pagina por offset próprio |
+| `src/hooks/useReauthentication.ts` | **não existe reautenticação** — ver `docs/pendencias/DOC-14-*` |
+| `src/hooks/useRewardsStore.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useSimulation.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useStockDashboard.ts` | sem equivalente confirmado |
+| `src/hooks/useTechniquesExternal.ts` | técnicas vêm de `useTechniques` |
+| `src/hooks/useToggle.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useVoiceCommands.ts` | nunca existiu em nenhuma branch |
+| `src/hooks/useVoiceFeedback.ts` | nunca existiu em nenhuma branch |
+| `src/lib/external-db.ts` | nunca existiu em nenhuma branch |
+| `src/lib/print-area-grouping.ts` | nunca existiu em nenhuma branch |
+| `src/pages/AdminPanel.tsx` | o painel admin é composto por rotas em `src/routes/config/admin.ts` |
+| `src/pages/BitrixSyncPageV2.tsx` | a tela real vive em `src/pages/admin/` |
+| `src/pages/ProfilePage.tsx` | a tela real é `src/pages/MeuPerfilPage.tsx` |
+| `src/pages/PublicQuoteApproval.tsx` | nunca existiu em nenhuma branch |
+| `src/pages/RewardsStorePage.tsx` | nunca existiu em nenhuma branch |
+| `src/pages/Security.tsx` | nunca existiu em nenhuma branch |
+| `src/services/notificationService.ts` | notificações usam `src/lib/notification-webhooks.ts` + tabela `webhook_configs` |
+
+### Consequência prática
+
+Itens de auditoria derivados **apenas** destes nomes eram fantasma (CAPTCHA e reautenticação do DOC-14, por
+exemplo, não têm código algum). Itens derivados de símbolo que existe sob outro path continuam válidos e
+foram remedidos contra o arquivo real.
+
