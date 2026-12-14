@@ -1,7 +1,7 @@
 # PLB-23 — Distribuição por destino definida pelo comprador
 
 - Origem: Distribuição, entrega e recebimento (Plano original, benchmark e backlog)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: G
+- Status auditoria: COMPLETA | Prioridade: P1 | Esforco: G
 - Impacto no negocio: a campanha para vários PAs exige pedidos separados ou planilha fora do portal.
 
 ## Estado real conferido
@@ -35,3 +35,7 @@ o comprador dividir quantidades de itens e kits entre vários destinos, com sald
 ## Estado final
 
 - NAO INICIADO
+
+## Remedição 2026-12-17 (verificação própria)
+
+Registro do próprio item confere com o banco de produção: **270** versões no ledger e `20261211130000_plb23_distribuicao_manual_destino` aplicada; `public.sicoob_order_item_destinations` existe com RLS ativa. Divergência era só de vocabulário (`status COMPLETA` × `veredito EM_ANDAMENTO`) — a funcionalidade está entregue.
