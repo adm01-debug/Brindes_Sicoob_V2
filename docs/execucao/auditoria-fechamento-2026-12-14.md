@@ -35,3 +35,18 @@ Nenhuma carregava trabalho exclusivo. Antes de remover, cada uma foi empurrada p
 (medido 14/12/2026 02:12 UTC). O deployment de produção está pausado no Vercel: o site está fora do ar
 e o teste de cenário derrubava o CI de toda PR. O teste passa a reconhecer a recusa do publicador
 (`DEPLOYMENT_DISABLED` e `DEPLOYMENT_PAUSED`) e pular com motivo explícito.
+
+## 4. Segundo achado de infraestrutura: fila do Actions saturada (conta, não o repo)
+
+Em 14/12/2026 02:26 UTC havia **56 runs `queued`** no repositório e nenhum `in_progress`, mesmo com
+GitHub Status "All Systems Operational" e o runner self-hosted `vps-runner-…` online e ocioso. O repositório
+é público (Actions gratuito), então não é cobrança de minutos.
+
+Causa medida: a conta `adm01-debug` tem **33 runs `in_progress` em 15 repositórios diferentes**
+(`Estoki_V2` 7, `Loggi_Flow_V2` 5, `Promo_Champions_V2.1` 4, `Zapp_Web_V2` 3, …), acima do limite de
+concorrência do plano Free. Quando os 20 slots da conta estão ocupados, todo run novo dos outros repos
+fica `queued` indefinidamente — inclusive as PRs deste repositório.
+
+Consequência prática: PRs sem dependência de infra continuam paradas por falta de slot, e mergear sem
+CI verde não é aceitável. Duas saídas: reduzir concorrência/jobs por workflow nos repos que mais disparam,
+ou aumentar o plano da conta. Ambas são decisão do dono.
