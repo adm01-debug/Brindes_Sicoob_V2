@@ -5931,12 +5931,12 @@
   {
    "arquivo": "tests/hooks/useAutoSave.test.tsx",
    "tipo": "unit",
-   "linhas": 267,
+   "linhas": 287,
    "testa": [
     "src/components/quotes/QuoteAutoSave.tsx",
     "src/hooks/useAutoSave.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "tests/hooks/useBridgeMetricsCleanup.test.ts",

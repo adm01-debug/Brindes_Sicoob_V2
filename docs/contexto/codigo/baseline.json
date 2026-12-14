@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "285796c6f7d0ee4ad0a51eb6364f6979ba91e26b",
+  "commit": "621dffe8605c1f898cfa8818d0048ae1b7e8c096",
   "branch": "main",
-  "data_commit": "2026-12-14T03:52:26-03:00",
+  "data_commit": "2026-12-14T04:30:19-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "621dffe",
+    "data": "2026-12-14",
+    "assunto": "fix(rascunho): recusa versao futura e limpa vencidos; fecha 8 lacunas do indice (#1026)"
+   },
    {
     "sha": "285796c",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "a29c3cd",
     "data": "2026-12-13",
     "assunto": "chore(docs): reclassifica 5 PARCIAL medidos em producao (#994)"
-   },
-   {
-    "sha": "312a3f6",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): fecha o PLB-18 e marca DB-01/PLC-24 como decisao do dono (#993)"
    }
   ],
-  "arquivos_mudados_7d": 1374,
+  "arquivos_mudados_7d": 1376,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 78
+    "mudancas": 79
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6033,
   "arquivos_codigo": 3745,
-  "linhas_codigo": 581128,
+  "linhas_codigo": 581198,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -848,7 +848,7 @@
   },
   "src/hooks": {
    "arquivos": 350,
-   "linhas": 53396
+   "linhas": 53446
   },
   "src/integrations": {
    "arquivos": 3,
@@ -984,7 +984,7 @@
   },
   "tests/hooks": {
    "arquivos": 206,
-   "linhas": 22543
+   "linhas": 22563
   },
   "tests/integration": {
    "arquivos": 3,

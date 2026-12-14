@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `285796c6f7` · branch `main` · 2026-12-14 07:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `621dffe860` · branch `main` · 2026-12-14 07:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1543,7 +1543,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
 | `status` | `pronto_orcamento` | compara | `src/components/cart/CartHealthChecklist.tsx` |
 | `status` | `quote` | compara | `src/components/dashboard/MyClientsWidget.tsx` |
-| … +160 linhas — lista completa em `context.json` | | | |
+| … +163 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -6336,7 +6336,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8995 testes em 1039 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8996 testes em 1039 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6480,6 +6480,7 @@ _nenhum item encontrado_
 | `tests/components/BulkSelectionBar.test.tsx` | 14 | BulkSelectionBar · renders when isActive is true · does not render when isActive is false · shows selected count badge … |
 | `tests/components/kit-builder/DashboardAndManagement.test.tsx` | 14 | RecentKitsWidget · renders empty state when no kits · renders component without errors · MeusKitsPage Filters Logic … |
 | `tests/edge-functions/credencial-placeholder.test.ts` | 14 | palavra de template em pt-BR não passa por credencial · anula %s · continua anulando os de inglês que já cobria · não confunde valor real que apenas começa com essas letras … |
+| `tests/hooks/useAutoSave.test.tsx` | 14 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
 | `tests/hooks/useCollections.test.ts` | 14 | useCollections — variant architecture · creates a collection with empty productItems · stores variant info when adding product to collection · stores product without variant when none is provided … |
 | `tests/hooks/useMarketIntelligenceMacro.order.test.tsx` | 14 | janela de consulta do mercado macro · pagina por id (ordem total) para não repetir nem omitir dias empatados · entrega a série em ordem cronológica mesmo paginando por id · amplia a janela no servidor: 360 dias pede um corte anterior ao de 30 dias … |
 | `tests/lib/freight-estimate.test.ts` | 14 | regionFactor · usa fator 1 para SP · trata UF vazia como referencia (fator 1) · cobra mais caro quanto mais distante o destino … |
@@ -6495,7 +6496,6 @@ _nenhum item encontrado_
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
 | `tests/components/sicoob/OrderInvoicesTab.amount.test.ts` | 13 | parseAmountBR · lê milhar sem decimais como milhar · lê o separador decimal correto · lê milhar no formato US com centavos … |
 | `tests/constants/order-status-transitions.test.ts` | 13 | workflow principal (orders) — src/constants/orders.ts · percorre a cadeia completa até concluido · recusa pular etapa · permite a devolução para correção e o cancelamento em qualquer etapa ativa … |
-| `tests/hooks/useAutoSave.test.tsx` | 13 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
 | `tests/hooks/useConnectionTester.test.tsx` | 13 | webhook_outbound · useConnectionTester · Timeout: preserva error_kind, timeout_ms, latency e dispara toast  · Network error: kind preservado e toast  … |
 | `tests/hooks/useProductMatch-gaps.test.ts` | 13 | FIX 1: useSupplierComparison — price zero guard · should not produce Infinity when base product price is 0 · FIX 2: name similarity edge cases · should NOT match empty-named products as complementary … |
 | `tests/hooks/scheduled-reports/send-now.test.ts` | 13 | sendNow · invoca a edge com o report_id, avisa e recarrega a lista · marca a linha em envio enquanto a edge responde (loading) e libera ao terminar · erro HTTP da edge mostra a mensagem do codigo devolvido (429) … |
@@ -7079,6 +7079,7 @@ _nenhum item encontrado_
 | - Tratamento específico para 429 (rate limit) e 402 (créditos) | `src/hooks/useAIRecommendations.ts` |
 | * Mutation do diagnóstico `auth-integrity-check` (somente leitura no servidor). */ | `src/hooks/useAuthIntegrityCheck.ts` |
 | descarte nao pode apagar o que outra aba gravou. Duas origens contam como | `src/hooks/useAutoSave.ts` |
+| * Por que um rascunho guardado não pode ser restaurado. | `src/hooks/useAutoSave.ts` |
 | ⚠️ REGRA DE NEGÓCIO — NÃO ALTERAR — Ordem técnica Portal Sicoob | `src/hooks/useCatalogFiltering.ts` |
 | * Prefetch do catálogo SOMENTE após autenticação (#6). | `src/hooks/useCatalogPrefetch.ts` |
 | O label é apenas apresentação e pode ser "Grande" enquanto value é "G". | `src/hooks/useCatalogRelationFilters.ts` |
@@ -7151,5 +7152,4 @@ _nenhum item encontrado_
 | usuário (abrir, baixar PDF, compartilhar link) não pode ser interrompida. | `src/hooks/useQuoteAccessLog.ts` |
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
-| trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
-| … +566 linhas — lista completa em `context.json` | |
+| … +567 linhas — lista completa em `context.json` | |

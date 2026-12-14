@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `285796c6f7` · branch `main` · 2026-12-14 07:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `621dffe860` · branch `main` · 2026-12-14 07:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -397,6 +397,9 @@
 | status | valor `Aprovados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
 | status | valor `connection` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/connection-test-runner.ts` |
 | status | valor `restrito` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/system/MigrationHealthCard.tsx`<br>`escreve:src/components/system/MigrationHealthCard.tsx` |
+| status | valor `vencido` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
+| status | valor `ilegivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
+| status | valor `futuro` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAutoSave.ts`<br>`escreve:src/hooks/useAutoSave.ts` |
 | status | valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/monthly-health-report/report-data.ts` |
 | status | valor `ready` para `cloudflare_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/external-db/products-detail.ts` |
 | status | valor `Aprovação` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
