@@ -4,9 +4,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Calendar, Inbox, CheckCircle2, XCircle, History } from "lucide-react";
+import { Calendar, Inbox, CheckCircle2, XCircle, History, Info } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { isDeliveredLogStatus, isFailedLogStatus, notificationSuccessRate } from "@/lib/notifications/log-status";
 
 type OmnichannelData = ReturnType<typeof useNotificationOmnichannel>;
 type ScheduledItem = NonNullable<OmnichannelData["scheduled"]>[number];
@@ -18,16 +19,13 @@ type LogItem = NonNullable<OmnichannelData["logs"]>[number];
  * Antes era o literal "99.4%", que virava saude inventada para a diretoria (ADM-28).
  */
 function successRate(logs: LogItem[]): { value: string; description: string } {
-  const enviados = logs.filter((item) => item.status === "sent" || item.status === "delivered");
-  const falhas = logs.filter((item) => item.status === "failed");
-  const total = enviados.length + falhas.length;
-  if (total === 0) {
+  const { delivered, total, pct } = notificationSuccessRate(logs);
+  if (pct === null) {
     return { value: "Sem dados", description: "Nenhum envio registrado" };
   }
-  const pct = (enviados.length / total) * 100;
   return {
     value: `${pct.toFixed(1)}%`,
-    description: `${enviados.length} de ${total} envios`,
+    description: `${delivered} de ${total} envios`,
   };
 }
 
@@ -80,7 +78,15 @@ function DigestsTable({ items }: { items: DigestItem[] | undefined }) {
 
 function ExecutionLog({ log }: { log: LogItem }) {
   const time = log.created_at ? format(new Date(log.created_at), "HH:mm:ss") : "—";
-  return <div className="flex items-center gap-4 p-3 rounded-lg border bg-muted/20 text-xs">{log.status === "success" ? <CheckCircle2 className="h-4 w-4 text-success" /> : <XCircle className="h-4 w-4 text-destructive" />}<div className="flex-1"><span className="font-semibold uppercase mr-2">{log.channel}</span><span className="text-muted-foreground">Tempo: {log.execution_time_ms}ms</span></div><span className="text-muted-foreground">{time}</span></div>;
+  const entregue = isDeliveredLogStatus(log.status);
+  const falhou = isFailedLogStatus(log.status);
+  const icone = entregue
+    ? <CheckCircle2 className="h-4 w-4 text-success" />
+    : falhou
+      ? <XCircle className="h-4 w-4 text-destructive" />
+      : <Info className="h-4 w-4 text-muted-foreground" />;
+  const rotulo = entregue ? "Enviado" : falhou ? "Falhou" : "Não enviado";
+  return <div className="flex items-center gap-4 p-3 rounded-lg border bg-muted/20 text-xs">{icone}<div className="flex-1"><span className="font-semibold uppercase mr-2">{log.channel}</span><Badge variant={entregue ? "default" : falhou ? "destructive" : "outline"} className="mr-2">{rotulo}</Badge><span className="text-muted-foreground">Tempo: {log.execution_time_ms}ms</span></div><span className="text-muted-foreground">{time}</span></div>;
 }
 
 function ExecutionLogs({ logs }: { logs: LogItem[] | undefined }) {
