@@ -36,6 +36,8 @@ for (const name of ['migrate-helper', 'cleanup-novelties']) {
       vm.runInNewContext(stripEsmImports(readFileSync(`supabase/functions/${name}/index.ts`, 'utf8')), {
         Deno: { serve: fn => { handler = fn; }, env: { get: () => assert.fail('Leitura de segredo indevida') } },
         Response, fetch: () => assert.fail('Rede indevida'),
+        // os imports são removidos antes do vm; a edge instrumentada chama o helper de fora
+        withStructuredLogging: (_fn, edge) => edge,
       });
       const response = await handler(new Request('https://simulacao.invalid', { method }));
       assert.equal(response.status, 410);
