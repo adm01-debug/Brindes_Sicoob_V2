@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 /**
  * rls-matrix-export — exporta a matriz RLS por tabela crítica × operação.
@@ -23,7 +25,7 @@ interface MatrixRow {
   severity: "critical" | "high" | "medium" | "review" | "ok";
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("rls-matrix-export", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const json = criarJson(corsHeaders);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
@@ -103,7 +105,7 @@ Deno.serve(async (req) => {
     console.error("[rls-matrix-export] uncaught", e);
     return json({ error: (e as Error).message }, 500);
   }
-});
+}));
 
 function csvEscape(v: unknown): string {
   if (v === null || v === undefined) return "";

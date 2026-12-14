@@ -24,38 +24,16 @@ import { hasStructuredLogging, isReviewedInactiveEndpoint } from "./lib/edge-log
 
 const FN_ROOT = "supabase/functions";
 
-// ⚠️  Snapshot tirado em 2026-04-27. NÃO ADICIONAR novas entradas.
-// Migrar uma edge para o logger SSOT remove-a daqui.
+// ✅ PLC-36 concluído em 2026-04-28: allowlist vazia, snapshot zerado.
+// NÃO ADICIONAR novas entradas — toda edge nova precisa nascer com o logger SSOT.
+// (Se uma edge realmente precisar de exceção, abra PR com justificativa técnica e suba SNAPSHOT_SIZE junto.)
 const LEGACY_ALLOWLIST = new Set([
-  
-  
-  
-  
-  "connections-auto-test",
-  "connections-health-check","crm-db-bridge",
-  "e2e-cleanup",
-  "expert-chat",
-  "external-db-bridge",
-  "full-op-diagnostics","generate-ad-image",
-  "generate-mockup",
-  "github-credentials-test",
-  
-  
-  "manage-users","market-intelligence-insights","materials-api",
-  "mcp-keys-issue","mcp-keys-rotate","mcp-keys-update",
-  "mcp-server","process-scheduled-reports",
-  "rls-integration-tests",
-  "rls-matrix-export","secrets-manager","semantic-search",
-  "send-notification",
-  "step-up-verify","trends-insights",
-  "webhook-dispatcher",
-  
 ]);
 
 // Deve ser igual a LEGACY_ALLOWLIST.size. Com o valor defasado (84 contra 77) sobravam 7 vagas
 // para adicionar edges novas à allowlist sem o gate reclamar. Ao migrar uma edge para o logger,
 // remova-a da allowlist E diminua este número.
-const SNAPSHOT_SIZE = 26;
+const SNAPSHOT_SIZE = 0;
 
 function listEdgeFunctions() {
   return readdirSync(FN_ROOT)

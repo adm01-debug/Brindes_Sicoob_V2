@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // webhook-dispatcher: dispatches an event to all active outbound_webhooks
 // subscribed to that event. HMAC signs payload with webhook secret. Retries
 // with backoff and logs each attempt to webhook_deliveries.
@@ -127,7 +129,7 @@ function criarEntregaDeNotificacao(supabase: any): { deps: EntregaDeps; leitura:
   return { deps, leitura };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
   const preflight = handleCorsPreflightIfNeeded(req);
   if (preflight) return preflight;
   const corsHeaders = getCorsHeaders(req);
@@ -451,4 +453,4 @@ Deno.serve(async (req) => {
   } finally {
     await destinosEmCurso.catch(() => undefined);
   }
-});
+}));

@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
@@ -1101,7 +1103,7 @@ async function handleQuoteDirectory(corsHeaders: Record<string, string>, crm: Su
 // MAIN HANDLER
 // ============================================
 
-Deno.serve((req) => {
+Deno.serve(withStructuredLogging("crm-db-bridge", (req) => {
     // Extrai/gera o request-id e roda todo o resto dentro do AsyncLocalStorage,
   // garantindo que jsonResponse() o injete em todas as respostas e logs
   // possam prefixá-lo via currentRequestId().
@@ -1314,4 +1316,4 @@ Deno.serve((req) => {
     return jsonResponse({ error: "internal_error" }, 500);
   }
   });
-});
+}));

@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 // Admin-only secrets manager for the Conexões hub.
 // Persists values in `integration_credentials` and never returns plaintext to the client.
@@ -85,7 +87,7 @@ function maskValue(v: string | undefined | null): {
   return { has_value: true, masked_suffix: suffix, length: v.length };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("secrets-manager", async (req) => {
   const requestId = getOrCreateRequestId(req);
   // X-Request-Id propagado em TODA resposta via spread de corsHeaders.
   const corsHeaders = { ...getCorsHeaders(req), [REQUEST_ID_HEADER]: requestId };
@@ -477,4 +479,4 @@ Deno.serve(async (req) => {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

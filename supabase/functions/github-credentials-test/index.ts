@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 // github-credentials-test: valida GITHUB_TOKEN/REPO/DEFAULT_BRANCH lendo
 // a API do GitHub. Admin-only. Lê credenciais do `integration_credentials`
@@ -41,7 +43,7 @@ async function loadSecret(
   return { value: null, source: "none" };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("github-credentials-test", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
@@ -293,4 +295,4 @@ Deno.serve(async (req) => {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));
