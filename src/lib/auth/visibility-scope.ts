@@ -11,8 +11,8 @@
  * decidir se aplica filtros adicionais por seller_id e para exibir o
  * badge "Apenas seus dados".
  */
-import { useMemo } from "react";
-import { useAuth } from "@/contexts/AuthContext";
+import { useContext, useMemo } from "react";
+import { AuthContext, useAuth } from "@/contexts/AuthContext";
 
 export type SalesScope = "all" | "team" | "self";
 
@@ -27,4 +27,28 @@ export function useSalesScope(): SalesScope {
 
 export function isOnlySelf(scope: SalesScope): boolean {
   return scope === "self";
+}
+
+export interface SellerScopeFilter {
+  scope: SalesScope;
+  userId: string | null;
+}
+
+/**
+ * useSellerScopeFilter — `useSalesScope` + `user.id` para queries fora de
+ * componente de página (busca global, executores exportados). Tolerante a
+ * ausência de AuthProvider: sem contexto cai em "all", porque o RLS é quem
+ * decide o que sai do banco.
+ */
+export function useSellerScopeFilter(): SellerScopeFilter {
+  const context = useContext(AuthContext);
+  return useMemo<SellerScopeFilter>(() => {
+    if (!context) return { scope: "all", userId: null };
+    const scope: SalesScope = context.isDev
+      ? "all"
+      : context.isSupervisorOrAbove || context.role === "supervisor"
+        ? "team"
+        : "self";
+    return { scope, userId: context.user?.id ?? null };
+  }, [context]);
 }

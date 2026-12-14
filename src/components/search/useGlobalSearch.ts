@@ -24,6 +24,8 @@ import { createProductFuseOptions, rankProductSearchResults } from '@/utils/prod
 import type { PromobrindProduct } from '@/lib/external-db';
 import { clientDetailPath } from '@/routes/clientRoutes';
 import { useProductsContextSafe } from '@/contexts/ProductsContextDef';
+import { applySellerScope } from '@/lib/auth/apply-seller-scope';
+import { useSellerScopeFilter, type SellerScopeFilter } from '@/lib/auth/visibility-scope';
 import type { Product } from '@/types/product-catalog';
 
 export type SearchResultType =
@@ -100,8 +102,12 @@ function isShortQuery(searchQuery: string): boolean {
 }
 
 /** Corre a chamada semântica contra o prazo, sem deixar timer solto. */
-function createTimedSearch(searchQuery: string, controller: AbortController) {
-  const request = requestSemanticSearch(searchQuery, controller.signal);
+function createTimedSearch(
+  searchQuery: string,
+  controller: AbortController,
+  sellerScope: SellerScopeFilter,
+) {
+  const request = requestSemanticSearch(searchQuery, controller.signal, sellerScope);
   void request.catch(() => undefined);
   let timedOut = false;
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -124,10 +130,11 @@ function createTimedSearch(searchQuery: string, controller: AbortController) {
 /** Consultar produto e cliente não depende da IA: só a intenção depende. */
 async function searchCatalogWithoutIntent(
   searchQuery: string,
+  sellerScope: SellerScopeFilter,
 ): Promise<{ intent: SearchIntent; results: SearchResult[] } | null> {
   try {
     const intent = createDefaultIntent(searchQuery);
-    const remote = await searchByIntent(intent, searchQuery);
+    const remote = await searchByIntent(intent, searchQuery, sellerScope);
     return remote.length ? { intent, results: remote } : null;
   } catch (fallbackError: unknown) {
     console.error('Search fallback error:', fallbackError);
@@ -166,12 +173,16 @@ function resolveSearchIntent(response: unknown, searchQuery: string): SearchInte
   return candidate.success && candidate.intent ? candidate.intent : fallback;
 }
 
-export async function searchByIntent(intent: SearchIntent, searchQuery: string) {
+export async function searchByIntent(
+  intent: SearchIntent,
+  searchQuery: string,
+  sellerScope: SellerScopeFilter = { scope: 'all', userId: null },
+) {
   const results: SearchResult[] = [];
   const wants = (type: SearchResultType) => intent.type === type || intent.type === 'mixed';
   // Categorias sem dependência entre si: uma ida ao banco por grupo, em paralelo.
   const others: Promise<SearchResult[]>[] = [];
-  if (wants('quote')) others.push(executeQuoteSearch(intent));
+  if (wants('quote')) others.push(executeQuoteSearch(intent, sellerScope));
   if (wants('order')) others.push(executeOrderSearch(intent));
   if (wants('collection')) others.push(executeCollectionSearch(intent));
   if (wants('kit')) others.push(executeKitSearch(intent));
@@ -192,7 +203,11 @@ export async function searchByIntent(intent: SearchIntent, searchQuery: string) 
   return results;
 }
 
-async function requestSemanticSearch(searchQuery: string, signal: AbortSignal) {
+async function requestSemanticSearch(
+  searchQuery: string,
+  signal: AbortSignal,
+  sellerScope: SellerScopeFilter,
+) {
   const { data, error } = await supabase.functions.invoke('semantic-search', {
     body: { query: searchQuery },
     signal,
@@ -200,7 +215,7 @@ async function requestSemanticSearch(searchQuery: string, signal: AbortSignal) {
   if (error) throw error;
   if (signal.aborted) return null;
   const intent = resolveSearchIntent(data, searchQuery);
-  return { intent, results: await searchByIntent(intent, searchQuery) };
+  return { intent, results: await searchByIntent(intent, searchQuery, sellerScope) };
 }
 
 type QuickSuggestion = { label: string };
@@ -252,6 +267,8 @@ function useSemanticSearch(query: string) {
   const productsContext = useProductsContextSafe();
   const localProductsRef = useRef<Product[]>([]);
   localProductsRef.current = productsContext?.products ?? [];
+  const sellerScopeRef = useRef<SellerScopeFilter>({ scope: 'all', userId: null });
+  sellerScopeRef.current = useSellerScopeFilter();
   useEffect(() => () => abortRef.current?.abort(), []);
   const performSearch = useCallback(async (searchQuery: string) => {
     if (isShortQuery(searchQuery)) {
@@ -275,7 +292,7 @@ function useSemanticSearch(query: string) {
     cancelPendingSearch(abortRef);
     const controller = new AbortController();
     abortRef.current = controller;
-    const timed = createTimedSearch(searchQuery, controller);
+    const timed = createTimedSearch(searchQuery, controller, sellerScopeRef.current);
     // Mostra já o catálogo em memória e, se os serviços de catálogo e CRM
     // estiverem no ar, troca pelo resultado completo.
     const applyFallback = async () => {
@@ -284,7 +301,7 @@ function useSemanticSearch(query: string) {
       // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado.
       setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null);
       setResults(local);
-      const upgraded = await searchCatalogWithoutIntent(searchQuery);
+      const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current);
       if (!upgraded || abortRef.current !== controller) return;
       setSearchIntent(upgraded.intent);
       setResults(upgraded.results);
@@ -495,16 +512,23 @@ function textSearchTerm(intent: SearchIntent, searchQuery?: string): string {
     .slice(0, 80);
 }
 
-export async function executeQuoteSearch(intent: SearchIntent): Promise<SearchResult[]> {
+export async function executeQuoteSearch(
+  intent: SearchIntent,
+  sellerScope: SellerScopeFilter = { scope: 'all', userId: null },
+): Promise<SearchResult[]> {
   const term = textSearchTerm(intent);
   if (term.length < 2) return [];
   try {
-    const { data, error } = await supabase
-      .from('quotes')
-      .select('id, quote_number, client_name, status, total')
-      .or(`quote_number.ilike.%${term}%,client_name.ilike.%${term}%`)
-      .order('created_at', { ascending: false })
-      .limit(5);
+    // Gate seller-scope: vendedor só enxerga os próprios orçamentos. O RLS já
+    // barra as linhas alheias; o filtro evita varrer a tabela inteira a cada tecla.
+    const { data, error } = await applySellerScope(
+      supabase
+        .from('quotes')
+        .select('id, quote_number, client_name, status, total')
+        .or(`quote_number.ilike.%${term}%,client_name.ilike.%${term}%`)
+        .order('created_at', { ascending: false }),
+      sellerScope,
+    ).limit(5);
     if (error) throw error;
     return (data ?? []).map((row) => ({
       id: String(row.id),
