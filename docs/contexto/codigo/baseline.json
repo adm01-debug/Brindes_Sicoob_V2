@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b8782220b24fd067b1cec213523faf73b269422",
+  "commit": "05a7200686630b0f0319d7f8a690b630bf815451",
   "branch": "main",
-  "data_commit": "2026-12-14T05:45:20Z",
+  "data_commit": "2026-12-14T05:57:11Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "05a7200",
+    "data": "2026-12-14",
+    "assunto": "feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)"
+   },
    {
     "sha": "1b87822",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "ce0bd61",
     "data": "2026-12-13",
     "assunto": "chore(docs): reclassifica 7 pendencias cujo estado final ja era PRONTO em main (#990)"
-   },
-   {
-    "sha": "81d7b6b",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): fecha o FE-001 e registra a auditoria de stashes e worktrees (#989)"
    }
   ],
-  "arquivos_mudados_7d": 1367,
+  "arquivos_mudados_7d": 1371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 78
+    "mudancas": 79
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6030,
-  "arquivos_codigo": 3742,
-  "linhas_codigo": 580458,
+  "arquivos_total": 6031,
+  "arquivos_codigo": 3743,
+  "linhas_codigo": 581016,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 318,
   "migrations": 721,
   "cron_jobs": 48,
-  "testes": 1255,
+  "testes": 1256,
   "workflows": 21,
   "scripts": 132,
   "docs_md": 1004
@@ -832,7 +832,7 @@
   },
   "src/components": {
    "arquivos": 1198,
-   "linhas": 181758
+   "linhas": 182088
   },
   "src/constants": {
    "arquivos": 3,
@@ -856,7 +856,7 @@
   },
   "src/lib": {
    "arquivos": 195,
-   "linhas": 25554
+   "linhas": 25578
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -935,8 +935,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 250,
-   "linhas": 37814
+   "arquivos": 251,
+   "linhas": 38018
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1213,6 +1213,10 @@
    "linhas": 806
   },
   {
+   "arquivo": "src/components/search/useGlobalSearch.ts",
+   "linhas": 800
+  },
+  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 794
   },
@@ -1231,10 +1235,6 @@
   {
    "arquivo": "src/pages/Auth.tsx",
    "linhas": 743
-  },
-  {
-   "arquivo": "src/pages/KitBuilderPage.tsx",
-   "linhas": 742
   }
  ],
  "qualidade": {
@@ -1243,7 +1243,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 86
+  "arquivos_acima_500_linhas": 87
  },
  "todos": [
   {

@@ -7572,6 +7572,8 @@
    "src/hooks/useDebounce.ts",
    "src/hooks/useSearch.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/auth/apply-seller-scope.ts",
+   "src/lib/auth/visibility-scope.ts",
    "src/lib/crm-db.ts",
    "src/lib/external-db/index.ts",
    "src/routes/clientRoutes.ts",

@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (971)",
+   "tests/ (972)",
    "e2e/ (159)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)",
    "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)",
    "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)",
    "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)",
-   "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)",
-   "feat(telemetria): mede cobertura de mitigacao do SLO 4 no painel (#1016)"
+   "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

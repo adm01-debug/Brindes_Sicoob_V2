@@ -1564,9 +1564,22 @@
    "hooks_exportados": [
     "useGlobalSearch"
    ],
-   "linhas": 470,
+   "linhas": 800,
    "dominio": "components/search",
-   "tabelas": [],
+   "tabelas": [
+    "art_file_attachments",
+    "cart_templates",
+    "collections",
+    "component_media",
+    "custom_kits",
+    "follow_up_reminders",
+    "generated_mockups",
+    "magic_up_campaigns",
+    "product_categories",
+    "product_components",
+    "quotes",
+    "sicoob_orders"
+   ],
    "rpcs": [],
    "edges": [
     "semantic-search"
@@ -1582,6 +1595,7 @@
     "usePopularSearchItems",
     "useProductsContextSafe",
     "useSearch",
+    "useSellerScopeFilter",
     "useSemanticSearch",
     "useState",
     "useTypingSuggestions",
@@ -1595,7 +1609,7 @@
     "src/components/search/GlobalSearchPaletteView.tsx",
     "src/components/search/searchCache.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/components/search/voice/usePhaseColors.ts",
@@ -10315,22 +10329,25 @@
   {
    "arquivo": "src/lib/auth/visibility-scope.ts",
    "hooks_exportados": [
-    "useSalesScope"
+    "useSalesScope",
+    "useSellerScopeFilter"
    ],
-   "linhas": 31,
+   "linhas": 55,
    "dominio": "lib/auth",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useAuth"
+    "useAuth",
+    "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/common/ScopeBadge.tsx",
     "src/components/intelligence/ConversionFunnel.tsx",
     "src/components/orders/OrderStatsBar.tsx",
+    "src/components/search/useGlobalSearch.ts",
     "src/hooks/quotes/useQuotes.ts",
     "src/hooks/useClientsPortfolioKpis.ts",
     "src/hooks/useCommercialIntelligence.ts",

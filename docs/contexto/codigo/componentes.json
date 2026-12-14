@@ -16795,6 +16795,7 @@
   {
    "arquivo": "src/contexts/AuthContext.tsx",
    "exports": [
+    "AuthContext",
     "AuthProvider"
    ],
    "export_default": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1b8782220b24fd067b1cec213523faf73b269422",
+  "sha": "05a7200686630b0f0319d7f8a690b630bf815451",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 06:07 UTC",
-  "files_total": 6029,
-  "code_files": 4507,
-  "code_lines": 657560
+  "generated_at": "2026-12-14 06:13 UTC",
+  "files_total": 6030,
+  "code_files": 4508,
+  "code_lines": 658118
  },
  "version": "1.3.2",
- "facts_hash": "96d776680488234e",
+ "facts_hash": "209d8817d42bdc82",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,7 +407,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1797,
+   ".ts": 1798,
    ".tsx": 1677,
    ".sql": 817,
    ".mjs": 175,
@@ -72633,6 +72633,8 @@
     "file": "src/pages/FiltersPage.tsx",
     "component": "FiltersPage",
     "tables_transitive": [
+     "art_file_attachments",
+     "cart_templates",
      "catalog_marketing_term_usage",
      "catalog_marketing_terms",
      "catalog_product_marketing",
@@ -72640,11 +72642,20 @@
      "cms_config",
      "collection_items",
      "collections",
+     "component_media",
+     "custom_kits",
+     "follow_up_reminders",
+     "generated_mockups",
+     "magic_up_campaigns",
+     "product_categories",
+     "product_components",
      "product_views",
      "quote_items",
+     "quotes",
      "saved_filters",
      "seller_cart_items",
      "seller_carts",
+     "sicoob_orders",
      "system_settings",
      "user_onboarding",
      "voice_command_logs"
@@ -72662,7 +72673,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 262
+    "deps_count": 264
    },
    {
     "path": "",
@@ -72856,6 +72867,8 @@
     "file": "src/pages/Index.tsx",
     "component": "Index",
     "tables_transitive": [
+     "art_file_attachments",
+     "cart_templates",
      "catalog_marketing_term_usage",
      "catalog_marketing_terms",
      "catalog_product_marketing",
@@ -72865,12 +72878,21 @@
      "cms_sections",
      "collection_items",
      "collections",
+     "component_media",
+     "custom_kits",
      "favorite_items",
      "favorite_items_trash",
      "favorite_lists",
+     "follow_up_reminders",
+     "generated_mockups",
+     "magic_up_campaigns",
      "portfolio_items",
+     "product_categories",
+     "product_components",
      "profiles",
      "quote_items",
+     "quotes",
+     "sicoob_orders",
      "user_roles"
     ],
     "invokes_transitive": [
@@ -80113,7 +80135,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1449,
+  "components_count": 1450,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -82384,6 +82406,10 @@
     "file": "src/lib/auth/visibility-scope.ts"
    },
    {
+    "name": "useSellerScopeFilter",
+    "file": "src/lib/auth/visibility-scope.ts"
+   },
+   {
     "name": "useFiltrosNaUrl",
     "file": "src/pages/QuotesListPage.tsx"
    },
@@ -83256,13 +83282,14 @@
   {
    "module": "src/components",
    "files": 1198,
-   "lines": 181758,
+   "lines": 182088,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
     "admin_settings",
     "art_file_attachments",
     "bot_detection_log",
+    "cart_templates",
     "catalog_product_marketing",
     "collections",
     "component_media",
@@ -83275,6 +83302,7 @@
     "external_connections",
     "external_connections_sync_log",
     "file_scan_logs",
+    "follow_up_reminders",
     "generated_mockups",
     "hardening_health_snapshots",
     "health_probe_runs",
@@ -83283,6 +83311,7 @@
     "ip_access_control",
     "kit_share_tokens",
     "login_attempts",
+    "magic_up_campaigns",
     "mcp_access_violations",
     "mcp_api_keys",
     "mcp_key_auto_revocations",
@@ -83317,6 +83346,7 @@
     "saved_filters",
     "search_analytics",
     "secret_rotation_log",
+    "sicoob_orders",
     "sicoob_performance_reports",
     "system_settings",
     "user_comparisons",
@@ -83533,7 +83563,7 @@
     "system_settings"
    ],
    "exports": [
-    "AuthContext.tsx: AuthProvider, useAuth",
+    "AuthContext.tsx: AuthContext, AuthProvider, useAuth",
     "BICategoryFocusContext.tsx: FocusedCategorySlug, BICategoryFocusProvider, useBICategoryFocus",
     "CollectionsContext.tsx: CollectionsProvider, useCollectionsContext",
     "DevChallengeContext.tsx: DevChallengeProvider, useDevChallenge",
@@ -83910,7 +83940,7 @@
   {
    "module": "src/lib",
    "files": 195,
-   "lines": 25554,
+   "lines": 25578,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -85158,8 +85188,8 @@
   },
   {
    "module": "tests",
-   "files": 995,
-   "lines": 119556,
+   "files": 996,
+   "lines": 119760,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85465,6 +85495,7 @@
     ],
     "select": [
      "src/components/mockup/ArtFileUpload.tsx",
+     "src/components/search/useGlobalSearch.ts",
      "src/services/quoteItemArtVersionService.ts"
     ],
     "delete": [
@@ -85577,6 +85608,7 @@
    },
    "cart_templates": {
     "select": [
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/cart/useCartTemplates.ts"
     ],
     "insert": [
@@ -85701,6 +85733,7 @@
    "collections": {
     "select": [
      "src/components/collections/ShareCollectionDialog.tsx",
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/useCollections.ts",
      "src/pages/PublicCollectionPage.tsx",
      "supabase/functions/collections-public-react/index.ts",
@@ -85735,7 +85768,8 @@
    },
    "component_media": {
     "select": [
-     "src/components/admin/products/kit-components/api.ts"
+     "src/components/admin/products/kit-components/api.ts",
+     "src/components/search/useGlobalSearch.ts"
     ],
     "insert": [
      "src/components/admin/products/kit-components/api.ts"
@@ -85907,6 +85941,7 @@
      "src/components/dashboard/RecentKitsWidget.tsx",
      "src/components/kit-builder/KitHealthCard.tsx",
      "src/components/kit-builder/KitSmartSuggestions.tsx",
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/useCustomKitPersistence.ts",
      "src/hooks/useDuplicateKitDetector.ts",
      "src/hooks/useKitAutoSave.ts",
@@ -86155,6 +86190,7 @@
    },
    "follow_up_reminders": {
     "select": [
+     "src/components/search/useGlobalSearch.ts",
      "supabase/functions/quote-followup-reminders/index.ts"
     ],
     "insert": [
@@ -86166,6 +86202,7 @@
      "src/components/mockup/approval/OffscreenLayoutCapture.tsx"
     ],
     "select": [
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/mockup/mockupGenerationService.ts",
      "src/pages/MockupHistoryPage.tsx"
     ],
@@ -86368,6 +86405,7 @@
    },
    "magic_up_campaigns": {
     "select": [
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/useMagicUpState.ts"
     ],
     "update": [
@@ -86936,6 +86974,7 @@
    "product_categories": {
     "select": [
      "src/components/admin/categories/CategoriesManager.tsx",
+     "src/components/search/useGlobalSearch.ts",
      "src/pages/admin/AdminVerbasPage.tsx",
      "supabase/functions/categories-api/index.ts"
     ],
@@ -86973,6 +87012,7 @@
      "src/components/admin/personalization-manager/usePersonalizationManager.ts",
      "src/components/admin/personalization/usePersonalizationData.ts",
      "src/components/products/ProductPersonalizationRules.tsx",
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/useProdutoPersonalizacao.ts"
     ],
     "insert": [
@@ -87361,6 +87401,7 @@
      "src/components/quote/MarginInsightBadge.tsx",
      "src/components/quotes/QuoteVersionCompare.tsx",
      "src/components/quotes/ReorderCatalogValidityBanner.tsx",
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/quotes/usePendingQuotesCount.ts",
      "src/hooks/quotes/useQuotes.ts",
      "src/hooks/useCommercialIntelligence.ts",
@@ -87803,6 +87844,7 @@
    "sicoob_orders": {
     "select": [
      "scripts/test-rls-compliance.mjs",
+     "src/components/search/useGlobalSearch.ts",
      "src/hooks/bi/useSmartAlerts.ts",
      "src/hooks/sicoob/useAIOrderPredictor.ts",
      "src/pages/sicoob/GestorAuditPage.tsx",
@@ -88303,7 +88345,10 @@
    ],
    "art_file_attachments": [
     "id",
-    "quote_item_id"
+    "original_name",
+    "quote_id",
+    "quote_item_id",
+    "status"
    ],
    "audit_evidence": [
     "acceptance_criterion",
@@ -88347,7 +88392,9 @@
     "user_id"
    ],
    "cart_templates": [
+    "description",
     "id",
+    "name",
     "user_id"
    ],
    "catalog_marketing_term_usage": [
@@ -88451,7 +88498,9 @@
    ],
    "component_media": [
     "component_id",
-    "id"
+    "id",
+    "product_id",
+    "title"
    ],
    "connection_test_history": [
     "attempts",
@@ -88655,7 +88704,11 @@
     "user_id"
    ],
    "follow_up_reminders": [
-    "quote_id"
+    "id",
+    "is_completed",
+    "quote_id",
+    "scheduled_for",
+    "title"
    ],
    "generated_mockups": [
     "annotations",
@@ -89132,9 +89185,12 @@
    ],
    "product_categories": [
     "category_id",
+    "deleted_at",
     "id",
+    "is_active",
     "name",
-    "product_id"
+    "product_id",
+    "slug"
    ],
    "product_category_assignments": [
     "category_id",
@@ -89147,6 +89203,7 @@
    "product_components": [
     "component_code",
     "component_name",
+    "deleted_at",
     "id",
     "is_active",
     "is_personalizable",
@@ -127565,20 +127622,74 @@
    {
     "file": "src/components/search/useGlobalSearch.ts",
     "field": "type",
-    "value": "product",
-    "kind": "compara"
+    "value": "quote",
+    "kind": "escreve"
    },
    {
     "file": "src/components/search/useGlobalSearch.ts",
     "field": "type",
-    "value": "mixed",
-    "kind": "compara"
+    "value": "order",
+    "kind": "escreve"
    },
    {
     "file": "src/components/search/useGlobalSearch.ts",
     "field": "type",
-    "value": "client",
-    "kind": "compara"
+    "value": "collection",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "kit",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "mockup",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "art_file",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "reminder",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "cart_template",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "category",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "component",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "media",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "magic_up",
+    "kind": "escreve"
    },
    {
     "file": "src/components/search/useGlobalSearch.ts",
@@ -130578,6 +130689,12 @@
     "file": "src/lib/auth/invoke-full-scope.ts",
     "field": "status",
     "value": "cancelled",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/auth/visibility-scope.ts",
+    "field": "role",
+    "value": "supervisor",
     "kind": "compara"
    },
    {
@@ -138452,7 +138569,7 @@
     "file": "src/components/search/useGlobalSearch.ts",
     "name": "applyFallback",
     "params": "",
-    "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); setResults(local); const upgraded = await searchCatalogWithoutIntent(searchQuery); if (!upgraded || abortRef.current !== controller) return; setSearchIntent(upgraded.intent); setResults(upgraded.resul …"
+    "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); setResults(local); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current); if (!upgraded || abortRef.current !== controller) return; setSearchIntent(upgraded.intent); s …"
    },
    {
     "file": "src/components/security/useSecurityData.ts",
@@ -155691,6 +155808,38 @@
    {
     "file": "tests/components/search/client-search-route.test.ts",
     "name": "faz a busca de empresas apontar para a página de detalhe registrada"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "useGlobalSearch — busca expandida (FE-040)"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "consulta orçamento, pedido, coleção, kit e mockup na busca mista"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "mantém as rotas de destino de cada categoria"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "descarta categoria inativa ou excluída na própria consulta"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "não busca grupos fora da intenção"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "uma tabela com erro não derruba as outras categorias"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "neutraliza curinga e caractere que fecha o filtro .or()"
+   },
+   {
+    "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    "name": "termo com menos de dois caracteres não vai ao banco"
    },
    {
     "file": "tests/components/search/useGlobalSearch-fallback.test.tsx",
@@ -203022,6 +203171,10 @@
     "limit": "1"
    },
    {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "limit": "5"
+   },
+   {
     "file": "src/components/security/useSecurityData.ts",
     "limit": "10"
    },
@@ -204700,7 +204853,6 @@
      "product": [
       "compara:src/components/search/AdvancedSearch.tsx",
       "compara:src/components/search/SearchResultGroups.tsx",
-      "compara:src/components/search/useGlobalSearch.ts",
       "compara:src/pages/FiltersPage.tsx",
       "compara:src/pages/Index.tsx",
       "escreve:src/components/command/commandActions.tsx",
@@ -204806,6 +204958,7 @@
       "compara:src/components/search/AdvancedSearch.tsx",
       "compara:src/components/search/SearchResultGroups.tsx",
       "compara:src/pages/Index.tsx",
+      "escreve:src/components/search/useGlobalSearch.ts",
       "escreve:src/hooks/useSearch.ts",
       "escreve:src/pages/filters/useFiltersPageState.ts"
      ],
@@ -204860,7 +205013,41 @@
       "compara:src/components/search/VisualSearchButton.tsx"
      ],
      "client": [
-      "compara:src/components/search/useGlobalSearch.ts",
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "quote": [
+      "escreve:src/components/search/useGlobalSearch.ts",
+      "escreve:src/hooks/useProductInsights.ts"
+     ],
+     "order": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "collection": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "kit": [
+      "escreve:src/components/search/useGlobalSearch.ts",
+      "escreve:supabase/functions/generate-ad-image/index.ts"
+     ],
+     "mockup": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "art_file": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "reminder": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "cart_template": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "component": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "media": [
+      "escreve:src/components/search/useGlobalSearch.ts"
+     ],
+     "magic_up": [
       "escreve:src/components/search/useGlobalSearch.ts"
      ],
      "security": [
@@ -204932,9 +205119,6 @@
       "escreve:src/hooks/useErrorHandler.ts"
      ],
      "view": [
-      "escreve:src/hooks/useProductInsights.ts"
-     ],
-     "quote": [
       "escreve:src/hooks/useProductInsights.ts"
      ],
      "featured": [
@@ -205231,9 +205415,6 @@
       "escreve:supabase/functions/generate-ad-image/index.ts"
      ],
      "tech": [
-      "escreve:supabase/functions/generate-ad-image/index.ts"
-     ],
-     "kit": [
       "escreve:supabase/functions/generate-ad-image/index.ts"
      ],
      "textile": [
@@ -252380,15 +252561,150 @@
   },
   "src/components/search/useGlobalSearch.ts": {
    "path": "src/components/search/useGlobalSearch.ts",
-   "lines": 470,
+   "lines": 800,
    "exports": [
     "type SearchResultType",
     "interface SearchResult",
     "interface SearchIntent",
     "function createLocalSearchFallback",
+    "function searchByIntent",
     "function useGlobalSearch",
-    "function executeClientSearch"
+    "function executeClientSearch",
+    "function executeQuoteSearch",
+    "function executeOrderSearch",
+    "function executeCollectionSearch",
+    "function executeKitSearch",
+    "function executeMockupSearch",
+    "function executeArtFileSearch",
+    "function executeReminderSearch",
+    "function executeCartTemplateSearch",
+    "function executeCategorySearch",
+    "function executeComponentSearch",
+    "function executeMediaSearch",
+    "function executeMagicUpSearch"
    ],
+   "tables": [
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_orders",
+     "op": "select"
+    },
+    {
+     "table": "collections",
+     "op": "select"
+    },
+    {
+     "table": "custom_kits",
+     "op": "select"
+    },
+    {
+     "table": "generated_mockups",
+     "op": "select"
+    },
+    {
+     "table": "art_file_attachments",
+     "op": "select"
+    },
+    {
+     "table": "follow_up_reminders",
+     "op": "select"
+    },
+    {
+     "table": "cart_templates",
+     "op": "select"
+    },
+    {
+     "table": "product_categories",
+     "op": "select"
+    },
+    {
+     "table": "product_components",
+     "op": "select"
+    },
+    {
+     "table": "component_media",
+     "op": "select"
+    },
+    {
+     "table": "magic_up_campaigns",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "quotes": [
+     "client_name",
+     "id",
+     "quote_number",
+     "status",
+     "total"
+    ],
+    "sicoob_orders": [
+     "id",
+     "order_number",
+     "status"
+    ],
+    "collections": [
+     "description",
+     "id",
+     "is_public",
+     "name"
+    ],
+    "custom_kits": [
+     "id",
+     "name",
+     "status"
+    ],
+    "generated_mockups": [
+     "created_at",
+     "id",
+     "product_name"
+    ],
+    "art_file_attachments": [
+     "id",
+     "original_name",
+     "quote_id",
+     "status"
+    ],
+    "follow_up_reminders": [
+     "id",
+     "is_completed",
+     "quote_id",
+     "scheduled_for",
+     "title"
+    ],
+    "cart_templates": [
+     "description",
+     "id",
+     "name"
+    ],
+    "product_categories": [
+     "deleted_at",
+     "id",
+     "is_active",
+     "name",
+     "slug"
+    ],
+    "product_components": [
+     "component_name",
+     "deleted_at",
+     "id",
+     "product_id"
+    ],
+    "component_media": [
+     "id",
+     "product_id",
+     "title"
+    ],
+    "magic_up_campaigns": [
+     "client_name",
+     "id",
+     "status",
+     "title"
+    ]
+   },
    "invokes": [
     "semantic-search"
    ],
@@ -252427,18 +252743,63 @@
     },
     {
      "field": "type",
-     "value": "product",
-     "kind": "compara"
+     "value": "quote",
+     "kind": "escreve"
     },
     {
      "field": "type",
-     "value": "mixed",
-     "kind": "compara"
+     "value": "order",
+     "kind": "escreve"
     },
     {
      "field": "type",
-     "value": "client",
-     "kind": "compara"
+     "value": "collection",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "kit",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "mockup",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "art_file",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "reminder",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "cart_template",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "category",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "component",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "media",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "magic_up",
+     "kind": "escreve"
     },
     {
      "field": "type",
@@ -252458,11 +252819,14 @@
     {
      "name": "applyFallback",
      "params": "",
-     "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); setResults(local); const upgraded = await searchCatalogWithoutIntent(searchQuery); if (!upgraded || abortRef.current !== controller) return; setSearchIntent(upgraded.intent); setResults(upgraded.resul …"
+     "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); setResults(local); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current); if (!upgraded || abortRef.current !== controller) return; setSearchIntent(upgraded.intent); s …"
     }
    ],
    "side_effects": [
     "invoke("
+   ],
+   "pagination": [
+    "5"
    ]
   },
   "src/components/search/voice/FloatingParticles.tsx": {
@@ -254932,6 +255296,7 @@
    "path": "src/contexts/AuthContext.tsx",
    "lines": 511,
    "exports": [
+    "const AuthContext",
     "const AuthProvider",
     "function useAuth"
    ],
@@ -270198,11 +270563,13 @@
   },
   "src/lib/auth/visibility-scope.ts": {
    "path": "src/lib/auth/visibility-scope.ts",
-   "lines": 31,
+   "lines": 55,
    "exports": [
     "type SalesScope",
     "function useSalesScope",
-    "function isOnlySelf"
+    "function isOnlySelf",
+    "interface SellerScopeFilter",
+    "function useSellerScopeFilter"
    ],
    "enums": [
     {
@@ -270211,6 +270578,11 @@
     }
    ],
    "status_values": [
+    {
+     "field": "role",
+     "value": "supervisor",
+     "kind": "compara"
+    },
     {
      "field": "role",
      "value": "supervisor",
@@ -270226,7 +270598,8 @@
    ],
    "doc": "visibility-scope — determina o escopo de visibilidade de dados de vendas para o usuário autenticado, com base nos papéis (user_roles). - \"all\" → dev (vê tudo). Legado \"admin\"/\"manager\" é normalizado para \"supervisor\" em normalizeAssignedRoles antes de chegar aqui. - \"team\" → supervisor (vê dados do …",
    "hooks": [
-    "useSalesScope"
+    "useSalesScope",
+    "useSellerScopeFilter"
    ]
   },
   "src/lib/bi/categoryResolver.ts": {
@@ -306097,6 +306470,24 @@
     "faz a busca de empresas apontar para a página de detalhe registrada"
    ]
   },
+  "tests/components/search/useGlobalSearch-expanded-search.test.ts": {
+   "path": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+   "lines": 204,
+   "is_test": true,
+   "tests": [
+    "useGlobalSearch — busca expandida (FE-040)",
+    "consulta orçamento, pedido, coleção, kit e mockup na busca mista",
+    "mantém as rotas de destino de cada categoria",
+    "descarta categoria inativa ou excluída na própria consulta",
+    "não busca grupos fora da intenção",
+    "uma tabela com erro não derruba as outras categorias",
+    "neutraliza curinga e caractere que fecha o filtro .or()",
+    "termo com menos de dois caracteres não vai ao banco"
+   ],
+   "side_effects": [
+    ".add('sicoob_orders'"
+   ]
+  },
   "tests/components/search/useGlobalSearch-fallback.test.tsx": {
    "path": "tests/components/search/useGlobalSearch-fallback.test.tsx",
    "lines": 169,
@@ -319520,10 +319911,23 @@
   }
  },
  "git": {
-  "sha": "1b8782220b24fd067b1cec213523faf73b269422",
+  "sha": "05a7200686630b0f0319d7f8a690b630bf815451",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "05a7200",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/search/useGlobalSearch.ts",
+     "src/contexts/AuthContext.tsx",
+     "src/lib/auth/visibility-scope.ts",
+     "tests/components/search/useGlobalSearch-expanded-search.test.ts"
+    ]
+   },
    {
     "sha": "1b87822",
     "date": "2026-12-14",
@@ -319915,21 +320319,12 @@
     "files": [
      "scripts/db/apply-sicoob-migrations.mjs"
     ]
-   },
-   {
-    "sha": "21a4d39",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(favoritos): abre a primeira lista e mostra estado vazio quando o link de queda de preço não traz lista (#981)",
-    "files": [
-     "src/pages/FavoritesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    11
+    12
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -319952,8 +320347,20 @@
     2
    ],
    [
-    "src/pages/FavoritesPage.tsx",
-    2
+    "src/components/search/useGlobalSearch.ts",
+    1
+   ],
+   [
+    "src/contexts/AuthContext.tsx",
+    1
+   ],
+   [
+    "src/lib/auth/visibility-scope.ts",
+    1
+   ],
+   [
+    "tests/components/search/useGlobalSearch-expanded-search.test.ts",
+    1
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
@@ -319993,18 +320400,6 @@
    ],
    [
     "tests/components/onboarding/onboarding-targets.test.ts",
-    1
-   ],
-   [
-    "docs/execucao/o-que-falta-2026-12-14/README.md",
-    1
-   ],
-   [
-    "docs/execucao/o-que-falta-2026-12-14/itens.csv",
-    1
-   ],
-   [
-    "docs/execucao/o-que-falta-2026-12-14/orfaos/README.md",
     1
    ]
   ]
