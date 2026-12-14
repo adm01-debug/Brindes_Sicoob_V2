@@ -35,6 +35,8 @@ export interface NavGroup {
   items: NavItem[];
   defaultOpen?: boolean;
   adminOnly?: boolean;
+  /** Marcador usado pelo tour de onboarding para destacar o grupo inteiro. */
+  tourId?: string;
   devOnly?: boolean;
 }
 
@@ -301,6 +303,7 @@ function ExpandedGroup({
         <button
           aria-expanded={isOpen}
           aria-label={`${isOpen ? 'Recolher' : 'Expandir'} grupo ${group.label}`}
+          data-tour={group.tourId}
           className={cn(
             'flex w-full items-center gap-3 rounded-lg px-3 py-2 transition-all duration-200',
             'text-sidebar-foreground/50 hover:bg-sidebar-accent/40',
