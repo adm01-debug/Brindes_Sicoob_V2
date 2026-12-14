@@ -58218,9 +58218,13 @@
             {
               "file": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.save_quote_atomic"
@@ -58806,9 +58810,13 @@
             {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.confirm_sicoob_order",
@@ -59847,9 +59855,13 @@
             {
               "file": "supabase/migrations/20261118130000_harden_storage_and_public_favorites_acl.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.append_quote_history_note",
@@ -60018,9 +60030,13 @@
             {
               "file": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.duplicate_order_atomic",
@@ -64089,9 +64105,13 @@
             {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.confirm_sicoob_order"
@@ -65727,9 +65747,13 @@
             {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -66248,7 +66272,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 32,
+          "code_total_files": 33,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -67199,7 +67223,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 176,
+          "code_total_files": 177,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -70142,9 +70166,13 @@
             {
               "file": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.pa_budget_move_order",
@@ -70264,9 +70292,13 @@
             {
               "file": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.pa_budget_replace_allocations",
@@ -70450,9 +70482,13 @@
             {
               "file": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.pa_budget_replace_allocations",
@@ -71351,9 +71387,13 @@
             {
               "file": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -73312,9 +73352,13 @@
             {
               "file": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.consume_quote_price_attestation",
@@ -74318,9 +74362,17 @@
             {
               "file": "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218160000_a05_delegacao_leitura_pedido.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.add_sicoob_order_invoice",
@@ -74461,9 +74513,13 @@
             {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.escalate_sicoob_order_above_board_ceiling",
@@ -74549,9 +74605,13 @@
             {
               "file": "supabase/migrations/20260927203000_sicoob_approval_delegations.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218160000_a05_delegacao_leitura_pedido.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -74654,9 +74714,13 @@
             {
               "file": "supabase/migrations/20261030210000_require_active_actor_for_quote_status_retry.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.assert_quote_transition",
@@ -75061,9 +75125,13 @@
             {
               "file": "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.pa_budget_allocation_write_ok",
@@ -75389,9 +75457,13 @@
             {
               "file": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.confirm_sicoob_order",
