@@ -405,39 +405,17 @@ function buildInsight(
   return base + sectorComparisonText(topClient, topIndustry, sectorMonths);
 }
 
-/**
- * Quando o dossiê é aberto pelo link público (sem sessão), não existe `auth.uid()`
- * e `get_client_seasonality` devolve zero linhas — o heatmap aparecia como
- * "Amostra insuficiente" para o próprio cliente. Nesse caso a série vem da edge
- * `bi-share-dossier`, provada pelo token assinado do link.
- */
-async function fetchSharedSeasonality(
-  token: string,
-  clientId: string,
-): Promise<{ clientRows: ClientRow[]; industryRows: IndustryRow[]; industryError?: unknown }> {
-  const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
-  const response = await fetch(
-    `https://${projectId}.supabase.co/functions/v1/bi-share-dossier?token=${encodeURIComponent(token)}&seasonality=1&clientId=${encodeURIComponent(clientId)}`,
-  );
-  if (!response.ok) throw new Error(`Dossiê público indisponível (${response.status})`);
-  const body = (await response.json()) as { valid?: boolean; rows?: ClientRow[] };
-  if (!body.valid) throw new Error("Link do dossiê inválido ou expirado");
-  return { clientRows: body.rows ?? [], industryRows: [] };
-}
-
 export function useClientSeasonality(
   clientId: string | null | undefined,
   ramoAtividade: string | null | undefined,
-  shareToken?: string | null,
 ): SeasonalityResult {
   const demo = isDemoClient(clientId);
   const query = useQuery({
-    queryKey: ["bi", "seasonality", clientId, ramoAtividade, demo, shareToken ?? null],
+    queryKey: ["bi", "seasonality", clientId, ramoAtividade, demo],
     enabled: !!clientId && !demo,
     staleTime: 10 * 60 * 1000,
     queryFn: async () => {
       if (!clientId) throw new Error("Cliente não identificado");
-      if (shareToken) return fetchSharedSeasonality(shareToken, clientId);
       // 1) Sazonalidade do cliente
       const { data: clientData, error: clientErr } = await supabase.rpc(
         "get_client_seasonality",

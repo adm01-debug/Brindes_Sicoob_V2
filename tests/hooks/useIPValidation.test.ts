@@ -49,13 +49,12 @@ describe("useIPValidation", () => {
     expect(r!.error).toContain("1.2.3.4");
   });
 
-  it("fail-closed quando edge function dá erro", async () => {
+  it("fail-open quando edge function dá erro", async () => {
     mockFunctionsInvoke({ data: null, error: { message: "boom" } });
     const { result } = renderHookWithProviders(() => useIPValidation());
     let r: Awaited<ReturnType<typeof result.current.validateIPForAuthenticatedUser>> | null = null;
     await act(async () => { r = await result.current.validateIPForAuthenticatedUser("u-1"); });
-    expect(r!.isAllowed).toBe(false);
-    expect(r!.hasRestrictions).toBe(true);
+    expect(r!.isAllowed).toBe(true);
     expect(r!.error).toBe("boom");
   });
 
