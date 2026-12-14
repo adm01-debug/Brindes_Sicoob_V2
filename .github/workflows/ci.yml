@@ -234,14 +234,7 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: chave-sintetica-apenas-para-build
         run: |
           npm run build
-          if grep -R --include='*.js' -F 'Demonstração local · dados fictícios' dist; then
-            echo 'A demonstração local foi incluída no artefato de produção.' >&2
-            exit 1
-          fi
-          if find dist -type f -name 'produtos-grid-v1*' | grep -q .; then
-            echo 'Um ativo com produtos fictícios foi incluído no artefato de produção.' >&2
-            exit 1
-          fi
+          node scripts/qa/check-dist-clean.mjs dist
 
   # QA-07: o gate "Strict ref-warning" era documentado em
   # docs/testing/STRICT_REF_WARNING_GATE.md mas não existia no CI, e o setup que
