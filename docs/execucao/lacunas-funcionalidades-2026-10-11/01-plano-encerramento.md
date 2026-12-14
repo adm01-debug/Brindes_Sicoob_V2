@@ -295,16 +295,17 @@ Esses W foram absorvidos pelos itens PLA-T011, T012, T015, T016, T017, T019 e T0
 - Prioridade: P2
 
 ### PLA-T012  Gates honestos e obrigatórios
-- Status: PARCIAL
+- Status: COMPLETA (2026-12-15)
 - Origem do plano: `etapas.csv:13`; P014, W006, W031, W035, W039, W069
-- Evidência:
-  - Avançou: E2E exige credenciais (`e2e.yml:76-82`); `sicoob-gate` agrega resultados; o step de simulação Sicoob não usa mais `continue-on-error`.
-  - Persistem:
-    - `scripts/db-performance-audit.mjs:28-36` engole erro de RPC e sai com 0, com consulta genérica `SELECT * … LIMIT 100`;
-    - regressão E2E com `continue-on-error` (`e2e.yml:278`, W035);
-    - sem checks obrigatórios (ver T019).
-- O que falta: fazer os scripts de auditoria falharem quando houver erro; registrar os checks agregadores como obrigatórios.
-- Impacto no negócio: um "verde" na CI ainda pode esconder auditoria que não rodou.
+- Evidência da medição de 2026-12-15 (substitui a de 06/12):
+  - **`continue-on-error` saiu do `e2e.yml`**: grep no arquivo = 0 ocorrências. A regressão E2E não é mais tolerada.
+  - **`sicoob-gate` já é check obrigatório**: `main/protection` devolve 13 contextos obrigatórios, incluindo `sicoob-gate`, `Verba e aprovação transacionais`, `Contratos das Edge Functions (Deno)` e `Gitleaks — Secret Scan`.
+  - **O falso verde era mais grave do que o bloco supunha**: `inspect_query_plan` (`supabase/migrations/20260513165451_6cf866c1-db88-4012-925a-853a0f9eb43a.sql:1-23`) captura a exceção e **devolve o erro como texto de sucesso** (`'Error executing EXPLAIN: ...'`). O script só olhava o `error` do supabase-js, então imprimia o erro e terminava com "6 tabelas explicadas com sucesso" e exit 0.
+  - **Corrigido nesta rodada** (`scripts/db-performance-audit.lib.mjs` + `db-performance-audit.mjs`): o retorno textual passou a ser classificado (`inspectPlanOutput`); erro do RPC, plano vazio ou `Error executing EXPLAIN:` contam como falha e o gate sai com 1. Cada tabela explica uma consulta com filtro plausível em vez de `SELECT * … LIMIT 100`; o `p_query` passou a levar `(FORMAT JSON)`, porque sem isso o RPC devolvia só a linha raiz (`Limit …`) e `Seq Scan` nos filhos ficava invisível.
+  - **Provado contra o banco real**: com a consulta antiga o gate dava exit 0 mesmo explicando uma coluna inexistente; a primeira execução da versão corrigida saiu com **exit 1** e `::error ... column "read_at" does not exist` em `workspace_notifications` (coluna real é `is_read`). Depois do ajuste, exit 0 com as 6 tabelas e 5 avisos `::warning` de Seq Scan — avisos esses que antes existiam mas nunca apareciam.
+  - **Teste**: `tests/scripts/db-performance-audit.test.ts`, 8 casos (erro textual do RPC, plano vazio, Index Scan, Seq Scan em texto, Seq Scan em nó filho do JSON, JSON só com Index Scan, opção FORMAT JSON, query por tabela).
+- O que continua em aberto (fora deste item): a CI ainda não roda `db-performance-audit.mjs` em job próprio — hoje ele é script manual/agendado.
+- Impacto no negócio: um "verde" na CI não esconde mais auditoria que não rodou; a falha de EXPLAIN aparece como vermelho com a mensagem do banco.
 - Esforço: P
 - Prioridade: P1
 
