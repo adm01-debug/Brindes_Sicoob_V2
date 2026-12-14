@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,24 +12,138 @@ import {
   Upload,
   ExternalLink,
 } from "lucide-react";
-import { useOrderPilotApprovals } from "@/hooks/orders/extensions";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useOrderPilotApprovals, type OrderArtworkItem, type OrderPilotApproval } from "@/hooks/orders/extensions";
 import { Badge } from "@/components/ui/badge";
+import { compareArtworkVersions } from "@/lib/sicoob/artworkComparison";
 import { toast } from "sonner";
+
+const WHOLE_ORDER_SCOPE = "__order__";
+
+function describeScope(itemId: string | null, items: OrderArtworkItem[]): string {
+  if (!itemId) return "Pedido inteiro";
+  const item = items.find(candidate => candidate.id === itemId);
+  if (!item) return "Item removido";
+  const variant = [item.color_name, item.size_code].filter(Boolean).join(" / ");
+  return variant ? `${item.product_name} (${variant})` : item.product_name;
+}
+
+interface ArtworkScopeSelectProps {
+  items: OrderArtworkItem[];
+  scope: string;
+  onScopeChange: (value: string) => void;
+}
+
+function ArtworkScopeSelect({ items, scope, onScopeChange }: ArtworkScopeSelectProps) {
+  return (
+    <div className="mt-3 w-full max-w-sm space-y-1">
+      <label htmlFor="artwork-scope" className="text-xs font-medium text-muted-foreground">
+        Escopo da arte
+      </label>
+      <Select value={scope} onValueChange={onScopeChange}>
+        <SelectTrigger id="artwork-scope" aria-label="Escopo da arte">
+          <SelectValue placeholder="Pedido inteiro" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={WHOLE_ORDER_SCOPE}>Pedido inteiro</SelectItem>
+          {items.map(item => (
+            <SelectItem key={item.id} value={item.id}>
+              {describeScope(item.id, items)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <p className="text-xs text-muted-foreground">
+        A versão do item guarda a especificação daquele item no momento do envio.
+      </p>
+    </div>
+  );
+}
+
+interface ArtworkUploadCardProps {
+  items: OrderArtworkItem[];
+  scope: string;
+  onScopeChange: (value: string) => void;
+  fileInputRef: RefObject<HTMLInputElement>;
+  onFileSelected: (event: ChangeEvent<HTMLInputElement>) => void;
+  isPending: boolean;
+}
+
+function ArtworkUploadCard({ items, scope, onScopeChange, fileInputRef, onFileSelected, isPending }: ArtworkUploadCardProps) {
+  return (
+    <Card className="border-sicoob-green/20 bg-gradient-to-br from-sicoob-green/5 to-background">
+      <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 className="font-semibold text-foreground">Arte e piloto de produção</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Envie PDF ou imagem de até 20 MB. Cada envio cria uma nova versão auditável.
+          </p>
+          {items.length > 0 && <ArtworkScopeSelect items={items} scope={scope} onScopeChange={onScopeChange} />}
+        </div>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"
+          className="hidden"
+          onChange={onFileSelected}
+          aria-label="Selecionar arquivo de arte"
+        />
+        <Button type="button" className="shrink-0" onClick={() => fileInputRef.current?.click()} disabled={isPending}>
+          {isPending ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
+          {isPending ? 'Enviando...' : 'Enviar nova versão'}
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ArtworkVersionChanges({ approval }: { approval: OrderPilotApproval }) {
+  const comparison = compareArtworkVersions(
+    { fileSha256: approval.previous_file_sha256, snapshot: approval.previous_personalization_snapshot },
+    { fileSha256: approval.file_sha256, snapshot: approval.personalization_snapshot },
+  );
+  const notes = [
+    ...(comparison.fileChanged ? ["Arquivo da arte trocado"] : []),
+    ...comparison.changes,
+  ];
+  return (
+    <div className="rounded-lg border bg-muted/40 p-4 text-sm">
+      <p className="font-medium">O que mudou nesta versão</p>
+      {notes.length === 0 ? (
+        <p className="mt-1 text-muted-foreground">Mesmo arquivo e mesma especificação da versão anterior.</p>
+      ) : (
+        <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">
+          {notes.map(note => <li key={note}>{note}</li>)}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 interface OrderPilotApprovalsTabProps {
   orderId: string;
 }
 
 export function OrderPilotApprovalsTab({ orderId }: OrderPilotApprovalsTabProps) {
-  const { approvals, updateApprovalStatus, uploadArtwork, isLoading, error } = useOrderPilotApprovals(orderId);
+  const { approvals, items, updateApprovalStatus, uploadArtwork, isLoading, error } = useOrderPilotApprovals(orderId);
   const [feedback, setFeedback] = useState("");
+  const [scope, setScope] = useState<string>(WHOLE_ORDER_SCOPE);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
 
   const handleArtworkUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    await uploadArtwork.mutateAsync(file).catch(() => undefined);
+    await uploadArtwork
+      .mutateAsync({ file, itemId: scope === WHOLE_ORDER_SCOPE ? null : scope })
+      .catch(() => undefined);
   };
 
   const handleAction = (id: string, status: 'approved' | 'rejected' | 'revision') => {
@@ -63,33 +177,14 @@ export function OrderPilotApprovalsTab({ orderId }: OrderPilotApprovalsTabProps)
 
   return (
     <div className="space-y-6">
-      <Card className="border-sicoob-green/20 bg-gradient-to-br from-sicoob-green/5 to-background">
-        <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="font-semibold text-foreground">Arte e piloto de produção</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Envie PDF ou imagem de até 20 MB. Cada envio cria uma nova versão auditável.
-            </p>
-          </div>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp"
-            className="hidden"
-            onChange={handleArtworkUpload}
-            aria-label="Selecionar arquivo de arte"
-          />
-          <Button
-            type="button"
-            className="shrink-0"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={uploadArtwork.isPending}
-          >
-            {uploadArtwork.isPending ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
-            {uploadArtwork.isPending ? 'Enviando...' : 'Enviar nova versão'}
-          </Button>
-        </CardContent>
-      </Card>
+      <ArtworkUploadCard
+        items={items ?? []}
+        scope={scope}
+        onScopeChange={setScope}
+        fileInputRef={fileInputRef}
+        onFileSelected={handleArtworkUpload}
+        isPending={uploadArtwork.isPending}
+      />
       {approvals?.length === 0 ? (
         <div className="p-12 text-center border-2 border-dashed rounded-lg text-muted-foreground">
           Nenhum piloto/mockup enviado para aprovação neste pedido.
@@ -102,6 +197,9 @@ export function OrderPilotApprovalsTab({ orderId }: OrderPilotApprovalsTabProps)
                 <CardTitle className="text-lg flex items-center gap-2">
                   <ImageIcon className="h-5 w-5 text-muted-foreground" />
                   Arte / Piloto de Produção — versão {approval.version}
+                  <Badge variant="outline" className="font-normal">
+                    {describeScope(approval.sicoob_order_item_id, items ?? [])}
+                  </Badge>
                 </CardTitle>
                 {getStatusBadge(approval.status, approval.is_latest)}
               </div>
@@ -166,6 +264,8 @@ export function OrderPilotApprovalsTab({ orderId }: OrderPilotApprovalsTabProps)
                   </div>
                 </div>
               )}
+
+              {approval.has_previous && <ArtworkVersionChanges approval={approval} />}
 
               {approval.feedback && (
                 <div className="p-4 bg-muted rounded-lg text-sm italic">
