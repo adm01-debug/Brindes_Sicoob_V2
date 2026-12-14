@@ -660,6 +660,12 @@ const TARGETS = [
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
+  {
+    // EXT-AUD10-06: upload do bucket personalization-images passa a exigir dono,
+    // pasta funcional e extensao de imagem; verified/ fica so no service_role.
+    file: "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
+    sha256: "81eb5e2aceabaee6aee2c03e956fef70bfc33fcb2deb85200de8c0cf458a1c50",
+  },
   // Migrations historicas ja aplicadas em producao (ledger hash conferido) que
   // estavam fora desta allowlist. Sem elas --check/--require-applied nao enxerga
   // o estado real e a allowlist nao descreve o banco. Todas ja estao no ledger,
