@@ -1,7 +1,7 @@
 # PLA-T033 — Versão observada pela tela na transição de status
 
 - Origem: Fase 4 — Orçamentos (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: um gestor pode aprovar uma versão do orçamento que mudou segundos antes.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ transportar `row_version` da tela até a RPC e oferecer "recarregar, comparar, r
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.

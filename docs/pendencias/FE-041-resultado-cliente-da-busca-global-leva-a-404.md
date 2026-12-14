@@ -1,7 +1,7 @@
 # FE-041 — Resultado "Cliente" da busca global leva a 404
 
 - Origem: 4. Busca (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: todo clique em cliente pela busca falha.
 
 ## Estado real conferido

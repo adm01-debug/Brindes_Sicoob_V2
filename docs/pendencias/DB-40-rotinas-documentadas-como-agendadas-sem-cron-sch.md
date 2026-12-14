@@ -1,7 +1,7 @@
 # DB-40 — Rotinas documentadas como agendadas sem `cron.schedule`
 
 - Origem: Cron/jobs (Banco e migrations)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: baixo — os itens de maior impacto (relatórios, follow-up, resumo) já funcionam.
 
 ## Estado real conferido (09/12/2026)
@@ -45,3 +45,13 @@ agendar `connections-health-check` (migration nova); decidir se apaga `supabase/
 - NAO INICIADO
 - PARCIAL em 09/12/2026: 7 de 9 resolvidos (ver acima). Restam `connections-health-check` e a limpeza de
   2 itens legados.
+- **RESOLVIDO** em 17/12/2026.
+- `connections-health-check` esta agendado e executando: `cron.job` traz `7,22,37,52 * * * *` com `active=t`
+  (migration `20261207260000_edg45_monitor_de_disponibilidade.sql`); `cron.job_run_details` das ultimas 7
+  dias - 672 execucoes `succeeded`, zero `failed`.
+- `cleanup-novelties` nao esta publicada: `POST` na funcao devolve **404**. Nada a despublicar.
+- `supabase/cron/cron-config.sql` mantido de proposito: os 3 jobs que ele agenda
+  (`process-notification-queue`, `send-daily-digest`, `cleanup-old-notifications`) existem em producao com
+  rotinas equivalentes (`notification-queue-dispatch */5`, `digest-notifications 0 8`, `cleanup-old-notifications
+  30 3`), entao o arquivo e bootstrap historico, nao fonte de verdade. Remover e limpeza opcional, sem efeito
+  funcional — nao bloqueia este item.

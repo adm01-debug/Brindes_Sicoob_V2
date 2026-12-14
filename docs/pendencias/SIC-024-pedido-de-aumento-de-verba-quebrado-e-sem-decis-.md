@@ -1,7 +1,7 @@
 # SIC-024 — Pedido de aumento de verba quebrado e sem decisão
 
 - Origem: 3. Verba/orçamento por PA e competência (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: o PA não consegue pedir mais verba; o botão existe mas falha.
 
 ## Estado real conferido
@@ -38,3 +38,12 @@ RLS, RPC de solicitar/decidir com alçada, aplicação ao `pa_budgets` com trilh
 ## Estado final
 
 - NAO INICIADO
+
+## Remedição 2026-12-17 (verificação própria)
+
+Pedido de aumento de verba com decisao e alcada server-side.
+
+- `src/components/sicoob/LimitIncreaseApprovalsCard.tsx` consumido em `src/pages/sicoob/GestorApprovalsPage.tsx:201`;
+- `supabase/migrations/20261126121000_limit_increase_decision.sql` cria `can_decide_limit_increase` e `decide_limit_increase_request` (alcada checada no banco).
+
+Medicao: `git grep`/`git ls-tree` contra `origin/main` (88742ea9c); os caminhos acima existem e sao consumidos pelo fluxo. O `o_que_falta` original contava apenas arquivos, nao o uso — por isso o item ficou `PARCIAL` por inercia.

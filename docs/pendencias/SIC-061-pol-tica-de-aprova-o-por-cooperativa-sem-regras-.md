@@ -1,7 +1,7 @@
 # SIC-061 — Política de aprovação por cooperativa sem regras de alçada e sem tela
 
 - Origem: 7. Aprovação (interna e link público) (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: G
+- Status auditoria: BLOQUEADA_EXTERNA | Prioridade: P1 | Esforco: G
 - Impacto no negocio: cada cooperativa não consegue configurar suas regras; todas operam com a mesma regra técnica.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ atributos de alçada por valor e categoria, nº mínimo de propostas, janelas e 
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `BLOQUEADA_EXTERNA`, veredito `INDICIO`.

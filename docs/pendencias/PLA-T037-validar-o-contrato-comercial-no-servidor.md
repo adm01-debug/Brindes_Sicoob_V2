@@ -1,7 +1,7 @@
 # PLA-T037 — Validar o contrato comercial no servidor
 
 - Origem: Fase 4 — Orçamentos (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P3 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: M
 - Impacto no negocio: um vendedor pode enviar preço ou custo adulterado, e a margem ou o total aparecem errados ao cliente.
 
 ## Estado real conferido

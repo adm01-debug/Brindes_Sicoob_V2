@@ -1,7 +1,7 @@
 # DB-31 — Step-up para promover/rebaixar dev e rotacionar/revogar segredos
 
 - Origem: Segurança/RBAC (Banco e migrations)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: uma sessão sequestrada de administrador pode trocar segredos de integração sem reautenticação.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ exigir desafio MFA (step-up) na rotação/revogação de segredos e na promoçã
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.

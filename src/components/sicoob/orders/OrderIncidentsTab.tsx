@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Clock, Loader2, Plus } from 'lucide-react';
+import { AlertTriangle, Clock, Loader2, PackageMinus, Plus, Undo2 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -7,10 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   useOrderIncidents,
+  useOrderItemIncidentOutcomes,
   useOpenOrderIncident,
+  useRegisterIncidentItemOutcome,
+  useRevokeIncidentItemOutcome,
   useTransitionOrderIncident,
   type SicoobOrderIncident,
   type SicoobOrderIncidentEvent,
+  type SicoobOrderItemIncidentOutcome,
 } from '@/hooks/sicoob/useOrderIncidents';
 import {
   allowedIncidentTransitions,
@@ -79,9 +83,26 @@ interface IncidentCardProps {
   transitions: IncidentStatus[];
   isPending: boolean;
   onTransition: (target: IncidentStatus) => void;
+  itens: SicoobOrderItem[];
+  outcomes: SicoobOrderItemIncidentOutcome[];
+  canManage: boolean;
+  onRegister: (input: { orderItemId: string; quantidade: number }) => void;
+  onRevoke: (outcomeId: string) => void;
 }
 
-function IncidentCard({ incident, item, timeline, transitions, isPending, onTransition }: IncidentCardProps) {
+function IncidentCard({
+  incident,
+  item,
+  timeline,
+  transitions,
+  isPending,
+  onTransition,
+  itens,
+  outcomes,
+  canManage,
+  onRegister,
+  onRevoke,
+}: IncidentCardProps) {
   const evidencias = incident.evidencias ?? [];
   return (
     <Card className="border-[1.5px]">
@@ -136,6 +157,16 @@ function IncidentCard({ incident, item, timeline, transitions, isPending, onTran
           </details>
         )}
 
+        <IncidentItemOutcomePanel
+          incident={incident}
+          items={itens}
+          outcomes={outcomes}
+          canManage={canManage}
+          isPending={isPending}
+          onRegister={onRegister}
+          onRevoke={onRevoke}
+        />
+
         {transitions.length > 0 && (
           <div className="flex flex-wrap gap-2 pt-1">
             {transitions.map((target) => (
@@ -156,6 +187,183 @@ function IncidentCard({ incident, item, timeline, transitions, isPending, onTran
   );
 }
 
+interface IncidentItemOutcomePanelProps {
+  incident: SicoobOrderIncident;
+  items: SicoobOrderItem[];
+  outcomes: SicoobOrderItemIncidentOutcome[];
+  canManage: boolean;
+  isPending: boolean;
+  onRegister: (input: { orderItemId: string; quantidade: number }) => void;
+  onRevoke: (outcomeId: string) => void;
+}
+
+function IncidentOutcomeList({
+  outcomes,
+  items,
+  canManage,
+  podeEstornar,
+  isPending,
+  onRevoke,
+}: {
+  outcomes: SicoobOrderItemIncidentOutcome[];
+  items: SicoobOrderItem[];
+  canManage: boolean;
+  podeEstornar: boolean;
+  isPending: boolean;
+  onRevoke: (outcomeId: string) => void;
+}) {
+  return (
+    <ul className="space-y-1">
+      {outcomes.map((outcome) => {
+        const item = items.find((row) => row.id === outcome.order_item_id);
+        return (
+          <li key={outcome.id} className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span>
+              {item?.product_name ?? 'Item'} — {outcome.quantidade} un. · {incidentSolutionLabel(outcome.solucao)} ·{" "}
+              {Number(outcome.valor_afetado).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            </span>
+            {canManage && podeEstornar && (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-6 px-2"
+                disabled={isPending}
+                onClick={() => onRevoke(outcome.id)}
+              >
+                <Undo2 className="mr-1 h-3 w-3" />
+                Estornar
+              </Button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function IncidentOutcomeForm({
+  items,
+  itemSelecionadoId,
+  quantidade,
+  isPending,
+  onItemChange,
+  onQuantidadeChange,
+  onRegister,
+}: {
+  items: SicoobOrderItem[];
+  itemSelecionadoId: string;
+  quantidade: string;
+  isPending: boolean;
+  onItemChange: (value: string) => void;
+  onQuantidadeChange: (value: string) => void;
+  onRegister: () => void;
+}) {
+  const itemSelecionado = items.find((row) => row.id === itemSelecionadoId);
+  const limite = itemSelecionado?.quantity ?? 0;
+  const quantidadeNumero = Number(quantidade);
+  const quantidadeValida = Number.isInteger(quantidadeNumero) && quantidadeNumero > 0 && quantidadeNumero <= limite;
+
+  return (
+    <div className="flex flex-wrap items-end gap-2">
+      <select
+        aria-label="Item afetado"
+        className="h-8 min-w-48 flex-1 rounded-md border bg-background px-2 text-xs"
+        value={itemSelecionadoId}
+        onChange={(event) => onItemChange(event.target.value)}
+      >
+        <option value="">Selecione o item afetado</option>
+        {items.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.product_name} ({item.quantity})
+          </option>
+        ))}
+      </select>
+      <input
+        aria-label="Quantidade afetada"
+        type="number"
+        min={1}
+        max={limite || 1}
+        className="h-8 w-20 rounded-md border bg-background px-2 text-xs"
+        value={quantidade}
+        onChange={(event) => onQuantidadeChange(event.target.value)}
+      />
+      <Button
+        size="sm"
+        className="h-8"
+        title={itemSelecionado ? `Até ${itemSelecionado.quantity} unidade(s)` : "Selecione o item"}
+        disabled={isPending || !quantidadeValida}
+        onClick={onRegister}
+      >
+        Dar baixa
+      </Button>
+    </div>
+  );
+}
+
+/**
+ * Baixa do item depois da ocorrencia resolvida. Sem isso o pedido continuava
+ * contando item avariado como item bom e o cooperado nao tinha onde ver que a
+ * reposicao, o credito ou o reembolso foram aplicados.
+ */
+function IncidentItemOutcomePanel({
+  incident,
+  items,
+  outcomes,
+  canManage,
+  isPending,
+  onRegister,
+  onRevoke,
+}: IncidentItemOutcomePanelProps) {
+  const [itemId, setItemId] = useState(incident.order_item_id ?? '');
+  const [quantidade, setQuantidade] = useState('1');
+
+  const ativos = outcomes.filter((row) => row.ativo);
+  const valorTotal = ativos.reduce((soma, row) => soma + Number(row.valor_afetado), 0);
+  const podeDarBaixa =
+    canManage && incident.status === 'resolvida' && incident.solucao !== null && incident.solucao !== 'sem_acao';
+
+  if (!podeDarBaixa && ativos.length === 0) return null;
+
+
+  return (
+    <div className="space-y-2 rounded border bg-muted/20 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-1 text-xs font-medium">
+          <PackageMinus className="h-3.5 w-3.5" />
+          Baixa por item
+        </span>
+        <span className="text-xs text-muted-foreground">
+          {ativos.length} item(ns) baixado(s) ·{" "}
+          {valorTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} afetado(s)
+        </span>
+      </div>
+
+      {ativos.length > 0 && (
+        <IncidentOutcomeList
+          outcomes={ativos}
+          items={items}
+          canManage={canManage}
+          podeEstornar={incident.status === 'resolvida'}
+          isPending={isPending}
+          onRevoke={onRevoke}
+        />
+      )}
+
+      {podeDarBaixa && (
+        <IncidentOutcomeForm
+          items={items}
+          itemSelecionadoId={itemId}
+          quantidade={quantidade}
+          isPending={isPending}
+          onItemChange={setItemId}
+          onQuantidadeChange={setQuantidade}
+          onRegister={() => onRegister({ orderItemId: itemId, quantidade: Number(quantidade) })}
+        />
+      )}
+    </div>
+  );
+}
+
 interface OrderIncidentsTabProps {
   orderId: string;
   items: SicoobOrderItem[];
@@ -167,6 +375,9 @@ export function OrderIncidentsTab({ orderId, items, canManage }: OrderIncidentsT
   const { incidents, events, isLoading, isError, refetch } = useOrderIncidents(orderId);
   const openIncident = useOpenOrderIncident(orderId);
   const transition = useTransitionOrderIncident(orderId);
+  const { data: outcomes = [] } = useOrderItemIncidentOutcomes(orderId);
+  const registerOutcome = useRegisterIncidentItemOutcome(orderId);
+  const revokeOutcome = useRevokeIncidentItemOutcome(orderId);
 
   const [isOpenDialog, setIsOpenDialog] = useState(false);
   const [action, setAction] = useState<{ incident: SicoobOrderIncident; target: IncidentStatus } | null>(null);
@@ -255,8 +466,15 @@ export function OrderIncidentsTab({ orderId, items, canManage }: OrderIncidentsT
               item={items.find((row) => row.id === incident.order_item_id)}
               timeline={eventsByIncident.get(incident.id) ?? []}
               transitions={visibleTransitions(incident)}
-              isPending={transition.isPending}
+              isPending={transition.isPending || registerOutcome.isPending || revokeOutcome.isPending}
               onTransition={(target) => void runTransition(incident, target)}
+              itens={items}
+              outcomes={outcomes.filter((row) => row.incident_id === incident.id)}
+              canManage={canManage}
+              onRegister={(input) =>
+                registerOutcome.mutate({ incidentId: incident.id, orderItemId: input.orderItemId, quantidade: input.quantidade })
+              }
+              onRevoke={(outcomeId) => revokeOutcome.mutate(outcomeId)}
             />
           ))}
         </div>

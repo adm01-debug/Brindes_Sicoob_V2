@@ -1,7 +1,7 @@
 # FE-010 — Sidebar ignora o controle de acesso Sicoob (itens levam a 403; gestor sem o próprio painel)
 
 - Origem: 1. Rotas e navegação (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: cada papel vê opções que dão "proibido" e não encontra o próprio painel.
 
 ## Estado real conferido

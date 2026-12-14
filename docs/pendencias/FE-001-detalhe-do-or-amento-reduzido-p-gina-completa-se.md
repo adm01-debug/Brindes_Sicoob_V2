@@ -1,7 +1,7 @@
 # FE-001 — Detalhe do orçamento reduzido; página completa sem acesso
 
 - Origem: 1. Rotas e navegação (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P0 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P0 | Esforco: P
 - Impacto no negocio: o vendedor não consegue gerar, enviar nem assinar a proposta pelo caminho normal da tela, e o fluxo de venda trava.
 
 ## Estado real conferido
@@ -42,3 +42,4 @@ decidir uma página canônica. Ou `/orcamentos/:id` passa a montar `QuoteViewPag
   mais**: `git grep QuoteDetailPage origin/main -- src/ tests/ e2e/` não devolve nada e
   `git show origin/main:src/pages/QuoteDetailPage.tsx` não resolve. A rota canônica
   `/orcamentos/:id` → `QuoteViewPage` segue registrada em `src/routes/config/quotes.ts`.
+- RESUMIDO em 2026-12-17: `src/pages/QuoteDetailPage.tsx` nao existe mais no working tree e `grep -rn QuoteDetailPage src` retorna zero referencias. Rotas canonicas confirmadas em `src/routes/config/quotes.ts:44` (`/orcamentos/:id` -> QuoteViewPage) e `:52` (`/orcamentos/:id/visualizar` -> QuoteViewPage). Nenhuma acao pendente.

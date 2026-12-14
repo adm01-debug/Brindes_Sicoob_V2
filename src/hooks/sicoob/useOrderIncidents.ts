@@ -164,3 +164,101 @@ export function useTransitionOrderIncident(orderId?: string) {
     },
   });
 }
+export interface SicoobOrderItemIncidentOutcome {
+  id: string;
+  incident_id: string;
+  order_id: string;
+  order_item_id: string;
+  solucao: IncidentSolution;
+  quantidade: number;
+  valor_afetado: number;
+  ativo: boolean;
+  created_at: string;
+  revoked_at: string | null;
+}
+
+type OutcomesDb = {
+  from(table: 'sicoob_order_item_incident_outcomes'): {
+    select(columns?: string): {
+      eq(column: string, value: string): {
+        order(column: string, options?: { ascending?: boolean }): DbResult<SicoobOrderItemIncidentOutcome[]>;
+      };
+    };
+  };
+};
+
+export const orderItemOutcomesKeys = {
+  byOrder: (orderId: string | undefined) => ['sicoob_order_item_incident_outcomes', orderId] as const,
+};
+
+export function useOrderItemIncidentOutcomes(orderId?: string) {
+  return useQuery({
+    queryKey: orderItemOutcomesKeys.byOrder(orderId),
+    queryFn: async () => {
+      const { data, error } = await (supabase as unknown as OutcomesDb)
+        .from('sicoob_order_item_incident_outcomes')
+        .select('*')
+        .eq('order_id', orderId as string)
+        .order('created_at', { ascending: true });
+      if (error) throw new Error(error.message);
+      return (data ?? []) as SicoobOrderItemIncidentOutcome[];
+    },
+    enabled: Boolean(orderId),
+  });
+}
+
+function invalidateIncidentViews(queryClient: ReturnType<typeof useQueryClient>, orderId?: string) {
+  queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.byOrder(orderId) });
+  queryClient.invalidateQueries({ queryKey: orderItemOutcomesKeys.byOrder(orderId) });
+  queryClient.invalidateQueries({ queryKey: ['sicoob_order_history', orderId] });
+}
+
+/**
+ * Baixa por item da ocorrencia resolvida. O valor afetado e calculado no
+ * servidor a partir de `line_total_amount`; o total do pedido nao muda porque
+ * pedido confirmado ja consumiu verba.
+ */
+export function useRegisterIncidentItemOutcome(orderId?: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (input: { incidentId: string; orderItemId: string; quantidade: number; note?: string | null }) => {
+      const { data, error } = await db.rpc('sicoob_register_incident_item_outcome', {
+        p_incident_id: input.incidentId,
+        p_order_item_id: input.orderItemId,
+        p_quantidade: input.quantidade,
+        p_note: input.note ?? null,
+      });
+      if (error) throw new Error(error.message);
+      return data as SicoobOrderItemIncidentOutcome;
+    },
+    onSuccess: (row) => {
+      invalidateIncidentViews(queryClient, orderId);
+      toast.success(`Baixa de ${row.quantidade} unidade(s) registrada`);
+    },
+    onError: (error: unknown) => {
+      toast.error('Não foi possível dar baixa no item: ' + (error instanceof Error ? error.message : String(error)));
+    },
+  });
+}
+
+export function useRevokeIncidentItemOutcome(orderId?: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (outcomeId: string) => {
+      const { data, error } = await db.rpc('sicoob_revoke_incident_item_outcome', {
+        p_outcome_id: outcomeId,
+      });
+      if (error) throw new Error(error.message);
+      return data as SicoobOrderItemIncidentOutcome;
+    },
+    onSuccess: () => {
+      invalidateIncidentViews(queryClient, orderId);
+      toast.success('Baixa estornada');
+    },
+    onError: (error: unknown) => {
+      toast.error('Não foi possível estornar: ' + (error instanceof Error ? error.message : String(error)));
+    },
+  });
+}
