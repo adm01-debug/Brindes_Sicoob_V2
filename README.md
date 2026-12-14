@@ -318,24 +318,12 @@ supabase/
 
 ## 🚢 Deploy
 
-### Quem é produção
-
-A **única** origem de produção deste repositório é o projeto Vercel `brindes-sicoob-v2`
-(team `juca1`): `https://brindes-sicoob-v2.vercel.app`. Nenhum outro domínio publica esta base de
-código — `promogifts.com.br` pertence a outro produto e não está ligado a este repositório.
-`tests/scenarios/producao-publicada.mjs` consulta essa URL a cada execução de
-`npm run test:scenarios` e falha quando a raiz deixa de responder 200 ou deixa de entregar a CSP
-do `vercel.json`, então a declaração acima não apodrece em silêncio.
-
 O publicador oficial do frontend é o **Vercel** (decisão de 08/11/2026 — ver `docs/DEPLOYMENT.md`):
 
-1. Merge em `main` → build automático via Vite → deploy em produção. O Vercel **não** espera a
-   execução do CI terminar; o gate praticável é `.github/workflows/pipeline-entrega.yml`, cujo job
-   `dry-run` precisa passar em `pull_request` antes do merge.
+1. Merge em `main` → build automático via Vite → deploy em produção, **sem esperar o CI**.
 2. Preview automático por PR.
-3. Edge Functions **não** são automáticas: só via `.github/workflows/deploy-sicoob-functions.yml` ou
-   `pipeline-entrega.yml`, sobre a allowlist de `scripts/ci/verify-supabase-functions-published.mjs`
-   (101 funções) — ver `docs/DEPLOYMENT.md` > "Publicar Edge Functions Sicoob".
+3. Edge Functions **não** são automáticas: só via workflow dedicado, allowlist de 28 funções —
+   ver `docs/DEPLOYMENT.md` > "Publicar Edge Functions Sicoob".
 
 ### URLs
 - **Produção**: `https://brindes-sicoob-v2.vercel.app`

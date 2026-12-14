@@ -75,9 +75,6 @@ verify_jwt = false
 [functions.quote-followup-reminders]
 verify_jwt = false
 
-[functions.seasonal-peak-reminders]
-verify_jwt = false
-
 [functions.connections-health-check]
 verify_jwt = false
 

@@ -25,22 +25,6 @@
   },
   "registrations": [
     {
-      "id": "legacy-coverage-ratchet",
-      "kind": "legacy",
-      "files": ["scripts/coverage-ratchet.mjs"],
-      "manual": ["node", "scripts/coverage-ratchet.mjs"],
-      "triggers": ["manual"],
-      "reason": "Chamado direto pelo job de cobertura de .github/workflows/ci.yml; o dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-provision-webhook-dispatcher-secret",
-      "kind": "legacy",
-      "files": ["scripts/provision-webhook-dispatcher-secret.mjs"],
-      "manual": ["node", "scripts/provision-webhook-dispatcher-secret.mjs"],
-      "triggers": ["manual"],
-      "reason": "Operacao de provisionamento pontual (EDG-15), executada a mao com SUPABASE_ACCESS_TOKEN; o dispatcher nao executa esta operacao."
-    },
-    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs"],
@@ -58,7 +42,6 @@
       "manual": ["node", "scripts/automation.mjs", "test"],
       "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
     },
-
     {
       "id": "motor-isolado",
       "kind": "motor",
@@ -125,14 +108,6 @@
       "manual": ["node", "scripts/api_map.cjs"],
       "triggers": ["manual"],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-deno-suite",
-      "kind": "legacy",
-      "files": ["scripts/deno-test.mjs"],
-      "manual": ["npm", "run", "test:edge"],
-      "triggers": ["manual"],
-      "reason": "QA-09: runner da suite Deno das Edge Functions por categoria; o CI o chama pelo passo `npm run test:edge` da Qualidade continua. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-88e65e57475988a0",
@@ -204,14 +179,6 @@
       "manual": ["node", "scripts/check-edge-authorization.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-check-edge-published-source",
-      "kind": "legacy",
-      "files": ["scripts/check-edge-published-source.mjs"],
-      "manual": ["node", "scripts/check-edge-published-source.mjs"],
-      "triggers": ["manual"],
-      "reason": "Compara o fonte publicado de cada edge com o do repo antes de ampliar a allowlist de publicacao, porque publicar por cima apagaria funcao editada fora do fluxo versionado. Mesmo padrao `legacy` dos vizinhos check-edge-*; referencias literais: package.json:scripts (check:edge-publicado). O dispatcher nao executa esta operacao porque ela le a Management API de producao."
     },
     {
       "id": "legacy-cd0cad3d411c424b",
@@ -398,14 +365,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/migration-ledger-drift.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-atualizar-inventario-api",
-      "kind": "legacy",
-      "files": ["scripts/db/atualizar-inventario-api.mjs"],
-      "manual": ["node", "scripts/db/atualizar-inventario-api.mjs"],
-      "triggers": ["manual"],
-      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/inventario-runtime-semanal.yml. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-627d4d6a8e9b1fc4",
       "kind": "legacy",
       "files": ["scripts/db/check-live-api-inventory.mjs"],
@@ -420,14 +379,6 @@
       "manual": ["node", "scripts/db/check-migration-ledger-drift.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/migration-ledger-drift.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-db-classify-migrations-manifest",
-      "kind": "legacy",
-      "files": ["scripts/db/classify-migrations-manifest.mjs"],
-      "manual": ["node", "scripts/db/classify-migrations-manifest.mjs"],
-      "triggers": ["manual"],
-      "reason": "Etapa 9 de docs/plano-implementacao/plano-reconciliacao-50-etapas.md: rotula cada migration e grava supabase/migrations_manifest.json. Mesmo padrão `legacy` dos vizinhos de scripts/db; referências literais: package.json:scripts (check:migrations-manifest). O dispatcher não executa esta operação porque ela lê o banco de produção."
     },
     {
       "id": "legacy-762cd820be3e7504",
@@ -971,14 +922,6 @@
       "manual": ["python3", "scripts/qa/simular-politica-aprovacao-sicoob.py"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-alcada-superior-sicoob",
-      "kind": "legacy",
-      "files": ["scripts/qa/simular-alcada-superior-sicoob.py"],
-      "manual": ["python3", "scripts/qa/simular-alcada-superior-sicoob.py"],
-      "triggers": ["manual"],
-      "reason": "Legado mantido no fluxo existente; exercita o teto de alcada superior em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-e7acc1dcde845476",
