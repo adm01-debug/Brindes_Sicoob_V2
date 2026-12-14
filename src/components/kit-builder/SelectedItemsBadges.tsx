@@ -3,7 +3,7 @@
  * Exibe os itens selecionados como badges compactos com Drag & Drop
  */
 
-import { X, GripVertical } from 'lucide-react';
+import { X, GripVertical, ChevronUp, ChevronDown } from 'lucide-react';
 import {
   DndContext,
   closestCenter,
@@ -28,16 +28,59 @@ interface SelectedItemsBadgesProps {
   onReorder?: (fromIndex: number, toIndex: number) => void;
 }
 
+function ReorderButtons({
+  nome,
+  index,
+  total,
+  onMove,
+}: {
+  nome: string;
+  index: number;
+  total: number;
+  onMove: (fromIndex: number, toIndex: number) => void;
+}) {
+  return (
+    <div className="flex flex-col">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-4 w-4"
+        onClick={() => onMove(index, index - 1)}
+        disabled={index === 0}
+        aria-label={`Mover ${nome} para cima`}
+      >
+        <ChevronUp className="h-3 w-3" />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-4 w-4"
+        onClick={() => onMove(index, index + 1)}
+        disabled={index >= total - 1}
+        aria-label={`Mover ${nome} para baixo`}
+      >
+        <ChevronDown className="h-3 w-3" />
+      </Button>
+    </div>
+  );
+}
+
 function SortableItemBadge({
   item,
+  index,
+  total,
   onRemoveItem,
   onUpdateQuantity,
   onUpdateVariant,
+  onMove,
 }: {
   item: KitItem;
+  index: number;
+  total: number;
   onRemoveItem: (id: string) => void;
   onUpdateQuantity: (id: string, qty: number) => void;
   onUpdateVariant: (id: string, data: VariantSelectionData) => void;
+  onMove?: (fromIndex: number, toIndex: number) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: item.id,
@@ -72,6 +115,7 @@ function SortableItemBadge({
         />
       )}
       <div className="flex items-center gap-0.5 ml-1">
+        {onMove && <ReorderButtons nome={item.name} index={index} total={total} onMove={onMove} />}
         <Button
           variant="ghost"
           size="icon"
@@ -130,18 +174,21 @@ export function SelectedItemsBadges({
   return (
     <div className="space-y-2">
       <h4 className="text-sm font-medium text-muted-foreground">
-        Itens no Kit ({items.length}) {onReorder && <span className="text-xs">— arraste para reordenar</span>}
+        Itens no Kit ({items.length}) {onReorder && <span className="text-xs">— arraste ou use as setas para reordenar</span>}
       </h4>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={items.map(i => i.id)} strategy={horizontalListSortingStrategy}>
           <div className="flex flex-wrap gap-2">
-            {items.map(item => (
+            {items.map((item, index) => (
               <SortableItemBadge
                 key={item.id}
                 item={item}
+                index={index}
+                total={items.length}
                 onRemoveItem={onRemoveItem}
                 onUpdateQuantity={onUpdateQuantity}
                 onUpdateVariant={onUpdateVariant}
+                onMove={onReorder}
               />
             ))}
           </div>
