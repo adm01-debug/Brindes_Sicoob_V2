@@ -312,10 +312,10 @@ function registrarOrcamentoCriado(quote: Quote, itens: number) {
 }
 
 /**
- * Grava??o da edi??o: usa a RPC idempotente (SIC-051) quando h? chave, mas cai
- * no caminho anterior se a fun??o ainda n?o existe no banco. As migrations s?o
- * aplicadas por workflow e o merge pode chegar antes da aplica??o: sem este
- * recuo, toda edi??o de or?amento falhava e o vendedor perdia o trabalho.
+ * Gravação da edição: usa a RPC idempotente (SIC-051) quando há chave, mas cai
+ * no caminho anterior se a função ainda não existe no banco. As migrations são
+ * aplicadas por workflow e o merge pode chegar antes da aplicação: sem este
+ * recuo, toda edição de orçamento falhava e o vendedor perdia o trabalho.
  */
 export async function saveQuoteUpdate(
   payload: QuoteSavePayload,
@@ -327,7 +327,7 @@ export async function saveQuoteUpdate(
     p_idempotency_key: idempotencyKey,
   });
   if (attempt.error?.code !== RPC_NAO_APLICADA) return attempt;
-  logger.warn('Edi??o idempotente indispon?vel no banco; salvando pelo caminho anterior.');
+  logger.warn('Edição idempotente indisponível no banco; salvando pelo caminho anterior.');
   return supabase.rpc('save_quote_atomic_attested', payload);
 }
 

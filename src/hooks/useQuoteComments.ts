@@ -196,7 +196,7 @@ async function createCommentNotification(quoteId: string, authorId: string, cont
     const notifications = [
       ...uniqueUsers.map((uid) => ({
         user_id: uid,
-        title: parentId ? "Nova resposta em or?amento" : "Novo coment?rio em or?amento",
+        title: parentId ? "Nova resposta em orçamento" : "Novo comentário em orçamento",
         message: preview,
         type: "quote_comment",
         category: "quotes",
@@ -204,7 +204,7 @@ async function createCommentNotification(quoteId: string, authorId: string, cont
       })),
       ...mencionados.map((uid) => ({
         user_id: uid,
-        title: "Voc? foi mencionado em um or?amento",
+        title: "Voc? foi mencionado em um orçamento",
         message: preview,
         type: "quote_mention",
         category: "quotes",

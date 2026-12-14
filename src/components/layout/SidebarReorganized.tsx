@@ -321,6 +321,7 @@ export const navGroups: NavGroup[] = [
             label: 'Qualidade do catálogo',
             href: '/admin/qualidade-catalogo',
           },
+          { icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
           { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
         ],
@@ -427,7 +428,7 @@ export const navGroups: NavGroup[] = [
         href: '',
         children: [
           { icon: ShieldCheck, label: 'Trilha de auditoria', href: '/admin/auditoria' },
-          { icon: Database, label: 'Evid?ncias', href: '/admin/auditoria/evidencias' },
+          { icon: Database, label: 'Evidências', href: '/admin/auditoria/evidencias' },
           { icon: Database, label: 'Cobertura de RLS', href: '/admin/auditoria/enterprise' },
           {
             icon: ShieldAlert,
@@ -439,7 +440,7 @@ export const navGroups: NavGroup[] = [
       },
       {
         icon: FileText,
-        label: 'Regras de neg?cio',
+        label: 'Regras de negócio',
         href: '',
         children: [
           { icon: DollarSign, label: 'Limites de desconto', href: '/admin/limites-desconto' },
@@ -454,11 +455,11 @@ export const navGroups: NavGroup[] = [
       },
       {
         icon: Users,
-        label: 'Governan?a de acesso',
+        label: 'Governança de acesso',
         href: '',
         children: [
           { icon: Filter, label: 'Permissões', href: '/admin/permissoes' },
-          { icon: ShieldCheck, label: 'Pap?is', href: '/admin/roles' },
+          { icon: ShieldCheck, label: 'Papéis', href: '/admin/roles' },
           { icon: ShieldCheck, label: 'Permissões por papel', href: '/admin/role-permissoes' },
           {
             icon: ShieldCheck,

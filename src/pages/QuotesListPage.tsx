@@ -386,7 +386,7 @@ function QuotesHeader({ state }: { state: QuotesState }) {
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <p>Status e motivos das decis?es de al?ada sobre seus pedidos</p>
+            <p>Status e motivos das decisões de alçada sobre seus pedidos</p>
           </TooltipContent>
         </Tooltip>
         <Button data-testid="quote-new-button" onClick={() => state.navigate('/orcamentos/novo')}>
