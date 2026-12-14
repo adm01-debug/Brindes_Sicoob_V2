@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0243d3e3525aeef9f65740e91f3570572dcaf7ad` (2026-12-14T05:01:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f35419a5e182dbcf1082391a6993cfb577c6f7d7` (2026-12-14T05:16:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -533,8 +533,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43440 nós · 73977 arestas · 2987 comunidades · grafo do commit `0243d3e3`
-- comunidades maiores: ref_lib (844), ref_components (593), schema-baseline.sql (483), @tanstack/react-query (470), ref_integrations (319), lucide-react (300), ref_node_fs (284), react (280), getCorsHeaders (266), sonner (263), ref_pages (259), ref_contexts (240)
+- 43440 nós · 73982 arestas · 3025 comunidades · grafo do commit `f35419a5`
+- comunidades maiores: ref_lib (1001), schema-baseline.sql (483), ref_components (391), @tanstack/react-query (330), sonner (315), react (295), ref_integrations (293), ref_node_fs (276), getCorsHeaders (274), ref_contexts (255), react-router-dom (250), ref_pages (206)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -784,6 +784,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `f35419a` docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)
 - 2026-12-14 `0243d3e` fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)
 - 2026-12-14 `621dffe` fix(rascunho): recusa versao futura e limpa vencidos; fecha 8 lacunas do indice (#1026)
 - 2026-12-14 `285796c` fix(adm28): taxa omnichannel conta o vocabulario real de notification_logs (#1025)
@@ -798,7 +799,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `507511e` feat(admin): conta PAs por Singular e fecha os 7 itens do complemento (#1001)
 - 2026-12-14 `aa82122` fix(admin): validade de precos ganha entrada no menu e acentos perdidos voltam (#1009)
 - 2026-12-14 `0f44ea0` feat(admin): entrada para a tela de validade de preços e estado de erro (#1005)
-- 2026-12-14 `2cb03e6` test(bi): recupera teste do dossie exportar/compartilhar (ADM-36/37) (#1002)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

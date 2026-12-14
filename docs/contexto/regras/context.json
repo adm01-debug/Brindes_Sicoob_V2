@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0243d3e3525aeef9f65740e91f3570572dcaf7ad",
+  "sha": "f35419a5e182dbcf1082391a6993cfb577c6f7d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 08:07 UTC",
+  "generated_at": "2026-12-14 08:37 UTC",
   "files_total": 6032,
   "code_files": 4510,
   "code_lines": 658320
@@ -320069,10 +320069,23 @@
   }
  },
  "git": {
-  "sha": "0243d3e3525aeef9f65740e91f3570572dcaf7ad",
+  "sha": "f35419a5e182dbcf1082391a6993cfb577c6f7d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f35419a",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
+    "files": [
+     "docs/pendencias/ADM-28-painel-omnichannel-m-trica-fixa-e-filas-que-nunc.md",
+     "docs/pendencias/EDG-27-alerta-de-novo-dispositivo-sem-e-mail-e-sem-aute.md",
+     "docs/pendencias/PLA-T041-identidade-e-recupera-o-de-rascunhos.md",
+     "docs/pendencias/PLA-T042-formato-reten-o-e-concorr-ncia-entre-abas.md",
+     "docs/pendencias/PLC-59-rascunho-autom-tico-do-or-amento-sem-controle-en.md"
+    ]
+   },
    {
     "sha": "0243d3e",
     "date": "2026-12-14",
@@ -320462,17 +320475,6 @@
      "docs/pendencias/FE-087-simulador-de-pre-os-e-tend-ncias-or-amento-sem-p.md",
      "docs/pendencias/SIC-021-rls-de-pa-budgets-permite-autoaltera-o-e-acesso-.md"
     ]
-   },
-   {
-    "sha": "81d7b6b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha o FE-001 e registra a auditoria de stashes e worktrees (#989)",
-    "files": [
-     "docs/RECUPERACAO/auditoria-stashes-e-worktrees-2026-12-17.md",
-     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
-     "docs/pendencias/PLB-53-jornada-completa-por-teclado-zoom-e-leitor-de-te.md"
-    ]
    }
   ],
   "hot_files": [
@@ -320499,6 +320501,26 @@
    [
     "src/pages/admin/AdminTelemetriaPage.tsx",
     2
+   ],
+   [
+    "docs/pendencias/ADM-28-painel-omnichannel-m-trica-fixa-e-filas-que-nunc.md",
+    1
+   ],
+   [
+    "docs/pendencias/EDG-27-alerta-de-novo-dispositivo-sem-e-mail-e-sem-aute.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLA-T041-identidade-e-recupera-o-de-rascunhos.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLA-T042-formato-reten-o-e-concorr-ncia-entre-abas.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLC-59-rascunho-autom-tico-do-or-amento-sem-controle-en.md",
+    1
    ],
    [
     "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
@@ -320534,26 +320556,6 @@
    ],
    [
     "tests/scenarios/artefatos-e-redirecionamentos.mjs",
-    1
-   ],
-   [
-    "src/components/search/useGlobalSearch.ts",
-    1
-   ],
-   [
-    "src/contexts/AuthContext.tsx",
-    1
-   ],
-   [
-    "src/lib/auth/visibility-scope.ts",
-    1
-   ],
-   [
-    "tests/components/search/useGlobalSearch-expanded-search.test.ts",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     1
    ]
   ]

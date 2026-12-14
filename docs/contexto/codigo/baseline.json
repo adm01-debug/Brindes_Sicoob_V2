@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0243d3e3525aeef9f65740e91f3570572dcaf7ad",
+  "commit": "f35419a5e182dbcf1082391a6993cfb577c6f7d7",
   "branch": "main",
-  "data_commit": "2026-12-14T05:01:08-03:00",
+  "data_commit": "2026-12-14T05:16:19-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f35419a",
+    "data": "2026-12-14",
+    "assunto": "docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)"
+   },
    {
     "sha": "0243d3e",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "76ff3c0",
     "data": "2026-12-13",
     "assunto": "chore(docs): remede 10 itens PARCIAL e reclassifica 7 com evidencia (#997)"
-   },
-   {
-    "sha": "67f1860",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): sincroniza 28 pendencias com o indice-lacunas.csv (#995)"
    }
   ],
-  "arquivos_mudados_7d": 1379,
+  "arquivos_mudados_7d": 1383,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
