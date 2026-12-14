@@ -54,6 +54,47 @@ SELECT pb.pa_id,
   GROUP BY pb.id, pa.nome;
 ```
 
+## public.sicoob_order_artwork_version_changes (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=on |
+| depende de | public.sicoob_order_artwork_versions |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT cur.id,
+    cur.order_id,
+    cur.sicoob_order_item_id,
+    cur.version,
+    cur.status,
+    cur.is_latest,
+    cur.mockup_id,
+    prev.id AS previous_id,
+    prev.version AS previous_version,
+    prev.status AS previous_status,
+    prev.file_sha256 AS previous_file_sha256,
+    prev.personalization_snapshot AS previous_personalization_snapshot,
+    prev.id IS NOT NULL AS has_previous,
+    prev.id IS NOT NULL AND prev.file_sha256 IS DISTINCT FROM cur.file_sha256 AS file_changed,
+    prev.id IS NOT NULL AND prev.personalization_snapshot IS DISTINCT FROM cur.personalization_snapshot AS specification_changed,
+    cur.created_at
+   FROM sicoob_order_artwork_versions cur
+     LEFT JOIN LATERAL ( SELECT p.id,
+            p.version,
+            p.status,
+            p.file_sha256,
+            p.personalization_snapshot
+           FROM sicoob_order_artwork_versions p
+          WHERE p.order_id = cur.order_id AND COALESCE(p.sicoob_order_item_id, p.order_id) = COALESCE(cur.sicoob_order_item_id, cur.order_id) AND p.version < cur.version
+          ORDER BY p.version DESC
+         LIMIT 1) prev ON true;
+```
+
 ## public.sicoob_order_settlement_audit (view)
 
 | campo | valor |

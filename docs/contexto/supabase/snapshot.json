@@ -34743,6 +34743,214 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sicoob_order_item_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "version",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_latest",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mockup_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "previous_id",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "previous_version",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "previous_status",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "previous_file_sha256",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "previous_personalization_snapshot",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "has_previous",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "file_changed",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "specification_changed",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "sicoob_order_artwork_version_changes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -34909,6 +35117,45 @@
         "schema": "public",
         "table": "sicoob_order_artwork_versions",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sicoob_order_item_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "personalization_snapshot",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mockup_id",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -54172,6 +54419,62 @@
       },
       {
         "columns": [
+          "sicoob_order_item_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (sicoob_order_item_id) REFERENCES sicoob_order_items(id) ON DELETE RESTRICT",
+        "name": "sicoob_order_artwork_versions_item_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_items",
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sicoob_order_item_id",
+          "personalization_snapshot"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (sicoob_order_item_id IS NULL OR personalization_snapshot IS NOT NULL)",
+        "name": "sicoob_order_artwork_versions_item_snapshot_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "mockup_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (mockup_id) REFERENCES generated_mockups(id) ON DELETE SET NULL",
+        "name": "sicoob_order_artwork_versions_mockup_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "generated_mockups",
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "order_id"
         ],
         "deferrable": false,
@@ -54222,6 +54525,23 @@
         "schema": "public",
         "table": "sicoob_order_artwork_versions",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "personalization_snapshot"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (personalization_snapshot IS NULL OR (jsonb_typeof(personalization_snapshot) = ANY (ARRAY['object'::text, 'array'::text])))",
+        "name": "sicoob_order_artwork_versions_spec_snapshot_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -59568,10 +59888,6 @@
               "hits": 1
             },
             {
-              "file": "scripts/revisao/simular-status-20260927.py",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260426101255_04b395f5-2115-426f-a9b2-22b80605aff1.sql",
               "hits": 14
             },
@@ -59608,7 +59924,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.can_approve_discount",
@@ -61264,10 +61580,6 @@
               "hits": 3
             },
             {
-              "file": "scripts/revisao/simular-pendencias-2026-09-12.py",
-              "hits": 1
-            },
-            {
               "file": "src/services/sicoob/orderService.ts",
               "hits": 1
             },
@@ -61276,7 +61588,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61903,7 +62215,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb",
+        "args": "p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb, p_item_id uuid",
         "callers": {
           "code": [
             {
@@ -61930,7 +62242,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "99f1f1df878f5179",
+        "definition_sha": "32d0e0e246ad02b4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65018,12 +65330,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Projecao publica do orcamento para o link de aprovacao: sem custos, margens, documentos ou dados internos. EDG-29: inclui a observacao registrada pelo cliente e o contato comercial do vendedor.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "bf9b68d9632f682f",
+        "definition_sha": "08b5cca2c636fdfe",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65369,10 +65681,6 @@
               "hits": 1
             },
             {
-              "file": "scripts/revisao/simular-pendencias-2026-09-12.py",
-              "hits": 3
-            },
-            {
               "file": "supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql",
               "hits": 5
             },
@@ -65405,7 +65713,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -67272,9 +67580,13 @@
             {
               "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 29,
+          "code_total_files": 30,
           "cron": [],
           "db": [
             "public._pode_ver_verba_da_cooperativa",
@@ -67718,9 +68030,13 @@
             {
               "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.assert_pa_budget_value_authority",
@@ -68762,15 +69078,11 @@
         "callers": {
           "code": [
             {
-              "file": "scripts/revisao/simular-status-20260927.py",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20260503152237_8abc882e-7fc0-4b9a-b3b0-bf7fc0f9c6ea.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -69862,9 +70174,13 @@
             {
               "file": "src/services/sicoob/paBudgetCloseService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70040,9 +70356,13 @@
             {
               "file": "src/components/sicoob/BudgetEntriesDialog.tsx",
               "hits": 1
+            },
+            {
+              "file": "src/services/sicoob/paBudgetCloseService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70186,15 +70506,11 @@
               "hits": 3
             },
             {
-              "file": "scripts/revisao/simular-pendencias-2026-09-12.py",
-              "hits": 1
-            },
-            {
               "file": "src/services/sicoob/orderService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70686,9 +71002,13 @@
             {
               "file": "supabase/migrations/20260912180000_sicoob_finance_artwork.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -70701,7 +71021,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6c8c2820f89493e7",
+        "definition_sha": "ffb354fd9afe14a3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -72339,9 +72659,13 @@
             {
               "file": "supabase/migrations/20260912180000_sicoob_finance_artwork.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -72354,7 +72678,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "79912eb018016035",
+        "definition_sha": "795d93907a4441c2",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -72946,10 +73270,6 @@
               "hits": 3
             },
             {
-              "file": "scripts/revisao/simular-lacunas-orcamento-20260928.py",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260928162048_quote_save_idempotency.sql",
               "hits": 1
             },
@@ -72978,7 +73298,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.consume_quote_price_attestation",
@@ -73737,10 +74057,6 @@
               "hits": 1
             },
             {
-              "file": "scripts/revisao/simular-pendencias-2026-09-12.py",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
               "hits": 3
             },
@@ -73761,7 +74077,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -73978,9 +74294,17 @@
             {
               "file": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public.add_sicoob_order_invoice",
@@ -74408,9 +74732,13 @@
             {
               "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.pa_budget_close_competence"
@@ -74423,7 +74751,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7bbe3414d73d85f6",
+        "definition_sha": "1f5f93d2cf682c70",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74713,9 +75041,13 @@
             {
               "file": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.pa_budget_allocation_write_ok",
@@ -75734,9 +76066,13 @@
             {
               "file": "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -76646,9 +76982,13 @@
             {
               "file": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.pa_budget_close_competence",
@@ -89683,6 +90023,35 @@
       },
       {
         "columns": [
+          "mockup_id"
+        ],
+        "definition": "CREATE INDEX idx_fk_sicoob_order_artwork_versions_mockup_fkey ON public.sicoob_order_artwork_versions USING btree (mockup_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_fk_sicoob_order_artwork_versions_mockup_fkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions"
+      },
+      {
+        "columns": [
+          "sicoob_order_item_id",
+          "version"
+        ],
+        "definition": "CREATE INDEX idx_sicoob_order_artwork_item ON public.sicoob_order_artwork_versions USING btree (sicoob_order_item_id, version DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sicoob_order_artwork_item",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_artwork_versions"
+      },
+      {
+        "columns": [
           "order_id",
           "version"
         ],
@@ -89729,12 +90098,12 @@
         "columns": [
           "order_id"
         ],
-        "definition": "CREATE UNIQUE INDEX ux_sicoob_order_artwork_latest ON public.sicoob_order_artwork_versions USING btree (order_id) WHERE is_latest",
+        "definition": "CREATE UNIQUE INDEX ux_sicoob_order_artwork_latest_scope ON public.sicoob_order_artwork_versions USING btree (order_id, COALESCE(sicoob_order_item_id, order_id)) WHERE is_latest",
         "is_primary": false,
         "is_unique": true,
         "is_valid": true,
         "method": "btree",
-        "name": "ux_sicoob_order_artwork_latest",
+        "name": "ux_sicoob_order_artwork_latest_scope",
         "predicate": "is_latest",
         "schema": "public",
         "table": "sicoob_order_artwork_versions"
@@ -93667,6 +94036,12 @@
         "version": "20261212280000"
       },
       {
+        "name": "plb43_conciliacao_tripla_status_en",
+        "statements": 1,
+        "statements_sha": "5094bb60fe7aeace",
+        "version": "20261212290000"
+      },
+      {
         "name": "kit_share_snapshot",
         "statements": 1,
         "statements_sha": "08a5a3d52895b3e7",
@@ -93679,10 +94054,22 @@
         "version": "20261213010000"
       },
       {
+        "name": "edg29_observacao_e_vendedor_na_projecao_publica",
+        "statements": 1,
+        "statements_sha": "a192cbf375ffca24",
+        "version": "20261213040000"
+      },
+      {
         "name": "revoke_execute_art_brand_incident_security_definer",
         "statements": 1,
         "statements_sha": "6988034f8169c64f",
         "version": "20261213110000"
+      },
+      {
+        "name": "plb18_arte_por_item",
+        "statements": 1,
+        "statements_sha": "8fd06da9f6a136d1",
+        "version": "20261213170000"
       }
     ],
     "policies": [
@@ -110073,6 +110460,22 @@
         ],
         "kind": "view",
         "name": "sicoob_budget_audit",
+        "options": [
+          "security_invoker=on"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": null,
+        "definition": " SELECT cur.id,\n    cur.order_id,\n    cur.sicoob_order_item_id,\n    cur.version,\n    cur.status,\n    cur.is_latest,\n    cur.mockup_id,\n    prev.id AS previous_id,\n    prev.version AS previous_version,\n    prev.status AS previous_status,\n    prev.file_sha256 AS previous_file_sha256,\n    prev.personalization_snapshot AS previous_personalization_snapshot,\n    prev.id IS NOT NULL AS has_previous,\n    prev.id IS NOT NULL AND prev.file_sha256 IS DISTINCT FROM cur.file_sha256 AS file_changed,\n    prev.id IS NOT NULL AND prev.personalization_snapshot IS DISTINCT FROM cur.personalization_snapshot AS specification_changed,\n    cur.created_at\n   FROM sicoob_order_artwork_versions cur\n     LEFT JOIN LATERAL ( SELECT p.id,\n            p.version,\n            p.status,\n            p.file_sha256,\n            p.personalization_snapshot\n           FROM sicoob_order_artwork_versions p\n          WHERE p.order_id = cur.order_id AND COALESCE(p.sicoob_order_item_id, p.order_id) = COALESCE(cur.sicoob_order_item_id, cur.order_id) AND p.version < cur.version\n          ORDER BY p.version DESC\n         LIMIT 1) prev ON true;",
+        "depends_on": [
+          "public.sicoob_order_artwork_versions"
+        ],
+        "kind": "view",
+        "name": "sicoob_order_artwork_version_changes",
         "options": [
           "security_invoker=on"
         ],

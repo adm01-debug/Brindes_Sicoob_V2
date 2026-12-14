@@ -2,11 +2,76 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "88742ea9c8435d16bf87c3e7ca1d0e9c86d90b52",
+  "commit": "b7eddc8f87e80e96bf7508fa61e1749dd9d0b1f5",
   "branch": "main",
-  "data_commit": "2026-12-13T20:49:27-03:00",
+  "data_commit": "2026-12-14T04:20:14Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b7eddc8",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): teste de producao reconhece deployment pausado no Vercel (503) (#1010)"
+   },
+   {
+    "sha": "bd9cb49",
+    "data": "2026-12-14",
+    "assunto": "chore(seguranca): registra evidencia datada da rotacao de credenciais (QA-37) (#1014)"
+   },
+   {
+    "sha": "e932516",
+    "data": "2026-12-14",
+    "assunto": "chore(docs): reconcilia inventario e complemento de lacunas com medicao real (#999)"
+   },
+   {
+    "sha": "e1ee41e",
+    "data": "2026-12-14",
+    "assunto": "chore(docs): registra auditoria de conteudo das 685 refs, 181 worktrees e 5 stashes (#1006)"
+   },
+   {
+    "sha": "6f97f15",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): planejado x implementado revalidado em 14/12 (#1003)"
+   },
+   {
+    "sha": "01f96aa",
+    "data": "2026-12-13",
+    "assunto": "docs(branches): auditoria das 27 branches e das 6 PRs de outros agentes (#1000)"
+   },
+   {
+    "sha": "76ff3c0",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): remede 10 itens PARCIAL e reclassifica 7 com evidencia (#997)"
+   },
+   {
+    "sha": "67f1860",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): sincroniza 28 pendencias com o indice-lacunas.csv (#995)"
+   },
+   {
+    "sha": "a29c3cd",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): reclassifica 5 PARCIAL medidos em producao (#994)"
+   },
+   {
+    "sha": "312a3f6",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): fecha o PLB-18 e marca DB-01/PLC-24 como decisao do dono (#993)"
+   },
+   {
+    "sha": "462f441",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): fecha EDG-41 e DOC-05 com medicao no banco de producao (#992)"
+   },
+   {
+    "sha": "ce0bd61",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): reclassifica 7 pendencias cujo estado final ja era PRONTO em main (#990)"
+   },
+   {
+    "sha": "81d7b6b",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): fecha o FE-001 e registra a auditoria de stashes e worktrees (#989)"
+   },
    {
     "sha": "88742ea",
     "data": "2026-12-13",
@@ -66,74 +131,9 @@
     "sha": "f140bd4",
     "data": "2026-12-13",
     "assunto": "infra: prova de restore do banco com script repetível e runbook (#975)"
-   },
-   {
-    "sha": "6759f17",
-    "data": "2026-12-13",
-    "assunto": "chore(qa): registra o bloqueio de fatura do Actions e o custo real por PR (QA-39) (#976)"
-   },
-   {
-    "sha": "c9af648",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): registra o bloqueio da importacao em massa de produtos (#967)"
-   },
-   {
-    "sha": "14cb02f",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): corrige as medicoes de PLB-23 e PLB-13 contra producao (#974)"
-   },
-   {
-    "sha": "5e8112f",
-    "data": "2026-12-13",
-    "assunto": "feat(sicoob): tela de conciliacao da competencia de verbas (PLA-T088) (#971)"
-   },
-   {
-    "sha": "aabcf58",
-    "data": "2026-12-13",
-    "assunto": "fix(docs): DOC-54 alinha o workflow de pedidos com o codigo e o banco (#970)"
-   },
-   {
-    "sha": "6f45125",
-    "data": "2026-12-13",
-    "assunto": "docs(branches): auditoria byte a byte das 13 branches sem PR e limpeza com tag de arquivo (#969)"
-   },
-   {
-    "sha": "e1ef18e",
-    "data": "2026-12-13",
-    "assunto": "chore(db): regenera manifesto e baseline do ledger apos destravar o apply (DB-01/PLC-24) (#935)"
-   },
-   {
-    "sha": "c46e916",
-    "data": "2026-12-13",
-    "assunto": "feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)"
-   },
-   {
-    "sha": "dd70698",
-    "data": "2026-12-13",
-    "assunto": "feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)"
-   },
-   {
-    "sha": "f6a8086",
-    "data": "2026-12-13",
-    "assunto": "feat(simulador): lista de produtos recentes na busca do simulador (#961)"
-   },
-   {
-    "sha": "6eb9780",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)"
-   },
-   {
-    "sha": "242e1c7",
-    "data": "2026-12-13",
-    "assunto": "feat(simulador-personalizacao): liga os controles de skin do resultado (#962)"
-   },
-   {
-    "sha": "36ef3eb",
-    "data": "2026-12-13",
-    "assunto": "feat(personalizacao): marca as tecnicas recomendadas para o produto em tela (#963)"
    }
   ],
-  "arquivos_mudados_7d": 1281,
+  "arquivos_mudados_7d": 1332,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 138
+    "mudancas": 132
    },
    {
     "pasta": "src/pages/admin",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/simulator",
-    "mudancas": 36
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 81
+    "mudancas": 73
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 6
    },
    {
     "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6000,
+  "arquivos_total": 6006,
   "arquivos_codigo": 3727,
-  "linhas_codigo": 578403,
+  "linhas_codigo": 578405,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 1246,
   "workflows": 21,
   "scripts": 128,
-  "docs_md": 994
+  "docs_md": 999
  },
  "por_pasta": {
   "docs/execucao": {
@@ -1032,7 +1032,7 @@
   },
   "tests/scenarios": {
    "arquivos": 44,
-   "linhas": 4423
+   "linhas": 4425
   },
   "tests/scripts": {
    "arquivos": 48,

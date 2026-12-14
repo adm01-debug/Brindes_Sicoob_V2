@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (3468)",
-   "Markdown (994)",
+   "Markdown (999)",
    "SQL (817)",
    "JSON (299)",
    "JavaScript (186)",
@@ -1223,7 +1223,7 @@
   {
    "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
    "titulo": "📋 Inventário Completo de Funcionalidades e Ferramentas",
-   "linhas": 1296
+   "linhas": 1396
   },
   {
    "arquivo": "docs/GO_LIVE_CHECKLIST.md",
@@ -1428,7 +1428,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 107
+   "arquivos_md": 111
   },
   {
    "pasta": "docs/plano-implementacao",
@@ -1436,7 +1436,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 18
+   "arquivos_md": 19
   },
   {
    "pasta": "docs/pesquisa",

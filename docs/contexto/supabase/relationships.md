@@ -219,6 +219,8 @@
 | public.sicoob_manager_audit | manager_id | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_artwork_versions | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_artwork_versions | decided_by | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_order_artwork_versions | sicoob_order_item_id | public.sicoob_order_items | id | RESTRICT | NO ACTION |
+| public.sicoob_order_artwork_versions | mockup_id | public.generated_mockups | id | SET NULL | NO ACTION |
 | public.sicoob_order_artwork_versions | order_id | public.sicoob_orders | id | RESTRICT | NO ACTION |
 | public.sicoob_order_comments | author_id | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_comments | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |

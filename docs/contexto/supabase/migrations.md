@@ -271,6 +271,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261212260000 | [sic051_rpc_edicao_idempotente](migrations/20261212260000_sic051_rpc_edicao_idempotente.sql) | 1 |
 | 20261212270000 | [guardas_c44_c50_policies](migrations/20261212270000_guardas_c44_c50_policies.sql) | 1 |
 | 20261212280000 | [c44_entity_versions_policies](migrations/20261212280000_c44_entity_versions_policies.sql) | 1 |
+| 20261212290000 | [plb43_conciliacao_tripla_status_en](migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql) | 1 |
 | 20261212310000 | [kit_share_snapshot](migrations/20261212310000_kit_share_snapshot.sql) | 1 |
 | 20261213010000 | [sic026_alcada_no_orcamento](migrations/20261213010000_sic026_alcada_no_orcamento.sql) | 1 |
+| 20261213040000 | [edg29_observacao_e_vendedor_na_projecao_publica](migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql) | 1 |
 | 20261213110000 | [revoke_execute_art_brand_incident_security_definer](migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql) | 1 |
+| 20261213170000 | [plb18_arte_por_item](migrations/20261213170000_plb18_arte_por_item.sql) | 1 |

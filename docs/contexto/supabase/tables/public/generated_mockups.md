@@ -45,6 +45,13 @@
 | generated_mockups_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.sicoob_order_artwork_versions | sicoob_order_artwork_versions_mockup_fkey | mockup_id | SET NULL |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

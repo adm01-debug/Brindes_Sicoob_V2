@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "88742ea9c8435d16bf87c3e7ca1d0e9c86d90b52",
+  "sha": "b7eddc8f87e80e96bf7508fa61e1749dd9d0b1f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 01:06 UTC",
-  "files_total": 5999,
+  "generated_at": "2026-12-14 05:44 UTC",
+  "files_total": 6005,
   "code_files": 4492,
-  "code_lines": 655505
+  "code_lines": 655507
  },
  "version": "1.3.2",
- "facts_hash": "9e6a945b8056e065",
+ "facts_hash": "46bdfad6aded8e55",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -85155,7 +85155,7 @@
   {
    "module": "tests",
    "files": 986,
-   "lines": 118888,
+   "lines": 118890,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -315514,7 +315514,7 @@
   },
   "tests/scenarios/producao-publicada.mjs": {
    "path": "tests/scenarios/producao-publicada.mjs",
-   "lines": 69,
+   "lines": 71,
    "params": [
     {
      "name": "PRODUCAO",
@@ -318886,10 +318886,189 @@
   }
  },
  "git": {
-  "sha": "88742ea9c8435d16bf87c3e7ca1d0e9c86d90b52",
+  "sha": "b7eddc8f87e80e96bf7508fa61e1749dd9d0b1f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b7eddc8",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): teste de producao reconhece deployment pausado no Vercel (503) (#1010)",
+    "files": [
+     "docs/execucao/auditoria-fechamento-2026-12-14.md",
+     "tests/scenarios/producao-publicada.mjs"
+    ]
+   },
+   {
+    "sha": "bd9cb49",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(seguranca): registra evidencia datada da rotacao de credenciais (QA-37) (#1014)",
+    "files": [
+     "docs/RUNBOOKS/CREDENTIAL_ROTATION.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "e932516",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): reconcilia inventario e complemento de lacunas com medicao real (#999)",
+    "files": [
+     "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas-complemento.csv",
+     "docs/pendencias/ADM-04-qa-evid-ncias-de-release-auditoria-rls-e-detalhe.md",
+     "docs/pendencias/DB-28-painel-de-sa-de-de-seguran-a-com-status-fixo.md",
+     "docs/pendencias/DOC-14-captcha-reautentica-o-e-p-gina-security-tsx.md"
+    ]
+   },
+   {
+    "sha": "e1ee41e",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra auditoria de conteudo das 685 refs, 181 worktrees e 5 stashes (#1006)",
+    "files": [
+     "docs/execucao/auditoria-trabalho-agentes-2026-12-14.md"
+    ]
+   },
+   {
+    "sha": "6f97f15",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): planejado x implementado revalidado em 14/12 (#1003)",
+    "files": [
+     "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/README.md",
+     "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/itens.csv"
+    ]
+   },
+   {
+    "sha": "01f96aa",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(branches): auditoria das 27 branches e das 6 PRs de outros agentes (#1000)",
+    "files": [
+     "docs/execucao/auditoria-branches-e-prs-agentes-2026-12-14.md"
+    ]
+   },
+   {
+    "sha": "76ff3c0",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): remede 10 itens PARCIAL e reclassifica 7 com evidencia (#997)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/ADM-03-marketing-newsletter-e-campanhas-menu-leva-a-404.md",
+     "docs/pendencias/ADM-08-pain-is-auditoria-enterprise-e-evid-ncias-com-n-.md",
+     "docs/pendencias/ADM-11-rotas-administrativas-sem-ponto-de-entrada.md",
+     "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
+     "docs/pendencias/ADM-40-tend-ncia-setorial-sempre-est-vel-e-categoria-ad.md",
+     "docs/pendencias/FE-020-filtros-exibidos-e-contados-mas-n-o-aplicados.md",
+     "docs/pendencias/PLA-T012-gates-honestos-e-obrigat-rios.md",
+     "docs/pendencias/SIC-024-pedido-de-aumento-de-verba-quebrado-e-sem-decis-.md",
+     "docs/pendencias/SIC-044-carrinho-mostra-al-ada-mas-n-o-saldo-de-verba-al.md",
+     "docs/pendencias/SIC-051-idempot-ncia-do-salvamento-incompleta.md"
+    ]
+   },
+   {
+    "sha": "67f1860",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): sincroniza 28 pendencias com o indice-lacunas.csv (#995)",
+    "files": [
+     "docs/pendencias/ADM-27-prefer-ncias-de-notifica-o-canais-n-o-perturbe-r.md",
+     "docs/pendencias/ADM-51-erros-de-cr-dito-limite-de-ia-n-o-traduzidos-moc.md",
+     "docs/pendencias/DB-31-step-up-para-promover-rebaixar-dev-e-rotacionar-.md",
+     "docs/pendencias/DOC-09-deep-linking-do-cat-logo-n-o-inclui-o-modo-de-vi.md",
+     "docs/pendencias/EDG-05-telas-de-administra-o-do-cat-logo-escrevem-num-c.md",
+     "docs/pendencias/EDG-06-seis-fun-es-leem-o-cat-logo-s-por-vari-vel-de-am.md",
+     "docs/pendencias/EDG-11-quote-sync-legado-sem-uso-sem-autentica-o-e-lend.md",
+     "docs/pendencias/EDG-12-sync-quote-bitrix-fluxo-ativo-por-m-incompleto.md",
+     "docs/pendencias/EDG-15-disparo-de-webhooks-de-sa-da-sempre-rejeitado.md",
+     "docs/pendencias/EDG-19-sem-fila-dur-vel-de-webhooks-retry-dentro-da-pr-.md",
+     "docs/pendencias/EDG-42-auditoria-de-rf-os-bot-o-executar-agora-sempre-f.md",
+     "docs/pendencias/FE-022-deep-links-para-o-super-filtro-com-par-metros-n-.md",
+     "docs/pendencias/FE-080-kanban-de-or-amentos-cobre-5-de-13-status.md",
+     "docs/pendencias/FE-131-visualizar-com-logo-n-o-pr-seleciona-o-produto-n.md",
+     "docs/pendencias/FE-170-pwa-n-o-instal-vel-e-instalar-app-leva-a-404.md",
+     "docs/pendencias/FE-173-navega-o-mobile-sem-as-reas-sicoob.md",
+     "docs/pendencias/PLA-T033-vers-o-observada-pela-tela-na-transi-o-de-status.md",
+     "docs/pendencias/PLA-T035-cria-o-idempotente-tabela-e-chave-persistente.md",
+     "docs/pendencias/PLA-T097-reconciliar-e-publicar-candidato-de-release.md",
+     "docs/pendencias/PLB-22-reordenar-itens-do-kit-por-bot-es.md",
+     "docs/pendencias/PLC-34-sentry-inativo-na-produ-o-publicada.md",
+     "docs/pendencias/QA-30-manifest-pwa-incompleto.md",
+     "docs/pendencias/QA-46-prs-substitu-dos-ainda-abertos-94-97.md",
+     "docs/pendencias/SIC-017-gestor-da-singular-sem-acesso-s-configura-es-do-.md",
+     "docs/pendencias/SIC-020-verba-validada-s-no-navegador-na-etapa-de-or-ame.md",
+     "docs/pendencias/SIC-053-pre-os-do-or-amento-sem-autoridade-no-servidor.md",
+     "docs/pendencias/SIC-061-pol-tica-de-aprova-o-por-cooperativa-sem-regras-.md",
+     "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md"
+    ]
+   },
+   {
+    "sha": "a29c3cd",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): reclassifica 5 PARCIAL medidos em producao (#994)",
+    "files": [
+     "docs/pendencias/DB-40-rotinas-documentadas-como-agendadas-sem-cron-sch.md",
+     "docs/pendencias/DB-43-ids-do-pg-net-reciclados-colidem-com-a-constrain.md",
+     "docs/pendencias/DOC-29-fun-es-de-rotina-declaradas-como-pg-cron-sem-age.md",
+     "docs/pendencias/PLA-T024-rls-por-papel-e-unidade-matriz-positiva-e-negati.md",
+     "docs/pendencias/PLA-T037-validar-o-contrato-comercial-no-servidor.md",
+     "docs/pendencias/PLA-T039-publicar-o-lote-de-or-amentos-corrigido-frontend.md"
+    ]
+   },
+   {
+    "sha": "312a3f6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fecha o PLB-18 e marca DB-01/PLC-24 como decisao do dono (#993)",
+    "files": [
+     "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
+     "docs/pendencias/PLB-18-prova-t-cnica-ligada-ao-item-especifica-o-e-prop.md",
+     "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md"
+    ]
+   },
+   {
+    "sha": "462f441",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fecha EDG-41 e DOC-05 com medicao no banco de producao (#992)",
+    "files": [
+     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
+     "docs/pendencias/EDG-41-13-rotinas-de-cron-sem-agendamento.md"
+    ]
+   },
+   {
+    "sha": "ce0bd61",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): reclassifica 7 pendencias cujo estado final ja era PRONTO em main (#990)",
+    "files": [
+     "docs/pendencias/FE-002-monte-seu-kit-leva-a-rota-inexistente-kit-builde.md",
+     "docs/pendencias/FE-003-links-para-catalogo-rota-inexistente.md",
+     "docs/pendencias/FE-010-sidebar-ignora-o-controle-de-acesso-sicoob-itens.md",
+     "docs/pendencias/FE-012-admin-supervisor-cai-em-acesso-negado-logo-ap-s-.md",
+     "docs/pendencias/FE-015-link-compartilhado-de-carrinho-e-carrinhos-novo-.md",
+     "docs/pendencias/FE-041-resultado-cliente-da-busca-global-leva-a-404.md",
+     "docs/pendencias/FE-087-simulador-de-pre-os-e-tend-ncias-or-amento-sem-p.md",
+     "docs/pendencias/SIC-021-rls-de-pa-budgets-permite-autoaltera-o-e-acesso-.md"
+    ]
+   },
+   {
+    "sha": "81d7b6b",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fecha o FE-001 e registra a auditoria de stashes e worktrees (#989)",
+    "files": [
+     "docs/RECUPERACAO/auditoria-stashes-e-worktrees-2026-12-17.md",
+     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
+     "docs/pendencias/PLB-53-jornada-completa-por-teclado-zoom-e-leitor-de-te.md"
+    ]
+   },
    {
     "sha": "88742ea",
     "date": "2026-12-13",
@@ -319159,139 +319338,12 @@
      "docs/order-workflow.md",
      "tests/constants/order-status-transitions.test.ts"
     ]
-   },
-   {
-    "sha": "6f45125",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(branches): auditoria byte a byte das 13 branches sem PR e limpeza com tag de arquivo (#969)",
-    "files": [
-     "docs/execucao/auditoria-branches-bytexbyte-2026-12-13.md"
-    ]
-   },
-   {
-    "sha": "e1ef18e",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(db): regenera manifesto e baseline do ledger apos destravar o apply (DB-01/PLC-24) (#935)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
-     "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md",
-     "scripts/db/classify-migrations-manifest.mjs",
-     "scripts/db/migration-ledger-baseline.json",
-     "supabase/migrations_manifest.json"
-    ]
-   },
-   {
-    "sha": "c46e916",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(compare): liga a reordenacao de colunas na tabela de comparacao (#965)",
-    "files": [
-     "src/components/compare/CompareTableView.tsx",
-     "src/components/compare/SortableColumnWrapper.tsx",
-     "src/stores/useComparisonStore.ts",
-     "tests/stores/useComparisonStore.test.ts"
-    ]
-   },
-   {
-    "sha": "dd70698",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(simulador): liga as preferencias persistidas de quantidade e cores (#960)",
-    "files": [
-     "src/components/pricing/ProductPriceSimulator.tsx"
-    ]
-   },
-   {
-    "sha": "f6a8086",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(simulador): lista de produtos recentes na busca do simulador (#961)",
-    "files": [
-     "src/components/pricing/simulator/ProductSearch.tsx"
-    ]
-   },
-   {
-    "sha": "6eb9780",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra os 7 orfaos de src que dependem de decisao do dono (#964)",
-    "files": [
-     "PENDENCIAS.md"
-    ]
-   },
-   {
-    "sha": "242e1c7",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(simulador-personalizacao): liga os controles de skin do resultado (#962)",
-    "files": [
-     "src/pages/PersonalizationSimulator.tsx"
-    ]
-   },
-   {
-    "sha": "36ef3eb",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(personalizacao): marca as tecnicas recomendadas para o produto em tela (#963)",
-    "files": [
-     "src/components/personalization/TechniqueSLACard.tsx",
-     "src/pages/ProductDetail.tsx"
-    ]
-   },
-   {
-    "sha": "39bd6c4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(personalizacao): busca e filtros de prazo e custo nas tecnicas de gravacao (#959)",
-    "files": [
-     "src/components/personalization/TechniqueSLACard.tsx"
-    ]
-   },
-   {
-    "sha": "e172a37",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(produto): rotacao e zoom por duplo-clique na galeria do produto (#958)",
-    "files": [
-     "src/components/products/ProductGallery.tsx",
-     "src/components/products/gallery/GalleryFullscreen.tsx"
-    ]
-   },
-   {
-    "sha": "0852ae2",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(personalizacao): exibe prazo de producao da gravacao no painel de preco (#957)",
-    "files": [
-     "src/components/products/customization/ConfigurationPanelV6.tsx"
-    ]
-   },
-   {
-    "sha": "3a68ac3",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(novidades): filtro de período de chegada na grade de novidades (#956)",
-    "files": [
-     "src/components/novelties/NoveltyProductGrid.tsx"
-    ]
-   },
-   {
-    "sha": "95f3ef2",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(personalizacao): exibe aviso de redirecionamento de área no preço (#955)",
-    "files": [
-     "src/components/products/customization/ConfigurationPanelV6.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    9
+    10
    ],
    [
     "scripts/automation.config.json",
@@ -319302,71 +319354,71 @@
     3
    ],
    [
-    "PENDENCIAS.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
     2
    ],
    [
-    "src/components/personalization/TechniqueSLACard.tsx",
-    2
-   ],
-   [
-    "src/components/products/customization/ConfigurationPanelV6.tsx",
-    2
-   ],
-   [
-    "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+    "docs/execucao/auditoria-fechamento-2026-12-14.md",
     1
    ],
    [
-    "src/hooks/sicoob/useOrderIncidents.ts",
+    "tests/scenarios/producao-publicada.mjs",
     1
    ],
    [
-    "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
+    "docs/RUNBOOKS/CREDENTIAL_ROTATION.md",
     1
    ],
    [
-    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
+    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
     1
    ],
    [
-    ".github/workflows/bundle-check.yml",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas-complemento.csv",
     1
    ],
    [
-    ".github/workflows/ci.yml",
+    "docs/pendencias/ADM-04-qa-evid-ncias-de-release-auditoria-rls-e-detalhe.md",
     1
    ],
    [
-    ".github/workflows/e2e.yml",
+    "docs/pendencias/DB-28-painel-de-sa-de-de-seguran-a-com-status-fixo.md",
     1
    ],
    [
-    ".github/workflows/lighthouse.yml",
+    "docs/pendencias/DOC-14-captcha-reautentica-o-e-p-gina-security-tsx.md",
     1
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
+    "docs/execucao/auditoria-trabalho-agentes-2026-12-14.md",
     1
    ],
    [
-    "scripts/ci/escopo-codigo.mjs",
+    "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/README.md",
     1
    ],
    [
-    "src/pages/FavoritesPage.tsx",
+    "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/itens.csv",
     1
    ],
    [
-    "e2e/carrinho-320px-teclado.spec.ts",
+    "docs/execucao/auditoria-branches-e-prs-agentes-2026-12-14.md",
     1
    ],
    [
-    "e2e/cart-scroll-janela-baixa.spec.ts",
+    "docs/pendencias/ADM-03-marketing-newsletter-e-campanhas-menu-leva-a-404.md",
     1
    ],
    [
-    "e2e/helpers/cart-public-mock.ts",
+    "docs/pendencias/ADM-08-pain-is-auditoria-enterprise-e-evid-ncias-com-n-.md",
+    1
+   ],
+   [
+    "docs/pendencias/ADM-11-rotas-administrativas-sem-ponto-de-entrada.md",
+    1
+   ],
+   [
+    "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
     1
    ]
   ]

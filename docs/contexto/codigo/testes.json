@@ -9523,7 +9523,7 @@
   {
    "arquivo": "tests/scenarios/producao-publicada.mjs",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 71,
    "testa": [],
    "casos": 3
   },

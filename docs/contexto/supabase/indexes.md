@@ -858,10 +858,12 @@ Uso e tamanho em `stats.md`.
 | public.sicoob_manager_audit | sicoob_manager_audit_pkey | btree | id | sim | sim |  |
 | public.sicoob_order_artwork_versions | idx_fk_sicoob_order_artwork_versions_created_by_fkey | btree | created_by | não | sim |  |
 | public.sicoob_order_artwork_versions | idx_fk_sicoob_order_artwork_versions_decided_by_fkey | btree | decided_by | não | sim |  |
+| public.sicoob_order_artwork_versions | idx_fk_sicoob_order_artwork_versions_mockup_fkey | btree | mockup_id | não | sim |  |
+| public.sicoob_order_artwork_versions | idx_sicoob_order_artwork_item | btree | sicoob_order_item_id, version | não | sim |  |
 | public.sicoob_order_artwork_versions | idx_sicoob_order_artwork_order | btree | order_id, version | não | sim |  |
 | public.sicoob_order_artwork_versions | sicoob_order_artwork_versions_order_id_version_key | btree | order_id, version | sim | sim |  |
 | public.sicoob_order_artwork_versions | sicoob_order_artwork_versions_pkey | btree | id | sim | sim |  |
-| public.sicoob_order_artwork_versions | ux_sicoob_order_artwork_latest | btree | order_id | sim | sim | `is_latest` |
+| public.sicoob_order_artwork_versions | ux_sicoob_order_artwork_latest_scope | btree | order_id | sim | sim | `is_latest` |
 | public.sicoob_order_artwork_versions | ux_sicoob_order_artwork_path | btree | order_id, file_path | sim | sim |  |
 | public.sicoob_order_comments | idx_sicoob_order_comments_author | btree | author_id | não | sim |  |
 | public.sicoob_order_comments | idx_sicoob_order_comments_order | btree | order_id, created_at | não | sim |  |

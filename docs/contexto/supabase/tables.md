@@ -232,7 +232,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_invitations](tables/public/sicoob_invitations.md) | table | sim | 1 | 19 | não |  |
 | [public.sicoob_kit_quote_requests](tables/public/sicoob_kit_quote_requests.md) | table | sim | 1 | 6 | não |  |
 | [public.sicoob_manager_audit](tables/public/sicoob_manager_audit.md) | table | sim | 1 | 7 | não |  |
-| [public.sicoob_order_artwork_versions](tables/public/sicoob_order_artwork_versions.md) | table | sim | 1 | 13 | não |  |
+| [public.sicoob_order_artwork_versions](tables/public/sicoob_order_artwork_versions.md) | table | sim | 1 | 16 | não |  |
 | [public.sicoob_order_comments](tables/public/sicoob_order_comments.md) | table | sim | 5 | 12 | não | Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders. |
 | [public.sicoob_order_history](tables/public/sicoob_order_history.md) | table | sim | 2 | 7 | não |  |
 | [public.sicoob_order_incident_events](tables/public/sicoob_order_incident_events.md) | table | sim | 1 | 8 | não |  |

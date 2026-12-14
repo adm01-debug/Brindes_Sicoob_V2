@@ -52,6 +52,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.sicoob_delivery_allocations | sicoob_delivery_allocations_order_item_id_fkey | order_item_id | RESTRICT |
+| public.sicoob_order_artwork_versions | sicoob_order_artwork_versions_item_fkey | sicoob_order_item_id | RESTRICT |
 | public.sicoob_order_incidents | sicoob_order_incidents_order_item_id_fkey | order_item_id | SET NULL |
 | public.sicoob_order_item_destinations | sicoob_order_item_destinations_order_item_id_fkey | order_item_id | CASCADE |
 

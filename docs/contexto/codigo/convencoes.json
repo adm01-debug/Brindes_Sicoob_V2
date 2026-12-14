@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(sicoob): baixa por item na ocorrencia resolvida (PLB-27) (#972)",
-   "fix(sicoob): consolida a alcada do orcamento em um unico gatilho (SIC-026) (#973)",
-   "infra(ci): pular a suíte pesada em PR que só mexe em documentação (#977)",
-   "fix(db): autoriza a aplicacao do edg29 (observacao e vendedor no link publico do orcamento) (#982)",
-   "feat(favoritos): abre a primeira lista e mostra estado vazio quando o link de queda de preço não traz lista (#981)"
+   "fix(ci): teste de producao reconhece deployment pausado no Vercel (503) (#1010)",
+   "chore(seguranca): registra evidencia datada da rotacao de credenciais (QA-37) (#1014)",
+   "chore(docs): reconcilia inventario e complemento de lacunas com medicao real (#999)",
+   "chore(docs): registra auditoria de conteudo das 685 refs, 181 worktrees e 5 stashes (#1006)",
+   "docs(auditoria): planejado x implementado revalidado em 14/12 (#1003)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
