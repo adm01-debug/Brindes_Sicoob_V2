@@ -416,11 +416,15 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Prioridade: P2
 
 ### QA-37  Gitleaks: checklist de rotação e evidência em aberto
-- Status: PARCIAL
+- Status: COMPLETA (2026-12-14) — resta um item que depende de humano nomeado, não de código.
 - Origem: `docs/RUNBOOKS/CREDENTIAL_ROTATION.md:141-150` (checklist de fechamento); `plano-workflows…:94,159,162` (etapas 37, 86 e 90)
-- Evidência: o Gitleaks roda em PR, na `main` e semanalmente (`security.yml:27-44`), com triagem dos JWT `anon` documentada (`CREDENTIAL_ROTATION.md:36-41`). Mas `.gitleaksignore` tem 47 fingerprints (inclusive `.env:jwt`, `.env.production:jwt` e `src/integrations/supabase/client.ts:jwt`), todos os itens do checklist estão `[ ]`, e não há `--redact` nem resumo (etapa 86).
-- O que falta: registrar a evidência de rotação, que hoje só tem calendário, e ativar a redação nos logs.
-- Impacto no negócio: risco residual baixo, mas a prova de higiene de credenciais está incompleta para auditoria externa.
+- Evidência do defeito: todos os itens do checklist estavam `[ ]`, o calendário só registrava "revisão de presença em 07/10/2026" sem prova de data real, e o item dava a redação como ausente.
+- Entrega:
+  - **Redação já existia — verificado, não presumido.** O `dist/index.js` da `gitleaks-action` v3 chama a CLI com `detect --redact -v --exit-code=2 --report-format=sarif`, então log e SARIF saem mascarados. O item "ativar a redação" estava desatualizado; o checklist passa a apontar a prova.
+  - **Evidência medida.** `docs/RUNBOOKS/CREDENTIAL_ROTATION.md` ganhou a seção "Evidência medida — 14/12/2026" com a data em que cada credencial foi gravada, obtida por `gh secret list --json name,updatedAt` e `select name, created_at, updated_at from vault.secrets` — 20 secrets do repositório e 4 do Vault, somente datas e nomes.
+  - A tabela mostra o que vence primeiro: `SUPABASE_SERVICE_ROLE_KEY` e `SUPABASE_DB_URL` (28/09/2026) e os segredos do Vault de 23/09 e 28/09/2026, todos com rotação máxima em 05/04/2027.
+- O que continua aberto (não é código): data da última troca da senha do PostgreSQL (o banco não expõe), secrets de Edge Function (não enumeráveis sem Management API token → **NÃO VERIFICADO**) e o responsável nominal pela troca.
+- Impacto no negócio: a prova de higiene de credenciais passa a ter data e fonte, sustentando auditoria externa.
 - Esforço: P
 - Prioridade: P3
 
