@@ -63,6 +63,9 @@
   "scripts/db/audit-core-rls.mjs": [
    "scripts/db/supabase-sql-client.mjs"
   ],
+  "scripts/db/check-dr-claims.mjs": [
+   "scripts/db/dr-claims.lib.mjs"
+  ],
   "scripts/db/check-live-api-inventory.mjs": [
    "scripts/db/import-api-inventory.mjs"
   ],

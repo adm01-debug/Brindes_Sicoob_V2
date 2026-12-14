@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 132,
+ "total": 134,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -625,6 +625,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db/check-dr-claims.mjs",
+   "descricao": "QA-66: transforma as alegacoes de recuperacao de desastre em medida. docs/DR.md afirmava PITR, versionamento de buckets e replicacao regional sem",
+   "linhas": 74,
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db/check-live-api-inventory.mjs",
    "descricao": null,
    "linhas": 111,
@@ -689,6 +700,15 @@
    "arquivo": "scripts/db/compare-types-api.mjs",
    "descricao": "* compare-types-api",
    "linhas": 162,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/dr-claims.lib.mjs",
+   "descricao": "QA-66: o DR afirma três proteções. Este modulo decide, a partir de evidencia medida no banco, se cada afirmacao e verdadeira. Regra pura, sem rede.",
+   "linhas": 100,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

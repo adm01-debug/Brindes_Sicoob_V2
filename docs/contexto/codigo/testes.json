@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1258,
+ "total": 1261,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
-  "qa": 53,
-  "unit": 1020
+  "qa": 54,
+  "unit": 1022
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 974
+   "arquivos": 976
   },
   {
    "padrao": "e2e/",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 63
+   "arquivos": 64
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1234,6 +1234,13 @@
    "linhas": 77,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/check-dist-clean.mjs",
+   "tipo": "qa",
+   "linhas": 55,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "scripts/qa/demo-browser.mjs",
@@ -9761,6 +9768,22 @@
    "casos": 25
   },
   {
+   "arquivo": "tests/scripts/check-dist-clean.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "tests/scripts/check-dr-claims.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "scripts/db/dr-claims.lib.mjs"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "tests/scripts/check-edge-allowlist-coverage.test.ts",
    "tipo": "unit",
    "linhas": 121,
@@ -11118,6 +11141,7 @@
   "scripts/db/check-runtime-refs.mjs": 1,
   "scripts/db/classify-migration-backlog.mjs": 2,
   "scripts/db/classify-migrations-manifest.mjs": 1,
+  "scripts/db/dr-claims.lib.mjs": 1,
   "scripts/db/import-api-inventory.mjs": 2,
   "scripts/db/supabase-sql-client.mjs": 3,
   "scripts/deploy/contrato-publicacao.mjs": 1,

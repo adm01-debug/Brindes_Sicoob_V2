@@ -21,14 +21,14 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (974)",
+   "tests/ (976)",
    "e2e/ (159)",
-   "outro (63)"
+   "outro (64)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db (13)",
+   "scripts/db (15)",
    "scripts/rules (10)",
    "scripts/lib (8)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps)(deps-dev): bump the development-all group with 3 updates (#1042)",
+   "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)",
+   "fix(dr): alegacoes de recuperacao passam a ser medidas (QA-66, recupera #1018) (#1030)",
    "feat(cms): renderiza secoes do CMS no site e liga o CRUD no admin (ADM-26) (#1036)",
-   "fix(sicoob): PLB-13 e SIC-031 viram RESOLVIDO com a medicao do ledger (#1031)",
-   "docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)",
-   "fix(rascunho): recusa versao futura e limpa vencidos; fecha 8 lacunas do indice (#1026)"
+   "fix(sicoob): PLB-13 e SIC-031 viram RESOLVIDO com a medicao do ledger (#1031)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

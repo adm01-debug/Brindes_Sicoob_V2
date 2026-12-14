@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "90a0d386a5e323aafb46e378467e76ed90d1816c",
+  "sha": "b3eb47c87c73577a8e0700207c1cea2a02947d64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 10:12 UTC",
-  "files_total": 6035,
-  "code_files": 4513,
-  "code_lines": 658876
+  "generated_at": "2026-12-14 10:40 UTC",
+  "files_total": 6040,
+  "code_files": 4518,
+  "code_lines": 659232
  },
  "version": "1.3.2",
- "facts_hash": "874757047ef7f9d6",
+ "facts_hash": "7cb1ab5994645c9a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82,7 +82,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.65.2",
+    "version": "^1.66.0",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -407,10 +407,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1800,
+   ".ts": 1802,
    ".tsx": 1680,
    ".sql": 817,
-   ".mjs": 175,
+   ".mjs": 178,
    ".py": 76,
    ".cjs": 10,
    ".js": 6
@@ -83049,8 +83049,8 @@
   },
   {
    "module": "scripts",
-   "files": 186,
-   "lines": 44610,
+   "files": 189,
+   "lines": 44839,
    "tables": [
     "a",
     "admin_audit_log",
@@ -83104,6 +83104,7 @@
     "check-runtime-refs.mjs: assertInventoryFresh, analyzeSource",
     "classify-migration-backlog.mjs: stripSqlComments, analyzeMigrationSql, classifyBacklog, renderMarkdownSummary",
     "classify-migrations-manifest.mjs: SUPERADAS_CURADAS, APLICADAS_POR_FORA_CURADAS, semCorpoNemLiteral, objetosDeclarados, conflitosComProducao, rotular",
+    "dr-claims.lib.mjs: CLAIM_STATUS, DR_CLAIMS, classifyArchive, classifyVersioning, classifyReplication, evaluateClaims",
     "import-api-inventory.mjs: buildApiInventory",
     "supabase-sql-client.mjs: createManagementSqlClient, assertConnectionTargetsProject, createSupabaseSqlClient",
     "contrato-publicacao.mjs: parseFunctionConfig, funcoesAusentes, divergenciasDeVerifyJwt, semDeclaracao, preVooDoDeploy, avaliarSondas",
@@ -83111,8 +83112,7 @@
     "publicar-funcoes.mjs: argumento, publicarFuncoes, conferirAntesDepois",
     "sonda-pos-deploy.mjs: sondar",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, STATUS_FALHA, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo",
-    "gerar-rotas.mjs: MAX_SALTOS_FEATURE, resolverImport, extrairImports, extrairChamadas, fechoDaTela, lerGruposDeRotas",
-    "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou"
+    "gerar-rotas.mjs: MAX_SALTOS_FEATURE, resolverImport, extrairImports, extrairChamadas, fechoDaTela, lerGruposDeRotas"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -85192,8 +85192,8 @@
   },
   {
    "module": "tests",
-   "files": 998,
-   "lines": 119962,
+   "files": 1000,
+   "lines": 120089,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -90667,6 +90667,7 @@
    "SUPABASE_DB_URL": [
     "scripts/db/apply-sicoob-migrations.mjs",
     "scripts/db/audit-core-rls.mjs",
+    "scripts/db/check-dr-claims.mjs",
     "scripts/db/dump-schema-baseline.mjs",
     "scripts/db/supabase-sql-client.mjs",
     "scripts/db/test-restore.mjs",
@@ -174113,6 +174114,66 @@
     "name": "nenhum spec P0 de E2E está acima do orçamento"
    },
    {
+    "file": "tests/scripts/check-dist-clean.test.ts",
+    "name": "scripts/qa/check-dist-clean.mjs"
+   },
+   {
+    "file": "tests/scripts/check-dist-clean.test.ts",
+    "name": "reprova o artefato sem pasta dist"
+   },
+   {
+    "file": "tests/scripts/check-dist-clean.test.ts",
+    "name": "aprova o artefato sem o marcador e sem os ativos ficticios"
+   },
+   {
+    "file": "tests/scripts/check-dist-clean.test.ts",
+    "name": "reprova quando o marcador da demonstracao local sobra no bundle"
+   },
+   {
+    "file": "tests/scripts/check-dist-clean.test.ts",
+    "name": "reprova quando um ativo com produtos ficticios entra no artefato"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "QA-66 — alegacoes de DR contra a evidencia do banco"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "archive_mode desligado contradiz o PITR"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "archive_mode on sem archive_command contradiz o PITR"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "mecanismo funcionando fica INDETERMINADA porque a janela exige o painel"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "qualquer bucket sem versionamento derruba a alegacao"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "todos os buckets versionados confirmam a alegacao"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "lista de buckets vazia nao vira confirmacao"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "sem replica e sem assinatura a replicacao e contradita"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "replica em streaming confirma a replicacao"
+   },
+   {
+    "file": "tests/scripts/check-dr-claims.test.ts",
+    "name": "evaluateClaims devolve as tres alegacoes na ordem do documento"
+   },
+   {
     "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
     "name": "detectarInvocadas — só invocação, nunca menção"
    },
@@ -231263,6 +231324,17 @@
     }
    ]
   },
+  "scripts/db/check-dr-claims.mjs": {
+   "path": "scripts/db/check-dr-claims.mjs",
+   "lines": 74,
+   "env": [
+    "SUPABASE_DB_URL"
+   ],
+   "rule_comments": [
+    "prova. Este script le o banco de origem (somente leitura) e diz, para cada"
+   ],
+   "doc": "!/usr/bin/env node QA-66: transforma as alegacoes de recuperacao de desastre em medida. docs/DR.md afirmava PITR, versionamento de buckets e replicacao regional sem prova. Este script le o banco de origem (somente leitura) e diz, para cada afirmacao, se a evidencia a confirma, a contradiz ou nao alc …"
+  },
   "scripts/db/check-live-api-inventory.mjs": {
    "path": "scripts/db/check-live-api-inventory.mjs",
    "lines": 111,
@@ -231405,6 +231477,23 @@
    "path": "scripts/db/compare-types-api.mjs",
    "lines": 162,
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/db/dr-claims.lib.mjs": {
+   "path": "scripts/db/dr-claims.lib.mjs",
+   "lines": 100,
+   "exports": [
+    "const CLAIM_STATUS",
+    "const DR_CLAIMS",
+    "function classifyArchive",
+    "function classifyVersioning",
+    "function classifyReplication",
+    "function evaluateClaims",
+    "function hasContradiction"
+   ],
+   "rule_comments": [
+    "medida no banco, se cada afirmacao e verdadeira. Regra pura, sem rede."
+   ],
+   "doc": "QA-66: o DR afirma três proteções. Este modulo decide, a partir de evidencia medida no banco, se cada afirmacao e verdadeira. Regra pura, sem rede."
   },
   "scripts/db/dump-schema-baseline.mjs": {
    "path": "scripts/db/dump-schema-baseline.mjs",
@@ -231992,6 +232081,17 @@
    "path": "scripts/qa/check-bundle-budget.mjs",
    "lines": 77,
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/qa/check-dist-clean.mjs": {
+   "path": "scripts/qa/check-dist-clean.mjs",
+   "lines": 55,
+   "params": [
+    {
+     "name": "MARCADOR_DEMO",
+     "value": "\"Demonstração local · dados fictícios\""
+    }
+   ],
+   "doc": "!/usr/bin/env node W027 (PLC-08): a checagem do artefato de producao vivia inline no `.github/workflows/ci.yml` e so podia ser executada depois de um build completo dentro do runner. Como script, roda tambem na maquina do desenvolvedor sobre um `dist/` que ja exista (`node scripts/qa/check-dist-clea …"
   },
   "scripts/qa/demo-browser.mjs": {
    "path": "scripts/qa/demo-browser.mjs",
@@ -317229,6 +317329,35 @@
     "nenhum spec P0 de E2E está acima do orçamento"
    ]
   },
+  "tests/scripts/check-dist-clean.test.ts": {
+   "path": "tests/scripts/check-dist-clean.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "scripts/qa/check-dist-clean.mjs",
+    "reprova o artefato sem pasta dist",
+    "aprova o artefato sem o marcador e sem os ativos ficticios",
+    "reprova quando o marcador da demonstracao local sobra no bundle",
+    "reprova quando um ativo com produtos ficticios entra no artefato"
+   ]
+  },
+  "tests/scripts/check-dr-claims.test.ts": {
+   "path": "tests/scripts/check-dr-claims.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "QA-66 — alegacoes de DR contra a evidencia do banco",
+    "archive_mode desligado contradiz o PITR",
+    "archive_mode on sem archive_command contradiz o PITR",
+    "mecanismo funcionando fica INDETERMINADA porque a janela exige o painel",
+    "qualquer bucket sem versionamento derruba a alegacao",
+    "todos os buckets versionados confirmam a alegacao",
+    "lista de buckets vazia nao vira confirmacao",
+    "sem replica e sem assinatura a replicacao e contradita",
+    "replica em streaming confirma a replicacao",
+    "evaluateClaims devolve as tres alegacoes na ordem do documento"
+   ]
+  },
   "tests/scripts/check-edge-allowlist-coverage.test.ts": {
    "path": "tests/scripts/check-edge-allowlist-coverage.test.ts",
    "lines": 121,
@@ -320232,10 +320361,49 @@
   }
  },
  "git": {
-  "sha": "90a0d386a5e323aafb46e378467e76ed90d1816c",
+  "sha": "b3eb47c87c73577a8e0700207c1cea2a02947d64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b3eb47c",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps-dev): bump the development-all group with 3 updates (#1042)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "743ebf6",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/automation.config.json",
+     "scripts/qa/check-dist-clean.mjs",
+     "tests/scripts/check-dist-clean.test.ts"
+    ]
+   },
+   {
+    "sha": "1c8da07",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(dr): alegacoes de recuperacao passam a ser medidas (QA-66, recupera #1018) (#1030)",
+    "files": [
+     "docs/DR.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/automation.config.json",
+     "scripts/db/check-dr-claims.mjs",
+     "scripts/db/dr-claims.lib.mjs",
+     "tests/scripts/check-dr-claims.test.ts"
+    ]
+   },
    {
     "sha": "90a0d38",
     "date": "2026-12-14",
@@ -320580,77 +320748,24 @@
      "docs/pendencias/SIC-044-carrinho-mostra-al-ada-mas-n-o-saldo-de-verba-al.md",
      "docs/pendencias/SIC-051-idempot-ncia-do-salvamento-incompleta.md"
     ]
-   },
-   {
-    "sha": "67f1860",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): sincroniza 28 pendencias com o indice-lacunas.csv (#995)",
-    "files": [
-     "docs/pendencias/ADM-27-prefer-ncias-de-notifica-o-canais-n-o-perturbe-r.md",
-     "docs/pendencias/ADM-51-erros-de-cr-dito-limite-de-ia-n-o-traduzidos-moc.md",
-     "docs/pendencias/DB-31-step-up-para-promover-rebaixar-dev-e-rotacionar-.md",
-     "docs/pendencias/DOC-09-deep-linking-do-cat-logo-n-o-inclui-o-modo-de-vi.md",
-     "docs/pendencias/EDG-05-telas-de-administra-o-do-cat-logo-escrevem-num-c.md",
-     "docs/pendencias/EDG-06-seis-fun-es-leem-o-cat-logo-s-por-vari-vel-de-am.md",
-     "docs/pendencias/EDG-11-quote-sync-legado-sem-uso-sem-autentica-o-e-lend.md",
-     "docs/pendencias/EDG-12-sync-quote-bitrix-fluxo-ativo-por-m-incompleto.md",
-     "docs/pendencias/EDG-15-disparo-de-webhooks-de-sa-da-sempre-rejeitado.md",
-     "docs/pendencias/EDG-19-sem-fila-dur-vel-de-webhooks-retry-dentro-da-pr-.md",
-     "docs/pendencias/EDG-42-auditoria-de-rf-os-bot-o-executar-agora-sempre-f.md",
-     "docs/pendencias/FE-022-deep-links-para-o-super-filtro-com-par-metros-n-.md",
-     "docs/pendencias/FE-080-kanban-de-or-amentos-cobre-5-de-13-status.md",
-     "docs/pendencias/FE-131-visualizar-com-logo-n-o-pr-seleciona-o-produto-n.md",
-     "docs/pendencias/FE-170-pwa-n-o-instal-vel-e-instalar-app-leva-a-404.md",
-     "docs/pendencias/FE-173-navega-o-mobile-sem-as-reas-sicoob.md",
-     "docs/pendencias/PLA-T033-vers-o-observada-pela-tela-na-transi-o-de-status.md",
-     "docs/pendencias/PLA-T035-cria-o-idempotente-tabela-e-chave-persistente.md",
-     "docs/pendencias/PLA-T097-reconciliar-e-publicar-candidato-de-release.md",
-     "docs/pendencias/PLB-22-reordenar-itens-do-kit-por-bot-es.md",
-     "docs/pendencias/PLC-34-sentry-inativo-na-produ-o-publicada.md",
-     "docs/pendencias/QA-30-manifest-pwa-incompleto.md",
-     "docs/pendencias/QA-46-prs-substitu-dos-ainda-abertos-94-97.md",
-     "docs/pendencias/SIC-017-gestor-da-singular-sem-acesso-s-configura-es-do-.md",
-     "docs/pendencias/SIC-020-verba-validada-s-no-navegador-na-etapa-de-or-ame.md",
-     "docs/pendencias/SIC-053-pre-os-do-or-amento-sem-autoridade-no-servidor.md",
-     "docs/pendencias/SIC-061-pol-tica-de-aprova-o-por-cooperativa-sem-regras-.md",
-     "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md"
-    ]
-   },
-   {
-    "sha": "a29c3cd",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): reclassifica 5 PARCIAL medidos em producao (#994)",
-    "files": [
-     "docs/pendencias/DB-40-rotinas-documentadas-como-agendadas-sem-cron-sch.md",
-     "docs/pendencias/DB-43-ids-do-pg-net-reciclados-colidem-com-a-constrain.md",
-     "docs/pendencias/DOC-29-fun-es-de-rotina-declaradas-como-pg-cron-sem-age.md",
-     "docs/pendencias/PLA-T024-rls-por-papel-e-unidade-matriz-positiva-e-negati.md",
-     "docs/pendencias/PLA-T037-validar-o-contrato-comercial-no-servidor.md",
-     "docs/pendencias/PLA-T039-publicar-o-lote-de-or-amentos-corrigido-frontend.md"
-    ]
-   },
-   {
-    "sha": "312a3f6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha o PLB-18 e marca DB-01/PLC-24 como decisao do dono (#993)",
-    "files": [
-     "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
-     "docs/pendencias/PLB-18-prova-t-cnica-ligada-ao-item-especifica-o-e-prop.md",
-     "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    12
+    14
+   ],
+   [
+    "scripts/automation.config.json",
+    4
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    2
    ],
    [
     "src/services/sicoob/campaignService.ts",
@@ -320658,10 +320773,6 @@
    ],
    [
     "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ],
    [
@@ -320673,55 +320784,51 @@
     2
    ],
    [
+    "package-lock.json",
+    1
+   ],
+   [
+    "package.json",
+    1
+   ],
+   [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
+    1
+   ],
+   [
+    "scripts/qa/check-dist-clean.mjs",
+    1
+   ],
+   [
+    "tests/scripts/check-dist-clean.test.ts",
+    1
+   ],
+   [
+    "docs/DR.md",
+    1
+   ],
+   [
+    "scripts/db/check-dr-claims.mjs",
+    1
+   ],
+   [
+    "scripts/db/dr-claims.lib.mjs",
+    1
+   ],
+   [
+    "tests/scripts/check-dr-claims.test.ts",
+    1
+   ],
+   [
     "docs/pendencias/ADM-26-cms-abas-seo-visual-e-se-es-sem-efeito-no-site.md",
     1
    ],
    [
     "src/components/admin/cms/CmsSectionFormDialog.tsx",
-    1
-   ],
-   [
-    "src/components/cms/CmsSections.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCMS.ts",
-    1
-   ],
-   [
-    "src/pages/Index.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/AdminCMSPage.tsx",
-    1
-   ],
-   [
-    "tests/components/cms/CmsSections.test.tsx",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/RECONCILIACAO-STATUS.md",
-    1
-   ],
-   [
-    "src/services/sicoob/orderDistributionService.ts",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-28-painel-omnichannel-m-trica-fixa-e-filas-que-nunc.md",
-    1
-   ],
-   [
-    "docs/pendencias/EDG-27-alerta-de-novo-dispositivo-sem-e-mail-e-sem-aute.md",
     1
    ]
   ]

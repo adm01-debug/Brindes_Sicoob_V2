@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90a0d386a5e323aafb46e378467e76ed90d1816c",
+  "commit": "b3eb47c87c73577a8e0700207c1cea2a02947d64",
   "branch": "main",
-  "data_commit": "2026-12-14T06:52:18-03:00",
+  "data_commit": "2026-12-14T07:17:15-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b3eb47c",
+    "data": "2026-12-14",
+    "assunto": "chore(deps)(deps-dev): bump the development-all group with 3 updates (#1042)"
+   },
+   {
+    "sha": "743ebf6",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)"
+   },
+   {
+    "sha": "1c8da07",
+    "data": "2026-12-14",
+    "assunto": "fix(dr): alegacoes de recuperacao passam a ser medidas (QA-66, recupera #1018) (#1030)"
+   },
    {
     "sha": "90a0d38",
     "data": "2026-12-14",
@@ -116,24 +131,9 @@
     "sha": "bd9cb49",
     "data": "2026-12-14",
     "assunto": "chore(seguranca): registra evidencia datada da rotacao de credenciais (QA-37) (#1014)"
-   },
-   {
-    "sha": "e932516",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): reconcilia inventario e complemento de lacunas com medicao real (#999)"
-   },
-   {
-    "sha": "e1ee41e",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): registra auditoria de conteudo das 685 refs, 181 worktrees e 5 stashes (#1006)"
-   },
-   {
-    "sha": "6f97f15",
-    "data": "2026-12-14",
-    "assunto": "docs(auditoria): planejado x implementado revalidado em 14/12 (#1003)"
    }
   ],
-  "arquivos_mudados_7d": 1387,
+  "arquivos_mudados_7d": 1392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 147
+    "mudancas": 148
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -222,12 +222,12 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 12
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 13
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
@@ -242,12 +242,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
+    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -255,6 +255,14 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 7
    },
    {
@@ -282,14 +290,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
     "mudancas": 6
    },
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 293
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 5
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6036,
-  "arquivos_codigo": 3748,
-  "linhas_codigo": 581774,
+  "arquivos_total": 6041,
+  "arquivos_codigo": 3753,
+  "linhas_codigo": 582130,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 318,
   "migrations": 721,
   "cron_jobs": 48,
-  "testes": 1258,
+  "testes": 1261,
   "workflows": 21,
-  "scripts": 132,
+  "scripts": 134,
   "docs_md": 1004
  },
  "por_pasta": {
@@ -623,8 +623,8 @@
    "linhas": 89
   },
   "scripts/db": {
-   "arquivos": 13,
-   "linhas": 4843
+   "arquivos": 15,
+   "linhas": 5017
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -735,8 +735,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 47,
-   "linhas": 11636
+   "arquivos": 48,
+   "linhas": 11691
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -1043,8 +1043,8 @@
    "linhas": 4441
   },
   "tests/scripts": {
-   "arquivos": 50,
-   "linhas": 5242
+   "arquivos": 52,
+   "linhas": 5369
   },
   "tests/search": {
    "arquivos": 1,
@@ -1239,7 +1239,7 @@
  ],
  "qualidade": {
   "any": 510,
-  "console_log": 541,
+  "console_log": 548,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

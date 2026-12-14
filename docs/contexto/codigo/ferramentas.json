@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3485)",
+   "TypeScript (3487)",
    "Markdown (1004)",
    "SQL (817)",
    "JSON (300)",
-   "JavaScript (190)",
+   "JavaScript (193)",
    "Python (76)",
    "YAML (28)",
    "CSS (7)"
@@ -360,6 +360,7 @@
     "scripts/coverage-ratchet.mjs",
     "scripts/db/apply-sicoob-migrations.mjs",
     "scripts/db/check-runtime-refs.mjs",
+    "scripts/qa/check-dist-clean.mjs",
     "scripts/qa/simular-acl-efetiva.py",
     "scripts/qa/simular-agendamento-outbox.py",
     "scripts/qa/simular-alcada-superior-sicoob.py",
@@ -1188,7 +1189,7 @@
   {
    "arquivo": "docs/DR.md",
    "titulo": "🆘 Plano de Recuperação de Desastres (DR)",
-   "linhas": 47
+   "linhas": 89
   },
   {
    "arquivo": "docs/E2E_SMOKE_COVERAGE.md",
