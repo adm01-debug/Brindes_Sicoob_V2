@@ -221,7 +221,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/consumo-ia", label: "Consumo de IA", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_telemetry", category: "ai" },
   { path: "/admin/rls-denials", label: "Negativas de RLS", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit" },
   { path: "/admin/auditoria-propriedade", label: "Auditoria de propriedade", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit" },
-  { path: "/admin/validade-precos", label: "Validade de preços", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
+  { path: "/admin/validade-precos", label: "Validade de preços", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin()", category: "admin", notes: "Sobrescritas de validade/validade-preco por produto; policies exigem is_admin()." },
   { path: "/status", label: "Status do sistema", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
   { path: "/external-db-test", label: "Teste External DB", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
   { path: "/admin/rbac-rotas", label: "Auditoria RBAC de Rotas", guard: "DevRoute", role: "dev", mfaAal2: true, category: "audit", notes: "Esta página." },

@@ -18,7 +18,6 @@ export const DEV_ONLY_ROUTE_PREFIXES = [
   "/admin/seguranca-acesso",
   "/admin/workflows",
   "/admin/prompts-ia",
-  "/admin/validade-precos",
   "/admin/rate-limit",
   "/admin/login-attempts",
   "/admin/status",
