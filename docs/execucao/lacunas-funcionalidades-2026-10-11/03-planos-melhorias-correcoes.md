@@ -401,11 +401,16 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Status: PARCIAL
 - Origem do plano: autorizacao-observabilidade-20260922.md (Pendências: "Observabilidade: 78 funções permanecem na exceção legada"); backend-aprovacao-publica-20260922.md (tabela de pendências "Observabilidade das funções legadas"); retomada-mcp-20260922.md:65.
 - Evidência no código: `scripts/check-edge-structured-logging.mjs` tinha `LEGACY_ALLOWLIST` com **77** funções (snapshot defasado em 84).
-- Progresso 2026-12-14: 6 edges migradas para `createStructuredLogger` + `getOrCreateRequestId`
-  (`rate-limit-check`, `ownership-repair`, `ownership-audit`, `external-db-inspect`, `rls-audit`, `validate-access`),
-  removidas da allowlist; o gate agora reporta **67 legadas / 48 instrumentadas** e `SNAPSHOT_SIZE = 69`
-  (o snapshot estava em 75 contra 77 entradas — sobravam vagas para novas exceções).
-- O que falta: migrar as **67 restantes** para o logger padrão, com `request_id`.
+- Progresso 2026-12-14: 8 edges migradas para `createStructuredLogger` + `getOrCreateRequestId`, removidas da
+  allowlist.
+  - Lote 1 (console → logger, 6): `rate-limit-check`, `ownership-repair`, `ownership-audit`,
+    `external-db-inspect`, `rls-audit`, `validate-access`.
+  - Lote 2 (edge sem logging nenhum → logger, 2): `connection-tester` (início, recusas de autorização, body
+    inválido, resultado do ping com `error_kind`/latência, exceção) e `block-ip-temporarily` (recusas, IP
+    inválido, bloqueio aplicado com `expires_at`, falha de insert, exceção).
+  - Gate hoje: **65 legadas / 50 instrumentadas**, `SNAPSHOT_SIZE = 67` (o snapshot estava em 75 contra 77
+    entradas, o que abria vagas para novas exceções passarem sem aviso).
+- O que falta: migrar as **65 restantes** para o logger padrão, com `request_id`.
 - Impacto no negócio: quando algo falha nessas 77 funções, não há rastro para diagnosticar.
 - Esforço: G
 - Prioridade: P2

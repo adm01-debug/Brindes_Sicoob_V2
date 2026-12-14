@@ -28,40 +28,34 @@ const FN_ROOT = "supabase/functions";
 // Migrar uma edge para o logger SSOT remove-a daqui.
 const LEGACY_ALLOWLIST = new Set([
   "ai-recommendations","analyze-logo-colors","bi-copilot",
-  "bi-share-dossier",
-  "block-ip-temporarily","categories-api","cleanup-notifications",
+  "bi-share-dossier","categories-api","cleanup-notifications",
   "cleanup-novelties","cnpj-lookup","collections-public-react",
-  "collections-watcher",
-  "commemorative-dates","comparison-ai-advisor","comparison-price-watcher",
-  "comparisons-public-react","connection-tester","connections-auto-test",
+  "collections-watcher","commemorative-dates","comparison-ai-advisor",
+  "comparison-price-watcher","comparisons-public-react","connections-auto-test",
   "connections-health-check","connections-hub-audit","crm-db-bridge",
   "detect-new-device","dropbox-list","e2e-cleanup",
-  "elevenlabs-scribe-token",
-  "elevenlabs-tts","expert-chat","external-db-bridge",
-  "favorites-public-react","favorites-watcher","force-global-logout",
-  "full-op-diagnostics","generate-ad-image","generate-ad-prompt",
-  "generate-mockup",
-  "generate-mockup-nanobanana","generate-product-seo","get-visitor-info",
-  "github-credentials-test","health-check","image-proxy",
-  "kit-ai-builder","kit-identity-suggest","kit-public-view",
-  "magic-up-score","manage-users","market-intelligence-insights",
-  "materials-api",
+  "elevenlabs-scribe-token","elevenlabs-tts","expert-chat",
+  "external-db-bridge","favorites-public-react","favorites-watcher",
+  "force-global-logout","full-op-diagnostics","generate-ad-image",
+  "generate-ad-prompt","generate-mockup","generate-mockup-nanobanana",
+  "generate-product-seo","get-visitor-info","github-credentials-test",
+  "health-check","image-proxy","kit-ai-builder",
+  "kit-identity-suggest","kit-public-view","magic-up-score",
+  "manage-users","market-intelligence-insights","materials-api",
   "mcp-keys-issue","mcp-keys-rotate","mcp-keys-update",
   "mcp-server","process-scheduled-reports","product-webhook",
-  "quote-followup-reminders",
-  "quote-public-view",
-  "rls-integration-tests","rls-matrix-export","secrets-manager",
-  "semantic-search",
+  "quote-followup-reminders","quote-public-view","rls-integration-tests",
+  "rls-matrix-export","secrets-manager","semantic-search",
   "send-digest","send-notification","send-scheduled-reports",
-  "step-up-verify",
-  "trends-insights","verify-email","visual-search",
-  "voice-agent","webhook-dispatcher","webhook-inbound",
+  "step-up-verify","trends-insights","verify-email",
+  "visual-search","voice-agent","webhook-dispatcher",
+  "webhook-inbound",
 ]);
 
 // Deve ser igual a LEGACY_ALLOWLIST.size. Com o valor defasado (84 contra 77) sobravam 7 vagas
 // para adicionar edges novas à allowlist sem o gate reclamar. Ao migrar uma edge para o logger,
 // remova-a da allowlist E diminua este número.
-const SNAPSHOT_SIZE = 69;
+const SNAPSHOT_SIZE = 67;
 
 function listEdgeFunctions() {
   return readdirSync(FN_ROOT)
