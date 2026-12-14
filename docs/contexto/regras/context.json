@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ccdf9ee7e6a9787a86c0e011f34eb70dd9754c8c",
+  "sha": "467c042e8ca75be411876c033076f5c224db3dc3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 20:00 UTC",
+  "generated_at": "2026-12-14 22:30 UTC",
   "files_total": 6082,
   "code_files": 4555,
-  "code_lines": 665455
+  "code_lines": 665476
  },
  "version": "1.3.2",
- "facts_hash": "5fe134874b44987e",
+ "facts_hash": "de90917631aa5246",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -74665,7 +74665,7 @@
   {
    "module": "scripts",
    "files": 191,
-   "lines": 45560,
+   "lines": 45581,
    "tables": [
     "a",
     "admin_audit_log",
@@ -197500,6 +197500,7 @@
    "scripts/db/apply-sicoob-migrations.mjs",
    "scripts/db/check-live-api-inventory.mjs",
    "scripts/db/check-runtime-refs.mjs",
+   "scripts/db/run-sicoob-scenarios.mjs",
    "scripts/db/test-restore.mjs",
    "scripts/deno-test.mjs",
    "scripts/e2e-cleanup.mjs",
@@ -217132,12 +217133,13 @@
   },
   "scripts/db/run-sicoob-scenarios.mjs": {
    "path": "scripts/db/run-sicoob-scenarios.mjs",
-   "lines": 98,
+   "lines": 119,
    "env": [
     "SICOOB_SCENARIOS_PARALLEL",
     "SICOOB_TEST_DATABASE_URL"
    ],
-   "doc": "!/usr/bin/env node Roda os cenários de tests/scenarios/*.mjs um database por arquivo. Os cenários compartilham o schema `public` do database de teste (cada um faz DROP TABLE/CREATE ROLE e aplica migrations), então em paralelo no MESMO database eles se atropelam: \"tuple concurrently updated\", \"alread …"
+   "doc": "!/usr/bin/env node Roda os cenários de tests/scenarios/*.mjs um database por arquivo. Os cenários compartilham o schema `public` do database de teste (cada um faz DROP TABLE/CREATE ROLE e aplica migrations), então em paralelo no MESMO database eles se atropelam: \"tuple concurrently updated\", \"alread …",
+   "uses_service_role": true
   },
   "scripts/db/supabase-sql-client.mjs": {
    "path": "scripts/db/supabase-sql-client.mjs",
@@ -306669,10 +306671,19 @@
   }
  },
  "git": {
-  "sha": "ccdf9ee7e6a9787a86c0e011f34eb70dd9754c8c",
+  "sha": "467c042e8ca75be411876c033076f5c224db3dc3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "467c042",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)",
+    "files": [
+     "scripts/db/run-sicoob-scenarios.mjs"
+    ]
+   },
    {
     "sha": "ccdf9ee",
     "date": "2026-12-14",
@@ -307146,15 +307157,6 @@
      "src/lib/notifications/log-status.ts",
      "tests/admin/omnichannel-success-rate-vocabulario.test.ts"
     ]
-   },
-   {
-    "sha": "be8a184",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(testes): cenario de artefatos ignora imports ESM das edges desativadas (#1024)",
-    "files": [
-     "tests/scenarios/artefatos-e-redirecionamentos.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -307175,6 +307177,10 @@
     3
    ],
    [
+    "scripts/db/run-sicoob-scenarios.mjs",
+    2
+   ],
+   [
     "src/hooks/quotes/quoteTypes.ts",
     2
    ],
@@ -307192,10 +307198,6 @@
    ],
    [
     "supabase/functions/market-intelligence-insights/index.ts",
-    2
-   ],
-   [
-    "tests/scenarios/artefatos-e-redirecionamentos.mjs",
     2
    ],
    [
@@ -307223,10 +307225,6 @@
     1
    ],
    [
-    "scripts/db/run-sicoob-scenarios.mjs",
-    1
-   ],
-   [
     "scripts/qa/simular-aprovacao-publica.py",
     1
    ],
@@ -307236,6 +307234,10 @@
    ],
    [
     "src/components/quotes/QuoteSingularRequestButton.tsx",
+    1
+   ],
+   [
+    "src/pages/QuoteViewPage.tsx",
     1
    ]
   ]

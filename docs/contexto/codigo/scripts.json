@@ -751,7 +751,7 @@
   {
    "arquivo": "scripts/db/run-sicoob-scenarios.mjs",
    "descricao": "Roda os cenários de tests/scenarios/*.mjs um database por arquivo. Os cenários compartilham o schema `public` do database de teste (cada um faz",
-   "linhas": 98,
+   "linhas": 119,
    "env": [
     "SICOOB_SCENARIOS_PARALLEL",
     "SICOOB_TEST_DATABASE_URL"

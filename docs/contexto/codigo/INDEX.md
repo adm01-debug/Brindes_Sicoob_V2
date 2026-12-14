@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ccdf9ee7e6a9787a86c0e011f34eb70dd9754c8c` (2026-12-14T16:18:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `467c042e8ca75be411876c033076f5c224db3dc3` (2026-12-14T18:39:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6081 |
 | arquivos_codigo | 3777 |
-| linhas_codigo | 585825 |
+| linhas_codigo | 585846 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -534,8 +534,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43721 nós · 74622 arestas · 3029 comunidades · grafo do commit `ccdf9ee7`
-- comunidades maiores: ref_lib (1120), ref_components (578), ref_integrations (574), schema-baseline.sql (478), ref_node_fs (292), structured-logger.ts (273), framer-motion (251), react (248), react-router-dom (234), ref_pages (226), ref_contexts (214), date-fns (196)
+- 43722 nós · 74623 arestas · 3041 comunidades · grafo do commit `467c042e`
+- comunidades maiores: ref_lib (756), ref_components (651), react (577), schema-baseline.sql (478), @tanstack/react-query (373), ref_node_fs (292), ref_integrations (280), structured-logger.ts (253), framer-motion (248), ref_pages (221), ref_contexts (207), ref_node_assert (203)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -786,6 +786,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `467c042` fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)
 - 2026-12-14 `ccdf9ee` fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#106
 - 2026-12-14 `8268309` docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)
 - 2026-12-14 `aafbe42` fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)
@@ -800,7 +801,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `7697e20` fix: edicao de template de kit deixa de apagar itens e personalizacao (#1053)
 - 2026-12-14 `88d1fcf` fix: desliga trace e video no setup de autenticacao e2e (#1052)
 - 2026-12-14 `94932e8` fix(edge): rate limit na pre-login-ip-check e guarda de CSP no cron (PLC-38/PLC-39) (#1048)
-- 2026-12-14 `9c61b9d` feat(adm03): newsletter no site e disparo por campanha (recupera #1037) (#1049)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
