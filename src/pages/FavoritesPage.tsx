@@ -222,8 +222,8 @@ export default function FavoritesPage() {
   const { items: trashItems } = useFavoriteTrash();
 
   // Estado: lista selecionada (null = view legado/todos) + lixeira
-  // O link de entrada (notifica??o de queda de pre?o) manda `?filter=drops` e
-  // `?list=<id>`; antes a tela ignorava a query e ca?a na lista normal.
+  // O link de entrada (notificação de queda de preço) manda `?filter=drops` e
+  // `?list=<id>`; antes a tela ignorava a query e caía na lista normal.
   const intencao = useFavoritesUrlIntent();
   const [selectedListId, setSelectedListId] = useState<string | null>(() => {
     try {

@@ -382,7 +382,7 @@ function QuotesHeader({ state }: { state: QuotesState }) {
           <TooltipTrigger asChild>
             <Button variant="outline" onClick={() => state.navigate('/orcamentos/historico-aprovacoes')}>
               <History className="mr-2 h-4 w-4" />
-              Aprova??es
+              Aprovações
             </Button>
           </TooltipTrigger>
           <TooltipContent>

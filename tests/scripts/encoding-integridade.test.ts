@@ -11,7 +11,9 @@ const EXTS = ['.ts', '.tsx'];
 // palavra e acento que um editor salvou errado.
 const PERMITIDOS = new Set(['src/lib/error-kind-inference.ts', 'supabase/functions/sicoob-artwork-register/identity.ts']);
 
-const PALAVRA_QUEBRADA = /[A-Za-z\u00C0-\u024F]\?[A-Za-z\u00C0-\u024F]/;
+// `\?+` cobre tambem duas letras acentuadas seguidas ("fun??o"), que um
+// `\?` simples deixava passar.
+const PALAVRA_QUEBRADA = /[A-Za-z\u00C0-\u024F]\?+[A-Za-z\u00C0-\u024F]/;
 
 function arquivos(pasta: string): string[] {
   const saida: string[] = [];
