@@ -997,6 +997,10 @@ const TARGETS = [
     sha256: "f7dba5c593accbd025b2cd0645fe6cd0c23a47ce19168effa227f548c69a1e4d",
   },
   {
+    file: "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+    sha256: "5a64e8eda54c2b68dd471e84889cf88359d997182ae3909dbf9a9178ae476638",
+  },
+  {
     file: "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
     sha256: "e31418c1a3ef8bb0319696190f2d7b7bad95a41a1d23044411396ad3ac0ca2c5",
   },

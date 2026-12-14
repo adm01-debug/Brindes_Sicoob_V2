@@ -36,6 +36,7 @@ async function comBancoDescartavel(executar) {
                        WHERE t.typname = 'app_role' AND n.nspname = 'public') THEN
           CREATE TYPE public.app_role AS ENUM ('admin', 'manager', 'seller', 'viewer');
         END IF;
+      EXCEPTION WHEN duplicate_object OR unique_violation THEN NULL;
       END $$;
       CREATE SCHEMA IF NOT EXISTS auth;
       CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
