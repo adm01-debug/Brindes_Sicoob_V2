@@ -1,7 +1,7 @@
 # SIC-026 — Alçadas configuráveis que o servidor ignora
 
 - Origem: 3. Verba/orçamento por PA e competência (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: BLOQUEADA_DECISAO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: regras de alçada configuradas na tela não valem de verdade.
 
 ## Estado real conferido
@@ -55,3 +55,11 @@ RPC — aplicar escalonamento por valor da cooperativa, alçada por categoria e 
 - Onde o fix tem de entrar: **dentro de `save_quote_atomic_idempotent_attested`**, que é o caminho
   que o front usa (`src/services/QuoteService.ts:395`) e é SECURITY DEFINER, por isso o gatilho de
   governança não o alcança. Um gatilho novo em `quotes` não resolveria.
+
+## Remedição 2026-12-17 (verificação própria)
+
+A alçada por **valor** do PA vale no servidor nas três etapas (pedido, transição do orçamento e gravação) — implementada em `20261205180000` (PR #688) e `20261213010000`, com os gatilhos duplicados (`trg_quote_respects_pa_alcada` + `zzzz_quote_respects_pa_alcada`) já consolidados.
+
+O que resta **não é código**: alçada por categoria de produto e alçada nominal (por pessoa) exigem dizer quem aprova o que em cada cooperativa. Sem essa resposta não há valor a gravar nem regra a testar.
+
+**Decisão pendente do dono:** alguma cooperativa aprova por categoria de produto ou por pessoa? Se sim, com quais limites e aprovadores. Se não, o item fecha como "não se aplica" e a alçada por valor é a única regra.

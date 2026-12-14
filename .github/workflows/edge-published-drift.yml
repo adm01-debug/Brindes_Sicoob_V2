@@ -74,3 +74,10 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: node scripts/check-edge-functions-health.mjs --timeout 15000
+
+      # PLC-39: `scripts/verify-csp-producao.mjs` existia sem chamador. Comparar a
+      # CSP da raiz publicada com a do `vercel.json` é pergunta de pós-deploy (antes
+      # do merge a produção ainda serve a versão anterior), então roda aqui e não no
+      # CI de PR.
+      - name: CSP da raiz publicada confere com o vercel.json
+        run: node scripts/verify-csp-producao.mjs
