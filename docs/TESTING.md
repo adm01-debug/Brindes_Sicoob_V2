@@ -31,18 +31,6 @@ npm run build
 `npm run typecheck` e `npm run lint` executam os verificadores diretos; os
 comandos `*:baseline` comparam os resultados com os baselines versionados.
 
-## Suíte Deno (Edge Functions)
-
-```bash
-npm run test:edge              # unitários (é o que o CI roda)
-npm run test:edge:integration  # inclui *.e2e.test.ts e *.integration.test.ts
-```
-
-`scripts/deno-test.mjs` percorre `supabase/functions` inteiro. Ficam de fora do CI:
-os arquivos de integração (a menos que `--integracao` seja passado), os testes que
-leem credencial de ambiente real e as sondas das funções publicadas
-(`external-db-bridge/singleton|performance|lightweightSelect`, `crm-db-bridge/ping|diag|breaker_status|creds_health`).
-
 ## Playwright (navegador)
 
 Os testes Playwright estão em `e2e/` (`playwright.config.ts`, `testDir: ./e2e`).

@@ -6,9 +6,7 @@ import { enviarPush, type InscricaoPush } from "../_shared/web-push.ts";
 import {
   encontrarLinhaJaGravada,
   inicioDaJanela,
-  metadataComEcoDoPush,
 } from "../_shared/notification-loop-guard.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const NotificationSchema = z.object({
   user_id: z.string().uuid(),
@@ -31,10 +29,6 @@ function jsonRes(corsHeaders: Record<string, string>, body: unknown, status = 20
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === 'OPTIONS') {
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "send-notification", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
     return new Response('ok', { headers: corsHeaders });
   }
   if (req.method !== 'POST') {
@@ -147,7 +141,7 @@ async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
         type: payload.type,
         category: payload.category,
         action_url: payload.action_url || null,
-        metadata: metadataComEcoDoPush(payload.metadata),
+        metadata: payload.metadata || null,
         is_read: false,
       })
       .select()

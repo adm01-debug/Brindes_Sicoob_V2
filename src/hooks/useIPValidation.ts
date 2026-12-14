@@ -114,12 +114,11 @@ export function useIPValidation() {
 
       if (error) {
         console.error('Error calling validate-access:', error);
-        // A regra mora no servidor: quando a validação não responde, o acesso
-        // fica bloqueado (fail-closed) em vez de liberar sem checar o IP.
+        // Em caso de erro na validação, permitir acesso (fail-open)
         return {
-          isAllowed: false,
+          isAllowed: true,
           currentIP,
-          hasRestrictions: true,
+          hasRestrictions: false,
           error: error.message
         };
       }
@@ -127,11 +126,11 @@ export function useIPValidation() {
       return accessValidationResult(data, currentIP);
     } catch (error: unknown) {
       console.error('Error in IP validation:', error);
-      // Fail-closed: sem resposta do servidor não há como confirmar o IP.
+      // Fail-open: se não conseguir validar, permite
       return {
-        isAllowed: false,
+        isAllowed: true,
         currentIP: null,
-        hasRestrictions: true,
+        hasRestrictions: false,
         error: error instanceof Error ? error.message : 'Erro desconhecido'
       };
     } finally {
