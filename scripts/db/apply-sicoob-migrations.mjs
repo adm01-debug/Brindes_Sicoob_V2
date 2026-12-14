@@ -984,6 +984,10 @@ const TARGETS = [
     file: "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
     sha256: "d91d9aea964835482ec6af777c02750f55d010d3f1a6416500f32664b0d0fa6a",
   },
+  {
+    file: "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+    sha256: "5a64e8eda54c2b68dd471e84889cf88359d997182ae3909dbf9a9178ae476638",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
