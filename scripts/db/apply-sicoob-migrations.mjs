@@ -986,7 +986,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
-    sha256: "11b016559531e79232b10511118f126d7544480258d8fdd1cffaf30d3ae4e907",
+    sha256: "4a7ca95ba0742a041d05b7885be5fc4e2ac7d0d2d51099294ec9909190f47289",
   },
   {
     file: "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
@@ -1031,6 +1031,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
     sha256: "e31418c1a3ef8bb0319696190f2d7b7bad95a41a1d23044411396ad3ac0ca2c5",
+  },
+  {
+    file: "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
+    sha256: "b24b563e9c7962d3add9b7a59842d19f5738c7c5c37154a9db8f0842eda74f36",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

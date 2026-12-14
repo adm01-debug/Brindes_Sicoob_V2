@@ -9,10 +9,11 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const databaseUrl = process.env.SICOOB_TEST_DATABASE_URL;
-const MIGRATION = resolve(
-  import.meta.dirname,
+// Base + correção do reenvio (a 20261213130000 é imutável: já está na main).
+const MIGRATIONS = [
   "../../supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
-);
+  "../../supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
+].map((rel) => resolve(import.meta.dirname, rel));
 
 const GESTOR = "11111111-1111-1111-1111-111111111111";
 const OUTRO = "99999999-9999-9999-9999-999999999999";
@@ -88,7 +89,9 @@ async function comBancoDescartavel(executar) {
         public.sicoob_order_incidents TO authenticated;
       GRANT SELECT, INSERT ON public.sicoob_order_incident_events TO authenticated;
     `);
-    await client.query(await readFile(MIGRATION, "utf8"));
+    for (const migration of MIGRATIONS) {
+      await client.query(await readFile(migration, "utf8"));
+    }
     await client.query(`
       RESET ROLE;
       DELETE FROM public.sicoob_order_incident_events;
