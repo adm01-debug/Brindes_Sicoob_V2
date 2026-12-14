@@ -2056,8 +2056,8 @@
   {
    "nome": "log-login-attempt",
    "entrada": "supabase/functions/log-login-attempt/index.ts",
-   "arquivos": 1,
-   "linhas": 93,
+   "arquivos": 2,
+   "linhas": 230,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -2079,7 +2079,8 @@
    ],
    "chamada_pelo_front": [
     "src/contexts/AuthContext.tsx",
-    "src/hooks/useIPValidation.ts"
+    "src/hooks/useIPValidation.ts",
+    "src/lib/loginLockout.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

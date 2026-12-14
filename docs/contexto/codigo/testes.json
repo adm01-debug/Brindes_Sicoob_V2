@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1266,
+ "total": 1267,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
   "qa": 54,
-  "unit": 1027
+  "unit": 1028
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 980
+   "arquivos": 981
   },
   {
    "padrao": "e2e/",
@@ -4842,13 +4842,13 @@
   {
    "arquivo": "tests/constants/order-status-transitions.test.ts",
    "tipo": "unit",
-   "linhas": 156,
+   "linhas": 166,
    "testa": [
     "src/constants/orders.ts",
     "src/types/orders.ts",
     "src/types/sicoob/orders.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "tests/contexts/AuthContext.test.tsx",
@@ -4952,7 +4952,7 @@
   {
    "arquivo": "tests/e2e/orders-module.test.ts",
    "tipo": "e2e",
-   "linhas": 136,
+   "linhas": 139,
    "testa": [
     "src/types/sicoob/orders.ts"
    ],
@@ -5191,6 +5191,15 @@
     "src/services/QuoteService.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "supabase/functions/log-login-attempt/contract.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/edge-functions/migration-health-check.test.ts",
@@ -6576,7 +6585,7 @@
   {
    "arquivo": "tests/hooks/useIPValidation.test.ts",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 141,
    "testa": [
     "src/hooks/useIPValidation.ts",
     "src/integrations/supabase/client.ts",
@@ -10488,11 +10497,11 @@
   {
    "arquivo": "tests/services/sicoobOrderService.test.ts",
    "tipo": "unit",
-   "linhas": 391,
+   "linhas": 401,
    "testa": [
     "src/services/sicoob/orderService.ts"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "tests/services/sicoobStatsCompetence.test.ts",
@@ -11952,6 +11961,7 @@
   "supabase/functions/github-fix-config/fluxo.ts": 1,
   "supabase/functions/github-fix-config/verificacoes.ts": 1,
   "supabase/functions/health-check/contract.ts": 1,
+  "supabase/functions/log-login-attempt/contract.ts": 1,
   "supabase/functions/migration-health-check/contract.ts": 1,
   "supabase/functions/monthly-health-report/report-data.ts": 2,
   "supabase/functions/process-queue/contract.ts": 1,

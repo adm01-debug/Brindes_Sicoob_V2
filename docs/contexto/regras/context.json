@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "44049c877bdd845283251192a8192445916c7fef",
+  "sha": "dd29db497ae50bdad3b38b02723770938f37d9ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 15:53 UTC",
-  "files_total": 6058,
-  "code_files": 4532,
-  "code_lines": 661441
+  "generated_at": "2026-12-14 16:29 UTC",
+  "files_total": 6061,
+  "code_files": 4535,
+  "code_lines": 661768
  },
  "version": "1.3.2",
- "facts_hash": "84fab84f17fc9b4d",
+ "facts_hash": "3e75431ca88b36c0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -415,7 +415,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1809,
+   ".ts": 1812,
    ".tsx": 1683,
    ".sql": 820,
    ".mjs": 179,
@@ -63707,7 +63707,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -63722,7 +63722,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "",
@@ -63755,7 +63755,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 130
+    "deps_count": 131
    },
    {
     "path": "",
@@ -63782,7 +63782,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -63806,7 +63806,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 80
+    "deps_count": 81
    },
    {
     "path": "",
@@ -63827,7 +63827,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 133
+    "deps_count": 134
    },
    {
     "path": "",
@@ -63862,7 +63862,7 @@
      "get_sicoob_access_state",
      "get_top_collected_products"
     ],
-    "deps_count": 164
+    "deps_count": 165
    },
    {
     "path": "",
@@ -63893,7 +63893,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 128
+    "deps_count": 129
    },
    {
     "path": "",
@@ -63921,7 +63921,7 @@
      "get_top_compared_products",
      "get_user_recent_comparisons"
     ],
-    "deps_count": 131
+    "deps_count": 132
    },
    {
     "path": "",
@@ -63965,7 +63965,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -64018,7 +64018,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 73
+    "deps_count": 74
    },
    {
     "path": "",
@@ -64051,7 +64051,7 @@
      "get_sicoob_access_state",
      "get_top_favorited_products"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "",
@@ -64098,7 +64098,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 264
+    "deps_count": 265
    },
    {
     "path": "",
@@ -64130,7 +64130,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -64220,7 +64220,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 155
+    "deps_count": 156
    },
    {
     "path": "",
@@ -64266,7 +64266,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 145
+    "deps_count": 146
    },
    {
     "path": "",
@@ -64285,7 +64285,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -64335,7 +64335,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 236
+    "deps_count": 237
    },
    {
     "path": "",
@@ -64368,7 +64368,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 189
+    "deps_count": 190
    },
    {
     "path": "",
@@ -64390,7 +64390,7 @@
      "increment_kit_template_usage",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -64420,7 +64420,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -64446,7 +64446,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -64500,7 +64500,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -64520,7 +64520,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -64551,7 +64551,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 162
+    "deps_count": 163
    },
    {
     "path": "",
@@ -64569,7 +64569,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -64613,7 +64613,7 @@
      "mark_all_notifications_read",
      "mark_notification_read"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -64634,7 +64634,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 143
+    "deps_count": 144
    },
    {
     "path": "",
@@ -64683,7 +64683,7 @@
      "record_sicoob_order_payment",
      "refund_sicoob_order_payment"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -64770,7 +64770,7 @@
      "sicoob_budget_close_blockers",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -64845,7 +64845,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -64864,7 +64864,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -64909,7 +64909,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 138
+    "deps_count": 139
    },
    {
     "path": "",
@@ -64941,7 +64941,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 194
+    "deps_count": 195
    },
    {
     "path": "",
@@ -64963,7 +64963,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -64984,7 +64984,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -65074,7 +65074,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -65144,7 +65144,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 191
+    "deps_count": 192
    },
    {
     "path": "",
@@ -65171,7 +65171,7 @@
      "bulk_update_quote_status_atomic",
      "get_sicoob_access_state"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -65250,7 +65250,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 181
+    "deps_count": 182
    },
    {
     "path": "",
@@ -65288,7 +65288,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -65328,7 +65328,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -65367,7 +65367,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -65387,7 +65387,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -65408,7 +65408,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -65453,7 +65453,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -65474,7 +65474,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 118
+    "deps_count": 119
    },
    {
     "path": "",
@@ -65495,7 +65495,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -65547,7 +65547,7 @@
      "get_sicoob_access_state",
      "has_role"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -65579,7 +65579,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -65660,7 +65660,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -65737,7 +65737,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -65909,7 +65909,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 139
+    "deps_count": 140
    },
    {
     "path": "",
@@ -65928,7 +65928,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -66008,7 +66008,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -66068,7 +66068,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -66128,7 +66128,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -66188,7 +66188,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -66234,7 +66234,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 163
+    "deps_count": 164
    },
    {
     "path": "",
@@ -66360,7 +66360,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 68
+    "deps_count": 69
    },
    {
     "path": "",
@@ -66387,7 +66387,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -66405,7 +66405,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -66442,7 +66442,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -66479,7 +66479,7 @@
      "sicoob_pa_notification_settings_set",
      "sicoob_pa_slack_webhook"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "/clientes/:id",
@@ -66557,7 +66557,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 149
+    "deps_count": 150
    },
    {
     "path": "/entrar, /login",
@@ -66580,7 +66580,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 42
+    "deps_count": 43
    },
    {
     "path": "/reset-password",
@@ -66609,7 +66609,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/verificacao",
@@ -67979,7 +67979,7 @@
     "methods": [
      "POST?"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "login_attempts"
     ],
@@ -75019,7 +75019,7 @@
   {
    "module": "src/contexts",
    "files": 11,
-   "lines": 1647,
+   "lines": 1673,
    "tables": [
     "organization_members",
     "organizations",
@@ -75098,7 +75098,7 @@
   {
    "module": "src/hooks",
    "files": 351,
-   "lines": 53518,
+   "lines": 53520,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -75402,8 +75402,8 @@
   },
   {
    "module": "src/lib",
-   "files": 196,
-   "lines": 25609,
+   "files": 197,
+   "lines": 25643,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -75443,6 +75443,7 @@
     "kit-og-image.ts: generateKitOgImage",
     "lazyWithRetry.ts: lazyWithRetry",
     "logger.ts: logger",
+    "loginLockout.ts: ServerLoginLockout, checkServerLoginLockout",
     "masked-suffix.ts: normalizeMaskedSuffix, formatMaskedSuffix, MaskedSuffixStatus, MaskedSuffixDiagnosis, diagnoseMaskedSuffix, resolveDisplaySuffix",
     "mockup-storage.ts: uploadLogoToStorage, downloadImageFromUrl, downloadImageAsPdfFromUrl",
     "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal",
@@ -75450,8 +75451,7 @@
     "notification-webhooks.ts: MAX_DESTINOS, MAX_RETRIES_LIMITE, RETRY_DELAY_MIN_SEGUNDOS, RETRY_DELAY_MAX_SEGUNDOS, ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS, ORCAMENTO_DE_ESPERA_SEGUNDOS",
     "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget",
     "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel",
-    "overlay.ts: OPEN_OVERLAY_SELECTOR, hasOpenOverlay, isOverlayDismissEvent, dismissTopmostOverlay",
-    "preLoginIpCheck.ts: PreLoginIpCheckResult, checkPreLoginIp"
+    "overlay.ts: OPEN_OVERLAY_SELECTOR, hasOpenOverlay, isOverlayDismissEvent, dismissTopmostOverlay"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -75519,6 +75519,7 @@
     "src/lib/kit-og-image.ts",
     "src/lib/lazyWithRetry.ts",
     "src/lib/logger.ts",
+    "src/lib/loginLockout.ts",
     "src/lib/masked-suffix.ts",
     "src/lib/mockup-storage.ts",
     "src/lib/notification-channel-catalog.ts",
@@ -75565,8 +75566,7 @@
     "src/lib/access/request-dev-access.ts",
     "src/lib/access/role-policy.ts",
     "src/lib/admin/ramos-slug.ts",
-    "src/lib/auth/apply-seller-scope.ts",
-    "src/lib/auth/auth-debug.ts"
+    "src/lib/auth/apply-seller-scope.ts"
    ]
   },
   {
@@ -76064,7 +76064,7 @@
   {
    "module": "src/types",
    "files": 28,
-   "lines": 4109,
+   "lines": 4115,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -76260,8 +76260,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 271,
-   "lines": 46472,
+   "files": 272,
+   "lines": 46609,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76652,8 +76652,8 @@
   },
   {
    "module": "tests",
-   "files": 1004,
-   "lines": 120273,
+   "files": 1005,
+   "lines": 120395,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -77858,11 +77858,15 @@
      "src/components/security/useSecurityData.ts",
      "src/hooks/useLoginAttempts.ts",
      "src/pages/RateLimitDashboardPage.tsx",
+     "supabase/functions/log-login-attempt/index.ts",
      "supabase/functions/validate-access/index.ts",
      "tests/rls/personas.test.ts"
     ],
     "insert": [
      "supabase/functions/log-login-attempt/index.ts"
+    ],
+    "ref": [
+     "tests/edge-functions/log-login-attempt-contrato.test.ts"
     ]
    },
    "magic_up_brand_kits": {
@@ -80311,6 +80315,7 @@
    ],
    "login_attempts": [
     "created_at",
+    "email",
     "id",
     "ip_address",
     "success",
@@ -83289,7 +83294,8 @@
    ],
    "log-login-attempt": [
     "src/contexts/AuthContext.tsx",
-    "src/hooks/useIPValidation.ts"
+    "src/hooks/useIPValidation.ts",
+    "src/lib/loginLockout.ts"
    ],
    "manage-users": [
     "src/components/admin/users/PromotionDialog.tsx",
@@ -84664,7 +84670,7 @@
     "file": "supabase/functions/log-login-attempt/index.ts",
     "name": "LoginAttemptSchema",
     "kind": "object",
-    "body": "{ email: z.string().email().max(255), user_id: z.string().uuid().nullish(), ip_address: z.string().max(45).default(\"unknown\"), success: z.boolean(), failure_reason: z.string().max(500).nullish(), user_agent: z.string().max(512).nullish(), }",
+    "body": "{ mode: z.enum([\"log\", \"check\"]).default(\"log\"), email: z.string().email().max(255), user_id: z.string().uuid().nullish(), success: z.boolean().default(false), failure_reason: z.string().max(500).nullish(), user_agent: z.string().max(512).nullish(), }",
     "refines": [],
     "chain": []
    },
@@ -86593,6 +86599,11 @@
     "file": "supabase/functions/github-fix-config/verificacoes.ts",
     "name": "ARQUIVOS_CONFERIDOS",
     "values": "'tsconfig.node.json', 'package.json'"
+   },
+   {
+    "file": "supabase/functions/log-login-attempt/contract.ts",
+    "name": "LoginAttemptMode",
+    "values": "log | check"
    },
    {
     "file": "supabase/functions/monthly-health-report/report-data.ts",
@@ -94015,6 +94026,10 @@
    },
    {
     "file": "src/contexts/AuthContext.tsx",
+    "text": "telemetria de login não pode quebrar o fluxo de entrada"
+   },
+   {
+    "file": "src/contexts/AuthContext.tsx",
     "text": "O estado sujo de quem saiu não pode interrogar o próximo login."
    },
    {
@@ -94684,6 +94699,14 @@
    {
     "file": "src/lib/lazyWithRetry.ts",
     "text": "Se já estourou o limite de reloads na janela, propaga o erro para"
+   },
+   {
+    "file": "src/lib/loginLockout.ts",
+    "text": "* Fail-open de propósito: sem resposta do servidor o login não pode ser barrado"
+   },
+   {
+    "file": "src/lib/loginLockout.ts",
+    "text": "para todo mundo; o limite local continua valendo como primeira barreira."
    },
    {
     "file": "src/lib/masked-suffix.ts",
@@ -96120,6 +96143,14 @@
    {
     "file": "supabase/functions/kit-identity-suggest/index.ts",
     "text": "Bot protection + rate limit (10 req / 60s, block 1h)"
+   },
+   {
+    "file": "supabase/functions/log-login-attempt/contract.ts",
+    "text": "O desbloqueio é automático: a janela é móvel e cada falha expira sozinha, de"
+   },
+   {
+    "file": "supabase/functions/log-login-attempt/index.ts",
+    "text": "Fail-open: sem o histórico o login não pode ser barrado para todos."
    },
    {
     "file": "supabase/functions/magic-up-public-share/index.ts",
@@ -111586,6 +111617,11 @@
     "value": "5"
    },
    {
+    "file": "supabase/functions/log-login-attempt/contract.ts",
+    "name": "UNVERIFIED_SUCCESS_REASON",
+    "value": "'UNVERIFIED_SUCCESS'"
+   },
+   {
     "file": "supabase/functions/magic-up-public-share/index.ts",
     "name": "RATE_LIMIT_WRITES_PER_MIN",
     "value": "10"
@@ -111975,7 +112011,7 @@
    {
     "file": "src/types/sicoob/orders.ts",
     "name": "SICOOB_VALID_TRANSITIONS",
-    "body": "draft: [\"pending\", \"cancelled\"], pending: [\"waiting_approval\", \"cancelled\"], waiting_approval: [\"confirmed\", \"rejected\", \"escalated_to_board\", \"cancelled\"], escalated_to_board: [\"confirmed\", \"rejected\", \"cancelled\"], confirmed: [\"in_production\", \"logistic\", \"cancelled\"], logistic: [\"completed\", \"cancelled\"], in_production: [\"in_separation\", \"cancelled\"], in_separation: [\"in_transit\", \"cancelled\"], in_transit: [\"delivered\", \"cancelled\"], delivered: [\"completed\", \"cancelled\"], rejected: [\"draft\", \"pending\"], completed: [], cancelled: [],"
+    "body": "draft: [\"pending\", \"cancelled\"], pending: [\"waiting_approval\", \"confirmed\", \"cancelled\"], waiting_approval: [\"confirmed\", \"rejected\", \"escalated_to_board\", \"cancelled\"], escalated_to_board: [\"confirmed\", \"rejected\", \"cancelled\"], confirmed: [\"in_production\", \"logistic\", \"cancelled\"], logistic: [\"completed\", \"cancelled\"], in_production: [\"in_separation\", \"cancelled\"], in_separation: [\"in_transit\", \"cancelled\"], in_transit: [\"delivered\", \"cancelled\"], delivered: [\"completed\", \"cancelled\"], rejected: [\"draft\", \"pending\"], completed: [], cancelled: [],"
    }
   ],
   "status_values": [
@@ -144652,6 +144688,10 @@
     "name": "bate com o mapa gravado no banco"
    },
    {
+    "file": "tests/constants/order-status-transitions.test.ts",
+    "name": "aceita pending -> confirmed porque é o desfecho do botão Aprovar dentro da alçada (C-01)"
+   },
+   {
     "file": "tests/contexts/AuthContext.test.tsx",
     "name": "AuthContext"
    },
@@ -146086,6 +146126,66 @@
    {
     "file": "tests/edge-functions/kit-quote-rota-atestado.test.ts",
     "name": "sem o marcador op, o fluxo de kit segue intocado"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "resolveAttemptSuccess"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "recusa sucesso alegado sem sessão em vez de gravar como falha"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "recusa sucesso de sessão de outro e-mail"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "aceita sucesso provado pela sessão do mesmo e-mail, ignorando caixa e espaços"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "mantém falha declarada como falha, sem inventar motivo"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "decideLockout"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "não bloqueia abaixo do limite"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "bloqueia no limite e aponta quando a falha mais antiga expira"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "ignora falhas fora da janela móvel"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "normalizeAttemptEmail"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "usa a mesma chave para log e consulta de bloqueio"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "fonte da edge"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "não aceita ip_address do corpo e deriva o IP dos cabeçalhos"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "prova o sucesso com o JWT do chamador"
+   },
+   {
+    "file": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+    "name": "consulta o bloqueio durável em login_attempts"
    },
    {
     "file": "tests/edge-functions/migration-health-check.test.ts",
@@ -149573,7 +149673,7 @@
    },
    {
     "file": "tests/hooks/useIPValidation.test.ts",
-    "name": "logLoginAttempt envia o IP resolvido pela edge"
+    "name": "logLoginAttempt não declara IP (a edge deriva dos cabeçalhos)"
    },
    {
     "file": "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
@@ -164873,7 +164973,11 @@
    },
    {
     "file": "tests/services/sicoobOrderService.test.ts",
-    "name": "impede confirmação direta de pedido ainda não submetido à aprovação"
+    "name": "confirma pedido pendente dentro da alçada pela RPC transacional"
+   },
+   {
+    "file": "tests/services/sicoobOrderService.test.ts",
+    "name": "impede pular etapa de pedido pendente direto para produção"
    },
    {
     "file": "tests/services/sicoobOrderService.test.ts",
@@ -168285,6 +168389,10 @@
    },
    {
     "file": "src/lib/fetch-print-areas.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/lib/loginLockout.ts",
     "call": "invoke("
    },
    {
@@ -240712,7 +240820,7 @@
   },
   "src/contexts/AuthContext.tsx": {
    "path": "src/contexts/AuthContext.tsx",
-   "lines": 511,
+   "lines": 537,
    "exports": [
     "const AuthContext",
     "const AuthProvider",
@@ -240742,6 +240850,7 @@
     "Sessão encerrada por expiração/token também não pode levar os contadores",
     "máximo, no próximo intervalo.",
     "O estado sujo de quem saiu não pode interrogar o próximo login.",
+    "telemetria de login não pode quebrar o fluxo de entrada",
     "O estado sujo de quem saiu não pode interrogar o próximo login."
    ],
    "hooks": [
@@ -244535,7 +244644,7 @@
   },
   "src/hooks/useIPValidation.ts": {
    "path": "src/hooks/useIPValidation.ts",
-   "lines": 167,
+   "lines": 169,
    "exports": [
     "function useIPValidation"
    ],
@@ -254442,6 +254551,24 @@
     "DEV"
    ],
    "doc": "Production-safe structured logger utility. - DEV mode: prints all levels with full context - PROD mode: only errors are printed (with structured metadata) Usage: logger.info('User logged in', { userId: '123' }); logger.error('Failed to fetch', { url, status });"
+  },
+  "src/lib/loginLockout.ts": {
+   "path": "src/lib/loginLockout.ts",
+   "lines": 34,
+   "exports": [
+    "interface ServerLoginLockout",
+    "function checkServerLoginLockout"
+   ],
+   "invokes": [
+    "log-login-attempt"
+   ],
+   "rule_comments": [
+    "* Fail-open de propósito: sem resposta do servidor o login não pode ser barrado",
+    "para todo mundo; o limite local continua valendo como primeira barreira."
+   ],
+   "side_effects": [
+    "invoke("
+   ]
   },
   "src/lib/masked-suffix.ts": {
    "path": "src/lib/masked-suffix.ts",
@@ -270167,7 +270294,7 @@
   },
   "src/types/sicoob/orders.ts": {
    "path": "src/types/sicoob/orders.ts",
-   "lines": 172,
+   "lines": 178,
    "exports": [
     "type OrderStatus",
     "interface StatusConfig",
@@ -270193,7 +270320,7 @@
    "transition_maps": [
     {
      "name": "SICOOB_VALID_TRANSITIONS",
-     "body": "draft: [\"pending\", \"cancelled\"], pending: [\"waiting_approval\", \"cancelled\"], waiting_approval: [\"confirmed\", \"rejected\", \"escalated_to_board\", \"cancelled\"], escalated_to_board: [\"confirmed\", \"rejected\", \"cancelled\"], confirmed: [\"in_production\", \"logistic\", \"cancelled\"], logistic: [\"completed\", \"cancelled\"], in_production: [\"in_separation\", \"cancelled\"], in_separation: [\"in_transit\", \"cancelled\"], in_transit: [\"delivered\", \"cancelled\"], delivered: [\"completed\", \"cancelled\"], rejected: [\"draft\", \"pending\"], completed: [], cancelled: [],"
+     "body": "draft: [\"pending\", \"cancelled\"], pending: [\"waiting_approval\", \"confirmed\", \"cancelled\"], waiting_approval: [\"confirmed\", \"rejected\", \"escalated_to_board\", \"cancelled\"], escalated_to_board: [\"confirmed\", \"rejected\", \"cancelled\"], confirmed: [\"in_production\", \"logistic\", \"cancelled\"], logistic: [\"completed\", \"cancelled\"], in_production: [\"in_separation\", \"cancelled\"], in_separation: [\"in_transit\", \"cancelled\"], in_transit: [\"delivered\", \"cancelled\"], delivered: [\"completed\", \"cancelled\"], rejected: [\"draft\", \"pending\"], completed: [], cancelled: [],"
     }
    ],
    "status_values": [
@@ -277395,15 +277522,56 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/log-login-attempt/contract.ts": {
+   "path": "supabase/functions/log-login-attempt/contract.ts",
+   "lines": 77,
+   "exports": [
+    "const LOGIN_LOCKOUT",
+    "type LoginAttemptMode",
+    "const UNVERIFIED_SUCCESS_REASON",
+    "interface AttemptOutcome",
+    "function resolveAttemptSuccess",
+    "interface LockoutDecision",
+    "function decideLockout",
+    "function normalizeAttemptEmail"
+   ],
+   "enums": [
+    {
+     "name": "LoginAttemptMode",
+     "values": "log | check"
+    }
+   ],
+   "params": [
+    {
+     "name": "UNVERIFIED_SUCCESS_REASON",
+     "value": "'UNVERIFIED_SUCCESS'"
+    }
+   ],
+   "rule_comments": [
+    "O desbloqueio é automático: a janela é móvel e cada falha expira sozinha, de"
+   ],
+   "doc": "Contrato puro (sem Deno/rede) da edge log-login-attempt, testável no Vitest. EXT-AUD10-07: antes a edge gravava o que o navegador mandava — `ip_address` podia ser o literal \"client\" e `success` vinha do cliente, então o log podia ser forjado para esconder força bruta. Aqui ficam as duas decisões que …"
+  },
   "supabase/functions/log-login-attempt/index.ts": {
    "path": "supabase/functions/log-login-attempt/index.ts",
-   "lines": 93,
+   "lines": 153,
    "tables": [
+    {
+     "table": "login_attempts",
+     "op": "select"
+    },
     {
      "table": "login_attempts",
      "op": "insert"
     }
    ],
+   "table_cols": {
+    "login_attempts": [
+     "created_at",
+     "email",
+     "success"
+    ]
+   },
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -277412,10 +277580,13 @@
     {
      "name": "LoginAttemptSchema",
      "kind": "object",
-     "body": "{ email: z.string().email().max(255), user_id: z.string().uuid().nullish(), ip_address: z.string().max(45).default(\"unknown\"), success: z.boolean(), failure_reason: z.string().max(500).nullish(), user_agent: z.string().max(512).nullish(), }",
+     "body": "{ mode: z.enum([\"log\", \"check\"]).default(\"log\"), email: z.string().email().max(255), user_id: z.string().uuid().nullish(), success: z.boolean().default(false), failure_reason: z.string().max(500).nullish(), user_agent: z.string().max(512).nullish(), }",
      "refines": [],
      "chain": []
     }
+   ],
+   "rule_comments": [
+    "Fail-open: sem o histórico o login não pode ser barrado para todos."
    ],
    "uses_service_role": true
   },
@@ -292555,7 +292726,7 @@
   },
   "tests/constants/order-status-transitions.test.ts": {
    "path": "tests/constants/order-status-transitions.test.ts",
-   "lines": 156,
+   "lines": 166,
    "is_test": true,
    "errors": [
     "Mapa v_transitions não encontrado em ${migrationFile}"
@@ -292576,7 +292747,8 @@
     "mantém as rotas de exceção (alçada superior, legado logístico e reenvio)",
     "trata estados terminais, status repetido e status desconhecido",
     "tem rótulo de UI para todo status do mapa",
-    "bate com o mapa gravado no banco"
+    "bate com o mapa gravado no banco",
+    "aceita pending -> confirmed porque é o desfecho do botão Aprovar dentro da alçada (C-01)"
    ]
   },
   "tests/contexts/AuthContext.test.tsx": {
@@ -292765,7 +292937,7 @@
   },
   "tests/e2e/orders-module.test.ts": {
    "path": "tests/e2e/orders-module.test.ts",
-   "lines": 136,
+   "lines": 139,
    "is_test": true,
    "doc": "E2E Tests — Orders Module Covers: Status flow, filtering, listing, order items",
    "tests": [
@@ -293346,6 +293518,35 @@
     "o fluxo de kit usa o corpo já lido, sem reabrir o stream",
     "hospedeira e hóspede têm a MESMA autorização — hospedar não pode afrouxar o acesso",
     "sem o marcador op, o fluxo de kit segue intocado"
+   ]
+  },
+  "tests/edge-functions/log-login-attempt-contrato.test.ts": {
+   "path": "tests/edge-functions/log-login-attempt-contrato.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "login_attempts",
+     "op": "ref"
+    }
+   ],
+   "doc": "Contrato da edge log-login-attempt (EXT-AUD10-07). O que a ficha apontava: o log de login era forjável porque `ip_address` e `success` vinham do navegador (`ip_address: 'client'`), e o bloqueio de força bruta vivia no `sessionStorage`, sumindo ao trocar de aba/aparelho. Estes testes fixam as decisõe …",
+   "tests": [
+    "resolveAttemptSuccess",
+    "recusa sucesso alegado sem sessão em vez de gravar como falha",
+    "recusa sucesso de sessão de outro e-mail",
+    "aceita sucesso provado pela sessão do mesmo e-mail, ignorando caixa e espaços",
+    "mantém falha declarada como falha, sem inventar motivo",
+    "decideLockout",
+    "não bloqueia abaixo do limite",
+    "bloqueia no limite e aponta quando a falha mais antiga expira",
+    "ignora falhas fora da janela móvel",
+    "normalizeAttemptEmail",
+    "usa a mesma chave para log e consulta de bloqueio",
+    "fonte da edge",
+    "não aceita ip_address do corpo e deriva o IP dos cabeçalhos",
+    "prova o sucesso com o JWT do chamador",
+    "consulta o bloqueio durável em login_attempts"
    ]
   },
   "tests/edge-functions/migration-health-check.test.ts": {
@@ -295220,7 +295421,7 @@
   },
   "tests/hooks/useIPValidation.test.ts": {
    "path": "tests/hooks/useIPValidation.test.ts",
-   "lines": 140,
+   "lines": 141,
    "is_test": true,
    "doc": "useIPValidation — testes funcionais. Mocks: supabase.functions.invoke (get-visitor-info / validate-access / log-login-attempt). O IP vem da edge get-visitor-info (a CSP bloqueava o ipify) e o cliente não declara IP ao servidor.",
    "tests": [
@@ -295233,7 +295434,7 @@
     "fetchCurrentIP devolve null quando a edge falha (sem recorrer a terceiros)",
     "sem IP conhecido ainda chama validate-access (sem body.ip) e respeita o bloqueio do servidor",
     "sem IP conhecido e sem restrição no servidor libera (decisão é do servidor)",
-    "logLoginAttempt envia o IP resolvido pela edge"
+    "logLoginAttempt não declara IP (a edge deriva dos cabeçalhos)"
    ]
   },
   "tests/hooks/useIndustryCategoryTrends.errors.test.tsx": {
@@ -304355,7 +304556,7 @@
   },
   "tests/services/sicoobOrderService.test.ts": {
    "path": "tests/services/sicoobOrderService.test.ts",
-   "lines": 391,
+   "lines": 401,
    "is_test": true,
    "rule_comments": [
     "* Builder minimo do PostgREST: a cadeia termina no segundo `.order()`. */",
@@ -304369,7 +304570,8 @@
     "preserva a chave em memória quando o sessionStorage recusa escrita",
     "sicoobOrderService.updateOrderStatus",
     "confirma pelo RPC transacional com comparação do estado atual",
-    "impede confirmação direta de pedido ainda não submetido à aprovação",
+    "confirma pedido pendente dentro da alçada pela RPC transacional",
+    "impede pular etapa de pedido pendente direto para produção",
     "prepara pedido dentro da alçada pela RPC própria",
     "escala sem usar a transição genérica",
     "recusa rejeição sem o fluxo que registra o motivo",
@@ -305697,10 +305899,37 @@
   }
  },
  "git": {
-  "sha": "44049c877bdd845283251192a8192445916c7fef",
+  "sha": "dd29db497ae50bdad3b38b02723770938f37d9ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "dd29db4",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)",
+    "files": [
+     "src/contexts/AuthContext.tsx",
+     "src/hooks/useIPValidation.ts",
+     "src/lib/loginLockout.ts",
+     "supabase/functions/log-login-attempt/contract.ts",
+     "supabase/functions/log-login-attempt/index.ts",
+     "tests/edge-functions/log-login-attempt-contrato.test.ts",
+     "tests/hooks/useIPValidation.test.ts"
+    ]
+   },
+   {
+    "sha": "4784e61",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)",
+    "files": [
+     "src/types/sicoob/orders.ts",
+     "tests/constants/order-status-transitions.test.ts",
+     "tests/e2e/orders-module.test.ts",
+     "tests/services/sicoobOrderService.test.ts"
+    ]
+   },
    {
     "sha": "44049c8",
     "date": "2026-12-14",
@@ -306145,49 +306374,24 @@
      "scripts/auditoria-orfaos/scan.cjs",
      "scripts/automation.config.json"
     ]
-   },
-   {
-    "sha": "b5a2754",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/automation.config.json",
-     "scripts/db-performance-audit.lib.mjs",
-     "scripts/db-performance-audit.mjs",
-     "tests/scripts/db-performance-audit.test.ts"
-    ]
-   },
-   {
-    "sha": "21d82d2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(telemetria): mede cobertura de mitigacao do SLO 4 no painel (#1016)",
-    "files": [
-     "docs/SLO.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/admin/telemetry/SecurityLevelsCard.tsx",
-     "src/hooks/infrastructure/useSecurityLevels.ts",
-     "src/pages/admin/AdminTelemetriaPage.tsx",
-     "tests/hooks/infrastructure/useSecurityLevels.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    13
+    11
    ],
    [
     "scripts/automation.config.json",
-    6
+    5
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     3
+   ],
+   [
+    "src/contexts/AuthContext.tsx",
+    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
@@ -306234,27 +306438,23 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
-    2
-   ],
-   [
-    "scripts/check-edge-structured-logging.mjs",
+    "src/hooks/useIPValidation.ts",
     1
    ],
    [
-    "supabase/functions/ai-recommendations/index.ts",
+    "src/lib/loginLockout.ts",
     1
    ],
    [
-    "supabase/functions/bi-copilot/index.ts",
+    "supabase/functions/log-login-attempt/contract.ts",
     1
    ],
    [
-    "supabase/functions/bi-share-dossier/index.ts",
+    "supabase/functions/log-login-attempt/index.ts",
     1
    ],
    [
-    "supabase/functions/block-ip-temporarily/index.ts",
+    "tests/edge-functions/log-login-attempt-contrato.test.ts",
     1
    ]
   ]

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 286,
+ "total": 287,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 196,
+  "lib": 197,
   "python": 3,
   "services": 40,
   "stores": 6,
@@ -414,7 +414,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 472,
+   "usado_por": 473,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -3073,6 +3073,32 @@
     "stores"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/loginLockout.ts",
+   "camada": "lib",
+   "exports": [
+    "ServerLoginLockout",
+    "checkServerLoginLockout"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "log-login-attempt"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "contexts"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44049c877b` · branch `main` · 2026-12-14 15:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd29db497a` · branch `main` · 2026-12-14 16:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1201,7 +1201,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **SICOOB_VALID_TRANSITIONS** (`src/types/sicoob/orders.ts`):
   ```ts
-  draft: ["pending", "cancelled"], pending: ["waiting_approval", "cancelled"], waiting_approval: ["confirmed", "rejected", "escalated_to_board", "cancelled"], escalated_to_board: ["confirmed", "rejected", "cancelled"], confirmed: ["in_production", "logistic", "cancelled"], logistic: ["completed", "cancelled"], in_production: ["in_separation", "cancelled"], in_separation: ["in_transit", "cancelled"], in_transit: ["delivered", "cancelled"], delivered: ["completed", "cancelled"], rejected: ["draft", "pending"], completed: [], cancelled: [],
+  draft: ["pending", "cancelled"], pending: ["waiting_approval", "confirmed", "cancelled"], waiting_approval: ["confirmed", "rejected", "escalated_to_board", "cancelled"], escalated_to_board: ["confirmed", "rejected", "cancelled"], confirmed: ["in_production", "logistic", "cancelled"], logistic: ["completed", "cancelled"], in_production: ["in_separation", "cancelled"], in_separation: ["in_transit", "cancelled"], in_transit: ["delivered", "cancelled"], delivered: ["completed", "cancelled"], rejected: ["draft", "pending"], completed: [], cancelled: [],
   ```
 
 ### E.3 Valores de status usados no código (escreve / compara / filtra)
@@ -1736,6 +1736,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | InsertResultShape | rows \| empty-array \| null \| generic-string-error \| single-object \| primitive \| unknown | `supabase/functions/crm-db-bridge/index.ts` |
 | NotificationChannel | app \| email \| whatsapp | `supabase/functions/dispatch-notification-queue/notification-channels.ts` |
 | ARQUIVOS_CONFERIDOS | 'tsconfig.node.json', 'package.json' | `supabase/functions/github-fix-config/verificacoes.ts` |
+| LoginAttemptMode | log \| check | `supabase/functions/log-login-attempt/contract.ts` |
 | HealthStatus | Healthy \| Degraded \| Critical | `supabase/functions/monthly-health-report/report-data.ts` |
 | TipoBloco | ERROR_SPIKE \| RLS_VIOLATION \| TELEMETRY_OFFLINE | `supabase/functions/qa-block-monitor/verificacoes.ts` |
 | RATE_LIMIT_ENDPOINTS | 'login', 'api', 'ai', 'approval' | `supabase/functions/rate-limit-check/contract.ts` |
@@ -1978,7 +1979,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **LoginAttemptSchema** (`supabase/functions/log-login-attempt/index.ts`, z.object):
   ```ts
-  { email: z.string().email().max(255), user_id: z.string().uuid().nullish(), ip_address: z.string().max(45).default("unknown"), success: z.boolean(), failure_reason: z.string().max(500).nullish(), user_agent: z.string().max(512).nullish(), }
+  { mode: z.enum(["log", "check"]).default("log"), email: z.string().email().max(255), user_id: z.string().uuid().nullish(), success: z.boolean().default(false), failure_reason: z.string().max(500).nullish(), user_agent: z.string().max(512).nullish(), }
   ```
 - **BodySchema** (`supabase/functions/magic-up-public-share/index.ts`, z.discriminatedUnion):
   ```ts
@@ -5435,7 +5436,7 @@ _nenhum item encontrado_
 | `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
-| … +359 linhas — lista completa em `context.json` | | |
+| … +360 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6309,7 +6310,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9041 testes em 1047 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9058 testes em 1048 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6346,11 +6347,11 @@ _nenhum item encontrado_
 | `tests/pages/ProductDetail.test.ts` | 29 | mapPromobrindToProduct — full integration · maps basic fields correctly · maps colors with hex, code, images · maps materials from comma-separated string … |
 | `tests/e2e/orders-module.test.ts` | 28 | E2E Orders — Status Machine · expõe todos os estados aceitos pelo banco · E2E Orders — Status Flow · %s → %s … |
 | `tests/lib/kit-builder-price.test.ts` | 28 | kit-builder price-calculator · calculateBoxPrice · returns 0 for null box · multiplies box price by quantity … |
+| `tests/services/sicoobOrderService.test.ts` | 28 | sicoobOrderService.reorderOrder · delega a revalidação de catálogo à Edge Function autenticada · reutiliza a chave gerenciada quando a primeira resposta é perdida · preserva a chave em memória quando o sessionStorage recusa escrita … |
 | `supabase/functions/send-scheduled-reports/report-types.test.ts` | 27 | todo tipo aceito pelo CHECK do banco tem gerador · próxima execução fica ancorada em 8h e avança o período · janela do período segue a frequência · relatório de orçamentos filtra pelo dono do agendamento … |
 | `tests/stock-types.test.ts` | 27 | calculateStockStatus · returns out_of_stock when current is 0 · returns incoming when current is 0 but in transit > 0 · returns critical when current <= 25% of min … |
 | `tests/components/KitComposition.test.tsx` | 27 | KitComposition · renders trigger card with component count · renders header with correct component and piece counts in dialog · renders singular  … |
 | `tests/e2e/catalog-price-freshness-badge.test.tsx` | 27 | E2E Catálogo — visibilidade do PriceFreshnessBadge por host · Produto FRESH (5d, threshold 60d) — preço dentro do prazo · Card (icon-only) NÃO renderiza badge · EnhancedCard (icon-only) NÃO renderiza badge … |
-| `tests/services/sicoobOrderService.test.ts` | 27 | sicoobOrderService.reorderOrder · delega a revalidação de catálogo à Edge Function autenticada · reutiliza a chave gerenciada quando a primeira resposta é perdida · preserva a chave em memória quando o sessionStorage recusa escrita … |
 | `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 26 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/hooks/useReplenishments.test.ts` | 26 | Replenishment utility functions · isReplenishment · returns true when updated_at is 1+ day after created_at · returns false when updated_at equals created_at (new product) … |
 | `tests/edge-functions/sync-quote-bitrix.test.ts` | 25 | status elegível · %s sincroniza · %s não sincroniza · o front espelha exatamente a lista do servidor … |
@@ -6437,6 +6438,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.labels-parity.test.tsx` | 15 | PriceFreshnessBadge — paridade de rótulos com getPriceFreshness · rótulo principal sem threshold explícito (catálogo padrão) · usa  · usa singular  … |
 | `tests/components/pages/PageUtilities.test.ts` | 15 | Page Utilities - SellerCartsPage · calculates cart total correctly · handles empty cart · returns correct status colors … |
 | `tests/deploy/contrato-publicacao.test.ts` | 15 | parseFunctionConfig · lê verify_jwt do bloco certo, sem vazar para o seguinte · bloco sem verify_jwt herda o padrão true da CLI · nome com hífen não vira expressão regular … |
+| `tests/edge-functions/log-login-attempt-contrato.test.ts` | 15 | resolveAttemptSuccess · recusa sucesso alegado sem sessão em vez de gravar como falha · recusa sucesso de sessão de outro e-mail · aceita sucesso provado pela sessão do mesmo e-mail, ignorando caixa e espaços … |
 | `tests/functions/aiRecommendationsJsonParsing.test.ts` | 15 | AI Recommendations — JSON parsing (PR inline logic) · parses plain JSON without any markdown fences · strips  · strips generic  … |
 | `tests/functions/scheduled-report-email.test.ts` | 15 | sendScheduledReportEmail · falha sem chave do provedor e não avança o agendamento · não avança o agendamento quando Resend responde HTTP %s · confirma o ciclo quando o provedor responde 409 para a chave do ciclo … |
 | `tests/hooks/useKitBuilder-extended.test.ts` | 15 | useKitUndoRedo · initializes with empty history · pushes snapshot and enables undo · Kit Builder Pure Functions - Extended … |
@@ -6452,6 +6454,7 @@ _nenhum item encontrado_
 | `tests/utils/price-freshness.default-threshold.test.ts` | 15 | getPriceFreshness — default 60d quando threshold não existe · garante que a constante default vale 60 dias (contrato público) · usa default 60d quando threshold é null (cenário real do BD externo) · usa default 60d quando threshold é undefined (campo ausente do payload) … |
 | `tests/components/BulkSelectionBar.test.tsx` | 14 | BulkSelectionBar · renders when isActive is true · does not render when isActive is false · shows selected count badge … |
 | `tests/components/kit-builder/DashboardAndManagement.test.tsx` | 14 | RecentKitsWidget · renders empty state when no kits · renders component without errors · MeusKitsPage Filters Logic … |
+| `tests/constants/order-status-transitions.test.ts` | 14 | workflow principal (orders) — src/constants/orders.ts · percorre a cadeia completa até concluido · recusa pular etapa · permite a devolução para correção e o cancelamento em qualquer etapa ativa … |
 | `tests/edge-functions/credencial-placeholder.test.ts` | 14 | palavra de template em pt-BR não passa por credencial · anula %s · continua anulando os de inglês que já cobria · não confunde valor real que apenas começa com essas letras … |
 | `tests/hooks/useAutoSave.test.tsx` | 14 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
 | `tests/hooks/useCollections.test.ts` | 14 | useCollections — variant architecture · creates a collection with empty productItems · stores variant info when adding product to collection · stores product without variant when none is provided … |
@@ -6468,7 +6471,6 @@ _nenhum item encontrado_
 | `tests/components/SellerBitrixMapPanel.test.tsx` | 13 | parseSellerBitrixInput · normaliza e-mail e ID válidos, sem cor · aceita cor hexadecimal válida · recusa cor fora do formato hexadecimal … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
 | `tests/components/sicoob/OrderInvoicesTab.amount.test.ts` | 13 | parseAmountBR · lê milhar sem decimais como milhar · lê o separador decimal correto · lê milhar no formato US com centavos … |
-| `tests/constants/order-status-transitions.test.ts` | 13 | workflow principal (orders) — src/constants/orders.ts · percorre a cadeia completa até concluido · recusa pular etapa · permite a devolução para correção e o cancelamento em qualquer etapa ativa … |
 | `tests/hooks/useConnectionTester.test.tsx` | 13 | webhook_outbound · useConnectionTester · Timeout: preserva error_kind, timeout_ms, latency e dispara toast  · Network error: kind preservado e toast  … |
 | `tests/hooks/useProductMatch-gaps.test.ts` | 13 | FIX 1: useSupplierComparison — price zero guard · should not produce Infinity when base product price is 0 · FIX 2: name similarity edge cases · should NOT match empty-named products as complementary … |
 | `tests/hooks/scheduled-reports/send-now.test.ts` | 13 | sendNow · invoca a edge com o report_id, avisa e recarrega a lista · marca a linha em envio enquanto a edge responde (loading) e libera ao terminar · erro HTTP da edge mostra a mensagem do codigo devolvido (429) … |
@@ -6612,8 +6614,7 @@ _nenhum item encontrado_
 | `tests/hooks/useSmartNavigation.test.tsx` | 9 | useSmartNavigation.goBack · fecha overlay role=%s aberto em vez de navegar · fecha conteúdo popper (select/popover) aberto em vez de navegar · tooltip aberto NÃO bloqueia a navegação … |
 | `tests/hooks/useUrlState.test.tsx` | 9 | useUrlState · retorna defaultValue quando param ausente · lê valor do param da URL · setValue atualiza para valor não-default … |
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
-| `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
-| … +747 linhas — lista completa em `context.json` | | |
+| … +748 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6740,6 +6741,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/lib/external-db-prewarm.ts` |
 | `invoke(` | `src/lib/external-rpc.ts` |
 | `invoke(` | `src/lib/fetch-print-areas.ts` |
+| `invoke(` | `src/lib/loginLockout.ts` |
 | `invoke(` | `src/lib/preLoginIpCheck.ts` |
 | `invoke(` | `src/lib/qa-seed.ts` |
 | `invoke(` | `src/lib/rateLimitCheck.ts` |
@@ -7044,6 +7046,7 @@ _nenhum item encontrado_
 | Sessão encerrada por expiração/token também não pode levar os contadores | `src/contexts/AuthContext.tsx` |
 | máximo, no próximo intervalo. | `src/contexts/AuthContext.tsx` |
 | O estado sujo de quem saiu não pode interrogar o próximo login. | `src/contexts/AuthContext.tsx` |
+| telemetria de login não pode quebrar o fluxo de entrada | `src/contexts/AuthContext.tsx` |
 | O estado sujo de quem saiu não pode interrogar o próximo login. | `src/contexts/AuthContext.tsx` |
 | - Apenas UM modal de challenge fica aberto por vez. | `src/contexts/DevChallengeContext.tsx` |
 | é resolvida com `null` (`superseded`) e somente a mais recente pode | `src/contexts/DevChallengeContext.tsx` |
@@ -7125,5 +7128,4 @@ _nenhum item encontrado_
 | Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
 | usuário (abrir, baixar PDF, compartilhar link) não pode ser interrompida. | `src/hooks/useQuoteAccessLog.ts` |
-| campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
-| … +570 linhas — lista completa em `context.json` | |
+| … +575 linhas — lista completa em `context.json` | |

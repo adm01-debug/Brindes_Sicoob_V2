@@ -8557,6 +8557,7 @@
    "src/lib/auth/auth-utils.ts",
    "src/lib/auth/sensitive-browser-data.ts",
    "src/lib/external-db-prewarm.ts",
+   "src/lib/loginLockout.ts",
    "src/lib/navigation/dirty-registry.ts",
    "src/lib/telemetry/structuredLogger.ts",
    "src/lib/uxMetrics.ts",
@@ -10381,6 +10382,9 @@
   "src/lib/lazyWithRetry.ts": [
    "src/lib/chunk-recovery.ts",
    "src/lib/logger.ts"
+  ],
+  "src/lib/loginLockout.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/mockup-storage.ts": [
    "src/integrations/supabase/client.ts",
@@ -13995,7 +13999,9 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/log-login-attempt/contract.ts",
+   "supabase/functions/rate-limit-check/contract.ts"
   ],
   "supabase/functions/magic-up-public-share/index.ts": [
    "supabase/functions/_shared/structured-logger.ts"

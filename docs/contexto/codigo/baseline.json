@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "44049c877bdd845283251192a8192445916c7fef",
+  "commit": "dd29db497ae50bdad3b38b02723770938f37d9ba",
   "branch": "main",
-  "data_commit": "2026-12-14T14:35:26Z",
+  "data_commit": "2026-12-14T12:42:21-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "dd29db4",
+    "data": "2026-12-14",
+    "assunto": "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)"
+   },
+   {
+    "sha": "4784e61",
+    "data": "2026-12-14",
+    "assunto": "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)"
+   },
    {
     "sha": "44049c8",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "285796c",
     "data": "2026-12-14",
     "assunto": "fix(adm28): taxa omnichannel conta o vocabulario real de notification_logs (#1025)"
-   },
-   {
-    "sha": "be8a184",
-    "data": "2026-12-14",
-    "assunto": "fix(testes): cenario de artefatos ignora imports ESM das edges desativadas (#1024)"
-   },
-   {
-    "sha": "05a7200",
-    "data": "2026-12-14",
-    "assunto": "feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)"
    }
   ],
-  "arquivos_mudados_7d": 1471,
+  "arquivos_mudados_7d": 1476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6057,
-  "arquivos_codigo": 3764,
-  "linhas_codigo": 583693,
+  "arquivos_total": 6060,
+  "arquivos_codigo": 3767,
+  "linhas_codigo": 584020,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 318,
   "migrations": 724,
   "cron_jobs": 48,
-  "testes": 1266,
+  "testes": 1267,
   "workflows": 22,
   "scripts": 135,
   "docs_md": 1005
@@ -844,7 +844,7 @@
   },
   "src/contexts": {
    "arquivos": 11,
-   "linhas": 1647
+   "linhas": 1673
   },
   "src/data": {
    "arquivos": 3,
@@ -852,15 +852,15 @@
   },
   "src/hooks": {
    "arquivos": 351,
-   "linhas": 53518
+   "linhas": 53520
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 14461
   },
   "src/lib": {
-   "arquivos": 196,
-   "linhas": 25609
+   "arquivos": 197,
+   "linhas": 25643
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -892,15 +892,15 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 4026
+   "linhas": 4032
   },
   "src/utils": {
    "arquivos": 34,
    "linhas": 4732
   },
   "supabase/functions": {
-   "arquivos": 271,
-   "linhas": 46472
+   "arquivos": 272,
+   "linhas": 46609
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -944,7 +944,7 @@
   },
   "tests/constants": {
    "arquivos": 1,
-   "linhas": 156
+   "linhas": 166
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -964,15 +964,15 @@
   },
   "tests/e2e": {
    "arquivos": 8,
-   "linhas": 1069
+   "linhas": 1072
   },
   "tests/e2e-nav-helper.test.ts": {
    "arquivos": 1,
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 50,
-   "linhas": 4525
+   "arquivos": 51,
+   "linhas": 4623
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -988,7 +988,7 @@
   },
   "tests/hooks": {
    "arquivos": 207,
-   "linhas": 22593
+   "linhas": 22594
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1060,7 +1060,7 @@
   },
   "tests/services": {
    "arquivos": 24,
-   "linhas": 2910
+   "linhas": 2920
   },
   "tests/settings": {
    "arquivos": 1,

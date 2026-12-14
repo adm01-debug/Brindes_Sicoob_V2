@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (196)",
+   "src/lib (197)",
    "src/services (40)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (980)",
+   "tests/ (981)",
    "e2e/ (159)",
    "outro (64)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)",
+   "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)",
    "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)",
    "feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)",
-   "fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)",
-   "fix: restringe market-intelligence-insights a supervisor/dev (#1055)",
-   "fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)"
+   "fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
