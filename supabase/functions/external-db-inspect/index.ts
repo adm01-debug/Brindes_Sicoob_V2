@@ -3,6 +3,8 @@ import { createExternalCatalogClient } from "../_shared/catalog-client.ts";
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { z } from "npm:zod@3.23.8";
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { createStructuredLogger } from '../_shared/structured-logger.ts';
+import { getOrCreateRequestId } from '../_shared/request-id.ts';
 
 const BodySchema = z.object({
   mode: z.enum(['tables', 'columns']).default('tables'),
@@ -11,6 +13,7 @@ const BodySchema = z.object({
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
+  const log = createStructuredLogger({ fn: 'external-db-inspect', requestId: getOrCreateRequestId(req), req });
   const jsonResponse = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
     status, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
@@ -41,12 +44,12 @@ Deno.serve(async (req) => {
     }
 
     const { mode, tableName } = parsed.data;
-    console.log(`[INSPECT] Mode: ${mode}, Table: ${tableName || 'all'}`);
+    log.info('inspect_start', { mode, table: tableName ?? 'all' });
 
     // External DB connection
     const externalSupabase = await createExternalCatalogClient();
     if (!externalSupabase) {
-      console.warn('[external-db-inspect] credenciais do catálogo externo indisponíveis');
+      log.warn('external_catalog_credentials_missing');
       return jsonResponse({ error: 'CATALOG_NOT_CONFIGURED', message: 'Catálogo indisponível' }, 503);
     }
 
@@ -146,7 +149,7 @@ Deno.serve(async (req) => {
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Erro desconhecido';
-    console.error('[INSPECT] Error:', errorMessage);
+    log.error('inspect_failed', { err: errorMessage });
     return jsonResponse({ error: errorMessage }, 500);
   }
 });

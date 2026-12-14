@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { runBotProtection } from "../_shared/bot-protection.ts";
 import { constantTimeEqual, createBiShareUnavailableResponse, resolveBiShareSecret } from "./contract.ts";
@@ -90,7 +92,7 @@ async function verifyToken(token: string): Promise<Payload | null> {
   }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("bi-share-dossier", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -228,4 +230,4 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
     });
   }
-});
+}));

@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 /**
  * mcp-keys-issue
@@ -164,7 +166,7 @@ async function generateKey(): Promise<{ plain: string; hash: string; prefix: str
   return { plain, hash, prefix: plain.slice(0, 12) };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("mcp-keys-issue", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const jsonResponse = criarJsonResponse(corsHeaders);
   if (req.method === "OPTIONS") {
@@ -435,4 +437,4 @@ Deno.serve(async (req) => {
     await auditFailure("error", "mcp_key.issue_error", { reason: "uncaught", detail });
     return jsonResponse({ error: "internal_error" }, 500, requestId);
   }
-});
+}));

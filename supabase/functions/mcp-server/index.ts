@@ -8,6 +8,8 @@ import { Hono } from "hono";
 import { McpServer, StreamableHttpTransport } from "mcp-lite";
 import { createClient } from "@supabase/supabase-js";
 import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.ts";
+// PLC-36: logger estruturado SSOT para request_start/request_end (status + duração).
+import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { summarizePayload } from "../_shared/audit-log.ts";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 
@@ -501,4 +503,4 @@ app.all("/*", async (c) => {
   }
 });
 
-Deno.serve(app.fetch);
+Deno.serve(withStructuredLogging("mcp-server", app.fetch));

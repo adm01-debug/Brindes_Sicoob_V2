@@ -397,12 +397,32 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Esforço: M
 - Prioridade: P1
 
-### PLC-36  Logging estruturado ausente em 77 Edge Functions legadas
-- Status: PARCIAL
+### PLC-36  Logging estruturado das Edge Functions legadas (migração)
+- Status: CONCLUIDA (2026-12-15) — 0 legadas, allowlist vazia, snapshot zerado
 - Origem do plano: autorizacao-observabilidade-20260922.md (Pendências: "Observabilidade: 78 funções permanecem na exceção legada"); backend-aprovacao-publica-20260922.md (tabela de pendências "Observabilidade das funções legadas"); retomada-mcp-20260922.md:65.
-- Evidência no código: `scripts/check-edge-structured-logging.mjs:29` tem `LEGACY_ALLOWLIST` com **77** funções (snapshot 84 na linha 55).
-- O que falta: migrar as funções restantes para o logger padrão, com `request_id`.
-- Impacto no negócio: quando algo falha nessas 77 funções, não há rastro para diagnosticar.
+- Evidência no código (estado final): `node scripts/check-edge-structured-logging.mjs` → **116 edges, 0 legadas, 115 instrumentadas, 1 inerte** (a inerte é `mcp-server-legacy`-style stub já revisado por `isReviewedInactiveEndpoint`). `LEGACY_ALLOWLIST` (`scripts/check-edge-structured-logging.mjs:29`) está **vazia** e `SNAPSHOT_SIZE = 0` — nenhuma edge pode nascer sem o logger SSOT.
+- Ponto de partida: 77 nomes na allowlist com `SNAPSHOT_SIZE` defasado em 84 (7 vagas abertas para novas exceções passarem sem o gate reclamar).
+- Execução (PR #1011, 5 rodadas, tudo em `Deno.serve(withStructuredLogging("<edge>", …))`):
+  - 1ª rodada — 8 edges (`rate-limit-check`, `ownership-repair`, `ownership-audit`, `external-db-inspect`,
+    `rls-audit`, `validate-access`, `connection-tester`, `block-ip-temporarily`).
+  - 2ª rodada — `health-check`, `get-visitor-info`, `verify-email` (com `guardPublicEndpoint` e `runBotProtection`
+    preservados) + 21 edges no padrão `Deno.serve(async (req) => { … })` + 3 stubs 410 sem `req`
+    (`product-webhook`, `cleanup-novelties`, `generate-mockup-nanobanana`).
+  - 3ª rodada — 24 edges no padrão `async (req)`.
+  - 4ª rodada — as que tinham handler em forma própria: `comparisons-public-react`, `collections-public-react`,
+    `favorites-public-react`, `send-scheduled-reports`, `dropbox-list`, `kit-ai-builder`, `kit-identity-suggest`,
+    `force-global-logout`, `connections-hub-audit`, `kit-public-view`, `detect-new-device` e
+    `comparison-ai-advisor` (usa `serve` do Deno std).
+  - 5ª rodada — 26 finais, incluindo `mcp-server` (Hono/SSE, instrumentado no `Deno.serve(app.fetch)` final),
+    `external-db-bridge` e `crm-db-bridge` (preservam o `requestCtx` próprio por fora), `generate-ad-image`.
+  - Removidas por **já estarem conformes** (dívida do gate, não do código): `quote-public-view` e `send-digest`,
+    que já usavam `createStructuredLogger` e só consumiam vaga na allowlist.
+- Contrato de teste que precisou mudar junto: `tests/edge-functions/{verify-email,product-webhook}.test.ts`
+  assumiam handler **síncrono**; com o wrapper o handler devolve `Promise<Response>` e os testes passaram a `await`.
+- Validação executada: gate de logging 0 legadas; gate de request-id 9 edges críticas; `deno check` exit 0 nas 26;
+  `vitest tests/scripts` 586/586; `vitest tests/edge-functions` 491/491; `eslint` 0 erros.
+- Impacto no negócio: toda falha em qualquer edge agora carrega `request_id` e `duration_ms` para correlacionar
+  incidente com log, sem vazar corpo ou credencial.
 - Esforço: G
 - Prioridade: P2
 

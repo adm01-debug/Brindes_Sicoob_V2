@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 // supabase/functions/market-intelligence-insights/index.ts
@@ -224,7 +226,7 @@ async function aggregateData(
   };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("market-intelligence-insights", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const t0 = Date.now();
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
@@ -436,4 +438,4 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

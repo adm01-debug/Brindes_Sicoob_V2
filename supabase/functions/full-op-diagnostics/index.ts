@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // Edge function: full-op-diagnostics
 // ----------------------------------------------------------------------------
 // Diagnóstico read-only das 4 verificações server-side que governam
@@ -51,7 +53,7 @@ async function timed<T>(fn: () => PromiseLike<T>): Promise<{ value: T; ms: numbe
   return { value, ms: Math.round(performance.now() - t0) };
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("full-op-diagnostics", async (req: Request) => {
   const pre = handleCorsPreflightIfNeeded(req);
   if (pre) return pre;
 
@@ -329,4 +331,4 @@ Deno.serve(async (req: Request) => {
     200,
     req,
   );
-});
+}));

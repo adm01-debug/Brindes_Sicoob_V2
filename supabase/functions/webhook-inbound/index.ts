@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // webhook-inbound: receives external webhooks at /webhook-inbound?slug=<slug>
 // Validates HMAC signature using the secret stored in env (referenced by the
 // endpoint row), records every event in inbound_webhook_events.
@@ -29,7 +31,7 @@ async function hmacSign(payload: string, secret: string): Promise<string> {
   return encodeHex(new Uint8Array(sig));
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("webhook-inbound", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   // PLC-38: entrada de webhook de terceiro com teto por IP (check_rate_limit).
@@ -154,4 +156,4 @@ Deno.serve(async (req) => {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));
