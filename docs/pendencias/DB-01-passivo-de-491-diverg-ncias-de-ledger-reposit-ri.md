@@ -1,7 +1,7 @@
 # DB-01 — Passivo de 491 divergências de ledger (repositório × banco)
 
 - Origem: Ledger e governança de schema (Banco e migrations)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: G
+- Status auditoria: BLOQUEADA_DECISAO | Prioridade: P1 | Esforco: G
 - Impacto no negocio: se for preciso recriar o banco (desastre, novo ambiente, nova cooperativa), o repositório não reconstrói o que está em produção.
 
 ## Estado real conferido
@@ -91,3 +91,23 @@ classificar individualmente os ~460 arquivos; mover para `migrations_archive/` o
   Vercel; ou autorizar exceção à imutabilidade para neutralizar as migrations conflitantes. Enquanto
   não decidir, `Supabase Preview` continua vermelho sem significar nada — e isso treina a equipe a
   ignorar check vermelho, que é o risco real.
+
+### Remedido em 2026-12-17 — o que sobrou nao e codigo
+
+- Ledger de producao: **273 versoes**. Baseline `scripts/db/migration-ledger-baseline.json`
+  (`captured_at 2026-12-13`): `ledger_count 270`, `local_count 767`, `finding_count 476`, com
+  `status_counts = { local_sem_ledger: 447, conteudo_nao_verificado: 20, nome_divergente: 9 }`.
+  Ou seja, o passivo e **estrutural e de curadoria**, nao um bug: 447 arquivos do repositorio
+  nunca existiram no ledger de producao.
+- O mecanismo de seguranca esta funcionando: o publicador oficial
+  (`scripts/db/apply-sicoob-migrations.mjs` + `apply-sicoob-migrations.yml`) aplica por allowlist
+  com contrato, e o drift check fecha com `0 nova(s), 0 resolvida(s), 0 resolucao(oes) invalida(s)`.
+  Nenhuma dessas 447 versoes pode ser aplicada em replay — 71 tabelas sao criadas em mais de uma
+  migration com definicoes diferentes (ver a secao acima).
+- **A decisao que trava o item e do dono, nao do codigo**: manter a integracao do Supabase no
+  GitHub (que tenta replay e fica vermelho em todo push) ou desliga-la, ja que o banco e publicado
+  por `apply-sicoob-migrations.yml` e o front pelo Vercel. Enquanto nao houver a decisao, o
+  `Supabase Preview` seguirá vermelho sem significado.
+- Nao fecha sozinho: reduzir as 447 exige curadoria por cluster (mover superadas para
+  `migrations_archive/`, registrar efeito comprovado via `migration repair` auditado), trabalho
+  que depende da mesma decisao de fluxo.

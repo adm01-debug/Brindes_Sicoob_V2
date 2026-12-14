@@ -1,7 +1,7 @@
 # PLB-18 — Prova técnica ligada ao item, à especificação e à proposta
 
 - Origem: Arte e prova técnica (Plano original, benchmark e backlog)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: G
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: G
 - Impacto no negocio: a produção pode receber arte aprovada sem a especificação de aplicação correta.
 
 ## Estado real conferido
@@ -50,3 +50,26 @@ versão de arte por item com especificação técnica, ligada desde a proposta, 
   2. Indice parcial de versao vigente por item (`is_latest`) quando o modo por item for escolhido.
   3. View de comparacao entre versoes consecutivas do mesmo item (spec e arquivo), para a tela mostrar o que mudou.
   4. `sicoob-document-ingest` aceita `item_id` opcional e grava o snapshot; tela de arte do pedido lista/compare versoes por item e mostra o mockup vinculado.
+
+### Implementado e em producao (medido em 2026-12-17)
+
+O plano dos 4 passos acima esta inteiro na `main` e no banco — o doc estava so desatualizado:
+
+1. **Colunas**: `information_schema.columns` em producao devolve, alem das 13 originais,
+   `sicoob_order_item_id`, `personalization_snapshot` e `mockup_id` (migrations
+   `20261212230000_plb18_art_item_version_approval.sql` e `20261213170000_plb18_arte_por_item.sql`,
+   **ambas no ledger**).
+2. **Indice de versao vigente por item**: `ux_sicoob_order_artwork_latest_scope` unico em
+   `(order_id, COALESCE(sicoob_order_item_id, order_id)) WHERE is_latest` — permite uma versao
+   vigente por item **e** mantem o modo por pedido funcionando (fallback para `order_id`).
+   Somado a `idx_sicoob_order_artwork_item (sicoob_order_item_id, version DESC)`.
+3. **Comparacao entre versoes**: `src/lib/sicoob/artworkComparison.ts` exporta
+   `readArtworkSpecification`, `describeArtworkSpecification` e `compareArtworkVersions`, com
+   `tests/lib/sicoob/artworkComparison.test.ts` ao lado.
+4. **Edge e tela**: `supabase/functions/sicoob-document-ingest/index.ts:195` repassa
+   `p_item_id` para a RPC quando o upload vem com item; `src/components/sicoob/orders/OrderPilotApprovalsTab.tsx:24,107`
+   usa `compareArtworkVersions` para mostrar o que mudou entre versoes do mesmo item.
+
+A decisao de produto que travava o item ("arte por pedido ou por item") foi resolvida **sem quebrar
+nenhum dos dois**: o vinculo por item e opcional e o escopo da versao vigente cai para o pedido
+quando `sicoob_order_item_id` e nulo.
