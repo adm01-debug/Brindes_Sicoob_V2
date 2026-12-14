@@ -786,6 +786,19 @@ Sem item adicional: mockup, Magic Up e análise de logo estão cobertos por EDG-
 - Esfor\u00e7o: M
 - Prioridade: P3
 
+### DAT-02  Colaboradores e cargos sem fonte no portal
+- Status: **COMPLETA (14/12/2026)**
+- Origem: `docs/SINCRONIZACAO_ENTRE_SISTEMAS.md` (cada dado tem um dono; colaborador e cargo são do Departamento Pessoal V3).
+- Defeito original: o admin gerenciaba acesso por e-mail e papel, sem cargo nem departamento; quem era admitido, promovido ou desligado não aparecia em lugar nenhum do portal.
+- Entrega:
+  - `supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql` — `espelho_colaboradores` (nome, e-mail corporativo, matrícula, cargo, departamento, status, admissão), sem dado sensível por LGPD; RLS de leitura para `authenticated`, escrita só por `service_role`; `sincronizacoes_execucoes` para auditar cada rodada; `dispatch_sincronizacao_cadastros()` + cron `sicoob-sincroniza-cadastros` (`20 4 * * *`).
+  - `supabase/functions/sincronizar-cadastros-externos` — lê a origem e faz upsert no espelho, desativando (nunca apagando) a linha que sumiu.
+  - `src/services/admin/UserService.ts` — `list()` casa `profiles.email` com `email_corporativo` (sem diferenciar maiúsculas) e devolve `cargo_nome`, `departamento_nome`, `matricula`; falha do espelho não derruba a lista.
+  - `src/components/admin/users/UserTable.tsx` — coluna **Cargo / Departamento**, com `—` e dica quando o usuário não tem colaborador correspondente.
+- Medido em 14/12/2026 no projeto `cfmzkthhgliqelozlmwu`: `espelho_colaboradores` com 16 linhas, 15 cargos, 9 departamentos, 14 e-mails; última execução do cron `sucesso` lendo e gravando 16/16; `espelho_fornecedores` 1944 e `espelho_transportadoras` 388.
+- Verificado: `tests/components/admin/userServiceCargoColaborador.test.ts` (3 casos: casa por e-mail, não inventa cargo, sobrevive a espelho fora do ar) e `eslint` limpo nos arquivos tocados.
+- Observação: a cópia é somente leitura por desenho — promover ou desligar alguém continua sendo feito no Departamento Pessoal e chega aqui na madrugada seguinte.
+
 ## Fontes lidas
 
 - Documentação: `AGENTS.md`; `docs/EDGE_FUNCTIONS.md`; `docs/EDGE_FUNCTIONS_DRIFT.md`; `docs/CONNECTORS_INVENTORY.md`; `docs/RUNBOOK_CONNECTIONS.md`; `docs/secrets.md`; `docs/DEPLOYMENT.md`; `docs/OBSERVABILITY.md` (seções 4–8); `docs/NOTIFICATION_SYSTEM.md` (trechos); `docs/AUTH_PASSKEYS.md`; `docs/INVENTARIO_FUNCIONALIDADES_v2.md` (comparação automática); `docs/plano-melhorias-50-etapas.md` (busca por etapas de edge/segredos); `docs/execucao/fechamento-tecnico-2026-10-08.md`; `docs/execucao/reconciliacao-online-2026-09-28.md`; `docs/execucao/notificacoes-duraveis-20260922.md`; `docs/execucao/aplicacao-migrations-20260923.md`; `docs/execucao/evidencias/paridade-online-20260928.json`; `docs/execucao/evidencias/funcoes_orfas_20260917.md`; `docs/execucao/evidencias/products_companies_fix_20260917.md`.
