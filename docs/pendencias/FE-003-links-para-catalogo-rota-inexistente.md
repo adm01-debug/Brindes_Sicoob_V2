@@ -1,7 +1,7 @@
 # FE-003 — Links para `/catalogo` (rota inexistente)
 
 - Origem: 1. Rotas e navegação (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: o usuário que quer voltar a comprar cai em página de erro.
 
 ## Estado real conferido
