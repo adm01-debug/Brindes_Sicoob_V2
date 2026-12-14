@@ -106,6 +106,7 @@ export interface Quote {
   version?: number;
   is_latest_version?: boolean;
   items?: QuoteItem[];
+  pa_id?: string;
   singular_id?: string;
   rejection_notes?: string;
   approved_at?: string;
