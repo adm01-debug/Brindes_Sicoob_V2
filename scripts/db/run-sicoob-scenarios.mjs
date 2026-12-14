@@ -58,7 +58,28 @@ async function limparAnteriores() {
   }
 }
 
+// Papeis sao do cluster, nao do database: isolamento por arquivo nao impede
+// que dois cenarios paralelos tentem criar o mesmo papel e um caia no 23505 de
+// pg_authid_rolname_index. Criar aqui, uma vez, torna o CREATE ROLE do cenario
+// um no-op e elimina a corrida.
+async function garantirPapeisDoCluster() {
+  const admin = new pg.Client({ connectionString: url });
+  await admin.connect();
+  try {
+    await admin.query(`
+      DO $do$ BEGIN
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='anon') THEN CREATE ROLE anon NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN CREATE ROLE authenticated NOLOGIN; END IF;
+        IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='service_role') THEN CREATE ROLE service_role NOLOGIN; END IF;
+      END $do$;
+    `);
+  } finally {
+    await admin.end();
+  }
+}
+
 await limparAnteriores();
+await garantirPapeisDoCluster();
 
 let falhas = 0;
 let indice = 0;
