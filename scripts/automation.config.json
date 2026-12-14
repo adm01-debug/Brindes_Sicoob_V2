@@ -49,30 +49,6 @@
       "reason": "Operacao de provisionamento pontual (EDG-15), executada a mao com SUPABASE_ACCESS_TOKEN; o dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-auditoria-orfaos-scan",
-      "kind": "legacy",
-      "files": ["scripts/auditoria-orfaos/scan.cjs"],
-      "manual": ["node", "scripts/auditoria-orfaos/scan.cjs", ".", ".orfaos/scan.json"],
-      "triggers": ["manual"],
-      "reason": "Auditoria pontual de codigo orfao em src/, executada a mao conforme scripts/auditoria-orfaos/README.md; nao roda em CI."
-    },
-    {
-      "id": "legacy-auditoria-orfaos-confirma",
-      "kind": "legacy",
-      "files": ["scripts/auditoria-orfaos/confirma.cjs"],
-      "manual": ["node", "scripts/auditoria-orfaos/confirma.cjs", "."],
-      "triggers": ["manual"],
-      "reason": "Confirmacao por grep dos orfaos achados pelo scan.cjs, executada a mao conforme scripts/auditoria-orfaos/README.md."
-    },
-    {
-      "id": "legacy-auditoria-orfaos-rotas",
-      "kind": "legacy",
-      "files": ["scripts/auditoria-orfaos/rotas.cjs"],
-      "manual": ["node", "scripts/auditoria-orfaos/rotas.cjs", "."],
-      "triggers": ["manual"],
-      "reason": "Lista rotas de src/routes/config sem link, executada a mao conforme scripts/auditoria-orfaos/README.md."
-    },
-    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs"],
@@ -1694,11 +1670,19 @@
       "reason": "Classificador de escopo chamado no job `escopo` de .github/workflows/ci.yml, .github/workflows/lighthouse.yml, .github/workflows/bundle-check.yml, .github/workflows/e2e.yml e .github/workflows/sicoob-ci.yml. Grava a saida em GITHUB_OUTPUT e nao tem alias em package.json porque so roda dentro do Actions. O dispatcher nao executa esta operacao."
     },
     {
-      "id": "helper-db-performance-audit",
+      "id": "helper-dr-claims",
       "kind": "helper",
-      "files": ["scripts/db-performance-audit.lib.mjs"],
-      "callers": ["scripts/db-performance-audit.mjs"],
+      "files": ["scripts/db/dr-claims.lib.mjs"],
+      "callers": ["scripts/db/check-dr-claims.mjs"],
       "triggers": []
+    },
+    {
+      "id": "legacy-check-dr-claims",
+      "kind": "legacy",
+      "files": ["scripts/db/check-dr-claims.mjs"],
+      "manual": ["node", "scripts/db/check-dr-claims.mjs"],
+      "triggers": ["manual"],
+      "reason": "Prova das alegacoes de recuperacao (QA-66) executada a mao contra SUPABASE_DB_URL; precisa do banco real, entao nao roda em CI."
     }
   ],
   "ci": [
