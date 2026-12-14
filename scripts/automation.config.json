@@ -1699,6 +1699,21 @@
       "files": ["scripts/db-performance-audit.lib.mjs"],
       "callers": ["scripts/db-performance-audit.mjs"],
       "triggers": []
+    },
+    {
+      "id": "helper-dr-claims",
+      "kind": "helper",
+      "files": ["scripts/db/dr-claims.lib.mjs"],
+      "callers": ["scripts/db/check-dr-claims.mjs"],
+      "triggers": []
+    },
+    {
+      "id": "legacy-check-dr-claims",
+      "kind": "legacy",
+      "files": ["scripts/db/check-dr-claims.mjs"],
+      "manual": ["node", "scripts/db/check-dr-claims.mjs"],
+      "triggers": ["manual"],
+      "reason": "Prova das alegacoes de recuperacao (QA-66) executada a mao contra SUPABASE_DB_URL; precisa do banco real, entao nao roda em CI."
     }
   ],
   "ci": [
