@@ -243,6 +243,26 @@ describe('useAutoSave', () => {
 
     expect(legacy.result.current.restore()).toEqual({ title: 'compatível' });
     expect(expired.result.current.restore()).toBeNull();
+    // Rascunho vencido sai do armazenamento: não volta a ser lido a cada abertura.
+    expect(localStorage.getItem('autosave_vencido')).toBeNull();
+  });
+
+  it('recusa rascunho de versão mais nova sem apagá-lo', () => {
+    const deOutraVersao = JSON.stringify({
+      version: 2,
+      savedAt: new Date().toISOString(),
+      data: { title: 'gravado por outra versão' },
+    });
+    localStorage.setItem('autosave_futuro', deOutraVersao);
+    localStorage.setItem('autosave_corrompido', '{ isso não é json');
+
+    const futuro = renderHook(() => useAutoSave({ key: 'futuro', data: {} }));
+    const corrompido = renderHook(() => useAutoSave({ key: 'corrompido', data: {} }));
+
+    expect(futuro.result.current.restore()).toBeNull();
+    expect(localStorage.getItem('autosave_futuro')).toBe(deOutraVersao);
+    expect(corrompido.result.current.restore()).toBeNull();
+    expect(localStorage.getItem('autosave_corrompido')).toBeNull();
   });
 
   it('mantém o mesmo rascunho novo por sessão e o separa por usuário', () => {
