@@ -166,6 +166,13 @@ export default defineConfig({
       testMatch: /fixtures\/auth\.setup\.ts/,
       fullyParallel: false,
       workers: 1,
+      use: {
+        // O setup faz login técnico (senha + TOTP). Trace e vídeo ficam
+        // desligados aqui para que uma repetição não grave credencial em
+        // artefato baixável (retention de 7-30 dias no e2e.yml).
+        trace: "off",
+        video: "off",
+      },
     },
     {
       name: "chromium-public",
