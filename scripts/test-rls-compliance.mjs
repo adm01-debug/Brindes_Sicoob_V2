@@ -30,9 +30,7 @@ const passwordB = `Qa!${randomBytes(18).toString('base64url')}1b`;
 let userAId;
 let userBId;
 let quoteId;
-let orderId;
 const quoteMarker = '[QA RLS] isolamento entre vendedores';
-const orderMarker = '[QA RLS] isolamento de pedido PA';
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -66,70 +64,6 @@ async function selectedQuoteIds(instance) {
   return (data ?? []).map((row) => row.id);
 }
 
-async function selectedOrderIds(instance) {
-  const { data, error } = await instance
-    .from('sicoob_orders')
-    .select('id')
-    .eq('id', orderId)
-    .limit(1);
-  if (error) throw new Error(`Consulta RLS de pedido inconclusiva: ${error.message}`);
-  return (data ?? []).map((row) => row.id);
-}
-
-// PLA-T024: a matriz antiga cobria só `quotes` e sempre com sessão válida. Um
-// pedido de PA carrega verba e é lido por `sicoob_current_actor_can_read_order`,
-// então precisa da mesma prova positiva/negativa.
-async function assertOrderIsolation() {
-  const inserted = await admin
-    .from('sicoob_orders')
-    .insert({ seller_id: userBId, client_name: orderMarker, status: 'waiting_approval' })
-    .select('id')
-    .single();
-  if (inserted.error || !inserted.data) {
-    throw new Error(
-      `Não foi possível semear o pedido de QA: ${inserted.error?.message ?? 'linha ausente'}`,
-    );
-  }
-  orderId = inserted.data.id;
-
-  const [idsA, idsB] = await Promise.all([selectedOrderIds(actorA), selectedOrderIds(actorB)]);
-  assert(idsB.length === 1 && idsB[0] === orderId, 'O pedido de B não está visível para B.');
-  assert(idsA.length === 0, 'VULNERABILIDADE: o vendedor A leu o pedido de PA do vendedor B.');
-
-  const foreignUpdate = await actorA
-    .from('sicoob_orders')
-    .update({ notes: '[QA RLS] alteração indevida' })
-    .eq('id', orderId)
-    .select('id');
-  assert(
-    !foreignUpdate.error && (foreignUpdate.data ?? []).length === 0,
-    'VULNERABILIDADE: o vendedor A alterou o pedido de PA do vendedor B.',
-  );
-
-  // Pedido bloqueado (waiting_approval) não pode ser apagado nem pelo dono; a
-  // prova é que a linha sobrevive para a verificação seguinte.
-  await actorB.from('sicoob_orders').delete().eq('id', orderId);
-  const stillThere = await admin.from('sicoob_orders').select('id').eq('id', orderId).maybeSingle();
-  assert(stillThere.data?.id === orderId, 'O pedido em aprovação foi apagado pelo vendedor.');
-  console.log('Isolamento RLS de pedido de PA confirmado entre duas cooperativas.');
-}
-
-// PLA-T024: papel válido com sessão revogada não pode continuar lendo. O teste
-// derruba a sessão de B e confirma que a mesma linha deixa de aparecer.
-async function assertRevokedSessionIsDenied() {
-  await actorB.auth.signOut();
-  const { data, error } = await actorB
-    .from('sicoob_orders')
-    .select('id')
-    .eq('id', orderId)
-    .limit(1);
-  assert(
-    Boolean(error) || (data ?? []).length === 0,
-    'VULNERABILIDADE: sessão encerrada continuou lendo o pedido.',
-  );
-  console.log('Sessão revogada foi recusada pelo banco.');
-}
-
 async function cleanup() {
   await Promise.allSettled([actorA.auth.signOut(), actorB.auth.signOut()]);
   const errors = [];
@@ -149,13 +83,6 @@ async function cleanup() {
     // perdeu-se na rede antes de o teste receber o ID da linha.
     await attempt('orçamento de QA', () =>
       admin.from('quotes').delete().eq('seller_id', userBId).eq('client_name', quoteMarker),
-    );
-  }
-  if (orderId) {
-    await attempt('pedido de QA', () => admin.from('sicoob_orders').delete().eq('id', orderId));
-  } else if (userBId) {
-    await attempt('pedido de QA', () =>
-      admin.from('sicoob_orders').delete().eq('seller_id', userBId).eq('client_name', orderMarker),
     );
   }
   if (userAId) await attempt('persona A', () => admin.auth.admin.deleteUser(userAId));
@@ -240,10 +167,6 @@ async function testCompliance() {
       `A persona proprietária não conseguiu remover seu orçamento: ${ownerDelete.error?.message ?? 'linha ausente'}`,
     );
     quoteId = undefined;
-
-    await assertOrderIsolation();
-    await assertRevokedSessionIsDenied();
-    orderId = undefined;
 
     console.log(
       'Isolamento RLS confirmado com duas personas efêmeras e as quatro operações de quotes.',

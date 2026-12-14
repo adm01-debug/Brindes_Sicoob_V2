@@ -5,11 +5,8 @@
  * Sprint 3: também calcula deltas vs período anterior (90d atual vs 90d anteriores).
  */
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { useClientOrdersHistory } from "@/hooks/useClientOrdersHistory";
 import { isDemoClient } from "@/lib/bi/demoClient";
-import { resolveBICategory } from "@/lib/bi/categoryResolver";
 import { MOCK_CLIENT_STATS } from "@/lib/bi/mockData";
 
 export interface PeriodDelta {
@@ -76,90 +73,9 @@ function pctDelta(current: number, previous: number): number {
   return ((current - previous) / previous) * 100;
 }
 
-export interface ClientOrderItemRow {
-  order_id: string;
-  product_name: string | null;
-  quantity: number | null;
-  unit_price: number | null;
-}
-
-const CLIENT_ORDER_ITEMS_LIMIT = 2000;
-
-/**
- * Itens dos pedidos do cliente — fonte real da categoria principal.
- *
- * `topCategories` ficou vazio por muito tempo porque a categoria por PEDIDO
- * não estava sendo lida (só `orders`, sem os itens). Sai do mesmo par
- * `orders` → `order_items` que `useClientTopProducts` já usa, e a policy
- * `order_items_select_scope` cobre o mesmo escopo do pedido, então a RLS não
- * esconde item de pedido que o vendedor já enxerga.
- */
-function useClientOrderItems(clientId?: string) {
-  return useQuery<ClientOrderItemRow[]>({
-    queryKey: ["client-order-items-for-category", clientId],
-    enabled: !!clientId,
-    staleTime: 5 * 60 * 1000,
-    queryFn: async () => {
-      if (!clientId) return [];
-      const { data: orders, error: ordersError } = await supabase
-        // rls-allow: filtrado por client_id; RLS aplica seller scope
-        .from("orders")
-        .select("id")
-        .eq("client_id", clientId);
-      if (ordersError) throw ordersError;
-      if (!orders?.length) return [];
-
-      const { data: items, error: itemsError } = await supabase
-        .from("order_items")
-        .select("order_id, product_name, quantity, unit_price")
-        .in("order_id", orders.map((order) => order.id))
-        .limit(CLIENT_ORDER_ITEMS_LIMIT);
-      if (itemsError) throw itemsError;
-
-      return (items ?? []) as ClientOrderItemRow[];
-    },
-  });
-}
-
-/**
- * Dobra os itens de pedido em categorias reais do cliente.
- *
- * A categoria sai de `resolveBICategory` (fonte única do BI), nunca de lista
- * fixa: assim o rótulo que aparece em `ClientCategoryRadar` é o mesmo usado no
- * resto do módulo. Pedido sem item não produz categoria — ausência de dado não
- * vira "Outros".
- */
-export function calculateTopCategories(
-  items: ClientOrderItemRow[],
-): Array<{ category: string; count: number; revenue: number }> {
-  const byCategory = new Map<string, { category: string; count: number; revenue: number }>();
-
-  for (const item of items) {
-    const name = item.product_name?.trim();
-    if (!name) continue;
-    const label = resolveBICategory(name).label;
-    const quantity = Number(item.quantity) || 0;
-    const revenue = quantity * (Number(item.unit_price) || 0);
-    const current = byCategory.get(label) ?? { category: label, count: 0, revenue: 0 };
-    current.count += quantity;
-    current.revenue += revenue;
-    byCategory.set(label, current);
-  }
-
-  return Array.from(byCategory.values())
-    .sort((a, b) => b.revenue - a.revenue || b.count - a.count)
-    .map((category) => ({ ...category, revenue: Math.round(category.revenue * 100) / 100 }));
-}
-
 export function useClientBI(clientId?: string): ClientBI {
   const demo = isDemoClient(clientId);
   const { data, isLoading, isError, error, refetch } = useClientOrdersHistory(demo ? undefined : clientId);
-  const orderItems = useClientOrderItems(demo ? undefined : clientId);
-
-  const topCategories = useMemo(
-    () => calculateTopCategories(orderItems.data ?? []),
-    [orderItems.data],
-  );
 
   return useMemo(() => {
     if (demo) {
@@ -261,13 +177,15 @@ export function useClientBI(clientId?: string): ClientBI {
       ordersCount: data.ordersCount,
       lastOrderDate: data.lastOrderAt,
       daysSinceLastOrder: daysSince,
-      // Nunca o conjunto simulado aqui: este é o caminho de DADO REAL
-      // (`isMock: false`), e a UI afirma "100% baseado em pedidos reais" quando
-      // ele roda (ClientCategoryRadar). Devolver MOCK_CLIENT_STATS.topCategories
+      // Vazio, não mock. Este é o caminho de DADO REAL (`isMock: false`), e a UI
+      // afirma "100% baseado em pedidos reais" quando ele roda
+      // (ClientCategoryRadar). Devolver MOCK_CLIENT_STATS.topCategories aqui
       // fazia `useClientsComparison.resolveTopCategory` eleger a MESMA categoria
-      // fictícia como principal para todo cliente real. A categoria agora sai dos
-      // itens dos pedidos do cliente e fica vazia quando ele ainda não tem item.
-      topCategories,
+      // fictícia como principal para todo cliente real. A categoria por pedido
+      // depende de order_items + categoria do produto, que este hook não lê:
+      // enquanto não ler, a lista fica vazia e quem consome cai no próximo
+      // fallback — que já existe e termina em `null`.
+      topCategories: [],
       recentOrders: (() => {
         const totals = valid.map((o) => o.total ?? 0).filter((t) => t > 0);
         const mean = totals.length > 0 ? totals.reduce((s, v) => s + v, 0) / totals.length : 0;
@@ -302,5 +220,5 @@ export function useClientBI(clientId?: string): ClientBI {
       error,
       refetch,
     };
-  }, [data, demo, error, isError, isLoading, refetch, topCategories]);
+  }, [data, demo, error, isError, isLoading, refetch]);
 }

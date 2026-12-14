@@ -2,7 +2,6 @@ import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts'
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { authorize } from '../_shared/authorize.ts';
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const DeviceInfoSchema = z.object({
   fingerprint: z.string().min(1).max(256),
@@ -28,10 +27,6 @@ function jsonRes(corsHeaders: Record<string, string>, body: unknown, status = 20
 Deno.serve(async (req: Request): Promise<Response> => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "detect-new-device", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
     return new Response(null, { headers: corsHeaders });
   }
 

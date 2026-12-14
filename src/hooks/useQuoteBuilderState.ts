@@ -3,54 +3,30 @@
  * Extrai toda a lógica de estado, cálculos e ações do QuoteBuilderPage.
  */
 
-import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
-import { useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
-import { useSellerDiscountLimits } from '@/hooks/useSellerDiscountLimits';
-import { useDiscountApproval } from '@/hooks/useDiscountApproval';
-import { format, addDays } from 'date-fns';
-import { toast } from 'sonner';
-import { validateQuoteForm, QUOTE_FIELD_LABELS } from '@/lib/validations';
-import {
-  useQuotes,
-  type Quote,
-  type QuoteItem,
-  type QuoteItemPersonalization,
-} from '@/hooks/quotes/useQuotes';
-import {
-  useQuoteTemplates,
-  type QuoteTemplate,
-  type QuoteTemplateItem,
-} from '@/hooks/useQuoteTemplates';
-import { useAuth } from '@/contexts/AuthContext';
-import { supabase } from '@/integrations/supabase/client';
-import { getPriceFreshness } from '@/utils/price-freshness';
-import type {
-  SelectedCompanyInfo,
-  SelectedContactInfo,
-} from '@/components/quotes/CompanyContactSelector';
-import type { ExternalVariantStock } from '@/hooks/useExternalVariantStock';
-import {
-  findMergeableQuoteItemIndex,
-  getQuoteItemVariantIdentity,
-} from '@/hooks/quotes/quoteVariantIdentity';
-import { buildQuoteDraftScope } from '@/lib/quotes/quote-draft-scope';
-import type { QuoteBuilderStep } from '@/components/quotes/QuoteBuilderStepper';
-import {
-  calculateQuoteTotals,
-  formatCurrency,
-  calculateItemTotal,
-  calculateItemPersonalizationTotal,
-} from '@/utils/quote-calculations';
-import type { Product, DiscountType, DeliveryMode } from '@/types/quote-builder';
-import { useQuoteProductSearch } from '@/hooks/quote/useQuoteProductSearch';
-import { useQuoteInitialization } from '@/hooks/quote/useQuoteInitialization';
-import { useProductsContextSafe } from '@/contexts/ProductsContext';
-import {
-  isQuoteCommerciallyEditable,
-  quoteStatusRequiresDraftReset,
-} from '@/lib/quote-status-config';
-import { autorizarSaida } from '@/lib/navigation/dirty-registry';
-import { esquecerChaveDeCriacao, lerOuCriarChaveDeCriacao } from '@/lib/quotes/quote-create-key';
+import { useState, useMemo, useCallback, useRef, useEffect } from "react";
+import { useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
+import { useSellerDiscountLimits } from "@/hooks/useSellerDiscountLimits";
+import { useDiscountApproval } from "@/hooks/useDiscountApproval";
+import { format, addDays } from "date-fns";
+import { toast } from "sonner";
+import { validateQuoteForm, QUOTE_FIELD_LABELS } from "@/lib/validations";
+import { useQuotes, type Quote, type QuoteItem, type QuoteItemPersonalization } from "@/hooks/quotes/useQuotes";
+import { useQuoteTemplates, type QuoteTemplate, type QuoteTemplateItem } from "@/hooks/useQuoteTemplates";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/integrations/supabase/client";
+import { getPriceFreshness } from "@/utils/price-freshness";
+import type { SelectedCompanyInfo, SelectedContactInfo } from "@/components/quotes/CompanyContactSelector";
+import type { ExternalVariantStock } from "@/hooks/useExternalVariantStock";
+import { findMergeableQuoteItemIndex, getQuoteItemVariantIdentity } from "@/hooks/quotes/quoteVariantIdentity";
+import { buildQuoteDraftScope } from "@/lib/quotes/quote-draft-scope";
+import type { QuoteBuilderStep } from "@/components/quotes/QuoteBuilderStepper";
+import { calculateQuoteTotals, formatCurrency, calculateItemTotal, calculateItemPersonalizationTotal } from "@/utils/quote-calculations";
+import type { Product, DiscountType, DeliveryMode } from "@/types/quote-builder";
+import { useQuoteProductSearch } from "@/hooks/quote/useQuoteProductSearch";
+import { useQuoteInitialization } from "@/hooks/quote/useQuoteInitialization";
+import { useProductsContextSafe } from "@/contexts/ProductsContext";
+import { isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset } from "@/lib/quote-status-config";
+import { autorizarSaida } from "@/lib/navigation/dirty-registry";
 
 export function validateBudgetForSubmission<T>(
   budget: T | null,
@@ -319,8 +295,6 @@ interface PersistQuoteParams {
   quoteData: Partial<Quote>;
   items: QuoteItem[];
   idempotencyKeyRef: { current: string | null };
-  /** Devolve a chave de criação que sobrevive à remontagem da tela. */
-  iniciarKeyRef: { current: () => string };
   createQuote: (
     quote: Partial<Quote>,
     items: QuoteItem[],
@@ -344,12 +318,7 @@ async function persistQuote(params: PersistQuoteParams): Promise<Quote | null> {
       expectedRowVersion,
     );
   }
-  // A chave é reutilizada enquanto a criação não é confirmada. Sem isso, uma
-  // queda de rede entre o INSERT no servidor e a resposta deixava o vendedor
-  // com "erro ao salvar" e a próxima tentativa criava um SEGUNDO orçamento.
-  // O `iniciarKeyRef` mantém a chave entre remontagens da tela: o `useRef`
-  // sozinho zera ao remontar e, por isso, a repetição escapava do replay.
-  params.idempotencyKeyRef.current ??= params.iniciarKeyRef.current();
+  params.idempotencyKeyRef.current ??= crypto.randomUUID();
   return params.createQuote(quoteData, items, params.idempotencyKeyRef.current);
 }
 
@@ -390,30 +359,30 @@ interface TransicaoAplicada {
 }
 
 type AcaoDaTransicao =
-  | { tipo: 'aprovar'; requested: number; allowed: number; notes?: string }
-  | { tipo: 'status'; status: Quote['status'] }
-  | { tipo: 'nada' };
+  | { tipo: "aprovar"; requested: number; allowed: number; notes?: string }
+  | { tipo: "status"; status: Quote["status"] }
+  | { tipo: "nada" };
 
 function decidirAcaoDaTransicao(
   params: TransitionQuoteParams,
   effectiveStatus: string,
 ): AcaoDaTransicao {
   if (
-    params.finalStatus === 'pending_approval' &&
+    params.finalStatus === "pending_approval" &&
     params.maxDiscountPercent !== null &&
     params.maxDiscountPercent !== undefined
   ) {
     return {
-      tipo: 'aprovar',
+      tipo: "aprovar",
       requested: params.realDiscountPercent,
       allowed: params.maxDiscountPercent,
       notes: params.sellerNotes,
     };
   }
   if (params.finalStatus !== effectiveStatus) {
-    return { tipo: 'status', status: params.finalStatus };
+    return { tipo: "status", status: params.finalStatus };
   }
-  return { tipo: 'nada' };
+  return { tipo: "nada" };
 }
 
 export async function applyQuoteTransition(
@@ -426,22 +395,22 @@ export async function applyQuoteTransition(
   let statusVigente: string | null = null;
   let effectiveStatus = params.persistedStatus;
   if (quoteStatusRequiresDraftReset(effectiveStatus)) {
-    const reopened = await params.updateQuoteStatus(quoteId, 'draft');
+    const reopened = await params.updateQuoteStatus(quoteId, "draft");
     if (!reopened) return { aplicada: false, saltosDeVersao, statusVigente };
-    effectiveStatus = 'draft';
+    effectiveStatus = "draft";
     saltosDeVersao = 1;
-    statusVigente = 'draft';
+    statusVigente = "draft";
   }
 
   const acao = decidirAcaoDaTransicao(params, effectiveStatus);
-  if (acao.tipo === 'nada') return { aplicada: true, saltosDeVersao, statusVigente };
+  if (acao.tipo === "nada") return { aplicada: true, saltosDeVersao, statusVigente };
 
   const aplicada =
-    acao.tipo === 'aprovar'
+    acao.tipo === "aprovar"
       ? await params.requestApproval(quoteId, acao.requested, acao.allowed, acao.notes)
       : await params.updateQuoteStatus(quoteId, acao.status);
 
-  const statusAlcancado = acao.tipo === 'aprovar' ? 'pending_approval' : acao.status;
+  const statusAlcancado = acao.tipo === "aprovar" ? "pending_approval" : acao.status;
   return {
     aplicada,
     saltosDeVersao: aplicada ? saltosDeVersao + 1 : saltosDeVersao,
@@ -569,19 +538,14 @@ export function useQuoteBuilderState() {
   const [activeItemIndex, setActiveItemIndex] = useState<number | null>(null);
   const [selectedItemIndexes, setSelectedItemIndexes] = useState<Set<number>>(new Set());
   const createIdempotencyKeyRef = useRef<string | null>(null);
-  // Escopo lido por ref para a função de chave não recriar a cada render.
-  const escopoDaChaveRef = useRef<string | null>(null);
-  const iniciarChaveDeCriacaoRef = useRef<{ current: () => string }>({
-    current: () => lerOuCriarChaveDeCriacao(escopoDaChaveRef.current),
-  });
   const setClientIdIfEmpty = useCallback((suggestedClientId: string) => {
-    setClientId((current) => (current.trim() ? current : suggestedClientId));
+    setClientId((current) => current.trim() ? current : suggestedClientId);
   }, []);
   const setItemsIfEmpty = useCallback((suggestedItems: QuoteItem[]) => {
-    setItems((current) => (current.length > 0 ? current : suggestedItems));
+    setItems((current) => current.length > 0 ? current : suggestedItems);
   }, []);
   const setActiveItemIndexIfUnset = useCallback((index: number) => {
-    setActiveItemIndex((current) => (current === null ? index : current));
+    setActiveItemIndex((current) => current === null ? index : current);
   }, []);
 
   // ── Modular Hooks ──
@@ -993,7 +957,6 @@ export function useQuoteBuilderState() {
         quoteData,
         items,
         idempotencyKeyRef: createIdempotencyKeyRef,
-        iniciarKeyRef: { current: iniciarChaveDeCriacaoRef.current.current },
         createQuote,
         updateQuote,
       });
@@ -1006,10 +969,6 @@ export function useQuoteBuilderState() {
       // "alterações não salvas" ao sair de um orçamento que acabara de salvar.
       setBaselineSalvo(submittedFormSnapshot);
       createIdempotencyKeyRef.current = null;
-      // Criação confirmada: a chave do escopo não protege mais nada e, se
-      // ficasse, a PRÓXIMA criação de orçamento seria recusada como repetição
-      // da anterior e devolveria o orçamento já existente.
-      if (!isEditMode) esquecerChaveDeCriacao(escopoDaChaveRef.current);
       const transicao = await applyQuoteTransition({
         quote: result,
         finalStatus,
@@ -1021,8 +980,7 @@ export function useQuoteBuilderState() {
         updateQuoteStatus,
       });
       completeQuoteSave({
-        haEdicaoPosteriorAoEnvio: () =>
-          JSON.stringify(formSnapshotRef.current) !== submittedFormSnapshot,
+        haEdicaoPosteriorAoEnvio: () => JSON.stringify(formSnapshotRef.current) !== submittedFormSnapshot,
         result,
         isEditMode,
         expectedRowVersion,
@@ -1076,12 +1034,8 @@ export function useQuoteBuilderState() {
     [profile?.cooperativa_id, profile?.pa_id, user?.id],
   );
 
-  escopoDaChaveRef.current = draftScopeId;
-
   return {
     navigate, quoteId, isEditMode, loadingQuote, quoteLoadError, hasUnsavedData, user, draftScopeId,
-    /** O formulário bate com o que o servidor confirmou no último salvamento. */
-    salvoNoServidor: baselineSalvo !== null && !hasUnsavedData,
     clientId, setClientId, contactId, setContactId,
     companyInfo, setCompanyInfo, contactInfo, setContactInfo,
     validityDays, setValidityDays, validUntil, setValidUntil,

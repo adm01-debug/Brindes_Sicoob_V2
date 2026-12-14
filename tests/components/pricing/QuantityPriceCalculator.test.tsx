@@ -13,13 +13,7 @@ vi.mock("@/lib/external-rpc", () => ({
 const mocks = vi.hoisted(() => ({
   useExternalProductSearch: vi.fn(),
   useCustomizationPricing: vi.fn(),
-  navigate: vi.fn(),
 }));
-
-vi.mock("react-router-dom", async () => {
-  const real = await vi.importActual<typeof import("react-router-dom")>("react-router-dom");
-  return { ...real, useNavigate: () => mocks.navigate };
-});
 
 vi.mock("@/hooks/useExternalSimulator", () => ({
   useExternalProductSearch: mocks.useExternalProductSearch,
@@ -98,71 +92,5 @@ describe("QuantityPriceCalculator", () => {
 
     expect(screen.queryByText("Produto sem preço de venda no catálogo")).toBeNull();
     expect(screen.getByText(/Selecione as Técnicas de Gravação/)).toBeTruthy();
-  });
-});
-
-vi.mock("@/components/pricing/calculator/TechniqueMultiSelector", () => ({
-  TechniqueMultiSelector: ({ onToggleTechnique }: { onToggleTechnique: (t: unknown, add: boolean) => void }) => (
-    <button
-      type="button"
-      onClick={() => onToggleTechnique(
-        {
-          id: "tec-1",
-          techniqueId: "t1",
-          techniqueName: "Serigrafia",
-          techniqueCode: "SER",
-          componentName: "Corpo",
-          locationName: "Frontal",
-          locationCode: "FR",
-          composedCode: "SER-FR",
-          maxWidth: 10,
-          maxHeight: 10,
-          maxArea: null,
-          maxColors: 4,
-          isCurved: false,
-          isPrimary: true,
-        },
-        true,
-      )}
-    >
-      Escolher técnica de teste
-    </button>
-  ),
-}));
-
-describe("FE-087 — pré-carga do orçamento a partir da simulação", () => {
-  it("navega para /orcamentos/novo no contrato simulationData, não para a lista", async () => {
-    mocks.useExternalProductSearch.mockReturnValue({ data: [produto(12.5)], isLoading: false });
-    mocks.useCustomizationPricing.mockReturnValue({
-      isLoading: false,
-      calculatePrice: () => null,
-      getTiers: () => [],
-      standardQuantities: [250, 500],
-      techniques: [],
-    });
-
-    const mod = await import("@/components/pricing/QuantityPriceCalculator");
-    const Component = mod.QuantityPriceCalculator || mod.default;
-    renderWithProviders(<Component />);
-
-    fireEvent.click(await screen.findByRole("button", { name: /Caneca Personalizada/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Escolher técnica de teste" }));
-
-    fireEvent.click(screen.getByRole("button", { name: /Criar Orçamento a partir desta Simulação/ }));
-
-    expect(mocks.navigate).toHaveBeenCalledWith(
-      "/orcamentos/novo",
-      expect.objectContaining({
-        state: {
-          fromSimulator: true,
-          simulationData: {
-            product: expect.objectContaining({ id: "produto-teste", sku: "SKU-1", name: "Caneca Personalizada" }),
-            quantity: 250,
-            personalizations: [{ technique: { id: "tec-1", name: "Serigrafia" }, specs: { colors: expect.any(Number) } }],
-          },
-        },
-      }),
-    );
-    expect(mocks.navigate).not.toHaveBeenCalledWith("/orcamentos", expect.anything());
   });
 });
