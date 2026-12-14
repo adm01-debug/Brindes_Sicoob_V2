@@ -1,0 +1,87 @@
+# Compara o schema real da producao com `supabase/schema-baseline.sql` versionado.
+#
+# Por que existe: `supabase/migrations/` nao reconstroi sozinho a producao — o repositorio
+# carrega passivo historico de ledger (parte do banco foi aplicada fora do repo). O
+# `schema-baseline.sql` fecha essa lacuna (restaura o schema `public` num projeto vazio), mas
+# nenhum workflow rodava o `--check`, entao a deriva entre banco e repositorio passava muda.
+# Medido em 13/12/2026: 268 tabelas x baseline desatualizado — `quotes` ja tinha
+# `bitrix_sync_status` (EDG-12), `assert_sicoob_brand_actor` e `claim_inbound_webhook_events`,
+# nada disso no arquivo versionado.
+#
+# Fecha DB-01/PLC-24 no que e automatizavel: o `--check` passa a rodar semanalmente e no
+# dispatch. O que sobra de DB-01/PLC-24 e a curadoria semantica, arquivo a arquivo, das
+# migrations fora do ledger — isso exige prova por arquivo e nao vira gate.
+#
+# Leitura pura no banco (pg_dump --schema-only), nada e escrito.
+# Secrets: SUPABASE_DB_URL (environment `construction`, mesmo padrao do contexto.yml).
+name: Schema baseline drift
+
+on:
+  schedule:
+    - cron: '17 7 * * 2' # terca 07:17 UTC (04:17 BRT), minuto e dia livres no repo
+  workflow_dispatch:
+
+concurrency:
+  group: schema-baseline-drift
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  drift-check:
+    # O job le o banco de producao; dispatch so executa codigo da main.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: construction
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # O servidor oficial roda PostgreSQL 17. O postgresql-client do runner e 16, e o
+      # script exige pg_dump da mesma major (pg_dump anterior aborta).
+      - name: Instalar pg_dump 17
+        run: |
+          if [ -x /usr/lib/postgresql/17/bin/pg_dump ]; then exit 0; fi
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+            -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends postgresql-client-17
+
+      - name: Conferir secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo "::warning::Secret SUPABASE_DB_URL nao configurado — check de deriva pulado (ver docs/execucao/db01-schema-baseline-2026-12-12.md)"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Comparar producao contra o baseline versionado
+        if: env.SKIP != '1'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: node scripts/db/dump-schema-baseline.mjs --check
+
+      - name: Explicar a falha
+        if: failure() && env.SKIP != '1'
+        run: |
+          echo "::error::A producao divergiu de supabase/schema-baseline.sql."
+          echo "Regenere com: SUPABASE_DB_URL=... node scripts/db/dump-schema-baseline.mjs"
+          echo "Revise o diff (migration nova aplicada sem reextrair o baseline?) e commite."

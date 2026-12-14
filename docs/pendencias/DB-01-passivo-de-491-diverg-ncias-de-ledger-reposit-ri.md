@@ -111,3 +111,26 @@ classificar individualmente os ~460 arquivos; mover para `migrations_archive/` o
 - Nao fecha sozinho: reduzir as 447 exige curadoria por cluster (mover superadas para
   `migrations_archive/`, registrar efeito comprovado via `migration repair` auditado), trabalho
   que depende da mesma decisao de fluxo.
+
+## Gate automatizado de deriva de schema (ligado em 13/12/2026)
+
+A parte de DB-01/PLC-24 que era só falta de fiação está fechada: o `--check` de
+`scripts/db/dump-schema-baseline.mjs` passou a rodar no `.github/workflows/schema-baseline-drift.yml`
+(terça 07:17 UTC + `workflow_dispatch`, environment `construction`, secret `SUPABASE_DB_URL`).
+
+Primeira execução pegou deriva real de 1745 linhas entre produção e o baseline versionado, toda já
+coberta por migrations no repositório: `quotes.bitrix_sync_status` e as 3 colunas de retry
+(EDG-12), `assert_sicoob_brand_actor`, `claim_inbound_webhook_events`, corpos novos de
+`pa_budget_close_competence` e `create_sicoob_order_artwork_version` e o índice
+`ux_sicoob_order_artwork_latest`. O `schema-baseline.sql` foi reextraído e o `--check` agora
+responde `Baseline em sincronia`.
+
+Também foi corrigido o `findPgDump()`: ele escolhia o pg_dump de maior major instalado (19 nesta
+máquina) enquanto o servidor é 17, e dump de major superior produz arquivo diferente sem mudança de
+schema — o gate acusaria deriva permanente. Agora lê `SHOW server_version_num` e usa a major do
+servidor. Medido: dump 17 e 19 contra o servidor 17 saíram idênticos, e duas execuções seguidas do
+script geram o mesmo arquivo.
+
+O que continua aberto nesta pendência é só a curadoria semântica, arquivo a arquivo, das ~460
+migrations fora do ledger: exige provar o efeito no banco antes de mover para `migrations_archive/`,
+e o objetivo de reconstrução já está garantido pelo `schema-baseline.sql`.
