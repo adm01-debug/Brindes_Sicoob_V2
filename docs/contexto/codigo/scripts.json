@@ -260,7 +260,7 @@
   {
    "arquivo": "scripts/check-edge-structured-logging.mjs",
    "descricao": "* check-edge-structured-logging.mjs",
-   "linhas": 143,
+   "linhas": 121,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -591,7 +591,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2571,
+   "linhas": 2575,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",

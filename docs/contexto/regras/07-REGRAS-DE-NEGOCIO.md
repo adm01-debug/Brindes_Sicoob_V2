@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94932e85ed` · branch `main` · 2026-12-14 15:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44049c877b` · branch `main` · 2026-12-14 15:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -838,6 +838,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_inbound_webhook_events_handler_status | BEFORE INSERT OR UPDATE OF PROCESSED, HANDLER_STATUS | `inbound_webhook_events` | `inbound_webhook_events_status_do_handler` |  |
 | trg_art_attachment_version | BEFORE INSERT | `art_file_attachments` | `set_art_attachment_version` |  |
 | zzzz_quote_respects_pa_alcada | BEFORE INSERT OR UPDATE OF TOTAL, STATUS | `quotes` | `quote_respects_pa_alcada` |  |
+| zzzz_quote_campaign_ativa | BEFORE INSERT OR UPDATE OF CAMPAIGN_ID | `quotes` | `quote_campaign_ativa` |  |
+| zzzz_sicoob_order_campaign_from_quote | BEFORE INSERT | `sicoob_orders` | `sicoob_order_campaign_from_quote` |  |
 | tr_protect_sicoob_order_artwork_version | BEFORE UPDATE OR DELETE | `sicoob_order_artwork_versions` | `protect_sicoob_order_artwork_version` |  |
 | tr_require_sicoob_artwork_before_production | BEFORE UPDATE OF STATUS | `sicoob_orders` | `require_sicoob_artwork_before_production` |  |
 
@@ -938,6 +940,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `review_art_attachment` | esta arte não está vinculada a um item de proposta | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
 | `review_art_attachment` | sem permissão para revisar esta arte | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
 | `sicoob_budget_close_blockers` | Sem permissao para conferir os bloqueios da verba do PA %. | `supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql` |
+| `quote_campaign_ativa` | Campanha % não encontrada. | `supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql` |
+| `quote_campaign_ativa` | Campanha % está % e não aceita novos orçamentos. | `supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/schema-baseline.sql` |
@@ -5300,6 +5304,7 @@ _nenhum item encontrado_
 | `BRAZIL_COUNTRY_CODE` | `"55"` | `src/components/products/share/whatsapp.ts` |
 | `MAX_MARKUP` | `50` | `src/components/quote/NegotiationMarkupCard.tsx` |
 | `CONFLICT_MESSAGE_FRAGMENT` | `'alterado em outra aba'` | `src/components/quotes/QuoteAutoSave.tsx` |
+| `SEM_CAMPANHA` | `'sem-campanha'` | `src/components/quotes/QuoteCampaignField.tsx` |
 | `COMPANY_PAGE_SIZE` | `100` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `COMPANY_MAX_PAGES` | `5` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `MAX_ENTRIES` | `50` | `src/components/search/searchCache.ts` |
@@ -5430,8 +5435,7 @@ _nenhum item encontrado_
 | `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
-| `STEP_UP_VERIFY_FUNCTION` | `"step-up-verify"` | `src/hooks/useStepUpAuth.ts` |
-| … +358 linhas — lista completa em `context.json` | | |
+| … +359 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5737,7 +5741,7 @@ _nenhum item encontrado_
 | `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
 | `export const FULL_SCOPE_MAX_TTL_MS = 180 * 24 * 60 * 60 * 1000;` | `supabase/functions/_shared/mcp-scopes.ts` |
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
-| … +147 linhas — lista completa em `context.json` | |
+| … +148 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6305,7 +6309,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9033 testes em 1045 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9041 testes em 1047 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6609,7 +6613,7 @@ _nenhum item encontrado_
 | `tests/hooks/useUrlState.test.tsx` | 9 | useUrlState · retorna defaultValue quando param ausente · lê valor do param da URL · setValue atualiza para valor não-default … |
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
-| … +745 linhas — lista completa em `context.json` | | |
+| … +747 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7122,4 +7126,4 @@ _nenhum item encontrado_
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
 | usuário (abrir, baixar PDF, compartilhar link) não pode ser interrompida. | `src/hooks/useQuoteAccessLog.ts` |
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
-| … +569 linhas — lista completa em `context.json` | |
+| … +570 linhas — lista completa em `context.json` | |

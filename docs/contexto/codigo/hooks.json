@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 437,
+ "total": 438,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -3504,11 +3504,33 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/quote/useQuoteCampaign.ts",
+   "hooks_exportados": [
+    "useQuoteCampaign"
+   ],
+   "linhas": 41,
+   "dominio": "hooks/quote",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/quotes/QuoteCampaignField.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
    "hooks_exportados": [
     "useQuoteInitialization"
    ],
-   "linhas": 476,
+   "linhas": 478,
    "dominio": "hooks/quote",
    "tabelas": [],
    "rpcs": [],
@@ -8574,7 +8596,7 @@
    "hooks_exportados": [
     "useQuoteBuilderState"
    ],
-   "linhas": 1214,
+   "linhas": 1220,
    "dominio": "hooks",
    "tabelas": [
     "pa_budgets"
@@ -8885,8 +8907,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
+    "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
     "src/components/kit-builder/KitBuilderHeader.tsx",
     "src/components/layout/sidebar/SidebarNavGroup.tsx",
     "src/components/quotes/QuoteKanbanBoard.tsx",

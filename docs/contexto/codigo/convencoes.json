@@ -6,12 +6,12 @@
    "src/pages (147)"
   ],
   "componentes": [
-   "src/components (1061)",
+   "src/components (1062)",
    "src/pages (179)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (324)",
+   "src/hooks (325)",
    "src/components (68)",
    "src/pages (25)"
   ],
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (978)",
+   "tests/ (980)",
    "e2e/ (159)",
    "outro (64)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1253)"
+  ".tsx (1254)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(edge): rate limit na pre-login-ip-check e guarda de CSP no cron (PLC-38/PLC-39) (#1048)",
-   "feat(adm03): newsletter no site e disparo por campanha (recupera #1037) (#1049)",
-   "fix(db): liga o gate de deriva do schema e reextrai o baseline (DB-01/PLC-24) (#1043)",
-   "chore(ci): recupera verificador do inventario de segredos (EDG-54) (#1046)",
-   "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)"
+   "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)",
+   "feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)",
+   "fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)",
+   "fix: restringe market-intelligence-insights a supervisor/dev (#1055)",
+   "fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

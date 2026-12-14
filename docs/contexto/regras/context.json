@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "94932e85ed8fa37ea7c5f0de2c80690ffa3375a6",
+  "sha": "44049c877bdd845283251192a8192445916c7fef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 15:13 UTC",
-  "files_total": 6050,
-  "code_files": 4526,
-  "code_lines": 660420
+  "generated_at": "2026-12-14 15:53 UTC",
+  "files_total": 6058,
+  "code_files": 4532,
+  "code_lines": 661441
  },
  "version": "1.3.2",
- "facts_hash": "4117ca2eabc5d0d8",
+ "facts_hash": "84fab84f17fc9b4d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -415,9 +415,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1806,
-   ".tsx": 1682,
-   ".sql": 818,
+   ".ts": 1809,
+   ".tsx": 1683,
+   ".sql": 820,
    ".mjs": 179,
    ".py": 76,
    ".cjs": 10,
@@ -39089,6 +39089,24 @@
     "src": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql"
    },
    {
+    "name": "zzzz_quote_campaign_ativa",
+    "when": "BEFORE INSERT OR UPDATE OF CAMPAIGN_ID",
+    "table": "quotes",
+    "function": "quote_campaign_ativa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
+    "name": "zzzz_sicoob_order_campaign_from_quote",
+    "when": "BEFORE INSERT",
+    "table": "sicoob_orders",
+    "function": "sicoob_order_campaign_from_quote",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
     "name": "tr_protect_sicoob_order_artwork_version",
     "when": "BEFORE UPDATE OR DELETE",
     "table": "sicoob_order_artwork_versions",
@@ -43722,10 +43740,10 @@
     ]
    },
    "save_quote_atomic": {
-    "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid DEFAULT NULL, p_expected_row_version integer DEFAULT NULL, p_history jsonb DEFAULT '[]'::jsonb",
+    "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid DEFAULT NULL::uuid, p_expected_row_version integer DEFAULT NULL::integer, p_history jsonb DEFAULT '[]'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_quote public.quotes%ROWTYPE; v_item jsonb; v_personalization jsonb; v_history_entry jsonb; v_ordinal bigint; v_item_id uuid; v_organization_id uuid; v_status text; v_quantity integer; v_personalized_quantity integer; v_unit_price numeric; v_unit_cost numeric; v_setup_cost numeric; v_personalization_unit_cost numeric; v_personalization_total numeric; v_real_subtotal numeric := 0; v_total_cost numeric := 0; v_markup numeric; v_subtotal numeric; v_discount_percent numeric; v_discount_amount numeric; v_shipping_cost numeric; v_total numeric; v_action text; v_description text; v_declared_item_ids uuid[]; v_seen_item_ids uuid[] := '{}'::uuid[]; v_pending_de …",
@@ -46318,6 +46336,37 @@
      "v_competence",
      "v_limit",
      "v_pa_id"
+    ]
+   },
+   "quote_campaign_ativa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NEW.campaign_id IS NULL THEN RETURN NEW; END IF; SELECT c.status INTO v_status FROM public.sicoob_campaigns c WHERE c.id = NEW.campaign_id; IF v_status IS NULL THEN RAISE EXCEPTION 'Campanha % não encontrada.', NEW.campaign_id USING ERRCODE = '23503'; END IF; IF v_status NOT IN ('ativa', 'rascunho') THEN RAISE EXCEPTION 'Campanha % está % e não aceita novos orçamentos.', NEW.campaign_id, v_status USING ERRCODE = '23514'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Campanha % não encontrada.",
+     "Campanha % está % e não aceita novos orçamentos."
+    ],
+    "tables": [
+     "sicoob_campaigns",
+     "v_status"
+    ]
+   },
+   "sicoob_order_campaign_from_quote": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.campaign_id IS NULL AND NEW.source_quote_id IS NOT NULL THEN SELECT q.campaign_id INTO NEW.campaign_id FROM public.quotes q WHERE q.id = NEW.source_quote_id; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "quotes"
     ]
    },
    "sicoob_register_incident_item_outcome": {
@@ -51993,6 +52042,14 @@
     "src": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql"
    },
    {
+    "name": "quotes_campaign_idx",
+    "table": "quotes",
+    "columns": "campaign_id",
+    "unique": false,
+    "where": "WHERE campaign_id IS NOT NULL",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
     "name": "sicoob_item_incident_outcomes_order_idx",
     "table": "sicoob_order_item_incident_outcomes",
     "columns": "order_id, order_item_id",
@@ -52879,6 +52936,8 @@
    "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
    "supabase/migrations/20261212310000_kit_share_snapshot.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+   "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
+   "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
    "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
@@ -62234,6 +62293,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "ensure_admin_audit_log_partitions",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "ensure_admin_audit_log_partitions",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "set_art_attachment_version",
     "objkind": "function",
@@ -62874,6 +62949,16 @@
     "function": "sicoob_budget_close_blockers",
     "msg": "Sem permissao para conferir os bloqueios da verba do PA %.",
     "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "function": "quote_campaign_ativa",
+    "msg": "Campanha % não encontrada.",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
+    "function": "quote_campaign_ativa",
+    "msg": "Campanha % está % e não aceita novos orçamentos.",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -63594,6 +63679,7 @@
    "column:art_file_attachments.spec_snapshot": "PLB-18: copia congelada de quote_item_personalizations no momento do envio, para comparar com a especificacao atual.",
    "column:kit_share_tokens.snapshot": "Composicao congelada do kit apresentada ao cliente (payload publico, sem custo nem SKU). NULL nos links gerados antes de 12/12/2026.",
    "column:kit_share_tokens.snapshot_version": "Versao do formato de public.kit_share_tokens.snapshot; NULL quando o link le o kit ao vivo.",
+   "column:quotes.campaign_id": "PLB-13/SIC-031: campanha institucional a que o orçamento pertence (opcional). Propaga ao pedido na conversão.",
    "table:sicoob_order_item_incident_outcomes": "PLB-27: desfecho da ocorrencia por item do pedido (reposicao, coleta, credito, reembolso ou sem acao).",
    "column:sicoob_order_item_incident_outcomes.valor_afetado": "Valor do item proporcional a quantidade afetada. Nao altera sicoob_orders.total_amount: pedido confirmado tem verba consumida e total congelado."
   },
@@ -63791,6 +63877,7 @@
      "profiles",
      "quote_items",
      "quotes",
+     "role_permissions",
      "seller_cart_items",
      "seller_carts",
      "system_settings",
@@ -63806,7 +63893,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 127
+    "deps_count": 128
    },
    {
     "path": "",
@@ -65020,6 +65107,7 @@
      "seller_cart_items",
      "seller_carts",
      "seller_discount_limits",
+     "sicoob_campaigns",
      "sicoob_order_comments",
      "sicoob_order_item_logs",
      "sicoob_order_items",
@@ -65056,7 +65144,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 188
+    "deps_count": 191
    },
    {
     "path": "",
@@ -66573,7 +66661,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "build-tag: 2026-04-16-fix-nonneg",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "No JSON object/array found in AI response"
     ],
@@ -66620,7 +66708,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI gateway error: ${aiResponse.status}",
      "Empty image body",
@@ -66669,7 +66757,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66695,7 +66783,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "BI_SHARE_SECRET is not configured",
      "Method not allowed"
@@ -66784,7 +66872,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66804,7 +66892,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66821,7 +66909,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "Rotina legada desativada: o catálogo externo permite somente consulta.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66842,7 +66930,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66867,7 +66955,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge function: collections-public-react Recebe reactions anônimas (👍 ❤️ 🔥 💡) em itens de coleções públicas compartilhadas.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66894,7 +66982,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66915,7 +67003,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66937,7 +67025,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66964,7 +67052,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66988,7 +67076,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge function: comparisons-public-react Reactions anônimas (👍 ❤️ 🔥 💡) em itens de comparações públicas compartilhadas.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67039,7 +67127,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67066,7 +67154,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [
      "notifyAdmins"
@@ -67090,7 +67178,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "supabase/functions/connections-hub-audit/index.ts Auditoria automatizada do Connections Hub — admin-only Verifica: tabelas, edge functions, cron jobs, triggers e calcula score 0-10.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67122,7 +67210,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "Search requires a column or a non-empty columns list"
     ],
@@ -67154,7 +67242,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67203,7 +67291,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67249,7 +67337,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67271,7 +67359,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "ELEVENLABS_API_KEY is not configured"
     ],
@@ -67295,7 +67383,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "ELEVENLABS_API_KEY is not configured"
     ],
@@ -67355,7 +67443,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI Gateway error: ${response.status}",
      "LOVABLE_API_KEY não está configurada"
@@ -67402,7 +67490,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "supabase/functions/external-db-bridge/index.ts Lean orchestrator — delegates config, aliases, telemetry and cache to shared modules.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67448,7 +67536,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge function: favorites-public-react Recebe reactions anônimas (👍 ❤️ 🔥 💡) em itens de listas públicas compartilhadas. - Sem JWT obrigatório (rota pública). - Valida token de lista + expiração. - Rate limit 5 req/min/IP via bot_detection_log. - Hash do IP (não armazena IP cru).",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67474,7 +67562,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67499,7 +67587,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67522,7 +67610,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge function: full-op-diagnostics ---------------------------------------------------------------------------- Diagnóstico read-only das 4 verificações server-side que governam operações \"full\" sobre chaves MCP: 1. is_dev(uid) — usuário tem o papel `dev`? 2. can_grant_mcp_full(uid) — usuário pode e …",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67545,7 +67633,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI Gateway error: ${response.status}",
      "LOVABLE_API_KEY is not configured",
@@ -67572,7 +67660,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI error: ${response.status}",
      "Falha ao processar resposta da IA",
@@ -67594,7 +67682,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "Rotina legada desativada: a geração de mockups por IA foi consolidada em `generate-mockup` (Nano Banana ficou sem chamador em src/ após a migração). Mantido como stub 410 para não deixar a rota virar 404 silencioso.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67620,7 +67708,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI Gateway error: ${response.status}",
      "LOVABLE_API_KEY is not configured",
@@ -67647,7 +67735,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI gateway error",
      "LOVABLE_API_KEY not configured",
@@ -67692,7 +67780,7 @@
      "https://ipwho.is/${ip}"
     ],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: adotado o logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67721,7 +67809,7 @@
      "https://api.github.com/user"
     ],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67782,7 +67870,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67827,7 +67915,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67850,7 +67938,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67879,7 +67967,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -67953,7 +68041,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI response did not contain JSON",
      "AI response missing content",
@@ -67984,7 +68072,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [
@@ -68017,7 +68105,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68041,7 +68129,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68065,7 +68153,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68113,7 +68201,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68137,7 +68225,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68380,7 +68468,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "Agendamento nao encontrado para confirmar o envio."
     ],
@@ -68399,7 +68487,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "O catálogo canônico é externo e somente de leitura neste portal. Mantém resposta explícita para integrações antigas, sem ler segredos ou gravar produtos.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68476,7 +68564,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "quote-followup-reminders Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias ainda não foram visualizados pelo cliente. Idempotente por dia (não duplica). EDG-25: a versão anterior gravava `is_sent: true` em `follow_up_reminders` e não avisava ninguém - o vendedor ficava sem lembr …",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68642,7 +68730,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "supabase/functions/rls-integration-tests/index.ts Testes de integração de RLS: simula vendedor e admin executando SELECT/INSERT/UPDATE/DELETE em registros próprios e de terceiros. Apenas dev/admin podem invocar. Usa service role para setup/teardown e clientes autenticados (anon + JWT por usuário) pa …",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "createUser(${email}): ${error.message}",
      "signIn(${email}): ${error.message}"
@@ -68666,7 +68754,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68717,7 +68805,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68769,7 +68857,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI gateway error: ${aiResponse.status}",
      "LOVABLE_API_KEY is not configured"
@@ -68843,7 +68931,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -68873,7 +68961,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "Agendamento nao encontrado para confirmar o envio."
     ],
@@ -69213,7 +69301,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -69306,7 +69394,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -69350,7 +69438,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: adotado o logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -69375,7 +69463,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "AI analysis failed: ${errorText}",
      "LOVABLE_API_KEY is not configured",
@@ -69402,7 +69490,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [
      "LOVABLE_API_KEY is not configured"
     ],
@@ -69456,7 +69544,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "webhook-dispatcher: dispatches an event to all active outbound_webhooks subscribed to that event. HMAC signs payload with webhook secret. Retries with backoff and logs each attempt to webhook_deliveries. Called publicly from DB triggers (no JWT) — but only acts on events declared in outbound_webhook …",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -69480,7 +69568,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "webhook-inbound: receives external webhooks at /webhook-inbound?slug=<slug> Validates HMAC signature using the secret stored in env (referenced by the endpoint row), records every event in inbound_webhook_events.",
+    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -71501,7 +71589,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1455,
+  "components_count": 1456,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -72086,6 +72174,10 @@
    {
     "name": "useOrders",
     "file": "src/hooks/orders/useOrders.ts"
+   },
+   {
+    "name": "useQuoteCampaign",
+    "file": "src/hooks/quote/useQuoteCampaign.ts"
    },
    {
     "name": "useQuoteInitialization",
@@ -74080,7 +74172,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1296,
+   "lines": 1303,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -74416,7 +74508,7 @@
   {
    "module": "scripts",
    "files": 190,
-   "lines": 45334,
+   "lines": 45316,
    "tables": [
     "a",
     "admin_audit_log",
@@ -74651,8 +74743,8 @@
   },
   {
    "module": "src/components",
-   "files": 1201,
-   "lines": 182602,
+   "files": 1202,
+   "lines": 182666,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75005,8 +75097,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 350,
-   "lines": 53455,
+   "files": 351,
+   "lines": 53518,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -75480,7 +75572,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 59034,
+   "lines": 59044,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -75972,7 +76064,7 @@
   {
    "module": "src/types",
    "files": 28,
-   "lines": 4107,
+   "lines": 4109,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -76169,7 +76261,7 @@
   {
    "module": "supabase/functions",
    "files": 271,
-   "lines": 46262,
+   "lines": 46472,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76442,8 +76534,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 722,
-   "lines": 69084,
+   "files": 724,
+   "lines": 69695,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -76560,8 +76652,8 @@
   },
   {
    "module": "tests",
-   "files": 1002,
-   "lines": 120201,
+   "files": 1004,
+   "lines": 120273,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -94450,6 +94542,10 @@
     "text": "apenas `workspace_notifications`."
    },
    {
+    "file": "src/hooks/quote/useQuoteCampaign.ts",
+    "text": "Campanha é vínculo opcional: falha aqui não pode travar o orçamento."
+   },
+   {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "text": "validação. O contato fica vazio até seleção real no formulário — inclusive"
    },
@@ -109403,6 +109499,11 @@
     "file": "src/components/quotes/QuoteAutoSave.tsx",
     "name": "CONFLICT_MESSAGE_FRAGMENT",
     "value": "'alterado em outra aba'"
+   },
+   {
+    "file": "src/components/quotes/QuoteCampaignField.tsx",
+    "name": "SEM_CAMPANHA",
+    "value": "'sem-campanha'"
    },
    {
     "file": "src/components/quotes/company-contact/CompanySearchDropdown.tsx",
@@ -130895,6 +130996,10 @@
     "line": "DELETE FROM public.pre_login_ip_checks WHERE checked_at < now() - interval '1 hour';"
    },
    {
+    "file": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
+    "line": "v_name, v_month, v_month + interval '1 month'"
+   },
+   {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
     "line": "assert.match(migration, /DELETE FROM public\\.webhook_retry_claims[\\s\\S]*claimed_at < now\\(\\) - interval '90 days'/);"
    },
@@ -147363,6 +147468,26 @@
     "name": "envia o id quando é um uuid de linha já persistida"
    },
    {
+    "file": "tests/hooks/quoteHelpers.campaign.test.ts",
+    "name": "campanha institucional no orçamento (PLB-13/SIC-031)"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.campaign.test.ts",
+    "name": "grava a campanha ao criar o orçamento"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.campaign.test.ts",
+    "name": "cria orçamento sem campanha quando o campo fica vazio"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.campaign.test.ts",
+    "name": "desvincula a campanha quando o editor envia vazio"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.campaign.test.ts",
+    "name": "preserva a campanha quando o chamador não a conhece"
+   },
+   {
     "file": "tests/hooks/quoteHelpers.priceConfirmed.test.ts",
     "name": "quoteHelpers — persistência do price_confirmed_at (save)"
    },
@@ -160729,6 +160854,18 @@
    {
     "file": "tests/pages/kit-builder-guarda-saida.test.tsx",
     "name": "declara o estado da rota para o voltar global consultar"
+   },
+   {
+    "file": "tests/pages/kit-templates-admin-payload.test.ts",
+    "name": "buildKitTemplatePayload"
+   },
+   {
+    "file": "tests/pages/kit-templates-admin-payload.test.ts",
+    "name": "omite itens e personalização ao editar um template existente"
+   },
+   {
+    "file": "tests/pages/kit-templates-admin-payload.test.ts",
+    "name": "cria o template com itens e personalização vazios"
    },
    {
     "file": "tests/pages/meu-perfil-initial-state.test.ts",
@@ -179454,6 +179591,24 @@
     "src": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql"
    },
    {
+    "name": "zzzz_quote_campaign_ativa",
+    "when": "BEFORE INSERT OR UPDATE OF CAMPAIGN_ID",
+    "table": "quotes",
+    "function": "quote_campaign_ativa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
+    "name": "zzzz_sicoob_order_campaign_from_quote",
+    "when": "BEFORE INSERT",
+    "table": "sicoob_orders",
+    "function": "sicoob_order_campaign_from_quote",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
     "name": "tr_protect_sicoob_order_artwork_version",
     "when": "BEFORE UPDATE OR DELETE",
     "table": "sicoob_order_artwork_versions",
@@ -184087,10 +184242,10 @@
     ]
    },
    "save_quote_atomic": {
-    "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid DEFAULT NULL, p_expected_row_version integer DEFAULT NULL, p_history jsonb DEFAULT '[]'::jsonb",
+    "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid DEFAULT NULL::uuid, p_expected_row_version integer DEFAULT NULL::integer, p_history jsonb DEFAULT '[]'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_quote public.quotes%ROWTYPE; v_item jsonb; v_personalization jsonb; v_history_entry jsonb; v_ordinal bigint; v_item_id uuid; v_organization_id uuid; v_status text; v_quantity integer; v_personalized_quantity integer; v_unit_price numeric; v_unit_cost numeric; v_setup_cost numeric; v_personalization_unit_cost numeric; v_personalization_total numeric; v_real_subtotal numeric := 0; v_total_cost numeric := 0; v_markup numeric; v_subtotal numeric; v_discount_percent numeric; v_discount_amount numeric; v_shipping_cost numeric; v_total numeric; v_action text; v_description text; v_declared_item_ids uuid[]; v_seen_item_ids uuid[] := '{}'::uuid[]; v_pending_de …",
@@ -186685,6 +186840,37 @@
      "v_pa_id"
     ]
    },
+   "quote_campaign_ativa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status text; BEGIN IF NEW.campaign_id IS NULL THEN RETURN NEW; END IF; SELECT c.status INTO v_status FROM public.sicoob_campaigns c WHERE c.id = NEW.campaign_id; IF v_status IS NULL THEN RAISE EXCEPTION 'Campanha % não encontrada.', NEW.campaign_id USING ERRCODE = '23503'; END IF; IF v_status NOT IN ('ativa', 'rascunho') THEN RAISE EXCEPTION 'Campanha % está % e não aceita novos orçamentos.', NEW.campaign_id, v_status USING ERRCODE = '23514'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Campanha % não encontrada.",
+     "Campanha % está % e não aceita novos orçamentos."
+    ],
+    "tables": [
+     "sicoob_campaigns",
+     "v_status"
+    ]
+   },
+   "sicoob_order_campaign_from_quote": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.campaign_id IS NULL AND NEW.source_quote_id IS NOT NULL THEN SELECT q.campaign_id INTO NEW.campaign_id FROM public.quotes q WHERE q.id = NEW.source_quote_id; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "quotes"
+    ]
+   },
    "sicoob_register_incident_item_outcome": {
     "args": "p_incident_id uuid, p_order_item_id uuid, p_quantidade integer, p_note text DEFAULT NULL",
     "returns": "public.sicoob_order_item_incident_outcomes",
@@ -187461,6 +187647,16 @@
     "function": "sicoob_budget_close_blockers",
     "msg": "Sem permissao para conferir os bloqueios da verba do PA %.",
     "src": "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql"
+   },
+   {
+    "function": "quote_campaign_ativa",
+    "msg": "Campanha % não encontrada.",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
+    "function": "quote_campaign_ativa",
+    "msg": "Campanha % está % e não aceita novos orçamentos.",
+    "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -197489,6 +197685,7 @@
    "queue_sicoob_approval_notifications",
    "quote_approval_content_snapshot",
    "quote_approval_public_items",
+   "quote_campaign_ativa",
    "reconcile_sicoob_approval_delivery",
    "reconciliar_estrutura_legada",
    "record_ai_workflow_run",
@@ -197569,6 +197766,7 @@
    "sicoob_export_orders_for_actor",
    "sicoob_inviter_can_issue",
    "sicoob_open_order_incident",
+   "sicoob_order_campaign_from_quote",
    "sicoob_order_exceeds_board_ceiling",
    "sicoob_order_incident_before_write",
    "sicoob_pa_notification_settings_set",
@@ -206701,6 +206899,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "ensure_admin_audit_log_partitions",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "ensure_admin_audit_log_partitions",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "set_art_attachment_version",
     "objkind": "function",
@@ -210868,7 +211082,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 341,
+   "lines": 348,
    "exports": [
     "default defineConfig"
    ],
@@ -214328,7 +214542,7 @@
   },
   "scripts/check-edge-structured-logging.mjs": {
    "path": "scripts/check-edge-structured-logging.mjs",
-   "lines": 143,
+   "lines": 121,
    "params": [
     {
      "name": "FN_ROOT",
@@ -214336,7 +214550,7 @@
     },
     {
      "name": "SNAPSHOT_SIZE",
-     "value": "75"
+     "value": "0"
     }
    ],
    "rule_comments": [
@@ -215971,7 +216185,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2571,
+   "lines": 2575,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -230117,7 +230331,7 @@
   },
   "src/components/intelligence/MarketIntelligenceInsightsCard.tsx": {
    "path": "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
-   "lines": 135,
+   "lines": 142,
    "exports": [
     "function MarketIntelligenceInsightsCard"
    ],
@@ -236049,6 +236263,19 @@
    "lines": 82,
    "exports": [
     "function QuoteBulkActionsToolbar"
+   ]
+  },
+  "src/components/quotes/QuoteCampaignField.tsx": {
+   "path": "src/components/quotes/QuoteCampaignField.tsx",
+   "lines": 57,
+   "exports": [
+    "function QuoteCampaignField"
+   ],
+   "params": [
+    {
+     "name": "SEM_CAMPANHA",
+     "value": "'sem-campanha'"
+    }
    ]
   },
   "src/components/quotes/QuoteCard.tsx": {
@@ -247149,7 +247376,7 @@
   },
   "src/hooks/useQuoteBuilderState.ts": {
    "path": "src/hooks/useQuoteBuilderState.ts",
-   "lines": 1214,
+   "lines": 1220,
    "exports": [
     "function validateBudgetForSubmission",
     "function applyQuoteTransition",
@@ -251683,9 +251910,23 @@
     "function resolveQuoteUrlPrefill"
    ]
   },
+  "src/hooks/quote/useQuoteCampaign.ts": {
+   "path": "src/hooks/quote/useQuoteCampaign.ts",
+   "lines": 41,
+   "exports": [
+    "function useQuoteCampaign"
+   ],
+   "rule_comments": [
+    "Campanha é vínculo opcional: falha aqui não pode travar o orçamento."
+   ],
+   "doc": "useQuoteCampaign — campanhas institucionais que aceitam orçamento. PLB-13/SIC-031: o cooperado pede o brinde de uma campanha (assembleia, aniversário da cooperativa). O orçamento passa a carregar `campaign_id` e o pedido herda o vínculo na conversão. Só campanha `ativa` ou `rascunho` aceita orçament …",
+   "hooks": [
+    "useQuoteCampaign"
+   ]
+  },
   "src/hooks/quote/useQuoteInitialization.ts": {
    "path": "src/hooks/quote/useQuoteInitialization.ts",
-   "lines": 476,
+   "lines": 478,
    "exports": [
     "const QUOTE_LOAD_FAILED",
     "const QUOTE_LOAD_NOT_FOUND",
@@ -251830,8 +252071,10 @@
   },
   "src/hooks/quotes/quoteHelpers.ts": {
    "path": "src/hooks/quotes/quoteHelpers.ts",
-   "lines": 282,
+   "lines": 294,
    "exports": [
+    "type QuotesInsertComCampanha",
+    "type QuotesUpdateComCampanha",
     "function calculateQuoteTotals",
     "function buildInsertPayload",
     "function buildUpdatePayload",
@@ -251881,7 +252124,7 @@
   },
   "src/hooks/quotes/quoteTypes.ts": {
    "path": "src/hooks/quotes/quoteTypes.ts",
-   "lines": 134,
+   "lines": 136,
    "exports": [
     "interface QuoteItemPersonalization",
     "interface QuoteItem",
@@ -260745,7 +260988,7 @@
   },
   "src/pages/QuoteBuilderPage.tsx": {
    "path": "src/pages/QuoteBuilderPage.tsx",
-   "lines": 208,
+   "lines": 209,
    "exports": [
     "function QuoteBuilderDialogs",
     "function QuoteBuilderPage"
@@ -262415,8 +262658,9 @@
   },
   "src/pages/admin/KitTemplatesAdminPage.tsx": {
    "path": "src/pages/admin/KitTemplatesAdminPage.tsx",
-   "lines": 286,
+   "lines": 295,
    "exports": [
+    "function buildKitTemplatePayload",
     "function KitTemplatesAdminPage"
    ],
    "html_constraints": [
@@ -269460,7 +269704,7 @@
   },
   "src/types/quote.ts": {
    "path": "src/types/quote.ts",
-   "lines": 110,
+   "lines": 112,
    "exports": [
     "type QuoteStatus",
     "type ClientResponse",
@@ -272848,7 +273092,7 @@
   },
   "supabase/functions/ai-recommendations/index.ts": {
    "path": "supabase/functions/ai-recommendations/index.ts",
-   "lines": 259,
+   "lines": 261,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -272899,7 +273143,7 @@
     "Anti-scraping: bot UA check + rate limit por IP (camada externa antes do auth)",
     "Rate limit: 20 req/min por usuário"
    ],
-   "doc": "build-tag: 2026-04-16-fix-nonneg",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "percents": [
     "score: Math.max(0.5, 0.8 - index * 0.05),"
    ]
@@ -272957,7 +273201,7 @@
   },
   "supabase/functions/analyze-logo-colors/index.ts": {
    "path": "supabase/functions/analyze-logo-colors/index.ts",
-   "lines": 220,
+   "lines": 236,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -273001,7 +273245,8 @@
    ],
    "rule_comments": [
     "So MIME de imagem entra no data URL: o host externo nao pode rotular"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/auth-integrity-check/index.ts": {
    "path": "supabase/functions/auth-integrity-check/index.ts",
@@ -273020,7 +273265,7 @@
   },
   "supabase/functions/bi-copilot/index.ts": {
    "path": "supabase/functions/bi-copilot/index.ts",
-   "lines": 197,
+   "lines": 199,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -273076,7 +273321,8 @@
    "rule_comments": [
     "Rate limit: 20 req/min por usuário",
     "`body.context` era o unico campo do corpo sem validacao nenhuma (compare"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/bi-share-dossier/contract.ts": {
    "path": "supabase/functions/bi-share-dossier/contract.ts",
@@ -273095,7 +273341,7 @@
   },
   "supabase/functions/bi-share-dossier/index.ts": {
    "path": "supabase/functions/bi-share-dossier/index.ts",
-   "lines": 232,
+   "lines": 234,
    "rpc": [
     "get_client_seasonality_para_lembrete"
    ],
@@ -273115,6 +273361,7 @@
     "POST: criar token (auth required)",
     "Log server-side com traceback completo; o client recebe apenas \"Internal server error\""
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/bitrix-sync/index.ts": {
@@ -273227,7 +273474,7 @@
   },
   "supabase/functions/block-ip-temporarily/index.ts": {
    "path": "supabase/functions/block-ip-temporarily/index.ts",
-   "lines": 115,
+   "lines": 132,
    "tables": [
     {
      "table": "user_roles",
@@ -273273,7 +273520,7 @@
   },
   "supabase/functions/categories-api/index.ts": {
    "path": "supabase/functions/categories-api/index.ts",
-   "lines": 234,
+   "lines": 236,
    "tables": [
     {
      "table": "categories_tree_visual",
@@ -273336,11 +273583,12 @@
    ],
    "rule_comments": [
     "Anti-scraping: bot UA check + rate limit por IP — mesma politica de"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/cleanup-notifications/index.ts": {
    "path": "supabase/functions/cleanup-notifications/index.ts",
-   "lines": 67,
+   "lines": 69,
    "rpc": [
     "cleanup_old_notifications"
    ],
@@ -273348,19 +273596,20 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/cleanup-novelties/index.ts": {
    "path": "supabase/functions/cleanup-novelties/index.ts",
-   "lines": 9,
+   "lines": 11,
    "rule_comments": [
     "* Rotina legada desativada: o catálogo externo permite somente consulta. */"
    ],
-   "doc": "Rotina legada desativada: o catálogo externo permite somente consulta."
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/cnpj-lookup/index.ts": {
    "path": "supabase/functions/cnpj-lookup/index.ts",
-   "lines": 136,
+   "lines": 138,
    "env": [
     "CNPJA_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -273376,11 +273625,12 @@
      ],
      "chain": []
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/collections-public-react/index.ts": {
    "path": "supabase/functions/collections-public-react/index.ts",
-   "lines": 132,
+   "lines": 134,
    "tables": [
     {
      "table": "bot_detection_log",
@@ -273441,12 +273691,12 @@
    "rule_comments": [
     "Rate limit: 5 req/min/IP"
    ],
-   "doc": "Edge function: collections-public-react Recebe reactions anônimas (👍 ❤️ 🔥 💡) em itens de coleções públicas compartilhadas.",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/collections-watcher/index.ts": {
    "path": "supabase/functions/collections-watcher/index.ts",
-   "lines": 165,
+   "lines": 167,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -273514,6 +273764,7 @@
      "kind": "escreve"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "1"
    ],
@@ -273521,7 +273772,7 @@
   },
   "supabase/functions/commemorative-dates/index.ts": {
    "path": "supabase/functions/commemorative-dates/index.ts",
-   "lines": 110,
+   "lines": 112,
    "tables": [
     {
      "table": "v_commemorative_dates_with_colors",
@@ -273546,11 +273797,12 @@
      "refines": [],
      "chain": []
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/comparison-ai-advisor/index.ts": {
    "path": "supabase/functions/comparison-ai-advisor/index.ts",
-   "lines": 174,
+   "lines": 176,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -273634,11 +273886,12 @@
    ],
    "rule_comments": [
     "Rate limit: 20 req/min por usuário"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/comparison-price-watcher/index.ts": {
    "path": "supabase/functions/comparison-price-watcher/index.ts",
-   "lines": 195,
+   "lines": 197,
    "tables": [
     {
      "table": "user_comparisons",
@@ -273694,6 +273947,7 @@
      "kind": "escreve"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "percents": [
     "* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira"
    ],
@@ -273704,7 +273958,7 @@
   },
   "supabase/functions/comparisons-public-react/index.ts": {
    "path": "supabase/functions/comparisons-public-react/index.ts",
-   "lines": 122,
+   "lines": 124,
    "tables": [
     {
      "table": "bot_detection_log",
@@ -273757,12 +274011,12 @@
    "rule_comments": [
     "Rate limit: 5 req/min/IP"
    ],
-   "doc": "Edge function: comparisons-public-react Reactions anônimas (👍 ❤️ 🔥 💡) em itens de comparações públicas compartilhadas.",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/connection-tester/index.ts": {
    "path": "supabase/functions/connection-tester/index.ts",
-   "lines": 332,
+   "lines": 350,
    "tables": [
     {
      "table": "user_roles",
@@ -273932,7 +274186,7 @@
   },
   "supabase/functions/connections-auto-test/index.ts": {
    "path": "supabase/functions/connections-auto-test/index.ts",
-   "lines": 293,
+   "lines": 295,
    "exports": [
     "function assertServiceClient",
     "const AUTO_TESTABLE_CONNECTION_STATUSES",
@@ -273978,6 +274232,7 @@
    "rule_comments": [
     "Validação de tipo (estática + runtime) antes de qualquer chamada batch:"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/connections-auto-test/processBatch.behavior.test.ts": {
@@ -274059,7 +274314,7 @@
   },
   "supabase/functions/connections-health-check/index.ts": {
    "path": "supabase/functions/connections-health-check/index.ts",
-   "lines": 284,
+   "lines": 286,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -274199,6 +274454,7 @@
     "auto-teste (configuravel ate 240min). Um limite fixo geraria incidentes",
     "Window disabled → behave like the legacy \"any failure in last hour\" rule."
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "temporal": [
     "Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,",
     "const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();",
@@ -274247,7 +274503,7 @@
   },
   "supabase/functions/connections-hub-audit/index.ts": {
    "path": "supabase/functions/connections-hub-audit/index.ts",
-   "lines": 216,
+   "lines": 218,
    "rpc": [
     "get_connections_hub_operational_evidence"
    ],
@@ -274258,7 +274514,7 @@
    "rule_comments": [
     "Cron e triggers exigem catálogo do PostgreSQL. A RPC é somente leitura e"
    ],
-   "doc": "supabase/functions/connections-hub-audit/index.ts Auditoria automatizada do Connections Hub — admin-only Verifica: tabelas, edge functions, cron jobs, triggers e calcula score 0-10.",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/crm-db-bridge/breaker-status.test.ts": {
@@ -274306,7 +274562,7 @@
   },
   "supabase/functions/crm-db-bridge/index.ts": {
    "path": "supabase/functions/crm-db-bridge/index.ts",
-   "lines": 1318,
+   "lines": 1320,
    "exports": [
     "function getCrmClient",
     "function __getClientBootStateForTests",
@@ -274458,6 +274714,7 @@
     "Anti-scraping: bot UA check + rate limit por IP (camada externa antes do auth)",
     "Batch handler (no table validation needed — done per-query inside)"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "calc_fns": [
     {
      "name": "applyFilters",
@@ -274576,7 +274833,7 @@
   },
   "supabase/functions/detect-new-device/index.ts": {
    "path": "supabase/functions/detect-new-device/index.ts",
-   "lines": 189,
+   "lines": 191,
    "tables": [
     {
      "table": "user_known_devices",
@@ -274641,6 +274898,7 @@
      "kind": "escreve"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/dispatch-notification-queue/index.ts": {
@@ -274935,7 +275193,7 @@
   },
   "supabase/functions/dropbox-list/index.ts": {
    "path": "supabase/functions/dropbox-list/index.ts",
-   "lines": 156,
+   "lines": 158,
    "env": [
     "DROPBOX_ACCESS_TOKEN"
    ],
@@ -274950,7 +275208,8 @@
    ],
    "rule_comments": [
     "PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/e2e-auth-test/index.ts": {
    "path": "supabase/functions/e2e-auth-test/index.ts",
@@ -274958,7 +275217,7 @@
   },
   "supabase/functions/e2e-cleanup/index.ts": {
    "path": "supabase/functions/e2e-cleanup/index.ts",
-   "lines": 672,
+   "lines": 674,
    "tables": [
     {
      "table": "e2e_cleanup_audit",
@@ -275086,21 +275345,23 @@
     "escopadas apenas por user_id/seller_id (são internas/órfãs por",
     "Caso contrário, executa sem filtro de nome (apenas owner-scope)."
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/elevenlabs-scribe-token/index.ts": {
    "path": "supabase/functions/elevenlabs-scribe-token/index.ts",
-   "lines": 74,
+   "lines": 76,
    "env": [
     "ELEVENLABS_API_KEY"
    ],
    "errors": [
     "ELEVENLABS_API_KEY is not configured"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/elevenlabs-tts/index.ts": {
    "path": "supabase/functions/elevenlabs-tts/index.ts",
-   "lines": 137,
+   "lines": 139,
    "env": [
     "ELEVENLABS_API_KEY"
    ],
@@ -275115,7 +275376,8 @@
      "refines": [],
      "chain": []
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/error-monitor/index.ts": {
    "path": "supabase/functions/error-monitor/index.ts",
@@ -275177,7 +275439,7 @@
   },
   "supabase/functions/expert-chat/index.ts": {
    "path": "supabase/functions/expert-chat/index.ts",
-   "lines": 1414,
+   "lines": 1416,
    "tables": [
     {
      "table": "products",
@@ -275444,6 +275706,7 @@
     "Deduplicate and limit",
     "Rate limit: 20 req/min por usuário"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "calc_fns": [
     {
      "name": "applyProductFilters",
@@ -275556,7 +275819,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 1980,
+   "lines": 1982,
    "exports": [
     "function applyFilters",
     "const LIGHTWEIGHT_LIMIT_THRESHOLD",
@@ -275733,7 +275996,7 @@
     "HARD GUARD: lightweight is ONLY applied when limit > LIGHTWEIGHT_LIMIT_THRESHOLD AND no `id` is set.",
     "This prevents regressions where detail/edit pages (id present, or limit ≤ 50) lose JSONB columns."
    ],
-   "doc": "supabase/functions/external-db-bridge/index.ts Lean orchestrator — delegates config, aliases, telemetry and cache to shared modules.",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "calc_fns": [
     {
      "name": "validateFilters",
@@ -275902,7 +276165,7 @@
   },
   "supabase/functions/external-db-inspect/index.ts": {
    "path": "supabase/functions/external-db-inspect/index.ts",
-   "lines": 153,
+   "lines": 156,
    "dyn_from": 2,
    "zod": [
     {
@@ -275922,7 +276185,7 @@
   },
   "supabase/functions/favorites-public-react/index.ts": {
    "path": "supabase/functions/favorites-public-react/index.ts",
-   "lines": 142,
+   "lines": 144,
    "tables": [
     {
      "table": "bot_detection_log",
@@ -275983,12 +276246,12 @@
     "- Rate limit 5 req/min/IP via bot_detection_log.",
     "==== Rate limit: 5 req/min/IP ===="
    ],
-   "doc": "Edge function: favorites-public-react Recebe reactions anônimas (👍 ❤️ 🔥 💡) em itens de listas públicas compartilhadas. - Sem JWT obrigatório (rota pública). - Valida token de lista + expiração. - Rate limit 5 req/min/IP via bot_detection_log. - Hash do IP (não armazena IP cru).",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/favorites-watcher/index.ts": {
    "path": "supabase/functions/favorites-watcher/index.ts",
-   "lines": 162,
+   "lines": 164,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -276049,6 +276312,7 @@
      "kind": "escreve"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "1"
    ],
@@ -276056,7 +276320,7 @@
   },
   "supabase/functions/force-global-logout/index.ts": {
    "path": "supabase/functions/force-global-logout/index.ts",
-   "lines": 204,
+   "lines": 206,
    "tables": [
     {
      "table": "profiles",
@@ -276098,11 +276362,12 @@
    "rule_comments": [
     "* Revogacao seletiva: derruba apenas quem pertence a uma unidade (cooperativa)."
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/full-op-diagnostics/index.ts": {
    "path": "supabase/functions/full-op-diagnostics/index.ts",
-   "lines": 333,
+   "lines": 335,
    "tables": [
     {
      "table": "step_up_tokens",
@@ -276242,7 +276507,7 @@
      "kind": "compara"
     }
    ],
-   "doc": "Edge function: full-op-diagnostics ---------------------------------------------------------------------------- Diagnóstico read-only das 4 verificações server-side que governam operações \"full\" sobre chaves MCP: 1. is_dev(uid) — usuário tem o papel `dev`? 2. can_grant_mcp_full(uid) — usuário pode e …",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/generate-ad-image/index.test.ts": {
@@ -276275,7 +276540,7 @@
   },
   "supabase/functions/generate-ad-image/index.ts": {
    "path": "supabase/functions/generate-ad-image/index.ts",
-   "lines": 280,
+   "lines": 283,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -276375,11 +276640,12 @@
      "value": "image_url",
      "kind": "escreve"
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/generate-ad-prompt/index.ts": {
    "path": "supabase/functions/generate-ad-prompt/index.ts",
-   "lines": 213,
+   "lines": 215,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -276409,11 +276675,12 @@
      "value": "user",
      "kind": "escreve"
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/generate-mockup/index.ts": {
    "path": "supabase/functions/generate-mockup/index.ts",
-   "lines": 316,
+   "lines": 318,
    "tables": [
     {
      "table": "mockup_prompt_configs",
@@ -276473,16 +276740,17 @@
      "kind": "escreve"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/generate-mockup-nanobanana/index.ts": {
    "path": "supabase/functions/generate-mockup-nanobanana/index.ts",
-   "lines": 13,
-   "doc": "Rotina legada desativada: a geração de mockups por IA foi consolidada em `generate-mockup` (Nano Banana ficou sem chamador em src/ após a migração). Mantido como stub 410 para não deixar a rota virar 404 silencioso."
+   "lines": 15,
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/generate-product-seo/index.ts": {
    "path": "supabase/functions/generate-product-seo/index.ts",
-   "lines": 189,
+   "lines": 191,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -276560,7 +276828,8 @@
    "rule_comments": [
     "a variante string precisa de limite explícito como os campos vizinhos.",
     "O limite acompanha o `max` do schema para não cortar texto que antes"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/get-app-logs/index.ts": {
    "path": "supabase/functions/get-app-logs/index.ts",
@@ -276585,17 +276854,18 @@
   },
   "supabase/functions/get-visitor-info/index.ts": {
    "path": "supabase/functions/get-visitor-info/index.ts",
-   "lines": 59,
+   "lines": 61,
    "external_urls": [
     "https://ipwho.is/${ip}"
    ],
    "rule_comments": [
     "PLC-38: cada chamada gasta uma consulta paga ao ip-api.com. Sem limite, a"
-   ]
+   ],
+   "doc": "PLC-36: adotado o logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/github-credentials-test/index.ts": {
    "path": "supabase/functions/github-credentials-test/index.ts",
-   "lines": 297,
+   "lines": 299,
    "tables": [
     {
      "table": "integration_credentials",
@@ -276640,6 +276910,7 @@
    "role_checks": [
     "admin"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/github-fix-config/fluxo.ts": {
@@ -276850,15 +277121,16 @@
   },
   "supabase/functions/health-check/index.ts": {
    "path": "supabase/functions/health-check/index.ts",
-   "lines": 13
+   "lines": 14
   },
   "supabase/functions/image-proxy/index.ts": {
    "path": "supabase/functions/image-proxy/index.ts",
-   "lines": 125,
+   "lines": 127,
    "rule_comments": [
     "1. Anti-scraping protection (bot UA check + rate limit per IP)",
     "Generous limit because images are loaded in batches; abuse means hundreds/min from same IP."
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/inbound-webhook-processor/index.ts": {
    "path": "supabase/functions/inbound-webhook-processor/index.ts",
@@ -276893,7 +277165,7 @@
   },
   "supabase/functions/kit-ai-builder/index.ts": {
    "path": "supabase/functions/kit-ai-builder/index.ts",
-   "lines": 171,
+   "lines": 173,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -276968,11 +277240,12 @@
      "value": "function",
      "kind": "escreve"
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/kit-identity-suggest/index.ts": {
    "path": "supabase/functions/kit-identity-suggest/index.ts",
-   "lines": 202,
+   "lines": 204,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -277035,11 +277308,12 @@
    "rule_comments": [
     "Hardening: Zod validation + bot protection (rate limit).",
     "Bot protection + rate limit (10 req / 60s, block 1h)"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/kit-public-view/index.ts": {
    "path": "supabase/functions/kit-public-view/index.ts",
-   "lines": 237,
+   "lines": 239,
    "tables": [
     {
      "table": "kit_share_tokens",
@@ -277115,6 +277389,7 @@
      "kind": "compara"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "1"
    ],
@@ -277274,7 +277549,7 @@
   },
   "supabase/functions/magic-up-score/index.ts": {
    "path": "supabase/functions/magic-up-score/index.ts",
-   "lines": 144,
+   "lines": 146,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -277330,11 +277605,12 @@
      "value": "image_url",
      "kind": "escreve"
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/manage-users/index.ts": {
    "path": "supabase/functions/manage-users/index.ts",
-   "lines": 387,
+   "lines": 389,
    "tables": [
     {
      "table": "user_roles",
@@ -277520,6 +277796,7 @@
     "escrita aqui nao deve derrubar a operacao que ja foi aplicada.",
     "Não pode alterar a si mesmo (evita rebaixamento acidental do único supervisor)."
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "webhook_events": [
     "create",
     "delete",
@@ -277531,7 +277808,7 @@
   },
   "supabase/functions/market-intelligence-insights/index.ts": {
    "path": "supabase/functions/market-intelligence-insights/index.ts",
-   "lines": 440,
+   "lines": 449,
    "tables": [
     {
      "table": "quotes",
@@ -277663,6 +277940,7 @@
      "kind": "escreve"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "calc_fns": [
     {
      "name": "calcMetrics",
@@ -277681,7 +277959,7 @@
   },
   "supabase/functions/materials-api/index.ts": {
    "path": "supabase/functions/materials-api/index.ts",
-   "lines": 408,
+   "lines": 410,
    "tables": [
     {
      "table": "material_groups",
@@ -277755,11 +278033,12 @@
      "refines": [],
      "chain": []
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/mcp-keys-issue/index.ts": {
    "path": "supabase/functions/mcp-keys-issue/index.ts",
-   "lines": 439,
+   "lines": 441,
    "tables": [
     {
      "table": "mcp_api_keys",
@@ -277833,6 +278112,7 @@
     "3. Role check — apenas DEV pode emitir chaves MCP",
     "4a. Step-up OBRIGATÓRIO para QUALQUER emissão (não apenas full)."
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "calc_fns": [
     {
      "name": "generateKey",
@@ -277985,7 +278265,7 @@
   },
   "supabase/functions/mcp-keys-rotate/index.ts": {
    "path": "supabase/functions/mcp-keys-rotate/index.ts",
-   "lines": 358,
+   "lines": 360,
    "tables": [
     {
      "table": "mcp_api_keys",
@@ -278061,6 +278341,7 @@
      "kind": "compara"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "calc_fns": [
     {
      "name": "generateKey",
@@ -278072,7 +278353,7 @@
   },
   "supabase/functions/mcp-keys-update/index.ts": {
    "path": "supabase/functions/mcp-keys-update/index.ts",
-   "lines": 376,
+   "lines": 378,
    "tables": [
     {
      "table": "mcp_api_keys",
@@ -278151,11 +278432,12 @@
     "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria",
     "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/mcp-server/index.ts": {
    "path": "supabase/functions/mcp-server/index.ts",
-   "lines": 505,
+   "lines": 507,
    "tables": [
     {
      "table": "admin_audit_log",
@@ -278537,7 +278819,7 @@
   },
   "supabase/functions/ownership-audit/index.ts": {
    "path": "supabase/functions/ownership-audit/index.ts",
-   "lines": 132,
+   "lines": 137,
    "tables": [
     {
      "table": "ownership_audit_reports",
@@ -278563,7 +278845,7 @@
   },
   "supabase/functions/ownership-repair/index.ts": {
    "path": "supabase/functions/ownership-repair/index.ts",
-   "lines": 111,
+   "lines": 115,
    "tables": [
     {
      "table": "user_roles",
@@ -278832,7 +279114,7 @@
   },
   "supabase/functions/process-scheduled-reports/index.ts": {
    "path": "supabase/functions/process-scheduled-reports/index.ts",
-   "lines": 272,
+   "lines": 274,
    "tables": [
     {
      "table": "user_roles",
@@ -278912,6 +279194,7 @@
     "Corpo mínimo ({ report_id }): leitura com teto, sem confiar no content-length.",
     "`limit` evita que a rodada cresça sem teto quando muitos agendamentos"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "1"
    ],
@@ -278970,11 +279253,11 @@
   },
   "supabase/functions/product-webhook/index.ts": {
    "path": "supabase/functions/product-webhook/index.ts",
-   "lines": 7,
+   "lines": 12,
    "rule_comments": [
     "O catálogo canônico é externo e somente de leitura neste portal."
    ],
-   "doc": "O catálogo canônico é externo e somente de leitura neste portal. Mantém resposta explícita para integrações antigas, sem ler segredos ou gravar produtos."
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/qa-block-monitor/index.ts": {
    "path": "supabase/functions/qa-block-monitor/index.ts",
@@ -279179,7 +279462,7 @@
   },
   "supabase/functions/quote-followup-reminders/index.ts": {
    "path": "supabase/functions/quote-followup-reminders/index.ts",
-   "lines": 152,
+   "lines": 154,
    "tables": [
     {
      "table": "quotes",
@@ -279238,7 +279521,7 @@
      "kind": "filtra"
     }
    ],
-   "doc": "quote-followup-reminders Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias ainda não foram visualizados pelo cliente. Idempotente por dia (não duplica). EDG-25: a versão anterior gravava `is_sent: true` em `follow_up_reminders` e não avisava ninguém - o vendedor ficava sem lembr …",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "temporal": [
     "const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();"
    ],
@@ -279553,7 +279836,7 @@
   },
   "supabase/functions/rate-limit-check/index.ts": {
    "path": "supabase/functions/rate-limit-check/index.ts",
-   "lines": 103,
+   "lines": 106,
    "rpc": [
     "check_rate_limit"
    ],
@@ -279620,7 +279903,7 @@
   },
   "supabase/functions/rls-audit/index.ts": {
    "path": "supabase/functions/rls-audit/index.ts",
-   "lines": 190,
+   "lines": 193,
    "tables": [
     {
      "table": "profiles",
@@ -279733,7 +280016,7 @@
   },
   "supabase/functions/rls-integration-tests/index.ts": {
    "path": "supabase/functions/rls-integration-tests/index.ts",
-   "lines": 322,
+   "lines": 324,
    "tables": [
     {
      "table": "user_roles",
@@ -279792,7 +280075,7 @@
     "Outros erros (validação, FK, etc.) são tratados como falha do teste, mas",
     "admin (invocador) deve conseguir SELECT em ambos (assumindo policy admin-bypass via has_role)"
    ],
-   "doc": "supabase/functions/rls-integration-tests/index.ts Testes de integração de RLS: simula vendedor e admin executando SELECT/INSERT/UPDATE/DELETE em registros próprios e de terceiros. Apenas dev/admin podem invocar. Usa service role para setup/teardown e clientes autenticados (anon + JWT por usuário) pa …",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "1"
    ],
@@ -279800,7 +280083,7 @@
   },
   "supabase/functions/rls-matrix-export/index.ts": {
    "path": "supabase/functions/rls-matrix-export/index.ts",
-   "lines": 262,
+   "lines": 264,
    "rpc": [
     "audit_rls_matrix",
     "has_role"
@@ -279810,6 +280093,7 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/seasonal-peak-reminders/index.test.ts": {
@@ -279929,7 +280213,7 @@
   },
   "supabase/functions/secrets-manager/index.ts": {
    "path": "supabase/functions/secrets-manager/index.ts",
-   "lines": 481,
+   "lines": 483,
    "tables": [
     {
      "table": "user_roles",
@@ -280028,6 +280312,7 @@
     "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria",
     "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "100"
    ],
@@ -280089,7 +280374,7 @@
   },
   "supabase/functions/semantic-search/index.ts": {
    "path": "supabase/functions/semantic-search/index.ts",
-   "lines": 398,
+   "lines": 400,
    "rpc": [
     "search_products_semantic"
    ],
@@ -280235,6 +280520,7 @@
     "Anti-scraping (UA blacklist + IP rate limit + bot logging)",
     "Rate limit: 100 req/min por usuário (busca pode ser intensa)"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "calc_fns": [
     {
      "name": "rerankProducts",
@@ -280354,7 +280640,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 348,
+   "lines": 350,
    "tables": [
     {
      "table": "notification_preferences",
@@ -280489,6 +280775,7 @@
    "rule_comments": [
     "Detalhe interno do banco fica so no log; o retorno traz apenas o codigo."
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "20"
    ],
@@ -280496,7 +280783,7 @@
   },
   "supabase/functions/send-scheduled-reports/index.ts": {
    "path": "supabase/functions/send-scheduled-reports/index.ts",
-   "lines": 169,
+   "lines": 171,
    "tables": [
     {
      "table": "scheduled_reports",
@@ -280556,6 +280843,7 @@
      "kind": "compara"
     }
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "1"
    ],
@@ -281768,7 +282056,7 @@
   },
   "supabase/functions/step-up-verify/index.ts": {
    "path": "supabase/functions/step-up-verify/index.ts",
-   "lines": 392,
+   "lines": 394,
    "tables": [
     {
      "table": "step_up_audit_log",
@@ -281876,6 +282164,7 @@
    "rule_comments": [
     "Um desafio sem entrega consumiria o limite horário e jamais poderia ser"
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/sync-quote-bitrix/index.ts": {
@@ -282131,7 +282420,7 @@
   },
   "supabase/functions/trends-insights/index.ts": {
    "path": "supabase/functions/trends-insights/index.ts",
-   "lines": 271,
+   "lines": 273,
    "tables": [
     {
      "table": "profiles",
@@ -282242,7 +282531,8 @@
    ],
    "rule_comments": [
     "e nao tem limite de tamanho. Sem este corte, um nome gigante estoura o limite global do"
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/trends-insights/pagination.ts": {
    "path": "supabase/functions/trends-insights/pagination.ts",
@@ -282267,7 +282557,7 @@
   },
   "supabase/functions/validate-access/index.ts": {
    "path": "supabase/functions/validate-access/index.ts",
-   "lines": 195,
+   "lines": 198,
    "tables": [
     {
      "table": "access_security_settings",
@@ -282320,11 +282610,12 @@
   },
   "supabase/functions/verify-email/index.ts": {
    "path": "supabase/functions/verify-email/index.ts",
-   "lines": 28
+   "lines": 30,
+   "doc": "PLC-36: adotado o logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/visual-search/index.ts": {
    "path": "supabase/functions/visual-search/index.ts",
-   "lines": 225,
+   "lines": 227,
    "tables": [
     {
      "table": "products",
@@ -282393,6 +282684,7 @@
     "Os produtos vivem no catálogo externo (somente leitura); o re-rank por",
     "campo de origem no catálogo e não pode vazar no lugar de `price`."
    ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "200"
    ]
@@ -282415,7 +282707,7 @@
   },
   "supabase/functions/voice-agent/index.ts": {
    "path": "supabase/functions/voice-agent/index.ts",
-   "lines": 124,
+   "lines": 126,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -282442,7 +282734,8 @@
      "value": "user",
      "kind": "escreve"
     }
-   ]
+   ],
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
   },
   "supabase/functions/voice-agent/parseAiResponse.ts": {
    "path": "supabase/functions/voice-agent/parseAiResponse.ts",
@@ -282697,7 +282990,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 455,
+   "lines": 457,
    "tables": [
     {
      "table": "webhook_logs",
@@ -282806,7 +283099,7 @@
    "rule_comments": [
     "/admin/conexoes grava) antes do ambiente da edge. A regra de \"pode entregar?\""
    ],
-   "doc": "webhook-dispatcher: dispatches an event to all active outbound_webhooks subscribed to that event. HMAC signs payload with webhook secret. Retries with backoff and logs each attempt to webhook_deliveries. Called publicly from DB triggers (no JWT) — but only acts on events declared in outbound_webhook …",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/webhook-dispatcher/notification-configs.ts": {
@@ -282926,7 +283219,7 @@
   },
   "supabase/functions/webhook-inbound/index.ts": {
    "path": "supabase/functions/webhook-inbound/index.ts",
-   "lines": 158,
+   "lines": 160,
    "tables": [
     {
      "table": "inbound_webhook_endpoints",
@@ -282950,7 +283243,7 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "doc": "webhook-inbound: receives external webhooks at /webhook-inbound?slug=<slug> Validates HMAC signature using the secret stored in env (referenced by the endpoint row), records every event in inbound_webhook_events.",
+   "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
   },
   "supabase/functions/webhook-inbound/router.test.ts": {
@@ -286435,6 +286728,17 @@
    "path": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "lines": 110,
    "uses_service_role": true
+  },
+  "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql": {
+   "path": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
+   "lines": 90,
+   "temporal": [
+    "v_name, v_month, v_month + interval '1 month'"
+   ]
+  },
+  "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql": {
+   "path": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+   "lines": 521
   },
   "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql": {
    "path": "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
@@ -293763,6 +294067,18 @@
     "envia o id quando é um uuid de linha já persistida"
    ]
   },
+  "tests/hooks/quoteHelpers.campaign.test.ts": {
+   "path": "tests/hooks/quoteHelpers.campaign.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "campanha institucional no orçamento (PLB-13/SIC-031)",
+    "grava a campanha ao criar o orçamento",
+    "cria orçamento sem campanha quando o campo fica vazio",
+    "desvincula a campanha quando o editor envia vazio",
+    "preserva a campanha quando o chamador não a conhece"
+   ]
+  },
   "tests/hooks/quoteHelpers.priceConfirmed.test.ts": {
    "path": "tests/hooks/quoteHelpers.priceConfirmed.test.ts",
    "lines": 127,
@@ -300795,6 +301111,16 @@
     "declara o estado da rota para o voltar global consultar"
    ]
   },
+  "tests/pages/kit-templates-admin-payload.test.ts": {
+   "path": "tests/pages/kit-templates-admin-payload.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "buildKitTemplatePayload",
+    "omite itens e personalização ao editar um template existente",
+    "cria o template com itens e personalização vazios"
+   ]
+  },
   "tests/pages/meu-perfil-initial-state.test.ts": {
    "path": "tests/pages/meu-perfil-initial-state.test.ts",
    "lines": 33,
@@ -301525,7 +301851,7 @@
   },
   "tests/scenarios/artefatos-e-redirecionamentos.mjs": {
    "path": "tests/scenarios/artefatos-e-redirecionamentos.mjs",
-   "lines": 62
+   "lines": 64
   },
   "tests/scenarios/braces-depth-guard.test.mjs": {
    "path": "tests/scenarios/braces-depth-guard.test.mjs",
@@ -305371,10 +305697,166 @@
   }
  },
  "git": {
-  "sha": "94932e85ed8fa37ea7c5f0de2c80690ffa3375a6",
+  "sha": "44049c877bdd845283251192a8192445916c7fef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "44049c8",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/check-edge-structured-logging.mjs",
+     "supabase/functions/ai-recommendations/index.ts",
+     "supabase/functions/analyze-logo-colors/index.ts",
+     "supabase/functions/bi-copilot/index.ts",
+     "supabase/functions/bi-share-dossier/index.ts",
+     "supabase/functions/block-ip-temporarily/index.ts",
+     "supabase/functions/categories-api/index.ts",
+     "supabase/functions/cleanup-notifications/index.ts",
+     "supabase/functions/cleanup-novelties/index.ts",
+     "supabase/functions/cnpj-lookup/index.ts",
+     "supabase/functions/collections-public-react/index.ts",
+     "supabase/functions/collections-watcher/index.ts",
+     "supabase/functions/commemorative-dates/index.ts",
+     "supabase/functions/comparison-ai-advisor/index.ts",
+     "supabase/functions/comparison-price-watcher/index.ts",
+     "supabase/functions/comparisons-public-react/index.ts",
+     "supabase/functions/connection-tester/index.ts",
+     "supabase/functions/connections-auto-test/index.ts",
+     "supabase/functions/connections-health-check/index.ts",
+     "supabase/functions/connections-hub-audit/index.ts",
+     "supabase/functions/crm-db-bridge/index.ts",
+     "supabase/functions/detect-new-device/index.ts",
+     "supabase/functions/dropbox-list/index.ts",
+     "supabase/functions/e2e-cleanup/index.ts",
+     "supabase/functions/elevenlabs-scribe-token/index.ts",
+     "supabase/functions/elevenlabs-tts/index.ts",
+     "supabase/functions/expert-chat/index.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "supabase/functions/external-db-inspect/index.ts",
+     "supabase/functions/favorites-public-react/index.ts",
+     "supabase/functions/favorites-watcher/index.ts",
+     "supabase/functions/force-global-logout/index.ts",
+     "supabase/functions/full-op-diagnostics/index.ts",
+     "supabase/functions/generate-ad-image/index.ts",
+     "supabase/functions/generate-ad-prompt/index.ts",
+     "supabase/functions/generate-mockup-nanobanana/index.ts",
+     "supabase/functions/generate-mockup/index.ts",
+     "supabase/functions/generate-product-seo/index.ts",
+     "supabase/functions/get-visitor-info/index.ts",
+     "supabase/functions/github-credentials-test/index.ts",
+     "supabase/functions/health-check/index.ts",
+     "supabase/functions/image-proxy/index.ts",
+     "supabase/functions/kit-ai-builder/index.ts",
+     "supabase/functions/kit-identity-suggest/index.ts",
+     "supabase/functions/kit-public-view/index.ts",
+     "supabase/functions/magic-up-score/index.ts",
+     "supabase/functions/manage-users/index.ts",
+     "supabase/functions/market-intelligence-insights/index.ts",
+     "supabase/functions/materials-api/index.ts",
+     "supabase/functions/mcp-keys-issue/index.ts",
+     "supabase/functions/mcp-keys-rotate/index.ts",
+     "supabase/functions/mcp-keys-update/index.ts",
+     "supabase/functions/mcp-server/index.ts",
+     "supabase/functions/ownership-audit/index.ts",
+     "supabase/functions/ownership-repair/index.ts",
+     "supabase/functions/process-scheduled-reports/index.ts",
+     "supabase/functions/product-webhook/index.ts",
+     "supabase/functions/quote-followup-reminders/index.ts",
+     "supabase/functions/rate-limit-check/index.ts",
+     "supabase/functions/rls-audit/index.ts",
+     "supabase/functions/rls-integration-tests/index.ts",
+     "supabase/functions/rls-matrix-export/index.ts",
+     "supabase/functions/secrets-manager/index.ts",
+     "supabase/functions/semantic-search/index.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/send-scheduled-reports/index.ts",
+     "supabase/functions/step-up-verify/index.ts",
+     "supabase/functions/trends-insights/index.ts",
+     "supabase/functions/validate-access/index.ts",
+     "supabase/functions/verify-email/index.ts",
+     "supabase/functions/visual-search/index.ts",
+     "supabase/functions/voice-agent/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts",
+     "supabase/functions/webhook-inbound/index.ts",
+     "tests/edge-functions/product-webhook.test.ts",
+     "tests/edge-functions/verify-email.test.ts",
+     "tests/scenarios/artefatos-e-redirecionamentos.mjs"
+    ]
+   },
+   {
+    "sha": "b487f86",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/quotes/QuoteCampaignField.tsx",
+     "src/hooks/quote/useQuoteCampaign.ts",
+     "src/hooks/quote/useQuoteInitialization.ts",
+     "src/hooks/quotes/quoteHelpers.ts",
+     "src/hooks/quotes/quoteTypes.ts",
+     "src/hooks/useQuoteBuilderState.ts",
+     "src/pages/QuoteBuilderPage.tsx",
+     "src/types/quote.ts",
+     "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+     "tests/hooks/quoteHelpers.campaign.test.ts"
+    ]
+   },
+   {
+    "sha": "8437686",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)",
+    "files": [
+     "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql"
+    ]
+   },
+   {
+    "sha": "976ef5f",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: restringe market-intelligence-insights a supervisor/dev (#1055)",
+    "files": [
+     ".orfaos/rotas.json",
+     ".orfaos/scan.json",
+     "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/market-intelligence-insights/index.ts"
+    ]
+   },
+   {
+    "sha": "1c98288",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)",
+    "files": [
+     "supabase/functions/analyze-logo-colors/index.ts"
+    ]
+   },
+   {
+    "sha": "7697e20",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: edicao de template de kit deixa de apagar itens e personalizacao (#1053)",
+    "files": [
+     "src/pages/admin/KitTemplatesAdminPage.tsx",
+     "tests/pages/kit-templates-admin-payload.test.ts"
+    ]
+   },
+   {
+    "sha": "88d1fcf",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix: desliga trace e video no setup de autenticacao e2e (#1052)",
+    "files": [
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "94932e8",
     "date": "2026-12-14",
@@ -305692,116 +306174,35 @@
      "src/pages/admin/AdminTelemetriaPage.tsx",
      "tests/hooks/infrastructure/useSecurityLevels.test.ts"
     ]
-   },
-   {
-    "sha": "2758322",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios): remetente configuravel e EDG-24 fechado com evidencia (#1021)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/secrets.md",
-     "supabase/functions/_shared/scheduled-report-email.ts",
-     "tests/functions/scheduled-report-email.test.ts"
-    ]
-   },
-   {
-    "sha": "507511e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(admin): conta PAs por Singular e fecha os 7 itens do complemento (#1001)",
-    "files": [
-     "docs/execucao/fechamento-complemento-parcial-2026-12-14.md",
-     "src/pages/admin/AdminSingularesPage.tsx"
-    ]
-   },
-   {
-    "sha": "aa82122",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(admin): validade de precos ganha entrada no menu e acentos perdidos voltam (#1009)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/components/pricing/QuantityPriceCalculator.tsx",
-     "src/components/search/VisualSearchResultsDialog.tsx",
-     "src/hooks/useQuoteComments.ts",
-     "src/pages/AdvancedSearchPage.tsx",
-     "src/pages/FavoritesPage.tsx",
-     "src/pages/QuotesListPage.tsx",
-     "src/pages/SystemStatusPage.tsx",
-     "src/pages/TestDashboard.tsx",
-     "src/pages/admin/AdminTelemetriaPage.tsx",
-     "src/services/QuoteService.ts",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/webauthn/index.ts",
-     "tests/components/layout/SidebarReorganized.admin-routes.test.ts",
-     "tests/scripts/encoding-integridade.test.ts"
-    ]
-   },
-   {
-    "sha": "0f44ea0",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(admin): entrada para a tela de validade de preços e estado de erro (#1005)",
-    "files": [
-     "src/components/products/PriceFreshnessThresholdEditor.tsx",
-     "src/pages/admin/PriceFreshnessSettings.tsx",
-     "tests/components/PriceFreshnessAdminEntry.test.tsx"
-    ]
-   },
-   {
-    "sha": "2cb03e6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "test(bi): recupera teste do dossie exportar/compartilhar (ADM-36/37) (#1002)",
-    "files": [
-     "docs/RECUPERACAO/varredura-branches-locais-2026-12-14.md",
-     "tests/bi/dossie-export-e-compartilhar-ligados.test.ts"
-    ]
-   },
-   {
-    "sha": "0f1f076",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(edge): EDG-17 passa a RESOLVIDO com evidencia de codigo e de banco (#1020)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "d56ea8c",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): orcamentos vinculados na tela de campanha (SIC-031) (#984)",
-    "files": [
-     "src/pages/sicoob/admin/CampaignsPage.tsx",
-     "src/services/sicoob/campaignService.ts",
-     "tests/services/sicoob/campaignService.quotes.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    15
+    13
    ],
    [
     "scripts/automation.config.json",
     6
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    4
+    "scripts/db/apply-sicoob-migrations.mjs",
+    3
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
     2
    ],
    [
-    "src/pages/Index.tsx",
+    "supabase/functions/analyze-logo-colors/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/market-intelligence-insights/index.ts",
+    2
+   ],
+   [
+    "tests/scenarios/artefatos-e-redirecionamentos.mjs",
     2
    ],
    [
@@ -305809,11 +306210,15 @@
     2
    ],
    [
+    "src/pages/Index.tsx",
+    2
+   ],
+   [
     ".github/workflows/ci.yml",
     2
    ],
    [
-    "docs/secrets.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     2
    ],
    [
@@ -305829,39 +306234,27 @@
     2
    ],
    [
-    "src/services/sicoob/campaignService.ts",
-    2
-   ],
-   [
-    "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
     2
    ],
    [
-    "src/pages/admin/AdminTelemetriaPage.tsx",
-    2
-   ],
-   [
-    ".github/workflows/edge-published-drift.yml",
+    "scripts/check-edge-structured-logging.mjs",
     1
    ],
    [
-    "docs/pendencias/PLA-T043-logout-revoga-o-e-troca-de-unidade.md",
+    "supabase/functions/ai-recommendations/index.ts",
     1
    ],
    [
-    "docs/pendencias/PLB-23-distribui-o-por-destino-definida-pelo-comprador.md",
+    "supabase/functions/bi-copilot/index.ts",
     1
    ],
    [
-    "docs/pendencias/PLC-38-rate-limiting-s-em-parte-das-fun-es-e-ausente-na.md",
+    "supabase/functions/bi-share-dossier/index.ts",
     1
    ],
    [
-    "docs/pendencias/PLC-39-csp-e-cabe-alhos-de-seguran-a-ausentes-na-raiz-d.md",
+    "supabase/functions/block-ip-temporarily/index.ts",
     1
    ]
   ]

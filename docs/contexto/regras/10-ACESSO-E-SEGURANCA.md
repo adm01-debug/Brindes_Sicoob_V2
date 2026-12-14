@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94932e85ed` · branch `main` · 2026-12-14 15:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44049c877b` · branch `main` · 2026-12-14 15:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -769,6 +769,7 @@
 - `queue_sicoob_approval_notifications`
 - `quote_approval_content_snapshot`
 - `quote_approval_public_items`
+- `quote_campaign_ativa`
 - `reconcile_sicoob_approval_delivery`
 - `reconciliar_estrutura_legada`
 - `record_ai_workflow_run`
@@ -849,6 +850,7 @@
 - `sicoob_export_orders_for_actor`
 - `sicoob_inviter_can_issue`
 - `sicoob_open_order_incident`
+- `sicoob_order_campaign_from_quote`
 - `sicoob_order_exceeds_board_ceiling`
 - `sicoob_order_incident_before_write`
 - `sicoob_pa_notification_settings_set`
@@ -980,7 +982,7 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | select,insert,update,delete | `sicoob_approval_worker_dispatches` |
 | grant | service_role, authenticated | execute | `record_mcp_access_violation` |
 | grant | supabase_auth_admin, service_role | execute | `create_default_notification_preferences` |
-| revoke | PUBLIC | all | `cleanup_old_notifications`, `get_web_vitals_summary`, `get_web_vitals_regression`, `retry_failed_webhook_deliveries`, `cleanup_webhook_logs`, `set_connections_auto_test_interval`, `set_connection_failure_window_minutes`, `get_auto_test_job_status`, `check_telemetry_regression`, `log_full_scope_grant`, `log_access_denied`, `record_dev_route_telemetry`, `auto_revoke_orphan_full_keys`, `log_rls_denial`, `audit_ownership_orphans` … +130 |
+| revoke | PUBLIC | all | `cleanup_old_notifications`, `get_web_vitals_summary`, `get_web_vitals_regression`, `retry_failed_webhook_deliveries`, `cleanup_webhook_logs`, `set_connections_auto_test_interval`, `set_connection_failure_window_minutes`, `get_auto_test_job_status`, `check_telemetry_regression`, `log_full_scope_grant`, `log_access_denied`, `record_dev_route_telemetry`, `auto_revoke_orphan_full_keys`, `log_rls_denial`, `audit_ownership_orphans` … +131 |
 | revoke | PUBLIC | execute | `check_sicoob_access_matrix`, `public`, `can_manage`, `can_view_all_sales`, `get_user_org_ids`, `has_role`, `is_admin`, `is_dev`, `is_kit_collaborator`, `is_kit_owner`, `is_supervisor_or_above`, `can_manage`, `can_view_all_sales`, `current_user_cooperativa_id`, `current_user_pa_id` … +11 |
 | revoke | PUBLIC, anon | all | `check_hardening_status`, `record_mcp_access_violation`, `assert_database_auditor`, `v_full_scope_grants`, `copy_group_personalization_to_product`, `create_quote_version_atomic`, `personalization_simulations`, `convert_quote_to_sicoob_order`, `mutate_sicoob_order_item`, `consolidate_sicoob_quotes`, `upsert_sicoob_order_shipment`, `ensure_default_favorite_list`, `retry_own_sicoob_export_job`, `bulk_update_quote_status_atomic`, `request_discount_approval_atomic` … +107 |
 | revoke | PUBLIC, anon | execute | `is_order_owner_or_admin`, `consume_step_up_token`, `log_full_scope_grant`, `log_rls_denial`, `audit_security_definer_acl`, `audit_security_definer_acl`, `can_manage`, `get_user_pa_id`, `get_user_cooperative_id`, `get_user_singular_id`, `is_kit_owner`, `is_kit_collaborator`, `can_view_all_sales`, `current_user_cooperativa_id`, `current_user_pa_id` … +14 |
@@ -993,7 +995,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | select, insert, update | `integration_credentials` |
 | revoke | anon | select, update, delete | `newsletter_subscribers` |
 | revoke | anon, authenticated | all | `sicoob_approval_delegations`, `webauthn_challenges`, `sicoob_actor_can_approve`, `sicoob_brand_competences` |
-| revoke | anon, authenticated | execute | `cleanup_old_notifications`, `inspect_query_plan`, `cleanup_test_auth_orphans`, `archive_old_admin_audit_logs`, `audit_all_rls_compliance`, `audit_sicoob_rls_policies`, `auto_block_extreme_offenders`, `auto_revoke_orphan_full_keys`, `cleanup_discount_test_data`, `cleanup_expired_collection_trash`, `cleanup_expired_favorite_trash`, `cleanup_expired_public_comparisons`, `cleanup_expired_step_up`, `cleanup_old_notifications`, `cleanup_rate_limits` … +20 |
+| revoke | anon, authenticated | execute | `cleanup_old_notifications`, `inspect_query_plan`, `cleanup_test_auth_orphans`, `archive_old_admin_audit_logs`, `audit_all_rls_compliance`, `audit_sicoob_rls_policies`, `auto_block_extreme_offenders`, `auto_revoke_orphan_full_keys`, `cleanup_discount_test_data`, `cleanup_expired_collection_trash`, `cleanup_expired_favorite_trash`, `cleanup_expired_public_comparisons`, `cleanup_expired_step_up`, `cleanup_old_notifications`, `cleanup_rate_limits` … +21 |
 | revoke | anon, authenticated | insert | `favorite_item_reactions` |
 | revoke | anon, authenticated | insert, update | `user_passkeys` |
 | revoke | anon, authenticated | insert, update, delete | `discount_approval_requests`, `quote_history` |

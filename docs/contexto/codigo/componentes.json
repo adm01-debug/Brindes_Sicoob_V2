@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1253,
+ "total": 1254,
  "orfaos": 26,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -7857,9 +7857,10 @@
     "MarketIntelligenceInsightsCard"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 142,
    "dominio": "components/intelligence",
    "hooks_locais": [
+    "useRBAC",
     "useToast"
    ],
    "tabelas": [],
@@ -13390,6 +13391,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/quotes/QuoteCampaignField.tsx",
+   "exports": [
+    "QuoteCampaignField"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "dominio": "components/quotes",
+   "hooks_locais": [
+    "useQuoteCampaign"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/quotes/QuoteCard.tsx",
    "exports": [
     "QuoteCard",
@@ -16461,7 +16478,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 158,
+   "usado_por": 159,
    "orfao": false
   },
   {
@@ -17768,7 +17785,7 @@
     "KitTemplatesAdminPage"
    ],
    "export_default": "KitTemplatesAdminPage",
-   "linhas": 286,
+   "linhas": 295,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAdminKitTemplates"
@@ -19224,7 +19241,7 @@
     "QuoteBuilderPage"
    ],
    "export_default": "QuoteBuilderPage",
-   "linhas": 208,
+   "linhas": 209,
    "dominio": "pages",
    "hooks_locais": [
     "useDescartarRascunhoAoDesmontar",

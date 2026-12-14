@@ -58214,9 +58214,13 @@
             {
               "file": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.save_quote_atomic"
@@ -60010,9 +60014,13 @@
             {
               "file": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.duplicate_order_atomic",
@@ -60562,6 +60570,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/send-newsletter/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/send-transactional-email/index.ts",
               "hits": 1
             },
@@ -60570,7 +60582,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63997,9 +64009,13 @@
             {
               "file": "supabase/migrations/20260916170000_fix_ensure_admin_audit_log_partitions_rls.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "1:ensure-admin-audit-log-partitions"
           ],
@@ -66232,7 +66248,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 31,
+          "code_total_files": 32,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -67183,7 +67199,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 175,
+          "code_total_files": 176,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",

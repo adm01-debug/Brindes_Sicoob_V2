@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1264,
+ "total": 1266,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
   "qa": 54,
-  "unit": 1025
+  "unit": 1027
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 978
+   "arquivos": 980
   },
   {
    "padrao": "e2e/",
@@ -5762,6 +5762,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/hooks/quoteHelpers.campaign.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "src/hooks/quotes/quoteHelpers.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/hooks/quoteHelpers.priceConfirmed.test.ts",
    "tipo": "unit",
    "linhas": 127,
@@ -8926,6 +8935,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/pages/kit-templates-admin-payload.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/pages/admin/KitTemplatesAdminPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/pages/meu-perfil-initial-state.test.ts",
    "tipo": "unit",
    "linhas": 33,
@@ -9403,7 +9421,7 @@
   {
    "arquivo": "tests/scenarios/artefatos-e-redirecionamentos.mjs",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 64,
    "testa": [
     "src/lib/auth/safe-internal-path.ts"
    ],
@@ -11488,7 +11506,7 @@
   "src/hooks/quote/useQuoteInitialization.ts": 6,
   "src/hooks/quote/useQuoteProductSearch.ts": 1,
   "src/hooks/quote/useQuotesStockStatus.ts": 1,
-  "src/hooks/quotes/quoteHelpers.ts": 2,
+  "src/hooks/quotes/quoteHelpers.ts": 3,
   "src/hooks/quotes/quoteStatusMutationGuards.ts": 1,
   "src/hooks/quotes/quoteTypes.ts": 3,
   "src/hooks/quotes/quoteVariantIdentity.ts": 1,
@@ -11795,6 +11813,7 @@
   "src/pages/admin/AdminTestSuitesPage.tsx": 1,
   "src/pages/admin/AdminVerbasPage.tsx": 1,
   "src/pages/admin/AdminVideoVariantsPage.tsx": 1,
+  "src/pages/admin/KitTemplatesAdminPage.tsx": 1,
   "src/pages/admin/PriceFreshnessSettings.tsx": 1,
   "src/pages/admin/RLSAuditPage.tsx": 1,
   "src/pages/admin/ai-usage/AiQuotaManager.tsx": 1,
@@ -12044,7 +12063,6 @@
    "src/pages/admin/AuditEvidenceDashboard.tsx",
    "src/pages/admin/ColorDocumentationPage.tsx",
    "src/pages/admin/DevChallengeExamplesPage.tsx",
-   "src/pages/admin/KitTemplatesAdminPage.tsx",
    "src/pages/admin/KitTemplatesMetricsPage.tsx",
    "src/pages/admin/OwnershipAuditAdminPage.tsx",
    "src/pages/admin/RlsDenialsAdminPage.tsx",
@@ -12170,6 +12188,7 @@
    "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
    "src/hooks/orders/useOrderHistory.ts",
    "src/hooks/orders/useOrderNotifications.ts",
+   "src/hooks/quote/useQuoteCampaign.ts",
    "src/hooks/quote/useQuoteUrlPrefill.ts",
    "src/hooks/quotes/usePendingQuotesCount.ts",
    "src/hooks/sicoob/useAIOrderPredictor.ts",

@@ -8385,6 +8385,7 @@
     "useProductsCatalog",
     "useProductsLightweight",
     "useQuery",
+    "useRBAC",
     "useRef",
     "useRevenueTrend",
     "useSalesHistory",
@@ -8449,6 +8450,7 @@
     "useProductPrintAreasV2",
     "useProductsCatalog",
     "useProductsLightweight",
+    "useRBAC",
     "useRevenueTrend",
     "useSalesHistory",
     "useSalesHistoryMacro",
@@ -8475,6 +8477,7 @@
     "profiles",
     "quote_items",
     "quotes",
+    "role_permissions",
     "user_roles"
    ],
    "rpcs": [
@@ -8493,6 +8496,7 @@
    "papeis": [
     "admin",
     "alert",
+    "dev",
     "dialog",
     "group",
     "manager",
@@ -8500,7 +8504,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": false,
@@ -10335,6 +10339,7 @@
     "useQueryClient",
     "useQuoteAutoSaveState",
     "useQuoteBuilderState",
+    "useQuoteCampaign",
     "useQuoteInitialization",
     "useQuoteProductSearch",
     "useQuoteTemplates",
@@ -10383,6 +10388,7 @@
     "useProductsContext",
     "useProductsContextSafe",
     "useQuoteBuilderState",
+    "useQuoteCampaign",
     "useQuoteInitialization",
     "useQuoteProductSearch",
     "useQuoteTemplates",
@@ -10414,6 +10420,7 @@
     "quotes",
     "role_permissions",
     "seller_discount_limits",
+    "sicoob_campaigns",
     "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
@@ -10463,7 +10470,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -11123,6 +11130,7 @@
     "useQueryClient",
     "useQuoteAutoSaveState",
     "useQuoteBuilderState",
+    "useQuoteCampaign",
     "useQuoteInitialization",
     "useQuoteProductSearch",
     "useQuoteTemplates",
@@ -11171,6 +11179,7 @@
     "useProductsContext",
     "useProductsContextSafe",
     "useQuoteBuilderState",
+    "useQuoteCampaign",
     "useQuoteInitialization",
     "useQuoteProductSearch",
     "useQuoteTemplates",
@@ -11202,6 +11211,7 @@
     "quotes",
     "role_permissions",
     "seller_discount_limits",
+    "sicoob_campaigns",
     "sicoob_order_comments",
     "sicoob_order_item_logs",
     "sicoob_order_items",
@@ -11251,7 +11261,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,

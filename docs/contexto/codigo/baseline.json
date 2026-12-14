@@ -2,11 +2,46 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "94932e85ed8fa37ea7c5f0de2c80690ffa3375a6",
+  "commit": "44049c877bdd845283251192a8192445916c7fef",
   "branch": "main",
-  "data_commit": "2026-12-14T13:52:38Z",
+  "data_commit": "2026-12-14T14:35:26Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "44049c8",
+    "data": "2026-12-14",
+    "assunto": "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)"
+   },
+   {
+    "sha": "b487f86",
+    "data": "2026-12-14",
+    "assunto": "feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)"
+   },
+   {
+    "sha": "8437686",
+    "data": "2026-12-14",
+    "assunto": "fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)"
+   },
+   {
+    "sha": "976ef5f",
+    "data": "2026-12-14",
+    "assunto": "fix: restringe market-intelligence-insights a supervisor/dev (#1055)"
+   },
+   {
+    "sha": "1c98288",
+    "data": "2026-12-14",
+    "assunto": "fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)"
+   },
+   {
+    "sha": "7697e20",
+    "data": "2026-12-14",
+    "assunto": "fix: edicao de template de kit deixa de apagar itens e personalizacao (#1053)"
+   },
+   {
+    "sha": "88d1fcf",
+    "data": "2026-12-14",
+    "assunto": "fix: desliga trace e video no setup de autenticacao e2e (#1052)"
+   },
    {
     "sha": "94932e8",
     "data": "2026-12-14",
@@ -96,44 +131,9 @@
     "sha": "05a7200",
     "data": "2026-12-14",
     "assunto": "feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)"
-   },
-   {
-    "sha": "1b87822",
-    "data": "2026-12-14",
-    "assunto": "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)"
-   },
-   {
-    "sha": "71dffd7",
-    "data": "2026-12-14",
-    "assunto": "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)"
-   },
-   {
-    "sha": "c8223e3",
-    "data": "2026-12-14",
-    "assunto": "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)"
-   },
-   {
-    "sha": "b5a2754",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)"
-   },
-   {
-    "sha": "21d82d2",
-    "data": "2026-12-14",
-    "assunto": "feat(telemetria): mede cobertura de mitigacao do SLO 4 no painel (#1016)"
-   },
-   {
-    "sha": "2758322",
-    "data": "2026-12-14",
-    "assunto": "fix(relatorios): remetente configuravel e EDG-24 fechado com evidencia (#1021)"
-   },
-   {
-    "sha": "507511e",
-    "data": "2026-12-14",
-    "assunto": "feat(admin): conta PAs por Singular e fecha os 7 itens do complemento (#1001)"
    }
   ],
-  "arquivos_mudados_7d": 1407,
+  "arquivos_mudados_7d": 1471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 150
+    "mudancas": 149
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 136
+    "mudancas": 137
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 90
+    "mudancas": 89
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 35
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 79
+    "mudancas": 77
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/pages/admin/AdminTelemetriaPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6051,
-  "arquivos_codigo": 3760,
-  "linhas_codigo": 583283,
+  "arquivos_total": 6057,
+  "arquivos_codigo": 3764,
+  "linhas_codigo": 583693,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 136,
   "modulos": 150,
-  "componentes": 1253,
-  "hooks": 437,
+  "componentes": 1254,
+  "hooks": 438,
   "edge_functions": 117,
   "tabelas": 318,
-  "migrations": 722,
+  "migrations": 724,
   "cron_jobs": 48,
-  "testes": 1264,
+  "testes": 1266,
   "workflows": 22,
   "scripts": 135,
   "docs_md": 1005
@@ -472,7 +472,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 341
+   "linhas": 348
   },
   "playwright.pwa.config.ts": {
    "arquivos": 1,
@@ -548,7 +548,7 @@
   },
   "scripts/check-edge-structured-logging.mjs": {
    "arquivos": 1,
-   "linhas": 143
+   "linhas": 121
   },
   "scripts/check-eslint-baseline.mjs": {
    "arquivos": 1,
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 15,
-   "linhas": 5354
+   "linhas": 5358
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1201,
-   "linhas": 182602
+   "arquivos": 1202,
+   "linhas": 182666
   },
   "src/constants": {
    "arquivos": 3,
@@ -851,8 +851,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 350,
-   "linhas": 53455
+   "arquivos": 351,
+   "linhas": 53518
   },
   "src/integrations": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 219,
-   "linhas": 59034
+   "linhas": 59044
   },
   "src/routes": {
    "arquivos": 9,
@@ -892,7 +892,7 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 4024
+   "linhas": 4026
   },
   "src/utils": {
    "arquivos": 34,
@@ -900,7 +900,7 @@
   },
   "supabase/functions": {
    "arquivos": 271,
-   "linhas": 46262
+   "linhas": 46472
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 206,
-   "linhas": 22563
+   "arquivos": 207,
+   "linhas": 22593
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1019,8 +1019,8 @@
    "linhas": 1083
   },
   "tests/pages": {
-   "arquivos": 52,
-   "linhas": 5435
+   "arquivos": 53,
+   "linhas": 5475
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1044,7 +1044,7 @@
   },
   "tests/scenarios": {
    "arquivos": 44,
-   "linhas": 4441
+   "linhas": 4443
   },
   "tests/scripts": {
    "arquivos": 53,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2571
+   "linhas": 2575
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1154,7 +1154,7 @@
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
-   "linhas": 1980
+   "linhas": 1982
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -1162,15 +1162,15 @@
   },
   {
    "arquivo": "supabase/functions/expert-chat/index.ts",
-   "linhas": 1414
+   "linhas": 1416
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/index.ts",
-   "linhas": 1318
+   "linhas": 1320
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-   "linhas": 1214
+   "linhas": 1220
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -1243,7 +1243,7 @@
  ],
  "qualidade": {
   "any": 510,
-  "console_log": 551,
+  "console_log": 543,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
@@ -1294,7 +1294,7 @@
   },
   {
    "arquivo": "supabase/functions/webhook-inbound/index.ts",
-   "linha": 96,
+   "linha": 98,
    "tipo": "TODO",
    "texto": "evento chegava com `signature_valid = false`. A recusa ja era"
   },

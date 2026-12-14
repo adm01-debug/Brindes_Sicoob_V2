@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 722,
+ "migrations": 724,
  "seeds": [],
  "avisos": [
-  "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "57 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -432,6 +432,7 @@
   "queue_sicoob_approval_notifications",
   "quote_approval_content_snapshot",
   "quote_approval_public_items",
+  "quote_campaign_ativa",
   "quote_respects_pa_alcada",
   "reconcile_sicoob_approval_delivery",
   "reconciliar_estrutura_legada",
@@ -526,6 +527,7 @@
   "sicoob_guard_reorder_catalog_validity",
   "sicoob_inviter_can_issue",
   "sicoob_open_order_incident",
+  "sicoob_order_campaign_from_quote",
   "sicoob_order_distribution_editable_status",
   "sicoob_order_exceeds_board_ceiling",
   "sicoob_order_incident_before_write",
@@ -1622,6 +1624,13 @@
    "funcao": "guard_quote_price_attestation"
   },
   {
+   "nome": "zzzz_quote_campaign_ativa",
+   "quando": "before",
+   "evento": "insert or update of campaign_id",
+   "tabela": "quotes",
+   "funcao": "quote_campaign_ativa"
+  },
+  {
    "nome": "update_sales_goals_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1914,6 +1923,13 @@
    "evento": "update",
    "tabela": "sicoob_orders",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "zzzz_sicoob_order_campaign_from_quote",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "sicoob_orders",
+   "funcao": "sicoob_order_campaign_from_quote"
   },
   {
    "nome": "update_simulator_wizard_drafts_updated_at",
@@ -30675,6 +30691,13 @@
      "default": "'pending'",
      "ref": null
     },
+    "campaign_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_campaigns"
+    },
     "catalog_revalidated_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -31268,10 +31291,16 @@
      "nome": "idx_quotes_version",
      "colunas": "parent_quote_id, version",
      "unico": false
+    },
+    {
+     "nome": "quotes_campaign_idx",
+     "colunas": "campaign_id",
+     "unico": false
     }
    ],
    "fks": [
     "approved_by->auth",
+    "campaign_id->sicoob_campaigns",
     "client_id->bitrix_clients",
     "client_id->companies",
     "consolidation_id->quote_consolidations",
@@ -31351,7 +31380,8 @@
      "bitrix_sync_status",
      "bitrix_sync_attempts",
      "bitrix_sync_last_error",
-     "bitrix_sync_next_retry_at"
+     "bitrix_sync_next_retry_at",
+     "campaign_id"
     ],
     "so_no_types": []
    },
@@ -31390,7 +31420,8 @@
     "trig_prevent_quote_deletion",
     "trigger_generate_quote_number",
     "update_quotes_updated_at",
-    "zzz_guard_quote_price_attestation"
+    "zzz_guard_quote_price_attestation",
+    "zzzz_quote_campaign_ativa"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -38640,7 +38671,8 @@
     "trg_set_order_cost_center",
     "trg_validate_sicoob_order_budget_ins",
     "trigger_check_order_sla",
-    "update_sicoob_orders_updated_at"
+    "update_sicoob_orders_updated_at",
+    "zzzz_sicoob_order_campaign_from_quote"
    ],
    "sem_rls": false,
    "nao_usada": false

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 15:51 UTC
+
+- **functions** alterado (6): `public.append_quote_history_note(p_quote_id uuid, p_action text, p_description text, p_field_changed text, p_old_value text, p_new_value text, p_metadata jsonb)`, `public.can_view_all_sales(_user_id uuid)`, `public.check_rate_limit(_identifier text, _endpoint text, _max_requests integer, _window_seconds integer, _block_duration_seconds integer)`, `public.ensure_admin_audit_log_partitions(months_ahead integer)`, `public.get_user_org_ids(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-14 05:47 UTC
 
 - **colunas** adicionado (19): `public.sicoob_order_artwork_version_changes.created_at`, `public.sicoob_order_artwork_version_changes.file_changed`, `public.sicoob_order_artwork_version_changes.has_previous`, `public.sicoob_order_artwork_version_changes.id`, `public.sicoob_order_artwork_version_changes.is_latest`, `public.sicoob_order_artwork_version_changes.mockup_id`, `public.sicoob_order_artwork_version_changes.order_id`, `public.sicoob_order_artwork_version_changes.previous_file_sha256`, `public.sicoob_order_artwork_version_changes.previous_id`, `public.sicoob_order_artwork_version_changes.previous_personalization_snapshot`, `public.sicoob_order_artwork_version_changes.previous_status`, `public.sicoob_order_artwork_version_changes.previous_version`, `public.sicoob_order_artwork_version_changes.sicoob_order_item_id`, `public.sicoob_order_artwork_version_changes.specification_changed`, `public.sicoob_order_artwork_version_changes.status`, `public.sicoob_order_artwork_version_changes.version`, `public.sicoob_order_artwork_versions.mockup_id`, `public.sicoob_order_artwork_versions.personalization_snapshot`, `public.sicoob_order_artwork_versions.sicoob_order_item_id`

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2497,
- "arestas": 10261,
+ "nos": 2499,
+ "arestas": 10350,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -50,11 +50,15 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 158
+   "importado_por": 159
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
    "importado_por": 129
+  },
+  {
+   "arquivo": "supabase/functions/_shared/structured-logger.ts",
+   "importado_por": 117
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -78,7 +82,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 81
+   "importado_por": 82
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -117,11 +121,11 @@
    "importado_por": 45
   },
   {
-   "arquivo": "supabase/functions/_shared/structured-logger.ts",
-   "importado_por": 44
+   "arquivo": "src/components/ui/separator.tsx",
+   "importado_por": 43
   },
   {
-   "arquivo": "src/components/ui/separator.tsx",
+   "arquivo": "supabase/functions/_shared/request-id.ts",
    "importado_por": 43
   },
   {
@@ -135,10 +139,6 @@
   {
    "arquivo": "src/hooks/use-toast.ts",
    "importado_por": 40
-  },
-  {
-   "arquivo": "supabase/functions/_shared/request-id.ts",
-   "importado_por": 35
   },
   {
    "arquivo": "src/stores/useConfirmDialogStore.ts",
