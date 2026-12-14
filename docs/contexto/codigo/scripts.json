@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 127,
+ "total": 128,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -458,6 +458,28 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/ci/escopo-codigo.mjs",
+   "descricao": "Classifica a mudança de uma PR: toca código ou só documentação? Os workflows caros usam `codigo=false` para devolver o check obrigatório em segundos.",
+   "linhas": 70,
+   "env": [
+    "BASE",
+    "EVENTO",
+    "GH_TOKEN",
+    "GITHUB_OUTPUT",
+    "GITHUB_REPOSITORY",
+    "HEAD"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "bundle-check.yml",
+    "ci.yml",
+    "e2e.yml",
+    "lighthouse.yml",
+    "sicoob-ci.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
    "linhas": 239,
@@ -522,7 +544,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2243,
+   "linhas": 2247,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",

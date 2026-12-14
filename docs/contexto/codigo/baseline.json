@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "21a4d39b124f506c1745af592ef995078ac19200",
+  "commit": "0ca888a7ece6398f1c65f884bb8cd9860da637b4",
   "branch": "main",
-  "data_commit": "2026-12-13T20:10:06Z",
+  "data_commit": "2026-12-13T22:35:21Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ca888a",
+    "data": "2026-12-13",
+    "assunto": "fix(sicoob): consolida a alcada do orcamento em um unico gatilho (SIC-026) (#973)"
+   },
+   {
+    "sha": "aac1740",
+    "data": "2026-12-13",
+    "assunto": "infra(ci): pular a suíte pesada em PR que só mexe em documentação (#977)"
+   },
+   {
+    "sha": "4de8cd2",
+    "data": "2026-12-13",
+    "assunto": "fix(db): autoriza a aplicacao do edg29 (observacao e vendedor no link publico do orcamento) (#982)"
+   },
    {
     "sha": "21a4d39",
     "data": "2026-12-13",
@@ -116,24 +131,9 @@
     "sha": "39bd6c4",
     "data": "2026-12-13",
     "assunto": "feat(personalizacao): busca e filtros de prazo e custo nas tecnicas de gravacao (#959)"
-   },
-   {
-    "sha": "e172a37",
-    "data": "2026-12-13",
-    "assunto": "feat(produto): rotacao e zoom por duplo-clique na galeria do produto (#958)"
-   },
-   {
-    "sha": "0852ae2",
-    "data": "2026-12-13",
-    "assunto": "feat(personalizacao): exibe prazo de producao da gravacao no painel de preco (#957)"
-   },
-   {
-    "sha": "3a68ac3",
-    "data": "2026-12-13",
-    "assunto": "feat(novidades): filtro de período de chegada na grade de novidades (#956)"
    }
   ],
-  "arquivos_mudados_7d": 1290,
+  "arquivos_mudados_7d": 1285,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -223,19 +223,19 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": "package.json",
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -266,6 +266,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/e2e.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 6
    },
@@ -288,14 +296,6 @@
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5997,
-  "arquivos_codigo": 3726,
-  "linhas_codigo": 578012,
+  "arquivos_total": 5999,
+  "arquivos_codigo": 3727,
+  "linhas_codigo": 578086,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,11 +326,11 @@
   "hooks": 436,
   "edge_functions": 116,
   "tabelas": 317,
-  "migrations": 719,
+  "migrations": 720,
   "cron_jobs": 48,
   "testes": 1246,
   "workflows": 21,
-  "scripts": 127,
+  "scripts": 128,
   "docs_md": 994
  },
  "por_pasta": {
@@ -599,8 +599,8 @@
    "linhas": 68
   },
   "scripts/ci": {
-   "arquivos": 7,
-   "linhas": 807
+   "arquivos": 8,
+   "linhas": 877
   },
   "scripts/ci-health-snapshot.mjs": {
    "arquivos": 1,
@@ -620,7 +620,7 @@
   },
   "scripts/db": {
    "arquivos": 13,
-   "linhas": 4839
+   "linhas": 4843
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1134,7 +1134,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2243
+   "linhas": 2247
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1231,7 +1231,7 @@
  ],
  "qualidade": {
   "any": 510,
-  "console_log": 533,
+  "console_log": 534,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

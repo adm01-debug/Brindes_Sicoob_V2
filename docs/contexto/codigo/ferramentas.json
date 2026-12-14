@@ -5,9 +5,9 @@
   "linguagens": [
    "TypeScript (3468)",
    "Markdown (994)",
-   "SQL (815)",
+   "SQL (816)",
    "JSON (299)",
-   "JavaScript (185)",
+   "JavaScript (186)",
    "Python (76)",
    "YAML (28)",
    "CSS (7)"
@@ -313,12 +313,14 @@
     "main"
    ],
    "jobs": [
+    "escopo",
     "bundle-stats"
    ],
    "permissoes": [
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/ci/escopo-codigo.mjs",
     "scripts/qa/check-bundle-budget.mjs"
    ],
    "npm_scripts": [
@@ -343,6 +345,7 @@
     "main"
    ],
    "jobs": [
+    "escopo",
     "qualidade",
     "strict-ref"
    ],
@@ -353,6 +356,7 @@
     "scripts/check-edge-authorization.mjs",
     "scripts/check-edge-structured-logging.mjs",
     "scripts/check-migration-immutability.mjs",
+    "scripts/ci/escopo-codigo.mjs",
     "scripts/coverage-ratchet.mjs",
     "scripts/db/apply-sicoob-migrations.mjs",
     "scripts/db/check-runtime-refs.mjs",
@@ -599,6 +603,7 @@
     "main"
    ],
    "jobs": [
+    "escopo",
     "validate-source",
     "e2e",
     "e2e-authenticated",
@@ -609,6 +614,7 @@
    ],
    "scripts_usados": [
     "scripts/check-smoke-tags.mjs",
+    "scripts/ci/escopo-codigo.mjs",
     "scripts/e2e-feature-summary.mjs",
     "scripts/e2e-smoke-coverage-doc.mjs",
     "scripts/e2e-smoke-summary.mjs",
@@ -756,12 +762,15 @@
     "main"
    ],
    "jobs": [
+    "escopo",
     "lighthouse"
    ],
    "permissoes": [
     "contents: read"
    ],
-   "scripts_usados": [],
+   "scripts_usados": [
+    "scripts/ci/escopo-codigo.mjs"
+   ],
    "npm_scripts": [
     "build"
    ],
@@ -940,6 +949,7 @@
     "main"
    ],
    "jobs": [
+    "escopo",
     "transacoes",
     "experiencia",
     "edges-deno",
@@ -949,6 +959,7 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/ci/escopo-codigo.mjs",
     "scripts/qa/simular-aprovacao-desconto-atomica.py",
     "scripts/qa/simular-autoridade-verbas-sicoob.py",
     "scripts/qa/simular-consolidacao-sicoob.py",

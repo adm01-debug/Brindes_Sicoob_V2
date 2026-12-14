@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "21a4d39b124f506c1745af592ef995078ac19200",
+  "sha": "0ca888a7ece6398f1c65f884bb8cd9860da637b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-13 20:31 UTC",
-  "files_total": 5996,
-  "code_files": 4489,
-  "code_lines": 654852
+  "generated_at": "2026-12-13 23:32 UTC",
+  "files_total": 5998,
+  "code_files": 4491,
+  "code_lines": 655008
  },
  "version": "1.3.2",
- "facts_hash": "529f0d87dc4cf566",
+ "facts_hash": "057f046dd0fe9d27",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,8 +409,8 @@
   "languages": {
    ".ts": 1788,
    ".tsx": 1675,
-   ".sql": 815,
-   ".mjs": 173,
+   ".sql": 816,
+   ".mjs": 174,
    ".py": 76,
    ".cjs": 7,
    ".js": 6
@@ -48935,21 +48935,6 @@
      "ip_whitelist"
     ]
    },
-   "tg_quote_respects_pa_alcada": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_limite numeric; BEGIN IF NEW.pa_id IS NULL OR NEW.status::text NOT IN ('pending', 'pending_singular_approval') OR OLD.status::text IN ('pending', 'pending_singular_approval') THEN RETURN NEW; END IF; SELECT b.limite_alcada INTO v_limite FROM public.pa_budgets b WHERE b.pa_id = NEW.pa_id AND b.ano = EXTRACT(YEAR FROM COALESCE(NEW.created_at, now()))::integer AND b.mes = EXTRACT(MONTH FROM COALESCE(NEW.created_at, now()))::integer; IF v_limite IS NULL THEN RETURN NEW; END IF; IF COALESCE(NEW.total, 0) > v_limite THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = format( 'O orçamento (R$ %s) excede a alçada do PA (R$ %s); peça aumento de alçada antes de enviar.', to_char(COALESCE …",
-    "raises": [],
-    "tables": [
-     "COALESCE",
-     "pa_budgets",
-     "v_limite"
-    ]
-   },
    "desativar_ausentes_espelho": {
     "args": "p_tabela text, p_ids uuid[] DEFAULT '{}'::uuid[]",
     "returns": "integer",
@@ -50098,6 +50083,21 @@
      "v_quote",
      "v_request",
      "v_updated"
+    ]
+   },
+   "tg_quote_respects_pa_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_limite numeric; BEGIN IF NEW.pa_id IS NULL OR NEW.status::text NOT IN ('pending', 'pending_singular_approval') OR OLD.status::text IN ('pending', 'pending_singular_approval') THEN RETURN NEW; END IF; SELECT b.limite_alcada INTO v_limite FROM public.pa_budgets b WHERE b.pa_id = NEW.pa_id AND b.ano = EXTRACT(YEAR FROM COALESCE(NEW.created_at, now()))::integer AND b.mes = EXTRACT(MONTH FROM COALESCE(NEW.created_at, now()))::integer; IF v_limite IS NULL THEN RETURN NEW; END IF; IF COALESCE(NEW.total, 0) > v_limite THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = format( 'O orçamento (R$ %s) excede a alçada do PA (R$ %s); peça aumento de alçada antes de enviar.', to_char(COALESCE …",
+    "raises": [],
+    "tables": [
+     "COALESCE",
+     "pa_budgets",
+     "v_limite"
     ]
    },
    "assume_igual": {
@@ -61389,6 +61389,7 @@
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+   "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
@@ -82807,8 +82808,8 @@
   },
   {
    "module": "scripts",
-   "files": 181,
-   "lines": 44166,
+   "files": 182,
+   "lines": 44240,
    "tables": [
     "a",
     "admin_audit_log",
@@ -83001,7 +83002,7 @@
     "scripts/ci/check-edge-allowlist-coverage.mjs",
     "scripts/ci/edge-published-drift-gate.mjs",
     "scripts/ci/edge-published-drift-gate.unit.mjs",
-    "scripts/ci/verify-supabase-functions-published.mjs"
+    "scripts/ci/escopo-codigo.mjs"
    ]
   },
   {
@@ -84827,8 +84828,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 719,
-   "lines": 68787,
+   "files": 720,
+   "lines": 68869,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -89707,6 +89708,9 @@
    "A_KEY": [
     "tests/scripts/inventario-gerar-repo.test.ts"
    ],
+   "BASE": [
+    "scripts/ci/escopo-codigo.mjs"
+   ],
    "BASE_URL": [
     "src/pages/TestDashboard.tsx"
    ],
@@ -89986,6 +89990,9 @@
    "ESLINT_BASE_REF": [
     "scripts/check-eslint-baseline.mjs"
    ],
+   "EVENTO": [
+    "scripts/ci/escopo-codigo.mjs"
+   ],
    "EXTERNAL_CRM_ANON_KEY": [
     "e2e/helpers/crm-company-fixture.ts"
    ],
@@ -89999,6 +90006,7 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "GH_TOKEN": [
+    "scripts/ci/escopo-codigo.mjs",
     "scripts/validate-lovable-sync-target.mjs"
    ],
    "GITHUB_ACTIONS": [
@@ -90019,11 +90027,17 @@
    "GITHUB_FIX_REPO": [
     "supabase/functions/github-fix-config/index.ts"
    ],
+   "GITHUB_OUTPUT": [
+    "scripts/ci/escopo-codigo.mjs"
+   ],
    "GITHUB_PAT": [
     "supabase/functions/github-fix-config/index.ts"
    ],
    "GITHUB_REF": [
     "scripts/db/apply-sicoob-migrations.mjs"
+   ],
+   "GITHUB_REPOSITORY": [
+    "scripts/ci/escopo-codigo.mjs"
    ],
    "GITHUB_SHA": [
     "tests/scripts/manifesto-ambientes.test.ts"
@@ -90041,6 +90055,9 @@
    ],
    "GRAPHIFY_FIXTURE_SECRET": [
     "scripts/graphify-local.unit.mjs"
+   ],
+   "HEAD": [
+    "scripts/ci/escopo-codigo.mjs"
    ],
    "INTEGRATION_TEST_ADMIN_PASSWORD": [
     "tests/integration/discountApprovalFlow.test.ts"
@@ -91703,6 +91720,7 @@
     "supabase/functions/_shared/ai-usage.ts"
    ],
    "https://api.github.com": [
+    "scripts/ci/escopo-codigo.mjs",
     "supabase/functions/github-credentials-test/index.ts"
    ],
    "https://api.pwnedpasswords.com": [
@@ -199768,21 +199786,6 @@
      "ip_whitelist"
     ]
    },
-   "tg_quote_respects_pa_alcada": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_limite numeric; BEGIN IF NEW.pa_id IS NULL OR NEW.status::text NOT IN ('pending', 'pending_singular_approval') OR OLD.status::text IN ('pending', 'pending_singular_approval') THEN RETURN NEW; END IF; SELECT b.limite_alcada INTO v_limite FROM public.pa_budgets b WHERE b.pa_id = NEW.pa_id AND b.ano = EXTRACT(YEAR FROM COALESCE(NEW.created_at, now()))::integer AND b.mes = EXTRACT(MONTH FROM COALESCE(NEW.created_at, now()))::integer; IF v_limite IS NULL THEN RETURN NEW; END IF; IF COALESCE(NEW.total, 0) > v_limite THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = format( 'O orçamento (R$ %s) excede a alçada do PA (R$ %s); peça aumento de alçada antes de enviar.', to_char(COALESCE …",
-    "raises": [],
-    "tables": [
-     "COALESCE",
-     "pa_budgets",
-     "v_limite"
-    ]
-   },
    "desativar_ausentes_espelho": {
     "args": "p_tabela text, p_ids uuid[] DEFAULT '{}'::uuid[]",
     "returns": "integer",
@@ -200931,6 +200934,21 @@
      "v_quote",
      "v_request",
      "v_updated"
+    ]
+   },
+   "tg_quote_respects_pa_alcada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/schema-baseline.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_limite numeric; BEGIN IF NEW.pa_id IS NULL OR NEW.status::text NOT IN ('pending', 'pending_singular_approval') OR OLD.status::text IN ('pending', 'pending_singular_approval') THEN RETURN NEW; END IF; SELECT b.limite_alcada INTO v_limite FROM public.pa_budgets b WHERE b.pa_id = NEW.pa_id AND b.ano = EXTRACT(YEAR FROM COALESCE(NEW.created_at, now()))::integer AND b.mes = EXTRACT(MONTH FROM COALESCE(NEW.created_at, now()))::integer; IF v_limite IS NULL THEN RETURN NEW; END IF; IF COALESCE(NEW.total, 0) > v_limite THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = format( 'O orçamento (R$ %s) excede a alçada do PA (R$ %s); peça aumento de alçada antes de enviar.', to_char(COALESCE …",
+    "raises": [],
+    "tables": [
+     "COALESCE",
+     "pa_budgets",
+     "v_limite"
     ]
    },
    "assume_igual": {
@@ -211355,6 +211373,7 @@
    "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
+   "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
@@ -229890,6 +229909,28 @@
    "path": "scripts/ci/edge-published-drift-gate.unit.mjs",
    "lines": 45
   },
+  "scripts/ci/escopo-codigo.mjs": {
+   "path": "scripts/ci/escopo-codigo.mjs",
+   "lines": 70,
+   "external_urls": [
+    "https://api.github.com/repos/${repo}/compare/…"
+   ],
+   "env": [
+    "BASE",
+    "EVENTO",
+    "GH_TOKEN",
+    "GITHUB_OUTPUT",
+    "GITHUB_REPOSITORY",
+    "HEAD"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_ARQUIVOS_DA_API",
+     "value": "300"
+    }
+   ],
+   "doc": "Classifica a mudança de uma PR: toca código ou só documentação? Os workflows caros usam `codigo=false` para devolver o check obrigatório em segundos. Fail-open: qualquer dúvida publica `true` e a suíte completa roda como hoje."
+  },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
    "lines": 239,
@@ -229911,7 +229952,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2243,
+   "lines": 2247,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -299668,6 +299709,11 @@
    "lines": 74,
    "uses_service_role": true
   },
+  "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql": {
+   "path": "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
+   "lines": 82,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261213170000_plb18_arte_por_item.sql": {
    "path": "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "lines": 306,
@@ -318359,10 +318405,44 @@
   }
  },
  "git": {
-  "sha": "21a4d39b124f506c1745af592ef995078ac19200",
+  "sha": "0ca888a7ece6398f1c65f884bb8cd9860da637b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0ca888a",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(sicoob): consolida a alcada do orcamento em um unico gatilho (SIC-026) (#973)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql"
+    ]
+   },
+   {
+    "sha": "aac1740",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "infra(ci): pular a suíte pesada em PR que só mexe em documentação (#977)",
+    "files": [
+     ".github/workflows/bundle-check.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/e2e.yml",
+     ".github/workflows/lighthouse.yml",
+     ".github/workflows/sicoob-ci.yml",
+     "scripts/automation.config.json",
+     "scripts/ci/escopo-codigo.mjs"
+    ]
+   },
+   {
+    "sha": "4de8cd2",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(db): autoriza a aplicacao do edg29 (observacao e vendedor no link publico do orcamento) (#982)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs"
+    ]
+   },
    {
     "sha": "21a4d39",
     "date": "2026-12-13",
@@ -318722,54 +318802,20 @@
     "files": [
      "src/components/layout/SidebarReorganized.tsx"
     ]
-   },
-   {
-    "sha": "3c17fc0",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): revoga EXECUTE de anon/PUBLIC nas SECURITY DEFINER de PLB-18/19/27 (#953)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql"
-    ]
-   },
-   {
-    "sha": "9a36ce5",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): escurece a marca no tema claro e religa o gate de contraste na CI (QA-52) (#939)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/validate-wcag-colors.mjs",
-     "src/index.css"
-    ]
-   },
-   {
-    "sha": "73dffd6",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): PLB-40, SIC-022, PLB-43 e QA-01 ja estao implementados; PLB-18 medido + plano (#952)",
-    "files": [
-     "docs/pendencias/PLB-18-prova-t-cnica-ligada-ao-item-especifica-o-e-prop.md",
-     "docs/pendencias/PLB-40-dois-dom-nios-de-pedido-e-coment-rios-sicoob-na-.md",
-     "docs/pendencias/PLB-43-concilia-o-de-proposta-entrega-e-documento-finan.md",
-     "docs/pendencias/QA-01-gate-de-cobertura-de-80-restrito-a-9-arquivos.md",
-     "docs/pendencias/SIC-022-ciclo-de-verba-incompleto-reserva-compromisso-co.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    7
+    8
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     3
-   ],
-   [
-    "scripts/automation.config.json",
-    2
    ],
    [
     "PENDENCIAS.md",
@@ -318782,6 +318828,34 @@
    [
     "src/components/products/customization/ConfigurationPanelV6.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
+    1
+   ],
+   [
+    ".github/workflows/bundle-check.yml",
+    1
+   ],
+   [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    ".github/workflows/e2e.yml",
+    1
+   ],
+   [
+    ".github/workflows/lighthouse.yml",
+    1
+   ],
+   [
+    ".github/workflows/sicoob-ci.yml",
+    1
+   ],
+   [
+    "scripts/ci/escopo-codigo.mjs",
+    1
    ],
    [
     "src/pages/FavoritesPage.tsx",
@@ -318809,34 +318883,6 @@
    ],
    [
     "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
-    1
-   ],
-   [
-    "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
-    1
-   ],
-   [
-    "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "src/lib/sicoob/artworkComparison.ts",
-    1
-   ],
-   [
-    "supabase/functions/sicoob-document-ingest/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
-    1
-   ],
-   [
-    "tests/components/sicoob/OrderPilotApprovalsTab.test.tsx",
     1
    ]
   ]

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 719,
+ "migrations": 720,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -543,7 +543,6 @@
   "tg_pa_budget_entries_immutable",
   "tg_pa_budget_respects_cooperativa_ceiling",
   "tg_pa_transfer_respects_cooperativa_ceiling",
-  "tg_quote_respects_pa_alcada",
   "tg_recalc_pa_budget_states",
   "tg_set_order_cost_center",
   "tg_set_updated_at",
