@@ -61,6 +61,23 @@ Deno.serve(withStructuredLogging("pre-login-ip-check", async (req: Request) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
+    // PLC-38: edge publica, chamada antes de existir sessao. Sem teto por IP ela
+    // vira sondagem livre de e-mails e consumo da consulta externa de geolocalizacao.
+    // Fail-open quando o proprio limitador esta fora: quem barra o login e o hook.
+    const { data: budget } = await admin.rpc("check_rate_limit", {
+      _identifier: `ip:${clientIp}`,
+      _endpoint: "pre-login-ip-check",
+      _max_requests: 20,
+      _window_seconds: 60,
+      _block_duration_seconds: 300,
+    });
+    if ((budget as { allowed?: boolean } | null)?.allowed === false) {
+      return new Response(JSON.stringify({ error: "rate_limit_excedido" }), {
+        status: 429,
+        headers: { ...jsonHeaders, "Retry-After": "300" },
+      });
+    }
+
     const { data: settings } = await admin
       .from("access_security_settings")
       .select("*")
