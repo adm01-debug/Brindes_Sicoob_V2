@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)",
+   "fix(db): autoriza 78 migrations ja aplicadas que estavam fora da allowlist (#985)",
+   "fix(admin): validade de precos passa para AdminRoute (ADM-11, recupera #1023) (#1029)",
    "chore(deps)(deps-dev): bump the development-all group with 3 updates (#1042)",
-   "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)",
-   "fix(dr): alegacoes de recuperacao passam a ser medidas (QA-66, recupera #1018) (#1030)",
-   "feat(cms): renderiza secoes do CMS no site e liga o CRUD no admin (ADM-26) (#1036)",
-   "fix(sicoob): PLB-13 e SIC-031 viram RESOLVIDO com a medicao do ledger (#1031)"
+   "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (3487)",
-   "Markdown (1004)",
+   "Markdown (1005)",
    "SQL (817)",
    "JSON (300)",
    "JavaScript (193)",
@@ -170,15 +170,15 @@
   "dev_dependencias": 22,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
-   "@tanstack/react-query": "^5.108.4",
-   "@tanstack/react-virtual": "^3.14.32",
+   "@tanstack/react-query": "^5.108.7",
+   "@tanstack/react-virtual": "^3.14.34",
    "date-fns": "^2.30.0",
    "framer-motion": "^11.0.0",
    "react": "^18.3.1",
    "react-day-picker": "^8.10.2",
    "react-dom": "^18.3.1",
    "react-helmet-async": "^2.0.5",
-   "react-hook-form": "^7.92.0",
+   "react-hook-form": "^7.93.0",
    "react-hot-toast": "^2.6.1",
    "react-markdown": "^10.1.0",
    "react-resizable-panels": "^2.0.11",
@@ -1437,7 +1437,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 20
+   "arquivos_md": 21
   },
   {
    "pasta": "docs/pesquisa",
@@ -1650,12 +1650,12 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.25.0"
+    "versao": "^1.26.1"
    },
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.4"
+    "versao": "^5.108.7"
    },
    {
     "pacote": "@sentry/react",

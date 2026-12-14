@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3eb47c87c` · branch `main` · 2026-12-14 10:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ffd8e2a81` · branch `main` · 2026-12-14 11:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1687,7 +1687,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | KitType | montado \| original \| simples | `src/lib/kit-builder/types.ts` |
 | KitBuilderStep | box \| items \| personalization \| summary | `src/lib/kit-builder/types.ts` |
 | KNOWN_SCOPES | "quotes:read", "orders:read", "crm:read", "products:read", "code:read", "code:write", "*", | `src/lib/mcp/scopes.ts` |
-| DEV_ONLY_ROUTE_PREFIXES | "/admin/telemetria", "/admin/conexoes", "/admin/seguranca", "/admin/seguranca-acesso", "/admin/workflows", "/admin/prompts-ia", "/admin/validade-precos", "/admin/rate-limit", "/admin/login-attempts", "/admin/status", "/admin/rbac-rotas", "/admin/qa", | `src/lib/navigation/restricted-routes.ts` |
+| DEV_ONLY_ROUTE_PREFIXES | "/admin/telemetria", "/admin/conexoes", "/admin/seguranca", "/admin/seguranca-acesso", "/admin/workflows", "/admin/prompts-ia", "/admin/rate-limit", "/admin/login-attempts", "/admin/status", "/admin/rbac-rotas", "/admin/qa", | `src/lib/navigation/restricted-routes.ts` |
 | ADMIN_ONLY_ROUTE_PREFIXES | "/admin/usuarios", "/admin/cadastros", "/admin/sicoob", | `src/lib/navigation/restricted-routes.ts` |
 | DELIVERED_LOG_STATUSES | "success", "sent", "delivered" | `src/lib/notifications/log-status.ts` |
 | PriceSchemaVersion | v5.9-nested \| v6.x-flat \| v7-new \| unknown | `src/lib/personalization/adapters/schema-detection.ts` |

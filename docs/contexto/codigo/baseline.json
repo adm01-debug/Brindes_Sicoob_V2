@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b3eb47c87c73577a8e0700207c1cea2a02947d64",
+  "commit": "0ffd8e2a81c3d8e59dd28e1c55b6ac91fcccb980",
   "branch": "main",
-  "data_commit": "2026-12-14T07:17:15-03:00",
+  "data_commit": "2026-12-14T07:35:27-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ffd8e2",
+    "data": "2026-12-14",
+    "assunto": "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)"
+   },
+   {
+    "sha": "30220d6",
+    "data": "2026-12-14",
+    "assunto": "fix(db): autoriza 78 migrations ja aplicadas que estavam fora da allowlist (#985)"
+   },
+   {
+    "sha": "b6a65b1",
+    "data": "2026-12-14",
+    "assunto": "fix(admin): validade de precos passa para AdminRoute (ADM-11, recupera #1023) (#1029)"
+   },
    {
     "sha": "b3eb47c",
     "data": "2026-12-14",
@@ -116,24 +131,9 @@
     "sha": "0f1f076",
     "data": "2026-12-14",
     "assunto": "docs(edge): EDG-17 passa a RESOLVIDO com evidencia de codigo e de banco (#1020)"
-   },
-   {
-    "sha": "d56ea8c",
-    "data": "2026-12-14",
-    "assunto": "feat(sicoob): orcamentos vinculados na tela de campanha (SIC-031) (#984)"
-   },
-   {
-    "sha": "b7eddc8",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): teste de producao reconhece deployment pausado no Vercel (503) (#1010)"
-   },
-   {
-    "sha": "bd9cb49",
-    "data": "2026-12-14",
-    "assunto": "chore(seguranca): registra evidencia datada da rotacao de credenciais (QA-37) (#1014)"
    }
   ],
-  "arquivos_mudados_7d": 1392,
+  "arquivos_mudados_7d": 1394,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 148
+    "mudancas": 149
    },
    {
     "pasta": "src/pages/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -222,11 +222,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 13
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "docs/ROUTES.md",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
@@ -250,7 +250,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/routes/config/admin.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 7
    },
    {
@@ -266,14 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/routes/config/admin.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/e2e.yml",
     "mudancas": 6
    },
@@ -286,26 +286,26 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/admin/AdminTelemetriaPage.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6041,
+  "arquivos_total": 6042,
   "arquivos_codigo": 3753,
-  "linhas_codigo": 582130,
+  "linhas_codigo": 582453,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 1261,
   "workflows": 21,
   "scripts": 134,
-  "docs_md": 1004
+  "docs_md": 1005
  },
  "por_pasta": {
   "docs/execucao": {
@@ -624,7 +624,7 @@
   },
   "scripts/db": {
    "arquivos": 15,
-   "linhas": 5017
+   "linhas": 5337
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -856,7 +856,7 @@
   },
   "src/lib": {
    "arquivos": 196,
-   "linhas": 25610
+   "linhas": 25609
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -868,7 +868,7 @@
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 617
+   "linhas": 621
   },
   "src/services": {
    "arquivos": 40,
@@ -1142,7 +1142,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2247
+   "linhas": 2567
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

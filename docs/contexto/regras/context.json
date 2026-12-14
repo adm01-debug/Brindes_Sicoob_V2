@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b3eb47c87c73577a8e0700207c1cea2a02947d64",
+  "sha": "0ffd8e2a81c3d8e59dd28e1c55b6ac91fcccb980",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 10:40 UTC",
-  "files_total": 6040,
+  "generated_at": "2026-12-14 11:17 UTC",
+  "files_total": 6041,
   "code_files": 4518,
-  "code_lines": 659232
+  "code_lines": 659555
  },
  "version": "1.3.2",
- "facts_hash": "7cb1ab5994645c9a",
+ "facts_hash": "d3a0662a46847d78",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -27,7 +27,7 @@
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.108.4",
+    "version": "^5.108.7",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -52,7 +52,7 @@
     "in": "package.json"
    },
    "react-hook-form": {
-    "version": "^7.92.0",
+    "version": "^7.93.0",
     "role": "Forms (react-hook-form)",
     "in": "package.json"
    },
@@ -78858,7 +78858,7 @@
     "component": "lazyWithRetry",
     "guard": "",
     "roles": [],
-    "file": "src/routes/config/dev.ts"
+    "file": "src/routes/config/admin.ts"
    },
    {
     "path": "/admin/verbas",
@@ -83050,7 +83050,7 @@
   {
    "module": "scripts",
    "files": 189,
-   "lines": 44839,
+   "lines": 45159,
    "tables": [
     "a",
     "admin_audit_log",
@@ -83944,7 +83944,7 @@
   {
    "module": "src/lib",
    "files": 196,
-   "lines": 25610,
+   "lines": 25609,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -84349,7 +84349,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 617,
+   "lines": 621,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -94693,7 +94693,7 @@
    {
     "file": "src/lib/navigation/restricted-routes.ts",
     "name": "DEV_ONLY_ROUTE_PREFIXES",
-    "values": "\"/admin/telemetria\", \"/admin/conexoes\", \"/admin/seguranca\", \"/admin/seguranca-acesso\", \"/admin/workflows\", \"/admin/prompts-ia\", \"/admin/validade-precos\", \"/admin/rate-limit\", \"/admin/login-attempts\", \"/admin/status\", \"/admin/rbac-rotas\", \"/admin/qa\","
+    "values": "\"/admin/telemetria\", \"/admin/conexoes\", \"/admin/seguranca\", \"/admin/seguranca-acesso\", \"/admin/workflows\", \"/admin/prompts-ia\", \"/admin/rate-limit\", \"/admin/login-attempts\", \"/admin/status\", \"/admin/rbac-rotas\", \"/admin/qa\","
    },
    {
     "file": "src/lib/navigation/restricted-routes.ts",
@@ -131916,7 +131916,7 @@
    {
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
-    "value": "dev",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -231171,7 +231171,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2247,
+   "lines": 2567,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -272136,7 +272136,7 @@
   },
   "src/lib/navigation/restricted-routes.ts": {
    "path": "src/lib/navigation/restricted-routes.ts",
-   "lines": 68,
+   "lines": 67,
    "exports": [
     "const DEV_ONLY_ROUTE_PREFIXES",
     "const ADMIN_ONLY_ROUTE_PREFIXES",
@@ -272147,7 +272147,7 @@
    "enums": [
     {
      "name": "DEV_ONLY_ROUTE_PREFIXES",
-     "values": "\"/admin/telemetria\", \"/admin/conexoes\", \"/admin/seguranca\", \"/admin/seguranca-acesso\", \"/admin/workflows\", \"/admin/prompts-ia\", \"/admin/validade-precos\", \"/admin/rate-limit\", \"/admin/login-attempts\", \"/admin/status\", \"/admin/rbac-rotas\", \"/admin/qa\","
+     "values": "\"/admin/telemetria\", \"/admin/conexoes\", \"/admin/seguranca\", \"/admin/seguranca-acesso\", \"/admin/workflows\", \"/admin/prompts-ia\", \"/admin/rate-limit\", \"/admin/login-attempts\", \"/admin/status\", \"/admin/rbac-rotas\", \"/admin/qa\","
     },
     {
      "name": "ADMIN_ONLY_ROUTE_PREFIXES",
@@ -273692,7 +273692,7 @@
     },
     {
      "field": "role",
-     "value": "dev",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -281152,7 +281152,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 142,
+   "lines": 150,
    "exports": [
     "const adminRoutes"
    ],
@@ -281272,6 +281272,12 @@
      "roles": []
     },
     {
+     "path": "/admin/validade-precos",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
      "path": "/admin/limites-desconto",
      "component": "lazyWithRetry",
      "guard": "",
@@ -281359,7 +281365,7 @@
   },
   "src/routes/config/dev.ts": {
    "path": "src/routes/config/dev.ts",
-   "lines": 108,
+   "lines": 104,
    "exports": [
     "const devRoutes"
    ],
@@ -281468,12 +281474,6 @@
     },
     {
      "path": "/admin/seguranca/migracao-papeis",
-     "component": "lazyWithRetry",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/admin/validade-precos",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -320361,10 +320361,46 @@
   }
  },
  "git": {
-  "sha": "b3eb47c87c73577a8e0700207c1cea2a02947d64",
+  "sha": "0ffd8e2a81c3d8e59dd28e1c55b6ac91fcccb980",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0ffd8e2",
+    "date": "2026-12-14",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "30220d6",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): autoriza 78 migrations ja aplicadas que estavam fora da allowlist (#985)",
+    "files": [
+     "docs/RECUPERACAO/allowlist-migrations-passivo-2026-12-16.md",
+     "scripts/db/apply-sicoob-migrations.mjs"
+    ]
+   },
+   {
+    "sha": "b6a65b1",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(admin): validade de precos passa para AdminRoute (ADM-11, recupera #1023) (#1029)",
+    "files": [
+     "docs/ROUTES.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "inventario/estado/rotas.json",
+     "src/lib/navigation/restricted-routes.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/routes/config/admin.ts",
+     "src/routes/config/dev.ts"
+    ]
+   },
    {
     "sha": "b3eb47c",
     "date": "2026-12-14",
@@ -320710,44 +320746,6 @@
     "files": [
      "docs/execucao/auditoria-trabalho-agentes-2026-12-14.md"
     ]
-   },
-   {
-    "sha": "6f97f15",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): planejado x implementado revalidado em 14/12 (#1003)",
-    "files": [
-     "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/README.md",
-     "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/itens.csv"
-    ]
-   },
-   {
-    "sha": "01f96aa",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(branches): auditoria das 27 branches e das 6 PRs de outros agentes (#1000)",
-    "files": [
-     "docs/execucao/auditoria-branches-e-prs-agentes-2026-12-14.md"
-    ]
-   },
-   {
-    "sha": "76ff3c0",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): remede 10 itens PARCIAL e reclassifica 7 com evidencia (#997)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/ADM-03-marketing-newsletter-e-campanhas-menu-leva-a-404.md",
-     "docs/pendencias/ADM-08-pain-is-auditoria-enterprise-e-evid-ncias-com-n-.md",
-     "docs/pendencias/ADM-11-rotas-administrativas-sem-ponto-de-entrada.md",
-     "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
-     "docs/pendencias/ADM-40-tend-ncia-setorial-sempre-est-vel-e-categoria-ad.md",
-     "docs/pendencias/FE-020-filtros-exibidos-e-contados-mas-n-o-aplicados.md",
-     "docs/pendencias/PLA-T012-gates-honestos-e-obrigat-rios.md",
-     "docs/pendencias/SIC-024-pedido-de-aumento-de-verba-quebrado-e-sem-decis-.md",
-     "docs/pendencias/SIC-044-carrinho-mostra-al-ada-mas-n-o-saldo-de-verba-al.md",
-     "docs/pendencias/SIC-051-idempot-ncia-do-salvamento-incompleta.md"
-    ]
    }
   ],
   "hot_files": [
@@ -320762,6 +320760,18 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     3
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
@@ -320784,51 +320794,39 @@
     2
    ],
    [
-    "package-lock.json",
+    "docs/RECUPERACAO/allowlist-migrations-passivo-2026-12-16.md",
     1
    ],
    [
-    "package.json",
+    "scripts/db/apply-sicoob-migrations.mjs",
+    1
+   ],
+   [
+    "docs/ROUTES.md",
+    1
+   ],
+   [
+    "inventario/estado/rotas.json",
+    1
+   ],
+   [
+    "src/lib/navigation/restricted-routes.ts",
+    1
+   ],
+   [
+    "src/lib/rbac/route-matrix.ts",
+    1
+   ],
+   [
+    "src/routes/config/admin.ts",
+    1
+   ],
+   [
+    "src/routes/config/dev.ts",
     1
    ],
    [
     ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
-    1
-   ],
-   [
-    "scripts/qa/check-dist-clean.mjs",
-    1
-   ],
-   [
-    "tests/scripts/check-dist-clean.test.ts",
-    1
-   ],
-   [
-    "docs/DR.md",
-    1
-   ],
-   [
-    "scripts/db/check-dr-claims.mjs",
-    1
-   ],
-   [
-    "scripts/db/dr-claims.lib.mjs",
-    1
-   ],
-   [
-    "tests/scripts/check-dr-claims.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-26-cms-abas-seo-visual-e-se-es-sem-efeito-no-site.md",
-    1
-   ],
-   [
-    "src/components/admin/cms/CmsSectionFormDialog.tsx",
     1
    ]
   ]

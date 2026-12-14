@@ -4028,7 +4028,7 @@
    "caminho": "/admin/validade-precos",
    "componente": null,
    "arquivo": "src/pages/admin/PriceFreshnessSettings.tsx",
-   "definida_em": "src/routes/config/dev.ts",
+   "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useAllFreshnessOverrides",
     "useCmsConfig",
