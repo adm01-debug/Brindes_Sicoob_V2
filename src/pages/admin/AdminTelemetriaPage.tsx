@@ -107,6 +107,12 @@ const ServiceLevelsCard = lazy(() =>
   })),
 );
 
+const SecurityLevelsCard = lazy(() =>
+  import('@/components/admin/telemetry/SecurityLevelsCard').then((m) => ({
+    default: m.SecurityLevelsCard,
+  })),
+);
+
 const AppHealthDashboard = lazy(() =>
   import('@/components/admin/telemetry/AppHealthDashboard').then((m) => ({
     default: m.AppHealthDashboard,
@@ -319,6 +325,11 @@ export default function AdminTelemetriaPage() {
         {/* SLIs medidos (DOC-33): p75 real de LCP/INP/CLS/TTFB dos navegadores contra a meta do SLO.md */}
         <Suspense fallback={<CardSkeleton height={260} label="Carregando n?veis de servi?o" />}>
           <ServiceLevelsCard />
+        </Suspense>
+
+        {/* SLO 4 medido (PLA-T089): detecções de bot x bloqueios efetivados e falhas de login */}
+        <Suspense fallback={<CardSkeleton height={240} label="Carregando segurança medida" />}>
+          <SecurityLevelsCard />
         </Suspense>
 
         {/* Guardrail automático: interrompe regressões antes que afetem usuários */}
