@@ -1,0 +1,27 @@
+{
+  "publicacao": "supabase_realtime",
+  "puballtables": false,
+  "gerado_em": "2026-12-14",
+  "fonte": "pg_publication_tables do projeto cfmzkthhgliqelozlmwu, conferido em 2026-12-14 (11 tabelas) + quote_items pela migration 20261213050000_db25_quote_items_no_realtime.sql desta PR",
+  "tabelas": [
+    "custom_kits",
+    "device_login_notifications",
+    "discount_approval_requests",
+    "kit_comments",
+    "login_attempts",
+    "notifications",
+    "orders",
+    "product_views",
+    "quote_items",
+    "quotes",
+    "search_analytics",
+    "sicoob_orders"
+  ],
+  "proibidas": [
+    "integration_credentials",
+    "external_db_credentials",
+    "secrets"
+  ],
+  "proibidas_motivo": "O canal postgres_changes entrega a linha completa ao navegador; publicar tabela com segredo vaza o valor em texto puro antes de qualquer filtro de JavaScript. O banner de credenciais usa o secrets-manager por polling (src/components/admin/connections/CredentialsChangedBanner.tsx).",
+  "nota": "A publicacao real tem 11 tabelas hoje: a migration 20261213050000_db25_quote_items_no_realtime.sql ainda nao foi aplicada. Sem ela, as 12 assinaturas do src/param mudas justamente em quote_items, que este guard acusa."
+}
