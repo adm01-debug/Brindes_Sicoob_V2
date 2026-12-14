@@ -79,6 +79,11 @@ async function getSicoobAccessState(): Promise<SicoobAccessState> {
   return state ?? { active: false, reason: "missing_access_state" };
 }
 
+const ACCESS_ENDED_MESSAGES: Record<string, string> = {
+  access_state_unavailable:
+    "Não foi possível confirmar seu acesso agora. Entre novamente em instantes.",
+};
+
 async function closeRevokedLocalSession(reason: string): Promise<void> {
   try {
     sessionStorage.setItem("sicoob_access_ended_reason", reason);
@@ -90,7 +95,10 @@ async function closeRevokedLocalSession(reason: string): Promise<void> {
   resetUxMetrics();
   await supabase.auth.signOut({ scope: "local" });
   void import("sonner").then(({ toast }) => {
-    toast.error("Seu vínculo de acesso não está mais ativo. Entre novamente ou fale com o gestor.");
+    toast.error(
+      ACCESS_ENDED_MESSAGES[reason]
+        ?? "Seu vínculo de acesso não está mais ativo. Entre novamente ou fale com o gestor.",
+    );
   });
 }
 
@@ -212,7 +220,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
-      const accessState = await getSicoobAccessState();
+      let accessState: SicoobAccessState;
+      try {
+        accessState = await getSicoobAccessState();
+      } catch (accessError) {
+        // EXT-RECUP-01: falha em `get_sicoob_access_state` não pode manter a
+        // sessão viva — o vínculo não foi comprovado, então o acesso é negado
+        // (fail-closed) e a pessoa entra de novo, quando a checagem roda outra vez.
+        authDebugError(FETCH_USER_DATA_LOG_CONTEXT, "access state unavailable", accessError);
+        await closeRevokedLocalSession("access_state_unavailable");
+        return;
+      }
       if (!accessState.active) {
         authDebug(FETCH_USER_DATA_LOG_CONTEXT, "access revoked", { reason: accessState.reason });
         await closeRevokedLocalSession(accessState.reason);
@@ -245,7 +263,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const state = await getSicoobAccessState();
         if (!state.active) await closeRevokedLocalSession(state.reason);
       } catch (error) {
+        // EXT-RECUP-01: o intervalo roda a cada minuto; se a checagem só falha,
+        // a sessão seguiria viva sem vínculo comprovado. Fail-closed.
         authDebugError("AuthContext.validateAccess", "revalidation failed", error);
+        await closeRevokedLocalSession("access_state_unavailable");
       } finally {
         validating = false;
       }
