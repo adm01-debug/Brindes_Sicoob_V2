@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "621dffe8605c1f898cfa8818d0048ae1b7e8c096",
+  "sha": "0243d3e3525aeef9f65740e91f3570572dcaf7ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 07:41 UTC",
+  "generated_at": "2026-12-14 08:07 UTC",
   "files_total": 6032,
   "code_files": 4510,
-  "code_lines": 658300
+  "code_lines": 658320
  },
  "version": "1.3.2",
- "facts_hash": "53d39d82ba91e8fb",
+ "facts_hash": "e0667e4ff7817a33",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -84798,7 +84798,7 @@
   {
    "module": "supabase/functions",
    "files": 268,
-   "lines": 45977,
+   "lines": 45982,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -85189,7 +85189,7 @@
   {
    "module": "tests",
    "files": 997,
-   "lines": 119854,
+   "lines": 119869,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -157361,6 +157361,10 @@
    {
     "file": "tests/edge-functions/cors.test.ts",
     "name": "não abre a allowlist para origens externas: %s"
+   },
+   {
+    "file": "tests/edge-functions/cors.test.ts",
+    "name": "mantém os previews do próprio projeto aceitos: %s"
    },
    {
     "file": "tests/edge-functions/credencial-placeholder.test.ts",
@@ -286279,7 +286283,7 @@
   },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
-   "lines": 94,
+   "lines": 99,
    "exports": [
     "function getCorsHeaders",
     "function handleCorsPreflightIfNeeded",
@@ -307456,12 +307460,13 @@
   },
   "tests/edge-functions/cors.test.ts": {
    "path": "tests/edge-functions/cors.test.ts",
-   "lines": 27,
+   "lines": 42,
    "is_test": true,
    "tests": [
     "allowlist CORS das Edge Functions",
     "aceita a origem Vercel do próprio portal: %s",
-    "não abre a allowlist para origens externas: %s"
+    "não abre a allowlist para origens externas: %s",
+    "mantém os previews do próprio projeto aceitos: %s"
    ]
   },
   "tests/edge-functions/credencial-placeholder.test.ts": {
@@ -320064,10 +320069,21 @@
   }
  },
  "git": {
-  "sha": "621dffe8605c1f898cfa8818d0048ae1b7e8c096",
+  "sha": "0243d3e3525aeef9f65740e91f3570572dcaf7ad",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0243d3e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)",
+    "files": [
+     "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
+     "supabase/functions/_shared/cors.ts",
+     "tests/edge-functions/cors.test.ts"
+    ]
+   },
    {
     "sha": "621dffe",
     "date": "2026-12-14",
@@ -320457,24 +320473,12 @@
      "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
      "docs/pendencias/PLB-53-jornada-completa-por-teclado-zoom-e-leitor-de-te.md"
     ]
-   },
-   {
-    "sha": "88742ea",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): baixa por item na ocorrencia resolvida (PLB-27) (#972)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/sicoob/orders/OrderIncidentsTab.tsx",
-     "src/hooks/sicoob/useOrderIncidents.ts",
-     "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    12
+    11
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -320495,6 +320499,18 @@
    [
     "src/pages/admin/AdminTelemetriaPage.tsx",
     2
+   ],
+   [
+    "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
+    1
+   ],
+   [
+    "supabase/functions/_shared/cors.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/cors.test.ts",
+    1
    ],
    [
     "src/hooks/useAutoSave.ts",
@@ -320538,18 +320554,6 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    1
-   ],
-   [
-    "src/components/admin/users/UserTable.tsx",
-    1
-   ],
-   [
-    "src/components/admin/users/types.tsx",
-    1
-   ],
-   [
-    "src/services/admin/UserService.ts",
     1
    ]
   ]

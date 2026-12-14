@@ -1746,6 +1746,10 @@
     "arquivos": 3
    },
    {
+    "host": "vamos-build-awesome.lovable.app",
+    "arquivos": 3
+   },
+   {
     "host": "youtube.com",
     "arquivos": 3
    },
@@ -1762,7 +1766,15 @@
     "arquivos": 2
    },
    {
+    "host": "fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04.lovableproject.com",
+    "arquivos": 2
+   },
+   {
     "host": "fonts.googleapis.com",
+    "arquivos": 2
+   },
+   {
+    "host": "id-preview--fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04.lovable.app",
     "arquivos": 2
    },
    {
@@ -1787,10 +1799,6 @@
    },
    {
     "host": "storage.test",
-    "arquivos": 2
-   },
-   {
-    "host": "vamos-build-awesome.lovable.app",
     "arquivos": 2
    },
    {
@@ -1875,6 +1883,10 @@
    },
    {
     "host": "atacante.invalid",
+    "arquivos": 1
+   },
+   {
+    "host": "atacante.lovable.app",
     "arquivos": 1
    },
    {
@@ -1970,10 +1982,6 @@
     "arquivos": 1
    },
    {
-    "host": "fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04.lovableproject.com",
-    "arquivos": 1
-   },
-   {
     "host": "fonts.gstatic.com",
     "arquivos": 1
    },
@@ -1994,7 +2002,7 @@
     "arquivos": 1
    },
    {
-    "host": "id-preview--fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04.lovable.app",
+    "host": "id-preview--00000000-0000-0000-0000-000000000000.lovable.app",
     "arquivos": 1
    },
    {
@@ -2095,6 +2103,10 @@
    },
    {
     "host": "push.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "qualquer-outro.lovableproject.com",
     "arquivos": 1
    },
    {

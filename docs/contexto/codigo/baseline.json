@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "621dffe8605c1f898cfa8818d0048ae1b7e8c096",
+  "commit": "0243d3e3525aeef9f65740e91f3570572dcaf7ad",
   "branch": "main",
-  "data_commit": "2026-12-14T04:30:19-03:00",
+  "data_commit": "2026-12-14T05:01:08-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0243d3e",
+    "data": "2026-12-14",
+    "assunto": "fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)"
+   },
    {
     "sha": "621dffe",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "67f1860",
     "data": "2026-12-13",
     "assunto": "chore(docs): sincroniza 28 pendencias com o indice-lacunas.csv (#995)"
-   },
-   {
-    "sha": "a29c3cd",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): reclassifica 5 PARCIAL medidos em producao (#994)"
    }
   ],
-  "arquivos_mudados_7d": 1376,
+  "arquivos_mudados_7d": 1379,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "pasta": "src/components/quotes",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6033,
   "arquivos_codigo": 3745,
-  "linhas_codigo": 581198,
+  "linhas_codigo": 581218,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -896,7 +896,7 @@
   },
   "supabase/functions": {
    "arquivos": 268,
-   "linhas": 45977
+   "linhas": 45982
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -968,7 +968,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 50,
-   "linhas": 4510
+   "linhas": 4525
   },
   "tests/fixtures": {
    "arquivos": 1,
