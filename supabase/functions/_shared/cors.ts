@@ -16,12 +16,17 @@ const EXACT_ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:3000',
 ]);
 
+// Projeto Lovable de origem do portal. Os padrões abaixo eram genéricos
+// (`[a-z0-9-]+`), o que aceitava CORS de qualquer aplicativo Lovable de
+// terceiro; com o ID fixo só os previews deste projeto continuam aceitos (EDG-39).
+const LOVABLE_PROJECT_ID = 'fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04';
+
 const ALLOWED_ORIGIN_PATTERNS = [
   // Previews gerados pelo projeto Brindes Sicoob na Vercel. O prefixo
   // específico impede que qualquer outro projeto *.vercel.app seja aceito.
   /^https:\/\/brindes-sicoob-v2(?:-[a-z0-9-]+)?\.vercel\.app$/i,
-  /^https:\/\/[a-z0-9-]+\.lovable\.app$/i,
-  /^https:\/\/[a-z0-9-]+\.lovableproject\.com$/i,
+  new RegExp(`^https://id-preview--${LOVABLE_PROJECT_ID}\\.lovable\\.app$`, 'i'),
+  new RegExp(`^https://${LOVABLE_PROJECT_ID}\\.lovableproject\\.com$`, 'i'),
   /^http:\/\/localhost(?::\d+)?$/i,
   /^http:\/\/127\.0\.0\.1(?::\d+)?$/i,
 ];
