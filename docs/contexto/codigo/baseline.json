@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dd29db497ae50bdad3b38b02723770938f37d9ba",
+  "commit": "aafbe4225777856b13dd8caf952ff73c373849d8",
   "branch": "main",
-  "data_commit": "2026-12-14T12:42:21-03:00",
+  "data_commit": "2026-12-14T13:16:28-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "aafbe42",
+    "data": "2026-12-14",
+    "assunto": "fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)"
+   },
+   {
+    "sha": "3b4d59d",
+    "data": "2026-12-14",
+    "assunto": "fix: falha ao confirmar vinculo encerra a sessao (EXT-RECUP-01) (#1057)"
+   },
    {
     "sha": "dd29db4",
     "data": "2026-12-14",
@@ -121,19 +131,9 @@
     "sha": "0243d3e",
     "data": "2026-12-14",
     "assunto": "fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)"
-   },
-   {
-    "sha": "621dffe",
-    "data": "2026-12-14",
-    "assunto": "fix(rascunho): recusa versao futura e limpa vencidos; fecha 8 lacunas do indice (#1026)"
-   },
-   {
-    "sha": "285796c",
-    "data": "2026-12-14",
-    "assunto": "fix(adm28): taxa omnichannel conta o vocabulario real de notification_logs (#1025)"
    }
   ],
-  "arquivos_mudados_7d": 1476,
+  "arquivos_mudados_7d": 1478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6060,
-  "arquivos_codigo": 3767,
-  "linhas_codigo": 584020,
+  "arquivos_total": 6059,
+  "arquivos_codigo": 3766,
+  "linhas_codigo": 584017,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 318,
   "migrations": 724,
   "cron_jobs": 48,
-  "testes": 1267,
+  "testes": 1266,
   "workflows": 22,
   "scripts": 135,
   "docs_md": 1005
@@ -391,8 +391,8 @@
    "linhas": 783
   },
   "e2e/flows": {
-   "arquivos": 42,
-   "linhas": 5476
+   "arquivos": 41,
+   "linhas": 5431
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -528,7 +528,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "arquivos": 1,
-   "linhas": 149
+   "linhas": 150
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,
@@ -844,7 +844,7 @@
   },
   "src/contexts": {
    "arquivos": 11,
-   "linhas": 1673
+   "linhas": 1694
   },
   "src/data": {
    "arquivos": 3,
@@ -948,7 +948,7 @@
   },
   "tests/contexts": {
    "arquivos": 3,
-   "linhas": 499
+   "linhas": 519
   },
   "tests/contract": {
    "arquivos": 1,
@@ -1242,8 +1242,8 @@
   }
  ],
  "qualidade": {
-  "any": 510,
-  "console_log": 543,
+  "any": 512,
+  "console_log": 542,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

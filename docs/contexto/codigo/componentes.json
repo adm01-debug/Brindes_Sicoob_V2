@@ -16865,7 +16865,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 537,
+   "linhas": 558,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth",

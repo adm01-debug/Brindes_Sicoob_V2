@@ -22,7 +22,7 @@
   ],
   "testes": [
    "tests/ (981)",
-   "e2e/ (159)",
+   "e2e/ (158)",
    "outro (64)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)",
+   "fix: falha ao confirmar vinculo encerra a sessao (EXT-RECUP-01) (#1057)",
    "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)",
    "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)",
-   "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)",
-   "feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)",
-   "fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)"
+   "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

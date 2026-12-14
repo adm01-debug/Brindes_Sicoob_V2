@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dd29db497a` · branch `main` · 2026-12-14 16:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aafbe42257` · branch `main` · 2026-12-14 16:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3307,7 +3307,7 @@ _nenhum item encontrado_
   ```
 - **validateAccess()** — `src/contexts/AuthContext.tsx`
   ```
-  if (validating) return; validating = true; try { const state = await getSicoobAccessState(); if (!state.active) await closeRevokedLocalSession(state.reason); } catch (error) { authDebugError("AuthContext.validateAccess", "revalidation failed", error); } finally { validating = false; }
+  if (validating) return; validating = true; try { const state = await getSicoobAccessState(); if (!state.active) await closeRevokedLocalSession(state.reason); } catch (error) { // EXT-RECUP-01: o intervalo roda a cada minuto; se a checagem só falha, // a sessão seguiria viva sem vínculo comprovado. Fail-closed. authDebugError("AuthContext.validateAccess", "revalidation failed", error); await closeRevokedLocalSession("access_state_unavailable"); } finally { validating = false; }
   ```
 - **applyOrganizationSelection(actions: OrganizationStateActions, organizations: Organization[], roles: Map<string, OrgMember["role"]>, userId: string,)** — `src/contexts/OrganizationContext.tsx`
   ```
@@ -6198,7 +6198,7 @@ _nenhum item encontrado_
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| … +1219 linhas — lista completa em `context.json` | |
+| … +1218 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6310,7 +6310,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9058 testes em 1048 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9052 testes em 1047 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6554,6 +6554,7 @@ _nenhum item encontrado_
 | `tests/components/admin/connections/ZoneSection.test.tsx` | 10 | ZoneSection — colapso · renderiza conteúdo visível quando expandido (default) · oculta conteúdo via atributo hidden quando collapsed=true · não renderiza botão de toggle se onToggleCollapse não for fornecido … |
 | `tests/components/bi/BIDataSourceBadge.test.tsx` | 10 | biDataSourceKind · simulado tem precedência sobre falha e sobre histórico vazio · falha de consulta não é  · dado real só quando a consulta deu certo e há histórico … |
 | `tests/components/replenishments/ReplenishmentCards.test.tsx` | 10 | ReplenishmentGridCard — label changes (PR) · renders  · does NOT render the old  · renders the ProductSparkline for the product … |
+| `tests/contexts/AuthContext.test.tsx` | 10 | AuthContext · throws error when useAuth is used outside AuthProvider · starts with isLoading=true then sets false when no session · sets up auth listener and calls getSession … |
 | `tests/edge-functions/connections-hub-audit.test.ts` | 10 | isCronEvidenceHealthy · aprova job ativo, bem-sucedido e dentro da janela · reprova job inativo · reprova ?ltima execu??o com falha … |
 | `tests/edge-functions/sicoob-reorder-catalog.test.ts` | 10 | catálogo vigente da recompra Sicoob · soma linhas da mesma variante antes de validar o estoque · usa o preço vigente da variante e preserva cada item de origem · usa o maior mínimo vigente informado pelo catálogo … |
 | `tests/hooks/useBulkSelection-extended.test.ts` | 10 | useBulkSelection — extended · starts empty · toggleItem adds item · toggleItem removes when toggled again … |
@@ -6604,7 +6605,6 @@ _nenhum item encontrado_
 | `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
 | `tests/components/quotes/QuoteShareDialog.test.tsx` | 9 | QuoteShareDialog · reutiliza o token ativo e compartilha somente a rota pública · gera um novo token pelo fluxo canônico quando não há link · oferece novo link quando o token está %s … |
 | `tests/components/sicoob/BudgetAuditCard.test.tsx` | 9 | BudgetAuditCard · abre na competência mais recente com verba registrada · mostra a verba registrada e o calculado pelos pedidos · destaca o PA com divergência em vez de marcar como conciliado … |
-| `tests/contexts/AuthContext.test.tsx` | 9 | AuthContext · throws error when useAuth is used outside AuthProvider · starts with isLoading=true then sets false when no session · sets up auth listener and calls getSession … |
 | `tests/e2e/infra-banners-prod.test.tsx` | 9 | E2E Infra Banners — Modo PROD (Usuário Não-Dev) · CloudStatusBanner · OCULTA mensagem técnica  · EXIBE mensagem crítica  … |
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
@@ -6614,7 +6614,7 @@ _nenhum item encontrado_
 | `tests/hooks/useSmartNavigation.test.tsx` | 9 | useSmartNavigation.goBack · fecha overlay role=%s aberto em vez de navegar · fecha conteúdo popper (select/popover) aberto em vez de navegar · tooltip aberto NÃO bloqueia a navegação … |
 | `tests/hooks/useUrlState.test.tsx` | 9 | useUrlState · retorna defaultValue quando param ausente · lê valor do param da URL · setValue atualiza para valor não-default … |
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
-| … +748 linhas — lista completa em `context.json` | | |
+| … +747 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7044,6 +7044,7 @@ _nenhum item encontrado_
 | * Mostra apenas o ícone (modo compacto, ex.: sidebar colapsada). */ | `src/components/ui/RoleBadge.tsx` |
 | de habilitar rolagem: `h-full` não resolve quando o pai tem apenas | `src/components/ui/scroll-area.tsx` |
 | Sessão encerrada por expiração/token também não pode levar os contadores | `src/contexts/AuthContext.tsx` |
+| EXT-RECUP-01: falha em `get_sicoob_access_state` não pode manter a | `src/contexts/AuthContext.tsx` |
 | máximo, no próximo intervalo. | `src/contexts/AuthContext.tsx` |
 | O estado sujo de quem saiu não pode interrogar o próximo login. | `src/contexts/AuthContext.tsx` |
 | telemetria de login não pode quebrar o fluxo de entrada | `src/contexts/AuthContext.tsx` |
@@ -7127,5 +7128,4 @@ _nenhum item encontrado_
 | Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
 | Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
-| usuário (abrir, baixar PDF, compartilhar link) não pode ser interrompida. | `src/hooks/useQuoteAccessLog.ts` |
-| … +575 linhas — lista completa em `context.json` | |
+| … +576 linhas — lista completa em `context.json` | |

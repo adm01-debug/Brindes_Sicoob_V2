@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 1267,
+ "total": 1266,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 168,
+  "e2e": 167,
   "pytest": 2,
   "qa": 54,
   "unit": 1028
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 159
+   "arquivos": 158
   },
   {
    "padrao": "outro",
@@ -408,23 +408,23 @@
   {
    "arquivo": "e2e/flows/p0/03-quote-blocked.spec.ts",
    "tipo": "e2e",
-   "linhas": 29,
+   "linhas": 32,
    "testa": [],
-   "casos": 2
+   "casos": 1
   },
   {
    "arquivo": "e2e/flows/p0/04-checkout-blocked.spec.ts",
    "tipo": "e2e",
-   "linhas": 29,
+   "linhas": 27,
    "testa": [],
-   "casos": 3
+   "casos": 1
   },
   {
    "arquivo": "e2e/flows/p0/05-admin-down.spec.ts",
    "tipo": "e2e",
-   "linhas": 41,
+   "linhas": 39,
    "testa": [],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "e2e/flows/p0/06-auth-lifecycle.spec.ts",
@@ -446,13 +446,6 @@
    "linhas": 174,
    "testa": [],
    "casos": 7
-  },
-  {
-   "arquivo": "e2e/flows/pwa-performance.spec.ts",
-   "tipo": "e2e",
-   "linhas": 44,
-   "testa": [],
-   "casos": 3
   },
   {
    "arquivo": "e2e/flows/pwa-resilience.spec.ts",
@@ -4853,13 +4846,13 @@
   {
    "arquivo": "tests/contexts/AuthContext.test.tsx",
    "tipo": "unit",
-   "linhas": 278,
+   "linhas": 298,
    "testa": [
     "src/contexts/AuthContext.tsx",
     "src/integrations/supabase/client.ts",
     "src/lib/uxMetrics.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "tests/contexts/OrganizationContext.test.tsx",
