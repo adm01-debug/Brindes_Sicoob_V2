@@ -6,15 +6,17 @@
 
 ## Estado real conferido
 
-useAutoSave.ts (linha 205) detecta edição concorrente entre abas via evento 'storage' e usa navigator.locks (linhas 56-57) para serializar gravações, cancelando saves atrasados ao revalidar a revisão antes de escrever. sensitive-browser-data.ts limpa chaves 'autosave_*' no logout, chamado em AuthContext.tsx:149 (fixes #597 e #676, ambos após o doc original #388).
+RESOLVIDO em 14/12/2026. Concorrência entre abas detectada por `storage` (`src/hooks/useAutoSave.ts:251`) com bloqueio de gravação e mensagem explícita (`:181-193`, `:247`); a limpeza no logout existe em `clearSensitiveBrowserData()` (`src/lib/auth/sensitive-browser-data.ts:59`), chamada por `src/contexts/AuthContext.tsx:149`.
 
 ## O que falta (auditoria)
 
-nada.
+nada — a lacuna foi fechada na #1026.
 
 ## Camadas afetadas
 
-- 
+- `src/hooks/useAutoSave.ts`
+- `src/lib/auth/sensitive-browser-data.ts`
+- `src/contexts/AuthContext.tsx`
 
 ## Regras de negocio
 
@@ -22,17 +24,16 @@ nada.
 
 ## Raio de impacto
 
-- 
+- Somente navegador. Nenhum dado sensível novo; pelo contrário, o logout passa a apagar o rascunho local.
 
 ## Dependencias
 
-- 
+- Nenhuma.
 
 ## Criterio de aceite
 
-- 
+- Nenhuma chave `autosave_` sobrevive ao logout — conferido em `sensitive-browser-data.ts:59` (varredura de prefixos) e `AuthContext.tsx:149`.
 
 ## Estado final
 
-- NAO INICIADO
-- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): Detecção de edição concorrente entre abas: src/hooks/useAutoSave.ts:205 usa addEventListener('storage', ...) e linhas 56-57 usam navigator.locks.request para serializar gravações; documentado em docs/execucao/controle-concorrencia-autosave-2026-10-29.md. Limpeza no logout: src/lib/auth/sensitive-browser-data.ts (prefixo 'autosave_' na linha 39, clearSensitiveBrowserData remove por prefixo) chamado em src/contexts/AuthContext.tsx:149 no logout; commits ecc70ad63 (#597) e 7d1814904 (#676), ambos depois da criação do doc (9bcfb62af, #388).
+- RESOLVIDO (#1026, `621dffe86`).
