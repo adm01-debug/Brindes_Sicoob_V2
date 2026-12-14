@@ -657,6 +657,10 @@ const TARGETS = [
     sha256: "91185b438a188c88a5714b08317e67e06f3cdc606d164dffb07fe98bc9c4f906",
   },
   {
+    file: "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+    sha256: "509bb1939751d84019ca0a1612fa782484ff246f1229365d9d2dc8ec7d5d3cc9",
+  },
+  {
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },

@@ -293,6 +293,7 @@ interface QuoteDataParams {
   shippingCost: number;
   taxesIncluded: string;
   taxesPending: string;
+  campaignId: string;
 }
 
 function buildQuoteData(params: QuoteDataParams): Partial<Quote> {
@@ -303,6 +304,7 @@ function buildQuoteData(params: QuoteDataParams): Partial<Quote> {
     client_name: truthyOr(params.contactInfo?.name, undefined),
     client_company: truthyOr(params.companyInfo?.name, undefined),
     client_cnpj: truthyOr(params.companyInfo?.cnpj, undefined),
+    campaign_id: truthyOr(params.campaignId, undefined),
     client_email: truthyOr(params.contactInfo?.email, undefined),
     client_phone: truthyOr(params.contactInfo?.phone, undefined),
     status: persistedStatus,
@@ -572,6 +574,7 @@ export function useQuoteBuilderState() {
   const [internalNotes, setInternalNotes] = useState('');
   const [items, setItems] = useState<QuoteItem[]>([]);
   const [tags, setTags] = useState<string[]>([]);
+  const [campaignId, setCampaignId] = useState('');
   const [quoteNumber, setQuoteNumber] = useState('');
   const [currentStatus, setCurrentStatus] = useState('draft');
   const [isLatestVersion, setIsLatestVersion] = useState(true);
@@ -642,6 +645,7 @@ export function useQuoteBuilderState() {
       setItems,
       setItemsIfEmpty,
       setTags,
+      setCampaignId,
       setLoadingQuote,
       setQuoteLoadError,
       setActiveItemIndex,
@@ -1010,6 +1014,7 @@ export function useQuoteBuilderState() {
         contactInfo,
         companyInfo,
         tags,
+        campaignId,
         discountType,
         discountValue,
         markup: totals.markup,
@@ -1087,6 +1092,7 @@ export function useQuoteBuilderState() {
       notes,
       internalNotes,
       tags,
+      campaignId,
       validUntil,
       paymentTerms,
       deliveryTime,
@@ -1129,7 +1135,7 @@ export function useQuoteBuilderState() {
     discountType, setDiscountType, discountValue, setDiscountValue,
     negotiationMarkup, setNegotiationMarkup,
     notes, setNotes, internalNotes, setInternalNotes,
-    items, setItems, tags, setTags, quoteNumber, currentStatus,
+    items, setItems, tags, setTags, campaignId, setCampaignId, quoteNumber, currentStatus,
     paymentTerms, setPaymentTerms, deliveryTime, setDeliveryTime,
     deliveryMode, setDeliveryMode, deliveryDate, setDeliveryDate,
     shippingType, setShippingType, shippingCost, setShippingCost,
