@@ -657,6 +657,10 @@ const TARGETS = [
     sha256: "91185b438a188c88a5714b08317e67e06f3cdc606d164dffb07fe98bc9c4f906",
   },
   {
+    file: "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
+    sha256: "5bbcf4541ac4b6210674c9ff9e8e7aee7bd9979d0af9ce6d11a9c5e5803cd416",
+  },
+  {
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
