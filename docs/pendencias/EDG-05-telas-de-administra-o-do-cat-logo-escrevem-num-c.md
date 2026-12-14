@@ -1,7 +1,7 @@
 # EDG-05 — Telas de administração do catálogo escrevem num catálogo somente leitura
 
 - Origem: Catálogo / bridge (Edge Functions e integrações)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: G
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: G
 - Impacto no negocio: administrador clica em salvar produto, foto, técnica ou fornecedor e recebe erro.
 
 ## Estado real conferido
@@ -42,3 +42,5 @@ decisão de produto — esconder/remover as telas de edição ou criar um canal 
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.

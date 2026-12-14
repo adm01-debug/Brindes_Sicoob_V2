@@ -1,7 +1,7 @@
 # SIC-017 — Gestor da Singular sem acesso às configurações do próprio escopo
 
 - Origem: 2. Usuários e papéis (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: a Singular não distribui verba entre seus PAs nem delega aprovações sem chamar a Promo.
 
 ## Estado real conferido
@@ -43,3 +43,5 @@ UI — rotas `/gestor/verbas`, `/gestor/delegacoes`, `/gestor/alertas` restritas
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.

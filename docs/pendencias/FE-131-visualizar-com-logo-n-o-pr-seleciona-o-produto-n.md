@@ -1,7 +1,7 @@
 # FE-131 — "Visualizar com Logo" não pré-seleciona o produto no gerador
 
 - Origem: 13. Mockup, IA e Match (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: o vendedor precisa procurar o produto de novo no gerador.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ usar `?product_id=` no badge.
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.
