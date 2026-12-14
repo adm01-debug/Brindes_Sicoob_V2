@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1266,
+ "total": 1275,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 54,
-  "unit": 1028
+  "unit": 1037
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 981
+   "arquivos": 990
   },
   {
    "padrao": "e2e/",
@@ -1294,7 +1294,7 @@
   {
    "arquivo": "scripts/qa/simular-aprovacao-publica.py",
    "tipo": "qa",
-   "linhas": 730,
+   "linhas": 756,
    "testa": [],
    "casos": 0
   },
@@ -1532,7 +1532,7 @@
   {
    "arquivo": "scripts/qa/simular-verba-lifecycle.py",
    "tipo": "qa",
-   "linhas": 940,
+   "linhas": 1007,
    "testa": [],
    "casos": 0
   },
@@ -9397,11 +9397,32 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 223,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/scenarios/a07-reset-senha-anon.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/scenarios/access-log-marketing-acl.scenario.mjs",
    "tipo": "unit",
    "linhas": 32,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/scenarios/alcada-orcamento-unificada.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 163,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "tests/scenarios/api-inventory.mjs",
@@ -9428,6 +9449,20 @@
     "src/lib/auth/safe-internal-path.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/scenarios/aud10-06-storage-personalization.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 142,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/scenarios/audit-log-particoes-initplan.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 141,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/scenarios/braces-depth-guard.test.mjs",
@@ -9555,6 +9590,13 @@
    "casos": 11
   },
   {
+   "arquivo": "tests/scenarios/f01-verba-move-order.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/scenarios/followup-auditoria-cron.mjs",
    "tipo": "unit",
    "linhas": 115,
@@ -9647,6 +9689,20 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/scenarios/plb10-tributos-no-salvamento.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 188,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/scenarios/plb27-baixa-ocorrencia-por-item.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 263,
+   "testa": [],
+   "casos": 9
+  },
+  {
    "arquivo": "tests/scenarios/producao-publicada.mjs",
    "tipo": "unit",
    "linhas": 71,
@@ -9670,7 +9726,7 @@
   {
    "arquivo": "tests/scenarios/quote-pa-alcada.scenario.mjs",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 151,
    "testa": [],
    "casos": 4
   },
@@ -9697,6 +9753,13 @@
     "src/lib/supabase-untyped.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 194,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",

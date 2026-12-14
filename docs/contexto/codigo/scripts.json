@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 135,
+ "total": 136,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -20,7 +20,8 @@
     "X"
    ],
    "npm_scripts": [
-    "contexto:ia:cenarios"
+    "contexto:ia:cenarios",
+    "test:scenarios"
    ],
    "workflows": [],
    "orfao": false
@@ -591,7 +592,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2575,
+   "linhas": 2627,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -744,6 +745,20 @@
    "linhas": 121,
    "env": [],
    "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/run-sicoob-scenarios.mjs",
+   "descricao": "Roda os cenários de tests/scenarios/*.mjs um database por arquivo. Os cenários compartilham o schema `public` do database de teste (cada um faz",
+   "linhas": 98,
+   "env": [
+    "SICOOB_SCENARIOS_PARALLEL",
+    "SICOOB_TEST_DATABASE_URL"
+   ],
+   "npm_scripts": [
+    "test:scenarios"
+   ],
    "workflows": [],
    "orfao": false
   },

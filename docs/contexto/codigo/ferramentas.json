@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3499)",
+   "TypeScript (3500)",
    "Markdown (1006)",
-   "SQL (820)",
+   "SQL (830)",
    "JSON (300)",
-   "JavaScript (194)",
+   "JavaScript (204)",
    "Python (76)",
    "YAML (29)",
    "CSS (7)"
@@ -157,7 +157,7 @@
    "test:rls": "node scripts/test-rls.mjs",
    "test:rls-empty-policies": "vitest run tests/rls/no-empty-rls-policies.test.ts",
    "test:run": "vitest run",
-   "test:scenarios": "node --test tests/scenarios/*.mjs",
+   "test:scenarios": "node scripts/db/run-sicoob-scenarios.mjs",
    "test:simulation": "node scripts/simulate-webhooks.mjs",
    "test:strict-ref": "STRICT_REF_WARNINGS=1 vitest run && node scripts/consolidate-console-snapshot.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
@@ -1445,7 +1445,7 @@
   {
    "arquivo": "docs/regras-orcamento.md",
    "titulo": "Regras de preço e custo do orçamento",
-   "linhas": 54
+   "linhas": 77
   },
   {
    "arquivo": "docs/secrets.md",

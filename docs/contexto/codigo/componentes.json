@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1254,
+ "total": 1255,
  "orfaos": 26,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -13821,6 +13821,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/quotes/QuoteSingularRequestButton.tsx",
+   "exports": [
+    "QuoteSingularRequestButton"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "dominio": "components/quotes",
+   "hooks_locais": [
+    "useAuth",
+    "useQuotes"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/quotes/QuotesStatusChips.tsx",
    "exports": [
     "QuotesStatusChips"
@@ -15954,7 +15971,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 699,
+   "usado_por": 700,
    "orfao": false
   },
   {
@@ -16877,7 +16894,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 182,
+   "usado_por": 183,
    "orfao": false
   },
   {
@@ -19348,7 +19365,7 @@
     "QuoteViewPage"
    ],
    "export_default": "QuoteViewPage",
-   "linhas": 185,
+   "linhas": 191,
    "dominio": "pages",
    "hooks_locais": [
     "useDiscountApproval",

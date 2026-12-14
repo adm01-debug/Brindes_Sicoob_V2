@@ -7183,6 +7183,11 @@
    "src/contexts/AuthContext.tsx",
    "src/hooks/quotes/useQuotes.ts"
   ],
+  "src/components/quotes/QuoteSingularRequestButton.tsx": [
+   "src/components/ui/button.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/hooks/quotes/useQuotes.ts"
+  ],
   "src/components/quotes/QuoteStatusTimeline.tsx": [
    "src/lib/utils.ts"
   ],
@@ -11461,6 +11466,7 @@
    "src/components/quotes/QuoteMobileActionBar.tsx",
    "src/components/quotes/QuoteNextActionBanner.tsx",
    "src/components/quotes/QuoteSingularApprovalActions.tsx",
+   "src/components/quotes/QuoteSingularRequestButton.tsx",
    "src/components/quotes/QuoteStatusTimeline.tsx",
    "src/components/quotes/QuoteTotalsSummary.tsx",
    "src/components/quotes/QuoteValidityBanner.tsx",

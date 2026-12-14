@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8268309e69` · branch `main` · 2026-12-14 19:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccdf9ee7e6` · branch `main` · 2026-12-14 20:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
-| … +604 linhas — lista completa em `context.json` | | | | | | |
+| … +605 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -842,6 +842,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | zzzz_sicoob_order_campaign_from_quote | BEFORE INSERT | `sicoob_orders` | `sicoob_order_campaign_from_quote` |  |
 | tr_protect_sicoob_order_artwork_version | BEFORE UPDATE OR DELETE | `sicoob_order_artwork_versions` | `protect_sicoob_order_artwork_version` |  |
 | tr_require_sicoob_artwork_before_production | BEFORE UPDATE OF STATUS | `sicoob_orders` | `require_sicoob_artwork_before_production` |  |
+| trg_quote_inherit_seller_scope | BEFORE INSERT | `quotes` | `tg_quote_inherit_seller_scope` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1418,7 +1419,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +11 |
 | `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +25 |
-| `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
+| `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuoteViewPage.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
 | `status` | `atencao` | compara | `src/components/admin/telemetry/SecurityLevelsCard.tsx`<br>`src/components/admin/telemetry/ServiceLevelsCard.tsx` |
@@ -4969,6 +4970,14 @@ _nenhum item encontrado_
   ```
   if (!result.action || !result.response) { return { action: 'answer', response: result.response || 'Desculpe, ocorreu um erro.', data: result.data || {}, }; } return result;
   ```
+- **podeLer(client, uid)** — `tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs`
+  ```
+  const { rows } = await comoUsuario( client, uid, "SELECT public.sicoob_current_actor_can_read_order($1) AS pode", [PEDIDO], ); return rows[0].pode;
+  ```
+- **podeExecutar(client, role)** — `tests/scenarios/f01-verba-move-order.scenario.mjs`
+  ```
+  const { rows } = await client.query( "SELECT has_function_privilege($1, $2, 'EXECUTE') AS pode", [role, ASSINATURA], ); return rows[0].pode;
+  ```
 
 ### G.4 Percentuais e multiplicadores no código
 
@@ -5436,7 +5445,7 @@ _nenhum item encontrado_
 | `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
-| … +360 linhas — lista completa em `context.json` | | |
+| … +383 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5742,7 +5751,7 @@ _nenhum item encontrado_
 | `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
 | `export const FULL_SCOPE_MAX_TTL_MS = 180 * 24 * 60 * 60 * 1000;` | `supabase/functions/_shared/mcp-scopes.ts` |
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
-| … +148 linhas — lista completa em `context.json` | |
+| … +152 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6303,6 +6312,10 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql` |
 | `supervisor` | `supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql` |
 | `admin` | `supabase/migrations/20261113170000_use_semantic_admin_helper_in_favorite_policies.sql` |
+| `comprador_pac` | `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql` |
+| `comprador_singular` | `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql` |
+| `gerente_pa` | `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql` |
+| `gestor_compras` | `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql` |
 | `admin` | `tests/scenarios/pa-budget-autoridade.scenario.mjs` |
 | `dev` | `tests/scenarios/sql/audit-controls-fixture.sql` |
 | `admin` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
@@ -7128,4 +7141,4 @@ _nenhum item encontrado_
 | Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
 | Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
-| … +576 linhas — lista completa em `context.json` | |
+| … +583 linhas — lista completa em `context.json` | |

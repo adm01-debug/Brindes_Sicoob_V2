@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 724,
+ "migrations": 734,
  "seeds": [],
  "avisos": [
   "57 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -434,6 +434,7 @@
   "quote_approval_public_items",
   "quote_campaign_ativa",
   "quote_respects_pa_alcada",
+  "quote_tax_list",
   "reconcile_sicoob_approval_delivery",
   "reconciliar_estrutura_legada",
   "record_ai_workflow_run",
@@ -547,6 +548,8 @@
   "tg_pa_budget_entries_immutable",
   "tg_pa_budget_respects_cooperativa_ceiling",
   "tg_pa_transfer_respects_cooperativa_ceiling",
+  "tg_quote_inherit_seller_scope",
+  "tg_quote_respects_pa_alcada",
   "tg_recalc_pa_budget_states",
   "tg_set_order_cost_center",
   "tg_set_updated_at",
@@ -1573,6 +1576,13 @@
    "evento": "update of status",
    "tabela": "quotes",
    "funcao": "notify_singular_quote_submission"
+  },
+  {
+   "nome": "trg_quote_inherit_seller_scope",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "quotes",
+   "funcao": "tg_quote_inherit_seller_scope"
   },
   {
    "nome": "trg_quotes_row_version",
@@ -24189,6 +24199,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "anon_cria_solicitacao_reset_pendente",
+     "comando": "insert",
+     "para": "anon",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Anyone can create password reset request",
      "comando": "insert",
      "para": "public",
@@ -31414,6 +31430,7 @@
     "trg_notify_quote_status_change",
     "trg_notify_singular_quote_decision",
     "trg_notify_singular_quote_submission",
+    "trg_quote_inherit_seller_scope",
     "trg_quotes_row_version",
     "trg_set_seller_id_default_quotes",
     "trg_validate_quote_status",
@@ -40071,12 +40088,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Authenticated users can upload personalization images",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Authenticated users can upload to art-files",
      "comando": "insert",
      "para": "authenticated",
@@ -40326,6 +40337,12 @@
      "nome": "Users can update their own signature",
      "comando": "update",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Users can upload own personalization images",
+     "comando": "insert",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {

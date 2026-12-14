@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8268309e69f0ea0549872a2c4a33060770039439",
+  "commit": "ccdf9ee7e6a9787a86c0e011f34eb70dd9754c8c",
   "branch": "main",
-  "data_commit": "2026-12-14T16:07:52-03:00",
+  "data_commit": "2026-12-14T16:18:24-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ccdf9ee",
+    "data": "2026-12-14",
+    "assunto": "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#106"
+   },
    {
     "sha": "8268309",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "9c33d52",
     "data": "2026-12-14",
     "assunto": "fix(sicoob): PLB-13 e SIC-031 viram RESOLVIDO com a medicao do ledger (#1031)"
-   },
-   {
-    "sha": "f35419a",
-    "data": "2026-12-14",
-    "assunto": "docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)"
    }
   ],
-  "arquivos_mudados_7d": 1479,
+  "arquivos_mudados_7d": 1502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "src/components/products",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/components/orders",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 36
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -218,11 +218,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 14
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 15
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 14
    },
    {
@@ -254,6 +254,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
    },
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 7
    },
    {
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6060,
-  "arquivos_codigo": 3766,
-  "linhas_codigo": 584017,
+  "arquivos_total": 6081,
+  "arquivos_codigo": 3777,
+  "linhas_codigo": 585825,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 136,
   "modulos": 150,
-  "componentes": 1254,
+  "componentes": 1255,
   "hooks": 438,
   "edge_functions": 117,
   "tabelas": 318,
-  "migrations": 724,
+  "migrations": 734,
   "cron_jobs": 48,
-  "testes": 1266,
+  "testes": 1275,
   "workflows": 22,
-  "scripts": 135,
+  "scripts": 136,
   "docs_md": 1006
  },
  "por_pasta": {
@@ -627,8 +627,8 @@
    "linhas": 89
   },
   "scripts/db": {
-   "arquivos": 15,
-   "linhas": 5358
+   "arquivos": 16,
+   "linhas": 5508
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "scripts/qa": {
    "arquivos": 48,
-   "linhas": 11691
+   "linhas": 11784
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1202,
-   "linhas": 182666
+   "arquivos": 1203,
+   "linhas": 182720
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 351,
-   "linhas": 53520
+   "linhas": 53521
   },
   "src/integrations": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 219,
-   "linhas": 59044
+   "linhas": 59050
   },
   "src/routes": {
    "arquivos": 9,
@@ -1043,8 +1043,8 @@
    "linhas": 291
   },
   "tests/scenarios": {
-   "arquivos": 44,
-   "linhas": 4443
+   "arquivos": 53,
+   "linhas": 5947
   },
   "tests/scripts": {
    "arquivos": 53,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2575
+   "linhas": 2627
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1243,7 +1243,7 @@
  ],
  "qualidade": {
   "any": 512,
-  "console_log": 542,
+  "console_log": 543,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

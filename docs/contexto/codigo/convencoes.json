@@ -6,7 +6,7 @@
    "src/pages (147)"
   ],
   "componentes": [
-   "src/components (1062)",
+   "src/components (1063)",
    "src/pages (179)",
    "src/contexts (10)"
   ],
@@ -21,14 +21,14 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (981)",
+   "tests/ (990)",
    "e2e/ (158)",
    "outro (64)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db (15)",
+   "scripts/db (16)",
    "scripts/rules (10)",
    "scripts/lib (8)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1254)"
+  ".tsx (1255)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#1068)",
    "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)",
    "fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)",
    "fix: falha ao confirmar vinculo encerra a sessao (EXT-RECUP-01) (#1057)",
-   "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)",
-   "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)"
+   "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

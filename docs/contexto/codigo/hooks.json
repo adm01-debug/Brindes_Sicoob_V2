@@ -1780,7 +1780,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 182,
+   "usado_por": 183,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -3730,7 +3730,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/components/dashboard/QuickActionsPanel.tsx",
     "src/components/quotes/OneClickReorderQuote.tsx",
@@ -3742,6 +3742,7 @@
     "src/components/quotes/QuoteProductCustomization.tsx",
     "src/components/quotes/QuoteRowQuickActions.tsx",
     "src/components/quotes/QuoteSingularApprovalActions.tsx",
+    "src/components/quotes/QuoteSingularRequestButton.tsx",
     "src/components/quotes/QuotesConfigurableList.tsx",
     "src/components/quotes/QuotesStatusChips.tsx",
     "src/hooks/index.ts",

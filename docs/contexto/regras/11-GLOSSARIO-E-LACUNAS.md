@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8268309e69` · branch `main` · 2026-12-14 19:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccdf9ee7e6` · branch `main` · 2026-12-14 20:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -561,7 +561,6 @@
 | segurança | função `qa_preflight_check` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `provision_qa_accounts` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
 | segurança | função `seed_qa_scenario` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
-| segurança | função `request_sicoob_order_approval` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `sicoob_current_actor_approval_authority` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `reorder_sicoob_quote_as_quote` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `reorder_sicoob_order_as_quote_legacy_20260927` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
