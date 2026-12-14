@@ -89,6 +89,39 @@ Provas pontuais:
   funcionalidade que a `main` não tenha.
 - Nenhuma branch ou worktree foi removida nesta auditoria.
 
+
+## Alterações não commitadas nas worktrees
+
+Varredura das 212 worktrees registradas: **11** tinham alterações não commitadas (fora
+`node_modules`, `dist`, `.env` e logs).
+
+Preservação aplicada sem tocar em nenhuma branch de outro agente: `git stash create` (cria o objeto
+de commit sem mexer no index nem no working tree) + tag anotada `arquivo/20261214/wip-<worktree>` e
+envio ao GitHub — 1059 → **1070** tags.
+
+| worktree | branch | tag |
+|---|---|---|
+| `rev-comparador-edge` | `claude/fix-comparador-edge-bearer-...` | `arquivo/20261214/wip-rev-comparador-edge` |
+| `rev-fix-laco-notificacao-raiz-261202-1300` | `claude/fix-laco-notificacao-raiz-261202-1300` | `arquivo/20261214/wip-rev-fix-laco-notificacao-raiz-` |
+| `sic021` | `claude/fix-sic021-verba-sem-autoatualizacao-03021500` | `arquivo/20261214/wip-sic021` |
+| `pr681` | `claude/infra-pipeline-entrega-261205-0215` | `arquivo/20261214/wip-pr681` |
+| `aud3` | `copilot/docs-lacunas-db43-sic051-261210-1810` | `arquivo/20261214/wip-aud3` |
+| `csvrecon2` | `claude/chore-lacunas-reconciliacao-261210-2329` | `arquivo/20261214/wip-csvrecon2` |
+| `drifted` | `claude/chore-edg55-reciclagem-vagas-261213-0450` | `arquivo/20261214/wip-drifted` |
+| `zeroperda2` | `claude/chore-registra-auditoria-zero-perda-271214-0500` | `arquivo/20261214/wip-zeroperda2` |
+| `qa52b` | `claude/chore-qa52-gate-edge-health-e-arquivo-261213-1930` | `arquivo/20261214/wip-qa52b` |
+| `mainchk` | `claude/chore-gates-da-main-261214-0318` | `arquivo/20261214/wip-mainchk` |
+| `campw` | `claude/feat-plb13-campanha-no-orcamento-261212-1900` | `arquivo/20261214/wip-campw` |
+
+Arquivos não rastreados relevantes (3): todos já conferidos contra a `main` em auditoria anterior —
+`src/lib/sicoob/artworkComparison.ts`, `supabase/migrations/20261213160000_plb18_arte_por_item.sql`
+(0 linha de diferença para a `20261213170000_plb18_arte_por_item.sql` da main) e
+`tests/lib/sicoob/artworkComparison.test.ts`; em `zeroperda2`, `useGlobalSearch-expanded-search.test.ts`
+é subconjunto da main. `mainchk/prs.json` é dumps transitório de `gh pr list`.
+
+As alterações não commitadas de `rev-comparador-edge`, `sic021` e `pr681` são versões antigas de
+arquivos que a `main` já reescreveu (ex.: `ci.yml` da worktree tem 17 linhas a mais e 102 a menos que
+a main). Nenhuma delas contém assunto que a `main` não tenha.
 ## Tabela completa das 63
 
 ```
