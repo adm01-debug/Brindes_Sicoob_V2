@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Link } from 'react-router-dom';
 import { Plus, Search, Pencil, Trash2, Building2, Globe } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -23,6 +24,7 @@ export default function AdminSingularesPage() {
   const [singulares, setSingulares] = useState<SingularRow[]>([]);
   const [centrais, setCentrais] = useState<CentralOption[]>([]);
   const [temas, setTemas] = useState<TemaOption[]>([]);
+  const [paCounts, setPaCounts] = useState<Record<string, number>>({});
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -31,16 +33,23 @@ export default function AdminSingularesPage() {
   const fetchData = async () => {
     setIsLoading(true);
     try {
-      const [singRes, centraisRes, temasRes] = await Promise.all([
+      const [singRes, centraisRes, temasRes, pasRes] = await Promise.all([
         supabase.from('cooperativas').select('*, sicoob_centrais(name)').order('nome', { ascending: true }),
         supabase.from('sicoob_centrais').select('id, name').order('name'),
-        supabase.from('sicoob_temas').select('id, name').order('name')
+        supabase.from('sicoob_temas').select('id, name').order('name'),
+        supabase.from('postos_atendimento').select('id, cooperativa_id')
       ]);
 
       if (singRes.error) throw singRes.error;
       setSingulares(singRes.data || []);
       setCentrais(centraisRes.data || []);
       setTemas(temasRes.data || []);
+      const counts: Record<string, number> = {};
+      for (const pa of pasRes.data || []) {
+        if (!pa.cooperativa_id) continue;
+        counts[pa.cooperativa_id] = (counts[pa.cooperativa_id] || 0) + 1;
+      }
+      setPaCounts(counts);
     } catch (error) {
       console.error("Error fetching data:", error);
       toast.error("Erro ao carregar dados do ecossistema Sicoob");
@@ -125,6 +134,7 @@ export default function AdminSingularesPage() {
                   <TableRow>
                     <TableHead>Singular / Central</TableHead>
                     <TableHead>Código / CNPJ</TableHead>
+                    <TableHead>PAs</TableHead>
                     <TableHead>Alçada Superior</TableHead>
                     <TableHead>Tema Padrão</TableHead>
                     <TableHead>Status</TableHead>
@@ -133,9 +143,9 @@ export default function AdminSingularesPage() {
                 </TableHeader>
                 <TableBody>
                   {isLoading ? (
-                    <TableRow><TableCell colSpan={6} className="text-center py-8">Carregando ecossistema...</TableCell></TableRow>
+                    <TableRow><TableCell colSpan={7} className="text-center py-8">Carregando ecossistema...</TableCell></TableRow>
                   ) : filtered.length === 0 ? (
-                    <TableRow><TableCell colSpan={6} className="text-center py-8 text-muted-foreground">Nenhuma singular encontrada</TableCell></TableRow>
+                    <TableRow><TableCell colSpan={7} className="text-center py-8 text-muted-foreground">Nenhuma singular encontrada</TableCell></TableRow>
                   ) : (
                     filtered.map((s) => (
                       <TableRow key={s.id} className="hover:bg-muted/5 transition-colors">
@@ -148,6 +158,9 @@ export default function AdminSingularesPage() {
                         <TableCell>
                           <Badge variant="outline" className="font-mono text-[10px]">{s.codigo}</Badge>
                           <div className="text-[10px] text-muted-foreground mt-0.5">{s.cnpj || "CNPJ não informado"}</div>
+                        </TableCell>
+                        <TableCell>
+                          <PaCountCell count={paCounts[s.id]} />
                         </TableCell>
                         <TableCell>
                           <div className="font-medium text-sm">R$ {Number(s.alcada_superior_threshold).toLocaleString('pt-BR')}</div>
@@ -191,6 +204,21 @@ export default function AdminSingularesPage() {
   );
 }
 
+
+interface PaCountCellProps {
+  count?: number;
+}
+
+function PaCountCell({ count }: PaCountCellProps) {
+  if (!count) {
+    return <Link to="/admin/pas" className="text-[10px] text-muted-foreground italic hover:underline">nenhum PA</Link>;
+  }
+  return (
+    <Link to="/admin/pas" className="inline-flex items-center gap-1 text-sm font-semibold text-sicoob-green hover:underline">
+      <Building2 className="h-3 w-3" /> {count}
+    </Link>
+  );
+}
 
 interface SingularFormDialogProps {
   open: boolean;
