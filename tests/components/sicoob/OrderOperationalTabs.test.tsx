@@ -28,16 +28,6 @@ vi.mock('@/services/sicoob/documentIngestService', () => ({
   sicoobDocumentIngestService: { ingest: mocks.ingest },
 }));
 
-vi.mock('@/hooks/orders/extensions/useOrderLogisticsTracking', () => ({
-  useOrderLogisticsTracking: () => ({
-    tracking: null,
-    isLoading: false,
-    error: null,
-    refetch: vi.fn(),
-    saveTracking: { mutateAsync: vi.fn(), isPending: false },
-  }),
-}));
-
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { storage: { from: () => ({ createSignedUrl: vi.fn() }) } },
 }));

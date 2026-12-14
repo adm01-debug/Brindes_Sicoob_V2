@@ -493,26 +493,11 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 (origem: `plano-correcoes-auditoria-50-etapas-20260917.md` Fases D e E, `decisoes_pendentes.md`, `correcoes-validacao-2026-09-14.md`, `correcoes-reconciliacao-20260922.md`, `retomada-mcp-20260922.md`)
 
 ### PLC-47  Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitura (403)
-- Status: PARCIAL (o bloqueio de escrita é contrato; o que falta é cadastro local das técnicas)
-- Origem do plano: correcoes-reconciliacao-20260922.md (seção "Contrato de somente leitura do catálogo"); autorizacao-observabilidade-20260922.md.
-- Defeito original: 23 arquivos chamavam `operation: 'insert'|'update'|'delete'` no `external-db-bridge`; o bridge responde **403** `CATALOG_READ_ONLY` para toda escrita. O administrador preenchia formulário que nunca era salvo.
-
-**Qual é o "catálogo externo" (esclarecido pelo dono em 2026-12-03).** Não é um fornecedor qualquer: é o **Promo Gifts V4**, o sistema de gestão de produtos da Promo. `CATALOG_ORIGIN` no `external-db-bridge` aponta para `https://doufsxqlfjyuvxuezpln.supabase.co`, que é o `project_id` do repositório do V4 — conferido em `Promo_Gifts_V4/supabase/config.toml` e em `integration_credentials.EXTERNAL_PROMOBRIND_URL`.
-
-- **O contrato é deliberado, não um bug.** `supabase/functions/_shared/external-read-only.ts` aceita apenas `select`, `ping`, `rpc` e `batch` de leituras; e `ALLOWED_RPCS` (`_shared/external-db-config.ts:8-16`) tem 7 RPCs, **todas de leitura** (`fn_get_*`, `fn_find_*`, `get_category_descendants`). Não existe caminho de escrita no catálogo mestre, por desenho de segurança.
-- Estado real verificado em `main` (3074f5435):
-  - `/admin/cadastros` monta `ProductsManager` **apenas para consulta** (`ProductsManager.tsx:2,161`; só a ação "Classificar", que grava taxonomia editorial local).
-  - Fornecedores já recebem `<SuppliersManager readOnly />` (`AdminCadastrosPage.tsx:78`) e a tabela esconde os botões de ação (`SupplierTable.tsx:35,46`).
-  - `TechniquesManager` já nasce com `readOnly = true` por padrão (`TechniquesManager.tsx:12`);
-  - As tabs de gravação que ainda escrevem (`ProductGroupsManager`, `GroupPersonalizationManager`, `ProductPersonalizationManager`) usam Supabase **local**, onde `product_groups` e as tabelas de personalização existem com RLS (4 policies cada). Essas gravações funcionam.
-- **Não há mais formulário de escrita do catálogo montado na UI.** Os 20 arquivos que ainda chamam escrita no bridge são código órfão (nenhum import): `products/sections/ProductMediaSection.tsx`, `ProductClassificationSection.tsx`, `ProductEngravingSection.tsx`, `ProductVideoGallery.tsx`, `kit-components/api.ts`, `new-supplier/*`, `hooks/gravacao/*`, `lib/personalization/repositories/technique.repository.ts`.
-
-**O que realmente falta (e não é "escolher onde editar").** Consequência direta do mapa de fontes: produto, grade, imagem e opção de personalização têm **dono único, o V4**. O Brindes não deve criar segunda fonte para isso — a consulta somente leitura está correta. O que não tem dono é a **tabela de preço de personalização por técnica**, que o comercial precisa ajustar sem abrir o V4. Duas saídas, e só a segunda preserva o dono único:
-  1. Editar a técnica dentro do V4 e o Brindes apenas ler (mais simples, zero duplicidade) — mas continua exigindo acesso ao V4 para uma mudança comercial;
-  2. **Camada local de preço por técnica** no Supabase do Brindes, com RLS, referenciando o `id` do produto/técnica do V4 como chave estrangeira lógica (não copiando o cadastro). O cadastro segue no V4; o preço comercial fica ajustável no portal, com trilha de alteração.
-- Recomendação técnica: opção 2, por ser o caso de negócio real (negociar gravação por cooperativa) e por não duplicar cadastro de produto. Depende de liberação do dono porque cria tabela nova em produção.
-- Impacto no negócio: hoje **não há perda de dado** (nada é preenchido em vão na UI ativa), mas técnica e preço de gravação não podem ser mantidos dentro do portal.
-- O que falta para fechar o item: liberar a opção 2, criar a migration com RLS e ligar `TechniquesManager` a ela; apagar o código órfão de escrita no bridge.
+- Status: STUB/MOCK (a UI existe e o salvamento falha sempre)
+- Origem do plano: correcoes-reconciliacao-20260922.md (seção "Contrato de somente leitura do catálogo": "há interfaces legadas que ainda oferecem edição de produtos, imagens, variantes, fornecedores e técnicas… falharão com `CATALOG_READ_ONLY`. Migrar… ou retirar os controles"); autorizacao-observabilidade-20260922.md ("controles legados de edição exigem adaptação local").
+- Evidência no código: `/admin/cadastros` → `src/pages/ProductRegistrationPage.tsx` → `useProductRegistration.ts:171` → `useExternalDatabase.ts:174` `invoke('insert')`. O bridge responde 403 (`external-db-bridge/index.ts:479–481`). Outros 23 arquivos chamam `operation: 'insert'|'update'|'delete'` no bridge, entre eles `src/hooks/tecnicas/useTecnicaMutations.ts:22`, `src/components/admin/products/useProductsManager.ts`, `useProductVariants.ts`, `image-gallery/useProductImageGallery.ts`, `suppliers-manager/useSuppliersManager.ts` e `hooks/gravacao/*`.
+- O que falta: decidir o fluxo de cadastro (entidades locais ou edição no sistema de origem) e retirar ou desabilitar os controles que não podem funcionar.
+- Impacto no negócio: o administrador preenche formulários de produto e técnica que nunca são salvos.
 - Esforço: M
 - Prioridade: P1
 
