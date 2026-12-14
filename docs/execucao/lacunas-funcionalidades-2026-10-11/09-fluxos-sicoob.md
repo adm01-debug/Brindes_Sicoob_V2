@@ -337,11 +337,15 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-031  Campanha institucional ligada a verba, arte, destinos e data do evento
-- Status: NAO_INICIADA
+- Status: RESOLVIDO (medido em 2026-12-14)
 - Origem: `anexos/documentos-fornecidos.md:13,321` (DOC-08, prazo ligado ao evento), `:328` (DOC-15); `dossie.md:145-153`; matriz P121/P122
-- Evidência no código: não há `event_date` nem `campaign_id` em `quotes`/`sicoob_orders`. `campaigns` é genérica e `src/pages/admin/AdminCampanhasPage.tsx` não tem importadores. `magic_up_campaigns` é briefing criativo, sem vínculo de compra; as tabelas de colaboração Magic Up não têm consumidor (`decisoes_pendentes.md:46-47`).
-- O que falta: entidade de campanha (objetivo, público, data do evento, destinos, verba), cronograma regressivo (arte → produção → transporte) com alerta de inviabilidade e vínculo com orçamento e pedido.
-- Impacto no negócio: o portal não garante que o brinde chegue antes da assembleia ou do evento, que é o diferencial pretendido.
+- Reconciliacao 14/12/2026:
+  - `public.sicoob_campaigns` existe em produção (`20261211080000_plb13_campanha_institucional` presente no ledger de **273** versões) com objetivo, público-alvo, `data_evento`, `data_limite_recebimento`, `verba_total`, centro de custo e responsável — verificado por SQL.
+  - `sicoob_orders.campaign_id` liga o pedido à campanha; a distribuição por destino usa `sicoob_order_item_destinations` (PLB-23, também aplicada).
+  - Tela em `/gestor/campanhas` (`src/routes/config/sicoob-rbac.ts:11`) → `CampaignsPage.tsx`.
+  - **Cronograma regressivo com alerta de viabilidade**: `src/lib/sicoob/campaignTimeline.ts` (`calcularViabilidadeCampanha`, `rotuloViabilidade`) alimenta o `ViabilidadeBadge` da tabela — `inviavel` quando a folga é negativa, `apertado` com 3 dias ou menos. 7 testes.
+- O que continua fora: o prazo de preparo é informado pelo responsável da campanha, não derivado do prazo de produção por categoria de produto (não existe essa coluna — ver PLB-58). É decisão de negócio, não lacuna de código.
+- Impacto no negócio: o portal agora avisa antes de a campanha virar inviável, em vez de descobrir na véspera do evento.
 - Esforço: G
 - Prioridade: P1
 
