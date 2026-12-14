@@ -186,6 +186,9 @@ jobs:
       - name: Verificar adoção de logging nas Edge Functions
         run: node scripts/check-edge-structured-logging.mjs
 
+      - name: Verificar inventário de segredos das Edge Functions
+        run: node scripts/check-secrets-inventory.mjs
+
       - name: Simular aprovação pública, RLS e respostas concorrentes
         run: python3 scripts/qa/simular-aprovacao-publica.py
 

@@ -31,6 +31,29 @@ privilegiada genérica do repositório não é válida para esses jobs.
 
 Não versionar valores, tokens, senhas, URL com credenciais ou screenshots que os revelem. A ausência em secrets de repositório não comprova ausência em secrets de environment.
 
+## Estado medido por ambiente — 14/12/2026
+
+Consulta somente a **nomes**, nunca a valores: `gh secret list`, `gh api …/environments`,
+`select name from vault.secrets`. Segredos de Edge Function não são enumeráveis sem
+Management API token, então essa ponta segue como **NÃO VERIFICADA**.
+
+| Onde | Quantidade | Nomes |
+|---|---|---|
+| Secrets do repositório (GitHub) | 20 | `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`, `E2E_ADMIN_TOTP_SECRET`, `E2E_CLEANUP_TOKEN`, `E2E_DEV_EMAIL`, `E2E_DEV_PASSWORD`, `E2E_DEV_TOTP_SECRET`, `E2E_MANAGER_EMAIL`, `E2E_MANAGER_PASSWORD`, `E2E_USER_EMAIL`, `E2E_USER_PASSWORD`, `E2E_VIEWER_EMAIL`, `E2E_VIEWER_PASSWORD`, `RESEND_API_KEY`, `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VITE_SUPABASE_ANON_KEY`, `VITE_SUPABASE_PROJECT_ID`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_URL` |
+| Environment `e2e-qa` | **0** | O environment existe, mas **não tem nenhum secret nem variável**: o E2E autenticado e o teste RLS com escrita não têm com o que rodar hoje. |
+| Supabase Vault | 4 | `sicoob_approval_worker_secret`, `sicoob_internal_function_secret`, `sicoob_project_url`, `webhook_dispatcher_secret` |
+| Supabase Edge Function secrets | não enumerável | NÃO VERIFICADO — exige Management API token, que não existe nesta máquina. |
+
+Consequências diretas do que foi medido:
+
+- `E2E_SUPABASE_*`, `E2E_ALLOWED_PROJECT_ID` e `E2E_CLEANUP_DRY_RUN` **não estão em lugar nenhum**: não aparecem no repositório e o environment `e2e-qa` está vazio.
+- `quote_approval_evidence_hmac` (exigido pelo fluxo de evidência assinada) **não está no Vault**.
+- `webhook_dispatcher_secret` e `sicoob_internal_function_secret` existem no Vault, mas os pares nas Edge Functions (`WEBHOOK_DISPATCHER_SECRET`, `INTERNAL_FUNCTION_SECRET`) não são verificáveis por falta de token.
+
+Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Functions leem
+(`Deno.env.get`) com a tabela abaixo e falha se uma ponta não casar. Roda no job
+`Qualidade contínua` (`ci.yml`) e em `tests/scripts/secrets-inventory.test.ts`.
+
 ## Lidos pelas edge functions (`Deno.env.get`)
 
 | Variável | Onde é lida (função) | Configurado em |
@@ -63,11 +86,17 @@ Não versionar valores, tokens, senhas, URL com credenciais ou screenshots que o
 | `BI_SHARE_SECRET` | `bi-share-dossier` | **⛔ preencher ANTES do deploy** — sem este secret a função retorna 503 para todas as requisições. Deve ser gerado com pelo menos 32 bytes aleatórios (`openssl rand -base64 32`). Não reutilizar `SUPABASE_SERVICE_ROLE_KEY`: a separação é intencional (evita que tokens HMAC públicos compartilhem a chave administrativa). Links assinados antes do provisionamento (enquanto o fallback estava ativo) deixam de ser válidos — reemitir se necessário. |
 | `WEBHOOK_HMAC_SECRET` | validação de assinatura de webhook | **preencher** (usado também em `ci.yml`) |
 | `E2E_CLEANUP_TOKEN` | `e2e-cleanup` | **GitHub secret — pendente (etapa 03)** |
-| `E2E_CLEANUP_ALLOWED_EMAILS` / `_RATE_LIMIT_MAX` / `_RATE_LIMIT_WINDOW_SECONDS` | `e2e-cleanup` (guarda-corpo) | **preencher** |
+| `E2E_CLEANUP_ALLOWED_EMAILS` / `E2E_CLEANUP_RATE_LIMIT_MAX` / `E2E_CLEANUP_RATE_LIMIT_WINDOW_SECONDS` | `e2e-cleanup` (guarda-corpo) | **preencher** |
 | `TEST_USER_EMAIL` / `TEST_USER_PASSWORD` / `TEST_ADMIN_JWT` | testes internos | **preencher** |
 | `SICOOB_TEST_EMAIL_CENTRAL` / `_GESTOR` / `_PA` / `_SINGULAR` / `SICOOB_TEST_USER_PASSWORD` | simulação de papéis Sicoob em CI | **preencher** |
 | `PUBLIC_APP_URL` | geração de links públicos | **preencher** |
 | `VITE_CRM_BRIDGE_URL` / `VITE_EXTERNAL_DB_URL` | build (aponta para bridges) | **preencher** |
+| `SICOOB_TEST_EMAIL_GESTOR` / `SICOOB_TEST_EMAIL_PA` / `SICOOB_TEST_EMAIL_SINGULAR` | `sicoob-seed`; e-mails das personas de simulação Sicoob (mesmo papel de `SICOOB_TEST_EMAIL_*` acima) | **preencher** |
+| `SICOOB_QA_USER_PASSWORD` | `sicoob-seed-qa`; senha das personas criadas no ambiente de QA | **preencher — só no ambiente de QA** |
+| `SICOOB_MONTHLY_REPORT_RECIPIENTS` | `monthly-health-report`; lista de destinatários separada por vírgula | **preencher** |
+| `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest`; scanner de anexos do portal Sicoob (endpoint e credencial) | **preencher** |
+| `GITHUB_FIX_REPO` | `github-fix-config`; repositório alvo do conserto automático (`owner/repo`), não é segredo, mas precisa existir por ambiente | **preencher** |
+| `TEST_USER_JWT` | testes de `external-db-bridge` (`lightweightSelect.e2e.test.ts`, `performance.test.ts`); JWT de usuário comum para medir latência por papel | **GitHub secret — só em teste** |
 | `ALLOW_HTTP_FETCH` | flag de dev (permite fetch não-HTTPS) | **confirmar que é `false`/ausente em produção** |
 | `LOG_CREDENTIAL_RESOLUTION` / `LOG_CRM_BRIDGE_VERBOSE` | flags de debug | **confirmar desligadas em produção** |
 
