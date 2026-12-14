@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
+import { guardPublicEndpoint } from "../_shared/public-endpoint-guard.ts";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 
 /**
@@ -60,6 +61,17 @@ Deno.serve(withStructuredLogging("pre-login-ip-check", async (req: Request) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+
+    // PLC-38: edge publica, chamada antes de existir sessao. Sem teto por IP ela
+    // vira sondagem livre de e-mails e consumo da consulta externa de geolocalizacao.
+    // Falha do proprio limitador recusa a chamada (503): o cliente segue para o
+    // signInWithPassword e quem barra o login e o password_verification_hook.
+    const limitado = await guardPublicEndpoint(req, "pre-login-ip-check", {
+      maxRequests: 20,
+      windowSeconds: 60,
+      blockSeconds: 300,
+    });
+    if (limitado) return limitado;
 
     const { data: settings } = await admin
       .from("access_security_settings")
