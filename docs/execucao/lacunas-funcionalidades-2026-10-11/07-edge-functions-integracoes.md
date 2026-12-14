@@ -150,7 +150,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 103 | `visual-search` | Busca por imagem (IA) | src/components/search/VisualSearchButton.tsx:63 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Fallback lê `products` local (EDG-07). |
 | 104 | `voice-agent` | Comandos de voz com IA | src/hooks/voice/processTranscript.ts:17 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-51. |
 | 105 | `webhook-dispatcher` | Dispara webhooks de saída HMAC | trigger dispatch_quote_webhook_event (migr. 20260927200500:99); WebhookPlaygroundPanel.tsx:52; FailedDeliveriesPanel.tsx:109 | WEBHOOK_DISPATCHER_SECRET, secret_ref dinâmico (OUTBOUND_WEBHOOK_SECRET_*) | OK | Autentica pelo segredo do Vault; EDG-15 fechado em 09/12/2026 (200 com o cabeçalho, 401 sem). Sem destino em `outbound_webhooks`, não há o que entregar. |
-| 106 | `webhook-inbound` | Recebe webhooks de terceiros HMAC | terceiros (URL exibida em WebhooksTab.tsx:88) | hmac_secret_ref dinâmico (INBOUND_WEBHOOK_HMAC_*) | PARCIAL | Só registra; sem processamento (EDG-17). |
+| 106 | `webhook-inbound` | Recebe webhooks de terceiros HMAC | terceiros (URL exibida em WebhooksTab.tsx:88) | hmac_secret_ref dinâmico (INBOUND_WEBHOOK_HMAC_*) | COMPLETA | Roteia por source_system/event_type (`webhook-inbound/router.ts`) e `inbound-webhook-processor` consome a fila por lease (EDG-17). |
 
 ### Mapa de chamadas — síntese
 
@@ -200,7 +200,7 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 | Fluxo | Registro | Fila | Retry | Situação |
 |---|---|---|---|---|
 | Saída `webhook-dispatcher` | Assinaturas em `outbound_webhooks` criadas pela UI (`WebhooksTab.tsx:107-110`); trigger `dispatch_quote_webhook_event` em `quotes`, `orders`, `discount_approval_requests`, `kit_share_tokens` (`20260419130037_*.sql:337-352`; corpo vigente `20260927200500_*.sql:4-110`) | Não há: chamada síncrona `extensions.http_post` com timeout de 5 s e erro engolido (`20260927200500:99-110`) | Em processo, com `sleep` de 5/30/120 s (`webhook-dispatcher/index.ts:182-239`); cron `webhook-retry-failed` a cada 10 min (`20260419132122_*.sql:144-148`); disjuntor após 5 falhas | **Quebrado**: trigger e cron não enviam `x-sicoob-internal-secret` (EDG-15) |
-| Entrada `webhook-inbound` | Endpoints em `inbound_webhook_endpoints` via UI (`WebhooksTab.tsx:125-128`); nenhum seed | Apenas registro em `inbound_webhook_events`; nenhum consumidor | Responsabilidade do emissor (500 se não gravar, `index.ts:112-114`) | Sem processamento de negócio (EDG-17) |
+| Entrada `webhook-inbound` | Endpoints em `inbound_webhook_endpoints` via UI (`WebhooksTab.tsx:125-128`); nenhum seed | Registro em `inbound_webhook_events` + `inbound-webhook-processor` (cron `*/2 * * * *`) roteia e entrega via `webhook-dispatcher` | Responsabilidade do emissor (500 se não gravar, `index.ts:112-114`) | Sem pendência de código; falta emissor real (0 linhas nas duas tabelas) |
 | Orçamento → Bitrix `sync-quote-bitrix` | Botão na tela do orçamento (`QuoteBitrixSync.ts:66`) → `N8N_QUOTE_WEBHOOK_URL` | Sim (PR #887: cron `sicoob-quote-bitrix-retry` + `retry-quote-bitrix-sync`) | Disjuntor + fila de retry automático; E2E "enfileirar para retry" ainda `test.skip` (`e2e/flows/p0/03-quote-blocked.spec.ts:11`) | Resolvido (EDG-12, PR #887) |
 | `quote-sync` | Nenhum chamador vivo; `sync_all_pending` sem cron | Não | Não | Órfã (EDG-11) |
 | `product-webhook` | — | — | — | 410 |
@@ -390,11 +390,12 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-17  `webhook-inbound` registra, mas não processa
-- Status: PARCIAL
+- Status: RESOLVIDO
 - Origem: `docs/CONNECTORS_INVENTORY.md:27` ("Endpoints customizáveis para receber dados de terceiros").
-- Evidência no código: grava em `inbound_webhook_events` com `processed: accepted` (`webhook-inbound/index.ts:101-111`), mas nenhum consumidor lê a tabela para agir (só o painel `src/components/admin/connections/InboundEventsPanel.tsx:172`); CORS `*` inline (`index.ts:8-12`); sem `verify_jwt = false` em `supabase/config.toml` (ver EDG-40); teste é placeholder (`supabase/functions/tests/webhook_test.ts:9-13`).
-- O que falta: roteador por `source_system`/`event_type` com handlers de negócio, fila de processamento e reprocessamento.
-- Impacto no negócio: dados enviados por parceiros ficam parados num log.
+- Evidência no código (na `main`): o roteador por `source_system`/`event_type` existe em `supabase/functions/webhook-inbound/router.ts` (`routeInboundEvent`, com `router.test.ts`); o consumidor de fila existe em `supabase/functions/inbound-webhook-processor/index.ts` (claim por lease, entrega via `webhook-dispatcher`, lote padrão 20); `supabase/config.toml:165` registra `verify_jwt = false`; a migration `20261212030000_edg17_roteador_webhooks_entrada.sql` cria as 7 colunas `handler_*`, o trigger `trg_inbound_webhook_events_handler_status`, `claim_inbound_webhook_events`, `finish_inbound_webhook_event` e o cron de 2 em 2 minutos. Entrou pela PR #923 (`bf4c2fa18`).
+- Evidência no banco de produção (medido em 2026-12-16): 3 funções presentes, trigger ativo, 7 colunas `handler%`, cron `inbound-webhook-processor` `*/2 * * * *` com `active = true` e as últimas 5 execuções `succeeded`.
+- O que falta: nada de código. `inbound_webhook_endpoints` e `inbound_webhook_events` estão vazias (0 linhas), então o fluxo ainda não foi exercitado com um emissor real — é lacuna de dado/E2E, não de implementação.
+- Impacto no negócio: resolvido — o dado enviado por parceiro deixa de ficar parado num log e passa a ser roteado e entregue ao destino.
 - Esforço: M
 - Prioridade: P2
 
