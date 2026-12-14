@@ -150,6 +150,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'sicoob-logistics',
+    tourId: 'group-orders',
     label: 'Operações',
     icon: Truck,
     defaultOpen: true,
@@ -223,6 +224,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'catalog',
+    tourId: 'group-catalog',
     label: 'Catálogo',
     icon: Package,
     defaultOpen: false,
@@ -240,6 +242,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'tools',
+    tourId: 'group-tools',
     label: 'Ferramentas',
     icon: Wrench,
     defaultOpen: false,
@@ -259,6 +262,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'intelligence',
+    tourId: 'group-insights',
     label: 'Insights',
     icon: Brain,
     defaultOpen: false,

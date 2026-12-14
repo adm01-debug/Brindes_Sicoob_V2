@@ -10,6 +10,17 @@ export interface OnboardingStep {
 
 const SIDEBAR_TOUR_SELECTOR = "[data-tour='sidebar']";
 
+/**
+ * O item de menu vive dentro de um grupo recolhível: quando o grupo está
+ * fechado o `<li>` não existe no DOM e o tour caía na sidebar inteira. O alvo
+ * passa a ser o cabeçalho do grupo, que está sempre visível.
+ */
+const GROUP_CATALOG_SELECTOR = "[data-tour='group-catalog']";
+const GROUP_TOOLS_SELECTOR = "[data-tour='group-tools']";
+const GROUP_INSIGHTS_SELECTOR = "[data-tour='group-insights']";
+const GROUP_ORDERS_SELECTOR = "[data-tour='group-orders']";
+const EXPERT_CHAT_SELECTOR = "[data-tour='expert-chat']";
+
 export const ONBOARDING_STEPS: OnboardingStep[] = [
   {
     id: "welcome",
@@ -53,7 +64,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     id: "collections",
     title: "Coleções Personalizadas",
     description: "Organize produtos em coleções temáticas. Ideal para apresentar seleções especiais para diferentes clientes ou campanhas!",
-    targetSelector: SIDEBAR_TOUR_SELECTOR,
+    targetSelector: GROUP_CATALOG_SELECTOR,
     position: "right",
     route: "/colecoes",
   },
@@ -61,7 +72,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     id: "simulator",
     title: "Simulador de Personalização",
     description: "Calcule custos de personalização em tempo real. Configure técnicas (silk, bordado, laser), posições, cores e quantidades!",
-    targetSelector: SIDEBAR_TOUR_SELECTOR,
+    targetSelector: GROUP_TOOLS_SELECTOR,
     position: "right",
     route: "/simulador",
   },
@@ -69,7 +80,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     id: "mockup",
     title: "Gerador de Mockups",
     description: "Crie visualizações profissionais com logo do cliente! Posicione a arte, ajuste tamanho e gere mockups para apresentações.",
-    targetSelector: SIDEBAR_TOUR_SELECTOR,
+    targetSelector: GROUP_TOOLS_SELECTOR,
     position: "right",
     route: "/mockup-generator",
   },
@@ -77,7 +88,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     id: "trends",
     title: "Análise de Tendências",
     description: "Descubra produtos em alta, categorias mais buscadas e padrões de compra. Antecipe demandas e surpreenda seus clientes!",
-    targetSelector: SIDEBAR_TOUR_SELECTOR,
+    targetSelector: GROUP_INSIGHTS_SELECTOR,
     position: "right",
     route: "/tendencias",
   },
@@ -91,15 +102,15 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   {
     id: "expert-chat",
     title: "Chat com Especialista IA",
-    description: "Precisa de ajuda? O botão flutuante de chat conecta você a um especialista IA que conhece todo o catálogo e pode sugerir produtos!",
-    targetSelector: SIDEBAR_TOUR_SELECTOR,
+    description: "Precisa de ajuda? O botão de ações rápidas no canto abre o chat com um especialista IA que conhece todo o catálogo e pode sugerir produtos!",
+    targetSelector: EXPERT_CHAT_SELECTOR,
     position: "right",
   },
   {
     id: "compare",
     title: "Comparador de Produtos",
     description: "Selecione até 4 produtos para comparar lado a lado. Compare preços, especificações e opções de personalização de fornecedores!",
-    targetSelector: SIDEBAR_TOUR_SELECTOR,
+    targetSelector: GROUP_CATALOG_SELECTOR,
     position: "right",
     route: "/comparar",
   },
@@ -107,7 +118,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     id: "orders",
     title: "Gestão de Pedidos",
     description: "Acompanhe pedidos do início ao fim. Controle status de produção, fulfillment, rastreamento e histórico completo de alterações.",
-    targetSelector: SIDEBAR_TOUR_SELECTOR,
+    targetSelector: GROUP_ORDERS_SELECTOR,
     position: "right",
     route: "/pedidos",
   },
