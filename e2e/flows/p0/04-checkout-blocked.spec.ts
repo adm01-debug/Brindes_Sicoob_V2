@@ -18,11 +18,9 @@ test.describe('P0 — Checkout bloqueado', () => {
     expect(await page.locator(Sel.cart.item).count()).toBeGreaterThanOrEqual(0);
   });
 
-  test.skip('falha após dedução de estoque: rollback completo (nenhum órfão)', async () => {
-    expect(true).toBe(true);
-  });
+  // `fixme` e não `skip`: o corpo nunca foi escrito. Trocar por `skip` com
+  // `expect(true)` faz o caso parecer coberto quando deixa de ser pulado.
+  test.fixme('falha após dedução de estoque: rollback completo (nenhum órfão)', async () => {});
 
-  test.skip('dupla submissão (double-click): cria apenas 1 order (idempotência)', async () => {
-    expect(true).toBe(true);
-  });
+  test.fixme('dupla submissão (double-click): cria apenas 1 order (idempotência)', async () => {});
 });

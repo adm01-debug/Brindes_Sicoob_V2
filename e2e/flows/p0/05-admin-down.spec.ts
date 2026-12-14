@@ -34,7 +34,5 @@ test.describe('P0 — Admin down', () => {
     });
   });
 
-  test.skip('MCP keys: revogação automática refletida na UI sem F5', async () => {
-    expect(true).toBe(true);
-  });
+  test.fixme('MCP keys: revogação automática refletida na UI sem F5', async () => {});
 });

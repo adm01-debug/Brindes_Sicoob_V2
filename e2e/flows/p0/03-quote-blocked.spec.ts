@@ -18,11 +18,14 @@ test.describe('P0 — Orçamento bloqueado', () => {
     await expect(page.locator(Sel.app.toast).or(page.locator(Sel.app.errorBanner))).toBeVisible();
   });
 
-  test('crm-db-bridge 503: seletor de empresa cai pra busca local sem travar', async ({
-    page,
-  }) => {
-    await mockCrmBridgeOffline(page);
-    await gotoAndSettle(page, '/orcamentos');
-    expect(true).toBe(true);
-  });
+  // Mesmo motivo acima: sem backend o app não monta (`#root` fica vazio) e não
+  // há asserção honesta possível. `fixme` declara a dívida; `expect(true)`
+  // fingia cobertura e viraria verde no dia em que alguém destravasse o skip.
+  test.fixme(
+    'crm-db-bridge 503: seletor de empresa cai pra busca local sem travar',
+    async ({ page }) => {
+      await mockCrmBridgeOffline(page);
+      await gotoAndSettle(page, '/orcamentos');
+    },
+  );
 });
