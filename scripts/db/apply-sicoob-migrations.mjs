@@ -661,6 +661,14 @@ const TARGETS = [
     sha256: "509bb1939751d84019ca0a1612fa782484ff246f1229365d9d2dc8ec7d5d3cc9",
   },
   {
+    file: "supabase/migrations/20261213050000_db25_quote_items_no_realtime.sql",
+    sha256: "7f023ff2ed2fa41c823560b2a7322a90cea9e7482c3d9420197875c757f98de4",
+  },
+  {
+    file: "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
+    sha256: "b08faaaa5b3d7b761ac1fa43682f054fc944ff78d54725ea8e3e225c7fe02c94",
+  },
+  {
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
