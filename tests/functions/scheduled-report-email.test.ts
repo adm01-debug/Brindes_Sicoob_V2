@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   DUPLICATE_RECEIPT,
+  resolveReportSender,
   sendScheduledReportEmail,
 } from '../../supabase/functions/_shared/scheduled-report-email';
 
@@ -133,5 +134,39 @@ describe('sendScheduledReportEmail', () => {
     await expect(sendScheduledReportEmail({ ...input, idempotencyKey: 'x'.repeat(257), fetcher }, vi.fn()))
       .rejects.toThrow('Chave de idempotência');
     expect(fetcher).not.toHaveBeenCalled();
+  });
+});
+
+describe('resolveReportSender', () => {
+  it('usa o remetente configurado quando o domínio verificado é informado', () => {
+    expect(resolveReportSender('Sicoob Brindes <relatorios@sicoob.com.br>'))
+      .toBe('Sicoob Brindes <relatorios@sicoob.com.br>');
+    expect(resolveReportSender('  relatorios@sicoob.com.br  ')).toBe('relatorios@sicoob.com.br');
+  });
+
+  it('mantém o remetente anterior quando a variável não está definida', () => {
+    expect(resolveReportSender(undefined)).toBe('Promo Gifts <noreply@promogifts.com.br>');
+    expect(resolveReportSender('   ')).toBe('Promo Gifts <noreply@promogifts.com.br>');
+  });
+
+  it('ignora valor inválido em vez de derrubar o envio do lote', () => {
+    expect(resolveReportSender('Relatórios')).toBe('Promo Gifts <noreply@promogifts.com.br>');
+    expect(resolveReportSender('a@b.com\r\nbcc: outro@example.com'))
+      .toBe('Promo Gifts <noreply@promogifts.com.br>');
+  });
+
+  it('envia o e-mail com o remetente resolvido pela variável de ambiente', async () => {
+    const { env } = await import('node:process');
+    const previous = env.SCHEDULED_REPORT_FROM;
+    env.SCHEDULED_REPORT_FROM = 'Sicoob Brindes <relatorios@sicoob.com.br>';
+    const fetcher = vi.fn().mockResolvedValue(new Response('{"id":"e1"}', { status: 200 }));
+    try {
+      await sendScheduledReportEmail({ ...input, fetcher }, vi.fn());
+      const body = JSON.parse(fetcher.mock.calls[0][1].body);
+      expect(body.from).toBe('Sicoob Brindes <relatorios@sicoob.com.br>');
+    } finally {
+      if (previous === undefined) delete env.SCHEDULED_REPORT_FROM;
+      else env.SCHEDULED_REPORT_FROM = previous;
+    }
   });
 });
