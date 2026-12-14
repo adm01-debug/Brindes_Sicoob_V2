@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 116,
+ "total": 117,
  "verify_jwt_false": [
   "bitrix-sync",
   "cleanup-notifications",
@@ -2581,7 +2581,7 @@
    "nome": "pre-login-ip-check",
    "entrada": "supabase/functions/pre-login-ip-check/index.ts",
    "arquivos": 1,
-   "linhas": 108,
+   "linhas": 120,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2604,6 +2604,7 @@
    ],
    "usa_shared": [
     "cors.ts",
+    "public-endpoint-guard.ts",
     "structured-logger.ts"
    ],
    "chamada_pelo_front": [
@@ -3328,6 +3329,39 @@
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "send-newsletter",
+   "entrada": "supabase/functions/send-newsletter/index.ts",
+   "arquivos": 2,
+   "linhas": 214,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "newsletter_subscribers"
+   ],
+   "rpcs": [
+    "check_rate_limit"
+   ],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "authorize.ts",
+    "cors.ts",
+    "structured-logger.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/admin/AdminNewsletterPage.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "send-notification",

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 721,
+ "migrations": 722,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -18246,7 +18246,7 @@
      "tipo": "permissive"
     },
     {
-     "nome": "sicoob_anon_newsletter_insert",
+     "nome": "newsletter_anon_signup",
      "comando": "insert",
      "para": "anon",
      "tipo": "permissive"
@@ -18274,8 +18274,10 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_no_front": 2,
+   "usada_em_edges": [
+    "send-newsletter"
+   ],
    "triggers": [
     "set_updated_at_newsletter"
    ],
@@ -43738,7 +43740,7 @@
   {
    "nome": "check_rate_limit",
    "definida": true,
-   "usada_em": 6
+   "usada_em": 7
   },
   {
    "nome": "check_rls_enabled",

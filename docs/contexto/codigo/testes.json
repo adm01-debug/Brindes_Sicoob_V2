@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1261,
+ "total": 1264,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
   "qa": 54,
-  "unit": 1022
+  "unit": 1025
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 976
+   "arquivos": 978
   },
   {
    "padrao": "e2e/",
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 59
+   "arquivos": 60
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2112,6 +2112,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/send-newsletter/newsletter-mail.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "supabase/functions/send-newsletter/newsletter-mail.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/send-scheduled-reports/report-delivery.test.ts",
    "tipo": "unit",
    "linhas": 53,
@@ -3637,6 +3646,15 @@
     "src/stores/useNavigationStore.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/components/newsletter/NewsletterSignupSection.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/newsletter/NewsletterSignupSection.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/components/NotificationDrawer-a11y.test.tsx",
@@ -10101,6 +10119,13 @@
    "casos": 1
   },
   {
+   "arquivo": "tests/scripts/secrets-inventory.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/scripts/seed-qa-real-db33.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -10140,7 +10165,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 195,
+   "linhas": 199,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -11314,6 +11339,7 @@
   "src/components/mockup/MockupTemplateMenu.tsx": 1,
   "src/components/mockup/MockupTemplatesMenu.tsx": 1,
   "src/components/mockup/MultiAreaManager.tsx": 2,
+  "src/components/newsletter/NewsletterSignupSection.tsx": 1,
   "src/components/notifications/NotificationDrawer.tsx": 6,
   "src/components/notifications/SystemAlertsSection.tsx": 1,
   "src/components/novelties/NoveltyCards.tsx": 1,
@@ -11917,6 +11943,7 @@
   "supabase/functions/quote-price-attestation/contract.ts": 2,
   "supabase/functions/rate-limit-check/contract.ts": 1,
   "supabase/functions/seasonal-peak-reminders/index.ts": 1,
+  "supabase/functions/send-newsletter/newsletter-mail.ts": 1,
   "supabase/functions/send-scheduled-reports/report-delivery.ts": 1,
   "supabase/functions/send-scheduled-reports/report-eligibility.ts": 1,
   "supabase/functions/send-scheduled-reports/report-types.ts": 1,

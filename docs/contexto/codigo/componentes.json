@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1252,
+ "total": 1253,
  "orfaos": 26,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -10393,6 +10393,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/newsletter/NewsletterSignupSection.tsx",
+   "exports": [
+    "NewsletterSignupSection"
+   ],
+   "export_default": null,
+   "linhas": 131,
+   "dominio": "components/newsletter",
+   "hooks_locais": [
+    "useSystemFeature"
+   ],
+   "tabelas": [
+    "newsletter_subscribers"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/notifications/badge-stats/EfficiencyGrid.tsx",
    "exports": [
     "EfficiencyGrid"
@@ -15919,7 +15937,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 698,
+   "usado_por": 699,
    "orfao": false
   },
   {
@@ -16066,7 +16084,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 156,
+   "usado_por": 157,
    "orfao": false
   },
   {
@@ -16234,7 +16252,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 297,
+   "usado_por": 299,
    "orfao": false
   },
   {
@@ -16262,7 +16280,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -16674,7 +16692,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "orfao": false
   },
   {
@@ -16984,7 +17002,7 @@
     "system_settings"
    ],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -17259,7 +17277,7 @@
     "AdminNewsletterPage"
    ],
    "export_default": "AdminNewsletterPage",
-   "linhas": 221,
+   "linhas": 350,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useSystemFeature"
@@ -17267,7 +17285,9 @@
    "tabelas": [
     "newsletter_subscribers"
    ],
-   "edges": [],
+   "edges": [
+    "send-newsletter"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -18525,7 +18545,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 299,
+   "linhas": 301,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalogState"

@@ -2074,11 +2074,12 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/layout/MainLayout.tsx",
     "src/components/layout/SidebarReorganized.tsx",
+    "src/components/newsletter/NewsletterSignupSection.tsx",
     "src/pages/admin/AdminNewsletterPage.tsx"
    ],
    "coberto_por_testes": 0

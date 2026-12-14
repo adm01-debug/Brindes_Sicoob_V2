@@ -3720,6 +3720,7 @@
     "magic_up_reactions",
     "mockup_drafts",
     "mockup_templates",
+    "newsletter_subscribers",
     "notification_preferences",
     "notifications",
     "order_approval_history",
@@ -4431,6 +4432,8 @@
     "useSupplierSales",
     "useSupplierSalesRanking",
     "useSuppliers",
+    "useSystemFeature",
+    "useSystemFeatures",
     "useTabelaPorCodigo",
     "useTabelaPrecoPorCodigo",
     "useTabelasPorTecnica",
@@ -4541,6 +4544,7 @@
     "magic_up_reactions",
     "mockup_drafts",
     "mockup_templates",
+    "newsletter_subscribers",
     "notification_preferences",
     "notifications",
     "order_approval_history",
@@ -4922,6 +4926,75 @@
     "framer-motion",
     "lucide-react",
     "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/newsletter",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 131,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useSystemFeature",
+    "useSystemFeatures",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
+   "tabelas": [
+    "newsletter_subscribers",
+    "profiles",
+    "system_settings",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "MODE",
+    "PROD",
+    "VITE_LOVABLE_PREVIEW",
+    "VITE_SENTRY_DSN",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "alert",
+    "manager",
+    "status"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "newsletter_subscribers"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "contexts",
+    "integrations/supabase"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
    ]
   },
   {
@@ -7411,6 +7484,7 @@
     "components/mobile",
     "components/mockup",
     "components/navigation",
+    "components/newsletter",
     "components/notifications",
     "components/novelties",
     "components/onboarding",
@@ -7730,6 +7804,7 @@
     "components/mobile",
     "components/mockup",
     "components/navigation",
+    "components/newsletter",
     "components/notifications",
     "components/onboarding",
     "components/orders",
@@ -11023,6 +11098,7 @@
     "components/layout",
     "components/magic-up",
     "components/mockup",
+    "components/newsletter",
     "components/orders",
     "components/products",
     "components/quote",
@@ -11389,6 +11465,8 @@
     "useSupplierSales",
     "useSupplierSalesRanking",
     "useSuppliers",
+    "useSystemFeature",
+    "useSystemFeatures",
     "useTabelaPorCodigo",
     "useTabelaPrecoPorCodigo",
     "useTabelasPorTecnica",
@@ -11505,6 +11583,7 @@
     "magic_up_reactions",
     "mockup_drafts",
     "mockup_templates",
+    "newsletter_subscribers",
     "notification_preferences",
     "notifications",
     "order_approval_history",
@@ -12804,7 +12883,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21448,
+   "linhas": 21450,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",
@@ -13339,6 +13418,8 @@
     "useSupplierSales",
     "useSupplierSalesRanking",
     "useSuppliers",
+    "useSystemFeature",
+    "useSystemFeatures",
     "useTabelaPorCodigo",
     "useTabelaPrecoPorCodigo",
     "useTabelasPorTecnica",
@@ -13481,6 +13562,7 @@
     "magic_up_reactions",
     "mockup_drafts",
     "mockup_templates",
+    "newsletter_subscribers",
     "notification_digests",
     "notification_logs",
     "notification_preferences",
@@ -13740,6 +13822,7 @@
     "components/kit-library",
     "components/mobile",
     "components/mockup",
+    "components/newsletter",
     "components/notifications",
     "components/novelties",
     "components/onboarding",
@@ -13828,7 +13911,7 @@
    "modulo": "pages/admin",
    "arquivos": 81,
    "testes": 4,
-   "linhas": 20387,
+   "linhas": 20516,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -14197,6 +14280,7 @@
     "qa-block-monitor",
     "secrets-manager",
     "secure-upload",
+    "send-newsletter",
     "send-transactional-email",
     "sicoob-approval-reconciliation",
     "sicoob-reorder",
@@ -14433,6 +14517,7 @@
      "mcp-keys-update",
      "ownership-audit",
      "qa-block-monitor",
+     "send-newsletter",
      "sicoob-approval-reconciliation"
     ],
     "tabelas": [
@@ -16848,6 +16933,7 @@
     "secrets-manager",
     "secure-upload",
     "semantic-search",
+    "send-newsletter",
     "send-transactional-email",
     "sicoob-approval-reconciliation",
     "sicoob-document-ingest",
@@ -18171,7 +18257,7 @@
    "modulo": "utils",
    "arquivos": 32,
    "testes": 0,
-   "linhas": 4577,
+   "linhas": 4578,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

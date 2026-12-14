@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3487)",
+   "TypeScript (3493)",
    "Markdown (1005)",
-   "SQL (817)",
+   "SQL (818)",
    "JSON (300)",
-   "JavaScript (193)",
+   "JavaScript (194)",
    "Python (76)",
-   "YAML (28)",
+   "YAML (29)",
    "CSS (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -356,6 +356,7 @@
     "scripts/check-edge-authorization.mjs",
     "scripts/check-edge-structured-logging.mjs",
     "scripts/check-migration-immutability.mjs",
+    "scripts/check-secrets-inventory.mjs",
     "scripts/ci/escopo-codigo.mjs",
     "scripts/coverage-ratchet.mjs",
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -670,7 +671,8 @@
    "scripts_usados": [
     "scripts/check-edge-functions-health.mjs",
     "scripts/check-edge-published-source.mjs",
-    "scripts/ci/edge-published-drift-gate.mjs"
+    "scripts/ci/edge-published-drift-gate.mjs",
+    "scripts/verify-csp-producao.mjs"
    ],
    "npm_scripts": [],
    "secrets": [
@@ -852,6 +854,35 @@
     "actions/checkout",
     "actions/setup-node",
     "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/schema-baseline-drift.yml",
+   "nome": "Schema baseline drift",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 7 * * 2"
+   ],
+   "branches": [],
+   "jobs": [
+    "drift-check"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/db/dump-schema-baseline.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
    ]
   },
   {
@@ -1419,7 +1450,7 @@
   {
    "arquivo": "docs/secrets.md",
    "titulo": "Inventário de segredos e variáveis de ambiente",
-   "linhas": 137
+   "linhas": 166
   }
  ],
  "docs_em_subpastas": [
@@ -2264,11 +2295,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 96
+    "ocorrencias": 97
    },
    {
     "papel": "status",
-    "ocorrencias": 62
+    "ocorrencias": 63
    },
    {
     "papel": "dev",
@@ -2276,7 +2307,7 @@
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 33
+    "ocorrencias": 34
    },
    {
     "papel": "user",

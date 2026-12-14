@@ -414,7 +414,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 471,
+   "usado_por": 472,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -433,6 +433,7 @@
     "components/layout",
     "components/magic-up",
     "components/mockup",
+    "components/newsletter",
     "components/orders",
     "components/products",
     "components/quote",
@@ -7887,7 +7888,7 @@
     "logAdminAction"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 59,
    "tabelas": [],
    "rpcs": [],
    "edges": [

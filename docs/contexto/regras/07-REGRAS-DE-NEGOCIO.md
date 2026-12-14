@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ffd8e2a81` · branch `main` · 2026-12-14 11:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94932e85ed` · branch `main` · 2026-12-14 15:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -11,6 +11,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 
 | Tabela | Política | Comando | Roles | Modo | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
+| `notifications` | Users can delete own notifications | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can view their own profile | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can update their own profile | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can insert their own profile | INSERT | public | permissive |  | `auth.uid() = user_id` |
@@ -85,6 +86,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `order_items` | Users can manage items of their orders | ALL | public | permissive | `EXISTS ( SELECT 1 FROM public.orders o WHERE o.id = order_items.order_id AND (o.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` | `EXISTS ( SELECT 1 FROM public.orders o WHERE o.id = order_items.order_id AND (o.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` |
 | `order_history` | Users can view history of their orders | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM public.orders o WHERE o.id = order_history.order_id AND (o.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` |  |
 | `order_history` | Users can create history for their orders | INSERT | public | permissive |  | `EXISTS ( SELECT 1 FROM public.orders o WHERE o.id = order_history.order_id AND (o.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` |
+| `sales_goals` | Users can view their own goals | SELECT | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
+| `sales_goals` | Users can create their own goals | INSERT | public | permissive |  | `user_id = auth.uid()` |
+| `sales_goals` | Users can update their own goals | UPDATE | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
+| `sales_goals` | Users can delete their own goals | DELETE | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
+| `push_subscriptions` | Users can manage own subscriptions | ALL | public | permissive | `auth.uid() = user_id` |  |
 | `sync_jobs` | Users can view own jobs | SELECT | public | permissive | `auth.uid() = created_by` |  |
 | `quote_comments` | Users can view comments on accessible quotes | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM quotes WHERE quotes.id = quote_comments.quote_id AND (quotes.sales_rep_id = auth.uid() OR quotes.created_by = auth.uid()) )` |  |
 | `quote_comments` | Users can create comments | INSERT | public | permissive |  | `auth.uid() = user_id` |
@@ -197,36 +203,72 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `cart_templates` | Users can update their own cart templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `cart_templates` | Users can delete their own cart templates | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `generated_mockups` | Sellers can update their own mockups | UPDATE | public | permissive | `seller_id = auth.uid()` | `seller_id = auth.uid()` |
+| `category_icons` | Anyone can read category icons | SELECT | public | permissive | `true` |  |
 | `product_groups` | Admins can manage groups | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `product_group_members` | Admins can manage members | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `product_components` | Admins can manage components | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `simulator_wizard_drafts` | Users can view own drafts | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `simulator_wizard_drafts` | Users can insert own drafts | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `simulator_wizard_drafts` | Users can update own drafts | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `simulator_wizard_drafts` | Users can delete own drafts | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `product_views` | Users can view own views | SELECT | authenticated | permissive | `seller_id = auth.uid()` |  |
 | `product_views` | Admins can read all views | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `product_views` | Users can insert own views | INSERT | authenticated | permissive |  | `seller_id = auth.uid()` |
+| `seller_carts` | Users can manage own carts | ALL | authenticated | permissive | `seller_id = auth.uid()` | `seller_id = auth.uid()` |
+| `seller_cart_items` | Users can manage own cart items | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM seller_carts c WHERE c.id = seller_cart_items.cart_id AND c.seller_id = auth.uid() )` | `EXISTS ( SELECT 1 FROM seller_carts c WHERE c.id = seller_cart_items.cart_id AND c.seller_id = auth.uid() )` |
 | `user_roles` | Users can view own role | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `expert_conversations` | Users can manage own conversations | ALL | authenticated | permissive | `seller_id = auth.uid()` | `seller_id = auth.uid()` |
+| `expert_messages` | Users can manage own messages | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.expert_conversations WHERE id = expert_messages.conversation_id AND seller_id = auth.uid() )` | `EXISTS ( SELECT 1 FROM public.expert_conversations WHERE id = expert_messages.conversation_id AND seller_id = auth.uid() )` |
+| `mockup_drafts` | Users can manage own drafts | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `magic_up_generations` | Users can manage own generations | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `user_onboarding` | Users can view own onboarding | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `user_onboarding` | Users can insert own onboarding | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `user_onboarding` | Users can update own onboarding | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `generated_mockups` | Users can manage own mockups | ALL | authenticated | permissive | `seller_id = auth.uid()` | `seller_id = auth.uid()` |
 | `storage.objects` | Public can view personalization images | SELECT | public | permissive | `bucket_id = 'personalization-images'` |  |
 | `storage.objects` | Authenticated users can update own personalization images | UPDATE | authenticated | permissive | `bucket_id = 'personalization-images' AND owner = auth.uid()` | `bucket_id = 'personalization-images' AND owner = auth.uid()` |
 | `storage.objects` | Authenticated users can delete own personalization images | DELETE | authenticated | permissive | `bucket_id = 'personalization-images' AND owner = auth.uid()` |  |
 | `video_variant_links` | Authenticated users can read video variant links | SELECT | authenticated | permissive | `true` |  |
 | `video_variant_links` | Admins can manage video variant links | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
 | `storage.objects` | Public can view product videos | SELECT | public | permissive | `bucket_id = 'product-videos'` |  |
+| `cart_templates` | Users can manage own templates | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `storage.objects` | Public read access for supplier logos | SELECT | public | permissive | `bucket_id = 'supplier-logos'` |  |
 | `storage.objects` | Authenticated users can update supplier logos | UPDATE | authenticated | permissive | `bucket_id = 'supplier-logos'` |  |
 | `profiles` | Users can update own profile | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `query_telemetry` | Authenticated users can insert own telemetry | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `organizations` | Owners can update their organization | UPDATE | authenticated | permissive | `public.has_org_role(auth.uid(), id, 'owner')` | `public.has_org_role(auth.uid(), id, 'owner')` |
+| `organization_members` | Members can view org members | SELECT | authenticated | permissive | `organization_id IN (SELECT public.get_user_org_ids(auth.uid()))` |  |
+| `organization_members` | Org owners can update members | UPDATE | authenticated | permissive | `public.has_org_role(auth.uid(), organization_id, 'owner')` | `public.has_org_role(auth.uid(), organization_id, 'owner')` |
+| `organization_members` | Org owners can delete members | DELETE | authenticated | permissive | `public.has_org_role(auth.uid(), organization_id, 'owner') OR user_id = auth.uid()` |  |
+| `organizations` | Authenticated users can create organizations | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
+| `organizations` | Members can view their organizations | SELECT | authenticated | permissive | `id IN (SELECT public.get_user_org_ids(auth.uid()))` |  |
 | `product_price_history` | Admins can delete price history | DELETE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `product_price_history` | Users can insert own price records | INSERT | authenticated | permissive |  | `recorded_by = auth.uid()` |
 | `quote_comments` | Users can update own comments | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `saved_filters` | Users can view own filters | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `saved_filters` | Users can insert own filters | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `saved_filters` | Users can update own filters | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `saved_filters` | Users can delete own filters | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
+| `follow_up_reminders` | Users can manage own reminders | ALL | authenticated | permissive | `seller_id = auth.uid()` | `seller_id = auth.uid()` |
 | `product_price_history` | Users can read own or admin price history | SELECT | authenticated | permissive | `recorded_by = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
+| `organization_members` | Org owners can insert members any role | INSERT | authenticated | permissive |  | `has_org_role(auth.uid(), organization_id, 'owner'::org_role)` |
 | `profiles` | Users can insert own profile | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `category_icons` | Admins can insert category icons | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| `category_icons` | Admins can update category icons | UPDATE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| `category_icons` | Admins can delete category icons | DELETE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `user_onboarding` | Users can delete own onboarding | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `quote_comments` | Managers can read all comments | SELECT | authenticated | permissive | `is_manager_or_admin()` |  |
 | `product_price_history` | Admins can update price history | UPDATE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `quote_comments` | Sellers can read comments on own quotes | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id::text = quote_comments.quote_id AND q.seller_id = auth.uid() )` |  |
+| `login_attempts` | Admins can read all login attempts | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `custom_kits` | Users can manage own kits | ALL | authenticated | permissive | `user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role)` | `user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::app_role)` |
 | `custom_kits` | Admins can read all kits | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `kit_share_tokens` | Sellers can manage own kit share tokens | ALL | authenticated | permissive | `seller_id = auth.uid()` | `seller_id = auth.uid()` |
 | `permissions` | Admins can manage permissions | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `permissions` | Authenticated users can read permissions | SELECT | authenticated | permissive | `true` |  |
 | `role_permissions` | Admins can manage role_permissions | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
+| `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `product_personalization_areas` | Admins can manage personalization areas | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `product_personalization_areas` | Authenticated users can read personalization areas | SELECT | authenticated | permissive | `true` |  |
@@ -241,6 +283,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workspace_notifications` | Users can update own notifications | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `workspace_notifications` | Users can delete own notifications | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `workspace_notifications` | System can insert notifications | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `scheduled_reports` | Users can view own scheduled reports | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `scheduled_reports` | Users can create own scheduled reports | INSERT | public | permissive |  | `auth.uid() = user_id` |
+| `scheduled_reports` | Users can update own scheduled reports | UPDATE | public | permissive | `auth.uid() = user_id` |  |
+| `scheduled_reports` | Users can delete own scheduled reports | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `voice_command_logs` | Users can view own voice logs | SELECT | authenticated | permissive | `auth.uid() = user_id` |  |
 | `voice_command_logs` | Users can insert own voice logs | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
 | `voice_command_logs` | Admins can view all voice logs | SELECT | authenticated | permissive | `public.is_manager_or_admin()` |  |
@@ -258,96 +304,45 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `commission_rules` | Sellers can view their own commission rules | SELECT | authenticated | permissive | `seller_id = auth.uid() OR is_default = true` |  |
 | `commission_entries` | Admins can manage all commission entries | ALL | authenticated | permissive | `public.is_admin()` | `public.is_admin()` |
 | `commission_entries` | Sellers can view their own commissions | SELECT | authenticated | permissive | `seller_id = auth.uid()` |  |
+| `request_rate_limits` | Service role can manage rate limits | ALL | service_role | permissive | `true` | `true` |
+| `bot_detection_log` | Service role can insert bot log | INSERT | service_role | permissive |  | `true` |
 | `storage.objects` | Service role full access protected buckets | SELECT | service_role | permissive | `bucket_id IN ('supplier-logos', 'product-videos', 'personalization-images', 'component-media')` |  |
-| `storage.objects` | Users view own art files in storage | SELECT | public | permissive | `bucket_id = 'mockup-art-files' AND auth.uid()::text = (storage.foldername(name))[1]` |  |
-| `storage.objects` | Users upload own art files to storage | INSERT | public | permissive |  | `bucket_id = 'mockup-art-files' AND auth.uid()::text = (storage.foldername(name))[1]` |
-| `storage.objects` | Users update own art files in storage | UPDATE | public | permissive | `bucket_id = 'mockup-art-files' AND auth.uid()::text = (storage.foldername(name))[1]` |  |
-| `storage.objects` | Users delete own art files in storage | DELETE | public | permissive | `bucket_id = 'mockup-art-files' AND auth.uid()::text = (storage.foldername(name))[1]` |  |
-| `product_component_locations` | Authenticated view component locations | SELECT | authenticated | permissive | `true` |  |
-| `product_component_locations` | Admins manage component locations | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
-| `realtime.messages` | authenticated can read own topic | SELECT | authenticated | permissive | `(realtime.topic() LIKE ('user:' \|\| auth.uid()::text \|\| '%')) OR EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin' )` |  |
-| `realtime.messages` | authenticated can broadcast own topic | INSERT | authenticated | permissive |  | `(realtime.topic() LIKE ('user:' \|\| auth.uid()::text \|\| '%')) OR EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin' )` |
-| `storage.objects` | Authenticated direct read component-media | SELECT | authenticated | permissive | `bucket_id = 'component-media' AND name IS NOT NULL AND length(name) > 0` |  |
-| `storage.objects` | Authenticated direct read personalization-images | SELECT | authenticated | permissive | `bucket_id = 'personalization-images' AND name IS NOT NULL AND length(name) > 0` |  |
-| `storage.objects` | Authenticated direct read product-videos | SELECT | authenticated | permissive | `bucket_id = 'product-videos' AND name IS NOT NULL AND length(name) > 0` |  |
-| `storage.objects` | Authenticated direct read supplier-logos | SELECT | authenticated | permissive | `bucket_id = 'supplier-logos' AND name IS NOT NULL AND length(name) > 0` |  |
-| `favorite_lists` | Users manage own favorite lists | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
-| `favorite_lists` | Admins read all favorite lists | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| `favorite_lists` | Public can read shared lists by token | SELECT | anon, authenticated | permissive | `shared_token IS NOT NULL AND (shared_expires_at IS NULL OR shared_expires_at > now())` |  |
-| `favorite_items` | Users manage own favorite items | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
-| `favorite_items` | Admins read all favorite items | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| `favorite_items` | Public can read items of shared lists | SELECT | anon, authenticated | permissive | `EXISTS ( SELECT 1 FROM public.favorite_lists l WHERE l.id = favorite_items.list_id AND l.shared_token IS NOT NULL AND (l.shared_expires_at IS NULL OR l.shared_expires_at > now()) )` |  |
-| `favorite_item_reactions` | Public can read reactions of shared lists | SELECT | anon, authenticated | permissive | `EXISTS ( SELECT 1 FROM public.favorite_lists l WHERE l.id = favorite_item_reactions.list_id AND l.shared_token IS NOT NULL AND (l.shared_expires_at IS NULL OR l.shared_expires_at > now()) )` |  |
-| `favorite_item_reactions` | Public can insert reactions on shared lists | INSERT | anon, authenticated | permissive |  | `EXISTS ( SELECT 1 FROM public.favorite_lists l WHERE l.id = favorite_item_reactions.list_id AND l.shared_token IS NOT NULL AND (l.shared_expires_at IS NULL OR l.shared_expires_at > now()) )` |
-| `favorite_item_reactions` | Owners read own list reactions | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.favorite_lists l WHERE l.id = favorite_item_reactions.list_id AND l.user_id = auth.uid() )` |  |
-| `favorite_item_reactions` | Owners delete own list reactions | DELETE | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.favorite_lists l WHERE l.id = favorite_item_reactions.list_id AND l.user_id = auth.uid() )` |  |
-| `favorite_item_reactions` | Admins read all reactions | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| `collections` | Public can view collection by valid share token | SELECT | public | permissive | `is_public = true AND share_token IS NOT NULL AND (share_expires_at IS NULL OR share_expires_at > now())` |  |
-| `collection_items` | Public can view items of public collections | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM public.collections c WHERE c.id = collection_items.collection_id AND c.is_public = true AND c.share_token IS NOT NULL AND (c.share_expires_at IS NULL OR c.share_expires_at > now()) )` |  |
-| `user_comparisons` | users_select_own_comparisons | SELECT | public | permissive | `auth.uid() = user_id` |  |
-| `user_comparisons` | users_insert_own_comparisons | INSERT | public | permissive |  | `auth.uid() = user_id` |
-| `user_comparisons` | users_update_own_comparisons | UPDATE | public | permissive | `auth.uid() = user_id` |  |
-| `user_comparisons` | users_delete_own_comparisons | DELETE | public | permissive | `auth.uid() = user_id` |  |
-| `user_comparisons` | anyone_read_public_comparisons | SELECT | public | permissive | `is_public = true AND share_token IS NOT NULL AND (share_expires_at IS NULL OR share_expires_at > now())` |  |
-| `system_settings` | system_settings readable by authenticated | SELECT | authenticated | permissive | `true` |  |
-| `step_up_audit_log` | Devs can view all audit logs | SELECT | public | permissive | `public.is_dev(auth.uid())` |  |
-| `step_up_audit_log` | Users can view own audit logs | SELECT | public | permissive | `auth.uid() = user_id` |  |
-| `quote_comments` | Users can read own or admin comments | SELECT | authenticated | permissive | `user_id = auth.uid() OR public.is_admin(auth.uid())` |  |
-| `quote_comments` | Users can delete own comments | DELETE | authenticated | permissive | `user_id = auth.uid() OR public.can_manage_quotes(auth.uid())` |  |
-| `seller_discount_limits` | Supervisors can manage all discount limits | ALL | authenticated | permissive | `public.can_approve_discount(auth.uid())` | `public.can_approve_discount(auth.uid())` |
-| `storage.objects` | Only admins can upload supplier logos | INSERT | public | permissive |  | `bucket_id = 'supplier-logos' AND public.is_supervisor_or_above(auth.uid())` |
-| `storage.objects` | Only admins can update supplier logos | UPDATE | public | permissive | `bucket_id = 'supplier-logos' AND public.is_supervisor_or_above(auth.uid())` | `bucket_id = 'supplier-logos' AND public.is_supervisor_or_above(auth.uid())` |
-| `storage.objects` | Only admins can delete supplier logos | DELETE | public | permissive | `bucket_id = 'supplier-logos' AND public.is_supervisor_or_above(auth.uid())` |  |
-| `storage.objects` | Admins can upload videos | INSERT | public | permissive |  | `bucket_id = 'product-videos' AND public.is_supervisor_or_above(auth.uid())` |
-| `storage.objects` | Only admins can update product videos | UPDATE | public | permissive | `bucket_id = 'product-videos' AND public.is_supervisor_or_above(auth.uid())` | `bucket_id = 'product-videos' AND public.is_supervisor_or_above(auth.uid())` |
-| `storage.objects` | Admins can delete videos | DELETE | public | permissive | `bucket_id = 'product-videos' AND public.is_supervisor_or_above(auth.uid())` |  |
-| `storage.objects` | Admins can upload component media | INSERT | public | permissive |  | `bucket_id = 'component-media' AND public.is_supervisor_or_above(auth.uid())` |
-| `storage.objects` | Admins can update component media | UPDATE | public | permissive | `bucket_id = 'component-media' AND public.is_supervisor_or_above(auth.uid())` | `bucket_id = 'component-media' AND public.is_supervisor_or_above(auth.uid())` |
-| `storage.objects` | Admins can delete component media | DELETE | public | permissive | `bucket_id = 'component-media' AND public.is_supervisor_or_above(auth.uid())` |  |
-| `storage.objects` | Admins can list protected buckets | SELECT | public | permissive | `bucket_id = ANY (ARRAY['supplier-logos','product-videos','personalization-images','component-media']) AND public.is_supervisor_or_above(auth.uid())` |  |
-| `mcp_full_grantors` | Admins manage mcp_full_grantors | ALL | authenticated | permissive | `public.is_admin_strict(auth.uid())` | `public.is_admin_strict(auth.uid())` |
-| `mcp_full_grantors` | Devs read mcp_full_grantors | SELECT | authenticated | permissive | `public.is_dev(auth.uid())` |  |
-| `quotes` | quotes_insert_scope | INSERT | authenticated | permissive |  | `public.can_view_all_sales() OR seller_id = auth.uid()` |
-| `quotes` | quotes_update_scope | UPDATE | authenticated | permissive | `public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR organization_id IN (SELECT public.get_user_org_ids(auth.uid())))) OR seller_id = auth.uid()` | `public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR organization_id IN (SELECT public.get_user_org_ids(auth.uid())))) OR seller_id = auth.uid()` |
-| `quotes` | quotes_delete_scope | DELETE | authenticated | permissive | `public.can_view_all_sales() OR seller_id = auth.uid()` |  |
-| `quote_templates` | qtemplates_select_scope | SELECT | authenticated | permissive | `public.can_view_all_sales() OR seller_id = auth.uid()` |  |
-| … +869 linhas — lista completa em `context.json` | | | | | | |
+| `ip_access_control` | Service role full access ip_access_control | ALL | service_role | permissive | `true` | `true` |
+| `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
+| `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
+| … +604 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
 | Tabela | Coluna | Regra |
 |---|---|---|
-| `notification_preferences` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `notification_preferences` | `user_id` | PK; FK → users.id ON DELETE CASCADE |
 | `notification_preferences` | `email_enabled` | default true |
 | `notification_preferences` | `push_enabled` | default false |
 | `notification_preferences` | `whatsapp_enabled` | default false |
-| `notification_preferences` | `events_config` | default '{"new_order": |
+| `notification_preferences` | `events_config` | default '{"order_status_change": |
 | `notification_preferences` | `dnd_enabled` | default false |
-| `notification_preferences` | `dnd_start` | default '22:00:00'::time |
-| `notification_preferences` | `dnd_end` | default '08:00:00'::time |
+| `notification_preferences` | `dnd_start` | default '22:00:00' |
+| `notification_preferences` | `dnd_end` | default '08:00:00' |
 | `notification_preferences` | `digest_enabled` | default false |
-| `notification_preferences` | `digest_frequency` | default 'daily'::text |
-| `notification_preferences` | `channel_priorities` | default '{"push": |
-| `notification_preferences` | `(tabela)` | CONSTRAINT notification_preferences_digest_frequency_check CHECK ((digest_frequency = ANY (ARRAY['daily'::text, 'weekly'::text]))) |
-| `notification_preferences` | `(tabela)` | constraint notification_preferences_pkey PRIMARY KEY (user_id) |
-| `notification_preferences` | `(tabela)` | constraint notification_preferences_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE |
-| `notification_templates` | `id` | default gen_random_uuid() |
+| `notification_preferences` | `digest_frequency` | default 'daily' |
+| `notification_preferences` | `channel_priorities` | default '{"email": |
+| `notification_templates` | `id` | PK; default gen_random_uuid() |
 | `notification_templates` | `system` | obrigatório |
 | `notification_templates` | `event_type` | obrigatório |
 | `notification_templates` | `channel` | obrigatório |
 | `notification_templates` | `title_template` | obrigatório |
 | `notification_templates` | `message_template` | obrigatório |
 | `notification_templates` | `default_priority` | default 1 |
-| `notification_templates` | `created_at` | default now() |
+| `notification_templates` | `created_at` | default NOW() |
 | `notification_templates` | `updated_at` | default now() |
 | `notification_templates` | `updated_by` | FK → users.id ON DELETE SET NULL |
-| `notification_templates` | `(tabela)` | CONSTRAINT notification_templates_channel_check CHECK ((channel = ANY (ARRAY['app'::text, 'email'::text, 'whatsapp'::text, 'push'::text, 'sms'::text]))) |
-| `notification_templates` | `(tabela)` | CONSTRAINT notification_templates_chave_check CHECK (((system ~ '^[a-z][a-z0-9_]{1,63}$'::text) AND (event_type ~ '^[a-z][a-z0-9_]{1,63}$'::text))) |
-| `notification_templates` | `(tabela)` | CONSTRAINT notification_templates_tamanho_check CHECK ((((char_length(title_template) >= 1) AND (char_length(title_template) <= 500)) AND ((char_length(message_template) >= 1) AND (char_length(message_template) <= 5000)))) |
-| `notification_templates` | `(tabela)` | constraint notification_templates_pkey PRIMARY KEY (id) |
-| `notification_templates` | `(tabela)` | constraint unique_template UNIQUE (system, event_type, channel) |
-| `notification_templates` | `(tabela)` | constraint notification_templates_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL |
-| `webhook_configs` | `id` | default gen_random_uuid() |
+| `notification_templates` | `(tabela)` | CONSTRAINT unique_template UNIQUE (system, event_type, channel) |
+| `notification_templates` | `(tabela)` | constraint notification_templates_channel_check CHECK (channel IN ('app', 'email', 'whatsapp', 'push', 'sms')) |
+| `notification_templates` | `(tabela)` | constraint notification_templates_chave_check CHECK (system ~ '^[a-z][a-z0-9_]{1,63}$' AND event_type ~ '^[a-z][a-z0-9_]{1,63}$') |
+| `notification_templates` | `(tabela)` | constraint notification_templates_tamanho_check CHECK ( char_length(title_template) BETWEEN 1 AND 500 AND char_length(message_template) BETWEEN 1 AND 5000 ) |
+| `webhook_configs` | `id` | PK; default gen_random_uuid() |
 | `webhook_configs` | `user_id` | FK → users.id ON DELETE CASCADE |
 | `webhook_configs` | `system` | obrigatório |
 | `webhook_configs` | `name` | obrigatório |
@@ -358,48 +353,39 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webhook_configs` | `retry_delay_seconds` | default 60 |
 | `webhook_configs` | `total_calls` | default 0 |
 | `webhook_configs` | `failed_calls` | default 0 |
-| `webhook_configs` | `created_at` | default now() |
+| `webhook_configs` | `created_at` | default NOW() |
 | `webhook_configs` | `consecutive_failures` | default 0 |
 | `webhook_configs` | `updated_at` | default now() |
-| `webhook_configs` | `(tabela)` | CONSTRAINT webhook_configs_events_nao_vazio CHECK (((cardinality(events) >= 1) AND (cardinality(events) <= 100))) |
-| `webhook_configs` | `(tabela)` | CONSTRAINT webhook_configs_max_retries_faixa CHECK (((max_retries >= 0) AND (max_retries <= 10))) |
-| `webhook_configs` | `(tabela)` | CONSTRAINT webhook_configs_nomes_validos CHECK ((((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 120)) AND ((char_length(btrim(system)) >= 1) AND (char_length(btrim(system)) <= 40)))) |
-| `webhook_configs` | `(tabela)` | CONSTRAINT webhook_configs_retry_delay_faixa CHECK (((retry_delay_seconds >= 10) AND (retry_delay_seconds <= 3600))) |
-| `webhook_configs` | `(tabela)` | CONSTRAINT webhook_configs_secret_ref_formato CHECK (((secret_ref IS NULL) OR (secret_ref ~ '^OUTBOUND_WEBHOOK_SECRET_[A-Z0-9_]{1,40}$'::text))) |
-| `webhook_configs` | `(tabela)` | CONSTRAINT webhook_configs_url_https CHECK (((url ~ '^https://[^[:space:]]+$'::text) AND (char_length(url) <= 2048))) |
-| `webhook_configs` | `(tabela)` | constraint webhook_configs_pkey PRIMARY KEY (id) |
-| `webhook_configs` | `(tabela)` | constraint webhook_configs_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE |
-| `webhook_logs` | `id` | default gen_random_uuid() |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_url_https CHECK (url ~ '^https://[^[:space:]]+$' AND char_length(url) <= 2048) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_max_retries_faixa CHECK (max_retries BETWEEN 0 AND 10) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_retry_delay_faixa CHECK (retry_delay_seconds BETWEEN 10 AND 3600) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_events_nao_vazio CHECK (cardinality(events) BETWEEN 1 AND 100) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_nomes_validos CHECK (char_length(btrim(name)) BETWEEN 1 AND 120 AND char_length(btrim(system)) BETWEEN 1 AND 40) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_secret_ref_formato CHECK (secret_ref IS NULL OR secret_ref ~ '^OUTBOUND_WEBHOOK_SECRET_[A-Z0-9_]{1,40}$') |
+| `webhook_logs` | `id` | PK; default gen_random_uuid() |
 | `webhook_logs` | `webhook_id` | FK → webhook_configs.id ON DELETE CASCADE |
 | `webhook_logs` | `event_type` | obrigatório |
 | `webhook_logs` | `payload` | obrigatório |
 | `webhook_logs` | `attempt_number` | default 1 |
-| `webhook_logs` | `created_at` | default now() |
-| `webhook_logs` | `(tabela)` | constraint webhook_logs_pkey PRIMARY KEY (id) |
-| `webhook_logs` | `(tabela)` | constraint webhook_logs_webhook_id_fkey FOREIGN KEY (webhook_id) REFERENCES public.webhook_configs(id) ON DELETE CASCADE |
-| `push_subscriptions` | `id` | default gen_random_uuid() |
+| `webhook_logs` | `created_at` | default NOW() |
+| `push_subscriptions` | `id` | PK; default gen_random_uuid() |
 | `push_subscriptions` | `user_id` | FK → users.id ON DELETE CASCADE |
-| `push_subscriptions` | `endpoint` | obrigatório |
+| `push_subscriptions` | `endpoint` | obrigatório; único |
 | `push_subscriptions` | `p256dh` | obrigatório |
 | `push_subscriptions` | `auth` | obrigatório |
-| `push_subscriptions` | `is_active` | default true |
-| `push_subscriptions` | `created_at` | default now() |
-| `push_subscriptions` | `(tabela)` | constraint push_subscriptions_pkey PRIMARY KEY (id) |
-| `push_subscriptions` | `(tabela)` | constraint unique_subscription UNIQUE (user_id, endpoint) |
-| `push_subscriptions` | `(tabela)` | constraint push_subscriptions_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE |
-| `entity_versions` | `id` | default gen_random_uuid() |
+| `push_subscriptions` | `created_at` | default NOW() |
+| `push_subscriptions` | `is_active` | default TRUE |
+| `entity_versions` | `id` | PK; default gen_random_uuid() |
 | `entity_versions` | `entity_type` | obrigatório |
 | `entity_versions` | `entity_id` | obrigatório |
 | `entity_versions` | `version_number` | obrigatório |
 | `entity_versions` | `data` | default '{}'::jsonb |
 | `entity_versions` | `changed_by` | FK → users.id |
-| `entity_versions` | `changed_at` | default now() |
-| `entity_versions` | `(tabela)` | constraint entity_versions_pkey PRIMARY KEY (id) |
-| `entity_versions` | `(tabela)` | constraint unique_entity_version UNIQUE (entity_type, entity_id, version_number) |
-| `entity_versions` | `(tabela)` | constraint entity_versions_changed_by_fkey FOREIGN KEY (changed_by) REFERENCES auth.users(id) |
-| `profiles` | `id` | default gen_random_uuid() |
-| `profiles` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
-| `profiles` | `role` | default 'vendedor'::text |
+| `entity_versions` | `changed_at` | default NOW() |
+| `entity_versions` | `(tabela)` | CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number) |
+| `profiles` | `id` | PK; default gen_random_uuid() |
+| `profiles` | `user_id` | obrigatório; único; FK → users.id ON DELETE CASCADE |
+| `profiles` | `role` | default 'vendedor' |
 | `profiles` | `is_active` | default true |
 | `profiles` | `preferences` | default '{}'::jsonb |
 | `profiles` | `created_at` | default now() |
@@ -407,45 +393,32 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `profiles` | `cooperativa_id` | FK → cooperativas.id ON DELETE SET NULL |
 | `profiles` | `pa_id` | FK → postos_atendimento.id ON DELETE SET NULL |
 | `profiles` | `approval_threshold` | default 5000 |
-| `profiles` | `quote_preferences` | default '{"showPhotos": |
-| `profiles` | `(tabela)` | constraint profiles_pkey PRIMARY KEY (id) |
-| `profiles` | `(tabela)` | constraint profiles_user_id_key UNIQUE (user_id) |
-| `profiles` | `(tabela)` | constraint profiles_cooperativa_id_fkey FOREIGN KEY (cooperativa_id) REFERENCES public.cooperativas(id) ON DELETE SET NULL |
-| `profiles` | `(tabela)` | constraint profiles_pa_id_fkey FOREIGN KEY (pa_id) REFERENCES public.postos_atendimento(id) ON DELETE SET NULL |
-| `profiles` | `(tabela)` | constraint profiles_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE |
-| `user_roles` | `id` | default gen_random_uuid() |
+| `profiles` | `quote_preferences` | default '{"showPrices": |
+| `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
-| `user_roles` | `role` | default 'vendedor'::public.app_role |
-| `user_roles` | `(tabela)` | constraint user_roles_pkey PRIMARY KEY (id) |
-| `user_roles` | `(tabela)` | constraint user_roles_user_id_role_key UNIQUE (user_id, role) |
-| `user_roles` | `(tabela)` | constraint user_roles_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE |
-| `bitrix_clients` | `id` | default gen_random_uuid() |
-| `bitrix_clients` | `bitrix_id` | obrigatório |
+| `user_roles` | `role` | default 'vendedor' |
+| `user_roles` | `(tabela)` | UNIQUE (user_id, role) |
+| `bitrix_clients` | `id` | PK; default gen_random_uuid() |
+| `bitrix_clients` | `bitrix_id` | obrigatório; único |
 | `bitrix_clients` | `name` | obrigatório |
 | `bitrix_clients` | `total_spent` | default 0 |
 | `bitrix_clients` | `synced_at` | default now() |
 | `bitrix_clients` | `created_at` | default now() |
 | `bitrix_clients` | `updated_at` | default now() |
-| `bitrix_clients` | `(tabela)` | constraint bitrix_clients_bitrix_id_key UNIQUE (bitrix_id) |
-| `bitrix_clients` | `(tabela)` | constraint bitrix_clients_pkey PRIMARY KEY (id) |
-| `bitrix_deals` | `id` | default gen_random_uuid() |
-| `bitrix_deals` | `bitrix_id` | obrigatório |
+| `bitrix_deals` | `id` | PK; default gen_random_uuid() |
+| `bitrix_deals` | `bitrix_id` | obrigatório; único |
 | `bitrix_deals` | `bitrix_client_id` | obrigatório |
 | `bitrix_deals` | `title` | obrigatório |
 | `bitrix_deals` | `value` | default 0 |
-| `bitrix_deals` | `currency` | default 'BRL'::text |
+| `bitrix_deals` | `currency` | default 'BRL' |
 | `bitrix_deals` | `synced_at` | default now() |
 | `bitrix_deals` | `created_at` | default now() |
-| `bitrix_deals` | `(tabela)` | constraint bitrix_deals_bitrix_id_key UNIQUE (bitrix_id) |
-| `bitrix_deals` | `(tabela)` | constraint bitrix_deals_pkey PRIMARY KEY (id) |
-| `bitrix_sync_logs` | `id` | default gen_random_uuid() |
+| `bitrix_sync_logs` | `id` | PK; default gen_random_uuid() |
 | `bitrix_sync_logs` | `synced_by` | FK → users.id |
 | `bitrix_sync_logs` | `clients_synced` | default 0 |
 | `bitrix_sync_logs` | `deals_synced` | default 0 |
-| `bitrix_sync_logs` | `status` | default 'pending'::text |
+| `bitrix_sync_logs` | `status` | default 'pending' |
 | `bitrix_sync_logs` | `started_at` | default now() |
-| `bitrix_sync_logs` | `(tabela)` | constraint bitrix_sync_logs_pkey PRIMARY KEY (id) |
-| `bitrix_sync_logs` | `(tabela)` | constraint bitrix_sync_logs_synced_by_fkey FOREIGN KEY (synced_by) REFERENCES auth.users(id) |
 | `personalization_techniques` | `id` | PK; default gen_random_uuid() |
 | `personalization_techniques` | `name` | obrigatório |
 | `personalization_techniques` | `code` | único |
@@ -469,24 +442,20 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quotes` | `created_at` | default now() |
 | `quotes` | `updated_at` | default now() |
 | `quotes` | `version` | default 1 |
-| `quotes` | `parent_quote_id` | FK → quotes.id ON DELETE SET NULL |
 | `quotes` | `is_latest_version` | default true |
-| `quotes` | `organization_id` | FK → organizations.id |
 | `quotes` | `negotiation_markup_percent` | default 0 |
-| `quotes` | `approved_by` | FK → users.id |
-| `quotes` | `pa_id` | FK → postos_atendimento.id |
-| `quotes` | `singular_id` | FK → cooperativas.id |
-| `quotes` | `consolidation_id` | FK → quote_consolidations.id |
 | `quotes` | `tags` | default '{}'::text[] |
 | `quotes` | `total_cost` | default 0 |
 | `quotes` | `row_version` | default 1 |
 | `quotes` | `is_active` | default true |
-| `quotes` | `reorder_source_order_id` | FK → sicoob_orders.id ON DELETE RESTRICT |
-| `quotes` | `reorder_source_quote_id` | FK → quotes.id ON DELETE RESTRICT |
 | `quotes` | `catalog_stock_is_reserved` | default false |
 | `quotes` | `reorder_price_changed_items` | default 0 |
 | `quotes` | `taxes_included` | default '{}'::text[] |
 | `quotes` | `taxes_pending` | default '{}'::text[] |
+| `quotes` | `bitrix_sync_status` | default 'pending'::text |
+| `quotes` | `bitrix_sync_attempts` | default 0 |
+| `quotes` | `(tabela)` | CONSTRAINT quotes_bitrix_sync_attempts_check CHECK ((bitrix_sync_attempts >= 0)) |
+| `quotes` | `(tabela)` | CONSTRAINT quotes_bitrix_sync_status_check CHECK ((bitrix_sync_status = ANY (ARRAY['pending'::text, 'synced'::text, 'failed'::text]))) |
 | `quotes` | `(tabela)` | CONSTRAINT quotes_catalog_not_reservation_check CHECK ((catalog_stock_is_reserved IS FALSE)) |
 | `quotes` | `(tabela)` | CONSTRAINT quotes_catalog_validity_check CHECK (((catalog_valid_until IS NULL) OR ((catalog_revalidated_at IS NOT NULL) AND (catalog_valid_until > catalog_revalidated_at)))) |
 | `quotes` | `(tabela)` | CONSTRAINT quotes_negotiation_markup_range CHECK (((negotiation_markup_percent >= (0)::numeric) AND (negotiation_markup_percent <= (50)::numeric))) |
@@ -494,16 +463,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quotes` | `(tabela)` | CONSTRAINT quotes_reorder_single_source_check CHECK (((reorder_source_order_id IS NULL) OR (reorder_source_quote_id IS NULL))) |
 | `quotes` | `(tabela)` | CONSTRAINT quotes_taxes_included_sem_vazio CHECK ((array_position(taxes_included, ''::text) IS NULL)) |
 | `quotes` | `(tabela)` | CONSTRAINT quotes_taxes_pending_sem_vazio CHECK ((array_position(taxes_pending, ''::text) IS NULL)) |
-| `quotes` | `(tabela)` | constraint quotes_pkey PRIMARY KEY (id) |
-| `quotes` | `(tabela)` | constraint quotes_approved_by_fkey FOREIGN KEY (approved_by) REFERENCES auth.users(id) |
-| `quotes` | `(tabela)` | constraint quotes_consolidation_id_fkey FOREIGN KEY (consolidation_id) REFERENCES public.quote_consolidations(id) |
-| `quotes` | `(tabela)` | constraint quotes_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) |
-| `quotes` | `(tabela)` | constraint quotes_pa_id_fkey FOREIGN KEY (pa_id) REFERENCES public.postos_atendimento(id) |
-| `quotes` | `(tabela)` | constraint quotes_parent_quote_id_fkey FOREIGN KEY (parent_quote_id) REFERENCES public.quotes(id) ON DELETE SET NULL |
-| `quotes` | `(tabela)` | constraint quotes_reorder_source_order_id_fkey FOREIGN KEY (reorder_source_order_id) REFERENCES public.sicoob_orders(id) ON DELETE RESTRICT |
-| `quotes` | `(tabela)` | constraint quotes_reorder_source_quote_id_fkey FOREIGN KEY (reorder_source_quote_id) REFERENCES public.quotes(id) ON DELETE RESTRICT |
-| `quotes` | `(tabela)` | constraint quotes_singular_id_fkey FOREIGN KEY (singular_id) REFERENCES public.cooperativas(id) |
-| `quote_items` | `id` | default gen_random_uuid() |
+| `quote_items` | `id` | PK; default gen_random_uuid() |
 | `quote_items` | `quote_id` | obrigatório; FK → quotes.id ON DELETE CASCADE |
 | `quote_items` | `product_name` | obrigatório |
 | `quote_items` | `quantity` | default 1 |
@@ -511,16 +471,18 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quote_items` | `sort_order` | default 0 |
 | `quote_items` | `created_at` | default now() |
 | `quote_items` | `updated_at` | default now() |
+| `quote_items` | `kit_group_id` | default NULL |
+| `quote_items` | `kit_name` | default NULL |
+| `quote_items` | `size_code` | default NULL |
+| `quote_items` | `gender` | default NULL |
 | `quote_items` | `unit_cost` | default 0 |
 | `quote_items` | `price_changed` | default false |
 | `quote_items` | `catalog_stock_is_reserved` | default false |
-| `quote_items` | `(tabela)` | CONSTRAINT quote_items_catalog_minimum_check CHECK (((catalog_minimum_quantity IS NULL) OR (catalog_minimum_quantity > 0))) |
-| `quote_items` | `(tabela)` | CONSTRAINT quote_items_catalog_not_reservation_check CHECK ((catalog_stock_is_reserved IS FALSE)) |
-| `quote_items` | `(tabela)` | CONSTRAINT quote_items_catalog_stock_check CHECK (((catalog_available_stock IS NULL) OR (catalog_available_stock >= 0))) |
-| `quote_items` | `(tabela)` | CONSTRAINT quote_items_historical_price_check CHECK (((historical_unit_price IS NULL) OR (historical_unit_price >= (0)::numeric))) |
-| `quote_items` | `(tabela)` | constraint quote_items_pkey PRIMARY KEY (id) |
-| `quote_items` | `(tabela)` | constraint quote_items_quote_id_fkey FOREIGN KEY (quote_id) REFERENCES public.quotes(id) ON DELETE CASCADE |
-| `quote_item_personalizations` | `id` | default gen_random_uuid() |
+| `quote_items` | `(tabela)` | constraint quote_items_catalog_stock_check CHECK ( catalog_available_stock IS NULL OR catalog_available_stock >= 0 ) |
+| `quote_items` | `(tabela)` | constraint quote_items_catalog_minimum_check CHECK ( catalog_minimum_quantity IS NULL OR catalog_minimum_quantity > 0 ) |
+| `quote_items` | `(tabela)` | constraint quote_items_historical_price_check CHECK ( historical_unit_price IS NULL OR historical_unit_price >= 0 ) |
+| `quote_items` | `(tabela)` | constraint quote_items_catalog_not_reservation_check CHECK (catalog_stock_is_reserved IS FALSE) |
+| `quote_item_personalizations` | `id` | PK; default gen_random_uuid() |
 | `quote_item_personalizations` | `quote_item_id` | obrigatório; FK → quote_items.id ON DELETE CASCADE |
 | `quote_item_personalizations` | `colors_count` | default 1 |
 | `quote_item_personalizations` | `positions_count` | default 1 |
@@ -529,8 +491,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quote_item_personalizations` | `total_cost` | default 0 |
 | `quote_item_personalizations` | `created_at` | default now() |
 | `quote_item_personalizations` | `updated_at` | default now() |
-| `quote_item_personalizations` | `(tabela)` | constraint quote_item_personalizations_pkey PRIMARY KEY (id) |
-| `quote_item_personalizations` | `(tabela)` | constraint quote_item_personalizations_quote_item_id_fkey FOREIGN KEY (quote_item_id) REFERENCES public.quote_items(id) ON DELETE CASCADE |
 | `personalization_locations` | `id` | PK; default gen_random_uuid() |
 | `personalization_locations` | `product_type` | obrigatório |
 | `personalization_locations` | `location_name` | obrigatório |
@@ -542,7 +502,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `personalization_sizes` | `price_modifier` | default 1.00 |
 | `personalization_sizes` | `is_active` | default true |
 | `personalization_sizes` | `created_at` | default now() |
-| `product_components` | `id` | default gen_random_uuid() |
+| `product_components` | `id` | PK; default gen_random_uuid() |
 | `product_components` | `product_id` | obrigatório |
 | `product_components` | `component_code` | obrigatório |
 | `product_components` | `component_name` | obrigatório |
@@ -551,8 +511,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_components` | `sort_order` | default 0 |
 | `product_components` | `created_at` | default now() |
 | `product_components` | `updated_at` | default now() |
-| `product_components` | `(tabela)` | constraint product_components_pkey PRIMARY KEY (id) |
-| `product_component_locations` | `id` | default gen_random_uuid() |
+| `product_component_locations` | `id` | PK; default gen_random_uuid() |
 | `product_component_locations` | `component_id` | obrigatório; FK → product_components.id ON DELETE CASCADE |
 | `product_component_locations` | `location_code` | obrigatório |
 | `product_component_locations` | `location_name` | obrigatório |
@@ -560,37 +519,29 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_component_locations` | `sort_order` | default 0 |
 | `product_component_locations` | `created_at` | default now() |
 | `product_component_locations` | `updated_at` | default now() |
-| `product_component_locations` | `(tabela)` | constraint product_component_locations_component_id_location_code_key UNIQUE (component_id, location_code) |
-| `product_component_locations` | `(tabela)` | constraint product_component_locations_pkey PRIMARY KEY (id) |
-| `product_component_locations` | `(tabela)` | constraint product_component_locations_component_id_fkey FOREIGN KEY (component_id) REFERENCES public.product_components(id) ON DELETE CASCADE |
-| `product_component_location_techniques` | `id` | default gen_random_uuid() |
+| `product_component_locations` | `(tabela)` | UNIQUE(component_id, location_code) |
+| `product_component_location_techniques` | `id` | PK; default gen_random_uuid() |
 | `product_component_location_techniques` | `component_location_id` | obrigatório; FK → product_component_locations.id ON DELETE CASCADE |
 | `product_component_location_techniques` | `technique_id` | obrigatório |
 | `product_component_location_techniques` | `composed_code` | obrigatório |
+| `product_component_location_techniques` | `max_colors` | CHECK max_colors IS NULL OR max_colors > 0 |
 | `product_component_location_techniques` | `is_default` | default false |
 | `product_component_location_techniques` | `is_active` | default true |
 | `product_component_location_techniques` | `created_at` | default now() |
-| `product_component_location_techniques` | `(tabela)` | CONSTRAINT product_component_location_techniques_max_colors_check CHECK (((max_colors IS NULL) OR (max_colors > 0))) |
-| `product_component_location_techniques` | `(tabela)` | CONSTRAINT product_component_location_techniques_technique_id_check CHECK ((length(btrim(technique_id)) > 0)) |
-| `product_component_location_techniques` | `(tabela)` | constraint product_component_location_te_component_location_id_techniq_key UNIQUE (component_location_id, technique_id) |
-| `product_component_location_techniques` | `(tabela)` | constraint product_component_location_techniques_pkey PRIMARY KEY (id) |
-| `product_component_location_techniques` | `(tabela)` | constraint product_component_location_technique_component_location_id_fkey FOREIGN KEY (component_location_id) REFERENCES public.product_component_locations(id) ON DELETE CASCADE |
-| `product_groups` | `id` | default gen_random_uuid() |
+| `product_component_location_techniques` | `(tabela)` | UNIQUE (component_location_id, technique_id) |
+| `product_groups` | `id` | PK; default gen_random_uuid() |
 | `product_groups` | `group_code` | obrigatório |
 | `product_groups` | `group_name` | obrigatório |
 | `product_groups` | `is_active` | default true |
 | `product_groups` | `created_at` | default now() |
 | `product_groups` | `updated_at` | default now() |
-| `product_groups` | `(tabela)` | constraint product_groups_pkey PRIMARY KEY (id) |
-| `product_group_members` | `id` | default gen_random_uuid() |
+| `product_group_members` | `id` | PK; default gen_random_uuid() |
 | `product_group_members` | `product_group_id` | obrigatório; FK → product_groups.id ON DELETE CASCADE |
 | `product_group_members` | `product_id` | obrigatório |
 | `product_group_members` | `use_group_rules` | default true |
 | `product_group_members` | `created_at` | default now() |
 | `product_group_members` | `updated_at` | default now() |
-| `product_group_members` | `(tabela)` | constraint product_group_members_pkey PRIMARY KEY (id) |
-| `product_group_members` | `(tabela)` | constraint product_group_members_product_group_id_fkey FOREIGN KEY (product_group_id) REFERENCES public.product_groups(id) ON DELETE CASCADE |
-| `product_group_components` | `id` | default gen_random_uuid() |
+| `product_group_components` | `id` | PK; default gen_random_uuid() |
 | `product_group_components` | `product_group_id` | obrigatório; FK → product_groups.id ON DELETE CASCADE |
 | `product_group_components` | `component_code` | obrigatório |
 | `product_group_components` | `component_name` | obrigatório |
@@ -598,36 +549,87 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_components` | `is_active` | default true |
 | `product_group_components` | `sort_order` | default 0 |
 | `product_group_components` | `created_at` | default now() |
-| `product_group_components` | `(tabela)` | constraint product_group_components_pkey PRIMARY KEY (id) |
-| `product_group_components` | `(tabela)` | constraint product_group_components_product_group_id_component_code_key UNIQUE (product_group_id, component_code) |
-| `product_group_components` | `(tabela)` | constraint product_group_components_product_group_id_fkey FOREIGN KEY (product_group_id) REFERENCES public.product_groups(id) ON DELETE CASCADE |
-| `product_group_locations` | `id` | default gen_random_uuid() |
+| `product_group_components` | `(tabela)` | UNIQUE (product_group_id, component_code) |
+| `product_group_locations` | `id` | PK; default gen_random_uuid() |
 | `product_group_locations` | `group_component_id` | obrigatório; FK → product_group_components.id ON DELETE CASCADE |
 | `product_group_locations` | `location_code` | obrigatório |
 | `product_group_locations` | `location_name` | obrigatório |
 | `product_group_locations` | `is_active` | default true |
 | `product_group_locations` | `created_at` | default now() |
-| `product_group_locations` | `(tabela)` | CONSTRAINT product_group_locations_max_area_cm2_check CHECK (((max_area_cm2 IS NULL) OR (max_area_cm2 > (0)::numeric))) |
-| `product_group_locations` | `(tabela)` | CONSTRAINT product_group_locations_max_height_cm_check CHECK (((max_height_cm IS NULL) OR (max_height_cm > (0)::numeric))) |
-| `product_group_locations` | `(tabela)` | CONSTRAINT product_group_locations_max_width_cm_check CHECK (((max_width_cm IS NULL) OR (max_width_cm > (0)::numeric))) |
-| `product_group_locations` | `(tabela)` | constraint product_group_locations_group_component_id_location_code_key UNIQUE (group_component_id, location_code) |
-| `product_group_locations` | `(tabela)` | constraint product_group_locations_pkey PRIMARY KEY (id) |
-| `product_group_locations` | `(tabela)` | constraint product_group_locations_group_component_id_fkey FOREIGN KEY (group_component_id) REFERENCES public.product_group_components(id) ON DELETE CASCADE |
-| `product_group_location_techniques` | `id` | default gen_random_uuid() |
+| `product_group_locations` | `(tabela)` | UNIQUE (group_component_id, location_code) |
+| `product_group_locations` | `(tabela)` | CHECK (max_width_cm IS NULL OR max_width_cm > 0) |
+| `product_group_locations` | `(tabela)` | CHECK (max_height_cm IS NULL OR max_height_cm > 0) |
+| `product_group_locations` | `(tabela)` | CHECK (max_area_cm2 IS NULL OR max_area_cm2 > 0) |
+| `product_group_location_techniques` | `id` | PK; default gen_random_uuid() |
 | `product_group_location_techniques` | `group_location_id` | obrigatório; FK → product_group_locations.id ON DELETE CASCADE |
 | `product_group_location_techniques` | `technique_id` | obrigatório |
 | `product_group_location_techniques` | `technique_code` | obrigatório |
-| … +2827 linhas — lista completa em `context.json` | | |
+| `product_group_location_techniques` | `max_colors` | CHECK max_colors IS NULL OR max_colors > 0 |
+| `product_group_location_techniques` | `is_default` | default false |
+| `product_group_location_techniques` | `is_active` | default true |
+| `product_group_location_techniques` | `created_at` | default now() |
+| `product_group_location_techniques` | `(tabela)` | UNIQUE (group_location_id, technique_id) |
+| `personalization_simulations` | `id` | PK; default gen_random_uuid() |
+| `personalization_simulations` | `seller_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `personalization_simulations` | `product_name` | obrigatório |
+| `personalization_simulations` | `quantity` | default 1; CHECK quantity > 0 |
+| `personalization_simulations` | `product_unit_price` | default 0; CHECK product_unit_price >= 0 |
+| `personalization_simulations` | `simulation_data` | default '[]'::jsonb; CHECK jsonb_typeof(simulation_data) = 'array' |
+| `personalization_simulations` | `created_at` | default now() |
+| `personalization_simulations` | `updated_at` | default now() |
+| `expert_conversations` | `id` | PK; default gen_random_uuid() |
+| `expert_conversations` | `seller_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `expert_conversations` | `title` | default 'Nova |
+| `expert_conversations` | `created_at` | default now() |
+| `expert_conversations` | `updated_at` | default now() |
+| `expert_messages` | `id` | PK; default gen_random_uuid() |
+| `expert_messages` | `conversation_id` | obrigatório; FK → expert_conversations.id ON DELETE CASCADE |
+| `expert_messages` | `role` | default 'user' |
+| `expert_messages` | `content` | obrigatório |
+| `expert_messages` | `created_at` | default now() |
+| `products` | `deleted_at` | default NULL |
+| `products` | `min_quantity` | default 1 |
+| `products` | `on_sale` | default false |
+| `products` | `stock_status` | default 'in_stock' |
+| `seller_gamification` | `id` | PK; default gen_random_uuid() |
+| `seller_gamification` | `user_id` | obrigatório; único; FK → users.id ON DELETE CASCADE |
+| `seller_gamification` | `xp` | default 0 |
+| `seller_gamification` | `level` | default 1 |
+| `seller_gamification` | `coins` | default 0 |
+| `seller_gamification` | `streak` | default 0 |
+| `seller_gamification` | `total_activities` | default 0 |
+| `seller_gamification` | `created_at` | default now() |
+| `seller_gamification` | `updated_at` | default now() |
+| `achievements` | `id` | PK; default gen_random_uuid() |
+| `achievements` | `code` | obrigatório; único |
+| `achievements` | `name` | obrigatório |
+| `achievements` | `icon` | default 'trophy' |
+| `achievements` | `xp_reward` | default 0 |
+| `achievements` | `coins_reward` | default 0 |
+| `achievements` | `category` | default 'general' |
+| `achievements` | `requirement_type` | obrigatório |
+| `achievements` | `requirement_value` | default 0 |
+| `achievements` | `is_active` | default true |
+| `achievements` | `created_at` | default now() |
+| `seller_achievements` | `id` | PK; default gen_random_uuid() |
+| `seller_achievements` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `seller_achievements` | `achievement_id` | obrigatório; FK → achievements.id ON DELETE CASCADE |
+| `seller_achievements` | `earned_at` | default now() |
+| `seller_achievements` | `(tabela)` | UNIQUE(user_id, achievement_id) |
+| `quote_history` | `id` | PK; default gen_random_uuid() |
+| … +2106 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
 | Trigger | Quando | Tabela | Executa | Condição |
 |---|---|---|---|---|
+| trigger_update_notification_updated_at | BEFORE UPDATE | `notifications` | `update_notification_updated_at` |  |
 | update_personalization_techniques_updated_at | BEFORE UPDATE | `personalization_techniques` | `update_updated_at_column` |  |
 | update_product_components_updated_at | BEFORE UPDATE | `product_components` | `update_updated_at_column` |  |
 | update_expert_conversations_updated_at | BEFORE UPDATE | `expert_conversations` | `update_updated_at_column` |  |
 | products_search_vector_trigger | BEFORE INSERT OR UPDATE | `products` | `products_generate_search_vector` |  |
 | update_seller_gamification_updated_at | BEFORE UPDATE | `seller_gamification` | `update_updated_at_column` |  |
+| update_sales_goals_updated_at | BEFORE UPDATE | `sales_goals` | `update_updated_at_column` |  |
 | trigger_log_price | AFTER UPDATE | `products` | `log_price_change` |  |
 | update_user_onboarding_updated_at | BEFORE UPDATE | `user_onboarding` | `update_updated_at_column` |  |
 | update_user_2fa_settings_updated_at | BEFORE UPDATE | `user_2fa_settings` | `update_updated_at_column` |  |
@@ -643,243 +645,201 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | update_ip_whitelist_updated_at | BEFORE UPDATE | `ip_whitelist` | `update_updated_at_column` |  |
 | update_city_whitelist_updated_at | BEFORE UPDATE | `city_whitelist` | `update_updated_at_column` |  |
 | update_access_security_settings_updated_at | BEFORE UPDATE | `access_security_settings` | `update_updated_at_column` |  |
+| trg_prevent_role_self_update | BEFORE UPDATE | `profiles` | `prevent_role_self_update` |  |
+| prevent_profile_role_change_trigger | BEFORE UPDATE | `profiles` | `prevent_profile_role_change` |  |
+| trigger_generate_quote_number | BEFORE INSERT | `quotes` | `generate_quote_number` |  |
+| set_order_number | BEFORE INSERT | `orders` | `generate_order_number` |  |
+| trg_generate_secure_approval_token | BEFORE INSERT | `quote_approval_tokens` | `generate_secure_token` |  |
+| trg_invalidate_used_approval_token | BEFORE UPDATE | `quote_approval_tokens` | `invalidate_used_approval_token` |  |
+| trg_validate_report_email | BEFORE INSERT OR UPDATE | `scheduled_reports` | `validate_scheduled_report_email` |  |
+| trg_notify_quote_status_change | AFTER UPDATE | `quotes` | `notify_quote_status_change` |  |
+| trg_notify_new_order | AFTER INSERT | `orders` | `notify_new_order` |  |
+| trg_notify_quote_client_response | AFTER UPDATE | `quote_approval_tokens` | `notify_quote_client_response` |  |
+| update_collections_updated_at | BEFORE UPDATE | `collections` | `update_updated_at_column` |  |
+| trg_validate_quote_status | BEFORE INSERT OR UPDATE | `quotes` | `validate_status_fields` |  |
+| trg_validate_order_status | BEFORE INSERT OR UPDATE | `orders` | `validate_status_fields` |  |
+| trg_validate_kit_status | BEFORE INSERT OR UPDATE | `custom_kits` | `validate_status_fields` |  |
+| trg_validate_kit_share_token_status | BEFORE INSERT OR UPDATE | `kit_share_tokens` | `validate_status_fields` |  |
+| update_seller_discount_limits_updated_at | BEFORE UPDATE | `seller_discount_limits` | `update_updated_at_column` |  |
+| update_discount_approval_requests_updated_at | BEFORE UPDATE | `discount_approval_requests` | `update_updated_at_column` |  |
+| validate_discount_approval_status_trigger | BEFORE INSERT OR UPDATE | `discount_approval_requests` | `validate_discount_approval_status` |  |
+| notify_discount_approval_trigger | AFTER INSERT OR UPDATE | `discount_approval_requests` | `notify_discount_approval_request` |  |
 | trg_validate_commission_status | BEFORE INSERT OR UPDATE | `commission_entries` | `validate_commission_status` |  |
 | update_commission_rules_updated_at | BEFORE UPDATE | `commission_rules` | `update_updated_at_column` |  |
 | update_commission_entries_updated_at | BEFORE UPDATE | `commission_entries` | `update_updated_at_column` |  |
+| trg_validate_ip_access_control | BEFORE INSERT OR UPDATE | `ip_access_control` | `validate_ip_access_control` |  |
+| trg_ip_access_control_updated_at | BEFORE UPDATE | `ip_access_control` | `update_updated_at_column` |  |
+| update_mockup_templates_updated_at | BEFORE UPDATE | `mockup_templates` | `update_updated_at_column` |  |
+| update_art_files_updated_at | BEFORE UPDATE | `art_file_attachments` | `update_updated_at_column` |  |
+| update_mockup_prompt_configs_updated_at | BEFORE UPDATE | `mockup_prompt_configs` | `update_updated_at_column` |  |
+| trg_log_mockup_prompt_change | BEFORE UPDATE | `mockup_prompt_configs` | `log_mockup_prompt_change` |  |
+| update_product_comp_loc_updated_at | BEFORE UPDATE | `product_component_locations` | `update_updated_at_column` |  |
+| update_saved_trends_views_updated_at | BEFORE UPDATE | `saved_trends_views` | `update_updated_at_column` |  |
+| trg_orders_increment_version | BEFORE UPDATE | `orders` | `increment_row_version` |  |
+| update_kit_variants_updated_at | BEFORE UPDATE | `kit_variants` | `update_updated_at_column` |  |
+| update_kit_collab_updated_at | BEFORE UPDATE | `kit_collaborators` | `update_updated_at_column` |  |
+| update_kit_comments_updated_at | BEFORE UPDATE | `kit_comments` | `update_updated_at_column` |  |
+| trg_kit_templates_updated_at | BEFORE UPDATE | `kit_templates` | `update_updated_at_column` |  |
+| trg_external_connections_updated_at | BEFORE UPDATE | `external_connections` | `update_updated_at_column` |  |
+| trg_outbound_webhooks_updated_at | BEFORE UPDATE | `outbound_webhooks` | `update_updated_at_column` |  |
+| trg_inbound_endpoints_updated_at | BEFORE UPDATE | `inbound_webhook_endpoints` | `update_updated_at_column` |  |
+| trg_mcp_api_keys_updated_at | BEFORE UPDATE | `mcp_api_keys` | `update_updated_at_column` |  |
+| trg_dispatch_webhook_quotes | AFTER INSERT OR UPDATE | `quotes` | `dispatch_quote_webhook_event` |  |
+| trg_dispatch_webhook_orders | AFTER INSERT | `orders` | `dispatch_quote_webhook_event` |  |
+| trg_dispatch_webhook_discount | AFTER INSERT OR UPDATE | `discount_approval_requests` | `dispatch_quote_webhook_event` |  |
+| trg_dispatch_webhook_kit_share | AFTER INSERT | `kit_share_tokens` | `dispatch_quote_webhook_event` |  |
+| trg_trim_connection_test_history | AFTER INSERT | `connection_test_history` | `trim_connection_test_history` |  |
+| set_favorite_lists_updated_at | BEFORE UPDATE | `favorite_lists` | `update_updated_at_column` |  |
+| set_favorite_items_updated_at | BEFORE UPDATE | `favorite_items` | `update_updated_at_column` |  |
+| trg_favorite_items_to_trash | BEFORE DELETE | `favorite_items` | `move_favorite_to_trash` |  |
+| trg_move_collection_item_to_trash | BEFORE DELETE | `collection_items` | `move_collection_item_to_trash` |  |
+| trg_user_comparisons_updated_at | BEFORE UPDATE | `user_comparisons` | `update_updated_at_column` |  |
+| update_user_preferences_updated_at | BEFORE UPDATE | `user_preferences` | `update_updated_at_column` |  |
+| set_magic_up_campaigns_updated_at | BEFORE UPDATE | `magic_up_campaigns` | `set_magic_up_updated_at` |  |
+| set_magic_up_brand_kits_updated_at | BEFORE UPDATE | `magic_up_brand_kits` | `set_magic_up_updated_at` |  |
+| set_magic_up_public_shares_updated_at | BEFORE UPDATE | `magic_up_public_shares` | `set_magic_up_updated_at` |  |
+| trg_fill_integration_credential_metadata | BEFORE INSERT OR UPDATE | `integration_credentials` | `fill_integration_credential_metadata` |  |
+| trg_validate_secret_rotation_action_type | BEFORE INSERT OR UPDATE | `secret_rotation_log` | `validate_secret_rotation_action_type` |  |
+| update_admin_settings_updated_at | BEFORE UPDATE | `admin_settings` | `update_updated_at_column` |  |
+| trg_pfo_set_updated_at | BEFORE UPDATE | `product_price_freshness_overrides` | `update_updated_at_column` |  |
+| trg_optimization_queue_updated_at | BEFORE UPDATE | `optimization_queue` | `set_optimization_queue_updated_at` |  |
+| sync_external_connections_on_credential_change | AFTER INSERT OR UPDATE OR DELETE | `integration_credentials` | `trg_sync_external_connections` |  |
+| trg_audit_mcp_api_keys | AFTER INSERT OR UPDATE OR DELETE | `mcp_api_keys` | `audit_mcp_api_keys_changes` |  |
+| trg_guard_mcp_api_keys | BEFORE INSERT OR UPDATE OR DELETE | `mcp_api_keys` | `guard_mcp_api_keys_writes` |  |
+| trg_user_roles_audit_ins | AFTER INSERT | `user_roles` | `audit_user_role_changes` |  |
+| trg_user_roles_audit_upd | AFTER UPDATE | `user_roles` | `audit_user_role_changes` |  |
+| trg_user_roles_audit_del | AFTER DELETE | `user_roles` | `audit_user_role_changes` |  |
+| trg_user_roles_auto_revoke_mcp | AFTER DELETE | `user_roles` | `trg_auto_revoke_mcp_on_role_loss` |  |
 | trg_set_seller_id_default_quotes | BEFORE INSERT | `quotes` | `set_seller_id_default` |  |
 | trg_set_seller_id_default_orders | BEFORE INSERT | `orders` | `set_seller_id_default` |  |
 | trg_set_seller_id_default_qtemplates | BEFORE INSERT | `quote_templates` | `set_seller_id_default` |  |
 | trg_set_seller_id_default_qatokens | BEFORE INSERT | `quote_approval_tokens` | `set_seller_id_default` |  |
 | trg_set_seller_id_default_dar | BEFORE INSERT | `discount_approval_requests` | `set_seller_id_default` |  |
-| on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
-| on_user_created_preferences | AFTER INSERT | `auth.users` | `create_default_notification_preferences` |  |
-| trg_inbound_webhook_events_handler_status | BEFORE INSERT OR UPDATE OF PROCESSED, HANDLER_STATUS | `inbound_webhook_events` | `inbound_webhook_events_status_do_handler` |  |
-| zzzz_quote_respects_pa_alcada | BEFORE INSERT OR UPDATE OF TOTAL, STATUS | `quotes` | `quote_respects_pa_alcada` |  |
-| aaa_guard_profile_authority_fields | BEFORE INSERT OR UPDATE | `profiles` | `guard_profile_authority_fields` |  |
-| aaa_guard_quote_governance_write | BEFORE INSERT OR DELETE OR UPDATE | `quotes` | `guard_quote_governance_write` |  |
-| aaa_guard_quote_item_content_write | BEFORE INSERT OR DELETE OR UPDATE | `quote_items` | `guard_quote_item_content_write` |  |
-| aaa_guard_quote_personalization_content_write | BEFORE INSERT OR DELETE OR UPDATE | `quote_item_personalizations` | `guard_quote_personalization_content_write` |  |
-| ai_workflows_touch | BEFORE UPDATE | `ai_workflows` | `touch_ai_workflow` |  |
-| close_sicoob_order_sla | BEFORE INSERT OR UPDATE OF STATUS | `sicoob_orders` | `close_sicoob_order_sla` |  |
-| notify_discount_approval_trigger | AFTER INSERT OR UPDATE | `discount_approval_requests` | `notify_discount_approval_request` |  |
-| preserve_catalog_marketing_term_authorship | BEFORE UPDATE | `catalog_marketing_terms` | `preserve_catalog_marketing_term_authorship` |  |
-| prevent_profile_role_change_trigger | BEFORE UPDATE | `profiles` | `prevent_profile_role_change` |  |
-| set_catalog_marketing_terms_updated_at | BEFORE UPDATE | `catalog_marketing_terms` | `handle_updated_at` |  |
-| set_favorite_items_updated_at | BEFORE UPDATE | `favorite_items` | `update_updated_at_column` |  |
-| set_favorite_lists_updated_at | BEFORE UPDATE | `favorite_lists` | `update_updated_at_column` |  |
-| set_magic_up_brand_kits_updated_at | BEFORE UPDATE | `magic_up_brand_kits` | `set_magic_up_updated_at` |  |
-| set_magic_up_campaigns_updated_at | BEFORE UPDATE | `magic_up_campaigns` | `set_magic_up_updated_at` |  |
-| set_magic_up_public_shares_updated_at | BEFORE UPDATE | `magic_up_public_shares` | `set_magic_up_updated_at` |  |
-| set_order_number | BEFORE INSERT | `orders` | `generate_order_number` |  |
-| set_sicoob_order_sla_deadline | BEFORE INSERT OR UPDATE OF STATUS | `sicoob_orders` | `set_sicoob_order_sla_deadline` |  |
-| set_updated_at_banners | BEFORE UPDATE | `cms_banners` | `handle_updated_at` |  |
-| set_updated_at_campaigns | BEFORE UPDATE | `campaigns` | `handle_updated_at` |  |
-| set_updated_at_categories | BEFORE UPDATE | `product_categories` | `handle_updated_at` |  |
-| set_updated_at_cooperativas | BEFORE UPDATE | `cooperativas_parceiras` | `handle_updated_at` |  |
-| set_updated_at_coupons | BEFORE UPDATE | `coupons` | `handle_updated_at` |  |
-| set_updated_at_newsletter | BEFORE UPDATE | `newsletter_subscribers` | `handle_updated_at` |  |
-| set_updated_at_sections | BEFORE UPDATE | `cms_sections` | `handle_updated_at` |  |
-| set_updated_at_singulares | BEFORE UPDATE | `singulares` | `handle_updated_at` |  |
-| sicoob_campaigns_before_update | BEFORE UPDATE | `sicoob_campaigns` | `sicoob_campaigns_touch_updated_at` |  |
-| sicoob_order_incidents_before_write | BEFORE INSERT OR UPDATE | `sicoob_order_incidents` | `sicoob_order_incident_before_write` |  |
-| sync_external_connections_on_credential_change | AFTER INSERT OR DELETE OR UPDATE | `integration_credentials` | `trg_sync_external_connections` |  |
-| sync_groups_is_active | BEFORE UPDATE | `product_groups` | `sync_is_active_with_deleted_at` | `(new.deleted_at IS DISTINCT FROM old.deleted_at)` |
-| sync_quotes_is_active | BEFORE UPDATE | `quotes` | `sync_is_active_with_deleted_at` | `(new.deleted_at IS DISTINCT FROM old.deleted_at)` |
-| tr_audit_cooperativas | AFTER INSERT OR DELETE OR UPDATE | `cooperativas` | `log_sicoob_admin_action` |  |
-| tr_audit_pas | AFTER INSERT OR DELETE OR UPDATE | `postos_atendimento` | `log_sicoob_admin_action` |  |
-| tr_capture_sicoob_order_approval_policy | BEFORE INSERT OR UPDATE | `sicoob_orders` | `capture_sicoob_order_approval_policy` |  |
-| tr_freeze_sicoob_order_items_pending_approval | BEFORE INSERT OR DELETE OR UPDATE | `sicoob_order_items` | `freeze_sicoob_order_while_approval_pending` |  |
-| tr_freeze_sicoob_order_scope_pending_approval | BEFORE UPDATE OF TOTAL_AMOUNT, PA_ID, COOPERATIVE_ID, CREATED_AT | `sicoob_orders` | `freeze_sicoob_order_while_approval_pending` |  |
-| tr_guard_sicoob_approval_request_insert | BEFORE INSERT | `sicoob_approval_requests` | `guard_sicoob_approval_request_insert` |  |
-| tr_guard_sicoob_approval_status_transition | BEFORE UPDATE OF STATUS | `sicoob_orders` | `guard_sicoob_approval_status_transition` |  |
-| tr_guard_sicoob_reorder_catalog_validity | BEFORE UPDATE OF STATUS | `quotes` | `sicoob_guard_reorder_catalog_validity` |  |
-| tr_normalize_quote_parent_root | BEFORE INSERT OR UPDATE OF PARENT_QUOTE_ID | `quotes` | `normalize_quote_parent_root` |  |
-| tr_preserve_sicoob_artwork_requirement | BEFORE UPDATE OF REQUIRES_ARTWORK | `sicoob_orders` | `preserve_sicoob_artwork_requirement` |  |
-| tr_protect_consolidation_orders | BEFORE INSERT OR DELETE OR UPDATE | `order_consolidation_orders` | `protect_sicoob_consolidation_records` |  |
-| tr_protect_delivery_allocations | BEFORE INSERT OR DELETE OR UPDATE | `sicoob_delivery_allocations` | `protect_sicoob_consolidation_records` |  |
-| tr_protect_delivery_destinations | BEFORE INSERT OR DELETE OR UPDATE | `sicoob_delivery_destinations` | `protect_sicoob_consolidation_records` |  |
-| tr_protect_delivery_receipts | BEFORE INSERT OR DELETE OR UPDATE | `sicoob_delivery_receipt_events` | `protect_sicoob_consolidation_records` |  |
-| tr_protect_latest_quote_version_deletion | BEFORE DELETE OR UPDATE OF DELETED_AT | `quotes` | `protect_latest_quote_version_deletion` |  |
-| tr_protect_order_consolidations | BEFORE INSERT OR DELETE OR UPDATE | `order_consolidations` | `protect_sicoob_consolidation_records` |  |
-| tr_protect_sicoob_approval_delegation | BEFORE DELETE OR UPDATE | `sicoob_approval_delegations` | `protect_sicoob_approval_delegation` |  |
-| tr_protect_sicoob_approval_policy_version | BEFORE DELETE OR UPDATE | `sicoob_approval_policies` | `protect_sicoob_approval_policy_version` |  |
-| tr_protect_sicoob_approval_request | BEFORE UPDATE | `sicoob_approval_requests` | `protect_sicoob_approval_request` |  |
-| tr_protect_sicoob_order_artwork_version | BEFORE DELETE OR UPDATE | `sicoob_order_artwork_versions` | `protect_sicoob_order_artwork_version` |  |
-| tr_protect_sicoob_order_consolidation_link | BEFORE UPDATE OF CONSOLIDATION_ID | `sicoob_orders` | `protect_sicoob_order_consolidation_link` |  |
-| tr_protect_sicoob_order_payment | BEFORE INSERT OR DELETE OR UPDATE | `sicoob_order_payments` | `protect_sicoob_order_payment` |  |
-| tr_queue_sicoob_approval_escalation | AFTER UPDATE OF METADATA | `sicoob_approval_requests` | `queue_sicoob_approval_escalation` |  |
-| tr_queue_sicoob_approval_notifications | AFTER INSERT | `sicoob_approval_requests` | `queue_sicoob_approval_notifications` |  |
-| tr_quote_consolidations_updated_at | BEFORE UPDATE | `quote_consolidations` | `update_updated_at_column` |  |
-| tr_record_sicoob_order_status_event | AFTER UPDATE OF STATUS, SLA_STATUS | `sicoob_orders` | `record_sicoob_order_status_event` |  |
-| tr_require_sicoob_artwork_before_production | BEFORE UPDATE OF STATUS | `sicoob_orders` | `require_sicoob_artwork_before_production` |  |
-| tr_set_quote_hierarchy | BEFORE INSERT | `quotes` | `set_quote_hierarchy` |  |
-| tr_sicoob_centrais_updated_at | BEFORE UPDATE | `sicoob_centrais` | `handle_updated_at` |  |
-| tr_sicoob_invitation_events_immutable | BEFORE DELETE OR UPDATE | `sicoob_invitation_events` | `reject_sicoob_invitation_event_mutation` |  |
-| tr_sicoob_invitation_existing_account | BEFORE INSERT | `sicoob_invitations` | `require_sicoob_invitation_account` |  |
+| trg_cooperativas_updated | BEFORE UPDATE | `cooperativas` | `tg_set_updated_at` |  |
+| trg_pas_updated | BEFORE UPDATE | `postos_atendimento` | `tg_set_updated_at` |  |
+| trg_coop_budgets_updated | BEFORE UPDATE | `cooperativa_budgets` | `tg_set_updated_at` |  |
+| trg_pa_budgets_updated | BEFORE UPDATE | `pa_budgets` | `tg_set_updated_at` |  |
+| update_sicoob_orders_updated_at | BEFORE UPDATE | `sicoob_orders` | `update_updated_at_column` |  |
+| update_sicoob_approval_requests_updated_at | BEFORE UPDATE | `sicoob_approval_requests` | `update_updated_at_column` |  |
+| trg_audit_sicoob_order_items | AFTER INSERT OR UPDATE OR DELETE | `sicoob_order_items` | `audit_sicoob_order_item_changes` |  |
+| trg_log_order_status_change | AFTER UPDATE | `orders` | `log_order_status_change` |  |
 | tr_validate_main_order_status | BEFORE UPDATE OF STATUS | `orders` | `validate_main_order_status_transition` |  |
 | tr_validate_order_fulfillment | BEFORE UPDATE OF FULFILLMENT_STATUS | `orders` | `validate_order_fulfillment_transition` |  |
-| tr_validate_sicoob_approval_delegate_role | BEFORE INSERT | `sicoob_approval_delegations` | `validate_sicoob_approval_delegate_role` |  |
-| tr_validate_sicoob_delivery_document | BEFORE INSERT OR UPDATE OF DELIVERY_PHOTO_PATH, DELIVERY_PHOTO_UPLOADED_BY, CREATED_BY, DELIVERY_DOCUMENT_ID | `sicoob_order_shipments` | `validate_sicoob_order_document` |  |
-| tr_validate_sicoob_invoice_document | BEFORE INSERT OR UPDATE OF FILE_PATH, FILE_TYPE, CREATED_BY, DOCUMENT_ID | `sicoob_order_invoices` | `validate_sicoob_order_document` |  |
-| tr_validate_sicoob_order_status | BEFORE UPDATE OF STATUS | `sicoob_orders` | `validate_order_status_transition` |  |
-| trg_art_attachment_version | BEFORE INSERT | `art_file_attachments` | `set_art_attachment_version` |  |
-| trg_audit_evidence_updated_at | BEFORE INSERT OR UPDATE | `audit_evidence` | `touch_audit_evidence_updated_at` |  |
-| trg_audit_mcp_api_keys | AFTER INSERT OR DELETE OR UPDATE | `mcp_api_keys` | `audit_mcp_api_keys_changes` |  |
-| trg_audit_sicoob_order_items | AFTER INSERT OR DELETE OR UPDATE | `sicoob_order_items` | `audit_sicoob_order_item_changes` |  |
-| trg_component_media_updated_at | BEFORE UPDATE | `component_media` | `update_updated_at_column` |  |
-| trg_coop_budgets_updated | BEFORE UPDATE | `cooperativa_budgets` | `tg_set_updated_at` |  |
-| trg_cooperativa_budget_not_below_distributed | BEFORE INSERT OR UPDATE OF VERBA_TOTAL, ANO, MES | `cooperativa_budgets` | `tg_cooperativa_budget_not_below_distributed` |  |
-| trg_cooperativas_updated | BEFORE UPDATE | `cooperativas` | `tg_set_updated_at` |  |
-| trg_dispatch_webhook_discount | AFTER INSERT OR UPDATE | `discount_approval_requests` | `dispatch_quote_webhook_event` |  |
-| trg_dispatch_webhook_kit_share | AFTER INSERT | `kit_share_tokens` | `dispatch_quote_webhook_event` |  |
-| trg_dispatch_webhook_orders | AFTER INSERT | `orders` | `dispatch_quote_webhook_event` |  |
-| trg_dispatch_webhook_quotes | AFTER INSERT OR UPDATE | `quotes` | `dispatch_quote_webhook_event` |  |
-| trg_external_connections_updated_at | BEFORE UPDATE | `external_connections` | `update_updated_at_column` |  |
-| trg_favorite_items_to_trash | BEFORE DELETE | `favorite_items` | `move_favorite_to_trash` |  |
-| trg_fill_integration_credential_metadata | BEFORE INSERT OR UPDATE | `integration_credentials` | `fill_integration_credential_metadata` |  |
-| trg_generate_secure_approval_token | BEFORE INSERT | `quote_approval_tokens` | `generate_secure_token` |  |
-| trg_guard_mcp_api_keys | BEFORE INSERT OR DELETE OR UPDATE | `mcp_api_keys` | `guard_mcp_api_keys_writes` |  |
-| trg_inbound_endpoints_updated_at | BEFORE UPDATE | `inbound_webhook_endpoints` | `update_updated_at_column` |  |
-| trg_industry_recommendations_updated_at | BEFORE UPDATE | `industry_recommendations` | `set_updated_at_industry_recommendations` |  |
-| trg_integration_credentials_require_aal2 | BEFORE INSERT OR DELETE OR UPDATE | `integration_credentials` | `assert_aal2_for_privileged_write` |  |
-| trg_invalidate_used_approval_token | BEFORE UPDATE | `quote_approval_tokens` | `invalidate_used_approval_token` |  |
-| trg_ip_access_control_updated_at | BEFORE UPDATE | `ip_access_control` | `update_updated_at_column` |  |
-| trg_kit_templates_updated_at | BEFORE UPDATE | `kit_templates` | `update_updated_at_column` |  |
-| trg_log_mockup_prompt_change | BEFORE UPDATE | `mockup_prompt_configs` | `log_mockup_prompt_change` |  |
-| trg_log_order_status_change | AFTER UPDATE | `orders` | `log_order_status_change` |  |
-| trg_mcp_api_keys_updated_at | BEFORE UPDATE | `mcp_api_keys` | `update_updated_at_column` |  |
-| trg_move_collection_item_to_trash | BEFORE DELETE | `collection_items` | `move_collection_item_to_trash` |  |
-| trg_normalize_search_analytics_insert | BEFORE INSERT | `search_analytics` | `normalize_search_analytics_insert` |  |
-| trg_notification_templates_before_write | BEFORE INSERT OR UPDATE | `notification_templates` | `notification_templates_before_write` |  |
-| trg_notify_new_order | AFTER INSERT | `orders` | `notify_new_order` |  |
-| trg_notify_quote_client_response | AFTER UPDATE | `quote_approval_tokens` | `notify_quote_client_response` |  |
-| trg_notify_quote_status_change | AFTER UPDATE | `quotes` | `notify_quote_status_change` |  |
-| trg_notify_singular_quote_decision | AFTER UPDATE OF STATUS | `quotes` | `notify_singular_quote_decision` |  |
-| trg_notify_singular_quote_submission | AFTER UPDATE OF STATUS | `quotes` | `notify_singular_quote_submission` |  |
-| trg_optimization_queue_updated_at | BEFORE UPDATE | `optimization_queue` | `set_optimization_queue_updated_at` |  |
-| trg_order_comments_updated_at | BEFORE UPDATE | `order_comments` | `update_updated_at_column` |  |
-| trg_order_invoices_updated_at | BEFORE UPDATE | `order_invoices` | `update_updated_at_column` |  |
-| trg_order_logistics_tracking_updated_at | BEFORE UPDATE | `order_logistics_tracking` | `update_updated_at_column` |  |
-| trg_order_payments_updated_at | BEFORE UPDATE | `order_payments` | `update_updated_at_column` |  |
-| trg_order_pilot_approvals_updated_at | BEFORE UPDATE | `order_pilot_approvals` | `update_updated_at_column` |  |
-| trg_order_templates_updated_at | BEFORE UPDATE | `order_templates` | `update_updated_at_column` |  |
-| trg_orders_increment_version | BEFORE UPDATE | `orders` | `increment_row_version` |  |
-| trg_outbound_webhooks_updated_at | BEFORE UPDATE | `outbound_webhooks` | `update_updated_at_column` |  |
-| trg_owner__ai_insights_cache__user_id | BEFORE INSERT | `ai_insights_cache` | `enforce_user_id_owner` |  |
-| trg_owner__art_file_attachments__user_id | BEFORE INSERT | `art_file_attachments` | `enforce_user_id_owner` |  |
-| trg_owner__cart_templates__user_id | BEFORE INSERT | `cart_templates` | `enforce_user_id_owner` |  |
-| trg_owner__collections__user_id | BEFORE INSERT | `collections` | `enforce_user_id_owner` |  |
-| trg_owner__custom_kits__user_id | BEFORE INSERT | `custom_kits` | `enforce_user_id_owner` |  |
-| trg_owner__discount_approval_requests__seller_id | BEFORE INSERT | `discount_approval_requests` | `enforce_seller_id_owner` |  |
-| trg_owner__expert_conversations__seller_id | BEFORE INSERT | `expert_conversations` | `enforce_seller_id_owner` |  |
-| trg_owner__external_connections__created_by | BEFORE INSERT | `external_connections` | `enforce_created_by_owner` |  |
-| trg_owner__favorite_items__user_id | BEFORE INSERT | `favorite_items` | `enforce_user_id_owner` |  |
-| trg_owner__favorite_lists__user_id | BEFORE INSERT | `favorite_lists` | `enforce_user_id_owner` |  |
-| trg_owner__follow_up_reminders__seller_id | BEFORE INSERT | `follow_up_reminders` | `enforce_seller_id_owner` |  |
-| trg_owner__generated_mockups__seller_id | BEFORE INSERT | `generated_mockups` | `enforce_seller_id_owner` |  |
-| trg_owner__inbound_webhook_endpoints__created_by | BEFORE INSERT | `inbound_webhook_endpoints` | `enforce_created_by_owner` |  |
-| trg_owner__kit_share_tokens__seller_id | BEFORE INSERT | `kit_share_tokens` | `enforce_seller_id_owner` |  |
-| trg_owner__magic_up_brand_kits__user_id | BEFORE INSERT | `magic_up_brand_kits` | `enforce_user_id_owner` |  |
-| trg_owner__magic_up_campaigns__user_id | BEFORE INSERT | `magic_up_campaigns` | `enforce_user_id_owner` |  |
-| trg_owner__magic_up_comments__user_id | BEFORE INSERT | `magic_up_comments` | `enforce_user_id_owner` |  |
-| trg_owner__magic_up_generations__user_id | BEFORE INSERT | `magic_up_generations` | `enforce_user_id_owner` |  |
-| trg_owner__magic_up_public_shares__user_id | BEFORE INSERT | `magic_up_public_shares` | `enforce_user_id_owner` |  |
-| trg_owner__magic_up_reactions__user_id | BEFORE INSERT | `magic_up_reactions` | `enforce_user_id_owner` |  |
-| trg_owner__mcp_api_keys__created_by | BEFORE INSERT | `mcp_api_keys` | `enforce_created_by_owner` |  |
-| trg_owner__mockup_drafts__user_id | BEFORE INSERT | `mockup_drafts` | `enforce_user_id_owner` |  |
-| trg_owner__mockup_templates__user_id | BEFORE INSERT | `mockup_templates` | `enforce_user_id_owner` |  |
-| trg_owner__orders__seller_id | BEFORE INSERT | `orders` | `enforce_seller_id_owner` |  |
-| trg_owner__outbound_webhooks__created_by | BEFORE INSERT | `outbound_webhooks` | `enforce_created_by_owner` |  |
-| trg_owner__quote_approval_tokens__seller_id | BEFORE INSERT | `quote_approval_tokens` | `enforce_seller_id_owner` |  |
-| trg_owner__quote_comments__user_id | BEFORE INSERT | `quote_comments` | `enforce_user_id_owner` |  |
-| trg_owner__quote_templates__seller_id | BEFORE INSERT | `quote_templates` | `enforce_seller_id_owner` |  |
-| trg_owner__quotes__seller_id | BEFORE INSERT | `quotes` | `enforce_seller_id_owner` |  |
-| trg_owner__saved_filters__user_id | BEFORE INSERT | `saved_filters` | `enforce_user_id_owner` |  |
-| trg_owner__saved_trends_views__user_id | BEFORE INSERT | `saved_trends_views` | `enforce_user_id_owner` |  |
-| trg_owner__scheduled_reports__user_id | BEFORE INSERT | `scheduled_reports` | `enforce_user_id_owner` |  |
-| trg_owner__seller_carts__seller_id | BEFORE INSERT | `seller_carts` | `enforce_seller_id_owner` |  |
-| trg_pa_budget_entries_competencia | BEFORE INSERT | `pa_budget_entries` | `tg_pa_budget_entries_competencia_aberta` |  |
-| trg_pa_budget_entries_imutavel | BEFORE DELETE OR UPDATE | `pa_budget_entries` | `tg_pa_budget_entries_immutable` |  |
-| trg_pa_budget_respects_cooperativa_ceiling | BEFORE INSERT OR UPDATE OF VERBA_TOTAL, VERBA_PLANEJADA, ANO, MES, PA_ID | `pa_budgets` | `tg_pa_budget_respects_cooperativa_ceiling` |  |
-| trg_pa_budget_value_authority_del | BEFORE DELETE | `pa_budgets` | `assert_pa_budget_value_authority` |  |
-| trg_pa_budget_value_authority_ins | BEFORE INSERT | `pa_budgets` | `assert_pa_budget_value_authority` |  |
-| trg_pa_budget_value_authority_upd | BEFORE UPDATE OF VERBA_TOTAL, LIMITE_ALCADA | `pa_budgets` | `assert_pa_budget_value_authority` |  |
-| trg_pa_budgets_updated | BEFORE UPDATE | `pa_budgets` | `tg_set_updated_at` |  |
-| trg_pa_transfer_respects_cooperativa_ceiling | AFTER UPDATE OF COOPERATIVA_ID | `postos_atendimento` | `tg_pa_transfer_respects_cooperativa_ceiling` |  |
-| trg_pas_updated | BEFORE UPDATE | `postos_atendimento` | `tg_set_updated_at` |  |
-| trg_pfo_set_updated_at | BEFORE UPDATE | `product_price_freshness_overrides` | `update_updated_at_column` |  |
-| trg_prevent_role_self_update | BEFORE UPDATE | `profiles` | `prevent_role_self_update` |  |
-| trg_quote_respects_pa_alcada | BEFORE INSERT OR UPDATE OF STATUS, TOTAL, PA_ID | `quotes` | `tg_quote_respects_pa_alcada` |  |
-| trg_quotes_row_version | BEFORE UPDATE | `quotes` | `handle_row_version` |  |
-| trg_recalc_pa_budget_states | AFTER INSERT OR DELETE OR UPDATE | `pa_budget_entries` | `tg_recalc_pa_budget_states` |  |
-| trg_registrar_ajuste_verba_pa_ins | AFTER INSERT | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
-| trg_registrar_ajuste_verba_pa_upd | AFTER UPDATE OF VERBA_TOTAL, LIMITE_ALCADA, OBSERVACOES | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
-| trg_set_order_cost_center | BEFORE INSERT | `sicoob_orders` | `tg_set_order_cost_center` |  |
-| trg_sync_pa_budget_planejada | BEFORE INSERT OR UPDATE | `pa_budgets` | `tg_sync_pa_budget_planejada` |  |
-| trg_trim_connection_test_history | AFTER INSERT | `connection_test_history` | `trim_connection_test_history` |  |
-| trg_user_comparisons_updated_at | BEFORE UPDATE | `user_comparisons` | `update_updated_at_column` |  |
-| trg_user_roles_audit_del | AFTER DELETE | `user_roles` | `audit_user_role_changes` |  |
-| trg_user_roles_audit_ins | AFTER INSERT | `user_roles` | `audit_user_role_changes` |  |
-| trg_user_roles_audit_upd | AFTER UPDATE | `user_roles` | `audit_user_role_changes` |  |
-| trg_user_roles_auto_revoke_mcp | AFTER DELETE | `user_roles` | `trg_auto_revoke_mcp_on_role_loss` |  |
-| trg_user_roles_require_aal2 | BEFORE INSERT OR DELETE OR UPDATE | `user_roles` | `assert_aal2_for_privileged_write` |  |
-| trg_validate_approval_token_status | BEFORE INSERT OR UPDATE | `quote_approval_tokens` | `guard_local_quote_approval_token` |  |
-| trg_validate_ip_access_control | BEFORE INSERT OR UPDATE | `ip_access_control` | `validate_ip_access_control` |  |
-| trg_validate_kit_share_token_status | BEFORE INSERT OR UPDATE | `kit_share_tokens` | `validate_status_fields` |  |
-| trg_validate_kit_status | BEFORE INSERT OR UPDATE | `custom_kits` | `validate_status_fields` |  |
-| trg_validate_order_allocations | AFTER INSERT OR DELETE OR UPDATE | `pa_budget_allocations` | `tg_validate_order_allocations` |  |
-| trg_validate_order_status | BEFORE INSERT OR UPDATE | `orders` | `validate_status_fields` |  |
-| trg_validate_quote_real_discount | BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, DISCOUNT_AMOUNT, NEGOTIATION_MARKUP_PERCENT, STATUS | `quotes` | `validate_quote_real_discount` |  |
-| trg_validate_quote_status | BEFORE INSERT OR UPDATE | `quotes` | `validate_status_fields` |  |
-| trg_validate_report_email | BEFORE INSERT OR UPDATE | `scheduled_reports` | `validate_scheduled_report_email` |  |
-| trg_validate_secret_rotation_action_type | BEFORE INSERT OR UPDATE | `secret_rotation_log` | `validate_secret_rotation_action_type` |  |
-| trg_validate_sicoob_order_budget | BEFORE UPDATE OF STATUS, PA_ID, TOTAL_AMOUNT, CREATED_AT | `sicoob_orders` | `validate_sicoob_order_budget` |  |
-| trg_validate_sicoob_order_budget_ins | AFTER INSERT | `sicoob_orders` | `tg_sicoob_order_budget_after_insert` |  |
-| trg_webhook_configs_limite | BEFORE INSERT | `webhook_configs` | `webhook_configs_limite_de_destinos` |  |
-| trg_webhook_configs_updated_at | BEFORE UPDATE | `webhook_configs` | `update_updated_at_column` |  |
-| trg_workspace_notification_push | AFTER INSERT | `workspace_notifications` | `trg_workspace_notification_push` |  |
-| trig_audit_user_roles | AFTER INSERT OR DELETE OR UPDATE | `user_roles` | `fn_audit_config_change` |  |
+| tr_set_quote_hierarchy | BEFORE INSERT | `quotes` | `set_quote_hierarchy` |  |
+| tr_quote_consolidations_updated_at | BEFORE UPDATE | `quote_consolidations` | `update_updated_at_column` |  |
+| set_updated_at_categories | BEFORE UPDATE | `product_categories` | `handle_updated_at` |  |
+| set_updated_at_singulares | BEFORE UPDATE | `singulares` | `handle_updated_at` |  |
+| set_updated_at_cooperativas | BEFORE UPDATE | `cooperativas_parceiras` | `handle_updated_at` |  |
+| set_updated_at_newsletter | BEFORE UPDATE | `newsletter_subscribers` | `handle_updated_at` |  |
+| set_updated_at_coupons | BEFORE UPDATE | `coupons` | `handle_updated_at` |  |
+| set_updated_at_campaigns | BEFORE UPDATE | `campaigns` | `handle_updated_at` |  |
+| set_updated_at_banners | BEFORE UPDATE | `cms_banners` | `handle_updated_at` |  |
+| set_updated_at_sections | BEFORE UPDATE | `cms_sections` | `handle_updated_at` |  |
+| trigger_check_order_sla | BEFORE INSERT OR UPDATE | `sicoob_orders` | `check_order_sla` |  |
+| trig_audit_user_roles | AFTER INSERT OR UPDATE OR DELETE | `user_roles` | `fn_audit_config_change` |  |
 | trig_prevent_order_deletion | BEFORE DELETE | `orders` | `prevent_critical_deletion` |  |
 | trig_prevent_quote_deletion | BEFORE DELETE | `quotes` | `prevent_critical_deletion` |  |
-| trigger_check_order_sla | BEFORE INSERT OR UPDATE | `sicoob_orders` | `check_order_sla` |  |
-| trigger_generate_quote_number | BEFORE INSERT | `quotes` | `generate_quote_number` |  |
-| trigger_update_notification_updated_at | BEFORE UPDATE | `notifications` | `update_notification_updated_at` |  |
-| update_admin_settings_updated_at | BEFORE UPDATE | `admin_settings` | `update_updated_at_column` |  |
-| update_art_files_updated_at | BEFORE UPDATE | `art_file_attachments` | `update_updated_at_column` |  |
-| update_bitrix_clients_updated_at | BEFORE UPDATE | `bitrix_clients` | `update_updated_at_column` |  |
-| update_blog_posts_updated_at | BEFORE UPDATE | `blog_posts` | `update_updated_at_column` |  |
 | update_cart_items_updated_at | BEFORE UPDATE | `cart_items` | `update_updated_at_column` |  |
 | update_cms_config_updated_at | BEFORE UPDATE | `cms_config` | `update_updated_at_column` |  |
-| update_collections_updated_at | BEFORE UPDATE | `collections` | `update_updated_at_column` |  |
-| update_discount_approval_requests_updated_at | BEFORE UPDATE | `discount_approval_requests` | `update_updated_at_column` |  |
-| update_kit_collab_updated_at | BEFORE UPDATE | `kit_collaborators` | `update_updated_at_column` |  |
-| update_kit_comments_updated_at | BEFORE UPDATE | `kit_comments` | `update_updated_at_column` |  |
-| update_kit_variants_updated_at | BEFORE UPDATE | `kit_variants` | `update_updated_at_column` |  |
-| update_mockup_prompt_configs_updated_at | BEFORE UPDATE | `mockup_prompt_configs` | `update_updated_at_column` |  |
-| update_mockup_templates_updated_at | BEFORE UPDATE | `mockup_templates` | `update_updated_at_column` |  |
-| update_order_items_updated_at | BEFORE UPDATE | `order_items` | `update_updated_at_column` |  |
+| update_blog_posts_updated_at | BEFORE UPDATE | `blog_posts` | `update_updated_at_column` |  |
+| update_portfolio_items_updated_at | BEFORE UPDATE | `portfolio_items` | `update_updated_at_column` |  |
+| trg_quotes_row_version | BEFORE UPDATE | `quotes` | `handle_row_version` |  |
+| update_quotes_updated_at | BEFORE UPDATE | `quotes` | `update_updated_at_column` |  |
+| update_quote_items_updated_at | BEFORE UPDATE | `quote_items` | `update_updated_at_column` |  |
 | update_orders_updated_at | BEFORE UPDATE | `orders` | `update_updated_at_column` |  |
+| update_order_items_updated_at | BEFORE UPDATE | `order_items` | `update_updated_at_column` |  |
+| update_profiles_updated_at | BEFORE UPDATE | `profiles` | `update_updated_at_column` |  |
 | update_organizations_updated_at | BEFORE UPDATE | `organizations` | `update_updated_at_column` |  |
 | update_pa_budgets_updated_at | BEFORE UPDATE | `pa_budgets` | `update_updated_at_column` |  |
-| update_personalization_simulations_updated_at | BEFORE UPDATE | `personalization_simulations` | `update_updated_at_column` |  |
-| update_portfolio_items_updated_at | BEFORE UPDATE | `portfolio_items` | `update_updated_at_column` |  |
-| update_product_comp_loc_updated_at | BEFORE UPDATE | `product_component_locations` | `update_updated_at_column` |  |
-| update_product_groups_updated_at | BEFORE UPDATE | `product_groups` | `update_updated_at_column` |  |
-| update_profiles_updated_at | BEFORE UPDATE | `profiles` | `update_updated_at_column` |  |
-| update_quote_items_updated_at | BEFORE UPDATE | `quote_items` | `update_updated_at_column` |  |
-| update_quote_templates_updated_at | BEFORE UPDATE | `quote_templates` | `update_updated_at_column` |  |
-| update_quotes_updated_at | BEFORE UPDATE | `quotes` | `update_updated_at_column` |  |
-| update_sales_goals_updated_at | BEFORE UPDATE | `sales_goals` | `update_updated_at_column` |  |
-| update_saved_trends_views_updated_at | BEFORE UPDATE | `saved_trends_views` | `update_updated_at_column` |  |
 | update_seller_carts_updated_at | BEFORE UPDATE | `seller_carts` | `update_updated_at_column` |  |
-| update_seller_discount_limits_updated_at | BEFORE UPDATE | `seller_discount_limits` | `update_updated_at_column` |  |
-| update_sicoob_approval_requests_updated_at | BEFORE UPDATE | `sicoob_approval_requests` | `update_updated_at_column` |  |
-| update_sicoob_orders_updated_at | BEFORE UPDATE | `sicoob_orders` | `update_updated_at_column` |  |
-| update_user_preferences_updated_at | BEFORE UPDATE | `user_preferences` | `update_updated_at_column` |  |
-| validate_discount_approval_status_trigger | BEFORE INSERT OR UPDATE | `discount_approval_requests` | `validate_discount_approval_status` |  |
-| zzz_guard_quote_item_price_attestation | BEFORE INSERT OR DELETE OR UPDATE | `quote_items` | `guard_quote_price_attestation` |  |
-| zzz_guard_quote_personalization_price_attestation | BEFORE INSERT OR DELETE OR UPDATE | `quote_item_personalizations` | `guard_quote_price_attestation` |  |
-| zzz_guard_quote_price_attestation | BEFORE INSERT OR DELETE OR UPDATE | `quotes` | `guard_quote_price_attestation` |  |
+| update_product_groups_updated_at | BEFORE UPDATE | `product_groups` | `update_updated_at_column` |  |
+| update_quote_templates_updated_at | BEFORE UPDATE | `quote_templates` | `update_updated_at_column` |  |
+| sync_quotes_is_active | BEFORE UPDATE | `quotes` | `sync_is_active_with_deleted_at` | `NEW.deleted_at IS DISTINCT FROM OLD.deleted_at` |
+| sync_groups_is_active | BEFORE UPDATE | `product_groups` | `sync_is_active_with_deleted_at` | `NEW.deleted_at IS DISTINCT FROM OLD.deleted_at` |
+| tr_sicoob_centrais_updated_at | BEFORE UPDATE | `sicoob_centrais` | `handle_updated_at` |  |
+| tr_audit_cooperativas | AFTER INSERT OR UPDATE OR DELETE | `cooperativas` | `log_sicoob_admin_action` |  |
+| tr_audit_pas | AFTER INSERT OR UPDATE OR DELETE | `postos_atendimento` | `log_sicoob_admin_action` |  |
+| tr_validate_sicoob_order_status | BEFORE UPDATE OF STATUS | `sicoob_orders` | `validate_order_status_transition` |  |
+| tr_record_sicoob_order_status_event | AFTER UPDATE OF STATUS, SLA_STATUS | `sicoob_orders` | `record_sicoob_order_status_event` |  |
+| tr_guard_sicoob_approval_status_transition | BEFORE UPDATE OF STATUS | `sicoob_orders` | `guard_sicoob_approval_status_transition` |  |
+| tr_guard_sicoob_approval_request_insert | BEFORE INSERT | `sicoob_approval_requests` | `guard_sicoob_approval_request_insert` |  |
+| tr_protect_sicoob_approval_request | BEFORE UPDATE | `sicoob_approval_requests` | `protect_sicoob_approval_request` |  |
+| tr_freeze_sicoob_order_items_pending_approval | BEFORE INSERT OR UPDATE OR DELETE | `sicoob_order_items` | `freeze_sicoob_order_while_approval_pending` |  |
+| tr_normalize_quote_parent_root | BEFORE INSERT OR UPDATE OF PARENT_QUOTE_ID | `quotes` | `normalize_quote_parent_root` |  |
+| tr_protect_latest_quote_version_deletion | BEFORE DELETE OR UPDATE OF DELETED_AT | `quotes` | `protect_latest_quote_version_deletion` |  |
+| tr_protect_sicoob_order_payment | BEFORE INSERT OR UPDATE OR DELETE | `sicoob_order_payments` | `protect_sicoob_order_payment` |  |
+| tr_protect_order_consolidations | BEFORE INSERT OR UPDATE OR DELETE | `order_consolidations` | `protect_sicoob_consolidation_records` |  |
+| tr_protect_consolidation_orders | BEFORE INSERT OR UPDATE OR DELETE | `order_consolidation_orders` | `protect_sicoob_consolidation_records` |  |
+| tr_protect_delivery_destinations | BEFORE INSERT OR UPDATE OR DELETE | `sicoob_delivery_destinations` | `protect_sicoob_consolidation_records` |  |
+| tr_protect_delivery_allocations | BEFORE INSERT OR UPDATE OR DELETE | `sicoob_delivery_allocations` | `protect_sicoob_consolidation_records` |  |
+| tr_protect_delivery_receipts | BEFORE INSERT OR UPDATE OR DELETE | `sicoob_delivery_receipt_events` | `protect_sicoob_consolidation_records` |  |
+| tr_protect_sicoob_order_consolidation_link | BEFORE UPDATE OF CONSOLIDATION_ID | `sicoob_orders` | `protect_sicoob_order_consolidation_link` |  |
+| on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
+| update_personalization_simulations_updated_at | BEFORE UPDATE | `personalization_simulations` | `update_updated_at_column` |  |
+| update_bitrix_clients_updated_at | BEFORE UPDATE | `bitrix_clients` | `update_updated_at_column` |  |
+| tr_protect_sicoob_approval_policy_version | BEFORE UPDATE OR DELETE | `sicoob_approval_policies` | `protect_sicoob_approval_policy_version` |  |
+| tr_capture_sicoob_order_approval_policy | BEFORE INSERT OR UPDATE | `sicoob_orders` | `capture_sicoob_order_approval_policy` |  |
+| tr_freeze_sicoob_order_scope_pending_approval | BEFORE UPDATE OF TOTAL_AMOUNT, PA_ID, COOPERATIVE_ID, CREATED_AT | `sicoob_orders` | `freeze_sicoob_order_while_approval_pending` |  |
+| trg_validate_approval_token_status | BEFORE INSERT OR UPDATE | `quote_approval_tokens` | `guard_local_quote_approval_token` |  |
+| tr_queue_sicoob_approval_notifications | AFTER INSERT | `sicoob_approval_requests` | `queue_sicoob_approval_notifications` |  |
+| tr_queue_sicoob_approval_escalation | AFTER UPDATE OF METADATA | `sicoob_approval_requests` | `queue_sicoob_approval_escalation` |  |
+| tr_preserve_sicoob_artwork_requirement | BEFORE UPDATE OF REQUIRES_ARTWORK | `sicoob_orders` | `preserve_sicoob_artwork_requirement` |  |
+| tr_validate_sicoob_invoice_document | BEFORE INSERT OR UPDATE OF FILE_PATH,FILE_TYPE,CREATED_BY,DOCUMENT_ID | `sicoob_order_invoices` | `validate_sicoob_order_document` |  |
+| tr_validate_sicoob_delivery_document | BEFORE INSERT OR UPDATE OF DELIVERY_PHOTO_PATH,DELIVERY_PHOTO_UPLOADED_BY,CREATED_BY,DELIVERY_DOCUMENT_ID | `sicoob_order_shipments` | `validate_sicoob_order_document` |  |
+| on_user_created_preferences | AFTER INSERT | `auth.users` | `create_default_notification_preferences` |  |
+| tr_protect_sicoob_approval_delegation | BEFORE UPDATE OR DELETE | `sicoob_approval_delegations` | `protect_sicoob_approval_delegation` |  |
+| tr_validate_sicoob_approval_delegate_role | BEFORE INSERT | `sicoob_approval_delegations` | `validate_sicoob_approval_delegate_role` |  |
+| tr_guard_sicoob_reorder_catalog_validity | BEFORE UPDATE OF STATUS | `quotes` | `sicoob_guard_reorder_catalog_validity` |  |
+| tr_sicoob_invitation_events_immutable | BEFORE UPDATE OR DELETE | `sicoob_invitation_events` | `reject_sicoob_invitation_event_mutation` |  |
+| tr_sicoob_invitation_existing_account | BEFORE INSERT | `sicoob_invitations` | `require_sicoob_invitation_account` |  |
+| trg_notify_singular_quote_submission | AFTER UPDATE OF STATUS | `quotes` | `notify_singular_quote_submission` |  |
+| aaa_guard_profile_authority_fields | BEFORE INSERT OR UPDATE | `profiles` | `guard_profile_authority_fields` |  |
+| aaa_guard_quote_governance_write | BEFORE INSERT OR UPDATE OR DELETE | `quotes` | `guard_quote_governance_write` |  |
+| aaa_guard_quote_item_content_write | BEFORE INSERT OR UPDATE OR DELETE | `quote_items` | `guard_quote_item_content_write` |  |
+| aaa_guard_quote_personalization_content_write | BEFORE INSERT OR UPDATE OR DELETE | `quote_item_personalizations` | `guard_quote_personalization_content_write` |  |
+| set_catalog_marketing_terms_updated_at | BEFORE UPDATE | `catalog_marketing_terms` | `handle_updated_at` |  |
+| preserve_catalog_marketing_term_authorship | BEFORE UPDATE | `catalog_marketing_terms` | `preserve_catalog_marketing_term_authorship` |  |
+| trg_normalize_search_analytics_insert | BEFORE INSERT | `search_analytics` | `normalize_search_analytics_insert` |  |
+| zzz_guard_quote_price_attestation | BEFORE INSERT OR UPDATE OR DELETE | `quotes` | `guard_quote_price_attestation` |  |
+| zzz_guard_quote_item_price_attestation | BEFORE INSERT OR UPDATE OR DELETE | `quote_items` | `guard_quote_price_attestation` |  |
+| zzz_guard_quote_personalization_price_attestation | BEFORE INSERT OR UPDATE OR DELETE | `quote_item_personalizations` | `guard_quote_price_attestation` |  |
+| trg_sync_pa_budget_planejada | BEFORE INSERT OR UPDATE | `pa_budgets` | `tg_sync_pa_budget_planejada` |  |
+| trg_recalc_pa_budget_states | AFTER INSERT OR UPDATE OR DELETE | `pa_budget_entries` | `tg_recalc_pa_budget_states` |  |
+| trg_pa_budget_entries_imutavel | BEFORE UPDATE OR DELETE | `pa_budget_entries` | `tg_pa_budget_entries_immutable` |  |
+| trg_pa_budget_entries_competencia | BEFORE INSERT | `pa_budget_entries` | `tg_pa_budget_entries_competencia_aberta` |  |
+| trg_set_order_cost_center | BEFORE INSERT | `sicoob_orders` | `tg_set_order_cost_center` |  |
+| trg_validate_order_allocations | AFTER INSERT OR UPDATE OR DELETE | `pa_budget_allocations` | `tg_validate_order_allocations` |  |
+| trg_validate_sicoob_order_budget | BEFORE UPDATE OF STATUS, PA_ID, TOTAL_AMOUNT, CREATED_AT | `sicoob_orders` | `validate_sicoob_order_budget` |  |
+| trg_validate_sicoob_order_budget_ins | AFTER INSERT | `sicoob_orders` | `tg_sicoob_order_budget_after_insert` |  |
+| trg_notify_singular_quote_decision | AFTER UPDATE OF STATUS | `quotes` | `notify_singular_quote_decision` |  |
+| set_sicoob_order_sla_deadline | BEFORE INSERT OR UPDATE OF STATUS | `sicoob_orders` | `set_sicoob_order_sla_deadline` |  |
+| close_sicoob_order_sla | BEFORE INSERT OR UPDATE OF STATUS | `sicoob_orders` | `close_sicoob_order_sla` |  |
+| trg_pa_budget_respects_cooperativa_ceiling | BEFORE INSERT OR UPDATE OF VERBA_TOTAL, VERBA_PLANEJADA, ANO, MES, PA_ID | `pa_budgets` | `tg_pa_budget_respects_cooperativa_ceiling` |  |
+| trg_cooperativa_budget_not_below_distributed | BEFORE INSERT OR UPDATE OF VERBA_TOTAL, ANO, MES | `cooperativa_budgets` | `tg_cooperativa_budget_not_below_distributed` |  |
+| trg_pa_transfer_respects_cooperativa_ceiling | AFTER UPDATE OF COOPERATIVA_ID | `postos_atendimento` | `tg_pa_transfer_respects_cooperativa_ceiling` |  |
+| trg_workspace_notification_push | AFTER INSERT | `workspace_notifications` | `trg_workspace_notification_push` |  |
+| trg_industry_recommendations_updated_at | BEFORE UPDATE | `industry_recommendations` | `set_updated_at_industry_recommendations` |  |
+| ai_workflows_touch | BEFORE UPDATE | `ai_workflows` | `touch_ai_workflow` |  |
+| trg_audit_evidence_updated_at | BEFORE INSERT OR UPDATE | `audit_evidence` | `touch_audit_evidence_updated_at` |  |
+| trg_pa_budget_value_authority_ins | BEFORE INSERT | `pa_budgets` | `assert_pa_budget_value_authority` |  |
+| trg_pa_budget_value_authority_upd | BEFORE UPDATE OF VERBA_TOTAL, LIMITE_ALCADA | `pa_budgets` | `assert_pa_budget_value_authority` |  |
+| trg_pa_budget_value_authority_del | BEFORE DELETE | `pa_budgets` | `assert_pa_budget_value_authority` |  |
+| trg_user_roles_require_aal2 | BEFORE INSERT OR UPDATE OR DELETE | `user_roles` | `assert_aal2_for_privileged_write` |  |
+| trg_integration_credentials_require_aal2 | BEFORE INSERT OR UPDATE OR DELETE | `integration_credentials` | `assert_aal2_for_privileged_write` |  |
+| trg_registrar_ajuste_verba_pa_ins | AFTER INSERT | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
+| trg_registrar_ajuste_verba_pa_upd | AFTER UPDATE OF VERBA_TOTAL, LIMITE_ALCADA, OBSERVACOES | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
+| trg_validate_quote_real_discount | BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, DISCOUNT_AMOUNT, NEGOTIATION_MARKUP_PERCENT, STATUS | `quotes` | `validate_quote_real_discount` |  |
+| trg_notification_templates_before_write | BEFORE INSERT OR UPDATE | `notification_templates` | `notification_templates_before_write` |  |
+| trg_webhook_configs_limite | BEFORE INSERT | `webhook_configs` | `webhook_configs_limite_de_destinos` |  |
+| trg_webhook_configs_updated_at | BEFORE UPDATE | `webhook_configs` | `update_updated_at_column` |  |
+| trg_component_media_updated_at | BEFORE UPDATE | `component_media` | `update_updated_at_column` |  |
+| sicoob_order_incidents_before_write | BEFORE INSERT OR UPDATE | `sicoob_order_incidents` | `sicoob_order_incident_before_write` |  |
+| sicoob_campaigns_before_update | BEFORE UPDATE | `sicoob_campaigns` | `sicoob_campaigns_touch_updated_at` |  |
+| trg_inbound_webhook_events_handler_status | BEFORE INSERT OR UPDATE OF PROCESSED, HANDLER_STATUS | `inbound_webhook_events` | `inbound_webhook_events_status_do_handler` |  |
+| trg_art_attachment_version | BEFORE INSERT | `art_file_attachments` | `set_art_attachment_version` |  |
+| zzzz_quote_respects_pa_alcada | BEFORE INSERT OR UPDATE OF TOTAL, STATUS | `quotes` | `quote_respects_pa_alcada` |  |
+| tr_protect_sicoob_order_artwork_version | BEFORE UPDATE OR DELETE | `sicoob_order_artwork_versions` | `protect_sicoob_order_artwork_version` |  |
+| tr_require_sicoob_artwork_before_production | BEFORE UPDATE OF STATUS | `sicoob_orders` | `require_sicoob_artwork_before_production` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -889,11 +849,94 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `restore_record` | Invalid table name: % | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
 | `permanent_delete_record` | Invalid table name: % | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
 | `check_seller_cart_limit` | Limite de 3 carrinhos simultâneos atingido | `supabase/migrations/20260214152115_900b7a1c-3aa4-48e7-afc1-5e44ea411a12.sql` |
+| `prevent_role_self_update` | Only admins can change roles | `supabase/migrations/20260326193116_2c55f931-6722-4778-bff4-71f5b4c39752.sql` |
+| `prevent_profile_role_change` | Only admins can change the role field on profiles | `supabase/migrations/20260326193116_2c55f931-6722-4778-bff4-71f5b4c39752.sql` |
+| `validate_discount_approval_status` | Invalid discount approval status: % | `supabase/migrations/20260414193435_871210cd-f0d8-40ee-ae9f-401b4887727f.sql` |
 | `validate_commission_status` | Invalid commission status: % | `supabase/migrations/20260416153503_5163f0f9-e6f0-4664-9f53-8cdb24d9150e.sql` |
+| `validate_ip_access_control` | Invalid list_type: must be allow or block | `supabase/migrations/20260416184056_e28ea309-c50d-46b1-85e5-9e283352d97d.sql` |
 | `get_web_vitals_regression` | Access denied | `supabase/migrations/20260417115234_fc88065c-9498-42e5-8acd-a10b991168fa.sql` |
 | `get_web_vitals_summary` | Access denied: admin only | `supabase/migrations/20260417170750_40444ea3-f73b-48ab-b056-23f1624bef26.sql` |
+| `validate_secret_rotation_action_type` | Invalid action_type: must be set or rotate | `supabase/migrations/20260423163018_48a8bc1a-aa05-4f86-b4d2-c667c918ccbc.sql` |
+| `set_connections_auto_test_interval` | forbidden: admin role required | `supabase/migrations/20260423184705_66fc9fa5-418b-4da9-af3e-f876550a4499.sql` |
+| `set_connections_auto_test_interval` | invalid interval: must be one of 5, 10, 15, 30, 60, 120, 240 minutes | `supabase/migrations/20260423184705_66fc9fa5-418b-4da9-af3e-f876550a4499.sql` |
+| `set_connections_auto_test_interval` | cron job connections-auto-test not found | `supabase/migrations/20260423184705_66fc9fa5-418b-4da9-af3e-f876550a4499.sql` |
+| `set_connection_failure_window_minutes` | forbidden: admin role required | `supabase/migrations/20260423185624_0cc97b9f-b1ba-469a-914d-6ac6422b584d.sql` |
+| `set_connection_failure_window_minutes` | invalid window: must be one of 0, 15, 30, 60, 120, 240 minutes | `supabase/migrations/20260423185624_0cc97b9f-b1ba-469a-914d-6ac6422b584d.sql` |
+| `reset_optimization_queue` | forbidden | `supabase/migrations/20260424213841_362def7e-d8f7-4853-8e49-b6195611d178.sql` |
+| `record_dev_route_telemetry` | invalid event_type: % | `supabase/migrations/20260426113207_3a3869cb-cb8b-4085-b0e1-5c5351380daa.sql` |
+| `record_dev_route_telemetry` | blocked_path required | `supabase/migrations/20260426113207_3a3869cb-cb8b-4085-b0e1-5c5351380daa.sql` |
 | `_rls_test_as` | forbidden | `supabase/migrations/20260426130639_eb1f50ad-de51-4942-95a7-e7f8b03f59d8.sql` |
-| `finish_inbound_webhook_event` | Resultado inválido para evento de entrada: % | `supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql` |
+| `repair_ownership_orphans` | repair_ownership_orphans: acesso negado | `supabase/migrations/20260426145642_948756c0-6c4a-4be4-8757-9533bd4e291a.sql` |
+| `repair_ownership_orphans` | repair_ownership_orphans: nenhum relatório encontrado | `supabase/migrations/20260426145642_948756c0-6c4a-4be4-8757-9533bd4e291a.sql` |
+| `validate_order_status` | Invalid fulfillment status: % | `supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql` |
+| `prevent_critical_deletion` | Registros históricos não podem ser removidos por usuários não-administradores. | `supabase/migrations/20260503210856_c31b8c3b-7810-4295-b4ec-89988b27b0b4.sql` |
+| `rotate_quote_approval_evidence_key` | Nome de versão de chave inválido. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
+| `rotate_quote_approval_evidence_key` | A nova chave não existe no Vault ou é curta. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
+| `rotate_quote_approval_evidence_key` | Esta versão de chave já foi registrada. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
+| `reconcile_sicoob_approval_delivery` | Reconciliação inválida. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
+| `reconcile_sicoob_approval_delivery` | Entrega não encontrada. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
+| `reconcile_sicoob_approval_delivery` | A entrega não está disponível para reconciliação. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
+| `reconcile_sicoob_approval_delivery` | Já existe geração posterior para esta entrega. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
+| `reconcile_sicoob_approval_delivery` | A solicitação não está mais pendente. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
+| `reconcile_sicoob_approval_delivery` | A configuração do destino não está ativa. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
+| `preserve_sicoob_artwork_requirement` | A exigência de arte de um pedido personalizado não pode ser removida. | `supabase/migrations/20260922225400_sicoob_operational_integrity.sql` |
+| `validate_sicoob_order_document` | A nota fiscal não possui inspeção limpa, íntegra e disponível. | `supabase/migrations/20260922225600_sicoob_document_quarantine_gate.sql` |
+| `validate_sicoob_order_document` | O comprovante não possui inspeção limpa, íntegra e disponível. | `supabase/migrations/20260922225600_sicoob_document_quarantine_gate.sql` |
+| `retry_own_sicoob_export_job` | authentication_required | `supabase/migrations/20260923130000_secure_sicoob_documents_and_exports.sql` |
+| `retry_own_sicoob_export_job` | export_job_not_retryable | `supabase/migrations/20260923130000_secure_sicoob_documents_and_exports.sql` |
+| `validate_status_fields` | Invalid quote status: % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `validate_status_fields` | Invalid order status: % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `validate_status_fields` | Invalid fulfillment status: % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `validate_status_fields` | Invalid kit status: % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `validate_status_fields` | Invalid kit status: % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `validate_status_fields` | Invalid approval token status: % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `validate_main_order_status_transition` | Transição de status inválida no workflow: de % para % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `validate_order_fulfillment_transition` | Transição de fulfillment inválida: % -> % | `supabase/migrations/20260927200207_duplicate_order_atomic.sql` |
+| `request_step_up_challenge` | unauthorized: no session | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `request_step_up_challenge` | forbidden: dev role required | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `request_step_up_challenge` | rate_limited: too many step-up requests | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `verify_step_up_otp` | unauthorized | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `verify_step_up_otp` | invalid_or_expired_challenge | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `verify_step_up_otp` | password_not_verified_first | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `verify_step_up_otp` | max_attempts_exceeded | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `verify_step_up_otp` | invalid_otp | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| `preserve_catalog_marketing_term_authorship` | created_by é imutável em catalog_marketing_terms | `supabase/migrations/20261014151000_harden_catalog_marketing_authorship.sql` |
+| `set_custom_kit_pinned` | Autenticação obrigatória. | `supabase/migrations/20261118130400_pin_custom_kit_atomically.sql` |
+| `set_custom_kit_pinned` | Kit não encontrado. | `supabase/migrations/20261118130400_pin_custom_kit_atomically.sql` |
+| `set_custom_kit_pinned` | Kit fora do escopo do usuário. | `supabase/migrations/20261118130400_pin_custom_kit_atomically.sql` |
+| `tg_pa_budget_entries_immutable` | O livro de verba é imutável; registre um evento de estorno ou ajuste. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
+| `tg_pa_budget_entries_competencia_aberta` | Competência %/% fechada; movimentos de verba estão bloqueados. | `supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql` |
+| `validate_scheduled_report_email` | email_to must match your registered email address | `supabase/migrations/20261122210000_allow_worker_deactivate_revoked_report.sql` |
+| `tg_pa_budget_respects_cooperativa_ceiling` | A soma das verbas dos PAs (R$ %) passaria do teto da cooperativa (R$ %) em %/%; ajuste o teto ou reduza a verba de outro PA. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
+| `tg_pa_budget_respects_cooperativa_ceiling` | As verbas desta competencia ultrapassam o teto da cooperativa. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
+| `tg_cooperativa_budget_not_below_distributed` | O teto da cooperativa (R$ %) ficaria abaixo do ja distribuido aos PAs (R$ %) em %/%. Reduza as verbas dos PAs antes de baixar o teto. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
+| `tg_cooperativa_budget_not_below_distributed` | O teto informado fica abaixo do ja distribuido nesta competencia. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
+| `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia levaria as verbas da cooperativa de destino a R$ % em %/%, acima do teto de R$ %. Ajuste o teto do destino ou reduza a verba do PA. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
+| `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia de PA ultrapassa o teto da cooperativa de destino. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
+| `register_sicoob_clean_document` | O registro exige o verificador interno. | `supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql` |
+| `register_sicoob_clean_document` | Ator sem acesso ao pedido. | `supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql` |
+| `register_sicoob_clean_document` | Evidência de inspeção inválida. | `supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql` |
+| `register_sicoob_clean_document` | Tipo detectado, finalidade e caminho final divergem. | `supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql` |
+| `register_sicoob_clean_document` | Os objetos de quarentena e promoção não correspondem à evidência. | `supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql` |
+| `record_ai_workflow_run` | status invalido: % | `supabase/migrations/20261207010000_workflows_ia_persistidos.sql` |
+| `record_ai_workflow_run` | sem permissao para registrar execucao deste workflow | `supabase/migrations/20261207010000_workflows_ia_persistidos.sql` |
+| `process_export_queue_v3` | process_export_queue_v3 foi desativada (DB-34): nao gera arquivo. Use a edge process-batch-export. | `supabase/migrations/20261207180000_desativar_export_queue_v3.sql` |
+| `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql` |
+| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql` |
+| `validate_quote_real_discount` | Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente. | `supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql` |
+| `registrar_test_suite_run` | test_type invalido: % | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | results deve ser um objeto JSON | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | metadata deve ser um objeto JSON | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | payload acima de 64 KB | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | payload com credencial recusado | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `webhook_configs_limite_de_destinos` | limite de 30 destinos de notificação atingido | `supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql` |
+| `set_component_media_cover` | componente e midia sao obrigatorios | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
+| `set_component_media_cover` | midia de imagem nao encontrada neste componente | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
+| `reconciliar_estrutura_legada` | acesso negado | `supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql` |
+| `review_art_attachment` | status de revisão inválido: % | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
+| `review_art_attachment` | arte % não encontrada | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
+| `review_art_attachment` | esta arte não está vinculada a um item de proposta | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
+| `review_art_attachment` | sem permissão para revisar esta arte | `supabase/migrations/20261212230000_plb18_art_item_version_approval.sql` |
 | `sicoob_budget_close_blockers` | Sem permissao para conferir os bloqueios da verba do PA %. | `supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/schema-baseline.sql` |
@@ -964,6 +1007,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `execute_role_migration_batch` | label is required | `supabase/schema-baseline.sql` |
 | `execute_role_migration_batch` | reason is required (min 5 chars) | `supabase/schema-baseline.sql` |
 | `execute_role_migration_batch` | invalid operation: % | `supabase/schema-baseline.sql` |
+| `finish_inbound_webhook_event` | Resultado inválido para evento de entrada: % | `supabase/schema-baseline.sql` |
 | `finish_scheduled_notification` | Resultado de entrega invalido. | `supabase/schema-baseline.sql` |
 | `finish_scheduled_notification` | Codigo de erro invalido. | `supabase/schema-baseline.sql` |
 | `finish_sicoob_approval_delivery` | Resultado de entrega inválido. | `supabase/schema-baseline.sql` |
@@ -1000,6 +1044,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pa_budget_apply_state` | Competência %/% fechada; não é possível movimentar verba. | `supabase/schema-baseline.sql` |
 | `pa_budget_apply_state` | Saldo insuficiente na competência %/%: disponível %, solicitado %. | `supabase/schema-baseline.sql` |
 | `pa_budget_close_competence` | Apenas admin ou gestor de compras do PA pode fechar competência. | `supabase/schema-baseline.sql` |
+| `pa_budget_close_competence` | Competência %/% não pode ser encerrada: %. | `supabase/schema-baseline.sql` |
 | `pa_budget_close_competence` | Verba do PA % na competência %/% não existe. | `supabase/schema-baseline.sql` |
 | `pa_budget_id_for_order` | Sem permissao para consultar a verba do pedido %. | `supabase/schema-baseline.sql` |
 | `pa_budget_move_order` | Sem permissao para movimentar a verba do pedido %. | `supabase/schema-baseline.sql` |
@@ -1012,93 +1057,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pa_budget_replace_allocations` | Centro de custo % nao pertence a cooperativa do pedido. | `supabase/schema-baseline.sql` |
 | `pa_budget_validate_allocations` | Rateio do pedido % soma %, mas o pedido vale %. | `supabase/schema-baseline.sql` |
 | `pa_budget_validate_allocations` | Rateio do pedido % esta em % por cento; precisa fechar em 100. | `supabase/schema-baseline.sql` |
-| `preserve_catalog_marketing_term_authorship` | created_by é imutável em catalog_marketing_terms | `supabase/schema-baseline.sql` |
-| `preserve_sicoob_artwork_requirement` | A exigência de arte de um pedido personalizado não pode ser removida. | `supabase/schema-baseline.sql` |
-| `prevent_critical_deletion` | Registros históricos não podem ser removidos por usuários não-administradores. | `supabase/schema-baseline.sql` |
-| `prevent_profile_role_change` | Only admins can change the role field on profiles | `supabase/schema-baseline.sql` |
-| `prevent_role_self_update` | Only admins can change roles | `supabase/schema-baseline.sql` |
-| `process_export_queue_v3` | process_export_queue_v3 foi desativada (DB-34): nao gera arquivo. Use a edge process-batch-export. | `supabase/schema-baseline.sql` |
-| `provision_qa_accounts` | provision_qa_accounts foi desativada (DB-33): use a Edge Function sicoob-seed-qa, que provisiona contas QA de verdade. | `supabase/schema-baseline.sql` |
-| `reconcile_sicoob_approval_delivery` | Reconciliação inválida. | `supabase/schema-baseline.sql` |
-| `reconcile_sicoob_approval_delivery` | Entrega não encontrada. | `supabase/schema-baseline.sql` |
-| `reconcile_sicoob_approval_delivery` | A entrega não está disponível para reconciliação. | `supabase/schema-baseline.sql` |
-| `reconcile_sicoob_approval_delivery` | Já existe geração posterior para esta entrega. | `supabase/schema-baseline.sql` |
-| `reconcile_sicoob_approval_delivery` | A solicitação não está mais pendente. | `supabase/schema-baseline.sql` |
-| `reconcile_sicoob_approval_delivery` | A configuração do destino não está ativa. | `supabase/schema-baseline.sql` |
-| `reconciliar_estrutura_legada` | acesso negado | `supabase/schema-baseline.sql` |
-| `record_ai_workflow_run` | status invalido: % | `supabase/schema-baseline.sql` |
-| `record_ai_workflow_run` | sem permissao para registrar execucao deste workflow | `supabase/schema-baseline.sql` |
-| `record_dev_route_telemetry` | invalid event_type: % | `supabase/schema-baseline.sql` |
-| `record_dev_route_telemetry` | blocked_path required | `supabase/schema-baseline.sql` |
-| `register_sicoob_clean_document` | O registro exige o verificador interno. | `supabase/schema-baseline.sql` |
-| `register_sicoob_clean_document` | Ator sem acesso ao pedido. | `supabase/schema-baseline.sql` |
-| `register_sicoob_clean_document` | Evidência de inspeção inválida. | `supabase/schema-baseline.sql` |
-| `register_sicoob_clean_document` | Tipo detectado, finalidade e caminho final divergem. | `supabase/schema-baseline.sql` |
-| `register_sicoob_clean_document` | Os objetos de quarentena e promoção não correspondem à evidência. | `supabase/schema-baseline.sql` |
-| `registrar_test_suite_run` | test_type invalido: % | `supabase/schema-baseline.sql` |
-| `registrar_test_suite_run` | results deve ser um objeto JSON | `supabase/schema-baseline.sql` |
-| `registrar_test_suite_run` | metadata deve ser um objeto JSON | `supabase/schema-baseline.sql` |
-| `registrar_test_suite_run` | payload acima de 64 KB | `supabase/schema-baseline.sql` |
-| `registrar_test_suite_run` | payload com credencial recusado | `supabase/schema-baseline.sql` |
-| `repair_ownership_orphans` | repair_ownership_orphans: acesso negado | `supabase/schema-baseline.sql` |
-| `repair_ownership_orphans` | repair_ownership_orphans: nenhum relatório encontrado | `supabase/schema-baseline.sql` |
-| `request_step_up_challenge` | unauthorized: no session | `supabase/schema-baseline.sql` |
-| `request_step_up_challenge` | forbidden: dev role required | `supabase/schema-baseline.sql` |
-| `request_step_up_challenge` | rate_limited: too many step-up requests | `supabase/schema-baseline.sql` |
-| `reset_optimization_queue` | forbidden | `supabase/schema-baseline.sql` |
-| `retry_own_sicoob_export_job` | authentication_required | `supabase/schema-baseline.sql` |
-| `retry_own_sicoob_export_job` | export_job_not_retryable | `supabase/schema-baseline.sql` |
-| `review_art_attachment` | status de revisão inválido: % | `supabase/schema-baseline.sql` |
-| `review_art_attachment` | arte % não encontrada | `supabase/schema-baseline.sql` |
-| `review_art_attachment` | esta arte não está vinculada a um item de proposta | `supabase/schema-baseline.sql` |
-| `review_art_attachment` | sem permissão para revisar esta arte | `supabase/schema-baseline.sql` |
-| `rotate_quote_approval_evidence_key` | Nome de versão de chave inválido. | `supabase/schema-baseline.sql` |
-| `rotate_quote_approval_evidence_key` | A nova chave não existe no Vault ou é curta. | `supabase/schema-baseline.sql` |
-| `rotate_quote_approval_evidence_key` | Esta versão de chave já foi registrada. | `supabase/schema-baseline.sql` |
-| `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/schema-baseline.sql` |
-| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/schema-baseline.sql` |
-| `seed_qa_scenario` | seed_qa_scenario foi desativada (DB-33): use a Edge Function sicoob-seed-qa, que grava de verdade. | `supabase/schema-baseline.sql` |
-| `set_component_media_cover` | componente e midia sao obrigatorios | `supabase/schema-baseline.sql` |
-| `set_component_media_cover` | midia de imagem nao encontrada neste componente | `supabase/schema-baseline.sql` |
-| `set_connection_failure_window_minutes` | forbidden: admin role required | `supabase/schema-baseline.sql` |
-| `set_connection_failure_window_minutes` | invalid window: must be one of 0, 15, 30, 60, 120, 240 minutes | `supabase/schema-baseline.sql` |
-| `set_connections_auto_test_interval` | forbidden: admin role required | `supabase/schema-baseline.sql` |
-| `set_connections_auto_test_interval` | invalid interval: must be one of 5, 10, 15, 30, 60, 120, 240 minutes | `supabase/schema-baseline.sql` |
-| `set_connections_auto_test_interval` | cron job connections-auto-test not found | `supabase/schema-baseline.sql` |
-| `set_custom_kit_pinned` | Autenticação obrigatória. | `supabase/schema-baseline.sql` |
-| `set_custom_kit_pinned` | Kit não encontrado. | `supabase/schema-baseline.sql` |
-| `set_custom_kit_pinned` | Kit fora do escopo do usuário. | `supabase/schema-baseline.sql` |
-| `submit_signed_quote_response` | Dados da assinatura inválidos. | `supabase/schema-baseline.sql` |
-| `tg_cooperativa_budget_not_below_distributed` | O teto da cooperativa (R$ %) ficaria abaixo do ja distribuido aos PAs (R$ %) em %/%. Reduza as verbas dos PAs antes de baixar o teto. | `supabase/schema-baseline.sql` |
-| `tg_cooperativa_budget_not_below_distributed` | O teto informado fica abaixo do ja distribuido nesta competencia. | `supabase/schema-baseline.sql` |
-| `tg_pa_budget_entries_competencia_aberta` | Competência %/% fechada; movimentos de verba estão bloqueados. | `supabase/schema-baseline.sql` |
-| `tg_pa_budget_entries_immutable` | O livro de verba é imutável; registre um evento de estorno ou ajuste. | `supabase/schema-baseline.sql` |
-| `tg_pa_budget_respects_cooperativa_ceiling` | A soma das verbas dos PAs (R$ %) passaria do teto da cooperativa (R$ %) em %/%; ajuste o teto ou reduza a verba de outro PA. | `supabase/schema-baseline.sql` |
-| `tg_pa_budget_respects_cooperativa_ceiling` | As verbas desta competencia ultrapassam o teto da cooperativa. | `supabase/schema-baseline.sql` |
-| `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia levaria as verbas da cooperativa de destino a R$ % em %/%, acima do teto de R$ %. Ajuste o teto do destino ou reduza a verba do PA. | `supabase/schema-baseline.sql` |
-| `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia de PA ultrapassa o teto da cooperativa de destino. | `supabase/schema-baseline.sql` |
-| `validate_discount_approval_status` | Invalid discount approval status: % | `supabase/schema-baseline.sql` |
-| `validate_ip_access_control` | Invalid list_type: must be allow or block | `supabase/schema-baseline.sql` |
-| `validate_main_order_status_transition` | Transição de status inválida no workflow: de % para % | `supabase/schema-baseline.sql` |
-| `validate_order_fulfillment_transition` | Transição de fulfillment inválida: % -> % | `supabase/schema-baseline.sql` |
-| `validate_order_status` | Invalid fulfillment status: % | `supabase/schema-baseline.sql` |
-| `validate_quote_real_discount` | Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente. | `supabase/schema-baseline.sql` |
-| `validate_scheduled_report_email` | email_to must match your registered email address | `supabase/schema-baseline.sql` |
-| `validate_secret_rotation_action_type` | Invalid action_type: must be set or rotate | `supabase/schema-baseline.sql` |
-| `validate_sicoob_order_document` | A nota fiscal não possui inspeção limpa, íntegra e disponível. | `supabase/schema-baseline.sql` |
-| `validate_sicoob_order_document` | O comprovante não possui inspeção limpa, íntegra e disponível. | `supabase/schema-baseline.sql` |
-| `validate_status_fields` | Invalid quote status: % | `supabase/schema-baseline.sql` |
-| `validate_status_fields` | Invalid order status: % | `supabase/schema-baseline.sql` |
-| `validate_status_fields` | Invalid fulfillment status: % | `supabase/schema-baseline.sql` |
-| `validate_status_fields` | Invalid kit status: % | `supabase/schema-baseline.sql` |
-| `validate_status_fields` | Invalid kit status: % | `supabase/schema-baseline.sql` |
-| `validate_status_fields` | Invalid approval token status: % | `supabase/schema-baseline.sql` |
-| `verify_step_up_otp` | unauthorized | `supabase/schema-baseline.sql` |
-| `verify_step_up_otp` | invalid_or_expired_challenge | `supabase/schema-baseline.sql` |
-| `verify_step_up_otp` | password_not_verified_first | `supabase/schema-baseline.sql` |
-| `verify_step_up_otp` | max_attempts_exceeded | `supabase/schema-baseline.sql` |
-| `verify_step_up_otp` | invalid_otp | `supabase/schema-baseline.sql` |
-| `webhook_configs_limite_de_destinos` | limite de 30 destinos de notificação atingido | `supabase/schema-baseline.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1111,6 +1069,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `bitrix_deals` | `stage` | **livre (sem enum/CHECK)** |  |
 | `bitrix_sync_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `quotes` | `status` | **livre (sem enum/CHECK)** | `draft` |
+| `quotes` | `bitrix_sync_status` | `failed`, `pending`, `synced` | `pending` |
 | `products` | `stock_status` | **livre (sem enum/CHECK)** | `in_stock` |
 | `quote_approval_tokens` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `orders` | `status` | `aprovado_gestor`, `cancelado`, `concluido`, `em_producao`, `em_separacao`, `em_transporte`, `entregue`, `enviado_gestor`, `enviado_vendedor`, `rascunho` | `rascunho` |
@@ -1134,6 +1093,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `art_file_attachments` | `status` | `approved`, `pending_review`, `rejected`, `revision_requested` | `pending_review` |
 | `product_sync_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `external_connections` | `status` | `active`, `degraded`, `disabled`, `error`, `unconfigured` | `unconfigured` |
+| `inbound_webhook_events` | `handler_status` | `failed`, `handled`, `pending`, `skipped` |  |
 | `magic_up_campaigns` | `status` | **livre (sem enum/CHECK)** | `draft` |
 | `magic_up_public_shares` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `optimization_queue` | `status` | `blocked`, `done`, `failed`, `pending`, `running`, `skipped` | `pending` |
@@ -1152,7 +1112,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sicoob_order_history` | `new_status` | **livre (sem enum/CHECK)** |  |
 | `sicoob_approval_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
 | `sicoob_rls_audit_logs` | `status` | **livre (sem enum/CHECK)** |  |
-| `order_invoices` | `status` | `cancelled`, `issued`, `overdue`, `paid` | `issued` |
+| `order_invoices` | `status` | **livre (sem enum/CHECK)** | `active` |
+| `order_payments` | `payment_status` | **livre (sem enum/CHECK)** | `pending` |
 | `order_pilot_approvals` | `status` | `approved`, `pending`, `rejected`, `revision` | `pending` |
 | `order_logistics` | `delivery_status` | **livre (sem enum/CHECK)** | `pending` |
 | `logistics_tracking` | `status` | **livre (sem enum/CHECK)** |  |
@@ -1164,10 +1125,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `campaigns` | `status` | `active`, `completed`, `draft`, `paused` | `draft` |
 | `pontos_atendimento` | `state` | **livre (sem enum/CHECK)** |  |
 | `limit_increase_requests` | `status` | **livre (sem enum/CHECK)** | `pending` |
-| `qa_runs` | `status` | **livre (sem enum/CHECK)** | `running` |
-| `qa_releases` | `status` | `approved`, `pending`, `rejected`, `testing` | `pending` |
+| `qa_runs` | `status` | `blocked`, `fail`, `pass`, `running` |  |
+| `qa_releases` | `status` | **livre (sem enum/CHECK)** |  |
 | `qa_run_steps` | `step_name` | **livre (sem enum/CHECK)** |  |
-| `qa_run_steps` | `status` | `blocked`, `fail`, `pass`, `skipped` |  |
+| `qa_run_steps` | `status` | `blocked`, `fail`, `pass`, `pending` | `pending` |
 | `notification_digests` | `status` | `failed`, `pending`, `processing`, `sent` | `pending` |
 | `scheduled_notifications` | `status` | `cancelled`, `failed`, `scheduled`, `sending`, `sent`, `uncertain` | `scheduled` |
 | `notification_logs` | `status` | **livre (sem enum/CHECK)** |  |
@@ -1484,14 +1445,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `digested` | escreve | `supabase/functions/send-notification/index.ts` |
 | `status` | `disconnected` | compara | `src/hooks/useVoiceAgent.ts` |
 | `status` | `divergente` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
-| `status` | `done` | compara | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts` |
+| `status` | `done` | compara | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/components/newsletter/NewsletterSignupSection.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `status` | `down` | compara | `src/components/system/CloudStatusBanner.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/external-db/invoke.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>… +17 |
+| `status` | `duplicate` | compara | `src/components/newsletter/NewsletterSignupSection.tsx` |
 | `status` | `em_andamento` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx` |
 | `status` | `em_dia` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
 | `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
 | `status` | `erro` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx`<br>`src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts`<br>`supabase/functions/sincronizar-cadastros-externos/index.ts` |
-| `status` | `error` | compara, escreve | `src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx`<br>… +19 |
+| `status` | `error` | compara, escreve | `src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/newsletter/NewsletterSignupSection.tsx`<br>… +20 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
 | `status` | `expired` | compara, escreve | `src/components/admin/security/SuspiciousTokensPanel.tsx`<br>`src/components/admin/security/keys/McpKeyDetailsDrawer.tsx`<br>`src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/pdf/PropostaComercialTailwind.tsx`<br>… +5 |
 | `status` | `fail` | compara, escreve | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx`<br>`src/hooks/useConnectionsOverviewFilters.ts`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`supabase/functions/full-op-diagnostics/index.ts` |
@@ -1542,8 +1504,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pending_seller` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
 | `status` | `pr_aberta` | escreve | `supabase/functions/github-fix-config/index.ts` |
-| `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
-| … +166 linhas — lista completa em `context.json` | | | |
+| … +168 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1744,7 +1705,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FormatoVariante | plana \| cilindrica \| textil \| patch | `src/types/infrastructure/promobrind.ts` |
 | TipoIntegracao | api_spot \| api_rest \| manual | `src/types/infrastructure/promobrind.ts` |
 | OrderStatus | draft \| pending \| waiting_approval \| escalated_to_board \| confirmed \| logistic \| in_production \| in_separation \| in_transit \| delivered \| rejected \| completed \| cancelled | `src/types/sicoob/orders.ts` |
-| AuditEventType | CREATE \| UPDATE \| DELETE \| IMPORT \| EXPORT \| PUBLISH_CMS \| APPROVE_CHANGE \| REJECT_CHANGE \| SECURITY_CONFIG_CHANGE | `src/utils/adminAudit.ts` |
+| AuditEventType | CREATE \| UPDATE \| DELETE \| IMPORT \| EXPORT \| PUBLISH_CMS \| APPROVE_CHANGE \| REJECT_CHANGE \| SECURITY_CONFIG_CHANGE \| NEWSLETTER_SEND | `src/utils/adminAudit.ts` |
 | CdnVariant | public \| large \| medium \| card \| small \| thumbnail | `src/utils/image-utils.ts` |
 | ImageTypeCode | main \| gallery \| set \| logo \| ambient \| detail \| box \| pouch \| vitrine_pessoa \| vitrine_ambiente \| component \| location \| area \| mockup \| thumbnail \| product \| other | `src/utils/image-utils.ts` |
 | ESTADOS_BR | 'AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT', 'PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO', | `src/utils/masks.ts` |
@@ -2220,6 +2181,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `days` | type=number, min=1, max=365 | `src/components/favorites/ShareListDialog.tsx` |
 | `markup` | type=number, min=0, max=500, step=5 | `src/components/kit-builder/KitMarginSimulator.tsx` |
 | `kit-qty` | type=number, min=1 | `src/components/kit-builder/kit-summary/KitIdentificationCard.tsx` |
+| `newsletter-email` | type=email, required, max | `src/components/newsletter/NewsletterSignupSection.tsx` |
+| `newsletter-name` | max | `src/components/newsletter/NewsletterSignupSection.tsx` |
 | `pilot-mockup-url` | type=url | `src/components/orders/PilotApprovalPanel.tsx` |
 | `custom-qty` | type=number, min=minQuantity | `src/components/products/inline-price/QuantityCalculator.tsx` |
 | `custom-qty-col` | type=number, min=minQuantity | `src/components/products/inline-price/QuantityCalculator.tsx` |
@@ -2239,6 +2202,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `budget` | type=number | `src/pages/admin/AdminCampanhasPage.tsx` |
 | `start` | type=date | `src/pages/admin/AdminCampanhasPage.tsx` |
 | `end` | type=date | `src/pages/admin/AdminCampanhasPage.tsx` |
+| `newsletter-subject` | max | `src/pages/admin/AdminNewsletterPage.tsx` |
+| `newsletter-message` | max | `src/pages/admin/AdminNewsletterPage.tsx` |
 | `uf` | max | `src/pages/admin/AdminPAsPage.tsx` |
 | `exp` | type=datetime-local | `src/pages/admin/AdminSegurancaAcessoPage.tsx` |
 | `alcada` | type=number | `src/pages/admin/AdminSingularesPage.tsx` |
@@ -2293,11 +2258,11 @@ _nenhum item encontrado_
 |---|---|
 | `v_color_hierarchy` | `SELECT cg.id AS group_id, cg.name AS group_name, cg.slug AS group_slug, cg.hex_code AS group_hex, cg.sort_order AS group_sort, cv.id AS variation_id, cv.name AS variation_name, cv.slug AS variation_slug, cv.hex_code AS variation_hex, cv.sort_order AS variation_sort FROM color_groups cg LEFT JOIN col …` |
 | `v_product_novelties` | `SELECT n.id AS novelty_id, n.product_id, p.name AS product_name, p.sku AS product_sku, p.description AS product_description, p.price AS base_price, (p.images->0->>0)::TEXT AS product_image, n.supplier_id, n.supplier_code, n.supplier_product_code, p.supplier_name, p.category_id, p.category_name, n.de …` |
-| `v_full_scope_grants` | `SELECT sual.id AS audit_id, sual.created_at AS granted_at, sual.user_id AS granted_to_user_id, p.full_name AS granted_to_name, (public.audit_actor_email(sual.user_id))::character varying(255) AS granted_to_email, sual.action AS step_up_action, (sual.metadata ->> 'operation'::text) AS operation, ((su …` |
-| `sicoob_budget_audit` | `SELECT pb.pa_id, pa.nome AS pa_nome, pb.ano, pb.mes, pb.verba_total, pb.verba_consumida AS verba_registrada, COALESCE(sum(so.total_amount), (0)::numeric) AS verba_calculada_pedidos, (pb.verba_consumida - COALESCE(sum(so.total_amount), (0)::numeric)) AS discrepancia FROM ((public.pa_budgets pb JOIN p …` |
-| `v_sicoob_hierarchy` | `SELECT c.id AS central_id, c.name AS central_name, c.primary_color AS central_color, s.id AS singular_id, s.nome AS singular_name, s.codigo AS singular_code, s.sicoob_tema_id AS tema_id, t.name AS tema_name, pa.id AS pa_id, pa.nome AS pa_name, pa.codigo AS pa_code FROM (((public.sicoob_centrais c JO …` |
+| `v_full_scope_grants` | `SELECT sual.id AS audit_id, sual.created_at AS granted_at, sual.user_id AS granted_to_user_id, p.full_name AS granted_to_name, public.audit_actor_email(sual.user_id)::varchar(255) AS granted_to_email, sual.action AS step_up_action, (sual.metadata->>'operation') AS operation, (sual.metadata->>'key_id …` |
+| `sicoob_budget_audit` | `SELECT pb.pa_id, pa.nome as pa_nome, pb.ano, pb.mes, pb.verba_total, pb.verba_consumida as verba_registrada, COALESCE(SUM(so.total_amount), 0) as verba_calculada_pedidos, (pb.verba_consumida - COALESCE(SUM(so.total_amount), 0)) as discrepancia FROM public.pa_budgets pb JOIN public.postos_atendimento …` |
+| `v_sicoob_hierarchy` | `SELECT c.id as central_id, c.name as central_name, c.primary_color as central_color, s.id as singular_id, s.nome as singular_name, s.codigo as singular_code, s.sicoob_tema_id as tema_id, t.name as tema_name, pa.id as pa_id, pa.nome as pa_name, pa.codigo as pa_code FROM public.sicoob_centrais c JOIN …` |
 | `telemetry_query_performance` | `SELECT id, operation, table_name, duration_ms, severity, error_message, user_id, created_at FROM public.query_telemetry` |
-| `catalog_marketing_term_usage` | `SELECT term.id, term.category, term.slug, term.name, term.description, term.sort_order, count(mapping.product_id) AS product_count FROM (public.catalog_marketing_terms term LEFT JOIN public.catalog_product_marketing mapping ON ((mapping.term_id = term.id))) WHERE term.is_active GROUP BY term.id` |
+| `catalog_marketing_term_usage` | `SELECT term.id, term.category, term.slug, term.name, term.description, term.sort_order, count(mapping.product_id)::bigint AS product_count FROM public.catalog_marketing_terms AS term LEFT JOIN public.catalog_product_marketing AS mapping ON mapping.term_id = term.id WHERE term.is_active GROUP BY term …` |
 | `sicoob_order_settlement_audit` | `WITH faturamento AS ( SELECT i.order_id, SUM(COALESCE(i.amount, 0)) AS valor_faturado FROM public.sicoob_order_invoices i GROUP BY i.order_id ), pagamento AS ( SELECT p.order_id, SUM(CASE WHEN p.status = 'paid' THEN p.amount ELSE 0 END) AS valor_pago, SUM(CASE WHEN p.status IN ('pending', 'overdue') …` |
 | `sicoob_order_artwork_version_changes` | `SELECT cur.id, cur.order_id, cur.sicoob_order_item_id, cur.version, cur.status, cur.is_latest, cur.mockup_id, prev.id AS previous_id, prev.version AS previous_version, prev.status AS previous_status, prev.file_sha256 AS previous_file_sha256, prev.personalization_snapshot AS previous_personalization_ …` |
 
@@ -5466,7 +5431,7 @@ _nenhum item encontrado_
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
 | `STEP_UP_VERIFY_FUNCTION` | `"step-up-verify"` | `src/hooks/useStepUpAuth.ts` |
-| … +352 linhas — lista completa em `context.json` | | |
+| … +358 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5973,6 +5938,7 @@ _nenhum item encontrado_
 | seção de fontes truncada: ${sources.length} de ${sourcesLen} bytes | `scripts/check-edge-published-source.mjs` |
 | A proteção de profundidade de braces não bloqueou a entrada adversarial. | `scripts/check-npm-audit.mjs` |
 | Versão corrigida de braces não instalada: ${version} | `scripts/check-npm-audit.mjs` |
+| docs/secrets.md sem a secao  | `scripts/check-secrets-inventory.mjs` |
 | SMOKE_COVERAGE não encontrado em 20-all-features-smoke.spec.ts | `scripts/e2e-smoke-coverage-doc.mjs` |
 | Configuração obrigatória do destino E2E ausente. | `scripts/e2e-target.mjs` |
 | Credenciais E2E inválidas: as chaves publicável e privilegiada devem ser distintas. | `scripts/e2e-target.mjs` |
@@ -6227,8 +6193,7 @@ _nenhum item encontrado_
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| Falha ao atualizar cache | `src/components/admin/connections/RefreshFromDbButton.tsx` |
-| … +1214 linhas — lista completa em `context.json` | |
+| … +1219 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6340,7 +6305,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9017 testes em 1042 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9033 testes em 1045 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6644,7 +6609,7 @@ _nenhum item encontrado_
 | `tests/hooks/useUrlState.test.tsx` | 9 | useUrlState · retorna defaultValue quando param ausente · lê valor do param da URL · setValue atualiza para valor não-default … |
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
-| … +742 linhas — lista completa em `context.json` | | |
+| … +745 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6790,6 +6755,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/pages/PublicKitViewPage.tsx` |
 | `invoke(` | `src/pages/QuoteApprovalPage.tsx` |
 | `invoke(` | `src/pages/admin/AdminExternalDbPage.tsx` |
+| `invoke(` | `src/pages/admin/AdminNewsletterPage.tsx` |
 | `invoke(` | `src/pages/admin/DevChallengeExamplesPage.tsx` |
 | `invoke(` | `src/pages/admin/OwnershipAuditAdminPage.tsx` |
 | `invoke(` | `src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx` |
@@ -6992,6 +6958,7 @@ _nenhum item encontrado_
 | * Máximo de cores suportadas na área */ | `src/components/mockup/MultiAreaManager.tsx` |
 | Laser detection — must come before UV check since "Laser UV" exists | `src/components/mockup/techniqueColorUtils.ts` |
 | "uv" MUST be last — it's a substring of many technique names | `src/components/mockup/logo-editor/logoTechniqueFilters.ts` |
+| * Regra de negocio: e-mail unico. Reinscricao do mesmo endereco nao e erro para | `src/components/newsletter/NewsletterSignupSection.tsx` |
 | * BellBadge — apenas o ícone + contador de não lidas. | `src/components/notifications/NotificationDrawer.tsx` |
 | nem o título do drawer. Re-renderiza apenas quando `isRefetching` muda. | `src/components/notifications/NotificationDrawer.tsx` |
 | * DrawerHeaderTitle — título + contador "X novas". Depende apenas de | `src/components/notifications/NotificationDrawer.tsx` |
@@ -7155,5 +7122,4 @@ _nenhum item encontrado_
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
 | usuário (abrir, baixar PDF, compartilhar link) não pode ser interrompida. | `src/hooks/useQuoteAccessLog.ts` |
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
-| * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
-| … +566 linhas — lista completa em `context.json` | |
+| … +569 linhas — lista completa em `context.json` | |

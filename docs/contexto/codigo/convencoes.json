@@ -6,7 +6,7 @@
    "src/pages (147)"
   ],
   "componentes": [
-   "src/components (1060)",
+   "src/components (1061)",
    "src/pages (179)",
    "src/contexts (10)"
   ],
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (976)",
+   "tests/ (978)",
    "e2e/ (159)",
    "outro (64)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1252)"
+  ".tsx (1253)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)",
-   "fix(db): autoriza 78 migrations ja aplicadas que estavam fora da allowlist (#985)",
-   "fix(admin): validade de precos passa para AdminRoute (ADM-11, recupera #1023) (#1029)",
-   "chore(deps)(deps-dev): bump the development-all group with 3 updates (#1042)",
-   "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)"
+   "fix(edge): rate limit na pre-login-ip-check e guarda de CSP no cron (PLC-38/PLC-39) (#1048)",
+   "feat(adm03): newsletter no site e disparo por campanha (recupera #1037) (#1049)",
+   "fix(db): liga o gate de deriva do schema e reextrai o baseline (DB-01/PLC-24) (#1043)",
+   "chore(ci): recupera verificador do inventario de segredos (EDG-54) (#1046)",
+   "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

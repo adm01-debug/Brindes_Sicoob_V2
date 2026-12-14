@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 134,
+ "total": 135,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -357,6 +357,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-secrets-inventory.mjs",
+   "descricao": "* EDG-54: verificador do inventario de segredos.",
+   "linhas": 155,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-security-definer-acl.mjs",
    "descricao": "* check-security-definer-acl",
    "linhas": 119,
@@ -509,7 +520,7 @@
   {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 239,
+   "linhas": 242,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -580,7 +591,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2567,
+   "linhas": 2571,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -717,12 +728,14 @@
   {
    "arquivo": "scripts/db/dump-schema-baseline.mjs",
    "descricao": "* Baseline de schema do banco oficial, versionado no Git.",
-   "linhas": 156,
+   "linhas": 169,
    "env": [
     "SUPABASE_DB_URL"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "schema-baseline-drift.yml"
+   ],
    "orfao": false
   },
   {
@@ -1646,7 +1659,9 @@
    "npm_scripts": [
     "verify:csp-producao"
    ],
-   "workflows": [],
+   "workflows": [
+    "edge-published-drift.yml"
+   ],
    "orfao": false
   }
  ]

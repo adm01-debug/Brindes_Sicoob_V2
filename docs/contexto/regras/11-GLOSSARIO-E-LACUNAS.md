@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ffd8e2a81` · branch `main` · 2026-12-14 11:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `94932e85ed` · branch `main` · 2026-12-14 15:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -13,24 +13,24 @@
 | `access_security_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `admin_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_default` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2024` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2025` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m07` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m08` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m09` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m10` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m11` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2026_m12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2027_m01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2027_m02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
-| `admin_audit_log_y2027_m03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
+| `admin_audit_log_default` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2024` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2025` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m04` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m05` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m06` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m07` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m08` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m09` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m10` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m11` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2026_m12` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2027_m01` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2027_m02` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
+| `admin_audit_log_y2027_m03` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `admin_config_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `admin_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `ai_insights_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -111,7 +111,7 @@
 | `hardening_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `health_probe_runs` | EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos. | 7 colunas | migration |
 | `inbound_webhook_endpoints` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `inbound_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `inbound_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `industry_recommendation_products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `industry_recommendations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `integration_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -152,7 +152,7 @@
 | `optimization_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `optimization_queue_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `order_approval_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `order_audit_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `order_audit_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `order_comments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `order_consolidation_orders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `order_consolidations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -162,8 +162,8 @@
 | `order_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `order_logistics` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `order_logistics_tracking` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `order_payments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `order_pilot_approvals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `order_payments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `order_pilot_approvals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `order_template_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `order_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `orders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
@@ -212,8 +212,8 @@
 | `qa_release_evidences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `qa_releases` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `qa_rls_audits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `qa_run_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `qa_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `qa_run_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `qa_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `query_telemetry` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `quote_approval_evidence_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `quote_approval_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
@@ -226,7 +226,7 @@
 | `quote_number_counters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `quote_save_idempotency` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `quote_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
-| `quotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 60 colunas | migration |
+| `quotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 64 colunas | migration |
 | `rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `redis_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `request_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -287,7 +287,7 @@
 | `sicoob_performance_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_quote_reorder_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sicoob_reorder_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `sicoob_rls_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `sicoob_rls_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `sicoob_temas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `simulator_wizard_drafts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `sincronizacoes_execucoes` | DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino. | 10 colunas | migration |
@@ -335,6 +335,7 @@
 | status | valor `incoming` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/hooks/useVariantStock.ts`<br>`compara:src/types/stock.ts` |
 | status | valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/kit-builder/VolumeIndicator.tsx` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mockup/GeneratingOverlay.tsx`<br>`compara:src/components/orders/MultiLevelTracker.tsx`<br>`compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
+| status | valor `duplicate` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/newsletter/NewsletterSignupSection.tsx` |
 | status | valor `consolidated` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/ConsolidationHistoryColumn.tsx`<br>`compara:src/services/quoteConsolidationService.ts`<br>`escreve:src/services/quoteConsolidationService.ts` |
 | status | valor `saving` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `saved` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
@@ -358,7 +359,6 @@
 | status | valor `alert_sent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/error-monitor/index.ts` |
 | status | valor `tentativa` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/github-fix-config/index.ts` |
 | status | valor `pr_aberta` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/github-fix-config/index.ts` |
-| status | valor `synced` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/retry-quote-bitrix-sync/index.ts`<br>`escreve:supabase/functions/retry-quote-bitrix-sync/index.ts` |
 | status | valor `digested` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/send-notification/index.ts` |
 | status | valor `local_sem_ledger` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:tests/scenarios/migration-ledger.mjs` |
 | status | valor `nome_divergente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:tests/scenarios/migration-ledger.mjs` |
@@ -478,11 +478,16 @@
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `v_commemorative_dates_with_colors` usada no código não existe nas migrations/types do repo | `supabase/functions/commemorative-dates/index.ts` |
+| rls | `admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts` |
 | rls | `catalog_marketing_term_usage`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCatalogMarketing.ts` |
+| rls | `espelho_colaboradores`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `espelho_fornecedores`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `espelho_transportadoras`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | rls | `sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
 | rls | `sicoob_order_artwork_version_changes`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
 | rls | `sicoob_order_settlement_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
+| rls | `sincronizacoes_execucoes`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `v_full_scope_grants`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/admin/security/keys/audit/useFullScopeGrants.ts` |
 | rls | `v_sicoob_hierarchy`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/sicoob/HierarchyPath.tsx` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -547,6 +552,19 @@
 | segurança | função `soft_delete_record` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
 | segurança | função `restore_record` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
 | segurança | função `permanent_delete_record` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
+| segurança | função `search_records_rerank` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `sync_external_connections_from_credentials` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `request_step_up_challenge` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `verify_step_up_otp` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `validate_mcp_key` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `send_notification` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503151554_c98e739b-b86f-42f6-9afa-19f4c8243298.sql` |
+| segurança | função `qa_preflight_check` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `provision_qa_accounts` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
+| segurança | função `seed_qa_scenario` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
+| segurança | função `request_sicoob_order_approval` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `sicoob_current_actor_approval_authority` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `reorder_sicoob_quote_as_quote` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| segurança | função `reorder_sicoob_order_as_quote_legacy_20260927` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | webhook | edge function `magic-up-public-share` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/magic-up-public-share/index.ts` |
 | webhook | edge function `manage-users` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/manage-users/index.ts` |
 | webhook | edge function `sicoob-approval-reconciliation` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/sicoob-approval-reconciliation/index.ts` |
@@ -586,6 +604,8 @@
 - `sicoob_order_history.previous_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_order_history.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_rls_audit_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `order_invoices.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `order_payments.payment_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `order_logistics.delivery_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `logistics_tracking.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `order_consolidations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -594,7 +614,7 @@
 - `export_audit_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pontos_atendimento.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `limit_increase_requests.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `qa_runs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `qa_releases.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `qa_run_steps.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `notification_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
