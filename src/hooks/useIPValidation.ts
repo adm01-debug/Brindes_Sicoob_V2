@@ -139,22 +139,24 @@ export function useIPValidation() {
     failureReason?: string
   ): Promise<void> => {
     try {
-      const currentIP = await fetchCurrentIP();
-      
+      // O IP e o resultado são decididos pela edge (EXT-AUD10-07), nunca pelo navegador.
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+
       await supabase.functions.invoke('log-login-attempt', {
         body: {
           email,
           user_id: userId,
-          ip_address: currentIP || 'unknown',
           success,
           failure_reason: failureReason || null,
           user_agent: navigator.userAgent,
         },
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       });
     } catch (error) {
       console.error('Error logging login attempt:', error);
     }
-  }, [fetchCurrentIP]);
+  }, []);
 
   return {
     isValidating,

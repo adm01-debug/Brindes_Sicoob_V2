@@ -4,6 +4,7 @@ import { type User, type Session, type AuthChangeEvent } from "@supabase/supabas
 import { supabase, supabaseUrl } from "@/integrations/supabase/client";
 import { createClientLogger } from "@/lib/telemetry/structuredLogger";
 import { checkLoginAllowed, recordFailedAttempt, clearLoginAttempts } from "@/hooks/useLoginRateLimit";
+import { checkServerLoginLockout } from "@/lib/loginLockout";
 import { authDebug, authDebugError, summarizeSession, summarizeUser } from "@/lib/auth/auth-debug";
 import { getRandomGreeting, getHighestRole } from "@/lib/auth/auth-utils";
 import { useUserRoles } from "@/hooks/auth/useUserRoles";
@@ -328,6 +329,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const log = createClientLogger('auth.signIn', { base: { email_domain: email.split('@')[1] ?? 'unknown' } });
     log.info('start');
 
+    // Bloqueio durável no servidor: sobrevive à troca de aba/navegador.
+    const serverLockout = await checkServerLoginLockout(email);
+    if (serverLockout.locked) {
+      const minutes = Math.ceil(serverLockout.remainingSeconds / 60);
+      log.warn('rate_limited_server', { remaining_seconds: serverLockout.remainingSeconds });
+      return {
+        error: {
+          message: `Conta temporariamente bloqueada por excesso de tentativas. Tente novamente em ${minutes} minuto(s).`,
+          name: 'RateLimitError',
+          status: 429,
+        } as { message: string; name: string; status: number },
+      };
+    }
+
     // Client-side brute force protection
     const { allowed, remainingSeconds } = checkLoginAllowed(email);
     if (!allowed) {
@@ -366,18 +381,29 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       log.info('signin_ok');
     }
 
-    // Log attempt server-side (fire-and-forget) — propaga X-Request-Id
-    supabase.functions.invoke('log-login-attempt', {
-      body: {
-        email,
-        user_id: error ? null : undefined,
-        ip_address: 'client',
-        success: !error,
-        failure_reason: error?.message || null,
-        user_agent: navigator.userAgent,
-      },
-      headers: log.headers(),
-    }).catch(() => {});
+    // Log attempt server-side (fire-and-forget) — propaga X-Request-Id.
+    // O IP e o resultado são decididos pela edge; aqui só vai o que só o cliente sabe.
+    void (async () => {
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const token = sessionData.session?.access_token;
+        await supabase.functions.invoke('log-login-attempt', {
+          body: {
+            email,
+            user_id: error ? null : sessionData.session?.user.id ?? null,
+            success: !error,
+            failure_reason: error?.message || null,
+            user_agent: navigator.userAgent,
+          },
+          headers: {
+            ...log.headers(),
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        });
+      } catch {
+        // telemetria de login não pode quebrar o fluxo de entrada
+      }
+    })();
 
     return { error };
   };
