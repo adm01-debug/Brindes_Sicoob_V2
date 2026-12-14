@@ -1702,6 +1702,14 @@
       "reason": "Chamado direto pelo passo de build de .github/workflows/ci.yml (W027, PLC-08); sem dist/ compilado o dispatcher nao tem o que verificar."
     },
     {
+      "id": "legacy-check-realtime-coverage",
+      "kind": "legacy",
+      "files": ["scripts/qa/check-realtime-coverage.mjs"],
+      "manual": ["node", "scripts/qa/check-realtime-coverage.mjs"],
+      "triggers": ["manual"],
+      "reason": "Guarda de cobertura do Realtime (DB-25): cruza as assinaturas postgres_changes do codigo com scripts/qa/realtime-publication.json e sai != 0 quando ha tabela assinada e nao publicada. Exige o dump da publicacao real, entao roda a mao e no job de contratos; nao tem alias em package.json porque nao e suite de teste. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "helper-db-performance-audit",
       "kind": "helper",
       "files": ["scripts/db-performance-audit.lib.mjs"],
