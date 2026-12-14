@@ -4,6 +4,11 @@
 import type { Json, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import type { Quote, QuoteItem } from './quoteTypes';
 
+// PLB-13/SIC-031: `quotes.campaign_id` existe no banco desde a migration
+// 20261213030000, mas ainda não está nos tipos gerados do Supabase.
+export type QuotesInsertComCampanha = TablesInsert<'quotes'> & { campaign_id?: string | null };
+export type QuotesUpdateComCampanha = TablesUpdate<'quotes'> & { campaign_id?: string | null };
+
 const emptyToNull = (value: string | null | undefined): string | null => value || null;
 const numberOr = (value: number | null | undefined, fallback: number): number => value ?? fallback;
 const nullableNumber = (value: number | null | undefined): number | null => value ?? null;
@@ -111,7 +116,7 @@ export function buildInsertPayload(
   userId: string,
   orgId: string | null,
   totals: { subtotal: number; discountAmount: number; total: number; totalCost: number },
-): TablesInsert<'quotes'> {
+): QuotesInsertComCampanha {
   return {
     client_id: emptyToNull(quote.client_id),
     client_name: emptyToNull(quote.client_name),
@@ -134,14 +139,15 @@ export function buildInsertPayload(
     notes: emptyToNull(quote.notes),
     internal_notes: emptyToNull(quote.internal_notes),
     valid_until: emptyToNull(quote.valid_until),
+    campaign_id: emptyToNull(quote.campaign_id),
   };
 }
 
 export function buildUpdatePayload(
   quote: Partial<Quote>,
   totals: { subtotal: number; discountAmount: number; total: number; totalCost: number },
-): TablesUpdate<'quotes'> {
-  const payload: TablesUpdate<'quotes'> = {
+): QuotesUpdateComCampanha {
+  const payload: QuotesUpdateComCampanha = {
     client_id: emptyToNull(quote.client_id),
     client_name: emptyToNull(quote.client_name),
     client_email: emptyToNull(quote.client_email),
@@ -163,6 +169,12 @@ export function buildUpdatePayload(
     valid_until: emptyToNull(quote.valid_until),
     updated_at: new Date().toISOString(),
   };
+
+  // Só toca na campanha quando o editor a enviou: chamadores que não a
+  // conhecem (`sicoob-reorder`, nova versão) preservam o vínculo existente.
+  if (quote.campaign_id !== undefined) {
+    payload.campaign_id = emptyToNull(quote.campaign_id);
+  }
 
   if (quote.row_version !== undefined) {
     payload.row_version = quote.row_version + 1;
