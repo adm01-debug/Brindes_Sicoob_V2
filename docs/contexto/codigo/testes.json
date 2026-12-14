@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1256,
+ "total": 1257,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
   "qa": 53,
-  "unit": 1018
+  "unit": 1019
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 972
+   "arquivos": 973
   },
   {
    "padrao": "e2e/",
@@ -2265,6 +2265,15 @@
    "linhas": 27,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/lib/notifications/log-status.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/admin/optimization-queue-no-fake-done.test.ts",
@@ -11637,6 +11646,7 @@
   "src/lib/notification-template-render.ts": 1,
   "src/lib/notification-webhooks.ts": 2,
   "src/lib/notifications-metrics.ts": 8,
+  "src/lib/notifications/log-status.ts": 1,
   "src/lib/orders/purchasing-sla.ts": 1,
   "src/lib/overlay.ts": 1,
   "src/lib/pdf/whitelabel-comparison.ts": 1,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be8a184c1bb99e14b4fde0eb7cb5d8f6c2011c26",
+  "commit": "285796c6f7d0ee4ad0a51eb6364f6979ba91e26b",
   "branch": "main",
-  "data_commit": "2026-12-14T03:12:18-03:00",
+  "data_commit": "2026-12-14T03:52:26-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "285796c",
+    "data": "2026-12-14",
+    "assunto": "fix(adm28): taxa omnichannel conta o vocabulario real de notification_logs (#1025)"
+   },
    {
     "sha": "be8a184",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "312a3f6",
     "data": "2026-12-13",
     "assunto": "chore(docs): fecha o PLB-18 e marca DB-01/PLC-24 como decisao do dono (#993)"
-   },
-   {
-    "sha": "462f441",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): fecha EDG-41 e DOC-05 com medicao no banco de producao (#992)"
    }
   ],
-  "arquivos_mudados_7d": 1372,
+  "arquivos_mudados_7d": 1374,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6031,
-  "arquivos_codigo": 3743,
-  "linhas_codigo": 581032,
+  "arquivos_total": 6033,
+  "arquivos_codigo": 3745,
+  "linhas_codigo": 581128,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 136,
-  "modulos": 148,
+  "modulos": 149,
   "componentes": 1250,
   "hooks": 437,
   "edge_functions": 116,
   "tabelas": 318,
   "migrations": 721,
   "cron_jobs": 48,
-  "testes": 1256,
+  "testes": 1257,
   "workflows": 21,
   "scripts": 132,
   "docs_md": 1004
@@ -832,7 +832,7 @@
   },
   "src/components": {
    "arquivos": 1198,
-   "linhas": 182088
+   "linhas": 182094
   },
   "src/constants": {
    "arquivos": 3,
@@ -855,8 +855,8 @@
    "linhas": 14461
   },
   "src/lib": {
-   "arquivos": 195,
-   "linhas": 25578
+   "arquivos": 196,
+   "linhas": 25610
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -919,8 +919,8 @@
    "linhas": 123
   },
   "tests/admin": {
-   "arquivos": 15,
-   "linhas": 2536
+   "arquivos": 16,
+   "linhas": 2594
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,

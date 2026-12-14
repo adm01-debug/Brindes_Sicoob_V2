@@ -7719,7 +7719,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/useNotificationOmnichannel.ts"
+   "src/hooks/useNotificationOmnichannel.ts",
+   "src/lib/notifications/log-status.ts"
   ],
   "src/components/settings/NotificationPreferences.tsx": [
    "src/components/settings/NotificationOmnichannelPanel.tsx",

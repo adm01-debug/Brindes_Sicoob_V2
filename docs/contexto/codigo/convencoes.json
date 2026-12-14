@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (195)",
+   "src/lib (196)",
    "src/services (40)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (972)",
+   "tests/ (973)",
    "e2e/ (159)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(adm28): taxa omnichannel conta o vocabulario real de notification_logs (#1025)",
    "fix(testes): cenario de artefatos ignora imports ESM das edges desativadas (#1024)",
    "feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)",
    "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)",
-   "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)",
-   "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)"
+   "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

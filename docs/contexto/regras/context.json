@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be8a184c1bb99e14b4fde0eb7cb5d8f6c2011c26",
+  "sha": "285796c6f7d0ee4ad0a51eb6364f6979ba91e26b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 06:48 UTC",
-  "files_total": 6030,
-  "code_files": 4508,
-  "code_lines": 658134
+  "generated_at": "2026-12-14 07:07 UTC",
+  "files_total": 6032,
+  "code_files": 4510,
+  "code_lines": 658230
  },
  "version": "1.3.2",
- "facts_hash": "e1e42a3181fd1487",
+ "facts_hash": "5ebf1c8054c0494d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,7 +407,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1798,
+   ".ts": 1800,
    ".tsx": 1677,
    ".sql": 817,
    ".mjs": 175,
@@ -73186,7 +73186,7 @@
      "mark_all_notifications_read",
      "mark_notification_read"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -83282,7 +83282,7 @@
   {
    "module": "src/components",
    "files": 1198,
-   "lines": 182088,
+   "lines": 182094,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83939,8 +83939,8 @@
   },
   {
    "module": "src/lib",
-   "files": 195,
-   "lines": 25578,
+   "files": 196,
+   "lines": 25610,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -85188,8 +85188,8 @@
   },
   {
    "module": "tests",
-   "files": 996,
-   "lines": 119776,
+   "files": 997,
+   "lines": 119834,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85300,6 +85300,7 @@
     "tests/admin/admin-route-contract.test.ts",
     "tests/admin/aschild-nesting-checker.test.ts",
     "tests/admin/omnichannel-success-rate-real.test.ts",
+    "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
     "tests/admin/optimization-queue-no-fake-done.test.ts",
     "tests/admin/react-warning-guard-sanity.test.ts",
     "tests/admin/reduced-app-navigation.test.tsx",
@@ -85355,8 +85356,7 @@
     "tests/components/PriceFreshnessBadge.colorAndIcon.test.tsx",
     "tests/components/PriceFreshnessBadge.colorMatrix.test.tsx",
     "tests/components/PriceFreshnessBadge.confirmation-and-tooltip.test.tsx",
-    "tests/components/PriceFreshnessBadge.copyAssertions.test.tsx",
-    "tests/components/PriceFreshnessBadge.invalid-dates.test.tsx"
+    "tests/components/PriceFreshnessBadge.copyAssertions.test.tsx"
    ]
   }
  ],
@@ -94684,6 +94684,11 @@
     "file": "src/lib/navigation/restricted-routes.ts",
     "name": "ADMIN_ONLY_ROUTE_PREFIXES",
     "values": "\"/admin/usuarios\", \"/admin/cadastros\", \"/admin/sicoob\","
+   },
+   {
+    "file": "src/lib/notifications/log-status.ts",
+    "name": "DELIVERED_LOG_STATUSES",
+    "values": "\"success\", \"sent\", \"delivered\""
    },
    {
     "file": "src/lib/personalization/adapters/schema-detection.ts",
@@ -127844,24 +127849,6 @@
    {
     "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
     "field": "status",
-    "value": "sent",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
-    "field": "status",
-    "value": "delivered",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
-    "field": "status",
     "value": "scheduled",
     "kind": "compara"
    },
@@ -127905,12 +127892,6 @@
     "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
     "field": "status",
     "value": "sent",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
-    "field": "status",
-    "value": "success",
     "kind": "compara"
    },
    {
@@ -148032,6 +148013,34 @@
    {
     "file": "tests/admin/omnichannel-success-rate-real.test.ts",
     "name": "avisa quando nao ha envio registrado em vez de inventar numero"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    "name": "taxa omnichannel cobre o vocabulario real de notification_logs"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    "name": "conta os status gravados pelas edges"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    "name": "mantem "
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    "name": "calcula a taxa com a mistura real de envios e falhas"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    "name": "nao inventa numero quando nenhum envio foi registrado"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    "name": "ignora status que nao representam tentativa de entrega"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    "name": "tolera caixa e espacos do provedor"
    },
    {
     "file": "tests/admin/optimization-queue-no-fake-done.test.ts",
@@ -205819,7 +205828,6 @@
       "compara:src/components/admin/connections/FailedDeliveriesPanel.tsx",
       "compara:src/components/admin/security/keys/audit/McpAuditRow.tsx",
       "compara:src/components/kit-builder/VolumeIndicator.tsx",
-      "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
       "compara:src/components/workflows/WorkflowCanvas.tsx",
       "compara:src/hooks/useAiUsage.ts",
       "compara:src/pages/admin/RLSAuditPage.tsx",
@@ -206137,7 +206145,6 @@
      ],
      "delivered": [
       "compara:src/components/common/StatusTimeline.tsx",
-      "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
       "compara:src/pages/sicoob/LogisticsReportPage.tsx",
       "compara:src/services/sicoob/logisticsReportService.ts",
       "escreve:supabase/functions/semantic-search/index.ts"
@@ -253279,26 +253286,11 @@
   },
   "src/components/settings/NotificationOmnichannelPanel.tsx": {
    "path": "src/components/settings/NotificationOmnichannelPanel.tsx",
-   "lines": 121,
+   "lines": 127,
    "exports": [
     "function NotificationOmnichannelPanel"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "sent",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "delivered",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
     {
      "field": "status",
      "value": "scheduled",
@@ -253337,11 +253329,6 @@
     {
      "field": "status",
      "value": "sent",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "success",
      "kind": "compara"
     }
    ]
@@ -271805,6 +271792,24 @@
      "body": "if (isDevOnlyPath(pathname)) return opts.isDev; if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev; return true;"
     }
    ]
+  },
+  "src/lib/notifications/log-status.ts": {
+   "path": "src/lib/notifications/log-status.ts",
+   "lines": 32,
+   "exports": [
+    "const DELIVERED_LOG_STATUSES",
+    "function isDeliveredLogStatus",
+    "function isFailedLogStatus",
+    "interface NotificationLogLike",
+    "function notificationSuccessRate"
+   ],
+   "enums": [
+    {
+     "name": "DELIVERED_LOG_STATUSES",
+     "values": "\"success\", \"sent\", \"delivered\""
+    }
+   ],
+   "doc": "ADM-28: valores de `notification_logs.status` gravados pelas edges. `send-notification` e `process-queue` gravam `success`/`failed`/`error`; `dispatch-notification-queue` repassa o status da entrega (`sent`, `failed`). O painel ja comparou com `delivered`, que nenhuma edge grava — por isso a taxa ap …"
   },
   "src/lib/orders/purchasing-sla.ts": {
    "path": "src/lib/orders/purchasing-sla.ts",
@@ -301750,6 +301755,20 @@
     "avisa quando nao ha envio registrado em vez de inventar numero"
    ]
   },
+  "tests/admin/omnichannel-success-rate-vocabulario.test.ts": {
+   "path": "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "taxa omnichannel cobre o vocabulario real de notification_logs",
+    "conta os status gravados pelas edges",
+    "mantem ",
+    "calcula a taxa com a mistura real de envios e falhas",
+    "nao inventa numero quando nenhum envio foi registrado",
+    "ignora status que nao representam tentativa de entrega",
+    "tolera caixa e espacos do provedor"
+   ]
+  },
   "tests/admin/optimization-queue-no-fake-done.test.ts": {
    "path": "tests/admin/optimization-queue-no-fake-done.test.ts",
    "lines": 34,
@@ -319911,10 +319930,21 @@
   }
  },
  "git": {
-  "sha": "be8a184c1bb99e14b4fde0eb7cb5d8f6c2011c26",
+  "sha": "285796c6f7d0ee4ad0a51eb6364f6979ba91e26b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "285796c",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(adm28): taxa omnichannel conta o vocabulario real de notification_logs (#1025)",
+    "files": [
+     "src/components/settings/NotificationOmnichannelPanel.tsx",
+     "src/lib/notifications/log-status.ts",
+     "tests/admin/omnichannel-success-rate-vocabulario.test.ts"
+    ]
+   },
    {
     "sha": "be8a184",
     "date": "2026-12-14",
@@ -320304,21 +320334,6 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
      "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql"
     ]
-   },
-   {
-    "sha": "aac1740",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "infra(ci): pular a suíte pesada em PR que só mexe em documentação (#977)",
-    "files": [
-     ".github/workflows/bundle-check.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/e2e.yml",
-     ".github/workflows/lighthouse.yml",
-     ".github/workflows/sicoob-ci.yml",
-     "scripts/automation.config.json",
-     "scripts/ci/escopo-codigo.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -320331,11 +320346,11 @@
     3
    ],
    [
-    "scripts/automation.config.json",
-    3
+    "src/components/layout/SidebarReorganized.tsx",
+    2
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
+    "scripts/automation.config.json",
     2
    ],
    [
@@ -320345,6 +320360,18 @@
    [
     "src/pages/admin/AdminTelemetriaPage.tsx",
     2
+   ],
+   [
+    "src/components/settings/NotificationOmnichannelPanel.tsx",
+    1
+   ],
+   [
+    "src/lib/notifications/log-status.ts",
+    1
+   ],
+   [
+    "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
+    1
    ],
    [
     "tests/scenarios/artefatos-e-redirecionamentos.mjs",
@@ -320388,18 +320415,6 @@
    ],
    [
     "tests/components/admin/userServiceCargoColaborador.test.ts",
-    1
-   ],
-   [
-    "src/components/layout/sidebar/SidebarNavGroup.tsx",
-    1
-   ],
-   [
-    "src/components/quote/QuickQuoteFAB.tsx",
-    1
-   ],
-   [
-    "src/constants/onboarding.ts",
     1
    ]
   ]

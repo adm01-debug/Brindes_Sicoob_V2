@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be8a184c1b` · branch `main` · 2026-12-14 06:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `285796c6f7` · branch `main` · 2026-12-14 07:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1476,7 +1476,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `current` | compara | `src/components/mockup/GeneratingOverlay.tsx`<br>`src/components/orders/MultiLevelTracker.tsx`<br>`src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
 | `status` | `deactivated` | compara, escreve | `src/hooks/useScheduledReports.ts`<br>`supabase/functions/process-scheduled-reports/manual-send.ts`<br>`supabase/functions/send-scheduled-reports/report-eligibility.ts` |
 | `status` | `degraded` | compara | `src/components/admin/telemetry/AppHealthDashboard.tsx`<br>`src/lib/external-db/invoke.ts` |
-| `status` | `delivered` | compara, escreve | `src/components/common/StatusTimeline.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/pages/sicoob/LogisticsReportPage.tsx`<br>`src/services/sicoob/logisticsReportService.ts`<br>`supabase/functions/semantic-search/index.ts` |
+| `status` | `delivered` | compara, escreve | `src/components/common/StatusTimeline.tsx`<br>`src/pages/sicoob/LogisticsReportPage.tsx`<br>`src/services/sicoob/logisticsReportService.ts`<br>`supabase/functions/semantic-search/index.ts` |
 | `status` | `denied` | compara, escreve, filtra | `src/components/admin/security/keys/audit/McpAuditRow.tsx`<br>`src/components/admin/security/keys/audit/useStepUpAttempts.ts`<br>`supabase/functions/mcp-keys-issue/index.ts`<br>`supabase/functions/mcp-keys-revoke/index.ts`<br>`supabase/functions/mcp-keys-rotate/index.ts`<br>… +3 |
 | `status` | `destructive` | compara | `src/components/kit-builder/VolumeIndicator.tsx` |
 | `status` | `digested` | escreve | `supabase/functions/send-notification/index.ts` |
@@ -1689,6 +1689,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | KNOWN_SCOPES | "quotes:read", "orders:read", "crm:read", "products:read", "code:read", "code:write", "*", | `src/lib/mcp/scopes.ts` |
 | DEV_ONLY_ROUTE_PREFIXES | "/admin/telemetria", "/admin/conexoes", "/admin/seguranca", "/admin/seguranca-acesso", "/admin/workflows", "/admin/prompts-ia", "/admin/validade-precos", "/admin/rate-limit", "/admin/login-attempts", "/admin/status", "/admin/rbac-rotas", "/admin/qa", | `src/lib/navigation/restricted-routes.ts` |
 | ADMIN_ONLY_ROUTE_PREFIXES | "/admin/usuarios", "/admin/cadastros", "/admin/sicoob", | `src/lib/navigation/restricted-routes.ts` |
+| DELIVERED_LOG_STATUSES | "success", "sent", "delivered" | `src/lib/notifications/log-status.ts` |
 | PriceSchemaVersion | v5.9-nested \| v6.x-flat \| v7-new \| unknown | `src/lib/personalization/adapters/schema-detection.ts` |
 | RouteRole | public \| authenticated \| admin \| dev \| gestor_compras \| gerente_pa \| vendedor | `src/lib/rbac/route-matrix.ts` |
 | RouteGuard | public \| ProtectedRoute \| AdminRoute \| DevRoute \| SicoobRoute | `src/lib/rbac/route-matrix.ts` |
@@ -6335,7 +6336,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8988 testes em 1038 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8995 testes em 1039 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6639,7 +6640,7 @@ _nenhum item encontrado_
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
-| … +738 linhas — lista completa em `context.json` | | |
+| … +739 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
