@@ -5,7 +5,6 @@ import { parseBodyWithSchema } from "../_shared/zod-validate.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -110,10 +109,6 @@ Deno.serve(async (req) => {
   const log = createStructuredLogger({ fn: 'quote-sync', requestId, req });
 
   if (req.method === "OPTIONS") {
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "quote-sync", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
     return new Response(null, { headers: getCorsHeaders(req) });
   }
 

@@ -19,31 +19,8 @@ import { useNavigationStore } from '@/stores/useNavigationStore';
  * esse dado comercial ficava no `localStorage` da máquina compartilhada para o
  * vendedor seguinte — exatamente o que o comentário acima diz que o logout tem
  * de impedir.
- *
- * A varredura é por prefixo porque o rascunho é chaveado por ATOR (usuário e
- * unidade), não por uma lista fixa. Chaves por ator que caem aqui:
- *
- * - `mockup_draft_v1_<userId>_<draftKey>` — cliente, produto, técnica e áreas
- *   de personalização (`src/hooks/useMockupDraft.ts:36`).
- * - `search-history:<escopo>` — termos buscados, com nomes de cliente
- *   (`src/hooks/useSearch.ts:9`).
- * - `simulator_wizard_session` — produto, quantidade e personalizações do
- *   simulador (`src/hooks/simulator/useWizardPersistence.ts:7`).
- * - `voice-command-history` / `voice_command_history` — ditados do vendedor.
- * - `simulator_preferences` — preferências de apuração.
- *
- * Sem eles, o vendedor seguinte na mesma máquina lê o que o anterior estava
- * orçando antes de qualquer clique.
  */
-export const SENSITIVE_LOCAL_STORAGE_PREFIXES = [
-  'autosave_',
-  'mockup_draft_v1_',
-  'search-history',
-  'simulator_wizard_session',
-  'voice-command-history',
-  'voice_command_history',
-  'simulator_preferences',
-] as const;
+export const SENSITIVE_LOCAL_STORAGE_PREFIXES = ['autosave_'] as const;
 
 export const SENSITIVE_LOCAL_STORAGE_KEYS = [
   'product-favorites',

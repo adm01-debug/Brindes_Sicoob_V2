@@ -59,8 +59,5 @@
     "cron_retencao_configurado": true,
     "rollback_nao_deixa_entrega_orfa": true,
     "falha_ao_enfileirar_reverte_solicitacao": true
-  },
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:45:42+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-outbox-669f6ba157)"
+  }
 }

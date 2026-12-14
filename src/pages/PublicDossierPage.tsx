@@ -126,7 +126,7 @@ export default function PublicDossierPage() {
           clientName={payload.clientName}
         />
         <ClientVsIndustryComparison clientId={payload.clientId} ramoAtividade={payload.ramoAtividade} />
-        <ClientSeasonalityHeatmap clientId={payload.clientId} ramoAtividade={payload.ramoAtividade} shareToken={token} />
+        <ClientSeasonalityHeatmap clientId={payload.clientId} ramoAtividade={payload.ramoAtividade} />
       </main>
 
       <footer className="border-t bg-card mt-8">
