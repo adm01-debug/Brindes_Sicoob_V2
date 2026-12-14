@@ -4,7 +4,8 @@ import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 // Generates AI-powered insights for the Market Intelligence dashboard.
 // v2: server-side cache, structured logging, telemetry, quota check, smart empty state.
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
-import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
+import { authErrorResponse } from "../_shared/auth.ts";
+import { authorize } from "../_shared/authorize.ts";
 import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
 
 const FUNCTION_NAME = "market-intelligence-insights";
@@ -231,14 +232,20 @@ Deno.serve(async (req) => {
 
   let userId: string | null = null;
   try {
-    const auth = await authenticateRequest(req);
-    userId = auth.userId;
+    // aggregateData roda no client de servico (ignora RLS) e soma quotes/orders
+    // de toda a plataforma: sem restricao, qualquer usuario logado de qualquer
+    // cooperativa via faturamento, pedidos e conversao globais. authorize()
+    // devolve 401/403 ja formatado e valida o papel tambem no servidor.
+    const auth = await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
+    if (!auth.ok) return auth.response;
+    userId = auth.user.id;
+    const serviceClient = auth.supabaseAdmin;
     const body = (await req.json().catch(() => ({}))) as RequestBody;
     const cacheKey = await buildCacheKey(body);
 
     // 1) Cache lookup (skip if forceRefresh)
     if (!body.forceRefresh) {
-      const { data: cached } = await auth.localServiceClient
+      const { data: cached } = await serviceClient
         .from("ai_insights_cache")
         .select("payload, created_at, expires_at")
         .eq("user_id", userId)
@@ -248,7 +255,7 @@ Deno.serve(async (req) => {
         .maybeSingle();
       if (cached?.payload) {
         log("info", "cache_hit", { user_id: userId, cache_key: cacheKey, duration_ms: Date.now() - t0 });
-        await auth.localServiceClient.from("ai_usage_events").insert({
+        await serviceClient.from("ai_usage_events").insert({
           user_id: userId,
           function_name: FUNCTION_NAME,
           event_type: "cache_hit",
@@ -262,7 +269,7 @@ Deno.serve(async (req) => {
     }
 
     // 2) Quota check
-    const { data: quota } = await auth.localServiceClient.rpc("check_ai_quota", { _user_id: userId });
+    const { data: quota } = await serviceClient.rpc("check_ai_quota", { _user_id: userId });
     if (quota && quota.allowed === false) {
       log("warn", "quota_exceeded", { user_id: userId, used: quota.used, limit: quota.limit });
       return new Response(
@@ -275,7 +282,7 @@ Deno.serve(async (req) => {
     }
 
     // 3) Aggregate data
-    const summary = await aggregateData(auth.localServiceClient, body);
+    const summary = await aggregateData(serviceClient, body);
 
     // 4) Smart empty state
     if (summary.current.orders === 0 && summary.current.quotes === 0) {
@@ -380,7 +387,7 @@ Deno.serve(async (req) => {
     const totalDuration = Date.now() - t0;
     const expiresAt = new Date(Date.now() + CACHE_TTL_MS).toISOString();
     await Promise.all([
-      auth.localServiceClient.from("ai_insights_cache").upsert(
+      serviceClient.from("ai_insights_cache").upsert(
         {
           user_id: userId,
           function_name: FUNCTION_NAME,
@@ -395,7 +402,7 @@ Deno.serve(async (req) => {
         },
         { onConflict: "user_id,function_name,cache_key" },
       ),
-      auth.localServiceClient.from("ai_usage_events").insert({
+      serviceClient.from("ai_usage_events").insert({
         user_id: userId,
         function_name: FUNCTION_NAME,
         event_type: body.forceRefresh ? "regenerate" : "generate",

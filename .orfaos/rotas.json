@@ -1,0 +1,1217 @@
+{
+ "total": 147,
+ "sem_link": [
+  {
+   "path": "/dev/challenge-examples",
+   "file": "src/routes/config/admin.ts:146",
+   "referencias": []
+  },
+  {
+   "path": "/sicoob/qa/preflight",
+   "file": "src/routes/config/dev.ts:9",
+   "referencias": []
+  },
+  {
+   "path": "/approve/:token",
+   "file": "src/routes/config/public.ts:45",
+   "referencias": []
+  },
+  {
+   "path": "/dossie/:token",
+   "file": "src/routes/config/public.ts:61",
+   "referencias": []
+  },
+  {
+   "path": "/public/colecao/:token",
+   "file": "src/routes/config/public.ts:73",
+   "referencias": []
+  },
+  {
+   "path": "/public/orcamento/:token/aprovacao",
+   "file": "src/routes/config/public.ts:77",
+   "referencias": []
+  },
+  {
+   "path": "/public/kit/:token",
+   "file": "src/routes/config/public.ts:81",
+   "referencias": []
+  },
+  {
+   "path": "/public/comparativo/:token",
+   "file": "src/routes/config/public.ts:85",
+   "referencias": []
+  },
+  {
+   "path": "/public/dossie/:token",
+   "file": "src/routes/config/public.ts:89",
+   "referencias": []
+  },
+  {
+   "path": "/public/favoritos/:token",
+   "file": "src/routes/config/public.ts:93",
+   "referencias": []
+  }
+ ],
+ "todas": [
+  {
+   "path": "/admin/sicoob",
+   "file": "src/routes/config/admin.ts:10",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:304"
+   ]
+  },
+  {
+   "path": "/admin/sicoob/notificacoes",
+   "file": "src/routes/config/admin.ts:14",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:308"
+   ]
+  },
+  {
+   "path": "/admin/notificacoes",
+   "file": "src/routes/config/admin.ts:18",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:311"
+   ]
+  },
+  {
+   "path": "/admin/usuarios",
+   "file": "src/routes/config/admin.ts:22",
+   "referencias": [
+    "src/App.tsx:141",
+    "src/components/access/DevAccessDeniedPage.tsx:65",
+    "src/components/admin/DiscountApprovalHeaderBadge.tsx:65",
+    "src/components/common/spotlight/SpotlightItems.ts:60",
+    "src/components/layout/SidebarReorganized.tsx:287"
+   ]
+  },
+  {
+   "path": "/admin/cadastros",
+   "file": "src/routes/config/admin.ts:26",
+   "referencias": [
+    "src/components/command/commandActions.tsx:137",
+    "src/components/common/spotlight/SpotlightItems.ts:61",
+    "src/components/layout/SidebarReorganized.tsx:315",
+    "src/components/layout/SidebarReorganized.tsx:318",
+    "src/components/layout/SidebarReorganized.tsx:319"
+   ]
+  },
+  {
+   "path": "/admin/cadastros/produtos/novo",
+   "file": "src/routes/config/admin.ts:30",
+   "referencias": [
+    "src/pages/admin/AdminCadastrosPage.tsx:68",
+    "src/pages/admin/AdminProductFormPage.tsx:260"
+   ]
+  },
+  {
+   "path": "/admin/cadastros/produtos/:id",
+   "file": "src/routes/config/admin.ts:34",
+   "referencias": [
+    "src/components/admin/ProductsManager.tsx:74",
+    "src/pages/admin/AdminCadastrosPage.tsx:68",
+    "src/pages/admin/AdminProductFormPage.tsx:216",
+    "src/pages/admin/AdminProductFormPage.tsx:260"
+   ]
+  },
+  {
+   "path": "/admin/categories",
+   "file": "src/routes/config/admin.ts:38",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:322"
+   ]
+  },
+  {
+   "path": "/admin/qualidade-catalogo",
+   "file": "src/routes/config/admin.ts:42",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:326"
+   ]
+  },
+  {
+   "path": "/admin/qualidade/suites",
+   "file": "src/routes/config/admin.ts:46",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:418"
+   ]
+  },
+  {
+   "path": "/admin/centrais",
+   "file": "src/routes/config/admin.ts:50",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:339",
+    "src/pages/admin/AdminEstruturaLegadaPage.tsx:19"
+   ]
+  },
+  {
+   "path": "/admin/singulares",
+   "file": "src/routes/config/admin.ts:54",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:340",
+    "src/pages/admin/AdminEstruturaLegadaPage.tsx:20"
+   ]
+  },
+  {
+   "path": "/admin/pas",
+   "file": "src/routes/config/admin.ts:58",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:341",
+    "src/pages/admin/AdminEstruturaLegadaPage.tsx:21",
+    "src/pages/admin/AdminSingularesPage.tsx:214",
+    "src/pages/admin/AdminSingularesPage.tsx:217"
+   ]
+  },
+  {
+   "path": "/admin/estrutura-legada",
+   "file": "src/routes/config/admin.ts:62",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:342"
+   ]
+  },
+  {
+   "path": "/admin/cooperativas",
+   "file": "src/routes/config/admin.ts:66",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:343"
+   ]
+  },
+  {
+   "path": "/admin/cms",
+   "file": "src/routes/config/admin.ts:70",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:354"
+   ]
+  },
+  {
+   "path": "/admin/newsletter",
+   "file": "src/routes/config/admin.ts:74",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:352",
+    "src/components/layout/SidebarReorganized.tsx:798"
+   ]
+  },
+  {
+   "path": "/admin/campanhas",
+   "file": "src/routes/config/admin.ts:78",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:353"
+   ]
+  },
+  {
+   "path": "/admin/verbas",
+   "file": "src/routes/config/admin.ts:82",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:362"
+   ]
+  },
+  {
+   "path": "/admin/validade-precos",
+   "file": "src/routes/config/admin.ts:90",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:328",
+    "src/components/products/PriceFreshnessThresholdEditor.tsx:162"
+   ]
+  },
+  {
+   "path": "/admin/limites-desconto",
+   "file": "src/routes/config/admin.ts:94",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:450"
+   ]
+  },
+  {
+   "path": "/admin/permissoes",
+   "file": "src/routes/config/admin.ts:98",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:465"
+   ]
+  },
+  {
+   "path": "/admin/roles",
+   "file": "src/routes/config/admin.ts:102",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:466"
+   ]
+  },
+  {
+   "path": "/admin/role-permissoes",
+   "file": "src/routes/config/admin.ts:106",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:467",
+    "src/pages/RolesPage.tsx:36"
+   ]
+  },
+  {
+   "path": "/admin/video-variantes",
+   "file": "src/routes/config/admin.ts:110",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:330"
+   ]
+  },
+  {
+   "path": "/admin/kit-templates",
+   "file": "src/routes/config/admin.ts:114",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:451"
+   ]
+  },
+  {
+   "path": "/admin/usuarios/promover",
+   "file": "src/routes/config/admin.ts:118",
+   "referencias": [
+    "src/pages/admin/AdminUsuariosPage.tsx:371"
+   ]
+  },
+  {
+   "path": "/admin/auditoria",
+   "file": "src/routes/config/admin.ts:122",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:434"
+   ]
+  },
+  {
+   "path": "/admin/business",
+   "file": "src/routes/config/admin.ts:126",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:457"
+   ]
+  },
+  {
+   "path": "/admin/kit-templates/metricas",
+   "file": "src/routes/config/admin.ts:130",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:455",
+    "src/pages/admin/KitTemplatesAdminPage.tsx:102"
+   ]
+  },
+  {
+   "path": "/admin/auditoria/evidencias",
+   "file": "src/routes/config/admin.ts:134",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:435",
+    "src/pages/admin/AdminAuditPage.tsx:232"
+   ]
+  },
+  {
+   "path": "/admin/qa/run/:id",
+   "file": "src/routes/config/admin.ts:138",
+   "referencias": [
+    "src/pages/admin/qa/PreflightPage.tsx:174"
+   ]
+  },
+  {
+   "path": "/admin/auditoria/enterprise",
+   "file": "src/routes/config/admin.ts:142",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:436"
+   ]
+  },
+  {
+   "path": "/dev/challenge-examples",
+   "file": "src/routes/config/admin.ts:146",
+   "referencias": []
+  },
+  {
+   "path": "/sicoob/qa/preflight",
+   "file": "src/routes/config/dev.ts:9",
+   "referencias": []
+  },
+  {
+   "path": "/admin/telemetria",
+   "file": "src/routes/config/dev.ts:11",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:63",
+    "src/components/layout/SidebarReorganized.tsx:364"
+   ]
+  },
+  {
+   "path": "/admin/performance",
+   "file": "src/routes/config/dev.ts:15",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:377"
+   ]
+  },
+  {
+   "path": "/admin/seguranca",
+   "file": "src/routes/config/dev.ts:19",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:65",
+    "src/components/layout/SidebarReorganized.tsx:365",
+    "src/pages/admin/AdminMigracaoPapeisPage.tsx:34",
+    "src/pages/admin/AdminSegurancaChavesPage.tsx:41",
+    "src/pages/admin/RlsDenialsAdminPage.tsx:307"
+   ]
+  },
+  {
+   "path": "/admin/seguranca-acesso",
+   "file": "src/routes/config/dev.ts:23",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:366"
+   ]
+  },
+  {
+   "path": "/admin/conexoes",
+   "file": "src/routes/config/dev.ts:27",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:64",
+    "src/components/layout/SidebarReorganized.tsx:367",
+    "src/pages/admin/notificacoes/CanaisTab.tsx:71"
+   ]
+  },
+  {
+   "path": "/admin/conexoes/status",
+   "file": "src/routes/config/dev.ts:31",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:407"
+   ]
+  },
+  {
+   "path": "/admin/external-db",
+   "file": "src/routes/config/dev.ts:35",
+   "referencias": [
+    "src/components/admin/connections/ConnectionDetailsDialog.tsx:280",
+    "src/components/admin/connections/SupabaseConnectionsTab.tsx:328",
+    "src/components/layout/SidebarReorganized.tsx:397"
+   ]
+  },
+  {
+   "path": "/external-db-test",
+   "file": "src/routes/config/dev.ts:39",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:401"
+   ]
+  },
+  {
+   "path": "/admin/prompts-ia",
+   "file": "src/routes/config/dev.ts:43",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:368"
+   ]
+  },
+  {
+   "path": "/admin/workflows",
+   "file": "src/routes/config/dev.ts:47",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:66",
+    "src/components/layout/SidebarReorganized.tsx:369"
+   ]
+  },
+  {
+   "path": "/admin/rbac-rotas",
+   "file": "src/routes/config/dev.ts:51",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:67",
+    "src/components/layout/SidebarReorganized.tsx:370"
+   ]
+  },
+  {
+   "path": "/admin/qa/preflight",
+   "file": "src/routes/config/dev.ts:56",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:421",
+    "src/pages/admin/qa/QARunDetailPage.tsx:256"
+   ]
+  },
+  {
+   "path": "/admin/qa/laboratorio",
+   "file": "src/routes/config/dev.ts:60",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:413"
+   ]
+  },
+  {
+   "path": "/admin/qa/release-evidences",
+   "file": "src/routes/config/dev.ts:64",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:425"
+   ]
+  },
+  {
+   "path": "/admin/seguranca/rls",
+   "file": "src/routes/config/dev.ts:68",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:428"
+   ]
+  },
+  {
+   "path": "/admin/seguranca/chaves",
+   "file": "src/routes/config/dev.ts:72",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:477"
+   ]
+  },
+  {
+   "path": "/admin/seguranca/migracao-papeis",
+   "file": "src/routes/config/dev.ts:76",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:471"
+   ]
+  },
+  {
+   "path": "/admin/rate-limit",
+   "file": "src/routes/config/dev.ts:80",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:388"
+   ]
+  },
+  {
+   "path": "/admin/login-attempts",
+   "file": "src/routes/config/dev.ts:84",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:394"
+   ]
+  },
+  {
+   "path": "/admin/consumo-ia",
+   "file": "src/routes/config/dev.ts:88",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:378"
+   ]
+  },
+  {
+   "path": "/admin/rls-denials",
+   "file": "src/routes/config/dev.ts:92",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:382"
+   ]
+  },
+  {
+   "path": "/admin/auditoria-propriedade",
+   "file": "src/routes/config/dev.ts:96",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:440"
+   ]
+  },
+  {
+   "path": "/status",
+   "file": "src/routes/config/dev.ts:100",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:376"
+   ]
+  },
+  {
+   "path": "/loja",
+   "file": "src/routes/config/products.ts:10",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:233",
+    "src/pages/sicoob/StorePage.tsx:253"
+   ]
+  },
+  {
+   "path": "/produtos",
+   "file": "src/routes/config/products.ts:14",
+   "referencias": [
+    "src/components/orders/OrderEmptyState.tsx:32",
+    "src/components/search/useGlobalSearch.ts:725",
+    "src/pages/SellerCartsPage.tsx:448"
+   ]
+  },
+  {
+   "path": "/produto/:id",
+   "file": "src/routes/config/products.ts:18",
+   "referencias": [
+    "src/components/bi/BIProductCard.tsx:94",
+    "src/components/catalog/CatalogContent.tsx:149",
+    "src/components/catalog/CatalogContent.tsx:195",
+    "src/components/catalog/CatalogContent.tsx:230",
+    "src/components/collections/CollectionsEmptyStateSmart.tsx:64"
+   ]
+  },
+  {
+   "path": "/novidades",
+   "file": "src/routes/config/products.ts:22",
+   "referencias": [
+    "src/components/command/commandActions.tsx:115",
+    "src/components/layout/SidebarReorganized.tsx:235"
+   ]
+  },
+  {
+   "path": "/filtros",
+   "file": "src/routes/config/products.ts:26",
+   "referencias": [
+    "src/components/command/commandActions.tsx:105",
+    "src/components/command/commandActions.tsx:157",
+    "src/components/command/commandActions.tsx:177",
+    "src/components/dashboard/UpcomingDatesWidget.tsx:33",
+    "src/components/dashboard/UpcomingDatesWidget.tsx:111"
+   ]
+  },
+  {
+   "path": "/colecoes",
+   "file": "src/routes/config/products.ts:30",
+   "referencias": [
+    "src/components/command/commandActions.tsx:147",
+    "src/components/common/spotlight/SpotlightItems.ts:46",
+    "src/components/layout/SidebarReorganized.tsx:237",
+    "src/components/mobile/SmartMobileNav.tsx:33",
+    "src/components/search/useGlobalSearch.ts:584"
+   ]
+  },
+  {
+   "path": "/colecoes/:id",
+   "file": "src/routes/config/products.ts:34",
+   "referencias": [
+    "src/components/command/commandActions.tsx:147",
+    "src/components/common/spotlight/SpotlightItems.ts:46",
+    "src/components/layout/SidebarReorganized.tsx:237",
+    "src/components/mobile/SmartMobileNav.tsx:33",
+    "src/components/search/useGlobalSearch.ts:584"
+   ]
+  },
+  {
+   "path": "/estoque",
+   "file": "src/routes/config/products.ts:38",
+   "referencias": [
+    "src/components/command/commandActions.tsx:167",
+    "src/components/layout/SidebarReorganized.tsx:238"
+   ]
+  },
+  {
+   "path": "/favoritos",
+   "file": "src/routes/config/products.ts:42",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:49",
+    "src/components/layout/Header.tsx:114",
+    "src/components/layout/Header.tsx:119",
+    "src/components/layout/SidebarReorganized.tsx:239",
+    "src/components/mobile/SmartMobileNav.tsx:30"
+   ]
+  },
+  {
+   "path": "/comparar",
+   "file": "src/routes/config/products.ts:46",
+   "referencias": [
+    "src/components/command/commandActions.tsx:83",
+    "src/components/common/spotlight/SpotlightItems.ts:51",
+    "src/components/compare/FloatingCompareBar.tsx:151",
+    "src/components/layout/Header.tsx:114",
+    "src/components/layout/Header.tsx:119"
+   ]
+  },
+  {
+   "path": "/reposicao",
+   "file": "src/routes/config/products.ts:50",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:236"
+   ]
+  },
+  {
+   "path": "/meus-kits",
+   "file": "src/routes/config/products.ts:54",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:47",
+    "src/components/dashboard/RecentKitsWidget.tsx:49",
+    "src/components/kit-builder/KitBuilderHeader.tsx:103",
+    "src/components/search/useGlobalSearch.ts:607",
+    "src/hooks/useGlobalShortcuts.ts:59"
+   ]
+  },
+  {
+   "path": "/mockups/historico",
+   "file": "src/routes/config/products.ts:58",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:251",
+    "src/components/search/useGlobalSearch.ts:630"
+   ]
+  },
+  {
+   "path": "/tendencias",
+   "file": "src/routes/config/products.ts:62",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:58",
+    "src/components/intelligence/SavedViewsManager.tsx:80",
+    "src/components/layout/SidebarReorganized.tsx:272",
+    "src/constants/onboarding.ts:93"
+   ]
+  },
+  {
+   "path": "/inteligencia-comercial",
+   "file": "src/routes/config/products.ts:66",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:56",
+    "src/components/layout/SidebarReorganized.tsx:270"
+   ]
+  },
+  {
+   "path": "/ferramentas/bi",
+   "file": "src/routes/config/products.ts:70",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:271",
+    "src/hooks/bi/useSeasonalPeakNotifications.ts:73",
+    "src/pages/ClientComparatorPage.tsx:52",
+    "src/pages/QuoteBuilderPage.tsx:97"
+   ]
+  },
+  {
+   "path": "/ferramentas/bi/comparar",
+   "file": "src/routes/config/products.ts:74",
+   "referencias": [
+    "src/pages/BusinessIntelligencePage.tsx:80"
+   ]
+  },
+  {
+   "path": "/dropbox",
+   "file": "src/routes/config/products.ts:78",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:260"
+   ]
+  },
+  {
+   "path": "/loja-demo",
+   "file": "src/routes/config/public.ts:12",
+   "referencias": [
+    "src/pages/Auth.tsx:414",
+    "src/pages/sicoob/StorefrontDemoPage.tsx:199"
+   ]
+  },
+  {
+   "path": "/demonstracao",
+   "file": "src/routes/config/public.ts:16",
+   "referencias": [
+    "src/pages/sicoob/StorefrontDemoPage.tsx:215"
+   ]
+  },
+  {
+   "path": "/login",
+   "file": "src/routes/config/public.ts:21",
+   "referencias": [
+    "src/components/layout/AdminRoute.tsx:89",
+    "src/components/layout/DevRoute.tsx:94",
+    "src/components/layout/Header.tsx:86",
+    "src/components/layout/ProtectedRoute.tsx:64",
+    "src/components/layout/SicoobRoute.tsx:38"
+   ]
+  },
+  {
+   "path": "/reset-password",
+   "file": "src/routes/config/public.ts:25",
+   "referencias": [
+    "src/hooks/usePasswordResetRequests.ts:69"
+   ]
+  },
+  {
+   "path": "/convite/:token",
+   "file": "src/routes/config/public.ts:29",
+   "referencias": [
+    "src/pages/sicoob/SicoobInvitationsPage.tsx:166"
+   ]
+  },
+  {
+   "path": "/verificacao/:id",
+   "file": "src/routes/config/public.ts:33",
+   "referencias": [
+    "src/components/pdf/proposal/ProposalFooter.tsx:36"
+   ]
+  },
+  {
+   "path": "/sso/callback",
+   "file": "src/routes/config/public.ts:37",
+   "referencias": [
+    "src/components/auth/GoogleLoginButton.tsx:93"
+   ]
+  },
+  {
+   "path": "/colecao-publica/:token",
+   "file": "src/routes/config/public.ts:41",
+   "referencias": [
+    "src/components/collections/ShareCollectionDialog.tsx:43",
+    "src/components/collections/ShareCollectionDialog.tsx:67"
+   ]
+  },
+  {
+   "path": "/approve/:token",
+   "file": "src/routes/config/public.ts:45",
+   "referencias": []
+  },
+  {
+   "path": "/proposta/:token",
+   "file": "src/routes/config/public.ts:49",
+   "referencias": [
+    "src/components/quotes/QuoteApprovalLinkCard.tsx:93",
+    "src/components/quotes/QuoteShareDialog.tsx:25",
+    "src/hooks/useQuoteApproval.ts:25"
+   ]
+  },
+  {
+   "path": "/kit/:token",
+   "file": "src/routes/config/public.ts:53",
+   "referencias": [
+    "src/components/kit-builder/KitShareLinkDialog.tsx:178",
+    "src/hooks/useKitShare.ts:116"
+   ]
+  },
+  {
+   "path": "/comparar-publica/:token",
+   "file": "src/routes/config/public.ts:57",
+   "referencias": [
+    "src/components/compare/ShareComparisonDialog.tsx:59"
+   ]
+  },
+  {
+   "path": "/dossie/:token",
+   "file": "src/routes/config/public.ts:61",
+   "referencias": []
+  },
+  {
+   "path": "/lista-publica/:token",
+   "file": "src/routes/config/public.ts:65",
+   "referencias": [
+    "src/components/favorites/ShareListDialog.tsx:26"
+   ]
+  },
+  {
+   "path": "/magic-up-publico/:token",
+   "file": "src/routes/config/public.ts:69",
+   "referencias": [
+    "src/services/magic-up/magicUpCollaborationService.ts:70"
+   ]
+  },
+  {
+   "path": "/public/colecao/:token",
+   "file": "src/routes/config/public.ts:73",
+   "referencias": []
+  },
+  {
+   "path": "/public/orcamento/:token/aprovacao",
+   "file": "src/routes/config/public.ts:77",
+   "referencias": []
+  },
+  {
+   "path": "/public/kit/:token",
+   "file": "src/routes/config/public.ts:81",
+   "referencias": []
+  },
+  {
+   "path": "/public/comparativo/:token",
+   "file": "src/routes/config/public.ts:85",
+   "referencias": []
+  },
+  {
+   "path": "/public/dossie/:token",
+   "file": "src/routes/config/public.ts:89",
+   "referencias": []
+  },
+  {
+   "path": "/public/favoritos/:token",
+   "file": "src/routes/config/public.ts:93",
+   "referencias": []
+  },
+  {
+   "path": "/orcamentos",
+   "file": "src/routes/config/quotes.ts:10",
+   "referencias": [
+    "src/components/admin/DiscountManagementPanel.tsx:621",
+    "src/components/command/commandActions.tsx:127",
+    "src/components/common/spotlight/SpotlightItems.ts:45",
+    "src/components/dashboard/MyClientsWidget.tsx:185",
+    "src/components/dashboard/MyRecentQuotesWidget.tsx:103"
+   ]
+  },
+  {
+   "path": "/orcamentos/dashboard",
+   "file": "src/routes/config/quotes.ts:14",
+   "referencias": [
+    "src/components/quotes/QuotesViewSwitcher.tsx:16"
+   ]
+  },
+  {
+   "path": "/orcamentos/lista",
+   "file": "src/routes/config/quotes.ts:18",
+   "referencias": [
+    "src/pages/QuoteBuilderPage.tsx:200"
+   ]
+  },
+  {
+   "path": "/orcamentos/kanban",
+   "file": "src/routes/config/quotes.ts:22",
+   "referencias": [
+    "src/components/quotes/QuotesViewSwitcher.tsx:15"
+   ]
+  },
+  {
+   "path": "/orcamentos/templates",
+   "file": "src/routes/config/quotes.ts:26",
+   "referencias": [
+    "src/pages/QuotesListPage.tsx:372"
+   ]
+  },
+  {
+   "path": "/orcamentos/novo",
+   "file": "src/routes/config/quotes.ts:30",
+   "referencias": [
+    "src/components/bi/BIProductCard.tsx:108",
+    "src/components/bi/ClientCategoryRadar.tsx:394",
+    "src/components/bi/ConfirmQuoteSuggestionsModal.tsx:102",
+    "src/components/cart/CartHeaderButton.tsx:353",
+    "src/components/catalog/useCatalogSelection.ts:88"
+   ]
+  },
+  {
+   "path": "/orcamentos/historico-aprovacoes",
+   "file": "src/routes/config/quotes.ts:36",
+   "referencias": [
+    "src/pages/QuotesListPage.tsx:383"
+   ]
+  },
+  {
+   "path": "/meus-orcamentos",
+   "file": "src/routes/config/quotes.ts:40",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:186"
+   ]
+  },
+  {
+   "path": "/orcamentos/:id",
+   "file": "src/routes/config/quotes.ts:44",
+   "referencias": [
+    "src/components/admin/DiscountManagementPanel.tsx:621",
+    "src/components/bi/BIProductCard.tsx:108",
+    "src/components/bi/ClientCategoryRadar.tsx:394",
+    "src/components/bi/ConfirmQuoteSuggestionsModal.tsx:102",
+    "src/components/cart/CartHeaderButton.tsx:353"
+   ]
+  },
+  {
+   "path": "/orcamentos/:id/editar",
+   "file": "src/routes/config/quotes.ts:48",
+   "referencias": [
+    "src/components/admin/DiscountManagementPanel.tsx:621",
+    "src/components/bi/BIProductCard.tsx:108",
+    "src/components/bi/ClientCategoryRadar.tsx:394",
+    "src/components/bi/ConfirmQuoteSuggestionsModal.tsx:102",
+    "src/components/cart/CartHeaderButton.tsx:353"
+   ]
+  },
+  {
+   "path": "/orcamentos/:id/visualizar",
+   "file": "src/routes/config/quotes.ts:52",
+   "referencias": [
+    "src/components/admin/DiscountManagementPanel.tsx:621",
+    "src/components/bi/BIProductCard.tsx:108",
+    "src/components/bi/ClientCategoryRadar.tsx:394",
+    "src/components/bi/ConfirmQuoteSuggestionsModal.tsx:102",
+    "src/components/cart/CartHeaderButton.tsx:353"
+   ]
+  },
+  {
+   "path": "/carrinhos",
+   "file": "src/routes/config/quotes.ts:57",
+   "referencias": [
+    "src/components/cart/CartHeaderButton.tsx:251",
+    "src/components/cart/cart-utils/CartExport.ts:79",
+    "src/components/common/spotlight/SpotlightItems.ts:50",
+    "src/components/layout/SidebarReorganized.tsx:222",
+    "src/components/mobile/SmartMobileNav.tsx:25"
+   ]
+  },
+  {
+   "path": "/carrinhos/novo",
+   "file": "src/routes/config/quotes.ts:61",
+   "referencias": [
+    "src/pages/seller-carts/useSellerCartsPage.ts:44",
+    "src/pages/seller-carts/useSellerCartsPage.ts:49"
+   ]
+  },
+  {
+   "path": "/carrinhos/:cartId",
+   "file": "src/routes/config/quotes.ts:65",
+   "referencias": [
+    "src/components/cart/CartHeaderButton.tsx:251",
+    "src/components/cart/cart-utils/CartExport.ts:79",
+    "src/components/common/spotlight/SpotlightItems.ts:50",
+    "src/components/layout/SidebarReorganized.tsx:222",
+    "src/components/mobile/SmartMobileNav.tsx:25"
+   ]
+  },
+  {
+   "path": "/gestor/centros-custo",
+   "file": "src/routes/config/sicoob-rbac.ts:10",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:200"
+   ]
+  },
+  {
+   "path": "/gestor/campanhas",
+   "file": "src/routes/config/sicoob-rbac.ts:11",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:206"
+   ]
+  },
+  {
+   "path": "/pa/verba",
+   "file": "src/routes/config/sicoob-rbac.ts:14",
+   "referencias": [
+    "src/lib/navigation/mobile-nav-roles.ts:16",
+    "src/pages/sicoob/PADashboardPage.tsx:242"
+   ]
+  },
+  {
+   "path": "/dashboard-pa",
+   "file": "src/routes/config/sicoob-rbac.ts:15",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:146"
+   ]
+  },
+  {
+   "path": "/gestor/compras",
+   "file": "src/routes/config/sicoob-rbac.ts:18",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:101"
+   ]
+  },
+  {
+   "path": "/gestor",
+   "file": "src/routes/config/sicoob-rbac.ts:19",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:95",
+    "src/pages/GestorCompras.tsx:89"
+   ]
+  },
+  {
+   "path": "/gestor/agregados",
+   "file": "src/routes/config/sicoob-rbac.ts:20",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:164",
+    "src/pages/sicoob/GestorDashboardPage.tsx:270"
+   ]
+  },
+  {
+   "path": "/gestor/convites",
+   "file": "src/routes/config/sicoob-rbac.ts:21",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:107"
+   ]
+  },
+  {
+   "path": "/gestor/aprovacoes",
+   "file": "src/routes/config/sicoob-rbac.ts:22",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:212",
+    "src/pages/GestorCompras.tsx:76",
+    "src/pages/sicoob/GestorDashboardPage.tsx:230",
+    "src/pages/sicoob/GestorDashboardPage.tsx:260"
+   ]
+  },
+  {
+   "path": "/gestor/delegacoes",
+   "file": "src/routes/config/sicoob-rbac.ts:23",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:113"
+   ]
+  },
+  {
+   "path": "/gestor/verbas",
+   "file": "src/routes/config/sicoob-rbac.ts:24",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:119",
+    "src/pages/sicoob/GestorDashboardPage.tsx:280"
+   ]
+  },
+  {
+   "path": "/gestor/metas",
+   "file": "src/routes/config/sicoob-rbac.ts:25",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:125"
+   ]
+  },
+  {
+   "path": "/gestor/alertas",
+   "file": "src/routes/config/sicoob-rbac.ts:26",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:131"
+   ]
+  },
+  {
+   "path": "/gestor/auditoria",
+   "file": "src/routes/config/sicoob-rbac.ts:27",
+   "referencias": [
+    "src/pages/sicoob/orders/OrdersPage.tsx:262"
+   ]
+  },
+  {
+   "path": "/gestor/marketing/artes",
+   "file": "src/routes/config/sicoob-rbac.ts:30",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:137",
+    "src/components/search/useGlobalSearch.ts:654"
+   ]
+  },
+  {
+   "path": "/gestor/marketing/competencias",
+   "file": "src/routes/config/sicoob-rbac.ts:31",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:143"
+   ]
+  },
+  {
+   "path": "/vendedor/dashboard",
+   "file": "src/routes/config/sicoob-rbac.ts:34",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:147",
+    "src/lib/navigation/mobile-nav-roles.ts:15"
+   ]
+  },
+  {
+   "path": "/relatorios/sicoob",
+   "file": "src/routes/config/sicoob-rbac.ts:37",
+   "referencias": [
+    "src/components/command/commandActions.tsx:187",
+    "src/components/layout/SidebarReorganized.tsx:273",
+    "src/pages/sicoob/GestorDashboardPage.tsx:290",
+    "src/pages/sicoob/PADashboardPage.tsx:250"
+   ]
+  },
+  {
+   "path": "/kpis/sicoob",
+   "file": "src/routes/config/sicoob-rbac.ts:38",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:274"
+   ]
+  },
+  {
+   "path": "/gestor/orcamentos",
+   "file": "src/routes/config/sicoob.ts:8",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:194"
+   ]
+  },
+  {
+   "path": "/sicoob/pedidos",
+   "file": "src/routes/config/sicoob.ts:9",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:158",
+    "src/components/mobile/SmartMobileNav.tsx:53",
+    "src/components/quotes/QuoteConvertToOrder.tsx:31",
+    "src/components/search/useGlobalSearch.ts:561",
+    "src/lib/navigation/mobile-nav-roles.ts:14"
+   ]
+  },
+  {
+   "path": "/sicoob/pedidos/kanban",
+   "file": "src/routes/config/sicoob.ts:10",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:159",
+    "src/lib/navigation/mobile-nav-roles.ts:17",
+    "src/pages/sicoob/orders/OrdersPage.tsx:262"
+   ]
+  },
+  {
+   "path": "/sicoob/pedidos/:id",
+   "file": "src/routes/config/sicoob.ts:11",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:158",
+    "src/components/layout/SidebarReorganized.tsx:159",
+    "src/components/mobile/SmartMobileNav.tsx:53",
+    "src/components/quotes/QuoteConvertToOrder.tsx:31",
+    "src/components/search/useGlobalSearch.ts:561"
+   ]
+  },
+  {
+   "path": "/sicoob/logistica",
+   "file": "src/routes/config/sicoob.ts:12",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:160"
+   ]
+  },
+  {
+   "path": "/sicoob/vendas",
+   "file": "src/routes/config/sicoob.ts:13",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:148"
+   ]
+  },
+  {
+   "path": "/ajuda",
+   "file": "src/routes/config/tools.ts:10",
+   "referencias": [
+    "src/components/command/commandActions.tsx:256",
+    "src/components/command/commandActions.tsx:266",
+    "src/components/layout/Header.tsx:131"
+   ]
+  },
+  {
+   "path": "/instalar",
+   "file": "src/routes/config/tools.ts:17",
+   "referencias": [
+    "src/components/layout/Header.tsx:119"
+   ]
+  },
+  {
+   "path": "/mockup-generator",
+   "file": "src/routes/config/tools.ts:21",
+   "referencias": [
+    "src/components/kit-builder/kit-summary/KitCompositionCard.tsx:87",
+    "src/components/layout/SidebarReorganized.tsx:250",
+    "src/components/mobile/SmartMobileNav.tsx:31",
+    "src/components/products/ProductCategoryBadges.tsx:76",
+    "src/constants/onboarding.ts:85"
+   ]
+  },
+  {
+   "path": "/magic-up",
+   "file": "src/routes/config/tools.ts:25",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:55",
+    "src/components/layout/SidebarReorganized.tsx:252",
+    "src/components/search/useGlobalSearch.ts:795"
+   ]
+  },
+  {
+   "path": "/match",
+   "file": "src/routes/config/tools.ts:29",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:253"
+   ]
+  },
+  {
+   "path": "/montar-kit",
+   "file": "src/routes/config/tools.ts:33",
+   "referencias": [
+    "src/components/common/spotlight/SpotlightItems.ts:48",
+    "src/components/dashboard/RecentKitsWidget.tsx:59",
+    "src/components/kit-builder/SimilarKitsWidget.tsx:51",
+    "src/components/layout/SidebarReorganized.tsx:254",
+    "src/components/products/ProductCategoryBadges.tsx:77"
+   ]
+  },
+  {
+   "path": "/simulador",
+   "file": "src/routes/config/tools.ts:37",
+   "referencias": [
+    "src/components/command/commandActions.tsx:71",
+    "src/components/common/spotlight/SpotlightItems.ts:53",
+    "src/components/layout/SidebarReorganized.tsx:255",
+    "src/components/mobile/SmartMobileNav.tsx:32",
+    "src/components/products/ProductCategoryBadges.tsx:75"
+   ]
+  },
+  {
+   "path": "/simulador-precos",
+   "file": "src/routes/config/tools.ts:41",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:256"
+   ]
+  },
+  {
+   "path": "/busca-preco",
+   "file": "src/routes/config/tools.ts:45",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:257"
+   ]
+  },
+  {
+   "path": "/simulador-personalizacao",
+   "file": "src/routes/config/tools.ts:49",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:258"
+   ]
+  },
+  {
+   "path": "/busca-avancada",
+   "file": "src/routes/config/tools.ts:53",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:259"
+   ]
+  }
+ ]
+}
