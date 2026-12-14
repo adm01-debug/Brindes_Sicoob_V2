@@ -54,6 +54,7 @@ def estado(order_id):
 resultado = {
     "ambiente": "PostgreSQL descartável (postgres:16-alpine e imagem oficial da Supabase com pg_cron), --network none; somente dados sintéticos",
     "migracao": str(MIGRATION.relative_to(ROOT)),
+    "producao_verificada": False,
 }
 
 checks = {}

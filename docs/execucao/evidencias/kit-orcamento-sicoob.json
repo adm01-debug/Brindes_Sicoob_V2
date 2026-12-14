@@ -1,13 +1,11 @@
 {
   "ambiente": "PostgreSQL 16 descartável, --network none; somente dados sintéticos",
   "migracao": "supabase/migrations/20260912200000_sicoob_kit_quote_atomic.sql",
+  "producao_verificada": false,
   "atomicidade_e_total": "cabeçalho, dois itens e personalização persistidos juntos; total servidor de R$ 201,00",
   "idempotencia": "retry após resposta perdida devolveu o mesmo orçamento, mesmo após mudança de timestamp, nome e preço do catálogo",
   "quantidade_minima": "duas linhas abaixo do MOQ individual foram aceitas porque a soma do produto atingiu o mínimo",
   "guardas": "RPC privada; perfil inativo, catálogo vencido, conteúdo divergente e personalização incompatível recusados",
   "rollback": "falha forçada no item não deixou cabeçalho nem idempotência órfãos",
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:45:32+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-kit-orcamento-2a851f8cd6)"
+  "resultado": "aprovado"
 }

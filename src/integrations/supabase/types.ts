@@ -11930,27 +11930,6 @@ export type Database = {
         }
         Returns: string
       }
-      pa_budget_close_competence: {
-        Args: { p_ano: number; p_fechar?: boolean; p_mes: number; p_pa_id: string }
-        Returns: {
-          alocacao_rateio: Json
-          ano: number
-          created_at: string
-          fechada_em: string
-          fechada_por: string
-          id: string
-          limite_alcada: number
-          mes: number
-          observacoes: string
-          pa_id: string
-          updated_at: string
-          verba_comprometida: number
-          verba_consumida: number
-          verba_planejada: number
-          verba_reservada: number
-          verba_total: number
-        }
-      }
       pa_budget_reconcile: {
         Args: { p_ano: number; p_mes: number; p_pa_id: string }
         Returns: {

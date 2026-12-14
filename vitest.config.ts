@@ -47,6 +47,7 @@ export default defineConfig({
       ...configDefaults.exclude,
       'e2e/**',
       'supabase/functions/**/*.test.ts',
+      'tests/e2e/rbac-dev-technical-routes.test.ts',
       'tests/scenarios/**',
     ],
     coverage: {

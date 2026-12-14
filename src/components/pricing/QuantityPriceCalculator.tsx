@@ -69,30 +69,7 @@ export function QuantityPriceCalculator({ className }: QuantityPriceCalculatorPr
   }, [customQuantities.length]);
 
   const handleCreateQuote = useCallback(() => {
-    if (!selectedProduct) return;
-    // FE-087: envia no contrato consumido por useQuoteInitialization
-    // (`simulationData`), senão o cálculo se perdia na lista de orçamentos.
-    // A tela compara várias quantidades; o orçamento abre com a menor (base
-    // de negociação) e o usuário ajusta a quantidade no builder.
-    navigate('/orcamentos/novo', {
-      state: {
-        fromSimulator: true,
-        simulationData: {
-          product: {
-            id: selectedProduct.id,
-            name: selectedProduct.name,
-            sku: selectedProduct.sku,
-            imageUrl: selectedProduct.images?.[0],
-            price: selectedProduct.price,
-          },
-          quantity: customQuantities.length > 0 ? Math.min(...customQuantities) : 1,
-          personalizations: selectedConfigs.map((config) => ({
-            technique: { id: config.technique.id, name: config.technique.techniqueName },
-            specs: { colors: config.colors },
-          })),
-        },
-      },
-    });
+    navigate('/orcamentos', { state: { fromSimulator: true, product: selectedProduct, techniques: selectedConfigs, quantities: customQuantities } });
   }, [navigate, selectedProduct, selectedConfigs, customQuantities]);
 
   if (pricingLoading) return (
