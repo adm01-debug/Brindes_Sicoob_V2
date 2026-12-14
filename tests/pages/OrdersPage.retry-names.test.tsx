@@ -12,11 +12,7 @@ vi.mock('react-router-dom', async (importOriginal) => {
   const actual = await importOriginal<typeof import('react-router-dom')>();
   return { ...actual, useNavigate: () => vi.fn(), useSearchParams: () => [new URLSearchParams(), vi.fn()] };
 });
-vi.mock('@/hooks/orders/useOrders', () => ({
-  useOrdersList: mocks.useOrdersList,
-  useOrderActions: () => ({ duplicateOrder: vi.fn() }),
-  ORDER_STATUS_LABELS: {},
-}));
+vi.mock('@/hooks/orders/useOrders', () => ({ useOrdersList: mocks.useOrdersList, ORDER_STATUS_LABELS: {} }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'vendedor-1' } }) }));
 vi.mock('@/lib/auth/visibility-scope', () => ({ useSalesScope: () => ({}) }));
 vi.mock('@/hooks/useRealtimeSync', () => ({ useRealtimeSync: () => undefined }));
