@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1250,
+ "total": 1252,
  "orfaos": 26,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -429,6 +429,21 @@
    "hooks_locais": [
     "useBlogPosts"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/cms/CmsSectionFormDialog.tsx",
+   "exports": [
+    "CmsSectionFormDialog",
+    "SaveCmsSectionInput"
+   ],
+   "export_default": null,
+   "linhas": 303,
+   "dominio": "components/admin",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -5505,6 +5520,22 @@
    ],
    "export_default": null,
    "linhas": 105,
+   "dominio": "components/cms",
+   "hooks_locais": [
+    "useCMS"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cms/CmsSections.tsx",
+   "exports": [
+    "CmsSections"
+   ],
+   "export_default": null,
+   "linhas": 74,
    "dominio": "components/cms",
    "hooks_locais": [
     "useCMS"
@@ -15888,7 +15919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 697,
+   "usado_por": 698,
    "orfao": false
   },
   {
@@ -16035,7 +16066,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -16203,7 +16234,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 296,
+   "usado_por": 297,
    "orfao": false
   },
   {
@@ -16231,7 +16262,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -16590,7 +16621,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -16643,7 +16674,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 74,
+   "usado_por": 75,
    "orfao": false
   },
   {
@@ -17106,9 +17137,11 @@
     "AdminCMSPage"
    ],
    "export_default": "AdminCMSPage",
-   "linhas": 494,
+   "linhas": 567,
    "dominio": "pages/admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useInvalidarCms"
+   ],
    "tabelas": [
     "cms_banners",
     "cms_config",
@@ -18492,7 +18525,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 297,
+   "linhas": 299,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalogState"

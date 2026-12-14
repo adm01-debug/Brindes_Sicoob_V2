@@ -551,6 +551,15 @@
    "src/stores/useConfirmDialogStore.ts",
    "src/utils/adminAudit.ts"
   ],
+  "src/components/admin/cms/CmsSectionFormDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/components/admin/cms/PortfolioItemFormDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -3302,6 +3311,10 @@
   ],
   "src/components/cms/BannerCarousel.tsx": [
    "src/components/ui/button.tsx",
+   "src/hooks/useCMS.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/cms/CmsSections.tsx": [
    "src/hooks/useCMS.ts",
    "src/lib/utils.ts"
   ],
@@ -10970,6 +10983,7 @@
    "src/components/catalog/CatalogToolbar.tsx",
    "src/components/catalog/FavoritePickerFlow.tsx",
    "src/components/cms/BannerCarousel.tsx",
+   "src/components/cms/CmsSections.tsx",
    "src/components/cms/PortfolioShowcase.tsx",
    "src/components/compare/FloatingCompareBar.tsx",
    "src/components/products/VariantPickerDialog.tsx",
@@ -11692,6 +11706,7 @@
   ],
   "src/pages/admin/AdminCMSPage.tsx": [
    "src/components/admin/cms/BlogPostsTab.tsx",
+   "src/components/admin/cms/CmsSectionFormDialog.tsx",
    "src/components/admin/cms/PortfolioItemsTab.tsx",
    "src/components/admin/common/AdminDataTable.tsx",
    "src/components/seo/PageSEO.tsx",
@@ -11703,6 +11718,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useCMS.ts",
    "src/hooks/useCmsConfig.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",

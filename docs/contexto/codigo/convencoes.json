@@ -6,7 +6,7 @@
    "src/pages (147)"
   ],
   "componentes": [
-   "src/components (1058)",
+   "src/components (1060)",
    "src/pages (179)",
    "src/contexts (10)"
   ],
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (973)",
+   "tests/ (974)",
    "e2e/ (159)",
    "outro (63)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1250)"
+  ".tsx (1252)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cms): renderiza secoes do CMS no site e liga o CRUD no admin (ADM-26) (#1036)",
+   "fix(sicoob): PLB-13 e SIC-031 viram RESOLVIDO com a medicao do ledger (#1031)",
    "docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
    "fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)",
-   "fix(rascunho): recusa versao futura e limpa vencidos; fecha 8 lacunas do indice (#1026)",
-   "fix(adm28): taxa omnichannel conta o vocabulario real de notification_logs (#1025)",
-   "fix(testes): cenario de artefatos ignora imports ESM das edges desativadas (#1024)"
+   "fix(rascunho): recusa versao futura e limpa vencidos; fecha 8 lacunas do indice (#1026)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

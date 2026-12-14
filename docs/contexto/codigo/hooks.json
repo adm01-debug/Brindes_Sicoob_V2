@@ -5125,9 +5125,10 @@
   {
    "arquivo": "src/hooks/useCMS.ts",
    "hooks_exportados": [
-    "useCMS"
+    "useCMS",
+    "useInvalidarCms"
    ],
-   "linhas": 69,
+   "linhas": 78,
    "dominio": "hooks",
    "tabelas": [
     "cms_banners",
@@ -5135,13 +5136,17 @@
    ],
    "rpcs": [],
    "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/cms/BannerCarousel.tsx"
+   "hooks_internos": [
+    "useQueryClient"
    ],
-   "coberto_por_testes": 0
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/cms/BannerCarousel.tsx",
+    "src/components/cms/CmsSections.tsx",
+    "src/pages/admin/AdminCMSPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCmsConfig.ts",

@@ -506,7 +506,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "usado_por_modulos": [
     "components/admin",
     "components/cart",
@@ -6079,7 +6079,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 561,
+   "usado_por": 562,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -7165,7 +7165,7 @@
     "campaignService"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 227,
    "tabelas": [
     "quotes",
     "sicoob_campaigns",
@@ -7456,7 +7456,7 @@
     "orderDistributionService"
    ],
    "export_default": null,
-   "linhas": 82,
+   "linhas": 83,
    "tabelas": [
     "sicoob_order_item_destinations"
    ],

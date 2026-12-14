@@ -129,6 +129,7 @@
     "useImageSelection",
     "useImperativeHandle",
     "useInlineColorController",
+    "useInvalidarCms",
     "useIsProductNovelty",
     "useLegacyFavoritesMigration",
     "useListItemDialogs",
@@ -331,6 +332,7 @@
     "useFavoritesStore",
     "useFilterPanelState",
     "useGlobalSearch",
+    "useInvalidarCms",
     "useIsProductNovelty",
     "useLegacyFavoritesMigration",
     "useMaterialFilter",
@@ -474,7 +476,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 283
+   "arquivos_puxados": 284
   },
   {
    "protegida": false,
@@ -1491,12 +1493,15 @@
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useBlogPosts",
+    "useCMS",
     "useCmsConfig",
     "useEffect",
     "useFormularioDeCase",
     "useFormularioDePost",
+    "useFormularioDeSecao",
     "useGestaoDePortfolio",
     "useGestaoDePosts",
+    "useInvalidarCms",
     "useMemo",
     "useMutation",
     "usePortfolioItems",
@@ -1507,7 +1512,9 @@
    ],
    "hooks_locais": [
     "useBlogPosts",
+    "useCMS",
     "useCmsConfig",
+    "useInvalidarCms",
     "usePortfolioItems"
    ],
    "tabelas": [
@@ -1527,7 +1534,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,

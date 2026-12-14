@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f35419a5e182dbcf1082391a6993cfb577c6f7d7",
+  "sha": "90a0d386a5e323aafb46e378467e76ed90d1816c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 08:37 UTC",
-  "files_total": 6032,
-  "code_files": 4510,
-  "code_lines": 658320
+  "generated_at": "2026-12-14 10:12 UTC",
+  "files_total": 6035,
+  "code_files": 4513,
+  "code_lines": 658876
  },
  "version": "1.3.2",
- "facts_hash": "e0667e4ff7817a33",
+ "facts_hash": "874757047ef7f9d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -408,7 +408,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1800,
-   ".tsx": 1677,
+   ".tsx": 1680,
    ".sql": 817,
    ".mjs": 175,
    ".py": 76,
@@ -72908,7 +72908,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -80135,7 +80135,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1450,
+  "components_count": 1453,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -81003,6 +81003,10 @@
    },
    {
     "name": "useCMS",
+    "file": "src/hooks/useCMS.ts"
+   },
+   {
+    "name": "useInvalidarCms",
     "file": "src/hooks/useCMS.ts"
    },
    {
@@ -83281,8 +83285,8 @@
   },
   {
    "module": "src/components",
-   "files": 1198,
-   "lines": 182094,
+   "files": 1200,
+   "lines": 182471,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83397,8 +83401,8 @@
     "CategoryTreeDiagram.tsx: CategoryTreeDiagram",
     "BlogPostFormDialog.tsx: CATEGORIAS_DO_BLOG, BlogPostFormDialog",
     "BlogPostsTab.tsx: BlogPostsTab",
-    "PortfolioItemFormDialog.tsx: PortfolioItemFormDialog",
-    "PortfolioItemsTab.tsx: PortfolioItemsTab"
+    "CmsSectionFormDialog.tsx: SaveCmsSectionInput, CmsSectionFormDialog",
+    "PortfolioItemFormDialog.tsx: PortfolioItemFormDialog"
    ],
    "docs": [
     "AccessSecurityManager.tsx: AccessSecurityManager — Refactored orchestrator Sub-components extracted to ./access-security/",
@@ -83491,6 +83495,7 @@
     "src/components/admin/categories/CategoryTreeDiagram.tsx",
     "src/components/admin/cms/BlogPostFormDialog.tsx",
     "src/components/admin/cms/BlogPostsTab.tsx",
+    "src/components/admin/cms/CmsSectionFormDialog.tsx",
     "src/components/admin/cms/PortfolioItemFormDialog.tsx",
     "src/components/admin/cms/PortfolioItemsTab.tsx",
     "src/components/admin/common/AdminDataTable.tsx",
@@ -83528,8 +83533,7 @@
     "src/components/admin/connections/ExplainModeToggle.tsx",
     "src/components/admin/connections/ExportButton.tsx",
     "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx",
-    "src/components/admin/connections/FailedDeliveriesPanel.tsx",
-    "src/components/admin/connections/FailureWindowCard.tsx"
+    "src/components/admin/connections/FailedDeliveriesPanel.tsx"
    ]
   },
   {
@@ -83635,7 +83639,7 @@
   {
    "module": "src/hooks",
    "files": 350,
-   "lines": 53446,
+   "lines": 53455,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -83767,7 +83771,7 @@
     "useBridgeStatusBanner.ts: useBridgeStatusBanner",
     "useBulkImportFile.ts: ImportMode, ImportStep, ParsedData, useBulkImportFile",
     "useBulkSelection.ts: useBulkSelection",
-    "useCMS.ts: CMSBanner, CMSSection, useCMS",
+    "useCMS.ts: CMSBanner, CMSSection, useCMS, useInvalidarCms",
     "useCatalogFiltering.ts: useCatalogFiltering",
     "useCatalogMarketing.ts: CatalogMarketingCategory, CatalogMarketingOption, fetchCatalogMarketingOptions, fetchCatalogMarketingProductIds, useCatalogMarketingProductFilter, useCatalogMarketingOptions",
     "useCatalogPrefetch.ts: useCatalogPrefetch",
@@ -84109,7 +84113,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 58828,
+   "lines": 58903,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -84380,7 +84384,7 @@
   {
    "module": "src/services",
    "files": 40,
-   "lines": 5996,
+   "lines": 5998,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -85188,8 +85192,8 @@
   },
   {
    "module": "tests",
-   "files": 997,
-   "lines": 119869,
+   "files": 998,
+   "lines": 119962,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85696,6 +85700,15 @@
    "cms_sections": {
     "select": [
      "src/hooks/useCMS.ts",
+     "src/pages/admin/AdminCMSPage.tsx"
+    ],
+    "update": [
+     "src/pages/admin/AdminCMSPage.tsx"
+    ],
+    "insert": [
+     "src/pages/admin/AdminCMSPage.tsx"
+    ],
+    "delete": [
      "src/pages/admin/AdminCMSPage.tsx"
     ]
    },
@@ -88447,6 +88460,7 @@
     "value"
    ],
    "cms_sections": [
+    "id",
     "is_active"
    ],
    "collection_item_reactions": [
@@ -99476,7 +99490,15 @@
    },
    {
     "file": "src/pages/admin/AdminCMSPage.tsx",
+    "msg": "Erro ao excluir seção"
+   },
+   {
+    "file": "src/pages/admin/AdminCMSPage.tsx",
     "msg": "Erro ao salvar SEO"
+   },
+   {
+    "file": "src/pages/admin/AdminCMSPage.tsx",
+    "msg": "Erro ao salvar seção"
    },
    {
     "file": "src/pages/admin/AdminCMSPage.tsx",
@@ -103961,10 +103983,6 @@
    {
     "file": "src/services/sicoob/invitationEventsService.ts",
     "text": "alvo e gestor emissor. Faltava apenas quem lesse."
-   },
-   {
-    "file": "src/services/sicoob/orderDistributionService.ts",
-    "text": "producao (depende do dono, regra 8), entao os tipos gerados do Supabase"
    },
    {
     "file": "src/services/sicoob/orderService.ts",
@@ -124239,6 +124257,30 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/admin/cms/CmsSectionFormDialog.tsx",
+    "field": "type",
+    "value": "texto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/cms/CmsSectionFormDialog.tsx",
+    "field": "type",
+    "value": "html",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/cms/CmsSectionFormDialog.tsx",
+    "field": "type",
+    "value": "html",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/cms/CmsSectionFormDialog.tsx",
+    "field": "type",
+    "value": "html",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/admin/cms/PortfolioItemFormDialog.tsx",
     "field": "tipo",
     "value": "number",
@@ -125713,6 +125755,12 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/cms/CmsSections.tsx",
+    "field": "tipo",
+    "value": "html",
+    "kind": "compara"
    },
    {
     "file": "src/components/collections/AddToCollectionModal.tsx",
@@ -137193,6 +137241,12 @@
     "name": "valoresDoPost",
     "params": "post: BlogPost | null",
     "body": "if (!post) return FORMULARIO_VAZIO; return { title: post.title, slug: post.slug, excerpt: post.excerpt ?? '', content: post.content, category: post.category ?? '', featuredImageUrl: post.featured_image_url ?? '', isPublished: Boolean(post.is_published), };"
+   },
+   {
+    "file": "src/components/admin/cms/CmsSectionFormDialog.tsx",
+    "name": "valoresDaSecao",
+    "params": "secao: Secao | null",
+    "body": "if (!secao) return FORMULARIO_VAZIO; const conteudo = (secao.content ?? {}) as Record<string, unknown>; const ler = (chave: string) => (typeof conteudo[chave] === 'string' ? (conteudo[chave] as string) : ''); return { name: secao.name, type: secao.type, title: ler('title'), subtitle: ler('subtitle'), body: ler('body'), image_url: ler('image_url'), link_url: ler('link_url'), link_text: ler('link_text'), sort_order: String(secao.sort_order ?? 0), };"
    },
    {
     "file": "src/components/admin/cms/PortfolioItemFormDialog.tsx",
@@ -153245,6 +153299,26 @@
    {
     "file": "tests/components/catalog/active-filters-category-label.test.ts",
     "name": "degrada para o id quando a lista ainda está carregando"
+   },
+   {
+    "file": "tests/components/cms/CmsSections.test.tsx",
+    "name": "CmsSections (ADM-26)"
+   },
+   {
+    "file": "tests/components/cms/CmsSections.test.tsx",
+    "name": "renderiza o título e o corpo da seção configurada"
+   },
+   {
+    "file": "tests/components/cms/CmsSections.test.tsx",
+    "name": "não renderiza nada quando o CMS não tem seções"
+   },
+   {
+    "file": "tests/components/cms/CmsSections.test.tsx",
+    "name": "ignora seção sem conteúdo para não deixar bloco vazio na home"
+   },
+   {
+    "file": "tests/components/cms/CmsSections.test.tsx",
+    "name": "renderiza HTML livre do tipo html"
    },
    {
     "file": "tests/components/cms/PortfolioShowcase.test.tsx",
@@ -204787,6 +204861,12 @@
       "escreve:supabase/functions/mcp-server/index.ts",
       "escreve:supabase/functions/voice-agent/systemPrompt.ts"
      ],
+     "texto": [
+      "escreve:src/components/admin/cms/CmsSectionFormDialog.tsx"
+     ],
+     "html": [
+      "compara:src/components/admin/cms/CmsSectionFormDialog.tsx"
+     ],
      "binary": [
       "escreve:src/components/admin/common/ImportExportManager.tsx"
      ],
@@ -206645,6 +206725,9 @@
      "segmento": [
       "escreve:src/components/admin/ramos-segmentos-manager/types.ts",
       "escreve:src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts"
+     ],
+     "html": [
+      "compara:src/components/cms/CmsSections.tsx"
      ],
      "aprovado": [
       "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
@@ -234437,6 +234520,43 @@
     }
    ]
   },
+  "src/components/admin/cms/CmsSectionFormDialog.tsx": {
+   "path": "src/components/admin/cms/CmsSectionFormDialog.tsx",
+   "lines": 303,
+   "exports": [
+    "interface SaveCmsSectionInput",
+    "function CmsSectionFormDialog"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "texto",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "html",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "html",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "html",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valoresDaSecao",
+     "params": "secao: Secao | null",
+     "body": "if (!secao) return FORMULARIO_VAZIO; const conteudo = (secao.content ?? {}) as Record<string, unknown>; const ler = (chave: string) => (typeof conteudo[chave] === 'string' ? (conteudo[chave] as string) : ''); return { name: secao.name, type: secao.type, title: ler('title'), subtitle: ler('subtitle'), body: ler('body'), image_url: ler('image_url'), link_url: ler('link_url'), link_text: ler('link_text'), sort_order: String(secao.sort_order ?? 0), };"
+    }
+   ]
+  },
   "src/components/admin/cms/PortfolioItemFormDialog.tsx": {
    "path": "src/components/admin/cms/PortfolioItemFormDialog.tsx",
    "lines": 219,
@@ -242405,6 +242525,20 @@
    "lines": 105,
    "exports": [
     "function BannerCarousel"
+   ]
+  },
+  "src/components/cms/CmsSections.tsx": {
+   "path": "src/components/cms/CmsSections.tsx",
+   "lines": 74,
+   "exports": [
+    "function CmsSections"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "html",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/cms/PortfolioShowcase.tsx": {
@@ -256313,11 +256447,12 @@
   },
   "src/hooks/useCMS.ts": {
    "path": "src/hooks/useCMS.ts",
-   "lines": 69,
+   "lines": 78,
    "exports": [
     "interface CMSBanner",
     "interface CMSSection",
-    "function useCMS"
+    "function useCMS",
+    "function useInvalidarCms"
    ],
    "tables": [
     {
@@ -256338,7 +256473,8 @@
     ]
    },
    "hooks": [
-    "useCMS"
+    "useCMS",
+    "useInvalidarCms"
    ]
   },
   "src/hooks/useCatalogFiltering.ts": {
@@ -274899,7 +275035,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 297,
+   "lines": 299,
    "exports": [
     "function Index"
    ],
@@ -276274,7 +276410,7 @@
   },
   "src/pages/admin/AdminCMSPage.tsx": {
    "path": "src/pages/admin/AdminCMSPage.tsx",
-   "lines": 494,
+   "lines": 567,
    "exports": [
     "function AdminCMSPage"
    ],
@@ -276290,6 +276426,18 @@
     {
      "table": "cms_sections",
      "op": "select"
+    },
+    {
+     "table": "cms_sections",
+     "op": "update"
+    },
+    {
+     "table": "cms_sections",
+     "op": "insert"
+    },
+    {
+     "table": "cms_sections",
+     "op": "delete"
     },
     {
      "table": "cms_config",
@@ -276312,6 +276460,9 @@
     "cms_banners": [
      "id"
     ],
+    "cms_sections": [
+     "id"
+    ],
     "cms_config": [
      "key"
     ]
@@ -276320,7 +276471,9 @@
     "Erro ao carregar banners",
     "Erro ao carregar módulo de exportação",
     "Erro ao excluir banner",
+    "Erro ao excluir seção",
     "Erro ao salvar SEO",
+    "Erro ao salvar seção",
     "Erro ao salvar visual"
    ]
   },
@@ -283001,7 +283154,7 @@
   },
   "src/services/sicoob/campaignService.ts": {
    "path": "src/services/sicoob/campaignService.ts",
-   "lines": 226,
+   "lines": 227,
    "exports": [
     "type CampaignStatus",
     "interface SicoobCampaign",
@@ -283499,7 +283652,7 @@
   },
   "src/services/sicoob/orderDistributionService.ts": {
    "path": "src/services/sicoob/orderDistributionService.ts",
-   "lines": 82,
+   "lines": 83,
    "exports": [
     "interface OrderItemDistributionBalance",
     "interface OrderItemDestinationInput",
@@ -283520,9 +283673,6 @@
    "rpc": [
     "distribute_sicoob_order_items",
     "get_sicoob_order_items_distribution_balance"
-   ],
-   "rule_comments": [
-    "producao (depende do dono, regra 8), entao os tipos gerados do Supabase"
    ]
   },
   "src/services/sicoob/orderService.ts": {
@@ -305194,6 +305344,19 @@
     "degrada para o id quando a lista ainda está carregando"
    ]
   },
+  "tests/components/cms/CmsSections.test.tsx": {
+   "path": "tests/components/cms/CmsSections.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "doc": "As \"Seções\" do CMS (ADM-26) precisam aparecer no site público: o marketing edita o conteúdo no admin e nada era renderizado na home. Este teste garante que só seção ativa com conteúdo vira bloco na página.",
+   "tests": [
+    "CmsSections (ADM-26)",
+    "renderiza o título e o corpo da seção configurada",
+    "não renderiza nada quando o CMS não tem seções",
+    "ignora seção sem conteúdo para não deixar bloco vazio na home",
+    "renderiza HTML livre do tipo html"
+   ]
+  },
   "tests/components/cms/PortfolioShowcase.test.tsx": {
    "path": "tests/components/cms/PortfolioShowcase.test.tsx",
    "lines": 85,
@@ -320069,10 +320232,39 @@
   }
  },
  "git": {
-  "sha": "f35419a5e182dbcf1082391a6993cfb577c6f7d7",
+  "sha": "90a0d386a5e323aafb46e378467e76ed90d1816c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "90a0d38",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(cms): renderiza secoes do CMS no site e liga o CRUD no admin (ADM-26) (#1036)",
+    "files": [
+     "docs/pendencias/ADM-26-cms-abas-seo-visual-e-se-es-sem-efeito-no-site.md",
+     "src/components/admin/cms/CmsSectionFormDialog.tsx",
+     "src/components/cms/CmsSections.tsx",
+     "src/hooks/useCMS.ts",
+     "src/pages/Index.tsx",
+     "src/pages/admin/AdminCMSPage.tsx",
+     "tests/components/cms/CmsSections.test.tsx"
+    ]
+   },
+   {
+    "sha": "9c33d52",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(sicoob): PLB-13 e SIC-031 viram RESOLVIDO com a medicao do ledger (#1031)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/RECONCILIACAO-STATUS.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/services/sicoob/campaignService.ts",
+     "src/services/sicoob/orderDistributionService.ts"
+    ]
+   },
    {
     "sha": "f35419a",
     "date": "2026-12-14",
@@ -320449,42 +320641,20 @@
      "docs/pendencias/PLB-18-prova-t-cnica-ligada-ao-item-especifica-o-e-prop.md",
      "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md"
     ]
-   },
-   {
-    "sha": "462f441",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha EDG-41 e DOC-05 com medicao no banco de producao (#992)",
-    "files": [
-     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
-     "docs/pendencias/EDG-41-13-rotinas-de-cron-sem-agendamento.md"
-    ]
-   },
-   {
-    "sha": "ce0bd61",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): reclassifica 7 pendencias cujo estado final ja era PRONTO em main (#990)",
-    "files": [
-     "docs/pendencias/FE-002-monte-seu-kit-leva-a-rota-inexistente-kit-builde.md",
-     "docs/pendencias/FE-003-links-para-catalogo-rota-inexistente.md",
-     "docs/pendencias/FE-010-sidebar-ignora-o-controle-de-acesso-sicoob-itens.md",
-     "docs/pendencias/FE-012-admin-supervisor-cai-em-acesso-negado-logo-ap-s-.md",
-     "docs/pendencias/FE-015-link-compartilhado-de-carrinho-e-carrinhos-novo-.md",
-     "docs/pendencias/FE-041-resultado-cliente-da-busca-global-leva-a-404.md",
-     "docs/pendencias/FE-087-simulador-de-pre-os-e-tend-ncias-or-amento-sem-p.md",
-     "docs/pendencias/SIC-021-rls-de-pa-budgets-permite-autoaltera-o-e-acesso-.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    11
+    12
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     3
+   ],
+   [
+    "src/services/sicoob/campaignService.ts",
+    2
    ],
    [
     "src/components/layout/SidebarReorganized.tsx",
@@ -320503,59 +320673,55 @@
     2
    ],
    [
+    "docs/pendencias/ADM-26-cms-abas-seo-visual-e-se-es-sem-efeito-no-site.md",
+    1
+   ],
+   [
+    "src/components/admin/cms/CmsSectionFormDialog.tsx",
+    1
+   ],
+   [
+    "src/components/cms/CmsSections.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCMS.ts",
+    1
+   ],
+   [
+    "src/pages/Index.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/AdminCMSPage.tsx",
+    1
+   ],
+   [
+    "tests/components/cms/CmsSections.test.tsx",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/RECONCILIACAO-STATUS.md",
+    1
+   ],
+   [
+    "src/services/sicoob/orderDistributionService.ts",
+    1
+   ],
+   [
     "docs/pendencias/ADM-28-painel-omnichannel-m-trica-fixa-e-filas-que-nunc.md",
     1
    ],
    [
     "docs/pendencias/EDG-27-alerta-de-novo-dispositivo-sem-e-mail-e-sem-aute.md",
-    1
-   ],
-   [
-    "docs/pendencias/PLA-T041-identidade-e-recupera-o-de-rascunhos.md",
-    1
-   ],
-   [
-    "docs/pendencias/PLA-T042-formato-reten-o-e-concorr-ncia-entre-abas.md",
-    1
-   ],
-   [
-    "docs/pendencias/PLC-59-rascunho-autom-tico-do-or-amento-sem-controle-en.md",
-    1
-   ],
-   [
-    "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/cors.ts",
-    1
-   ],
-   [
-    "tests/edge-functions/cors.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useAutoSave.ts",
-    1
-   ],
-   [
-    "tests/hooks/useAutoSave.test.tsx",
-    1
-   ],
-   [
-    "src/components/settings/NotificationOmnichannelPanel.tsx",
-    1
-   ],
-   [
-    "src/lib/notifications/log-status.ts",
-    1
-   ],
-   [
-    "tests/admin/omnichannel-success-rate-vocabulario.test.ts",
-    1
-   ],
-   [
-    "tests/scenarios/artefatos-e-redirecionamentos.mjs",
     1
    ]
   ]

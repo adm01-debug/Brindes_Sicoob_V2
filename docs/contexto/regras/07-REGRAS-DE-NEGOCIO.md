@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f35419a5e1` · branch `main` · 2026-12-14 08:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `90a0d386a5` · branch `main` · 2026-12-14 10:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1326,6 +1326,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `function` | escreve | `supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/kit-identity-suggest/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>… +3 |
 | `type` | `headwear` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `history` | compara, escreve | `src/components/catalog/CatalogHeader.tsx`<br>`src/components/search/AdvancedSearch.tsx`<br>`src/components/search/SearchResultGroups.tsx`<br>`src/components/search/SmartSearchInput.tsx`<br>`src/hooks/useSearch.ts` |
+| `type` | `html` | compara | `src/components/admin/cms/CmsSectionFormDialog.tsx` |
 | `type` | `image_url` | escreve | `supabase/functions/analyze-logo-colors/index.ts`<br>`supabase/functions/generate-ad-image/index.ts`<br>`supabase/functions/generate-mockup/index.ts`<br>`supabase/functions/magic-up-score/index.ts`<br>`supabase/functions/visual-search/index.ts` |
 | `type` | `info` | compara, escreve | `src/components/dev/AuthDiagnosticsWidget.tsx`<br>`src/hooks/bi/useSeasonalPeakNotifications.ts`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`src/hooks/usePushNotifications.tsx`<br>`src/hooks/useWorkspaceNotifications.tsx`<br>… +6 |
 | `type` | `json_object` | escreve | `supabase/functions/ai-recommendations/index.ts` |
@@ -1401,6 +1402,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `technique_upgrade` | escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `type` | `text` | escreve | `src/components/admin/InlineEditField.tsx`<br>`src/hooks/useProductRegistration.ts`<br>`supabase/functions/analyze-logo-colors/index.ts`<br>`supabase/functions/generate-ad-image/index.ts`<br>`supabase/functions/generate-mockup/index.ts`<br>… +3 |
 | `type` | `textile` | escreve | `supabase/functions/generate-ad-image/index.ts` |
+| `type` | `texto` | escreve | `src/components/admin/cms/CmsSectionFormDialog.tsx` |
 | `type` | `toggle_active` | compara, escreve | `src/components/admin/products/useProductVariants.ts`<br>`src/components/products/VariantGridMatrix.tsx` |
 | `type` | `tool` | compara | `src/components/workflows/WorkflowCanvas.tsx`<br>`supabase/functions/ai-workflow-step/index.ts` |
 | `type` | `transient_edge_runtime` | escreve | `src/lib/error-reporter.ts` |
@@ -1541,9 +1543,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
 | `status` | `pr_aberta` | escreve | `supabase/functions/github-fix-config/index.ts` |
 | `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
-| `status` | `pronto_orcamento` | compara | `src/components/cart/CartHealthChecklist.tsx` |
-| `status` | `quote` | compara | `src/components/dashboard/MyClientsWidget.tsx` |
-| … +163 linhas — lista completa em `context.json` | | | |
+| … +166 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2334,6 +2334,10 @@ _nenhum item encontrado_
 - **valoresDoPost(post: BlogPost | null)** — `src/components/admin/cms/BlogPostFormDialog.tsx`
   ```
   if (!post) return FORMULARIO_VAZIO; return { title: post.title, slug: post.slug, excerpt: post.excerpt ?? '', content: post.content, category: post.category ?? '', featuredImageUrl: post.featured_image_url ?? '', isPublished: Boolean(post.is_published), };
+  ```
+- **valoresDaSecao(secao: Secao | null)** — `src/components/admin/cms/CmsSectionFormDialog.tsx`
+  ```
+  if (!secao) return FORMULARIO_VAZIO; const conteudo = (secao.content ?? {}) as Record<string, unknown>; const ler = (chave: string) => (typeof conteudo[chave] === 'string' ? (conteudo[chave] as string) : ''); return { name: secao.name, type: secao.type, title: ler('title'), subtitle: ler('subtitle'), body: ler('body'), image_url: ler('image_url'), link_url: ler('link_url'), link_text: ler('link_text'), sort_order: String(secao.sort_order ?? 0), };
   ```
 - **valoresDoCase(item: PortfolioItem | null)** — `src/components/admin/cms/PortfolioItemFormDialog.tsx`
   ```
@@ -6224,7 +6228,7 @@ _nenhum item encontrado_
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Falha ao atualizar cache | `src/components/admin/connections/RefreshFromDbButton.tsx` |
-| … +1212 linhas — lista completa em `context.json` | |
+| … +1214 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6336,7 +6340,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8997 testes em 1039 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9002 testes em 1040 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6640,7 +6644,7 @@ _nenhum item encontrado_
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
-| … +739 linhas — lista completa em `context.json` | | |
+| … +740 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7152,4 +7156,4 @@ _nenhum item encontrado_
 | usuário (abrir, baixar PDF, compartilhar link) não pode ser interrompida. | `src/hooks/useQuoteAccessLog.ts` |
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
-| … +567 linhas — lista completa em `context.json` | |
+| … +566 linhas — lista completa em `context.json` | |
