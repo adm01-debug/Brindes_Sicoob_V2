@@ -26,11 +26,12 @@ export interface OrderItemDestinationRow extends OrderItemDestinationInput {
 }
 
 // A migration de `sicoob_order_item_destinations` e das RPCs de distribuicao
-// manual por destino (PLB-23/SIC-023) ainda nao foi aplicada ao banco em
-// producao (depende do dono, regra 8), entao os tipos gerados do Supabase
-// (`types.ts`) nao conhecem essa tabela/funcoes. Mesmo padrao do
+// manual por destino (PLB-23/SIC-023) esta aplicada em producao desde 11/12
+// (ledger `supabase_migrations`), mas os tipos gerados (`types.ts`) ainda nao
+// foram regerados e continuam sem essa tabela/funcoes. Mesmo padrao do
 // `campaignService.ts` (PLB-13) e `brandCompetenceService.ts` (PLB-19): uma
-// fachada tipada local, em vez de `as any` espalhado.
+// fachada tipada local, em vez de `as any` espalhado. Regenerar `types.ts`
+// permite apagar esta fachada.
 type DbResult<T> = Promise<{ data: T | null; error: { message: string } | null }>;
 
 interface DestinationSelectChain {

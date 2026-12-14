@@ -39,11 +39,12 @@ const CAMPAIGN_COLUMNS =
   'id, cooperativa_id, pa_id, cost_center_id, responsavel_id, nome, objetivo, publico_alvo, ' +
   'data_evento, data_limite_recebimento, verba_total, prazo_preparo_dias, status, created_at, updated_at';
 
-// `sicoob_campaigns` e `sicoob_orders.campaign_id` ja estao aplicados em producao
-// (ledger `20261211080000`, conferido em 16/12/2026), mas `types.ts` ainda nao foi
-// regerado e nao conhece essas colunas; `quotes.campaign_id` chega pela
-// `20261213030000` (PR #938). Mesmo padrao usado em `useOrderIncidents.ts`
-// (PLB-27): uma fachada tipada local, em vez de `as any` espalhado pelo arquivo.
+// `sicoob_campaigns`, `sicoob_orders.campaign_id` e `quotes.campaign_id` ja estao
+// aplicados em producao (ledger `20261211080000` e `20261213030000`, conferido em
+// 14/12/2026), mas `types.ts` ainda nao foi regerado e nao conhece essas colunas.
+// Mesmo padrao usado em `useOrderIncidents.ts` (PLB-27): uma fachada tipada local,
+// em vez de `as any` espalhado pelo arquivo. Regenerar `types.ts` permite apagar
+// esta fachada.
 type DbResult<T> = Promise<{ data: T | null; error: { message: string } | null }>;
 type CountResult = Promise<{ count: number | null; error: { message: string } | null }>;
 
