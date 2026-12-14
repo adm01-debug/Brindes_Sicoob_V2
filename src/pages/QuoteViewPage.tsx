@@ -22,6 +22,7 @@ import { ReopenExpiredQuoteButton } from "@/components/quotes/ReopenExpiredQuote
 import { QuoteConvertToOrder } from "@/components/quotes/QuoteConvertToOrder";
 import { QuoteSingularApprovalActions } from "@/components/quotes/QuoteSingularApprovalActions";
 import { QuoteMobileActionBar } from "@/components/quotes/QuoteMobileActionBar";
+import { QuoteSingularRequestButton } from "@/components/quotes/QuoteSingularRequestButton";
 import { QuoteCommentsSection } from "@/components/quotes/QuoteCommentsSection";
 import { QuoteAccessLogCard } from "@/components/quotes/QuoteAccessLogCard";
 import { QuoteApprovalLinkCard } from "@/components/quotes/QuoteApprovalLinkCard";
@@ -87,13 +88,18 @@ function refreshQuote(state: QuoteViewState, quoteId: string) {
   state.fetchQuote(quoteId).then(state.setQuote);
 }
 
+/** SIC-054: orçamento de PA só vai ao cliente depois da aprovação da Singular. */
+function aguardandoAprovacaoSingular(quote: Quote): boolean {
+  return Boolean(quote.pa_id) && quote.status !== "approved_singular";
+}
+
 function QuotePrimaryActions({ state, quote, quoteId }: { state: QuoteViewState; quote: Quote; quoteId: string }) {
   if (quote.status === "pending_approval") return null;
   const updateStatus = (newStatus: string, pdfUrl?: string) => {
     state.setQuote((current) => current ? { ...current, status: newStatus as Quote["status"], approved_pdf_url: pdfUrl } : current);
     state.fetchQuote(quoteId);
   };
-  return <><div className="hidden md:flex items-center gap-2"><QuoteConvertToOrder quoteId={quoteId} status={quote.status} onConverted={() => refreshQuote(state, quoteId)} /><Button onClick={state.handleSyncBitrix} disabled={state.isSyncing} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">{state.isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{state.isSyncing ? "Enviando..." : "Enviar ao cliente"}</Button>{state.canSyncCrm && <Button variant="outline" onClick={state.handleSyncCrm} disabled={state.isSyncingCrm} className="gap-2">{state.isSyncingCrm ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}{state.isSyncingCrm ? "Sincronizando..." : "Sincronizar com CRM"}</Button>}</div><PdfGenerationDialog proposalData={state.proposalData} quoteId={quoteId} quoteNumber={quote.quote_number} quoteStatus={quote.status} clientPhone={quote.client_phone} approvalLink={state.approvalLink} onWhatsApp={state.handleWhatsAppShare} onShareLink={state.handleShareLink} onStatusUpdate={updateStatus} trigger={<Button className="gap-2"><Eye className="h-4 w-4" /> Preview Proposta</Button>} /></>;
+  return <><div className="hidden md:flex items-center gap-2"><QuoteConvertToOrder quoteId={quoteId} status={quote.status} onConverted={() => refreshQuote(state, quoteId)} /><Button onClick={state.handleSyncBitrix} disabled={state.isSyncing || aguardandoAprovacaoSingular(quote)} title={aguardandoAprovacaoSingular(quote) ? "Orçamento de Ponto de Atendimento: aguardando aprovação da Singular" : undefined} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">{state.isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{state.isSyncing ? "Enviando..." : "Enviar ao cliente"}</Button>{state.canSyncCrm && <Button variant="outline" onClick={state.handleSyncCrm} disabled={state.isSyncingCrm} className="gap-2">{state.isSyncingCrm ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}{state.isSyncingCrm ? "Sincronizando..." : "Sincronizar com CRM"}</Button>}</div><PdfGenerationDialog proposalData={state.proposalData} quoteId={quoteId} quoteNumber={quote.quote_number} quoteStatus={quote.status} clientPhone={quote.client_phone} approvalLink={state.approvalLink} onWhatsApp={state.handleWhatsAppShare} onShareLink={state.handleShareLink} onStatusUpdate={updateStatus} trigger={<Button className="gap-2"><Eye className="h-4 w-4" /> Preview Proposta</Button>} /></>;
 }
 
 function QuoteHeader({ state, quote, quoteId, navigate }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction }) {
@@ -119,7 +125,7 @@ function DiscountApprovalBanner({ quote, approval }: { quote: Quote; approval: D
 }
 
 function QuoteApprovalSection({ state, quote, quoteId, approval }: { state: QuoteViewState; quote: Quote; quoteId: string; approval: DiscountApprovalRequest | null }) {
-  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} /></>;
+  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><QuoteSingularRequestButton quoteId={quoteId} status={quote.status} paId={quote.pa_id} onRequested={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} /></>;
 }
 
 function CommercialTerm({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
@@ -157,7 +163,7 @@ function QuotePresentation({ state, quote }: { state: QuoteViewState; quote: Quo
 }
 
 function LoadedQuote({ state, quote, quoteId, navigate, approval }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction; approval: DiscountApprovalRequest | null }) {
-  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={state.handleSyncBitrix} isSyncing={state.isSyncing} onSyncCrm={state.canSyncCrm ? state.handleSyncCrm : undefined} isSyncingCrm={state.isSyncingCrm} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
+  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={aguardandoAprovacaoSingular(quote) ? undefined : state.handleSyncBitrix} isSyncing={state.isSyncing} onSyncCrm={state.canSyncCrm ? state.handleSyncCrm : undefined} isSyncingCrm={state.isSyncingCrm} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
 }
 
 export default function QuoteViewPage() {
