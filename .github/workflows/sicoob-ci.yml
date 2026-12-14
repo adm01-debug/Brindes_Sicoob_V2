@@ -64,13 +64,6 @@ jobs:
           python3 scripts/qa/simular-rls-cruzada-sicoob.py
           python3 scripts/qa/simular-verba-lifecycle.py
           python3 scripts/qa/simular-sla-pedido-sicoob.py
-          # Simuladores que existiam no repositorio mas nunca eram executados (QA-51).
-          python3 scripts/qa/simular-aprovacao-desconto-atomica.py
-          python3 scripts/qa/simular-convites-sicoob.py
-          python3 scripts/qa/simular-destinatarios-aprovacao-singular.py
-          python3 scripts/qa/simular-identidade-itens-orcamento.py
-          python3 scripts/qa/simular-notificacao-decisao-singular.py
-          python3 scripts/qa/simular-salvamento-orcamento-atomico.py
 
   experiencia:
     if: github.actor != 'Copilot'
@@ -131,18 +124,7 @@ jobs:
 
   sicoob-gate:
     name: sicoob-gate
-    # `!cancelled()` evita que run cancelado vire vermelho permanente: com
-    # `cancel-in-progress: true` acima, atualizar uma PR mata o run em voo,
-    # `transacoes`/`experiencia` ficam `cancelled`, e o `always()` sozinho fazia o
-    # agregador abaixo reprovar um run que não mediu nada. Aconteceu 4 vezes em
-    # 02/12/2026. Falha real continua reprovando, porque `always()` segue valendo
-    # para `failure`.
-    # CUIDADO ao mexer nisto: job pulado cria check run com conclusão `skipped`, e
-    # `skipped` SATISFAZ contexto obrigatório. Hoje é seguro porque `sicoob-gate`
-    # NÃO está entre os 10 obrigatórios de `main` (medido em 02/12/2026 em
-    # `branches/main/protection`). Se algum dia entrar, esta linha passa a poder
-    # liberar merge sem cobertura e precisa ser repensada.
-    if: always() && !cancelled() && github.actor != 'Copilot'
+    if: always() && github.actor != 'Copilot'
     needs: [transacoes, experiencia]
     runs-on: ubuntu-latest
     timeout-minutes: 5

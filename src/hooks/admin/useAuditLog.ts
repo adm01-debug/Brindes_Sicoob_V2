@@ -18,8 +18,7 @@ export type AuditEntityType =
   | 'material_types'
   | 'color_variations'
   | 'companies'
-  | 'company_contacts'
-  | 'industry_recommendations';
+  | 'company_contacts';
 
 interface AuditLogParams {
   action: AuditAction;

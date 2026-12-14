@@ -52,8 +52,5 @@
     "escrita_bloqueada_de_novo": true,
     "mensagem": "ERROR:  permission denied for table sicoob_centrais"
   },
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:43:35+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-centrais-89a0327953)"
+  "resultado": "aprovado"
 }

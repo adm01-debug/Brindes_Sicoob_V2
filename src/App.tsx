@@ -65,7 +65,6 @@ const ClientDetailPage = lazyWithRetry(() => import("./pages/ClientDetailPage"))
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
 const NotificationsPage = lazyWithRetry(() => import("./pages/NotificationsPage"));
 const AdminTemasPage = lazyWithRetry(() => import("./pages/admin/AdminTemasPage"));
-const AdminRecomendacoesRamoPage = lazyWithRetry(() => import("./pages/admin/AdminRecomendacoesRamoPage"));
 const ColorDocumentationPage = lazyWithRetry(() => import("./pages/admin/ColorDocumentationPage"));
 const ForbiddenPage = lazyWithRetry(() => import("./pages/ForbiddenPage"));
 const OrderAuditPage = lazyWithRetry(() => import("./pages/OrderAuditPage"));
@@ -142,7 +141,6 @@ const router = createBrowserRouter([
                               
                               <Route path="/admin/design-system/colors" element={<RouteSuspense><ColorDocumentationPage /></RouteSuspense>} />
                               <Route path="/admin/saude-testes" element={<RouteSuspense><TestDashboard /></RouteSuspense>} />
-                              <Route path="/admin/recomendacoes-ramo" element={<RouteSuspense><AdminRecomendacoesRamoPage /></RouteSuspense>} />
                             </Route>
 
                             <Route element={<SicoobRoute />}>

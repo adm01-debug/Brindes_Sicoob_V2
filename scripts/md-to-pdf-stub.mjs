@@ -65,8 +65,8 @@ function resolveInput(arg) {
     return { error: `Arquivo não encontrado: ${arg}` };
   }
 
-  // Auto-descoberta: relatório mais recente em reports/ (nada em public/: aquilo vira site).
-  for (const dir of [join(REPO_ROOT, 'reports')]) {
+  // Auto-descoberta: relatório mais recente, primeiro onde o builder grava hoje.
+  for (const dir of [join(REPO_ROOT, 'reports'), join(REPO_ROOT, 'public', 'reports')]) {
     const newest = newestReport(dir);
     if (newest) return newest;
   }

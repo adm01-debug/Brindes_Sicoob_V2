@@ -10,8 +10,5 @@
     "legado_continua_operacional": true,
     "ator_fora_do_escopo_rejeitado": true,
     "acl_minima": true
-  },
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:45:34+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-logistica-2d8cabdd5b)"
+  }
 }

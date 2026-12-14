@@ -13,9 +13,3 @@ paths = ['''^scripts/ai-context/cenarios\.mjs$''']
 regexTarget = "match"
 # Padrao, nao o literal: assim o proprio arquivo nao casa com a regra stripe do gitleaks.
 regexes = ['''sk_live_[a-p]{16}''']
-
-[[allowlists]]
-description = "Token de fixture da aprovacao publica de orcamento: prefixo tok-e2e- sem credencial real (e2e/flows/27-aprovacao-orcamento.spec.ts)"
-paths = ['''^e2e/flows/27-aprovacao-orcamento\.spec\.ts$''']
-regexTarget = "match"
-regexes = ['''tok-e2e-[a-z0-9-]+''']
