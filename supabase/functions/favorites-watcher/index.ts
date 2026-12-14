@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 // favorites-watcher: cron diário que detecta quedas de preço em favoritos
@@ -31,7 +33,7 @@ async function alreadyNotified(service: import("../_shared/supabase-client-adapt
   return (data ?? []).length > 0;
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("favorites-watcher", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -158,4 +160,4 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

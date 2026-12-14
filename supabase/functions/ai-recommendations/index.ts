@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // build-tag: 2026-04-16-fix-nonneg
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
@@ -86,7 +88,7 @@ function extractAndParseJSON(raw: string): unknown {
   }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("ai-recommendations", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -255,4 +257,4 @@ Com base no perfil do cliente, recomende os produtos mais adequados.`;
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
-});
+}));

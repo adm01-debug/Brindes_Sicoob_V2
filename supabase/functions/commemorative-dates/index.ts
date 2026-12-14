@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { catalogFunctionErrorResponse, createExternalCatalogClient, prepareAuthenticatedCatalogRequest } from "../_shared/catalog-client.ts";
 import { z } from "npm:zod@3.23.8";
 import { parseBodyWithSchema } from "../_shared/zod-validate.ts";
@@ -12,7 +14,7 @@ const ActionSchema = z.object({
   }).optional(),
 });
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("commemorative-dates", async (req) => {
   const context = await prepareAuthenticatedCatalogRequest(req);
   if (!context.ok) return context.response;
   const { corsHeaders } = context;
@@ -106,4 +108,4 @@ Deno.serve(async (req) => {
   } catch (error) {
     return catalogFunctionErrorResponse(error, corsHeaders, 'commemorative-dates');
   }
-});
+}));

@@ -27,35 +27,35 @@ const FN_ROOT = "supabase/functions";
 // ⚠️  Snapshot tirado em 2026-04-27. NÃO ADICIONAR novas entradas.
 // Migrar uma edge para o logger SSOT remove-a daqui.
 const LEGACY_ALLOWLIST = new Set([
-  "ai-recommendations","analyze-logo-colors","bi-copilot",
-  "bi-share-dossier","categories-api","cleanup-notifications",
-  "cleanup-novelties","cnpj-lookup","collections-public-react",
-  "collections-watcher","commemorative-dates","comparison-ai-advisor",
-  "comparison-price-watcher","comparisons-public-react","connections-auto-test",
+  
+  
+  "collections-public-react",
+  "comparison-ai-advisor",
+  "comparisons-public-react","connections-auto-test",
   "connections-health-check","connections-hub-audit","crm-db-bridge",
   "detect-new-device","dropbox-list","e2e-cleanup",
-  "elevenlabs-scribe-token","elevenlabs-tts","expert-chat",
-  "external-db-bridge","favorites-public-react","favorites-watcher",
+  "expert-chat",
+  "external-db-bridge","favorites-public-react",
   "force-global-logout","full-op-diagnostics","generate-ad-image",
-  "generate-ad-prompt","generate-mockup","generate-mockup-nanobanana",
-  "generate-product-seo","github-credentials-test",
-  "image-proxy","kit-ai-builder",
-  "kit-identity-suggest","kit-public-view","magic-up-score",
+  "generate-mockup",
+  "github-credentials-test",
+  "kit-ai-builder",
+  "kit-identity-suggest","kit-public-view",
   "manage-users","market-intelligence-insights","materials-api",
   "mcp-keys-issue","mcp-keys-rotate","mcp-keys-update",
-  "mcp-server","process-scheduled-reports","product-webhook",
-  "quote-followup-reminders","rls-integration-tests",
+  "mcp-server","process-scheduled-reports",
+  "rls-integration-tests",
   "rls-matrix-export","secrets-manager","semantic-search",
   "send-notification","send-scheduled-reports",
   "step-up-verify","trends-insights",
-  "visual-search","voice-agent","webhook-dispatcher",
-  "webhook-inbound",
+  "webhook-dispatcher",
+  
 ]);
 
 // Deve ser igual a LEGACY_ALLOWLIST.size. Com o valor defasado (84 contra 77) sobravam 7 vagas
 // para adicionar edges novas à allowlist sem o gate reclamar. Ao migrar uma edge para o logger,
 // remova-a da allowlist E diminua este número.
-const SNAPSHOT_SIZE = 62;
+const SNAPSHOT_SIZE = 38;
 
 function listEdgeFunctions() {
   return readdirSync(FN_ROOT)
