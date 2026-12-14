@@ -9359,11 +9359,11 @@
   {
    "arquivo": "tests/scenarios/artefatos-e-redirecionamentos.mjs",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 62,
    "testa": [
     "src/lib/auth/safe-internal-path.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "tests/scenarios/braces-depth-guard.test.mjs",

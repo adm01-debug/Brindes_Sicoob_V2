@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(testes): cenario de artefatos ignora imports ESM das edges desativadas (#1024)",
    "feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)",
    "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)",
    "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)",
-   "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)",
-   "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)"
+   "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

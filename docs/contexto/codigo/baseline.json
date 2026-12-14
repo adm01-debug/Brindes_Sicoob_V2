@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05a7200686630b0f0319d7f8a690b630bf815451",
+  "commit": "be8a184c1bb99e14b4fde0eb7cb5d8f6c2011c26",
   "branch": "main",
-  "data_commit": "2026-12-14T05:57:11Z",
+  "data_commit": "2026-12-14T03:12:18-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "be8a184",
+    "data": "2026-12-14",
+    "assunto": "fix(testes): cenario de artefatos ignora imports ESM das edges desativadas (#1024)"
+   },
    {
     "sha": "05a7200",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "462f441",
     "data": "2026-12-13",
     "assunto": "chore(docs): fecha EDG-41 e DOC-05 com medicao no banco de producao (#992)"
-   },
-   {
-    "sha": "ce0bd61",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): reclassifica 7 pendencias cujo estado final ja era PRONTO em main (#990)"
    }
   ],
-  "arquivos_mudados_7d": 1371,
+  "arquivos_mudados_7d": 1372,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 143
+    "mudancas": 142
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
@@ -250,11 +250,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 8
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "arquivo": "package.json",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6031,
   "arquivos_codigo": 3743,
-  "linhas_codigo": 581016,
+  "linhas_codigo": 581032,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -1040,7 +1040,7 @@
   },
   "tests/scenarios": {
    "arquivos": 44,
-   "linhas": 4425
+   "linhas": 4441
   },
   "tests/scripts": {
    "arquivos": 50,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05a7200686630b0f0319d7f8a690b630bf815451` (2026-12-14T05:57:11Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `be8a184c1bb99e14b4fde0eb7cb5d8f6c2011c26` (2026-12-14T03:12:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6031 |
 | arquivos_codigo | 3743 |
-| linhas_codigo | 581016 |
+| linhas_codigo | 581032 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -533,27 +533,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43425 nós · 73956 arestas · 3015 comunidades · grafo do commit `05a72006`
-- comunidades maiores: ref_lib (737), ref_components (519), schema-baseline.sql (483), ref_integrations (417), react (396), @tanstack/react-query (392), ref_node_fs (294), lucide-react (292), ref_npm_supabase (240), getCorsHeaders (230), ref_pages (224), framer-motion (208)
+- 43426 nós · 73957 arestas · 2984 comunidades · grafo do commit `be8a184c`
+- comunidades maiores: ref_lib (796), ref_components (507), schema-baseline.sql (483), ref_integrations (399), @tanstack/react-query (315), lucide-react (299), ref_node_fs (278), react (249), getCorsHeaders (237), framer-motion (233), ai-usage.ts (219), react-router-dom (209)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (79)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (78)
 - scripts/db/apply-sicoob-migrations.mjs (33)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (16)
 - src/integrations/supabase/types.ts (16)
 - supabase/functions/_shared/edge-authz-manifest.ts (15)
 - docs/pendencias/_ordem.md (14)
-- scripts/automation.config.json (13)
+- scripts/automation.config.json (12)
 - src/lib/rbac/route-matrix.ts (12)
 - src/components/layout/SidebarReorganized.tsx (11)
 - docs/ROUTES.md (9)
 - docs/agentes/cobertura-tabelas.md (9)
 - .github/workflows/ci.yml (8)
 - docs/EDGE_FUNCTIONS.md (8)
-- package.json (8)
 - .github/workflows/deploy-sicoob-functions.yml (7)
+- package.json (7)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -784,6 +784,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `be8a184` fix(testes): cenario de artefatos ignora imports ESM das edges desativadas (#1024)
 - 2026-12-14 `05a7200` feat(busca): busca global cobre orcamento, pedido, colecao, kit, mockup, arte, lembrete, categoria e mais 5 (#1007)
 - 2026-12-14 `1b87822` feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)
 - 2026-12-14 `71dffd7` feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)
@@ -798,7 +799,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `0f1f076` docs(edge): EDG-17 passa a RESOLVIDO com evidencia de codigo e de banco (#1020)
 - 2026-12-14 `d56ea8c` feat(sicoob): orcamentos vinculados na tela de campanha (SIC-031) (#984)
 - 2026-12-14 `b7eddc8` fix(ci): teste de producao reconhece deployment pausado no Vercel (503) (#1010)
-- 2026-12-14 `bd9cb49` chore(seguranca): registra evidencia datada da rotacao de credenciais (QA-37) (#1014)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
