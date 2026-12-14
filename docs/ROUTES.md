@@ -24,6 +24,7 @@
 | `/admin/newsletter` | `@/pages/admin/AdminNewsletterPage` |
 | `/admin/campanhas` | `@/pages/admin/AdminCampanhasPage` |
 | `/admin/verbas` | `@/pages/admin/AdminVerbasPage` |
+| `/admin/validade-precos` | `@/pages/admin/PriceFreshnessSettings` |
 | `/admin/limites-desconto` | `@/pages/admin/SellerDiscountLimitsAdminPage` |
 | `/admin/permissoes` | `@/pages/PermissionsPage` |
 | `/admin/roles` | `@/pages/RolesPage` |
@@ -60,7 +61,6 @@
 | `/admin/seguranca/rls` | `@/pages/admin/RLSAuditPage` |
 | `/admin/seguranca/chaves` | `@/pages/admin/AdminSegurancaChavesPage` |
 | `/admin/seguranca/migracao-papeis` | `@/pages/admin/AdminMigracaoPapeisPage` |
-| `/admin/validade-precos` | `@/pages/admin/PriceFreshnessSettings` |
 | `/admin/rate-limit` | `@/pages/RateLimitDashboardPage` |
 | `/admin/login-attempts` | `@/pages/admin/AdminLoginAttemptsPage` |
 | `/admin/consumo-ia` | `@/pages/admin/AdminAiUsagePage` |
