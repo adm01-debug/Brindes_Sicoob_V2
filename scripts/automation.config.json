@@ -1702,6 +1702,14 @@
       "reason": "Chamado direto pelo passo de build de .github/workflows/ci.yml (W027, PLC-08); sem dist/ compilado o dispatcher nao tem o que verificar."
     },
     {
+      "id": "legacy-check-secrets-inventory",
+      "kind": "legacy",
+      "files": ["scripts/check-secrets-inventory.mjs"],
+      "manual": ["node", "scripts/check-secrets-inventory.mjs"],
+      "triggers": ["manual"],
+      "reason": "Verificador do inventario de segredos (EDG-54) chamado no job de seguranca de .github/workflows/ci.yml. Compara Deno.env.get() das Edge Functions com docs/secrets.md e sai != 0 quando divergem; nao tem alias em package.json porque so roda dentro do Actions. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "helper-db-performance-audit",
       "kind": "helper",
       "files": ["scripts/db-performance-audit.lib.mjs"],
