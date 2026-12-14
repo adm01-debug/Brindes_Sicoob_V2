@@ -55,6 +55,6 @@ strict-transport-security: max-age=63072000; includeSubDomains; preload
 x-content-type-options: nosniff
 ```
 
-`vercel.json` tem regra explícita para `/(.*)` (`:14`) **e** para `/` (`:57`), e `public/_headers` cobre `/*`. A lacuna real era outra: `scripts/verify-csp-producao.mjs` existia **sem nenhum chamador em CI**, então uma regressão de CSP passava sem alarme. Passou a rodar no cron diário `edge-published-drift.yml` (pós-deploy, quando comparar produção com `vercel.json` é a pergunta certa).
+`vercel.json` tem regra explícita para `/(.*)` (`:14`) **e** para `/` (`:57`), e `public/_headers` cobre `/*`. A lacuna real era outra: `scripts/verify-csp-producao.mjs` existia **sem nenhum chamador em CI**, então uma regressão de CSP passava sem alarme. Passou a rodar no cron diário `edge-published-drift.yml`. Execução local do próprio script confirmada: `CSP de https://brindes-sicoob-v2.vercel.app/ identica a do vercel.json`, exit 0 — o cron não nasce vermelho. (pós-deploy, quando comparar produção com `vercel.json` é a pergunta certa).
 
 CSP com `nonce` não se aplica: o portal é SPA estática (`script-src 'unsafe-inline'`), não há render por requisição para injetar nonce. Trocar por hash exigiria build com CSP por release — decisão de arquitetura, não pendência deste item.
