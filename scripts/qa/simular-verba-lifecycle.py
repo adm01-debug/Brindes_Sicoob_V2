@@ -12,6 +12,9 @@ from postgres_ready import wait_for_postgres
 CONTAINER = "sicoob-verba-life-" + uuid.uuid4().hex[:10]
 ROOT = Path(__file__).resolve().parents[2]
 MIGRATION = ROOT / "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql"
+COMPETENCIA_MIGRATION = (
+    ROOT / "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql"
+)
 FIXTURE = ROOT / "tests/scenarios/sql/verba-lifecycle-fixture.sql"
 PA_A = "00000000-0000-4000-8000-000000000001"
 PA_B = "00000000-0000-4000-8000-000000000002"
@@ -928,6 +931,70 @@ try:
         "consumo_apos_concluir_capado": apos_concluir_tres,
         "lancamentos_preservados": scalar(do_pa_c),
         "consumido_no_agregado": scalar(consumido_pa_c),
+    }
+
+    # ---- 30. Competencia da verba no fuso de Brasilia (EXT-AUD10-09) ------
+    # Pedido criado as 22:30 de 31/12/2026 em Brasilia (01:30 UTC de 01/01/2027)
+    # tem de consumir a competencia 2026-12. Antes da correcao a competencia era
+    # derivada em UTC, entao o pedido caia em 2027-01 e era barrado quando a
+    # cooperativa ainda nao tinha verba configurada para o mes seguinte.
+    pa_comp = "00000000-0000-4000-8000-0000000002c1"
+    pedido_dezembro = "00000000-0000-4000-8000-0000000002c2"
+    pedido_novembro = "00000000-0000-4000-8000-0000000002c3"
+    pedido_janeiro = "00000000-0000-4000-8000-0000000002c4"
+    sql(
+        "INSERT INTO public.postos_atendimento (id, cooperativa_id, is_active)"
+        f" VALUES ('{pa_comp}', '{COOP_A}', true);"
+        "INSERT INTO public.pa_budgets (pa_id, ano, mes, verba_total) VALUES"
+        f" ('{pa_comp}', 2026, 11, 1000), ('{pa_comp}', 2026, 12, 1000);"
+    )
+
+    def pedido(order_id, created_at):
+        return (
+            "INSERT INTO public.sicoob_orders"
+            " (id, pa_id, cooperative_id, created_by, status, total_amount, created_at)"
+            f" VALUES ('{order_id}', '{pa_comp}', '{COOP_A}', '{GESTOR_A}',"
+            f" 'waiting_approval', 100, '{created_at}');"
+        )
+
+    def reserva(ano, mes):
+        return scalar(
+            "SELECT verba_reservada || '|' || verba_comprometida FROM pa_budgets"
+            f" WHERE pa_id = '{pa_comp}' AND ano = {ano} AND mes = {mes};"
+        )
+
+    barr_antes = must_fail(
+        pedido(pedido_dezembro, "2026-12-31 22:30:00-03"),
+        "Orçamento não configurado",
+    )
+    sql(COMPETENCIA_MIGRATION.read_text())
+    # Reaplicar comprova que a recriacao das onze funcoes e idempotente.
+    sql(COMPETENCIA_MIGRATION.read_text())
+    sql(pedido(pedido_dezembro, "2026-12-31 22:30:00-03"))
+    assert reserva(2026, 12) == "100.00|0.00", reserva(2026, 12)
+    # Controle negativo: 30/11 as 22:30 local (01/12 01:30 UTC) consome novembro,
+    # nao dezembro -- a regra nao pode simplesmente empurrar todo pedido adiante.
+    sql(pedido(pedido_novembro, "2026-11-30 22:30:00-03"))
+    assert reserva(2026, 11) == "100.00|0.00", reserva(2026, 11)
+    assert reserva(2026, 12) == "100.00|0.00", reserva(2026, 12)
+    # Sem verba de janeiro o pedido de janeiro continua barrado.
+    barr_janeiro = must_fail(
+        pedido(pedido_janeiro, "2027-01-15 10:00:00-03"),
+        "Orçamento não configurado",
+    )
+    sql(
+        "INSERT INTO public.pa_budgets (pa_id, ano, mes, verba_total) VALUES"
+        f" ('{pa_comp}', 2027, 1, 1000);"
+    )
+    sql(pedido(pedido_janeiro, "2027-01-15 10:00:00-03"))
+    assert reserva(2027, 1) == "100.00|0.00", reserva(2027, 1)
+    assert reserva(2026, 12) == "100.00|0.00", reserva(2026, 12)
+    result["competencia_no_fuso_de_brasilia"] = {
+        "pedido_31_12_22h30_bloqueado_antes_da_correcao": barr_antes,
+        "pedido_15_01_bloqueado_sem_verba_do_mes": barr_janeiro,
+        "novembro_apos_pedido_30_11_22h30": reserva(2026, 11),
+        "dezembro_apos_pedido_31_12_22h30": reserva(2026, 12),
+        "janeiro_apos_pedido_15_01": reserva(2027, 1),
     }
 
     result["resultado"] = "aprovado"

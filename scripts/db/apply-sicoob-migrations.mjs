@@ -997,6 +997,34 @@ const TARGETS = [
     sha256: "f7dba5c593accbd025b2cd0645fe6cd0c23a47ce19168effa227f548c69a1e4d",
   },
   {
+    file: "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
+    sha256: "88781f1f6bebb95a0efdb62af41bcad76f7dff77856a3698e6bbe618569b3c88",
+  },
+  {
+    file: "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+    sha256: "dae0ced5edd1803dbe10715f34bb5757606489eac7735e57d283e0ef24f8dfee",
+  },
+  {
+    file: "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
+    sha256: "b6de983a34870c151fdfcdee4880f714ce84976e9605bad88a8ef9902f916ded",
+  },
+  {
+    file: "supabase/migrations/20261218160000_a05_delegacao_leitura_pedido.sql",
+    sha256: "7bd4e544fc5302a07a18180aa4ef48bffdb36f1504a1516639036d13b883c898",
+  },
+  {
+    file: "supabase/migrations/20261218170000_f01_verba_move_order_sem_cliente.sql",
+    sha256: "e3164b9107e9a5b1a7cd19a793b8a73ff3b16fda10fb8280cd467c3640facc1b",
+  },
+  {
+    file: "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
+    sha256: "81eb5e2aceabaee6aee2c03e956fef70bfc33fcb2deb85200de8c0cf458a1c50",
+  },
+  {
+    file: "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
+    sha256: "5bbcf4541ac4b6210674c9ff9e8e7aee7bd9979d0af9ce6d11a9c5e5803cd416",
+  },
+  {
     file: "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
     sha256: "5a64e8eda54c2b68dd471e84889cf88359d997182ae3909dbf9a9178ae476638",
   },
