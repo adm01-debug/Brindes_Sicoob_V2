@@ -15,7 +15,7 @@ const FIELDS: Array<{ key: keyof ComparisonWeights; label: string }> = [
   { key: "minQty", label: "Qtd. mínima" },
   { key: "colors", label: "Variedade de cores" },
   { key: "verified", label: "Fornecedor verificado" },
-  { key: "leadTime", label: "Prazo de entrega" },
+  { key: "leadTime", label: "Lead time" },
 ];
 
 export function ComparisonWeightsPopover() {

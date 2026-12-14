@@ -111,7 +111,6 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "dispatch-notification-queue": { category: "service", rationale: "pg_cron — despacha Não Perturbe e resumo diário", enforcedBy: "custom" },
   "send-digest": { category: "service", rationale: "pg_cron — digest semanal" },
   "quote-followup-reminders": { category: "service", rationale: "pg_cron — followup orçamentos" },
-  "seasonal-peak-reminders": { category: "service", rationale: "pg_cron diário — aviso de pico sazonal do cliente" },
   "send-notification": { category: "service", rationale: "Disparo interno entre edges protegido por segredo dedicado", enforcedBy: "custom" },
   "connections-health-check": { category: "service", rationale: "pg_cron — health connections" },
   "connections-auto-test": { category: "service", rationale: "pg_cron — auto-test connections" },

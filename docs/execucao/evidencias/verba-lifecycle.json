@@ -1,6 +1,7 @@
 {
   "ambiente": "PostgreSQL 17.6 descartável, --network none; somente dados sintéticos",
   "migracao": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql",
+  "producao_verificada": false,
   "backfill": {
     "agregado": "150.00",
     "livro_sem_pedido": "1|90.00",
@@ -31,9 +32,9 @@
     "alterar_pa": "ERROR:  Pedido com verba consumida não permite alterar PA, valor ou período."
   },
   "livro_imutavel": "ERROR:  O livro de verba é imutável; registre um evento de estorno ou ajuste.",
-  "saldo_insuficiente": "ERROR:  Saldo insuficiente na competência 12/2026: disponível 750.00, solicitado 900.00.",
+  "saldo_insuficiente": "ERROR:  Saldo insuficiente na competência 11/2026: disponível 750.00, solicitado 900.00.",
   "competencia_fechada": {
-    "motivo": "ERROR:  Competência 12/2026 fechada; não é possível movimentar verba.",
+    "motivo": "ERROR:  Competência 11/2026 fechada; não é possível movimentar verba.",
     "apos_reabrir": "reservado"
   },
   "isolamento": {
@@ -74,7 +75,7 @@
     "propria_cooperativa": "criado",
     "outra_cooperativa": "ERROR:  new row violates row-level security policy for table \"cost_centers\""
   },
-  "rateio_centro_alheio": "ERROR:  Centro de custo 533f262b-db81-41c7-9329-b03654ddef35 nao pertence a cooperativa do pedido.",
+  "rateio_centro_alheio": "ERROR:  Centro de custo 0b42cb4b-b64c-45a4-ae7b-a69c50e17cdb nao pertence a cooperativa do pedido.",
   "rateio_oraculo": {
     "inexistente": "ERROR:  Pedido 00000000-0000-4000-8000-0000000002ff nao encontrado ou sem permissao para ratear.",
     "fora_do_escopo": "ERROR:  Pedido 00000000-0000-4000-8000-000000000208 nao encontrado ou sem permissao para ratear."
@@ -120,7 +121,7 @@
   "conclusao_legado_sem_consumo": {
     "pedido_concluido": "valor 80, livro 20",
     "saldo_disponivel_ao_concluir": "-50.00",
-    "gasto_novo_barrado_no_mesmo_saldo": "ERROR:  Saldo insuficiente na competência 12/2026: disponível -50.00, solicitado 40.00.",
+    "gasto_novo_barrado_no_mesmo_saldo": "ERROR:  Saldo insuficiente na competência 11/2026: disponível -50.00, solicitado 40.00.",
     "consumo_apos_concluir": "100.00",
     "consumo_apos_concluir_dois": "100.00",
     "pedido_capado_a_zero_concluido": "00000000-0000-4000-8000-000000000283",
@@ -128,8 +129,5 @@
     "lancamentos_preservados": "2|100.00|00000000-0000-4000-8000-000000000281=80.00,00000000-0000-4000-8000-000000000282=20.00",
     "consumido_no_agregado": "100.00"
   },
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:46:01+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-verba-life-5a8f70a519)"
+  "resultado": "aprovado"
 }

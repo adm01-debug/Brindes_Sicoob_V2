@@ -1,5 +1,3 @@
-import * as React from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -34,24 +32,6 @@ vi.mock('@/hooks/useClientOrdersHistory', () => ({
 
 import { getAvailableClientHistory, useClientBI } from '@/hooks/bi/useClientBI';
 
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    from: () => {
-      const query: Record<string, unknown> = {};
-      query.select = () => query;
-      query.eq = () => Promise.resolve({ data: [], error: null });
-      query.in = () => query;
-      query.limit = () => Promise.resolve({ data: [], error: null });
-      return query;
-    },
-  },
-}));
-
-function wrapper({ children }: { children: React.ReactNode }) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
-}
-
 describe('useClientBI com dados confiáveis', () => {
   beforeEach(() => {
     history.result.data = undefined;
@@ -69,7 +49,7 @@ describe('useClientBI com dados confiáveis', () => {
       lastOrderAt: null,
     };
 
-    const { result } = renderHook(() => useClientBI('client-1'), { wrapper });
+    const { result } = renderHook(() => useClientBI('client-1'));
 
     expect(result.current).toMatchObject({
       isMock: false,
@@ -87,7 +67,7 @@ describe('useClientBI com dados confiáveis', () => {
   it('distingue falha de consulta de um cliente sem compras', () => {
     history.result.isError = true;
 
-    const { result } = renderHook(() => useClientBI('client-1'), { wrapper });
+    const { result } = renderHook(() => useClientBI('client-1'));
 
     expect(result.current.isUnavailable).toBe(true);
     expect(result.current.hasData).toBe(false);
@@ -104,7 +84,7 @@ describe('useClientBI com dados confiáveis', () => {
       lastOrderAt: null,
     };
 
-    const { result } = renderHook(() => useClientBI('client-1'), { wrapper });
+    const { result } = renderHook(() => useClientBI('client-1'));
 
     expect(getAvailableClientHistory(result.current)).toEqual({
       ltv: 0,
@@ -115,7 +95,7 @@ describe('useClientBI com dados confiáveis', () => {
   });
 
   it('mantém dados fictícios somente no cliente de demonstração e não consulta histórico remoto', () => {
-    const { result } = renderHook(() => useClientBI('demo-client-bi-preview'), { wrapper });
+    const { result } = renderHook(() => useClientBI('demo-client-bi-preview'));
 
     expect(history.lastClientId).toBeUndefined();
     expect(result.current.isMock).toBe(true);

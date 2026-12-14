@@ -6,7 +6,6 @@ import { crypto } from "https://deno.land/std@0.224.0/crypto/mod.ts";
 import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -34,10 +33,6 @@ function timingSafeEqual(a: string, b: string): boolean {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-
-  // PLC-38: entrada de webhook de terceiro com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "webhook-inbound", publicEndpointBudgets.webhook);
-  if (limitado) return limitado;
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,

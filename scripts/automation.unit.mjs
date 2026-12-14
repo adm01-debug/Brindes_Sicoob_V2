@@ -18,14 +18,7 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  appendExclude,
-  removeExclude,
-  chamaHelper,
-  execute,
-  parseArgs,
-  validateConfig,
-} from './automation.mjs';
+import { appendExclude, removeExclude, execute, parseArgs, validateConfig } from './automation.mjs';
 
 const kit = dirname(fileURLToPath(import.meta.url));
 const text = (p) => readFileSync(p, 'utf8');
@@ -606,49 +599,4 @@ test('info/exclude troca de inode durante leitura aborta sem tocar novo arquivo'
   );
   assert.equal(text(file), 'novo arquivo de terceiro\n');
   assert.equal(text(old), 'original\n');
-});
-
-// `kind: 'helper'` exigia que o texto do caller citasse o nome do arquivo do
-// helper. Em JS/TS o import carrega a extensao, entao isso sai de graca; em
-// Python `from evidencia import gravar` nunca escreve `evidencia.py`, e a regra
-// era impossivel de satisfazer — um helper `.py` so passava se alguem escrevesse
-// o nome do arquivo num comentario, o que nao prova encadeamento nenhum.
-test('chamaHelper aceita as formas reais de import de Python', () => {
-  const helper = 'scripts/qa/evidencia.py';
-  const caller = 'scripts/qa/simular-rls-cruzada-sicoob.py';
-  for (const texto of [
-    'from evidencia import gravar as gravar_evidencia',
-    'from .evidencia import gravar',
-    'import evidencia',
-    'import evidencia.gravar',
-    '    from evidencia import gravar',
-  ])
-    assert.equal(chamaHelper(texto, caller, helper), true, texto);
-});
-
-test('chamaHelper nao afrouxa a regra', () => {
-  const helper = 'scripts/qa/evidencia.py';
-  const caller = 'scripts/qa/simular-rls-cruzada-sicoob.py';
-  // mencao solta ao nome do modulo nao e encadeamento
-  assert.equal(chamaHelper('o script grava evidencia no disco', caller, helper), false);
-  // modulo de nome parecido nao passa
-  assert.equal(chamaHelper('from evidencias import gravar', caller, helper), false);
-  // caller que nao e Python segue exigindo o nome do arquivo
-  assert.equal(chamaHelper('import evidencia', 'scripts/autofix/run.mjs', helper), false);
-  // helper que nao e Python segue exigindo o nome do arquivo
-  assert.equal(
-    chamaHelper("import x from '../lib/pid-lock'", 'scripts/autofix/run.mjs', 'scripts/lib/pid-lock.mjs'),
-    false,
-  );
-});
-
-test('chamaHelper mantem o caminho antigo: nome do arquivo no texto basta', () => {
-  assert.equal(
-    chamaHelper("import x from '../lib/pid-lock.mjs'", 'scripts/autofix/run.mjs', 'scripts/lib/pid-lock.mjs'),
-    true,
-  );
-  assert.equal(
-    chamaHelper('# ver evidencia.py', 'scripts/qa/simular-rls-cruzada-sicoob.py', 'scripts/qa/evidencia.py'),
-    true,
-  );
 });

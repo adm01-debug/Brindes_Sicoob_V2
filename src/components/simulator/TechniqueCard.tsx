@@ -26,7 +26,6 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/hooks/useSimulation';
-import { SimulationPriceSourceBadge } from '@/components/simulation/SimulationPriceSourceBadge';
 import type { TechniqueSettings } from '@/types/simulation';
 import type { TechniqueWithRecommendation } from '@/hooks/useTechniqueRecommendations';
 import type { ColorOption, SizeOption } from '@/hooks/useTechniquePricingOptions';
@@ -48,12 +47,6 @@ interface TechniqueCardProps {
   onToggle: () => void;
   onUpdateSetting: (field: keyof TechniqueSettings, value: number) => void;
   viewMode: 'expanded' | 'compact';
-  /** Origem do preço calculado para esta técnica (quando a simulação já rodou). */
-  priceSource?: 'rpc' | 'legacy-fallback' | 'unavailable';
-  /** Motivo amigável do fallback legado, exibido no badge. */
-  fallbackReason?: string;
-  /** Instante ISO do cálculo, exibido no tooltip do badge. */
-  priceCalculatedAt?: string;
 }
 
 type TechniqueStyle = ReturnType<typeof getTechniqueStyle>;
@@ -126,11 +119,6 @@ interface TechniqueViewProps extends TechniqueCardProps {
   readonly showInlineConfig: boolean;
 }
 
-function PriceSourceBadge({ priceSource, fallbackReason, priceCalculatedAt, className }: { readonly priceSource?: TechniqueCardProps['priceSource']; readonly fallbackReason?: string; readonly priceCalculatedAt?: string; readonly className?: string }) {
-  if (!priceSource) return null;
-  return <SimulationPriceSourceBadge priceSource={priceSource} fallbackReason={fallbackReason} calculatedAt={priceCalculatedAt} className={className} />;
-}
-
 function CompactTechniqueCard(props: TechniqueViewProps) {
   return (
     <motion.div layout initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.15 }}>
@@ -140,7 +128,7 @@ function CompactTechniqueCard(props: TechniqueViewProps) {
           <div className="flex items-center gap-2"><span className="font-medium text-sm truncate">{props.technique.name}</span><CompactRecommendation technique={props.technique} /><Badge variant="outline" className="text-[10px] font-mono px-1 h-4 hidden sm:inline-flex">{props.technique.code}</Badge></div>
           <RecommendationReason technique={props.technique} />
         </div>
-        <div className="flex items-center gap-3 text-xs text-muted-foreground flex-shrink-0"><span className={cn('flex items-center gap-1', props.sla.textColor)}><Clock className="h-3 w-3" />{props.technique.estimated_days}d</span><span className="font-mono font-medium hidden sm:inline">{formatCurrency(props.estimatedCost)}</span><PriceSourceBadge priceSource={props.priceSource} fallbackReason={props.fallbackReason} priceCalculatedAt={props.priceCalculatedAt} /></div>
+        <div className="flex items-center gap-3 text-xs text-muted-foreground flex-shrink-0"><span className={cn('flex items-center gap-1', props.sla.textColor)}><Clock className="h-3 w-3" />{props.technique.estimated_days}d</span><span className="font-mono font-medium hidden sm:inline">{formatCurrency(props.estimatedCost)}</span></div>
       </div>
       <InlineConfiguration visible={props.showInlineConfig} className="p-3 ml-6 mt-1 border-l-2 border-primary/30 bg-muted/30 rounded-r-lg" settings={props.settings} showColors={props.showColors} showSize={props.showSize} colorOptions={props.colorOptions} sizeOptions={props.sizeOptions} onUpdateSetting={props.onUpdateSetting} />
     </motion.div>
@@ -170,7 +158,7 @@ function ExpandedTechniqueCard(props: TechniqueViewProps) {
                 <PopularityBadge score={recommendation.popularityScore} />
               </div>
             </div>
-            <div className="flex flex-col items-end gap-1 flex-shrink-0"><p className="text-xs text-muted-foreground">Estimativa</p><p className="font-bold text-lg">{formatCurrency(props.estimatedCost)}</p><PriceSourceBadge priceSource={props.priceSource} fallbackReason={props.fallbackReason} priceCalculatedAt={props.priceCalculatedAt} /><RecommendationMatch technique={props.technique} /></div>
+            <div className="flex flex-col items-end gap-1 flex-shrink-0"><p className="text-xs text-muted-foreground">Estimativa</p><p className="font-bold text-lg">{formatCurrency(props.estimatedCost)}</p><RecommendationMatch technique={props.technique} /></div>
           </div>
         </div>
         <InlineConfiguration visible={props.showInlineConfig} className="p-4 pt-0 border-t border-border/50 bg-muted/30" settings={props.settings} showColors={props.showColors} showSize={props.showSize} colorOptions={props.colorOptions} sizeOptions={props.sizeOptions} onUpdateSetting={props.onUpdateSetting} />
