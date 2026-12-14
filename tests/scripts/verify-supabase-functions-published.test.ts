@@ -127,7 +127,10 @@ describe('verifyPublishedFunctions', () => {
     // cleanup-old-notifications), `quote-sync` (desativada no manifesto) e
     // `sicoob-artwork-register` (substituida por SIC-072/quarentena). As tres
     // viraram runtime "source-only": fonte preservada, fora da publicacao.
-    expect(requiredFunctions).toHaveLength(102);
+    // +1 em 15/12/2026 (ADM-03): `send-newsletter` e disparada pelo painel
+    // `/admin/newsletter`; fora da allowlist uma correcao de envio nunca chegaria
+    // ao ar. Entra com a publicacao aberta na fila de capacidade (EDG-55).
+    expect(requiredFunctions).toHaveLength(103);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -137,6 +140,7 @@ describe('verifyPublishedFunctions', () => {
       'auth-integrity-check',
       'crm-db-bridge',
       'send-transactional-email',
+      'send-newsletter',
       'webhook-dispatcher',
       'connections-auto-test',
       'sicoob-approval-notifications',

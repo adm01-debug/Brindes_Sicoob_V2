@@ -218,6 +218,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "market-intelligence-insights": { category: "authenticated", rationale: "BI insights" },
   "bi-copilot": { category: "authenticated", rationale: "BI copilot" },
   "send-transactional-email": { category: "authenticated", rationale: "Envio de e-mail trans (user logado)" },
+  "send-newsletter": { category: "supervisor", rationale: "Disparo de campanha para a lista de assinantes (ADM-03) — so admin/supervisor, com teto por hora" },
   "step-up-verify": { category: "authenticated", rationale: "MFA step-up — quem está fazendo" },
   "validate-access": { category: "authenticated", rationale: "Validação de acesso pós-login" },
   "force-global-logout": { category: "authenticated", rationale: "Logout global do próprio user" },
