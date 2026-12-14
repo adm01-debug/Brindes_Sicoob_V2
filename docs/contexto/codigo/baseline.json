@@ -2,11 +2,71 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7eddc8f87e80e96bf7508fa61e1749dd9d0b1f5",
+  "commit": "1b8782220b24fd067b1cec213523faf73b269422",
   "branch": "main",
-  "data_commit": "2026-12-14T04:20:14Z",
+  "data_commit": "2026-12-14T05:45:20Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1b87822",
+    "data": "2026-12-14",
+    "assunto": "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)"
+   },
+   {
+    "sha": "71dffd7",
+    "data": "2026-12-14",
+    "assunto": "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)"
+   },
+   {
+    "sha": "c8223e3",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)"
+   },
+   {
+    "sha": "b5a2754",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)"
+   },
+   {
+    "sha": "21d82d2",
+    "data": "2026-12-14",
+    "assunto": "feat(telemetria): mede cobertura de mitigacao do SLO 4 no painel (#1016)"
+   },
+   {
+    "sha": "2758322",
+    "data": "2026-12-14",
+    "assunto": "fix(relatorios): remetente configuravel e EDG-24 fechado com evidencia (#1021)"
+   },
+   {
+    "sha": "507511e",
+    "data": "2026-12-14",
+    "assunto": "feat(admin): conta PAs por Singular e fecha os 7 itens do complemento (#1001)"
+   },
+   {
+    "sha": "aa82122",
+    "data": "2026-12-14",
+    "assunto": "fix(admin): validade de precos ganha entrada no menu e acentos perdidos voltam (#1009)"
+   },
+   {
+    "sha": "0f44ea0",
+    "data": "2026-12-14",
+    "assunto": "feat(admin): entrada para a tela de validade de preços e estado de erro (#1005)"
+   },
+   {
+    "sha": "2cb03e6",
+    "data": "2026-12-14",
+    "assunto": "test(bi): recupera teste do dossie exportar/compartilhar (ADM-36/37) (#1002)"
+   },
+   {
+    "sha": "0f1f076",
+    "data": "2026-12-14",
+    "assunto": "docs(edge): EDG-17 passa a RESOLVIDO com evidencia de codigo e de banco (#1020)"
+   },
+   {
+    "sha": "d56ea8c",
+    "data": "2026-12-14",
+    "assunto": "feat(sicoob): orcamentos vinculados na tela de campanha (SIC-031) (#984)"
+   },
    {
     "sha": "b7eddc8",
     "data": "2026-12-14",
@@ -71,89 +131,29 @@
     "sha": "81d7b6b",
     "data": "2026-12-13",
     "assunto": "chore(docs): fecha o FE-001 e registra a auditoria de stashes e worktrees (#989)"
-   },
-   {
-    "sha": "88742ea",
-    "data": "2026-12-13",
-    "assunto": "feat(sicoob): baixa por item na ocorrencia resolvida (PLB-27) (#972)"
-   },
-   {
-    "sha": "0ca888a",
-    "data": "2026-12-13",
-    "assunto": "fix(sicoob): consolida a alcada do orcamento em um unico gatilho (SIC-026) (#973)"
-   },
-   {
-    "sha": "aac1740",
-    "data": "2026-12-13",
-    "assunto": "infra(ci): pular a suíte pesada em PR que só mexe em documentação (#977)"
-   },
-   {
-    "sha": "4de8cd2",
-    "data": "2026-12-13",
-    "assunto": "fix(db): autoriza a aplicacao do edg29 (observacao e vendedor no link publico do orcamento) (#982)"
-   },
-   {
-    "sha": "21a4d39",
-    "data": "2026-12-13",
-    "assunto": "feat(favoritos): abre a primeira lista e mostra estado vazio quando o link de queda de preço não traz lista (#981)"
-   },
-   {
-    "sha": "1fba415",
-    "data": "2026-12-13",
-    "assunto": "fix(header): corrige rolagem horizontal de 39px em telas de 320px (PLB-53) (#979)"
-   },
-   {
-    "sha": "3ba0d34",
-    "data": "2026-12-13",
-    "assunto": "feat(plb18): arte por item no pedido Sicoob com especificacao congelada e comparacao (#968)"
-   },
-   {
-    "sha": "5cdf33f",
-    "data": "2026-12-13",
-    "assunto": "chore(edg-55): reciclar 4 vagas de funcao sem custo de plano (substitui #950) (#966)"
-   },
-   {
-    "sha": "e794c95",
-    "data": "2026-12-13",
-    "assunto": "chore(qa): liga o gate de saude das Edge Functions criticas e arquiva scripts/revisao (QA-52) (#942)"
-   },
-   {
-    "sha": "95c1ee0",
-    "data": "2026-12-13",
-    "assunto": "fix(plb43): usa o status real do pedido Sicoob na conciliacao tripla (#932)"
-   },
-   {
-    "sha": "6b8fb88",
-    "data": "2026-12-13",
-    "assunto": "fix(carrinho): permite trocar de orçamento pelo teclado (#978)"
-   },
-   {
-    "sha": "f140bd4",
-    "data": "2026-12-13",
-    "assunto": "infra: prova de restore do banco com script repetível e runbook (#975)"
    }
   ],
-  "arquivos_mudados_7d": 1332,
+  "arquivos_mudados_7d": 1367,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 353
+    "mudancas": 356
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 132
+    "mudancas": 142
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 130
+    "mudancas": 134
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,25 +185,29 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/orders",
     "mudancas": 41
    },
    {
-    "pasta": "src/components/simulator",
+    "pasta": "src/components/layout",
     "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 73
+    "mudancas": 78
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 34
+    "mudancas": 33
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -214,32 +218,20 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 14
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 9
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/ROUTES.md",
@@ -250,27 +242,31 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 9
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/EDGE_FUNCTIONS.md",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "package.json",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 6
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "arquivo": ".github/workflows/e2e.yml",
     "mudancas": 6
    },
    {
@@ -282,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 6
    },
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
+    "arquivo": "src/pages/admin/AdminTelemetriaPage.tsx",
     "mudancas": 6
    }
   ],
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6006,
-  "arquivos_codigo": 3727,
-  "linhas_codigo": 578405,
+  "arquivos_total": 6030,
+  "arquivos_codigo": 3742,
+  "linhas_codigo": 580458,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 135,
+  "itens_menu": 136,
   "modulos": 148,
-  "componentes": 1249,
-  "hooks": 436,
+  "componentes": 1250,
+  "hooks": 437,
   "edge_functions": 116,
   "tabelas": 318,
   "migrations": 721,
   "cron_jobs": 48,
-  "testes": 1246,
+  "testes": 1255,
   "workflows": 21,
-  "scripts": 128,
-  "docs_md": 999
+  "scripts": 132,
+  "docs_md": 1004
  },
  "por_pasta": {
   "docs/execucao": {
@@ -498,6 +498,10 @@
    "arquivos": 1,
    "linhas": 133
   },
+  "scripts/auditoria-orfaos": {
+   "arquivos": 3,
+   "linhas": 281
+  },
   "scripts/autofix": {
    "arquivos": 3,
    "linhas": 353
@@ -622,9 +626,13 @@
    "arquivos": 13,
    "linhas": 4843
   },
+  "scripts/db-performance-audit.lib.mjs": {
+   "arquivos": 1,
+   "linhas": 79
+  },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
-   "linhas": 72
+   "linhas": 82
   },
   "scripts/deno-test.mjs": {
    "arquivos": 1,
@@ -823,12 +831,12 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1197,
-   "linhas": 181493
+   "arquivos": 1198,
+   "linhas": 181758
   },
   "src/constants": {
    "arquivos": 3,
-   "linhas": 243
+   "linhas": 254
   },
   "src/contexts": {
    "arquivos": 11,
@@ -839,8 +847,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 349,
-   "linhas": 53193
+   "arquivos": 350,
+   "linhas": 53396
   },
   "src/integrations": {
    "arquivos": 3,
@@ -856,7 +864,7 @@
   },
   "src/pages": {
    "arquivos": 219,
-   "linhas": 58452
+   "linhas": 58828
   },
   "src/routes": {
    "arquivos": 9,
@@ -864,7 +872,7 @@
   },
   "src/services": {
    "arquivos": 40,
-   "linhas": 5864
+   "linhas": 5996
   },
   "src/stores": {
    "arquivos": 6,
@@ -880,7 +888,7 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 4020
+   "linhas": 4024
   },
   "src/utils": {
    "arquivos": 34,
@@ -888,7 +896,7 @@
   },
   "supabase/functions": {
    "arquivos": 268,
-   "linhas": 45951
+   "linhas": 45977
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -919,16 +927,16 @@
    "linhas": 191
   },
   "tests/bi": {
-   "arquivos": 2,
-   "linhas": 81
+   "arquivos": 3,
+   "linhas": 131
   },
   "tests/color-navigation.test.ts": {
    "arquivos": 1,
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 246,
-   "linhas": 37524
+   "arquivos": 250,
+   "linhas": 37814
   },
   "tests/constants": {
    "arquivos": 1,
@@ -968,15 +976,15 @@
   },
   "tests/functions": {
    "arquivos": 4,
-   "linhas": 516
+   "linhas": 551
   },
   "tests/helpers": {
    "arquivos": 2,
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 205,
-   "linhas": 22471
+   "arquivos": 206,
+   "linhas": 22543
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1035,8 +1043,8 @@
    "linhas": 4425
   },
   "tests/scripts": {
-   "arquivos": 48,
-   "linhas": 5105
+   "arquivos": 50,
+   "linhas": 5242
   },
   "tests/search": {
    "arquivos": 1,
@@ -1047,8 +1055,8 @@
    "linhas": 1633
   },
   "tests/services": {
-   "arquivos": 23,
-   "linhas": 2828
+   "arquivos": 24,
+   "linhas": 2910
   },
   "tests/settings": {
    "arquivos": 1,
@@ -1186,7 +1194,11 @@
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 863
+   "linhas": 868
+  },
+  {
+   "arquivo": "src/pages/sicoob/admin/CampaignsPage.tsx",
+   "linhas": 867
   },
   {
    "arquivo": "src/data/mockData.ts",
@@ -1223,15 +1235,11 @@
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",
    "linhas": 742
-  },
-  {
-   "arquivo": "src/components/security/SecurityDashboardSections.tsx",
-   "linhas": 737
   }
  ],
  "qualidade": {
   "any": 510,
-  "console_log": 534,
+  "console_log": 541,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

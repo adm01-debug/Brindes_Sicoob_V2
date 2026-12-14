@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 128,
+ "total": 132,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -66,6 +66,33 @@
    "arquivo": "scripts/audit-technical-rls.sql",
    "descricao": null,
    "linhas": 181,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/auditoria-orfaos/confirma.cjs",
+   "descricao": "Confirma cada órfão por grep do caminho e dos exports em src/ (fora do próprio arquivo e de outros órfãos).",
+   "linhas": 28,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/auditoria-orfaos/rotas.cjs",
+   "descricao": "Rotas registradas sem nenhum link/menu/navigate vindo de código vivo.",
+   "linhas": 33,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/auditoria-orfaos/scan.cjs",
+   "descricao": "Scanner de órfãos em src/: grafo de imports a partir das entradas reais. uso: node scan.cjs <repo> <saida.json>",
+   "linhas": 220,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -527,9 +554,18 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-performance-audit.lib.mjs",
+   "descricao": "* Regras do gate `db-performance-audit.mjs`, separadas para poder testar sem rede.",
+   "linhas": 79,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-performance-audit.mjs",
    "descricao": "* db-performance-audit.mjs",
-   "linhas": 72,
+   "linhas": 82,
    "env": [
     "CI",
     "SUPABASE_SERVICE_ROLE_KEY",

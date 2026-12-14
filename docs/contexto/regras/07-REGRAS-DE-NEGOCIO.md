@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7eddc8f87` · branch `main` · 2026-12-14 05:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b8782220b` · branch `main` · 2026-12-14 06:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1445,10 +1445,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
-| `status` | `atencao` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
+| `status` | `atencao` | compara | `src/components/admin/telemetry/SecurityLevelsCard.tsx`<br>`src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | `status` | `ativa` | compara | `src/pages/sicoob/admin/CampaignsPage.tsx` |
 | `status` | `blocked` | compara, escreve | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/process-scheduled-reports/manual-send.ts`<br>… +2 |
-| `status` | `bom` | compara, escreve | `src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`src/hooks/infrastructure/useServiceLevels.ts` |
+| `status` | `bom` | compara, escreve | `src/components/admin/telemetry/SecurityLevelsCard.tsx`<br>`src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`src/hooks/infrastructure/useServiceLevels.ts` |
 | `status` | `cancelada` | compara | `src/pages/sicoob/admin/CampaignsPage.tsx` |
 | `status` | `cancelado` | compara, escreve, filtra | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderTrackingTimeline.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts`<br>… +1 |
 | `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/common/StatusTimeline.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>… +6 |
@@ -1647,6 +1647,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SortOption | name \| price-asc \| price-desc \| stock \| newest \| color-match \| best-seller-supplier \| best-seller-promo | `src/hooks/catalog/useCatalogDisplay.ts` |
 | BridgeMetricsFilter | all \| slow \| errors | `src/hooks/dev/useBridgeMetrics.ts` |
 | BridgeMetricsTab | calls \| longtasks | `src/hooks/dev/useBridgeMetrics.ts` |
+| SecurityStatus | bom \| atencao \| sem_dados | `src/hooks/infrastructure/useSecurityLevels.ts` |
 | VoiceAgentPhase | idle \| listening \| processing \| speaking \| error | `src/hooks/voice/types.ts` |
 | AiErrorCode | no-credits \| rate-limited \| not-configured | `src/lib/ai-error-copy.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `src/lib/circuit-breaker.ts` |
@@ -2993,9 +2994,9 @@ _nenhum item encontrado_
   ```
   const freshness = getPriceFreshness(priceUpdatedAt, thresholdDays); const { Icon, color } = STATUS_STYLES[freshness.status]; // Sufixo "(limite Yd)" só aparece quando o produto traz threshold próprio. // Para o resto do catálogo (default global de 60d) o badge segue limpo. const limitSuffix = thresholdSuffix(thresholdDays); // Estado "confirmado pelo vendedor" — substitui o alerta stale/aging por um // pill verde discreto. Só faz s
   ```
-- **PriceFreshnessThresholdEditor({ productId, currentEffectiveDays, }: Props)** — `src/components/products/PriceFreshnessThresholdEditor.tsx`
+- **PriceFreshnessThresholdEditor({ productId, currentEffectiveDays }: Props)** — `src/components/products/PriceFreshnessThresholdEditor.tsx`
   ```
-  const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …
+  const { isAdmin, isDev } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOver …
   ```
 - **PriceHistoryChart({ data, title = "Histórico de Preços", isLoading = false, isError = false, onRetry, }: PriceHistoryChartProps)** — `src/components/products/PriceHistoryChart.tsx`
   ```
@@ -4431,7 +4432,7 @@ _nenhum item encontrado_
   ```
 - **PriceFreshnessSettings()** — `src/pages/admin/PriceFreshnessSettings.tsx`
   ```
-  const log = createClientLogger('admin.pricefreshnesssettings'); log.debug('admin.pricefreshnesssettings.view'); const { data: overrides, isLoading } = useAllFreshnessOverrides(); const remove = useDeleteFreshnessOverride(); const [filter, setFilter] = useState<"all" | "30" | "60" | "90">("all"); const filtered = useMemo(() => { if (!overrides) return []; if (filter === "all") return overrides; return overrides.filter((o) => String(o.threshold_days) === filter); }, [overrides, filter]); const cou …
+  const log = createClientLogger('admin.pricefreshnesssettings'); log.debug('admin.pricefreshnesssettings.view'); const { data: overrides, isLoading, isError, refetch } = useAllFreshnessOverrides(); const remove = useDeleteFreshnessOverride(); const [filter, setFilter] = useState<FilterValue>('all'); const filtered = useMemo( () => !overrides ? [] : filter === 'all' ? overrides : overrides.filter((o) => String(o.threshold_days) === filter), [overrides, filter], ); const counts = useOverrideCounts( …
   ```
 - **RankingCards({ stats }: { stats: DenialStats })** — `src/pages/admin/RlsDenialsAdminPage.tsx`
   ```
@@ -4580,6 +4581,10 @@ _nenhum item encontrado_
 - **invalidate()** — `src/pages/sicoob/admin/BrandCompetencesPage.tsx`
   ```
   queryClient.invalidateQueries({ queryKey: ['sicoob_brand_competences'] });
+  ```
+- **invalidar()** — `src/pages/sicoob/admin/CampaignsPage.tsx`
+  ```
+  void queryClient.invalidateQueries({ queryKey: ['campaign_quotes', campaignId] }); void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_disponiveis'] }); void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_counts'] });
   ```
 - **invalidate()** — `src/pages/sicoob/admin/CampaignsPage.tsx`
   ```
@@ -5355,6 +5360,11 @@ _nenhum item encontrado_
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
 | `PRIMARY_BACKGROUND` | `"bg-primary/10"` | `src/components/workflows/workflowConstants.ts` |
 | `SIDEBAR_TOUR_SELECTOR` | `"[data-tour='` | `src/constants/onboarding.ts` |
+| `GROUP_CATALOG_SELECTOR` | `"[data-tour='` | `src/constants/onboarding.ts` |
+| `GROUP_TOOLS_SELECTOR` | `"[data-tour='` | `src/constants/onboarding.ts` |
+| `GROUP_INSIGHTS_SELECTOR` | `"[data-tour='` | `src/constants/onboarding.ts` |
+| `GROUP_ORDERS_SELECTOR` | `"[data-tour='` | `src/constants/onboarding.ts` |
+| `EXPERT_CHAT_SELECTOR` | `"[data-tour='` | `src/constants/onboarding.ts` |
 | `REFRESH_SESSION_LOG_CONTEXT` | `"AuthContext.refreshSession"` | `src/contexts/AuthContext.tsx` |
 | `FETCH_USER_DATA_LOG_CONTEXT` | `"AuthContext.fetchUserData"` | `src/contexts/AuthContext.tsx` |
 | `BRIDGE_LIMIT` | `50` | `src/contexts/ProductsContext.tsx` |
@@ -5451,12 +5461,7 @@ _nenhum item encontrado_
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
 | `STEP_UP_VERIFY_FUNCTION` | `"step-up-verify"` | `src/hooks/useStepUpAuth.ts` |
-| `UNPOPULATED_VIEW_MESSAGE` | `'not been populated'` | `src/hooks/useStockHistory.ts` |
-| `MAX_STACK` | `10` | `src/hooks/useUndoStack.ts` |
-| `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
-| `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
-| `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
-| … +342 linhas — lista completa em `context.json` | | |
+| … +352 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5697,6 +5702,8 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/gravacao/useFornecedoresGravacao.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/gravacao/useTecnicasGravacao.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/gravacao/useVariantesGravacao.ts` |
+| `const since = new Date(Date.now() - SECURITY_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/infrastructure/useSecurityLevels.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/infrastructure/useSecurityLevels.ts` |
 | `const since = new Date(Date.now() - SLOS_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/infrastructure/useServiceLevels.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/infrastructure/useServiceLevels.ts` |
 | `setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), "yyyy-MM-dd")));` | `src/hooks/quote/useQuoteInitialization.ts` |
@@ -5760,9 +5767,7 @@ _nenhum item encontrado_
 | `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
 | `export const FULL_SCOPE_MAX_TTL_MS = 180 * 24 * 60 * 60 * 1000;` | `supabase/functions/_shared/mcp-scopes.ts` |
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
-| `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
-| `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
-| … +145 linhas — lista completa em `context.json` | |
+| … +147 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5864,6 +5869,8 @@ _nenhum item encontrado_
 | 500 | `src/pages/sicoob/GestorMetasPage.tsx` |
 | 100 | `src/pages/sicoob/SicoobInvitationsPage.tsx` |
 | 1 | `src/services/sicoob/budgetService.ts` |
+| 200 | `src/services/sicoob/campaignService.ts` |
+| 5000 | `src/services/sicoob/campaignService.ts` |
 | 50 | `src/services/sicoob/invitationEventsService.ts` |
 | 0 | `src/services/sicoob/managerStatsService.ts` |
 | 10 | `src/services/sicoob/managerStatsService.ts` |
@@ -6215,7 +6222,7 @@ _nenhum item encontrado_
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Falha ao atualizar cache | `src/components/admin/connections/RefreshFromDbButton.tsx` |
-| … +1210 linhas — lista completa em `context.json` | |
+| … +1212 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6327,7 +6334,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8930 testes em 1028 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8980 testes em 1037 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6456,6 +6463,7 @@ _nenhum item encontrado_
 | `tests/components/pages/PageUtilities.test.ts` | 15 | Page Utilities - SellerCartsPage · calculates cart total correctly · handles empty cart · returns correct status colors … |
 | `tests/deploy/contrato-publicacao.test.ts` | 15 | parseFunctionConfig · lê verify_jwt do bloco certo, sem vazar para o seguinte · bloco sem verify_jwt herda o padrão true da CLI · nome com hífen não vira expressão regular … |
 | `tests/functions/aiRecommendationsJsonParsing.test.ts` | 15 | AI Recommendations — JSON parsing (PR inline logic) · parses plain JSON without any markdown fences · strips  · strips generic  … |
+| `tests/functions/scheduled-report-email.test.ts` | 15 | sendScheduledReportEmail · falha sem chave do provedor e não avança o agendamento · não avança o agendamento quando Resend responde HTTP %s · confirma o ciclo quando o provedor responde 409 para a chave do ciclo … |
 | `tests/hooks/useKitBuilder-extended.test.ts` | 15 | useKitUndoRedo · initializes with empty history · pushes snapshot and enables undo · Kit Builder Pure Functions - Extended … |
 | `tests/hooks/useQuotes-helpers.test.ts` | 15 | Shipping encoding/decoding · encodes shipping into notes · returns null for empty notes without shipping · preserves base notes when no shipping … |
 | `tests/lib/colorSystem-utils.test.ts` | 15 | findGroupBySlug · finds group by slug · returns undefined for unknown slug · findVariationBySlug … |
@@ -6571,7 +6579,6 @@ _nenhum item encontrado_
 | `tests/components/replenishments/ReplenishmentCards.test.tsx` | 10 | ReplenishmentGridCard — label changes (PR) · renders  · does NOT render the old  · renders the ProductSparkline for the product … |
 | `tests/edge-functions/connections-hub-audit.test.ts` | 10 | isCronEvidenceHealthy · aprova job ativo, bem-sucedido e dentro da janela · reprova job inativo · reprova ?ltima execu??o com falha … |
 | `tests/edge-functions/sicoob-reorder-catalog.test.ts` | 10 | catálogo vigente da recompra Sicoob · soma linhas da mesma variante antes de validar o estoque · usa o preço vigente da variante e preserva cada item de origem · usa o maior mínimo vigente informado pelo catálogo … |
-| `tests/functions/scheduled-report-email.test.ts` | 10 | sendScheduledReportEmail · falha sem chave do provedor e não avança o agendamento · não avança o agendamento quando Resend responde HTTP %s · confirma o ciclo quando o provedor responde 409 para a chave do ciclo … |
 | `tests/hooks/useBulkSelection-extended.test.ts` | 10 | useBulkSelection — extended · starts empty · toggleItem adds item · toggleItem removes when toggled again … |
 | `tests/hooks/useDebounce-extended.test.ts` | 10 | useDebounce — extended · returns initial value immediately · does not update before delay · updates exactly at delay … |
 | `tests/hooks/useIPValidation.test.ts` | 10 | useIPValidation · fetchCurrentIP retorna o IP da edge get-visitor-info · validateIPForUser retorna allowed=true (validação real é pós-login) · validateIPForAuthenticatedUser bloqueia quando edge function diz no … |
@@ -6631,7 +6638,7 @@ _nenhum item encontrado_
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
-| … +728 linhas — lista completa em `context.json` | | |
+| … +737 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7143,4 +7150,4 @@ _nenhum item encontrado_
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
 | trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
-| … +565 linhas — lista completa em `context.json` | |
+| … +566 linhas — lista completa em `context.json` | |

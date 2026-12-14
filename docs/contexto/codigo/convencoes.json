@@ -6,12 +6,12 @@
    "src/pages (147)"
   ],
   "componentes": [
-   "src/components (1057)",
+   "src/components (1058)",
    "src/pages (179)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (323)",
+   "src/hooks (324)",
    "src/components (68)",
    "src/pages (25)"
   ],
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (962)",
+   "tests/ (971)",
    "e2e/ (159)",
    "outro (63)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1249)"
+  ".tsx (1250)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(ci): teste de producao reconhece deployment pausado no Vercel (503) (#1010)",
-   "chore(seguranca): registra evidencia datada da rotacao de credenciais (QA-37) (#1014)",
-   "chore(docs): reconcilia inventario e complemento de lacunas com medicao real (#999)",
-   "chore(docs): registra auditoria de conteudo das 685 refs, 181 worktrees e 5 stashes (#1006)",
-   "docs(auditoria): planejado x implementado revalidado em 14/12 (#1003)"
+   "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)",
+   "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)",
+   "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)",
+   "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)",
+   "feat(telemetria): mede cobertura de mitigacao do SLO 4 no painel (#1016)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

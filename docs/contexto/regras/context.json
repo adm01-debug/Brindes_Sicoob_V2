@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b7eddc8f87e80e96bf7508fa61e1749dd9d0b1f5",
+  "sha": "1b8782220b24fd067b1cec213523faf73b269422",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 05:44 UTC",
-  "files_total": 6005,
-  "code_files": 4492,
-  "code_lines": 655507
+  "generated_at": "2026-12-14 06:07 UTC",
+  "files_total": 6029,
+  "code_files": 4507,
+  "code_lines": 657560
  },
  "version": "1.3.2",
- "facts_hash": "46bdfad6aded8e55",
+ "facts_hash": "96d776680488234e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,12 +407,12 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1788,
-   ".tsx": 1675,
+   ".ts": 1797,
+   ".tsx": 1677,
    ".sql": 817,
-   ".mjs": 174,
+   ".mjs": 175,
    ".py": 76,
-   ".cjs": 7,
+   ".cjs": 10,
    ".js": 6
   },
   "monorepo_packages": [],
@@ -78046,7 +78046,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "supabase/functions/webauthn/index.ts -------------------------------------------------------------- PLC-48 / DOC-13 / FE-161 / ADM-20: servidor do login por passkey. Antes desta fun??o o login biom?trico era s? aparencia: useWebAuthn devolvia valores fixos, nao existia tabela aplicada em producao e …",
+    "doc": "supabase/functions/webauthn/index.ts -------------------------------------------------------------- PLC-48 / DOC-13 / FE-161 / ADM-20: servidor do login por passkey. Antes desta função o login biométrico era s? aparência: useWebAuthn devolvia valores fixos, nao existia tabela aplicada em producao e …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -80113,7 +80113,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1444,
+  "components_count": 1449,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -80598,6 +80598,10 @@
    {
     "name": "useNotificationPreferences",
     "file": "src/hooks/infrastructure/useNotificationPreferences.ts"
+   },
+   {
+    "name": "useSecurityLevels",
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts"
    },
    {
     "name": "useServiceLevels",
@@ -83015,8 +83019,8 @@
   },
   {
    "module": "scripts",
-   "files": 182,
-   "lines": 44240,
+   "files": 186,
+   "lines": 44610,
    "tables": [
     "a",
     "admin_audit_log",
@@ -83047,6 +83051,7 @@
     "check-edge-published-source.mjs: PROJETO_OFICIAL, lerEszip, simbolosDeExecucao, literaisEntreAspas, ehPseudoModulo, resolverNoRepo",
     "check-seller-scope.mjs: TABLES, stripComments, maskStrings, statementBounds, analyzeSource, walk",
     "check-smoke-tags.mjs: analyzeSmokeSpec",
+    "db-performance-audit.lib.mjs: TABLES_TO_EXPLAIN, RPC_ERROR_PREFIX, EXPLAIN_OPTIONS, QUERIES_TO_EXPLAIN, inspectPlanOutput",
     "deno-test.mjs: classificar",
     "e2e-target.mjs: validateE2ETarget",
     "enterprise-dossier-builder.mjs: validateLink, dossierIsCompliant, getCoverageMetrics",
@@ -83077,8 +83082,7 @@
     "sonda-pos-deploy.mjs: sondar",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, STATUS_FALHA, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo",
     "gerar-rotas.mjs: MAX_SALTOS_FEATURE, resolverImport, extrairImports, extrairChamadas, fechoDaTela, lerGruposDeRotas",
-    "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
-    "audit-evidence.mjs: DECLARED, AUDIT_INVENTORY, AUDIT_MODULES, AUDIT_STATUSES, verifyEvidence, lastCommitInfo"
+    "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -83161,6 +83165,7 @@
     "scripts/compare-edge-functions.mjs",
     "scripts/consolidate-console-snapshot.mjs",
     "scripts/coverage-ratchet.mjs",
+    "scripts/db-performance-audit.lib.mjs",
     "scripts/db-performance-audit.mjs",
     "scripts/deno-test.mjs",
     "scripts/e2e-cleanup.mjs",
@@ -83202,14 +83207,13 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
+    "scripts/auditoria-orfaos/confirma.cjs",
+    "scripts/auditoria-orfaos/rotas.cjs",
+    "scripts/auditoria-orfaos/scan.cjs",
     "scripts/autofix/colors-map.mjs",
     "scripts/autofix/run.mjs",
     "scripts/autofix/steps.mjs",
-    "scripts/ci/check-agents-md-integrity.mjs",
-    "scripts/ci/check-edge-allowlist-coverage.mjs",
-    "scripts/ci/edge-published-drift-gate.mjs",
-    "scripts/ci/edge-published-drift-gate.unit.mjs",
-    "scripts/ci/escopo-codigo.mjs"
+    "scripts/ci/check-agents-md-integrity.mjs"
    ]
   },
   {
@@ -83251,8 +83255,8 @@
   },
   {
    "module": "src/components",
-   "files": 1197,
-   "lines": 181493,
+   "files": 1198,
+   "lines": 181758,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -83501,7 +83505,7 @@
   {
    "module": "src/constants",
    "files": 3,
-   "lines": 243,
+   "lines": 254,
    "tables": [],
    "exports": [
     "filters.ts: defaultAdvancedFilters, STOCK_FILTER_OPTIONS, SORT_OPTIONS",
@@ -83600,8 +83604,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 349,
-   "lines": 53193,
+   "files": 350,
+   "lines": 53396,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -84075,7 +84079,7 @@
   {
    "module": "src/pages",
    "files": 219,
-   "lines": 58452,
+   "lines": 58828,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -84346,7 +84350,7 @@
   {
    "module": "src/services",
    "files": 40,
-   "lines": 5864,
+   "lines": 5996,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -84413,7 +84417,7 @@
     "approvalService.ts: ApprovalAuthority, sicoobApprovalService",
     "brandCompetenceService.ts: BrandCompetence, PendingBrandArtwork, brandCompetenceService",
     "budgetService.ts: BudgetPeriod, currentBudgetPeriod, sicoobBudgetService",
-    "campaignService.ts: CampaignStatus, SicoobCampaign, CampaignInput, campaignService",
+    "campaignService.ts: CampaignStatus, SicoobCampaign, CampaignInput, CampaignQuoteLink, campaignService",
     "commonService.ts: sicoobCommonService",
     "cooperativaBudgetService.ts: COOPERATIVA_CEILING_QUERY_KEY, cooperativaCeilingQueryKey, CooperativaCeiling, loadCeiling, loadDistributedTotal, SaveCeilingInput",
     "costCenterService.ts: CostCenter, OrderAllocation, costCenterService",
@@ -84567,7 +84571,7 @@
   {
    "module": "src/types",
    "files": 28,
-   "lines": 4103,
+   "lines": 4107,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -84764,7 +84768,7 @@
   {
    "module": "supabase/functions",
    "files": 268,
-   "lines": 45951,
+   "lines": 45977,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -85154,8 +85158,8 @@
   },
   {
    "module": "tests",
-   "files": 986,
-   "lines": 118890,
+   "files": 995,
+   "lines": 119556,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85277,6 +85281,7 @@
     "tests/admin/skeleton-navigation-integration.test.tsx",
     "tests/admin/skeleton-snapshots.test.tsx",
     "tests/bi/copilot-declara-dado-simulado.test.ts",
+    "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
     "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
     "tests/components/AIMockupAssistant.history.test.tsx",
     "tests/components/AdminConexoesAccess.test.tsx",
@@ -85314,15 +85319,14 @@
     "tests/components/NotificationDrawer-unmount-cleanup.test.tsx",
     "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
     "tests/components/PageSEO.test.tsx",
+    "tests/components/PriceFreshnessAdminEntry.test.tsx",
     "tests/components/PriceFreshnessBadge.a11y.test.tsx",
     "tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx",
     "tests/components/PriceFreshnessBadge.colorAndIcon.test.tsx",
     "tests/components/PriceFreshnessBadge.colorMatrix.test.tsx",
     "tests/components/PriceFreshnessBadge.confirmation-and-tooltip.test.tsx",
     "tests/components/PriceFreshnessBadge.copyAssertions.test.tsx",
-    "tests/components/PriceFreshnessBadge.invalid-dates.test.tsx",
-    "tests/components/PriceFreshnessBadge.labels-parity.test.tsx",
-    "tests/components/PriceFreshnessBadge.limit-suffix.test.tsx"
+    "tests/components/PriceFreshnessBadge.invalid-dates.test.tsx"
    ]
   }
  ],
@@ -86885,6 +86889,7 @@
     "select": [
      "src/hooks/sicoob/useOrderItemDistribution.ts",
      "src/pages/admin/AdminPAsPage.tsx",
+     "src/pages/admin/AdminSingularesPage.tsx",
      "src/pages/admin/AdminVerbasPage.tsx",
      "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
      "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
@@ -87368,6 +87373,7 @@
      "src/pages/VerificationPage.tsx",
      "src/services/QuoteService.ts",
      "src/services/quoteStatusTransition.ts",
+     "src/services/sicoob/campaignService.ts",
      "src/utils/quoteExportUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
      "supabase/functions/crm-db-bridge/index.ts",
@@ -87403,6 +87409,7 @@
     "update": [
      "scripts/test-rls-compliance.mjs",
      "src/lib/security/rls-denial-logger.ts",
+     "src/services/sicoob/campaignService.ts",
      "supabase/functions/crm-db-bridge/index.ts",
      "supabase/functions/quote-sync/index.ts"
     ],
@@ -89374,6 +89381,7 @@
     "approved_at",
     "approved_by",
     "approved_pdf_url",
+    "campaign_id",
     "catalog_revalidated_at",
     "catalog_stock_is_reserved",
     "catalog_valid_until",
@@ -92013,6 +92021,10 @@
     "count": 1
    },
    {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "count": 1
+   },
+   {
     "file": "src/pages/MeuPerfilPage.tsx",
     "count": 1
    },
@@ -92480,6 +92492,10 @@
    "websocket_sessions"
   ],
   "columns_unknown": [
+   {
+    "table": "quotes",
+    "column": "campaign_id"
+   },
    {
     "table": "sicoob_orders",
     "column": "client_name"
@@ -94401,6 +94417,11 @@
     "file": "src/hooks/dev/useBridgeMetrics.ts",
     "name": "BridgeMetricsTab",
     "values": "calls | longtasks"
+   },
+   {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "name": "SecurityStatus",
+    "values": "bom | atencao | sem_dados"
    },
    {
     "file": "src/hooks/voice/types.ts",
@@ -96938,6 +96959,10 @@
    {
     "file": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
     "msg": "Regressão crítica de performance"
+   },
+   {
+    "file": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
@@ -99594,6 +99619,10 @@
    {
     "file": "src/pages/admin/OwnershipAuditAdminPage.tsx",
     "msg": "Sessão expirada — faça login novamente."
+   },
+   {
+    "file": "src/pages/admin/PriceFreshnessSettings.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/admin/RlsDenialsAdminPage.tsx",
@@ -102900,6 +102929,10 @@
     "text": "(3 é o mínimo válido de ColumnCount — 4 colunas só fica disponível a partir de 768px, ver columnOptions em ColumnSelector.tsx)"
    },
    {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "text": "* Mínimo de detecções para o veredito valer (não classificar com 3 linhas). */"
+   },
+   {
     "file": "src/hooks/infrastructure/useServiceLevels.ts",
     "text": "* Mínimo de amostras para o p75 valer como veredito. */"
    },
@@ -103828,6 +103861,10 @@
     "text": "e do catálogo (nunca vêm do navegador) e limite de tentativas. O n8n cria ou atualiza"
    },
    {
+    "file": "src/services/admin/UserService.ts",
+    "text": "somente leitura, casada por email corporativo. Falha do espelho não derruba a lista."
+   },
+   {
     "file": "src/services/sicoob/approvalPolicyService.ts",
     "text": "mudança de regra exige uma nova versão, e a anterior é apenas encerrada."
    },
@@ -103842,10 +103879,6 @@
    {
     "file": "src/services/sicoob/brandCompetenceService.ts",
     "text": "dono, regra 8), entao os tipos gerados do Supabase (`types.ts`) nao"
-   },
-   {
-    "file": "src/services/sicoob/campaignService.ts",
-    "text": "nao foi aplicada ao banco em producao (depende do dono, regra 8), entao os"
    },
    {
     "file": "src/services/sicoob/cooperativaBudgetService.ts",
@@ -121618,6 +121651,31 @@
     "value": "\"[data-tour='"
    },
    {
+    "file": "src/constants/onboarding.ts",
+    "name": "GROUP_CATALOG_SELECTOR",
+    "value": "\"[data-tour='"
+   },
+   {
+    "file": "src/constants/onboarding.ts",
+    "name": "GROUP_TOOLS_SELECTOR",
+    "value": "\"[data-tour='"
+   },
+   {
+    "file": "src/constants/onboarding.ts",
+    "name": "GROUP_INSIGHTS_SELECTOR",
+    "value": "\"[data-tour='"
+   },
+   {
+    "file": "src/constants/onboarding.ts",
+    "name": "GROUP_ORDERS_SELECTOR",
+    "value": "\"[data-tour='"
+   },
+   {
+    "file": "src/constants/onboarding.ts",
+    "name": "EXPERT_CHAT_SELECTOR",
+    "value": "\"[data-tour='"
+   },
+   {
     "file": "src/contexts/AuthContext.tsx",
     "name": "REFRESH_SESSION_LOG_CONTEXT",
     "value": "\"AuthContext.refreshSession\""
@@ -122251,6 +122309,26 @@
     "file": "src/hooks/dev/useBridgeMetrics.ts",
     "name": "MAX_VISIBLE",
     "value": "60"
+   },
+   {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "name": "SECURITY_WINDOW_DAYS",
+    "value": "30"
+   },
+   {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "name": "MIN_DETECTIONS",
+    "value": "10"
+   },
+   {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "name": "REPEAT_FAILURE_THRESHOLD",
+    "value": "5"
+   },
+   {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "name": "SECURITY_ROW_LIMIT",
+    "value": "5000"
    },
    {
     "file": "src/hooks/infrastructure/useServiceLevels.ts",
@@ -123321,6 +123399,11 @@
     "file": "supabase/functions/_shared/scheduled-report-email.ts",
     "name": "DUPLICATE_RECEIPT",
     "value": "\"duplicate\""
+   },
+   {
+    "file": "supabase/functions/_shared/scheduled-report-email.ts",
+    "name": "DEFAULT_REPORT_SENDER",
+    "value": "\"Promo Gifts <noreply@promogifts.com.br>\""
    },
    {
     "file": "supabase/functions/_shared/web-push.ts",
@@ -125185,6 +125268,30 @@
     "file": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
     "field": "status",
     "value": "regression",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+    "field": "status",
+    "value": "bom",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+    "field": "status",
+    "value": "atencao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+    "field": "status",
+    "value": "atencao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+    "field": "status",
+    "value": "sem_dados",
     "kind": "compara"
    },
    {
@@ -137930,8 +138037,8 @@
    {
     "file": "src/components/products/PriceFreshnessThresholdEditor.tsx",
     "name": "PriceFreshnessThresholdEditor",
-    "params": "{ productId, currentEffectiveDays, }: Props",
-    "body": "const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …"
+    "params": "{ productId, currentEffectiveDays }: Props",
+    "body": "const { isAdmin, isDev } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOver …"
    },
    {
     "file": "src/components/products/PriceHistoryChart.tsx",
@@ -140085,7 +140192,7 @@
     "file": "src/pages/admin/PriceFreshnessSettings.tsx",
     "name": "PriceFreshnessSettings",
     "params": "",
-    "body": "const log = createClientLogger('admin.pricefreshnesssettings'); log.debug('admin.pricefreshnesssettings.view'); const { data: overrides, isLoading } = useAllFreshnessOverrides(); const remove = useDeleteFreshnessOverride(); const [filter, setFilter] = useState<\"all\" | \"30\" | \"60\" | \"90\">(\"all\"); const filtered = useMemo(() => { if (!overrides) return []; if (filter === \"all\") return overrides; return overrides.filter((o) => String(o.threshold_days) === filter); }, [overrides, filter]); const cou …"
+    "body": "const log = createClientLogger('admin.pricefreshnesssettings'); log.debug('admin.pricefreshnesssettings.view'); const { data: overrides, isLoading, isError, refetch } = useAllFreshnessOverrides(); const remove = useDeleteFreshnessOverride(); const [filter, setFilter] = useState<FilterValue>('all'); const filtered = useMemo( () => !overrides ? [] : filter === 'all' ? overrides : overrides.filter((o) => String(o.threshold_days) === filter), [overrides, filter], ); const counts = useOverrideCounts( …"
    },
    {
     "file": "src/pages/admin/RlsDenialsAdminPage.tsx",
@@ -140308,6 +140415,12 @@
     "name": "invalidate",
     "params": "",
     "body": "queryClient.invalidateQueries({ queryKey: ['sicoob_brand_competences'] });"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "name": "invalidar",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: ['campaign_quotes', campaignId] }); void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_disponiveis'] }); void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_counts'] });"
    },
    {
     "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
@@ -141861,6 +141974,14 @@
    },
    {
     "file": "src/hooks/gravacao/useVariantesGravacao.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
+    "line": "const since = new Date(Date.now() - SECURITY_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/hooks/infrastructure/useSecurityLevels.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
@@ -148184,6 +148305,26 @@
     "name": "o payload e a tela carregam o aviso, e a edge manda declarar o demo"
    },
    {
+    "file": "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
+    "name": "ADM-36/ADM-37 dossie: exportar PDF e compartilhar ligados na tela"
+   },
+   {
+    "file": "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
+    "name": "o BI renderiza o botao de PDF que estava orfao"
+   },
+   {
+    "file": "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
+    "name": "o BI renderiza o botao de compartilhar com o cliente do dossie"
+   },
+   {
+    "file": "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
+    "name": "a edge que assina o link entra na publicacao e na catraca"
+   },
+   {
+    "file": "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
+    "name": "o botao usa o contrato real da edge: POST com clientId e clientName"
+   },
+   {
     "file": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
     "name": "ADM-35 pico sazonal nao notifica dado simulado"
    },
@@ -149102,6 +149243,22 @@
    {
     "file": "tests/components/PageSEO.test.tsx",
     "name": "omite URL e imagem quando não foram informadas"
+   },
+   {
+    "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
+    "name": "entrada para /admin/validade-precos"
+   },
+   {
+    "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
+    "name": "dev vê o link para a lista de produtos customizados"
+   },
+   {
+    "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
+    "name": "admin sem papel dev não vê o link"
+   },
+   {
+    "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
+    "name": "tela mostra erro e permite tentar de novo"
    },
    {
     "file": "tests/components/PriceFreshnessBadge.a11y.test.tsx",
@@ -151832,6 +151989,22 @@
     "name": "sem tabela ativa explica o vazio em vez de mostrar tabela falsa"
    },
    {
+    "file": "tests/components/admin/userServiceCargoColaborador.test.ts",
+    "name": "UserService.list traz cargo do colaborador espelhado"
+   },
+   {
+    "file": "tests/components/admin/userServiceCargoColaborador.test.ts",
+    "name": "preenche cargo, departamento e matrícula casando pelo email corporativo"
+   },
+   {
+    "file": "tests/components/admin/userServiceCargoColaborador.test.ts",
+    "name": "não inventa cargo quando o email não existe no espelho"
+   },
+   {
+    "file": "tests/components/admin/userServiceCargoColaborador.test.ts",
+    "name": "mantém a lista funcionando quando o espelho falha"
+   },
+   {
     "file": "tests/components/admin/connections/BitrixDealDialog.test.tsx",
     "name": "buildDealInput (EDG-10)"
    },
@@ -153712,6 +153885,18 @@
     "name": "renders the group aria-label without runtime errors"
    },
    {
+    "file": "tests/components/layout/SidebarReorganized.admin-routes.test.ts",
+    "name": "ADM-11 — rota admin sempre tem ponto de entrada no menu"
+   },
+   {
+    "file": "tests/components/layout/SidebarReorganized.admin-routes.test.ts",
+    "name": "toda rota /admin/* registrada aparece na navegação lateral"
+   },
+   {
+    "file": "tests/components/layout/SidebarReorganized.admin-routes.test.ts",
+    "name": "a validade de preços entra no grupo de cadastros, não só na URL"
+   },
+   {
     "file": "tests/components/layout/SidebarReorganized.behavior.test.ts",
     "name": "navegação lateral por papel"
    },
@@ -153966,6 +154151,22 @@
    {
     "file": "tests/components/onboarding/OnboardingTour.foco.test.tsx",
     "name": "o diálogo mantém o foco depois de avançar"
+   },
+   {
+    "file": "tests/components/onboarding/onboarding-targets.test.ts",
+    "name": "tour de onboarding (FE-172)"
+   },
+   {
+    "file": "tests/components/onboarding/onboarding-targets.test.ts",
+    "name": "todo passo aponta para um marcador que existe no codigo"
+   },
+   {
+    "file": "tests/components/onboarding/onboarding-targets.test.ts",
+    "name": "so os passos de abertura e fechamento destacam a sidebar inteira"
+   },
+   {
+    "file": "tests/components/onboarding/onboarding-targets.test.ts",
+    "name": "cada passo de funcionalidade mira o grupo de menu onde ela vive"
    },
    {
     "file": "tests/components/orders/ApprovalKanbanBoard.error-state.test.tsx",
@@ -158782,6 +158983,26 @@
    {
     "file": "tests/functions/scheduled-report-email.test.ts",
     "name": "rejeita chave de idempotência ausente ou acima do limite do provedor"
+   },
+   {
+    "file": "tests/functions/scheduled-report-email.test.ts",
+    "name": "resolveReportSender"
+   },
+   {
+    "file": "tests/functions/scheduled-report-email.test.ts",
+    "name": "usa o remetente configurado quando o domínio verificado é informado"
+   },
+   {
+    "file": "tests/functions/scheduled-report-email.test.ts",
+    "name": "mantém o remetente anterior quando a variável não está definida"
+   },
+   {
+    "file": "tests/functions/scheduled-report-email.test.ts",
+    "name": "ignora valor inválido em vez de derrubar o envio do lote"
+   },
+   {
+    "file": "tests/functions/scheduled-report-email.test.ts",
+    "name": "envia o e-mail com o remetente resolvido pela variável de ambiente"
    },
    {
     "file": "tests/hooks/bi-demo-boundary.test.tsx",
@@ -164162,6 +164383,34 @@
    {
     "file": "tests/hooks/bi/useSeasonalPeakNotifications.demo.test.tsx",
     "name": "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+    "name": "SLO 4 medido (PLA-T089)"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+    "name": "sem deteccao nao vira veredito de bom"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+    "name": "deteccao sem bloqueio e atencao, mesmo com volume alto"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+    "name": "todas bloqueadas e nenhum reincidente e bom"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+    "name": "IP reincidente sem bloqueio impede o veredito bom"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+    "name": "fonte cega derruba o veredito mesmo com numeros bons"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+    "name": "calcula taxa de falha de login do periodo"
    },
    {
     "file": "tests/hooks/infrastructure/useServiceLevels.test.ts",
@@ -174120,6 +174369,42 @@
     "name": "descarta arquivo com nome inválido em vez de rotulá-lo errado"
    },
    {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "gate de performance nao aceita falso verde (PLA-T012)"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "erro devolvido como texto pelo RPC conta como falha"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "plano vazio conta como falha"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "plano com Index Scan passa"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "seq scan no texto passa mas sinaliza varredura completa"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "le o plano JSON completo e acha Seq Scan em no filho"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "plano JSON so com Index Scan nao sinaliza seq scan"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "opcoes de EXPLAIN pedem o plano completo em JSON"
+   },
+   {
+    "file": "tests/scripts/db-performance-audit.test.ts",
+    "name": "toda tabela do gate tem query propria com filtro"
+   },
+   {
     "file": "tests/scripts/db-scripts-hardening.test.ts",
     "name": "drift do ledger — nomes de arquivo"
    },
@@ -174418,6 +174703,18 @@
    {
     "file": "tests/scripts/edge-runtime-contract.test.ts",
     "name": "marcar como "
+   },
+   {
+    "file": "tests/scripts/encoding-integridade.test.ts",
+    "name": "integridade de acentuacao (texto de UI salvo em UTF-8)"
+   },
+   {
+    "file": "tests/scripts/encoding-integridade.test.ts",
+    "name": "nenhum arquivo de codigo tem palavra com acento substituida por "
+   },
+   {
+    "file": "tests/scripts/encoding-integridade.test.ts",
+    "name": "rotulos do menu lateral estao em portugues correto"
    },
    {
     "file": "tests/scripts/export-queue-v3-desativada.test.ts",
@@ -176246,6 +176543,30 @@
    {
     "file": "tests/services/sicoob/approvalPolicyService.test.ts",
     "name": "ignora versão encerrada da própria Singular e herda a global"
+   },
+   {
+    "file": "tests/services/sicoob/campaignService.quotes.test.ts",
+    "name": "campaignService — orcamentos vinculados (SIC-031)"
+   },
+   {
+    "file": "tests/services/sicoob/campaignService.quotes.test.ts",
+    "name": "agrega a contagem de orcamentos por campanha em uma unica consulta"
+   },
+   {
+    "file": "tests/services/sicoob/campaignService.quotes.test.ts",
+    "name": "lista os orcamentos da campanha do mais recente para o mais antigo"
+   },
+   {
+    "file": "tests/services/sicoob/campaignService.quotes.test.ts",
+    "name": "vincula o orcamento gravando campaign_id"
+   },
+   {
+    "file": "tests/services/sicoob/campaignService.quotes.test.ts",
+    "name": "desvincula o orcamento zerando campaign_id"
+   },
+   {
+    "file": "tests/services/sicoob/campaignService.quotes.test.ts",
+    "name": "propaga o erro do banco ao vincular"
    },
    {
     "file": "tests/services/sicoob/cooperativaBudgetService.test.ts",
@@ -202929,6 +203250,14 @@
     "limit": "1"
    },
    {
+    "file": "src/services/sicoob/campaignService.ts",
+    "limit": "200"
+   },
+   {
+    "file": "src/services/sicoob/campaignService.ts",
+    "limit": "5000"
+   },
+   {
     "file": "src/services/sicoob/invitationEventsService.ts",
     "limit": "50"
    },
@@ -205587,13 +205916,16 @@
       "compara:src/components/admin/telemetry/RegressionGuardrailBanner.tsx"
      ],
      "bom": [
+      "compara:src/components/admin/telemetry/SecurityLevelsCard.tsx",
       "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx",
       "escreve:src/hooks/infrastructure/useServiceLevels.ts"
      ],
      "atencao": [
+      "compara:src/components/admin/telemetry/SecurityLevelsCard.tsx",
       "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
      ],
      "sem_dados": [
+      "compara:src/components/admin/telemetry/SecurityLevelsCard.tsx",
       "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
      ],
      "Status": [
@@ -223700,28 +224032,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `bom` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx",
-     "escreve:src/hooks/infrastructure/useServiceLevels.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `atencao` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `sem_dados` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/components/audit/AuditHistory.tsx"
@@ -224296,6 +224606,11 @@
     "where": [
      "escreve:supabase/functions/external-db-bridge/index.ts"
     ]
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `campaign_id` usada no código não existe no schema de `quotes`",
+    "where": []
    },
    {
     "kind": "coluna",
@@ -225085,6 +225400,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/common/useDuplicateEntity.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/hooks/infrastructure/useSecurityLevels.ts"
     ]
    },
    {
@@ -229073,9 +229395,27 @@
     "* O gate de 80% do `vitest.config.ts` vale para 9 arquivos críticos. Fora"
    ]
   },
+  "scripts/db-performance-audit.lib.mjs": {
+   "path": "scripts/db-performance-audit.lib.mjs",
+   "lines": 79,
+   "exports": [
+    "const TABLES_TO_EXPLAIN",
+    "const RPC_ERROR_PREFIX",
+    "const EXPLAIN_OPTIONS",
+    "const QUERIES_TO_EXPLAIN",
+    "function inspectPlanOutput"
+   ],
+   "params": [
+    {
+     "name": "EXPLAIN_OPTIONS",
+     "value": "'(FORMAT JSON) '"
+    }
+   ],
+   "doc": "Regras do gate `db-performance-audit.mjs`, separadas para poder testar sem rede. O RPC `inspect_query_plan` captura a excecao e devolve o erro como texto (`Error executing EXPLAIN: ...`, migration 20260513165451). Quem so olha o `error` do supabase-js le isso como sucesso e o gate fica verde mesmo q …"
+  },
   "scripts/db-performance-audit.mjs": {
    "path": "scripts/db-performance-audit.mjs",
-   "lines": 72,
+   "lines": 82,
    "rpc": [
     "inspect_query_plan"
    ],
@@ -229085,7 +229425,7 @@
     "VITE_SUPABASE_URL"
    ],
    "rule_comments": [
-    "FROM ${table} LIMIT 100`"
+    "FROM ${table} LIMIT 100`}`"
    ],
    "doc": "!/usr/bin/env node",
    "uses_service_role": true
@@ -230208,6 +230548,24 @@
     "invoke("
    ],
    "uses_service_role": true
+  },
+  "scripts/auditoria-orfaos/confirma.cjs": {
+   "path": "scripts/auditoria-orfaos/confirma.cjs",
+   "lines": 28,
+   "doc": "Confirma cada órfão por grep do caminho e dos exports em src/ (fora do próprio arquivo e de outros órfãos)."
+  },
+  "scripts/auditoria-orfaos/rotas.cjs": {
+   "path": "scripts/auditoria-orfaos/rotas.cjs",
+   "lines": 33,
+   "doc": "Rotas registradas sem nenhum link/menu/navigate vindo de código vivo."
+  },
+  "scripts/auditoria-orfaos/scan.cjs": {
+   "path": "scripts/auditoria-orfaos/scan.cjs",
+   "lines": 220,
+   "doc": "Scanner de órfãos em src/: grafo de imports a partir das entradas reais. uso: node scan.cjs <repo> <saida.json>",
+   "side_effects": [
+    ".add('default'"
+   ]
   },
   "scripts/autofix/colors-map.mjs": {
    "path": "scripts/autofix/colors-map.mjs",
@@ -240178,6 +240536,38 @@
     "function ResolveProductsSelectComparisonCard"
    ]
   },
+  "src/components/admin/telemetry/SecurityLevelsCard.tsx": {
+   "path": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+   "lines": 152,
+   "exports": [
+    "function SecurityLevelsCard"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "bom",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "atencao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "atencao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sem_dados",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/admin/telemetry/ServiceLevelsCard.tsx": {
    "path": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
    "lines": 102,
@@ -240482,7 +240872,7 @@
   },
   "src/components/admin/users/UserTable.tsx": {
    "path": "src/components/admin/users/UserTable.tsx",
-   "lines": 70,
+   "lines": 83,
    "exports": [
     "function UserTable"
    ],
@@ -240499,7 +240889,7 @@
   },
   "src/components/admin/users/types.tsx": {
    "path": "src/components/admin/users/types.tsx",
-   "lines": 24,
+   "lines": 28,
    "exports": [
     "interface UserWithRole",
     "const roleConfig"
@@ -245798,7 +246188,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 863,
+   "lines": 868,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -245914,7 +246304,7 @@
   },
   "src/components/layout/sidebar/SidebarNavGroup.tsx": {
    "path": "src/components/layout/sidebar/SidebarNavGroup.tsx",
-   "lines": 368,
+   "lines": 371,
    "exports": [
     "interface NavItem",
     "interface NavGroup",
@@ -248719,7 +249109,7 @@
   },
   "src/components/products/PriceFreshnessThresholdEditor.tsx": {
    "path": "src/components/products/PriceFreshnessThresholdEditor.tsx",
-   "lines": 125,
+   "lines": 213,
    "exports": [
     "function PriceFreshnessThresholdEditor"
    ],
@@ -248730,8 +249120,8 @@
    "calc_fns": [
     {
      "name": "PriceFreshnessThresholdEditor",
-     "params": "{ productId, currentEffectiveDays, }: Props",
-     "body": "const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …"
+     "params": "{ productId, currentEffectiveDays }: Props",
+     "body": "const { isAdmin, isDev } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOver …"
     }
    ]
   },
@@ -254480,7 +254870,7 @@
   },
   "src/constants/onboarding.ts": {
    "path": "src/constants/onboarding.ts",
-   "lines": 122,
+   "lines": 133,
    "exports": [
     "interface OnboardingStep",
     "const ONBOARDING_STEPS"
@@ -254488,6 +254878,26 @@
    "params": [
     {
      "name": "SIDEBAR_TOUR_SELECTOR",
+     "value": "\"[data-tour='"
+    },
+    {
+     "name": "GROUP_CATALOG_SELECTOR",
+     "value": "\"[data-tour='"
+    },
+    {
+     "name": "GROUP_TOOLS_SELECTOR",
+     "value": "\"[data-tour='"
+    },
+    {
+     "name": "GROUP_INSIGHTS_SELECTOR",
+     "value": "\"[data-tour='"
+    },
+    {
+     "name": "GROUP_ORDERS_SELECTOR",
+     "value": "\"[data-tour='"
+    },
+    {
+     "name": "EXPERT_CHAT_SELECTOR",
      "value": "\"[data-tour='"
     }
    ]
@@ -264963,6 +265373,59 @@
    "hooks": [
     "useIsDndActive",
     "useNotificationPreferences"
+   ]
+  },
+  "src/hooks/infrastructure/useSecurityLevels.ts": {
+   "path": "src/hooks/infrastructure/useSecurityLevels.ts",
+   "lines": 203,
+   "exports": [
+    "const SECURITY_WINDOW_DAYS",
+    "const MIN_DETECTIONS",
+    "const REPEAT_FAILURE_THRESHOLD",
+    "const SECURITY_ROW_LIMIT",
+    "type SecurityStatus",
+    "interface SecuritySource",
+    "interface SecurityLevelsResult",
+    "interface BotRow",
+    "interface LoginRow",
+    "function buildSecurityLevels",
+    "function fetchSecurityLevels",
+    "function useSecurityLevels"
+   ],
+   "dyn_from": 1,
+   "enums": [
+    {
+     "name": "SecurityStatus",
+     "values": "bom | atencao | sem_dados"
+    }
+   ],
+   "params": [
+    {
+     "name": "SECURITY_WINDOW_DAYS",
+     "value": "30"
+    },
+    {
+     "name": "MIN_DETECTIONS",
+     "value": "10"
+    },
+    {
+     "name": "REPEAT_FAILURE_THRESHOLD",
+     "value": "5"
+    },
+    {
+     "name": "SECURITY_ROW_LIMIT",
+     "value": "5000"
+    }
+   ],
+   "rule_comments": [
+    "* Mínimo de detecções para o veredito valer (não classificar com 3 linhas). */"
+   ],
+   "hooks": [
+    "useSecurityLevels"
+   ],
+   "temporal": [
+    "const since = new Date(Date.now() - SECURITY_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();",
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/infrastructure/useServiceLevels.ts": {
@@ -275891,7 +276354,7 @@
   },
   "src/pages/admin/AdminSingularesPage.tsx": {
    "path": "src/pages/admin/AdminSingularesPage.tsx",
-   "lines": 343,
+   "lines": 371,
    "exports": [
     "function AdminSingularesPage"
    ],
@@ -275906,6 +276369,10 @@
     },
     {
      "table": "sicoob_temas",
+     "op": "select"
+    },
+    {
+     "table": "postos_atendimento",
      "op": "select"
     },
     {
@@ -275930,6 +276397,10 @@
      "id",
      "name"
     ],
+    "postos_atendimento": [
+     "cooperativa_id",
+     "id"
+    ],
     "cooperativas": [
      "id"
     ]
@@ -275953,7 +276424,7 @@
   },
   "src/pages/admin/AdminTelemetriaPage.tsx": {
    "path": "src/pages/admin/AdminTelemetriaPage.tsx",
-   "lines": 676,
+   "lines": 687,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -276388,16 +276859,19 @@
   },
   "src/pages/admin/PriceFreshnessSettings.tsx": {
    "path": "src/pages/admin/PriceFreshnessSettings.tsx",
-   "lines": 156,
+   "lines": 226,
    "exports": [
     "function PriceFreshnessSettings"
+   ],
+   "errors": [
+    " className="
    ],
    "doc": "Admin: Validade de Preços Lista todos os overrides (produtos com janela custom 30/60/90 dias) salvos em `public.product_price_freshness_overrides`. Permite restaurar o padrão (60d) por produto. Rota: /admin/validade-precos (admin-only — protegida por AdminRoute).",
    "calc_fns": [
     {
      "name": "PriceFreshnessSettings",
      "params": "",
-     "body": "const log = createClientLogger('admin.pricefreshnesssettings'); log.debug('admin.pricefreshnesssettings.view'); const { data: overrides, isLoading } = useAllFreshnessOverrides(); const remove = useDeleteFreshnessOverride(); const [filter, setFilter] = useState<\"all\" | \"30\" | \"60\" | \"90\">(\"all\"); const filtered = useMemo(() => { if (!overrides) return []; if (filter === \"all\") return overrides; return overrides.filter((o) => String(o.threshold_days) === filter); }, [overrides, filter]); const cou …"
+     "body": "const log = createClientLogger('admin.pricefreshnesssettings'); log.debug('admin.pricefreshnesssettings.view'); const { data: overrides, isLoading, isError, refetch } = useAllFreshnessOverrides(); const remove = useDeleteFreshnessOverride(); const [filter, setFilter] = useState<FilterValue>('all'); const filtered = useMemo( () => !overrides ? [] : filter === 'all' ? overrides : overrides.filter((o) => String(o.threshold_days) === filter), [overrides, filter], ); const counts = useOverrideCounts( …"
     }
    ]
   },
@@ -279252,7 +279726,7 @@
   },
   "src/pages/sicoob/admin/CampaignsPage.tsx": {
    "path": "src/pages/sicoob/admin/CampaignsPage.tsx",
-   "lines": 600,
+   "lines": 867,
    "exports": [
     "function CampaignsPage"
    ],
@@ -279307,6 +279781,11 @@
     }
    ],
    "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: ['campaign_quotes', campaignId] }); void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_disponiveis'] }); void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_counts'] });"
+    },
     {
      "name": "invalidate",
      "params": "",
@@ -281534,7 +282013,7 @@
   },
   "src/services/admin/UserService.ts": {
    "path": "src/services/admin/UserService.ts",
-   "lines": 126,
+   "lines": 169,
    "exports": [
     "class UserService"
    ],
@@ -281598,6 +282077,9 @@
    ],
    "role_checks": [
     "agente"
+   ],
+   "rule_comments": [
+    "somente leitura, casada por email corporativo. Falha do espelho não derruba a lista."
    ],
    "side_effects": [
     "invoke("
@@ -282004,11 +282486,12 @@
   },
   "src/services/sicoob/campaignService.ts": {
    "path": "src/services/sicoob/campaignService.ts",
-   "lines": 137,
+   "lines": 226,
    "exports": [
     "type CampaignStatus",
     "interface SicoobCampaign",
     "interface CampaignInput",
+    "interface CampaignQuoteLink",
     "const campaignService"
    ],
    "tables": [
@@ -282035,6 +282518,26 @@
     {
      "table": "sicoob_orders",
      "op": "select"
+    },
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "quotes",
+     "op": "update"
+    },
+    {
+     "table": "quotes",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -282042,6 +282545,10 @@
      "id"
     ],
     "sicoob_orders": [
+     "campaign_id",
+     "id"
+    ],
+    "quotes": [
      "campaign_id",
      "id"
     ]
@@ -282055,8 +282562,9 @@
      "values": "rascunho | ativa | encerrada | cancelada"
     }
    ],
-   "rule_comments": [
-    "nao foi aplicada ao banco em producao (depende do dono, regra 8), entao os"
+   "pagination": [
+    "200",
+    "5000"
    ]
   },
   "src/services/sicoob/commonService.ts": {
@@ -283461,7 +283969,7 @@
   },
   "src/types/users.ts": {
    "path": "src/types/users.ts",
-   "lines": 34,
+   "lines": 38,
    "exports": [
     "interface UserWithRole",
     "interface Profile"
@@ -286398,10 +286906,11 @@
   },
   "supabase/functions/_shared/scheduled-report-email.ts": {
    "path": "supabase/functions/_shared/scheduled-report-email.ts",
-   "lines": 90,
+   "lines": 116,
    "exports": [
     "function buildScheduledReportIdempotencyKey",
     "const DUPLICATE_RECEIPT",
+    "function resolveReportSender",
     "function sendScheduledReportEmail"
    ],
    "errors": [
@@ -286415,6 +286924,10 @@
     {
      "name": "DUPLICATE_RECEIPT",
      "value": "\"duplicate\""
+    },
+    {
+     "name": "DEFAULT_REPORT_SENDER",
+     "value": "\"Promo Gifts <noreply@promogifts.com.br>\""
     }
    ]
   },
@@ -296370,7 +296883,7 @@
      "value": "5"
     }
    ],
-   "doc": "supabase/functions/webauthn/index.ts -------------------------------------------------------------- PLC-48 / DOC-13 / FE-161 / ADM-20: servidor do login por passkey. Antes desta fun??o o login biom?trico era s? aparencia: useWebAuthn devolvia valores fixos, nao existia tabela aplicada em producao e …",
+   "doc": "supabase/functions/webauthn/index.ts -------------------------------------------------------------- PLC-48 / DOC-13 / FE-161 / ADM-20: servidor do login por passkey. Antes desta função o login biométrico era s? aparência: useWebAuthn devolvia valores fixos, nao existia tabela aplicada em producao e …",
    "temporal": [
     "const DESAFIO_VALIDADE_MS = 5 * 60 * 1000;"
    ],
@@ -301333,6 +301846,18 @@
     "o payload e a tela carregam o aviso, e a edge manda declarar o demo"
    ]
   },
+  "tests/bi/dossie-export-e-compartilhar-ligados.test.ts": {
+   "path": "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "ADM-36/ADM-37 dossie: exportar PDF e compartilhar ligados na tela",
+    "o BI renderiza o botao de PDF que estava orfao",
+    "o BI renderiza o botao de compartilhar com o cliente do dossie",
+    "a edge que assina o link entra na publicacao e na catraca",
+    "o botao usa o contrato real da edge: POST com clientId e clientName"
+   ]
+  },
   "tests/bi/seasonal-peak-nao-notifica-mock.test.ts": {
    "path": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
    "lines": 35,
@@ -302014,6 +302539,18 @@
     "PageSEO",
     "publica metadados privados sem depender de um domínio provisório",
     "omite URL e imagem quando não foram informadas"
+   ]
+  },
+  "tests/components/PriceFreshnessAdminEntry.test.tsx": {
+   "path": "tests/components/PriceFreshnessAdminEntry.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "doc": "Entrada e estados da tela /admin/validade-precos: - o editor de validade do produto leva o dev à tela de todos os overrides; - admin sem papel dev não vê o link (a rota é DevRoute); - a tela mostra erro com \"Tentar novamente\" quando a consulta falha.",
+   "tests": [
+    "entrada para /admin/validade-precos",
+    "dev vê o link para a lista de produtos customizados",
+    "admin sem papel dev não vê o link",
+    "tela mostra erro e permite tentar de novo"
    ]
   },
   "tests/components/PriceFreshnessBadge.a11y.test.tsx": {
@@ -303418,6 +303955,21 @@
     "sem tabela ativa explica o vazio em vez de mostrar tabela falsa"
    ]
   },
+  "tests/components/admin/userServiceCargoColaborador.test.ts": {
+   "path": "tests/components/admin/userServiceCargoColaborador.test.ts",
+   "lines": 102,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada: ${tabela}"
+   ],
+   "doc": "DAT-02: a tela de usuários precisa mostrar cargo e departamento, que têm dono no Departamento Pessoal V3 e chegam aqui pelo espelho `espelho_colaboradores`. O casamento é por email corporativo, sem diferenciar maiúsculas.",
+   "tests": [
+    "UserService.list traz cargo do colaborador espelhado",
+    "preenche cargo, departamento e matrícula casando pelo email corporativo",
+    "não inventa cargo quando o email não existe no espelho",
+    "mantém a lista funcionando quando o espelho falha"
+   ]
+  },
   "tests/components/admin/connections/BitrixDealDialog.test.tsx": {
    "path": "tests/components/admin/connections/BitrixDealDialog.test.tsx",
    "lines": 80,
@@ -304551,6 +305103,16 @@
     "renders the group aria-label without runtime errors"
    ]
   },
+  "tests/components/layout/SidebarReorganized.admin-routes.test.ts": {
+   "path": "tests/components/layout/SidebarReorganized.admin-routes.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "ADM-11 — rota admin sempre tem ponto de entrada no menu",
+    "toda rota /admin/* registrada aparece na navegação lateral",
+    "a validade de preços entra no grupo de cadastros, não só na URL"
+   ]
+  },
   "tests/components/layout/SidebarReorganized.behavior.test.ts": {
    "path": "tests/components/layout/SidebarReorganized.behavior.test.ts",
    "lines": 29,
@@ -304716,6 +305278,17 @@
    "tests": [
     "foco do tour ao trocar de passo",
     "o diálogo mantém o foco depois de avançar"
+   ]
+  },
+  "tests/components/onboarding/onboarding-targets.test.ts": {
+   "path": "tests/components/onboarding/onboarding-targets.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "tour de onboarding (FE-172)",
+    "todo passo aponta para um marcador que existe no codigo",
+    "so os passos de abertura e fechamento destacam a sidebar inteira",
+    "cada passo de funcionalidade mira o grupo de menu onde ela vive"
    ]
   },
   "tests/components/orders/ApprovalKanbanBoard.error-state.test.tsx": {
@@ -307251,7 +307824,7 @@
   },
   "tests/functions/scheduled-report-email.test.ts": {
    "path": "tests/functions/scheduled-report-email.test.ts",
-   "lines": 138,
+   "lines": 173,
    "is_test": true,
    "errors": [
     "duplicado"
@@ -307266,7 +307839,12 @@
     "não avança o agendamento sem recibo válido, mesmo com HTTP 2xx",
     "confirma e avança apenas após receber o recibo, usando chave idempotente estável",
     "não registra como enviado se a persistência do agendamento falhar",
-    "rejeita chave de idempotência ausente ou acima do limite do provedor"
+    "rejeita chave de idempotência ausente ou acima do limite do provedor",
+    "resolveReportSender",
+    "usa o remetente configurado quando o domínio verificado é informado",
+    "mantém o remetente anterior quando a variável não está definida",
+    "ignora valor inválido em vez de derrubar o envio do lote",
+    "envia o e-mail com o remetente resolvido pela variável de ambiente"
    ]
   },
   "tests/helpers/react-warning-guard.ts": {
@@ -310359,6 +310937,20 @@
     "modo demo (isMock) nunca grava notificacao",
     "pico real elegivel grava workspace_notification com payload correto",
     "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
+   ]
+  },
+  "tests/hooks/infrastructure/useSecurityLevels.test.ts": {
+   "path": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "SLO 4 medido (PLA-T089)",
+    "sem deteccao nao vira veredito de bom",
+    "deteccao sem bloqueio e atencao, mesmo com volume alto",
+    "todas bloqueadas e nenhum reincidente e bom",
+    "IP reincidente sem bloqueio impede o veredito bom",
+    "fonte cega derruba o veredito mesmo com numeros bons",
+    "calcula taxa de falha de login do periodo"
    ]
   },
   "tests/hooks/infrastructure/useServiceLevels.test.ts": {
@@ -316250,6 +316842,25 @@
     "descarta arquivo com nome inválido em vez de rotulá-lo errado"
    ]
   },
+  "tests/scripts/db-performance-audit.test.ts": {
+   "path": "tests/scripts/db-performance-audit.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "rule_comments": [
+    "FROM \\w+ LIMIT 100$/);"
+   ],
+   "tests": [
+    "gate de performance nao aceita falso verde (PLA-T012)",
+    "erro devolvido como texto pelo RPC conta como falha",
+    "plano vazio conta como falha",
+    "plano com Index Scan passa",
+    "seq scan no texto passa mas sinaliza varredura completa",
+    "le o plano JSON completo e acha Seq Scan em no filho",
+    "plano JSON so com Index Scan nao sinaliza seq scan",
+    "opcoes de EXPLAIN pedem o plano completo em JSON",
+    "toda tabela do gate tem query propria com filtro"
+   ]
+  },
   "tests/scripts/db-scripts-hardening.test.ts": {
    "path": "tests/scripts/db-scripts-hardening.test.ts",
    "lines": 168,
@@ -316429,6 +317040,16 @@
     "contrato de runtime — o gate reprova a contradição",
     "árvore intacta passa",
     "marcar como "
+   ]
+  },
+  "tests/scripts/encoding-integridade.test.ts": {
+   "path": "tests/scripts/encoding-integridade.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "tests": [
+    "integridade de acentuacao (texto de UI salvo em UTF-8)",
+    "nenhum arquivo de codigo tem palavra com acento substituida por ",
+    "rotulos do menu lateral estao em portugues correto"
    ]
   },
   "tests/scripts/export-queue-v3-desativada.test.ts": {
@@ -317626,6 +318247,19 @@
     "cai no padrão técnico quando não há versão própria nem global",
     "não herda versão agendada para o futuro",
     "ignora versão encerrada da própria Singular e herda a global"
+   ]
+  },
+  "tests/services/sicoob/campaignService.quotes.test.ts": {
+   "path": "tests/services/sicoob/campaignService.quotes.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "campaignService — orcamentos vinculados (SIC-031)",
+    "agrega a contagem de orcamentos por campanha em uma unica consulta",
+    "lista os orcamentos da campanha do mais recente para o mais antigo",
+    "vincula o orcamento gravando campaign_id",
+    "desvincula o orcamento zerando campaign_id",
+    "propaga o erro do banco ao vincular"
    ]
   },
   "tests/services/sicoob/cooperativaBudgetService.test.ts": {
@@ -318886,10 +319520,177 @@
   }
  },
  "git": {
-  "sha": "b7eddc8f87e80e96bf7508fa61e1749dd9d0b1f5",
+  "sha": "1b8782220b24fd067b1cec213523faf73b269422",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1b87822",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/admin/users/UserTable.tsx",
+     "src/components/admin/users/types.tsx",
+     "src/services/admin/UserService.ts",
+     "src/types/users.ts",
+     "tests/components/admin/userServiceCargoColaborador.test.ts"
+    ]
+   },
+   {
+    "sha": "71dffd7",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(onboarding): tour aponta para o grupo de menu real de cada funcionalidade (#1008)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/components/layout/sidebar/SidebarNavGroup.tsx",
+     "src/components/quote/QuickQuoteFAB.tsx",
+     "src/constants/onboarding.ts",
+     "tests/components/onboarding/onboarding-targets.test.ts"
+    ]
+   },
+   {
+    "sha": "c8223e3",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): o que falta no sistema e codigo orfao em src (14/12) (#1015)",
+    "files": [
+     "docs/execucao/o-que-falta-2026-12-14/README.md",
+     "docs/execucao/o-que-falta-2026-12-14/itens.csv",
+     "docs/execucao/o-que-falta-2026-12-14/orfaos/README.md",
+     "docs/execucao/o-que-falta-2026-12-14/orfaos/inventario.json",
+     "docs/execucao/o-que-falta-2026-12-14/orfaos/orfaos.csv",
+     "docs/execucao/o-que-falta-2026-12-14/orfaos/rotas-sem-link.csv",
+     "scripts/auditoria-orfaos/README.md",
+     "scripts/auditoria-orfaos/confirma.cjs",
+     "scripts/auditoria-orfaos/rotas.cjs",
+     "scripts/auditoria-orfaos/scan.cjs",
+     "scripts/automation.config.json"
+    ]
+   },
+   {
+    "sha": "b5a2754",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): gate de performance acusa EXPLAIN engolido pelo RPC (PLA-T012) (#1017)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/automation.config.json",
+     "scripts/db-performance-audit.lib.mjs",
+     "scripts/db-performance-audit.mjs",
+     "tests/scripts/db-performance-audit.test.ts"
+    ]
+   },
+   {
+    "sha": "21d82d2",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(telemetria): mede cobertura de mitigacao do SLO 4 no painel (#1016)",
+    "files": [
+     "docs/SLO.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+     "src/hooks/infrastructure/useSecurityLevels.ts",
+     "src/pages/admin/AdminTelemetriaPage.tsx",
+     "tests/hooks/infrastructure/useSecurityLevels.test.ts"
+    ]
+   },
+   {
+    "sha": "2758322",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(relatorios): remetente configuravel e EDG-24 fechado com evidencia (#1021)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/secrets.md",
+     "supabase/functions/_shared/scheduled-report-email.ts",
+     "tests/functions/scheduled-report-email.test.ts"
+    ]
+   },
+   {
+    "sha": "507511e",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(admin): conta PAs por Singular e fecha os 7 itens do complemento (#1001)",
+    "files": [
+     "docs/execucao/fechamento-complemento-parcial-2026-12-14.md",
+     "src/pages/admin/AdminSingularesPage.tsx"
+    ]
+   },
+   {
+    "sha": "aa82122",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(admin): validade de precos ganha entrada no menu e acentos perdidos voltam (#1009)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/components/pricing/QuantityPriceCalculator.tsx",
+     "src/components/search/VisualSearchResultsDialog.tsx",
+     "src/hooks/useQuoteComments.ts",
+     "src/pages/AdvancedSearchPage.tsx",
+     "src/pages/FavoritesPage.tsx",
+     "src/pages/QuotesListPage.tsx",
+     "src/pages/SystemStatusPage.tsx",
+     "src/pages/TestDashboard.tsx",
+     "src/pages/admin/AdminTelemetriaPage.tsx",
+     "src/services/QuoteService.ts",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/webauthn/index.ts",
+     "tests/components/layout/SidebarReorganized.admin-routes.test.ts",
+     "tests/scripts/encoding-integridade.test.ts"
+    ]
+   },
+   {
+    "sha": "0f44ea0",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(admin): entrada para a tela de validade de preços e estado de erro (#1005)",
+    "files": [
+     "src/components/products/PriceFreshnessThresholdEditor.tsx",
+     "src/pages/admin/PriceFreshnessSettings.tsx",
+     "tests/components/PriceFreshnessAdminEntry.test.tsx"
+    ]
+   },
+   {
+    "sha": "2cb03e6",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "test(bi): recupera teste do dossie exportar/compartilhar (ADM-36/37) (#1002)",
+    "files": [
+     "docs/RECUPERACAO/varredura-branches-locais-2026-12-14.md",
+     "tests/bi/dossie-export-e-compartilhar-ligados.test.ts"
+    ]
+   },
+   {
+    "sha": "0f1f076",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(edge): EDG-17 passa a RESOLVIDO com evidencia de codigo e de banco (#1020)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "d56ea8c",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): orcamentos vinculados na tela de campanha (SIC-031) (#984)",
+    "files": [
+     "src/pages/sicoob/admin/CampaignsPage.tsx",
+     "src/services/sicoob/campaignService.ts",
+     "tests/services/sicoob/campaignService.quotes.test.ts"
+    ]
+   },
    {
     "sha": "b7eddc8",
     "date": "2026-12-14",
@@ -319123,302 +319924,87 @@
     "files": [
      "src/pages/FavoritesPage.tsx"
     ]
-   },
-   {
-    "sha": "1fba415",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(header): corrige rolagem horizontal de 39px em telas de 320px (PLB-53) (#979)",
-    "files": [
-     "e2e/carrinho-320px-teclado.spec.ts",
-     "e2e/cart-scroll-janela-baixa.spec.ts",
-     "e2e/helpers/cart-public-mock.ts",
-     "src/components/layout/Header.tsx"
-    ]
-   },
-   {
-    "sha": "3ba0d34",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(plb18): arte por item no pedido Sicoob com especificacao congelada e comparacao (#968)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
-     "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
-     "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/sicoob/artworkComparison.ts",
-     "supabase/functions/sicoob-document-ingest/index.ts",
-     "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
-     "tests/components/sicoob/OrderPilotApprovalsTab.test.tsx",
-     "tests/lib/sicoob/artworkComparison.test.ts"
-    ]
-   },
-   {
-    "sha": "5cdf33f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(edg-55): reciclar 4 vagas de funcao sem custo de plano (substitui #950) (#966)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml",
-     ".github/workflows/despublicar-funcoes-inertes.yml",
-     "docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "tests/scenarios/edge-runtime-contract.scenario.mjs",
-     "tests/scripts/edge-runtime-contract.test.ts",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
-   },
-   {
-    "sha": "e794c95",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(qa): liga o gate de saude das Edge Functions criticas e arquiva scripts/revisao (QA-52) (#942)",
-    "files": [
-     ".github/workflows/edge-published-drift.yml",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/RECUPERACAO/branches.md",
-     "docs/RECUPERACAO/capacidades.md",
-     "docs/RECUPERACAO/cobertura-refs.md",
-     "docs/RECUPERACAO/evidencias.md",
-     "docs/RECUPERACAO/itens.md",
-     "docs/RECUPERACAO/lote-arquivos-soltos.md",
-     "docs/RECUPERACAO/orfaos-refs-arquivadas.md",
-     "docs/RECUPERACAO/prs.md",
-     "docs/RECUPERACAO/reauditoria.md",
-     "docs/execucao/auditoria-pendencias-2026-12-05/README.md",
-     "docs/execucao/auditoria-planejamento-2026-10-13/inventario-documentos.json",
-     "docs/execucao/auditoria-planejamento-2026-10-13/revisao-682-registros.json",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/README.md",
-     "docs/execucao/revisao-do-plano-2026-09-24.md",
-     "docs/execucao/revisao-do-plano-2026-09-27.md",
-     "docs/execucao/revisao-implementacao-2026-09-11.md",
-     "docs/execucao/revisao-implementacao-2026-09-12.md",
-     "docs/execucao/revisao-implementacao-2026-09-12/achados.json",
-     "docs/execucao/revisao-implementacao-2026-09-12/achados.md",
-     "docs/execucao/revisao-implementacao-2026-09-12/fontes.json",
-     "docs/execucao/revisao-implementacao-2026-09-12/matriz.json",
-     "docs/execucao/revisao-implementacao-2026-09-12/matriz.md",
-     "docs/execucao/revisao-implementacao-2026-09-12/testes-dirigidos.json",
-     "docs/execucao/revisao-implementacao/fontes.json",
-     "docs/execucao/revisao-implementacao/matriz.json",
-     "docs/execucao/revisao-implementacao/matriz.md",
-     "docs/execucao/revisao-plano-20260924/benchmark-32.json",
-     "docs/execucao/revisao-plano-20260924/benchmark-32.md",
-     "docs/execucao/revisao-plano-20260924/matriz-250-etapas.json",
-     "docs/execucao/revisao-plano-20260924/matriz-250-etapas.md",
-     "docs/execucao/revisao-plano-20260927/benchmark-32.json",
-     "docs/execucao/revisao-plano-20260927/benchmark-32.md",
-     "docs/execucao/revisao-plano-20260927/matriz-250-etapas.json",
-     "docs/execucao/revisao-plano-20260927/matriz-250-etapas.md",
-     "docs/execucao/revisao-plano-20260927/reavaliacoes.json",
-     "docs/execucao/revisao-plano-20260927/sondas-lacunas.json",
-     "docs/execucao/revisao-plano-20260928/fontes-sha256.json",
-     "docs/execucao/revisao-plano-20260928/matriz-150.json",
-     "docs/execucao/revisao-plano-20260928/matriz-150.md",
-     "docs/execucao/revisao-plano-20261001/matriz-150.json",
-     "docs/execucao/revisao-plano-20261001/matriz-150.md",
-     "docs/historico/scripts-revisao/README.md",
-     "docs/historico/scripts-revisao/gerar-benchmark.py",
-     "docs/historico/scripts-revisao/gerar-matriz.py",
-     "docs/historico/scripts-revisao/gerar-plano-150-20260927.py",
-     "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py",
-     "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py",
-     "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py",
-     "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx",
-     "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
-     "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
-     "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
-     "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
-     "docs/historico/scripts-revisao/simular-lacunas.mjs",
-     "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py",
-     "docs/historico/scripts-revisao/simular-status-20260927.py",
-     "docs/historico/scripts-revisao/vitest-lacunas-20260927.config.ts",
-     "docs/historico/scripts-revisao/vitest-lacunas-20260928.config.ts",
-     "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts",
-     "docs/historico/scripts-revisao/vitest-rascunhos-20260924.config.ts",
-     "docs/pendencias/PLA-T009-proveni-ncia-das-evid-ncias-heran-a-de-producao-.md",
-     "docs/pendencias/QA-52-cerca-de-20-scripts-utilit-rios-rf-os-e-o-diret-.md",
-     "docs/pendencias/_ordem.md",
-     "docs/plano-implementacao/plano-150-etapas-20260927/plano.md",
-     "docs/qa/03-ACHADOS.md",
-     "scripts/automation.config.json"
-    ]
-   },
-   {
-    "sha": "95c1ee0",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(plb43): usa o status real do pedido Sicoob na conciliacao tripla (#932)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/lib/sicoob/budgetCloseBlockers.ts",
-     "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
-     "tests/lib/budget-close-blockers.test.ts"
-    ]
-   },
-   {
-    "sha": "6b8fb88",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(carrinho): permite trocar de orçamento pelo teclado (#978)",
-    "files": [
-     "src/components/cart/CartHeaderButton.tsx",
-     "tests/components/cart/cart-header-scroll.test.tsx"
-    ]
-   },
-   {
-    "sha": "f140bd4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "infra: prova de restore do banco com script repetível e runbook (#975)",
-    "files": [
-     "docs/DR.md",
-     "docs/RUNBOOKS/DATABASE_RESTORE.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/PLA-T008-ensaiar-backup-e-recupera-o.md",
-     "docs/pendencias/PLC-27-backup-l-gico-e-teste-de-restaura-o-nunca-execut.md",
-     "docs/pendencias/QA-65-restore-nunca-testado-backup-l-gico-e-runbooks-d.md",
-     "docs/pendencias/QA-66-alega-es-de-dr-n-o-verificadas-pitr-versionament.md",
-     "scripts/automation.config.json",
-     "scripts/db/test-restore.mjs"
-    ]
-   },
-   {
-    "sha": "6759f17",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(qa): registra o bloqueio de fatura do Actions e o custo real por PR (QA-39) (#976)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/QA-39-otimiza-o-de-custo-e-minutos-de-actions-n-o-exec.md"
-    ]
-   },
-   {
-    "sha": "c9af648",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra o bloqueio da importacao em massa de produtos (#967)",
-    "files": [
-     "PENDENCIAS.md"
-    ]
-   },
-   {
-    "sha": "14cb02f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): corrige as medicoes de PLB-23 e PLB-13 contra producao (#974)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "5e8112f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): tela de conciliacao da competencia de verbas (PLA-T088) (#971)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
-     "src/services/sicoob/paBudgetCloseService.ts",
-     "tests/sicoob/pa-budget-reconcile.test.ts"
-    ]
-   },
-   {
-    "sha": "aabcf58",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(docs): DOC-54 alinha o workflow de pedidos com o codigo e o banco (#970)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/order-workflow.md",
-     "tests/constants/order-status-transitions.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    10
+    11
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    3
    ],
    [
     "scripts/automation.config.json",
     3
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    "src/components/layout/SidebarReorganized.tsx",
     2
    ],
    [
-    "docs/execucao/auditoria-fechamento-2026-12-14.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
+    2
+   ],
+   [
+    "src/pages/admin/AdminTelemetriaPage.tsx",
+    2
+   ],
+   [
+    "src/pages/FavoritesPage.tsx",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     1
    ],
    [
-    "tests/scenarios/producao-publicada.mjs",
+    "src/components/admin/users/UserTable.tsx",
     1
    ],
    [
-    "docs/RUNBOOKS/CREDENTIAL_ROTATION.md",
+    "src/components/admin/users/types.tsx",
     1
    ],
    [
-    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+    "src/services/admin/UserService.ts",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas-complemento.csv",
+    "src/types/users.ts",
     1
    ],
    [
-    "docs/pendencias/ADM-04-qa-evid-ncias-de-release-auditoria-rls-e-detalhe.md",
+    "tests/components/admin/userServiceCargoColaborador.test.ts",
     1
    ],
    [
-    "docs/pendencias/DB-28-painel-de-sa-de-de-seguran-a-com-status-fixo.md",
+    "src/components/layout/sidebar/SidebarNavGroup.tsx",
     1
    ],
    [
-    "docs/pendencias/DOC-14-captcha-reautentica-o-e-p-gina-security-tsx.md",
+    "src/components/quote/QuickQuoteFAB.tsx",
     1
    ],
    [
-    "docs/execucao/auditoria-trabalho-agentes-2026-12-14.md",
+    "src/constants/onboarding.ts",
     1
    ],
    [
-    "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/README.md",
+    "tests/components/onboarding/onboarding-targets.test.ts",
     1
    ],
    [
-    "docs/execucao/auditoria-planejado-vs-implementado-2026-12-14/itens.csv",
+    "docs/execucao/o-que-falta-2026-12-14/README.md",
     1
    ],
    [
-    "docs/execucao/auditoria-branches-e-prs-agentes-2026-12-14.md",
+    "docs/execucao/o-que-falta-2026-12-14/itens.csv",
     1
    ],
    [
-    "docs/pendencias/ADM-03-marketing-newsletter-e-campanhas-menu-leva-a-404.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-08-pain-is-auditoria-enterprise-e-evid-ncias-com-n-.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-11-rotas-administrativas-sem-ponto-de-entrada.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
+    "docs/execucao/o-que-falta-2026-12-14/orfaos/README.md",
     1
    ]
   ]

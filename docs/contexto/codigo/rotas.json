@@ -5,8 +5,8 @@
   "urls": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 135,
-  "lazy": 85
+  "itens_menu": 136,
+  "lazy": 86
  },
  "urls": [
   {
@@ -3681,6 +3681,7 @@
    "tabelas": [
     "cms_config",
     "cooperativas",
+    "postos_atendimento",
     "sicoob_centrais",
     "sicoob_temas"
    ],
@@ -3728,6 +3729,7 @@
     "useRef",
     "useRegressionGuardrail",
     "useResolveProductsSelectComparison",
+    "useSecurityLevels",
     "useServiceLevels",
     "useState",
     "useSyncExternalStore",
@@ -3747,6 +3749,7 @@
     "useQaBlockMonitor",
     "useRegressionGuardrail",
     "useResolveProductsSelectComparison",
+    "useSecurityLevels",
     "useServiceLevels",
     "useTelemetryData"
    ],
@@ -3781,7 +3784,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -4008,6 +4011,7 @@
     "useEffect",
     "useMemo",
     "useMutation",
+    "useOverrideCounts",
     "useProductFreshnessOverride",
     "useQuery",
     "useQueryClient",
@@ -4030,7 +4034,9 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "arquivos_puxados": 16
   },
   {
@@ -7397,6 +7403,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCampaignQuotes",
     "useCmsConfig",
     "useContext",
     "useEffect",
@@ -7424,6 +7431,7 @@
     "pa_budget_allocations",
     "postos_atendimento",
     "profiles",
+    "quotes",
     "sicoob_campaigns",
     "sicoob_orders",
     "user_roles"
@@ -15073,7 +15081,7 @@
    "resolve_para": "src/pages/admin/AdminEstruturaLegadaPage.tsx"
   },
   {
-   "rotulo": "Evid?ncias",
+   "rotulo": "Evidências",
    "destino": "/admin/auditoria/evidencias",
    "grupo": null,
    "papeis": [],
@@ -15521,7 +15529,7 @@
    "resolve_para": "src/pages/sicoob/PADashboardPage.tsx"
   },
   {
-   "rotulo": "Pap?is",
+   "rotulo": "Papéis",
    "destino": "/admin/roles",
    "grupo": null,
    "papeis": [],
@@ -15854,6 +15862,15 @@
    "resolve_para": "src/pages/admin/AdminAuditPage.tsx"
   },
   {
+   "rotulo": "Validade de preços",
+   "destino": "/admin/validade-precos",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/PriceFreshnessSettings.tsx"
+  },
+  {
    "rotulo": "Vendas",
    "destino": "/vendedor/dashboard",
    "grupo": null,
@@ -15987,6 +16004,7 @@
   "SSOCallbackPage": "src/pages/SSOCallbackPage.tsx",
   "ScrollProgressIndicator": "src/components/common/ScrollProgress.tsx",
   "ScrollToTopButton": "src/components/common/ScrollProgress.tsx",
+  "SecurityLevelsCard": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
   "ServiceLevelsCard": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
   "SidebarReorganized": "src/components/layout/SidebarReorganized.tsx",
   "SmartMobileNav": "src/components/mobile/SmartMobileNav.tsx",

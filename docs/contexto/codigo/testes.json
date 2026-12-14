@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1246,
+ "total": 1255,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
   "qa": 53,
-  "unit": 1008
+  "unit": 1017
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 962
+   "arquivos": 971
   },
   {
    "padrao": "e2e/",
@@ -2377,6 +2377,13 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/bi/dossie-export-e-compartilhar-ligados.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -2660,6 +2667,15 @@
     "src/pages/admin/telemetry/useUsageEvents.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/components/admin/userServiceCargoColaborador.test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/services/admin/UserService.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/AdminConexoesAccess.test.tsx",
@@ -3441,6 +3457,15 @@
    "casos": 1
   },
   {
+   "arquivo": "tests/components/layout/SidebarReorganized.admin-routes.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/components/layout/SidebarReorganized.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/components/layout/SidebarReorganized.behavior.test.ts",
    "tipo": "unit",
    "linhas": 29,
@@ -3669,6 +3694,15 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/components/onboarding/onboarding-targets.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/constants/onboarding.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/components/onboarding/OnboardingTour.camada-acima.test.tsx",
    "tipo": "unit",
    "linhas": 86,
@@ -3848,6 +3882,16 @@
     "src/components/seo/PageSEO.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/components/PriceFreshnessAdminEntry.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/components/products/PriceFreshnessThresholdEditor.tsx",
+    "src/pages/admin/PriceFreshnessSettings.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/PriceFreshnessBadge.a11y.test.tsx",
@@ -5352,11 +5396,11 @@
   {
    "arquivo": "tests/functions/scheduled-report-email.test.ts",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 173,
    "testa": [
     "supabase/functions/_shared/scheduled-report-email.ts"
    ],
-   "casos": 9
+   "casos": 13
   },
   {
    "arquivo": "tests/helpers/react-warning-guard.ts",
@@ -5553,6 +5597,15 @@
     "src/hooks/useComparisonSync.ts"
    ],
    "casos": 0
+  },
+  {
+   "arquivo": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/infrastructure/useSecurityLevels.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/hooks/infrastructure/useServiceLevels.test.ts",
@@ -9742,6 +9795,15 @@
    "casos": 30
   },
   {
+   "arquivo": "tests/scripts/db-performance-audit.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "scripts/db-performance-audit.lib.mjs"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "tests/scripts/db-scripts-hardening.test.ts",
    "tipo": "unit",
    "linhas": 168,
@@ -9805,6 +9867,13 @@
    "linhas": 128,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "tests/scripts/encoding-integridade.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "tests/scripts/export-queue-v3-desativada.test.ts",
@@ -10247,6 +10316,15 @@
    "linhas": 73,
    "testa": [
     "src/services/sicoob/approvalPolicyService.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "tests/services/sicoob/campaignService.quotes.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/services/sicoob/campaignService.ts"
    ],
    "casos": 5
   },
@@ -11004,6 +11082,7 @@
   "scripts/ci/check-edge-allowlist-coverage.mjs": 1,
   "scripts/ci/edge-published-drift-gate.mjs": 1,
   "scripts/ci/verify-supabase-functions-published.mjs": 6,
+  "scripts/db-performance-audit.lib.mjs": 1,
   "scripts/db/apply-sicoob-migrations.mjs": 9,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
@@ -11167,7 +11246,7 @@
   "src/components/layout/MfaGate.tsx": 1,
   "src/components/layout/ProtectedRoute.tsx": 5,
   "src/components/layout/SicoobRoute.tsx": 1,
-  "src/components/layout/SidebarReorganized.tsx": 3,
+  "src/components/layout/SidebarReorganized.tsx": 4,
   "src/components/layout/SkeletonLoaders.tsx": 3,
   "src/components/layout/sidebar/SidebarNavGroup.tsx": 1,
   "src/components/magic-up/MagicUpCurationStatus.tsx": 1,
@@ -11208,6 +11287,7 @@
   "src/components/products/ColumnSelector.tsx": 1,
   "src/components/products/KitComposition.tsx": 1,
   "src/components/products/PriceFreshnessBadge.tsx": 17,
+  "src/components/products/PriceFreshnessThresholdEditor.tsx": 1,
   "src/components/products/PriceHistoryChart.tsx": 1,
   "src/components/products/ProductCard.tsx": 1,
   "src/components/products/ProductCardImage.tsx": 1,
@@ -11290,7 +11370,7 @@
   "src/components/ui/tooltip.tsx": 39,
   "src/components/workflows/WorkflowEditDialog.tsx": 1,
   "src/constants/filters.ts": 1,
-  "src/constants/onboarding.ts": 1,
+  "src/constants/onboarding.ts": 2,
   "src/constants/orders.ts": 1,
   "src/contexts/AuthContext.tsx": 12,
   "src/contexts/CollectionsContext.tsx": 1,
@@ -11317,6 +11397,7 @@
   "src/hooks/catalog/useCatalogFilters.ts": 1,
   "src/hooks/dev/useBridgeMetrics.ts": 5,
   "src/hooks/index.ts": 2,
+  "src/hooks/infrastructure/useSecurityLevels.ts": 1,
   "src/hooks/infrastructure/useServiceLevels.ts": 1,
   "src/hooks/orders/extensions/index.ts": 1,
   "src/hooks/orders/extensions/useOrderInvoices.ts": 1,
@@ -11633,6 +11714,7 @@
   "src/pages/admin/AdminTestSuitesPage.tsx": 1,
   "src/pages/admin/AdminVerbasPage.tsx": 1,
   "src/pages/admin/AdminVideoVariantsPage.tsx": 1,
+  "src/pages/admin/PriceFreshnessSettings.tsx": 1,
   "src/pages/admin/RLSAuditPage.tsx": 1,
   "src/pages/admin/ai-usage/AiQuotaManager.tsx": 1,
   "src/pages/admin/sicoob/SicoobManagementPage.tsx": 1,
@@ -11669,6 +11751,7 @@
   "src/routes/config/tools.ts": 2,
   "src/services/OrderService.ts": 2,
   "src/services/QuoteService.ts": 5,
+  "src/services/admin/UserService.ts": 1,
   "src/services/authIntegrityService.ts": 2,
   "src/services/favorites/publicFavoriteListService.ts": 1,
   "src/services/magic-up/magicUpCollaborationService.ts": 1,
@@ -11681,6 +11764,7 @@
   "src/services/sicoob/approvalPolicyService.ts": 2,
   "src/services/sicoob/approvalService.ts": 1,
   "src/services/sicoob/budgetService.ts": 1,
+  "src/services/sicoob/campaignService.ts": 1,
   "src/services/sicoob/commonService.ts": 1,
   "src/services/sicoob/cooperativaBudgetService.ts": 1,
   "src/services/sicoob/documentIngestService.ts": 1,
@@ -11881,7 +11965,6 @@
    "src/pages/admin/KitTemplatesAdminPage.tsx",
    "src/pages/admin/KitTemplatesMetricsPage.tsx",
    "src/pages/admin/OwnershipAuditAdminPage.tsx",
-   "src/pages/admin/PriceFreshnessSettings.tsx",
    "src/pages/admin/RlsDenialsAdminPage.tsx",
    "src/pages/admin/SellerDiscountLimitsAdminPage.tsx",
    "src/pages/admin/qa/PreflightPage.tsx",
@@ -12242,7 +12325,6 @@
    "webauthn"
   ],
   "servicos": [
-   "src/services/admin/UserService.ts",
    "src/services/AiWorkflowRunner.ts",
    "src/services/authService.ts",
    "src/services/bitrixSyncService.ts",
@@ -12251,7 +12333,6 @@
    "src/services/quoteConsolidationService.ts",
    "src/services/ramoAtividadeService.ts",
    "src/services/sicoob/brandCompetenceService.ts",
-   "src/services/sicoob/campaignService.ts",
    "src/services/sicoob/costCenterService.ts",
    "src/services/sicoob/managerStatsService.ts",
    "src/services/sicoob/orderDistributionService.ts",

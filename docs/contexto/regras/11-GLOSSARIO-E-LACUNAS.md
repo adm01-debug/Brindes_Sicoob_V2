@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7eddc8f87` · branch `main` · 2026-12-14 05:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b8782220b` · branch `main` · 2026-12-14 06:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `test_suites_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `two_factor_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `user_2fa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +250 linhas — lista completa em `context.json` | | | |
+| … +251 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -324,9 +324,6 @@
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/ImageUploadButton.tsx`<br>`compara:src/components/admin/connections/SecretsManagerHealthPanel.tsx`<br>`compara:src/components/admin/connections/TestAllConnectionsButton.tsx`<br>`compara:src/components/admin/telemetry/BridgeCallDetailDrawer.tsx` |
 | status | valor `step_up_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`compara:src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`compara:src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`compara:src/pages/admin/DevChallengeExamplesPage.tsx` |
 | status | valor `passed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/SmokeTestChecklist.tsx`<br>`escreve:src/components/admin/connections/SmokeTestChecklist.tsx` |
-| status | valor `bom` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`escreve:src/hooks/infrastructure/useServiceLevels.ts` |
-| status | valor `atencao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/ServiceLevelsCard.tsx` |
-| status | valor `sem_dados` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/audit/AuditHistory.tsx` |
 | status | valor `on` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/GoogleLoginButton.tsx` |
 | status | valor `super` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx`<br>`escreve:src/components/bi/ClientCategoryRadar.tsx` |
@@ -405,6 +402,7 @@
 | status | valor `Aprovação` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
 | status | valor `Produção` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
 | status | valor `not_populated` para `materialized_view_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/external-db-bridge/index.ts` |
+| coluna | coluna `campaign_id` usada no código não existe no schema de `quotes` |  |
 | coluna | coluna `client_name` usada no código não existe no schema de `sicoob_orders` |  |
 | coluna | coluna `seller_id` usada no código não existe no schema de `sicoob_orders` |  |
 | coluna | coluna `count` usada no código não existe no schema de `profiles` |  |
@@ -527,6 +525,7 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWebAuthn.ts` |
 | dinâmico | 8 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/common/useDuplicateEntity.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/infrastructure/useSecurityLevels.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/MeuPerfilPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/SystemStatusPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/OrderService.ts` |

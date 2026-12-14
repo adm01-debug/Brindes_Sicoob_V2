@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1249,
+ "total": 1250,
  "orfaos": 26,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -4241,6 +4241,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/telemetry/SecurityLevelsCard.tsx",
+   "exports": [
+    "SecurityLevelsCard"
+   ],
+   "export_default": null,
+   "linhas": 152,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useSecurityLevels"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
    "exports": [
     "ServiceLevelsCard"
@@ -4450,7 +4466,7 @@
     "UserTable"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 83,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDuplicateEntity"
@@ -9313,7 +9329,7 @@
     "SidebarNavGroup"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 371,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -9330,7 +9346,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 863,
+   "linhas": 868,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -12032,7 +12048,7 @@
     "PriceFreshnessThresholdEditor"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 213,
    "dominio": "components/products",
    "hooks_locais": [
     "useAuth",
@@ -15837,7 +15853,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 554,
+   "usado_por": 555,
    "orfao": false
   },
   {
@@ -15872,7 +15888,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 696,
+   "usado_por": 697,
    "orfao": false
   },
   {
@@ -15906,7 +15922,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 434,
+   "usado_por": 435,
    "orfao": false
   },
   {
@@ -16486,7 +16502,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 185,
+   "usado_por": 186,
    "orfao": false
   },
   {
@@ -17418,11 +17434,12 @@
     "AdminSingularesPage"
    ],
    "export_default": "AdminSingularesPage",
-   "linhas": 343,
+   "linhas": 371,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
     "cooperativas",
+    "postos_atendimento",
     "sicoob_centrais",
     "sicoob_temas"
    ],
@@ -17436,7 +17453,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 676,
+   "linhas": 687,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useErrorCounters",
@@ -17815,7 +17832,7 @@
     "PriceFreshnessSettings"
    ],
    "export_default": "PriceFreshnessSettings",
-   "linhas": 156,
+   "linhas": 226,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAllFreshnessOverrides",
@@ -19405,7 +19422,7 @@
     "CampaignsPage"
    ],
    "export_default": "CampaignsPage",
-   "linhas": 600,
+   "linhas": 867,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3468)",
-   "Markdown (999)",
+   "TypeScript (3479)",
+   "Markdown (1004)",
    "SQL (817)",
-   "JSON (299)",
-   "JavaScript (186)",
+   "JSON (300)",
+   "JavaScript (190)",
    "Python (76)",
    "YAML (28)",
    "CSS (7)"
@@ -1368,7 +1368,7 @@
   {
    "arquivo": "docs/SLO.md",
    "titulo": "📉 Metas de Nível de Serviço (SLO)",
-   "linhas": 46
+   "linhas": 50
   },
   {
    "arquivo": "docs/TESTING.md",
@@ -1418,7 +1418,7 @@
   {
    "arquivo": "docs/secrets.md",
    "titulo": "Inventário de segredos e variáveis de ambiente",
-   "linhas": 136
+   "linhas": 137
   }
  ],
  "docs_em_subpastas": [
@@ -1428,7 +1428,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 111
+   "arquivos_md": 114
   },
   {
    "pasta": "docs/plano-implementacao",
@@ -1436,7 +1436,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 19
+   "arquivos_md": 20
   },
   {
    "pasta": "docs/pesquisa",
@@ -2251,7 +2251,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 94
+    "ocorrencias": 96
    },
    {
     "papel": "status",
@@ -2271,11 +2271,11 @@
    },
    {
     "papel": "vendedor",
-    "ocorrencias": 28
+    "ocorrencias": 29
    },
    {
     "papel": "admin",
-    "ocorrencias": 25
+    "ocorrencias": 26
    },
    {
     "papel": "agente",

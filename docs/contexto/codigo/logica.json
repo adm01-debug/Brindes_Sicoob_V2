@@ -414,7 +414,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 470,
+   "usado_por": 471,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -6405,7 +6405,7 @@
     "UserService"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 169,
    "tabelas": [
     "avatars",
     "profiles",
@@ -6426,7 +6426,7 @@
    "usado_por_modulos": [
     "components/admin"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7128,13 +7128,15 @@
    "camada": "services",
    "exports": [
     "CampaignInput",
+    "CampaignQuoteLink",
     "CampaignStatus",
     "SicoobCampaign",
     "campaignService"
    ],
    "export_default": null,
-   "linhas": 137,
+   "linhas": 226,
    "tabelas": [
+    "quotes",
     "sicoob_campaigns",
     "sicoob_orders"
    ],
@@ -7149,7 +7151,7 @@
    "usado_por_modulos": [
     "pages/sicoob"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

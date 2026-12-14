@@ -50,6 +50,9 @@
   "scripts/check-search-imports.mjs": [
    "scripts/lib/cli.mjs"
   ],
+  "scripts/db-performance-audit.mjs": [
+   "scripts/db-performance-audit.lib.mjs"
+  ],
   "scripts/db/apply-sicoob-migrations.mjs": [
    "scripts/db/check-migration-ledger-drift.mjs",
    "scripts/db/supabase-sql-client.mjs"
@@ -2636,6 +2639,13 @@
    "src/components/ui/skeleton.tsx",
    "src/lib/utils.ts",
    "src/pages/admin/telemetry/useResolveProductsSelectComparison.ts"
+  ],
+  "src/components/admin/telemetry/SecurityLevelsCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/infrastructure/useSecurityLevels.ts"
   ],
   "src/components/admin/telemetry/ServiceLevelsCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -8775,6 +8785,9 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/hooks/infrastructure/useSecurityLevels.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/infrastructure/useServiceLevels.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -12025,6 +12038,7 @@
    "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
    "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
    "src/components/admin/telemetry/ResolveProductsSelectComparisonCard.tsx",
+   "src/components/admin/telemetry/SecurityLevelsCard.tsx",
    "src/components/admin/telemetry/ServiceLevelsCard.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
    "src/components/seo/PageSEO.tsx",
