@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)",
    "fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)",
    "fix: falha ao confirmar vinculo encerra a sessao (EXT-RECUP-01) (#1057)",
    "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)",
-   "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)",
-   "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)"
+   "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

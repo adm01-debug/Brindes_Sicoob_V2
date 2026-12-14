@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "aafbe4225777856b13dd8caf952ff73c373849d8",
+  "sha": "8268309e69f0ea0549872a2c4a33060770039439",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-14 16:55 UTC",
-  "files_total": 6060,
+  "generated_at": "2026-12-14 19:15 UTC",
+  "files_total": 6061,
   "code_files": 4534,
   "code_lines": 661765
  },
@@ -305859,10 +305859,19 @@
   }
  },
  "git": {
-  "sha": "aafbe4225777856b13dd8caf952ff73c373849d8",
+  "sha": "8268309e69f0ea0549872a2c4a33060770039439",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8268309",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)",
+    "files": [
+     "docs/execucao/auditoria-branches-2026-12-14.md"
+    ]
+   },
    {
     "sha": "aafbe42",
     "date": "2026-12-14",
@@ -306309,28 +306318,12 @@
      "src/lib/auth/visibility-scope.ts",
      "tests/components/search/useGlobalSearch-expanded-search.test.ts"
     ]
-   },
-   {
-    "sha": "1b87822",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(usuarios): mostra cargo e departamento do colaborador espelhado (DAT-02) (#1012)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/admin/users/UserTable.tsx",
-     "src/components/admin/users/types.tsx",
-     "src/services/admin/UserService.ts",
-     "src/types/users.ts",
-     "tests/components/admin/userServiceCargoColaborador.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    10
+    9
    ],
    [
     "scripts/automation.config.json",
@@ -306373,10 +306366,6 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    2
-   ],
-   [
     "package-lock.json",
     2
    ],
@@ -306385,8 +306374,8 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    2
+    "docs/execucao/auditoria-branches-2026-12-14.md",
+    1
    ],
    [
     "e2e/flows/p0/03-quote-blocked.spec.ts",
@@ -306406,6 +306395,10 @@
    ],
    [
     "e2e/flows/pwa-performance.spec.ts",
+    1
+   ],
+   [
+    "scripts/check-critical-test-skip-budget.mjs",
     1
    ]
   ]

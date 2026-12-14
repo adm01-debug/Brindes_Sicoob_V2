@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aafbe4225777856b13dd8caf952ff73c373849d8",
+  "commit": "8268309e69f0ea0549872a2c4a33060770039439",
   "branch": "main",
-  "data_commit": "2026-12-14T13:16:28-03:00",
+  "data_commit": "2026-12-14T16:07:52-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8268309",
+    "data": "2026-12-14",
+    "assunto": "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)"
+   },
    {
     "sha": "aafbe42",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "f35419a",
     "data": "2026-12-14",
     "assunto": "docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)"
-   },
-   {
-    "sha": "0243d3e",
-    "data": "2026-12-14",
-    "assunto": "fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)"
    }
   ],
-  "arquivos_mudados_7d": 1478,
+  "arquivos_mudados_7d": 1479,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 137
+    "mudancas": 136
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6059,
+  "arquivos_total": 6060,
   "arquivos_codigo": 3766,
   "linhas_codigo": 584017,
   "rotas": 170,
@@ -331,7 +331,7 @@
   "testes": 1266,
   "workflows": 22,
   "scripts": 135,
-  "docs_md": 1005
+  "docs_md": 1006
  },
  "por_pasta": {
   "docs/execucao": {
