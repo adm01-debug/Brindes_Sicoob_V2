@@ -1668,6 +1668,14 @@
         "manual"
       ],
       "reason": "Classificador de escopo chamado no job `escopo` de .github/workflows/ci.yml, .github/workflows/lighthouse.yml, .github/workflows/bundle-check.yml, .github/workflows/e2e.yml e .github/workflows/sicoob-ci.yml. Grava a saida em GITHUB_OUTPUT e nao tem alias em package.json porque so roda dentro do Actions. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-secrets-inventory",
+      "kind": "legacy",
+      "files": ["scripts/check-secrets-inventory.mjs"],
+      "manual": ["node", "scripts/check-secrets-inventory.mjs"],
+      "triggers": ["manual"],
+      "reason": "Verificador do inventario de segredos (EDG-54) chamado no job de seguranca de .github/workflows/ci.yml. Compara Deno.env.get() das Edge Functions com docs/secrets.md e sai != 0 quando divergem; nao tem alias em package.json porque so roda dentro do Actions. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
