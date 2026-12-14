@@ -29,24 +29,24 @@ const FN_ROOT = "supabase/functions";
 const LEGACY_ALLOWLIST = new Set([
   
   
-  "collections-public-react",
-  "comparison-ai-advisor",
-  "comparisons-public-react","connections-auto-test",
-  "connections-health-check","connections-hub-audit","crm-db-bridge",
-  "detect-new-device","dropbox-list","e2e-cleanup",
+  
+  
+  "connections-auto-test",
+  "connections-health-check","crm-db-bridge",
+  "e2e-cleanup",
   "expert-chat",
-  "external-db-bridge","favorites-public-react",
-  "force-global-logout","full-op-diagnostics","generate-ad-image",
+  "external-db-bridge",
+  "full-op-diagnostics","generate-ad-image",
   "generate-mockup",
   "github-credentials-test",
-  "kit-ai-builder",
-  "kit-identity-suggest","kit-public-view",
+  
+  
   "manage-users","market-intelligence-insights","materials-api",
   "mcp-keys-issue","mcp-keys-rotate","mcp-keys-update",
   "mcp-server","process-scheduled-reports",
   "rls-integration-tests",
   "rls-matrix-export","secrets-manager","semantic-search",
-  "send-notification","send-scheduled-reports",
+  "send-notification",
   "step-up-verify","trends-insights",
   "webhook-dispatcher",
   
@@ -55,7 +55,7 @@ const LEGACY_ALLOWLIST = new Set([
 // Deve ser igual a LEGACY_ALLOWLIST.size. Com o valor defasado (84 contra 77) sobravam 7 vagas
 // para adicionar edges novas à allowlist sem o gate reclamar. Ao migrar uma edge para o logger,
 // remova-a da allowlist E diminua este número.
-const SNAPSHOT_SIZE = 38;
+const SNAPSHOT_SIZE = 26;
 
 function listEdgeFunctions() {
   return readdirSync(FN_ROOT)

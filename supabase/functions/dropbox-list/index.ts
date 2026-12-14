@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { z } from "npm:zod@3.23.8";
@@ -8,7 +10,7 @@ const BodySchema = z.object({
   action: z.enum(['list', 'check']).default('list'),
 });
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -142,7 +144,7 @@ Deno.serve(async (req) => {
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
-});
+}));
 
 async function blobToBase64(blob: Blob): Promise<string> {
   const arrayBuffer = await blob.arrayBuffer();

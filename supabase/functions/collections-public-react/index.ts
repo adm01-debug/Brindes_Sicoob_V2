@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // Edge function: collections-public-react
 // Recebe reactions anônimas (👍 ❤️ 🔥 💡) em itens de coleções públicas compartilhadas.
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
@@ -29,7 +31,7 @@ async function hashIp(ip: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("collections-public-react", async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return jsonResponse({ error: "Method not allowed" }, 405);
 
@@ -128,4 +130,4 @@ Deno.serve(async (req: Request) => {
   });
 
   return jsonResponse({ ok: true });
-});
+}));

@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { authenticateRequest } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
@@ -14,7 +16,7 @@ interface RequestBody {
   prompt?: string;
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("kit-ai-builder", async (req: Request) => {
   if (req.method === 'OPTIONS') {
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
@@ -167,4 +169,4 @@ Use português do Brasil. Seja conciso e prático.`;
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     );
   }
-});
+}));

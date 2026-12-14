@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
@@ -73,7 +75,7 @@ async function revogarSessoesDaUnidade(
   return jsonRes({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas });
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("force-global-logout", async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: getCorsHeaders(req) });
   }
@@ -176,7 +178,7 @@ Deno.serve(async (req) => {
     const msg = err instanceof Error ? err.message : "Erro interno";
     return jsonRes({ error: msg }, 500);
   }
-});
+}));
 
 /** Grava o evento de revogacao por unidade sem competir com o contrato do caminho global. */
 async function registrarAuditoriaSeletiva(

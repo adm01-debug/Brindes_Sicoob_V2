@@ -398,28 +398,29 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Prioridade: P1
 
 ### PLC-36  Logging estruturado das Edge Functions legadas (migração)
-- Status: PARCIAL (em andamento, com medição)
+- Status: PARCIAL (quase encerrado)
 - Origem do plano: autorizacao-observabilidade-20260922.md (Pendências: "Observabilidade: 78 funções permanecem na exceção legada"); backend-aprovacao-publica-20260922.md (tabela de pendências "Observabilidade das funções legadas"); retomada-mcp-20260922.md:65.
-- Evidência no código: `node scripts/check-edge-structured-logging.mjs` → **116 edges, 38 legadas, 77 instrumentadas, 1 inerte**. `LEGACY_ALLOWLIST` (`scripts/check-edge-structured-logging.mjs:29`) tem 38 nomes e `SNAPSHOT_SIZE = 38`.
-- O que falta: migrar as **38 legadas** restantes. As que não seguem o padrão `Deno.serve` exigem trabalho próprio: `comparisons-public-react`, `collections-public-react`, `favorites-public-react`, `dropbox-list`, `send-scheduled-reports`, `kit-ai-builder`, `kit-identity-suggest`, `force-global-logout`, `connections-hub-audit`, `kit-public-view` (handler em forma própria), além de `comparison-ai-advisor` (usa `serve` do std), `detect-new-device` e `mcp-server` (Hono).
-- Progresso 2026-12-14 — 8 edges migradas e removidas da allowlist:
-  - Lote 1 (console → logger, 6): `rate-limit-check`, `ownership-repair`, `ownership-audit`,
-    `external-db-inspect`, `rls-audit`, `validate-access`.
-  - Lote 2 (edge sem logging nenhum, 2): `connection-tester` e `block-ip-temporarily`.
-- Progresso 2026-12-15 — 27 edges migradas e 2 removidas por já estarem conformes (75 → 38):
-  - Grupo A, `withStructuredLogging` com preservação de guardas existentes: `health-check`,
-    `get-visitor-info`, `verify-email`.
-  - Grupo B, 21 edges no padrão `Deno.serve(async (req) => { … })`: `cleanup-notifications`,
-    `elevenlabs-scribe-token`, `commemorative-dates`, `voice-agent`, `image-proxy`, `cnpj-lookup`,
-    `elevenlabs-tts`, `magic-up-score`, `quote-followup-reminders`, `webhook-inbound`, `favorites-watcher`,
-    `collections-watcher`, `generate-product-seo`, `comparison-price-watcher`, `bi-copilot`,
-    `generate-ad-prompt`, `analyze-logo-colors`, `visual-search`, `bi-share-dossier`, `categories-api`,
-    `ai-recommendations`.
-  - Grupo C, 3 stubs 410 sem `req`: `product-webhook`, `cleanup-novelties`, `generate-mockup-nanobanana`.
-  - Removidas da allowlist por **já estarem conformes** — dívida do gate, não do código: `quote-public-view`
-    e `send-digest`, ambas já usavam `createStructuredLogger`. Enquanto ficavam na allowlist, o gate as tratava
-    como legadas e escondia o progresso real.
-  - `SNAPSHOT_SIZE` 67 → 38; o gate saiu de 65 legadas medidas para 38.
+- Evidência no código: `node scripts/check-edge-structured-logging.mjs` → **116 edges, 26 legadas, 89 instrumentadas, 1 inerte**. `LEGACY_ALLOWLIST` (`scripts/check-edge-structured-logging.mjs:29`) tem 26 nomes e `SNAPSHOT_SIZE = 26` (partiu de 77 entradas / snapshot defasado em 84).
+- O que falta: migrar as **26 legadas** restantes, todas acima de 200 linhas e com dependências próprias:
+  `connections-auto-test`, `connections-health-check`, `crm-db-bridge`, `e2e-cleanup`, `expert-chat`,
+  `external-db-bridge`, `full-op-diagnostics`, `generate-ad-image`, `generate-mockup`,
+  `github-credentials-test`, `manage-users`, `market-intelligence-insights`, `materials-api`,
+  `mcp-keys-issue`, `mcp-keys-rotate`, `mcp-keys-update`, `mcp-server` (Hono), `process-scheduled-reports`,
+  `rls-integration-tests`, `rls-matrix-export`, `secrets-manager`, `semantic-search`, `send-notification`,
+  `step-up-verify`, `trends-insights`, `webhook-dispatcher`.
+- Progresso 2026-12-14 — 8 edges: `rate-limit-check`, `ownership-repair`, `ownership-audit`,
+  `external-db-inspect`, `rls-audit`, `validate-access`, `connection-tester`, `block-ip-temporarily`.
+- Progresso 2026-12-15 — 51 edges em três rodadas na mesma PR:
+  - 1ª: `health-check`, `get-visitor-info`, `verify-email` (com `guardPublicEndpoint` e `runBotProtection` preservados).
+  - 2ª: 21 edges no padrão `Deno.serve(async (req) => { … })` + 3 stubs 410 sem `req` (`product-webhook`,
+    `cleanup-novelties`, `generate-mockup-nanobanana`).
+  - 3ª: as que tinham handler em forma própria — `comparisons-public-react`, `collections-public-react`,
+    `favorites-public-react`, `send-scheduled-reports`, `dropbox-list`, `kit-ai-builder`,
+    `kit-identity-suggest`, `force-global-logout`, `connections-hub-audit`, `kit-public-view`,
+    `detect-new-device` e `comparison-ai-advisor` (este último usa `serve` do Deno std).
+  - Removidas por **já estarem conformes** (dívida do gate, não do código): `quote-public-view` e
+    `send-digest`, que já usavam `createStructuredLogger` e só consumiam vaga na allowlist.
+  - `SNAPSHOT_SIZE` 67 → 26.
 - Impacto no negócio: quando algo falha nessas funções, não há `request_id` para correlacionar com o incidente.
 - Esforço: G
 - Prioridade: P2

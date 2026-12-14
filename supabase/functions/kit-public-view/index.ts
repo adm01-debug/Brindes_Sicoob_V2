@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "../_shared/zod-validate.ts";
 import { runBotProtection } from "../_shared/bot-protection.ts";
@@ -13,7 +15,7 @@ const KitRequestSchema = z.object({
   token: z.string().min(1, "Token é obrigatório").max(200),
 });
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("kit-public-view", async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -233,4 +235,4 @@ Deno.serve(async (req: Request) => {
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
-});
+}));

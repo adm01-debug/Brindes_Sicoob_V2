@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // Edge function: favorites-public-react
 // Recebe reactions anônimas (👍 ❤️ 🔥 💡) em itens de listas públicas compartilhadas.
 // - Sem JWT obrigatório (rota pública).
@@ -34,7 +36,7 @@ async function hashIp(ip: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("favorites-public-react", async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return jsonResponse({ error: "Method not allowed" }, 405);
 
@@ -138,4 +140,4 @@ Deno.serve(async (req: Request) => {
   });
 
   return jsonResponse({ ok: true });
-});
+}));
