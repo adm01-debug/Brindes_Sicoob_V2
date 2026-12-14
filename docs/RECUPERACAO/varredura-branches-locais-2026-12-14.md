@@ -93,3 +93,37 @@ git rev-parse origin/main:<path>; git rev-parse <branch>:<path>
 # 3. PRs fechadas sem merge: comparar o assunto, nao o titulo
 gh pr list --state closed --limit 100 --json number,mergedAt,headRefName
 ```
+
+## 6. Stashes e worktrees sujos
+
+Trabalho que existe so no disco e o mais fragil de todos (some com `worktree remove` ou `stash drop`).
+
+### Stashes (5)
+
+| Stash | Conteudo | Veredito |
+|---|---|---|
+| `stash@{0}` | arquivamento de 14 migrations + `migrations_archive/README.md` | ABSORVIDO: `supabase/migrations_archive/2026-12/` existe na `main` com README e teste de imutabilidade |
+| `stash@{1}` | `OrderLogisticsTab.tsx` + `OrderDetailPage.tsx` — `OrderDestinationDistributionCard` e `cooperativeId` | ABSORVIDO: `OrderLogisticsTab.tsx:13,121` na `main` |
+| `stash@{2}` | WIP antigo de `sicoob-seed-debug` e contrato de edge (906/2033 linhas) | SUPERADO: `sicoob-seed-debug` e a allowlist de edges foram refeitos por EDG-55/DB-12 |
+| `stash@{3}` | `tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx` (98 linhas, SIC-072) | ABSORVIDO: o teste existe na `main` e `ArtFileUpload.tsx:69-89` envia por `secure-upload` |
+| `stash@{4}` | 2 linhas em `docs/pendencias/FE-001-*.md` | ABSORVIDO: #989 fecha o FE-001 com a auditoria de stashes |
+
+### Worktrees com sujeira (9 de 179)
+
+- `drifted`, `csvrecon2`, `campw`, `qa52b` — os arquivos de codigo sujos (`OrderPilotApprovalsTab.tsx`,
+  `useOrderPilotApprovals.ts`, `SelectedItemsBadges.tsx`, `src/index.css`, `bi-share-dossier/contract.ts`)
+  sao **byte a byte iguais** a `origin/main`: sao o rascunho que virou PR mergeada (PLB-18, PLB-13, VAR-224).
+- `rev-comparador-edge` (253 arquivos), `rev-fix-laco-notificacao-raiz-` (230), `sic021` (110), `aud3` (32),
+  `pr681` (95) — working tree carrega versao **anterior** a `main`. Exemplo decisivo: `useIPValidation.ts`
+  nesses worktrees tem `fail-open` e `api.ipify.org` (pre-PLC-38), enquanto a `main` tem `fail-closed` e
+  `fetchVisitorInfo()` resolvido no servidor. Sao estados pre-merge, nao trabalho pendente.
+- **Nenhum arquivo sujo ficou ausente da `main`** (`AUSENTE_NA_MAIN` = 0 nos 9 worktrees).
+
+## 7. Conclusao
+
+Nenhum trabalho de agente de IA ficou descartado neste repositorio:
+
+- 1 teste recuperado (ADM-36/37) neste par de PRs;
+- 1 modulo descartado por seguranca, com motivo escrito (`src/services/encryption.ts`);
+- 1 workflow de sonda obsoleto (`zz-sonda-check.yml`, `run: echo sonda`);
+- todo o resto: absorvido por versao mais nova, arquivado, ou coberto por PR aberta (#984, #987, #988, #992).
