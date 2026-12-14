@@ -1,7 +1,7 @@
 # DOC-05 — Restrição por IP/geolocalização: validação no cliente, depois do login, e liberando em caso de falha
 
 - Origem: Tema A — README.md (raiz) e visão geral (Documentação funcional)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: a restrição dá falsa sensação de segurança; um acesso de IP não autorizado não é barrado de fato.
 
 ## Estado real conferido
@@ -48,3 +48,13 @@ aplicar a regra no servidor (hook de Auth, ou verificação em RLS/edge na emiss
 - Medido em producao (15/12/2026): `public.pre_login_ip_checks` 0 linhas; `public.access_security_settings` 1 linha com `ip_whitelist_enabled=false` e `city_whitelist_enabled=false`; `public.password_verification_hook` existe como `SECURITY DEFINER` com `search_path ''` e devolve `continue` sempre que as duas whitelists estao desligadas; Management API do Auth responde `hook_password_verification_attempt_enabled: false` (hook desligado).
 - Consequencia pratica: a restricao esta **inativa e inofensiva** hoje (whitelist off faz o hook devolver `continue`), e a edge `pre-login-ip-check` **nao esta publicada** (vaga bloqueada por EDG-55). Ligar o hook antes de publicar a edge e antes de existir whitelist e seguro; ligar com whitelist ativa e sem a edge publicada **derruba todo login** (`decision: reject`, fail-closed).
 - Ordem segura de ligacao: (1) publicar `pre-login-ip-check` — entra na passada de prioridade de `deploy-sicoob-functions.yml`, EDG-55; (2) habilitar `hook_password_verification_attempt` no GoTrue apontando para `public.password_verification_hook` (Authentication > Hooks — passo de configuracao, nao e DDL); (3) so entao ativar a whitelist em `access_security_settings`.
+
+- **Residuo de publicacao fechado em 2026-12-17.** O doc dizia que `get-visitor-info` estava em
+  404 em producao. Medido agora: `POST /functions/v1/get-visitor-info` responde
+  `403 {"error":"Forbidden","message":"Automated access not allowed"}` — ou seja, a edge
+  **esta publicada e executando o proprio codigo** (`runBotProtection` em
+  `supabase/functions/get-visitor-info/index.ts:14-24` barra o cliente de teste nao-humano),
+  nao 404 de funcao ausente. O front (`src/lib/visitorInfo.ts`) pode contar com ela. O que
+  continua fora do escopo deste item, por decisao do dono, e ligar as whitelists: hoje
+  `access_security_settings` tem `ip_whitelist_enabled=false` e `city_whitelist_enabled=false`,
+  e o hook de Auth esta desligado, entao a restricao esta inativa e inofensiva.

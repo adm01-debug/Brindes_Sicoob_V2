@@ -1,7 +1,7 @@
 # SIC-021 — RLS de pa_budgets permite autoalteração e acesso entre cooperativas
 
 - Origem: 3. Verba/orçamento por PA e competência (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P0 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P0 | Esforco: P
 - Impacto no negocio: um PA pode aumentar a própria verba e um gestor pode mexer na verba de outra cooperativa.
 
 ## Estado real conferido
@@ -64,3 +64,7 @@ RLS — limitar ao escopo da cooperativa, proibir o solicitante de alterar a pr�
   `.github/workflows/ci.yml:121` e de `.github/workflows/sicoob-ci.yml:51`. Com a migration
   20261013115605 já aplicada em produção (confirmado em 21/11 via `pg_policies`), a regra está
   no banco e a catraca está no CI.
+
+- Reconfirmado em 17/12/2026 direto em producao: `pg_class` traz `relrowsecurity=t` em `pa_budgets`, `pg_trigger`
+  lista `trg_pa_budget_value_authority_ins/upd/del` e `trg_pa_budget_respects_cooperativa_ceiling`, e
+  `pg_policies` mantem `pa_budgets_anon_deny` (qual=false) e os quatro `pa_budgets_active_scope_*_guard`.

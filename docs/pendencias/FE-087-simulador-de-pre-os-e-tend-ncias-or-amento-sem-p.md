@@ -1,7 +1,7 @@
 # FE-087 — Simulador de Preços e Tendências → Orçamento sem pré-carga
 
 - Origem: 8. Orçamentos (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: o cálculo feito no simulador se perde e precisa ser refeito.
 
 ## Estado real conferido

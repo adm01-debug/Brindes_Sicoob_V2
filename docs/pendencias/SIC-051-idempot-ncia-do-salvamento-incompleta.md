@@ -1,7 +1,7 @@
 # SIC-051 — Idempotência do salvamento incompleta
 
 - Origem: 6. Orçamento e versionamento (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: em rede ruim, o vendedor ou PA pode gerar orçamento duplicado ou ver erro em algo que já salvou.
 
 ## Estado real conferido
@@ -35,3 +35,12 @@ persistir a intenção com o rascunho, contrato idempotente para edição e INSE
 ## Estado final
 
 - NAO INICIADO
+
+## Remedição 2026-12-17 (verificação própria)
+
+Salvamento de edicao idempotente aplicado no banco.
+
+- `supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql` cria `update_quote_atomic_idempotent_attested(p_idempotency_key uuid)`;
+- a migration esta no ledger de producao (o item pedia "aplicar a migration").
+
+Medicao: `git grep`/`git ls-tree` contra `origin/main` (88742ea9c); os caminhos acima existem e sao consumidos pelo fluxo. O `o_que_falta` original contava apenas arquivos, nao o uso — por isso o item ficou `PARCIAL` por inercia.

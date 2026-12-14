@@ -1,7 +1,7 @@
 # FE-012 — Admin/supervisor cai em "acesso negado" logo após o login
 
 - Origem: 1. Rotas e navegação (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: a primeira tela do administrador depois do login é um bloqueio.
 
 ## Estado real conferido

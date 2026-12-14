@@ -1,7 +1,7 @@
 # PLC-24 — Paridade GitHub × banco: 491 divergências históricas de migrations
 
 - Origem: C. Banco de dados e paridade GitHub × Supabase (Planos de melhorias e correções)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: G
+- Status auditoria: BLOQUEADA_DECISAO | Prioridade: P1 | Esforco: G
 - Impacto no negocio: ninguém consegue reconstruir o banco a partir do Git; uma recuperação de desastre ou um novo ambiente fica imprevisível.
 
 ## Estado real conferido
@@ -78,3 +78,12 @@ revisão semântica objeto a objeto das 462 migrations (arquivar as superadas, r
   Vercel; ou autorizar exceção à imutabilidade para neutralizar as migrations conflitantes. Enquanto
   não decidir, `Supabase Preview` continua vermelho sem significar nada — e isso treina a equipe a
   ignorar check vermelho, que é o risco real.
+
+### Remedido em 2026-12-17 — mesma decisao do DB-01
+
+Mesma medicao do DB-01: ledger de producao com **273 versoes** contra 767 arquivos, baseline com
+`finding_count 476` (`local_sem_ledger 447`, `conteudo_nao_verificado 20`, `nome_divergente 9`).
+Nada aqui e corrigivel por codigo enquanto o dono nao decidir manter ou desligar a integracao do
+Supabase no GitHub — a paridade "arquivo a arquivo" so faz sentido se o replay for o caminho de
+publicacao, e ele nao e (`apply-sicoob-migrations.yml` aplica por allowlist com contrato).
+Ver o detalhamento em DB-01.

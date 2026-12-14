@@ -1,7 +1,7 @@
 # PLA-T039 — Publicar o lote de orçamentos corrigido (frontend correspondente)
 
 - Origem: Fase 4 — Orçamentos (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: banco novo com tela antiga, ou o contrário, quebra a jornada de orçamento.
 
 ## Estado real conferido
