@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { deliverScheduledReport } from "./report-delivery.ts";
@@ -21,7 +23,7 @@ const corsHeaders = {
 
 const BATCH_LIMIT = 20;
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("send-scheduled-reports", async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
@@ -165,4 +167,4 @@ Deno.serve(async (req: Request) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

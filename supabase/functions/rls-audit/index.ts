@@ -1,6 +1,8 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { authorize } from "../_shared/authorize.ts";
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 
 interface ScenarioResult {
   table: string;
@@ -14,6 +16,7 @@ interface ScenarioResult {
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
+  const log = createStructuredLogger({ fn: "rls-audit", requestId: getOrCreateRequestId(req), req });
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
@@ -25,17 +28,17 @@ Deno.serve(async (req) => {
     const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
     const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-    console.log(`RLS Audit: isAdminAudit=${isAdminAudit}, hasTarget=${!!targetUserId}`);
+    log.info("rls_audit_start", { is_admin_audit: isAdminAudit, has_target: !!targetUserId });
     
     const isServiceRole = authHeader === `Bearer ${SERVICE}` || req.headers.get("apikey") === SERVICE || req.headers.get("x-supabase-key") === SERVICE;
     
-    console.log(`isServiceRole evaluation: ${isServiceRole}`);
+    log.info("rls_audit_service_role_evaluated", { is_service_role: isServiceRole });
 
     let sellerId: string;
     
     if (isAdminAudit && isServiceRole && targetUserId) {
       sellerId = targetUserId;
-      console.log(`Admin audit for user: ${sellerId}`);
+      log.info("rls_audit_admin_target", { seller_id: sellerId });
     } else {
       if (isServiceRole) {
         return new Response(JSON.stringify({ error: "service_audit_target_required" }), {
@@ -180,7 +183,7 @@ Deno.serve(async (req) => {
     });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
-    console.error(`Error in RLS Audit: ${message}`);
+    log.error("rls_audit_failed", { err: message });
     return new Response(
       JSON.stringify({ error: "internal" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },

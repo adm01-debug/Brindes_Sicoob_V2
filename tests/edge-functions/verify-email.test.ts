@@ -14,7 +14,7 @@ it('recusa confirmação por UUID sem ler segredos nem acessar rede', async () =
 
   await import('../../supabase/functions/verify-email/index');
 
-  const response = handler(new Request('https://exemplo.invalid', {
+  const response = await handler(new Request('https://exemplo.invalid', {
     method: 'POST',
     body: JSON.stringify({ token: '00000000-0000-0000-0000-000000000001' }),
   }));

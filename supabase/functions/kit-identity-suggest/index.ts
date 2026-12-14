@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 // ============================================================
 // EDGE FUNCTION: kit-identity-suggest
@@ -57,7 +59,7 @@ const BodySchema = z.object({
     .optional(),
 });
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("kit-identity-suggest", async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: getCorsHeaders(req) });
 
@@ -198,4 +200,4 @@ Escolha o que melhor combina com o tema. Tag deve ser MARKETING, ex.: ONBOARDING
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
-});
+}));

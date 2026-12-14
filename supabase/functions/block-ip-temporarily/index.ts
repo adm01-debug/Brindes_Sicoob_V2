@@ -1,5 +1,7 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 
 
 /**
@@ -41,6 +43,7 @@ Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
 
   const jsonRes = criarJsonRes(corsHeaders);
+  const log = createStructuredLogger({ fn: "block-ip-temporarily", requestId: getOrCreateRequestId(req), req });
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -49,13 +52,19 @@ Deno.serve(async (req) => {
     const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
 
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return jsonRes({ error: "Não autorizado" }, 401);
+    if (!authHeader) {
+      log.warn("ip_block_unauthorized", { reason: "missing_authorization" });
+      return jsonRes({ error: "Não autorizado" }, 401);
+    }
 
     const callerClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user: caller }, error: callerError } = await callerClient.auth.getUser();
-    if (callerError || !caller) return jsonRes({ error: "Não autorizado" }, 401);
+    if (callerError || !caller) {
+      log.warn("ip_block_unauthorized", { reason: "invalid_session" });
+      return jsonRes({ error: "Não autorizado" }, 401);
+    }
 
     const { data: callerRole } = await supabaseAdmin
       .from("user_roles")
@@ -64,14 +73,19 @@ Deno.serve(async (req) => {
       .single();
 
     if (callerRole?.role !== "admin") {
+      log.warn("ip_block_forbidden", { role: callerRole?.role ?? null });
       return jsonRes({ error: "Apenas admins podem bloquear IPs" }, 403);
     }
 
     let body: { ip?: string; reason?: string; hours?: number } = {};
-    try { body = await req.json(); } catch { return jsonRes({ error: "Body inválido" }, 400); }
+    try { body = await req.json(); } catch {
+      log.warn("ip_block_invalid_body", { reason: "not_json" });
+      return jsonRes({ error: "Body inválido" }, 400);
+    }
 
     const ip = (body.ip || "").trim();
     if (!ip || !IP_REGEX.test(ip) || ip.length > 45) {
+      log.warn("ip_block_invalid_ip", { length: ip.length });
       return jsonRes({ error: "IP inválido (use IPv4, IPv6 ou CIDR)" }, 400);
     }
 
@@ -88,6 +102,7 @@ Deno.serve(async (req) => {
     });
 
     if (insertErr) {
+      log.error("ip_block_insert_failed", { err: insertErr.message });
       return jsonRes({ error: insertErr.message }, 500);
     }
 
@@ -107,8 +122,10 @@ Deno.serve(async (req) => {
       user_agent: ua,
     });
 
+    log.info("ip_block_applied", { hours, expires_at: expiresAt });
     return jsonRes({ success: true, ip, expires_at: expiresAt, hours });
   } catch (err) {
+    log.error("ip_block_uncaught", { err: err instanceof Error ? err.message : String(err) });
     return jsonRes({ error: err instanceof Error ? err.message : "Erro interno" }, 500);
   }
 });

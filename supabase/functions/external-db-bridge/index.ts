@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // supabase/functions/external-db-bridge/index.ts
 // Lean orchestrator — delegates config, aliases, telemetry and cache to shared modules.
 
@@ -434,7 +436,7 @@ const TopLevelBodySchema = z.object({
   return !!data.table;
 }, { message: "Field 'table' is required for CRUD operations, 'rpcName' for RPC" });
 
-Deno.serve((req) => {
+Deno.serve(withStructuredLogging("external-db-bridge", (req) => {
   const corsHeaders = getCorsHeaders(req);
   // Guard raiz: nada lançado a partir daqui pode escapar ao runtime,
   // ou o edge-runtime devolve 503 SUPABASE_EDGE_RUNTIME_ERROR genérico
@@ -567,7 +569,7 @@ Deno.serve((req) => {
     }, 503, corsHeaders);
   }
   });
-});
+}));
 
 // ============================================
 // BATCH HANDLER

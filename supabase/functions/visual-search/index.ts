@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
@@ -8,7 +10,7 @@ import { sanitizeIlikeValue } from '../_shared/pgrest-filter.ts';
 import { getReadOnlyCatalogClient, precoDoCatalogo } from '../_shared/catalog-client.ts';
 import { ranquearCandidatos, type CandidatoCatalogo } from './rerank.ts';
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("visual-search", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -221,4 +223,4 @@ Responda APENAS em JSON com este formato:
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
-});
+}));

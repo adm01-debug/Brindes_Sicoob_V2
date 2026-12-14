@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 // Edge function: step-up auth (senha + OTP por e-mail) com re-checagem de role dev
 // Audit log: registra TODAS as transições do fluxo (requested, password_verified,
@@ -74,7 +76,7 @@ function safeLabel(label: string | undefined | null, max = 200): string | null {
   return trimmed.length > max ? trimmed.slice(0, max) + "…" : trimmed;
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("step-up-verify", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const json = criarJson(corsHeaders);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
@@ -388,4 +390,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ error: (e as Error).message }, 500);
   }
-});
+}));

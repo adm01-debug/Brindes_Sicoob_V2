@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { rateLimiters, applyRateLimit } from "../_shared/rate-limiter.ts";
@@ -26,7 +28,7 @@ interface RequestBody {
   history?: Array<{ role: "user" | "assistant"; content: string }>;
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("bi-copilot", async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: getCorsHeaders(req) });
   }
@@ -193,4 +195,4 @@ ${contextoSeguro}
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { authorize } from "../_shared/authorize.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
@@ -150,7 +152,7 @@ function buildBatchDependencies(
   };
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("process-scheduled-reports", async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -268,4 +270,4 @@ Deno.serve(async (req: Request) => {
       headers: jsonHeaders,
     });
   }
-});
+}));

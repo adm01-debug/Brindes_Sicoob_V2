@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // supabase/functions/rls-integration-tests/index.ts
 // Testes de integração de RLS: simula vendedor e admin executando
 // SELECT/INSERT/UPDATE/DELETE em registros próprios e de terceiros.
@@ -106,7 +108,7 @@ async function signInClient(email: string, password: string): Promise<SupabaseCl
   return c;
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("rls-integration-tests", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const preflight = handleCorsPreflightIfNeeded(req);
   if (preflight) return preflight;
@@ -318,4 +320,4 @@ Deno.serve(async (req) => {
       corsHeaders,
     );
   }
-});
+}));

@@ -1,6 +1,8 @@
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
+import { createStructuredLogger, type StructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 
 const AccessBodySchema = z.object({
   // `ip` nao entra no schema de proposito: o IP do chamador vem sempre do
@@ -19,7 +21,7 @@ interface GeoInfo {
   org: string;
 }
 
-async function getGeoInfo(ip: string): Promise<GeoInfo | null> {
+async function getGeoInfo(ip: string, log: StructuredLogger): Promise<GeoInfo | null> {
   try {
     // ipwho.is: HTTPS e gratuito para qualquer uso. O ip-api.com era HTTP e
     // só aceitava uso não-comercial (`validate-access/index.ts:22-23`).
@@ -37,13 +39,14 @@ async function getGeoInfo(ip: string): Promise<GeoInfo | null> {
     }
     return null;
   } catch (e) {
-    console.error("Erro ao buscar geolocalização:", e);
+    log.warn("geo_lookup_failed", { err: e });
     return null;
   }
 }
 
 Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
+  const log = createStructuredLogger({ fn: "validate-access", requestId: getOrCreateRequestId(req), req });
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -113,7 +116,7 @@ Deno.serve(async (req: Request) => {
     // dados e registra o bloqueio. Quando a regra esta ativa, a falha de
     // geolocalizacao bloqueia (fail-closed) em vez de liberar.
     if (settings.ip_whitelist_enabled || settings.city_whitelist_enabled) {
-      const geo = settings.city_whitelist_enabled ? await getGeoInfo(clientIp) : null;
+      const geo = settings.city_whitelist_enabled ? await getGeoInfo(clientIp, log) : null;
 
       const { data: decisao, error: decisaoError } = await supabaseAdmin.rpc(
         "verificar_acesso_por_ip",
@@ -127,7 +130,7 @@ Deno.serve(async (req: Request) => {
       );
 
       if (decisaoError) {
-        console.error("Erro ao verificar acesso por IP:", decisaoError.message);
+        log.error("ip_access_check_failed", { err: decisaoError.message });
         results.allowed = false;
         results.reason = "verificacao_indisponivel";
         results.details = { error: decisaoError.message };
@@ -178,14 +181,14 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    console.log(`Access check for ${userEmail} from ${clientIp}: ${results.allowed ? "ALLOWED" : "BLOCKED"} (${results.reason})`);
+    log.info("access_check", { allowed: results.allowed, reason: results.reason });
 
     return new Response(
       JSON.stringify(results),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (error) {
-    console.error("Erro na validação de acesso:", error);
+    log.error("access_validation_failed", { err: error });
     return new Response(
       JSON.stringify({ error: "Erro interno", allowed: false, reason: "erro_interno" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
