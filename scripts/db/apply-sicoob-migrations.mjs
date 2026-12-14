@@ -1664,7 +1664,7 @@ async function validateContract(client, targets) {
           AND policyname = ANY (ARRAY[
             'sicoob_anon_cms_banners_select',
             'sicoob_anon_cms_sections_select',
-            'sicoob_anon_newsletter_insert',
+            'newsletter_anon_signup',
             'sicoob_anon_product_categories_select'
           ])
           AND roles = ARRAY['anon']::name[]
@@ -2246,7 +2246,7 @@ ${renderContractGuard(`
          AND policyname = ANY (ARRAY[
            'sicoob_anon_cms_banners_select',
            'sicoob_anon_cms_sections_select',
-           'sicoob_anon_newsletter_insert',
+           'newsletter_anon_signup',
            'sicoob_anon_product_categories_select'
          ])
          AND roles = ARRAY['anon']::name[]
