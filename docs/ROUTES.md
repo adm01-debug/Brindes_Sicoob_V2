@@ -19,6 +19,7 @@
 | `/admin/singulares` | `@/pages/admin/AdminSingularesPage` |
 | `/admin/pas` | `@/pages/admin/AdminPAsPage` |
 | `/admin/estrutura-legada` | `@/pages/admin/AdminEstruturaLegadaPage` |
+| `/admin/evidencia-aceite` | `@/pages/admin/AdminEvidenciaAprovacaoPage` |
 | `/admin/cooperativas` | `@/pages/admin/AdminCooperativasPage` |
 | `/admin/cms` | `@/pages/admin/AdminCMSPage` |
 | `/admin/newsletter` | `@/pages/admin/AdminNewsletterPage` |

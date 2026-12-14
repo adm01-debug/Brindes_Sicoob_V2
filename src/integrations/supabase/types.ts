@@ -13720,7 +13720,7 @@ export type Database = {
         Returns: undefined
       }
       rotate_quote_approval_evidence_key: {
-        Args: { p_vault_secret_name: string }
+        Args: { p_vault_secret_name: string; p_origem?: string }
         Returns: string
       }
       salvar_verba_pa: {
@@ -14082,6 +14082,10 @@ export type Database = {
           key_id: string
           scopes: string[]
         }[]
+      }
+      verificar_evidencia_aprovacao: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       verify_quote_approval_signature: {
         Args: { p_token_id: string }

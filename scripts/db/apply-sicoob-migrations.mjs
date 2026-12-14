@@ -1036,6 +1036,10 @@ const TARGETS = [
     file: "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
     sha256: "b24b563e9c7962d3add9b7a59842d19f5738c7c5c37154a9db8f0842eda74f36",
   },
+  {
+    file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
