@@ -660,6 +660,322 @@ const TARGETS = [
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
+  // Migrations historicas ja aplicadas em producao (ledger hash conferido) que
+  // estavam fora desta allowlist. Sem elas --check/--require-applied nao enxerga
+  // o estado real e a allowlist nao descreve o banco. Todas ja estao no ledger,
+  // portanto --apply as pula; servem para reconciliacao, nao para rebuild do zero.
+  {
+    file: "supabase/migrations/20241231000001_entity_versions.sql",
+    sha256: "f143708789008002b9c657f7173279cbc58517c3e8d9dbe1134162e4665f7ed9",
+  },
+  {
+    file: "supabase/migrations/20260915143442_sicoob_reconciliation_baseline.sql",
+    sha256: "b96bc1b7c6b35c549cffa652680cc0602d331c511652d636bea906ce87c75408",
+  },
+  {
+    file: "supabase/migrations/20260916140000_sicoob_history_and_view_hardening.sql",
+    sha256: "d20d64a496299ff43c019013a68ddd02bae8adf7da9e1f804a831bbf1681cba4",
+  },
+  {
+    file: "supabase/migrations/20260916150000_storage_bucket_reconciliation.sql",
+    sha256: "5a4f69280aabc1e64f9b5d31de372e6921d1689f47ea28d2da22625fc2983a50",
+  },
+  {
+    file: "supabase/migrations/20260916160000_revoke_truncate_schema_wide.sql",
+    sha256: "7176d5f8330eb286292a3a78d4f7e210820cb6c0bb72e2fc13b61c553370bd5c",
+  },
+  {
+    file: "supabase/migrations/20260916170000_fix_ensure_admin_audit_log_partitions_rls.sql",
+    sha256: "32d3e9469c76e6f89a71462fd63d50baee8ce2f7938b18a71c1c54945e24278f",
+  },
+  {
+    file: "supabase/migrations/20260916180000_create_password_reset_requests.sql",
+    sha256: "a2f907f2dcf3d3c6e09f160097c83c58e619310949e06680c83a008d002ea23a",
+  },
+  {
+    file: "supabase/migrations/20260916190000_create_audit_log.sql",
+    sha256: "d882c1b78bbdd5966ab16e86e20fb6518e2ce9eb161a92606edf31dbc97dc2d4",
+  },
+  {
+    file: "supabase/migrations/20260922150000_reconcile_audit_controls.sql",
+    sha256: "ff214dbd9312b54e632685a730cbd1b9650f3ce530c36a54f6a06418f9cc11b9",
+  },
+  {
+    file: "supabase/migrations/20260922151000_migration_health_contract.sql",
+    sha256: "783b008d89e6a6c257cea2a218b3996378235858b6a97ceb693c29e448f8a6bf",
+  },
+  {
+    file: "supabase/migrations/20260922152000_group_personalization_templates.sql",
+    sha256: "e0d4939cb041fb976ebe30285976e36ae8bbb120210db9f2290de97c002587cc",
+  },
+  {
+    file: "supabase/migrations/20260922161000_repair_sicoob_approval_policy_snapshot.sql",
+    sha256: "5fdfbf3a2e7a6d790b34230c81dad873556ed65234f8290a66625dfaf5548321",
+  },
+  {
+    file: "supabase/migrations/20260922162000_sicoob_workflow_function_acl.sql",
+    sha256: "d1fb7b6a474f327e98b95cdc94d726197395dea4980be9f8a3cc2c236bbc2231",
+  },
+  {
+    file: "supabase/migrations/20260922163000_revoke_trigger_function_rpc_access.sql",
+    sha256: "518198f34b9c1b22357abb544058621b62ed63984d14d307308fb4569bda8b39",
+  },
+  {
+    file: "supabase/migrations/20260922164000_restrict_anonymous_security_definer_rpcs.sql",
+    sha256: "d1e153c133b5e58268ac598310320097f4abd8e243bef535aee17f771ec35029",
+  },
+  {
+    file: "supabase/migrations/20260922165000_scope_public_role_helpers_to_actor.sql",
+    sha256: "6cadc3185620a13c5d88c87ae070dc887e286f27073388e5a8d3b6216a32ac4f",
+  },
+  {
+    file: "supabase/migrations/20260922166000_tighten_anonymous_security_definer_allowlist.sql",
+    sha256: "d7809d98cdcc253a8a1b19a44c66fee508bc91f0237718023951404548d8d4d4",
+  },
+  {
+    file: "supabase/migrations/20260922167000_align_security_definer_acl_gate.sql",
+    sha256: "b227f7df11320414250b4a56551058b57658e74ca2a912f90303bb8b076aa84d",
+  },
+  {
+    file: "supabase/migrations/20260922190000_audit_effective_function_acl.sql",
+    sha256: "2dd211ec14923a1532b31eebdc450eb6f09b0a43a68dd4595b5c8d53c43bc706",
+  },
+  {
+    file: "supabase/migrations/20260922200000_public_quote_approval_contract.sql",
+    sha256: "cafcc0991dcf6683d7bcf6b08dd413b1632958db405208345bb513774488aaf0",
+  },
+  {
+    file: "supabase/migrations/20260922210000_sicoob_approval_notification_outbox.sql",
+    sha256: "a63d7826b14cb6ede3de08606f57f0e918c09ea9950971c64003533d37c9c4e5",
+  },
+  {
+    file: "supabase/migrations/20260922223000_sicoob_approval_outbox_followup.sql",
+    sha256: "3a49d371000b3eb3e33238fc6c2e297da0ec4afd709f67fe0e263d9f76f4bf5a",
+  },
+  {
+    file: "supabase/migrations/20260922224000_sicoob_policy_helper_wrappers.sql",
+    sha256: "c1c0be6f2f20cb3d96811cb3302da7713a8fec926359ec7ccb533d8ff29e119d",
+  },
+  {
+    file: "supabase/migrations/20260922224100_sicoob_storage_policy_wrapper.sql",
+    sha256: "eafaad7014f3aafcfc3837201d7628fd89393267d7adb2a201a64bdbaab20221",
+  },
+  {
+    file: "supabase/migrations/20260922224200_sicoob_policy_helper_grants.sql",
+    sha256: "3f3e9f0b01ac4a64ee3909ff29b56a8f45e97aa198c94e04dcc6d4591cfe22a1",
+  },
+  {
+    file: "supabase/migrations/20260922224300_schedule_sicoob_approval_worker.sql",
+    sha256: "79307e8a03a7184c4704b775e666dac2feab9d89936966ec3eaaa6f16ba20e02",
+  },
+  {
+    file: "supabase/migrations/20260922224400_audit_empty_rls_policies.sql",
+    sha256: "bd87217123585c8f27a5cd6c99f1c4738f9aec3f12f3c8c1e507309e0414de1f",
+  },
+  {
+    file: "supabase/migrations/20260922224500_convert_quote_to_sicoob_order.sql",
+    sha256: "e165d80b89df48da630d0d91dcb67bcecbb90d2c9e1ba4f15b8f98a5dcdbb960",
+  },
+  {
+    file: "supabase/migrations/20260922224600_mutate_sicoob_order_items_atomic.sql",
+    sha256: "6f52be968c8be41833766af59bf8be84e56e4a7180a43b2f2d5ac02126eeee84",
+  },
+  {
+    file: "supabase/migrations/20260922224700_validate_sicoob_order_documents.sql",
+    sha256: "bbf759640dfbf9929ff7f054432876e2859206d77e8f2043845e6f35ec2b0336",
+  },
+  {
+    file: "supabase/migrations/20260922224800_consolidate_quotes_atomic.sql",
+    sha256: "f49553fbbeceee2ea806039448f83f728247b1fe66bbc0ef87e06be9ed9b7463",
+  },
+  {
+    file: "supabase/migrations/20260922224900_consolidation_referential_integrity.sql",
+    sha256: "f3fdc4834f2b32e07d1d11269d52c6e44a528c63a8ae01f9fd66e6ada0d94a90",
+  },
+  {
+    file: "supabase/migrations/20260922225000_secure_public_quote_approval.sql",
+    sha256: "d769f62549cb172b45b09c7db23d042bab94c947905f7692a1abaad2495d558b",
+  },
+  {
+    file: "supabase/migrations/20260922225100_sicoob_canonical_fulfillment.sql",
+    sha256: "8d98f2089a9a8ca5925c71c4fa09a08d902cddb79cffd4726df9c1cc67e3f1c0",
+  },
+  {
+    file: "supabase/migrations/20260922225200_materialize_overdue_sicoob_payments.sql",
+    sha256: "e42d56c123ba99886e7bcb9534963b9617856f2f230e7d021b4e81cbaf8fcc49",
+  },
+  {
+    file: "supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql",
+    sha256: "3cfd6319cfd1c1a87e34470b2ad258b2cff716ab08f9fee94e4537b21d5af03b",
+  },
+  {
+    file: "supabase/migrations/20260922225400_sicoob_operational_integrity.sql",
+    sha256: "321d29018b5825897cee62bd12ba9c73360b4897bbd0e96f1249f7f82f8cdd0b",
+  },
+  {
+    file: "supabase/migrations/20260922225500_monitor_sicoob_approval_worker.sql",
+    sha256: "0b1b727c5e5696105beee481f0e4f7f1fe73dae311da94941e02cbb4a3a030ba",
+  },
+  {
+    file: "supabase/migrations/20260922225600_sicoob_document_quarantine_gate.sql",
+    sha256: "d96e781b1a227bf27f5cdea2755fdc4a407c59cb59cb0197985cec0586a5f4cc",
+  },
+  {
+    file: "supabase/migrations/20260923100000_validate_sicoob_historical_constraints.sql",
+    sha256: "6fdf51046ac60aab575cf30bbf1ac2b67385715e38bd5e2b4bae85fd1ebb9a2c",
+  },
+  {
+    file: "supabase/migrations/20260923110000_harden_internal_operations.sql",
+    sha256: "b811274d71dfa17f8d4e73e0bb26598bf80214cd5a25db67915bc88f97366cfc",
+  },
+  {
+    file: "supabase/migrations/20260923111000_schedule_secure_export_worker.sql",
+    sha256: "c1e632f880e336906bc104cb3d882abaa3e39c3eba015520cd94b6552ed09787",
+  },
+  {
+    file: "supabase/migrations/20260923112000_fix_connection_sync_and_favorites.sql",
+    sha256: "72c5c6e1020fa2612e210a59bfd9b42ec5bcef9ce2b06824d6a624d702ce5851",
+  },
+  {
+    file: "supabase/migrations/20260923130000_secure_sicoob_documents_and_exports.sql",
+    sha256: "bcae3987582c6d0c83e7bad04f0e59d910c7c11763f61688f128478eb985d948",
+  },
+  {
+    file: "supabase/migrations/20260923140000_secure_legacy_connection_crons.sql",
+    sha256: "971084ea5f5b7779fb24ae2b26859af147582c26dfedb917bc9db9dc2045486d",
+  },
+  {
+    file: "supabase/migrations/20260927100000_quote_history_immutable.sql",
+    sha256: "d9ce3e587d910802840e4795974365142037502b6020bb7e6bf4c669e8883204",
+  },
+  {
+    file: "supabase/migrations/20260927109950_quote_status_enum_preflight.sql",
+    sha256: "a5883a09d5ed0e2baa424ec29934008ec8b0ec45462c145f8984cc875df9c018",
+  },
+  {
+    file: "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
+    sha256: "bce7735ae42280b5b001008f8f73dc605fbe46ae8bc3282f43ec5af8aa1b1597",
+  },
+  {
+    file: "supabase/migrations/20260927110050_quote_status_enum_compatibility.sql",
+    sha256: "b5be738c49e13cc6a6a9a3831cc618b9b2401c65e5604a3116096ebcdf9037bf",
+  },
+  {
+    file: "supabase/migrations/20260927110100_quote_status_workflow_enum.sql",
+    sha256: "5bb13d50a6023a4bdb884ec51ead1376aba48c5b07c5c195f40f84cb5784be9f",
+  },
+  {
+    file: "supabase/migrations/20260927110200_quote_status_workflow_validation.sql",
+    sha256: "acbd478a00e4cc3cf6021ab50e2c6b93fd8080ed5be78242a8c0f406e3504ee3",
+  },
+  {
+    file: "supabase/migrations/20260927162240_discount_approval_atomic.sql",
+    sha256: "29a0fae3632d3f903ac28d64f6a6ba77db00ad13585918fb18711457f0385701",
+  },
+  {
+    file: "supabase/migrations/20260927163021_quote_pdf_approval_atomic.sql",
+    sha256: "bae4de3fee6d31e0b5069fe31de7707af499479d0e374d6bde7d2dbb61731b07",
+  },
+  {
+    file: "supabase/migrations/20260927193000_sicoob_cross_cooperative_rls.sql",
+    sha256: "61af1eb5defc6713b60343b265ddcbc9a2ee9dbd91d3d307cb8f07484ff67057",
+  },
+  {
+    file: "supabase/migrations/20260927194036_restore_notification_preferences.sql",
+    sha256: "3010fc2bd03e3288e56b436777959da99857c73950fb9f62ee2ae36fc267bef0",
+  },
+  {
+    file: "supabase/migrations/20260927200207_duplicate_order_atomic.sql",
+    sha256: "104b9ddc9ffd17b1a347d2f3d2e6819c29584083015c16f1c7a9d78946cbead0",
+  },
+  {
+    file: "supabase/migrations/20260927200500_atomic_order_webhook_guard.sql",
+    sha256: "4f57811266ec1496c22057b63df2869b6da2847186f3014d5c7753298a30a641",
+  },
+  {
+    file: "supabase/migrations/20260927201017_order_duplicate_fk_indexes.sql",
+    sha256: "9a11cee29b0b97f91a3fa583669ee7a861a4d8268936c01f7955852b3c839f5d",
+  },
+  {
+    file: "supabase/migrations/20260927203000_sicoob_approval_delegations.sql",
+    sha256: "e7471ee6d179c65286021132a5b5da7ab38155a2aff2fedd1b4888789ddafe8a",
+  },
+  {
+    file: "supabase/migrations/20260927204500_sicoob_delegated_authority_indicator.sql",
+    sha256: "84fd2324e330367cda0a13069227ddf6550c7ce462159c3dead7d10e54d2eb16",
+  },
+  {
+    file: "supabase/migrations/20260927210000_sicoob_reorder_catalog_validity.sql",
+    sha256: "5f652da8d6d2372ae3a7f65f576ec7215dd903b40ebe297c58cc44613fabdb41",
+  },
+  {
+    file: "supabase/migrations/20260927213000_sicoob_consolidation_concurrency.sql",
+    sha256: "9f27b62c3e450a0dcdb4e5384665538b0580bbf37cebf97d1285f5ac0f268a7a",
+  },
+  {
+    file: "supabase/migrations/20260927220000_sicoob_institutional_invitations.sql",
+    sha256: "4ced07905d5f6a5d7a08b279bab9b39797b12fdf34b4143979759d378bf2f5ad",
+  },
+  {
+    file: "supabase/migrations/20260927220500_sicoob_invitation_acl_gate.sql",
+    sha256: "67cffc7cbd29c0d39e7ae8aa55ff4efa7938fcd596d573ea46eb59ab0e926c99",
+  },
+  {
+    file: "supabase/migrations/20260927221000_sicoob_role_helper_target_validation.sql",
+    sha256: "787473bcbfbd9e661191bb5e269ae0e83f77d143ab134f86c6b216c5561c4421",
+  },
+  {
+    file: "supabase/migrations/20260927221500_sicoob_invitation_existing_account.sql",
+    sha256: "98a94d38f516e2c52dde7661c00a1bf47f551c474adc1b8f65f8747d93751410",
+  },
+  {
+    file: "supabase/migrations/20261015230500_reconcile_search_analytics_telemetry.sql",
+    sha256: "df24ac086477a0672a305a7eca6a08603e1594faf870053a25c6ba5271d31f75",
+  },
+  {
+    file: "supabase/migrations/20261015233500_restrict_search_analytics_grants.sql",
+    sha256: "f2f495fca56a53597fa5d9f0aa63c0f47a7ecb05679453b7093abf2ffba99f04",
+  },
+  {
+    file: "supabase/migrations/20261015235000_consolidate_search_analytics_select_policy.sql",
+    sha256: "69848af7469db6e9fd360afea19db08ecf2dfdf45e83c3be10402c04502a5757",
+  },
+  {
+    file: "supabase/migrations/20261015235500_search_analytics_legacy_insert_compatibility.sql",
+    sha256: "715570bc8424a073e6fb8d78bf7e4f364bb89c46f354241d2ef359fa91e5b3a4",
+  },
+  {
+    file: "supabase/migrations/20261016000000_assert_search_analytics_contract.sql",
+    sha256: "1fe51b07889b172928733519a16c773f7e999ed079e4c389dc82168fbcb4f3bb",
+  },
+  {
+    file: "supabase/migrations/20261016160000_validate_search_analytics_payload.sql",
+    sha256: "0639403595cecd401567fcf6085d8d0189f3dbf8f689b71e5b4d1a6ac2d2411f",
+  },
+  {
+    file: "supabase/migrations/20261016163000_harden_ai_usage_quotas.sql",
+    sha256: "260d73e61838ad51396d575a63ca831a9f15cafea2ed0a2d3e3f2cbc1a37bcb8",
+  },
+  {
+    file: "supabase/migrations/20261016170000_restore_public_favorite_shares.sql",
+    sha256: "e25bc419658cf591823453e31bc9934c88b91b566e389e2da65ecf9d8fe15cba",
+  },
+  {
+    file: "supabase/migrations/20261016171500_secure_public_favorite_share_rpc.sql",
+    sha256: "451fa0638a1b268e30f1964d062dd848c5e261879049d70b5b6ed27f4f743199",
+  },
+  {
+    file: "supabase/migrations/20261016172000_minimize_public_favorite_share_payload.sql",
+    sha256: "08fc596029513f8114eb470d00f05267423e26243f80c9619a833fa64b64b449",
+  },
+  {
+    file: "supabase/migrations/20261016173000_remove_redundant_pa_budget_select_policy.sql",
+    sha256: "ae37ac710e0e67d8f4d358fa1209d19afb4204fe157bba685228a843f32d11f1",
+  },
+  {
+    file: "supabase/migrations/20261022230000_repair_migration_ledger_and_harden_search_path.sql",
+    sha256: "b7b603513980448ddce917e00aa962519f392773cd1e7498782ef3f63e19f7a8",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -838,8 +1154,12 @@ function latestDefiner(targets, functionName) {
     `CREATE OR REPLACE FUNCTION public.${functionName}(`,
     `CREATE FUNCTION public.${functionName}(`,
   ];
-  return [...targets].reverse().find((target) =>
-    declarations.some((declaration) => target.sql.includes(declaration)));
+  // A allowlist nao esta em ordem cronologica (migrations historicas entram no fim,
+  // para reconciliacao), entao a definicao vigente e a de maior version -- nunca a
+  // ultima posicao do array.
+  return targets
+    .filter((target) => declarations.some((declaration) => target.sql.includes(declaration)))
+    .sort((left, right) => right.version.localeCompare(left.version))[0];
 }
 
 // O corpo esperado do monitor é a função original (20260922225500) com todos os
