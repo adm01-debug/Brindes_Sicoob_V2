@@ -54,3 +54,11 @@ Passkeys ligadas de ponta a ponta, sem stub de retorno fixo.
 - teste `tests/hooks/useWebAuthn.test.tsx`.
 
 Medicao: `git grep`/`git ls-tree` contra `origin/main` (88742ea9c); os caminhos acima existem e sao consumidos pelo fluxo. O `o_que_falta` original contava apenas arquivos, nao o uso — por isso o item ficou `PARCIAL` por inercia.
+
+## Reme­dição 2026-12-17 — publicação medida, não suposta
+
+`POST https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/webauthn` responde **404**, igual a
+`send-newsletter`, `pre-login-ip-check` e `error-monitor`. Ou seja: o código está pronto e a UI está montada,
+mas **nada disso está publicado** — o bloqueio é o teto de Edge Functions do plano (EDG-55), decisão do dono,
+não trabalho de engenharia pendente. Por isso o item permanece `PARCIAL`: marcá-lo como resolvido seria
+afirmar que o login por passkey funciona em produção, e ele não funciona.
