@@ -23,6 +23,7 @@ export interface Quote {
   delivery_time: string | null;
   shipping_type: string | null;            // 'cif' | 'fob' | 'fob_pre'
   shipping_cost: number | null;
+  campaign_id: string | null;              // campanha institucional Sicoob (PLB-13/SIC-031)
   taxes_included: string[];
   taxes_pending: string[];
   tax_note: string | null;
@@ -79,6 +80,7 @@ export interface QuoteInput {
   delivery_time?: string;
   shipping_type?: string;
   shipping_cost?: number;
+  campaign_id?: string | null;
   taxes_included?: string[];
   taxes_pending?: string[];
   tax_note?: string | null;
