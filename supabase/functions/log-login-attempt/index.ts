@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from "../_shared/cors.ts";
 import { RateLimiter, applyRateLimit } from "../_shared/rate-limiter.ts";
 import { z } from "npm:zod@3.23.8";
@@ -41,7 +41,7 @@ function jsonResponse(log: ReturnType<typeof createStructuredLogger>, corsHeader
 
 /** Sessão do portador do JWT (null = chamada anônima). */
 async function sessionEmailOf(
-  admin: ReturnType<typeof createClient>,
+  admin: SupabaseClient,
   req: Request,
 ): Promise<string | null> {
   const header = req.headers.get("Authorization") ?? "";
