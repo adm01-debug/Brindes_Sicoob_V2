@@ -36,6 +36,9 @@ export const requiredFunctions = [
   // alimenta o card de tendencias. Sem allowlist, um redeploy nao os cobriria.
   'send-notification',
   'trends-insights',
+  // ADM-03: o painel `/admin/newsletter` dispara a campanha por esta função.
+  // Fora da allowlist, uma correção de envio nunca chegaria ao ar.
+  'send-newsletter',
   // Publicadas com verify_jwt=false e sem autenticação no handler até 28/11/2026
   // (auditoria, dimensão 3): sem caminho oficial, a correção não chegava ao ar.
   'detect-new-device',

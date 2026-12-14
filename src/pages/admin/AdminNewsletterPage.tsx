@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
-import { Mail, Trash2 } from "lucide-react";
+import { Mail, Trash2, Send, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -14,6 +14,17 @@ import type { Tables, TablesInsert } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
 import { useSystemFeature } from '@/contexts/SystemFeaturesContext';
 import { FeatureDisabledPage } from '@/components/common/FeatureDisabledPage';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 type NewsletterSubscriber = Tables<"newsletter_subscribers">;
 type NewsletterImportRow = Record<string, unknown>;
@@ -124,6 +135,74 @@ export default function AdminNewsletterPage() {
     }
   };
 
+  const [sendOpen, setSendOpen] = useState(false);
+  const [sendSubject, setSendSubject] = useState('');
+  const [sendMessage, setSendMessage] = useState('');
+  const [sending, setSending] = useState(false);
+  const activeCount = useMemo(() => subscribers.filter((s) => s.is_active).length, [subscribers]);
+  const subjectInvalid = sendSubject.trim().length < 3;
+  const messageInvalid = sendMessage.trim().length < 10;
+
+  const avisarResultado = (sent: number, failed: number, remaining: number) => {
+    if (failed > 0) {
+      toast.warning(`${sent} e-mail(s) enviados, ${failed} falharam`, {
+        description: 'Os destinatarios que falharam continuam na lista; rode o disparo de novo para eles.',
+      });
+      return;
+    }
+    toast.success(`${sent} e-mail(s) enviados`, {
+      description: remaining > 0
+        ? `Ainda restam ${remaining} assinantes ativos: rode o disparo novamente para alcancar o resto.`
+        : 'Lista completa alcancada.',
+    });
+  };
+
+  const enviarNewsletter = async (assunto: string, mensagem: string) => {
+    const { data, error } = await supabase.functions.invoke('send-newsletter', {
+      body: { subject: assunto, message: mensagem, batchSize: 200 },
+    });
+    if (error) throw error;
+    const result = data as { sent?: number; failed?: number; remaining?: number; error?: string } | null;
+    if (result?.error) throw new Error(result.error);
+    const sent = result?.sent ?? 0;
+    const failed = result?.failed ?? 0;
+    const remaining = result?.remaining ?? 0;
+    await logAdminAction({
+      event_type: 'NEWSLETTER_SEND',
+      entity_type: 'newsletter_subscribers',
+      metadata: { subject: assunto, sent, failed, remaining },
+    });
+    avisarResultado(sent, failed, remaining);
+  };
+
+  const handleSendNewsletter = async () => {
+    if (sending) return;
+    if (subjectInvalid || messageInvalid) {
+      toast.error('Preencha o assunto (min. 3) e a mensagem (min. 10 caracteres)');
+      return;
+    }
+    if (!(await askConfirm({
+      title: 'Disparar newsletter?',
+      description: `O e-mail sera enviado agora para ate ${Math.min(activeCount, 200)} assinantes ativos. Esta acao nao pode ser desfeita.`,
+      confirmLabel: 'Enviar agora',
+    }))) return;
+
+    setSending(true);
+    try {
+      await enviarNewsletter(sendSubject.trim(), sendMessage.trim());
+      setSendOpen(false);
+      setSendSubject('');
+      setSendMessage('');
+    } catch (err) {
+      console.error('Error sending newsletter:', err);
+      toast.error('Erro ao disparar a newsletter', {
+        description: err instanceof Error ? err.message : 'Verifique se a funcao send-newsletter esta publicada.',
+      });
+    } finally {
+      setSending(false);
+    }
+  };
+
   const columns: Column<NewsletterSubscriber>[] = [
     { 
       header: "Email", 
@@ -192,8 +271,13 @@ export default function AdminNewsletterPage() {
               <p className="text-muted-foreground">Gerencie a lista de e-mails para envio de novidades e campanhas</p>
             </div>
           </div>
-          <ImportExportManager
-            entityName="Assinantes"
+          <div className="flex items-center gap-2">
+            <Button onClick={() => setSendOpen(true)} disabled={activeCount === 0}>
+              <Send className="mr-2 h-4 w-4" />
+              Enviar campanha
+            </Button>
+            <ImportExportManager
+              entityName="Assinantes"
             onImport={handleImport}
             onExport={handleExport}
             expectedColumns={[
@@ -204,7 +288,8 @@ export default function AdminNewsletterPage() {
             templateData={[
               { Email: 'exemplo@sicoob.com.br', 'Nome Completo': 'João Silva', Origem: 'Site Principal' }
             ]}
-          />
+            />
+          </div>
         </div>
 
         <AdminDataTable
@@ -215,6 +300,50 @@ export default function AdminNewsletterPage() {
           searchKey="email"
         />
       </div>
+
+      <Dialog open={sendOpen} onOpenChange={(open) => { if (!sending) setSendOpen(open); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Enviar campanha para a lista</DialogTitle>
+            <DialogDescription>
+              {activeCount} assinante(s) ativo(s). Cada disparo alcanca ate 200 por vez.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="newsletter-subject">Assunto</Label>
+              <Input
+                id="newsletter-subject"
+                value={sendSubject}
+                maxLength={120}
+                onChange={(event) => setSendSubject(event.target.value)}
+                placeholder="Novidades de dezembro"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="newsletter-message">Mensagem</Label>
+              <Textarea
+                id="newsletter-message"
+                value={sendMessage}
+                maxLength={5000}
+                rows={8}
+                onChange={(event) => setSendMessage(event.target.value)}
+                placeholder={'Escreva o texto da campanha. Linha em branco separa paragrafos.'}
+              />
+              <p className="text-xs text-muted-foreground">
+                Texto puro: o e-mail e montado e escapado no servidor, entao tags HTML aparecem como texto.
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setSendOpen(false)} disabled={sending}>Cancelar</Button>
+            <Button onClick={handleSendNewsletter} disabled={sending || activeCount === 0}>
+              {sending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
+              Enviar agora
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
