@@ -437,6 +437,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/apply-sicoob-migrations.yml, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-f7b2332b1d1abad8",
+      "kind": "legacy",
+      "files": ["scripts/db/run-sicoob-scenarios.mjs"],
+      "manual": ["node", "scripts/db/run-sicoob-scenarios.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json (alias test:scenarios), .github/workflows/ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-e83557639e3b00f4",
       "kind": "legacy",
       "files": ["scripts/db/audit-core-rls.mjs"],
