@@ -274,4 +274,24 @@ describe('AuthContext', () => {
     expect(supabase.from).not.toHaveBeenCalledWith('user_roles');
     expect(getUxMetrics()).toEqual({});
   });
+
+  it('encerra a sessão quando não consegue confirmar o vínculo (EXT-RECUP-01)', async () => {
+    const mockUser = { id: 'user-indisponivel', email: 'indisponivel@test.com' };
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({ data: { session: { user: mockUser } } } as any);
+    vi.mocked(supabase.rpc).mockResolvedValue({
+      data: null,
+      error: { message: 'network error' },
+    } as any);
+
+    await act(async () => {
+      render(<AuthProvider><AuthConsumer /></AuthProvider>);
+    });
+
+    // Fail-closed: sem prova do vínculo, a sessão local cai e o motivo fica
+    // registrado para a tela de login explicar o que aconteceu.
+    await waitFor(() => {
+      expect(supabase.auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+    });
+    expect(sessionStorage.getItem('sicoob_access_ended_reason')).toBe('access_state_unavailable');
+  });
 });
