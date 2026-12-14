@@ -3,6 +3,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { z } from '../_shared/zod-validate.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { fetchExternal, InsecureUrlError } from '../_shared/external-fetch.ts';
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
@@ -51,7 +52,12 @@ Deno.serve(async (req) => {
     let imageContent = imageBase64;
     if (imageBase64.startsWith("http://") || imageBase64.startsWith("https://")) {
       try {
-        const imgResponse = await fetch(imageBase64);
+        // assertExternalUrl (dentro de fetchExternal) exige HTTPS e recusa
+        // localhost, IP reservado e URL com credenciais: sem isso qualquer
+        // usuário logado fazia o servidor buscar a rede interna da nuvem.
+        // redirect: "error" impede que um 302 leve o fetch para destino interno
+        // já validado; timeout de 10s evita segurar o worker.
+        const imgResponse = await fetchExternal(imageBase64, { redirect: "error" }, 10_000);
         if (!imgResponse.ok) throw new Error(`Failed to fetch image: ${imgResponse.status}`);
         // content-type vem do host da URL recebida na requisicao (dado externo):
         // normaliza sem caso antes de checar, porque "image/SVG+xml" passava
@@ -103,6 +109,14 @@ Deno.serve(async (req) => {
         const safeContentType = /^image\/[a-z0-9.+-]+$/.test(contentType) ? contentType : "image/png";
         imageContent = `data:${safeContentType};base64,${base64}`;
       } catch (fetchErr) {
+        if (fetchErr instanceof InsecureUrlError) {
+          return new Response(JSON.stringify({
+            error: "URL de imagem não permitida. Envie a logo como data URL (PNG, JPG ou WEBP) ou use um endereço HTTPS público.",
+          }), {
+            status: 400,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
         console.error("Error fetching image URL:", fetchErr);
         return new Response(JSON.stringify({ error: "Failed to fetch image from URL" }), {
           status: 400,
