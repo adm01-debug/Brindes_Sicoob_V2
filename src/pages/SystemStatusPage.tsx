@@ -194,7 +194,7 @@ function mapCrmTableResult(
   if (!result.success) {
     const error = valueOrFallback(result.error, 'Erro desconhecido');
     if (isUnconfiguredMessage(error))
-      return { name, status: 'unconfigured', message: 'Conex?o do CRM n?o configurada' };
+      return { name, status: 'unconfigured', message: 'Conexão do CRM não configurada' };
     return { name, status: 'error', message: error };
   }
   const metrics = getCrmSampleMetrics(result.data);
@@ -267,7 +267,7 @@ function useSystemStatusModel() {
 type SystemStatusModel = ReturnType<typeof useSystemStatusModel>;
 type HealthStatus = StatusItem['status'];
 
-/** 'unconfigured' n?o ? falha de tabela: cai no visual de aviso, n?o de erro. */
+/** 'unconfigured' não é falha de tabela: cai no visual de aviso, não de erro. */
 function crmDisplayStatus(table: CrmTableCheck): HealthStatus {
   return table.status === 'unconfigured' ? 'warning' : table.status;
 }
@@ -429,7 +429,7 @@ function CrmStatusHeader({
           )}
           {errorCount === 0 && unconfiguredCount > 0 && (
             <Badge className="ml-2 border-warning/30 bg-warning/20 text-warning">
-              Conex?o pendente
+              Conexão pendente
             </Badge>
           )}
           {errorCount === 0 && unconfiguredCount === 0 && okCount > 0 && (

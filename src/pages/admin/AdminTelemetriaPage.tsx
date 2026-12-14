@@ -317,7 +317,7 @@ export default function AdminTelemetriaPage() {
         </Suspense>
 
         {/* SLIs medidos (DOC-33): p75 real de LCP/INP/CLS/TTFB dos navegadores contra a meta do SLO.md */}
-        <Suspense fallback={<CardSkeleton height={260} label="Carregando n?veis de servi?o" />}>
+        <Suspense fallback={<CardSkeleton height={260} label="Carregando níveis de serviço" />}>
           <ServiceLevelsCard />
         </Suspense>
 

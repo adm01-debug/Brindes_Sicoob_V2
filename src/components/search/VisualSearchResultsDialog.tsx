@@ -72,8 +72,8 @@ export function VisualSearchResultsDialog({ outcome, onClose }: VisualSearchResu
         {products.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-10 text-center text-sm text-muted-foreground">
             <ImageOff className="h-8 w-8" aria-hidden="true" />
-            <p>Nenhum produto do cat?logo ficou parecido o suficiente com a imagem enviada.</p>
-            <p>Tente uma foto do produto isolado, com fundo neutro e boa ilumina??o.</p>
+            <p>Nenhum produto do catálogo ficou parecido o suficiente com a imagem enviada.</p>
+            <p>Tente uma foto do produto isolado, com fundo neutro e boa iluminação.</p>
           </div>
         ) : (
           <ScrollArea className="max-h-[420px] pr-2">
