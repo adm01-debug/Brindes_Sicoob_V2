@@ -68,8 +68,37 @@ aplicadas pelo caminho normal (`scripts/db/apply-sicoob-migrations.mjs`).
   `supabase_migrations`).
 - Crons e secrets do Vault: `cron.job` fica fora do `public`.
 
-## O que falta para virar gate automatico
+## Gate automatico
 
-Rodar `--check` no CI exige `SUPABASE_DB_URL` como secret do workflow. Como `.github/**` esta na
-regra 8 do fluxo do repositorio (decisao do dono), a fiacao fica para uma PR propria de workflow.
-Hoje a verificacao roda localmente e por comando manual.
+O `.github/workflows/schema-baseline-drift.yml` roda `--check` semanalmente (terca 07:17 UTC) e
+no `workflow_dispatch`, no environment `construction`, com `SUPABASE_DB_URL`. Sem o secret o job
+sai verde com `::warning::` (mesmo padrao do `contexto.yml`), para nao travar PR de quem nao tem
+acesso ao banco.
+
+O step instala `postgresql-client-17` do repositorio PGDG: o runner traz a 16 e pg_dump de major
+anterior ao servidor aborta com `server version mismatch`. O `findPgDump()` tambem passou a ler
+`SHOW server_version_num` e escolher a major do proprio servidor — antes pegava a maior instalada
+(19 nesta maquina), e um dump de major superior produz arquivo diferente sem mudanca de schema, o
+que faria o `--check` acusar deriva permanente. Medido: dump da 17 e da 19 contra o servidor 17 sao
+identicos byte a byte e duas execucoes seguidas do script geram o mesmo arquivo.
+
+### Primeira medicao do gate (13/12/2026)
+
+O baseline estava 1745 linhas atras da producao. Deriva real, toda ja em `supabase/migrations/`:
+
+- `quotes.bitrix_sync_status`, `bitrix_sync_attempts`, `bitrix_sync_last_error`,
+  `bitrix_sync_next_retry_at` + 2 CHECKs (EDG-12);
+- `assert_sicoob_brand_actor(uuid, uuid)`;
+- `claim_inbound_webhook_events(integer, integer, integer)`;
+- corpos novos de `pa_budget_close_competence` e `create_sicoob_order_artwork_version`, e o
+  indice `ux_sicoob_order_artwork_latest`.
+
+O arquivo foi reextraido nesta PR; `--check` agora responde `Baseline em sincronia: 268 tabelas,
+467 funcoes, 678 policies, 227 triggers, 601 indices`.
+
+## O que continua fora do gate
+
+A curadoria semantica, arquivo a arquivo, das ~460 migrations que estao fora do
+`supabase_migrations.schema_migrations` (DB-01/PLC-24) nao vira gate: exige provar por arquivo se
+o efeito esta no banco antes de mover para `migrations_archive/`. Mover em lote quebra a
+reconstrucao do schema — que, no fim, ja e garantida pelo `schema-baseline.sql`.

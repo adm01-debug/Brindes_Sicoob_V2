@@ -1195,6 +1195,12 @@ CREATE TABLE public.quotes (
     taxes_included text[] DEFAULT '{}'::text[] NOT NULL,
     taxes_pending text[] DEFAULT '{}'::text[] NOT NULL,
     tax_note text,
+    bitrix_sync_status text DEFAULT 'pending'::text NOT NULL,
+    bitrix_sync_attempts integer DEFAULT 0 NOT NULL,
+    bitrix_sync_last_error text,
+    bitrix_sync_next_retry_at timestamp with time zone,
+    CONSTRAINT quotes_bitrix_sync_attempts_check CHECK ((bitrix_sync_attempts >= 0)),
+    CONSTRAINT quotes_bitrix_sync_status_check CHECK ((bitrix_sync_status = ANY (ARRAY['pending'::text, 'synced'::text, 'failed'::text]))),
     CONSTRAINT quotes_catalog_not_reservation_check CHECK ((catalog_stock_is_reserved IS FALSE)),
     CONSTRAINT quotes_catalog_validity_check CHECK (((catalog_valid_until IS NULL) OR ((catalog_revalidated_at IS NOT NULL) AND (catalog_valid_until > catalog_revalidated_at)))),
     CONSTRAINT quotes_negotiation_markup_range CHECK (((negotiation_markup_percent >= (0)::numeric) AND (negotiation_markup_percent <= (50)::numeric))),
@@ -1240,6 +1246,20 @@ COMMENT ON COLUMN public.quotes.taxes_pending IS 'PLB-10: tributos que só são 
 --
 
 COMMENT ON COLUMN public.quotes.tax_note IS 'PLB-10: ressalva livre do vendedor sobre a tributação da proposta.';
+
+
+--
+-- Name: COLUMN quotes.bitrix_sync_status; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.quotes.bitrix_sync_status IS 'EDG-12: pending = nunca sincronizado ou sincronizacao manual em andamento; synced = ultima tentativa teve sucesso; failed = n8n recusou ou circuito aberto, aguardando reenvio automatico (ver bitrix_sync_next_retry_at).';
+
+
+--
+-- Name: COLUMN quotes.bitrix_sync_next_retry_at; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.quotes.bitrix_sync_next_retry_at IS 'EDG-12: proxima tentativa automatica (backoff 2^tentativas min, teto 180min). NULL com status failed = esgotou as 8 tentativas, exige reenvio manual pelo vendedor.';
 
 
 --
@@ -1356,6 +1376,35 @@ BEGIN
     RAISE EXCEPTION USING
       ERRCODE = '42501',
       MESSAGE = 'Aprovador fora da alçada ou do escopo do pedido.';
+  END IF;
+END;
+$$;
+
+
+--
+-- Name: assert_sicoob_brand_actor(uuid, uuid); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.assert_sicoob_brand_actor(p_actor_id uuid, p_order_id uuid) RETURNS void
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.profiles p
+     WHERE (p.user_id = p_actor_id OR p.id = p_actor_id)
+       AND p.is_active IS TRUE
+       AND p.deleted_at IS NULL
+  ) THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '42501',
+      MESSAGE = 'A decisão de arte exige vínculo ativo com a cooperativa.';
+  END IF;
+
+  IF NOT public.sicoob_actor_has_brand_competence(p_actor_id, p_order_id) THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '42501',
+      MESSAGE = 'A decisão de arte exige competência de marca (marketing), separada da alçada financeira.';
   END IF;
 END;
 $$;
@@ -3625,6 +3674,42 @@ $$;
 
 
 --
+-- Name: claim_inbound_webhook_events(integer, integer, integer); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.claim_inbound_webhook_events(p_limit integer DEFAULT 20, p_lease_seconds integer DEFAULT 120, p_max_attempts integer DEFAULT 5) RETURNS TABLE(id uuid, endpoint_id uuid, event_type text, payload jsonb, source_system text, handler_attempts integer)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+BEGIN
+  RETURN QUERY
+  WITH alvo AS (
+    SELECT e.id
+    FROM public.inbound_webhook_events e
+    WHERE e.handler_status IN ('pending', 'failed')
+      AND e.handler_attempts < GREATEST(1, COALESCE(p_max_attempts, 5))
+      AND e.handler_next_attempt_at <= now()
+      AND (e.handler_leased_until IS NULL OR e.handler_leased_until < now())
+    ORDER BY e.handler_next_attempt_at
+    LIMIT GREATEST(1, LEAST(COALESCE(p_limit, 20), 100))
+    FOR UPDATE SKIP LOCKED
+  ), claimed AS (
+    UPDATE public.inbound_webhook_events e
+       SET handler_leased_until = now() + make_interval(secs => GREATEST(30, COALESCE(p_lease_seconds, 120))),
+           handler_attempts = e.handler_attempts + 1,
+           handler_status = 'pending'
+      FROM alvo
+     WHERE e.id = alvo.id
+    RETURNING e.id, e.endpoint_id, e.event_type, e.payload, e.handler_attempts
+  )
+  SELECT c.id, c.endpoint_id, c.event_type, c.payload, ep.source_system, c.handler_attempts
+  FROM claimed c
+  LEFT JOIN public.inbound_webhook_endpoints ep ON ep.id = c.endpoint_id;
+END;
+$$;
+
+
+--
 -- Name: optimization_queue; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -5705,10 +5790,10 @@ COMMENT ON FUNCTION public.create_sicoob_kit_quote(p_kit jsonb, p_items jsonb, p
 
 
 --
--- Name: create_sicoob_order_artwork_version(uuid, uuid, text, text, jsonb); Type: FUNCTION; Schema: public; Owner: -
+-- Name: create_sicoob_order_artwork_version(uuid, uuid, text, text, jsonb, uuid); Type: FUNCTION; Schema: public; Owner: -
 --
 
-CREATE FUNCTION public.create_sicoob_order_artwork_version(p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb) RETURNS uuid
+CREATE FUNCTION public.create_sicoob_order_artwork_version(p_actor_id uuid, p_order_id uuid, p_file_path text, p_file_sha256 text, p_identity_snapshot jsonb, p_item_id uuid DEFAULT NULL::uuid) RETURNS uuid
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'public'
     AS $_$
@@ -5717,6 +5802,7 @@ DECLARE
   v_existing public.sicoob_order_artwork_versions%ROWTYPE;
   v_version integer;
   v_order_status text;
+  v_item_snapshot jsonb;
 BEGIN
   IF auth.jwt() ->> 'role' IS DISTINCT FROM 'service_role' THEN
     RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'O registro da arte exige o verificador interno.';
@@ -5736,6 +5822,18 @@ BEGIN
     RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Arquivo, hash ou fotografia de identidade inválidos.';
   END IF;
 
+  IF p_item_id IS NOT NULL THEN
+    SELECT COALESCE(personalization_snapshot, '{}'::jsonb)
+      INTO v_item_snapshot
+      FROM public.sicoob_order_items
+     WHERE id = p_item_id AND order_id = p_order_id;
+    IF NOT FOUND THEN
+      RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'O item da arte não pertence a este pedido.';
+    END IF;
+  END IF;
+
+  -- O numero da versao e do pedido: o lock tambem e do pedido, para que dois
+  -- itens enviados ao mesmo tempo nao disputem o mesmo numero.
   PERFORM pg_advisory_xact_lock(hashtextextended(p_order_id::text || ':artwork', 0));
   SELECT * INTO v_existing
     FROM public.sicoob_order_artwork_versions
@@ -5745,6 +5843,9 @@ BEGIN
     IF v_existing.file_sha256 IS DISTINCT FROM p_file_sha256
        OR v_existing.created_by IS DISTINCT FROM p_actor_id THEN
       RAISE EXCEPTION USING ERRCODE = '23505', MESSAGE = 'O caminho da arte já foi registrado com outra identidade.';
+    END IF;
+    IF v_existing.sicoob_order_item_id IS DISTINCT FROM p_item_id THEN
+      RAISE EXCEPTION USING ERRCODE = '23505', MESSAGE = 'O caminho da arte já foi registrado para outro item.';
     END IF;
     RETURN v_existing.id;
   END IF;
@@ -5758,12 +5859,19 @@ BEGIN
     FROM public.sicoob_order_artwork_versions WHERE order_id = p_order_id;
   PERFORM set_config('app.sicoob_artwork_operation', 'version', true);
   UPDATE public.sicoob_order_artwork_versions SET is_latest = false
-   WHERE order_id = p_order_id AND is_latest;
+   WHERE order_id = p_order_id AND is_latest
+     AND COALESCE(sicoob_order_item_id, order_id) = COALESCE(p_item_id, p_order_id);
+  -- set_config com escopo de transacao continua valendo para o resto da
+  -- transacao do chamador; sem a limpeza, uma chamada seguida desta RPC poderia
+  -- trocar a arte vigente sem passar por `is_latest`.
+  PERFORM set_config('app.sicoob_artwork_operation', '', true);
 
   INSERT INTO public.sicoob_order_artwork_versions (
-    order_id, version, file_path, file_sha256, identity_snapshot, created_by
+    order_id, version, file_path, file_sha256, identity_snapshot,
+    sicoob_order_item_id, personalization_snapshot, created_by
   ) VALUES (
-    p_order_id, v_version, p_file_path, p_file_sha256, p_identity_snapshot, p_actor_id
+    p_order_id, v_version, p_file_path, p_file_sha256, p_identity_snapshot,
+    p_item_id, v_item_snapshot, p_actor_id
   ) RETURNING id INTO v_artwork_id;
   RETURN v_artwork_id;
 END;
@@ -6154,7 +6262,12 @@ BEGIN
   IF NOT FOUND OR NOT v_artwork.is_latest OR v_artwork.status <> 'pending' THEN
     RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'A versão de arte mudou; atualize a página.';
   END IF;
-  PERFORM public.assert_sicoob_approval_actor(v_actor_id, v_artwork.order_id, v_artwork.created_by, false);
+
+  IF v_artwork.created_by = v_actor_id THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Quem envia a arte não pode decidir sobre ela.';
+  END IF;
+
+  PERFORM public.assert_sicoob_brand_actor(v_actor_id, v_artwork.order_id);
 
   PERFORM set_config('app.sicoob_artwork_operation', 'decide', true);
   UPDATE public.sicoob_order_artwork_versions
@@ -6398,6 +6511,54 @@ COMMENT ON FUNCTION public.dispatch_error_monitor() IS 'QA-62: dispara error-mon
 
 
 --
+-- Name: dispatch_inbound_webhook_processor(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.dispatch_inbound_webhook_processor() RETURNS bigint
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public', 'vault', 'net'
+    AS $_$
+DECLARE
+  v_project_url text;
+  v_processor_secret text;
+  v_request_id bigint;
+BEGIN
+  SELECT decrypted_secret INTO v_project_url
+  FROM vault.decrypted_secrets
+  WHERE name = 'sicoob_project_url'
+  ORDER BY updated_at DESC
+  LIMIT 1;
+
+  SELECT decrypted_secret INTO v_processor_secret
+  FROM vault.decrypted_secrets
+  WHERE name = 'sicoob_internal_function_secret'
+  ORDER BY updated_at DESC
+  LIMIT 1;
+
+  v_project_url := rtrim(COALESCE(v_project_url, ''), '/');
+  IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$'
+     OR length(COALESCE(v_processor_secret, '')) NOT BETWEEN 32 AND 512 THEN
+    RAISE WARNING 'Processador de webhooks de entrada sem sicoob_project_url/sicoob_internal_function_secret no Vault';
+    RETURN NULL;
+  END IF;
+
+  SELECT net.http_post(
+    url := v_project_url || '/functions/v1/inbound-webhook-processor',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'Authorization', 'Bearer ' || v_processor_secret,
+      'x-sicoob-internal-secret', v_processor_secret
+    ),
+    body := '{"action":"process","origem":"cron-edg17"}'::jsonb,
+    timeout_milliseconds := 40000
+  ) INTO v_request_id;
+
+  RETURN v_request_id;
+END;
+$_$;
+
+
+--
 -- Name: dispatch_notification_queue(); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -6449,6 +6610,71 @@ $_$;
 --
 
 COMMENT ON FUNCTION public.dispatch_notification_queue() IS 'Despacha Não Perturbe e resumo agendados para a Edge Function dispatch-notification-queue; lê URL e segredo do Vault a cada execução.';
+
+
+--
+-- Name: dispatch_quote_bitrix_retry(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.dispatch_quote_bitrix_retry() RETURNS integer
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public', 'vault', 'net'
+    AS $_$
+DECLARE
+  v_project_url text;
+  v_internal_secret text;
+  v_due_count integer;
+BEGIN
+  SELECT count(*) INTO v_due_count
+  FROM public.quotes AS quote
+  WHERE quote.bitrix_sync_status = 'failed'
+    AND quote.bitrix_sync_next_retry_at IS NOT NULL
+    AND quote.bitrix_sync_next_retry_at <= now()
+    AND quote.deleted_at IS NULL;
+
+  IF v_due_count = 0 THEN
+    RETURN 0;
+  END IF;
+
+  SELECT decrypted_secret INTO v_project_url
+  FROM vault.decrypted_secrets
+  WHERE name = 'sicoob_project_url'
+  ORDER BY updated_at DESC
+  LIMIT 1;
+
+  SELECT decrypted_secret INTO v_internal_secret
+  FROM vault.decrypted_secrets
+  WHERE name = 'sicoob_internal_function_secret'
+  ORDER BY updated_at DESC
+  LIMIT 1;
+
+  v_project_url := rtrim(COALESCE(v_project_url, ''), '/');
+  IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$'
+     OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN
+    RAISE WARNING 'Reenvio automatico de orcamentos ao Bitrix nao configurado no Vault';
+    RETURN 0;
+  END IF;
+
+  PERFORM net.http_post(
+    url := v_project_url || '/functions/v1/retry-quote-bitrix-sync',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-sicoob-internal-secret', v_internal_secret
+    ),
+    body := jsonb_build_object('trigger', 'cron'),
+    timeout_milliseconds := 120000
+  );
+
+  RETURN v_due_count;
+END
+$_$;
+
+
+--
+-- Name: FUNCTION dispatch_quote_bitrix_retry(); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.dispatch_quote_bitrix_retry() IS 'EDG-12: enfileira o reenvio automatico (retry-quote-bitrix-sync) dos orcamentos com bitrix_sync_status=failed e next_retry_at vencido. Le URL e segredo do Vault a cada execucao.';
 
 
 --
@@ -8419,6 +8645,42 @@ $$;
 
 
 --
+-- Name: finish_inbound_webhook_event(uuid, text, text, text); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.finish_inbound_webhook_event(p_event_id uuid, p_outcome text, p_handler text DEFAULT NULL::text, p_error text DEFAULT NULL::text) RETURNS text
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+DECLARE
+  v_status text;
+BEGIN
+  IF p_outcome NOT IN ('handled', 'skipped', 'failed') THEN
+    RAISE EXCEPTION 'Resultado inválido para evento de entrada: %', p_outcome
+      USING ERRCODE = '22023';
+  END IF;
+
+  UPDATE public.inbound_webhook_events e
+     SET handler_status = p_outcome,
+         handler = COALESCE(p_handler, e.handler),
+         handler_error = CASE WHEN p_outcome = 'failed'
+                              THEN COALESCE(NULLIF(p_error, ''), 'falha_desconhecida')
+                              ELSE NULL END,
+         handler_processed_at = CASE WHEN p_outcome = 'failed' THEN NULL ELSE now() END,
+         handler_leased_until = NULL,
+         handler_next_attempt_at = CASE WHEN p_outcome = 'failed'
+                                        THEN now() + make_interval(secs => LEAST(3600, (60 * power(2, GREATEST(0, e.handler_attempts - 1)))::int))
+                                        ELSE now() END
+   WHERE e.id = p_event_id
+     AND e.handler_status = 'pending'
+  RETURNING e.handler_status INTO v_status;
+
+  RETURN v_status;
+END;
+$$;
+
+
+--
 -- Name: finish_scheduled_notification(uuid, uuid, text, text, jsonb); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -9511,10 +9773,18 @@ BEGIN
     'delivery_time', to_jsonb(q)->'delivery_time',
     'shipping_cost', to_jsonb(q)->'shipping_cost',
     'notes', to_jsonb(q)->'notes',
-    'items', public.quote_approval_public_items(q.id)
+    'items', public.quote_approval_public_items(q.id),
+    -- EDG-29: a observacao registrada pelo cliente precisa voltar na leitura,
+    -- senao ele responde e, ao reabrir o link, nao ve o motivo que escreveu.
+    'response_notes', t.response_notes,
+    -- EDG-29: contato comercial de quem montou o orcamento (vendedor da PA).
+    'seller', CASE WHEN p.user_id IS NULL THEN NULL ELSE
+      jsonb_build_object('name', COALESCE(p.full_name, p.email), 'email', p.email, 'phone', p.phone)
+    END
   ) INTO v_token_id, v_payload
   FROM public.quote_approval_tokens t
   JOIN public.quotes q ON q.id::text = t.quote_id AND q.seller_id = t.seller_id
+  LEFT JOIN public.profiles p ON p.user_id = q.seller_id
   WHERE t.token = _token AND t.status IN ('active', 'responded')
     AND (t.expires_at IS NULL OR t.expires_at > statement_timestamp())
     AND q.deleted_at IS NULL AND q.is_latest_version
@@ -9534,6 +9804,13 @@ BEGIN
   RETURN v_payload;
 END;
 $$;
+
+
+--
+-- Name: FUNCTION get_public_quote_approval(_token text); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.get_public_quote_approval(_token text) IS 'Projecao publica do orcamento para o link de aprovacao: sem custos, margens, documentos ou dados internos. EDG-29: inclui a observacao registrada pelo cliente e o contato comercial do vendedor.';
 
 
 --
@@ -10267,6 +10544,45 @@ CREATE FUNCTION public.get_webhook_delivery_summary(_minutes integer DEFAULT 60)
   WHERE occurred_at >= now() - make_interval(mins => _minutes)
   GROUP BY source, direction, status_class
   ORDER BY source, direction, status_class;
+$$;
+
+
+--
+-- Name: grant_sicoob_brand_competence(uuid, uuid); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.grant_sicoob_brand_competence(p_user_id uuid, p_cooperative_id uuid DEFAULT NULL::uuid) RETURNS uuid
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_id uuid;
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.user_roles ur
+     WHERE ur.user_id = v_actor
+       AND ur.role::text IN ('admin', 'dev', 'supervisor')
+  ) THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Só a central concede competência de marca.';
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM public.profiles p WHERE (p.user_id = p_user_id OR p.id = p_user_id) AND p.is_active IS TRUE) THEN
+    RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Usuário inativo ou inexistente.';
+  END IF;
+
+  UPDATE public.sicoob_brand_competences
+     SET revoked_at = now(), revoked_by = v_actor, revocation_reason = 'Substituída por nova concessão'
+   WHERE user_id = p_user_id
+     AND revoked_at IS NULL
+     AND cooperative_id IS NOT DISTINCT FROM p_cooperative_id;
+
+  INSERT INTO public.sicoob_brand_competences (user_id, cooperative_id, granted_by)
+  VALUES (p_user_id, p_cooperative_id, v_actor)
+  RETURNING id INTO v_id;
+
+  RETURN v_id;
+END;
 $$;
 
 
@@ -11043,6 +11359,29 @@ $$;
 
 
 --
+-- Name: inbound_webhook_events_status_do_handler(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.inbound_webhook_events_status_do_handler() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+BEGIN
+  IF NEW.handler_status IS NULL THEN
+    IF NEW.processed THEN
+      NEW.handler_status := 'pending';
+    ELSE
+      NEW.handler_status := 'skipped';
+      NEW.handler_processed_at := COALESCE(NEW.handler_processed_at, now());
+      NEW.handler_error := COALESCE(NEW.handler_error, NULLIF(NEW.error, ''), 'evento_recusado');
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+
+--
 -- Name: increment_kit_template_usage(uuid); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -11646,6 +11985,44 @@ $_$;
 
 
 --
+-- Name: limpar_pre_login_ip_checks(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.limpar_pre_login_ip_checks() RETURNS void
+    LANGUAGE sql SECURITY DEFINER
+    SET search_path TO ''
+    AS $$
+  DELETE FROM public.pre_login_ip_checks WHERE checked_at < now() - interval '1 hour';
+$$;
+
+
+--
+-- Name: list_quotes_due_for_bitrix_retry(integer); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.list_quotes_due_for_bitrix_retry(p_limit integer DEFAULT 20) RETURNS TABLE(quote_id uuid)
+    LANGUAGE sql STABLE SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+  SELECT quote.id
+  FROM public.quotes AS quote
+  WHERE quote.bitrix_sync_status = 'failed'
+    AND quote.bitrix_sync_next_retry_at IS NOT NULL
+    AND quote.bitrix_sync_next_retry_at <= now()
+    AND quote.deleted_at IS NULL
+  ORDER BY quote.bitrix_sync_next_retry_at ASC
+  LIMIT LEAST(GREATEST(COALESCE(p_limit, 20), 1), 50);
+$$;
+
+
+--
+-- Name: FUNCTION list_quotes_due_for_bitrix_retry(p_limit integer); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.list_quotes_due_for_bitrix_retry(p_limit integer) IS 'EDG-12: orcamentos com sync falhado e proxima tentativa vencida; consumida pela edge retry-quote-bitrix-sync (cron).';
+
+
+--
 -- Name: list_sicoob_approval_delegate_candidates(); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -11697,6 +12074,34 @@ BEGIN
     )
   ORDER BY candidate.full_name NULLS LAST, candidate.email NULLS LAST, candidate.user_id;
 END;
+$$;
+
+
+--
+-- Name: list_sicoob_pending_artworks_for_brand_actor(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.list_sicoob_pending_artworks_for_brand_actor() RETURNS TABLE(artwork_id uuid, order_id uuid, order_number text, cooperative_id uuid, cooperative_name text, version integer, file_path text, created_by uuid, created_at timestamp with time zone)
+    LANGUAGE sql STABLE SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+  SELECT
+    av.id,
+    av.order_id,
+    o.order_number,
+    o.cooperative_id,
+    c.nome,
+    av.version,
+    av.file_path,
+    av.created_by,
+    av.created_at
+  FROM public.sicoob_order_artwork_versions av
+  JOIN public.sicoob_orders o ON o.id = av.order_id
+  LEFT JOIN public.cooperativas c ON c.id = o.cooperative_id
+  WHERE av.is_latest
+    AND av.status = 'pending'
+    AND public.sicoob_actor_has_brand_competence(auth.uid(), av.order_id)
+  ORDER BY av.created_at ASC;
 $$;
 
 
@@ -13485,36 +13890,55 @@ $$;
 
 
 --
--- Name: pa_budget_close_competence(uuid, integer, integer, boolean); Type: FUNCTION; Schema: public; Owner: -
+-- Name: pa_budget_close_competence(uuid, integer, integer, boolean, boolean); Type: FUNCTION; Schema: public; Owner: -
 --
 
-CREATE FUNCTION public.pa_budget_close_competence(p_pa_id uuid, p_ano integer, p_mes integer, p_fechar boolean DEFAULT true) RETURNS public.pa_budgets
+CREATE FUNCTION public.pa_budget_close_competence(p_pa_id uuid, p_ano integer, p_mes integer, p_fechar boolean DEFAULT true, p_ignorar_divergencias boolean DEFAULT false) RETURNS public.pa_budgets
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'public'
-    AS $$
+    AS $_$
 DECLARE
-  v_budget public.pa_budgets%ROWTYPE;
+    v_budget public.pa_budgets%ROWTYPE;
+    v_bloqueios text;
 BEGIN
-  IF NOT public.is_admin((SELECT auth.uid())) THEN
-    IF NOT (public.is_gestor_compras() AND public.user_can_access_pa(p_pa_id)) THEN
-      RAISE EXCEPTION 'Apenas admin ou gestor de compras do PA pode fechar competência.';
+    IF NOT public.is_admin((SELECT auth.uid())) THEN
+        IF NOT (public.is_gestor_compras() AND public.user_can_access_pa(p_pa_id)) THEN
+            RAISE EXCEPTION 'Apenas admin ou gestor de compras do PA pode fechar competência.';
+        END IF;
     END IF;
-  END IF;
 
-  UPDATE public.pa_budgets
-     SET fechada_em = CASE WHEN p_fechar THEN now() ELSE NULL END,
-         fechada_por = CASE WHEN p_fechar THEN auth.uid() ELSE NULL END,
-         updated_at = now()
-   WHERE pa_id = p_pa_id AND ano = p_ano AND mes = p_mes
-   RETURNING * INTO v_budget;
+    IF p_fechar AND NOT p_ignorar_divergencias THEN
+        SELECT string_agg(format('%s (%s pedido(s), R$ %s)', b.motivo, b.pedidos, b.valor::text), '; ')
+          INTO v_bloqueios
+          FROM public.sicoob_budget_close_blockers(p_pa_id, p_ano, p_mes) b;
 
-  IF NOT FOUND THEN
-    RAISE EXCEPTION 'Verba do PA % na competência %/% não existe.', p_pa_id, p_mes, p_ano;
-  END IF;
+        IF v_bloqueios IS NOT NULL THEN
+            RAISE EXCEPTION 'Competência %/% não pode ser encerrada: %.', p_mes, p_ano, v_bloqueios
+                USING ERRCODE = '23514';
+        END IF;
+    END IF;
 
-  RETURN v_budget;
+    UPDATE public.pa_budgets
+       SET fechada_em = CASE WHEN p_fechar THEN now() ELSE NULL END,
+           fechada_por = CASE WHEN p_fechar THEN auth.uid() ELSE NULL END,
+           updated_at = now()
+     WHERE pa_id = p_pa_id AND ano = p_ano AND mes = p_mes
+     RETURNING * INTO v_budget;
+
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'Verba do PA % na competência %/% não existe.', p_pa_id, p_mes, p_ano;
+    END IF;
+
+    RETURN v_budget;
 END;
-$$;
+$_$;
+
+
+--
+-- Name: FUNCTION pa_budget_close_competence(p_pa_id uuid, p_ano integer, p_mes integer, p_fechar boolean, p_ignorar_divergencias boolean); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.pa_budget_close_competence(p_pa_id uuid, p_ano integer, p_mes integer, p_fechar boolean, p_ignorar_divergencias boolean) IS 'PLB-43 - encerra/reencerra a competencia da verba. Recusa encerrar com divergencia de conciliacao tripla, salvo p_ignorar_divergencias (auditado).';
 
 
 --
@@ -13839,6 +14263,73 @@ BEGIN
   END IF;
 END;
 $_$;
+
+
+--
+-- Name: password_verification_hook(jsonb); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.password_verification_hook(event jsonb) RETURNS jsonb
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO ''
+    AS $$
+DECLARE
+  v_user_id uuid := (event->>'user_id')::uuid;
+  v_email text;
+  cfg public.access_security_settings;
+  veredito public.pre_login_ip_checks;
+BEGIN
+  -- Senha invalida: deixa o proprio GoTrue tratar (nao e assunto de IP).
+  IF (event->>'valid') IS DISTINCT FROM 'true' THEN
+    RETURN jsonb_build_object('decision', 'continue');
+  END IF;
+
+  SELECT * INTO cfg FROM public.access_security_settings ORDER BY updated_at DESC LIMIT 1;
+  IF cfg IS NULL OR NOT (cfg.ip_whitelist_enabled OR cfg.city_whitelist_enabled) THEN
+    RETURN jsonb_build_object('decision', 'continue');
+  END IF;
+
+  SELECT email INTO v_email FROM auth.users WHERE id = v_user_id;
+  IF v_email IS NULL THEN
+    RETURN jsonb_build_object('decision', 'continue');
+  END IF;
+
+  SELECT * INTO veredito
+    FROM public.pre_login_ip_checks
+    WHERE email_normalizado = lower(btrim(v_email))
+      AND checked_at > now() - interval '90 seconds'
+    ORDER BY checked_at DESC
+    LIMIT 1;
+
+  IF veredito IS NULL THEN
+    -- Restricao ativa e sem veredito recente: a tela oficial sempre chama
+    -- pre-login-ip-check antes do signIn, entao a ausencia indica bypass
+    -- (chamada direta a API) ou latencia extrema -- falha fechada.
+    RETURN jsonb_build_object(
+      'decision', 'reject',
+      'message', 'Nao foi possivel confirmar seu IP de acesso. Tente novamente pela tela de login.',
+      'should_logout_user', true
+    );
+  END IF;
+
+  IF NOT veredito.allowed THEN
+    RETURN jsonb_build_object(
+      'decision', 'reject',
+      'message', 'Seu IP ou localizacao nao esta autorizado a acessar o sistema.',
+      'should_logout_user', true
+    );
+  END IF;
+
+  RETURN jsonb_build_object('decision', 'continue');
+END;
+$$;
+
+
+--
+-- Name: FUNCTION password_verification_hook(event jsonb); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.password_verification_hook(event jsonb) IS 'DOC-05: rejeita a emissao do token de login por senha quando o veredito de pre_login_ip_checks (coletado pela edge pre-login-ip-check) nao autorizar o IP, ou nao existir veredito fresco com a restricao ativa. Precisa ser selecionada como Password Verification Hook no Dashboard (Authentication > Hooks) -- passo manual, nao e DDL.';
 
 
 --
@@ -14241,9 +14732,16 @@ BEGIN
      OR NEW.file_path IS DISTINCT FROM OLD.file_path
      OR NEW.file_sha256 IS DISTINCT FROM OLD.file_sha256
      OR NEW.identity_snapshot IS DISTINCT FROM OLD.identity_snapshot
+     OR NEW.sicoob_order_item_id IS DISTINCT FROM OLD.sicoob_order_item_id
+     OR NEW.personalization_snapshot IS DISTINCT FROM OLD.personalization_snapshot
      OR NEW.created_by IS DISTINCT FROM OLD.created_by
      OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
     RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'A versão de arte é imutável.';
+  END IF;
+  -- O mockup pode ser vinculado depois da geracao, mas nunca trocado: a prova
+  -- de qual mockup foi aprovado nao pode ser reescrita.
+  IF NEW.mockup_id IS DISTINCT FROM OLD.mockup_id AND OLD.mockup_id IS NOT NULL THEN
+    RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'O mockup vinculado à versão de arte não pode ser trocado.';
   END IF;
   IF NEW.is_latest IS DISTINCT FROM OLD.is_latest
      AND current_setting('app.sicoob_artwork_operation', true) IS DISTINCT FROM 'version' THEN
@@ -14493,6 +14991,81 @@ CREATE FUNCTION public.quote_approval_public_items(p_quote_id uuid) RETURNS json
   FROM public.quote_items qi
   WHERE qi.quote_id = p_quote_id;
 $$;
+
+
+--
+-- Name: quote_respects_pa_alcada(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.quote_respects_pa_alcada() RETURNS trigger
+    LANGUAGE plpgsql
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+DECLARE
+  v_commercial_statuses constant quote_status[] := ARRAY[
+    'pending', 'sent', 'pending_approval', 'pending_singular_approval'
+  ]::quote_status[];
+  v_entering boolean := false;
+  v_seller uuid;
+  v_pa_id uuid;
+  v_limit numeric;
+  v_competence timestamptz;
+BEGIN
+  IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN
+    RETURN NEW;
+  END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    v_entering := NEW.status = ANY (v_commercial_statuses);
+  ELSE
+    v_entering := NEW.status = ANY (v_commercial_statuses)
+      AND (
+        OLD.status <> ALL (v_commercial_statuses)
+        OR NEW.total IS DISTINCT FROM OLD.total
+      );
+  END IF;
+
+  IF NOT v_entering THEN
+    RETURN NEW;
+  END IF;
+
+  v_seller := COALESCE(NEW.seller_id, auth.uid());
+  IF v_seller IS NULL THEN
+    RETURN NEW;
+  END IF;
+
+  SELECT p.pa_id INTO v_pa_id FROM public.profiles p WHERE p.id = v_seller;
+  IF v_pa_id IS NULL THEN
+    RETURN NEW;
+  END IF;
+
+  v_competence := COALESCE(NEW.created_at, now());
+  SELECT b.limite_alcada INTO v_limit
+    FROM public.pa_budgets b
+   WHERE b.pa_id = v_pa_id
+     AND b.ano = EXTRACT(YEAR FROM v_competence)::integer
+     AND b.mes = EXTRACT(MONTH FROM v_competence)::integer;
+
+  IF v_limit IS NULL OR v_limit <= 0 OR COALESCE(NEW.total, 0) <= v_limit THEN
+    RETURN NEW;
+  END IF;
+
+  RAISE EXCEPTION USING
+    ERRCODE = '23514',
+    MESSAGE = format(
+      'O orçamento (%s) supera a alçada de %s do PA nesta competência. Reduza o valor ou peça aumento de limite antes de enviar.',
+      to_char(COALESCE(NEW.total, 0), 'FM9999999990D00'),
+      to_char(v_limit, 'FM9999999990D00')
+    );
+END;
+$$;
+
+
+--
+-- Name: FUNCTION quote_respects_pa_alcada(); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.quote_respects_pa_alcada() IS 'SIC-026: impede gravar orçamento acima da alçada do PA na etapa de orçamento, igual ao pedido.';
 
 
 --
@@ -15033,7 +15606,11 @@ BEGIN
     SET synced_to_bitrix = true,
         synced_at = clock_timestamp(),
         bitrix_quote_id = COALESCE(NULLIF(btrim(p_bitrix_quote_id), ''), quote.bitrix_quote_id),
-        bitrix_deal_id = COALESCE(NULLIF(btrim(p_bitrix_deal_id), ''), quote.bitrix_deal_id)
+        bitrix_deal_id = COALESCE(NULLIF(btrim(p_bitrix_deal_id), ''), quote.bitrix_deal_id),
+        bitrix_sync_status = 'synced',
+        bitrix_sync_attempts = 0,
+        bitrix_sync_last_error = NULL,
+        bitrix_sync_next_retry_at = NULL
     WHERE quote.id = p_quote_id
       AND quote.deleted_at IS NULL
     RETURNING quote.id, quote.bitrix_quote_id, quote.bitrix_deal_id, quote.synced_at
@@ -15059,6 +15636,80 @@ BEGIN
     v_result.synced_at::timestamptz;
 END;
 $$;
+
+
+--
+-- Name: record_quote_bitrix_sync_failure(uuid, text); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.record_quote_bitrix_sync_failure(p_quote_id uuid, p_error text DEFAULT NULL::text) RETURNS TABLE(quote_id uuid, bitrix_sync_status text, bitrix_sync_attempts integer, bitrix_sync_next_retry_at timestamp with time zone)
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+DECLARE
+  v_previous_governance text := current_setting('app.quote_governance_write', true);
+  v_previous_sync text := current_setting('app.quote_sync_metadata', true);
+  v_result record;
+  v_attempts integer;
+  v_backoff_minutes integer;
+  v_max_attempts constant integer := 8;
+BEGIN
+  IF p_quote_id IS NULL THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '22023',
+      MESSAGE = 'Metadados de falha de sincronização com Bitrix inválidos.';
+  END IF;
+
+  PERFORM set_config('app.quote_governance_write', 'true', true);
+  PERFORM set_config('app.quote_sync_metadata', 'true', true);
+  BEGIN
+    SELECT quote.bitrix_sync_attempts + 1 INTO v_attempts
+    FROM public.quotes AS quote
+    WHERE quote.id = p_quote_id
+      AND quote.deleted_at IS NULL;
+
+    IF v_attempts IS NULL THEN
+      RAISE EXCEPTION USING
+        ERRCODE = 'P0002',
+        MESSAGE = 'Orçamento indisponível para registrar falha de sincronização com Bitrix.';
+    END IF;
+
+    v_backoff_minutes := LEAST(2 ^ v_attempts, 180)::integer;
+
+    UPDATE public.quotes AS quote
+    SET bitrix_sync_status = 'failed',
+        bitrix_sync_attempts = v_attempts,
+        bitrix_sync_last_error = NULLIF(left(btrim(COALESCE(p_error, '')), 500), ''),
+        bitrix_sync_next_retry_at = CASE
+          WHEN v_attempts >= v_max_attempts THEN NULL
+          ELSE clock_timestamp() + make_interval(mins => v_backoff_minutes)
+        END
+    WHERE quote.id = p_quote_id
+      AND quote.deleted_at IS NULL
+    RETURNING quote.id, quote.bitrix_sync_status, quote.bitrix_sync_attempts, quote.bitrix_sync_next_retry_at
+      INTO v_result;
+  EXCEPTION WHEN OTHERS THEN
+    PERFORM set_config('app.quote_sync_metadata', COALESCE(v_previous_sync, ''), true);
+    PERFORM set_config('app.quote_governance_write', COALESCE(v_previous_governance, ''), true);
+    RAISE;
+  END;
+  PERFORM set_config('app.quote_sync_metadata', COALESCE(v_previous_sync, ''), true);
+  PERFORM set_config('app.quote_governance_write', COALESCE(v_previous_governance, ''), true);
+
+  RETURN QUERY SELECT
+    v_result.id::uuid,
+    v_result.bitrix_sync_status::text,
+    v_result.bitrix_sync_attempts::integer,
+    v_result.bitrix_sync_next_retry_at::timestamptz;
+END;
+$$;
+
+
+--
+-- Name: FUNCTION record_quote_bitrix_sync_failure(p_quote_id uuid, p_error text); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.record_quote_bitrix_sync_failure(p_quote_id uuid, p_error text) IS 'EDG-12: registra falha de sync-quote-bitrix (n8n recusou ou circuito aberto) e agenda o proximo reenvio automatico com backoff exponencial (teto 8 tentativas).';
 
 
 --
@@ -17238,15 +17889,22 @@ BEGIN
   IF NEW.status IN ('logistic', 'in_production')
      AND OLD.status IS DISTINCT FROM NEW.status
      AND (
-       NEW.requires_artwork IS TRUE
-       OR NEW.is_pilot_order IS TRUE
+       NEW.is_pilot_order IS TRUE
        OR EXISTS (SELECT 1 FROM public.sicoob_order_artwork_versions a WHERE a.order_id = NEW.id)
      )
      AND NOT EXISTS (
        SELECT 1 FROM public.sicoob_order_artwork_versions a
-       WHERE a.order_id = NEW.id AND a.is_latest AND a.status = 'approved'
+        WHERE a.order_id = NEW.id AND a.is_latest AND a.status = 'approved'
      ) THEN
     RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'A versão vigente da arte precisa estar aprovada antes da produção.';
+  END IF;
+  IF NEW.status IN ('logistic', 'in_production')
+     AND OLD.status IS DISTINCT FROM NEW.status
+     AND EXISTS (
+       SELECT 1 FROM public.sicoob_order_artwork_versions a
+        WHERE a.order_id = NEW.id AND a.is_latest AND a.status IS DISTINCT FROM 'approved'
+     ) THEN
+    RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Toda versão vigente de arte por item precisa estar aprovada antes da produção.';
   END IF;
   RETURN NEW;
 END;
@@ -17824,6 +18482,40 @@ BEGIN
   UPDATE public.sicoob_approval_delegations
   SET revoked_at=clock_timestamp(), revoked_by=v_actor, revocation_reason=btrim(p_reason)
   WHERE id=v_delegation.id;
+END;
+$$;
+
+
+--
+-- Name: revoke_sicoob_brand_competence(uuid, text); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.revoke_sicoob_brand_competence(p_id uuid, p_reason text) RETURNS void
+    LANGUAGE plpgsql SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+DECLARE
+  v_actor uuid := auth.uid();
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.user_roles ur
+     WHERE ur.user_id = v_actor
+       AND ur.role::text IN ('admin', 'dev', 'supervisor')
+  ) THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Só a central revoga competência de marca.';
+  END IF;
+
+  IF length(btrim(COALESCE(p_reason, ''))) < 10 THEN
+    RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Informe um motivo com ao menos 10 caracteres.';
+  END IF;
+
+  UPDATE public.sicoob_brand_competences
+     SET revoked_at = now(), revoked_by = v_actor, revocation_reason = trim(p_reason)
+   WHERE id = p_id AND revoked_at IS NULL;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Competência não encontrada ou já revogada.';
+  END IF;
 END;
 $$;
 
@@ -19497,6 +20189,57 @@ $$;
 
 
 --
+-- Name: sicoob_actor_has_brand_competence(uuid, uuid); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.sicoob_actor_has_brand_competence(p_actor_id uuid, p_order_id uuid) RETURNS boolean
+    LANGUAGE plpgsql STABLE SECURITY DEFINER
+    SET search_path TO 'pg_catalog', 'public'
+    AS $$
+DECLARE
+  v_cooperative_id uuid;
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM public.user_roles ur
+     WHERE ur.user_id = p_actor_id
+       AND ur.role::text IN ('admin', 'dev', 'supervisor')
+  ) THEN
+    RETURN true;
+  END IF;
+
+  SELECT cooperative_id INTO v_cooperative_id
+    FROM public.sicoob_orders WHERE id = p_order_id;
+
+  IF EXISTS (
+    SELECT 1 FROM public.sicoob_brand_competences bc
+     WHERE bc.user_id = p_actor_id
+       AND bc.revoked_at IS NULL
+       AND (bc.cooperative_id IS NULL OR bc.cooperative_id = v_cooperative_id)
+  ) THEN
+    RETURN true;
+  END IF;
+
+  -- Delegação ativa de 'decide_artwork': só vale se o delegante continuar
+  -- com a competência de marca agora (a autoridade nunca é copiada).
+  RETURN EXISTS (
+    SELECT 1 FROM public.sicoob_approval_delegations d
+     WHERE d.delegate_id = p_actor_id
+       AND d.revoked_at IS NULL
+       AND now() BETWEEN d.starts_at AND d.ends_at
+       AND 'decide_artwork' = ANY(d.competencies)
+       AND d.cooperative_id = v_cooperative_id
+       AND EXISTS (
+         SELECT 1 FROM public.sicoob_brand_competences bc2
+          WHERE bc2.user_id = d.delegator_id
+            AND bc2.revoked_at IS NULL
+            AND (bc2.cooperative_id IS NULL OR bc2.cooperative_id = v_cooperative_id)
+       )
+  );
+END;
+$$;
+
+
+--
 -- Name: sicoob_actor_is_active(uuid); Type: FUNCTION; Schema: public; Owner: -
 --
 
@@ -19613,6 +20356,58 @@ BEGIN
   RETURN v_earliest_valid_until;
 END;
 $$;
+
+
+--
+-- Name: sicoob_budget_close_blockers(uuid, integer, integer); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.sicoob_budget_close_blockers(p_pa_id uuid, p_ano integer, p_mes integer) RETURNS TABLE(motivo text, pedidos integer, valor numeric)
+    LANGUAGE plpgsql STABLE SECURITY DEFINER
+    SET search_path TO 'public'
+    AS $$
+BEGIN
+    IF NOT public.user_can_access_pa(p_pa_id) THEN
+        RAISE EXCEPTION 'Sem permissao para conferir os bloqueios da verba do PA %.', p_pa_id;
+    END IF;
+
+    RETURN QUERY
+    SELECT 'verba_divergente'::text, 1, ABS(a.discrepancia)
+      FROM public.sicoob_budget_audit a
+     WHERE a.pa_id = p_pa_id
+       AND a.ano = p_ano
+       AND a.mes = p_mes
+       AND ABS(COALESCE(a.discrepancia, 0)) > 0.005
+    UNION ALL
+    SELECT 'pedido_entregue_sem_documento_fiscal', COUNT(*)::int, COALESCE(SUM(s.total_amount), 0)
+      FROM public.sicoob_order_settlement_audit s
+     WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes
+       AND s.status IN ('delivered', 'completed')
+       AND NOT s.documento_ok
+    HAVING COUNT(*) > 0
+    UNION ALL
+    SELECT 'recebimento_parcial_sem_quitacao', COUNT(*)::int, COALESCE(SUM(s.total_amount - s.valor_pago), 0)
+      FROM public.sicoob_order_settlement_audit s
+     WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes
+       AND s.status IN ('delivered', 'completed')
+       AND s.estado_recebimento IN ('parcial', 'pendente', 'sem_alocacao')
+    HAVING COUNT(*) > 0
+    UNION ALL
+    SELECT 'pedido_concluido_sem_baixa_financeira', COUNT(*)::int, COALESCE(SUM(s.total_amount - s.valor_pago), 0)
+      FROM public.sicoob_order_settlement_audit s
+     WHERE s.pa_id = p_pa_id AND s.ano = p_ano AND s.mes = p_mes
+       AND s.status = 'completed'
+       AND NOT s.pagamento_ok
+    HAVING COUNT(*) > 0;
+END;
+$$;
+
+
+--
+-- Name: FUNCTION sicoob_budget_close_blockers(p_pa_id uuid, p_ano integer, p_mes integer); Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON FUNCTION public.sicoob_budget_close_blockers(p_pa_id uuid, p_ano integer, p_mes integer) IS 'PLB-43 - motivo(s) que impedem encerrar a competencia: verba divergente, pedido entregue sem NF, recebimento parcial sem quitacao e pedido concluido sem baixa financeira.';
 
 
 --
@@ -24240,7 +25035,16 @@ CREATE TABLE public.inbound_webhook_events (
     processed boolean DEFAULT false NOT NULL,
     error text,
     source_ip text,
-    received_at timestamp with time zone DEFAULT now() NOT NULL
+    received_at timestamp with time zone DEFAULT now() NOT NULL,
+    handler text,
+    handler_status text,
+    handler_attempts integer DEFAULT 0 NOT NULL,
+    handler_next_attempt_at timestamp with time zone DEFAULT now() NOT NULL,
+    handler_leased_until timestamp with time zone,
+    handler_error text,
+    handler_processed_at timestamp with time zone,
+    CONSTRAINT inbound_webhook_events_handler_attempts_check CHECK ((handler_attempts >= 0)),
+    CONSTRAINT inbound_webhook_events_handler_status_check CHECK (((handler_status IS NULL) OR (handler_status = ANY (ARRAY['pending'::text, 'handled'::text, 'skipped'::text, 'failed'::text]))))
 );
 
 
@@ -24378,8 +25182,25 @@ CREATE TABLE public.kit_share_tokens (
     expires_at timestamp with time zone DEFAULT (now() + '30 days'::interval),
     viewed_at timestamp with time zone,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    snapshot jsonb,
+    snapshot_version integer,
+    CONSTRAINT kit_share_tokens_snapshot_version_coerente CHECK (((snapshot IS NULL) OR ((snapshot_version IS NOT NULL) AND (snapshot_version >= 1))))
 );
+
+
+--
+-- Name: COLUMN kit_share_tokens.snapshot; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.kit_share_tokens.snapshot IS 'Composicao congelada do kit apresentada ao cliente (payload publico, sem custo nem SKU). NULL nos links gerados antes de 12/12/2026.';
+
+
+--
+-- Name: COLUMN kit_share_tokens.snapshot_version; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.kit_share_tokens.snapshot_version IS 'Versao do formato de public.kit_share_tokens.snapshot; NULL quando o link le o kit ao vivo.';
 
 
 --
@@ -25534,6 +26355,27 @@ CREATE TABLE public.postos_atendimento (
 
 
 --
+-- Name: pre_login_ip_checks; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.pre_login_ip_checks (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    email_normalizado text NOT NULL,
+    ip text,
+    allowed boolean NOT NULL,
+    reason text NOT NULL,
+    checked_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
+-- Name: TABLE pre_login_ip_checks; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON TABLE public.pre_login_ip_checks IS 'DOC-05: veredito do IP coletado pela edge pre-login-ip-check antes do signInWithPassword, consumido por password_verification_hook para rejeitar a emissao do token. Janela curta (ver password_verification_hook); limpeza por pg_cron abaixo.';
+
+
+--
 -- Name: price_history; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -26429,7 +27271,9 @@ CREATE TABLE public.seller_bitrix_map (
     ativo boolean DEFAULT true NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_by uuid,
+    color_hex text,
     CONSTRAINT seller_bitrix_map_bitrix_seller_id_check CHECK ((bitrix_seller_id > 0)),
+    CONSTRAINT seller_bitrix_map_color_hex_check CHECK (((color_hex IS NULL) OR (color_hex ~ '^#[0-9A-Fa-f]{6}$'::text))),
     CONSTRAINT seller_bitrix_map_email_check CHECK (((email = lower(btrim(email))) AND ((length(email) >= 5) AND (length(email) <= 254)) AND (POSITION(('@'::text) IN (email)) > 1)))
 );
 
@@ -26439,6 +27283,13 @@ CREATE TABLE public.seller_bitrix_map (
 --
 
 COMMENT ON TABLE public.seller_bitrix_map IS 'EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role.';
+
+
+--
+-- Name: COLUMN seller_bitrix_map.color_hex; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON COLUMN public.seller_bitrix_map.color_hex IS 'EDG-12: cor (hex, ex: #1E90FF) do vendedor; sync-quote-bitrix manda como payload.seller_color para o n8n aplicar no responsavel no Bitrix24. NULL = sem cor definida, payload nao inclui o campo.';
 
 
 --
@@ -26529,7 +27380,7 @@ CREATE TABLE public.sicoob_approval_delegations (
     revoked_at timestamp with time zone,
     revoked_by uuid,
     revocation_reason text,
-    CONSTRAINT sicoob_approval_delegation_competencies CHECK (((cardinality(competencies) > 0) AND (competencies <@ ARRAY['approve_order'::text, 'reject_order'::text]))),
+    CONSTRAINT sicoob_approval_delegation_competencies CHECK (((cardinality(competencies) > 0) AND (competencies <@ ARRAY['approve_order'::text, 'reject_order'::text, 'decide_artwork'::text]))),
     CONSTRAINT sicoob_approval_delegation_distinct_actors CHECK ((delegator_id <> delegate_id)),
     CONSTRAINT sicoob_approval_delegation_reason CHECK ((length(btrim(reason)) >= 10)),
     CONSTRAINT sicoob_approval_delegation_revocation_complete CHECK ((((revoked_at IS NULL) AND (revoked_by IS NULL) AND (revocation_reason IS NULL)) OR ((revoked_at IS NOT NULL) AND (revoked_by IS NOT NULL) AND (length(btrim(revocation_reason)) >= 10)))),
@@ -26624,6 +27475,30 @@ CREATE TABLE public.sicoob_approval_worker_dispatches (
 --
 
 COMMENT ON TABLE public.sicoob_approval_worker_dispatches IS 'Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega.';
+
+
+--
+-- Name: sicoob_brand_competences; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.sicoob_brand_competences (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    user_id uuid NOT NULL,
+    cooperative_id uuid,
+    granted_by uuid NOT NULL,
+    granted_at timestamp with time zone DEFAULT now() NOT NULL,
+    revoked_at timestamp with time zone,
+    revoked_by uuid,
+    revocation_reason text,
+    CONSTRAINT sicoob_brand_competence_revocation_complete CHECK ((((revoked_at IS NULL) AND (revoked_by IS NULL) AND (revocation_reason IS NULL)) OR ((revoked_at IS NOT NULL) AND (revoked_by IS NOT NULL) AND (length(btrim(revocation_reason)) >= 10))))
+);
+
+
+--
+-- Name: TABLE sicoob_brand_competences; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON TABLE public.sicoob_brand_competences IS 'Quem detém a competência de marca (marketing) por cooperativa. NULL em cooperative_id = competência global (ex.: marketing central). Escrita só via RPC grant/revoke_sicoob_brand_competence.';
 
 
 --
@@ -26889,13 +27764,51 @@ CREATE TABLE public.sicoob_order_artwork_versions (
     decided_by uuid,
     decided_at timestamp with time zone,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
+    sicoob_order_item_id uuid,
+    personalization_snapshot jsonb,
+    mockup_id uuid,
     CONSTRAINT sicoob_order_artwork_versions_check CHECK ((file_path ~~ ((order_id)::text || '/artwork/%'::text))),
     CONSTRAINT sicoob_order_artwork_versions_check1 CHECK ((((status = 'pending'::text) AND (decided_by IS NULL) AND (decided_at IS NULL)) OR ((status <> 'pending'::text) AND (decided_by IS NOT NULL) AND (decided_at IS NOT NULL)))),
     CONSTRAINT sicoob_order_artwork_versions_file_sha256_check CHECK ((file_sha256 ~ '^[0-9a-f]{64}$'::text)),
     CONSTRAINT sicoob_order_artwork_versions_identity_snapshot_check CHECK ((jsonb_typeof(identity_snapshot) = 'object'::text)),
+    CONSTRAINT sicoob_order_artwork_versions_item_snapshot_check CHECK (((sicoob_order_item_id IS NULL) OR (personalization_snapshot IS NOT NULL))),
+    CONSTRAINT sicoob_order_artwork_versions_spec_snapshot_check CHECK (((personalization_snapshot IS NULL) OR (jsonb_typeof(personalization_snapshot) = ANY (ARRAY['object'::text, 'array'::text])))),
     CONSTRAINT sicoob_order_artwork_versions_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'revision'::text]))),
     CONSTRAINT sicoob_order_artwork_versions_version_check CHECK ((version > 0))
 );
+
+
+--
+-- Name: sicoob_order_artwork_version_changes; Type: VIEW; Schema: public; Owner: -
+--
+
+CREATE VIEW public.sicoob_order_artwork_version_changes WITH (security_invoker='on') AS
+ SELECT cur.id,
+    cur.order_id,
+    cur.sicoob_order_item_id,
+    cur.version,
+    cur.status,
+    cur.is_latest,
+    cur.mockup_id,
+    prev.id AS previous_id,
+    prev.version AS previous_version,
+    prev.status AS previous_status,
+    prev.file_sha256 AS previous_file_sha256,
+    prev.personalization_snapshot AS previous_personalization_snapshot,
+    (prev.id IS NOT NULL) AS has_previous,
+    ((prev.id IS NOT NULL) AND (prev.file_sha256 IS DISTINCT FROM cur.file_sha256)) AS file_changed,
+    ((prev.id IS NOT NULL) AND (prev.personalization_snapshot IS DISTINCT FROM cur.personalization_snapshot)) AS specification_changed,
+    cur.created_at
+   FROM (public.sicoob_order_artwork_versions cur
+     LEFT JOIN LATERAL ( SELECT p.id,
+            p.version,
+            p.status,
+            p.file_sha256,
+            p.personalization_snapshot
+           FROM public.sicoob_order_artwork_versions p
+          WHERE ((p.order_id = cur.order_id) AND (COALESCE(p.sicoob_order_item_id, p.order_id) = COALESCE(cur.sicoob_order_item_id, cur.order_id)) AND (p.version < cur.version))
+          ORDER BY p.version DESC
+         LIMIT 1) prev ON (true));
 
 
 --
@@ -27086,6 +27999,97 @@ CREATE TABLE public.sicoob_order_payments (
     CONSTRAINT sicoob_order_payments_refund_audit_check CHECK ((((status = 'refunded'::text) AND (refunded_at IS NOT NULL) AND (refunded_by IS NOT NULL) AND (length(TRIM(BOTH FROM refund_reason)) >= 10)) OR ((status <> 'refunded'::text) AND (refunded_at IS NULL) AND (refunded_by IS NULL) AND (refund_reason IS NULL)))),
     CONSTRAINT sicoob_order_payments_status_check CHECK ((status = ANY (ARRAY['pending'::text, 'paid'::text, 'overdue'::text, 'cancelled'::text, 'refunded'::text])))
 );
+
+
+--
+-- Name: sicoob_order_settlement_audit; Type: VIEW; Schema: public; Owner: -
+--
+
+CREATE VIEW public.sicoob_order_settlement_audit WITH (security_invoker='on') AS
+ WITH faturamento AS (
+         SELECT i.order_id,
+            sum(COALESCE(i.amount, (0)::numeric)) AS valor_faturado
+           FROM public.sicoob_order_invoices i
+          GROUP BY i.order_id
+        ), pagamento AS (
+         SELECT p.order_id,
+            sum(
+                CASE
+                    WHEN (p.status = 'paid'::text) THEN p.amount
+                    ELSE (0)::numeric
+                END) AS valor_pago,
+            sum(
+                CASE
+                    WHEN (p.status = ANY (ARRAY['pending'::text, 'overdue'::text])) THEN p.amount
+                    ELSE (0)::numeric
+                END) AS valor_pendente
+           FROM public.sicoob_order_payments p
+          GROUP BY p.order_id
+        ), recebimento AS (
+         SELECT oi.order_id,
+            sum(a.quantity) AS quantidade_alocada,
+            sum(a.received_quantity) AS quantidade_recebida,
+            sum(a.damaged_quantity) AS quantidade_avariada,
+            sum(a.missing_quantity) AS quantidade_faltante
+           FROM (public.sicoob_delivery_allocations a
+             JOIN public.sicoob_order_items oi ON ((oi.id = a.order_item_id)))
+          GROUP BY oi.order_id
+        ), base AS (
+         SELECT so.id AS order_id,
+            so.order_number,
+            so.pa_id,
+            so.status,
+            COALESCE(so.total_amount, (0)::numeric) AS total_amount,
+            (EXTRACT(year FROM so.created_at))::integer AS ano,
+            (EXTRACT(month FROM so.created_at))::integer AS mes,
+            COALESCE(f.valor_faturado, (0)::numeric) AS valor_faturado,
+            COALESCE(p.valor_pago, (0)::numeric) AS valor_pago,
+            COALESCE(p.valor_pendente, (0)::numeric) AS valor_pendente,
+            COALESCE(r.quantidade_alocada, (0)::bigint) AS quantidade_alocada,
+            COALESCE(r.quantidade_recebida, (0)::bigint) AS quantidade_recebida,
+            COALESCE(r.quantidade_avariada, (0)::bigint) AS quantidade_avariada,
+            COALESCE(r.quantidade_faltante, (0)::bigint) AS quantidade_faltante
+           FROM (((public.sicoob_orders so
+             LEFT JOIN faturamento f ON ((f.order_id = so.id)))
+             LEFT JOIN pagamento p ON ((p.order_id = so.id)))
+             LEFT JOIN recebimento r ON ((r.order_id = so.id)))
+        )
+ SELECT order_id,
+    order_number,
+    pa_id,
+    status,
+    total_amount,
+    ano,
+    mes,
+    valor_faturado,
+    valor_pago,
+    valor_pendente,
+    quantidade_alocada,
+    quantidade_recebida,
+    quantidade_avariada,
+    quantidade_faltante,
+        CASE
+            WHEN (quantidade_alocada = 0) THEN 'sem_alocacao'::text
+            WHEN (quantidade_recebida = 0) THEN 'pendente'::text
+            WHEN (((quantidade_recebida + quantidade_avariada) + quantidade_faltante) >= quantidade_alocada) THEN 'completo'::text
+            ELSE 'parcial'::text
+        END AS estado_recebimento,
+    (abs((valor_faturado - total_amount)) <= 0.005) AS documento_ok,
+    (abs((valor_pago - total_amount)) <= 0.005) AS pagamento_ok,
+        CASE
+            WHEN (quantidade_alocada = 0) THEN false
+            WHEN (((quantidade_recebida + quantidade_avariada) + quantidade_faltante) >= quantidade_alocada) THEN true
+            ELSE false
+        END AS recebimento_ok,
+    ((abs((valor_faturado - total_amount)) <= 0.005) AND (abs((valor_pago - total_amount)) <= 0.005) AND (quantidade_alocada > 0) AND (((quantidade_recebida + quantidade_avariada) + quantidade_faltante) >= quantidade_alocada)) AS quitado
+   FROM base b;
+
+
+--
+-- Name: VIEW sicoob_order_settlement_audit; Type: COMMENT; Schema: public; Owner: -
+--
+
+COMMENT ON VIEW public.sicoob_order_settlement_audit IS 'PLB-43 - conciliacao tripla por pedido: valor faturado, valor pago e recebimento fisico. `quitado` so e verdadeiro com documento, pagamento e recebimento completos.';
 
 
 --
@@ -29519,6 +30523,14 @@ ALTER TABLE ONLY public.postos_atendimento
 
 
 --
+-- Name: pre_login_ip_checks pre_login_ip_checks_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.pre_login_ip_checks
+    ADD CONSTRAINT pre_login_ip_checks_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: price_history price_history_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -30100,6 +31112,14 @@ ALTER TABLE ONLY public.sicoob_approval_requests
 
 ALTER TABLE ONLY public.sicoob_approval_worker_dispatches
     ADD CONSTRAINT sicoob_approval_worker_dispatches_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: sicoob_brand_competences sicoob_brand_competences_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sicoob_brand_competences
+    ADD CONSTRAINT sicoob_brand_competences_pkey PRIMARY KEY (id);
 
 
 --
@@ -32915,6 +33935,13 @@ CREATE INDEX idx_fk_sicoob_order_artwork_versions_decided_by_fkey ON public.sico
 
 
 --
+-- Name: idx_fk_sicoob_order_artwork_versions_mockup_fkey; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_fk_sicoob_order_artwork_versions_mockup_fkey ON public.sicoob_order_artwork_versions USING btree (mockup_id);
+
+
+--
 -- Name: idx_fk_sicoob_order_history_user_id_fkey; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -33038,6 +34065,13 @@ CREATE INDEX idx_health_probe_runs_probed_at ON public.health_probe_runs USING b
 --
 
 CREATE INDEX idx_inbound_events_endpoint_time ON public.inbound_webhook_events USING btree (endpoint_id, received_at DESC);
+
+
+--
+-- Name: idx_inbound_webhook_events_handler_queue; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_inbound_webhook_events_handler_queue ON public.inbound_webhook_events USING btree (handler_next_attempt_at) WHERE (handler_status = ANY (ARRAY['pending'::text, 'failed'::text]));
 
 
 --
@@ -33720,6 +34754,13 @@ CREATE INDEX idx_pilot_status ON public.order_pilot_approvals USING btree (statu
 
 
 --
+-- Name: idx_pre_login_ip_checks_email_checked_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_pre_login_ip_checks_email_checked_at ON public.pre_login_ip_checks USING btree (email_normalizado, checked_at DESC);
+
+
+--
 -- Name: idx_price_history_product_date; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -33990,6 +35031,13 @@ CREATE INDEX idx_quote_save_idempotency_quote_id ON public.quote_save_idempotenc
 --
 
 CREATE INDEX idx_quote_templates_seller_id ON public.quote_templates USING btree (seller_id);
+
+
+--
+-- Name: idx_quotes_bitrix_sync_retry; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_quotes_bitrix_sync_retry ON public.quotes USING btree (bitrix_sync_next_retry_at) WHERE ((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL));
 
 
 --
@@ -34364,6 +35412,13 @@ CREATE INDEX idx_sicoob_approval_worker_queued_request ON public.sicoob_approval
 
 
 --
+-- Name: idx_sicoob_brand_competence_cooperative; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_sicoob_brand_competence_cooperative ON public.sicoob_brand_competences USING btree (cooperative_id) WHERE (revoked_at IS NULL);
+
+
+--
 -- Name: idx_sicoob_delivery_allocations_order_item_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -34480,6 +35535,13 @@ CREATE INDEX idx_sicoob_invitations_revoked_by ON public.sicoob_invitations USIN
 --
 
 CREATE INDEX idx_sicoob_invitations_superseded_by ON public.sicoob_invitations USING btree (superseded_by);
+
+
+--
+-- Name: idx_sicoob_order_artwork_item; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_sicoob_order_artwork_item ON public.sicoob_order_artwork_versions USING btree (sicoob_order_item_id, version DESC);
 
 
 --
@@ -35057,6 +36119,13 @@ CREATE UNIQUE INDEX ux_sicoob_approval_policy_version ON public.sicoob_approval_
 
 
 --
+-- Name: ux_sicoob_brand_competence_active; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX ux_sicoob_brand_competence_active ON public.sicoob_brand_competences USING btree (user_id, cooperative_id) NULLS NOT DISTINCT WHERE (revoked_at IS NULL);
+
+
+--
 -- Name: ux_sicoob_delivery_receipt_idempotency; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -35064,10 +36133,10 @@ CREATE UNIQUE INDEX ux_sicoob_delivery_receipt_idempotency ON public.sicoob_deli
 
 
 --
--- Name: ux_sicoob_order_artwork_latest; Type: INDEX; Schema: public; Owner: -
+-- Name: ux_sicoob_order_artwork_latest_scope; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX ux_sicoob_order_artwork_latest ON public.sicoob_order_artwork_versions USING btree (order_id) WHERE is_latest;
+CREATE UNIQUE INDEX ux_sicoob_order_artwork_latest_scope ON public.sicoob_order_artwork_versions USING btree (order_id, COALESCE(sicoob_order_item_id, order_id)) WHERE is_latest;
 
 
 --
@@ -36900,6 +37969,13 @@ CREATE TRIGGER trg_inbound_endpoints_updated_at BEFORE UPDATE ON public.inbound_
 
 
 --
+-- Name: inbound_webhook_events trg_inbound_webhook_events_handler_status; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER trg_inbound_webhook_events_handler_status BEFORE INSERT OR UPDATE OF processed, handler_status ON public.inbound_webhook_events FOR EACH ROW EXECUTE FUNCTION public.inbound_webhook_events_status_do_handler();
+
+
+--
 -- Name: industry_recommendations trg_industry_recommendations_updated_at; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -37877,6 +38953,13 @@ CREATE TRIGGER zzz_guard_quote_personalization_price_attestation BEFORE INSERT O
 --
 
 CREATE TRIGGER zzz_guard_quote_price_attestation BEFORE INSERT OR DELETE OR UPDATE ON public.quotes FOR EACH ROW EXECUTE FUNCTION public.guard_quote_price_attestation();
+
+
+--
+-- Name: quotes zzzz_quote_respects_pa_alcada; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER zzzz_quote_respects_pa_alcada BEFORE INSERT OR UPDATE OF total, status ON public.quotes FOR EACH ROW EXECUTE FUNCTION public.quote_respects_pa_alcada();
 
 
 --
@@ -39352,6 +40435,38 @@ ALTER TABLE ONLY public.sicoob_approval_requests
 
 
 --
+-- Name: sicoob_brand_competences sicoob_brand_competences_cooperative_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sicoob_brand_competences
+    ADD CONSTRAINT sicoob_brand_competences_cooperative_id_fkey FOREIGN KEY (cooperative_id) REFERENCES public.cooperativas(id) ON DELETE CASCADE;
+
+
+--
+-- Name: sicoob_brand_competences sicoob_brand_competences_granted_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sicoob_brand_competences
+    ADD CONSTRAINT sicoob_brand_competences_granted_by_fkey FOREIGN KEY (granted_by) REFERENCES auth.users(id);
+
+
+--
+-- Name: sicoob_brand_competences sicoob_brand_competences_revoked_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sicoob_brand_competences
+    ADD CONSTRAINT sicoob_brand_competences_revoked_by_fkey FOREIGN KEY (revoked_by) REFERENCES auth.users(id);
+
+
+--
+-- Name: sicoob_brand_competences sicoob_brand_competences_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sicoob_brand_competences
+    ADD CONSTRAINT sicoob_brand_competences_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id);
+
+
+--
 -- Name: sicoob_campaigns sicoob_campaigns_cooperativa_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -39573,6 +40688,22 @@ ALTER TABLE ONLY public.sicoob_order_artwork_versions
 
 ALTER TABLE ONLY public.sicoob_order_artwork_versions
     ADD CONSTRAINT sicoob_order_artwork_versions_decided_by_fkey FOREIGN KEY (decided_by) REFERENCES auth.users(id);
+
+
+--
+-- Name: sicoob_order_artwork_versions sicoob_order_artwork_versions_item_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sicoob_order_artwork_versions
+    ADD CONSTRAINT sicoob_order_artwork_versions_item_fkey FOREIGN KEY (sicoob_order_item_id) REFERENCES public.sicoob_order_items(id) ON DELETE RESTRICT;
+
+
+--
+-- Name: sicoob_order_artwork_versions sicoob_order_artwork_versions_mockup_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.sicoob_order_artwork_versions
+    ADD CONSTRAINT sicoob_order_artwork_versions_mockup_fkey FOREIGN KEY (mockup_id) REFERENCES public.generated_mockups(id) ON DELETE SET NULL;
 
 
 --
@@ -42662,6 +43793,13 @@ CREATE POLICY deny_non_service_role ON public.order_duplicate_requests AS RESTRI
 
 
 --
+-- Name: pre_login_ip_checks deny_non_service_role; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY deny_non_service_role ON public.pre_login_ip_checks AS RESTRICTIVE USING (false);
+
+
+--
 -- Name: quote_approval_evidence_keys deny_non_service_role; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -43727,6 +44865,12 @@ ALTER TABLE public.portfolio_items ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.postos_atendimento ENABLE ROW LEVEL SECURITY;
 
 --
+-- Name: pre_login_ip_checks; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.pre_login_ip_checks ENABLE ROW LEVEL SECURITY;
+
+--
 -- Name: price_history; Type: ROW SECURITY; Schema: public; Owner: -
 --
 
@@ -44299,6 +45443,21 @@ ALTER TABLE public.sicoob_approval_worker_dispatches ENABLE ROW LEVEL SECURITY;
 --
 
 CREATE POLICY sicoob_artwork_read_in_order_scope ON public.sicoob_order_artwork_versions FOR SELECT TO authenticated USING (public.sicoob_current_actor_can_read_order(order_id));
+
+
+--
+-- Name: sicoob_brand_competences; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.sicoob_brand_competences ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: sicoob_brand_competences sicoob_brand_competences_read; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY sicoob_brand_competences_read ON public.sicoob_brand_competences FOR SELECT TO authenticated USING (((user_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1
+   FROM public.user_roles ur
+  WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND ((ur.role)::text = ANY (ARRAY['admin'::text, 'dev'::text, 'supervisor'::text])))))));
 
 
 --

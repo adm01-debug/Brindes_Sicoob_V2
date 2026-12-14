@@ -42,9 +42,19 @@ const RESTRICT_LINE = /^\\(?:un)?restrict\b/;
 // as duas linhas ficam fora do baseline.
 const VERSION_HEADER_LINE = /^-- Dumped (?:from database|by pg_dump) version /;
 
-function findPgDump() {
-  // O servidor oficial roda PostgreSQL 17. pg_dump de major anterior aborta com
-  // "server version mismatch"; no PATH do container costuma haver a 16.
+const SERVER_MAJOR_FALLBACK = 17;
+
+function serverMajor(url) {
+  // pg_dump de major anterior ao servidor aborta com "server version mismatch", e o
+  // de major superior muda detalhes do arquivo (ex.: 19 formata funcs de outro jeito),
+  // o que faria o --check acusar divergencia sem mudanca de schema.
+  const result = spawnSync("psql", ["-tAc", "SHOW server_version_num", url], { encoding: "utf8" });
+  const num = Number((result.stdout || "").trim());
+  return Number.isInteger(num) && num > 0 ? Math.floor(num / 10000) : null;
+}
+
+function findPgDump(url) {
+  const wanted = serverMajor(url) ?? SERVER_MAJOR_FALLBACK;
   const base = "/usr/lib/postgresql";
   const versioned = [];
   if (existsSync(base)) {
@@ -54,14 +64,17 @@ function findPgDump() {
       if (existsSync(candidate)) versioned.push({ major: Number(dir), candidate });
     }
   }
-  versioned.sort((a, b) => b.major - a.major);
-  return versioned.length > 0 ? versioned[0].candidate : "pg_dump";
+  const exact = versioned.find((v) => v.major === wanted);
+  if (exact) return exact.candidate;
+  versioned.sort((a, b) => a.major - b.major);
+  const newer = versioned.find((v) => v.major > wanted);
+  return (newer ?? versioned[versioned.length - 1])?.candidate ?? "pg_dump";
 }
 
 function dumpSchema(url) {
   const dir = mkdtempSync(join(tmpdir(), "schema-baseline-"));
   const out = join(dir, "schema.sql");
-  const pgDump = findPgDump();
+  const pgDump = findPgDump(url);
   const args = ["--schema-only", "--no-owner", "--no-privileges"];
   for (const schema of SCHEMAS) args.push(`--schema=${schema}`);
   args.push("-f", out, url);
