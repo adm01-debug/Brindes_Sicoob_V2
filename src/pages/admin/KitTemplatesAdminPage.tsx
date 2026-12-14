@@ -45,6 +45,27 @@ const emptyForm: FormState = {
   tag: '', total_price: 0, is_active: true,
 };
 
+/**
+ * Payload de `kit_templates` para o formulário de metadados.
+ *
+ * Na edição (id presente) itens e personalização são omitidos: o diálogo só
+ * edita metadados, e reenviar vazio apagava o conteúdo do template.
+ */
+export function buildKitTemplatePayload(form: FormState) {
+  return {
+    id: form.id,
+    name: form.name,
+    description: form.description || null,
+    category: form.category || 'Geral',
+    color: form.color,
+    icon: form.icon,
+    tag: form.tag || null,
+    total_price: Number(form.total_price) || 0,
+    is_active: form.is_active,
+    ...(form.id ? {} : { items_data: [], personalization_data: {} }),
+  };
+}
+
 export default function KitTemplatesAdminPage() {
   const { templates, isLoading, upsert, isUpserting, remove, toggleActive } = useAdminKitTemplates();
   const [editing, setEditing] = useState<FormState | null>(null);
@@ -68,19 +89,7 @@ export default function KitTemplatesAdminPage() {
 
   const handleSave = async () => {
     if (!editing) return;
-    await upsert({
-      id: editing.id,
-      name: editing.name,
-      description: editing.description || null,
-      category: editing.category || 'Geral',
-      color: editing.color,
-      icon: editing.icon,
-      tag: editing.tag || null,
-      total_price: Number(editing.total_price) || 0,
-      is_active: editing.is_active,
-      items_data: [],
-      personalization_data: {},
-    });
+    await upsert(buildKitTemplatePayload(editing));
     setEditing(null);
   };
 
