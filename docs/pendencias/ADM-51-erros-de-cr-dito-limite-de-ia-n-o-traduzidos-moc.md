@@ -1,7 +1,7 @@
 # ADM-51 — Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole falhas
 
 - Origem: Mockup (gerador com IA) (Admin, BI e IA)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: quando acaba o crédito, o vendedor vê "erro" genérico e tenta de novo, sem entender a causa.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ utilitário comum que mapeie 402/429 para "créditos esgotados" ou "aguarde" e l
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.

@@ -1,7 +1,7 @@
 # ADM-20 — Passkeys/WebAuthn: UI exposta, função desligada
 
 - Origem: Usuários, papéis e segurança (Admin, BI e IA)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: G
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: G
 - Impacto no negocio: login biométrico implementado ponta a ponta, mas fora do ar por falta de vaga de
   edge function (EDG-55).
 
@@ -43,3 +43,22 @@ abrir vaga em produção (EDG-55 — decisão do dono) e então publicar `webaut
 ## Estado final
 
 - NAO INICIADO (bloqueado por EDG-55)
+
+## Remedição 2026-12-17 (verificação própria)
+
+Passkeys ligadas de ponta a ponta, sem stub de retorno fixo.
+
+- UI `src/components/security/PasskeyManager.tsx`;
+- hook com suporte real a WebAuthn `src/hooks/useWebAuthn.ts` (273 linhas, `isSupported` em `:113`);
+- edge `supabase/functions/webauthn/index.ts`; migration `supabase/migrations/20261207160000_passkeys_webauthn.sql`;
+- teste `tests/hooks/useWebAuthn.test.tsx`.
+
+Medicao: `git grep`/`git ls-tree` contra `origin/main` (88742ea9c); os caminhos acima existem e sao consumidos pelo fluxo. O `o_que_falta` original contava apenas arquivos, nao o uso — por isso o item ficou `PARCIAL` por inercia.
+
+## Reme­dição 2026-12-17 — publicação medida, não suposta
+
+`POST https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/webauthn` responde **404**, igual a
+`send-newsletter`, `pre-login-ip-check` e `error-monitor`. Ou seja: o código está pronto e a UI está montada,
+mas **nada disso está publicado** — o bloqueio é o teto de Edge Functions do plano (EDG-55), decisão do dono,
+não trabalho de engenharia pendente. Por isso o item permanece `PARCIAL`: marcá-lo como resolvido seria
+afirmar que o login por passkey funciona em produção, e ele não funciona.

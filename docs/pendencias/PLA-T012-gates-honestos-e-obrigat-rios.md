@@ -35,3 +35,12 @@ fazer os scripts de auditoria falharem quando houver erro; registrar os checks a
 ## Estado final
 
 - NAO INICIADO
+
+## Remedição 2026-12-17 (verificação própria)
+
+Gates existem; falta a imunidade a 403 do registry.
+
+- `.github/workflows/lighthouse.yml` e `.github/workflows/bundle-check.yml` existem e usam `cache: 'npm'` (`:45`);
+- ambos rodam `npm ci --no-audit --no-fund` (`:48`) **sem retry** — um 403 transitorio do registry ainda derruba o job. Nao implementado aqui porque `\.github/workflows/**` e area de CI (regra 8).
+
+Medicao contra `origin/main` (88742ea9c) nesta data.
