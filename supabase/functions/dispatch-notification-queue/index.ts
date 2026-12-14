@@ -59,6 +59,8 @@ Deno.serve(async (req: Request) => {
 
   const deps: RunnerDeps = {
     resendKey: Deno.env.get("RESEND_API_KEY"),
+    zappUrl: Deno.env.get("ZAPP_NOTIFY_URL"),
+    zappSecret: Deno.env.get("ZAPP_NOTIFY_SECRET"),
     canalAtivo: (canal) => canalAtivo(supabase as unknown as ClienteCanais, canal),
     buscarVencidas: async (limite) => {
       const { data, error } = await supabase
@@ -93,6 +95,15 @@ Deno.serve(async (req: Request) => {
     buscarEmail: async (userId) => {
       const { data } = await supabase.auth.admin.getUserById(userId);
       return data?.user?.email ?? undefined;
+    },
+    buscarWhatsapp: async (userId) => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("phone")
+        .eq("user_id", userId)
+        .maybeSingle();
+      const telefone = (data as { phone?: string | null } | null)?.phone ?? undefined;
+      return telefone?.trim() || undefined;
     },
     inserirNoApp: async (userId, notificacao) => {
       await supabase.from("workspace_notifications").insert({

@@ -85,6 +85,7 @@ function depsFake(overrides: Partial<RunnerDeps> = {}) {
     buscarDigests: async () => [{ id: "d1", user_id: "u1", subject: null, content_data: [{ id: "n2", title: "T2", message: "M2" }] }],
     buscarPreferencias: async () => ({ email_enabled: true }),
     buscarEmail: async () => "user@example.com",
+    buscarWhatsapp: async () => "11999998888",
     inserirNoApp: async () => {},
     marcarAgendada: async (id, status) => { marcas.push(`agendada:${id}:${status}`); },
     marcarDigest: async (id, status) => { marcas.push(`digest:${id}:${status}`); },
@@ -130,8 +131,7 @@ Deno.test("falha do provedor marca como failed e conta falha", async () => {
   assertEquals(marcas.includes("agendada:s1:failed"), true);
 });
 
-Deno.test("DND usa a hora de Brasilia, nao a do servidor (UTC)", () => {
-  const prefs = { dnd_enabled: true, dnd_start: "22:00", dnd_end: "08:00" };
+Deno.test("DND usa a hora de Brasilia, nao a do servidor (UTC)", () => {  const prefs = { dnd_enabled: true, dnd_start: "22:00", dnd_end: "08:00" };
   // 21:00 de Brasilia = 00:00 UTC do dia seguinte.
   assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 0, 0, 0))), false);
   // 22:00 de Brasilia = 01:00 UTC: ja silenciado.
@@ -156,4 +156,133 @@ Deno.test("resumo diario vence as 08:00 de Brasilia", () => {
     new Date(Date.UTC(2026, 11, 1, 1, 0, 0)),
   );
   assertEquals(quando.toISOString(), "2026-12-01T11:00:00.000Z");
+});
+
+// --- Canal WhatsApp (Zapp Web V2) -------------------------------------------
+import { enviarWhatsappNotificacoes, montarTexto } from "./notification-whatsapp.ts";
+
+function captura(): { chamadas: { url: string; init: RequestInit }[]; fetcher: typeof fetch } {
+  const chamadas: { url: string; init: RequestInit }[] = [];
+  const fetcher = ((url: string, init: RequestInit) => {
+    chamadas.push({ url, init });
+    return Promise.resolve(new Response("{}", { status: 200 }));
+  }) as typeof fetch;
+  return { chamadas, fetcher };
+}
+
+Deno.test("whatsapp: texto em formato do WhatsApp, com link quando houver", () => {
+  assertEquals(
+    montarTexto([
+      { id: "1", title: "Pedido aprovado", message: "Sicoob PA-1" },
+      { id: "2", title: "Piloto", message: "Atualizado", action_url: "https://x/1" },
+    ]),
+    "*Pedido aprovado*\nSicoob PA-1\n\n*Piloto*\nAtualizado\nhttps://x/1",
+  );
+});
+
+Deno.test("whatsapp: sem URL ou sem segredo o canal fica desligado (fail-closed)", async () => {
+  const { chamadas, fetcher } = captura();
+  assertEquals(
+    (await enviarWhatsappNotificacoes({ url: undefined, secret: "s" }, "11999998888", [], fetcher)).status,
+    "skipped",
+  );
+  assertEquals(
+    (await enviarWhatsappNotificacoes({ url: "https://zapp-notify", secret: "" }, "11999998888", [], fetcher))
+      .status,
+    "skipped",
+  );
+  assertEquals(chamadas.length, 0);
+});
+
+Deno.test("whatsapp: envia o segredo no header e o telefone no corpo", async () => {
+  const { chamadas, fetcher } = captura();
+  const r = await enviarWhatsappNotificacoes(
+    { url: "https://zapp/functions/v1/zapp-notify", secret: "seg" },
+    "11999998888",
+    [{ id: "1", title: "T", message: "M" }],
+    fetcher,
+  );
+  assertEquals(r.status, "success");
+  assertEquals(chamadas.length, 1);
+  assertEquals((chamadas[0].init.headers as Record<string, string>)["x-zapp-notify-secret"], "seg");
+  const corpo = JSON.parse(String(chamadas[0].init.body));
+  assertEquals(corpo.to, "11999998888");
+  assertEquals(corpo.text, "*T*\nM");
+});
+
+Deno.test("whatsapp: usuario sem telefone nao chama o Zapp", async () => {
+  const { chamadas, fetcher } = captura();
+  const r = await enviarWhatsappNotificacoes(
+    { url: "https://zapp-notify", secret: "seg" },
+    undefined,
+    [{ id: "1", title: "T", message: "M" }],
+    fetcher,
+  );
+  assertEquals(r.status, "skipped");
+  assertEquals(chamadas.length, 0);
+});
+
+Deno.test("fila entrega WhatsApp quando o usuario liga o canal", async () => {
+  const { chamadas, fetcher } = captura();
+  const { deps } = depsFake({
+    zappUrl: "https://zapp/functions/v1/zapp-notify",
+    zappSecret: "seg",
+    buscarPreferencias: async () => ({ email_enabled: false, whatsapp_enabled: true }),
+    fetcher,
+  });
+  const resultado = await processarFila(deps);
+  assertEquals(resultado.falhas, 0);
+  assertEquals(chamadas.length, 2); // agendada + digest
+  assertEquals(chamadas[0].url, "https://zapp/functions/v1/zapp-notify");
+});
+
+Deno.test("fila respeita o Nao Perturbe no WhatsApp e nao cala o sino", async () => {
+  const { chamadas, fetcher } = captura();
+  let noApp = 0;
+  const { deps } = depsFake({
+    zappUrl: "https://zapp-notify",
+    zappSecret: "seg",
+    buscarPreferencias: async () => ({
+      email_enabled: false,
+      whatsapp_enabled: true,
+      dnd_enabled: true,
+      dnd_start: "00:00",
+      dnd_end: "23:59",
+    }),
+    inserirNoApp: async () => { noApp++; },
+    fetcher,
+  });
+  await processarFila(deps);
+  assertEquals(chamadas.length, 0);
+  assertEquals(noApp, 2);
+});
+
+Deno.test("fila nao manda WhatsApp com o canal desligado no catalogo", async () => {
+  const { chamadas, fetcher } = captura();
+  const { deps } = depsFake({
+    zappUrl: "https://zapp-notify",
+    zappSecret: "seg",
+    buscarPreferencias: async () => ({ email_enabled: false, whatsapp_enabled: true }),
+    canalAtivo: async (canal) => canal !== "whatsapp",
+    fetcher,
+  });
+  await processarFila(deps);
+  assertEquals(chamadas.length, 0);
+});
+
+Deno.test("falha do WhatsApp nao reenvia o e-mail que ja saiu", async () => {
+  const { deps, marcas } = depsFake({
+    resendKey: "chave",
+    zappUrl: "https://zapp-notify",
+    zappSecret: "seg",
+    buscarDigests: async () => [],
+    buscarPreferencias: async () => ({ email_enabled: true, whatsapp_enabled: true }),
+    fetcher: ((url: string) =>
+      Promise.resolve(
+        new Response("{}", { status: String(url).includes("zapp") ? 502 : 200 }),
+      )) as typeof fetch,
+  });
+  const resultado = await processarFila(deps);
+  assertEquals(resultado.falhas, 0);
+  assertEquals(marcas.includes("agendada:s1:sent"), true);
 });
