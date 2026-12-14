@@ -400,8 +400,12 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 ### PLC-36  Logging estruturado ausente em 77 Edge Functions legadas
 - Status: PARCIAL
 - Origem do plano: autorizacao-observabilidade-20260922.md (Pendências: "Observabilidade: 78 funções permanecem na exceção legada"); backend-aprovacao-publica-20260922.md (tabela de pendências "Observabilidade das funções legadas"); retomada-mcp-20260922.md:65.
-- Evidência no código: `scripts/check-edge-structured-logging.mjs:29` tem `LEGACY_ALLOWLIST` com **77** funções (snapshot 84 na linha 55).
-- O que falta: migrar as funções restantes para o logger padrão, com `request_id`.
+- Evidência no código: `scripts/check-edge-structured-logging.mjs` tinha `LEGACY_ALLOWLIST` com **77** funções (snapshot defasado em 84).
+- Progresso 2026-12-14: 6 edges migradas para `createStructuredLogger` + `getOrCreateRequestId`
+  (`rate-limit-check`, `ownership-repair`, `ownership-audit`, `external-db-inspect`, `rls-audit`, `validate-access`),
+  removidas da allowlist; o gate agora reporta **67 legadas / 48 instrumentadas** e `SNAPSHOT_SIZE = 69`
+  (o snapshot estava em 75 contra 77 entradas — sobravam vagas para novas exceções).
+- O que falta: migrar as **67 restantes** para o logger padrão, com `request_id`.
 - Impacto no negócio: quando algo falha nessas 77 funções, não há rastro para diagnosticar.
 - Esforço: G
 - Prioridade: P2

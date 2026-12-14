@@ -9,6 +9,8 @@ import { authorize } from "../_shared/authorize.ts";
  *
  * Retorna o resumo da RPC `repair_ownership_orphans` + os logs gravados.
  */
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 
 
@@ -20,6 +22,7 @@ type RepairOrphansResult = {
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const json = criarJson(corsHeaders);
+  const log = createStructuredLogger({ fn: "ownership-repair", requestId: getOrCreateRequestId(req), req });
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
   try {
@@ -55,7 +58,7 @@ Deno.serve(async (req) => {
       _triggered_by_label: triggeredBy,
     }));
     if (rpcErr) {
-      console.error("[ownership-repair] rpc error", rpcErr);
+      log.error("ownership_repair_rpc_failed", { err: rpcErr.message });
       return json({ error: rpcErr.message }, 400);
     }
 
@@ -69,14 +72,15 @@ Deno.serve(async (req) => {
       .gte("created_at", new Date(t0 - 1000).toISOString())
       .order("created_at", { ascending: true });
 
-    console.log(
-      `[ownership-repair] ${dryRun ? "DRY-RUN" : "APPLIED"} in ${Date.now() - t0}ms — ` +
-        `report ${reportId}, totals=${JSON.stringify(result?.totals)}`,
-    );
+    log.info(dryRun ? "ownership_repair_dry_run" : "ownership_repair_applied", {
+      duration_ms: Date.now() - t0,
+      report_id: reportId,
+      totals: result?.totals,
+    });
 
     return json({ ok: true, result, logs: logs ?? [] });
   } catch (e) {
-    console.error("[ownership-repair] uncaught", e);
+    log.error("ownership_repair_uncaught", { err: e });
     return json({ error: (e as Error).message }, 500);
   }
 });

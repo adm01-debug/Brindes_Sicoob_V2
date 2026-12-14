@@ -12,11 +12,14 @@ import { authorize } from "../_shared/authorize.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const json = criarJson(corsHeaders);
+  const log = createStructuredLogger({ fn: "ownership-audit", requestId: getOrCreateRequestId(req), req });
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
   // PLC-38: sonda de liveness com teto alto por IP (check_rate_limit).
@@ -59,7 +62,7 @@ Deno.serve(async (req) => {
       _triggered_by: triggeredBy,
     }));
     if (error) {
-      console.error("[ownership-audit] rpc error", error);
+      log.error("ownership_audit_rpc_failed", { err: (error as { message?: string })?.message });
       return json({ error: "erro_interno" }, 500);
     }
 
@@ -70,14 +73,16 @@ Deno.serve(async (req) => {
       .single();
 
     if (fetchErr) {
-      console.error("[ownership-audit] fetch report error", fetchErr);
+      log.error("ownership_audit_report_fetch_failed", { err: fetchErr });
       return json({ report_id: reportId, warning: "report saved but fetch failed" }, 200);
     }
 
-    console.log(
-      `[ownership-audit] ${triggeredBy} done in ${Date.now() - t0}ms — ` +
-        `${report.total_tables_scanned} tables, ${report.total_issues_found} issues`,
-    );
+    log.info("ownership_audit_done", {
+      duration_ms: Date.now() - t0,
+      triggered_by: triggeredBy,
+      total_tables_scanned: report.total_tables_scanned,
+      total_issues_found: report.total_issues_found,
+    });
 
     return json({
       ok: true,
@@ -97,7 +102,7 @@ Deno.serve(async (req) => {
       rls_coverage: report.rls_coverage ?? [],
     });
   } catch (e) {
-    console.error("[ownership-audit] uncaught", e);
+    log.error("ownership_audit_uncaught", { err: e });
     return json({ error: "erro_interno" }, 500);
   }
 });

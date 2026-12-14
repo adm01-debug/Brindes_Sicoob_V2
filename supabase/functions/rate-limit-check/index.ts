@@ -2,6 +2,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { RATE_LIMIT_ENDPOINTS, interpretRpcResult, rateLimitClientIp, rpcArgs } from './contract.ts';
+import { createStructuredLogger } from '../_shared/structured-logger.ts';
+import { getOrCreateRequestId } from '../_shared/request-id.ts';
 
 const BodySchema = z.object({
   endpoint: z.enum(RATE_LIMIT_ENDPOINTS).default('api'),
@@ -9,6 +11,7 @@ const BodySchema = z.object({
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
+  const log = createStructuredLogger({ fn: 'rate-limit-check', requestId: getOrCreateRequestId(req), req });
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
@@ -40,7 +43,7 @@ Deno.serve(async (req) => {
     const { data, error } = await admin.rpc('check_rate_limit', rpcArgs(endpoint, clientIP));
     if (error) {
       // Fail-open: falha do banco nunca pode travar login/aprovação.
-      console.error('Rate limit RPC error:', error.message);
+      log.error('rate_limit_rpc_failed', { err: error.message });
       return new Response(
         JSON.stringify({ allowed: true, error: 'rate_limit_indisponivel' }),
         { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
@@ -55,7 +58,7 @@ Deno.serve(async (req) => {
     };
 
     if (!decision.allowed) {
-      console.log(`Rate limit exceeded for ${clientIP} on ${endpoint}`);
+      log.warn('rate_limit_exceeded', { endpoint, remaining: 0 });
 
       return new Response(
         JSON.stringify({
@@ -93,7 +96,7 @@ Deno.serve(async (req) => {
       }
     );
   } catch (error: any) {
-    console.error('Rate limit check error:', error);
+    log.error('rate_limit_check_failed', { err: error });
     return new Response(
       JSON.stringify({ allowed: true, error: error.message }),
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
