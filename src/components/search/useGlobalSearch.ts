@@ -166,14 +166,29 @@ function resolveSearchIntent(response: unknown, searchQuery: string): SearchInte
   return candidate.success && candidate.intent ? candidate.intent : fallback;
 }
 
-async function searchByIntent(intent: SearchIntent, searchQuery: string) {
+export async function searchByIntent(intent: SearchIntent, searchQuery: string) {
   const results: SearchResult[] = [];
-  if (intent.type === 'product' || intent.type === 'mixed') {
-    results.push(...(await executeProductSearch(intent, searchQuery)));
-  }
-  if (intent.type === 'client' || intent.type === 'mixed') {
-    results.push(...(await executeClientSearch(intent)));
-  }
+  const wants = (type: SearchResultType) => intent.type === type || intent.type === 'mixed';
+  // Categorias sem dependência entre si: uma ida ao banco por grupo, em paralelo.
+  const others: Promise<SearchResult[]>[] = [];
+  if (wants('quote')) others.push(executeQuoteSearch(intent));
+  if (wants('order')) others.push(executeOrderSearch(intent));
+  if (wants('collection')) others.push(executeCollectionSearch(intent));
+  if (wants('kit')) others.push(executeKitSearch(intent));
+  if (wants('mockup')) others.push(executeMockupSearch(intent));
+  if (wants('art_file')) others.push(executeArtFileSearch(intent));
+  if (wants('reminder')) others.push(executeReminderSearch(intent));
+  if (wants('cart_template')) others.push(executeCartTemplateSearch(intent));
+  if (wants('category')) others.push(executeCategorySearch(intent));
+  if (wants('component')) others.push(executeComponentSearch(intent));
+  if (wants('media')) others.push(executeMediaSearch(intent));
+  if (wants('magic_up')) others.push(executeMagicUpSearch(intent));
+  const [products, clients, ...rest] = await Promise.all([
+    wants('product') ? executeProductSearch(intent, searchQuery) : Promise.resolve([]),
+    wants('client') ? executeClientSearch(intent) : Promise.resolve([]),
+    ...others,
+  ]);
+  results.push(...products, ...clients, ...rest.flat());
   return results;
 }
 
@@ -462,6 +477,298 @@ export async function executeClientSearch(intent: SearchIntent): Promise<SearchR
       subtitle: c.ramo_atividade || 'Empresa',
       type: 'client',
       href: clientDetailPath(c.id),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Termo para busca textual no PostgREST. Vírgula e parêntese fecham o filtro
+ * `.or(...)` e `%` vira curinga: todos são reduzidos a espaço.
+ */
+function textSearchTerm(intent: SearchIntent, searchQuery?: string): string {
+  return (intent.keywords.join(' ') || intent.filters.clientName || intent.originalQuery || searchQuery || '')
+    .replace(/[,()%*]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80);
+}
+
+export async function executeQuoteSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('quotes')
+      .select('id, quote_number, client_name, status, total')
+      .or(`quote_number.ilike.%${term}%,client_name.ilike.%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.quote_number ? `Orçamento ${row.quote_number}` : 'Orçamento',
+      subtitle: [row.client_name, row.status].filter(Boolean).join(' • ') || 'Orçamento',
+      type: 'quote' as const,
+      href: `/orcamentos/${row.id}`,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeOrderSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('sicoob_orders')
+      .select('id, order_number, status')
+      .ilike('order_number', `%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.order_number ? `Pedido ${row.order_number}` : 'Pedido',
+      subtitle: row.status || 'Pedido',
+      type: 'order' as const,
+      href: `/sicoob/pedidos/${row.id}`,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeCollectionSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('collections')
+      .select('id, name, description, is_public')
+      .ilike('name', `%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.name || 'Coleção',
+      subtitle: row.description || (row.is_public ? 'Coleção pública' : 'Coleção'),
+      type: 'collection' as const,
+      href: `/colecoes/${row.id}`,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeKitSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('custom_kits')
+      .select('id, name, status')
+      .ilike('name', `%${term}%`)
+      .order('updated_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.name || 'Kit',
+      subtitle: row.status || 'Kit personalizado',
+      type: 'kit' as const,
+      href: '/meus-kits',
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeMockupSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('generated_mockups')
+      .select('id, product_name, created_at')
+      .ilike('product_name', `%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.product_name || 'Mockup',
+      subtitle: 'Mockup gerado',
+      type: 'mockup' as const,
+      href: '/mockups/historico',
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeArtFileSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('art_file_attachments')
+      .select('id, original_name, quote_id, status')
+      .ilike('original_name', `%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.original_name || 'Arquivo de arte',
+      subtitle: row.status ? `Arte • ${row.status}` : 'Arte',
+      type: 'art_file' as const,
+      // Com orçamento vinculado a arte pertence à tela daquele orçamento.
+      href: row.quote_id ? `/orcamentos/${row.quote_id}` : '/gestor/marketing/artes',
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeReminderSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('follow_up_reminders')
+      .select('id, title, quote_id, scheduled_for, is_completed')
+      .ilike('title', `%${term}%`)
+      .order('scheduled_for', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.title || 'Lembrete',
+      subtitle: row.is_completed ? 'Lembrete concluído' : 'Lembrete de follow-up',
+      type: 'reminder' as const,
+      href: row.quote_id ? `/orcamentos/${row.quote_id}` : '/orcamentos',
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeCartTemplateSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('cart_templates')
+      .select('id, name, description')
+      .ilike('name', `%${term}%`)
+      .order('updated_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.name || 'Template de carrinho',
+      subtitle: row.description || 'Template de carrinho',
+      type: 'cart_template' as const,
+      href: '/carrinhos',
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeCategorySearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('product_categories')
+      .select('id, name, slug')
+      .ilike('name', `%${term}%`)
+      .eq('is_active', true)
+      .is('deleted_at', null)
+      .order('sort_order', { ascending: true })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.name || 'Categoria',
+      subtitle: 'Categoria do catálogo',
+      type: 'category' as const,
+      href: `/produtos?search=${encodeURIComponent(row.name || '')}`,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeComponentSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('product_components')
+      .select('id, component_name, product_id')
+      .ilike('component_name', `%${term}%`)
+      .is('deleted_at', null)
+      .order('sort_order', { ascending: true })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.component_name || 'Componente',
+      subtitle: 'Componente de produto',
+      type: 'component' as const,
+      href: `/produto/${row.product_id}`,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeMediaSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('component_media')
+      .select('id, title, product_id')
+      .ilike('title', `%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.title || 'Mídia',
+      subtitle: 'Mídia do produto',
+      type: 'media' as const,
+      href: `/produto/${row.product_id}`,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function executeMagicUpSearch(intent: SearchIntent): Promise<SearchResult[]> {
+  const term = textSearchTerm(intent);
+  if (term.length < 2) return [];
+  try {
+    const { data, error } = await supabase
+      .from('magic_up_campaigns')
+      .select('id, title, client_name, status')
+      .ilike('title', `%${term}%`)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      title: row.title || 'Campanha Magic Up',
+      subtitle: [row.client_name, row.status].filter(Boolean).join(' • ') || 'Magic Up',
+      type: 'magic_up' as const,
+      href: '/magic-up',
     }));
   } catch {
     return [];
