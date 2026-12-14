@@ -37,10 +37,10 @@ export const CANAIS_CATALOGO: readonly CanalCatalogoUi[] = [
   {
     name: "whatsapp",
     rotulo: "WhatsApp",
-    provedor: "whatsapp_cloud",
-    provedorRotulo: "WhatsApp Cloud API",
-    descricao: "Sem entrega implementada: não há provedor nem credencial configurados.",
-    entregaImplementada: false,
+    provedor: "zapp_web_v2",
+    provedorRotulo: "Zapp Web V2",
+    descricao: "Entrega pelo WhatsApp aos colaboradores que cadastraram um telefone no perfil.",
+    entregaImplementada: true,
   },
   {
     name: "sms",
