@@ -14,6 +14,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { useRBAC } from "@/hooks/useRBAC";
 
 interface Props {
   days: number;
@@ -36,10 +37,11 @@ interface InsightResponse {
   generated_at?: string;
 }
 
-function useMarketInsights(props: Props) {
+function useMarketInsights(props: Props, enabled: boolean) {
   const { toast } = useToast();
   return useQuery({
     queryKey: ["market-intelligence-insights", props.days, props.categoryId, props.supplierId, props.productId],
+    enabled,
     queryFn: async (): Promise<InsightResponse> => {
       const { data, error } = await supabase.functions.invoke("market-intelligence-insights", { body: props });
       if (!error) return data as InsightResponse;
@@ -89,7 +91,12 @@ export function MarketIntelligenceInsightsCard({
   productName,
 }: Props) {
   const props = { days, categoryId, supplierId, productId, categoryName, supplierName, productName };
-  const { data, isLoading, isError } = useMarketInsights(props);
+  // A edge agrega a plataforma inteira com service role: agente recebe 403.
+  // Sem o gate aqui o card só mostraria erro para quem não é supervisor.
+  const { isAdmin } = useRBAC();
+  const { data, isLoading, isError } = useMarketInsights(props, isAdmin);
+
+  if (!isAdmin) return null;
 
   const filterChips = [
     categoryName && `Categoria: ${categoryName}`,

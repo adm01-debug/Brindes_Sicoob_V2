@@ -215,7 +215,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "retry-quote-bitrix-sync": { category: "service", rationale: "pg_cron (dispatch_quote_bitrix_retry, migration 20261212020000) — reenvio automático de orçamentos com sync Bitrix falhado; reinvoca sync-quote-bitrix com o mesmo segredo interno" },
   "trends-insights": { category: "authenticated", rationale: "Insights do BI" },
   "comparison-ai-advisor": { category: "authenticated", rationale: "Conselheiro IA na comparação" },
-  "market-intelligence-insights": { category: "authenticated", rationale: "BI insights" },
+  "market-intelligence-insights": { category: "supervisor", rationale: "BI global: faturamento/pedidos/conversao de toda a plataforma, agregado com service role (ignora RLS) — so supervisor/dev", enforcedBy: "shared-authorize" },
   "bi-copilot": { category: "authenticated", rationale: "BI copilot" },
   "send-transactional-email": { category: "authenticated", rationale: "Envio de e-mail trans (user logado)" },
   "step-up-verify": { category: "authenticated", rationale: "MFA step-up — quem está fazendo" },
