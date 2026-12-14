@@ -71,6 +71,7 @@ jobs:
             inbound-webhook-processor \
             send-notification \
             trends-insights \
+            send-newsletter \
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \

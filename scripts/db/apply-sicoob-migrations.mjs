@@ -976,6 +976,10 @@ const TARGETS = [
     file: "supabase/migrations/20261022230000_repair_migration_ledger_and_harden_search_path.sql",
     sha256: "b7b603513980448ddce917e00aa962519f392773cd1e7498782ef3f63e19f7a8",
   },
+  {
+    file: "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
+    sha256: "d91d9aea964835482ec6af777c02750f55d010d3f1a6416500f32664b0d0fa6a",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
