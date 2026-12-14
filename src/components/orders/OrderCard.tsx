@@ -3,8 +3,7 @@
  */
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Package, Calendar, User, ArrowRight, TrendingUp, Copy, Loader2 } from "lucide-react";
+import { Package, Calendar, User, ArrowRight, TrendingUp } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ORDER_STATUS_LABELS, type OrderRow } from "@/hooks";
@@ -22,48 +21,9 @@ const statusColors: Record<string, string> = {
 interface OrderCardProps {
   order: OrderRow;
   onClick?: () => void;
-  /** Quando informado, exibe a ação "Duplicar pedido" no card. */
-  onDuplicate?: () => void;
-  isDuplicating?: boolean;
 }
 
-/**
- * O card inteiro navega ao ser clicado: sem travar a propagação (clique e
- * teclado), duplicar abriria o pedido de origem em vez de duplicá-lo.
- */
-function BotaoDuplicarPedido({
-  orderNumber,
-  onDuplicate,
-  isDuplicating,
-}: {
-  orderNumber: string;
-  onDuplicate?: () => void;
-  isDuplicating?: boolean;
-}) {
-  if (!onDuplicate) return null;
-  return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      aria-label={`Duplicar pedido #${orderNumber}`}
-      disabled={isDuplicating}
-      onClick={(e) => {
-        e.stopPropagation();
-        onDuplicate();
-      }}
-      onKeyDown={(e) => e.stopPropagation()}
-    >
-      {isDuplicating ? (
-        <Loader2 className="h-4 w-4 animate-spin" />
-      ) : (
-        <Copy className="h-4 w-4" />
-      )}
-    </Button>
-  );
-}
-
-export function OrderCard({ order, onClick, onDuplicate, isDuplicating }: OrderCardProps) {
+export function OrderCard({ order, onClick }: OrderCardProps) {
   const statusLabel = ORDER_STATUS_LABELS[order.status] || order.status.replace('_', ' ');
   const statusColorClass = statusColors[order.status] || "bg-muted text-muted-foreground border-border";
 
@@ -135,11 +95,6 @@ export function OrderCard({ order, onClick, onDuplicate, isDuplicating }: OrderC
             </div>
 
             <div className="flex items-center gap-4">
-              <BotaoDuplicarPedido
-                orderNumber={order.order_number}
-                onDuplicate={onDuplicate}
-                isDuplicating={isDuplicating}
-              />
               <div className="text-right">
                 <p className="text-xs text-muted-foreground font-medium uppercase tracking-tighter">Valor Total</p>
                 <p className="font-bold text-lg text-foreground whitespace-nowrap">

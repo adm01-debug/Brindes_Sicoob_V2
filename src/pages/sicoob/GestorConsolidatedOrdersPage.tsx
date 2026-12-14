@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, CheckCircle2, History, Layers, Loader2, PackageCheck, Truck } from "lucide-react";
+import { AlertCircle, CheckCircle2, Layers, Loader2, PackageCheck, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,8 +20,6 @@ import {
   getDeliveryReceiptIntent,
   validateDeliveryReceiptInput,
 } from "@/lib/sicoob/consolidation-intent";
-import { DeliveryReceiptHistoryDialog } from "@/components/sicoob/DeliveryReceiptHistoryDialog";
-import { DELIVERY_RECEIPT_EVENTS_KEY } from "@/hooks/sicoob/useDeliveryReceiptEvents";
 
 interface Allocation {
   id: string;
@@ -57,8 +55,6 @@ interface EligibleOrder {
   total_amount: number | null;
   postos_atendimento: { nome: string } | null;
 }
-
-const ITEM_SEM_NOME = "Item do pedido";
 
 const statusLabel: Record<string, string> = {
   draft: "Rascunho",
@@ -180,7 +176,6 @@ export default function GestorConsolidatedOrdersPage() {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ["sicoob-consolidations"] }),
       queryClient.invalidateQueries({ queryKey: ["sicoob-orders"] }),
-      queryClient.invalidateQueries({ queryKey: [DELIVERY_RECEIPT_EVENTS_KEY] }),
     ]);
   };
 
@@ -606,7 +601,6 @@ function DestinationCard({ destination, mayReceive, onReceive }: {
   mayReceive: boolean;
   onReceive: (allocation: Allocation, remaining: number) => void;
 }) {
-  const [historyAllocation, setHistoryAllocation] = useState<Allocation | null>(null);
   const destinationProgress = getDestinationProgress(destination);
   const address = getDestinationAddress(destination);
   return (
@@ -625,55 +619,21 @@ function DestinationCard({ destination, mayReceive, onReceive }: {
           return (
             <div key={allocation.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-background p-3 text-sm">
               <div>
-                <div className="font-medium">{allocation.sicoob_order_items?.product_name || ITEM_SEM_NOME}</div>
+                <div className="font-medium">{allocation.sicoob_order_items?.product_name || "Item do pedido"}</div>
                 <div className="text-xs text-muted-foreground">
                   {allocation.received_quantity} recebida(s) · {allocation.damaged_quantity} avariada(s) · {allocation.missing_quantity} faltante(s) · {remaining} pendente(s)
                 </div>
               </div>
-              <AcoesAlocacao
-                allocation={allocation}
-                remaining={remaining}
-                mayReceive={mayReceive}
-                onReceive={onReceive}
-                onHistory={setHistoryAllocation}
-              />
+              {mayReceive && remaining > 0 && (
+                <Button variant="outline" size="sm" onClick={() => onReceive(allocation, remaining)}>
+                  <PackageCheck className="mr-2 h-4 w-4" /> Receber
+                </Button>
+              )}
+              {remaining === 0 && <CheckCircle2 className="h-5 w-5 text-success" aria-label="Item conciliado" />}
             </div>
           );
         })}
       </div>
-      <DeliveryReceiptHistoryDialog
-        allocationId={historyAllocation?.id ?? null}
-        itemName={historyAllocation?.sicoob_order_items?.product_name || ITEM_SEM_NOME}
-        onClose={() => setHistoryAllocation(null)}
-      />
-    </div>
-  );
-}
-
-function AcoesAlocacao({ allocation, remaining, mayReceive, onReceive, onHistory }: {
-  allocation: Allocation;
-  remaining: number;
-  mayReceive: boolean;
-  onReceive: (allocation: Allocation, remaining: number) => void;
-  onHistory: (allocation: Allocation) => void;
-}) {
-  const productName = allocation.sicoob_order_items?.product_name || ITEM_SEM_NOME;
-  return (
-    <div className="flex items-center gap-2">
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-label={`Histórico de recebimento de ${productName}`}
-        onClick={() => onHistory(allocation)}
-      >
-        <History className="mr-2 h-4 w-4" /> Histórico
-      </Button>
-      {mayReceive && remaining > 0 && (
-        <Button variant="outline" size="sm" onClick={() => onReceive(allocation, remaining)}>
-          <PackageCheck className="mr-2 h-4 w-4" /> Receber
-        </Button>
-      )}
-      {remaining === 0 && <CheckCircle2 className="h-5 w-5 text-success" aria-label="Item conciliado" />}
     </div>
   );
 }
