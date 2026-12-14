@@ -13,6 +13,7 @@ import { CatalogStorefrontHero } from '@/components/catalog/CatalogStorefrontHer
 import { FavoritePickerFlow } from '@/components/catalog/FavoritePickerFlow';
 import { useCatalogState } from '@/hooks/useCatalogState';
 import { BannerCarousel } from '@/components/cms/BannerCarousel';
+import { CmsSections } from '@/components/cms/CmsSections';
 import { PortfolioShowcase } from '@/components/cms/PortfolioShowcase';
 import type { ExternalVariantStock } from '@/hooks/useExternalVariantStock';
 
@@ -282,6 +283,7 @@ export default function Index() {
           <div className="animate-fade-in space-y-8">
             <StorefrontHero catalog={catalog} />
             <BannerCarousel />
+            <CmsSections />
             <CatalogSection catalog={catalog} />
             <PortfolioShowcase />
             <HowToBuy />
