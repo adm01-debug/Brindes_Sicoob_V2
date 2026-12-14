@@ -42,6 +42,12 @@ Documento criado para fechar o PLA-T037. Vale para o servidor
   teto do plano de ação e recusa o que excede. Ver `public.validate_sicoob_order_budget`.
 - Nenhuma tela pode gravar `total` ou `discount_amount` divergente dos itens:
   o servidor confere e recusa.
+- A alçada do PA (`pa_budgets.limite_alcada` da competência) vale no servidor já
+  na etapa de orçamento, não só na confirmação do pedido: o gatilho
+  `zzzz_quote_respects_pa_alcada` recusa com 23514 a entrada no fluxo comercial
+  (`pending`, `sent`, `pending_approval`, `pending_singular_approval`) e o
+  aumento de valor de orçamento já enviado. Rascunho não reserva verba; PA sem
+  alçada configurada e `service_role` não são bloqueados (SIC-026).
 
 ## 4. Frete
 

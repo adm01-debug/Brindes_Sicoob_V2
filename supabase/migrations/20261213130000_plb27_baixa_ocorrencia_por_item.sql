@@ -81,10 +81,12 @@ BEGIN
       MESSAGE = format('Quantidade afetada deve ficar entre 1 e %s.', v_item.quantity);
   END IF;
 
-  -- Nao deixa a mesma ocorrencia derrubar mais unidades do que o item tem.
+  -- Nao deixa as ocorrencias do item derrubarem mais unidades do que ele tem.
+  -- A propria ocorrencia fica de fora: reenviar a baixa corrige a quantidade
+  -- dela (ON CONFLICT abaixo) em vez de somar com o valor anterior.
   SELECT COALESCE(sum(quantidade), 0) INTO v_afetado
     FROM public.sicoob_order_item_incident_outcomes
-   WHERE order_item_id = p_order_item_id AND ativo;
+   WHERE order_item_id = p_order_item_id AND ativo AND incident_id <> p_incident_id;
   IF v_afetado + p_quantidade > v_item.quantity THEN
     RAISE EXCEPTION USING ERRCODE = '22023',
       MESSAGE = format('Item ja tem %s de %s unidade(s) baixada(s).', v_afetado, v_item.quantity);

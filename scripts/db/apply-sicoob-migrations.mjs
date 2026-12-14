@@ -984,6 +984,22 @@ const TARGETS = [
     file: "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
     sha256: "d91d9aea964835482ec6af777c02750f55d010d3f1a6416500f32664b0d0fa6a",
   },
+  {
+    file: "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
+    sha256: "11b016559531e79232b10511118f126d7544480258d8fdd1cffaf30d3ae4e907",
+  },
+  {
+    file: "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
+    sha256: "69e72207ddd5514c2df5c7a1c6b1c740f8b67841d1a551c60d20ca05b3067e8b",
+  },
+  {
+    file: "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
+    sha256: "f7dba5c593accbd025b2cd0645fe6cd0c23a47ce19168effa227f548c69a1e4d",
+  },
+  {
+    file: "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
+    sha256: "e31418c1a3ef8bb0319696190f2d7b7bad95a41a1d23044411396ad3ac0ca2c5",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
