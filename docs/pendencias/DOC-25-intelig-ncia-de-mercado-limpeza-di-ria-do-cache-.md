@@ -2,17 +2,15 @@
 
 - Origem: Tema B — docs/FUNCIONALIDADES_E_FERRAMENTAS.md (inventário) (Documentação funcional)
 - Status auditoria: PARCIAL | Prioridade: P3 | Esforco: P
-- Impacto no negocio: resolvido o crescimento sem limite; a validação Zod da entrada continua faltando.
+- Impacto no negocio: a tabela de cache cresce sem limite (custo de banco); entrada sem validação.
 
-## Estado real conferido (09/12/2026)
+## Estado real conferido
 
-PARCIAL. O cron de limpeza está feito — ver `DB-37` (mesmo gap, mesma correção:
-`20261209260000_expurgo_cache_insights_ia.sql`). O schema Zod da entrada de
-`market-intelligence-insights` não foi tocado nesta sessão.
+NAO IMPLEMENTADO
 
 ## O que falta (auditoria)
 
-schema Zod da entrada de `market-intelligence-insights/index.ts`.
+o cron de limpeza e o schema Zod da entrada.
 
 ## Camadas afetadas
 
