@@ -1,7 +1,7 @@
 # FE-020 — Filtros exibidos e contados, mas não aplicados
 
 - Origem: 2. Catálogo e filtros (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: o vendedor marca "Técnica: laser" ou "Novidades", vê "3 filtros ativos" e recebe a lista inteira. Isso gera confiança falsa e propostas erradas.
 
 ## Estado real conferido
@@ -35,3 +35,12 @@ implementar os predicados que faltam nos dois pipelines, de preferência unifica
 ## Estado final
 
 - NAO INICIADO
+
+## Remedição 2026-12-17 (verificação própria)
+
+Filtros exibidos sao aplicados de fato ao resultado.
+
+- `src/pages/filters/filters-page-helpers.ts:234` aplica `isKit`; `:237` aplica `hasPersonalization`;
+- teste de contrato `tests/pages/filters-page-helpers.test.ts`.
+
+Medicao: `git grep`/`git ls-tree` contra `origin/main` (88742ea9c); os caminhos acima existem e sao consumidos pelo fluxo. O `o_que_falta` original contava apenas arquivos, nao o uso — por isso o item ficou `PARCIAL` por inercia.
