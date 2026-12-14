@@ -1,34 +1,107 @@
-# Workflow de Pedidos - Documentação Técnica
+# Workflow de Pedidos — Documentação Técnica
 
-## Workflow Principal (Onda A)
+> Medido em 13/12/2026 contra a `main` e contra o banco de produção.
+> Este documento descreve **dois workflows distintos**. Confundi-los é o erro mais comum aqui,
+> porque os dois arquivos exportam um tipo chamado `OrderStatus` — em idiomas diferentes.
 
-### Status de Pedido
-Os pedidos seguem o fluxo definido em `src/hooks/useOrders.ts`:
-1. **pending**: Aguardando processamento inicial.
-2. **waiting_approval**: Em análise de crédito ou operacional.
-3. **confirmed**: Pagamento e dados validados.
-4. **in_production**: Sendo fabricado/personalizado.
-5. **in_separation**: Em triagem e embalagem.
-6. **in_transit**: Coletado pela transportadora.
-7. **delivered**: Entregue ao destino.
-8. **completed**: Processo finalizado.
-9. **cancelled**: Pedido cancelado.
+## 1. Workflow principal (`public.orders`)
 
-### Regras de Transição
-As transições são validadas tanto no Frontend (`canTransitionTo`) quanto no Banco de Dados (Trigger `tr_validate_main_order_status`).
-Qualquer tentativa de pular etapas (ex: de `pending` para `delivered`) resultará em erro.
+Status em **português**.
 
-## Workflow Sicoob
+| Camada | Arquivo |
+| --- | --- |
+| Regra de transição (fonte única) | `src/constants/orders.ts` (`VALID_TRANSITIONS`, `canTransitionTo`) |
+| Aplicação na escrita | `src/hooks/orders/useOrders.ts` (`validateStatusTransition`) |
+| Aplicação no banco | trigger `tr_validate_main_order_status` → `public.validate_main_order_status_transition()` |
 
-### Status Sicoob
-Localizado em `src/types/sicoob/orders.ts`:
-- **draft** -> **pending** -> **waiting_approval** -> **confirmed** -> **logistic** -> **completed**
-- Suporte a **rejected** (volta para draft/pending) e **cancelled**.
+### Cadeia de status
 
-### Auditoria e Timeline
-Todas as mudanças de status são registradas na tabela `order_audit_events` via triggers, garantindo um histórico imutável para compliance.
-Componentes de UI como `OrderAuditTimeline` consomem estes eventos para exibir a trilha de auditoria.
+```
+rascunho → enviado_gestor → aprovado_gestor → enviado_vendedor
+        → em_producao → em_separacao → em_transporte → entregue → concluido
+```
 
-## Testes
-- Testes unitários para lógica de transição: `src/hooks/useOrders.test.ts` e `src/types/sicoob/orders.test.ts`.
-- Rodar com: `npx vitest run`
+### Tabela de transições permitidas
+
+| De | Para |
+| --- | --- |
+| `rascunho` | `enviado_gestor`, `cancelado` |
+| `enviado_gestor` | `aprovado_gestor`, **`rascunho`**, `cancelado` |
+| `aprovado_gestor` | `enviado_vendedor`, `cancelado` |
+| `enviado_vendedor` | `em_producao`, `cancelado` |
+| `em_producao` | `em_separacao`, `cancelado` |
+| `em_separacao` | `em_transporte`, `cancelado` |
+| `em_transporte` | `entregue`, `cancelado` |
+| `entregue` | `concluido`, `cancelado` |
+| `concluido` | — (terminal) |
+| `cancelado` | — (terminal) |
+
+`enviado_gestor → rascunho` é a **devolução para correção**: é a única transição regressiva do fluxo
+e existe de propósito. Repetir o mesmo status (`atual === próximo`) é sempre aceito, para que um
+`PATCH` que não muda o status não falhe.
+
+Qualquer tentativa de pular etapa — `rascunho → aprovado_gestor`, `enviado_vendedor → entregue` —
+é recusada **nas duas pontas**: o hook lança `Transição de status inválida: de X para Y` antes do
+`UPDATE`, e o trigger levanta a mesma mensagem se a escrita chegar ao banco por outro caminho
+(edge function, SQL manual, RPC).
+
+### Origem do mapa no banco
+
+`supabase/migrations/20260927200207_duplicate_order_atomic.sql` é a definição canônica. As migrations
+anteriores definiam o mapa **em inglês** (`pending`, `waiting_approval`, …), o que tornava impossível
+mover qualquer pedido depois que `orders.status` passou a usar português. A migration de duplicação
+substituiu a função. **Não reintroduza o mapa em inglês**: `tests/constants/order-status-transitions.test.ts`
+compara o mapa do TS com o SQL e falha se as duas pontas divergirem.
+
+## 2. Workflow Sicoob (`public.sicoob_orders`)
+
+Status em **inglês**.
+
+| Camada | Arquivo |
+| --- | --- |
+| Regra de transição (fonte única) | `src/types/sicoob/orders.ts` (`SICOOB_VALID_TRANSITIONS`, `canSicoobTransitionTo`) |
+| Aplicação na escrita | `src/services/sicoob/orderService.ts`, `src/hooks/useSicoobApprovals.ts` |
+| Aplicação no banco | trigger `tr_validate_sicoob_order_status` → `public.validate_order_status_transition()` |
+
+### Cadeia de status
+
+```
+draft → pending → waiting_approval → confirmed → in_production → in_separation
+      → in_transit → delivered → completed
+```
+
+Desvios:
+
+- `waiting_approval` pode ir para `escalated_to_board` (alçada superior), que resolve em `confirmed` ou `rejected`.
+- `confirmed` também aceita `logistic` (fluxo legado, resolve em `completed`).
+- `rejected` volta para `draft` ou `pending` (reenvio após correção).
+- `cancelled` a partir de qualquer status ativo; `completed` e `cancelled` são terminais.
+
+A edição de itens só é permitida em `draft` (`canEditSicoobOrderItems`).
+
+### Origem do mapa no banco
+
+`supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql:102` é a definição canônica;
+`20260922162000_sicoob_workflow_function_acl.sql` ajusta apenas as permissões da função.
+
+## 3. Auditoria e timeline
+
+Ambas as tabelas alimentam uma trilha de auditoria por trigger:
+
+- `orders` → `src/components/orders/OrderAuditTimeline.tsx`, usado por `OrderDetailSheet.tsx` e `OrderDetailPage.tsx`.
+- `sicoob_orders` → `src/components/sicoob/orders/OrderAuditTimeline.tsx`, usado pela página de detalhe Sicoob.
+
+Os eventos são gravados pelo banco, não pela UI: uma mudança de status feita por edge function ou por
+SQL aparece na timeline do mesmo jeito.
+
+## 4. Testes
+
+| O que é verificado | Arquivo |
+| --- | --- |
+| Transições dos dois fluxos + paridade TS ↔ SQL | `tests/constants/order-status-transitions.test.ts` |
+| Filtros e leitura de pedidos | `tests/e2e/orders-module.test.ts` |
+
+Rodar: `npx vitest run tests/constants/order-status-transitions.test.ts`
+
+Não existem `src/hooks/useOrders.test.ts` nem `src/types/sicoob/orders.test.ts` — versões antigas deste
+documento os citavam por engano.

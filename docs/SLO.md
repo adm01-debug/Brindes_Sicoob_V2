@@ -11,13 +11,16 @@ Antes de ler as metas abaixo, saiba o que existe de medicao real:
 | 2. Performance / UI (LCP, INP, CLS, TTFB) | **sim** | `telemetry_events` (`event_type = 'web_vitals'`, ~1.000 amostras/mês). Painel: Admin → Telemetria → *Níveis de serviço medidos* (`ServiceLevelsCard`, hook `useServiceLevels`). Mostra p75/p95 e classifica contra a meta; com menos de 10 amostras diz "sem amostra suficiente" em vez de "bom" |
 | 1. Disponibilidade (uptime das edges) | **não** | `webhook_delivery_metrics` está com 0 linhas; `edge_logs` não existe neste projeto |
 | 2. Performance / API (p95 < 400ms por edge function) | **parcial** | `query_telemetry` (65k linhas) via `get_query_telemetry_p95`, mas é SQL, não edge function |
-| 3. Integridade de preço na conversão | **não** | sem rotina de comparação automatizada rodando |
-| 4. Tempo de resposta a incidente | **parcial** | `bot_detection_log` (28 linhas) e `login_attempts` existem, mas não há cálculo do intervalo detecção→mitigação |
+| 3. Integridade de preço na conversão | **mecanismo sim, número não** | `private.quote_price_attestations` + RPC `register_quote_price_attestation` + 3 triggers `zzz_guard_quote_*_price_attestation` recusam escrita em `quotes`/`quote_items`/`quote_item_personalizations` sem atestação consumida. `quotes` e `quote_items` estão com 0 linhas ⇒ 0% de divergência não pode ser afirmado |
+| 4. Tempo de resposta a incidente | **parcial (cobertura medida)** | Painel Admin → Telemetria → *Segurança medida (SLO 4)* (`SecurityLevelsCard`, hook `useSecurityLevels`) lê `bot_detection_log` + `login_attempts` dos últimos 30 dias: detecções, bloqueios, IPs reincidentes sem bloqueio, taxa de falha de login. **O intervalo detecção→mitigação continua não medido**: `bot_detection_log` não guarda timestamp da ação, só o booleano `blocked` |
 
 Consequência prática: **uptime e error budget não têm número** — qualquer percentual afirmado aqui seria inventado. A lacuna está registrada como DOC-33 no índice de lacunas.
 
 Medição de 30 dias apurada agora (p75 / p95): LCP 5.344 / 5.868 ms · INP 112 / 1.340 ms · TTFB 178 / 433 ms · CLS 0 / 0 ms (n = 12 / 19 / 958 / 19).
 LCP está **acima** da meta de 2,5 s na mediana medida — não é hipótese, é o painel mostrando "acima da meta".
+
+Estado de segurança apurado em 2026-12-15: `bot_detection_log` = 35 detecções, **0 bloqueadas**, 4 IPs (18/11 a 13/12); `login_attempts` últimos 30 dias = 28 tentativas, 6 falhas, nenhum IP com 5+ falhas.
+Leitura: existe detecção automática registrada sem mitigação. O painel abre em *detecção sem mitigação* — a meta de 4 h não fecha enquanto o bloqueio não acontecer.
 
 ## 1. Disponibilidade (Uptime)
 
@@ -43,3 +46,4 @@ LCP está **acima** da meta de 2,5 s na mediana medida — não é hipótese, é
 
 *   **Meta**: Tempo de resposta a incidentes críticos (P0) < 4h.
 *   **SLI**: Timestamp da detecção automática (bot_detection_log) vs timestamp da ação mitigatória.
+    Hoje o log guarda apenas `blocked` (booleano) e `created_at`: **sem timestamp da mitigação não existe intervalo**. O que está medido é a cobertura (quantas detecções viraram bloqueio e quantos IPs reincidentes ficaram sem bloqueio), em `SecurityLevelsCard`.

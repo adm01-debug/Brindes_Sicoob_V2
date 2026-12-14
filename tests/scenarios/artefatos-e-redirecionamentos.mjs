@@ -13,11 +13,27 @@ for (const path of ['https://externo.invalid', '//externo.invalid', '/\\externo.
 test('retorno de login preserva destino interno, busca e fragmento', () => {
   assert.equal(safeInternalPath('/sicoob/pedidos?status=pending#resumo'), '/sicoob/pedidos?status=pending#resumo');
 });
+const stripEsmImports = source => {
+  const kept = [];
+  let dentroDeImport = false;
+  for (const line of source.split('\n')) {
+    if (dentroDeImport) {
+      if (/;\s*$/.test(line)) dentroDeImport = false;
+      continue;
+    }
+    if (/^\s*import\b/.test(line)) {
+      if (!/;\s*$/.test(line)) dentroDeImport = true;
+      continue;
+    }
+    kept.push(line);
+  }
+  return kept.join('\n');
+};
 for (const name of ['migrate-helper', 'cleanup-novelties']) {
   for (const method of ['GET', 'POST', 'DELETE', 'OPTIONS']) {
     test(`${name} responde 410 sem ler credenciais nem acessar rede (${method})`, async () => {
       let handler;
-      vm.runInNewContext(readFileSync(`supabase/functions/${name}/index.ts`, 'utf8'), {
+      vm.runInNewContext(stripEsmImports(readFileSync(`supabase/functions/${name}/index.ts`, 'utf8')), {
         Deno: { serve: fn => { handler = fn; }, env: { get: () => assert.fail('Leitura de segredo indevida') } },
         Response, fetch: () => assert.fail('Rede indevida'),
       });

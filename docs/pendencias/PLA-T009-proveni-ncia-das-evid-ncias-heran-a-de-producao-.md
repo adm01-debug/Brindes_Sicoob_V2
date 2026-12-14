@@ -17,7 +17,7 @@ scripts/qa/test_evidencia.py`, 9/9 passam.
 21 dos 41 simuladores de `scripts/qa/` (todos os que persistem arquivo de evidência com
 `producao_verificada`) já chamam `evidencia.gravar()`. Confirmado por `grep -rln producao_verificada`
 em todo o repositório: só aparece em `evidencia.py`/`test_evidencia.py`, nos 21 simuladores que usam o
-módulo, e em `scripts/revisao/simular-pendencias-2026-09-12.py` (script histórico datado, grava sempre
+módulo, e em `docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py` (script histórico datado, grava sempre
 `False`, sem risco de herança). Os outros 19 simuladores não escrevem arquivo de evidência persistente
 (só imprimem JSON no stdout) — não são afetados pelo defeito que este ticket descreve.
 

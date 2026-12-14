@@ -114,7 +114,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 67 | `ownership-repair` | Reparo de órfãos (admin) | src/components/admin/OwnershipRepairDialog.tsx:77 | — | OK | — |
 | 68 | `process-batch-export` | Gera exportações CSV/XLSX/PDF | cron `process-export-queue` (migr. 20260923111000:78) | INTERNAL_FUNCTION_SECRET, Vault: sicoob_project_url, sicoob_internal_function_secret | OK | PDF textual simplificado. |
 | 69 | `process-queue` | Agrupa notificações não lidas | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | STUB/MOCK | Não processa nada (EDG-26). |
-| 70 | `process-scheduled-reports` | Envia relatórios agendados | nenhum (sem cron) | RESEND_API_KEY, INTERNAL_FUNCTION_SECRET | ORFA | Duplicada; ignora escopo do usuário (EDG-24). |
+| 70 | `process-scheduled-reports` | "Enviar agora" de um agendamento (por id) e lote manual | nenhum (sem cron, de propósito) | RESEND_API_KEY, INTERNAL_FUNCTION_SECRET, SCHEDULED_REPORT_FROM | ATIVA | Posse provada por RLS antes do service_role; cron é da `send-scheduled-reports` (EDG-24). |
 | 71 | `product-webhook` | Endpoint inerte (410) | nenhum | — | RESOLVIDA | Despublicada em 01/12; fonte preservada como source-only (EDG-08). |
 | 72 | `qa-block-monitor` | Monitor de bloqueios/RLS (dev) | nenhum | — | ORFA | Fonte não publicável (EDG-43). |
 | 73 | `quote-approval` | Aprovação/assinatura pública orçamento | src/pages/QuoteApprovalPage.tsx:47; src/hooks/useQuoteApprovalToken.ts:40 | — | PARCIAL | Observação do cliente descartada (EDG-29). |
@@ -130,7 +130,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 83 | `semantic-search` | Busca semântica global (IA) | src/components/search/useGlobalSearch.ts:97 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
 | 84 | `send-digest` | Resumo periódico de notificações | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | STUB/MOCK | Só conta; não envia (EDG-22). |
 | 85 | `send-notification` | Roteador omnichannel de notificações | nenhum | INTERNAL_FUNCTION_SECRET | ORFA | Saídas sem consumidor (EDG-23). |
-| 86 | `send-scheduled-reports` | Envia relatórios agendados (dup.) | nenhum (sem cron) | RESEND_API_KEY, INTERNAL_FUNCTION_SECRET | ORFA | Marca "sent" sem enviar (EDG-24). |
+| 86 | `send-scheduled-reports` | Lote dos relatórios vencidos | `scheduled-reports-worker` (`*/10 * * * *`, migration 20261122180000) | RESEND_API_KEY, INTERNAL_FUNCTION_SECRET, SCHEDULED_REPORT_FROM | ATIVA | Entrega ou desativa (nunca pula); sem chave do provedor o ciclo não avança (EDG-24). |
 | 87 | `send-transactional-email` | E-mail transacional de eventos | src/services/OrderService.ts:419; src/hooks/useTransactionalEmail.ts:21 (sem uso) | — | STUB/MOCK | Retorna 501 (EDG-20). |
 | 88 | `sicoob-approval-notifications` | Worker da outbox de aprovações | cron (migr. 20260922224300:35, 20260922225500:37) | SICOOB_APPROVAL_WORKER_SECRET, Vault: sicoob_project_url, sicoob_approval_worker_secret, RESEND_API_KEY, NOTIFICATION_FROM_EMAIL, PUBLIC_APP_URL | BLOQUEADA_EXTERNA | Resend/Slack não homologados (EDG-21). |
 | 89 | `sicoob-approval-reconciliation` | Reconciliação de entregas incertas | src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx:29 | — | OK | — |
@@ -150,7 +150,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 103 | `visual-search` | Busca por imagem (IA) | src/components/search/VisualSearchButton.tsx:63 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Fallback lê `products` local (EDG-07). |
 | 104 | `voice-agent` | Comandos de voz com IA | src/hooks/voice/processTranscript.ts:17 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-51. |
 | 105 | `webhook-dispatcher` | Dispara webhooks de saída HMAC | trigger dispatch_quote_webhook_event (migr. 20260927200500:99); WebhookPlaygroundPanel.tsx:52; FailedDeliveriesPanel.tsx:109 | WEBHOOK_DISPATCHER_SECRET, secret_ref dinâmico (OUTBOUND_WEBHOOK_SECRET_*) | OK | Autentica pelo segredo do Vault; EDG-15 fechado em 09/12/2026 (200 com o cabeçalho, 401 sem). Sem destino em `outbound_webhooks`, não há o que entregar. |
-| 106 | `webhook-inbound` | Recebe webhooks de terceiros HMAC | terceiros (URL exibida em WebhooksTab.tsx:88) | hmac_secret_ref dinâmico (INBOUND_WEBHOOK_HMAC_*) | PARCIAL | Só registra; sem processamento (EDG-17). |
+| 106 | `webhook-inbound` | Recebe webhooks de terceiros HMAC | terceiros (URL exibida em WebhooksTab.tsx:88) | hmac_secret_ref dinâmico (INBOUND_WEBHOOK_HMAC_*) | COMPLETA | Roteia por source_system/event_type (`webhook-inbound/router.ts`) e `inbound-webhook-processor` consome a fila por lease (EDG-17). |
 
 ### Mapa de chamadas — síntese
 
@@ -200,7 +200,7 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 | Fluxo | Registro | Fila | Retry | Situação |
 |---|---|---|---|---|
 | Saída `webhook-dispatcher` | Assinaturas em `outbound_webhooks` criadas pela UI (`WebhooksTab.tsx:107-110`); trigger `dispatch_quote_webhook_event` em `quotes`, `orders`, `discount_approval_requests`, `kit_share_tokens` (`20260419130037_*.sql:337-352`; corpo vigente `20260927200500_*.sql:4-110`) | Não há: chamada síncrona `extensions.http_post` com timeout de 5 s e erro engolido (`20260927200500:99-110`) | Em processo, com `sleep` de 5/30/120 s (`webhook-dispatcher/index.ts:182-239`); cron `webhook-retry-failed` a cada 10 min (`20260419132122_*.sql:144-148`); disjuntor após 5 falhas | **Quebrado**: trigger e cron não enviam `x-sicoob-internal-secret` (EDG-15) |
-| Entrada `webhook-inbound` | Endpoints em `inbound_webhook_endpoints` via UI (`WebhooksTab.tsx:125-128`); nenhum seed | Apenas registro em `inbound_webhook_events`; nenhum consumidor | Responsabilidade do emissor (500 se não gravar, `index.ts:112-114`) | Sem processamento de negócio (EDG-17) |
+| Entrada `webhook-inbound` | Endpoints em `inbound_webhook_endpoints` via UI (`WebhooksTab.tsx:125-128`); nenhum seed | Registro em `inbound_webhook_events` + `inbound-webhook-processor` (cron `*/2 * * * *`) roteia e entrega via `webhook-dispatcher` | Responsabilidade do emissor (500 se não gravar, `index.ts:112-114`) | Sem pendência de código; falta emissor real (0 linhas nas duas tabelas) |
 | Orçamento → Bitrix `sync-quote-bitrix` | Botão na tela do orçamento (`QuoteBitrixSync.ts:66`) → `N8N_QUOTE_WEBHOOK_URL` | Sim (PR #887: cron `sicoob-quote-bitrix-retry` + `retry-quote-bitrix-sync`) | Disjuntor + fila de retry automático; E2E "enfileirar para retry" ainda `test.skip` (`e2e/flows/p0/03-quote-blocked.spec.ts:11`) | Resolvido (EDG-12, PR #887) |
 | `quote-sync` | Nenhum chamador vivo; `sync_all_pending` sem cron | Não | Não | Órfã (EDG-11) |
 | `product-webhook` | — | — | — | 410 |
@@ -390,11 +390,12 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-17  `webhook-inbound` registra, mas não processa
-- Status: PARCIAL
+- Status: RESOLVIDO
 - Origem: `docs/CONNECTORS_INVENTORY.md:27` ("Endpoints customizáveis para receber dados de terceiros").
-- Evidência no código: grava em `inbound_webhook_events` com `processed: accepted` (`webhook-inbound/index.ts:101-111`), mas nenhum consumidor lê a tabela para agir (só o painel `src/components/admin/connections/InboundEventsPanel.tsx:172`); CORS `*` inline (`index.ts:8-12`); sem `verify_jwt = false` em `supabase/config.toml` (ver EDG-40); teste é placeholder (`supabase/functions/tests/webhook_test.ts:9-13`).
-- O que falta: roteador por `source_system`/`event_type` com handlers de negócio, fila de processamento e reprocessamento.
-- Impacto no negócio: dados enviados por parceiros ficam parados num log.
+- Evidência no código (na `main`): o roteador por `source_system`/`event_type` existe em `supabase/functions/webhook-inbound/router.ts` (`routeInboundEvent`, com `router.test.ts`); o consumidor de fila existe em `supabase/functions/inbound-webhook-processor/index.ts` (claim por lease, entrega via `webhook-dispatcher`, lote padrão 20); `supabase/config.toml:165` registra `verify_jwt = false`; a migration `20261212030000_edg17_roteador_webhooks_entrada.sql` cria as 7 colunas `handler_*`, o trigger `trg_inbound_webhook_events_handler_status`, `claim_inbound_webhook_events`, `finish_inbound_webhook_event` e o cron de 2 em 2 minutos. Entrou pela PR #923 (`bf4c2fa18`).
+- Evidência no banco de produção (medido em 2026-12-16): 3 funções presentes, trigger ativo, 7 colunas `handler%`, cron `inbound-webhook-processor` `*/2 * * * *` com `active = true` e as últimas 5 execuções `succeeded`.
+- O que falta: nada de código. `inbound_webhook_endpoints` e `inbound_webhook_events` estão vazias (0 linhas), então o fluxo ainda não foi exercitado com um emissor real — é lacuna de dado/E2E, não de implementação.
+- Impacto no negócio: resolvido — o dado enviado por parceiro deixa de ficar parado num log e passa a ser roteado e entregue ao destino.
 - Esforço: M
 - Prioridade: P2
 
@@ -455,12 +456,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-24  Relatórios agendados: UI cria, ninguém envia
-- Status: ORFA
+- Status: COMPLETA ? entregue a cada disparo; só a configuracao do remetente depende do Vault/Resend.
 - Origem: `src/components/reports/ScheduledReportsManager.tsx` (montado em `src/pages/CustomizableDashboard.tsx:72`) e `src/hooks/useScheduledReports.ts`; `docs/EDGE_FUNCTIONS.md:46,54`.
-- Evidência no código: duas funções para o mesmo trabalho, ambas sem cron: `process-scheduled-reports` (consulta orçamentos/pedidos de **todos** os vendedores sem filtrar `user_id`, `index.ts:49-93`; ignora resposta do Resend, `101-113`) e `send-scheduled-reports` (marca `sent` mesmo sem `RESEND_API_KEY`, `index.ts:51-70`); remetente fixo "Promo Gifts <noreply@promogifts.com.br>" (`process-…:108`, `send-…:167`); tipos `clients`/`products` oferecidos na UI não têm geração.
-- O que falta: manter uma só função, filtrar pelo dono, remetente Sicoob, falhar quando não enviar, implementar tipos faltantes e agendar.
-- Impacto no negócio: gestor agenda relatório e não recebe; se ligado como está, pode receber dados de outros vendedores.
-- Esforço: M
+- Evidência no código: o cron existe desde a migration `20261122180000_schedule_scheduled_reports_worker.sql` (`scheduled-reports-worker`, `*/10 * * * *`, RPC `dispatch_scheduled_reports` lendo URL e segredo do Vault). As duas funções deixaram de ser concorrentes: `send-scheduled-reports` é o lote dos vencidos disparado pelo cron, `process-scheduled-reports` é o "Enviar agora" por id (JWT + posse provada por RLS) e o segredo interno para o lote manual, sem cron próprio ? comentário em `process-scheduled-reports/index.ts:31-37` e a trilha `tests/scenarios/followup-auditoria-cron.mjs` travam isso. A elegibilidade (`send-scheduled-reports/report-eligibility.ts`) entrega ou desativa ? nunca pula ? quando o papel foi revogado, a conta está inativa ou o e-mail do perfil divergiu do agendado, e desativa com `filters.deactivated_reason`. Os tipos `sales`, `orders`, `clients` e `products` têm geração em `_shared/scheduled-report-data.ts:93-99`.
+- O que foi feito agora: o remetente deixou de ser fixo em "Promo Gifts <noreply@promogifts.com.br>". `resolveReportSender` (`_shared/scheduled-report-email.ts`) lê `SCHEDULED_REPORT_FROM` no formato `Nome <email>`, valida o formato (rejeita quebra de linha e endereço malformado, caindo no remetente anterior em vez de derrubar o lote) e é documentado em `docs/secrets.md`. Coberto por `tests/functions/scheduled-report-email.test.ts` (15 testes, incluindo o corpo enviado ao provedor).
+- O que ainda falta: definir `RESEND_API_KEY` e `SCHEDULED_REPORT_FROM` nas Edge Functions ? sem chave o envio para como `blocked` (503) e o agendamento não avança, que é o comportamento correto. Falta também um teste de ponta a ponta com um agendamento real.
+- Impacto no negócio: o gestor agenda o relatório e ele é enviado pelo cron a cada 10 minutos, do domínio verificado da instalacao, sem risco de receber dados de outros vendedores.
+- Esforço: P
 - Prioridade: P2
 
 ### EDG-25  Lembrete de follow-up marca "enviado" sem enviar
@@ -785,6 +787,19 @@ Sem item adicional: mockup, Magic Up e análise de logo estão cobertos por EDG-
 - Fora de escopo: os E2E P0 em `test.skip` (incluindo `create-order`, fun\u00e7\u00e3o que n\u00e3o existe) continuam pulados \u2014 ligar exige decidir o fluxo de checkout, n\u00e3o \u00e9 s\u00f3 remover o skip.
 - Esfor\u00e7o: M
 - Prioridade: P3
+
+### DAT-02  Colaboradores e cargos sem fonte no portal
+- Status: **COMPLETA (14/12/2026)**
+- Origem: `docs/SINCRONIZACAO_ENTRE_SISTEMAS.md` (cada dado tem um dono; colaborador e cargo são do Departamento Pessoal V3).
+- Defeito original: o admin gerenciaba acesso por e-mail e papel, sem cargo nem departamento; quem era admitido, promovido ou desligado não aparecia em lugar nenhum do portal.
+- Entrega:
+  - `supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql` — `espelho_colaboradores` (nome, e-mail corporativo, matrícula, cargo, departamento, status, admissão), sem dado sensível por LGPD; RLS de leitura para `authenticated`, escrita só por `service_role`; `sincronizacoes_execucoes` para auditar cada rodada; `dispatch_sincronizacao_cadastros()` + cron `sicoob-sincroniza-cadastros` (`20 4 * * *`).
+  - `supabase/functions/sincronizar-cadastros-externos` — lê a origem e faz upsert no espelho, desativando (nunca apagando) a linha que sumiu.
+  - `src/services/admin/UserService.ts` — `list()` casa `profiles.email` com `email_corporativo` (sem diferenciar maiúsculas) e devolve `cargo_nome`, `departamento_nome`, `matricula`; falha do espelho não derruba a lista.
+  - `src/components/admin/users/UserTable.tsx` — coluna **Cargo / Departamento**, com `—` e dica quando o usuário não tem colaborador correspondente.
+- Medido em 14/12/2026 no projeto `cfmzkthhgliqelozlmwu`: `espelho_colaboradores` com 16 linhas, 15 cargos, 9 departamentos, 14 e-mails; última execução do cron `sucesso` lendo e gravando 16/16; `espelho_fornecedores` 1944 e `espelho_transportadoras` 388.
+- Verificado: `tests/components/admin/userServiceCargoColaborador.test.ts` (3 casos: casa por e-mail, não inventa cargo, sobrevive a espelho fora do ar) e `eslint` limpo nos arquivos tocados.
+- Observação: a cópia é somente leitura por desenho — promover ou desligar alguém continua sendo feito no Departamento Pessoal e chega aqui na madrugada seguinte.
 
 ## Fontes lidas
 

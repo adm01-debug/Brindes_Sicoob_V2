@@ -45,12 +45,12 @@ export default function AdvancedSearchPage() {
       <div className="mt-8 rounded-lg border border-border/60 bg-secondary/30 p-4 text-sm text-muted-foreground">
         <p className="flex items-center gap-2 font-medium text-foreground">
           <Search className="h-4 w-4" aria-hidden="true" />
-          Atalhos dispon?veis
+          Atalhos disponíveis
         </p>
         <ul className="mt-2 list-disc pl-5 space-y-1">
           <li><kbd className="rounded border px-1">Ctrl</kbd> + <kbd className="rounded border px-1">K</kbd> abre a busca rápida em qualquer tela.</li>
           <li>O microfone busca por voz (quando o navegador suporta).</li>
-          <li>O ícone de câmera compara uma foto sua com o cat?logo.</li>
+          <li>O ícone de câmera compara uma foto sua com o catálogo.</li>
         </ul>
       </div>
 

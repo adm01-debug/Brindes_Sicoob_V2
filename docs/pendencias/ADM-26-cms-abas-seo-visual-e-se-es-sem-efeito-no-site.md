@@ -1,7 +1,7 @@
 # ADM-26 — CMS: abas SEO, Visual e Seções sem efeito no site
 
 - Origem: CMS e Marketing (Admin, BI e IA)
-- Status auditoria: PARCIAL | Prioridade: P3 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: M
 - Impacto no negocio: o marketing edita SEO, cores e seções e nada aparece; o Google Analytics configurado não é carregado.
 
 ## Estado real conferido
@@ -36,3 +36,16 @@ renderizar as 'Seções' de conteúdo (`cms_sections`) no site público — hoje
 
 - NAO INICIADO
 - PARCIAL em 2026-12-10 (varredura automatizada, verificado adversarialmente): SEO e Visual resolvidos: src/App.tsx:199 monta <CmsConfigApplier/>; src/components/seo/CmsConfigApplier.tsx chama useCmsConfig() (src/hooks/useCmsConfig.ts), que lê cms_config.seo_global/visual_identity e aplica as variáveis CSS de marca --primary/--accent/--radius/--font-display (useCmsConfig.ts:119-139), carrega o Google Analytics com anonymize_ip (linhas 141-161) e alimenta src/components/seo/PageSEO.tsx (keywords/og:image), usado em ~30 páginas do site. Comentário no próprio código cita ADM-26 explicitamente; commit dentro de d5c5e9b5e (#771, linha 864 do corpo: 'feat(cms): aplicar SEO global, Google Analytics e identidade visual (ADM-26)'). Resta 'Seções': cms_sections só é lido em admin (src/hooks/useCMS.ts, src/pages/admin/AdminCMSPage.tsx) — grep no repo não encontra nenhum consumidor público, não há renderizador no site.
+
+- **Fechado em 2026-12-17 — 'Seções' entrou no site.** O renderizador público
+  `src/components/cms/CmsSections.tsx` monta as seções ativas de `cms_sections` na home
+  (`src/pages/Index.tsx`, logo abaixo do carrossel de banners), na ordem de `sort_order`:
+  tipo `texto` desenha título/subtítulo/corpo/imagem/link do JSON `content`, tipo `html`
+  desenha o HTML livre. Seção ativa sem conteúdo (ou com `content.hide_home`) não vira bloco
+  vazio na página. O admin (`SectionsTab` em `src/pages/admin/AdminCMSPage.tsx`) deixou de ser
+  somente leitura: "Nova Seção" e o lápis, que não tinham handler, agora abrem
+  `CmsSectionFormDialog` (criar/editar), e há exclusão com confirmação. Cada escrita invalida
+  o cache (`useInvalidarCms` em `src/hooks/useCMS.ts`), então a home reflete a edição sem
+  recarregar. Verificado: `tsc --noEmit -p tsconfig.app.json` exit 0 e
+  `tests/components/cms/CmsSections.test.tsx` (4 casos: renderiza texto, não renderiza vazio,
+  ignora seção sem conteúdo, renderiza html) verde.

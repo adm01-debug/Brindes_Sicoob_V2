@@ -26,6 +26,32 @@ export function buildScheduledReportIdempotencyKey(scope: string): string {
  */
 export const DUPLICATE_RECEIPT = "duplicate";
 
+/**
+ * Remetente dos relatórios. O domínio precisa estar verificado no provedor, por
+ * isso o valor vem de `SCHEDULED_REPORT_FROM` (formato `Nome <email>`) e não do
+ * código: o projeto é white-label e cada instalação usa o seu domínio. O
+ * fallback mantém o comportamento anterior quando a variável não é definida.
+ */
+const DEFAULT_REPORT_SENDER = "Promo Gifts <noreply@promogifts.com.br>";
+
+// `Deno.env` não existe quando o módulo é carregado pelo vitest (Node), então o
+// teste exercita a mesma leitura pelo `process.env`.
+function envValue(name: string): string | undefined {
+  const deno = (globalThis as { Deno?: { env?: { get(n: string): string | undefined } } }).Deno;
+  if (deno?.env) return deno.env.get(name);
+  return (globalThis as { process?: { env?: Record<string, string | undefined> } })
+    .process?.env?.[name];
+}
+
+export function resolveReportSender(raw = envValue("SCHEDULED_REPORT_FROM")): string {
+  const value = raw?.trim();
+  if (!value) return DEFAULT_REPORT_SENDER;
+  // Só aceita `Nome <email>` ou `email`: qualquer outra coisa faria o provedor
+  // recusar o lote inteiro, e o agendamento voltaria vencido a cada rodada.
+  const invalido = /[\r\n]/.test(value) || !/^(?:[^<>]+<\s*)?[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+>?$/.test(value);
+  return invalido ? DEFAULT_REPORT_SENDER : value;
+}
+
 /** Só confirma o ciclo do agendamento depois que Resend aceita o e-mail e o banco é atualizado. */
 export async function sendScheduledReportEmail(
   input: ReportEmailInput,
@@ -46,7 +72,7 @@ export async function sendScheduledReportEmail(
       "Idempotency-Key": idempotencyKey,
     },
     body: JSON.stringify({
-      from: "Promo Gifts <noreply@promogifts.com.br>",
+      from: resolveReportSender(),
       to: [input.to],
       subject: input.subject,
       html: input.html,

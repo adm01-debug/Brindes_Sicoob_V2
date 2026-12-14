@@ -34,4 +34,5 @@ ensaio manual e automatizado da compra inteira (teclado, zoom 200/400%, leitor d
 
 ## Estado final
 
-- NAO INICIADO
+- PARCIAL em 2026-12-17. Entregue e em main (via #875, commits `152072284` e `a08622e62`): troca de orcamento pelo teclado no carrinho (`src/components/cart/CartHeaderButton.tsx`), correcao da rolagem horizontal de 39 px em 320 px (`src/components/layout/Header.tsx`) e cobertura em `tests/components/cart/cart-header-scroll.test.tsx` + `e2e/carrinho-320px-teclado.spec.ts`.
+- Falta: zoom 200/400%, leitor de tela e ensaio em aparelho real.

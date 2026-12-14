@@ -1,12 +1,36 @@
 # PLC-24 — Paridade GitHub × banco: 491 divergências históricas de migrations
 
 - Origem: C. Banco de dados e paridade GitHub × Supabase (Planos de melhorias e correções)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: G
+- Status auditoria: BLOQUEADA_DECISAO | Prioridade: P1 | Esforco: G
 - Impacto no negocio: ninguém consegue reconstruir o banco a partir do Git; uma recuperação de desastre ou um novo ambiente fica imprevisível.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**Medido em 13/12/2026 (remedição sobre a `main` com as 9 PRs recém-mergeadas).** Paridade real:
+**270 versões no ledger × 767 arquivos** no repositório. Pelo pooler `aws-0-us-east-1`, o manifesto
+foi regenerado sobre o inventário de produção e classifica os 767 arquivos
+(`aplicada=439`, `nunca-aplicada=238`, `superada=47`, `conflitante=43`), com **0 entradas apontando
+para arquivo inexistente e 0 sha divergente** — a divergência de 14 caminhos que derrubava dois jobs
+da #935 veio do manifesto de 12/12 apontar `supabase/migrations/...` para arquivos que o próprio
+merge da #933 já tinha movido para `supabase/migrations_archive/`, não de arquivo faltando.
+
+A baseline do drift foi refeita sobre o mesmo inventário: o check sai verde com **476 pendências
+conhecidas** (era 489), `0 nova`, `0 resolvida`, `0 resolução inválida`. As 14 regressões a menos são
+exatamente as migrações que entraram no ledger entre 12 e 13/12.
+
+**Medido em 12/12/2026.** Paridade atual: **268 versões no
+ledger × 764 arquivos** no repositório. O `migrations_manifest.json` foi regenerado contra produção
+e classifica os 764 arquivos (`aplicada=447`, `nunca-aplicada=241`, `conflitante=43`, `superada=33`);
+a baseline do drift foi revisada e o check sai verde com **489 pendências conhecidas** (era 509).
+
+Duas entregas de infraestrutura nesta data: o apply por workflow voltou a funcionar (a cláusula c44
+do contrato contava um padrão de nome de policy que as migrations de dezembro não produzem) e o
+`classify-migrations-manifest.mjs` parou de descartar a medição de conflito dos arquivos arquivados
+(`f.archived ? [] : …`), que contradizia o próprio `rotular()` e o teste que trava a intenção
+"a curadoria não apaga a medição".
+
+Falta a revisão semântica objeto a objeto das 460 versões fora do ledger, o corpo das 20 não
+verificadas e o job de `db diff` de schema.
 
 ## O que falta (auditoria)
 
@@ -54,3 +78,12 @@ revisão semântica objeto a objeto das 462 migrations (arquivar as superadas, r
   Vercel; ou autorizar exceção à imutabilidade para neutralizar as migrations conflitantes. Enquanto
   não decidir, `Supabase Preview` continua vermelho sem significar nada — e isso treina a equipe a
   ignorar check vermelho, que é o risco real.
+
+### Remedido em 2026-12-17 — mesma decisao do DB-01
+
+Mesma medicao do DB-01: ledger de producao com **273 versoes** contra 767 arquivos, baseline com
+`finding_count 476` (`local_sem_ledger 447`, `conteudo_nao_verificado 20`, `nome_divergente 9`).
+Nada aqui e corrigivel por codigo enquanto o dono nao decidir manter ou desligar a integracao do
+Supabase no GitHub — a paridade "arquivo a arquivo" so faz sentido se o replay for o caminho de
+publicacao, e ele nao e (`apply-sicoob-migrations.yml` aplica por allowlist com contrato).
+Ver o detalhamento em DB-01.

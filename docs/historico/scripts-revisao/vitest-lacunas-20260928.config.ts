@@ -5,6 +5,6 @@ export default defineConfig({
   resolve: { alias: { '@': path.resolve(__dirname, '../../src') } },
   test: {
     environment: 'jsdom',
-    include: ['scripts/revisao/lacunas-20260928.cenarios.tsx'],
+    include: ['docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx'],
   },
 });

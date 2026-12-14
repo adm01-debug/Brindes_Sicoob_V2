@@ -131,7 +131,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -181,7 +181,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -543,13 +543,13 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
     "diagnostico_em_20260924": "Há contexto de papéis; troca de unidade e preservação de rascunhos ainda precisam de contrato coerente e testes de sessão.",
     "evidencias_alteradas_desde_base_anterior": [
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts"
     ],
@@ -567,7 +567,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -596,7 +596,7 @@
     "diagnostico_em_20260924": "Formulários usam componentes comuns; falha de autosave ainda não chega ao estado de erro do consumidor.",
     "evidencias_alteradas_desde_base_anterior": [
       "docs/execucao/revisao-plano-20260924/checks.json",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts"
     ],
@@ -620,7 +620,7 @@
     "estado_em_20260924": "P",
     "diagnostico_em_20260924": "Falhas explícitas existem em serviços; autosave e previsão de kit ainda ocultam condições de erro em caminhos específicos.",
     "evidencias_alteradas_desde_base_anterior": [
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/hooks/useKitStockForecast.ts"
@@ -824,7 +824,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -1234,13 +1234,13 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
     "diagnostico_em_20260924": "Editor/carrinho existe; rascunho novo compartilhado por chave e preservação completa de campanha/distribuição permanecem lacunas.",
     "evidencias_alteradas_desde_base_anterior": [
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts"
     ],
@@ -1287,7 +1287,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -1326,7 +1326,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -1485,7 +1485,7 @@
       "src/pages/QuoteViewPage.tsx",
       "src/hooks/useDiscountApproval.ts",
       "src/services/QuoteService.ts",
-      "scripts/revisao/simular-status-20260927.py"
+      "docs/historico/scripts-revisao/simular-status-20260927.py"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -1646,7 +1646,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -1865,7 +1865,7 @@
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts",
       "src/contexts/AuthContext.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -1875,7 +1875,7 @@
       "docs/execucao/revisao-plano-20260924/simular-conversao-pedido-sicoob.json",
       "docs/execucao/revisao-plano-20260924/simular-documentos-sicoob.json",
       "docs/execucao/revisao-plano-20260924/simular-outbox-aprovacao.json",
-      "scripts/revisao/rascunhos-20260924.cenarios.tsx",
+      "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
       "src/components/quotes/QuoteAutoSave.tsx",
       "src/hooks/useAutoSave.ts"
     ],
@@ -1957,7 +1957,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -2611,7 +2611,7 @@
     "evidencias": [
       "src/services/QuoteService.ts",
       "supabase/migrations/20260927110000_bulk_quote_status_atomic.sql",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",
@@ -5111,7 +5111,7 @@
     "evidencias": [
       "src/services/sicoob/logisticsReportService.ts",
       "src/pages/sicoob/LogisticsReportPage.tsx",
-      "scripts/revisao/lacunas-20260927.cenarios.tsx"
+      "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
     ],
     "conclusao_integral_certificada": false,
     "estado_em_20260924": "P",

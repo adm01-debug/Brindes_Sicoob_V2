@@ -2,7 +2,7 @@
 // --------------------------------------------------------------
 // PLC-48 / DOC-13 / FE-161 / ADM-20: servidor do login por passkey.
 //
-// Antes desta fun??o o login biom?trico era s? aparencia: useWebAuthn devolvia
+// Antes desta função o login biométrico era s? aparência: useWebAuthn devolvia
 // valores fixos, nao existia tabela aplicada em producao e nenhuma rota emitia
 // desafio. Aqui ficam as 4 operacoes que o navegador precisa:
 //

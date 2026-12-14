@@ -1,7 +1,7 @@
 # PLA-T097 — Reconciliar e publicar candidato de release
 
 - Origem: Fase 10 — Experiência, segurança e lançamento (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: BLOQUEADA_EXTERNA | Prioridade: P1 | Esforco: P
 - Impacto no negocio: não há "versão oficial" pronta para decisão de lançamento.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ manifesto final com ledger, Edge, artefato e domínio conferidos.
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `BLOQUEADA_EXTERNA`, veredito `ABERTO`.

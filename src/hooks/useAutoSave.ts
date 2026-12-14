@@ -86,23 +86,69 @@ export function descartarRascunho(key: string, data: unknown): void {
   }
 }
 
-function parseStoredAutoSave<T>(value: string): T | null {
-  const parsed: unknown = JSON.parse(value);
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return parsed as T;
+/**
+ * Por que um rascunho guardado não pode ser restaurado.
+ *
+ * `futuro` é o rascunho de uma versão mais nova do app: pode ter campos que
+ * este código não conhece, então ele não é restaurado nem apagado — apagar
+ * destruiria o trabalho de quem está com a aba nova aberta.
+ */
+type LeituraDeRascunho<T> =
+  | { estado: 'ok'; data: T }
+  | { estado: 'vencido' | 'ilegivel' | 'futuro' };
 
-  const candidate = parsed as Partial<StoredAutoSave<T>>;
-  if (
-    candidate.version !== AUTO_SAVE_VERSION ||
-    typeof candidate.savedAt !== 'string' ||
-    !('data' in candidate)
-  ) {
-    // Compatibilidade com rascunhos gravados antes do envelope versionado.
-    return parsed as T;
+function ehObjeto(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** Envelope completo de uma versão mais nova do app. */
+function ehEnvelopeDeVersaoFutura(value: unknown): boolean {
+  return (
+    ehObjeto(value) &&
+    typeof value.version === 'number' &&
+    value.version > AUTO_SAVE_VERSION &&
+    typeof value.savedAt === 'string' &&
+    'data' in value
+  );
+}
+
+/** Envelope desta versão; fora disso, o que pode existir é rascunho legado (data cru). */
+function ehEnvelopeVersionado(value: unknown): value is StoredAutoSave<unknown> {
+  return (
+    ehObjeto(value) &&
+    value.version === AUTO_SAVE_VERSION &&
+    typeof value.savedAt === 'string' &&
+    'data' in value
+  );
+}
+
+/** `null` quando o envelope ainda vale a pena ser restaurado. */
+function estadoDoEnvelope(envelope: StoredAutoSave<unknown>): 'vencido' | 'ilegivel' | null {
+  const savedAt = Date.parse(envelope.savedAt);
+  if (!Number.isFinite(savedAt)) return 'ilegivel';
+  return Date.now() - savedAt > AUTO_SAVE_RETENTION_MS ? 'vencido' : null;
+}
+
+function lerRascunho<T>(value: string): LeituraDeRascunho<T> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    return { estado: 'ilegivel' };
   }
+  if (ehEnvelopeDeVersaoFutura(parsed)) return { estado: 'futuro' };
+  // Compatibilidade com rascunhos gravados antes do envelope versionado.
+  if (!ehEnvelopeVersionado(parsed)) return { estado: 'ok', data: parsed as T };
+  const estado = estadoDoEnvelope(parsed);
+  return estado ? { estado } : { estado: 'ok', data: parsed.data as T };
+}
 
-  const savedAt = Date.parse(candidate.savedAt);
-  if (!Number.isFinite(savedAt) || Date.now() - savedAt > AUTO_SAVE_RETENTION_MS) return null;
-  return candidate.data as T;
+function removerRascunho(key: string): void {
+  try {
+    localStorage.removeItem(`autosave_${key}`);
+  } catch {
+    // Armazenamento bloqueado: nada a apagar.
+  }
 }
 
 interface AutoSaveOptions<T> {
@@ -295,11 +341,15 @@ function useRestoreDraft<T>(key: string, storageSnapshot: { current: string | nu
     const saved = readStoredValue(key);
     storageSnapshot.current = saved;
     if (!saved) return null;
-    try {
-      return parseStoredAutoSave<T>(saved);
-    } catch {
-      return null;
+    const leitura = lerRascunho<T>(saved);
+    if (leitura.estado === 'ok') return leitura.data;
+    // Vencido ou ilegivel nunca mais sera restaurado: sai do armazenamento para
+    // nao voltar a ser lido a cada abertura.
+    if (leitura.estado !== 'futuro') {
+      removerRascunho(key);
+      storageSnapshot.current = null;
     }
+    return null;
   }, [key, storageSnapshot]);
 }
 

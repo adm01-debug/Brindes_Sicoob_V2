@@ -1,0 +1,12 @@
+rota,registrada_em,categoria,evidencia,destino
+/dev/challenge-examples,src/routes/config/admin.ts:138,D,DevChallengeExamplesPage.tsx:16-18 — doc interativa com payloads inválidos de propósito; route-matrix.ts:158,só relatório
+/sicoob/qa/preflight,src/routes/config/dev.ts:9,B,"alias de /admin/qa/preflight, linkado em SidebarReorganized.tsx:416",só relatório
+/admin/validade-precos,src/routes/config/dev.ts:80,A,,LIGADO na PR #1005 (PriceFreshnessThresholdEditor.tsx:162)
+/approve/:token,src/routes/config/public.ts:45,B,"alias de /proposta/:token (QuoteApprovalLinkCard.tsx:93), mesmo componente QuoteApprovalPage",só relatório
+/dossie/:token,src/routes/config/public.ts:61,FALSO_POSITIVO,gerado em src/components/bi/ShareDossierButton.tsx:24,tem link
+/public/colecao/:token,src/routes/config/public.ts:73,B,alias de /colecao-publica/:token (ShareCollectionDialog.tsx:43),só relatório
+/public/orcamento/:token/aprovacao,src/routes/config/public.ts:77,B,alias de /proposta/:token (QuoteApprovalLinkCard.tsx:93),só relatório
+/public/kit/:token,src/routes/config/public.ts:81,B,alias de /kit/:token (KitShareLinkDialog.tsx:178),só relatório
+/public/comparativo/:token,src/routes/config/public.ts:85,B,alias de /comparar-publica/:token (ShareComparisonDialog.tsx:59),só relatório
+/public/dossie/:token,src/routes/config/public.ts:89,B,alias de /dossie/:token (ShareDossierButton.tsx:24),só relatório
+/public/favoritos/:token,src/routes/config/public.ts:93,B,alias de /lista-publica/:token (ShareListDialog.tsx:26),só relatório

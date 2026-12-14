@@ -1,7 +1,7 @@
 # DB-43 — IDs do `pg_net` reciclados colidem com a constraint global da outbox
 
 - Origem: Cron/jobs (Banco e migrations)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: execuções do worker de aprovações falham e a correlação histórica de respostas fica ambígua.
 
 ## Estado real conferido

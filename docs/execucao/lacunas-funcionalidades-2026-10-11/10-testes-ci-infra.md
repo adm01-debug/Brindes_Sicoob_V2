@@ -416,11 +416,15 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Prioridade: P2
 
 ### QA-37  Gitleaks: checklist de rotação e evidência em aberto
-- Status: PARCIAL
+- Status: COMPLETA (2026-12-14) — resta um item que depende de humano nomeado, não de código.
 - Origem: `docs/RUNBOOKS/CREDENTIAL_ROTATION.md:141-150` (checklist de fechamento); `plano-workflows…:94,159,162` (etapas 37, 86 e 90)
-- Evidência: o Gitleaks roda em PR, na `main` e semanalmente (`security.yml:27-44`), com triagem dos JWT `anon` documentada (`CREDENTIAL_ROTATION.md:36-41`). Mas `.gitleaksignore` tem 47 fingerprints (inclusive `.env:jwt`, `.env.production:jwt` e `src/integrations/supabase/client.ts:jwt`), todos os itens do checklist estão `[ ]`, e não há `--redact` nem resumo (etapa 86).
-- O que falta: registrar a evidência de rotação, que hoje só tem calendário, e ativar a redação nos logs.
-- Impacto no negócio: risco residual baixo, mas a prova de higiene de credenciais está incompleta para auditoria externa.
+- Evidência do defeito: todos os itens do checklist estavam `[ ]`, o calendário só registrava "revisão de presença em 07/10/2026" sem prova de data real, e o item dava a redação como ausente.
+- Entrega:
+  - **Redação já existia — verificado, não presumido.** O `dist/index.js` da `gitleaks-action` v3 chama a CLI com `detect --redact -v --exit-code=2 --report-format=sarif`, então log e SARIF saem mascarados. O item "ativar a redação" estava desatualizado; o checklist passa a apontar a prova.
+  - **Evidência medida.** `docs/RUNBOOKS/CREDENTIAL_ROTATION.md` ganhou a seção "Evidência medida — 14/12/2026" com a data em que cada credencial foi gravada, obtida por `gh secret list --json name,updatedAt` e `select name, created_at, updated_at from vault.secrets` — 20 secrets do repositório e 4 do Vault, somente datas e nomes.
+  - A tabela mostra o que vence primeiro: `SUPABASE_SERVICE_ROLE_KEY` e `SUPABASE_DB_URL` (28/09/2026) e os segredos do Vault de 23/09 e 28/09/2026, todos com rotação máxima em 05/04/2027.
+- O que continua aberto (não é código): data da última troca da senha do PostgreSQL (o banco não expõe), secrets de Edge Function (não enumeráveis sem Management API token → **NÃO VERIFICADO**) e o responsável nominal pela troca.
+- Impacto no negócio: a prova de higiene de credenciais passa a ter data e fonte, sustentando auditoria externa.
 - Esforço: P
 - Prioridade: P3
 
@@ -573,16 +577,16 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Esforço: P
 - Prioridade: P1
 
-### QA-52  Cerca de 20 scripts utilitários órfãos e o diretório `scripts/revisao/` histórico
+### QA-52  Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` histórico
 - Status: PARCIAL (2026-12-07)
 - Origem: os próprios scripts; `docs/OBSERVABILITY.md:121` (gate de Request-Id, ver QA-63)
-- Evidência (sem consumidor em npm, workflows, husky, outros scripts ou testes): `scripts/api_map.cjs`, `generate_api_map.js`, `audit-technical-rls.sql`, `check-edge-functions-health.mjs`, `check-search-imports.mjs`, `check-sicoob-hardcoded-colors.mjs`, `compare-edge-functions.mjs`, `fix-edge-cors-allowlist.mjs`, `migrate-edge-cors-allowlist.mjs`, `generate-routes-map.mjs`, `md-to-pdf-stub.mjs` (stub), `triage-edge-typecheck.mjs` com `typecheck-edge-functions.mjs`, `validate-docs-consistency.mjs`, `validate-lovable-sync-target.mjs`, `validate-wcag-colors.mjs`, `check_tables.js` e `db/compare-types-api.mjs`. Em `scripts/revisao/` há 18 arquivos (geradores Python, `*.cenarios.tsx`, `vitest-*.config.ts`) citados só em `docs/execucao/*`.
+- Evidência (sem consumidor em npm, workflows, husky, outros scripts ou testes): `scripts/api_map.cjs`, `generate_api_map.js`, `audit-technical-rls.sql`, `check-edge-functions-health.mjs`, `check-search-imports.mjs`, `check-sicoob-hardcoded-colors.mjs`, `compare-edge-functions.mjs`, `fix-edge-cors-allowlist.mjs`, `migrate-edge-cors-allowlist.mjs`, `generate-routes-map.mjs`, `md-to-pdf-stub.mjs` (stub), `triage-edge-typecheck.mjs` com `typecheck-edge-functions.mjs`, `validate-docs-consistency.mjs`, `validate-lovable-sync-target.mjs`, `validate-wcag-colors.mjs`, `check_tables.js` e `db/compare-types-api.mjs`. Em `docs/historico/scripts-revisao/` há 18 arquivos (geradores Python, `*.cenarios.tsx`, `vitest-*.config.ts`) citados só em `docs/execucao/*`.
 - O que falta: ligar os úteis (cores WCAG, saúde das funções, consistência de documentação) e arquivar o resto.
 - Impacto no negócio: ferramentas pagas em horas de desenvolvimento não protegem nada.
 - **Progresso em 2026-12-07:** `check-search-imports.mjs`, `check-sicoob-hardcoded-colors.mjs` e `generate-routes-map.mjs` já estavam religados por agente anterior (`check:search-imports`, `check:sicoob-colors`, `check:routes-map`). Nesta rodada foram religados três gates que estavam sem consumidor: `check:wcag-colors` (`scripts/validate-wcag-colors.mjs`), `check:docs-consistency` (`scripts/validate-docs-consistency.mjs`) e `check:edge-health` (`scripts/check-edge-functions-health.mjs`, manual — exige `VITE_SUPABASE_URL` e `SUPABASE_ANON_KEY`).
 - **Achado real ao religar o WCAG:** `npm run check:wcag-colors` sai com código 1 — par `brand vs background` no modo light mede **2.67:1**, abaixo do mínimo 4.5:1 do AA (os outros 8 pares passam, dark mode incluso). O gate estava órfão justamente por mascarar essa reprovação. Corrigir exige decisão de design sobre o tom da marca, registrada em "Próximos passos" do relatório da sessão.
 - `npm run check:docs-consistency` sai com código 0 (5 rotas críticas conferidas), então já pode entrar no CI.
-- **Não religados (com motivo):** `compare-edge-functions.mjs` e `triage-edge-typecheck.mjs`/`typecheck-edge-functions.mjs` foram superados por `check:edge-publicado`, `check:edge-publicado:gate` e pelo gate de typecheck de edge do CI; `fix-edge-cors-allowlist.mjs`/`migrate-edge-cors-allowlist.mjs` eram scripts de migração one-shot já aplicados (allowlist zerada em SIC-047); `validate-lovable-sync-target.mjs`, `md-to-pdf-stub.mjs`, `api_map.cjs`, `generate_api_map.js`, `check_tables.js`, `audit-technical-rls.sql` e `db/compare-types-api.mjs` são utilitários históricos/exploratórios sem uso no fluxo atual; `scripts/revisao/` são 18 geradores Python de análise histórica citados só em `docs/execucao/*`.
+- **Não religados (com motivo):** `compare-edge-functions.mjs` e `triage-edge-typecheck.mjs`/`typecheck-edge-functions.mjs` foram superados por `check:edge-publicado`, `check:edge-publicado:gate` e pelo gate de typecheck de edge do CI; `fix-edge-cors-allowlist.mjs`/`migrate-edge-cors-allowlist.mjs` eram scripts de migração one-shot já aplicados (allowlist zerada em SIC-047); `validate-lovable-sync-target.mjs`, `md-to-pdf-stub.mjs`, `api_map.cjs`, `generate_api_map.js`, `check_tables.js`, `audit-technical-rls.sql` e `db/compare-types-api.mjs` são utilitários históricos/exploratórios sem uso no fluxo atual; `docs/historico/scripts-revisao/` são 18 geradores Python de análise histórica citados só em `docs/execucao/*`.
 - **Nenhum arquivo removido** — a instrução do dono é preservar trabalho de outro agente; os não religados ficam registrados como reserva histórica.
 - Esforço: P
 - Prioridade: P3
@@ -718,11 +722,19 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P1
 
 ### QA-66  Alegações de DR não verificadas (PITR, versionamento de buckets, replicação)
-- Status: BLOQUEADA_EXTERNA
+- Status: PARCIAL — alegacoes agora medidas; resta a janela do PITR no painel
 - Origem: `docs/DR.md:14-20`
-- Evidência: o documento afirma "PITR ativos para os últimos 7 dias" (`:16`), "Versioning ativo em buckets" (`:19`) e "Replicação regional automática" (`:20`). O PITR é um complemento pago do Supabase e não há captura de tela ou consulta que comprove (Etapa 5, `plano-reconciliacao…:120`, `[ ] PITR confirmado ativo`). O Supabase Storage não oferece versionamento nativo, então a alegação provavelmente está incorreta. Não foi possível consultar o projeto nesta sessão (Management API 401).
-- O que falta: confirmação no painel do Supabase (custo e plano) e a correção do `DR.md`.
-- Impacto no negócio: a diretoria pode contar com uma proteção de dados que não foi contratada.
+- Evidência (medida em 2026-12-14, `node scripts/db/check-dr-claims.mjs` → exit 1):
+  - **Versionamento de buckets: CONTRADITA** — `storage.buckets.versioning_status` é `DISABLED` nos **14 buckets**.
+  - **Replicação regional: CONTRADITA** — `pg_stat_replication` = 0 e `pg_subscription` = 0.
+  - **PITR: INDETERMINADA** — o mecanismo existe (`archive_mode=on`, `archive_command=/usr/bin/admin-mgr wal-push`, `48.752` WAL arquivados, `75` falhas com último fail em 2026-10-31), mas a janela de 7 dias e o addon só aparecem na Management API. O token `sbp_` do arquivo de credenciais responde `401 Invalid access token` (rotacionado ou revogado), então a confirmação continua no painel.
+- O que foi entregue:
+  - `scripts/db/dr-claims.lib.mjs` — regra pura que classifica cada alegação em `CONFIRMADA`/`CONTRADITA`/`INDETERMINADA`.
+  - `scripts/db/check-dr-claims.mjs` — mede `pg_settings`, `pg_stat_archiver`, `storage.buckets` e `pg_stat_replication`/`pg_subscription`; sai 1 quando o documento contradiz o banco (2 se faltar `SUPABASE_DB_URL`).
+  - `tests/scripts/check-dr-claims.test.ts` — 9 casos.
+  - `docs/DR.md` §2 corrigido: versionamento e replicação deixaram de ser afirmados como existentes; nova §2.1 com a tabela medida e o comando; §3-A registra que não há failover; §5 traz o `update` para ligar versionamento nos 5 buckets de documento/arte, com o custo declarado.
+- O que falta: confirmar o addon de PITR e a janela de retenção no painel (custo/plano); decidir se liga o versionamento (§5).
+- Impacto no negócio: a diretoria não conta mais com duas proteções que não existiam; o versionamento passou a ser uma decisão de custo explícita em vez de uma frase no documento.
 - Esforço: P
 - Prioridade: P1
 

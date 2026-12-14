@@ -154,14 +154,20 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-11 — Rotas administrativas sem ponto de entrada
-- Status: ORFA
+- Status: COMPLETA
 - Origem: `src/routes/config/dev.ts`, `admin.ts` e `App.tsx:122-124`.
 - Evidência no código: estas rotas só aparecem no próprio `PageSEO` e não têm nenhum link, item de menu ou spotlight: `/admin/performance`, `/admin/rate-limit`, `/admin/login-attempts`, `/admin/consumo-ia`, `/admin/rls-denials`, `/admin/auditoria-propriedade`, `/admin/seguranca/chaves`, `/admin/seguranca/migracao-papeis`, `/admin/validade-precos`, `/status`, `/external-db-test`, `/admin/limites-desconto`, `/admin/permissoes`, `/admin/roles` (`/admin/role-permissoes` só via RolesPage), `/admin/video-variantes`, `/admin/kit-templates`, `/admin/design-system/colors`, `/admin/saude-testes`, `/sicoob/qa/preflight`, `/mockups/historico`. Além disso, `PriceFreshnessSettings.tsx:8` declara "protegida por AdminRoute", mas está em `dev.ts:68` (`DevRoute`), então admin sem papel dev não acessa.
 - O que falta: incluir no menu (por exemplo um hub "Segurança"/"Operação") ou remover; alinhar o guard de `/admin/validade-precos`.
 - Impacto no negócio: ferramentas prontas (consumo de IA, limites de desconto, templates de kit, vídeos por variante) ficam invisíveis.
 - Esforço: P
 - Prioridade: P2
-
+- Estado final, verificado no código:
+  - Menu: as 19 rotas do bloco têm item na sidebar (`grep -c "href: '<rota>'" src/components/layout/SidebarReorganized.tsx` devolve 1 para todas), exceto `/sicoob/qa/preflight`. O item que faltava, "Validade de preços", chegou pela PR #1009 (grupo Cadastros).
+  - `/sicoob/qa/preflight` é alias legado da mesma `PreflightPage` de `/admin/qa/preflight` (`src/routes/config/dev.ts:9` e `:56`); o menu aponta para a rota canônica ("QA Pré-flight", `devOnly`), então duplicar o item seria dois links para a mesma tela.
+  - Guard: `/admin/validade-precos` saiu de `src/routes/config/dev.ts` (`DevRoute`) e passou a `src/routes/config/admin.ts` (`AdminRoute`). `PriceFreshnessSettings.tsx:8` declara "protegida por AdminRoute" e as policies de `product_price_freshness_overrides` exigem `is_admin()` (`admin`/`dev`/`supervisor`); sob DevRoute o supervisor via o item e recebia acesso negado.
+  - Cópia da lista de rotas técnicas na UI: `/admin/validade-precos` saiu de `DEV_ONLY_ROUTE_PREFIXES` (`src/lib/navigation/restricted-routes.ts`). Sem isso o item novo continuaria invisível para `admin`/`supervisor`, porque `hasRouteAccess` filtra pelo mesmo prefixo antes de olhar a guarda da rota.
+  - `src/lib/rbac/route-matrix.ts` acompanhou (guard `AdminRoute`, `role: admin`, `rlsHelper: is_admin()`) e `inventario/estado/rotas.json` foi atualizado no registro da rota; `tests/lib/rbac/route-matrix-consistency.test.ts` compara as duas fontes.
+  - Verificado em 2026-12-14: `tsc --noEmit -p tsconfig.app.json` sem erro; `vitest run tests/lib/rbac tests/rls/dev-routes-guarded.test.ts tests/sicoob/rbac-routes-integrity.test.ts tests/lib/navigation tests/components/layout/SidebarReorganized.behavior.test.ts` = 8 arquivos / 80 testes passando; `node scripts/automation.mjs doctor --static` = healthy e `automation test` = 106/106.
 ### ADM-12 — Página dedicada de status de conexões substituída
 - Status: RESOLVIDO
 - Origem: `docs/ROUTES.md` (`/admin/conexoes/status` → `AdminConexoesStatusPage`).

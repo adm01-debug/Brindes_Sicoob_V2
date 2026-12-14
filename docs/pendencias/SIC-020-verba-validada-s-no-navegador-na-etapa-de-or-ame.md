@@ -1,7 +1,7 @@
 # SIC-020 — Verba validada só no navegador na etapa de orçamento
 
 - Origem: 3. Verba/orçamento por PA e competência (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: a Singular aprova orçamentos que somam mais que a verba do PA e o bloqueio só aparece depois, na confirmação do pedido.
 
 ## Estado real conferido
@@ -39,3 +39,5 @@ RPC — validar (e, se a política pedir, reservar) a verba em `pending_singular
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`.

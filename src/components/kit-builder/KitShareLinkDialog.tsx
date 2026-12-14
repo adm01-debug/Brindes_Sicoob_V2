@@ -192,6 +192,9 @@ function TokenRow({ token, kitId, onCopy, onRevoke }: TokenRowProps) {
                 <Eye className="h-3 w-3" /> Visualizado
               </Badge>
             )}
+            <Badge variant="outline" className="text-[10px]">
+              {token.snapshot_version ? 'Composição congelada' : 'Composição atual'}
+            </Badge>
             {token.client_name && (
               <span className="text-xs text-muted-foreground truncate">{token.client_name}</span>
             )}

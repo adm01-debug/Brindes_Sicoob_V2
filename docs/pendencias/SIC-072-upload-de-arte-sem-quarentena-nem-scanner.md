@@ -1,7 +1,7 @@
 # SIC-072 — Upload de arte sem quarentena nem scanner
 
 - Origem: 8. Arte/artwork (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: um arquivo malicioso enviado como arte chega a quem aprova e ao fornecedor.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ edge — passar a arte pela ingestão com scanner (finalidade `artwork`).
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `COMPLETA`, veredito `RESOLVIDO`.

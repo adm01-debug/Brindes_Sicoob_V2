@@ -96,6 +96,12 @@ export const navGroups: NavGroup[] = [
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
       {
+        icon: ClipboardCheck,
+        label: 'Gestão de Compras',
+        href: '/gestor/compras',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
+      },
+      {
         icon: Mail,
         label: 'Convites institucionais',
         href: '/gestor/convites',
@@ -144,6 +150,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'sicoob-logistics',
+    tourId: 'group-orders',
     label: 'Operações',
     icon: Truck,
     defaultOpen: true,
@@ -217,6 +224,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'catalog',
+    tourId: 'group-catalog',
     label: 'Catálogo',
     icon: Package,
     defaultOpen: false,
@@ -234,6 +242,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'tools',
+    tourId: 'group-tools',
     label: 'Ferramentas',
     icon: Wrench,
     defaultOpen: false,
@@ -253,6 +262,7 @@ export const navGroups: NavGroup[] = [
   },
   {
     id: 'intelligence',
+    tourId: 'group-insights',
     label: 'Insights',
     icon: Brain,
     defaultOpen: false,
@@ -315,6 +325,7 @@ export const navGroups: NavGroup[] = [
             label: 'Qualidade do catálogo',
             href: '/admin/qualidade-catalogo',
           },
+          { icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
           { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
         ],
@@ -421,7 +432,7 @@ export const navGroups: NavGroup[] = [
         href: '',
         children: [
           { icon: ShieldCheck, label: 'Trilha de auditoria', href: '/admin/auditoria' },
-          { icon: Database, label: 'Evid?ncias', href: '/admin/auditoria/evidencias' },
+          { icon: Database, label: 'Evidências', href: '/admin/auditoria/evidencias' },
           { icon: Database, label: 'Cobertura de RLS', href: '/admin/auditoria/enterprise' },
           {
             icon: ShieldAlert,
@@ -433,7 +444,7 @@ export const navGroups: NavGroup[] = [
       },
       {
         icon: FileText,
-        label: 'Regras de neg?cio',
+        label: 'Regras de negócio',
         href: '',
         children: [
           { icon: DollarSign, label: 'Limites de desconto', href: '/admin/limites-desconto' },
@@ -448,11 +459,11 @@ export const navGroups: NavGroup[] = [
       },
       {
         icon: Users,
-        label: 'Governan?a de acesso',
+        label: 'Governança de acesso',
         href: '',
         children: [
           { icon: Filter, label: 'Permissões', href: '/admin/permissoes' },
-          { icon: ShieldCheck, label: 'Pap?is', href: '/admin/roles' },
+          { icon: ShieldCheck, label: 'Papéis', href: '/admin/roles' },
           { icon: ShieldCheck, label: 'Permissões por papel', href: '/admin/role-permissoes' },
           {
             icon: ShieldCheck,

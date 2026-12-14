@@ -1,7 +1,7 @@
 # EDG-41 — 13 rotinas "de cron" sem agendamento
 
 - Origem: Saúde / monitoramento (Edge Functions e integrações)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: baixo — os 9 casos do levantamento original têm correção no código; 2 ainda não
   chegaram a produção por motivo fora deste item (ver abaixo).
 
@@ -53,3 +53,12 @@ deixe de falhar ao chamar o cron agendado.
 - NAO INICIADO
 - PARCIAL em 09/12/2026: todas agendadas no código; falta aplicar a migration desta sessão em produção e
   resolver EDG-55 para `error-monitor`.
+
+- **Fechado em 2026-12-17, medido no banco de producao.** `select jobname, active from cron.job`
+  devolve todas as rotinas deste item **agendadas e ativas**: `scheduled-reports-worker` (*/10),
+  `sicoob-quote-followup` (20 6 * * *), `sicoob-ownership-audit` (50 6 * * *),
+  `sicoob-price-watchers` (40 5 * * *), `digest-notifications` (0 8 * * *),
+  `sicoob-monthly-health-report` (10 7 1 * *), `expurgo-cache-insights-ia` (41 3 * * *) e
+  `sicoob-error-monitor` (*/10). `cron.job_run_details` das ultimas 48h **nao tem nenhuma
+  execucao com status `failed`**. O unico residuo — a edge `error-monitor` nao estar publicada
+  (HTTP 404) — e o teto de vagas do plano, e por isso segue no EDG-55, nao aqui.

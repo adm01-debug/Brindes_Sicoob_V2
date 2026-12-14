@@ -25,8 +25,8 @@ function podeSimularPreco(produto: CalcProduct | null): produto is CalcProduct {
 }
 
 // FE-120: o produto vem do ProductSearch deste componente, com o price/priceAvailable
-// reais do cat?logo. As props productBasePrice/onSelectTechnique foram removidas porque
-// nenhum consumidor as fornecia e o chamador passava 0/() => {}, o que descartava o pre?o.
+// reais do catálogo. As props productBasePrice/onSelectTechnique foram removidas porque
+// nenhum consumidor as fornecia e o chamador passava 0/() => {}, o que descartava o preço.
 interface QuantityPriceCalculatorProps {
   className?: string;
 }

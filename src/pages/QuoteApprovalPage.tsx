@@ -88,6 +88,9 @@ export default function QuoteApprovalPage() {
         deliveryTime={quote.delivery_time}
         shippingCost={quote.shipping_cost}
         notes={quote.notes}
+        response={quote.response}
+        responseNotes={quote.response_notes}
+        seller={quote.seller}
         isResponded={isResponded}
         onApprove={() => setPendingResponse("approved")}
         onReject={() => setPendingResponse("rejected")}

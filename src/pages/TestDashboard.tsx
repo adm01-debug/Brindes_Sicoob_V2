@@ -127,7 +127,7 @@ export function textoOuSemDados(valor: number | null | undefined): string {
   return typeof valor === 'number' ? String(valor) : 'sem dados';
 }
 
-/** "33/80" quando total existe; s? a contagem quando n?o; "sem dados" se vazia. */
+/** "33/80" quando total existe; s? a contagem quando não; "sem dados" se vazia. */
 export function rotasComSmoke(comSmoke: number | null | undefined, total: number | null | undefined): string {
   const contagem = textoOuSemDados(comSmoke);
   return typeof total === 'number' ? `${contagem}/${total}` : contagem;

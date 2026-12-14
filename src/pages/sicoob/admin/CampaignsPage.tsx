@@ -31,12 +31,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Plus, Pencil, Trash2, Megaphone } from 'lucide-react';
+import { Plus, Pencil, Trash2, Megaphone, Link2, Unlink } from 'lucide-react';
 import { toast } from 'sonner';
 import { askConfirm } from '@/stores/useConfirmDialogStore';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   campaignService,
+  type CampaignQuoteLink,
   type CampaignStatus,
   type SicoobCampaign,
 } from '@/services/sicoob/campaignService';
@@ -268,14 +269,18 @@ function CampaignsTable({
   campaigns,
   isLoading,
   nomeDaCooperativa,
+  quoteCounts,
   onEdit,
   onRemove,
+  onManageQuotes,
 }: {
   campaigns: SicoobCampaign[] | undefined;
   isLoading: boolean;
   nomeDaCooperativa: (id: string) => string;
+  quoteCounts: Record<string, number>;
   onEdit: (row: SicoobCampaign) => void;
   onRemove: (row: SicoobCampaign) => void;
+  onManageQuotes: (row: SicoobCampaign) => void;
 }) {
   if (isLoading) {
     return <p className="text-sm text-muted-foreground">Carregando…</p>;
@@ -291,6 +296,7 @@ function CampaignsTable({
           <TableHead>Cooperativa</TableHead>
           <TableHead>Data do evento</TableHead>
           <TableHead>Verba</TableHead>
+          <TableHead>Orcamentos</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Viabilidade</TableHead>
           <TableHead className="text-right">Acoes</TableHead>
@@ -306,6 +312,18 @@ function CampaignsTable({
             <TableCell>{row.data_evento}</TableCell>
             <TableCell>
               {row.verba_total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            </TableCell>
+            <TableCell>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="gap-1 px-2"
+                onClick={() => onManageQuotes(row)}
+                aria-label={`Gerenciar orcamentos da campanha ${row.nome}`}
+              >
+                <Link2 className="h-3.5 w-3.5" />
+                {quoteCounts[row.id] ?? 0}
+              </Button>
             </TableCell>
             <TableCell>
               <Badge variant={varianteStatus(row.status)}>{ROTULO_STATUS[row.status]}</Badge>
@@ -333,8 +351,240 @@ function CampaignsTable({
   );
 }
 
-function CampaignFormDialog({
-  isOpen,
+const fmtBRL = (value: number | null | undefined) =>
+  (value ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+const rotuloOrcamento = (quote: CampaignQuoteLink) =>
+  quote.quote_number || quote.id.slice(0, 8);
+
+function CampaignQuotesTable({
+  quotes,
+  onUnlink,
+  pending,
+}: {
+  quotes: CampaignQuoteLink[];
+  onUnlink: (quoteId: string) => void;
+  pending: boolean;
+}) {
+  if (quotes.length === 0) {
+    return <p className="text-sm text-muted-foreground">Nenhum orcamento vinculado.</p>;
+  }
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Orcamento</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">Total</TableHead>
+          <TableHead className="text-right">Acao</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {quotes.map((quote) => (
+          <TableRow key={quote.id}>
+            <TableCell className="font-medium">{rotuloOrcamento(quote)}</TableCell>
+            <TableCell className="text-muted-foreground">{quote.status ?? '—'}</TableCell>
+            <TableCell className="text-right">{fmtBRL(quote.total)}</TableCell>
+            <TableCell className="text-right">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={`Desvincular orcamento ${rotuloOrcamento(quote)}`}
+                disabled={pending}
+                onClick={() => onUnlink(quote.id)}
+              >
+                <Unlink className="h-4 w-4" />
+              </Button>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+function CampaignQuoteLinker({
+  available,
+  value,
+  onChange,
+  onLink,
+  pending,
+}: {
+  available: CampaignQuoteLink[];
+  value: string;
+  onChange: (quoteId: string) => void;
+  onLink: () => void;
+  pending: boolean;
+}) {
+  return (
+    <div className="space-y-2 border-t pt-4">
+      <Label htmlFor="camp-quote">Vincular orcamento sem campanha</Label>
+      <div className="flex gap-2">
+        <Select value={value} onValueChange={onChange}>
+          <SelectTrigger id="camp-quote" className="flex-1">
+            <SelectValue placeholder="Selecione um orcamento" />
+          </SelectTrigger>
+          <SelectContent>
+            {available.map((quote) => (
+              <SelectItem key={quote.id} value={quote.id}>
+                {rotuloOrcamento(quote)} · {fmtBRL(quote.total)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Button disabled={!value || pending} onClick={onLink}>
+          <Link2 className="mr-2 h-4 w-4" /> Vincular
+        </Button>
+      </div>
+      {available.length === 0 && (
+        <p className="text-xs text-muted-foreground">
+          Todos os orcamentos recentes ja estao em alguma campanha.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function useCampaignQuotes(campaignId: string | null) {
+  const queryClient = useQueryClient();
+  const [quoteEscolhido, setQuoteEscolhido] = useState('');
+
+  const { data: vinculados, isLoading } = useQuery({
+    queryKey: ['campaign_quotes', campaignId],
+    enabled: Boolean(campaignId),
+    queryFn: () => campaignService.listLinkedQuotes(campaignId ?? ''),
+  });
+
+  const { data: disponiveis } = useQuery({
+    queryKey: ['campaign_quotes_disponiveis'],
+    enabled: Boolean(campaignId),
+    queryFn: () => campaignService.listUnlinkedQuotes(),
+  });
+
+  const invalidar = () => {
+    void queryClient.invalidateQueries({ queryKey: ['campaign_quotes', campaignId] });
+    void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_disponiveis'] });
+    void queryClient.invalidateQueries({ queryKey: ['campaign_quotes_counts'] });
+  };
+
+  const vincular = useMutation({
+    mutationFn: (quoteId: string) => campaignService.linkQuote(quoteId, campaignId ?? ''),
+    onSuccess: () => {
+      toast.success('Orcamento vinculado a campanha');
+      setQuoteEscolhido('');
+      invalidar();
+    },
+    onError: (error) => toast.error(getErrorMessage(error)),
+  });
+
+  const desvincular = useMutation({
+    mutationFn: (quoteId: string) => campaignService.unlinkQuote(quoteId),
+    onSuccess: () => {
+      toast.success('Orcamento desvinculado');
+      invalidar();
+    },
+    onError: (error) => toast.error(getErrorMessage(error)),
+  });
+
+  return {
+    vinculados: vinculados ?? [],
+    disponiveis: disponiveis ?? [],
+    isLoading,
+    quoteEscolhido,
+    setQuoteEscolhido,
+    vincular,
+    desvincular,
+  };
+}
+
+function CampaignBudgetSummary({
+  comprometido,
+  verbaTotal,
+}: {
+  comprometido: number;
+  verbaTotal: number;
+}) {
+  const excedeVerba = comprometido > verbaTotal;
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <Badge variant={excedeVerba ? 'destructive' : 'secondary'}>
+        Comprometido: {fmtBRL(comprometido)}
+      </Badge>
+      <span className="text-muted-foreground">Verba da campanha: {fmtBRL(verbaTotal)}</span>
+      {excedeVerba && (
+        <span className="text-destructive">
+          Os orcamentos vinculados ja passam da verba cadastrada.
+        </span>
+      )}
+    </div>
+  );
+}
+
+function CampaignQuotesDialog({
+  campaign,
+  onClose,
+}: {
+  campaign: SicoobCampaign | null;
+  onClose: () => void;
+}) {
+  const {
+    vinculados,
+    disponiveis,
+    isLoading,
+    quoteEscolhido,
+    setQuoteEscolhido,
+    vincular,
+    desvincular,
+  } = useCampaignQuotes(campaign?.id ?? null);
+
+  const comprometido = vinculados.reduce((soma, quote) => soma + (quote.total ?? 0), 0);
+
+  return (
+    <Dialog open={Boolean(campaign)} onOpenChange={(aberto) => !aberto && onClose()}>
+      <DialogContent className="max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>Orcamentos da campanha</DialogTitle>
+          <DialogDescription>
+            {campaign?.nome} — a verba e consumida ja no orcamento, antes do pedido existir.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4">
+          <CampaignBudgetSummary
+            comprometido={comprometido}
+            verbaTotal={campaign?.verba_total ?? 0}
+          />
+
+          {isLoading ? (
+            <p className="text-sm text-muted-foreground">Carregando…</p>
+          ) : (
+            <CampaignQuotesTable
+              quotes={vinculados}
+              pending={desvincular.isPending}
+              onUnlink={(quoteId) => desvincular.mutate(quoteId)}
+            />
+          )}
+
+          <CampaignQuoteLinker
+            available={disponiveis}
+            value={quoteEscolhido}
+            onChange={setQuoteEscolhido}
+            pending={vincular.isPending}
+            onLink={() => vincular.mutate(quoteEscolhido)}
+          />
+        </div>
+
+        <DialogFooter>
+          <Button variant="outline" onClick={onClose}>
+            Fechar
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function CampaignFormDialog({  isOpen,
   setIsOpen,
   editing,
   form,
@@ -469,6 +719,7 @@ export default function CampaignsPage() {
   const [editing, setEditing] = useState<SicoobCampaign | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState<CampaignFormState>(ESTADO_INICIAL);
+  const [campanhaOrcamentos, setCampanhaOrcamentos] = useState<SicoobCampaign | null>(null);
 
   const { data: cooperatives } = useQuery({
     queryKey: ['cooperativas_options', cooperativaDoPerfil],
@@ -483,6 +734,11 @@ export default function CampaignsPage() {
   const { data: campaigns, isLoading } = useQuery({
     queryKey: ['sicoob_campaigns'],
     queryFn: () => campaignService.list(),
+  });
+
+  const { data: quoteCounts } = useQuery({
+    queryKey: ['campaign_quotes_counts'],
+    queryFn: () => campaignService.countQuotesByCampaign(),
   });
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['sicoob_campaigns'] });
@@ -531,11 +787,15 @@ export default function CampaignsPage() {
 
   const handleRemove = async (row: SicoobCampaign) => {
     const vinculados = await campaignService.countLinkedOrders(row.id);
+    const orcamentos = quoteCounts?.[row.id] ?? 0;
+    const detalhes: string[] = [];
+    if (vinculados > 0) detalhes.push(`${vinculados} pedido(s) vinculado(s)`);
+    if (orcamentos > 0) detalhes.push(`${orcamentos} orcamento(s) vinculado(s)`);
     const confirmed = await askConfirm({
       title: 'Remover campanha',
       description:
-        vinculados > 0
-          ? `"${row.nome}" tem ${vinculados} pedido(s) vinculado(s). O vinculo sera removido, mas os pedidos permanecem.`
+        detalhes.length > 0
+          ? `"${row.nome}" tem ${detalhes.join(' e ')}. O vinculo sera removido, mas os registros permanecem.`
           : `Remover "${row.nome}"?`,
     });
     if (confirmed) removeMutation.mutate(row.id);
@@ -554,8 +814,8 @@ export default function CampaignsPage() {
               <Megaphone className="h-6 w-6" /> Campanhas institucionais
             </h1>
             <p className="text-sm text-muted-foreground">
-              Cadastre o objetivo, a verba e a data do evento. O pedido do cooperado pode ser
-              vinculado a uma campanha ativa.
+              Cadastre o objetivo, a verba e a data do evento. O orcamento e o pedido do cooperado
+              podem ser vinculados a uma campanha.
             </p>
           </div>
           <Button onClick={openCreate}>
@@ -576,12 +836,19 @@ export default function CampaignsPage() {
               campaigns={campaigns}
               isLoading={isLoading}
               nomeDaCooperativa={nomeDaCooperativa}
+              quoteCounts={quoteCounts ?? {}}
               onEdit={openEdit}
               onRemove={(row) => void handleRemove(row)}
+              onManageQuotes={setCampanhaOrcamentos}
             />
           </CardContent>
         </Card>
       </div>
+
+      <CampaignQuotesDialog
+        campaign={campanhaOrcamentos}
+        onClose={() => setCampanhaOrcamentos(null)}
+      />
 
       <CampaignFormDialog
         isOpen={isOpen}

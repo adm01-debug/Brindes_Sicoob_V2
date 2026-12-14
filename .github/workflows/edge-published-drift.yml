@@ -64,3 +64,13 @@ jobs:
           path: edge-published-drift.json
           if-no-files-found: warn
           retention-days: 7
+
+      # QA-52: `scripts/check-edge-functions-health.mjs` existia desde 11/10 sem
+      # nenhum chamador — uma função crítica DEGRADED/DOWN não avisava ninguém.
+      # Roda no cron diário (não no CI de PR): o gate mede produção por HTTP, e
+      # um deploy alheio em andamento não pode reprovar PR de outro trabalho.
+      - name: Saúde HTTP das Edge Functions críticas
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: node scripts/check-edge-functions-health.mjs --timeout 15000

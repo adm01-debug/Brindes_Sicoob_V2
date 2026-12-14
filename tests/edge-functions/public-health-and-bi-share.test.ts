@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createLivenessResponse } from "../../supabase/functions/health-check/contract";
 import {
+  BI_SHARE_SECRET_MIN_LENGTH,
   constantTimeEqual,
   createBiShareUnavailableResponse,
   resolveBiShareSecret,
@@ -29,6 +30,11 @@ describe("contratos das Edge Functions públicas", () => {
     expect(resolveBiShareSecret({ SUPABASE_SERVICE_ROLE_KEY: "service-role-secret" })).toBeNull();
     expect(resolveBiShareSecret({ BI_SHARE_SECRET: "   ", SUPABASE_SERVICE_ROLE_KEY: "service-role-secret" })).toBeNull();
     expect(resolveBiShareSecret({ BI_SHARE_SECRET: " dedicated-secret ", SUPABASE_SERVICE_ROLE_KEY: "other" })).toBe("dedicated-secret");
+    // VAR-224: segredo curto nao assina nada - HMAC-SHA256 com menos de 128 bits
+    // de entropia e adivinhavel, e o segredo e o que protege o dossie publico.
+    expect(resolveBiShareSecret({ BI_SHARE_SECRET: "curto" })).toBeNull();
+    expect(resolveBiShareSecret({ BI_SHARE_SECRET: "x".repeat(BI_SHARE_SECRET_MIN_LENGTH - 1) })).toBeNull();
+    expect(resolveBiShareSecret({ BI_SHARE_SECRET: "x".repeat(BI_SHARE_SECRET_MIN_LENGTH) })).toBe("x".repeat(BI_SHARE_SECRET_MIN_LENGTH));
 
     const response = createBiShareUnavailableResponse({ "Access-Control-Allow-Origin": "https://app.test" });
     expect(response.status).toBe(503);

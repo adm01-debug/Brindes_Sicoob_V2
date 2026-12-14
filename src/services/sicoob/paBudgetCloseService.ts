@@ -98,3 +98,104 @@ export function competenceErrorMessage(error: unknown, fallback: string): string
   }
   return fallback;
 }
+
+export interface BudgetReconcileRow {
+  paBudgetId: string;
+  planejado: number;
+  reservadoAgregado: number;
+  reservadoLivro: number;
+  comprometidoAgregado: number;
+  comprometidoLivro: number;
+  consumidoAgregado: number;
+  consumidoLivro: number;
+  divergente: boolean;
+}
+
+export interface ReconcileDiff {
+  estado: "reservado" | "comprometido" | "consumido";
+  agregado: number;
+  livro: number;
+  diferenca: number;
+}
+
+const RECONCILE_STATES = [
+  ["reservado", "reservadoAgregado", "reservadoLivro"],
+  ["comprometido", "comprometidoAgregado", "comprometidoLivro"],
+  ["consumido", "consumidoAgregado", "consumidoLivro"],
+] as const;
+
+/**
+ * Diferenca entre o total guardado na verba e a soma do livro de eventos
+ * (`pa_budget_entries`). O banco ja devolve `divergente`; este helper existe para
+ * a tela mostrar *qual* estado divergiu e em quanto, em vez de so um selo.
+ */
+export function reconcileDiff(row: BudgetReconcileRow): ReconcileDiff[] {
+  const diferencas: ReconcileDiff[] = [];
+  for (const [estado, campoAgregado, campoLivro] of RECONCILE_STATES) {
+    const agregado = row[campoAgregado] ?? 0;
+    const livro = row[campoLivro] ?? 0;
+    const diferenca = Math.round((agregado - livro) * 100) / 100;
+    if (diferenca !== 0) {
+      diferencas.push({ estado, agregado, livro, diferenca });
+    }
+  }
+  return diferencas;
+}
+
+export interface ReconcileResult {
+  rows: BudgetReconcileRow[];
+  conciliacaoAtiva: boolean;
+}
+
+interface ReconcileRowBruta {
+  pa_budget_id: string;
+  planejado: number;
+  reservado_agregado: number;
+  reservado_livro: number;
+  comprometido_agregado: number;
+  comprometido_livro: number;
+  consumido_agregado: number;
+  consumido_livro: number;
+  divergente: boolean;
+}
+
+function toReconcileRow(bruta: ReconcileRowBruta): BudgetReconcileRow {
+  return {
+    paBudgetId: bruta.pa_budget_id,
+    planejado: bruta.planejado ?? 0,
+    reservadoAgregado: bruta.reservado_agregado ?? 0,
+    reservadoLivro: bruta.reservado_livro ?? 0,
+    comprometidoAgregado: bruta.comprometido_agregado ?? 0,
+    comprometidoLivro: bruta.comprometido_livro ?? 0,
+    consumidoAgregado: bruta.consumido_agregado ?? 0,
+    consumidoLivro: bruta.consumido_livro ?? 0,
+    divergente: bruta.divergente,
+  };
+}
+
+/**
+ * Relatorio de conciliacao da competencia (`pa_budget_reconcile`). Antes da
+ * migration que cria a RPC nao ha o que conciliar: a tela informa isso em vez de
+ * mostrar zero, que pareceria "tudo certo".
+ */
+export async function loadBudgetReconciliation(
+  paId: string,
+  ano: number,
+  mes: number,
+): Promise<ReconcileResult> {
+  const { data, error } = await supabase.rpc("pa_budget_reconcile", {
+    p_pa_id: paId,
+    p_ano: ano,
+    p_mes: mes,
+  });
+
+  if (error) {
+    if (error.code === RPC_AUSENTE) return { rows: [], conciliacaoAtiva: false };
+    throw error;
+  }
+
+  return {
+    rows: ((data ?? []) as ReconcileRowBruta[]).map(toReconcileRow),
+    conciliacaoAtiva: true,
+  };
+}

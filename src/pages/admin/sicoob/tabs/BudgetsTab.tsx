@@ -27,12 +27,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Plus, Filter, AlertCircle, ShieldAlert, Lock, Unlock } from "lucide-react";
+import { Plus, Filter, AlertCircle, ShieldAlert, Lock, Unlock, Scale, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useAuth } from "@/contexts/AuthContext";
 import { isFechamentoBloqueado, rotuloBloqueio, type BudgetCloseBlocker } from "@/lib/sicoob/budgetCloseBlockers";
 import { sicoobBudgetService } from "@/services/sicoob/budgetService";
+import {
+  loadBudgetReconciliation,
+  reconcileDiff,
+  type BudgetReconcileRow,
+} from "@/services/sicoob/paBudgetCloseService";
 import { cooperativaCeilingQueryKey } from "@/services/sicoob/cooperativaBudgetService";
 import type { TablesInsert } from "@/integrations/supabase/types";
 
@@ -97,16 +102,189 @@ export function calcularTotais(b: {
   };
 }
 
+const ESTADO_LABELS: Record<string, string> = {
+  reservado: "Reservado",
+  comprometido: "Comprometido",
+  consumido: "Consumido",
+};
+
+function ConciliacaoCorpo({
+  competencia,
+  formatarValor,
+}: {
+  competencia: { paId: string; ano: number; mes: number };
+  formatarValor: (valor: number) => string;
+}) {
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ["pa_budget_reconcile", competencia.paId, competencia.ano, competencia.mes],
+    queryFn: () => loadBudgetReconciliation(competencia.paId, competencia.ano, competencia.mes),
+  });
+
+  if (isLoading) {
+    return <p className="text-sm text-muted-foreground py-6 text-center">Carregando conciliação...</p>;
+  }
+  if (isError) {
+    return (
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Não foi possível carregar a conciliação</AlertTitle>
+        <AlertDescription>{getErrorMessage(error)}</AlertDescription>
+      </Alert>
+    );
+  }
+  if (data && !data.conciliacaoAtiva) {
+    return (
+      <Alert>
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Conciliação ainda não está ativa no banco</AlertTitle>
+        <AlertDescription>
+          A função de conciliação não existe neste ambiente. Os saldos da tela seguem o total da
+          verba.
+        </AlertDescription>
+      </Alert>
+    );
+  }
+  return <ConciliacaoTabela linhas={data?.rows ?? []} formatarValor={formatarValor} />;
+}
+
+function DivergenciaDaVerba({
+  linha,
+  formatarValor,
+}: {
+  linha: BudgetReconcileRow;
+  formatarValor: (valor: number) => string;
+}) {
+  const diferencas = reconcileDiff(linha);
+  if (diferencas.length === 0) {
+    return <span className="text-xs text-muted-foreground">Sem divergência</span>;
+  }
+  return (
+    <div className="space-y-1">
+      {diferencas.map((diferenca) => (
+        <div key={diferenca.estado} className="text-xs">
+          <span className="font-medium">{ESTADO_LABELS[diferenca.estado]}:</span>{" "}
+          {formatarValor(diferenca.agregado)} na verba × {formatarValor(diferenca.livro)} no livro (
+          {diferenca.diferenca > 0 ? "+" : ""}
+          {formatarValor(diferenca.diferenca)})
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ConciliacaoTabela({
+  linhas,
+  formatarValor,
+}: {
+  linhas: BudgetReconcileRow[];
+  formatarValor: (valor: number) => string;
+}) {
+  if (linhas.length === 0) {
+    return (
+      <p className="text-sm text-muted-foreground py-6 text-center">
+        Nenhuma verba encontrada para esta competência.
+      </p>
+    );
+  }
+  const divergentes = linhas.filter((linha) => linha.divergente).length;
+  return (
+    <div className="space-y-4">
+      <Alert variant={divergentes > 0 ? "destructive" : "default"}>
+        {divergentes > 0 ? <ShieldAlert className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
+        <AlertTitle>
+          {divergentes > 0 ? `${divergentes} verba(s) divergente(s)` : "Livro e verba batem"}
+        </AlertTitle>
+        <AlertDescription>
+          {divergentes > 0
+            ? "Reconcilie os lançamentos antes de fechar a competência."
+            : "Reservado, comprometido e consumido conferem com o livro de eventos."}
+        </AlertDescription>
+      </Alert>
+
+      <div className="border rounded-md">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Verba</TableHead>
+              <TableHead>Planejado</TableHead>
+              <TableHead>Lançamentos</TableHead>
+              <TableHead>Divergência</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {linhas.map((linha) => (
+              <TableRow key={linha.paBudgetId}>
+                <TableCell className="font-mono text-xs">{linha.paBudgetId.slice(0, 8)}</TableCell>
+                <TableCell>{formatarValor(linha.planejado)}</TableCell>
+                <TableCell>
+                  {formatarValor(
+                    linha.reservadoAgregado + linha.comprometidoAgregado + linha.consumidoAgregado,
+                  )}
+                </TableCell>
+                <TableCell>
+                  <DivergenciaDaVerba linha={linha} formatarValor={formatarValor} />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}
+
+function ConciliacaoDialog({
+  competencia,
+  aoFechar,
+  formatarValor,
+}: {
+  competencia: { paId: string; ano: number; mes: number } | null;
+  aoFechar: () => void;
+  formatarValor: (valor: number) => string;
+}) {
+  const periodo = competencia
+    ? `${String(competencia.mes).padStart(2, "0")}/${competencia.ano}`
+    : "";
+  return (
+    <Dialog
+      open={competencia !== null}
+      onOpenChange={(aberto) => {
+        if (!aberto) aoFechar();
+      }}
+    >
+      <DialogContent className="max-w-3xl">
+        <DialogHeader>
+          <DialogTitle>Conciliação da competência {periodo}</DialogTitle>
+          <DialogDescription>
+            Confere o total gravado na verba com a soma do livro de lançamentos. Divergência aqui
+            significa que o saldo mostrado não é o saldo real.
+          </DialogDescription>
+        </DialogHeader>
+        {competencia && (
+          <ConciliacaoCorpo competencia={competencia} formatarValor={formatarValor} />
+        )}
+        <DialogFooter>
+          <Button variant="outline" onClick={aoFechar}>
+            Fechar
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function SeloDeCompetencia({
   fechadaEm,
   pendente,
   podeAlternar,
   aoAlternar,
+  aoConciliar,
 }: {
   fechadaEm: string | null;
   pendente: boolean;
   podeAlternar: boolean;
   aoAlternar: () => void;
+  aoConciliar: () => void;
 }) {
   const fechada = fechadaEm !== null;
   const rotulo = fechada
@@ -115,6 +293,15 @@ function SeloDeCompetencia({
   return (
     <div className="flex items-center gap-2">
       <span className={fechada ? "text-xs font-medium" : "text-xs text-muted-foreground"}>{rotulo}</span>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-7 px-2"
+        title="Conciliar verba com o livro de lancamentos"
+        onClick={aoConciliar}
+      >
+        <Scale className="h-3.5 w-3.5" />
+      </Button>
       {podeAlternar && (
         <Button
           variant="ghost"
@@ -195,6 +382,7 @@ export const BudgetsTab = () => {
     pedido: CompetenciaPedido;
     motivos: BudgetCloseBlocker[];
   } | null>(null);
+  const [conciliacao, setConciliacao] = useState<{ paId: string; ano: number; mes: number } | null>(null);
   const queryClient = useQueryClient();
 
   const { data: budgets, isLoading: budgetsLoading } = useQuery({
@@ -545,6 +733,7 @@ export const BudgetsTab = () => {
                             fechar: !b.fechada_em,
                           })
                         }
+                        aoConciliar={() => setConciliacao({ paId: b.pa_id, ano: b.ano, mes: b.mes })}
                       />
                     </TableCell>
                   </TableRow>
@@ -554,6 +743,12 @@ export const BudgetsTab = () => {
           </TableBody>
         </Table>
       </div>
+
+      <ConciliacaoDialog
+        competencia={conciliacao}
+        aoFechar={() => setConciliacao(null)}
+        formatarValor={formatCurrency}
+      />
 
       <FechamentoBloqueadoDialog
         bloqueio={bloqueio}

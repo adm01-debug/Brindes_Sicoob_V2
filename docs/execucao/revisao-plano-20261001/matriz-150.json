@@ -1118,7 +1118,7 @@
       "constatacao": "As sondas de 28/09 permanecem com assertivas dos defeitos antigos; testes novos de versão, autosave, kit e logística cobrem parte das correções. A negativa de status igual fora do escopo não estava nos 39 testes focais executados.",
       "pendencia": "Separar sondas históricas das regressões atuais e incorporar a reprodução negativa de status ao conjunto de proteção.",
       "fontes": [
-        "scripts/revisao/lacunas-20260928.cenarios.tsx:49",
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx:49",
         "tests/services/quoteReorder.test.ts:64",
         "tests/services/quoteStatusTransition.test.ts",
         "docs/execucao/revisao-plano-20261001/status-fora-escopo.json"

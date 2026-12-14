@@ -1,7 +1,7 @@
 # FE-022 — Deep links para o Super Filtro com parâmetros não reconhecidos
 
 - Origem: 2. Catálogo e filtros (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: a campanha sazonal sugerida no dashboard não filtra os produtos.
 
 ## Estado real conferido
@@ -35,3 +35,5 @@ aceitar os aliases ou corrigir os produtores dos links.
 ## Estado final
 
 - NAO INICIADO
+
+- Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.

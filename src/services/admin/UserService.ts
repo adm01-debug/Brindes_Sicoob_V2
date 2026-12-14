@@ -18,15 +18,57 @@ type ProfileHierarchyRow = {
   carteira_id: string | null;
 };
 
+/** DAT-02: linha do espelho do Departamento Pessoal V3. */
+type ColaboradorEspelho = {
+  email_corporativo: string | null;
+  cargo_nome: string | null;
+  departamento_nome: string | null;
+  matricula: string | null;
+  status: string | null;
+};
+
+function indexarColaboradoresPorEmail(colaboradores: ColaboradorEspelho[] | null): Map<string, ColaboradorEspelho> {
+  const indice = new Map<string, ColaboradorEspelho>();
+  for (const colaborador of colaboradores ?? []) {
+    const email = colaborador.email_corporativo?.trim().toLowerCase();
+    if (email) indice.set(email, colaborador);
+  }
+  return indice;
+}
+
+function cargoDoColaborador(
+  email: string | null,
+  indice: Map<string, ColaboradorEspelho>,
+): Pick<UserWithRole, "cargo_nome" | "departamento_nome" | "matricula"> {
+  const colaborador = email ? indice.get(email.trim().toLowerCase()) : undefined;
+  return {
+    cargo_nome: colaborador?.cargo_nome ?? null,
+    departamento_nome: colaborador?.departamento_nome ?? null,
+    matricula: colaborador?.matricula ?? null,
+  };
+}
+
 export class UserService {
   static async list(): Promise<UserWithRole[]> {
-    const [{ data: profiles, error: profilesError }, { data: roles, error: rolesError }] = await Promise.all([
+    const [
+      { data: profiles, error: profilesError },
+      { data: roles, error: rolesError },
+      { data: colaboradores },
+    ] = await Promise.all([
       supabase.from("profiles").select("id, user_id, full_name, email, avatar_url, is_active, created_at").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role"),
+      // DAT-02: cargo e departamento têm dono no Departamento Pessoal V3; aqui é cópia
+      // somente leitura, casada por email corporativo. Falha do espelho não derruba a lista.
+      untypedFrom<ColaboradorEspelho>("espelho_colaboradores")
+        .select("email_corporativo, cargo_nome, departamento_nome, matricula, status")
+        .eq("ativo", true)
+        .then(({ data }) => ({ data })),
     ]);
 
     if (profilesError) throw profilesError;
     if (rolesError) throw rolesError;
+
+    const colaboradorPorEmail = indexarColaboradoresPorEmail(colaboradores);
 
     return (profiles || []).map((profile) => {
       const userRole = roles?.find((r) => r.user_id === profile.user_id);
@@ -39,6 +81,7 @@ export class UserService {
         role: (userRole?.role as AppRole) || "agente",
         created_at: profile.created_at,
         is_active: profile.is_active,
+        ...cargoDoColaborador(profile.email, colaboradorPorEmail),
       };
     });
   }

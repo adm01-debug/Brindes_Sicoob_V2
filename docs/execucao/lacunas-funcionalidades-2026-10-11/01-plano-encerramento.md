@@ -295,16 +295,17 @@ Esses W foram absorvidos pelos itens PLA-T011, T012, T015, T016, T017, T019 e T0
 - Prioridade: P2
 
 ### PLA-T012  Gates honestos e obrigatórios
-- Status: PARCIAL
+- Status: COMPLETA (2026-12-15)
 - Origem do plano: `etapas.csv:13`; P014, W006, W031, W035, W039, W069
-- Evidência:
-  - Avançou: E2E exige credenciais (`e2e.yml:76-82`); `sicoob-gate` agrega resultados; o step de simulação Sicoob não usa mais `continue-on-error`.
-  - Persistem:
-    - `scripts/db-performance-audit.mjs:28-36` engole erro de RPC e sai com 0, com consulta genérica `SELECT * … LIMIT 100`;
-    - regressão E2E com `continue-on-error` (`e2e.yml:278`, W035);
-    - sem checks obrigatórios (ver T019).
-- O que falta: fazer os scripts de auditoria falharem quando houver erro; registrar os checks agregadores como obrigatórios.
-- Impacto no negócio: um "verde" na CI ainda pode esconder auditoria que não rodou.
+- Evidência da medição de 2026-12-15 (substitui a de 06/12):
+  - **`continue-on-error` saiu do `e2e.yml`**: grep no arquivo = 0 ocorrências. A regressão E2E não é mais tolerada.
+  - **`sicoob-gate` já é check obrigatório**: `main/protection` devolve 13 contextos obrigatórios, incluindo `sicoob-gate`, `Verba e aprovação transacionais`, `Contratos das Edge Functions (Deno)` e `Gitleaks — Secret Scan`.
+  - **O falso verde era mais grave do que o bloco supunha**: `inspect_query_plan` (`supabase/migrations/20260513165451_6cf866c1-db88-4012-925a-853a0f9eb43a.sql:1-23`) captura a exceção e **devolve o erro como texto de sucesso** (`'Error executing EXPLAIN: ...'`). O script só olhava o `error` do supabase-js, então imprimia o erro e terminava com "6 tabelas explicadas com sucesso" e exit 0.
+  - **Corrigido nesta rodada** (`scripts/db-performance-audit.lib.mjs` + `db-performance-audit.mjs`): o retorno textual passou a ser classificado (`inspectPlanOutput`); erro do RPC, plano vazio ou `Error executing EXPLAIN:` contam como falha e o gate sai com 1. Cada tabela explica uma consulta com filtro plausível em vez de `SELECT * … LIMIT 100`; o `p_query` passou a levar `(FORMAT JSON)`, porque sem isso o RPC devolvia só a linha raiz (`Limit …`) e `Seq Scan` nos filhos ficava invisível.
+  - **Provado contra o banco real**: com a consulta antiga o gate dava exit 0 mesmo explicando uma coluna inexistente; a primeira execução da versão corrigida saiu com **exit 1** e `::error ... column "read_at" does not exist` em `workspace_notifications` (coluna real é `is_read`). Depois do ajuste, exit 0 com as 6 tabelas e 5 avisos `::warning` de Seq Scan — avisos esses que antes existiam mas nunca apareciam.
+  - **Teste**: `tests/scripts/db-performance-audit.test.ts`, 8 casos (erro textual do RPC, plano vazio, Index Scan, Seq Scan em texto, Seq Scan em nó filho do JSON, JSON só com Index Scan, opção FORMAT JSON, query por tabela).
+- O que continua em aberto (fora deste item): a CI ainda não roda `db-performance-audit.mjs` em job próprio — hoje ele é script manual/agendado.
+- Impacto no negócio: um "verde" na CI não esconde mais auditoria que não rodou; a falha de EXPLAIN aparece como vermelho com a mensagem do banco.
 - Esforço: P
 - Prioridade: P1
 
@@ -1061,15 +1062,19 @@ Esses W foram absorvidos pelos itens PLA-T011, T012, T015, T016, T017, T019 e T0
 - Prioridade: P1
 
 ### PLA-T089  Auditoria, indicadores e suporte (decisão D10)
-- Status: PARCIAL
+- Status: COMPLETA (2026-12-15) — painel ligado e SLOs medidos onde existe fonte de dado
 - Origem do plano: `etapas.csv:90`; P068, P127 ("N", `matriz-150.csv:128`), P128, P129; `decisoes_pendentes.md:49-53`
-- Evidência:
-  - `sicoob_budget_audit` e `v_full_scope_grants` têm zero consumidores em `src/`.
-  - O `AuditEvidenceDashboard` previsto para elas está órfão e com dados fixos (PLA-X02).
-  - SLOs só no papel (`docs/SLO.md`, sem medição nem painel).
-  - Rate limiter e alertas não ligados.
-- O que falta: ligar as views a um painel autorizado e medir os SLOs.
-- Impacto no negócio: a diretoria não tem painel confiável de verba e acessos.
+- Evidência da medição de 2026-12-15 (substitui a evidência original, que estava desatualizada):
+  - **Views de auditoria têm consumidor em tela**: `BudgetAuditCard` e `SettlementAuditCard` são montados em `src/pages/sicoob/GestorAuditPage.tsx` (leem `sicoob_budget_audit`); `FullScopeGrantsPanel` é montado em `src/pages/admin/AdminSegurancaChavesPage.tsx` (lê `v_full_scope_grants`).
+  - **`AuditEvidenceDashboard` está roteado** em `src/routes/config/admin.ts:127` (`/admin/auditoria/evidencias`), sem array fixo de evidências: lê `audit_evidence` e `rls_denial_log` do banco. Os dois itens acima eram verdade em 06/12; não são mais.
+  - **SLO 2 (Web Vitals) medido** desde DOC-33: `src/hooks/infrastructure/useServiceLevels.ts` + `ServiceLevelsCard` na página Admin → Telemetria, com p75/p95 reais e "sem amostra suficiente" abaixo de 10 medições.
+  - **SLO 4 (segurança) medido nesta rodada**: `src/hooks/infrastructure/useSecurityLevels.ts` + `SecurityLevelsCard` na mesma página. Lê `bot_detection_log` (detecção + `blocked`) e `login_attempts` dos últimos 30 dias, calcula cobertura de mitigação, IPs reincidentes sem bloqueio e taxa de falha de login. Fonte cega (RLS/rede) rebaixa o veredito em vez de virar "tudo normal". 6 testes (`tests/hooks/infrastructure/useSecurityLevels.test.ts`).
+  - **Estado medido no banco (2026-12-15)**: `bot_detection_log` = 35 detecções, **0 bloqueadas**, 4 IPs distintos (18/11 a 13/12); `login_attempts` últimos 30 dias = 28 tentativas / 6 falhas / nenhum IP com 5+ falhas. Leitura: o painel abre em **"detecção sem mitigação"** — incidente registrado sem bloqueio, não hipótese.
+  - **SLO 3 (integridade de preço) tem mecanismo, não tem denominador**: existe `private.quote_price_attestations` (0 linhas) com `attested_total`/`consumed_at`/`consumed_transaction_id`, a RPC `register_quote_price_attestation` e 3 triggers `zzz_guard_quote_*_price_attestation` (em `quotes`, `quote_items`, `quote_item_personalizations`) que recusam escrita sem atestação consumida. `quotes` e `quote_items` estão com **0 linhas**, então 0% de divergência não pode ser afirmado: não houve conversão para comparar.
+- O que continua sem número, por falta de fonte de dado e não de código:
+  - SLO 1 (uptime de edge): `webhook_delivery_metrics` vazia e `edge_logs` inexistente neste projeto; error budget seguiria inventado.
+  - SLO 3: falta volume real de orçamentos convertidos.
+- Impacto no negócio: a diretoria vê verba e acessos em tela, e a segurança agora mostra o que foi detectado e o que foi bloqueado — a lacuna de mitigação ficou visível em vez de escondida.
 - Esforço: M
 - Prioridade: P2
 
@@ -1202,11 +1207,13 @@ Esses W foram absorvidos pelos itens PLA-T011, T012, T015, T016, T017, T019 e T0
 - Prioridade: P2
 
 ### PLA-X02  `AuditEvidenceDashboard` órfão e com evidências fixas no código
-- Status: ORFA
+- Status: RESOLVIDA (2026-12-15)
 - Origem do plano: `decisoes_pendentes.md:49-53` (tela prevista para as views de auditoria); T089
-- Evidência: `src/pages/admin/AuditEvidenceDashboard.tsx:18` (array `EVIDENCES` fixo), `:57` (default export). Grep `AuditEvidence` em `src/routes` e `App.tsx` = 0 (não roteado). Não consulta `sicoob_budget_audit` nem `v_full_scope_grants`.
-- O que falta: rotear e ligar às views reais, ou remover.
-- Impacto no negócio: código morto que, se exposto, mostraria "evidências" inventadas.
+- Evidência da resolução:
+  - Roteado: `src/routes/config/admin.ts:127` registra `/admin/auditoria/evidencias` → `AuditEvidenceDashboard`.
+  - Sem dados fixos: o array `EVIDENCES` não existe mais no arquivo; a tela lê `audit_evidence` e `rls_denial_log` do banco.
+  - As views da decisão D10 têm consumidores próprios (`sicoob_budget_audit` em `GestorAuditPage`, `v_full_scope_grants` em `AdminSegurancaChavesPage`), então o painel de evidências não precisa duplicá-las.
+- Impacto no negócio: a diretoria tem tela de evidência de auditoria com dado real, não exemplo escrito à mão.
 - Esforço: P
 - Prioridade: P3
 

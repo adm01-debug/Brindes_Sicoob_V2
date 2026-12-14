@@ -124,6 +124,38 @@ representar pessoas reais.
 comprova a data da última rotação; quando essa data não estiver disponível, o
 responsável deve assumir a data mais antiga e antecipar a troca.
 
+### Evidência medida — 14/12/2026
+
+Consulta somente a **datas e nomes**, nunca valores. `gh secret list --json
+name,updatedAt` devolve a data em que o valor foi gravado (criação ou troca);
+`select name, created_at, updated_at from vault.secrets` faz o mesmo para o
+Vault. Essas datas são o registro mais forte disponível sem depender de
+memória de quem rotacionou.
+
+| Cofre | Credencial | Data gravada | Próxima ação |
+| --- | --- | --- | --- |
+| GitHub | `VITE_SUPABASE_ANON_KEY` | 08/09/2026 | chave pública: validar contrato até 05/04/2027 |
+| GitHub | `VITE_SUPABASE_PROJECT_ID` | 08/09/2026 | idem |
+| GitHub | `VITE_SUPABASE_PUBLISHABLE_KEY` | 08/09/2026 | idem |
+| GitHub | `VITE_SUPABASE_URL` | 08/09/2026 | idem |
+| GitHub | `SUPABASE_SERVICE_ROLE_KEY` | 28/09/2026 | rotacionar até 05/04/2027 |
+| GitHub | `SUPABASE_DB_URL` | 28/09/2026 | rotacionar até 05/04/2027 (trocar junto da senha do banco) |
+| GitHub | `E2E_*` (12 credenciais) | 08/10/2026, exceto `E2E_USER_EMAIL` (16/10) e `E2E_USER_PASSWORD` (16/10) | contas de homologação até 05/01/2027 |
+| GitHub | `RESEND_API_KEY` | 11/11/2026 | dentro da janela; revisar em 05/04/2027 |
+| Vault | `sicoob_internal_function_secret` | 23/09/2026 | rotacionar até 05/04/2027 |
+| Vault | `sicoob_project_url` | 23/09/2026 | não é segredo sensível; conferir a cada troca de projeto |
+| Vault | `sicoob_approval_worker_secret` | 28/09/2026 | rotacionar até 05/04/2027 |
+| Vault | `webhook_dispatcher_secret` | 05/12/2026 | dentro da janela |
+
+O que **não** pode ser provado por consulta e continua aberto:
+
+- Senha do PostgreSQL: o banco não expõe a data da última troca de senha. Assumir
+  a data mais antiga conhecida (28/09/2026, do `SUPABASE_DB_URL`) e antecipar.
+- Secrets de Edge Function: não são enumeráveis sem Management API token, então
+  não há data para registrar. NÃO VERIFICADO.
+- Environment `e2e-qa`: existe e está vazio; as credenciais E2E vivem no nível do
+  repositório. Ver `docs/secrets.md`, seção "Estado medido por ambiente".
+
 ## Resposta a incidente
 
 1. Desabilite o consumidor suspeito e preserve logs.
@@ -146,5 +178,11 @@ uso; sua presença no cliente é esperada e não prova, sozinha, incidente.
 - [ ] Edge Functions e automações críticas validadas.
 - [ ] Credencial anterior sem uso na janela de observação.
 - [ ] Credencial anterior revogada.
-- [ ] Gitleaks executado no histórico completo e no candidato de release.
-- [ ] Evidência sanitizada registrada com data e responsável.
+- [x] Gitleaks executado no histórico completo e no candidato de release.
+      `security.yml` roda com `fetch-depth: 0` em PR, na `main` e semanalmente, e a
+      action `gitleaks-action` v3 já chama a CLI com `--redact` (verificado em
+      `dist/index.js` da action: `detect --redact -v --exit-code=2 --report-format=sarif`),
+      então o log e o SARIF saem com o segredo mascarado.
+- [ ] Evidência sanitizada registrada com data e responsável — presença e datas
+      medidas em 14/12/2026 (seção acima); falta o responsável nominal pela troca
+      da senha do banco e dos secrets de Edge Function.

@@ -6,17 +6,16 @@
 
 ## Estado real conferido
 
-RESOLVIDO: A taxa fixa de 99,4% foi removida; `successRate(logs)` calcula sobre os logs reais e mostra "Sem dados" quando nao ha envio. PR #507.
-
-NAO IMPLEMENTADO
+RESOLVIDO em 14/12/2026 (#1025, `285796c6f`). O painel deixou de ter métrica fixa: `src/hooks/useNotificationOmnichannel.ts:6` lê `notification_digests`, `scheduled_notifications` e `notification_logs` filtrados por usuário; `src/components/settings/NotificationOmnichannelPanel.tsx:21-37` calcula a taxa de sucesso a partir dos logs (`notificationSuccessRate`) e a fila tem ação de cancelamento real. Zero número hardcode no arquivo.
 
 ## O que falta (auditoria)
 
-calcular a taxa a partir de `notification_logs` e restringir a tela a admin/dev.
+nada — a lacuna foi fechada na #1025.
 
 ## Camadas afetadas
 
-- 
+- `src/hooks/useNotificationOmnichannel.ts`
+- `src/components/settings/NotificationOmnichannelPanel.tsx`
 
 ## Regras de negocio
 
@@ -24,16 +23,16 @@ calcular a taxa a partir de `notification_logs` e restringir a tela a admin/dev.
 
 ## Raio de impacto
 
-- 
+- Somente leitura das tabelas de notificação sob RLS do próprio usuário; cancelamento grava `status = cancelled` em `scheduled_notifications`.
 
 ## Dependencias
 
-- 
+- Nenhuma.
 
 ## Criterio de aceite
 
-- 
+- Painel mostra 0% quando não há log de entrega, e a frase antiga "99.4%" não existe mais — conferido em `NotificationOmnichannelPanel.tsx:18-37`.
 
 ## Estado final
 
-- NAO INICIADO
+- RESOLVIDO (#1025, `285796c6f`).

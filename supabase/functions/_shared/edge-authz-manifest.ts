@@ -91,7 +91,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "analyze-logo-colors": { category: "public", rationale: "Extração de cores via foto pública" },
   "visual-search": { category: "public", rationale: "Busca por imagem (anônima)" },
   "semantic-search": { category: "public", rationale: "Busca semântica (anônima)" },
-  "webauthn": { category: "authenticated", rationale: "Emite desafio e verifica assinatura da passkey do pr?prio usu?rio (userId vem do JWT; desafio de uso ?nico no servidor)" },
+  "webauthn": { category: "authenticated", rationale: "Emite desafio e verifica assinatura da passkey do próprio usuário (userId vem do JWT; desafio de uso ?nico no servidor)" },
   "detect-new-device": { category: "authenticated", rationale: "Registra o dispositivo do próprio usuário (userId do corpo = JWT)", gatewayVerifyJwt: false },
   "bi-share-dossier": { category: "public", rationale: "Dossiê compartilhado por token" },
   "dropbox-list": { category: "public", rationale: "Listagem pública de arquivos curados" },
@@ -108,7 +108,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
 
   // ---------------- Cron / service-to-service ----------------
-  "cleanup-notifications": { category: "service", rationale: "pg_cron diário" },
+  "cleanup-notifications": { category: "service", rationale: "Redundante: o unico efeito era supabase.rpc(cleanup_old_notifications), que o job cleanup-old-notifications ja executa direto no banco (medido: 0 funcoes no banco e 0 jobs citam o slug); fonte preservada, fora do runtime", enforcedBy: "shared-authorize", runtime: "source-only" },
   "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
   "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
@@ -190,9 +190,10 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   },
   "sicoob-artwork-register": {
     category: "authenticated",
-    rationale: "Baixa a arte privada sob RLS, calcula sua identidade criptográfica e chama a RPC interna exclusiva de serviço",
+    rationale: "Substituida por SIC-072: sicoob-document-ingest aceita artwork/artwork_pdf, inspeciona assinatura e exige parecer limpo do scanner; a arte nao usa mais esta edge (0 chamadores no produto); fonte preservada, fora do runtime",
     enforcedBy: "custom",
     gatewayVerifyJwt: true,
+    runtime: "source-only",
   },
   "sicoob-document-ingest": {
     category: "authenticated",
@@ -209,7 +210,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "kit-identity-suggest": { category: "authenticated", rationale: "Sugestão visual do user", gatewayVerifyJwt: false },
   "magic-up-score": { category: "authenticated", rationale: "Scoring criativo do user" },
   "voice-agent": { category: "authenticated", rationale: "Voice agent do user" },
-  "quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410 (Bitrix24/SalesPro em desligamento); o corpo antigo sai no desligamento do Bitrix", gatewayVerifyJwt: false },
+  "quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410 (Bitrix24/SalesPro em desligamento); o corpo antigo sai no desligamento do Bitrix", gatewayVerifyJwt: false, runtime: "source-only" },
   "sync-quote-bitrix": { category: "authenticated", rationale: "Botão Sincronizar com CRM do orçamento: agente só o próprio (seller_id), supervisor/dev pelo escopo RLS; status consulta se a integração está ligada" },
   "retry-quote-bitrix-sync": { category: "service", rationale: "pg_cron (dispatch_quote_bitrix_retry, migration 20261212020000) — reenvio automático de orçamentos com sync Bitrix falhado; reinvoca sync-quote-bitrix com o mesmo segredo interno" },
   "trends-insights": { category: "authenticated", rationale: "Insights do BI" },

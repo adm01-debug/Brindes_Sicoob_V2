@@ -72,3 +72,27 @@ describe('transferência de sugestões do BI para o orçamento', () => {
     expect(quoteSuggestionKey({ ...suggestion, productId: 'produto-1' }, 0)).toBe('produto-1-0');
   });
 });
+
+describe('pré-carga por produto avulso (FE-087)', () => {
+  it('aceita ?produto= sem a origem de sugestões do BI', () => {
+    expect(parseQuoteSuggestionParams(new URLSearchParams({ produto: 'produto-7' }))).toEqual({
+      clientId: null,
+      productIds: ['produto-7'],
+    });
+  });
+
+  it('junta ?produto= com a lista do BI sem duplicar', () => {
+    const params = new URLSearchParams({
+      source: 'bi-suggestions',
+      productIds: 'produto-1,produto-2',
+      produto: 'produto-2',
+    });
+    expect(parseQuoteSuggestionParams(params)?.productIds).toEqual(['produto-1', 'produto-2']);
+  });
+
+  it('ignora produto vazio, longo ou com caractere de controle', () => {
+    expect(parseQuoteSuggestionParams(new URLSearchParams({ produto: '  ' }))).toBeNull();
+    expect(parseQuoteSuggestionParams(new URLSearchParams({ produto: 'x'.repeat(129) }))).toBeNull();
+    expect(parseQuoteSuggestionParams(new URLSearchParams({ produto: 'produto\nforjado' }))).toBeNull();
+  });
+});

@@ -50,7 +50,7 @@ describe('OrderPilotApprovalsTab', () => {
     const file = new File(['conteúdo'], 'piloto-sicoob.pdf', { type: 'application/pdf' });
     fireEvent.change(screen.getByLabelText('Selecionar arquivo de arte'), { target: { files: [file] } });
 
-    await waitFor(() => expect(mutateAsync).toHaveBeenCalledExactlyOnceWith(file));
+    await waitFor(() => expect(mutateAsync).toHaveBeenCalledExactlyOnceWith({ file, itemId: null }));
     expect(screen.getByRole('button', { name: /enviar nova versão/i })).toBeInTheDocument();
   });
 });

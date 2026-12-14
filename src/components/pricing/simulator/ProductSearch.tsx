@@ -4,7 +4,8 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Search, Package, X } from 'lucide-react';
+import { Search, Package, X, History } from 'lucide-react';
+import { useRecentProducts, type RecentProduct } from '@/hooks/useRecentProducts';
 import { formatCurrency } from './utils';
 import { hasValidSalePrice, type Product } from './types';
 
@@ -63,6 +64,39 @@ function ProductResults({ products, onSelect }: { products: Product[]; onSelect:
   );
 }
 
+function recentToProduct(recent: RecentProduct): Product {
+  return {
+    id: recent.id,
+    name: recent.name,
+    sku: recent.sku,
+    price: recent.price,
+    priceAvailable: hasValidSalePrice(recent.price),
+    images: recent.image_url ? [recent.image_url] : [],
+    category_name: null,
+  };
+}
+
+function RecentProductList({ visible, recents, onSelect, onClear }: { visible: boolean; recents: readonly RecentProduct[]; onSelect: (product: Product) => void; onClear: () => void }) {
+  if (!visible) return null;
+  return (
+    <div className="space-y-1" aria-label="Produtos recentes">
+      <div className="flex items-center justify-between px-1">
+        <p className="text-xs font-medium text-muted-foreground flex items-center gap-1"><History className="w-3 h-3" />Recentes</p>
+        <Button variant="ghost" size="sm" className="h-6 text-xs" onClick={onClear}>Limpar</Button>
+      </div>
+      {recents.map((recent) => (
+        <button key={recent.id} onClick={() => onSelect(recentToProduct(recent))} className="w-full p-3 rounded-lg border bg-card hover:bg-accent transition-colors text-left flex items-center gap-3">
+          <ProductThumbnail product={recentToProduct(recent)} size="sm" />
+          <div className="flex-1 min-w-0">
+            <p className="font-medium truncate">{recent.name}</p>
+            <p className="text-xs text-muted-foreground">{recent.sku} • {formatCurrency(recent.price)}</p>
+          </div>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function SearchField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   return (
     <div className="relative">
@@ -90,6 +124,14 @@ function NoSearchResults({ visible }: { visible: boolean }) {
 export function ProductSearch({ onSelect, selectedProduct }: ProductSearchProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
+  const { recentProducts, addRecentProduct, clearRecentProducts, hasRecents } = useRecentProducts();
+
+  const handleSelect = (product: Product) => {
+    addRecentProduct({ id: product.id, name: product.name, sku: product.sku, price: product.price, image_url: product.images?.[0] ?? null });
+    onSelect(product);
+    setIsSearching(false);
+    setSearchQuery('');
+  };
 
   const { data: externalProducts, isLoading } = useExternalProductSearch(searchQuery);
 
@@ -123,7 +165,9 @@ export function ProductSearch({ onSelect, selectedProduct }: ProductSearchProps)
       <SearchField value={searchQuery} onChange={setSearchQuery} />
       <SearchLoading visible={isLoading} />
 
-      <ProductResults products={products} onSelect={(product) => { onSelect(product); setIsSearching(false); setSearchQuery(''); }} />
+      <RecentProductList visible={searchQuery.length < 2 && products.length === 0 && hasRecents && !isLoading} recents={recentProducts} onSelect={handleSelect} onClear={clearRecentProducts} />
+
+      <ProductResults products={products} onSelect={handleSelect} />
 
       <NoSearchResults visible={searchQuery.length >= 2 && products.length === 0 && !isLoading} />
     </div>

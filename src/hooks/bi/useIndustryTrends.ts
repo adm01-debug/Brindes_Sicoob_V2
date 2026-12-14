@@ -9,6 +9,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchIndustryPeerIds } from "@/lib/crm-db";
+import { resolveBICategory } from "@/lib/bi/categoryResolver";
 import { isDemoClient } from "@/lib/bi/demoClient";
 import { getMockIndustryTrends, type MockIndustryTrend } from "@/lib/bi/mockData";
 
@@ -66,16 +67,16 @@ const RPC_ROW_LIMIT = 1000;
 /** Teto do ranking, aplicado depois do filtro de amostra. */
 const MAX_TRENDS = 10;
 
-function deriveCategory(name: string): string {
-  const lower = name.toLowerCase();
-  if (/garrafa|squeeze|t[eé]rmic/.test(lower)) return "Garrafas";
-  if (/caneta|lapiseira/.test(lower)) return "Canetas";
-  if (/mochila|bolsa/.test(lower)) return "Mochilas";
-  if (/agenda|planner/.test(lower)) return "Agendas";
-  if (/power\s*bank|carregador|fone|bluetooth/.test(lower)) return "Eletrônicos";
-  if (/bloco/.test(lower)) return "Blocos";
-  if (/kit/.test(lower)) return "Kits";
-  return "Outros";
+/**
+ * Categoria do produto para o ranking setorial.
+ *
+ * Delegado a `resolveBICategory` (fonte única do BI): a cópia local de regex que
+ * existia aqui devolvia rótulos diferentes dos usados em `useClientAffinity` e
+ * `useClientCategoryAffinity` ("Garrafas" × "Garrafas e Squeezes"), então o
+ * mesmo produto aparecia com duas categorias no mesmo módulo.
+ */
+export function deriveCategory(name: string): string {
+  return resolveBICategory(name).label;
 }
 
 /**

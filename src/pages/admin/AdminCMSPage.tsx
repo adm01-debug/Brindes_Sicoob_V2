@@ -19,6 +19,8 @@ import { askConfirm } from '@/stores/useConfirmDialogStore';
 import { invalidarCmsConfig } from '@/hooks/useCmsConfig';
 import { BlogPostsTab } from '@/components/admin/cms/BlogPostsTab';
 import { PortfolioItemsTab } from '@/components/admin/cms/PortfolioItemsTab';
+import { CmsSectionFormDialog, type SaveCmsSectionInput } from '@/components/admin/cms/CmsSectionFormDialog';
+import { useInvalidarCms } from '@/hooks/useCMS';
 // XLSX will be loaded dynamically when needed
 
 function ListaDeAbasDoCMS() {
@@ -205,6 +207,10 @@ function BannersTab() {
 function SectionsTab() {
   const [sections, setSections] = useState<Tables<"cms_sections">[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [dialogAberto, setDialogAberto] = useState(false);
+  const [emEdicao, setEmEdicao] = useState<Tables<"cms_sections"> | null>(null);
+  const invalidarCms = useInvalidarCms();
 
   const fetchSections = async () => {
     setIsLoading(true);
@@ -215,6 +221,49 @@ function SectionsTab() {
 
   useEffect(() => { fetchSections(); }, []);
 
+  const abrirNova = () => { setEmEdicao(null); setDialogAberto(true); };
+  const abrirEdicao = (secao: Tables<"cms_sections">) => { setEmEdicao(secao); setDialogAberto(true); };
+
+  const salvar = async (input: SaveCmsSectionInput) => {
+    setIsSaving(true);
+    try {
+      const { id, ...resto } = input;
+      const operacao = id
+        ? supabase.from('cms_sections').update(resto).eq('id', id)
+        : supabase.from('cms_sections').insert(resto);
+      const { error } = await operacao;
+      if (error) throw error;
+
+      await invalidarCms();
+      toast.success(id ? "Seção atualizada" : "Seção criada");
+      await logAdminAction({
+        event_type: id ? 'UPDATE' : 'CREATE',
+        entity_type: 'cms_sections',
+        entity_id: id,
+        metadata: { name: input.name, type: input.type },
+      });
+      setDialogAberto(false);
+      fetchSections();
+    } catch {
+      toast.error("Erro ao salvar seção");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: string, name: string) => {
+    if (!(await askConfirm({ title: 'Excluir seção?', description: `Você está prestes a excluir "${name}". Esta ação não pode ser desfeita.`, variant: 'destructive', confirmLabel: 'Excluir' }))) return;
+    const { error } = await supabase.from('cms_sections').delete().eq('id', id);
+    if (!error) {
+      toast.success("Seção excluída");
+      await logAdminAction({ event_type: 'DELETE', entity_type: 'cms_sections', entity_id: id, metadata: { name } });
+      await invalidarCms();
+      fetchSections();
+    } else {
+      toast.error("Erro ao excluir seção");
+    }
+  };
+
   const columns: Column<Tables<"cms_sections">>[] = [
     { header: "Nome", accessorKey: "name", sortable: true },
     { header: "Tipo", accessorKey: "type", cell: (row) => <Badge variant="outline">{row.type}</Badge> },
@@ -222,12 +271,28 @@ function SectionsTab() {
     { 
       header: "Status", 
       accessorKey: "is_active",
-      cell: (row) => <Badge variant={row.is_active ? "default" : "secondary"}>{row.is_active ? "Ativa" : "Inativa"}</Badge>
+      cell: (row) => <Badge variant={row.is_active ? "default" : "secondary"}>{row.is_active ? "Ativa" : "Inativa"}</Badge>,
+      sortable: true
     },
     {
       header: "Ações",
       accessorKey: "id",
-      cell: () => <Button variant="ghost" size="icon"><Pencil className="h-4 w-4" /></Button>
+      cell: (row) => (
+        <div className="flex justify-end gap-2">
+          <Button variant="ghost" size="icon" onClick={() => abrirEdicao(row)} aria-label={`Editar ${row.name}`}>
+            <Pencil className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-destructive hover:bg-destructive/10"
+            onClick={() => handleDelete(row.id, row.name)}
+            aria-label={`Excluir ${row.name}`}
+          >
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </div>
+      )
     }
   ];
 
@@ -235,7 +300,7 @@ function SectionsTab() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div><CardTitle>Seções de Conteúdo</CardTitle><CardDescription>Configure seções personalizadas na home e páginas</CardDescription></div>
-        <Button className="gap-2"><Plus className="h-4 w-4" /> Nova Seção</Button>
+        <Button className="gap-2" onClick={abrirNova}><Plus className="h-4 w-4" /> Nova Seção</Button>
       </CardHeader>
       <CardContent>
         <AdminDataTable
@@ -246,6 +311,14 @@ function SectionsTab() {
           searchKey="name"
         />
       </CardContent>
+
+      <CmsSectionFormDialog
+        open={dialogAberto}
+        secao={emEdicao}
+        isSaving={isSaving}
+        onOpenChange={setDialogAberto}
+        onSubmit={salvar}
+      />
     </Card>
   );
 }

@@ -860,10 +860,10 @@ Valida, sem imprimir a credencial, se o SUPABASE_ACCESS_TOKEN tem acesso de gere
 
 
 
-### NÃO É RECUPERAÇÃO — referência órfã encontrada de passagem: scripts/revisao/gerar-revisao-2026-09-12.py aponta 3 vezes para scripts/revisao/pendencias-2026-09-12.cenarios.tsx, caminho que não existe mais na main (o arquivo foi renomeado para .cenarios.test.tsx, com conteúdo byte-idêntico). Nenhum trabalho foi perdido: o gerador apenas cita um caminho morto. Registro por honestidade de varredura, não como item a recuperar da PR #149 — o arquivo nunca foi tocado por esta PR.
+### NÃO É RECUPERAÇÃO — referência órfã encontrada de passagem: docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py aponta 3 vezes para docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.tsx, caminho que não existe mais na main (o arquivo foi renomeado para .cenarios.test.tsx, com conteúdo byte-idêntico). Nenhum trabalho foi perdido: o gerador apenas cita um caminho morto. Registro por honestidade de varredura, não como item a recuperar da PR #149 — o arquivo nunca foi tocado por esta PR.
 
 - **origem:** PR #149 (resgatado na refutação) · **impacto:** — · **tipo:** refutação
-- **arquivos:** `/home/user/Brindes_Sicoob_V2/scripts/revisao/gerar-revisao-2026-09-12.py, /home/user/Brindes_Sicoob_V2/scripts/revisao/pendencias-2026-09-12.cenarios.test.tsx`
+- **arquivos:** `/home/user/Brindes_Sicoob_V2/docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py, /home/user/Brindes_Sicoob_V2/docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx`
 
 
 
