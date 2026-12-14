@@ -39,11 +39,12 @@ const CAMPAIGN_COLUMNS =
   'id, cooperativa_id, pa_id, cost_center_id, responsavel_id, nome, objetivo, publico_alvo, ' +
   'data_evento, data_limite_recebimento, verba_total, prazo_preparo_dias, status, created_at, updated_at';
 
-// A migration de `sicoob_campaigns` e do campo `sicoob_orders.campaign_id` ainda
-// nao foi aplicada ao banco em producao (depende do dono, regra 8), entao os
-// tipos gerados do Supabase (`types.ts`) nao conhecem essas colunas. Mesmo
-// padrao usado em `useOrderIncidents.ts` (PLB-27): uma fachada tipada local,
-// em vez de `as any` espalhado pelo arquivo.
+// A migration de `sicoob_campaigns` e do campo `sicoob_orders.campaign_id` esta
+// aplicada em producao desde 11/12 (ledger `supabase_migrations`), mas os tipos
+// gerados (`types.ts`) ainda nao foram regerados, entao continuam sem essas
+// colunas. Mesmo padrao usado em `useOrderIncidents.ts` (PLB-27): uma fachada
+// tipada local, em vez de `as any` espalhado pelo arquivo. Regenerar `types.ts`
+// permite apagar esta fachada.
 type DbResult<T> = Promise<{ data: T | null; error: { message: string } | null }>;
 type CountResult = Promise<{ count: number | null; error: { message: string } | null }>;
 

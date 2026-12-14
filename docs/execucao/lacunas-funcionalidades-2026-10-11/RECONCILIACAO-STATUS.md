@@ -138,18 +138,19 @@ migration fora do banco.
 Nenhum texto foi descartado: a palavra `RESOLVIDO` que estava na coluna errada saiu de `funcionalidade` e o conteúdo
 de `o_que_falta` foi anexado à evidência, junto com a medição.
 
-### Os 3 que seguem `PARCIAL` — código na `main`, tabela fora do banco
+### Os 3 que estavam `PARCIAL` por tabela ausente — agora aplicados
 
-| ID | PR mergeada | Migration | Medido em produção |
-|---|---|---|---|
-| `PLB-13`/`SIC-031` | #882 (`7b132cf89`, 11/12) | `20261211080000_plb13_campanha_institucional` | ausente do ledger e `public.sicoob_campaigns` não existe |
-| `PLB-23`/`SIC-023` | #885 (`ed5dcbf4d`, 11/12) | `20261211130000_plb23_distribuicao_manual_destino` | ausente do ledger e `public.sicoob_order_item_destinations` não existe |
-| `PLB-27` | #880 (`884d96e4b`, 11/12) | `20261210120000_plb27_ocorrencias_de_pedido` | ausente do ledger e `public.sicoob_order_incidents` não existe |
+Medido em 2026-12-14 por SQL: o ledger `supabase_migrations` está em **273** versões (era 248) e as três
+migrations das features de 11/12 estão nele; `sicoob_campaigns`, `sicoob_order_item_destinations` e
+`sicoob_order_incidents` existem no banco. As telas continuam roteadas (`src/routes/config/sicoob-rbac.ts:11`,
+abas de pedido para ocorrência e distribuição) e o cronograma regressivo da campanha
+(`src/lib/sicoob/campaignTimeline.ts`, 7 testes) passou a ter tabela por trás.
 
-O ledger `supabase_migrations.schema_migrations` tem **248 versões** e nenhuma das três está nele. Ou seja: a tela existe
-na `main`, mas qualquer chamada à RPC da feature falha em produção. Elas não viram `RESOLVIDO` enquanto a migration não
-estiver aplicada — e é exatamente isso que a **#907** autoriza em `scripts/db/apply-sicoob-migrations.mjs`
-(regra 8: migration em produção só com liberação explícita).
+`PLB-13` e `SIC-031` saíram de `PARCIAL` para **RESOLVIDO** com essa medição. `PLB-23`/`SIC-023` e `PLB-27`
+já estavam `COMPLETA` no CSV.
+
+O que continua fora: `src/integrations/supabase/types.ts` não foi regerado desde a aplicação, então
+`campaignService.ts` e `orderDistributionService.ts` mantêm uma fachada tipada local. Regenerar apaga a fachada.
 
 Com isso, a fila de P1 `PARCIAL` cai de **23 para 19**. Os 19 que restam estão em homologação (`PLA-T005`, `T018`,
 `T024`, `T040`, `T058`, `T088`) ou dependem de PR aberta neste stack (`SIC-026` #915, `SIC-051` #913, `EDG-12` #916,

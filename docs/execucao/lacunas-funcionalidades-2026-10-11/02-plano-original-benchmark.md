@@ -184,11 +184,15 @@ Estas capacidades estavam como N ou P nas revisões de 11–12/09 e hoje existem
 ### Campanhas, briefing e marca
 
 ### PLB-13  Campanha institucional com briefing
-- Status: NAO_INICIADA
+- Status: RESOLVIDO (medido em 2026-12-14)
 - Origem do plano: `plano-100-etapas.md:1453-1460` (E051.02, E051.04 data do evento × recebimento, E051.09); backlog `backlog.md:34` (B21); benchmark `:349` (B28 "Modelos de campanha salvos pela cooperativa"); dossiê §6.2 item 1.
-- Evidência no código: a tabela `campaigns` tem só `budget, description, start_date, end_date, name, status` e não tem `cooperative_id`, destinos, público, data do evento nem centro de custo (`types.ts`). `sicoob_orders` e `quotes` não têm `campaign_id`. Grep `event_date|data do evento`: 0 ocorrências. O "briefing" existente é criativo, do Magic Up (`src/pages/magic-up/MagicUpConfigPanel.tsx`).
-- O que falta: entidade de campanha por cooperativa (objetivo, público, data do evento e de recebimento, destinos, verba e centro de custo, responsável), ligada a itens, kits, propostas e pedidos, com modelos reaproveitáveis.
-- Impacto no negócio: a principal forma de compra do Sicoob (campanha sazonal) não tem lugar no portal.
+- Reconciliacao 14/12/2026 — o que antes faltava agora existe e está ligado:
+  - **Banco**: `public.sicoob_campaigns` (cooperativa, PA, centro de custo, responsável, objetivo, público-alvo, `data_evento`, `data_limite_recebimento`, `verba_total`, `prazo_preparo_dias`, status) e `sicoob_orders.campaign_id`. O ledger `supabase_migrations` está em **273** versões e `20261211080000_plb13_campanha_institucional` está nele — medido por SQL, não por leitura de arquivo.
+  - **Tela**: `/gestor/campanhas` (`src/routes/config/sicoob-rbac.ts:11`) renderiza `src/pages/sicoob/admin/CampaignsPage.tsx` (599 linhas: listar, criar, editar, excluir, exportar, badge de viabilidade).
+  - **Serviço**: `src/services/sicoob/campaignService.ts` lê `sicoob_campaigns` e `sicoob_orders.campaign_id`.
+  - **Cronograma regressivo**: `src/lib/sicoob/campaignTimeline.ts` — `calcularViabilidadeCampanha` devolve `viavel | apertado | inviavel | sem_prazo` com dias restantes e folga; `rotuloViabilidade` dá o texto. 7 testes em `tests/lib/campaign-timeline.test.ts`.
+- O que continua fora: `types.ts` não foi regerado desde a aplicação da migration, então os serviços usam uma fachada tipada local em vez do tipo gerado. Regenerar apaga a fachada.
+- Impacto no negócio: a campanha sazonal — a principal forma de compra do Sicoob — passou a ter lugar no portal, com prazo conferido contra a data do evento.
 - Esforço: G
 - Prioridade: P1
 
