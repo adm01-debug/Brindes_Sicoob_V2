@@ -660,6 +660,11 @@ const TARGETS = [
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
+  {
+    // F-01: cliente nao movimenta a verba do pedido por fora do fluxo (uso interno).
+    file: "supabase/migrations/20261218170000_f01_verba_move_order_sem_cliente.sql",
+    sha256: "e3164b9107e9a5b1a7cd19a793b8a73ff3b16fda10fb8280cd467c3640facc1b",
+  },
   // Migrations historicas ja aplicadas em producao (ledger hash conferido) que
   // estavam fora desta allowlist. Sem elas --check/--require-applied nao enxerga
   // o estado real e a allowlist nao descreve o banco. Todas ja estao no ledger,
