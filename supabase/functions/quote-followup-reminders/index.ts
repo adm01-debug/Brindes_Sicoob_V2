@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 /**
  * quote-followup-reminders
  * Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias
@@ -18,7 +20,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("quote-followup-reminders", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
@@ -148,4 +150,4 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

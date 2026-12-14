@@ -5,6 +5,8 @@ import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { runConnectionTest } from "../_shared/connection-test-runner.ts";
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 
 const BodySchema = z.object({
   action: z.enum(["test", "last_test", "test_history", "last_test_full", "consecutive_failures_overview"]).optional().default("test"),
@@ -48,10 +50,12 @@ function maskBody(body: string | null | undefined): string | null {
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
+  const log = createStructuredLogger({ fn: "connection-tester", requestId: getOrCreateRequestId(req), req });
 
   try {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
+      log.warn("connection_test_unauthorized", { reason: "missing_bearer" });
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -64,6 +68,7 @@ Deno.serve(async (req) => {
     });
     const { data: u } = await userClient.auth.getUser();
     if (!u?.user) {
+      log.warn("connection_test_unauthorized", { reason: "invalid_session" });
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -73,6 +78,7 @@ Deno.serve(async (req) => {
     // Aceita admin OU dev — alinhado com a guarda <DevRoute /> que protege /admin/conexoes.
     const elevated = (roles ?? []).some((r: { role: string }) => r.role === "admin" || r.role === "dev");
     if (!elevated) {
+      log.warn("connection_test_unauthorized", { reason: "insufficient_role" });
       return new Response(JSON.stringify({ error: "Admin or dev role required" }), {
         status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -80,6 +86,7 @@ Deno.serve(async (req) => {
 
     const parsed = BodySchema.safeParse(await req.json().catch(() => ({})));
     if (!parsed.success) {
+      log.warn("connection_test_invalid_body", { issues: parsed.error.issues.length });
       return new Response(JSON.stringify({ error: "Invalid body" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -297,6 +304,8 @@ Deno.serve(async (req) => {
       });
     }
 
+    log.info("connection_test_started", { action, type, has_connection_id: !!connection_id, env_key: env_key ?? null });
+
     const r = await runConnectionTest({
       type,
       config,
@@ -306,6 +315,14 @@ Deno.serve(async (req) => {
       triggered_by: "manual",
       service,
       timeoutMs: timeout_ms,
+    });
+
+    log.info("connection_test_result", {
+      type,
+      ok: r.ok,
+      status: r.status,
+      latency_ms: r.latency_ms,
+      error_kind: r.error_kind,
     });
 
     return new Response(JSON.stringify({
@@ -324,6 +341,7 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
+    log.error("connection_test_uncaught", { err: err instanceof Error ? err.message : String(err) });
     return new Response(JSON.stringify({ error: err instanceof Error ? err.message : "Erro" }), {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

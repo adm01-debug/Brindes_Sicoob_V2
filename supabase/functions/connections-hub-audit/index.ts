@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // supabase/functions/connections-hub-audit/index.ts
 // Auditoria automatizada do Connections Hub — admin-only
 // Verifica: tabelas, edge functions, cron jobs, triggers e calcula score 0-10.
@@ -82,7 +84,7 @@ interface OperationalEvidence {
   }>;
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("connections-hub-audit", async (req: Request) => {
   const preflight = handleCorsPreflightIfNeeded(req);
   if (preflight) return preflight;
 
@@ -212,4 +214,4 @@ Deno.serve(async (req: Request) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));

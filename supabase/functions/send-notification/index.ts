@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "npm:zod@3.23.8";
@@ -29,7 +31,7 @@ function jsonRes(corsHeaders: Record<string, string>, body: unknown, status = 20
   });
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("send-notification", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === 'OPTIONS') {
 
@@ -124,7 +126,7 @@ Deno.serve(async (req) => {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return jsonRes(corsHeaders, { error: errorMessage }, 500);
   }
-});
+}));
 
 async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
   // TRAVA DE LAÇO. Esta edge é chamada SÓ por `enqueue_notification_push()`,

@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { catalogFunctionErrorResponse, createExternalCatalogClient, prepareAuthenticatedCatalogRequest } from "../_shared/catalog-client.ts";
 import { z } from '../_shared/zod-validate.ts';
 
@@ -27,7 +29,7 @@ function mapMaterialType(type: any) {
   };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("materials-api", async (req) => {
   const context = await prepareAuthenticatedCatalogRequest(req);
   if (!context.ok) return context.response;
   const { corsHeaders, userId } = context;
@@ -404,4 +406,4 @@ Deno.serve(async (req) => {
   } catch (error) {
     return catalogFunctionErrorResponse(error, corsHeaders, 'materials-api');
   }
-});
+}));

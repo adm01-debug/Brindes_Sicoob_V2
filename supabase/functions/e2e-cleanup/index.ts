@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 /**
  * e2e-cleanup — Apaga dados de aplicação criados por usuários de teste E2E.
  *
@@ -157,7 +159,7 @@ async function writeAudit(
 }
 
 // @ts-ignore - Deno runtime
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("e2e-cleanup", async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -668,4 +670,4 @@ Deno.serve(async (req: Request) => {
     errorTables: Object.keys(errors),
     totalMs: duration,
   });
-});
+}));

@@ -1,3 +1,5 @@
+// PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 /**
@@ -22,7 +24,7 @@ import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-en
 
 const THRESHOLD_PCT = 5;
 const LOOKBACK_DAYS = 7;
-Deno.serve(async (req) => {
+Deno.serve(withStructuredLogging("comparison-price-watcher", async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
@@ -191,4 +193,4 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
-});
+}));
