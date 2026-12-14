@@ -37,7 +37,10 @@ describe('E2E Orders — Status Flow', () => {
     expect(canSicoobTransitionTo('logistic', 'completed')).toBe(true);
   });
   it('não pula aprovação nem produção', () => {
-    expect(canSicoobTransitionTo('pending', 'confirmed')).toBe(false);
+    // C-01: `pending -> confirmed` é o desfecho do botão "Aprovar dentro da
+    // alçada"; o banco (confirm_sicoob_order) passa por waiting_approval na
+    // mesma operação. Pular a etapa intermediária continua proibido.
+    expect(canSicoobTransitionTo('pending', 'in_production')).toBe(false);
     expect(canSicoobTransitionTo('confirmed', 'in_transit')).toBe(false);
   });
   it('estados terminais não avançam', () => {

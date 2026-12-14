@@ -89,8 +89,18 @@ describe("sicoobOrderService.updateOrderStatus", () => {
     expect(mocks.from).not.toHaveBeenCalled();
   });
 
-  it("impede confirmação direta de pedido ainda não submetido à aprovação", async () => {
-    await expect(sicoobOrderService.updateOrderStatus("pedido-1", "confirmed", "pending"))
+  it("confirma pedido pendente dentro da alçada pela RPC transacional", async () => {
+    await sicoobOrderService.updateOrderStatus("pedido-1", "confirmed", "pending");
+
+    expect(mocks.rpc).toHaveBeenCalledExactlyOnceWith("confirm_sicoob_order", {
+      p_order_id: "pedido-1",
+      p_expected_status: "pending",
+    });
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("impede pular etapa de pedido pendente direto para produção", async () => {
+    await expect(sicoobOrderService.updateOrderStatus("pedido-1", "in_production", "pending"))
       .rejects.toThrow(/transição de status inválida/i);
 
     expect(mocks.getUser).not.toHaveBeenCalled();
