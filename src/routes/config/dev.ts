@@ -77,10 +77,6 @@ export const devRoutes = [
     component: lazyWithRetry(() => import("@/pages/admin/AdminMigracaoPapeisPage"))
   }),
   defineRoute({
-    path: "/admin/validade-precos",
-    component: lazyWithRetry(() => import("@/pages/admin/PriceFreshnessSettings"))
-  }),
-  defineRoute({
     path: "/admin/rate-limit",
     component: lazyWithRetry(() => import("@/pages/RateLimitDashboardPage"))
   }),
