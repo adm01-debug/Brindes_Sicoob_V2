@@ -25,9 +25,15 @@ export const ORDER_STATUS_CONFIG: Record<OrderStatus, StatusConfig> = {
 
 export const ORDER_STATUS_OPTIONS = Object.keys(ORDER_STATUS_CONFIG) as OrderStatus[];
 
+/**
+ * `pending -> confirmed` é o desfecho do botão "Aprovar" dentro da alçada: o
+ * banco (`confirm_sicoob_order`) aceita `pending` e passa por `waiting_approval`
+ * no mesmo comando. Sem essa saída o botão sempre caía em "Transição de status
+ * inválida" (lacuna C-01).
+ */
 export const SICOOB_VALID_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
   draft: ["pending", "cancelled"],
-  pending: ["waiting_approval", "cancelled"],
+  pending: ["waiting_approval", "confirmed", "cancelled"],
   waiting_approval: ["confirmed", "rejected", "escalated_to_board", "cancelled"],
   escalated_to_board: ["confirmed", "rejected", "cancelled"],
   confirmed: ["in_production", "logistic", "cancelled"],

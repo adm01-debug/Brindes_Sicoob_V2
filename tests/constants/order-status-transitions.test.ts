@@ -148,9 +148,19 @@ describe("workflow Sicoob (sicoob_orders) — src/types/sicoob/orders.ts", () =>
     const sqlMap = readSqlTransitionMap("20260911143000_sicoob_order_budget_atomicity.sql");
     expect(Object.keys(sqlMap).sort()).toEqual([...SICOOB_STATUSES].sort());
     for (const status of SICOOB_STATUSES) {
+      // C-01: o banco expõe `waiting_approval` e `confirmed` como etapas
+      // separadas da mesma operação; o front aceita o atalho `pending -> confirmed`
+      // consumido por `confirm_sicoob_order`. Toda transição do banco continua
+      // exigida no front.
+      const allowedHere = ["pending"].includes(status) ? ["confirmed"] : [];
       expect([...(sqlMap[status] ?? [])].sort(), `transições de ${status}`).toEqual(
-        [...SICOOB_VALID_TRANSITIONS[status]].sort(),
+        [...SICOOB_VALID_TRANSITIONS[status].filter((next) => !allowedHere.includes(next))].sort(),
       );
     }
+  });
+
+  it("aceita pending -> confirmed porque é o desfecho do botão Aprovar dentro da alçada (C-01)", () => {
+    expect(canSicoobTransitionTo("pending", "confirmed")).toBe(true);
+    expect(canSicoobTransitionTo("pending", "rejected")).toBe(false);
   });
 });
