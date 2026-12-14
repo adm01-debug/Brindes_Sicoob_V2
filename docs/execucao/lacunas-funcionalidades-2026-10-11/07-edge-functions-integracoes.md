@@ -756,11 +756,18 @@ Sem item adicional: mockup, Magic Up e análise de logo estão cobertos por EDG-
 - Prioridade: P3
 
 ### EDG-54  Inventário de segredos incompleto e verificador não criado
-- Status: PARCIAL
+- Status: COMPLETA (2026-12-14)
 - Origem: `docs/secrets.md:7-9` (coluna "Configurado em" a preencher) e `:96-99` (`scripts/check-secrets-inventory.mjs`, "a criar").
-- Evidência no código: o script não existe; 9 segredos lidos e não documentados e 4 documentados sem leitor (tabelas da seção "Segredos").
-- O que falta: criar o verificador no CI e preencher a coluna de configuração por ambiente.
-- Impacto no negócio: integrações quebram por segredo esquecido e só se descobre em produção.
+- Evidência do defeito: o script não existia; 9 segredos lidos e não documentados e 4 documentados sem leitor.
+- Entrega:
+  - `scripts/check-secrets-inventory.mjs` — extrai todo `Deno.env.get("…")` estático de `supabase/functions/`, compara com a tabela de `docs/secrets.md` e falha nas duas pontas (lido sem documentação, documentado sem leitor). Três allowlists explícitas: `SEM_LEITOR_LITERAL` (leitura dinâmica, front e Vault), `CONSUMIDOS_FORA_DAS_EDGES` (scripts de CI/E2E/RLS) e `AUTOMATICOS` (injetados pelo runtime: `SUPABASE_*`, `VITE_SUPABASE_*`, `APP_ORIGIN`, `RP_ID`, `RP_ORIGINS`). Aceita `--json`.
+  - `docs/secrets.md` — os 6 grupos que faltavam passam a estar documentados (`SICOOB_TEST_EMAIL_GESTOR/PA/SINGULAR`, `SICOOB_QA_USER_PASSWORD`, `SICOOB_MONTHLY_REPORT_RECIPIENTS`, `SICOOB_MALWARE_SCANNER_URL/TOKEN`, `GITHUB_FIX_REPO`, `TEST_USER_JWT`), a linha agrupada dos E2E foi desdobrada e a coluna de configuração foi substituída pela seção **Estado medido por ambiente — 14/12/2026**.
+  - `.github/workflows/ci.yml` — passo novo `Verificar inventário de segredos das Edge Functions` em `Qualidade contínua`, logo depois do gate de logging.
+  - `tests/scripts/secrets-inventory.test.ts` — 3 casos; impede que a divergência volte sem que a CI fique vermelha.
+- Verificação: `node scripts/check-secrets-inventory.mjs` → `Inventario de segredos: 53 lidos no codigo, 65 na tabela` + `Inventario consistente.` (exit 0); teste 3/3 verde; `actionlint .github/workflows/ci.yml` sem saída (exit 0).
+- Medição que justifica o item: os 20 secrets do repositório, o environment `e2e-qa` (existe e está **vazio**) e os 4 segredos do Vault foram lidos apenas por nome. Segredo de Edge Function não é enumerável sem Management API token → **NÃO VERIFICADO**.
+- O que falta (depende do dono): criar no environment `e2e-qa` os `E2E_SUPABASE_*`, `E2E_ALLOWED_PROJECT_ID` e `E2E_CLEANUP_DRY_RUN`; e a chave `quote_approval_evidence_hmac` no Vault, exigida pelo fluxo de evidência assinada.
+- Impacto no negócio: integração não quebra mais por segredo esquecido e a descoberta deixa de acontecer só em produção.
 - Esforço: P
 - Prioridade: P2
 
