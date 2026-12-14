@@ -1,3 +1,5 @@
+// PLC-36: adotado o logger estruturado SSOT, que injeta `request_id` em cada log.
+import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 
 /**
@@ -7,7 +9,7 @@ import { getCorsHeaders } from '../_shared/cors.ts';
  * assinado e de uso único do Supabase Auth. Um UUID de usuário não comprova
  * posse da caixa de entrada e, portanto, nunca pode confirmar uma conta.
  */
-Deno.serve((req) => {
+Deno.serve(withStructuredLogging("verify-email", (req) => {
   const corsHeaders = getCorsHeaders(req);
 
   if (req.method === 'OPTIONS') {
@@ -24,4 +26,4 @@ Deno.serve((req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     },
   );
-});
+}));

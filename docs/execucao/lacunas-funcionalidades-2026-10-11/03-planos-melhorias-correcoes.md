@@ -397,21 +397,25 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Esforço: M
 - Prioridade: P1
 
-### PLC-36  Logging estruturado ausente em 77 Edge Functions legadas
-- Status: PARCIAL
+### PLC-36  Logging estruturado das Edge Functions legadas (migração)
+- Status: PARCIAL (em andamento, com medição)
 - Origem do plano: autorizacao-observabilidade-20260922.md (Pendências: "Observabilidade: 78 funções permanecem na exceção legada"); backend-aprovacao-publica-20260922.md (tabela de pendências "Observabilidade das funções legadas"); retomada-mcp-20260922.md:65.
-- Evidência no código: `scripts/check-edge-structured-logging.mjs` tinha `LEGACY_ALLOWLIST` com **77** funções (snapshot defasado em 84).
-- Progresso 2026-12-14: 8 edges migradas para `createStructuredLogger` + `getOrCreateRequestId`, removidas da
-  allowlist.
+- Evidência no código: `node scripts/check-edge-structured-logging.mjs` → **116 edges, 62 legadas, 53 instrumentadas, 1 inerte**. `LEGACY_ALLOWLIST` (`scripts/check-edge-structured-logging.mjs:29`) tem 62 nomes e `SNAPSHOT_SIZE = 62`.
+- O que falta: migrar as **62 legadas** restantes para o logger padrão, com `request_id`.
+- Progresso 2026-12-14 — 8 edges migradas e removidas da allowlist:
   - Lote 1 (console → logger, 6): `rate-limit-check`, `ownership-repair`, `ownership-audit`,
     `external-db-inspect`, `rls-audit`, `validate-access`.
-  - Lote 2 (edge sem logging nenhum → logger, 2): `connection-tester` (início, recusas de autorização, body
-    inválido, resultado do ping com `error_kind`/latência, exceção) e `block-ip-temporarily` (recusas, IP
-    inválido, bloqueio aplicado com `expires_at`, falha de insert, exceção).
-  - Gate hoje: **65 legadas / 50 instrumentadas**, `SNAPSHOT_SIZE = 67` (o snapshot estava em 75 contra 77
-    entradas, o que abria vagas para novas exceções passarem sem aviso).
-- O que falta: migrar as **65 restantes** para o logger padrão, com `request_id`.
-- Impacto no negócio: quando algo falha nessas 77 funções, não há rastro para diagnosticar.
+  - Lote 2 (edge sem logging nenhum, 2): `connection-tester` (recusas de autorização, body inválido,
+    resultado do ping com `error_kind`/latência, exceção) e `block-ip-temporarily` (recusas, IP inválido,
+    bloqueio aplicado com `expires_at`, falha de insert, exceção).
+- Progresso 2026-12-15 — mais 5 edges saíram da allowlist (75 → 62 acumulado com os lotes acima):
+  - Migradas para `Deno.serve(withStructuredLogging(...))`: `health-check` (sonda de liveness, 12 linhas),
+    `get-visitor-info` (58) e `verify-email` (27, endpoint desativado que responde 410). `deno check` OK nas três.
+  - Removidas da allowlist por **já estarem conformes** — dívida do gate, não do código: `quote-public-view`
+    e `send-digest`, ambas já usavam `createStructuredLogger`. Enquanto ficavam na allowlist, o gate as tratava
+    como legadas e escondia o progresso real.
+  - `SNAPSHOT_SIZE` 67 → 62; o gate passou a medir 62 legadas em vez de 65.
+- Impacto no negócio: quando algo falha nessas funções legadas, não há `request_id` para correlacionar com o incidente.
 - Esforço: G
 - Prioridade: P2
 
