@@ -4,9 +4,11 @@
  */
 import {
   canaisHabilitados,
+  dentroDoDnd,
   type NotificationPreferences,
 } from "./notification-channels.ts";
 import { enviarEmailNotificacoes, type EmailNotificacao } from "./notification-email.ts";
+import { enviarWhatsappNotificacoes } from "./notification-whatsapp.ts";
 
 const BATCH_LIMIT = 25;
 
@@ -15,13 +17,18 @@ export interface RunnerDeps {
   buscarDigests: (limite: number) => Promise<Digest[]>;
   buscarPreferencias: (userId: string) => Promise<NotificationPreferences | null>;
   buscarEmail: (userId: string) => Promise<string | undefined>;
+  /** Telefone do colaborador (`profiles.phone`), destino do WhatsApp. */
+  buscarWhatsapp: (userId: string) => Promise<string | undefined>;
   inserirNoApp: (userId: string, notificacao: EmailNotificacao) => Promise<void>;
   marcarAgendada: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   marcarDigest: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   logar: (entrada: Record<string, unknown>) => Promise<void>;
   /** Kill switch global (`notification_channels`). Ausente = canal ativo. */
-  canalAtivo?: (canal: "email") => Promise<boolean>;
+  canalAtivo?: (canal: "email" | "whatsapp") => Promise<boolean>;
   resendKey: string | undefined;
+  /** Porta unica de recado de maquina no WhatsApp (Zapp Web V2). */
+  zappUrl?: string;
+  zappSecret?: string;
   fetcher?: typeof fetch;
   agora?: Date;
 }
@@ -45,13 +52,20 @@ export interface RunnerResultado {
   falhas: number;
 }
 
+/** Resultado por canal de uma entrega — cada um vira uma linha em `notification_logs`. */
+export interface EntregaCanal {
+  channel: "email" | "whatsapp";
+  status: "success" | "skipped" | "error";
+  motivo?: string;
+}
+
 async function entregar(
   deps: RunnerDeps,
   userId: string,
   notificacoes: EmailNotificacao[],
   assunto: string,
   idempotencyKey: string,
-): Promise<{ status: "success" | "skipped" | "error"; motivo?: string }> {
+): Promise<{ status: "success" | "skipped" | "error"; motivo?: string; canais: EntregaCanal[] }> {
   const prefs = await deps.buscarPreferencias(userId);
   const canais = canaisHabilitados(prefs);
 
@@ -59,11 +73,58 @@ async function entregar(
     await deps.inserirNoApp(userId, n);
   }
 
-  if (!canais.includes("email")) return { status: "skipped", motivo: "email desabilitado" };
+  const entregas: EntregaCanal[] = [];
+
   // O sino acima segue entregue; só o e-mail respeita o canal desligado pelo admin.
-  if (deps.canalAtivo && !(await deps.canalAtivo("email"))) return { status: "skipped", motivo: "canal_desativado" };
-  const email = await deps.buscarEmail(userId);
-  return enviarEmailNotificacoes(deps.resendKey, email, assunto, notificacoes, idempotencyKey, deps.fetcher);
+  if (canais.includes("email")) {
+    if (deps.canalAtivo && !(await deps.canalAtivo("email"))) {
+      entregas.push({ channel: "email", status: "skipped", motivo: "canal_desativado" });
+    } else {
+      const email = await deps.buscarEmail(userId);
+      entregas.push({
+        channel: "email",
+        ...await enviarEmailNotificacoes(deps.resendKey, email, assunto, notificacoes, idempotencyKey, deps.fetcher),
+      });
+    }
+  } else {
+    entregas.push({ channel: "email", status: "skipped", motivo: "email desabilitado" });
+  }
+
+  // WhatsApp é o canal intrusivo: respeita o Não Perturbe mesmo quando a fila
+  // entrega fora da janela (resumo das 08:00 pode ser consumido às 07:00).
+  if (canais.includes("whatsapp")) {
+    if (dentroDoDnd(prefs, deps.agora)) {
+      entregas.push({ channel: "whatsapp", status: "skipped", motivo: "nao_perturbe" });
+    } else if (deps.canalAtivo && !(await deps.canalAtivo("whatsapp"))) {
+      entregas.push({ channel: "whatsapp", status: "skipped", motivo: "canal_desativado" });
+    } else {
+      const telefone = await deps.buscarWhatsapp(userId);
+      const email = await deps.buscarEmail(userId);
+      entregas.push({
+        channel: "whatsapp",
+        ...await enviarWhatsappNotificacoes(
+          { url: deps.zappUrl, secret: deps.zappSecret },
+          { telefone, email },
+          notificacoes,
+          `whatsapp:${idempotencyKey}`,
+          deps.fetcher,
+        ),
+      });
+    }
+  }
+
+  const falhas = entregas.filter((e) => e.status === "error");
+  const sucessos = entregas.filter((e) => e.status === "success");
+  const motivo = entregas
+    .filter((e) => e.status !== "success" && e.motivo)
+    .map((e) => `${e.channel}: ${e.motivo}`)
+    .join("; ");
+
+  if (falhas.length > 0 && sucessos.length === 0) {
+    return { status: "error", motivo, canais: entregas };
+  }
+  if (sucessos.length > 0) return { status: "success", motivo, canais: entregas };
+  return { status: "skipped", motivo, canais: entregas };
 }
 
 export async function processarFila(deps: RunnerDeps): Promise<RunnerResultado> {
@@ -74,7 +135,15 @@ export async function processarFila(deps: RunnerDeps): Promise<RunnerResultado> 
     try {
       const entrega = await entregar(deps, agendada.user_id, [agendada.payload], assunto, `scheduled:${agendada.id}`);
       await deps.marcarAgendada(agendada.id, entrega.status === "error" ? "failed" : "sent", entrega.motivo);
-      await deps.logar({ user_id: agendada.user_id, channel: "email", status: entrega.status, contexto: "scheduled", motivo: entrega.motivo });
+      for (const canal of entrega.canais) {
+        await deps.logar({
+          user_id: agendada.user_id,
+          channel: canal.channel,
+          status: canal.status,
+          contexto: "scheduled",
+          motivo: canal.motivo,
+        });
+      }
       if (entrega.status === "error") resultado.falhas++;
       else resultado.agendadasEnviadas++;
     } catch (erro) {
@@ -94,7 +163,15 @@ export async function processarFila(deps: RunnerDeps): Promise<RunnerResultado> 
         `digest:${digest.id}`,
       );
       await deps.marcarDigest(digest.id, entrega.status === "error" ? "failed" : "sent", entrega.motivo);
-      await deps.logar({ user_id: digest.user_id, channel: "email", status: entrega.status, contexto: "digest", motivo: entrega.motivo });
+      for (const canal of entrega.canais) {
+        await deps.logar({
+          user_id: digest.user_id,
+          channel: canal.channel,
+          status: canal.status,
+          contexto: "digest",
+          motivo: canal.motivo,
+        });
+      }
       if (entrega.status === "error") resultado.falhas++;
       else resultado.digestsEnviados++;
     } catch (erro) {

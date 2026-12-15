@@ -69,7 +69,7 @@ describe('canais', () => {
   });
 
   it('recusa ativar canal sem entrega implementada, sem tocar no banco', async () => {
-    expect(validarCanal('whatsapp', true)).toMatch(/não tem entrega implementada/);
+    expect(validarCanal('whatsapp', true)).toBeNull();
     expect(validarCanal('whatsapp', false)).toBeNull();
     expect(validarCanal('pombo', false)).toMatch(/desconhecido/);
     const { result } = renderHook(() => useSalvarCanal(), { wrapper });
