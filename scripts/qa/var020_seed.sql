@@ -1,6 +1,5 @@
 
 SET session_replication_role = replica;
-DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'graphql') THEN CREATE SCHEMA graphql; CREATE SEQUENCE graphql.seq_schema_version; END IF; END $$;
 CREATE SCHEMA IF NOT EXISTS public;
 CREATE TYPE public.app_role AS ENUM ('dev','supervisor','admin','manager','seller');
 CREATE TABLE public.user_roles (user_id uuid NOT NULL, role public.app_role NOT NULL, PRIMARY KEY (user_id, role));
@@ -20,16 +19,26 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     );
 $$;
 
-CREATE FUNCTION public.is_supervisor_or_above(_user_id uuid DEFAULT auth.uid())
+-- Papel cru, sem a trava de auto-consulta do helper de produção: aqui queremos
+-- saber se o desligado ainda carrega o papel, independente de `auth.uid()`.
+CREATE FUNCTION public.var020_tem_papel_de_supervisor(_user_id uuid)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = 'public' AS $$
   SELECT _user_id IS NOT NULL
-     AND (auth.role() = 'service_role' OR _user_id = auth.uid())
      AND EXISTS (
        SELECT 1 FROM public.user_roles
         WHERE user_id = _user_id
           AND role IN ('dev'::public.app_role,'supervisor'::public.app_role,
                        'admin'::public.app_role,'manager'::public.app_role)
      );
+$$;
+
+-- Stub fiel ao comportamento de produção: a única diferença desejada nesta
+-- simulação é a falta da checagem de vínculo ativo dentro dos `can_*`.
+CREATE OR REPLACE FUNCTION public.is_supervisor_or_above(_user_id uuid DEFAULT auth.uid())
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = 'public' AS $$
+  SELECT _user_id IS NOT NULL
+     AND (auth.role() = 'service_role' OR _user_id = auth.uid())
+     AND public.var020_tem_papel_de_supervisor(_user_id)
 $$;
 
 CREATE FUNCTION public.can_view_telemetry(_user_id uuid DEFAULT auth.uid())

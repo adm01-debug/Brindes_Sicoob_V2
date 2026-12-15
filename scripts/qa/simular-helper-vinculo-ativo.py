@@ -19,7 +19,7 @@ def command(args, stdin=None, check=True):
 def sql(statement):
     result = command(
         ['docker', 'exec', '-i', '-u', 'postgres', CONTAINER, 'psql', '-U', 'supabase_admin', '-d', 'postgres',
-         '-XqAt', '-v', 'ON_ERROR_STOP=1'],
+         '-XqA', '-P', 'footer=off', '-v', 'ON_ERROR_STOP=1'],
         stdin=statement,
         check=False,
     )
@@ -54,14 +54,17 @@ try:
                 break
         time.sleep(1)
     sql(SEED.read_text())
+    # Prova de regressão: antes da correção, o desligado ainda passava nos gates.
+    checks['gate_antes_da_correcao_liberava_desligado'] = flag(
+        f"SELECT public.can_manage_connections('{INACTIVE}')")
     sql(FIX.read_text())
-    # `auth.uid()` de outro usuário faria os helpers com default responderem falso.
-    for who in (ACTIVE, INACTIVE):
-        sql(f"SET request.jwt.claim.sub = '{who}';")
 
     for who, name in ((ACTIVE, 'ativo'), (INACTIVE, 'inativo')):
-        checks[f'supervisor_{name}_no_papel'] = flag(
-            f"SELECT public.is_supervisor_or_above('{who}')")
+        checks[f'supervisor_{name}_carrega_papel'] = flag(
+            f"SELECT public.var020_tem_papel_de_supervisor('{who}')")
+    checks['desligado_ainda_aparece_no_papel'] = flag(
+        f"SELECT NOT public.sicoob_actor_is_active('{INACTIVE}')"
+        f" AND public.var020_tem_papel_de_supervisor('{INACTIVE}')")
 
     checks['gestao_de_conexoes_libera_vinculo_ativo'] = flag(
         f"SELECT public.can_manage_connections('{ACTIVE}')")
