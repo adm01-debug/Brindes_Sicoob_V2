@@ -59,8 +59,8 @@ Deno.serve(async (req: Request) => {
 
   const deps: RunnerDeps = {
     resendKey: Deno.env.get("RESEND_API_KEY"),
-    zappUrl: Deno.env.get("ZAPP_NOTIFY_URL"),
-    zappSecret: Deno.env.get("ZAPP_NOTIFY_SECRET"),
+    zappUrl: Deno.env.get("ZAPP_MENSAGENS_URL"),
+    zappSecret: Deno.env.get("ZAPP_MENSAGENS_SECRET"),
     canalAtivo: (canal) => canalAtivo(supabase as unknown as ClienteCanais, canal),
     buscarVencidas: async (limite) => {
       const { data, error } = await supabase

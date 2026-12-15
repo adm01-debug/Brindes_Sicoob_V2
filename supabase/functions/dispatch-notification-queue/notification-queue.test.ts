@@ -157,15 +157,21 @@ Deno.test("resumo diario vence as 08:00 de Brasilia", () => {
   );
   assertEquals(quando.toISOString(), "2026-12-01T11:00:00.000Z");
 });
-
-// --- Canal WhatsApp (Zapp Web V2) -------------------------------------------
+// --- Canal WhatsApp (Zapp Web V2, porta unica external-send-message) --------
 import { enviarWhatsappNotificacoes, montarTexto } from "./notification-whatsapp.ts";
 
-function captura(): { chamadas: { url: string; init: RequestInit }[]; fetcher: typeof fetch } {
+/** Resposta do Zapp no contrato `project/audience`: `delivered` conta o que saiu. */
+function respostaZapp(entregues = 1): Response {
+  return new Response(JSON.stringify({ ok: entregues > 0, delivered: entregues, failed: 0, duplicate: 0 }), {
+    status: 200,
+  });
+}
+
+function captura(resposta: () => Response = () => respostaZapp()) {
   const chamadas: { url: string; init: RequestInit }[] = [];
   const fetcher = ((url: string, init: RequestInit) => {
     chamadas.push({ url, init });
-    return Promise.resolve(new Response("{}", { status: 200 }));
+    return Promise.resolve(resposta());
   }) as typeof fetch;
   return { chamadas, fetcher };
 }
@@ -183,49 +189,81 @@ Deno.test("whatsapp: texto em formato do WhatsApp, com link quando houver", () =
 Deno.test("whatsapp: sem URL ou sem segredo o canal fica desligado (fail-closed)", async () => {
   const { chamadas, fetcher } = captura();
   assertEquals(
-    (await enviarWhatsappNotificacoes({ url: undefined, secret: "s" }, "11999998888", [], fetcher)).status,
+    (await enviarWhatsappNotificacoes({ url: undefined, secret: "s" }, { telefone: "11999998888" }, [], "r", fetcher))
+      .status,
     "skipped",
   );
   assertEquals(
-    (await enviarWhatsappNotificacoes({ url: "https://zapp-notify", secret: "" }, "11999998888", [], fetcher))
+    (await enviarWhatsappNotificacoes({ url: "https://zapp", secret: "" }, { telefone: "11999998888" }, [], "r", fetcher))
       .status,
     "skipped",
   );
   assertEquals(chamadas.length, 0);
 });
 
-Deno.test("whatsapp: envia o segredo no header e o telefone no corpo", async () => {
+Deno.test("whatsapp: manda o contrato project/audience com o telefone do perfil", async () => {
   const { chamadas, fetcher } = captura();
   const r = await enviarWhatsappNotificacoes(
-    { url: "https://zapp/functions/v1/zapp-notify", secret: "seg" },
-    "11999998888",
+    { url: "https://zapp/functions/v1/external-send-message", secret: "seg" },
+    { telefone: "11999998888" },
     [{ id: "1", title: "T", message: "M" }],
+    "whatsapp:scheduled:s1",
     fetcher,
   );
   assertEquals(r.status, "success");
   assertEquals(chamadas.length, 1);
-  assertEquals((chamadas[0].init.headers as Record<string, string>)["x-zapp-notify-secret"], "seg");
+  assertEquals((chamadas[0].init.headers as Record<string, string>)["x-cron-secret"], "seg");
   const corpo = JSON.parse(String(chamadas[0].init.body));
-  assertEquals(corpo.to, "11999998888");
+  assertEquals(corpo.action, "send");
+  assertEquals(corpo.project, "brindes_sicoob");
+  assertEquals(corpo.audience, "collaborator");
+  assertEquals(corpo.request_id, "whatsapp:scheduled:s1");
+  assertEquals(corpo.recipients, [{ phone: "11999998888" }]);
   assertEquals(corpo.text, "*T*\nM");
 });
 
-Deno.test("whatsapp: usuario sem telefone nao chama o Zapp", async () => {
+Deno.test("whatsapp: sem telefone manda o e-mail e o Zapp resolve o contato", async () => {
   const { chamadas, fetcher } = captura();
   const r = await enviarWhatsappNotificacoes(
-    { url: "https://zapp-notify", secret: "seg" },
-    undefined,
+    { url: "https://zapp/functions/v1/external-send-message", secret: "seg" },
+    { email: "user@example.com" },
     [{ id: "1", title: "T", message: "M" }],
+    "r",
+    fetcher,
+  );
+  assertEquals(r.status, "success");
+  assertEquals(JSON.parse(String(chamadas[0].init.body)).recipients, [{ email: "user@example.com" }]);
+});
+
+Deno.test("whatsapp: destinatario sem telefone nem e-mail nao chama o Zapp", async () => {
+  const { chamadas, fetcher } = captura();
+  const r = await enviarWhatsappNotificacoes(
+    { url: "https://zapp/functions/v1/external-send-message", secret: "seg" },
+    {},
+    [{ id: "1", title: "T", message: "M" }],
+    "r",
     fetcher,
   );
   assertEquals(r.status, "skipped");
   assertEquals(chamadas.length, 0);
 });
 
+Deno.test("whatsapp: destinatario nao resolvido no Zapp nao vira sucesso silencioso", async () => {
+  const { fetcher } = captura(() => respostaZapp(0));
+  const r = await enviarWhatsappNotificacoes(
+    { url: "https://zapp/functions/v1/external-send-message", secret: "seg" },
+    { email: "sem-telefone@example.com" },
+    [{ id: "1", title: "T", message: "M" }],
+    "r",
+    fetcher,
+  );
+  assertEquals(r.status, "error");
+});
+
 Deno.test("fila entrega WhatsApp quando o usuario liga o canal", async () => {
   const { chamadas, fetcher } = captura();
   const { deps } = depsFake({
-    zappUrl: "https://zapp/functions/v1/zapp-notify",
+    zappUrl: "https://zapp/functions/v1/external-send-message",
     zappSecret: "seg",
     buscarPreferencias: async () => ({ email_enabled: false, whatsapp_enabled: true }),
     fetcher,
@@ -233,14 +271,15 @@ Deno.test("fila entrega WhatsApp quando o usuario liga o canal", async () => {
   const resultado = await processarFila(deps);
   assertEquals(resultado.falhas, 0);
   assertEquals(chamadas.length, 2); // agendada + digest
-  assertEquals(chamadas[0].url, "https://zapp/functions/v1/zapp-notify");
+  assertEquals(chamadas[0].url, "https://zapp/functions/v1/external-send-message");
+  assertEquals(JSON.parse(String(chamadas[0].init.body)).request_id, "whatsapp:scheduled:s1");
 });
 
 Deno.test("fila respeita o Nao Perturbe no WhatsApp e nao cala o sino", async () => {
   const { chamadas, fetcher } = captura();
   let noApp = 0;
   const { deps } = depsFake({
-    zappUrl: "https://zapp-notify",
+    zappUrl: "https://zapp/functions/v1/external-send-message",
     zappSecret: "seg",
     buscarPreferencias: async () => ({
       email_enabled: false,
@@ -260,7 +299,7 @@ Deno.test("fila respeita o Nao Perturbe no WhatsApp e nao cala o sino", async ()
 Deno.test("fila nao manda WhatsApp com o canal desligado no catalogo", async () => {
   const { chamadas, fetcher } = captura();
   const { deps } = depsFake({
-    zappUrl: "https://zapp-notify",
+    zappUrl: "https://zapp/functions/v1/external-send-message",
     zappSecret: "seg",
     buscarPreferencias: async () => ({ email_enabled: false, whatsapp_enabled: true }),
     canalAtivo: async (canal) => canal !== "whatsapp",
@@ -273,7 +312,7 @@ Deno.test("fila nao manda WhatsApp com o canal desligado no catalogo", async () 
 Deno.test("falha do WhatsApp nao reenvia o e-mail que ja saiu", async () => {
   const { deps, marcas } = depsFake({
     resendKey: "chave",
-    zappUrl: "https://zapp-notify",
+    zappUrl: "https://zapp/functions/v1/external-send-message",
     zappSecret: "seg",
     buscarDigests: async () => [],
     buscarPreferencias: async () => ({ email_enabled: true, whatsapp_enabled: true }),

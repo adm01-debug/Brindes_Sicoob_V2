@@ -99,12 +99,14 @@ async function entregar(
       entregas.push({ channel: "whatsapp", status: "skipped", motivo: "canal_desativado" });
     } else {
       const telefone = await deps.buscarWhatsapp(userId);
+      const email = await deps.buscarEmail(userId);
       entregas.push({
         channel: "whatsapp",
         ...await enviarWhatsappNotificacoes(
           { url: deps.zappUrl, secret: deps.zappSecret },
-          telefone,
+          { telefone, email },
           notificacoes,
+          `whatsapp:${idempotencyKey}`,
           deps.fetcher,
         ),
       });
