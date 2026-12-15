@@ -94,8 +94,8 @@ describe('aba Canais', () => {
     expect(screen.getByText('Nenhum canal registrado')).toBeInTheDocument();
     expect(screen.getByLabelText('E-mail ativo')).toBeChecked();
     expect(screen.getByLabelText('Push no navegador ativo')).toBeChecked();
-    expect(screen.getByLabelText('WhatsApp ativo')).not.toBeChecked();
-    expect(screen.getByLabelText('WhatsApp ativo')).toBeDisabled();
+    expect(screen.getByLabelText('WhatsApp ativo')).toBeChecked();
+    expect(screen.getByLabelText('WhatsApp ativo')).toBeEnabled();
     expect(screen.getByLabelText('SMS ativo')).toBeDisabled();
   });
 
