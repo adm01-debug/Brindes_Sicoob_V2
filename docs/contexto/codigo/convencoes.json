@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)",
    "docs(lacunas): SIC-021 resolvida — trilha do ajuste e policy legada removidas (#1085)",
    "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#1078)",
    "fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)",
-   "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)",
-   "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)"
+   "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

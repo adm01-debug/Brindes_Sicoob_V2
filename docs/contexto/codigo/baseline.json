@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a6f7611104e3f8ab3220c183aaf322d07f5d0ad6",
+  "commit": "4ffdde7b0dfc0af7bee647c24b1e0c31ca8848bd",
   "branch": "main",
-  "data_commit": "2026-12-15T14:48:23-03:00",
+  "data_commit": "2026-12-15T15:58:56-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4ffdde7",
+    "data": "2026-12-15",
+    "assunto": "infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)"
+   },
    {
     "sha": "a6f7611",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "963d106",
     "data": "2026-12-14",
     "assunto": "fix(db): liga o gate de deriva do schema e reextrai o baseline (DB-01/PLC-24) (#1043)"
-   },
-   {
-    "sha": "54b703d",
-    "data": "2026-12-14",
-    "assunto": "chore(ci): recupera verificador do inventario de segredos (EDG-54) (#1046)"
    }
   ],
-  "arquivos_mudados_7d": 1173,
+  "arquivos_mudados_7d": 1174,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/components/sicoob",

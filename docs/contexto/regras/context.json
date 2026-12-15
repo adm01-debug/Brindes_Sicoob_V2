@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a6f7611104e3f8ab3220c183aaf322d07f5d0ad6",
+  "sha": "4ffdde7b0dfc0af7bee647c24b1e0c31ca8848bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 18:36 UTC",
+  "generated_at": "2026-12-15 20:00 UTC",
   "files_total": 6096,
   "code_files": 4566,
   "code_lines": 667234
@@ -307934,10 +307934,19 @@
   }
  },
  "git": {
-  "sha": "a6f7611104e3f8ab3220c183aaf322d07f5d0ad6",
+  "sha": "4ffdde7b0dfc0af7bee647c24b1e0c31ca8848bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4ffdde7",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)",
+    "files": [
+     ".github/dependabot.yml"
+    ]
+   },
    {
     "sha": "a6f7611",
     "date": "2026-12-15",
@@ -308416,20 +308425,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "743ebf6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/automation.config.json",
-     "scripts/qa/check-dist-clean.mjs",
-     "tests/scripts/check-dist-clean.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -308439,11 +308434,11 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    6
+    5
    ],
    [
     "scripts/automation.config.json",
-    5
+    4
    ],
    [
     "package.json",
@@ -308482,10 +308477,6 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
-    2
-   ],
-   [
     "supabase/functions/analyze-logo-colors/index.ts",
     2
    ],
@@ -308498,12 +308489,12 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
+    "package-lock.json",
     2
    ],
    [
-    "package-lock.json",
-    2
+    ".github/dependabot.yml",
+    1
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
@@ -308511,6 +308502,10 @@
    ],
    [
     ".github/workflows/pipeline-entrega.yml",
+    1
+   ],
+   [
+    "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md",
     1
    ]
   ]
