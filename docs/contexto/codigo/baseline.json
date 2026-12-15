@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a40600c53104c1f61f8425ccbbf652911acebe2",
+  "commit": "d197a555f40218b3ff94a5edab60e6b1ac06eca1",
   "branch": "main",
-  "data_commit": "2026-12-15T11:13:48-03:00",
+  "data_commit": "2026-12-15T13:44:12-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d197a55",
+    "data": "2026-12-15",
+    "assunto": "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#1078)"
+   },
    {
     "sha": "8a40600",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "0ffd8e2",
     "data": "2026-12-14",
     "assunto": "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)"
-   },
-   {
-    "sha": "30220d6",
-    "data": "2026-12-14",
-    "assunto": "fix(db): autoriza 78 migrations ja aplicadas que estavam fora da allowlist (#985)"
    }
   ],
-  "arquivos_mudados_7d": 1175,
+  "arquivos_mudados_7d": 1173,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 7
    },
    {
     "autor": "github-actions[bot]",

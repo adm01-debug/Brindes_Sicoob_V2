@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8a40600c53104c1f61f8425ccbbf652911acebe2",
+  "sha": "d197a555f40218b3ff94a5edab60e6b1ac06eca1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 14:22 UTC",
+  "generated_at": "2026-12-15 17:36 UTC",
   "files_total": 6096,
   "code_files": 4566,
   "code_lines": 667234
@@ -307934,10 +307934,19 @@
   }
  },
  "git": {
-  "sha": "8a40600c53104c1f61f8425ccbbf652911acebe2",
+  "sha": "d197a555f40218b3ff94a5edab60e6b1ac06eca1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d197a55",
+    "date": "2026-12-15",
+    "author": "dependabot[bot]",
+    "subject": "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#1078)",
+    "files": [
+     ".github/workflows/pipeline-entrega.yml"
+    ]
+   },
    {
     "sha": "8a40600",
     "date": "2026-12-15",
@@ -308427,21 +308436,6 @@
      "scripts/db/dr-claims.lib.mjs",
      "tests/scripts/check-dr-claims.test.ts"
     ]
-   },
-   {
-    "sha": "90a0d38",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(cms): renderiza secoes do CMS no site e liga o CRUD no admin (ADM-26) (#1036)",
-    "files": [
-     "docs/pendencias/ADM-26-cms-abas-seo-visual-e-se-es-sem-efeito-no-site.md",
-     "src/components/admin/cms/CmsSectionFormDialog.tsx",
-     "src/components/cms/CmsSections.tsx",
-     "src/hooks/useCMS.ts",
-     "src/pages/Index.tsx",
-     "src/pages/admin/AdminCMSPage.tsx",
-     "tests/components/cms/CmsSections.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -308510,16 +308504,16 @@
     2
    ],
    [
-    "src/pages/Index.tsx",
-    2
-   ],
-   [
     ".github/workflows/ci.yml",
     2
    ],
    [
     "package-lock.json",
     2
+   ],
+   [
+    ".github/workflows/pipeline-entrega.yml",
+    1
    ],
    [
     "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md",
