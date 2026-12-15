@@ -56,8 +56,20 @@ try:
     sql(SEED.read_text())
     # Prova de regressão: antes da correção, o desligado ainda passava nos gates.
     checks['gate_antes_da_correcao_liberava_desligado'] = flag(
-        f"SELECT public.can_manage_connections('{INACTIVE}')")
+        f"SELECT public.is_supervisor_or_above('{INACTIVE}') "
+        f"AND public.var020_tem_papel_de_supervisor('{INACTIVE}')")
     sql(FIX.read_text())
+
+    def as_actor(who, statement, role='authenticated'):
+        """Roda a consulta como a própria pessoa, que é como a app chega no gate."""
+        return sql(
+            f"SET ROLE {role};\n"
+            + "SET request.jwt.claims = '" + '{"sub": "%s", "role": "%s"}' % (who, role) + "';\n"
+            f"{statement}"
+        )
+
+    def gate(who, funcao, role='authenticated'):
+        return flag(as_actor(who, f"SELECT public.{funcao}()", role))
 
     for who, name in ((ACTIVE, 'ativo'), (INACTIVE, 'inativo')):
         checks[f'supervisor_{name}_carrega_papel'] = flag(
@@ -66,17 +78,14 @@ try:
         f"SELECT NOT public.sicoob_actor_is_active('{INACTIVE}')"
         f" AND public.var020_tem_papel_de_supervisor('{INACTIVE}')")
 
-    checks['gestao_de_conexoes_libera_vinculo_ativo'] = flag(
-        f"SELECT public.can_manage_connections('{ACTIVE}')")
-    checks['gestao_de_conexoes_bloqueia_vinculo_inativo'] = not flag(
-        f"SELECT public.can_manage_connections('{INACTIVE}')")
-    checks['leitura_de_conexoes_bloqueia_vinculo_inativo'] = not flag(
-        f"SELECT public.can_view_connections('{INACTIVE}')")
-    checks['telemetria_bloqueia_vinculo_inativo'] = not flag(
-        f"SELECT public.can_view_telemetry('{INACTIVE}')")
+    checks['gestao_de_conexoes_libera_vinculo_ativo'] = gate(ACTIVE, 'can_manage_connections')
+    checks['gestao_de_conexoes_bloqueia_vinculo_inativo'] = not gate(INACTIVE, 'can_manage_connections')
+    checks['leitura_de_conexoes_bloqueia_vinculo_inativo'] = not gate(INACTIVE, 'can_view_connections')
+    checks['telemetria_bloqueia_vinculo_inativo'] = not gate(INACTIVE, 'can_view_telemetry')
     checks['papel_continua_reconhecido_como_papel'] = flag(
         f"SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = '{INACTIVE}'"
         " AND role = 'supervisor'::public.app_role)")
+
     print(json.dumps(checks, indent=2, ensure_ascii=False))
 finally:
     command(['docker', 'rm', '-f', CONTAINER], check=False)
