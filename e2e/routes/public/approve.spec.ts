@@ -74,7 +74,7 @@ test.describe('VAR-160 - token público inválido não expõe outros orçamentos
     expect(bodyText).not.toContain('Brinde de outro orçamento');
 
     await expect(
-      page.getByText(/proposta não encontrada|inválido|expirado|indisponível/i).first(),
+      page.getByText(/link inválido|inválido ou expirado|expirado/i).first(),
     ).toBeVisible({ timeout: 8000 });
   });
 });
