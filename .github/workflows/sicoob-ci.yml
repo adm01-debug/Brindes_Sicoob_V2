@@ -91,6 +91,9 @@ jobs:
           python3 scripts/qa/simular-identidade-itens-orcamento.py
           python3 scripts/qa/simular-notificacao-decisao-singular.py
           python3 scripts/qa/simular-salvamento-orcamento-atomico.py
+          python3 scripts/qa/simular-cadastro-centrais.py
+          python3 scripts/qa/simular-verba-e-sla-sicoob.py
+          python3 scripts/qa/simular-taxonomia-marketing.py
 
   experiencia:
     needs: escopo
