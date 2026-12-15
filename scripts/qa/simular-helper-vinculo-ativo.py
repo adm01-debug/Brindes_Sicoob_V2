@@ -18,26 +18,21 @@ def command(args, stdin=None, check=True):
 
 def sql(statement):
     result = command(
-        ['docker', 'exec', '-i', '-u', 'postgres', CONTAINER, 'psql', '-U', 'supabase_admin', '-d', 'postgres',
-         '-XqAt', '-v', 'ON_ERROR_STOP=1'],
-        stdin=statement,
-        check=False,
+        ['docker', 'exec', '-i', '-u', 'postgres', CONTAINER, 'psql', '-U', 'supabase_admin',
+         '-d', 'postgres', '-XqAt', '-v', 'ON_ERROR_STOP=1'],
+        stdin=str(statement), check=False,
     )
     if result.returncode:
         raise RuntimeError((result.stderr or '') + (result.stdout or ''))
-    return result.stdout.strip()
-
-
-def value(statement):
-    return sql(statement).splitlines()[-1]
-
-
-def flag(statement):
-    return {'t': True, 'f': False}.get(value(statement), value(statement))
+    return (result.stdout or '').strip()
 
 
 ACTIVE = '11111111-1111-4111-8111-111111111111'
 INACTIVE = '22222222-2222-4222-8222-222222222222'
+
+def flag(statement):
+    resultado = sql(statement)
+    return resultado.startswith('t')
 
 checks = {}
 try:
@@ -53,12 +48,12 @@ try:
             if command(['docker', 'exec', '-u', 'postgres', CONTAINER, 'psql', '-U', 'supabase_admin', '-d', 'postgres', '-XqAt', '-c', 'select 1'], check=False).returncode == 0:
                 break
         time.sleep(1)
-    sql(SEED.read_text())
+    sql(SEED.read_text() + '\n')
     # Prova de regressão: antes da correção, o desligado ainda passava nos gates.
     checks['gate_antes_da_correcao_liberava_desligado'] = flag(
         f"SELECT public.is_supervisor_or_above('{INACTIVE}') "
         f"AND public.var020_tem_papel_de_supervisor('{INACTIVE}')")
-    sql(FIX.read_text())
+    sql(FIX.read_text() + '\n')
 
     def as_actor(uid, statement, role='authenticated'):
         """Roda a consulta como a propria pessoa, que e como a app chega no gate."""
@@ -68,7 +63,7 @@ try:
                    + statement)
 
     def gate(who, funcao, role='authenticated'):
-        return flag(as_actor(who, f"SELECT public.{funcao}()", role))
+        return flag(as_actor(who, "SELECT public." + funcao + "()", role))
 
     for who, name in ((ACTIVE, 'ativo'), (INACTIVE, 'inativo')):
         checks[f'supervisor_{name}_carrega_papel'] = flag(
