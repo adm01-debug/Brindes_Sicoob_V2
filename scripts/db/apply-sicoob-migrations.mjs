@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Aplica somente migrations explicitamente autorizadas no banco de construÃ§Ã£o.
- * O projeto possui um backlog histÃ³rico fora do ledger; por isso este comando
+ * Aplica somente migrations explicitamente autorizadas no banco de construção.
+ * O projeto possui um backlog histórico fora do ledger; por isso este comando
  * jamais descobre ou aplica automaticamente outros arquivos locais.
  */
 import { createHash } from "node:crypto";
@@ -355,7 +355,7 @@ const TARGETS = [
   {
     // Renomeada de 20261201230000 para 20261202013000: aquele numero de versao
     // ja foi ocupado em producao por pin_search_path_helpers_notificacao, e o
-    // aplicador pula a versao que ja esta no ledger â€” os dois jobs de pg_cron
+    // aplicador pula a versao que ja esta no ledger — os dois jobs de pg_cron
     // nunca seriam criados, em silencio.
     file: "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
     sha256: "9921e9f141a538a3113a9a6a106777bc24bf352b84e12d4e7a69a041e1fdf826",
@@ -1094,11 +1094,11 @@ function sha256(value) {
   return createHash("sha256").update(value).digest("hex");
 }
 
-// Remove comentÃ¡rios, literais e corpos dollar-quoted para inspecionar sÃ³ os
-// statements de nÃ­vel superior: o lote management-api executa tudo numa Ãºnica
-// transaÃ§Ã£o, entÃ£o qualquer controle transacional na migration (incluindo as
+// Remove comentários, literais e corpos dollar-quoted para inspecionar só os
+// statements de nível superior: o lote management-api executa tudo numa única
+// transação, então qualquer controle transacional na migration (incluindo as
 // formas estendidas END, ABORT, START TRANSACTION e COMMIT WORK/AND CHAIN ou o
-// comando no meio de uma linha) quebraria a promessa de aplicaÃ§Ã£o atÃ´mica.
+// comando no meio de uma linha) quebraria a promessa de aplicação atômica.
 function stripNonCode(sql) {
   let result = "";
   let index = 0;
@@ -1119,8 +1119,8 @@ function stripNonCode(sql) {
       const quote = char;
       // Strings E'...'/e'...' usam barra invertida como escape (inclusive \' e
       // \\): sem isso, uma aspas escapada fecha a string antes da hora e o
-      // restante do arquivo (incluindo um BEGIN/COMMIT real) Ã© tratado como
-      // conteÃºdo de string e desaparece da verificaÃ§Ã£o.
+      // restante do arquivo (incluindo um BEGIN/COMMIT real) é tratado como
+      // conteúdo de string e desaparece da verificação.
       const isEscapeString = quote === "'"
         && /[Ee]/.test(sql[index - 1] ?? "")
         && !/[A-Za-z0-9_$]/.test(sql[index - 2] ?? " ");
@@ -1153,8 +1153,8 @@ export function hasTransactionControl(sql) {
   return stripNonCode(sql).split(";").some((statement) => {
     const head = statement.trimStart().toUpperCase();
     if (/^(BEGIN|START\s+TRANSACTION|COMMIT|ROLLBACK|ABORT)\b/.test(head)) return true;
-    // END como comando (abreviaÃ§Ã£o de COMMIT): END, END WORK, END TRANSACTION,
-    // END AND [NO] CHAIN â€” sÃ³ pode aparecer solto no nÃ­vel superior.
+    // END como comando (abreviação de COMMIT): END, END WORK, END TRANSACTION,
+    // END AND [NO] CHAIN — só pode aparecer solto no nível superior.
     return /^END(\s+(WORK|TRANSACTION|AND|NO|CHAIN)\b)*\s*$/.test(head);
   });
 }
@@ -1165,15 +1165,15 @@ function parseTarget(target) {
   const version = filename.slice(0, separator);
   const name = filename.slice(separator + 1, -4);
   if (!filename.endsWith(".sql") || !/^\d{14}$/.test(version) || !/^[a-z0-9_]+$/.test(name)) {
-    throw new Error(`Nome de migration invÃ¡lido: ${filename}`);
+    throw new Error(`Nome de migration inválido: ${filename}`);
   }
   const sql = readFileSync(join(ROOT, target.file), "utf8").replace(/^\uFEFF/, "");
   const actualHash = sha256(sql);
   if (actualHash !== target.sha256) {
-    throw new Error(`Hash nÃ£o autorizado para ${filename}: ${actualHash}`);
+    throw new Error(`Hash não autorizado para ${filename}: ${actualHash}`);
   }
   if (hasTransactionControl(sql) || /\bCONCURRENTLY\b/i.test(sql)) {
-    throw new Error(`${filename} contÃ©m controle transacional incompatÃ­vel com aplicaÃ§Ã£o atÃ´mica.`);
+    throw new Error(`${filename} contém controle transacional incompatível com aplicação atômica.`);
   }
   return { ...target, version, name, sql };
 }
@@ -1183,7 +1183,7 @@ export function loadAuthorizedTargets() {
 }
 
 function validateEnvironment(connectionString) {
-  if (!connectionString) throw new Error("SUPABASE_DB_URL nÃ£o definida.");
+  if (!connectionString) throw new Error("SUPABASE_DB_URL não definida.");
   const parsed = new URL(connectionString);
   const directHost = `db.${PROJECT_REF}.supabase.co`;
   const isDirect = parsed.hostname === directHost && parsed.username === "postgres";
@@ -1203,7 +1203,7 @@ function validateEnvironment(connectionString) {
       `SUPABASE_DB_URL deve apontar ao projeto ${PROJECT_REF}, banco postgres, porta 5432 e TLS verificado.`,
     );
   }
-  // A conexÃ£o efetiva sempre usa validaÃ§Ã£o completa do certificado, mesmo se
+  // A conexão efetiva sempre usa validação completa do certificado, mesmo se
   // o secret legado omitir sslmode ou declarar apenas `require`.
   parsed.searchParams.set("sslmode", "verify-full");
   return parsed.toString();
@@ -1211,7 +1211,7 @@ function validateEnvironment(connectionString) {
 
 function validateGitHubRef() {
   if (process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REF !== "refs/heads/main") {
-    throw new Error("No GitHub Actions, migrations sÃ³ podem ser aplicadas a partir de refs/heads/main.");
+    throw new Error("No GitHub Actions, migrations só podem ser aplicadas a partir de refs/heads/main.");
   }
 }
 
@@ -1238,12 +1238,12 @@ function latestDefiner(targets, functionName) {
     .sort((left, right) => right.version.localeCompare(left.version))[0];
 }
 
-// O corpo esperado do monitor Ã© a funÃ§Ã£o original (20260922225500) com todos os
-// patches aplicados depois dela, em ordem cronolÃ³gica: a correlaÃ§Ã£o/timeout de
+// O corpo esperado do monitor é a função original (20260922225500) com todos os
+// patches aplicados depois dela, em ordem cronológica: a correlação/timeout de
 // 20261015102000, a janela de resposta de 20261127153000 e a agregacao de saude de
 // 20261127150000, que so conta timeout como falha quando ha entrega pendente. O patch substitui os
-// blocos antigos pelos novos; derivÃ¡-los em Node evita guardar o corpo copiado
-// e mantÃ©m a validaÃ§Ã£o por igualdade total (hash).
+// blocos antigos pelos novos; derivá-los em Node evita guardar o corpo copiado
+// e mantém a validação por igualdade total (hash).
 const MONITOR_PATCHES = [
   "20261015102000_fix_pg_net_recycled_request_ids.sql",
   "20261127153000_fix_approval_dispatch_response_skew.sql",
@@ -1251,20 +1251,20 @@ const MONITOR_PATCHES = [
 ];
 
 export function approvalWorkerMonitorBody() {
-  // A base Ã© sempre a declaraÃ§Ã£o original: as migrations seguintes sÃ³ carregam
-  // patches (blocos $old_$/$new_$), nÃ£o uma definiÃ§Ã£o completa da funÃ§Ã£o.
+  // A base é sempre a declaração original: as migrations seguintes só carregam
+  // patches (blocos $old_$/$new_$), não uma definição completa da função.
   const base = readFileSync(join(ROOT, "supabase/migrations/20260922225500_monitor_sicoob_approval_worker.sql"), "utf8");
   const patches = MONITOR_PATCHES.map((file) => readFileSync(join(ROOT, "supabase/migrations", file), "utf8"));
   const findBlock = (sql, marker) => {
     const labelIndex = sql.indexOf(`:= $${marker}$`);
-    if (labelIndex < 0) throw new Error(`Bloco $${marker}$ nÃ£o encontrado no patch do monitor.`);
+    if (labelIndex < 0) throw new Error(`Bloco $${marker}$ não encontrado no patch do monitor.`);
     return sql.slice(labelIndex + `:= $${marker}$`.length, sql.indexOf(`$${marker}$;`, labelIndex));
   };
   const apply = (patch, source, marker) => {
     const oldBlock = findBlock(patch, `old_${marker}`);
     const newBlock = findBlock(patch, `new_${marker}`);
     const replaced = source.replace(oldBlock, newBlock);
-    if (replaced === source) throw new Error(`Patch ${marker} nÃ£o encontrado no corpo do monitor.`);
+    if (replaced === source) throw new Error(`Patch ${marker} não encontrado no corpo do monitor.`);
     return replaced;
   };
   return patches.reduce((body, patch) => {
@@ -1273,12 +1273,12 @@ export function approvalWorkerMonitorBody() {
     // lista no proprio SQL evita manter um catalogo aqui a cada correcao nova.
     const markers = [...patch.matchAll(/:= \$old_([a-z_]+)\$/g)].map((m) => m[1]);
     for (const marker of markers) {
-      // Patch mais recente jÃ¡ pode ter substituÃ­do o bloco: nesse caso ele Ã© pulado.
+      // Patch mais recente já pode ter substituído o bloco: nesse caso ele é pulado.
       if (!patch.includes(`$old_${marker}$`)) continue;
       try {
         atual = apply(patch, atual, marker);
       } catch {
-        if (!atual.includes(findBlock(patch, `new_${marker}`))) throw new Error(`Patch ${marker} nÃ£o aplicÃ¡vel ao corpo do monitor.`);
+        if (!atual.includes(findBlock(patch, `new_${marker}`))) throw new Error(`Patch ${marker} não aplicável ao corpo do monitor.`);
       }
     }
     return atual;
@@ -1299,7 +1299,7 @@ function extractFunctionBody(sql, functionName) {
   const bodyStart = start + delimiter.length;
   const end = sql.indexOf("$function$;", bodyStart);
   if (declarationIndex < 0 || start < 0 || end < 0) {
-    throw new Error(`Corpo autorizado nÃ£o encontrado para public.${functionName}.`);
+    throw new Error(`Corpo autorizado não encontrado para public.${functionName}.`);
   }
   return sql.slice(bodyStart, end).trim();
 }
@@ -1331,7 +1331,7 @@ export function validateLedger(targets, applied) {
       : null;
     if (hashMarker) {
       if (hashMarker[1] !== target.sha256) {
-        throw new Error(`ConteÃºdo divergente no ledger para ${target.version}.`);
+        throw new Error(`Conteúdo divergente no ledger para ${target.version}.`);
       }
       continue;
     }
@@ -1339,7 +1339,7 @@ export function validateLedger(targets, applied) {
     const remoteHash = sha256(normalizedSql(remoteSql));
     const localHash = sha256(normalizedSql(target.sql));
     if (remoteHash !== localHash) {
-      throw new Error(`ConteÃºdo divergente no ledger para ${target.version}.`);
+      throw new Error(`Conteúdo divergente no ledger para ${target.version}.`);
     }
   }
 }
@@ -1777,7 +1777,7 @@ async function validateContract(client, targets) {
   const quoteScopeMigration = latestDefiner(targets, "can_manage_quote_scope");
   if (!idempotencyMigration || !statusMigration || !notificationMigration || !identityMigration
       || !transitionMigration || !quoteScopeMigration) {
-    throw new Error("Allowlist incompleta para validar os corpos das funÃ§Ãµes crÃ­ticas.");
+    throw new Error("Allowlist incompleta para validar os corpos das funções críticas.");
   }
   const sourceHashesValid = typeof result?.idempotency_source === "string"
     && typeof result.status_source === "string"
@@ -1861,26 +1861,26 @@ async function validateContract(client, targets) {
     && Number(result.covered_fk_index_count) === 17
     && Number(result.obsolete_duplicate_index_count) === 0
     && Number(result.rls_auth_initplan_candidate_count) === 0
-    // Piso, nÃ£o igualdade, e piso medido na realidade do banco.
+    // Piso, não igualdade, e piso medido na realidade do banco.
     //
     // Por que mudou (18/11/2026): este contrato bloqueava o aplicador desde
-    // 13/11. Com as 6 migrations autorizadas pendentes aplicadas em transaÃ§Ã£o
-    // revertida no projeto cfmzkthhgliqelozlmwu, as contagens reais sÃ£o
-    // 222 policies / 63 tabelas / 58 pÃºblicas / 164 protegidas. O contrato exigia
-    // 57 pÃºblicas e 165 protegidas, nÃºmeros escritos antes de
+    // 13/11. Com as 6 migrations autorizadas pendentes aplicadas em transação
+    // revertida no projeto cfmzkthhgliqelozlmwu, as contagens reais são
+    // 222 policies / 63 tabelas / 58 públicas / 164 protegidas. O contrato exigia
+    // 57 públicas e 165 protegidas, números escritos antes de
     // 20261113170000_use_semantic_admin_helper_in_favorite_policies consolidar as
-    // policies de favoritos. A igualdade tambÃ©m transformava qualquer policy
+    // policies de favoritos. A igualdade também transformava qualquer policy
     // `sicoob_merged` conforme acrescentada depois em cancelamento do lote.
     //
     // 09/12/2026: o piso caiu de 222/164 para 221/163 porque 20261207390000 remove
-    // de propÃ³sito `sicoob_merged_ef57a9c715eba979_update` de pa_budgets (SIC-021:
-    // a OR legada deixava o gerente do PA alterar a prÃ³pria verba). Era a Ãºnica
+    // de propósito `sicoob_merged_ef57a9c715eba979_update` de pa_budgets (SIC-021:
+    // a OR legada deixava o gerente do PA alterar a própria verba). Era a única
     // policy `sicoob_merged` removida pelo lote; o APLICAR 48230477525 cancelou
-    // exatamente nas clÃ¡usulas de piso (c45/c48).
+    // exatamente nas cláusulas de piso (c45/c48).
     //
-    // O conteÃºdo de seguranÃ§a continua garantido pelas checagens estruturais
+    // O conteúdo de segurança continua garantido pelas checagens estruturais
     // abaixo (permissive, roles permitidos e cmd <> ALL); o piso garante que a
-    // consolidaÃ§Ã£o de 20261007233000 nÃ£o foi desfeita.
+    // consolidação de 20261007233000 não foi desfeita.
     && Number(result.consolidated_rls_policy_count) >= 221
     && Number(result.consolidated_rls_table_count) >= 63
     && Number(result.consolidated_rls_public_policy_count) >= 57
@@ -1904,7 +1904,7 @@ async function validateContract(client, targets) {
     delete diagnostic.notification_source;
     delete diagnostic.save_atomic_source;
     delete diagnostic.monitor_source;
-    throw new Error(`Contrato remoto de idempotÃªncia invÃ¡lido: ${JSON.stringify({
+    throw new Error(`Contrato remoto de idempotência inválido: ${JSON.stringify({
       ...diagnostic,
       source_hashes_valid: sourceHashesValid,
       policies_exact: policiesExact,
@@ -1926,8 +1926,8 @@ export function buildManagementApiBatch(targets, before) {
       const row = before.get(target.version);
       return { version: row.version, name: row.name, statements: row.statements };
     })
-    // Mesma ordem do jsonb_agg(... ORDER BY version) da guarda: a allowlist nÃ£o estÃ¡ em ordem de
-    // versÃ£o, e array jsonb compara por posiÃ§Ã£o â€” fora de ordem a guarda cancelava todo lote.
+    // Mesma ordem do jsonb_agg(... ORDER BY version) da guarda: a allowlist não está em ordem de
+    // versão, e array jsonb compara por posição — fora de ordem a guarda cancelava todo lote.
     .sort((a, b) => (a.version < b.version ? -1 : a.version > b.version ? 1 : 0));
   const versions = targets.map((target) => dollarQuote(target.version, "version")).join(", ");
   const expectedState = dollarQuote(JSON.stringify(currentRows), "expected_state");
@@ -1948,7 +1948,7 @@ VALUES (
   const quoteScopeMigration = latestDefiner(targets, "can_manage_quote_scope");
   if (!idempotencyMigration || !statusMigration || !notificationMigration || !identityMigration
       || !transitionMigration || !quoteScopeMigration) {
-    throw new Error("Allowlist incompleta para montar a validaÃ§Ã£o transacional.");
+    throw new Error("Allowlist incompleta para montar a validação transacional.");
   }
   const idempotencyBody = dollarQuote(
     extractFunctionBody(idempotencyMigration.sql, "save_quote_atomic_idempotent"),
@@ -2204,10 +2204,10 @@ ${renderContractGuard(`
          )
          AND CONCAT_WS(' ', qual, with_check) !~* 'select\\s+auth\\.(uid|role|jwt)\\(\\)'
      )
-     -- Piso, nÃ£o igualdade: ver comentÃ¡rio em validateContract. A consolidaÃ§Ã£o de
-     -- 20261007233000 Ã© o mÃ­nimo que precisa continuar de pÃ©; policies
+     -- Piso, não igualdade: ver comentário em validateContract. A consolidação de
+     -- 20261007233000 é o mínimo que precisa continuar de pé; policies
      -- sicoob_merged conformes acrescentadas depois (20261016170000 e
-     -- 20261016171500) nÃ£o podem cancelar o lote. A forma das policies continua
+     -- 20261016171500) não podem cancelar o lote. A forma das policies continua
      -- exigida pela checagem estrutural logo abaixo.
      OR (SELECT count(*)
        FROM pg_policies
@@ -2344,13 +2344,13 @@ ${renderContractGuard(`
 ${notificationGuard}COMMIT;`;
 }
 
-// A guarda do lote nasce de uma Ãºnica cadeia de clÃ¡usulas ligadas por "OR": assim, quando
-// ela dispara, a mensagem nÃ£o diz qual clÃ¡usula derrubou o lote. Aqui a cadeia Ã© cortada nos
-// "OR" de primeiro nÃ­vel e cada clÃ¡usula vira um IF que registra seu Ã­ndice na mensagem final,
+// A guarda do lote nasce de uma única cadeia de cláusulas ligadas por "OR": assim, quando
+// ela dispara, a mensagem não diz qual cláusula derrubou o lote. Aqui a cadeia é cortada nos
+// "OR" de primeiro nível e cada cláusula vira um IF que registra seu índice na mensagem final,
 // avaliado no mesmo ponto do lote (depois das migrations pendentes) em que a guarda roda.
-// Os corpos de funÃ§Ã£o embutidos (dollar-quoted) tambÃ©m tÃªm "OR" indentado igual: por isso o
-// corte segue o mesmo lÃ©xico de stripNonCode (strings, E-strings, identificadores e dollar
-// quotes) e sÃ³ separa fora de aspas e fora de parÃªnteses.
+// Os corpos de função embutidos (dollar-quoted) também têm "OR" indentado igual: por isso o
+// corte segue o mesmo léxico de stripNonCode (strings, E-strings, identificadores e dollar
+// quotes) e só separa fora de aspas e fora de parênteses.
 export function sanitizeContractChain(chain) {
   let clean = "";
   let index = 0;
@@ -2358,7 +2358,7 @@ export function sanitizeContractChain(chain) {
     const char = chain[index];
     const pair = chain.slice(index, index + 2);
     if (pair === "--") {
-      // Preserva a quebra de linha: Ã© ela que marca o separador da prÃ³xima clÃ¡usula.
+      // Preserva a quebra de linha: é ela que marca o separador da próxima cláusula.
       const next = chain.indexOf("\n", index);
       index = next < 0 ? chain.length : next;
       continue;
@@ -2456,7 +2456,7 @@ function splitContractClauses(chain) {
   return clauses.map((clause) => clause.trim()).filter(Boolean);
 }
 
-const CONTRACT_GUARD_MESSAGE = "O contrato crÃ­tico nÃ£o foi produzido; lote cancelado.";
+const CONTRACT_GUARD_MESSAGE = "O contrato crítico não foi produzido; lote cancelado.";
 
 function contractClauseLabel(index) {
   return `c${String(index + 1).padStart(2, "0")}`;
@@ -2465,9 +2465,9 @@ function contractClauseLabel(index) {
 export function renderContractGuard(chain) {
   const clauses = splitContractClauses(chain);
   if (!clauses.length) {
-    throw new Error("Guarda de contrato sem clÃ¡usulas; lote nÃ£o pode ser montado.");
+    throw new Error("Guarda de contrato sem cláusulas; lote não pode ser montado.");
   }
-  // Cada clÃ¡usula roda em subtransaÃ§Ã£o prÃ³pria: uma clÃ¡usula que nÃ£o pode nem ser
+  // Cada cláusula roda em subtransação própria: uma cláusula que não pode nem ser
   // avaliada (objeto ausente, coluna inexistente) entra na lista como falha com o
   // SQLSTATE, em vez de abortar o lote no primeiro erro e esconder as demais.
   const checks = clauses.map((clause, index) => [
@@ -2486,7 +2486,7 @@ export function renderContractGuard(chain) {
     "BEGIN",
     ...checks,
     "  IF COALESCE(array_length(falhas, 1), 0) > 0 THEN",
-    `    RAISE EXCEPTION '${CONTRACT_GUARD_MESSAGE} ClÃ¡usulas falhando: %.'`,
+    `    RAISE EXCEPTION '${CONTRACT_GUARD_MESSAGE} Cláusulas falhando: %.'`,
     "      , array_to_string(falhas, ', ');",
     "  END IF;",
     "END;",
@@ -2504,29 +2504,29 @@ export function extractContractGuardClauses(batchSql) {
   const found = new Map();
   for (const matched of block[1].matchAll(CONTRACT_GUARD_CLAUSES)) {
     const index = Number(matched[2]);
-    if (found.has(index)) throw new Error(`ClÃ¡usula c${matched[2]} repetida na guarda de contrato.`);
+    if (found.has(index)) throw new Error(`Cláusula c${matched[2]} repetida na guarda de contrato.`);
     found.set(index, matched[1].trim());
   }
   if (found.size !== declaradas.length) {
-    throw new Error(`Guarda de contrato ilegÃ­vel: ${declaradas.length} clÃ¡usulas declaradas, ${found.size} extraÃ­das.`);
+    throw new Error(`Guarda de contrato ilegível: ${declaradas.length} cláusulas declaradas, ${found.size} extraídas.`);
   }
   const indexes = [...found.keys()].sort((left, right) => left - right);
   indexes.forEach((index, position) => {
-    if (index !== position + 1) throw new Error("Guarda de contrato fora de sequÃªncia; lote invÃ¡lido.");
+    if (index !== position + 1) throw new Error("Guarda de contrato fora de sequência; lote inválido.");
   });
   return indexes.map((index) => found.get(index));
 }
 
 function reportFailingContractClauses(error, clauses) {
   const message = error instanceof Error ? error.message : String(error);
-  const matched = /ClÃ¡usulas falhando: ([^.]+)\./.exec(message);
+  const matched = /Cláusulas falhando: ([^.]+)\./.exec(message);
   if (!matched) return;
   for (const item of matched[1].split(",")) {
     const [label, estado] = item.trim().split(":");
     const index = Number(label.slice(1));
     const clause = clauses[index - 1];
     if (!Number.isInteger(index) || !clause) {
-      console.error(`[guarda] ${item.trim()} sem clÃ¡usula correspondente no lote.`);
+      console.error(`[guarda] ${item.trim()} sem cláusula correspondente no lote.`);
       continue;
     }
     const sufixo = estado ? ` (SQLSTATE ${estado})` : "";
@@ -2577,7 +2577,7 @@ async function main() {
     if (mode === "--require-applied") {
       if (pending.length) throw new Error(`Migrations autorizadas ainda pendentes: ${pending.map((item) => item.version).join(", ")}`);
       await validateContract(client, targets);
-      console.log("Contrato e ledger das migrations autorizadas estÃ£o reconciliados.");
+      console.log("Contrato e ledger das migrations autorizadas estão reconciliados.");
       return;
     }
 
@@ -2592,7 +2592,7 @@ async function main() {
           throw error;
         }
       } else {
-        console.log("Todas as migrations autorizadas jÃ¡ estavam aplicadas; nenhuma escrita executada.");
+        console.log("Todas as migrations autorizadas já estavam aplicadas; nenhuma escrita executada.");
       }
     } else {
       await client.query("BEGIN");
@@ -2602,7 +2602,7 @@ async function main() {
         validateLedger(targets, current);
         for (const target of targets) {
           if (current.has(target.version)) {
-            console.log(`Migration ${target.version} jÃ¡ registrada; nenhuma escrita executada.`);
+            console.log(`Migration ${target.version} já registrada; nenhuma escrita executada.`);
             continue;
           }
           await client.query(target.sql);
@@ -2611,7 +2611,7 @@ async function main() {
              VALUES ($1, $2::text[], $3)`,
             [target.version, [target.sql], target.name],
           );
-          console.log(`Migration ${target.version} preparada na transaÃ§Ã£o allowlisted.`);
+          console.log(`Migration ${target.version} preparada na transação allowlisted.`);
         }
         const prepared = await readApplied(client, targets);
         validateLedger(targets, prepared);
@@ -2626,9 +2626,9 @@ async function main() {
     const after = await readApplied(client, targets);
     validateLedger(targets, after);
     const missing = targets.filter((target) => !after.has(target.version));
-    if (missing.length) throw new Error(`Ledger nÃ£o registrou: ${missing.map((item) => item.version).join(", ")}`);
+    if (missing.length) throw new Error(`Ledger não registrou: ${missing.map((item) => item.version).join(", ")}`);
     await validateContract(client, targets);
-    console.log("AplicaÃ§Ã£o allowlisted concluÃ­da; contrato remoto validado.");
+    console.log("Aplicação allowlisted concluída; contrato remoto validado.");
   } finally {
     await client.end();
   }
