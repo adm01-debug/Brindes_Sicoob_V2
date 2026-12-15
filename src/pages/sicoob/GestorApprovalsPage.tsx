@@ -8,11 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/format";
 import { format } from "date-fns";
+import { useState } from "react";
 import { Check, X, Clock, AlertTriangle, Eye, ArrowLeft, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Link, useNavigate } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
+import { Checkbox } from '@/components/ui/checkbox';
 import { LimitIncreaseApprovalsCard } from '@/components/sicoob/LimitIncreaseApprovalsCard';
 import { ManagerNotificationChannelsCard } from '@/components/sicoob/ManagerNotificationChannelsCard';
 
@@ -78,6 +80,60 @@ export default function GestorApprovalsPage() {
 
   const decisionPending = approveMutation.isPending || rejectMutation.isPending;
 
+  // VAR-068: seleção múltipla na fila. Só entra na seleção o pedido em que o
+  // ator tem autoridade de aprovação — a autoridade é revalidada no banco por
+  // `approve_sicoob_order` a cada item, então a seleção nunca amplia poder.
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const selecionaveis = (approvals ?? []).filter((req) => req.approval_authority.approve.can_decide);
+  const selecionados = selecionaveis.filter((req) => selectedIds.includes(req.id));
+  const allSelected = selecionaveis.length > 0 && selecionados.length === selecionaveis.length;
+
+  const toggleOne = (id: string, checked: boolean) =>
+    setSelectedIds((prev) => (checked ? [...new Set([...prev, id])] : prev.filter((current) => current !== id)));
+
+  const toggleAll = (checked: boolean) =>
+    setSelectedIds(checked ? selecionaveis.map((req) => req.id) : []);
+
+  const batchMutation = useMutation({
+    mutationFn: (items: Array<{ requestId: string; orderId: string }>) =>
+      sicoobApprovalService.approveOrdersInBatch(items),
+    onSuccess: (resultado) => {
+      if (resultado.approved > 0) {
+        toast.success(`${resultado.approved} pedido(s) aprovado(s).`);
+      }
+      if (resultado.failures.length > 0) {
+        toast.error(`${resultado.failures.length} pedido(s) não foram aprovados.`, {
+          description: resultado.failures.map((f) => f.message).join(' · '),
+        });
+      }
+      setSelectedIds([]);
+      queryClient.invalidateQueries({ queryKey: ["sicoob-pending-approvals"] });
+      queryClient.invalidateQueries({ queryKey: ["sicoob-gestor-stats"] });
+    },
+    onError: (error) => {
+      console.error("Error approving batch:", error);
+      toast.error("Erro ao aprovar o lote de pedidos.");
+    }
+  });
+
+  const handleApproveBatch = async () => {
+    if (selecionados.length === 0) return;
+    const delegadas = selecionados.filter((req) => req.approval_authority.approve.source === "delegated").length;
+    const origemDelegada = delegadas > 0
+      ? ` ${delegadas} decisão(ões) usarão autoridade temporariamente delegada.`
+      : "";
+    const confirmado = await askConfirm({
+      title: `Aprovar ${selecionados.length} pedido(s)?`,
+      description: `Cada pedido é validado individualmente pelo banco.${origemDelegada}`,
+      confirmLabel: 'Aprovar lote',
+    });
+    if (!confirmado) return;
+    batchMutation.mutate(selecionados.map((req) => ({ requestId: req.id, orderId: req.order_id })));
+  };
+
+  const batchPending = batchMutation.isPending;
+
   return (
     <>
       <PageSEO title="Aprovações Pendentes" description="Gerencie pedidos que excederam o orçamento." path="/gestor/aprovacoes" noIndex />
@@ -103,6 +159,30 @@ export default function GestorApprovalsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {!isLoading && selecionaveis.length > 0 && (
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted/30 px-3 py-2">
+                <div className="flex items-center gap-2 text-sm">
+                  <Checkbox
+                    id="selecionar-todos-aprovacoes"
+                    checked={allSelected}
+                    onCheckedChange={(checked) => toggleAll(checked === true)}
+                    aria-label="Selecionar todos os pedidos que você pode aprovar"
+                  />
+                  <label htmlFor="selecionar-todos-aprovacoes" className="cursor-pointer select-none">
+                    Selecionar todos ({selecionaveis.length})
+                  </label>
+                </div>
+                <Button
+                  size="sm"
+                  className="bg-sicoob-green hover:bg-sicoob-green-dark text-white gap-2"
+                  onClick={handleApproveBatch}
+                  disabled={selecionados.length === 0 || batchPending || decisionPending}
+                >
+                  <Check className="h-4 w-4" />
+                  {batchPending ? 'Aprovando…' : `Aprovar em lote${selecionados.length > 0 ? ` (${selecionados.length})` : ''}`}
+                </Button>
+              </div>
+            )}
             {isLoading ? (
               <div className="space-y-2">
                 <Skeleton className="h-12 w-full" />
@@ -119,6 +199,9 @@ export default function GestorApprovalsPage() {
                 <Table>
                   <TableHeader className="bg-muted/50">
                     <TableRow>
+                      <TableHead className="w-10">
+                        <span className="sr-only">Selecionar</span>
+                      </TableHead>
                       <TableHead>Data Solicitação</TableHead>
                       <TableHead>PA / Solicitante</TableHead>
                       <TableHead>Valor Pedido</TableHead>
@@ -133,6 +216,14 @@ export default function GestorApprovalsPage() {
                       const delegated = usesDelegatedAuthority(req.approval_authority);
                       return (
                         <TableRow key={req.id}>
+                          <TableCell>
+                            <Checkbox
+                              checked={selectedIds.includes(req.id)}
+                              onCheckedChange={(checked) => toggleOne(req.id, checked === true)}
+                              disabled={!req.approval_authority.approve.can_decide || batchPending}
+                              aria-label={`Selecionar pedido ${req.sicoob_orders?.postos_atendimento?.nome ?? req.order_id}`}
+                            />
+                          </TableCell>
                           <TableCell className="text-sm">
                             {format(new Date(req.created_at), 'dd/MM/yyyy HH:mm')}
                           </TableCell>

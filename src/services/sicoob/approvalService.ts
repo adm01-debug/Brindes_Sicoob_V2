@@ -10,6 +10,9 @@ export type ApprovalAuthority = {
   ends_at?: string | null;
 };
 
+export type OrderBatchFailure = { orderId: string; message: string };
+export type OrderBatchResult = { approved: number; failures: OrderBatchFailure[] };
+
 const readAuthority = (value: unknown): ApprovalAuthority => {
   if (!value || typeof value !== "object") return { can_decide: false, source: "none" };
   const candidate = value as Partial<ApprovalAuthority>;
