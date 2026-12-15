@@ -23,7 +23,7 @@ def sql(statement):
         stdin=str(statement), check=False,
     )
     if result.returncode:
-        raise RuntimeError((result.stderr or '') + (result.stdout or ''))
+        raise RuntimeError((result.stderr or '') + (result.stdout or '') + ' <<< ' + repr(statement))
     return (result.stdout or '').strip()
 
 
@@ -49,21 +49,24 @@ try:
                 break
         time.sleep(1)
     sql(SEED.read_text() + '\n')
-    # Prova de regressão: antes da correção, o desligado ainda passava nos gates.
+    # Prova de regressão: antes da correção o gate nao olhava o vinculo, entao
+    # quem tem o papel mas esta desligado passava. Depois da correcao, nao passa.
+    desligado_com_papel = (
+        "SELECT NOT public.sicoob_actor_is_active('" + INACTIVE + "') "
+        "AND public.var020_tem_papel_de_supervisor('" + INACTIVE + "')")
     checks['gate_antes_da_correcao_liberava_desligado'] = flag(
-        f"SELECT public.is_supervisor_or_above('{INACTIVE}') "
-        f"AND public.var020_tem_papel_de_supervisor('{INACTIVE}')")
+        desligado_com_papel + " AND public.can_manage_connections('" + INACTIVE + "')")
     sql(FIX.read_text() + '\n')
 
     def as_actor(uid, statement, role='authenticated'):
         """Roda a consulta como a propria pessoa, que e como a app chega no gate."""
         claims = '{"sub": "' + uid + '", "role": "' + role + '"}'
-        return sql("SET ROLE " + role + ";\n"
+        return ("SET ROLE " + role + ";\n"
                    + "SET request.jwt.claims = '" + claims + "';\n"
                    + statement)
 
-    def gate(who, funcao, role='authenticated'):
-        return flag(as_actor(who, "SELECT public." + funcao + "()", role))
+    def gate(who, funcao):
+        return sql(as_actor(who, "SELECT public." + funcao + "()\n")).startswith('t')
 
     for who, name in ((ACTIVE, 'ativo'), (INACTIVE, 'inativo')):
         checks[f'supervisor_{name}_carrega_papel'] = flag(
