@@ -1048,6 +1048,10 @@ const TARGETS = [
     file: "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
     sha256: "981a89855744cabf9d465c80a95eb67a4d3462e5272b4aae3830c95ba7d494f1",
   },
+  {
+    file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (

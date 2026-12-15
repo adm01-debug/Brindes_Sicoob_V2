@@ -344,6 +344,12 @@ export const navGroups: NavGroup[] = [
         ],
       },
       {
+        icon: ShieldCheck,
+        label: 'Evidência de aceite',
+        href: '/admin/evidencia-aceite',
+        adminOnly: true,
+      },
+      {
         icon: Megaphone,
         label: 'Marketing',
         href: '',
