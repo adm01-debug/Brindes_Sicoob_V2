@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d197a555f40218b3ff94a5edab60e6b1ac06eca1",
+  "commit": "a6f7611104e3f8ab3220c183aaf322d07f5d0ad6",
   "branch": "main",
-  "data_commit": "2026-12-15T13:44:12-03:00",
+  "data_commit": "2026-12-15T14:48:23-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a6f7611",
+    "data": "2026-12-15",
+    "assunto": "docs(lacunas): SIC-021 resolvida — trilha do ajuste e policy legada removidas (#1085)"
+   },
    {
     "sha": "d197a55",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "54b703d",
     "data": "2026-12-14",
     "assunto": "chore(ci): recupera verificador do inventario de segredos (EDG-54) (#1046)"
-   },
-   {
-    "sha": "0ffd8e2",
-    "data": "2026-12-14",
-    "assunto": "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)"
    }
   ],
   "arquivos_mudados_7d": 1173,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 358
+    "mudancas": 357
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
