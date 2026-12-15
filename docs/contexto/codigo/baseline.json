@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "58896d8839e3b4c54a379e9431c3c92dc29284e5",
+  "commit": "3af75457cd596c9ec6f09813ae4a07f951d6a1a5",
   "branch": "main",
-  "data_commit": "2026-12-15T08:29:31Z",
+  "data_commit": "2026-12-15T09:51:54-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3af7545",
+    "data": "2026-12-15",
+    "assunto": "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)"
+   },
    {
     "sha": "58896d8",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "b3eb47c",
     "data": "2026-12-14",
     "assunto": "chore(deps)(deps-dev): bump the development-all group with 3 updates (#1042)"
-   },
-   {
-    "sha": "743ebf6",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)"
    }
   ],
-  "arquivos_mudados_7d": 1210,
+  "arquivos_mudados_7d": 1195,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 357
+    "mudancas": 358
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 136
+    "mudancas": 135
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -188,12 +188,12 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/orders",
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 39
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 38
+    "pasta": "src/components/orders",
+    "mudancas": 39
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,11 +203,15 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 17
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -216,10 +220,6 @@
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 16
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6083,
-  "arquivos_codigo": 3778,
-  "linhas_codigo": 586206,
+  "arquivos_total": 6090,
+  "arquivos_codigo": 3781,
+  "linhas_codigo": 586588,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 438,
   "edge_functions": 117,
   "tabelas": 318,
-  "migrations": 735,
+  "migrations": 737,
   "cron_jobs": 48,
-  "testes": 1275,
+  "testes": 1278,
   "workflows": 22,
   "scripts": 136,
-  "docs_md": 1006
+  "docs_md": 1007
  },
  "por_pasta": {
   "docs/execucao": {
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5533
+   "linhas": 5541
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 48,
-   "linhas": 11784
+   "arquivos": 49,
+   "linhas": 11928
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1203,
-   "linhas": 182717
+   "linhas": 182724
   },
   "src/constants": {
    "arquivos": 3,
@@ -1007,8 +1007,8 @@
    "linhas": 41
   },
   "tests/migrations": {
-   "arquivos": 3,
-   "linhas": 232
+   "arquivos": 4,
+   "linhas": 320
   },
   "tests/observability": {
    "arquivos": 1,
@@ -1047,8 +1047,8 @@
    "linhas": 5947
   },
   "tests/scripts": {
-   "arquivos": 53,
-   "linhas": 5415
+   "arquivos": 54,
+   "linhas": 5550
   },
   "tests/search": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2631
+   "linhas": 2639
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1243,7 +1243,7 @@
  ],
  "qualidade": {
   "any": 512,
-  "console_log": 543,
+  "console_log": 545,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

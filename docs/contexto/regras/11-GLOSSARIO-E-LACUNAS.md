@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58896d8839` · branch `main` · 2026-12-15 09:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3af75457cd` · branch `main` · 2026-12-15 12:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -222,7 +222,7 @@
 | `quote_consolidations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `quote_history` | Trilha de auditoria imutável de orçamentos; usuários autenticados apenas inserem eventos em seu próprio nome. | 10 colunas | migration |
 | `quote_item_personalizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
-| `quote_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
+| `quote_items` | Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe. | 31 colunas | migration |
 | `quote_number_counters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `quote_save_idempotency` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `quote_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
@@ -644,7 +644,7 @@
 - `sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 285/321 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_items` …
+- 284/321 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_item_personalizations` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

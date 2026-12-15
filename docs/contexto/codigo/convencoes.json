@@ -21,9 +21,9 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (990)",
+   "tests/ (992)",
    "e2e/ (158)",
-   "outro (64)"
+   "outro (65)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)",
    "chore(inventario): estado real do banco e do codigo [auto] (#1079)",
    "feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)",
    "fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)",
-   "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#1068)",
-   "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)"
+   "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#1068)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

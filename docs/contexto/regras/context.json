@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "58896d8839e3b4c54a379e9431c3c92dc29284e5",
+  "sha": "3af75457cd596c9ec6f09813ae4a07f951d6a1a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 09:23 UTC",
-  "files_total": 6084,
-  "code_files": 4557,
-  "code_lines": 665866
+  "generated_at": "2026-12-15 12:52 UTC",
+  "files_total": 6091,
+  "code_files": 4562,
+  "code_lines": 666533
  },
  "version": "1.3.2",
- "facts_hash": "f9cb16c4026992ce",
+ "facts_hash": "98037b99fba6cb30",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -415,10 +415,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1812,
+   ".ts": 1814,
    ".tsx": 1684,
-   ".sql": 831,
-   ".mjs": 189,
+   ".sql": 833,
+   ".mjs": 190,
    ".py": 76,
    ".cjs": 10,
    ".js": 6
@@ -2246,7 +2246,7 @@
      "constraint quote_items_catalog_not_reservation_check CHECK (catalog_stock_is_reserved IS FALSE)"
     ],
     "src": "supabase/migrations/20260320171208_7037bbd1-0532-40f0-9d66-743f3e065127.sql",
-    "comment": "",
+    "comment": "Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe.",
     "origin": "migration"
    },
    "quote_item_personalizations": {
@@ -40139,25 +40139,29 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    "src": "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE _private_buckets int; _sensitive_realtime int; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; _failures text[] := ARRAY[]::text[]; _score int := 0; _max int := 5; _details jsonb; _snapshot_id uuid; BEGIN SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; IF _private_buckets = 4 THEN _score := _score + 1; ELSE _failures := _failures || format('Buckets privados: %s/4', _private_buckets); END IF; SELECT count(*) INTO _sensitive_realtime FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND table …",
+    "body": "DECLARE _private_buckets int; _realtime_publicadas int; _realtime_desprotegidas text[]; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; _failures text[] := ARRAY[]::text[]; _score int := 0; _max int := 5; _details jsonb; _snapshot_id uuid; BEGIN SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; IF _private_buckets = 4 THEN _score := _score + 1; ELSE _failures := _failures || format('Buckets privados: %s/4', _private_buckets); END IF; SELECT count(*), coalesce( array_agg(c.relname ORDER BY c.relname) FILTER ( WHERE NOT c.relrowsecurity OR …",
     "raises": [],
     "tables": [
      "_cleanup_job_active",
      "_mfa_enforced",
      "_pg_trgm_in_extensions",
      "_private_buckets",
-     "_sensitive_realtime",
+     "_realtime_publicadas",
      "_snapshot_id",
      "auth",
      "cron",
      "hardening_health_snapshots",
+     "pg_class",
      "pg_extension",
      "pg_namespace",
+     "pg_policy",
      "pg_publication_tables",
+     "pg_roles",
      "storage",
+     "unnest",
      "user_roles"
     ]
    },
@@ -52998,6 +53002,8 @@
    "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
    "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
    "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
+   "supabase/migrations/20261213050000_db25_quote_items_no_realtime.sql",
+   "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
    "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
@@ -63838,6 +63844,7 @@
    "column:kit_share_tokens.snapshot": "Composicao congelada do kit apresentada ao cliente (payload publico, sem custo nem SKU). NULL nos links gerados antes de 12/12/2026.",
    "column:kit_share_tokens.snapshot_version": "Versao do formato de public.kit_share_tokens.snapshot; NULL quando o link le o kit ao vivo.",
    "column:quotes.campaign_id": "PLB-13/SIC-031: campanha institucional a que o orçamento pertence (opcional). Propaga ao pedido na conversão.",
+   "table:quote_items": "Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe.",
    "table:sicoob_order_item_incident_outcomes": "PLB-27: desfecho da ocorrencia por item do pedido (reposicao, coleta, credito, reembolso ou sem acao).",
    "column:sicoob_order_item_incident_outcomes.valor_afetado": "Valor do item proporcional a quantidade afetada. Nao altera sicoob_orders.total_amount: pedido confirmado tem verba consumida e total congelado.",
    "column:notification_channels.provider_name": "Provedor do canal: resend (email), webpush (push), zapp_web_v2 (whatsapp), twilio (sms, sem entrega)."
@@ -74669,8 +74676,8 @@
   },
   {
    "module": "scripts",
-   "files": 191,
-   "lines": 45585,
+   "files": 192,
+   "lines": 45737,
    "tables": [
     "a",
     "admin_audit_log",
@@ -74906,7 +74913,7 @@
   {
    "module": "src/components",
    "files": 1203,
-   "lines": 182717,
+   "lines": 182724,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76696,8 +76703,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 735,
-   "lines": 71594,
+   "files": 737,
+   "lines": 71879,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -76814,8 +76821,8 @@
   },
   {
    "module": "tests",
-   "files": 1014,
-   "lines": 121943,
+   "files": 1016,
+   "lines": 122166,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -83651,6 +83658,12 @@
    ]
   },
   "realtime": {
+   "a": [
+    "tests/scripts/realtime-coverage.test.ts"
+   ],
+   "b": [
+    "tests/scripts/realtime-coverage.test.ts"
+   ],
    "discount-approvals-badge": [
     "src/components/admin/DiscountApprovalHeaderBadge.tsx"
    ],
@@ -83668,6 +83681,9 @@
    ],
    "user:${user.id}:custom-kits": [
     "src/hooks/useCustomKitsRealtime.ts"
+   ],
+   "x": [
+    "tests/scripts/realtime-coverage.test.ts"
    ]
   },
   "external": {
@@ -159846,6 +159862,62 @@
     "name": "continua aceitando os valores válidos da meta"
    },
    {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "DB-25 — publicação de quote_items no Realtime"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "adiciona quote_items à publicação seletiva"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "exige publicação seletiva existente"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "recusa tabela sem RLS"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "recusa tabela sem policy SELECT aplicável a authenticated"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "é idempotente: só adiciona se ainda não estiver publicada"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "nunca publica tabela com segredo"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "não altera dado nem estrutura de tabela"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "não usa transação explícita (o runner controla a transação)"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "DB-25 — indicador de hardening mede exposição real"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "redefine o status e o snapshot"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "falha por tabela publicada sem RLS ou sem policy de leitura"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "não conta tabela sensível publicada de propósito como incidente"
+   },
+   {
+    "file": "tests/migrations/db25-realtime-quote-items.test.ts",
+    "name": "mantém as duas funções admin-only"
+   },
+   {
     "file": "tests/migrations/plb09-freight-table.test.ts",
     "name": "PLB-09 - tabela de frete no banco"
    },
@@ -163863,6 +163935,10 @@
    },
    {
     "file": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
+    "name": "a migration de correcao da DB-32 continua no diretorio"
+   },
+   {
+    "file": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
     "name": "${nome} usa o cron real cleanup-security-logs"
    },
    {
@@ -164020,6 +164096,66 @@
    {
     "file": "tests/scripts/qa-registry-fallback.test.ts",
     "name": "a suíte Python de start_supabase_postgres passa"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "DB-25 — extração de assinaturas Realtime"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "lê objeto de config com aspas simples ou duplas"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "lê objeto quebrado em várias linhas"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "lê o call site do hook useRealtimeSync"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "ignora menção em comentário de documentação"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "não confunde a variável table da definição do hook"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "DB-25 — avaliação contra a publicação"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "aprova quando assinadas e publicadas coincidem"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "reprova assinatura em tabela fora da publicação"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "reprova publicação de tabela com segredo"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "sinaliza tabela publicada sem consumidor"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "DB-25 — estado real do repositório"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "toda assinatura do src está na publicação declarada"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "a consolidação do gestor assina quote_items"
+   },
+   {
+    "file": "tests/scripts/realtime-coverage.test.ts",
+    "name": "o CLI termina com código 0"
    },
    {
     "file": "tests/scripts/rules-checkers-detalhe.test.ts",
@@ -181255,25 +181391,29 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    "src": "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE _private_buckets int; _sensitive_realtime int; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; _failures text[] := ARRAY[]::text[]; _score int := 0; _max int := 5; _details jsonb; _snapshot_id uuid; BEGIN SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; IF _private_buckets = 4 THEN _score := _score + 1; ELSE _failures := _failures || format('Buckets privados: %s/4', _private_buckets); END IF; SELECT count(*) INTO _sensitive_realtime FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND table …",
+    "body": "DECLARE _private_buckets int; _realtime_publicadas int; _realtime_desprotegidas text[]; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; _failures text[] := ARRAY[]::text[]; _score int := 0; _max int := 5; _details jsonb; _snapshot_id uuid; BEGIN SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; IF _private_buckets = 4 THEN _score := _score + 1; ELSE _failures := _failures || format('Buckets privados: %s/4', _private_buckets); END IF; SELECT count(*), coalesce( array_agg(c.relname ORDER BY c.relname) FILTER ( WHERE NOT c.relrowsecurity OR …",
     "raises": [],
     "tables": [
      "_cleanup_job_active",
      "_mfa_enforced",
      "_pg_trgm_in_extensions",
      "_private_buckets",
-     "_sensitive_realtime",
+     "_realtime_publicadas",
      "_snapshot_id",
      "auth",
      "cron",
      "hardening_health_snapshots",
+     "pg_class",
      "pg_extension",
      "pg_namespace",
+     "pg_policy",
      "pg_publication_tables",
+     "pg_roles",
      "storage",
+     "unnest",
      "user_roles"
     ]
    },
@@ -198005,6 +198145,7 @@
    "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
    "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
    "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+   "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
    "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
    "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
@@ -198027,6 +198168,7 @@
    "tests/edge-functions/qa-block-monitor.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/edge-functions/sync-quote-bitrix.test.ts",
+   "tests/migrations/db25-realtime-quote-items.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/estrutura-legada.test.ts",
@@ -211834,7 +211976,7 @@
    "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "285/321 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_items` …",
+   "284/321 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_item_personalizations` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -216941,7 +217083,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2631,
+   "lines": 2639,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -217876,6 +218018,23 @@
     }
    ],
    "doc": "!/usr/bin/env node W027 (PLC-08): a checagem do artefato de producao vivia inline no `.github/workflows/ci.yml` e so podia ser executada depois de um build completo dentro do runner. Como script, roda tambem na maquina do desenvolvedor sobre um `dist/` que ja exista (`node scripts/qa/check-dist-clea …"
+  },
+  "scripts/qa/check-realtime-coverage.mjs": {
+   "path": "scripts/qa/check-realtime-coverage.mjs",
+   "lines": 144,
+   "exports": [
+    "function extrairAssinaturas",
+    "function listarArquivos",
+    "function avaliar",
+    "function coletarAssinaturas"
+   ],
+   "params": [
+    {
+     "name": "JANELA",
+     "value": "400"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
   },
   "scripts/qa/demo-browser.mjs": {
    "path": "scripts/qa/demo-browser.mjs",
@@ -225453,7 +225612,7 @@
   },
   "src/components/admin/security/HardeningHealthCard.tsx": {
    "path": "src/components/admin/security/HardeningHealthCard.tsx",
-   "lines": 113,
+   "lines": 120,
    "exports": [
     "function HardeningHealthCard"
    ],
@@ -287715,6 +287874,15 @@
    "path": "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
    "lines": 74
   },
+  "supabase/migrations/20261213050000_db25_quote_items_no_realtime.sql": {
+   "path": "supabase/migrations/20261213050000_db25_quote_items_no_realtime.sql",
+   "lines": 77
+  },
+  "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql": {
+   "path": "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
+   "lines": 208,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql": {
    "path": "supabase/migrations/20261213110000_revoke_execute_art_brand_incident_security_definer.sql",
    "lines": 74,
@@ -301149,6 +301317,28 @@
     "http_req_failed: ['rate<0.01'], // Error rate below 1%"
    ]
   },
+  "tests/migrations/db25-realtime-quote-items.test.ts": {
+   "path": "tests/migrations/db25-realtime-quote-items.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "DB-25 — publicação de quote_items no Realtime",
+    "adiciona quote_items à publicação seletiva",
+    "exige publicação seletiva existente",
+    "recusa tabela sem RLS",
+    "recusa tabela sem policy SELECT aplicável a authenticated",
+    "é idempotente: só adiciona se ainda não estiver publicada",
+    "nunca publica tabela com segredo",
+    "não altera dado nem estrutura de tabela",
+    "não usa transação explícita (o runner controla a transação)",
+    "DB-25 — indicador de hardening mede exposição real",
+    "redefine o status e o snapshot",
+    "falha por tabela publicada sem RLS ou sem policy de leitura",
+    "não conta tabela sensível publicada de propósito como incidente",
+    "mantém as duas funções admin-only"
+   ],
+   "uses_service_role": true
+  },
   "tests/migrations/plb09-freight-table.test.ts": {
    "path": "tests/migrations/plb09-freight-table.test.ts",
    "lines": 29,
@@ -304565,7 +304755,7 @@
   },
   "tests/scripts/hardening-db32-cron-e-mfa.test.ts": {
    "path": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
-   "lines": 60,
+   "lines": 66,
    "is_test": true,
    "errors": [
     "funcao ${nome} nao encontrada em nenhuma migration"
@@ -304579,6 +304769,7 @@
    "doc": "DB-32: os checks de hardening exigiam o cron `cleanup-security-logs-daily` (que nunca existiu) e davam 1 ponto de \"MFA assumido true\" sem medir nada. Estes testes travam a correcao na ULTIMA migration que redefine as funcoes.",
    "tests": [
     "DB-32 ? checks de hardening",
+    "a migration de correcao da DB-32 continua no diretorio",
     "${nome} usa o cron real cleanup-security-logs",
     "${nome} mede MFA em auth.mfa_factors em vez de assumir true",
     "a migration nao deixa MFA fixo em lugar nenhum"
@@ -304717,6 +304908,33 @@
    "tests": [
     "scripts/qa — queda para o espelho quando o registry estoura a cota",
     "a suíte Python de start_supabase_postgres passa"
+   ]
+  },
+  "tests/scripts/realtime-coverage.test.ts": {
+   "path": "tests/scripts/realtime-coverage.test.ts",
+   "lines": 129,
+   "is_test": true,
+   "channels": [
+    "a",
+    "b",
+    "x"
+   ],
+   "tests": [
+    "DB-25 — extração de assinaturas Realtime",
+    "lê objeto de config com aspas simples ou duplas",
+    "lê objeto quebrado em várias linhas",
+    "lê o call site do hook useRealtimeSync",
+    "ignora menção em comentário de documentação",
+    "não confunde a variável table da definição do hook",
+    "DB-25 — avaliação contra a publicação",
+    "aprova quando assinadas e publicadas coincidem",
+    "reprova assinatura em tabela fora da publicação",
+    "reprova publicação de tabela com segredo",
+    "sinaliza tabela publicada sem consumidor",
+    "DB-25 — estado real do repositório",
+    "toda assinatura do src está na publicação declarada",
+    "a consolidação do gestor assina quote_items",
+    "o CLI termina com código 0"
    ]
   },
   "tests/scripts/rules-checkers-detalhe.test.ts": {
@@ -306977,10 +307195,29 @@
   }
  },
  "git": {
-  "sha": "58896d8839e3b4c54a379e9431c3c92dc29284e5",
+  "sha": "3af75457cd596c9ec6f09813ae4a07f951d6a1a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3af7545",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)",
+    "files": [
+     "docs/RECUPERACAO/db25-realtime-quote-items-2026-12-16.md",
+     "scripts/automation.config.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "scripts/qa/check-realtime-coverage.mjs",
+     "scripts/qa/realtime-publication.json",
+     "src/components/admin/security/HardeningHealthCard.tsx",
+     "supabase/migrations/20261213050000_db25_quote_items_no_realtime.sql",
+     "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
+     "tests/migrations/db25-realtime-quote-items.test.ts",
+     "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
+     "tests/scripts/realtime-coverage.test.ts"
+    ]
+   },
    {
     "sha": "58896d8",
     "date": "2026-12-15",
@@ -307461,17 +307698,6 @@
      "docs/pendencias/PLA-T042-formato-reten-o-e-concorr-ncia-entre-abas.md",
      "docs/pendencias/PLC-59-rascunho-autom-tico-do-or-amento-sem-controle-en.md"
     ]
-   },
-   {
-    "sha": "0243d3e",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): CORS das edges recusa aplicativo Lovable de terceiro (EDG-39) (#1027)",
-    "files": [
-     "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
-     "supabase/functions/_shared/cors.ts",
-     "tests/edge-functions/cors.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -307480,12 +307706,12 @@
     7
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    5
+    "scripts/automation.config.json",
+    6
    ],
    [
-    "scripts/automation.config.json",
-    5
+    "scripts/db/apply-sicoob-migrations.mjs",
+    6
    ],
    [
     "package.json",
@@ -307540,19 +307766,19 @@
     2
    ],
    [
-    "inventario/estado/banco.json",
+    "docs/RECUPERACAO/db25-realtime-quote-items-2026-12-16.md",
     1
    ],
    [
-    "inventario/estado/edges.json",
+    "scripts/qa/check-realtime-coverage.mjs",
     1
    ],
    [
-    "src/components/settings/NotificationPreferences.tsx",
+    "scripts/qa/realtime-publication.json",
     1
    ],
    [
-    "src/lib/notification-channel-catalog.ts",
+    "src/components/admin/security/HardeningHealthCard.tsx",
     1
    ]
   ]

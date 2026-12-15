@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1275,
+ "total": 1278,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
-  "qa": 54,
-  "unit": 1037
+  "qa": 55,
+  "unit": 1039
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 990
+   "arquivos": 992
   },
   {
    "padrao": "e2e/",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 64
+   "arquivos": 65
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1234,6 +1234,13 @@
    "linhas": 55,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "scripts/qa/check-realtime-coverage.mjs",
+   "tipo": "qa",
+   "linhas": 144,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "scripts/qa/demo-browser.mjs",
@@ -8627,6 +8634,13 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/migrations/db25-realtime-quote-items.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [],
+   "casos": 12
+  },
+  {
    "arquivo": "tests/migrations/plb09-freight-table.test.ts",
    "tipo": "unit",
    "linhas": 29,
@@ -10055,9 +10069,9 @@
   {
    "arquivo": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 66,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "tests/scripts/healthcheck.test.ts",
@@ -10115,6 +10129,13 @@
    "linhas": 108,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "tests/scripts/realtime-coverage.test.ts",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [],
+   "casos": 12
   },
   {
    "arquivo": "tests/scripts/rules-checkers-detalhe.test.ts",
