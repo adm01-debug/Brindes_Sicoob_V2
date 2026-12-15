@@ -17,7 +17,8 @@ def command(args, stdin=None, check=True):
 
 def sql(statement):
     result = command(
-        ['docker', 'exec', '-i', CONTAINER, 'psql', '-U', 'postgres', '-XqAt', '-v', 'ON_ERROR_STOP=1'],
+        ['docker', 'exec', '-i', '-u', 'postgres', CONTAINER, 'psql', '-U', 'postgres',
+         '-d', 'sicoob_var020', '-XqAt', '-v', 'ON_ERROR_STOP=1'],
         stdin=statement,
         check=False,
     )
@@ -43,7 +44,7 @@ try:
              '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=sicoob_simulation',
              'supabase/postgres:15.8.1.085'], check=False)
     for _ in range(60):
-        probe = command(['docker', 'exec', CONTAINER, 'pg_isready', '-U', 'postgres'], check=False)
+        probe = command(['docker', 'exec', '-u', 'postgres', CONTAINER, 'pg_isready', '-U', 'postgres'], check=False)
         if probe.returncode == 0:
             break
         import time

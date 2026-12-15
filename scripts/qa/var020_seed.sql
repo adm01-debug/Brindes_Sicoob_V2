@@ -1,5 +1,7 @@
-CREATE ROLE authenticated;
-CREATE ROLE anon;
+DROP DATABASE IF EXISTS sicoob_var020;
+CREATE DATABASE sicoob_var020;
+\c sicoob_var020
+
 CREATE TYPE public.app_role AS ENUM ('dev','supervisor','admin','manager','seller');
 CREATE TABLE public.user_roles (user_id uuid NOT NULL, role public.app_role NOT NULL, PRIMARY KEY (user_id, role));
 CREATE TABLE public.profiles (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid UNIQUE NOT NULL, is_active boolean DEFAULT true, deleted_at timestamptz);
