@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `467c042e8ca75be411876c033076f5c224db3dc3` (2026-12-14T18:39:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `70f81aca4ed855e104b87ab7a07d20659b18bbe0` (2026-12-14T22:47:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3500), Markdown (1006), SQL (830), JSON (300), JavaScript (204), Python (76), YAML (29), CSS (7)
+- linguagens: TypeScript (3501), Markdown (1006), SQL (831), JSON (300), JavaScript (204), Python (76), YAML (29), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6081 |
-| arquivos_codigo | 3777 |
-| linhas_codigo | 585846 |
+| arquivos_total | 6083 |
+| arquivos_codigo | 3778 |
+| linhas_codigo | 586206 |
 | rotas | 170 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 438 |
 | edge_functions | 117 |
 | tabelas | 318 |
-| migrations | 734 |
+| migrations | 735 |
 | cron_jobs | 48 |
 | testes | 1275 |
 | workflows | 22 |
@@ -361,7 +361,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `connections-hub-audit` — tabelas: -; chamada por 1 arquivo(s) do front
 - `crm-db-bridge` (verify_jwt=false) — tabelas: companies, contact_emails, contact_phones, contacts, profiles, quotes, user_roles; chamada por 1 arquivo(s) do front
 - `detect-new-device` (verify_jwt=false) — tabelas: device_login_notifications, user_known_devices, workspace_notifications; chamada por 1 arquivo(s) do front
-- `dispatch-notification-queue` (verify_jwt=false) — tabelas: notification_digests, notification_logs, notification_preferences, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front, por SQL/cron
+- `dispatch-notification-queue` (verify_jwt=false) — tabelas: notification_digests, notification_logs, notification_preferences, profiles, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front, por SQL/cron
 - `dropbox-list` — tabelas: -; chamada por 1 arquivo(s) do front
 - `e2e-auth-test` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `e2e-cleanup` (verify_jwt=false) — tabelas: e2e_cleanup_audit, quotes, seller_cart_items, seller_carts; chamada por 0 arquivo(s) do front
@@ -508,7 +508,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: ElevenLabs, Sentry, Supabase, react-query, zod
 - hosts mais citados: wa.me, cfmzkthhgliqelozlmwu.supabase.co, api.resend.com, exemplo.test, hooks.slack.com, simulacao.invalid, api.supabase.com, qa-sicoob-123.supabase.co, brindes-sicoob-v2.vercel.app, crm.exemplo.com, doufsxqlfjyuvxuezpln.supabase.co, ipwho.is, portal.invalid, test.supabase.co, exemplo.com
 - webhooks recebidos: bitrix-sync, cleanup-notifications, collections-watcher, comparison-price-watcher, connections-auto-test, connections-health-check, crm-db-bridge, detect-new-device, dispatch-notification-queue, e2e-cleanup, error-monitor, expert-chat, external-db-bridge, favorites-watcher, health-check, inbound-webhook-processor, kit-ai-builder, kit-identity-suggest, magic-up-public-share, mcp-server, migrate-helper, monthly-health-report, ownership-audit, pre-login-ip-check, process-batch-export, process-queue, process-scheduled-reports, qa-block-monitor, quote-approval, quote-followup-reminders, quote-sync, retry-quote-bitrix-sync, seasonal-peak-reminders, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, sincronizar-cadastros-externos, webhook-dispatcher, webhook-inbound
-- env de integração (só nomes): BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, GITHUB_TOKEN, INTERNAL_FUNCTION_SECRET, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN
+- env de integração (só nomes): BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, GITHUB_TOKEN, INTERNAL_FUNCTION_SECRET, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN, ZAPP_MENSAGENS_SECRET
 
 ## Permissões / papéis
 - papéis no código: alert (97), status (63), dev (50), supervisor (35), user (30), vendedor (29), admin (26), agente (18), system (17), button (13), dialog (13), group (12), list (11), listitem (11), combobox (7), img (7), authenticated (6), progressbar (6), region (6), tab (6), tablist (6), assistant (5), gerente_pa (5), gestor_compras (5), manager (5), navigation (5), public (5), radio (5), radiogroup (5), switch (5), alertdialog (4), listbox (4), anon (3), main (3), presentation (3), separator (3), agent (2), all (2), gestor_pa (2), log (2), option (2), owner (2), string (2), toolbar (2), tooltip (2), CRM (1), article (1), banner (1), complementary (1), comprador_singular (1), contentinfo (1), document (1), editor (1), gestor_singular (1), grid (1), gridcell (1), heading (1), link (1), menu (1), none (1), note (1), publico (1), seller (1), service_role (1), sup (1)
@@ -534,14 +534,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43722 nós · 74623 arestas · 3041 comunidades · grafo do commit `467c042e`
-- comunidades maiores: ref_lib (756), ref_components (651), react (577), schema-baseline.sql (478), @tanstack/react-query (373), ref_node_fs (292), ref_integrations (280), structured-logger.ts (253), framer-motion (248), ref_pages (221), ref_contexts (207), ref_node_assert (203)
+- 43733 nós · 74644 arestas · 2995 comunidades · grafo do commit `70f81aca`
+- comunidades maiores: ref_lib (730), ref_components (521), schema-baseline.sql (478), @tanstack/react-query (345), lucide-react (319), ref_node_fs (279), structured-logger.ts (264), framer-motion (246), ref_pages (234), ref_integrations (231), react (229), ref_contexts (215)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (77)
-- scripts/db/apply-sicoob-migrations.mjs (37)
+- scripts/db/apply-sicoob-migrations.mjs (38)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (17)
 - src/integrations/supabase/types.ts (16)
 - supabase/functions/_shared/edge-authz-manifest.ts (16)
@@ -781,11 +781,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/order-workflow.md` — Workflow de Pedidos — Documentação Técnica (107 linhas)
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
-- `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (166 linhas)
+- `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (167 linhas)
 - subpastas de docs/: docs/pendencias (687), docs/execucao (115), docs/plano-implementacao (24), docs/RECUPERACAO (21), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-14 `70f81ac` feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)
 - 2026-12-14 `467c042` fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)
 - 2026-12-14 `ccdf9ee` fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#106
 - 2026-12-14 `8268309` docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)
@@ -800,7 +801,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `1c98288` fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)
 - 2026-12-14 `7697e20` fix: edicao de template de kit deixa de apagar itens e personalizacao (#1053)
 - 2026-12-14 `88d1fcf` fix: desliga trace e video no setup de autenticacao e2e (#1052)
-- 2026-12-14 `94932e8` fix(edge): rate limit na pre-login-ip-check e guarda de CSP no cron (PLC-38/PLC-39) (#1048)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

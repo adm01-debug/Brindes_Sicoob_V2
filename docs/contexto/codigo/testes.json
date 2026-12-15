@@ -2001,12 +2001,13 @@
   {
    "arquivo": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
    "tipo": "unit",
-   "linhas": 160,
+   "linhas": 327,
    "testa": [
     "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts",
     "supabase/functions/dispatch-notification-queue/queue-runner.ts"
    ],
-   "casos": 13
+   "casos": 23
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/applyFiltersAndSwap.integration.test.ts",
@@ -10571,9 +10572,11 @@
   {
    "arquivo": "tests/settings/notification-channels-honestos.test.ts",
    "tipo": "unit",
-   "linhas": 20,
-   "testa": [],
-   "casos": 2
+   "linhas": 31,
+   "testa": [
+    "src/lib/notification-channel-catalog.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/setup-ref-warning-capture.ts",
@@ -11787,7 +11790,7 @@
   "src/lib/navigation/filter-restricted-items.ts": 1,
   "src/lib/navigation/mobile-nav-roles.ts": 1,
   "src/lib/navigation/restricted-routes.ts": 1,
-  "src/lib/notification-channel-catalog.ts": 1,
+  "src/lib/notification-channel-catalog.ts": 2,
   "src/lib/notification-template-render.ts": 1,
   "src/lib/notification-webhooks.ts": 2,
   "src/lib/notifications-metrics.ts": 8,
@@ -12012,6 +12015,7 @@
   "supabase/functions/crm-db-bridge/index.ts": 3,
   "supabase/functions/crm-db-bridge/search-query.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-channels.ts": 1,
+  "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts": 1,
   "supabase/functions/dispatch-notification-queue/queue-runner.ts": 2,
   "supabase/functions/external-db-bridge/index.ts": 4,
   "supabase/functions/github-fix-config/fluxo.ts": 1,

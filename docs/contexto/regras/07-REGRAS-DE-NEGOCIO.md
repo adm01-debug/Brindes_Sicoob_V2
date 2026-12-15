@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `467c042e8c` · branch `main` · 2026-12-14 22:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70f81aca4e` · branch `main` · 2026-12-15 02:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1458,7 +1458,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `em_dia` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
 | `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
 | `status` | `erro` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx`<br>`src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts`<br>`supabase/functions/sincronizar-cadastros-externos/index.ts` |
-| `status` | `error` | compara, escreve | `src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/newsletter/NewsletterSignupSection.tsx`<br>… +20 |
+| `status` | `error` | compara, escreve | `src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/newsletter/NewsletterSignupSection.tsx`<br>… +21 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
 | `status` | `expired` | compara, escreve | `src/components/admin/security/SuspiciousTokensPanel.tsx`<br>`src/components/admin/security/keys/McpKeyDetailsDrawer.tsx`<br>`src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/pdf/PropostaComercialTailwind.tsx`<br>… +5 |
 | `status` | `fail` | compara, escreve | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx`<br>`src/hooks/useConnectionsOverviewFilters.ts`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`supabase/functions/full-op-diagnostics/index.ts` |
@@ -5445,7 +5445,7 @@ _nenhum item encontrado_
 | `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
-| … +383 linhas — lista completa em `context.json` | | |
+| … +384 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6323,7 +6323,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9052 testes em 1047 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9063 testes em 1047 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6372,6 +6372,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
 | `tests/lib/crm-db-fixed.test.ts` | 24 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
 | `tests/lib/query-config-extended.test.ts` | 24 | CACHE_TIMES constants · VERY_STABLE is 1 hour · STABLE is 30 min · TECNICAS is 15 min … |
+| `supabase/functions/dispatch-notification-queue/notification-queue.test.ts` | 23 | canal padrao entrega app e e-mail quando nao ha preferencias · canais respeitam as chaves habilitadas · DND atravessa a meia-noite · DND desabilitado nunca bloqueia … |
 | `supabase/functions/external-db-bridge/callerSelectIsHeavy.test.ts` | 23 | extractBaseColumn: nome simples · extractBaseColumn: alias PostgREST  · extractBaseColumn: operadores JSON  · extractBaseColumn: alias + JSON op combinados … |
 | `tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx` | 23 | PriceFreshnessBadge — visibilidade nos componentes do catálogo · ProductCard / EnhancedProductCard / ProductTableView (variant= · NÃO renderiza quando fresh (preço atualizado dentro de 50% do threshold) · NÃO renderiza quando o status é unknown (data ausente) … |
 | `tests/edge-functions/notification-loop-guard.test.ts` | 23 | encontrarLinhaJaGravada: reconhece a linha que o trigger acabou de criar · acha a linha idêntica e devolve o id · devolve null quando não há candidata — a edge então grava, como antes · não confunde notificação de outro assunto … |
@@ -6479,7 +6480,6 @@ _nenhum item encontrado_
 | `tests/scripts/rules-definer-search-path.test.ts` | 14 | rules/plano-definer-sem-search-path · acusa DEFINER sem SET (atributos antes do corpo) · aceita SET search_path antes ou depois do corpo · reconhece o schema public entre aspas (CREATE, ALTER e DROP) … |
 | `tests/unit/scheduled-report-invoice-amount.test.ts` | 14 | faturamento por nota fiscal no relatorio agendado · preserva o valor informado no anexo anterior quando o mais recente vem em branco · nao soma em ajustes o anexo atrasado de nota que ja esta no faturamento · nao soma a mesma nota duas vezes nos ajustes quando os dois anexos trazem valor … |
 | `e2e/rbac-navigation.spec.ts` | 13 | RBAC e navegação · Perfil vendedor · acessa as áreas comerciais · recebe 403 nas áreas administrativas … |
-| `supabase/functions/dispatch-notification-queue/notification-queue.test.ts` | 13 | canal padrao entrega app e e-mail quando nao ha preferencias · canais respeitam as chaves habilitadas · DND atravessa a meia-noite · DND desabilitado nunca bloqueia … |
 | `tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx` | 13 | Quick View / hosts compactos — alwaysShow=false respeita aging\|stale · variant=%s sem alwaysShow · fresh: NÃO renderiza badge · unknown: NÃO renderiza badge … |
 | `tests/components/SellerBitrixMapPanel.test.tsx` | 13 | parseSellerBitrixInput · normaliza e-mail e ID válidos, sem cor · aceita cor hexadecimal válida · recusa cor fora do formato hexadecimal … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
@@ -7141,4 +7141,4 @@ _nenhum item encontrado_
 | Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
 | Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
-| … +583 linhas — lista completa em `context.json` | |
+| … +584 linhas — lista completa em `context.json` | |

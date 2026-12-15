@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 734,
+ "migrations": 735,
  "seeds": [],
  "avisos": [
   "57 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -27595,6 +27595,7 @@
    "usada_no_front": 42,
    "usada_em_edges": [
     "crm-db-bridge",
+    "dispatch-notification-queue",
     "expert-chat",
     "force-global-logout",
     "kit-public-view",

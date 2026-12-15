@@ -1005,8 +1005,8 @@
   {
    "nome": "dispatch-notification-queue",
    "entrada": "supabase/functions/dispatch-notification-queue/index.ts",
-   "arquivos": 4,
-   "linhas": 445,
+   "arquivos": 5,
+   "linhas": 626,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1016,6 +1016,7 @@
     "notification_digests",
     "notification_logs",
     "notification_preferences",
+    "profiles",
     "scheduled_notifications",
     "workspace_notifications"
    ],
@@ -1023,7 +1024,9 @@
    "env": [
     "RESEND_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
+    "SUPABASE_URL",
+    "ZAPP_MENSAGENS_SECRET",
+    "ZAPP_MENSAGENS_URL"
    ],
    "buckets": [],
    "chama_edges": [],

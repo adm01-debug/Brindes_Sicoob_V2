@@ -13788,9 +13788,13 @@
    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
    "supabase/functions/dispatch-notification-queue/queue-runner.ts"
   ],
+  "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts": [
+   "supabase/functions/dispatch-notification-queue/notification-email.ts"
+  ],
   "supabase/functions/dispatch-notification-queue/queue-runner.ts": [
    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
-   "supabase/functions/dispatch-notification-queue/notification-email.ts"
+   "supabase/functions/dispatch-notification-queue/notification-email.ts",
+   "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts"
   ],
   "supabase/functions/dropbox-list/index.ts": [
    "supabase/functions/_shared/bot-protection.ts",

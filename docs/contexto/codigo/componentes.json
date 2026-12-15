@@ -14885,7 +14885,7 @@
     "NotificationPreferences"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 137,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAuth",

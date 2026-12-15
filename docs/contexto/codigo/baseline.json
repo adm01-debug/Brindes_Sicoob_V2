@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "467c042e8ca75be411876c033076f5c224db3dc3",
+  "commit": "70f81aca4ed855e104b87ab7a07d20659b18bbe0",
   "branch": "main",
-  "data_commit": "2026-12-14T18:39:14-03:00",
+  "data_commit": "2026-12-14T22:47:47-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "70f81ac",
+    "data": "2026-12-14",
+    "assunto": "feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)"
+   },
    {
     "sha": "467c042",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "1c8da07",
     "data": "2026-12-14",
     "assunto": "fix(dr): alegacoes de recuperacao passam a ser medidas (QA-66, recupera #1018) (#1030)"
-   },
-   {
-    "sha": "90a0d38",
-    "data": "2026-12-14",
-    "assunto": "feat(cms): renderiza secoes do CMS no site e liga o CRUD no admin (ADM-26) (#1036)"
    }
   ],
-  "arquivos_mudados_7d": 1236,
+  "arquivos_mudados_7d": 1209,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/pages/sicoob",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 37
+    "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6081,
-  "arquivos_codigo": 3777,
-  "linhas_codigo": 585846,
+  "arquivos_total": 6083,
+  "arquivos_codigo": 3778,
+  "linhas_codigo": 586206,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 438,
   "edge_functions": 117,
   "tabelas": 318,
-  "migrations": 734,
+  "migrations": 735,
   "cron_jobs": 48,
   "testes": 1275,
   "workflows": 22,
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5529
+   "linhas": 5533
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1203,
-   "linhas": 182720
+   "linhas": 182717
   },
   "src/constants": {
    "arquivos": 3,
@@ -899,8 +899,8 @@
    "linhas": 4732
   },
   "supabase/functions": {
-   "arquivos": 272,
-   "linhas": 46609
+   "arquivos": 273,
+   "linhas": 46957
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1064,7 +1064,7 @@
   },
   "tests/settings": {
    "arquivos": 1,
-   "linhas": 20
+   "linhas": 31
   },
   "tests/setup-ref-warning-capture.ts": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2627
+   "linhas": 2631
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
