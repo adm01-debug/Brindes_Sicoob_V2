@@ -672,6 +672,11 @@ const TARGETS = [
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
   },
+  {
+    // A-05: delegacao ativa de aprovacao passa a enxergar o pedido que deve aprovar.
+    file: "supabase/migrations/20261218160000_a05_delegacao_leitura_pedido.sql",
+    sha256: "7bd4e544fc5302a07a18180aa4ef48bffdb36f1504a1516639036d13b883c898",
+  },
   // Migrations historicas ja aplicadas em producao (ledger hash conferido) que
   // estavam fora desta allowlist. Sem elas --check/--require-applied nao enxerga
   // o estado real e a allowlist nao descreve o banco. Todas ja estao no ledger,
