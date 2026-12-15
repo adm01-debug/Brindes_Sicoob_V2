@@ -19,7 +19,7 @@ def command(args, stdin=None, check=True):
 def sql(statement):
     result = command(
         ['docker', 'exec', '-i', '-u', 'postgres', CONTAINER, 'psql', '-U', 'supabase_admin', '-d', 'postgres',
-         '-XqA', '-P', 'footer=off', '-v', 'ON_ERROR_STOP=1'],
+         '-XqAt', '-v', 'ON_ERROR_STOP=1'],
         stdin=statement,
         check=False,
     )
@@ -60,13 +60,12 @@ try:
         f"AND public.var020_tem_papel_de_supervisor('{INACTIVE}')")
     sql(FIX.read_text())
 
-    def as_actor(who, statement, role='authenticated'):
-        """Roda a consulta como a própria pessoa, que é como a app chega no gate."""
-        return sql(
-            f"SET ROLE {role};\n"
-            + "SET request.jwt.claims = '" + '{"sub": "%s", "role": "%s"}' % (who, role) + "';\n"
-            f"{statement}"
-        )
+    def as_actor(uid, statement, role='authenticated'):
+        """Roda a consulta como a propria pessoa, que e como a app chega no gate."""
+        claims = '{"sub": "' + uid + '", "role": "' + role + '"}'
+        return sql("SET ROLE " + role + ";\n"
+                   + "SET request.jwt.claims = '" + claims + "';\n"
+                   + statement)
 
     def gate(who, funcao, role='authenticated'):
         return flag(as_actor(who, f"SELECT public.{funcao}()", role))
