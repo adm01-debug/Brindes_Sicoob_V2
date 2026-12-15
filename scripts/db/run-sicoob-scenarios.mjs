@@ -58,6 +58,7 @@ async function limparAnteriores() {
   }
 }
 
+<<<<<<< HEAD
 // Papeis sao do cluster, nao do database: isolamento por arquivo nao impede
 // que dois cenarios paralelos tentem criar o mesmo papel e um caia no 23505 de
 // pg_authid_rolname_index. Criar aqui, uma vez, torna o CREATE ROLE do cenario
@@ -80,6 +81,9 @@ async function garantirPapeisDoCluster() {
 
 await limparAnteriores();
 await garantirPapeisDoCluster();
+=======
+await limparAnteriores();
+>>>>>>> a85754529 (fix(ci): isola cada cenario de arquitetura no proprio database)
 
 let falhas = 0;
 let indice = 0;
