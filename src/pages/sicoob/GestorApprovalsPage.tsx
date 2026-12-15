@@ -1,75 +1,206 @@
 // import { MainLayout } from "@/components/layout/MainLayout";
-import { PageSEO } from "@/components/seo/PageSEO";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { sicoobApprovalService } from "@/services/sicoob/approvalService";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { formatCurrency } from "@/lib/format";
-import { format } from "date-fns";
-import { Check, X, Clock, AlertTriangle, Eye, ArrowLeft, ShieldCheck } from "lucide-react";
-import { toast } from "sonner";
-import { Link, useNavigate } from "react-router-dom";
-import { Skeleton } from "@/components/ui/skeleton";
+import { PageSEO } from '@/components/seo/PageSEO';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { sicoobApprovalService, type ApprovalAuthority } from '@/services/sicoob/approvalService';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { formatCurrency } from '@/lib/format';
+import { format } from 'date-fns';
+import { useState } from 'react';
+import { Check, X, Clock, AlertTriangle, Eye, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { toast } from 'sonner';
+import { Link, useNavigate } from 'react-router-dom';
+import { Skeleton } from '@/components/ui/skeleton';
 import { askConfirm } from '@/stores/useConfirmDialogStore';
+import { Checkbox } from '@/components/ui/checkbox';
 import { LimitIncreaseApprovalsCard } from '@/components/sicoob/LimitIncreaseApprovalsCard';
 import { ManagerNotificationChannelsCard } from '@/components/sicoob/ManagerNotificationChannelsCard';
 
 const usesDelegatedAuthority = (approval: {
   approve: { source: string };
   reject: { source: string };
-}) => [approval.approve.source, approval.reject.source].includes("delegated");
+}) => [approval.approve.source, approval.reject.source].includes('delegated');
 
 const decisionIsDisabled = (canDecide: boolean, mutationPending: boolean) =>
   !canDecide || mutationPending;
+
+type BatchableApproval = {
+  id: string;
+  order_id: string;
+  approval_authority: { approve: ApprovalAuthority };
+};
+
+/**
+ * VAR-068: aprovação em lote na fila do gestor. A seleção nunca amplia poder:
+ * `approve_sicoob_order` revalida autoridade, valor e delegação pedido a pedido,
+ * e um pedido recusado pelo banco não interrompe os demais.
+ */
+function useApprovalBatch(approvals: BatchableApproval[] | undefined, onChanged: () => void) {
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const selecionaveis = (approvals ?? []).filter(
+    (req) => req.approval_authority.approve.can_decide,
+  );
+  const selecionados = selecionaveis.filter((req) => selectedIds.includes(req.id));
+
+  const toggleOne = (id: string, checked: boolean) =>
+    setSelectedIds((prev) =>
+      checked ? [...new Set([...prev, id])] : prev.filter((current) => current !== id),
+    );
+  const toggleAll = (checked: boolean) =>
+    setSelectedIds(checked ? selecionaveis.map((req) => req.id) : []);
+
+  const batchMutation = useMutation({
+    mutationFn: (items: Array<{ requestId: string; orderId: string }>) =>
+      sicoobApprovalService.approveOrdersInBatch(items),
+    onSuccess: (resultado) => {
+      if (resultado.approved > 0) toast.success(`${resultado.approved} pedido(s) aprovado(s).`);
+      if (resultado.failures.length > 0) {
+        toast.error(`${resultado.failures.length} pedido(s) não foram aprovados.`, {
+          description: resultado.failures.map((f) => f.message).join(' · '),
+        });
+      }
+      setSelectedIds([]);
+      onChanged();
+    },
+    onError: (error) => {
+      console.error('Error approving batch:', error);
+      toast.error('Erro ao aprovar o lote de pedidos.');
+    },
+  });
+
+  const approveBatch = async () => {
+    if (selecionados.length === 0) return;
+    const delegadas = selecionados.filter(
+      (req) => req.approval_authority.approve.source === 'delegated',
+    ).length;
+    const origemDelegada =
+      delegadas > 0 ? ` ${delegadas} decisão(ões) usarão autoridade temporariamente delegada.` : '';
+    const confirmado = await askConfirm({
+      title: `Aprovar ${selecionados.length} pedido(s)?`,
+      description: `Cada pedido é validado individualmente pelo banco.${origemDelegada}`,
+      confirmLabel: 'Aprovar lote',
+    });
+    if (confirmado) {
+      batchMutation.mutate(
+        selecionados.map((req) => ({ requestId: req.id, orderId: req.order_id })),
+      );
+    }
+  };
+
+  return {
+    selecionaveis,
+    selectedIds,
+    selecionados,
+    allSelected: selecionaveis.length > 0 && selecionados.length === selecionaveis.length,
+    toggleOne,
+    toggleAll,
+    approveBatch,
+    batchPending: batchMutation.isPending,
+  };
+}
+
+function ApprovalBatchBar({
+  batch,
+  decisionPending,
+}: {
+  batch: ReturnType<typeof useApprovalBatch>;
+  decisionPending: boolean;
+}) {
+  return (
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted/30 px-3 py-2">
+      <div className="flex items-center gap-2 text-sm">
+        <Checkbox
+          id="selecionar-todos-aprovacoes"
+          checked={batch.allSelected}
+          onCheckedChange={(checked) => batch.toggleAll(checked === true)}
+          aria-label="Selecionar todos os pedidos que você pode aprovar"
+        />
+        <label htmlFor="selecionar-todos-aprovacoes" className="cursor-pointer select-none">
+          Selecionar todos ({batch.selecionaveis.length})
+        </label>
+      </div>
+      <Button
+        size="sm"
+        className="bg-sicoob-green hover:bg-sicoob-green-dark text-white gap-2"
+        onClick={batch.approveBatch}
+        disabled={batch.selecionados.length === 0 || batch.batchPending || decisionPending}
+      >
+        <Check className="h-4 w-4" />
+        {batch.batchPending
+          ? 'Aprovando…'
+          : `Aprovar em lote${batch.selecionados.length > 0 ? ` (${batch.selecionados.length})` : ''}`}
+      </Button>
+    </div>
+  );
+}
+
+const approvalRowLabel = (
+  request: BatchableApproval & {
+    sicoob_orders?: { postos_atendimento?: { nome: string } | null } | null;
+  },
+) => request.sicoob_orders?.postos_atendimento?.nome ?? request.order_id;
 
 export default function GestorApprovalsPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const { data: approvals, isLoading } = useQuery({
-    queryKey: ["sicoob-pending-approvals"],
-    queryFn: () => sicoobApprovalService.listPendingApprovals()
+    queryKey: ['sicoob-pending-approvals'],
+    queryFn: () => sicoobApprovalService.listPendingApprovals(),
   });
 
   const approveMutation = useMutation({
-    mutationFn: ({ id, orderId }: { id: string, orderId: string }) => 
+    mutationFn: ({ id, orderId }: { id: string; orderId: string }) =>
       sicoobApprovalService.approveOrder(id, orderId),
     onSuccess: () => {
-      toast.success("Pedido aprovado com sucesso!");
-      queryClient.invalidateQueries({ queryKey: ["sicoob-pending-approvals"] });
-      queryClient.invalidateQueries({ queryKey: ["sicoob-gestor-stats"] });
+      toast.success('Pedido aprovado com sucesso!');
+      queryClient.invalidateQueries({ queryKey: ['sicoob-pending-approvals'] });
+      queryClient.invalidateQueries({ queryKey: ['sicoob-gestor-stats'] });
     },
     onError: (error) => {
-      console.error("Error approving:", error);
-      toast.error("Erro ao aprovar pedido.");
-    }
+      console.error('Error approving:', error);
+      toast.error('Erro ao aprovar pedido.');
+    },
   });
 
   const rejectMutation = useMutation({
-    mutationFn: ({ id, orderId, reason }: { id: string, orderId: string, reason: string }) =>
+    mutationFn: ({ id, orderId, reason }: { id: string; orderId: string; reason: string }) =>
       sicoobApprovalService.rejectOrder(id, orderId, reason),
     onSuccess: () => {
-      toast.success("Pedido rejeitado.");
-      queryClient.invalidateQueries({ queryKey: ["sicoob-pending-approvals"] });
-      queryClient.invalidateQueries({ queryKey: ["sicoob-gestor-stats"] });
+      toast.success('Pedido rejeitado.');
+      queryClient.invalidateQueries({ queryKey: ['sicoob-pending-approvals'] });
+      queryClient.invalidateQueries({ queryKey: ['sicoob-gestor-stats'] });
     },
     onError: (error) => {
-      console.error("Error rejecting:", error);
-      toast.error("Erro ao rejeitar pedido.");
-    }
+      console.error('Error rejecting:', error);
+      toast.error('Erro ao rejeitar pedido.');
+    },
   });
 
   const handleApprove = async (id: string, orderId: string, delegated: boolean) => {
-    const origin = delegated ? " Você atuará com autoridade temporariamente delegada." : "";
-    if (await askConfirm({ title: 'Aprovar pedido?', description: `Confirma a aprovação deste pedido?${origin}`, confirmLabel: 'Aprovar' })) {
+    const origin = delegated ? ' Você atuará com autoridade temporariamente delegada.' : '';
+    if (
+      await askConfirm({
+        title: 'Aprovar pedido?',
+        description: `Confirma a aprovação deste pedido?${origin}`,
+        confirmLabel: 'Aprovar',
+      })
+    ) {
       approveMutation.mutate({ id, orderId });
     }
   };
 
   const handleReject = (id: string, orderId: string, delegated: boolean) => {
-    const origin = delegated ? " A decisão usará autoridade temporariamente delegada." : "";
+    const origin = delegated ? ' A decisão usará autoridade temporariamente delegada.' : '';
     const reason = prompt(`Por favor, informe o motivo da rejeição.${origin}`);
     if (reason) {
       rejectMutation.mutate({ id, orderId, reason });
@@ -78,17 +209,31 @@ export default function GestorApprovalsPage() {
 
   const decisionPending = approveMutation.isPending || rejectMutation.isPending;
 
+  const batch = useApprovalBatch(approvals, () => {
+    queryClient.invalidateQueries({ queryKey: ['sicoob-pending-approvals'] });
+    queryClient.invalidateQueries({ queryKey: ['sicoob-gestor-stats'] });
+  });
+
   return (
     <>
-      <PageSEO title="Aprovações Pendentes" description="Gerencie pedidos que excederam o orçamento." path="/gestor/aprovacoes" noIndex />
+      <PageSEO
+        title="Aprovações Pendentes"
+        description="Gerencie pedidos que excederam o orçamento."
+        path="/gestor/aprovacoes"
+        noIndex
+      />
       <div className="container mx-auto p-6 space-y-6 animate-fade-in">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-3xl font-bold font-display tracking-tight text-sicoob-green-dark">Fila de Aprovações</h1>
-            <p className="text-muted-foreground">Pedidos que aguardam validação por excederem o orçamento do PA.</p>
+            <h1 className="text-3xl font-bold font-display tracking-tight text-sicoob-green-dark">
+              Fila de Aprovações
+            </h1>
+            <p className="text-muted-foreground">
+              Pedidos que aguardam validação por excederem o orçamento do PA.
+            </p>
           </div>
         </div>
 
@@ -98,11 +243,12 @@ export default function GestorApprovalsPage() {
               <Clock className="h-5 w-5 text-status-production" />
               Solicitações Pendentes
             </CardTitle>
-            <CardDescription>
-              Analise cuidadosamente cada pedido antes de aprovar.
-            </CardDescription>
+            <CardDescription>Analise cuidadosamente cada pedido antes de aprovar.</CardDescription>
           </CardHeader>
           <CardContent>
+            {!isLoading && batch.selecionaveis.length > 0 && (
+              <ApprovalBatchBar batch={batch} decisionPending={decisionPending} />
+            )}
             {isLoading ? (
               <div className="space-y-2">
                 <Skeleton className="h-12 w-full" />
@@ -119,6 +265,9 @@ export default function GestorApprovalsPage() {
                 <Table>
                   <TableHeader className="bg-muted/50">
                     <TableRow>
+                      <TableHead className="w-10">
+                        <span className="sr-only">Selecionar</span>
+                      </TableHead>
                       <TableHead>Data Solicitação</TableHead>
                       <TableHead>PA / Solicitante</TableHead>
                       <TableHead>Valor Pedido</TableHead>
@@ -133,21 +282,43 @@ export default function GestorApprovalsPage() {
                       const delegated = usesDelegatedAuthority(req.approval_authority);
                       return (
                         <TableRow key={req.id}>
+                          <TableCell>
+                            <Checkbox
+                              checked={batch.selectedIds.includes(req.id)}
+                              onCheckedChange={(checked) =>
+                                batch.toggleOne(req.id, checked === true)
+                              }
+                              disabled={
+                                !req.approval_authority.approve.can_decide || batch.batchPending
+                              }
+                              aria-label={`Selecionar pedido ${approvalRowLabel(req)}`}
+                            />
+                          </TableCell>
                           <TableCell className="text-sm">
                             {format(new Date(req.created_at), 'dd/MM/yyyy HH:mm')}
                           </TableCell>
                           <TableCell>
-                            <div className="font-medium">{req.sicoob_orders?.postos_atendimento?.nome}</div>
-                            <div className="text-xs text-muted-foreground">{req.sicoob_orders?.profiles?.full_name}</div>
+                            <div className="font-medium">
+                              {req.sicoob_orders?.postos_atendimento?.nome}
+                            </div>
+                            <div className="text-xs text-muted-foreground">
+                              {req.sicoob_orders?.profiles?.full_name}
+                            </div>
                           </TableCell>
                           <TableCell className="font-semibold text-sicoob-green-dark">
                             {formatCurrency(req.amount_at_request)}
                           </TableCell>
-                          <TableCell className="max-w-[200px] truncate text-sm" title={req.request_reason ?? undefined}>
+                          <TableCell
+                            className="max-w-[200px] truncate text-sm"
+                            title={req.request_reason ?? undefined}
+                          >
                             {req.request_reason}
                           </TableCell>
                           <TableCell>
-                            <Badge variant="outline" className="text-destructive bg-destructive/5 border-destructive/20 gap-1">
+                            <Badge
+                              variant="outline"
+                              className="text-destructive bg-destructive/5 border-destructive/20 gap-1"
+                            >
                               <AlertTriangle className="h-3 w-3" />
                               {formatCurrency(excess)}
                             </Badge>
@@ -161,30 +332,48 @@ export default function GestorApprovalsPage() {
                                 </Badge>
                               )}
                               <div className="flex justify-end gap-2">
-                              <Button variant="outline" size="sm" asChild>
-                                <Link to={`/sicoob/pedidos/${req.order_id}`}>
-                                  <Eye className="h-4 w-4" />
-                                </Link>
-                              </Button>
-                              <Button 
-                                variant="outline" 
-                                size="sm" 
-                                className="text-destructive hover:bg-destructive/10 hover:text-destructive border-destructive/20"
-                                onClick={() => handleReject(req.id, req.order_id, req.approval_authority.reject.source === "delegated")}
-                                disabled={decisionIsDisabled(req.approval_authority.reject.can_decide, decisionPending)}
-                                aria-label="Rejeitar solicitação"
-                              >
-                                <X className="h-4 w-4" />
-                              </Button>
-                              <Button 
-                                size="sm" 
-                                className="bg-sicoob-green hover:bg-sicoob-green-dark text-white"
-                                onClick={() => handleApprove(req.id, req.order_id, req.approval_authority.approve.source === "delegated")}
-                                disabled={decisionIsDisabled(req.approval_authority.approve.can_decide, decisionPending)}
-                                aria-label="Aprovar solicitação"
-                              >
-                                <Check className="h-4 w-4" />
-                              </Button>
+                                <Button variant="outline" size="sm" asChild>
+                                  <Link to={`/sicoob/pedidos/${req.order_id}`}>
+                                    <Eye className="h-4 w-4" />
+                                  </Link>
+                                </Button>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  className="text-destructive hover:bg-destructive/10 hover:text-destructive border-destructive/20"
+                                  onClick={() =>
+                                    handleReject(
+                                      req.id,
+                                      req.order_id,
+                                      req.approval_authority.reject.source === 'delegated',
+                                    )
+                                  }
+                                  disabled={decisionIsDisabled(
+                                    req.approval_authority.reject.can_decide,
+                                    decisionPending,
+                                  )}
+                                  aria-label="Rejeitar solicitação"
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  className="bg-sicoob-green hover:bg-sicoob-green-dark text-white"
+                                  onClick={() =>
+                                    handleApprove(
+                                      req.id,
+                                      req.order_id,
+                                      req.approval_authority.approve.source === 'delegated',
+                                    )
+                                  }
+                                  disabled={decisionIsDisabled(
+                                    req.approval_authority.approve.can_decide,
+                                    decisionPending,
+                                  )}
+                                  aria-label="Aprovar solicitação"
+                                >
+                                  <Check className="h-4 w-4" />
+                                </Button>
                               </div>
                             </div>
                           </TableCell>
