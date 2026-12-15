@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 21:32 UTC
+
+- **functions** alterado (1): `public.approve_sicoob_order(p_request_id uuid, p_order_id uuid, p_manager_id uuid)`
+
 ## 2026-12-15 14:24 UTC
 
 - **colunas** adicionado (18): `public.quote_approval_evidence_key_rotations.id`, `public.quote_approval_evidence_key_rotations.key_id`, `public.quote_approval_evidence_key_rotations.origem`, `public.quote_approval_evidence_key_rotations.rotated_at`, `public.quote_approval_evidence_key_rotations.rotated_by`, `public.quote_approval_evidence_key_rotations.vault_secret_name`, `public.quotes.campaign_id`, `public.sicoob_order_item_incident_outcomes.ativo`, `public.sicoob_order_item_incident_outcomes.created_at`, `public.sicoob_order_item_incident_outcomes.id`, `public.sicoob_order_item_incident_outcomes.incident_id`, `public.sicoob_order_item_incident_outcomes.order_id`, `public.sicoob_order_item_incident_outcomes.order_item_id`, `public.sicoob_order_item_incident_outcomes.quantidade`, `public.sicoob_order_item_incident_outcomes.revoked_at`, `public.sicoob_order_item_incident_outcomes.revoked_by`, `public.sicoob_order_item_incident_outcomes.solucao`, `public.sicoob_order_item_incident_outcomes.valor_afetado`
