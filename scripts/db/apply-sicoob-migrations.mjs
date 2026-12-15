@@ -657,7 +657,6 @@ const TARGETS = [
     sha256: "91185b438a188c88a5714b08317e67e06f3cdc606d164dffb07fe98bc9c4f906",
   },
   {
-<<<<<<< HEAD
     file: "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
     sha256: "509bb1939751d84019ca0a1612fa782484ff246f1229365d9d2dc8ec7d5d3cc9",
   },
@@ -668,31 +667,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
     sha256: "b08faaaa5b3d7b761ac1fa43682f054fc944ff78d54725ea8e3e225c7fe02c94",
-=======
-    file: "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
-    sha256: "5bbcf4541ac4b6210674c9ff9e8e7aee7bd9979d0af9ce6d11a9c5e5803cd416",
->>>>>>> 94cfae36a (fix(db): libera o pedido de reset de senha para quem nao tem sessao (A-07))
   },
   {
     file: "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
     sha256: "70d29a22066b086b042b64bfabf9f1d77c00afc9804393e0c7cca31c45fb508a",
-  },
-  {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    // A-05: delegacao ativa de aprovacao passa a enxergar o pedido que deve aprovar.
-    file: "supabase/migrations/20261218160000_a05_delegacao_leitura_pedido.sql",
-    sha256: "7bd4e544fc5302a07a18180aa4ef48bffdb36f1504a1516639036d13b883c898",
-=======
-    // EXT-AUD10-06: upload do bucket personalization-images passa a exigir dono,
-    // pasta funcional e extensao de imagem; verified/ fica so no service_role.
-    file: "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
-    sha256: "81eb5e2aceabaee6aee2c03e956fef70bfc33fcb2deb85200de8c0cf458a1c50",
->>>>>>> e07dc22c8 (fix(aud10-06): upload do personalization-images exige dono e imagem)
-=======
-    file: "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
-    sha256: "dae0ced5edd1803dbe10715f34bb5757606489eac7735e57d283e0ef24f8dfee",
->>>>>>> 6f0f60062 (fix(db): competencia da verba calculada no fuso de Brasilia (EXT-AUD10-09))
   },
   // Migrations historicas ja aplicadas em producao (ledger hash conferido) que
   // estavam fora desta allowlist. Sem elas --check/--require-applied nao enxerga
@@ -1073,16 +1051,6 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
     sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
-  },
-  {
-    // A-07: entrada acrescentada ao mesclar as branches de lacuna sobre a main.
-    file: "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
-    sha256: "5bbcf4541ac4b6210674c9ff9e8e7aee7bd9979d0af9ce6d11a9c5e5803cd416",
-  },
-  {
-    // AUD10-06: entrada acrescentada ao mesclar as branches de lacuna sobre a main.
-    file: "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
-    sha256: "81eb5e2aceabaee6aee2c03e956fef70bfc33fcb2deb85200de8c0cf458a1c50",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
