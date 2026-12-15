@@ -74,7 +74,11 @@
     "propria_cooperativa": "criado",
     "outra_cooperativa": "ERROR:  new row violates row-level security policy for table \"cost_centers\""
   },
+<<<<<<< HEAD
   "rateio_centro_alheio": "ERROR:  Centro de custo 5aff71cb-1d34-4e4f-ae38-f92da004910c nao pertence a cooperativa do pedido.",
+=======
+  "rateio_centro_alheio": "ERROR:  Centro de custo 490ad146-b561-4e6c-bb48-d8113cc32ddd nao pertence a cooperativa do pedido.",
+>>>>>>> 6f0f60062 (fix(db): competencia da verba calculada no fuso de Brasilia (EXT-AUD10-09))
   "rateio_oraculo": {
     "inexistente": "ERROR:  Pedido 00000000-0000-4000-8000-0000000002ff nao encontrado ou sem permissao para ratear.",
     "fora_do_escopo": "ERROR:  Pedido 00000000-0000-4000-8000-000000000208 nao encontrado ou sem permissao para ratear."
@@ -136,7 +140,13 @@
     "janeiro_apos_pedido_15_01": "100.00|0.00"
   },
   "resultado": "aprovado",
+<<<<<<< HEAD
   "sha": "d3f0d1e1f13351422170a68031a7a513af2ae506",
   "data": "2026-12-14T16:07:40+00:00",
   "origem": "postgres descartavel em conteiner (sicoob-verba-life-a357738384)"
+=======
+  "sha": "0ffd8e2a81c3d8e59dd28e1c55b6ac91fcccb980",
+  "data": "2026-12-14T12:41:55+00:00",
+  "origem": "postgres descartavel em conteiner (sicoob-verba-life-c2fcc4bd26)"
+>>>>>>> 6f0f60062 (fix(db): competencia da verba calculada no fuso de Brasilia (EXT-AUD10-09))
 }
