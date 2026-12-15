@@ -2,7 +2,7 @@
  * Catálogo dos canais de entrega mostrados em `/admin/notificacoes`.
  *
  * Espelha as CHECKs de `notification_channels` (migration 20261209140000):
- * `name` e `provider_name` fixos e `whatsapp`/`sms` só desligados. O sino do app
+ * `name` e `provider_name` fixos e `sms` só desligado. O sino do app
  * não entra aqui: é sempre entregue e não pode ser desativado.
  */
 export type NomeCanal = "email" | "push" | "whatsapp" | "sms";
@@ -37,10 +37,10 @@ export const CANAIS_CATALOGO: readonly CanalCatalogoUi[] = [
   {
     name: "whatsapp",
     rotulo: "WhatsApp",
-    provedor: "whatsapp_cloud",
-    provedorRotulo: "WhatsApp Cloud API",
-    descricao: "Sem entrega implementada: não há provedor nem credencial configurados.",
-    entregaImplementada: false,
+    provedor: "zapp_web_v2",
+    provedorRotulo: "Zapp Web V2",
+    descricao: "Entrega pelo WhatsApp aos colaboradores que cadastraram um telefone no perfil.",
+    entregaImplementada: true,
   },
   {
     name: "sms",

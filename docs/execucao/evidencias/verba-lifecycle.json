@@ -74,7 +74,7 @@
     "propria_cooperativa": "criado",
     "outra_cooperativa": "ERROR:  new row violates row-level security policy for table \"cost_centers\""
   },
-  "rateio_centro_alheio": "ERROR:  Centro de custo 533f262b-db81-41c7-9329-b03654ddef35 nao pertence a cooperativa do pedido.",
+  "rateio_centro_alheio": "ERROR:  Centro de custo 5aff71cb-1d34-4e4f-ae38-f92da004910c nao pertence a cooperativa do pedido.",
   "rateio_oraculo": {
     "inexistente": "ERROR:  Pedido 00000000-0000-4000-8000-0000000002ff nao encontrado ou sem permissao para ratear.",
     "fora_do_escopo": "ERROR:  Pedido 00000000-0000-4000-8000-000000000208 nao encontrado ou sem permissao para ratear."
@@ -128,8 +128,15 @@
     "lancamentos_preservados": "2|100.00|00000000-0000-4000-8000-000000000281=80.00,00000000-0000-4000-8000-000000000282=20.00",
     "consumido_no_agregado": "100.00"
   },
+  "competencia_no_fuso_de_brasilia": {
+    "pedido_31_12_22h30_bloqueado_antes_da_correcao": "ERROR:  Orçamento não configurado para o PA no período do pedido.",
+    "pedido_15_01_bloqueado_sem_verba_do_mes": "ERROR:  Orçamento não configurado para o PA no período do pedido.",
+    "novembro_apos_pedido_30_11_22h30": "100.00|0.00",
+    "dezembro_apos_pedido_31_12_22h30": "100.00|0.00",
+    "janeiro_apos_pedido_15_01": "100.00|0.00"
+  },
   "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:46:01+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-verba-life-5a8f70a519)"
+  "sha": "d3f0d1e1f13351422170a68031a7a513af2ae506",
+  "data": "2026-12-14T16:07:40+00:00",
+  "origem": "postgres descartavel em conteiner (sicoob-verba-life-a357738384)"
 }

@@ -104,6 +104,19 @@ END;
 $$;
 CREATE TRIGGER trg_validate_approval_token_status BEFORE INSERT OR UPDATE
 ON public.quote_approval_tokens FOR EACH ROW EXECUTE FUNCTION public.validate_status_fields();
+
+-- Estado de produção em 18/12/2026 (NOVO-12): o gatilho do token existe e chama
+-- gen_random_bytes sem schema, enquanto o pgcrypto está em `extensions`. É o
+-- defeito que a migration 20261218130000 corrige; a simulação prova antes/depois.
+CREATE FUNCTION public.generate_secure_token() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  NEW.token := encode(gen_random_bytes(32), 'hex');
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER trg_generate_secure_approval_token BEFORE INSERT ON public.quote_approval_tokens
+FOR EACH ROW EXECUTE FUNCTION public.generate_secure_token();
 CREATE FUNCTION public.invalidate_used_approval_token() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   IF NEW.responded_at IS NOT NULL AND OLD.responded_at IS NULL THEN

@@ -992,6 +992,66 @@ const TARGETS = [
     file: "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
     sha256: "d91d9aea964835482ec6af777c02750f55d010d3f1a6416500f32664b0d0fa6a",
   },
+  {
+    file: "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
+    sha256: "4a7ca95ba0742a041d05b7885be5fc4e2ac7d0d2d51099294ec9909190f47289",
+  },
+  {
+    file: "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
+    sha256: "69e72207ddd5514c2df5c7a1c6b1c740f8b67841d1a551c60d20ca05b3067e8b",
+  },
+  {
+    file: "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
+    sha256: "f7dba5c593accbd025b2cd0645fe6cd0c23a47ce19168effa227f548c69a1e4d",
+  },
+  {
+    file: "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
+    sha256: "88781f1f6bebb95a0efdb62af41bcad76f7dff77856a3698e6bbe618569b3c88",
+  },
+  {
+    file: "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
+    sha256: "dae0ced5edd1803dbe10715f34bb5757606489eac7735e57d283e0ef24f8dfee",
+  },
+  {
+    file: "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
+    sha256: "b6de983a34870c151fdfcdee4880f714ce84976e9605bad88a8ef9902f916ded",
+  },
+  {
+    file: "supabase/migrations/20261218160000_a05_delegacao_leitura_pedido.sql",
+    sha256: "7bd4e544fc5302a07a18180aa4ef48bffdb36f1504a1516639036d13b883c898",
+  },
+  {
+    file: "supabase/migrations/20261218170000_f01_verba_move_order_sem_cliente.sql",
+    sha256: "e3164b9107e9a5b1a7cd19a793b8a73ff3b16fda10fb8280cd467c3640facc1b",
+  },
+  {
+    file: "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
+    sha256: "81eb5e2aceabaee6aee2c03e956fef70bfc33fcb2deb85200de8c0cf458a1c50",
+  },
+  {
+    file: "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
+    sha256: "5bbcf4541ac4b6210674c9ff9e8e7aee7bd9979d0af9ce6d11a9c5e5803cd416",
+  },
+  {
+    file: "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+    sha256: "5a64e8eda54c2b68dd471e84889cf88359d997182ae3909dbf9a9178ae476638",
+  },
+  {
+    file: "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
+    sha256: "e31418c1a3ef8bb0319696190f2d7b7bad95a41a1d23044411396ad3ac0ca2c5",
+  },
+  {
+    file: "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
+    sha256: "b24b563e9c7962d3add9b7a59842d19f5738c7c5c37154a9db8f0842eda74f36",
+  },
+  {
+    file: "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
+    sha256: "981a89855744cabf9d465c80a95eb67a4d3462e5272b4aae3830c95ba7d494f1",
+  },
+  {
+    file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -1620,7 +1680,7 @@ async function validateContract(client, targets) {
           AND policyname = ANY (ARRAY[
             'sicoob_anon_cms_banners_select',
             'sicoob_anon_cms_sections_select',
-            'sicoob_anon_newsletter_insert',
+            'newsletter_anon_signup',
             'sicoob_anon_product_categories_select'
           ])
           AND roles = ARRAY['anon']::name[]
@@ -2202,7 +2262,7 @@ ${renderContractGuard(`
          AND policyname = ANY (ARRAY[
            'sicoob_anon_cms_banners_select',
            'sicoob_anon_cms_sections_select',
-           'sicoob_anon_newsletter_insert',
+           'newsletter_anon_signup',
            'sicoob_anon_product_categories_select'
          ])
          AND roles = ARRAY['anon']::name[]

@@ -42,6 +42,12 @@ Documento criado para fechar o PLA-T037. Vale para o servidor
   teto do plano de ação e recusa o que excede. Ver `public.validate_sicoob_order_budget`.
 - Nenhuma tela pode gravar `total` ou `discount_amount` divergente dos itens:
   o servidor confere e recusa.
+- A alçada do PA (`pa_budgets.limite_alcada` da competência) vale no servidor já
+  na etapa de orçamento, não só na confirmação do pedido: o gatilho
+  `zzzz_quote_respects_pa_alcada` recusa com 23514 a entrada no fluxo comercial
+  (`pending`, `sent`, `pending_approval`, `pending_singular_approval`) e o
+  aumento de valor de orçamento já enviado. Rascunho não reserva verba; PA sem
+  alçada configurada e `service_role` não são bloqueados (SIC-026).
 
 ## 4. Frete
 
@@ -52,3 +58,19 @@ Documento criado para fechar o PLA-T037. Vale para o servidor
 - Cada salvamento grava versão (`p_history`) com os totais calculados; a
   conversão em pedido usa a versão aprovada. Alterar um orçamento aprovado não
   reescreve o pedido.
+
+## 6. Tributos da proposta (`quotes.taxes_included` / `taxes_pending`)
+
+- A tela de condições comerciais envia duas listas de texto: tributos já
+  **incluídos** no preço e tributos **pendentes** de definição.
+- `save_quote_atomic` grava as duas colunas (PLB-10). Antes disso o valor era
+  enviado, ignorado pelo servidor e a proposta saía como "não informado".
+- `public.quote_tax_list` normaliza: apara espaços, descarta itens vazios e
+  remove repetidos; a constraint `quotes_taxes_included_sem_vazio` recusa string
+  vazia dentro do array. Item que não seja texto ou com mais de 64 caracteres é
+  recusado com erro 22023.
+- Edição sem as chaves `taxes_included`/`taxes_pending` no payload preserva o que
+  já estava gravado (não zera).
+- **A regra fiscal não está decidida** (PLB-58): o sistema registra o que o
+  vendedor informou, não calcula tributo nem altera preço. Quem vende e fatura,
+  regime e base de cálculo continuam pendentes de decisão do dono.

@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/config/*.ts, src/App.tsx, src/components/layout/SidebarReorganized.tsx e os imports de cada pagina)",
   "resumo": {
-    "rotas": 156,
+    "rotas": 165,
     "grupos": 8,
     "grupos_nao_montados": 0,
-    "itens_de_menu": 109,
-    "hooks_distintos": 382,
-    "problemas": 23
+    "itens_de_menu": 118,
+    "hooks_distintos": 431,
+    "problemas": 21
   },
   "rotas": [
     {
@@ -143,7 +143,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 135,
+      "arquivos_lidos": 138,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -236,7 +236,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 135,
+      "arquivos_lidos": 138,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -360,7 +360,7 @@
       "menu": [
         {
           "href": "/admin/auditoria/evidencias",
-          "rotulo": "Evid?ncias",
+          "rotulo": "Evidências",
           "grupo": "Admin",
           "grupo_id": "admin",
           "pai": "Auditoria de dados",
@@ -407,7 +407,7 @@
           "rotulo": "Dashboard executivo",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Regras de neg?cio",
+          "pai": "Regras de negócio",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -416,7 +416,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 153,
+      "arquivos_lidos": 156,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -475,7 +475,8 @@
         "get_quote_save_idempotent_replay",
         "get_sicoob_access_state",
         "save_quote_atomic_attested",
-        "save_quote_atomic_idempotent_attested"
+        "save_quote_atomic_idempotent_attested",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_settings",
@@ -531,7 +532,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 152,
+      "arquivos_lidos": 155,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -613,6 +614,151 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/cadastros/produtos/:id",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminProductFormPage.tsx",
+      "importado": "@/pages/admin/AdminProductFormPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 150,
+      "hooks": [
+        "useAriaLive",
+        "useAuditLog",
+        "useAuth",
+        "useAuthAAL",
+        "useCmsConfig",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProductFormDraft",
+        "useProducts",
+        "useProductsContextSafe",
+        "useProductSeoAI",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useRecentlyViewedStore",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSkuValidation",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useSystemFeature",
+        "useSystemFeatures",
+        "useTheme",
+        "useToast",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "generate-product-seo",
+        "image-proxy",
+        "log-login-attempt",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "create_organization_with_owner",
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "audit_log",
+        "cms_config",
+        "discount_approval_requests",
+        "organization_members",
+        "organizations",
+        "profiles",
+        "quotes",
+        "seller_cart_items",
+        "seller_carts",
+        "system_settings",
+        "user_onboarding",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/cadastros/produtos/novo",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/ProductRegistrationPage.tsx",
+      "importado": "@/pages/ProductRegistrationPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 80,
+      "hooks": [
+        "useAuditLog",
+        "useAuth",
+        "useAuthAAL",
+        "useBulkImportFile",
+        "useCmsConfig",
+        "useExternalCategories",
+        "useExternalProductImages",
+        "useExternalProducts",
+        "useExternalSupplierColors",
+        "useExternalSupplierMaterials",
+        "useExternalSuppliers",
+        "useExternalTags",
+        "useExternalTechniques",
+        "useNavigationStore",
+        "useProductFormDraft",
+        "useProductImport",
+        "useProductRegistration",
+        "useProductSeoAI",
+        "useRecentlyViewedStore",
+        "useSkuValidation",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "generate-product-seo",
+        "image-proxy",
+        "log-login-attempt",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "audit_log",
+        "cms_config",
+        "profiles",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/campanhas",
       "origem": "src/routes/config/admin.ts",
       "grupo": "adminRoutes",
@@ -642,7 +788,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 135,
+      "arquivos_lidos": 138,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -735,7 +881,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 140,
+      "arquivos_lidos": 143,
       "hooks": [
         "useAdminPermissions",
         "useAriaLive",
@@ -872,7 +1018,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 138,
+      "arquivos_lidos": 146,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -885,12 +1031,14 @@
         "useDevGate",
         "useFavoritesStore",
         "useGlobalShortcuts",
+        "useInvalidarCms",
         "useIsScrolled",
         "useNavigationStore",
         "useOnboardingContext",
         "useOnboardingHook",
         "useOracleVoiceBridge",
         "useOrganization",
+        "usePortfolioItems",
         "useProducts",
         "useProductsContextSafe",
         "usePullToRefresh",
@@ -928,6 +1076,7 @@
         "discount_approval_requests",
         "organization_members",
         "organizations",
+        "portfolio_items",
         "profiles",
         "quotes",
         "seller_cart_items",
@@ -968,8 +1117,10 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 122,
+      "arquivos_lidos": 149,
       "hooks": [
+        "useAuth",
+        "useAuthAAL",
         "useCanGrantMcpFull",
         "useCmsConfig",
         "useConnectionsOverview",
@@ -978,21 +1129,32 @@
         "useConnectionTester",
         "useConnectionTestHistory",
         "useConsecutiveFailures",
+        "useCreateNotificationWebhook",
         "useCredentialsSourceFilter",
+        "useDeleteNotificationWebhook",
         "useDevChallenge",
         "useExplainMode",
         "useExternalProducts",
         "useFocusContext",
+        "useGitHubConfigDrift",
         "useIncidentDetails",
         "useIncidentSeverityCounts",
         "useIncidentTimeline72h",
+        "useNavigationStore",
+        "useNotificationWebhooks",
         "usePulseBarStatus",
         "useRecentIncidents",
+        "useRecentlyViewedStore",
         "useRetestCooldownSetting",
         "useSecretsManager",
+        "useSellerBitrixMap",
         "useSeverityChangeNotifier",
         "useSeverityFilter",
         "useStepUpAuth",
+        "useTestNotificationWebhook",
+        "useToggleNotificationWebhook",
+        "useUserProfile",
+        "useUserRoles",
         "useZoneCollapse",
         "useZoneCommandPalette",
         "useZoneVisibility"
@@ -1006,6 +1168,8 @@
         "external-connections-sync",
         "external-db-bridge",
         "github-credentials-test",
+        "github-fix-config",
+        "log-login-attempt",
         "mcp-keys-issue",
         "mcp-keys-revoke",
         "secrets-manager",
@@ -1016,6 +1180,7 @@
         "get_auto_test_job_status",
         "get_connection_failure_window_minutes",
         "get_connections_auto_test_interval",
+        "get_sicoob_access_state",
         "set_connection_failure_window_minutes",
         "set_connections_auto_test_interval"
       ],
@@ -1031,8 +1196,13 @@
         "mcp_api_keys",
         "outbound_webhooks",
         "products",
+        "profiles",
         "secret_rotation_log",
+        "seller_bitrix_map",
+        "user_roles",
+        "webhook_configs",
         "webhook_deliveries",
+        "webhook_logs",
         "workspace_notifications"
       ],
       "imports_quebrados": []
@@ -1067,8 +1237,10 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 122,
+      "arquivos_lidos": 149,
       "hooks": [
+        "useAuth",
+        "useAuthAAL",
         "useCanGrantMcpFull",
         "useCmsConfig",
         "useConnectionsOverview",
@@ -1077,21 +1249,32 @@
         "useConnectionTester",
         "useConnectionTestHistory",
         "useConsecutiveFailures",
+        "useCreateNotificationWebhook",
         "useCredentialsSourceFilter",
+        "useDeleteNotificationWebhook",
         "useDevChallenge",
         "useExplainMode",
         "useExternalProducts",
         "useFocusContext",
+        "useGitHubConfigDrift",
         "useIncidentDetails",
         "useIncidentSeverityCounts",
         "useIncidentTimeline72h",
+        "useNavigationStore",
+        "useNotificationWebhooks",
         "usePulseBarStatus",
         "useRecentIncidents",
+        "useRecentlyViewedStore",
         "useRetestCooldownSetting",
         "useSecretsManager",
+        "useSellerBitrixMap",
         "useSeverityChangeNotifier",
         "useSeverityFilter",
         "useStepUpAuth",
+        "useTestNotificationWebhook",
+        "useToggleNotificationWebhook",
+        "useUserProfile",
+        "useUserRoles",
         "useZoneCollapse",
         "useZoneCommandPalette",
         "useZoneVisibility"
@@ -1105,6 +1288,8 @@
         "external-connections-sync",
         "external-db-bridge",
         "github-credentials-test",
+        "github-fix-config",
+        "log-login-attempt",
         "mcp-keys-issue",
         "mcp-keys-revoke",
         "secrets-manager",
@@ -1115,6 +1300,7 @@
         "get_auto_test_job_status",
         "get_connection_failure_window_minutes",
         "get_connections_auto_test_interval",
+        "get_sicoob_access_state",
         "set_connection_failure_window_minutes",
         "set_connections_auto_test_interval"
       ],
@@ -1130,8 +1316,13 @@
         "mcp_api_keys",
         "outbound_webhooks",
         "products",
+        "profiles",
         "secret_rotation_log",
+        "seller_bitrix_map",
+        "user_roles",
+        "webhook_configs",
         "webhook_deliveries",
+        "webhook_logs",
         "workspace_notifications"
       ],
       "imports_quebrados": []
@@ -1166,7 +1357,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 139,
+      "arquivos_lidos": 142,
       "hooks": [
         "useAiQuotas",
         "useAiUsageLogs",
@@ -1266,7 +1457,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 133,
+      "arquivos_lidos": 136,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -1368,6 +1559,51 @@
       "componente": "ColorDocumentationPage"
     },
     {
+      "caminho": "/admin/estrutura-legada",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminEstruturaLegadaPage.tsx",
+      "importado": "@/pages/admin/AdminEstruturaLegadaPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/admin/estrutura-legada",
+          "rotulo": "Estrutura legada",
+          "grupo": "Admin",
+          "grupo_id": "admin",
+          "pai": "Estrutura SICOOB",
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 4,
+      "hooks": [
+        "useCmsConfig",
+        "useEstruturaLegada"
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "reconciliar_estrutura_legada"
+      ],
+      "tabelas": [
+        "cms_config"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/external-db",
       "origem": "src/routes/config/dev.ts",
       "grupo": "devRoutes",
@@ -1435,7 +1671,7 @@
           "rotulo": "Templates de kit",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Regras de neg?cio",
+          "pai": "Regras de negócio",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -1479,7 +1715,7 @@
           "rotulo": "Métricas de templates",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Regras de neg?cio",
+          "pai": "Regras de negócio",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -1488,7 +1724,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 137,
+      "arquivos_lidos": 140,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -1573,7 +1809,7 @@
           "rotulo": "Limites de desconto",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Regras de neg?cio",
+          "pai": "Regras de negócio",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -1582,7 +1818,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 133,
+      "arquivos_lidos": 136,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -1721,7 +1957,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 137,
+      "arquivos_lidos": 140,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -1762,6 +1998,7 @@
         "crm-db-bridge",
         "external-db-bridge",
         "log-login-attempt",
+        "send-newsletter",
         "system-healthcheck"
       ],
       "rpcs": [
@@ -1781,6 +2018,55 @@
         "system_settings",
         "user_onboarding",
         "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/notificacoes",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminNotificacoesPage.tsx",
+      "importado": "@/pages/admin/AdminNotificacoesPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/admin/notificacoes",
+          "rotulo": "Hub de notificações",
+          "grupo": "Admin",
+          "grupo_id": "admin",
+          "pai": null,
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": true,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 11,
+      "hooks": [
+        "useCmsConfig",
+        "useNotificationChannels",
+        "useNotificationTemplates",
+        "useRemoverModelo",
+        "useSalvarCanal",
+        "useSalvarModelo"
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [
+        "cms_config",
+        "notification_channels",
+        "notification_templates"
       ],
       "imports_quebrados": []
     },
@@ -1901,7 +2187,7 @@
           "rotulo": "Permissões",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Governan?a de acesso",
+          "pai": "Governança de acesso",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -1956,7 +2242,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 136,
+      "arquivos_lidos": 139,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -2049,7 +2335,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -2104,11 +2390,12 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 132,
+      "arquivos_lidos": 139,
       "hooks": [
         "useAriaLive",
         "useAuth",
         "useAuthAAL",
+        "useAuthIntegrityCheck",
         "useComparisonStore",
         "useConfirmDialogStore",
         "useCurrentSection",
@@ -2140,9 +2427,11 @@
       ],
       "buckets": [],
       "edges": [
+        "auth-integrity-check",
         "crm-db-bridge",
         "external-db-bridge",
         "log-login-attempt",
+        "sicoob-seed",
         "sicoob-seed-qa",
         "system-healthcheck"
       ],
@@ -2196,7 +2485,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 133,
+      "arquivos_lidos": 136,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -2277,7 +2566,7 @@
       "importado": "@/pages/admin/qa/QARunDetailPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 133,
+      "arquivos_lidos": 136,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -2388,6 +2677,50 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/qualidade/suites",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminTestSuitesPage.tsx",
+      "importado": "@/pages/admin/AdminTestSuitesPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/admin/qualidade/suites",
+          "rotulo": "Execuções de testes",
+          "grupo": "Admin",
+          "grupo_id": "admin",
+          "pai": "Diagnóstico técnico",
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 4,
+      "hooks": [
+        "useCmsConfig",
+        "useTestSuiteRuns"
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [
+        "cms_config",
+        "test_suites_runs"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/rate-limit",
       "origem": "src/routes/config/dev.ts",
       "grupo": "devRoutes",
@@ -2417,7 +2750,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 313,
+      "arquivos_lidos": 321,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -2468,6 +2801,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -2601,7 +2935,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -2691,7 +3026,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -2784,7 +3119,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 133,
+      "arquivos_lidos": 136,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -2867,7 +3202,7 @@
           "rotulo": "Permissões por papel",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Governan?a de acesso",
+          "pai": "Governança de acesso",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -2911,10 +3246,10 @@
       "menu": [
         {
           "href": "/admin/roles",
-          "rotulo": "Pap?is",
+          "rotulo": "Papéis",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Governan?a de acesso",
+          "pai": "Governança de acesso",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -3006,7 +3341,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 163,
       "hooks": [
         "useAccessSecurity",
         "useAllowedIPs",
@@ -3051,6 +3386,7 @@
       "edges": [
         "crm-db-bridge",
         "external-db-bridge",
+        "get-visitor-info",
         "log-login-attempt",
         "mcp-keys-issue",
         "mcp-keys-revoke",
@@ -3118,7 +3454,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 145,
+      "arquivos_lidos": 148,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -3216,7 +3552,7 @@
           "rotulo": "Chaves de MCP",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Governan?a de acesso",
+          "pai": "Governança de acesso",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -3225,7 +3561,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 158,
+      "arquivos_lidos": 161,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -3323,7 +3659,7 @@
           "rotulo": "Migração de papéis",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Governan?a de acesso",
+          "pai": "Governança de acesso",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -3332,7 +3668,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 136,
+      "arquivos_lidos": 139,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -3427,7 +3763,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 133,
+      "arquivos_lidos": 136,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -3519,7 +3855,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 41,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -3540,8 +3876,10 @@
         "get_sicoob_access_state",
         "list_sicoob_approval_delegate_candidates",
         "pa_budget_close_competence",
+        "pa_budget_reconcile",
         "revoke_sicoob_approval_delegation",
         "salvar_verba_pa",
+        "sicoob_budget_close_blockers",
         "sicoob_pa_notification_settings_set",
         "sicoob_pa_slack_webhook"
       ],
@@ -3554,7 +3892,9 @@
         "profiles",
         "sicoob_approval_delegations",
         "sicoob_approval_policies",
+        "sicoob_budget_audit",
         "sicoob_centrais",
+        "sicoob_order_settlement_audit",
         "sicoob_temas",
         "user_roles"
       ],
@@ -3644,6 +3984,7 @@
       "tabelas": [
         "cms_config",
         "cooperativas",
+        "postos_atendimento",
         "sicoob_centrais",
         "sicoob_temas"
       ],
@@ -3679,7 +4020,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 172,
+      "arquivos_lidos": 181,
       "hooks": [
         "useAppHealth",
         "useAriaLive",
@@ -3710,12 +4051,15 @@
         "useProductsListingLatencyAlert",
         "usePullToRefresh",
         "usePWAInstall",
+        "useQaBlockMonitor",
         "useRecentlyViewedStore",
         "useRegressionGuardrail",
         "useResolveProductsSelectComparison",
         "useScrollDirection",
         "useScrollLockFix",
+        "useSecurityLevels",
         "useSellerCarts",
+        "useServiceLevels",
         "useSmartNavigation",
         "useSwipeBack",
         "useSystemFeature",
@@ -3732,6 +4076,7 @@
         "external-db-bridge",
         "get-app-logs",
         "log-login-attempt",
+        "qa-block-monitor",
         "system-healthcheck"
       ],
       "rpcs": [
@@ -3756,11 +4101,13 @@
         "organization_members",
         "organizations",
         "profiles",
+        "qa_block_monitor_runs",
         "query_telemetry",
         "quotes",
         "seller_cart_items",
         "seller_carts",
         "system_settings",
+        "telemetry_events",
         "user_onboarding",
         "user_roles"
       ],
@@ -3833,7 +4180,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 163,
+      "arquivos_lidos": 170,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -3848,6 +4195,7 @@
         "useDiscountApproval",
         "useDuplicateEntity",
         "useFavoritesStore",
+        "useFreightTable",
         "useGlobalShortcuts",
         "useIsScrolled",
         "useNavigationStore",
@@ -3932,7 +4280,7 @@
       "importado": "@/pages/admin/AdminPromoverUsuarioPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 139,
+      "arquivos_lidos": 142,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -4018,7 +4366,7 @@
           "rotulo": "Validade de preços",
           "grupo": "Admin",
           "grupo_id": "admin",
-          "pai": "Regras de neg?cio",
+          "pai": "Cadastros",
           "papeis": [],
           "atalho": null,
           "exato": false,
@@ -4074,7 +4422,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 134,
+      "arquivos_lidos": 139,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -4120,7 +4468,10 @@
         "cooperativa_verba_distribuida",
         "create_organization_with_owner",
         "get_sicoob_access_state",
-        "salvar_verba_pa"
+        "pa_budget_close_competence",
+        "pa_budget_reconcile",
+        "salvar_verba_pa",
+        "sicoob_budget_close_blockers"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -4217,7 +4568,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 139,
+      "arquivos_lidos": 142,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -4297,7 +4648,7 @@
       "importado": "@/pages/HelpCenterPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -4337,7 +4688,7 @@
       "importado": "@/pages/QuoteApprovalPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         "useCmsConfig",
         "useQuoteApprovalToken"
@@ -4381,7 +4732,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 82,
+      "arquivos_lidos": 83,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -4447,7 +4798,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 312,
+      "arquivos_lidos": 320,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -4498,6 +4849,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -4631,7 +4983,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -4719,7 +5072,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 324,
+      "arquivos_lidos": 332,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -4770,6 +5123,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -4903,7 +5257,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -4977,7 +5332,7 @@
       "importado": "@/pages/SellerCartsPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 324,
+      "arquivos_lidos": 332,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -5028,6 +5383,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -5161,7 +5517,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -5235,7 +5592,7 @@
       "importado": "@/pages/SellerCartsPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 324,
+      "arquivos_lidos": 332,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -5286,6 +5643,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -5419,7 +5777,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -5559,7 +5918,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 325,
+      "arquivos_lidos": 333,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -5610,6 +5969,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -5745,7 +6105,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -5819,7 +6180,7 @@
       "importado": "@/pages/CollectionDetailPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 110,
+      "arquivos_lidos": 111,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -5891,7 +6252,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 339,
+      "arquivos_lidos": 348,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -5945,6 +6306,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -6019,6 +6381,7 @@
         "useSellerDiscountLimits",
         "useSimulatorWizard",
         "useSmartNavigation",
+        "useSortableColumn",
         "useSupplierComparison",
         "useSuppliers",
         "useSupplierSales",
@@ -6082,7 +6445,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -6205,7 +6569,7 @@
       "importado": "@/pages/sicoob/SicoobInvitationAcceptPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -6301,7 +6665,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -6442,7 +6806,21 @@
       "arquivo": "src/pages/DropboxBrowserPage.tsx",
       "importado": "@/pages/DropboxBrowserPage",
       "redireciona": null,
-      "menu": null,
+      "menu": [
+        {
+          "href": "/dropbox",
+          "rotulo": "Dropbox",
+          "grupo": "Ferramentas",
+          "grupo_id": "tools",
+          "pai": null,
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
       "arquivos_lidos": 4,
       "hooks": [
         "useCmsConfig",
@@ -6487,7 +6865,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 323,
+      "arquivos_lidos": 331,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -6538,6 +6916,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -6672,7 +7051,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -6761,7 +7141,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 313,
+      "arquivos_lidos": 321,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -6814,6 +7194,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -6947,7 +7328,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -7035,7 +7417,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 367,
+      "arquivos_lidos": 375,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -7088,6 +7470,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -7227,7 +7610,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -7316,7 +7700,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 359,
+      "arquivos_lidos": 367,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -7379,6 +7763,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -7524,7 +7909,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -7599,7 +7985,7 @@
       "importado": "@/pages/ClientComparatorPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 328,
+      "arquivos_lidos": 336,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -7659,6 +8045,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -7800,7 +8187,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -7888,7 +8276,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 398,
+      "arquivos_lidos": 406,
       "hooks": [
         "useActiveCommemorativeDates",
         "useAdvancedFilters",
@@ -7948,6 +8336,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFilterPanelState",
@@ -8100,7 +8489,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -8197,7 +8587,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -8264,7 +8654,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -8332,7 +8722,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -8395,7 +8785,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 137,
+      "arquivos_lidos": 140,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -8482,7 +8872,7 @@
       "importado": "@/pages/sicoob/GestorAuditPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 136,
+      "arquivos_lidos": 141,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -8527,13 +8917,15 @@
       "rpcs": [
         "create_organization_with_owner",
         "get_sicoob_access_state",
-        "pa_budget_reconcile"
+        "pa_budget_reconcile",
+        "sicoob_budget_close_blockers"
       ],
       "tabelas": [
         "cms_config",
         "discount_approval_requests",
         "organization_members",
         "organizations",
+        "pa_budget_adjustments",
         "pa_budget_entries",
         "pa_budgets",
         "postos_atendimento",
@@ -8543,9 +8935,79 @@
         "seller_carts",
         "sicoob_budget_audit",
         "sicoob_manager_audit",
+        "sicoob_order_settlement_audit",
         "sicoob_orders",
         "system_settings",
         "user_onboarding",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/gestor/campanhas",
+      "origem": "src/routes/config/sicoob-rbac.ts",
+      "grupo": "sicoobRbacRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "SicoobRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/sicoob/admin/CampaignsPage.tsx",
+      "importado": "@/pages/sicoob/admin/CampaignsPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/gestor/campanhas",
+          "rotulo": "Campanhas",
+          "grupo": "Orçamentos",
+          "grupo_id": "quotes",
+          "pai": null,
+          "papeis": [
+            "dev",
+            "supervisor",
+            "gestor_compras",
+            "comprador_singular"
+          ],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 32,
+      "hooks": [
+        "useAuth",
+        "useAuthAAL",
+        "useCmsConfig",
+        "useNavigationStore",
+        "useRecentlyViewedStore",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt"
+      ],
+      "rpcs": [
+        "get_sicoob_access_state",
+        "pa_budget_replace_allocations"
+      ],
+      "tabelas": [
+        "cms_config",
+        "cooperativas",
+        "cost_centers",
+        "pa_budget_allocations",
+        "postos_atendimento",
+        "profiles",
+        "quotes",
+        "sicoob_campaigns",
+        "sicoob_orders",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -8585,7 +9047,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -8631,8 +9093,27 @@
       "arquivo": "src/pages/GestorCompras.tsx",
       "importado": "@/pages/GestorCompras",
       "redireciona": null,
-      "menu": null,
-      "arquivos_lidos": 357,
+      "menu": [
+        {
+          "href": "/gestor/compras",
+          "rotulo": "Gestão de Compras",
+          "grupo": "Portal SICOOB",
+          "grupo_id": "sicoob-portal",
+          "pai": null,
+          "papeis": [
+            "dev",
+            "supervisor",
+            "gestor_compras",
+            "comprador_singular"
+          ],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 365,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -8684,6 +9165,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -8838,7 +9320,8 @@
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
         "set_custom_kit_pinned",
-        "transition_sicoob_order_status"
+        "transition_sicoob_order_status",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "access_blocked_log",
@@ -8902,6 +9385,7 @@
         "seller_carts",
         "seller_discount_limits",
         "sicoob_approval_requests",
+        "sicoob_order_comments",
         "sicoob_order_history",
         "sicoob_order_invoices",
         "sicoob_order_item_logs",
@@ -8952,7 +9436,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -9030,6 +9514,115 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/gestor/marketing/artes",
+      "origem": "src/routes/config/sicoob-rbac.ts",
+      "grupo": "sicoobRbacRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "SicoobRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
+      "importado": "@/pages/sicoob/marketing/BrandArtworkQueuePage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/gestor/marketing/artes",
+          "rotulo": "Fila de artes (marketing)",
+          "grupo": "Portal SICOOB",
+          "grupo_id": "sicoob-portal",
+          "pai": null,
+          "papeis": [
+            "dev",
+            "supervisor",
+            "gestor_compras",
+            "comprador_singular"
+          ],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 4,
+      "hooks": [
+        "useCmsConfig"
+      ],
+      "buckets": [
+        "sicoob-order-documents"
+      ],
+      "edges": [],
+      "rpcs": [
+        "decide_sicoob_order_artwork",
+        "grant_sicoob_brand_competence",
+        "list_sicoob_pending_artworks_for_brand_actor",
+        "revoke_sicoob_brand_competence"
+      ],
+      "tabelas": [
+        "cms_config",
+        "sicoob_brand_competences"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/gestor/marketing/competencias",
+      "origem": "src/routes/config/sicoob-rbac.ts",
+      "grupo": "sicoobRbacRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "SicoobRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
+      "importado": "@/pages/sicoob/admin/BrandCompetencesPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/gestor/marketing/competencias",
+          "rotulo": "Competência de marca",
+          "grupo": "Portal SICOOB",
+          "grupo_id": "sicoob-portal",
+          "pai": null,
+          "papeis": [
+            "dev",
+            "supervisor",
+            "gestor_compras",
+            "comprador_singular"
+          ],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 6,
+      "hooks": [
+        "useCmsConfig"
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "grant_sicoob_brand_competence",
+        "list_sicoob_pending_artworks_for_brand_actor",
+        "revoke_sicoob_brand_competence"
+      ],
+      "tabelas": [
+        "cms_config",
+        "cooperativas",
+        "profiles",
+        "sicoob_brand_competences"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/gestor/metas",
       "origem": "src/routes/config/sicoob-rbac.ts",
       "grupo": "sicoobRbacRoutes",
@@ -9064,7 +9657,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -9125,7 +9718,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 333,
+      "arquivos_lidos": 341,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -9177,6 +9770,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -9313,7 +9907,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -9408,7 +10003,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 34,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -9451,7 +10046,7 @@
       "importado": "@/pages/PWAInstallPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 313,
+      "arquivos_lidos": 321,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -9502,6 +10097,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -9635,7 +10231,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -9723,7 +10320,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 334,
+      "arquivos_lidos": 342,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -9775,6 +10372,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -9914,7 +10512,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -10028,7 +10627,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 132,
+      "arquivos_lidos": 135,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -10131,7 +10730,7 @@
       "importado": "@/pages/Auth",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 41,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -10148,7 +10747,10 @@
       "edges": [
         "crm-db-bridge",
         "external-db-bridge",
+        "get-visitor-info",
         "log-login-attempt",
+        "pre-login-ip-check",
+        "rate-limit-check",
         "validate-access"
       ],
       "rpcs": [
@@ -10191,7 +10793,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 59,
+      "arquivos_lidos": 60,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -10275,7 +10877,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 342,
+      "arquivos_lidos": 350,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -10326,6 +10928,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -10462,7 +11065,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -10572,7 +11176,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 320,
+      "arquivos_lidos": 328,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -10623,6 +11227,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -10758,7 +11363,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -10832,7 +11438,7 @@
       "importado": "@/pages/KitLibraryPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 49,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -10895,7 +11501,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 326,
+      "arquivos_lidos": 334,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -10947,6 +11553,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -11080,7 +11687,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -11140,6 +11748,30 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/minhas-skins",
+      "origem": "src/App.tsx",
+      "grupo": null,
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": null,
+      "importado": null,
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 0,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
+      "imports_quebrados": [],
+      "componente": "AdminTemasPage"
+    },
+    {
       "caminho": "/mockup-generator",
       "origem": "src/routes/config/tools.ts",
       "grupo": "toolRoutes",
@@ -11168,7 +11800,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 367,
+      "arquivos_lidos": 375,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAIRecommendations",
@@ -11223,6 +11855,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -11362,7 +11995,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -11452,7 +12086,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -11508,7 +12142,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 355,
+      "arquivos_lidos": 364,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -11560,10 +12194,12 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
         "useFiltersSelectionMode",
+        "useFreightTable",
         "useGlobalShortcuts",
         "useIntelligenceExport",
         "useIsScrolled",
@@ -11705,7 +12341,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -11820,7 +12457,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 334,
+      "arquivos_lidos": 342,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -11872,6 +12509,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -12009,7 +12647,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -12083,7 +12722,7 @@
       "importado": "@/pages/QuotesListPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 87,
+      "arquivos_lidos": 88,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -12118,7 +12757,8 @@
         "get_quote_save_idempotent_replay",
         "get_sicoob_access_state",
         "save_quote_atomic_attested",
-        "save_quote_atomic_idempotent_attested"
+        "save_quote_atomic_idempotent_attested",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "cms_config",
@@ -12151,7 +12791,7 @@
       "importado": "@/pages/QuoteViewPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 362,
+      "arquivos_lidos": 373,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -12203,6 +12843,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -12256,6 +12897,7 @@
         "useQuoteApproval",
         "useQuoteBuilderState",
         "useQuoteComments",
+        "useQuoteCrmSync",
         "useQuoteFunnel",
         "useQuoteHistory",
         "useQuoteInitialization",
@@ -12323,6 +12965,7 @@
         "send-transactional-email",
         "sicoob-kit-quote",
         "sicoob-reorder",
+        "sync-quote-bitrix",
         "system-healthcheck"
       ],
       "rpcs": [
@@ -12350,7 +12993,8 @@
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
         "set_custom_kit_pinned",
-        "transition_sicoob_order_status"
+        "transition_sicoob_order_status",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -12402,6 +13046,7 @@
         "seller_cart_items",
         "seller_carts",
         "seller_discount_limits",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_orders",
@@ -12430,7 +13075,7 @@
       "importado": "@/pages/QuoteBuilderPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 342,
+      "arquivos_lidos": 355,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAIRecommendations",
@@ -12483,6 +13128,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -12534,6 +13180,7 @@
         "usePullToRefresh",
         "usePWAInstall",
         "useQuoteBuilderState",
+        "useQuoteCampaign",
         "useQuoteFunnel",
         "useQuoteInitialization",
         "useQuoteProductSearch",
@@ -12622,7 +13269,8 @@
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
         "set_custom_kit_pinned",
-        "transition_sicoob_order_status"
+        "transition_sicoob_order_status",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -12671,6 +13319,8 @@
         "seller_cart_items",
         "seller_carts",
         "seller_discount_limits",
+        "sicoob_campaigns",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_orders",
@@ -12699,7 +13349,7 @@
       "importado": "@/pages/QuoteViewPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 362,
+      "arquivos_lidos": 373,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -12751,6 +13401,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -12804,6 +13455,7 @@
         "useQuoteApproval",
         "useQuoteBuilderState",
         "useQuoteComments",
+        "useQuoteCrmSync",
         "useQuoteFunnel",
         "useQuoteHistory",
         "useQuoteInitialization",
@@ -12871,6 +13523,7 @@
         "send-transactional-email",
         "sicoob-kit-quote",
         "sicoob-reorder",
+        "sync-quote-bitrix",
         "system-healthcheck"
       ],
       "rpcs": [
@@ -12898,7 +13551,8 @@
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
         "set_custom_kit_pinned",
-        "transition_sicoob_order_status"
+        "transition_sicoob_order_status",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -12950,6 +13604,7 @@
         "seller_cart_items",
         "seller_carts",
         "seller_discount_limits",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_orders",
@@ -12978,7 +13633,7 @@
       "importado": "@/pages/QuotesDashboardPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 313,
+      "arquivos_lidos": 321,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -13029,6 +13684,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -13162,7 +13818,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -13236,7 +13893,7 @@
       "importado": "@/pages/quotes/QuoteApprovalHistoryPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 139,
+      "arquivos_lidos": 142,
       "hooks": [
         "useApprovalRequests",
         "useAriaLive",
@@ -13307,6 +13964,7 @@
         "seller_cart_items",
         "seller_carts",
         "sicoob_approval_requests",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_orders",
@@ -13331,7 +13989,7 @@
       "importado": "@/pages/QuotesKanbanPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 317,
+      "arquivos_lidos": 325,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -13382,6 +14040,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -13517,7 +14176,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -13591,7 +14251,7 @@
       "importado": "@/pages/QuotesListPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 87,
+      "arquivos_lidos": 88,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -13626,7 +14286,8 @@
         "get_quote_save_idempotent_replay",
         "get_sicoob_access_state",
         "save_quote_atomic_attested",
-        "save_quote_atomic_idempotent_attested"
+        "save_quote_atomic_idempotent_attested",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "cms_config",
@@ -13673,7 +14334,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 342,
+      "arquivos_lidos": 355,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAIRecommendations",
@@ -13726,6 +14387,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -13777,6 +14439,7 @@
         "usePullToRefresh",
         "usePWAInstall",
         "useQuoteBuilderState",
+        "useQuoteCampaign",
         "useQuoteFunnel",
         "useQuoteInitialization",
         "useQuoteProductSearch",
@@ -13865,7 +14528,8 @@
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
         "set_custom_kit_pinned",
-        "transition_sicoob_order_status"
+        "transition_sicoob_order_status",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -13914,6 +14578,8 @@
         "seller_cart_items",
         "seller_carts",
         "seller_discount_limits",
+        "sicoob_campaigns",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_orders",
@@ -13942,7 +14608,7 @@
       "importado": "@/pages/QuoteTemplatesPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 320,
+      "arquivos_lidos": 328,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -13993,6 +14659,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -14126,7 +14793,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -14201,7 +14869,7 @@
       "importado": "@/pages/sicoob/PAWalletPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 135,
+      "arquivos_lidos": 138,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -14251,6 +14919,7 @@
         "reject_sicoob_order",
         "reject_sicoob_order_without_approval",
         "request_sicoob_order_approval",
+        "sicoob_budget_close_blockers",
         "sicoob_current_actor_approval_authority"
       ],
       "tabelas": [
@@ -14266,6 +14935,7 @@
         "seller_carts",
         "sicoob_approval_requests",
         "sicoob_budget_audit",
+        "sicoob_order_settlement_audit",
         "system_settings",
         "user_onboarding",
         "user_roles"
@@ -14383,7 +15053,7 @@
       "importado": "@/pages/ProductDetail",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 379,
+      "arquivos_lidos": 388,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAIRecommendations",
@@ -14437,6 +15107,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -14536,6 +15207,7 @@
         "useSystemFeature",
         "useSystemFeatures",
         "useTechniqueHandlers",
+        "useTechniqueRecommendations",
         "useTemplateSnapshot",
         "useTheme",
         "useToast",
@@ -14590,7 +15262,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -14668,7 +15341,7 @@
       "importado": "@/pages/FiltersPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 398,
+      "arquivos_lidos": 406,
       "hooks": [
         "useActiveCommemorativeDates",
         "useAdvancedFilters",
@@ -14728,6 +15401,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFilterPanelState",
@@ -14880,7 +15554,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -14953,7 +15628,7 @@
       "importado": "@/pages/QuoteApprovalPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         "useCmsConfig",
         "useQuoteApprovalToken"
@@ -15134,7 +15809,7 @@
       "importado": "@/pages/QuoteApprovalPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [
         "useCmsConfig",
         "useQuoteApprovalToken"
@@ -15179,7 +15854,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 134,
+      "arquivos_lidos": 137,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -15269,7 +15944,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 329,
+      "arquivos_lidos": 337,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -15321,6 +15996,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -15457,7 +16133,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -15596,7 +16273,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 135,
+      "arquivos_lidos": 138,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -15655,6 +16332,7 @@
         "quotes",
         "seller_cart_items",
         "seller_carts",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_order_shipments",
@@ -15695,8 +16373,9 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 139,
+      "arquivos_lidos": 147,
       "hooks": [
+        "useAIOrderPredictor",
         "useAriaLive",
         "useAuth",
         "useAuthAAL",
@@ -15758,6 +16437,7 @@
         "quotes",
         "seller_cart_items",
         "seller_carts",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_orders",
@@ -15783,7 +16463,7 @@
       "importado": "@/pages/sicoob/orders/OrderDetailPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 117,
+      "arquivos_lidos": 129,
       "hooks": [
         "useApprovalRequests",
         "useApprovalThreshold",
@@ -15792,9 +16472,13 @@
         "useBoardCeiling",
         "useCategories",
         "useCmsConfig",
+        "useCooperativaActivePas",
         "useNavigationStore",
-        "useOrderComments",
+        "useOpenOrderIncident",
+        "useOrderIncidents",
         "useOrderInvoices",
+        "useOrderItemDistributionBalance",
+        "useOrderItemIncidentOutcomes",
         "useOrderLogistics",
         "useOrderLogisticsTracking",
         "useOrderPaymentReceipts",
@@ -15804,12 +16488,16 @@
         "usePaBudget",
         "useProducts",
         "useRecentlyViewedStore",
+        "useRegisterIncidentItemOutcome",
+        "useRevokeIncidentItemOutcome",
         "useSicoobOrder",
+        "useSicoobOrderComments",
         "useSicoobOrderDetails",
         "useSicoobOrderHistory",
         "useSicoobOrderItems",
         "useSicoobShipment",
         "useToast",
+        "useTransitionOrderIncident",
         "useUpdateSicoobOrderStatus",
         "useUpdateSicoobShipment",
         "useUserProfile",
@@ -15823,6 +16511,7 @@
         "crm-db-bridge",
         "external-db-bridge",
         "log-login-attempt",
+        "secure-upload",
         "send-transactional-email",
         "sicoob-document-ingest",
         "sicoob-reorder",
@@ -15836,9 +16525,11 @@
         "convert_quote_to_sicoob_order",
         "decide_limit_increase_request",
         "decide_sicoob_order_artwork",
+        "distribute_sicoob_order_items",
         "duplicate_order_atomic",
         "escalate_sicoob_order_above_board_ceiling",
         "get_sicoob_access_state",
+        "get_sicoob_order_items_distribution_balance",
         "log_order_audit_event",
         "mutate_sicoob_order_item",
         "pa_budget_replace_allocations",
@@ -15849,6 +16540,10 @@
         "reject_sicoob_order_without_approval",
         "request_sicoob_order_approval",
         "sicoob_current_actor_approval_authority",
+        "sicoob_open_order_incident",
+        "sicoob_register_incident_item_outcome",
+        "sicoob_revoke_incident_item_outcome",
+        "sicoob_transition_order_incident",
         "transition_sicoob_order_status"
       ],
       "tabelas": [
@@ -15874,9 +16569,15 @@
         "postos_atendimento",
         "profiles",
         "sicoob_approval_requests",
+        "sicoob_order_artwork_version_changes",
         "sicoob_order_artwork_versions",
+        "sicoob_order_comments",
         "sicoob_order_history",
+        "sicoob_order_incident_events",
+        "sicoob_order_incidents",
         "sicoob_order_invoices",
+        "sicoob_order_item_destinations",
+        "sicoob_order_item_incident_outcomes",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_order_payments",
@@ -15916,7 +16617,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 138,
+      "arquivos_lidos": 141,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -15980,6 +16681,7 @@
         "quotes",
         "seller_cart_items",
         "seller_carts",
+        "sicoob_order_comments",
         "sicoob_order_item_logs",
         "sicoob_order_items",
         "sicoob_orders",
@@ -16005,11 +16707,12 @@
       "importado": "@/pages/admin/qa/PreflightPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 132,
+      "arquivos_lidos": 139,
       "hooks": [
         "useAriaLive",
         "useAuth",
         "useAuthAAL",
+        "useAuthIntegrityCheck",
         "useComparisonStore",
         "useConfirmDialogStore",
         "useCurrentSection",
@@ -16041,9 +16744,11 @@
       ],
       "buckets": [],
       "edges": [
+        "auth-integrity-check",
         "crm-db-bridge",
         "external-db-bridge",
         "log-login-attempt",
+        "sicoob-seed",
         "sicoob-seed-qa",
         "system-healthcheck"
       ],
@@ -16097,7 +16802,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -16153,7 +16858,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 329,
+      "arquivos_lidos": 339,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -16205,6 +16910,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -16269,6 +16975,7 @@
         "useRecentlyViewedStore",
         "useRefetchOnRevision",
         "useSalesScope",
+        "useScenarioComparison",
         "useScreenDirtyState",
         "useScrollDirection",
         "useScrollLockFix",
@@ -16339,7 +17046,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -16427,7 +17135,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 5,
       "hooks": [
         "useCmsConfig"
       ],
@@ -16468,7 +17176,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 345,
+      "arquivos_lidos": 355,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -16522,6 +17230,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -16584,6 +17293,7 @@
         "useRBAC",
         "useRealtimeSync",
         "useRecentlyViewedStore",
+        "useRecentProducts",
         "useRefetchOnRevision",
         "useSalesScope",
         "useScreenDirtyState",
@@ -16595,6 +17305,7 @@
         "useSellerCarts",
         "useSellerCartsPage",
         "useSellerDiscountLimits",
+        "useSimulatorPreferences",
         "useSimulatorWizard",
         "useSmartNavigation",
         "useSuppliers",
@@ -16661,7 +17372,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -16731,7 +17443,7 @@
       "importado": "@/pages/SSOCallbackPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -16832,7 +17544,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 324,
+      "arquivos_lidos": 332,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -16883,6 +17595,7 @@
         "useFavoriteQuickAdd",
         "useFavoritesGlobalShortcuts",
         "useFavoritesStore",
+        "useFavoritesUrlIntent",
         "useFavoriteTrash",
         "useFilteredTechniques",
         "useFiltersPageState",
@@ -17017,7 +17730,8 @@
         "respond_discount_approval_atomic",
         "save_quote_atomic_attested",
         "save_quote_atomic_idempotent_attested",
-        "set_custom_kit_pinned"
+        "set_custom_kit_pinned",
+        "update_quote_atomic_idempotent_attested"
       ],
       "tabelas": [
         "admin_audit_log",
@@ -17107,7 +17821,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 137,
+      "arquivos_lidos": 140,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -17248,7 +17962,7 @@
     },
     {
       "href": "",
-      "rotulo": "Governan?a de acesso",
+      "rotulo": "Governança de acesso",
       "grupo": "Admin",
       "grupo_id": "admin",
       "pai": null,
@@ -17287,7 +18001,7 @@
     },
     {
       "href": "",
-      "rotulo": "Regras de neg?cio",
+      "rotulo": "Regras de negócio",
       "grupo": "Admin",
       "grupo_id": "admin",
       "pai": null,
@@ -17352,7 +18066,7 @@
     },
     {
       "href": "/admin/auditoria/evidencias",
-      "rotulo": "Evid?ncias",
+      "rotulo": "Evidências",
       "grupo": "Admin",
       "grupo_id": "admin",
       "pai": "Auditoria de dados",
@@ -17368,7 +18082,7 @@
       "rotulo": "Dashboard executivo",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Regras de neg?cio",
+      "pai": "Regras de negócio",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17559,6 +18273,19 @@
       "cabecalho": false
     },
     {
+      "href": "/admin/estrutura-legada",
+      "rotulo": "Estrutura legada",
+      "grupo": "Admin",
+      "grupo_id": "admin",
+      "pai": "Estrutura SICOOB",
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/admin/external-db",
       "rotulo": "Banco externo",
       "grupo": "Admin",
@@ -17576,7 +18303,7 @@
       "rotulo": "Templates de kit",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Regras de neg?cio",
+      "pai": "Regras de negócio",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17589,7 +18316,7 @@
       "rotulo": "Métricas de templates",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Regras de neg?cio",
+      "pai": "Regras de negócio",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17602,7 +18329,7 @@
       "rotulo": "Limites de desconto",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Regras de neg?cio",
+      "pai": "Regras de negócio",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17637,6 +18364,19 @@
       "cabecalho": false
     },
     {
+      "href": "/admin/notificacoes",
+      "rotulo": "Hub de notificações",
+      "grupo": "Admin",
+      "grupo_id": "admin",
+      "pai": null,
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": true,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/admin/pas",
       "rotulo": "Postos de Atendimento",
       "grupo": "Admin",
@@ -17667,7 +18407,7 @@
       "rotulo": "Permissões",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Governan?a de acesso",
+      "pai": "Governança de acesso",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17741,6 +18481,19 @@
       "cabecalho": false
     },
     {
+      "href": "/admin/qualidade/suites",
+      "rotulo": "Execuções de testes",
+      "grupo": "Admin",
+      "grupo_id": "admin",
+      "pai": "Diagnóstico técnico",
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/admin/rate-limit",
       "rotulo": "Limites de requisição",
       "grupo": "Admin",
@@ -17797,7 +18550,7 @@
       "rotulo": "Permissões por papel",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Governan?a de acesso",
+      "pai": "Governança de acesso",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17807,10 +18560,10 @@
     },
     {
       "href": "/admin/roles",
-      "rotulo": "Pap?is",
+      "rotulo": "Papéis",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Governan?a de acesso",
+      "pai": "Governança de acesso",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17862,7 +18615,7 @@
       "rotulo": "Chaves de MCP",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Governan?a de acesso",
+      "pai": "Governança de acesso",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17875,7 +18628,7 @@
       "rotulo": "Migração de papéis",
       "grupo": "Admin",
       "grupo_id": "admin",
-      "pai": "Governan?a de acesso",
+      "pai": "Governança de acesso",
       "papeis": [],
       "atalho": null,
       "exato": false,
@@ -17984,6 +18737,19 @@
       "atalho": null,
       "exato": false,
       "so_admin": true,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
+      "href": "/admin/validade-precos",
+      "rotulo": "Validade de preços",
+      "grupo": "Admin",
+      "grupo_id": "admin",
+      "pai": "Cadastros",
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
       "so_dev": false,
       "cabecalho": false
     },
@@ -18109,6 +18875,19 @@
       "rotulo": "Painel PA",
       "grupo": "Portal SICOOB",
       "grupo_id": "sicoob-portal",
+      "pai": null,
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
+      "href": "/dropbox",
+      "rotulo": "Dropbox",
+      "grupo": "Ferramentas",
+      "grupo_id": "tools",
       "pai": null,
       "papeis": [],
       "atalho": null,
@@ -18259,10 +19038,46 @@
       "cabecalho": false
     },
     {
+      "href": "/gestor/campanhas",
+      "rotulo": "Campanhas",
+      "grupo": "Orçamentos",
+      "grupo_id": "quotes",
+      "pai": null,
+      "papeis": [
+        "dev",
+        "supervisor",
+        "gestor_compras",
+        "comprador_singular"
+      ],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/gestor/centros-custo",
       "rotulo": "Centros de Custo",
       "grupo": "Orçamentos",
       "grupo_id": "quotes",
+      "pai": null,
+      "papeis": [
+        "dev",
+        "supervisor",
+        "gestor_compras",
+        "comprador_singular"
+      ],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
+      "href": "/gestor/compras",
+      "rotulo": "Gestão de Compras",
+      "grupo": "Portal SICOOB",
+      "grupo_id": "sicoob-portal",
       "pai": null,
       "papeis": [
         "dev",
@@ -18297,6 +19112,42 @@
     {
       "href": "/gestor/delegacoes",
       "rotulo": "Delegações de aprovação",
+      "grupo": "Portal SICOOB",
+      "grupo_id": "sicoob-portal",
+      "pai": null,
+      "papeis": [
+        "dev",
+        "supervisor",
+        "gestor_compras",
+        "comprador_singular"
+      ],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
+      "href": "/gestor/marketing/artes",
+      "rotulo": "Fila de artes (marketing)",
+      "grupo": "Portal SICOOB",
+      "grupo_id": "sicoob-portal",
+      "pai": null,
+      "papeis": [
+        "dev",
+        "supervisor",
+        "gestor_compras",
+        "comprador_singular"
+      ],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
+      "href": "/gestor/marketing/competencias",
+      "rotulo": "Competência de marca",
       "grupo": "Portal SICOOB",
       "grupo_id": "sicoob-portal",
       "pai": null,
@@ -18666,6 +19517,12 @@
     }
   ],
   "hooks": {
+    "useAIOrderPredictor": {
+      "arquivo": "src/hooks/sicoob/useAIOrderPredictor.ts",
+      "rotas": [
+        "/sicoob/pedidos"
+      ]
+    },
     "useAIRecommendations": {
       "arquivo": "src/hooks/useAIRecommendations.ts",
       "rotas": [
@@ -18804,6 +19661,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -18876,6 +19734,13 @@
         "/vendedor/dashboard"
       ]
     },
+    "useAuditLog": {
+      "arquivo": "src/hooks/admin/useAuditLog.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useAuth": {
       "arquivo": "src/contexts/AuthContext.tsx",
       "rotas": [
@@ -18883,9 +19748,13 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
+        "/admin/conexoes",
+        "/admin/conexoes/status",
         "/admin/consumo-ia",
         "/admin/cooperativas",
         "/admin/kit-templates/metricas",
@@ -18932,6 +19801,7 @@
         "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
+        "/gestor/campanhas",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
@@ -18986,9 +19856,13 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
+        "/admin/conexoes",
+        "/admin/conexoes/status",
         "/admin/consumo-ia",
         "/admin/cooperativas",
         "/admin/kit-templates/metricas",
@@ -19035,6 +19909,7 @@
         "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
+        "/gestor/campanhas",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
@@ -19082,6 +19957,13 @@
         "/vendedor/dashboard"
       ]
     },
+    "useAuthIntegrityCheck": {
+      "arquivo": "src/hooks/useAuthIntegrityCheck.ts",
+      "rotas": [
+        "/admin/qa/preflight",
+        "/sicoob/qa/preflight"
+      ]
+    },
     "useAutoRevocations": {
       "arquivo": "src/components/admin/security/keys/audit/useAutoRevocations.ts",
       "rotas": [
@@ -19126,6 +20008,12 @@
       "arquivo": "src/hooks/sicoob/useBoardCeiling.ts",
       "rotas": [
         "/sicoob/pedidos/:id"
+      ]
+    },
+    "useBulkImportFile": {
+      "arquivo": "src/hooks/useBulkImportFile.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/novo"
       ]
     },
     "useBulkSelection": {
@@ -19786,6 +20674,8 @@
         "/admin/auditoria/evidencias",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/centrais",
@@ -19794,12 +20684,14 @@
         "/admin/conexoes/status",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/estrutura-legada",
         "/admin/external-db",
         "/admin/kit-templates",
         "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/login-attempts",
         "/admin/newsletter",
+        "/admin/notificacoes",
         "/admin/pas",
         "/admin/performance",
         "/admin/permissoes",
@@ -19807,6 +20699,7 @@
         "/admin/qa/release-evidences",
         "/admin/qa/run/:id",
         "/admin/qualidade-catalogo",
+        "/admin/qualidade/suites",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/role-permissoes",
@@ -19847,10 +20740,13 @@
         "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
+        "/gestor/campanhas",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
         "/gestor/delegacoes",
+        "/gestor/marketing/artes",
+        "/gestor/marketing/competencias",
         "/gestor/orcamentos",
         "/gestor/verbas",
         "/instalar",
@@ -20213,6 +21109,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -20340,6 +21237,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -20461,6 +21359,19 @@
         "/orcamentos/:id/visualizar"
       ]
     },
+    "useCooperativaActivePas": {
+      "arquivo": "src/hooks/sicoob/useOrderItemDistribution.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
+      ]
+    },
+    "useCreateNotificationWebhook": {
+      "arquivo": "src/hooks/useNotificationWebhooks.ts",
+      "rotas": [
+        "/admin/conexoes",
+        "/admin/conexoes/status"
+      ]
+    },
     "useCreateRamoAtividade": {
       "arquivo": "src/hooks/useRamoAtividade.ts",
       "rotas": [
@@ -20548,6 +21459,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -20812,6 +21724,13 @@
         "/produto/:id"
       ]
     },
+    "useDeleteNotificationWebhook": {
+      "arquivo": "src/hooks/useNotificationWebhooks.ts",
+      "rotas": [
+        "/admin/conexoes",
+        "/admin/conexoes/status"
+      ]
+    },
     "useDeleteRamoAtividade": {
       "arquivo": "src/hooks/useRamoAtividade.ts",
       "rotas": [
@@ -20894,6 +21813,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -21115,6 +22035,12 @@
         "/admin/telemetria"
       ]
     },
+    "useEstruturaLegada": {
+      "arquivo": "src/hooks/useEstruturaLegada.ts",
+      "rotas": [
+        "/admin/estrutura-legada"
+      ]
+    },
     "useExplainMode": {
       "arquivo": "src/components/admin/connections/ExplainModeContext.tsx",
       "rotas": [
@@ -21131,6 +22057,7 @@
     "useExternalCategories": {
       "arquivo": "src/hooks/useExternalDatabase.ts",
       "rotas": [
+        "/admin/cadastros/produtos/novo",
         "/filtros",
         "/produtos"
       ]
@@ -21290,6 +22217,12 @@
         "/admin/external-db"
       ]
     },
+    "useExternalProductImages": {
+      "arquivo": "src/hooks/useExternalDatabase.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useExternalProductSearch": {
       "arquivo": "src/hooks/useExternalSimulator.ts",
       "rotas": [
@@ -21300,14 +22233,28 @@
     "useExternalProducts": {
       "arquivo": "src/hooks/useExternalDatabase.ts",
       "rotas": [
+        "/admin/cadastros/produtos/novo",
         "/admin/conexoes",
         "/admin/conexoes/status",
         "/external-db-test"
       ]
     },
+    "useExternalSupplierColors": {
+      "arquivo": "src/hooks/useExternalDatabase.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
+    "useExternalSupplierMaterials": {
+      "arquivo": "src/hooks/useExternalDatabase.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useExternalSuppliers": {
       "arquivo": "src/hooks/useExternalDatabase.ts",
       "rotas": [
+        "/admin/cadastros/produtos/novo",
         "/admin/rate-limit",
         "/busca-avancada",
         "/busca-preco",
@@ -21347,9 +22294,16 @@
         "/tendencias"
       ]
     },
+    "useExternalTags": {
+      "arquivo": "src/hooks/useExternalDatabase.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useExternalTechniques": {
       "arquivo": "src/hooks/useExternalDatabase.ts",
       "rotas": [
+        "/admin/cadastros/produtos/novo",
         "/admin/rate-limit",
         "/busca-preco",
         "/carrinhos",
@@ -21618,6 +22572,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -21689,6 +22644,47 @@
         "/simulador-precos",
         "/tendencias",
         "/vendedor/dashboard"
+      ]
+    },
+    "useFavoritesUrlIntent": {
+      "arquivo": "src/hooks/useFavoritesUrlIntent.ts",
+      "rotas": [
+        "/admin/rate-limit",
+        "/busca-preco",
+        "/carrinhos",
+        "/carrinhos/:cartId",
+        "/carrinhos/novo",
+        "/colecoes",
+        "/comparar",
+        "/estoque",
+        "/external-db-test",
+        "/favoritos",
+        "/ferramentas/bi",
+        "/ferramentas/bi/comparar",
+        "/filtros",
+        "/gestor/compras",
+        "/gestor/orcamentos",
+        "/instalar",
+        "/inteligencia-comercial",
+        "/magic-up",
+        "/match",
+        "/meus-orcamentos",
+        "/mockup-generator",
+        "/montar-kit",
+        "/novidades",
+        "/orcamentos/:id",
+        "/orcamentos/:id/editar",
+        "/orcamentos/:id/visualizar",
+        "/orcamentos/dashboard",
+        "/orcamentos/kanban",
+        "/orcamentos/novo",
+        "/orcamentos/templates",
+        "/produto/:id",
+        "/produtos",
+        "/reposicao",
+        "/simulador",
+        "/simulador-precos",
+        "/tendencias"
       ]
     },
     "useFilterPanelState": {
@@ -21835,6 +22831,13 @@
         "/admin/conexoes/status"
       ]
     },
+    "useFreightTable": {
+      "arquivo": "src/hooks/useFreightTable.ts",
+      "rotas": [
+        "/admin/usuarios",
+        "/montar-kit"
+      ]
+    },
     "useFullScopeGrants": {
       "arquivo": "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
       "rotas": [
@@ -21845,6 +22848,13 @@
       "arquivo": "src/hooks/useMagicUpCollaboration.ts",
       "rotas": [
         "/magic-up"
+      ]
+    },
+    "useGitHubConfigDrift": {
+      "arquivo": "src/hooks/useGitHubConfigDrift.ts",
+      "rotas": [
+        "/admin/conexoes",
+        "/admin/conexoes/status"
       ]
     },
     "useGlobalSearch": {
@@ -21861,6 +22871,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -22030,6 +23041,12 @@
         "/tendencias"
       ]
     },
+    "useInvalidarCms": {
+      "arquivo": "src/hooks/useCMS.ts",
+      "rotas": [
+        "/admin/cms"
+      ]
+    },
     "useIsScrolled": {
       "arquivo": "src/hooks/useScroll.ts",
       "rotas": [
@@ -22037,6 +23054,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -22875,9 +23893,13 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
+        "/admin/conexoes",
+        "/admin/conexoes/status",
         "/admin/consumo-ia",
         "/admin/cooperativas",
         "/admin/kit-templates/metricas",
@@ -22927,6 +23949,7 @@
         "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
+        "/gestor/campanhas",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
@@ -22972,6 +23995,25 @@
         "/sso/callback",
         "/tendencias",
         "/vendedor/dashboard"
+      ]
+    },
+    "useNotificationChannels": {
+      "arquivo": "src/hooks/useNotificationChannels.ts",
+      "rotas": [
+        "/admin/notificacoes"
+      ]
+    },
+    "useNotificationTemplates": {
+      "arquivo": "src/hooks/useNotificationTemplates.ts",
+      "rotas": [
+        "/admin/notificacoes"
+      ]
+    },
+    "useNotificationWebhooks": {
+      "arquivo": "src/hooks/useNotificationWebhooks.ts",
+      "rotas": [
+        "/admin/conexoes",
+        "/admin/conexoes/status"
       ]
     },
     "useNoveltiesSelectionMode": {
@@ -23040,6 +24082,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -23120,6 +24163,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -23193,6 +24237,12 @@
         "/vendedor/dashboard"
       ]
     },
+    "useOpenOrderIncident": {
+      "arquivo": "src/hooks/sicoob/useOrderIncidents.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
+      ]
+    },
     "useOpportunities": {
       "arquivo": "src/hooks/useCommercialIntelligence.ts",
       "rotas": [
@@ -23259,6 +24309,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -23372,20 +24423,32 @@
         "/tendencias"
       ]
     },
-    "useOrderComments": {
-      "arquivo": "src/hooks/orders/extensions/index.ts",
-      "rotas": [
-        "/sicoob/pedidos/:id"
-      ]
-    },
     "useOrderDetail": {
       "arquivo": "src/hooks/orders/useOrders.ts",
       "rotas": [
         "/gestor/compras"
       ]
     },
+    "useOrderIncidents": {
+      "arquivo": "src/hooks/sicoob/useOrderIncidents.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
+      ]
+    },
     "useOrderInvoices": {
       "arquivo": "src/hooks/orders/extensions/index.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
+      ]
+    },
+    "useOrderItemDistributionBalance": {
+      "arquivo": "src/hooks/sicoob/useOrderItemDistribution.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
+      ]
+    },
+    "useOrderItemIncidentOutcomes": {
+      "arquivo": "src/hooks/sicoob/useOrderIncidents.ts",
       "rotas": [
         "/sicoob/pedidos/:id"
       ]
@@ -23474,6 +24537,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -23555,6 +24619,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -23676,6 +24741,12 @@
       "arquivo": "src/pages/admin/telemetry/usePlatformFailureMetrics.ts",
       "rotas": [
         "/admin/telemetria"
+      ]
+    },
+    "usePortfolioItems": {
+      "arquivo": "src/hooks/usePortfolioItems.ts",
+      "rotas": [
+        "/admin/cms"
       ]
     },
     "usePositionHistory": {
@@ -23800,6 +24871,13 @@
         "/tendencias"
       ]
     },
+    "useProductFormDraft": {
+      "arquivo": "src/components/admin/products/hooks/useProductFormDraft.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useProductFreshnessOverride": {
       "arquivo": "src/hooks/useProductFreshnessOverride.ts",
       "rotas": [
@@ -23856,6 +24934,12 @@
         "/produtos"
       ]
     },
+    "useProductImport": {
+      "arquivo": "src/hooks/useProductRegistrationImport.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useProductInsights": {
       "arquivo": "src/hooks/useProductRecommendations.ts",
       "rotas": [
@@ -23892,6 +24976,19 @@
         "/produto/:id"
       ]
     },
+    "useProductRegistration": {
+      "arquivo": "src/hooks/useProductRegistration.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
+    "useProductSeoAI": {
+      "arquivo": "src/hooks/useProductSeoAI.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useProductVariantsWithStock": {
       "arquivo": "src/hooks/useVariantSupplierSources.ts",
       "rotas": [
@@ -23905,6 +25002,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -24399,6 +25497,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -24538,6 +25637,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -24623,6 +25723,12 @@
         "/gestor/compras"
       ]
     },
+    "useQaBlockMonitor": {
+      "arquivo": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+      "rotas": [
+        "/admin/telemetria"
+      ]
+    },
     "useQuoteAccessLog": {
       "arquivo": "src/hooks/useQuoteAccessLog.ts",
       "rotas": [
@@ -24686,6 +25792,13 @@
         "/tendencias"
       ]
     },
+    "useQuoteCampaign": {
+      "arquivo": "src/hooks/quote/useQuoteCampaign.ts",
+      "rotas": [
+        "/orcamentos/:id/editar",
+        "/orcamentos/novo"
+      ]
+    },
     "useQuoteComments": {
       "arquivo": "src/hooks/useQuoteComments.ts",
       "rotas": [
@@ -24698,6 +25811,13 @@
       "rotas": [
         "/gestor/compras",
         "/gestor/orcamentos"
+      ]
+    },
+    "useQuoteCrmSync": {
+      "arquivo": "src/hooks/quotes/useQuoteCrmSync.ts",
+      "rotas": [
+        "/orcamentos/:id",
+        "/orcamentos/:id/visualizar"
       ]
     },
     "useQuoteFunnel": {
@@ -25191,6 +26311,12 @@
         "/admin/conexoes/status"
       ]
     },
+    "useRecentProducts": {
+      "arquivo": "src/hooks/useRecentProducts.ts",
+      "rotas": [
+        "/simulador-precos"
+      ]
+    },
     "useRecentlyViewedStore": {
       "arquivo": "src/stores/useRecentlyViewedStore.ts",
       "rotas": [
@@ -25198,9 +26324,13 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
+        "/admin/conexoes",
+        "/admin/conexoes/status",
         "/admin/consumo-ia",
         "/admin/cooperativas",
         "/admin/kit-templates/metricas",
@@ -25247,6 +26377,7 @@
         "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
+        "/gestor/campanhas",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
@@ -25341,10 +26472,22 @@
         "/tendencias"
       ]
     },
+    "useRegisterIncidentItemOutcome": {
+      "arquivo": "src/hooks/sicoob/useOrderIncidents.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
+      ]
+    },
     "useRegressionGuardrail": {
       "arquivo": "src/pages/admin/telemetry/useRegressionGuardrail.ts",
       "rotas": [
         "/admin/telemetria"
+      ]
+    },
+    "useRemoverModelo": {
+      "arquivo": "src/hooks/useNotificationTemplates.ts",
+      "rotas": [
+        "/admin/notificacoes"
       ]
     },
     "useReplenishmentStats": {
@@ -25382,6 +26525,12 @@
       "arquivo": "src/hooks/useCommercialIntelligence.ts",
       "rotas": [
         "/inteligencia-comercial"
+      ]
+    },
+    "useRevokeIncidentItemOutcome": {
+      "arquivo": "src/hooks/sicoob/useOrderIncidents.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
       ]
     },
     "useRoleMigration": {
@@ -25452,6 +26601,24 @@
         "/tendencias"
       ]
     },
+    "useSalvarCanal": {
+      "arquivo": "src/hooks/useNotificationChannels.ts",
+      "rotas": [
+        "/admin/notificacoes"
+      ]
+    },
+    "useSalvarModelo": {
+      "arquivo": "src/hooks/useNotificationTemplates.ts",
+      "rotas": [
+        "/admin/notificacoes"
+      ]
+    },
+    "useScenarioComparison": {
+      "arquivo": "src/hooks/simulator/useScenarioComparison.ts",
+      "rotas": [
+        "/simulador"
+      ]
+    },
     "useScreenDirtyState": {
       "arquivo": "src/hooks/useScreenDirtyState.ts",
       "rotas": [
@@ -25500,6 +26667,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -25579,6 +26747,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -25712,6 +26881,12 @@
         "/admin/seguranca"
       ]
     },
+    "useSecurityLevels": {
+      "arquivo": "src/hooks/infrastructure/useSecurityLevels.ts",
+      "rotas": [
+        "/admin/telemetria"
+      ]
+    },
     "useSegmentAnalysis": {
       "arquivo": "src/hooks/useCommercialIntelligence.ts",
       "rotas": [
@@ -25772,6 +26947,13 @@
         "/produtos"
       ]
     },
+    "useSellerBitrixMap": {
+      "arquivo": "src/hooks/useSellerBitrixMap.ts",
+      "rotas": [
+        "/admin/conexoes",
+        "/admin/conexoes/status"
+      ]
+    },
     "useSellerCartContext": {
       "arquivo": "src/contexts/SellerCartContext.tsx",
       "rotas": [
@@ -25821,6 +27003,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -25983,6 +27166,12 @@
         "/tendencias"
       ]
     },
+    "useServiceLevels": {
+      "arquivo": "src/hooks/infrastructure/useServiceLevels.ts",
+      "rotas": [
+        "/admin/telemetria"
+      ]
+    },
     "useSeverityChangeNotifier": {
       "arquivo": "src/components/admin/connections/useSeverityChangeNotifier.ts",
       "rotas": [
@@ -25999,6 +27188,12 @@
     },
     "useSicoobOrder": {
       "arquivo": "src/hooks/sicoob/useSicoobOrder.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
+      ]
+    },
+    "useSicoobOrderComments": {
+      "arquivo": "src/hooks/sicoob/useSicoobOrderComments.ts",
       "rotas": [
         "/sicoob/pedidos/:id"
       ]
@@ -26044,6 +27239,12 @@
       "arquivo": "src/hooks/useSimilarProducts.ts",
       "rotas": [
         "/produto/:id"
+      ]
+    },
+    "useSimulatorPreferences": {
+      "arquivo": "src/hooks/useSimulatorPreferences.ts",
+      "rotas": [
+        "/simulador-precos"
       ]
     },
     "useSimulatorWizard": {
@@ -26093,6 +27294,13 @@
         "/ferramentas/bi/comparar"
       ]
     },
+    "useSkuValidation": {
+      "arquivo": "src/components/admin/products/hooks/useSkuValidation.ts",
+      "rotas": [
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo"
+      ]
+    },
     "useSmartNavigation": {
       "arquivo": "src/hooks/useSmartNavigation.ts",
       "rotas": [
@@ -26100,6 +27308,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -26173,6 +27382,12 @@
         "/simulador-precos",
         "/tendencias",
         "/vendedor/dashboard"
+      ]
+    },
+    "useSortableColumn": {
+      "arquivo": "src/components/compare/SortableColumnWrapper.tsx",
+      "rotas": [
+        "/comparar"
       ]
     },
     "useSparklineData": {
@@ -26371,6 +27586,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -26450,6 +27666,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -26529,6 +27746,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -26654,6 +27872,12 @@
         "/tendencias"
       ]
     },
+    "useTechniqueRecommendations": {
+      "arquivo": "src/hooks/useTechniqueRecommendations.ts",
+      "rotas": [
+        "/produto/:id"
+      ]
+    },
     "useTecnicaByCodigoInternal": {
       "arquivo": "src/hooks/tecnicas/index.ts",
       "rotas": [
@@ -26725,6 +27949,19 @@
         "/tendencias"
       ]
     },
+    "useTestNotificationWebhook": {
+      "arquivo": "src/hooks/useNotificationWebhooks.ts",
+      "rotas": [
+        "/admin/conexoes",
+        "/admin/conexoes/status"
+      ]
+    },
+    "useTestSuiteRuns": {
+      "arquivo": "src/hooks/useTestSuiteRuns.ts",
+      "rotas": [
+        "/admin/qualidade/suites"
+      ]
+    },
     "useTheme": {
       "arquivo": "src/contexts/ThemeContext.tsx",
       "rotas": [
@@ -26732,6 +27969,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -26811,6 +28049,7 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
@@ -26892,6 +28131,13 @@
         "/vendedor/dashboard"
       ]
     },
+    "useToggleNotificationWebhook": {
+      "arquivo": "src/hooks/useNotificationWebhooks.ts",
+      "rotas": [
+        "/admin/conexoes",
+        "/admin/conexoes/status"
+      ]
+    },
     "useToggleRamoAtividade": {
       "arquivo": "src/hooks/useRamoAtividade.ts",
       "rotas": [
@@ -26943,6 +28189,12 @@
         "/simulador",
         "/simulador-precos",
         "/tendencias"
+      ]
+    },
+    "useTransitionOrderIncident": {
+      "arquivo": "src/hooks/sicoob/useOrderIncidents.ts",
+      "rotas": [
+        "/sicoob/pedidos/:id"
       ]
     },
     "useTrendingProducts": {
@@ -27253,9 +28505,13 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
+        "/admin/conexoes",
+        "/admin/conexoes/status",
         "/admin/consumo-ia",
         "/admin/cooperativas",
         "/admin/kit-templates/metricas",
@@ -27302,6 +28558,7 @@
         "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
+        "/gestor/campanhas",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
@@ -27356,9 +28613,13 @@
         "/admin/auditoria-propriedade",
         "/admin/business",
         "/admin/cadastros",
+        "/admin/cadastros/produtos/:id",
+        "/admin/cadastros/produtos/novo",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
+        "/admin/conexoes",
+        "/admin/conexoes/status",
         "/admin/consumo-ia",
         "/admin/cooperativas",
         "/admin/kit-templates/metricas",
@@ -27405,6 +28666,7 @@
         "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
+        "/gestor/campanhas",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
@@ -27634,13 +28896,13 @@
   "problemas": [
     {
       "tipo": "rota_sem_menu",
-      "id": "/admin/usuarios/promover",
+      "id": "/admin/cadastros/produtos/novo",
       "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {
       "tipo": "rota_sem_menu",
-      "id": "/admin/validade-precos",
-      "detalhe": "src/routes/config/dev.ts declara a rota, mas nenhum item do menu aponta para ela"
+      "id": "/admin/usuarios/promover",
+      "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {
       "tipo": "rota_sem_menu",
@@ -27659,22 +28921,12 @@
     },
     {
       "tipo": "rota_sem_menu",
-      "id": "/dropbox",
-      "detalhe": "src/routes/config/products.ts declara a rota, mas nenhum item do menu aponta para ela"
-    },
-    {
-      "tipo": "rota_sem_menu",
       "id": "/ferramentas/bi/comparar",
       "detalhe": "src/routes/config/products.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {
       "tipo": "rota_sem_menu",
       "id": "/gestor/auditoria",
-      "detalhe": "src/routes/config/sicoob-rbac.ts declara a rota, mas nenhum item do menu aponta para ela"
-    },
-    {
-      "tipo": "rota_sem_menu",
-      "id": "/gestor/compras",
       "detalhe": "src/routes/config/sicoob-rbac.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {

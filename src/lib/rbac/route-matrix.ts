@@ -141,6 +141,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/singulares", label: "Singulares", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/pas", label: "Postos de Atendimento", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/estrutura-legada", label: "Estrutura legada", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_supervisor_or_above", category: "admin", notes: "Somente leitura: RPC reconciliar_estrutura_legada compara singulares, pa_singularidades e pontos_atendimento com cooperativas/postos_atendimento." },
+  { path: "/admin/evidencia-aceite", label: "Evidência de aceite", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Chave HMAC da evidência de aceite: verificar_evidencia_aprovacao (admin-only) e rotate_quote_approval_evidence_key. Histórico em quote_approval_evidence_key_rotations, deny-all para anon/authenticated." },
   { path: "/admin/cooperativas", label: "Cooperativas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/permissoes", label: "Permissões", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin" },
   { path: "/admin/roles", label: "Papéis", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin" },

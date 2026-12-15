@@ -2,6 +2,7 @@
 """Aprovação por token: papéis PostgreSQL reais, rollback e duas sessões."""
 from pathlib import Path
 import json
+import re
 import subprocess
 import uuid
 from postgres_ready import wait_for_postgres
@@ -33,7 +34,15 @@ def new_governed_quote():
     sql(f"BEGIN; SELECT set_config('app.quote_governance_write','true',true); UPDATE public.quotes SET status='sent' WHERE id='{ident}'; COMMIT;")
     return ident
 def issue(quote, token):
-    return actor(f"INSERT INTO public.quote_approval_tokens(quote_id,token,seller_id) VALUES ('{quote}','{token}','{SELLER}');")
+    # O cenário referencia os links por token nomeado. O gatilho real
+    # (trg_generate_secure_approval_token) sobrescreve qualquer token informado
+    # e o contrato público torna o token imutável, então ele fica desligado só
+    # nesta emissão; a geração real é coberta pelos checks de NOVO-12.
+    sql("ALTER TABLE public.quote_approval_tokens DISABLE TRIGGER trg_generate_secure_approval_token;")
+    try:
+        return actor(f"INSERT INTO public.quote_approval_tokens(quote_id,token,seller_id) VALUES ('{quote}','{token}','{SELLER}');")
+    finally:
+        sql("ALTER TABLE public.quote_approval_tokens ENABLE TRIGGER trg_generate_secure_approval_token;")
 def signed(token, response='approved'):
     return f"SELECT public.submit_signed_quote_response('{token}','{response}','Pessoa Teste','12345678901','{SIGNATURE}');"
 def prepare_governance_prerequisites():
@@ -87,11 +96,28 @@ try:
     wait_for_postgres(command, CONTAINER)
     sql((ROOT/'tests/scenarios/sql/public-quote-approval-fixture.sql').read_text())
     sql((ROOT/'supabase/migrations/20260922190000_audit_effective_function_acl.sql').read_text())
+    # NOVO-12: o gatilho do token chamava gen_random_bytes com search_path=public e
+    # o pgcrypto está em `extensions`, então nenhum link de aprovação era gerado.
+    token_quote = new_quote()
+    checks['token_nao_gerado_antes_da_correcao'] = sql(
+        f"INSERT INTO public.quote_approval_tokens(quote_id,seller_id) VALUES ('{token_quote}','{SELLER}');",
+        check=False).returncode != 0
+    sql((ROOT/'supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql').read_text())
+    generated = sql(
+        f"INSERT INTO public.quote_approval_tokens(quote_id,seller_id) VALUES ('{token_quote}','{SELLER}') "
+        "RETURNING token;").stdout.strip()
+    checks['token_de_64_hex_gerado_depois_da_correcao'] = re.fullmatch(r'[0-9a-f]{64}', generated) is not None
     old_sql = (ROOT/'supabase/migrations/20260317221910_b5e8362e-512f-45eb-98e3-f06aafec980d.sql').read_text()
     old_sql = old_sql[old_sql.index('CREATE OR REPLACE FUNCTION'):old_sql.index('-- Fix 2:')]
     sql(old_sql)
     q = new_quote()
-    actor(f"INSERT INTO public.quote_approval_tokens(quote_id,token,seller_id) VALUES ('{q}','forjado-legado','{OTHER}');", who=OTHER)
+    # Token nomeado: o gatilho real geraria outro valor (NOVO-12).
+    sql("ALTER TABLE public.quote_approval_tokens DISABLE TRIGGER trg_generate_secure_approval_token;")
+    try:
+        actor(f"INSERT INTO public.quote_approval_tokens(quote_id,token,seller_id) VALUES ('{q}','forjado-legado','{OTHER}');", who=OTHER)
+    finally:
+        sql("ALTER TABLE public.quote_approval_tokens ENABLE TRIGGER trg_generate_secure_approval_token;")
+
     checks['falha_antiga_token_alheio_reproduzida'] = sql("SELECT count(*)=1 FROM public.quote_approval_tokens WHERE token='forjado-legado';").stdout.strip() == 't'
     sql(f"UPDATE public.quotes SET internal_notes='alteração comum' WHERE id='{q}';")
     checks['falha_antiga_versao_comercial_incrementada'] = sql(f"SELECT version=2 FROM public.quotes WHERE id='{q}';").stdout.strip() == 't'

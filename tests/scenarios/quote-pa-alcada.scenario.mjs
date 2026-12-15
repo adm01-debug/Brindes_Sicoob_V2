@@ -10,10 +10,12 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const databaseUrl = process.env.SICOOB_TEST_DATABASE_URL;
-const MIGRATION = resolve(
-  import.meta.dirname,
-  "../../supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
-);
+// 20261218210000 roda depois e troca a comparação de status para texto: é a
+// versão que fica em produção (quotes.status é `text`, ver 20260927110050).
+const MIGRACOES = [
+  "20261213010000_sic026_alcada_no_orcamento.sql",
+  "20261218210000_sic026_alcada_compatibilidade_texto.sql",
+].map((arquivo) => resolve(import.meta.dirname, "../../supabase/migrations", arquivo));
 
 const SELLER_PA = "11111111-1111-1111-1111-111111111111";
 const PA_ID = "22222222-2222-2222-2222-222222222222";
@@ -63,8 +65,9 @@ async function comBancoDescartavel(executar) {
       INSERT INTO public.pa_budgets VALUES ('${PA_ID}', 2026, 12, 1000);
       INSERT INTO public.profiles VALUES ('${SELLER_SEM_PA}', NULL);
     `);
-    const migration = await readFile(MIGRATION, "utf8");
-    await client.query(migration);
+    for (const caminho of MIGRACOES) {
+      await client.query(await readFile(caminho, "utf8"));
+    }
     await executar(client);
   } finally {
     await client.query(`
