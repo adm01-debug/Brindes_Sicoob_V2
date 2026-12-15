@@ -1,10 +1,10 @@
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from '@/integrations/supabase/client';
 
-const UNAUTHENTICATED_MESSAGE = "Usuário não autenticado";
+const UNAUTHENTICATED_MESSAGE = 'Usuário não autenticado';
 
 export type ApprovalAuthority = {
   can_decide: boolean;
-  source: "direct" | "delegated" | "none";
+  source: 'direct' | 'delegated' | 'none';
   delegation_id?: string | null;
   authority_delegator_id?: string | null;
   ends_at?: string | null;
@@ -14,12 +14,12 @@ export type OrderBatchFailure = { orderId: string; message: string };
 export type OrderBatchResult = { approved: number; failures: OrderBatchFailure[] };
 
 const readAuthority = (value: unknown): ApprovalAuthority => {
-  if (!value || typeof value !== "object") return { can_decide: false, source: "none" };
+  if (!value || typeof value !== 'object') return { can_decide: false, source: 'none' };
   const candidate = value as Partial<ApprovalAuthority>;
-  if (!candidate.can_decide || !["direct", "delegated"].includes(candidate.source ?? "")) {
-    return { can_decide: false, source: "none" };
+  if (!candidate.can_decide || !['direct', 'delegated'].includes(candidate.source ?? '')) {
+    return { can_decide: false, source: 'none' };
   }
-  return { ...candidate, can_decide: true, source: candidate.source as "direct" | "delegated" };
+  return { ...candidate, can_decide: true, source: candidate.source as 'direct' | 'delegated' };
 };
 
 export const sicoobApprovalService = {
@@ -45,7 +45,8 @@ export const sicoobApprovalService = {
   async listPendingApprovals() {
     const { data, error } = await supabase
       .from('sicoob_approval_requests')
-      .select(`
+      .select(
+        `
         *,
         sicoob_orders (
           id,
@@ -55,7 +56,8 @@ export const sicoobApprovalService = {
           postos_atendimento (nome),
           created_at
         )
-      `)
+      `,
+      )
       .eq('status', 'pending')
       .order('created_at', { ascending: false });
 
@@ -65,10 +67,8 @@ export const sicoobApprovalService = {
     // o PostgREST não consegue embutir `profiles:created_by(...)`. Busca-se à parte.
     const creatorIds = Array.from(
       new Set(
-        (data ?? [])
-          .map((r) => r.sicoob_orders?.created_by)
-          .filter((id): id is string => !!id)
-      )
+        (data ?? []).map((r) => r.sicoob_orders?.created_by).filter((id): id is string => !!id),
+      ),
     );
     const profileMap = new Map<string, { full_name: string | null }>();
     if (creatorIds.length > 0) {
@@ -81,46 +81,50 @@ export const sicoobApprovalService = {
       }
     }
 
-    return Promise.all((data ?? []).map(async (r) => {
-      const [approveResult, rejectResult] = await Promise.all([
-        supabase.rpc("sicoob_current_actor_approval_authority", {
-          p_order_id: r.order_id,
-          p_competence: "approve_order",
-        }),
-        supabase.rpc("sicoob_current_actor_approval_authority", {
-          p_order_id: r.order_id,
-          p_competence: "reject_order",
-        }),
-      ]);
-      if (approveResult.error) throw approveResult.error;
-      if (rejectResult.error) throw rejectResult.error;
+    return Promise.all(
+      (data ?? []).map(async (r) => {
+        const [approveResult, rejectResult] = await Promise.all([
+          supabase.rpc('sicoob_current_actor_approval_authority', {
+            p_order_id: r.order_id,
+            p_competence: 'approve_order',
+          }),
+          supabase.rpc('sicoob_current_actor_approval_authority', {
+            p_order_id: r.order_id,
+            p_competence: 'reject_order',
+          }),
+        ]);
+        if (approveResult.error) throw approveResult.error;
+        if (rejectResult.error) throw rejectResult.error;
 
-      return {
-        ...r,
-        approval_authority: {
-          approve: readAuthority(approveResult.data),
-          reject: readAuthority(rejectResult.data),
-        },
-        sicoob_orders: r.sicoob_orders
-          ? {
-              ...r.sicoob_orders,
-              profiles: r.sicoob_orders.created_by
-                ? profileMap.get(r.sicoob_orders.created_by) ?? null
-                : null,
-            }
-          : null,
-      };
-    }));
+        return {
+          ...r,
+          approval_authority: {
+            approve: readAuthority(approveResult.data),
+            reject: readAuthority(rejectResult.data),
+          },
+          sicoob_orders: r.sicoob_orders
+            ? {
+                ...r.sicoob_orders,
+                profiles: r.sicoob_orders.created_by
+                  ? (profileMap.get(r.sicoob_orders.created_by) ?? null)
+                  : null,
+              }
+            : null,
+        };
+      }),
+    );
   },
 
   async approveOrder(requestId: string, orderId: string) {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (!user) throw new Error(UNAUTHENTICATED_MESSAGE);
 
     const { error } = await supabase.rpc('approve_sicoob_order', {
       p_request_id: requestId,
       p_order_id: orderId,
-      p_manager_id: user.id
+      p_manager_id: user.id,
     });
 
     if (error) throw error;
@@ -135,7 +139,9 @@ export const sicoobApprovalService = {
   async approveOrdersInBatch(
     items: Array<{ requestId: string; orderId: string }>,
   ): Promise<OrderBatchResult> {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (!user) throw new Error(UNAUTHENTICATED_MESSAGE);
 
     const falhas: OrderBatchFailure[] = [];
@@ -153,14 +159,16 @@ export const sicoobApprovalService = {
   },
 
   async rejectOrder(requestId: string, orderId: string, reason: string) {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (!user) throw new Error(UNAUTHENTICATED_MESSAGE);
 
     const { error } = await supabase.rpc('reject_sicoob_order', {
       p_request_id: requestId,
       p_order_id: orderId,
       p_manager_id: user.id,
-      p_reason: reason
+      p_reason: reason,
     });
 
     if (error) throw error;
@@ -178,11 +186,11 @@ export const sicoobApprovalService = {
 
   async listLimitIncreaseRequests(paId: string) {
     const { data, error } = await supabase
-      .from("limit_increase_requests")
-      .select("*")
-      .eq("pa_id", paId)
-      .order("created_at", { ascending: false });
-    
+      .from('limit_increase_requests')
+      .select('*')
+      .eq('pa_id', paId)
+      .order('created_at', { ascending: false });
+
     if (error) throw error;
     return data;
   },
@@ -192,13 +200,15 @@ export const sicoobApprovalService = {
   // autoridade para decidir (admin global ou gestor_compras da cooperativa).
   async listPendingLimitIncreaseRequests() {
     const { data, error } = await supabase
-      .from("limit_increase_requests")
-      .select(`
+      .from('limit_increase_requests')
+      .select(
+        `
         *,
         postos_atendimento (id, nome, cooperativa_id)
-      `)
-      .eq("status", "pending")
-      .order("created_at", { ascending: false });
+      `,
+      )
+      .eq('status', 'pending')
+      .order('created_at', { ascending: false });
 
     if (error) throw error;
 
@@ -207,9 +217,7 @@ export const sicoobApprovalService = {
     // listPendingApprovals).
     const requesterIds = Array.from(
       new Set(
-        (data ?? [])
-          .map((request) => request.requested_by)
-          .filter((id): id is string => !!id),
+        (data ?? []).map((request) => request.requested_by).filter((id): id is string => !!id),
       ),
     );
     const requesterNames = new Map<string, string | null>();
@@ -223,21 +231,23 @@ export const sicoobApprovalService = {
       }
     }
 
-    return Promise.all((data ?? []).map(async (request) => {
-      const { data: canDecide, error: authorityError } = await supabase.rpc(
-        'can_decide_limit_increase',
-        { p_request_id: request.id },
-      );
-      if (authorityError) throw authorityError;
+    return Promise.all(
+      (data ?? []).map(async (request) => {
+        const { data: canDecide, error: authorityError } = await supabase.rpc(
+          'can_decide_limit_increase',
+          { p_request_id: request.id },
+        );
+        if (authorityError) throw authorityError;
 
-      return {
-        ...request,
-        requester_name: request.requested_by
-          ? requesterNames.get(request.requested_by) ?? null
-          : null,
-        can_decide: canDecide === true,
-      };
-    }));
+        return {
+          ...request,
+          requester_name: request.requested_by
+            ? (requesterNames.get(request.requested_by) ?? null)
+            : null,
+          can_decide: canDecide === true,
+        };
+      }),
+    );
   },
 
   async approveLimitIncreaseRequest(requestId: string) {
@@ -271,7 +281,9 @@ export const sicoobApprovalService = {
     reason: string,
     currentLimit?: number | null,
   ) {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (!user) throw new Error(UNAUTHENTICATED_MESSAGE);
 
     const adicional = Number(amount);
@@ -284,15 +296,15 @@ export const sicoobApprovalService = {
     const justificativa = reason.trim();
     if (!justificativa) throw new Error('Informe a justificativa da solicitação.');
 
-    const { error } = await supabase.from("limit_increase_requests").insert({
+    const { error } = await supabase.from('limit_increase_requests').insert({
       pa_id: paId,
       requested_by: user.id,
       current_limit: currentLimit ?? null,
       requested_limit: novoLimite,
       reason: justificativa,
-      status: 'pending'
+      status: 'pending',
     });
-    
+
     if (error) throw error;
-  }
+  },
 };
