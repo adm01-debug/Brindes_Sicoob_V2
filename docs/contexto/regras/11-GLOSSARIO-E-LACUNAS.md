@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1a4b20e42` · branch `main` · 2026-12-15 21:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f3e73c518` · branch `main` · 2026-12-15 22:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -409,6 +409,7 @@
 | coluna | coluna `client_name` usada no código não existe no schema de `sicoob_orders` |  |
 | coluna | coluna `seller_id` usada no código não existe no schema de `sicoob_orders` |  |
 | coluna | coluna `count` usada no código não existe no schema de `profiles` |  |
+| coluna | coluna `seller_name` usada no código não existe no schema de `orders` |  |
 | coluna | coluna `category_id` usada no código não existe no schema de `product_categories` |  |
 | coluna | coluna `product_id` usada no código não existe no schema de `product_categories` |  |
 | coluna | coluna `id` usada no código não existe no schema de `categories` |  |

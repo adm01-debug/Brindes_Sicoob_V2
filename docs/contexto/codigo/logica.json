@@ -8362,7 +8362,7 @@
     "exportToPDF"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 218,
    "tabelas": [
     "orders"
    ],
@@ -8370,6 +8370,8 @@
    "edges": [],
    "env": [],
    "externos": [
+    "jspdf",
+    "jspdf-autotable",
     "sonner"
    ],
    "zod_schemas": 0,
@@ -8380,7 +8382,7 @@
     "components/orders",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

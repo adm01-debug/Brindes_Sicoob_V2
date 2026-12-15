@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c1a4b20e429117bfc26e31ef6bd9c97e4106cbc2",
+  "sha": "9f3e73c518e6dd9f5bf51e0a4db980d264b90593",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 21:11 UTC",
-  "files_total": 6097,
-  "code_files": 4567,
-  "code_lines": 667592
+  "generated_at": "2026-12-15 22:33 UTC",
+  "files_total": 6098,
+  "code_files": 4568,
+  "code_lines": 667754
  },
  "version": "1.3.2",
- "facts_hash": "334721a4daf56e1e",
+ "facts_hash": "c82fa6b9ee9f71b0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -415,7 +415,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1817,
+   ".ts": 1818,
    ".tsx": 1685,
    ".sql": 834,
    ".mjs": 190,
@@ -76606,7 +76606,7 @@
   {
    "module": "src/utils",
    "files": 34,
-   "lines": 4732,
+   "lines": 4819,
    "tables": [
     "orders",
     "quotes"
@@ -77118,8 +77118,8 @@
   },
   {
    "module": "tests",
-   "files": 1018,
-   "lines": 122362,
+   "files": 1019,
+   "lines": 122437,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -81028,6 +81028,7 @@
     "order_number",
     "quote_id",
     "seller_id",
+    "seller_name",
     "shipping_type",
     "status",
     "total",
@@ -84551,6 +84552,10 @@
    {
     "table": "profiles",
     "column": "count"
+   },
+   {
+    "table": "orders",
+    "column": "seller_name"
    },
    {
     "table": "product_categories",
@@ -92296,7 +92301,15 @@
    },
    {
     "file": "src/utils/orderExportUtils.ts",
+    "msg": "Erro ao gerar o relatório PDF."
+   },
+   {
+    "file": "src/utils/orderExportUtils.ts",
     "msg": "Erro crítico ao exportar pedidos"
+   },
+   {
+    "file": "src/utils/orderExportUtils.ts",
+    "msg": "Erro crítico ao gerar o PDF dos pedidos"
    },
    {
     "file": "src/utils/orderExportUtils.ts",
@@ -92313,6 +92326,10 @@
    {
     "file": "src/utils/orderExportUtils.ts",
     "msg": "Nenhum dado encontrado para exportação."
+   },
+   {
+    "file": "src/utils/orderExportUtils.ts",
+    "msg": "Nenhum pedido selecionado para exportação."
    },
    {
     "file": "src/utils/proposalPdfReactGenerator.ts",
@@ -131305,10 +131322,6 @@
     "line": "lastAddedTimer = setTimeout(() => { lastAddedId = null; }, 1000);"
    },
    {
-    "file": "src/utils/orderExportUtils.ts",
-    "line": "setTimeout(() => { toast.success(\"Relatório PDF gerado com sucesso.\"); }, 2000);"
-   },
-   {
     "file": "src/utils/price-freshness.ts",
     "line": "const MS_PER_DAY = 1000 * 60 * 60 * 24;"
    },
@@ -157279,6 +157292,22 @@
    {
     "file": "tests/lib/order-incidents.test.ts",
     "name": "rotula status, categoria e solução conhecidos e desconhecidos"
+   },
+   {
+    "file": "tests/lib/orderExportUtils.pdf.test.ts",
+    "name": "exportToPDF (VAR-180)"
+   },
+   {
+    "file": "tests/lib/orderExportUtils.pdf.test.ts",
+    "name": "gera e salva o PDF de orçamentos com as colunas de venda"
+   },
+   {
+    "file": "tests/lib/orderExportUtils.pdf.test.ts",
+    "name": "gera o PDF de itens de pedido com quantidade, preço unitário e total"
+   },
+   {
+    "file": "tests/lib/orderExportUtils.pdf.test.ts",
+    "name": "não gera arquivo quando não há dados"
    },
    {
     "file": "tests/lib/overlay.test.tsx",
@@ -211554,6 +211583,11 @@
    {
     "kind": "coluna",
     "msg": "coluna `count` usada no código não existe no schema de `profiles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `seller_name` usada no código não existe no schema de `orders`",
     "where": []
    },
    {
@@ -272216,7 +272250,7 @@
   },
   "src/utils/orderExportUtils.ts": {
    "path": "src/utils/orderExportUtils.ts",
-   "lines": 131,
+   "lines": 218,
    "exports": [
     "function exportOrdersToExcel",
     "function exportOrdersToPDF",
@@ -272229,6 +272263,10 @@
     {
      "table": "orders",
      "op": "select"
+    },
+    {
+     "table": "orders",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -272237,19 +272275,20 @@
      "created_at",
      "id",
      "order_number",
+     "seller_name",
      "status",
      "total"
     ]
    },
    "errors": [
+    "Erro ao gerar o relatório PDF.",
     "Erro crítico ao exportar pedidos",
+    "Erro crítico ao gerar o PDF dos pedidos",
     "Erro na exportação",
     "Exportação de grande volume detectada. O processo pode levar alguns minutos.",
     "Limite de exportação excedido (máximo 10.000 registros).",
-    "Nenhum dado encontrado para exportação."
-   ],
-   "temporal": [
-    "setTimeout(() => { toast.success(\"Relatório PDF gerado com sucesso.\"); }, 2000);"
+    "Nenhum dado encontrado para exportação.",
+    "Nenhum pedido selecionado para exportação."
    ]
   },
   "src/utils/personalizationExport.ts": {
@@ -300752,6 +300791,21 @@
     "rotula status, categoria e solução conhecidos e desconhecidos"
    ]
   },
+  "tests/lib/orderExportUtils.pdf.test.ts": {
+   "path": "tests/lib/orderExportUtils.pdf.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "rule_comments": [
+    "* VAR-180 regression: exportToPDF must actually build and save a PDF"
+   ],
+   "doc": "VAR-180 regression: exportToPDF must actually build and save a PDF (jsPDF + autoTable), not just show a success toast.",
+   "tests": [
+    "exportToPDF (VAR-180)",
+    "gera e salva o PDF de orçamentos com as colunas de venda",
+    "gera o PDF de itens de pedido com quantidade, preço unitário e total",
+    "não gera arquivo quando não há dados"
+   ]
+  },
   "tests/lib/overlay.test.tsx": {
    "path": "tests/lib/overlay.test.tsx",
    "lines": 122,
@@ -308003,10 +308057,30 @@
   }
  },
  "git": {
-  "sha": "c1a4b20e429117bfc26e31ef6bd9c97e4106cbc2",
+  "sha": "9f3e73c518e6dd9f5bf51e0a4db980d264b90593",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "9f3e73c",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+     "src/utils/orderExportUtils.ts",
+     "tests/lib/orderExportUtils.pdf.test.ts"
+    ]
+   },
+   {
+    "sha": "6403763",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "c1a4b20",
     "date": "2026-12-15",
@@ -308462,31 +308536,6 @@
      "scripts/db/dump-schema-baseline.mjs",
      "supabase/schema-baseline.sql"
     ]
-   },
-   {
-    "sha": "54b703d",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(ci): recupera verificador do inventario de segredos (EDG-54) (#1046)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/secrets.md",
-     "scripts/automation.config.json",
-     "scripts/check-secrets-inventory.mjs",
-     "tests/scripts/secrets-inventory.test.ts"
-    ]
-   },
-   {
-    "sha": "0ffd8e2",
-    "date": "2026-12-14",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): bump the production-minor-patch group with 36 updates (#1040)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -308495,27 +308544,19 @@
     7
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     4
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    3
    ],
    [
     "scripts/automation.config.json",
-    4
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    2
-   ],
-   [
-    "docs/secrets.md",
-    2
+    3
    ],
    [
     "scripts/db/run-sicoob-scenarios.mjs",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
@@ -308537,6 +308578,14 @@
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
     2
+   ],
+   [
+    "src/utils/orderExportUtils.ts",
+    1
+   ],
+   [
+    "tests/lib/orderExportUtils.pdf.test.ts",
+    1
    ],
    [
     "src/pages/sicoob/GestorApprovalsPage.tsx",

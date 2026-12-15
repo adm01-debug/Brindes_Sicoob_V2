@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1280,
+ "total": 1281,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 55,
-  "unit": 1041
+  "unit": 1042
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 994
+   "arquivos": 995
   },
   {
    "padrao": "e2e/",
@@ -8109,6 +8109,15 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/lib/orderExportUtils.pdf.test.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/utils/orderExportUtils.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/lib/overlay.test.tsx",
    "tipo": "unit",
    "linhas": 122,
@@ -12004,6 +12013,7 @@
   "src/utils/image-utils.ts": 2,
   "src/utils/imageProxy.ts": 1,
   "src/utils/masks.ts": 2,
+  "src/utils/orderExportUtils.ts": 1,
   "src/utils/price-freshness.ts": 7,
   "src/utils/product-colors.ts": 1,
   "src/utils/product-mapper.ts": 4,
