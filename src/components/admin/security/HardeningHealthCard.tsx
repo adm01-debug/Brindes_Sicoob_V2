@@ -9,8 +9,12 @@ import { useToast } from "@/hooks/use-toast";
 interface HardeningStatus {
   private_buckets_count: number;
   private_buckets_ok: boolean;
+  /** DB-25: tabelas publicadas em supabase_realtime SEM RLS ou SEM policy de leitura. */
   sensitive_realtime_count: number;
   realtime_isolation_ok: boolean;
+  /** DB-25: total de tabelas publicadas em supabase_realtime (de proposito). */
+  realtime_published_count?: number;
+  realtime_unprotected_tables?: string[];
   pg_trgm_in_extensions: boolean;
   cleanup_job_active: boolean;
   mfa_enforced_in_app: boolean;
@@ -27,11 +31,14 @@ function hardeningChecks(status: HardeningStatus | null): CheckItem[] {
   return [
     { label: "Buckets privados", ok: status.private_buckets_ok, detail: `${status.private_buckets_count}/4 buckets sensíveis privados` },
     {
-      label: "Realtime isolado",
+      // DB-25: publicar tabela protegida e o padrao desde 20261118130100 (publicacao
+      // seletiva). Vermelho aqui = tabela publicada sem RLS ou sem policy de leitura
+      // (exposicao real), nao a presenca de tabela sensivel publicada de proposito.
+      label: "Realtime protegido",
       ok: status.realtime_isolation_ok,
-      detail: status.sensitive_realtime_count === 0
-        ? "Nenhuma tabela sensível em supabase_realtime"
-        : `${status.sensitive_realtime_count} tabela(s) sensível(is) ainda expostas`,
+      detail: status.realtime_isolation_ok
+        ? `${status.realtime_published_count ?? 0} tabela(s) publicada(s), todas com RLS e policy de leitura`
+        : `${status.sensitive_realtime_count} tabela(s) publicada(s) sem RLS ou sem policy de leitura${status.realtime_unprotected_tables?.length ? `: ${status.realtime_unprotected_tables.join(", ")}` : ""}`,
     },
     {
       label: "pg_trgm em schema extensions",
