@@ -53,22 +53,33 @@ export async function exportOrdersToExcel(orderIds: string[]) {
 }
 
 export async function exportOrdersToPDF(orderIds: string[]) {
-  toast.info(`Iniciando geração de PDF para ${orderIds.length} pedidos...`);
-  
-  // Real batch processing simulation
-  const batchSize = 10;
-  const batches = Math.ceil(orderIds.length / batchSize);
-  
-  for (let i = 0; i < batches; i++) {
-    // Simulating heavy processing per batch
-    await new Promise(resolve => setTimeout(resolve, 500));
-    const progress = Math.round(((i + 1) / batches) * 100);
-    if (batches > 1) {
-      toast.info(`Processando exportação: ${progress}%`, { id: 'pdf-export-progress' });
-    }
+  if (!orderIds || orderIds.length === 0) {
+    toast.error("Nenhum pedido selecionado para exportação.");
+    return;
   }
-  
-  toast.success(`${orderIds.length} pedidos consolidados em PDF com sucesso.`, { id: 'pdf-export-progress' });
+  if (orderIds.length > 5000) {
+    toast.warning("Exportação de grande volume detectada. O processo pode levar alguns minutos.");
+  }
+
+  try {
+    const { data, error } = await supabase
+      // rls-allow: exportação por ids selecionados; RLS valida cada pedido
+      .from("orders")
+      .select("order_number, client_company, seller_name, status, total, created_at")
+      .in("id", orderIds);
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      toast.error("Nenhum dado encontrado para exportação.");
+      return;
+    }
+
+    await exportToPDF(data, "pedidos_selecionados");
+  } catch (err) {
+    console.error("PDF export error:", err);
+    toast.error("Erro crítico ao gerar o PDF dos pedidos");
+  }
 }
 
 export const QUOTE_EXPORT_COLUMNS = ["Número", "Cliente", "Vendedor", "Status", "Valor Total", "Data de Criação"];
@@ -119,12 +130,88 @@ export async function exportToExcel(data: ExportRow[], filename: string) {
   }
 }
 
-export async function exportToPDF(_data: unknown[], _filename: string) {
-  toast.info("Geração de relatório PDF em andamento...");
-  // Simulated success
-  setTimeout(() => {
-    toast.success("Relatório PDF gerado com sucesso.");
-  }, 2000);
+const getJsPDF = () => import("jspdf").then(m => m.jsPDF);
+const getAutoTable = () => import("jspdf-autotable").then(m => m.default);
+
+function formatPDFCell(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "";
+  if (typeof value === "number") return value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return String(value);
+}
+
+/**
+ * Real PDF generation (jsPDF + autoTable) for quotes and orders listings.
+ * Kept tolerant of heterogeneous rows: the callers pass quotes, orders or order items.
+ */
+export async function exportToPDF(data: unknown[], filename: string) {
+  if (!data || data.length === 0) {
+    toast.error("Nenhum dado encontrado para exportação.");
+    return;
+  }
+  if (data.length > 10000) {
+    toast.error("Limite de exportação excedido (máximo 10.000 registros).");
+    return;
+  }
+
+  toast.info("Geração de relatório PDF em andamento...", { id: "pdf-export" });
+
+  try {
+    const [JsPDF, autoTable] = await Promise.all([getJsPDF(), getAutoTable()]);
+
+    const rows = data as Record<string, unknown>[];
+    const hasItemColumns = rows.some(r => "product_name" in r || "product_sku" in r);
+
+    const head: string[][] = hasItemColumns
+      ? [["Produto", "SKU", "Qtd.", "Preço unit.", "Total"]]
+      : [["Número", "Cliente", "Vendedor", "Status", "Valor Total", "Data"]];
+
+    const body = rows.map(r => {
+      if (hasItemColumns) {
+        const quantity = typeof r.quantity === "number" ? r.quantity : 0;
+        const unitPrice = typeof r.unit_price === "number" ? r.unit_price : 0;
+        const total = typeof r.total === "number" ? r.total : quantity * unitPrice;
+        return [
+          formatPDFCell(r.product_name),
+          formatPDFCell(r.product_sku),
+          formatPDFCell(quantity),
+          formatPDFCell(unitPrice),
+          formatPDFCell(total),
+        ];
+      }
+      const createdAt = r.created_at ? new Date(String(r.created_at)) : null;
+      return [
+        formatPDFCell(r.quote_number ?? r.order_number),
+        formatPDFCell(r.client_company ?? r.client_name),
+        formatPDFCell(r.seller_name),
+        formatPDFCell(r.status),
+        formatPDFCell(r.total),
+        createdAt && !isNaN(createdAt.getTime()) ? createdAt.toLocaleString("pt-BR") : "",
+      ];
+    });
+
+    const doc = new JsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    const title = filename.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    doc.setFontSize(14);
+    doc.text(title, 14, 15);
+    doc.setFontSize(9);
+    doc.text(`Gerado em ${new Date().toLocaleString("pt-BR")} · ${rows.length} registro(s)`, 14, 21);
+
+    autoTable(doc, {
+      startY: 26,
+      head,
+      body,
+      theme: "striped",
+      headStyles: { fillColor: [88, 28, 135], textColor: 255, fontStyle: "bold", fontSize: 9 },
+      bodyStyles: { fontSize: 8 },
+      styles: { overflow: "linebreak", cellPadding: 1.5 },
+    });
+
+    doc.save(`${filename}_${Date.now()}.pdf`);
+    toast.success("Relatório PDF gerado com sucesso.", { id: "pdf-export" });
+  } catch (err) {
+    console.error("PDF export error:", err);
+    toast.error("Erro ao gerar o relatório PDF.", { id: "pdf-export" });
+  }
 }
 
 export const ORDER_EXPORT_COLUMNS = ["Número", "Cliente", "Vendedor", "Status", "Valor Total", "Data de Criação"];
