@@ -123,6 +123,32 @@ export const sicoobApprovalService = {
     if (error) throw error;
   },
 
+  /**
+   * VAR-068: aprovação em lote na fila do gestor. Reusa `approve_sicoob_order`
+   * item a item — nenhuma autoridade nova é criada aqui; cada pedido passa pela
+   * mesma validação de competência, valor e delegação do fluxo unitário. Uma
+   * falha em um pedido não derruba os demais: cada um tem sua própria transação.
+   */
+  async approveOrdersInBatch(
+    items: Array<{ requestId: string; orderId: string }>,
+  ): Promise<OrderBatchResult> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error(UNAUTHENTICATED_MESSAGE);
+
+    const falhas: OrderBatchFailure[] = [];
+    let aprovados = 0;
+    for (const item of items) {
+      const { error } = await supabase.rpc('approve_sicoob_order', {
+        p_request_id: item.requestId,
+        p_order_id: item.orderId,
+        p_manager_id: user.id,
+      });
+      if (error) falhas.push({ orderId: item.orderId, message: error.message });
+      else aprovados += 1;
+    }
+    return { approved: aprovados, failures: falhas };
+  },
+
   async rejectOrder(requestId: string, orderId: string, reason: string) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error(UNAUTHENTICATED_MESSAGE);
