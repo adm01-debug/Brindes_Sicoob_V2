@@ -56,7 +56,6 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public'
   SELECT public.is_supervisor_or_above(_user_id)
 $$;
 
-GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
 
 INSERT INTO public.profiles (user_id, is_active) VALUES
   ('11111111-1111-4111-8111-111111111111', true),
@@ -64,5 +63,10 @@ INSERT INTO public.profiles (user_id, is_active) VALUES
 INSERT INTO public.user_roles (user_id, role) VALUES
   ('11111111-1111-4111-8111-111111111111', 'supervisor'),
   ('22222222-2222-4222-8222-222222222222', 'supervisor');
-SET request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 RESET session_replication_role;
+CREATE FUNCTION public.var020_gate_sem_vinculo(_user_id uuid DEFAULT auth.uid())
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
+  SELECT public.is_supervisor_or_above(_user_id)
+$$;
+
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
