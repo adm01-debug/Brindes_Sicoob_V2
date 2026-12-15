@@ -67626,7 +67626,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 30,
+          "code_total_files": 31,
           "cron": [],
           "db": [
             "public._pode_ver_verba_da_cooperativa",
@@ -73238,9 +73238,17 @@
             {
               "file": "scripts/qa/simular-aprovacao-publica.py",
               "hits": 2
+            },
+            {
+              "file": "src/hooks/useQuoteEvidence.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
