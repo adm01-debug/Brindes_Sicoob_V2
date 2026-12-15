@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3af75457cd596c9ec6f09813ae4a07f951d6a1a5",
+  "sha": "0510af4f38b87c883e9fa697a945024ee5fe9804",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 12:52 UTC",
-  "files_total": 6091,
-  "code_files": 4562,
-  "code_lines": 666533
+  "generated_at": "2026-12-15 12:54 UTC",
+  "files_total": 6096,
+  "code_files": 4566,
+  "code_lines": 667234
  },
  "version": "1.3.2",
- "facts_hash": "98037b99fba6cb30",
+ "facts_hash": "1ef919d2d93b092a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -415,9 +415,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1814,
-   ".tsx": 1684,
-   ".sql": 833,
+   ".ts": 1816,
+   ".tsx": 1685,
+   ".sql": 834,
    ".mjs": 190,
    ".py": 76,
    ".cjs": 10,
@@ -25010,6 +25010,58 @@
     "comment": "PLB-27: desfecho da ocorrencia por item do pedido (reposicao, coleta, credito, reembolso ou sem acao).",
     "origin": "migration"
    },
+   "quote_approval_evidence_key_rotations": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+     },
+     {
+      "name": "key_id",
+      "type": "uuid NOT NULL REFERENCES public.quote_approval_evidence_keys(id) ON DELETE RESTRICT",
+      "fk": "quote_approval_evidence_keys.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+     },
+     {
+      "name": "vault_secret_name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+     },
+     {
+      "name": "rotated_by",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+     },
+     {
+      "name": "rotated_at",
+      "type": "timestamptz NOT NULL DEFAULT clock_timestamp()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT quote_approval_evidence_key_rotations_origem_check CHECK ( (origem IN ('manual', 'cron')) AND ((origem = 'manual' AND rotated_by IS NOT NULL) OR (origem = 'cron')) )"
+    ],
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    "comment": "DB-12: histórico de rotação da chave HMAC que assina a evidência de aceite. A chave ativa é a única com is_active em quote_approval_evidence_keys.",
+    "origin": "migration"
+   },
    "t_ids": {
     "columns": [
      {
@@ -35222,16 +35274,6 @@
     "src": "supabase/migrations/20260522200433_ee407c31-c9af-469b-9490-6729f7d75583.sql"
    },
    {
-    "name": "Admins can manage singulares",
-    "table": "singulares",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)",
-    "check": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)",
-    "src": "supabase/migrations/20260522200433_ee407c31-c9af-469b-9490-6729f7d75583.sql"
-   },
-   {
     "name": "Admins can view telemetry",
     "table": "telemetry_logs",
     "cmd": "SELECT",
@@ -37140,6 +37182,46 @@
     "using": "",
     "check": "email IS NOT NULL AND email ~ '^[^[:space:]@<>]+@[^[:space:]@<>]+\\.[^[:space:]@<>]+$' AND length(email) <= 254 AND is_active IS DISTINCT FROM false",
     "src": "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql"
+   },
+   {
+    "name": "deny_non_service_role",
+    "table": "quote_approval_evidence_key_rotations",
+    "cmd": "ALL",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "name": "legado_somente_leitura",
+    "table": "singulares",
+    "cmd": "INSERT",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "name": "legado_sem_update",
+    "table": "singulares",
+    "cmd": "UPDATE",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "name": "legado_sem_delete",
+    "table": "singulares",
+    "cmd": "DELETE",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
    },
    {
     "name": "Users can upload own personalization images",
@@ -43393,26 +43475,6 @@
      "vault"
     ]
    },
-   "rotate_quote_approval_evidence_key": {
-    "args": "p_vault_secret_name text",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_id uuid; v_secret text; BEGIN IF p_vault_secret_name !~ '^quote_approval_evidence_hmac_v[0-9]+$' THEN RAISE EXCEPTION 'Nome de versão de chave inválido.' USING ERRCODE='22023'; END IF; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name=p_vault_secret_name ORDER BY updated_at DESC LIMIT 1; IF v_secret IS NULL OR length(v_secret)<32 THEN RAISE EXCEPTION 'A nova chave não existe no Vault ou é curta.' USING ERRCODE='55000'; END IF; LOCK TABLE public.quote_approval_evidence_keys IN EXCLUSIVE MODE; IF EXISTS (SELECT 1 FROM public.quote_approval_evidence_keys WHERE vault_secret_name=p_vault_secret_name) THEN RAISE EXCEPTION 'Esta versão de chave já foi registrad …",
-    "raises": [
-     "Nome de versão de chave inválido.",
-     "A nova chave não existe no Vault ou é curta.",
-     "Esta versão de chave já foi registrada."
-    ],
-    "tables": [
-     "quote_approval_evidence_keys",
-     "v_id",
-     "v_secret",
-     "vault"
-    ]
-   },
    "mark_overdue_sicoob_payments": {
     "args": "",
     "returns": "integer",
@@ -46449,6 +46511,67 @@
      "v_item_snapshot",
      "v_order_status",
      "v_version"
+    ]
+   },
+   "rotate_quote_approval_evidence_key": {
+    "args": "p_vault_secret_name text, p_origem text DEFAULT 'manual'",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_secret text; BEGIN IF p_vault_secret_name !~ '^quote_approval_evidence_hmac_v[0-9]+$' THEN RAISE EXCEPTION 'Nome de versão de chave inválido.' USING ERRCODE='22023'; END IF; IF p_origem NOT IN ('manual', 'cron') THEN RAISE EXCEPTION 'Origem de rotação inválida.' USING ERRCODE='22023'; END IF; IF p_origem = 'manual' AND NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE='42501'; END IF; IF p_origem = 'cron' AND current_user NOT IN ('postgres','service_role','supabase_admin') THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE='42501'; END IF; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name=p_vault_secret_name OR …",
+    "raises": [
+     "Nome de versão de chave inválido.",
+     "Origem de rotação inválida.",
+     "acesso negado",
+     "acesso negado",
+     "A nova chave não existe no Vault ou é curta.",
+     "Esta versão de chave já foi registrada."
+    ],
+    "tables": [
+     "quote_approval_evidence_key_rotations",
+     "quote_approval_evidence_keys",
+     "v_id",
+     "v_secret",
+     "vault"
+    ]
+   },
+   "verificar_evidencia_aprovacao": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_atual record; v_ultima timestamptz; v_assinados bigint; v_ultimo_assinado timestamptz; v_dias integer; BEGIN IF NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE='42501'; END IF; SELECT k.id, k.vault_secret_name, k.activated_at, (v.id IS NOT NULL) AS segredo_existe, COALESCE(length(v.decrypted_secret), 0) AS tamanho_segredo INTO v_atual FROM public.quote_approval_evidence_keys k LEFT JOIN vault.decrypted_secrets v ON v.name = k.vault_secret_name WHERE k.is_active LIMIT 1; SELECT max(r.rotated_at) INTO v_ultima FROM public.quote_approval_evidence_key_rotations r; SELECT count(*), max(COALESCE(t.signed_at, t.responded_at)) INTO v_assinados, v_ultimo_a …",
+    "raises": [
+     "acesso negado"
+    ],
+    "tables": [
+     "quote_approval_evidence_key_rotations",
+     "quote_approval_evidence_keys",
+     "quote_approval_tokens",
+     "v_assinados",
+     "v_atual",
+     "v_ultima",
+     "vault"
+    ]
+   },
+   "checar_rotacao_chave_evidencia": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _atual record; _proxima text; _dias integer; _rotacionada uuid; BEGIN SELECT k.vault_secret_name, k.activated_at INTO _atual FROM public.quote_approval_evidence_keys k WHERE k.is_active LIMIT 1; IF _atual.vault_secret_name IS NULL THEN RETURN jsonb_build_object('acao', 'nenhuma', 'motivo', 'sem chave ativa'); END IF; _dias := floor(extract(epoch FROM (clock_timestamp() - _atual.activated_at)) / 86400)::integer; IF _dias < 180 THEN RETURN jsonb_build_object('acao', 'nenhuma', 'dias_ativa', _dias); END IF; SELECT v.name INTO _proxima FROM vault.decrypted_secrets v WHERE v.name ~ '^quote_approval_evidence_hmac_v[0-9]+$' AND length(v.decrypted_secret) >= 32 AND NOT EXISTS (SELECT 1 FROM …",
+    "raises": [],
+    "tables": [
+     "_atual",
+     "_proxima",
+     "quote_approval_evidence_keys",
+     "vault"
     ]
    },
    "tg_quote_respects_pa_alcada": {
@@ -52143,6 +52266,14 @@
     "unique": true,
     "where": "",
     "src": "supabase/migrations/20261213170000_plb18_arte_por_item.sql"
+   },
+   {
+    "name": "quote_approval_evidence_key_rotations_key_idx",
+    "table": "quote_approval_evidence_key_rotations",
+    "columns": "key_id, rotated_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
    }
   ],
   "cron_jobs": [
@@ -53009,6 +53140,7 @@
    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
+   "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
    "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
    "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
    "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
@@ -53324,7 +53456,8 @@
    "sicoob_order_item_destinations": "enabled",
    "pre_login_ip_checks": "enabled",
    "sicoob_order_comments": "enabled",
-   "sicoob_order_item_incident_outcomes": "enabled"
+   "sicoob_order_item_incident_outcomes": "enabled",
+   "quote_approval_evidence_key_rotations": "enabled"
   },
   "grants": [
    {
@@ -62562,6 +62695,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "quote_approval_evidence_key_rotations",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "quote_approval_evidence_key_rotations",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "checar_rotacao_chave_evidencia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "singulares",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "pa_singularidades",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "pontos_atendimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "generate_secure_token",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -62773,21 +63034,6 @@
     "function": "prevent_critical_deletion",
     "msg": "Registros históricos não podem ser removidos por usuários não-administradores.",
     "src": "supabase/migrations/20260503210856_c31b8c3b-7810-4295-b4ec-89988b27b0b4.sql"
-   },
-   {
-    "function": "rotate_quote_approval_evidence_key",
-    "msg": "Nome de versão de chave inválido.",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql"
-   },
-   {
-    "function": "rotate_quote_approval_evidence_key",
-    "msg": "A nova chave não existe no Vault ou é curta.",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql"
-   },
-   {
-    "function": "rotate_quote_approval_evidence_key",
-    "msg": "Esta versão de chave já foi registrada.",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql"
    },
    {
     "function": "reconcile_sicoob_approval_delivery",
@@ -63123,6 +63369,41 @@
     "function": "quote_campaign_ativa",
     "msg": "Campanha % está % e não aceita novos orçamentos.",
     "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "Nome de versão de chave inválido.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "Origem de rotação inválida.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "A nova chave não existe no Vault ou é curta.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "Esta versão de chave já foi registrada.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "verificar_evidencia_aprovacao",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -63847,6 +64128,7 @@
    "table:quote_items": "Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe.",
    "table:sicoob_order_item_incident_outcomes": "PLB-27: desfecho da ocorrencia por item do pedido (reposicao, coleta, credito, reembolso ou sem acao).",
    "column:sicoob_order_item_incident_outcomes.valor_afetado": "Valor do item proporcional a quantidade afetada. Nao altera sicoob_orders.total_amount: pedido confirmado tem verba consumida e total congelado.",
+   "table:quote_approval_evidence_key_rotations": "DB-12: histórico de rotação da chave HMAC que assina a evidência de aceite. A chave ativa é a única com is_active em quote_approval_evidence_keys.",
    "column:notification_channels.provider_name": "Provedor do canal: resend (email), webpush (push), zapp_web_v2 (whatsapp), twilio (sms, sem entrega)."
   },
   "types_file": "src/integrations/supabase/types.ts"
@@ -70171,6 +70453,13 @@
     "file": "src/routes/config/admin.ts"
    },
    {
+    "path": "/admin/evidencia-aceite",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/external-db",
     "component": "lazyWithRetry",
     "guard": "",
@@ -73669,6 +73958,14 @@
     "file": "src/hooks/useQuoteComments.ts"
    },
    {
+    "name": "useEvidenciaAprovacao",
+    "file": "src/hooks/useQuoteEvidence.ts"
+   },
+   {
+    "name": "useRotacionarChaveEvidencia",
+    "file": "src/hooks/useQuoteEvidence.ts"
+   },
+   {
     "name": "useQuoteFunnel",
     "file": "src/hooks/useQuoteFunnel.ts"
    },
@@ -74677,7 +74974,7 @@
   {
    "module": "scripts",
    "files": 192,
-   "lines": 45737,
+   "lines": 45741,
    "tables": [
     "a",
     "admin_audit_log",
@@ -74913,7 +75210,7 @@
   {
    "module": "src/components",
    "files": 1203,
-   "lines": 182724,
+   "lines": 182730,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75266,8 +75563,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 351,
-   "lines": 53521,
+   "files": 352,
+   "lines": 53607,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -75547,7 +75844,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14461,
+   "lines": 14465,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -75572,7 +75869,7 @@
   {
    "module": "src/lib",
    "files": 197,
-   "lines": 25643,
+   "lines": 25644,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -75740,8 +76037,8 @@
   },
   {
    "module": "src/pages",
-   "files": 219,
-   "lines": 59050,
+   "files": 220,
+   "lines": 59283,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -75977,7 +76274,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 621,
+   "lines": 625,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -76703,8 +77000,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 737,
-   "lines": 71879,
+   "files": 738,
+   "lines": 72128,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -76821,8 +77118,8 @@
   },
   {
    "module": "tests",
-   "files": 1016,
-   "lines": 122166,
+   "files": 1017,
+   "lines": 122280,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -83260,6 +83557,9 @@
    "revoke_sicoob_user_access": [
     "src/pages/sicoob/SicoobInvitationsPage.tsx"
    ],
+   "rotate_quote_approval_evidence_key": [
+    "src/hooks/useQuoteEvidence.ts"
+   ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -83345,6 +83645,9 @@
    "verificar_acesso_por_ip": [
     "supabase/functions/pre-login-ip-check/index.ts",
     "supabase/functions/validate-access/index.ts"
+   ],
+   "verificar_evidencia_aprovacao": [
+    "src/hooks/useQuoteEvidence.ts"
    ],
    "verify_step_up_otp": [
     "supabase/functions/step-up-verify/index.ts"
@@ -84199,6 +84502,7 @@
    "product_group_location_techniques",
    "product_group_locations",
    "product_novelties",
+   "quote_approval_evidence_key_rotations",
    "quote_approval_evidence_keys",
    "quote_number_counters",
    "quote_price_attestations",
@@ -91253,6 +91557,14 @@
    {
     "file": "src/pages/admin/AdminEstruturaLegadaPage.tsx",
     "msg": ">\n      <AlertTitle>Não foi possível carregar a reconciliação</AlertTitle>\n      <AlertDescription className="
+   },
+   {
+    "file": "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
+    "msg": ">\n          <AlertTitle>Não foi possível consultar a chave</AlertTitle>\n          <AlertDescription>\n            {error instanceof Error ? error.message : "
    },
    {
     "file": "src/pages/admin/AdminExternalDbPage.tsx",
@@ -108466,6 +108778,41 @@
     "rule": "CONSTRAINT sicoob_item_incident_outcomes_uma_por_par UNIQUE (incident_id, order_item_id)"
    },
    {
+    "table": "quote_approval_evidence_key_rotations",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "quote_approval_evidence_key_rotations",
+    "column": "key_id",
+    "rule": "obrigatório; FK → quote_approval_evidence_keys.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "quote_approval_evidence_key_rotations",
+    "column": "vault_secret_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "quote_approval_evidence_key_rotations",
+    "column": "rotated_by",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "quote_approval_evidence_key_rotations",
+    "column": "rotated_at",
+    "rule": "default clock_timestamp()"
+   },
+   {
+    "table": "quote_approval_evidence_key_rotations",
+    "column": "origem",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "quote_approval_evidence_key_rotations",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT quote_approval_evidence_key_rotations_origem_check CHECK ( (origem IN ('manual', 'cron')) AND ((origem = 'manual' AND rotated_by IS NOT NULL) OR (origem = 'cron')) )"
+   },
+   {
     "table": "t_ids",
     "column": "nome",
     "rule": "PK"
@@ -119896,6 +120243,12 @@
    {
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
     "value": "authenticated",
     "kind": "escreve"
    },
@@ -127592,6 +127945,12 @@
     "name": "canPersistQuoteVersion",
     "params": "isEditMode: boolean, expectedRowVersion: number | null",
     "body": "if (!isEditMode || expectedRowVersion !== null) return true; toast.error( 'Não foi possível confirmar a versão do orçamento. Recarregue a página antes de salvar.', ); return false;"
+   },
+   {
+    "file": "src/hooks/useQuoteEvidence.ts",
+    "name": "validarNomeDaVersao",
+    "params": "nome: string",
+    "body": "const limpo = nome.trim(); if (!limpo) return \"Informe o nome do segredo criado no Vault.\"; if (!PADRAO_CHAVE_EVIDENCIA.test(limpo)) { return \"Use o padrão quote_approval_evidence_hmac_vN, por exemplo quote_approval_evidence_hmac_v2.\"; } return null;"
    },
    {
     "file": "src/hooks/useQuoteTemplates.ts",
@@ -159862,6 +160221,70 @@
     "name": "continua aceitando os valores válidos da meta"
    },
    {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "DB-12 — histórico de rotação"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "cria a tabela com FK para as chaves e origem auditável"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "nega tudo para anon/authenticated e concede SELECT só a service_role"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "DB-12 — rotação"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "remove a versão de 1 argumento antes de criar a de 2, com default"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "registra a rotação dentro da mesma transação da troca"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "manual exige is_admin e cron não roda como authenticated"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "exige a versão no padrão vN e segredo com 32+ caracteres no Vault"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "DB-12 — diagnóstico e cron"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "verificar_evidencia_aprovacao é admin-only e usa colunas que existem"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "agenda a checagem diária pela função de cron"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "só rotaciona pelo cron quando há versão pronta no Vault"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "SIC-006 — escrita travada nas tabelas legadas"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "%s perde INSERT/UPDATE/DELETE de authenticated"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "a policy de admin some e três policies restritivas fecham a escrita"
+   },
+   {
+    "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+    "name": "não toca em dado nem derruba tabela"
+   },
+   {
     "file": "tests/migrations/db25-realtime-quote-items.test.ts",
     "name": "DB-25 — publicação de quote_items no Realtime"
    },
@@ -176474,16 +176897,6 @@
     "src": "supabase/migrations/20260522200433_ee407c31-c9af-469b-9490-6729f7d75583.sql"
    },
    {
-    "name": "Admins can manage singulares",
-    "table": "singulares",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)",
-    "check": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)",
-    "src": "supabase/migrations/20260522200433_ee407c31-c9af-469b-9490-6729f7d75583.sql"
-   },
-   {
     "name": "Admins can view telemetry",
     "table": "telemetry_logs",
     "cmd": "SELECT",
@@ -178392,6 +178805,46 @@
     "using": "",
     "check": "email IS NOT NULL AND email ~ '^[^[:space:]@<>]+@[^[:space:]@<>]+\\.[^[:space:]@<>]+$' AND length(email) <= 254 AND is_active IS DISTINCT FROM false",
     "src": "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql"
+   },
+   {
+    "name": "deny_non_service_role",
+    "table": "quote_approval_evidence_key_rotations",
+    "cmd": "ALL",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "name": "legado_somente_leitura",
+    "table": "singulares",
+    "cmd": "INSERT",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "name": "legado_sem_update",
+    "table": "singulares",
+    "cmd": "UPDATE",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "name": "legado_sem_delete",
+    "table": "singulares",
+    "cmd": "DELETE",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
    },
    {
     "name": "Users can upload own personalization images",
@@ -184645,26 +185098,6 @@
      "vault"
     ]
    },
-   "rotate_quote_approval_evidence_key": {
-    "args": "p_vault_secret_name text",
-    "returns": "uuid",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_id uuid; v_secret text; BEGIN IF p_vault_secret_name !~ '^quote_approval_evidence_hmac_v[0-9]+$' THEN RAISE EXCEPTION 'Nome de versão de chave inválido.' USING ERRCODE='22023'; END IF; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name=p_vault_secret_name ORDER BY updated_at DESC LIMIT 1; IF v_secret IS NULL OR length(v_secret)<32 THEN RAISE EXCEPTION 'A nova chave não existe no Vault ou é curta.' USING ERRCODE='55000'; END IF; LOCK TABLE public.quote_approval_evidence_keys IN EXCLUSIVE MODE; IF EXISTS (SELECT 1 FROM public.quote_approval_evidence_keys WHERE vault_secret_name=p_vault_secret_name) THEN RAISE EXCEPTION 'Esta versão de chave já foi registrad …",
-    "raises": [
-     "Nome de versão de chave inválido.",
-     "A nova chave não existe no Vault ou é curta.",
-     "Esta versão de chave já foi registrada."
-    ],
-    "tables": [
-     "quote_approval_evidence_keys",
-     "v_id",
-     "v_secret",
-     "vault"
-    ]
-   },
    "mark_overdue_sicoob_payments": {
     "args": "",
     "returns": "integer",
@@ -187703,6 +188136,67 @@
      "v_version"
     ]
    },
+   "rotate_quote_approval_evidence_key": {
+    "args": "p_vault_secret_name text, p_origem text DEFAULT 'manual'",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_secret text; BEGIN IF p_vault_secret_name !~ '^quote_approval_evidence_hmac_v[0-9]+$' THEN RAISE EXCEPTION 'Nome de versão de chave inválido.' USING ERRCODE='22023'; END IF; IF p_origem NOT IN ('manual', 'cron') THEN RAISE EXCEPTION 'Origem de rotação inválida.' USING ERRCODE='22023'; END IF; IF p_origem = 'manual' AND NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE='42501'; END IF; IF p_origem = 'cron' AND current_user NOT IN ('postgres','service_role','supabase_admin') THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE='42501'; END IF; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name=p_vault_secret_name OR …",
+    "raises": [
+     "Nome de versão de chave inválido.",
+     "Origem de rotação inválida.",
+     "acesso negado",
+     "acesso negado",
+     "A nova chave não existe no Vault ou é curta.",
+     "Esta versão de chave já foi registrada."
+    ],
+    "tables": [
+     "quote_approval_evidence_key_rotations",
+     "quote_approval_evidence_keys",
+     "v_id",
+     "v_secret",
+     "vault"
+    ]
+   },
+   "verificar_evidencia_aprovacao": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_atual record; v_ultima timestamptz; v_assinados bigint; v_ultimo_assinado timestamptz; v_dias integer; BEGIN IF NOT public.is_admin(auth.uid()) THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE='42501'; END IF; SELECT k.id, k.vault_secret_name, k.activated_at, (v.id IS NOT NULL) AS segredo_existe, COALESCE(length(v.decrypted_secret), 0) AS tamanho_segredo INTO v_atual FROM public.quote_approval_evidence_keys k LEFT JOIN vault.decrypted_secrets v ON v.name = k.vault_secret_name WHERE k.is_active LIMIT 1; SELECT max(r.rotated_at) INTO v_ultima FROM public.quote_approval_evidence_key_rotations r; SELECT count(*), max(COALESCE(t.signed_at, t.responded_at)) INTO v_assinados, v_ultimo_a …",
+    "raises": [
+     "acesso negado"
+    ],
+    "tables": [
+     "quote_approval_evidence_key_rotations",
+     "quote_approval_evidence_keys",
+     "quote_approval_tokens",
+     "v_assinados",
+     "v_atual",
+     "v_ultima",
+     "vault"
+    ]
+   },
+   "checar_rotacao_chave_evidencia": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE _atual record; _proxima text; _dias integer; _rotacionada uuid; BEGIN SELECT k.vault_secret_name, k.activated_at INTO _atual FROM public.quote_approval_evidence_keys k WHERE k.is_active LIMIT 1; IF _atual.vault_secret_name IS NULL THEN RETURN jsonb_build_object('acao', 'nenhuma', 'motivo', 'sem chave ativa'); END IF; _dias := floor(extract(epoch FROM (clock_timestamp() - _atual.activated_at)) / 86400)::integer; IF _dias < 180 THEN RETURN jsonb_build_object('acao', 'nenhuma', 'dias_ativa', _dias); END IF; SELECT v.name INTO _proxima FROM vault.decrypted_secrets v WHERE v.name ~ '^quote_approval_evidence_hmac_v[0-9]+$' AND length(v.decrypted_secret) >= 32 AND NOT EXISTS (SELECT 1 FROM …",
+    "raises": [],
+    "tables": [
+     "_atual",
+     "_proxima",
+     "quote_approval_evidence_keys",
+     "vault"
+    ]
+   },
    "tg_quote_respects_pa_alcada": {
     "args": "",
     "returns": "trigger",
@@ -188122,21 +188616,6 @@
     "src": "supabase/migrations/20260503210856_c31b8c3b-7810-4295-b4ec-89988b27b0b4.sql"
    },
    {
-    "function": "rotate_quote_approval_evidence_key",
-    "msg": "Nome de versão de chave inválido.",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql"
-   },
-   {
-    "function": "rotate_quote_approval_evidence_key",
-    "msg": "A nova chave não existe no Vault ou é curta.",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql"
-   },
-   {
-    "function": "rotate_quote_approval_evidence_key",
-    "msg": "Esta versão de chave já foi registrada.",
-    "src": "supabase/migrations/20260922225000_secure_public_quote_approval.sql"
-   },
-   {
     "function": "reconcile_sicoob_approval_delivery",
     "msg": "Reconciliação inválida.",
     "src": "supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql"
@@ -188470,6 +188949,41 @@
     "function": "quote_campaign_ativa",
     "msg": "Campanha % está % e não aceita novos orçamentos.",
     "src": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "Nome de versão de chave inválido.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "Origem de rotação inválida.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "A nova chave não existe no Vault ou é curta.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "rotate_quote_approval_evidence_key",
+    "msg": "Esta versão de chave já foi registrada.",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "verificar_evidencia_aprovacao",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -196274,6 +196788,21 @@
      "authenticated: public.is_dev(auth.uid())"
     ]
    },
+   "quote_approval_evidence_key_rotations": {
+    "rls": "enabled",
+    "SELECT": [
+     "PUBLIC: false"
+    ],
+    "INSERT": [
+     "PUBLIC: false"
+    ],
+    "UPDATE": [
+     "PUBLIC: false"
+    ],
+    "DELETE": [
+     "PUBLIC: false"
+    ]
+   },
    "quote_approval_evidence_keys": {
     "rls": "enabled",
     "SELECT": [
@@ -197244,17 +197773,15 @@
    },
    "singulares": {
     "rls": "enabled",
-    "SELECT": [
-     "authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)"
-    ],
+    "SELECT": [],
     "INSERT": [
-     "authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)"
+     "PUBLIC: false"
     ],
     "UPDATE": [
-     "authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)"
+     "PUBLIC: false"
     ],
     "DELETE": [
-     "authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)"
+     "PUBLIC: false"
     ]
    },
    "step_up_audit_log": {
@@ -198150,6 +198677,7 @@
    "supabase/migrations/20261213130000_plb27_baixa_ocorrencia_por_item.sql",
    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
+   "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
    "supabase/migrations/20261218170000_f01_verba_move_order_sem_cliente.sql",
    "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
    "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
@@ -198168,6 +198696,7 @@
    "tests/edge-functions/qa-block-monitor.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/edge-functions/sync-quote-bitrix.test.ts",
+   "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
    "tests/migrations/db25-realtime-quote-items.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
@@ -198274,6 +198803,7 @@
    "can_view_connections",
    "can_view_telemetry",
    "capture_sicoob_order_approval_policy",
+   "checar_rotacao_chave_evidencia",
    "check_ai_quota",
    "check_budget_availability",
    "check_hardening_status",
@@ -198643,6 +199173,7 @@
    "validate_sicoob_order_document",
    "validate_status_fields",
    "verificar_acesso_por_ip",
+   "verificar_evidencia_aprovacao",
    "verify_quote_approval_signature",
    "verify_step_up_otp"
   ],
@@ -207926,6 +208457,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "quote_approval_evidence_key_rotations",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "quote_approval_evidence_key_rotations",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rotate_quote_approval_evidence_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_evidencia_aprovacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "checar_rotacao_chave_evidencia",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "singulares",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "pa_singularidades",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "pontos_atendimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "generate_secure_token",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -209495,6 +210154,7 @@
    "sicoob_order_item_incident_outcomes": [
     "created_at"
    ],
+   "quote_approval_evidence_key_rotations": [],
    "t_ids": [],
    "admin_audit_log_default": [
     "created_at"
@@ -211976,7 +212636,7 @@
    "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "284/321 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_item_personalizations` …",
+   "284/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_item_personalizations` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -217083,7 +217743,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2639,
+   "lines": 2643,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -232648,7 +233308,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 868,
+   "lines": 874,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -248552,6 +249212,34 @@
     "500"
    ]
   },
+  "src/hooks/useQuoteEvidence.ts": {
+   "path": "src/hooks/useQuoteEvidence.ts",
+   "lines": 86,
+   "exports": [
+    "const PADRAO_CHAVE_EVIDENCIA",
+    "interface ChaveEvidenciaAtiva",
+    "interface EvidenciaAprovacao",
+    "function useEvidenciaAprovacao",
+    "function useRotacionarChaveEvidencia",
+    "function validarNomeDaVersao"
+   ],
+   "rpc": [
+    "rotate_quote_approval_evidence_key",
+    "verificar_evidencia_aprovacao"
+   ],
+   "doc": "useQuoteEvidence — estado da chave HMAC que assina a evidência de aceite da aprovação pública (DB-12). A chave vive no Vault e a tabela `quote_approval_evidence_keys` guarda só o nome do segredo. `verificar_evidencia_aprovacao()` devolve idade, validade do segredo e uso recente; `rotate_quote_approv …",
+   "hooks": [
+    "useEvidenciaAprovacao",
+    "useRotacionarChaveEvidencia"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarNomeDaVersao",
+     "params": "nome: string",
+     "body": "const limpo = nome.trim(); if (!limpo) return \"Informe o nome do segredo criado no Vault.\"; if (!PADRAO_CHAVE_EVIDENCIA.test(limpo)) { return \"Use o padrão quote_approval_evidence_hmac_vN, por exemplo quote_approval_evidence_hmac_v2.\"; } return null;"
+    }
+   ]
+  },
   "src/hooks/useQuoteFunnel.ts": {
    "path": "src/hooks/useQuoteFunnel.ts",
    "lines": 70,
@@ -254517,7 +255205,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14350,
+   "lines": 14354,
    "exports": [
     "type Json",
     "type Database",
@@ -258936,7 +259624,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 269,
+   "lines": 270,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -259329,6 +260017,11 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -262844,6 +263537,17 @@
    "errors": [
     ";\nimport { Badge } from ",
     ">\n      <AlertTitle>Não foi possível carregar a reconciliação</AlertTitle>\n      <AlertDescription className="
+   ]
+  },
+  "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx": {
+   "path": "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
+   "lines": 233,
+   "exports": [
+    "function AdminEvidenciaAprovacaoPage"
+   ],
+   "errors": [
+    ";\nimport { Badge } from ",
+    ">\n          <AlertTitle>Não foi possível consultar a chave</AlertTitle>\n          <AlertDescription>\n            {error instanceof Error ? error.message : "
    ]
   },
   "src/pages/admin/AdminExternalDbPage.tsx": {
@@ -267248,7 +267952,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 150,
+   "lines": 154,
    "exports": [
     "const adminRoutes"
    ],
@@ -267333,6 +268037,12 @@
     },
     {
      "path": "/admin/estrutura-legada",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/evidencia-aceite",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -287907,6 +288617,11 @@
    "path": "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
    "lines": 35
   },
+  "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql": {
+   "path": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+   "lines": 249,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql": {
    "path": "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
    "lines": 26
@@ -301317,6 +302032,30 @@
     "http_req_failed: ['rate<0.01'], // Error rate below 1%"
    ]
   },
+  "tests/migrations/db12-rotacao-chave-evidencia.test.ts": {
+   "path": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "DB-12 — histórico de rotação",
+    "cria a tabela com FK para as chaves e origem auditável",
+    "nega tudo para anon/authenticated e concede SELECT só a service_role",
+    "DB-12 — rotação",
+    "remove a versão de 1 argumento antes de criar a de 2, com default",
+    "registra a rotação dentro da mesma transação da troca",
+    "manual exige is_admin e cron não roda como authenticated",
+    "exige a versão no padrão vN e segredo com 32+ caracteres no Vault",
+    "DB-12 — diagnóstico e cron",
+    "verificar_evidencia_aprovacao é admin-only e usa colunas que existem",
+    "agenda a checagem diária pela função de cron",
+    "só rotaciona pelo cron quando há versão pronta no Vault",
+    "SIC-006 — escrita travada nas tabelas legadas",
+    "%s perde INSERT/UPDATE/DELETE de authenticated",
+    "a policy de admin some e três policies restritivas fecham a escrita",
+    "não toca em dado nem derruba tabela"
+   ],
+   "uses_service_role": true
+  },
   "tests/migrations/db25-realtime-quote-items.test.ts": {
    "path": "tests/migrations/db25-realtime-quote-items.test.ts",
    "lines": 88,
@@ -307195,10 +307934,33 @@
   }
  },
  "git": {
-  "sha": "3af75457cd596c9ec6f09813ae4a07f951d6a1a5",
+  "sha": "0510af4f38b87c883e9fa697a945024ee5fe9804",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0510af4",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)",
+    "files": [
+     "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md",
+     "docs/ROUTES.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/DB-12-evid-ncia-de-aprova-o-p-blica-verifica-o-e-rota-.md",
+     "docs/pendencias/SIC-006-tabelas-de-hierarquia-duplicadas-sem-decis-o.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/hooks/useQuoteEvidence.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
+     "src/routes/config/admin.ts",
+     "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+     "tests/migrations/db12-rotacao-chave-evidencia.test.ts"
+    ]
+   },
    {
     "sha": "3af7545",
     "date": "2026-12-15",
@@ -307685,24 +308447,15 @@
      "src/services/sicoob/campaignService.ts",
      "src/services/sicoob/orderDistributionService.ts"
     ]
-   },
-   {
-    "sha": "f35419a",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-    "files": [
-     "docs/pendencias/ADM-28-painel-omnichannel-m-trica-fixa-e-filas-que-nunc.md",
-     "docs/pendencias/EDG-27-alerta-de-novo-dispositivo-sem-e-mail-e-sem-aute.md",
-     "docs/pendencias/PLA-T041-identidade-e-recupera-o-de-rascunhos.md",
-     "docs/pendencias/PLA-T042-formato-reten-o-e-concorr-ncia-entre-abas.md",
-     "docs/pendencias/PLC-59-rascunho-autom-tico-do-or-amento-sem-controle-en.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    8
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
     7
    ],
    [
@@ -307710,12 +308463,20 @@
     6
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    6
-   ],
-   [
     "package.json",
     3
+   ],
+   [
+    "docs/ROUTES.md",
+    2
+   ],
+   [
+    "src/lib/rbac/route-matrix.ts",
+    2
+   ],
+   [
+    "src/routes/config/admin.ts",
+    2
    ],
    [
     "inventario/estado/rotas.json",
@@ -307766,19 +308527,7 @@
     2
    ],
    [
-    "docs/RECUPERACAO/db25-realtime-quote-items-2026-12-16.md",
-    1
-   ],
-   [
-    "scripts/qa/check-realtime-coverage.mjs",
-    1
-   ],
-   [
-    "scripts/qa/realtime-publication.json",
-    1
-   ],
-   [
-    "src/components/admin/security/HardeningHealthCard.tsx",
+    "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md",
     1
    ]
   ]

@@ -9849,6 +9849,10 @@
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useQuoteEvidence.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/useQuoteFunnel.ts": [
    "src/hooks/quotes/useQuotes.ts"
   ],
@@ -11867,6 +11871,17 @@
    "src/components/ui/table.tsx",
    "src/hooks/useEstruturaLegada.ts"
   ],
+  "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useQuoteEvidence.ts"
+  ],
   "src/pages/admin/AdminExternalDbPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
@@ -13145,6 +13160,7 @@
    "src/pages/admin/AdminCentraisPage.tsx",
    "src/pages/admin/AdminCooperativasPage.tsx",
    "src/pages/admin/AdminEstruturaLegadaPage.tsx",
+   "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
    "src/pages/admin/AdminNewsletterPage.tsx",
    "src/pages/admin/AdminNotificacoesPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",

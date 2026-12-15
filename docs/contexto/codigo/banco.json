@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 737,
+ "migrations": 738,
  "seeds": [],
  "avisos": [
   "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -164,6 +164,7 @@
   "can_view_connections",
   "can_view_telemetry",
   "capture_sicoob_order_approval_policy",
+  "checar_rotacao_chave_evidencia",
   "check_ai_quota",
   "check_budget_availability",
   "check_fulfillment_transition",
@@ -585,6 +586,7 @@
   "validate_sicoob_order_document",
   "validate_status_fields",
   "verificar_acesso_por_ip",
+  "verificar_evidencia_aprovacao",
   "verify_quote_approval_signature",
   "verify_step_up_otp",
   "webhook_configs_limite_de_destinos"
@@ -2175,6 +2177,11 @@
    "nome": "prune-cron-job-run-details",
    "agenda": "17 3 * * *",
    "migration": "20261127190000_prune_cron_job_run_details.sql"
+  },
+  {
+   "nome": "quote-approval-evidence-key-rotation",
+   "agenda": "15 5 * * *",
+   "migration": "20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
   },
   {
    "nome": "scheduled-reports-worker",
@@ -28775,6 +28782,78 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "quote_approval_evidence_key_rotations": {
+   "colunas": {
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "key_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "quote_approval_evidence_keys"
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rotated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "clock_timestamp()",
+     "ref": null
+    },
+    "rotated_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "vault_secret_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "deny_non_service_role",
+     "comando": "all",
+     "para": "PUBLIC",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "quote_approval_evidence_key_rotations_key_idx",
+     "colunas": "key_id, rotated_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "key_id->quote_approval_evidence_keys",
+    "rotated_by->auth"
+   ],
+   "criada_em": "20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "quote_approval_evidence_keys": {
    "colunas": {
     "activated_at": {
@@ -39489,10 +39568,22 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can manage singulares",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
+     "nome": "legado_sem_delete",
+     "comando": "delete",
+     "para": "PUBLIC",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "legado_sem_update",
+     "comando": "update",
+     "para": "PUBLIC",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "legado_somente_leitura",
+     "comando": "insert",
+     "para": "PUBLIC",
+     "tipo": "restrictive"
     }
    ],
    "indices": [],
@@ -44483,6 +44574,11 @@
    "usada_em": 1
   },
   {
+   "nome": "rotate_quote_approval_evidence_key",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "salvar_verba_pa",
    "definida": true,
    "usada_em": 2
@@ -44601,6 +44697,11 @@
    "nome": "verificar_acesso_por_ip",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "verificar_evidencia_aprovacao",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "verify_step_up_otp",

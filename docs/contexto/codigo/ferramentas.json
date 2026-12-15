@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3503)",
-   "Markdown (1007)",
-   "SQL (833)",
+   "TypeScript (3506)",
+   "Markdown (1008)",
+   "SQL (834)",
    "JSON (301)",
    "JavaScript (205)",
    "Python (76)",
@@ -1345,7 +1345,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 183
+   "linhas": 184
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -1468,7 +1468,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 22
+   "arquivos_md": 23
   },
   {
    "pasta": "docs/pesquisa",
@@ -2301,7 +2301,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 97
+    "ocorrencias": 98
    },
    {
     "papel": "status",
@@ -2632,6 +2632,7 @@
    "/*",
    "/*",
    "/403",
+   "/admin/evidencia-aceite",
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1278,
+ "total": 1279,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 55,
-  "unit": 1039
+  "unit": 1040
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 992
+   "arquivos": 993
   },
   {
    "padrao": "e2e/",
@@ -8634,6 +8634,13 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [],
+   "casos": 12
+  },
+  {
    "arquivo": "tests/migrations/db25-realtime-quote-items.test.ts",
    "tipo": "unit",
    "linhas": 88,
@@ -12133,6 +12140,7 @@
    "src/pages/admin/AdminCategoriesPage.tsx",
    "src/pages/admin/AdminConexoesPage.tsx",
    "src/pages/admin/AdminCooperativasPage.tsx",
+   "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
    "src/pages/admin/AdminExternalDbPage.tsx",
    "src/pages/admin/AdminMigracaoPapeisPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
@@ -12372,6 +12380,7 @@
    "src/hooks/usePullToRefresh.ts",
    "src/hooks/usePushNotifications.tsx",
    "src/hooks/useQuoteComments.ts",
+   "src/hooks/useQuoteEvidence.ts",
    "src/hooks/useRamoAtividade.ts",
    "src/hooks/useRamoAtividadeFilho.ts",
    "src/hooks/useRamoAtividadeFilter.ts",

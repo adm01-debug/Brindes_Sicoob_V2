@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3af75457cd` · branch `main` · 2026-12-15 12:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0510af4f38` · branch `main` · 2026-12-15 12:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
-| … +605 linhas — lista completa em `context.json` | | | | | | |
+| … +608 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `seller_achievements` | `earned_at` | default now() |
 | `seller_achievements` | `(tabela)` | UNIQUE(user_id, achievement_id) |
 | `quote_history` | `id` | PK; default gen_random_uuid() |
-| … +2106 linhas — lista completa em `context.json` | | |
+| … +2113 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -873,9 +873,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `repair_ownership_orphans` | repair_ownership_orphans: nenhum relatório encontrado | `supabase/migrations/20260426145642_948756c0-6c4a-4be4-8757-9533bd4e291a.sql` |
 | `validate_order_status` | Invalid fulfillment status: % | `supabase/migrations/20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql` |
 | `prevent_critical_deletion` | Registros históricos não podem ser removidos por usuários não-administradores. | `supabase/migrations/20260503210856_c31b8c3b-7810-4295-b4ec-89988b27b0b4.sql` |
-| `rotate_quote_approval_evidence_key` | Nome de versão de chave inválido. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
-| `rotate_quote_approval_evidence_key` | A nova chave não existe no Vault ou é curta. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
-| `rotate_quote_approval_evidence_key` | Esta versão de chave já foi registrada. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
 | `reconcile_sicoob_approval_delivery` | Reconciliação inválida. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
 | `reconcile_sicoob_approval_delivery` | Entrega não encontrada. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
 | `reconcile_sicoob_approval_delivery` | A entrega não está disponível para reconciliação. | `supabase/migrations/20260922225300_sicoob_approval_outbox_reconciliation.sql` |
@@ -943,6 +940,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sicoob_budget_close_blockers` | Sem permissao para conferir os bloqueios da verba do PA %. | `supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql` |
 | `quote_campaign_ativa` | Campanha % não encontrada. | `supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql` |
 | `quote_campaign_ativa` | Campanha % está % e não aceita novos orçamentos. | `supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql` |
+| `rotate_quote_approval_evidence_key` | Nome de versão de chave inválido. | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
+| `rotate_quote_approval_evidence_key` | Origem de rotação inválida. | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
+| `rotate_quote_approval_evidence_key` | acesso negado | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
+| `rotate_quote_approval_evidence_key` | acesso negado | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
+| `rotate_quote_approval_evidence_key` | A nova chave não existe no Vault ou é curta. | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
+| `rotate_quote_approval_evidence_key` | Esta versão de chave já foi registrada. | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
+| `verificar_evidencia_aprovacao` | acesso negado | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/schema-baseline.sql` |
@@ -3533,6 +3537,10 @@ _nenhum item encontrado_
 - **canPersistQuoteVersion(isEditMode: boolean, expectedRowVersion: number | null)** — `src/hooks/useQuoteBuilderState.ts`
   ```
   if (!isEditMode || expectedRowVersion !== null) return true; toast.error( 'Não foi possível confirmar a versão do orçamento. Recarregue a página antes de salvar.', ); return false;
+  ```
+- **validarNomeDaVersao(nome: string)** — `src/hooks/useQuoteEvidence.ts`
+  ```
+  const limpo = nome.trim(); if (!limpo) return "Informe o nome do segredo criado no Vault."; if (!PADRAO_CHAVE_EVIDENCIA.test(limpo)) { return "Use o padrão quote_approval_evidence_hmac_vN, por exemplo quote_approval_evidence_hmac_v2."; } return null;
   ```
 - **validateTemplateItems(items: QuoteTemplateItem[])** — `src/hooks/useQuoteTemplates.ts`
   ```
@@ -6207,7 +6215,7 @@ _nenhum item encontrado_
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| … +1218 linhas — lista completa em `context.json` | |
+| … +1220 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6323,7 +6331,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9093 testes em 1049 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9109 testes em 1050 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6448,6 +6456,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/injecao-prompt-escape-de-linha.test.ts` | 16 | o mecanismo: por que a função de bloco não serve para prompt de linha · escapePromptDataBlock DEIXA o dado externo forjar linhas · escapePromptField NÃO deixa: o valor continua uma linha só · as duas escapam os delimitadores de cerca, que é o outro vetor … |
 | `tests/hooks/useAIRecommendations.test.ts` | 16 | useAIRecommendations · returns recommendations on success · exposes isFallback when the backend returned the deterministic selection · keeps isFallback false when the provider answered normally … |
 | `tests/lib/validate.test.ts` | 16 | safeParseBody · parses valid JSON · returns null for empty body · returns null for invalid JSON … |
+| `tests/migrations/db12-rotacao-chave-evidencia.test.ts` | 16 | DB-12 — histórico de rotação · cria a tabela com FK para as chaves e origem auditável · nega tudo para anon/authenticated e concede SELECT só a service_role · DB-12 — rotação … |
 | `tests/unit/fuzzing.test.ts` | 16 | Fuzz Testing — productFormSchema · Campos de texto · rejeita string gigante no nome · preserva unicode e emojis no nome … |
 | `tests/components/PriceFreshnessBadge.labels-parity.test.tsx` | 15 | PriceFreshnessBadge — paridade de rótulos com getPriceFreshness · rótulo principal sem threshold explícito (catálogo padrão) · usa  · usa singular  … |
 | `tests/components/pages/PageUtilities.test.ts` | 15 | Page Utilities - SellerCartsPage · calculates cart total correctly · handles empty cart · returns correct status colors … |
@@ -6626,8 +6635,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
 | `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
-| `tests/hooks/useSmartNavigation.test.tsx` | 9 | useSmartNavigation.goBack · fecha overlay role=%s aberto em vez de navegar · fecha conteúdo popper (select/popover) aberto em vez de navegar · tooltip aberto NÃO bloqueia a navegação … |
-| … +749 linhas — lista completa em `context.json` | | |
+| … +750 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

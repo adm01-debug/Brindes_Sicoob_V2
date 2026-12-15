@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3af75457cd596c9ec6f09813ae4a07f951d6a1a5` (2026-12-15T09:51:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0510af4f38b87c883e9fa697a945024ee5fe9804` (2026-12-15T09:53:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3503), Markdown (1007), SQL (833), JSON (301), JavaScript (205), Python (76), YAML (29), CSS (7)
+- linguagens: TypeScript (3506), Markdown (1008), SQL (834), JSON (301), JavaScript (205), Python (76), YAML (29), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6090 |
-| arquivos_codigo | 3781 |
-| linhas_codigo | 586588 |
-| rotas | 170 |
+| arquivos_total | 6095 |
+| arquivos_codigo | 3784 |
+| linhas_codigo | 587040 |
+| rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
-| itens_menu | 136 |
+| itens_menu | 137 |
 | modulos | 150 |
-| componentes | 1255 |
-| hooks | 438 |
+| componentes | 1256 |
+| hooks | 439 |
 | edge_functions | 117 |
-| tabelas | 318 |
-| migrations | 737 |
-| cron_jobs | 48 |
-| testes | 1278 |
+| tabelas | 319 |
+| migrations | 738 |
+| cron_jobs | 49 |
+| testes | 1279 |
 | workflows | 22 |
 | scripts | 136 |
-| docs_md | 1007 |
+| docs_md | 1008 |
 
 ## Onde ficam as coisas
-- telas: src/pages (147)
-- componentes: src/components (1063), src/pages (179), src/contexts (10)
-- hooks: src/hooks (325), src/components (68), src/pages (25)
+- telas: src/pages (148)
+- componentes: src/components (1063), src/pages (180), src/contexts (10)
+- hooks: src/hooks (326), src/components (68), src/pages (25)
 - servicos_logica: src/lib (197), src/services (40), src/utils (34)
-- testes: tests/ (992), e2e/ (158), outro (65)
+- testes: tests/ (993), e2e/ (158), outro (65)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -107,7 +107,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/simulator | 0 | 0 | 20 | 14 | 2 | 1 |
 | components/ui | 0 | 0 | 59 | 6 | 0 | 0 |
 | contexts | 0 | 0 | 11 | 26 | 4 | 11 |
-| hooks | 0 | 0 | 231 | 415 | 29 | 117 |
+| hooks | 0 | 0 | 232 | 417 | 29 | 117 |
 | hooks/bi | 0 | 0 | 15 | 30 | 4 | 9 |
 | hooks/catalog | 0 | 0 | 6 | 89 | 2 | 4 |
 | hooks/gravacao | 0 | 0 | 6 | 12 | 2 | 0 |
@@ -130,11 +130,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
 | pages | 48 | 86 | 71 | 440 | 40 | 127 |
-| pages/admin | 51 | 54 | 81 | 209 | 36 | 115 |
+| pages/admin | 52 | 55 | 82 | 211 | 36 | 115 |
 | pages/quotes | 0 | 1 | 1 | 6 | 5 | 9 |
 | pages/sicoob | 24 | 27 | 27 | 51 | 8 | 56 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
-| routes/config | 0 | 0 | 8 | 539 | 62 | 198 |
+| routes/config | 0 | 0 | 8 | 541 | 62 | 198 |
 | services | 0 | 0 | 12 | 7 | 9 | 19 |
 | services/sicoob | 0 | 0 | 22 | 0 | 2 | 26 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -165,6 +165,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/cooperativas` [tela] → src/pages/admin/AdminCooperativasPage.tsx (protegida)
 - `/admin/design-system/colors` [tela] → src/pages/admin/ColorDocumentationPage.tsx (protegida)
 - `/admin/estrutura-legada` [tela] → src/pages/admin/AdminEstruturaLegadaPage.tsx (protegida)
+- `/admin/evidencia-aceite` [tela] → src/pages/admin/AdminEvidenciaAprovacaoPage.tsx
 - `/admin/external-db` [tela] → src/pages/admin/AdminExternalDbPage.tsx (protegida)
 - `/admin/kit-templates` [tela] → src/pages/admin/KitTemplatesAdminPage.tsx (protegida)
 - `/admin/kit-templates/metricas` [tela] → src/pages/admin/KitTemplatesMetricsPage.tsx (protegida)
@@ -480,6 +481,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `notification-queue-dispatch` */5 * * * * (20261130210000_dispatch_notification_queue.sql)
 - `process-export-queue` * * * * * → edge process-batch-export (20260503155739_dc1cd5cb-7912-499a-847e-9c792abb6777.sql)
 - `prune-cron-job-run-details` 17 3 * * * (20261127190000_prune_cron_job_run_details.sql)
+- `quote-approval-evidence-key-rotation` 15 5 * * * (20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql)
 - `scheduled-reports-worker` */10 * * * * (20261122180000_schedule_scheduled_reports_worker.sql)
 - `sicoob-approval-outbox-monitor` */2 * * * * (20260922225500_monitor_sicoob_approval_worker.sql)
 - `sicoob-approval-outbox-retention` 23 3 * * * (20260922225300_sicoob_approval_outbox_reconciliation.sql)
@@ -511,9 +513,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, GITHUB_TOKEN, INTERNAL_FUNCTION_SECRET, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN, ZAPP_MENSAGENS_SECRET
 
 ## Permissões / papéis
-- papéis no código: alert (97), status (63), dev (50), supervisor (35), user (30), vendedor (29), admin (26), agente (18), system (17), button (13), dialog (13), group (12), list (11), listitem (11), combobox (7), img (7), authenticated (6), progressbar (6), region (6), tab (6), tablist (6), assistant (5), gerente_pa (5), gestor_compras (5), manager (5), navigation (5), public (5), radio (5), radiogroup (5), switch (5), alertdialog (4), listbox (4), anon (3), main (3), presentation (3), separator (3), agent (2), all (2), gestor_pa (2), log (2), option (2), owner (2), string (2), toolbar (2), tooltip (2), CRM (1), article (1), banner (1), complementary (1), comprador_singular (1), contentinfo (1), document (1), editor (1), gestor_singular (1), grid (1), gridcell (1), heading (1), link (1), menu (1), none (1), note (1), publico (1), seller (1), service_role (1), sup (1)
+- papéis no código: alert (98), status (63), dev (50), supervisor (35), user (30), vendedor (29), admin (26), agente (18), system (17), button (13), dialog (13), group (12), list (11), listitem (11), combobox (7), img (7), authenticated (6), progressbar (6), region (6), tab (6), tablist (6), assistant (5), gerente_pa (5), gestor_compras (5), manager (5), navigation (5), public (5), radio (5), radiogroup (5), switch (5), alertdialog (4), listbox (4), anon (3), main (3), presentation (3), separator (3), agent (2), all (2), gestor_pa (2), log (2), option (2), owner (2), string (2), toolbar (2), tooltip (2), CRM (1), article (1), banner (1), complementary (1), comprador_singular (1), contentinfo (1), document (1), editor (1), gestor_singular (1), grid (1), gridcell (1), heading (1), link (1), menu (1), none (1), note (1), publico (1), seller (1), service_role (1), sup (1)
 - enums de papel: app_role: admin|manager|vendedor|supervisor|dev|supervisor|dev|gestor_compras|gerente_pa|gestor_compras|gerente_pa|vendedor|comprador_pac|comprador_singular; org_role: owner|admin|member; role_migration_status: pending|running|completed|failed|partial|dry_run; role_migration_item_status: pending|success|failed|skipped|dry_run
-- guards: src/components/admin/telemetry/RegressionGuardrailBanner.tsx, src/components/layout/ProtectedRoute.tsx, src/components/routing/GlobalExitGuard.tsx · rotas protegidas: 142 · públicas: /*, /*, /403, /approve/:token, /colecao-publica/:token, /comparar-publica/:token, /convite/:token, /demonstracao, /dossie/:token, /kit/:token, /lista-publica/:token, /login, /login, /loja-demo, /magic-up-publico/:token, /proposta/:token, /public/colecao/:token, /public/comparativo/:token, /public/dossie/:token, /public/favoritos/:token, /public/kit/:token, /public/orcamento/:token/aprovacao, /reset-password, /reset-password, /sso/callback, /sso/callback, /verificacao, /verificacao/:id
+- guards: src/components/admin/telemetry/RegressionGuardrailBanner.tsx, src/components/layout/ProtectedRoute.tsx, src/components/routing/GlobalExitGuard.tsx · rotas protegidas: 142 · públicas: /*, /*, /403, /admin/evidencia-aceite, /approve/:token, /colecao-publica/:token, /comparar-publica/:token, /convite/:token, /demonstracao, /dossie/:token, /kit/:token, /lista-publica/:token, /login, /login, /loja-demo, /magic-up-publico/:token, /proposta/:token, /public/colecao/:token, /public/comparativo/:token, /public/dossie/:token, /public/favoritos/:token, /public/kit/:token, /public/orcamento/:token/aprovacao, /reset-password, /reset-password, /sso/callback, /sso/callback, /verificacao, /verificacao/:id
 - feature flags: ENABLE_DEMO_PAGES, ENABLE_RLS, FEATURE_GROUPS, FEATURE_X, advanced_analytics, ai_recommendations, custom_kits_v2, feature_marketing_newsletter, mfa, nova-tela, novo-inbox
 
 ## Alertas (baseline.json → alertas)
@@ -534,27 +536,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43778 nós · 74712 arestas · 2991 comunidades · grafo do commit `3af75457`
-- comunidades maiores: ref_integrations (586), ref_components (580), ref_lib (548), schema-baseline.sql (478), ref_hooks (405), lucide-react (388), react (310), ref_node_fs (291), structured-logger.ts (261), ref_pages (229), react-router-dom (223), ref_npm_supabase (205)
+- 43815 nós · 74769 arestas · 3043 comunidades · grafo do commit `0510af4f`
+- comunidades maiores: ref_components (550), schema-baseline.sql (478), ref_lib (435), ref_integrations (426), react (412), @tanstack/react-query (343), ref_hooks (320), lucide-react (297), ref_node_fs (291), getCorsHeaders (249), react-router-dom (227), ref_pages (216)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (77)
-- scripts/db/apply-sicoob-migrations.mjs (39)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (78)
+- scripts/db/apply-sicoob-migrations.mjs (40)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (17)
+- src/integrations/supabase/types.ts (17)
 - scripts/automation.config.json (16)
-- src/integrations/supabase/types.ts (16)
 - supabase/functions/_shared/edge-authz-manifest.ts (16)
 - docs/pendencias/_ordem.md (14)
-- src/lib/rbac/route-matrix.ts (13)
-- src/components/layout/SidebarReorganized.tsx (11)
-- docs/ROUTES.md (10)
+- src/lib/rbac/route-matrix.ts (14)
+- src/components/layout/SidebarReorganized.tsx (12)
+- docs/ROUTES.md (11)
 - .github/workflows/ci.yml (9)
 - docs/agentes/cobertura-tabelas.md (9)
+- src/routes/config/admin.ts (9)
 - .github/workflows/deploy-sicoob-functions.yml (8)
 - docs/EDGE_FUNCTIONS.md (8)
-- package.json (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -760,7 +762,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/RBAC_HELPERS.md` — Helpers semânticos de RBAC (RLS) (46 linhas)
 - `docs/README.md` — Documentação do Portal de Brindes Sicoob V2 (57 linhas)
 - `docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md` — Estratégia para 5 migrations só no remoto (44 linhas)
-- `docs/ROUTES.md` — 🗺️ Mapa Automático de Rotas (183 linhas)
+- `docs/ROUTES.md` — 🗺️ Mapa Automático de Rotas (184 linhas)
 - `docs/RUNBOOK.md` — 📘 Runbook Operacional — Promo Brindes (212 linhas)
 - `docs/RUNBOOK_CONNECTIONS.md` — 🔌 Runbook — Módulo `/admin/conexoes` (184 linhas)
 - `docs/SCOPE_ALIGNMENT.md` — 🎯 Alinhamento de Escopo: Portal Sicoob Brindes (64 linhas)
@@ -782,10 +784,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (167 linhas)
-- subpastas de docs/: docs/pendencias (687), docs/execucao (115), docs/plano-implementacao (24), docs/RECUPERACAO (22), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1)
+- subpastas de docs/: docs/pendencias (687), docs/execucao (115), docs/plano-implementacao (24), docs/RECUPERACAO (23), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `0510af4` feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)
 - 2026-12-15 `3af7545` feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)
 - 2026-12-15 `58896d8` chore(inventario): estado real do banco e do codigo [auto] (#1079)
 - 2026-12-14 `70f81ac` feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)
@@ -800,7 +803,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `b487f86` feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)
 - 2026-12-14 `8437686` fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)
 - 2026-12-14 `976ef5f` fix: restringe market-intelligence-insights a supervisor/dev (#1055)
-- 2026-12-14 `1c98288` fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 170,
+  "urls": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 136,
+  "itens_menu": 137,
   "lazy": 86
  },
  "urls": [
@@ -2175,6 +2175,48 @@
     "status"
    ],
    "arquivos_puxados": 13
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/evidencia-aceite",
+   "componente": null,
+   "arquivo": "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useCmsConfig",
+    "useEffect",
+    "useEvidenciaAprovacao",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRotacionarChaveEvidencia",
+    "useState",
+    "useSyncExternalStore"
+   ],
+   "hooks_locais": [
+    "useCmsConfig",
+    "useEvidenciaAprovacao",
+    "useRotacionarChaveEvidencia"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
+   "rpcs": [
+    "rotate_quote_approval_evidence_key",
+    "verificar_evidencia_aprovacao"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert"
+   ],
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -15191,6 +15233,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/admin/AdminEstruturaLegadaPage.tsx"
+  },
+  {
+   "rotulo": "Evidência de aceite",
+   "destino": "/admin/evidencia-aceite",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx"
   },
   {
    "rotulo": "Evidências",

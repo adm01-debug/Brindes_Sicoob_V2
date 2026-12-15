@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (147)"
+   "src/pages (148)"
   ],
   "componentes": [
    "src/components (1063)",
-   "src/pages (179)",
+   "src/pages (180)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (325)",
+   "src/hooks (326)",
    "src/components (68)",
    "src/pages (25)"
   ],
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (992)",
+   "tests/ (993)",
    "e2e/ (158)",
    "outro (65)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1255)"
+  ".tsx (1256)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)",
    "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)",
    "chore(inventario): estado real do banco e do codigo [auto] (#1079)",
    "feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)",
-   "fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)",
-   "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#1068)"
+   "fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

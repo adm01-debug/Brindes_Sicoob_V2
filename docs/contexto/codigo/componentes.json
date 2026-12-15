@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1255,
+ "total": 1256,
  "orfaos": 26,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -9378,7 +9378,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 868,
+   "linhas": 874,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -14859,7 +14859,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 126,
+   "usado_por": 127,
    "orfao": false
   },
   {
@@ -15905,7 +15905,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "orfao": false
   },
   {
@@ -15936,7 +15936,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 555,
+   "usado_por": 556,
    "orfao": false
   },
   {
@@ -15971,7 +15971,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 700,
+   "usado_por": 701,
    "orfao": false
   },
   {
@@ -16005,7 +16005,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 435,
+   "usado_por": 436,
    "orfao": false
   },
   {
@@ -16286,7 +16286,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 299,
+   "usado_por": 300,
    "orfao": false
   },
   {
@@ -16314,7 +16314,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 174,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -16585,7 +16585,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 186,
+   "usado_por": 187,
    "orfao": false
   },
   {
@@ -17250,6 +17250,23 @@
    "dominio": "pages/admin",
    "hooks_locais": [
     "useEstruturaLegada"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
+   "exports": [
+    "AdminEvidenciaAprovacaoPage"
+   ],
+   "export_default": "AdminEvidenciaAprovacaoPage",
+   "linhas": 233,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useEvidenciaAprovacao",
+    "useRotacionarChaveEvidencia"
    ],
    "tabelas": [],
    "edges": [],
