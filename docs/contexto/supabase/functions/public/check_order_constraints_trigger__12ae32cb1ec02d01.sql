@@ -17,8 +17,8 @@ BEGIN
         INTO v_verba_total, v_verba_consumida, v_limite_alcada
         FROM public.pa_budgets
         WHERE pa_id = NEW.pa_id
-        AND ano = EXTRACT(YEAR FROM NEW.created_at)
-        AND mes = EXTRACT(MONTH FROM NEW.created_at)
+        AND ano = EXTRACT(YEAR FROM (NEW.created_at AT TIME ZONE 'America/Sao_Paulo'))
+        AND mes = EXTRACT(MONTH FROM (NEW.created_at AT TIME ZONE 'America/Sao_Paulo'))
         LIMIT 1;
 
         -- 1. Validar existência de orçamento
@@ -44,8 +44,8 @@ BEGIN
             SET verba_consumida = verba_consumida + NEW.total_amount,
                 updated_at = now()
             WHERE pa_id = NEW.pa_id
-            AND ano = EXTRACT(YEAR FROM NEW.created_at)
-            AND mes = EXTRACT(MONTH FROM NEW.created_at);
+            AND ano = EXTRACT(YEAR FROM (NEW.created_at AT TIME ZONE 'America/Sao_Paulo'))
+            AND mes = EXTRACT(MONTH FROM (NEW.created_at AT TIME ZONE 'America/Sao_Paulo'));
         END IF;
 
     END IF;

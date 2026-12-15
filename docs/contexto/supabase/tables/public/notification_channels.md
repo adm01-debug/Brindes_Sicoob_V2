@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `name` | `text` | não |  |  |  |
-| 3 | `provider_name` | `text` | não |  |  |  |
+| 3 | `provider_name` | `text` | não |  |  | Provedor do canal: resend (email), webpush (push), zapp_web_v2 (whatsapp), twilio (sms, sem entrega). |
 | 4 | `is_active` | `boolean` | sim | `true` |  |  |
 | 5 | `config` | `jsonb` | sim | `'{}'::jsonb` |  |  |
 | 6 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
@@ -34,8 +34,8 @@
 | notification_channels_name_check | CHECK | `CHECK (name = ANY (ARRAY['email'::text, 'push'::text, 'whatsapp'::text, 'sms'::text]))` |  |  | sim |
 | notification_channels_name_key | UNIQUE | `UNIQUE (name)` |  |  | sim |
 | notification_channels_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| notification_channels_provider_check | CHECK | `CHECK (name = 'email'::text AND provider_name = 'resend'::text OR name = 'push'::text AND provider_name = 'webpush'::text OR name = 'whatsapp'::text AND provider_name = 'whatsapp_cloud'::text OR name = 'sms'::text AND provider_name = 'twilio'::text)` |  |  | sim |
-| notification_channels_so_com_entrega_check | CHECK | `CHECK ((name = ANY (ARRAY['email'::text, 'push'::text])) OR is_active IS NOT TRUE)` |  |  | sim |
+| notification_channels_provider_check | CHECK | `CHECK (name = 'email'::text AND provider_name = 'resend'::text OR name = 'push'::text AND provider_name = 'webpush'::text OR name = 'whatsapp'::text AND provider_name = 'zapp_web_v2'::text OR name = 'sms'::text AND provider_name = 'twilio'::text)` |  |  | sim |
+| notification_channels_so_com_entrega_check | CHECK | `CHECK ((name = ANY (ARRAY['email'::text, 'push'::text, 'whatsapp'::text])) OR is_active IS NOT TRUE)` |  |  | sim |
 
 
 ## Índices

@@ -18492,7 +18492,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Provedor do canal: resend (email), webpush (push), zapp_web_v2 (whatsapp), twilio (sms, sem entrega).",
         "default": null,
         "generated": null,
         "identity": null,
@@ -27302,6 +27302,84 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "key_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vault_secret_name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rotated_by",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "clock_timestamp()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rotated_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "quote_approval_evidence_keys",
         "type": "uuid"
       },
@@ -29865,6 +29943,19 @@
         "schema": "public",
         "table": "quotes",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "PLB-13/SIC-031: campanha institucional a que o orçamento pertence (opcional). Propaga ao pedido na conversão.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "campaign_id",
+        "nullable": true,
+        "position": 65,
+        "schema": "public",
+        "table": "quotes",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -36014,6 +36105,149 @@
         "schema": "public",
         "table": "sicoob_order_item_destinations",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "incident_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_item_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "solucao",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "integer"
+      },
+      {
+        "comment": "Valor do item proporcional a quantidade afetada. Nao altera sicoob_orders.total_amount: pedido confirmado tem verba consumida e total congelado.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_afetado",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revoked_at",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revoked_by",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -46219,7 +46453,7 @@
           "provider_name"
         ],
         "deferrable": false,
-        "definition": "CHECK (name = 'email'::text AND provider_name = 'resend'::text OR name = 'push'::text AND provider_name = 'webpush'::text OR name = 'whatsapp'::text AND provider_name = 'whatsapp_cloud'::text OR name = 'sms'::text AND provider_name = 'twilio'::text)",
+        "definition": "CHECK (name = 'email'::text AND provider_name = 'resend'::text OR name = 'push'::text AND provider_name = 'webpush'::text OR name = 'whatsapp'::text AND provider_name = 'zapp_web_v2'::text OR name = 'sms'::text AND provider_name = 'twilio'::text)",
         "name": "notification_channels_provider_check",
         "on_delete": null,
         "on_update": null,
@@ -46237,7 +46471,7 @@
           "is_active"
         ],
         "deferrable": false,
-        "definition": "CHECK ((name = ANY (ARRAY['email'::text, 'push'::text])) OR is_active IS NOT TRUE)",
+        "definition": "CHECK ((name = ANY (ARRAY['email'::text, 'push'::text, 'whatsapp'::text])) OR is_active IS NOT TRUE)",
         "name": "notification_channels_so_com_entrega_check",
         "on_delete": null,
         "on_update": null,
@@ -50453,6 +50687,79 @@
       },
       {
         "columns": [
+          "key_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (key_id) REFERENCES quote_approval_evidence_keys(id) ON DELETE RESTRICT",
+        "name": "quote_approval_evidence_key_rotations_key_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "quote_approval_evidence_keys",
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem",
+          "rotated_by"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((origem = ANY (ARRAY['manual'::text, 'cron'::text])) AND (origem = 'manual'::text AND rotated_by IS NOT NULL OR origem = 'cron'::text))",
+        "name": "quote_approval_evidence_key_rotations_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "quote_approval_evidence_key_rotations_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "rotated_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (rotated_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "quote_approval_evidence_key_rotations_rotated_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "is_active",
           "retired_at"
         ],
@@ -51078,6 +51385,25 @@
         "schema": "public",
         "table": "quotes",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "campaign_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (campaign_id) REFERENCES sicoob_campaigns(id) ON DELETE SET NULL",
+        "name": "quotes_campaign_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_campaigns",
+        "schema": "public",
+        "table": "quotes",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -55280,6 +55606,168 @@
       },
       {
         "columns": [
+          "incident_id",
+          "order_item_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (incident_id, order_item_id)",
+        "name": "sicoob_item_incident_outcomes_uma_por_par",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "incident_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (incident_id) REFERENCES sicoob_order_incidents(id) ON DELETE CASCADE",
+        "name": "sicoob_order_item_incident_outcomes_incident_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_incidents",
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_id) REFERENCES sicoob_orders(id) ON DELETE CASCADE",
+        "name": "sicoob_order_item_incident_outcomes_order_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_orders",
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_item_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_item_id) REFERENCES sicoob_order_items(id) ON DELETE CASCADE",
+        "name": "sicoob_order_item_incident_outcomes_order_item_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_items",
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_order_item_incident_outcomes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "quantidade"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (quantidade > 0)",
+        "name": "sicoob_order_item_incident_outcomes_quantidade_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "revoked_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (revoked_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "sicoob_order_item_incident_outcomes_revoked_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "solucao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (solucao = ANY (ARRAY['reposicao'::text, 'coleta'::text, 'credito'::text, 'reembolso'::text, 'sem_acao'::text]))",
+        "name": "sicoob_order_item_incident_outcomes_solucao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_afetado"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_afetado >= 0::numeric)",
+        "name": "sicoob_order_item_incident_outcomes_valor_afetado_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "order_id"
         ],
         "deferrable": false,
@@ -57676,6 +58164,15 @@
           "jobname": "inbound-webhook-processor",
           "schedule": "*/2 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.checar_rotacao_chave_evidencia();",
+          "database": "postgres",
+          "jobid": 85,
+          "jobname": "quote-approval-evidence-key-rotation",
+          "schedule": "15 5 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -58772,7 +59269,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "8a8d3f5ab314a83d",
+        "definition_sha": "3852f85094f98d52",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60221,6 +60718,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "85:quote-approval-evidence-key-rotation"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DB-12: roda por cron. Com 180+ dias de chave ativa, ativa a próxima versão preparada no Vault; sem versão pronta, só registra WARNING.",
+        "config": [
+          "search_path=pg_catalog, public, vault"
+        ],
+        "definition": null,
+        "definition_sha": "b6092daf30a4ac3d",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "checar_rotacao_chave_evidencia",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_user_id uuid",
         "callers": {
           "code": [
@@ -60290,7 +60824,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "66b931c515fa4c2e",
+        "definition_sha": "0deeedb67837f6a5",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60359,12 +60893,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "DB-32: usa o job real cleanup-security-logs e mede MFA verificado em admin/dev (auth.mfa_factors).",
+        "comment": "DB-25: realtime_isolation_ok mede tabelas publicadas em supabase_realtime sem RLS ou sem policy de leitura (risco real), nao a presenca de tabelas sensiveis publicadas de proposito.",
         "config": [
           "search_path=public, extensions"
         ],
         "definition": null,
-        "definition_sha": "17a82b4da2c20e56",
+        "definition_sha": "60ca999a5d9fac59",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60501,7 +61035,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9f47b76cf47692fc",
+        "definition_sha": "97433f38005ddea9",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -61627,7 +62161,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c84d3dbcd482d261",
+        "definition_sha": "35db7662e689fed0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -64039,12 +64573,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Cria partições mensais de admin_audit_log com RLS e policies no padrão initplan ((SELECT auth.uid())).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d3c33ef567ee9729",
+        "definition_sha": "5d11b42876a9150b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -64540,12 +65074,12 @@
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "Gera token de aprovação (64 hex). pgcrypto fica em extensions: referência qualificada e search_path vazio (NOVO-12).",
         "config": [
-          "search_path=public"
+          "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "17f32c5faec5a311",
+        "definition_sha": "e8fb78b407d45a50",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -67634,8 +68168,10 @@
             "public.guard_profile_authority_fields",
             "public.pa_budget_allocation_write_ok",
             "public.pa_budget_close_competence",
+            "public.rotate_quote_approval_evidence_key",
             "public.user_can_access_cooperativa",
-            "public.user_can_access_pa"
+            "public.user_can_access_pa",
+            "public.verificar_evidencia_aprovacao"
           ],
           "triggers": [],
           "views": []
@@ -70188,7 +70724,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a5f6bfbf8e4b8ec1",
+        "definition_sha": "5f6325ed54310873",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70348,7 +70884,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8c7874b235ab109f",
+        "definition_sha": "ad672adada377462",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70373,13 +70909,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Movimento manual da verba do pedido: uso interno (service_role). Cliente nao executa (F-01).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "242eab7d0fefc68e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -70573,7 +71109,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1c65ec3fcc07795d",
+        "definition_sha": "3d9fe178fdb2c91f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -71385,6 +71921,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.quotes.zzzz_quote_campaign_ativa"
+          ],
+          "views": []
+        },
+        "comment": "PLB-13/SIC-031: recusa orçamento em campanha encerrada ou cancelada.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f4c77b98a42b1171",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "quote_campaign_ativa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
               "hits": 1
             },
@@ -71406,7 +71979,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "06a77a69d7e50bc1",
+        "definition_sha": "fa78598e156837c6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -71420,6 +71993,43 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_quote jsonb, p_key text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.save_quote_atomic"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "5b4f52e4f50d152d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "quote_tax_list",
+        "owner": "postgres",
+        "returns": "text[]",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_delivery_id uuid, p_resolution text, p_provider_id text, p_reason text, p_operator text",
@@ -72654,7 +73264,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d32b59c5f19aec1a",
+        "definition_sha": "ac4de370cc7b8034",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -73232,7 +73842,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_vault_secret_name text",
+        "args": "p_vault_secret_name text, p_origem text",
         "callers": {
           "code": [
             {
@@ -73250,17 +73860,19 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.checar_rotacao_chave_evidencia"
+          ],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "DB-12: aposenta a chave ativa e ativa p_vault_secret_name. p_origem=manual exige is_admin; p_origem=cron só roda como postgres/service_role. Registra a rotação.",
         "config": [
           "search_path=pg_catalog, public, vault"
         ],
         "definition": null,
-        "definition_sha": "28c47cc2a38e9e31",
-        "execute_api_roles": "service_role",
+        "definition_sha": "876f61183b2851f4",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -73377,12 +73989,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Salva orçamento, itens, personalizações e histórico atomicamente, com RLS, recálculo, bloqueio otimista, preservação de identidade e contexto estreito para updated_at.",
+        "comment": "Salva orçamento, itens, personalizações e histórico atomicamente, com RLS, recálculo, bloqueio otimista, preservação de identidade, tributos da proposta e contexto estreito para updated_at (PLB-10).",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "c7c936831434d1d8",
+        "definition_sha": "3ec3cc76e6173daa",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74390,6 +75002,8 @@
             "public.sicoob_current_actor_can_manage_fulfillment",
             "public.sicoob_current_actor_can_read_order",
             "public.sicoob_export_orders_for_actor",
+            "public.sicoob_register_incident_item_outcome",
+            "public.sicoob_revoke_incident_item_outcome",
             "public.sicoob_transition_order_incident",
             "public.upsert_sicoob_order_shipment"
           ],
@@ -74621,7 +75235,9 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.sicoob_current_actor_can_read_order"
+          ],
           "triggers": [],
           "views": []
         },
@@ -75151,12 +75767,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Leitura do pedido Sicoob: gestao de fulfillment ou delegacao de aprovacao vigente (A-05).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0b382488e3562304",
+        "definition_sha": "50dad688d3fbebf6",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75424,6 +76040,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.sicoob_orders.zzzz_sicoob_order_campaign_from_quote"
+          ],
+          "views": []
+        },
+        "comment": "PLB-13/SIC-031: pedido convertido de orçamento herda a campanha do orçamento.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d3c4fd31b0106147",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_order_campaign_from_quote",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_status text",
         "callers": {
           "code": [
@@ -75620,6 +76273,76 @@
         "volatility": "stable"
       },
       {
+        "args": "p_incident_id uuid, p_order_item_id uuid, p_quantidade integer, p_note text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/sicoob/useOrderIncidents.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "8a8397a42ff1c13e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_register_incident_item_outcome",
+        "owner": "postgres",
+        "returns": "sicoob_order_item_incident_outcomes",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_outcome_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/sicoob/useOrderIncidents.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "431e9fb034480cab",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_revoke_incident_item_outcome",
+        "owner": "postgres",
+        "returns": "sicoob_order_item_incident_outcomes",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_incident_id uuid, p_to_status text, p_solucao text, p_note text",
         "callers": {
           "code": [
@@ -75673,12 +76396,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "DB-32: usa o job real cleanup-security-logs e mede MFA verificado em admin/dev (auth.mfa_factors).",
+        "comment": "DB-25: o check de realtime falha apenas quando ha tabela publicada em supabase_realtime sem RLS ou sem policy de leitura.",
         "config": [
           "search_path=public, extensions"
         ],
         "definition": null,
-        "definition_sha": "29b1a88721a19675",
+        "definition_sha": "8f1fb337fd060f89",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -76160,6 +76883,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.quotes.trg_quote_inherit_seller_scope"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "5f9d80ab15b27e1f",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tg_quote_inherit_seller_scope",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
               "hits": 1
             },
@@ -76171,19 +76931,17 @@
           "code_total_files": 2,
           "cron": [],
           "db": [],
-          "triggers": [
-            "public.quotes.trg_quote_respects_pa_alcada"
-          ],
+          "triggers": [],
           "views": []
         },
-        "comment": "SIC-026: recusa enviar para aprovação orçamento do PA acima de pa_budgets.limite_alcada do mês.",
+        "comment": null,
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "761d9fdc3f7cc963",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
+        "definition_sha": "ff4eb860c3b0253c",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
         "is_trigger_fn": true,
         "kind": "function",
         "language": "plpgsql",
@@ -76255,7 +77013,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "413e528bbe720d6c",
+        "definition_sha": "0c228ac155965d35",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -76332,7 +77090,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d6aec3ad6aecd04a",
+        "definition_sha": "c53ea806b77674e7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -77619,7 +78377,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1861dd2871425507",
+        "definition_sha": "8127d1d26d3dda13",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -77762,6 +78520,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useQuoteEvidence.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DB-12: estado da chave HMAC de evidência de aceite — idade, validade do segredo e uso recente. Exige is_admin(auth.uid()).",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "ea56db500c09db06",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "verificar_evidencia_aprovacao",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_token_id uuid",
@@ -87566,6 +88359,35 @@
       },
       {
         "columns": [
+          "key_id",
+          "rotated_at"
+        ],
+        "definition": "CREATE INDEX quote_approval_evidence_key_rotations_key_idx ON public.quote_approval_evidence_key_rotations USING btree (key_id, rotated_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "quote_approval_evidence_key_rotations_key_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX quote_approval_evidence_key_rotations_pkey ON public.quote_approval_evidence_key_rotations USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "quote_approval_evidence_key_rotations_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX quote_approval_evidence_keys_pkey ON public.quote_approval_evidence_keys USING btree (id)",
@@ -88269,6 +89091,20 @@
         "method": "btree",
         "name": "idx_quotes_version",
         "predicate": null,
+        "schema": "public",
+        "table": "quotes"
+      },
+      {
+        "columns": [
+          "campaign_id"
+        ],
+        "definition": "CREATE INDEX quotes_campaign_idx ON public.quotes USING btree (campaign_id) WHERE (campaign_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "quotes_campaign_idx",
+        "predicate": "(campaign_id IS NOT NULL)",
         "schema": "public",
         "table": "quotes"
       },
@@ -90535,6 +91371,50 @@
       },
       {
         "columns": [
+          "order_id",
+          "order_item_id"
+        ],
+        "definition": "CREATE INDEX sicoob_item_incident_outcomes_order_idx ON public.sicoob_order_item_incident_outcomes USING btree (order_id, order_item_id) WHERE ativo",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_item_incident_outcomes_order_idx",
+        "predicate": "ativo",
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes"
+      },
+      {
+        "columns": [
+          "incident_id",
+          "order_item_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_item_incident_outcomes_uma_por_par ON public.sicoob_order_item_incident_outcomes USING btree (incident_id, order_item_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_item_incident_outcomes_uma_por_par",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_item_incident_outcomes_pkey ON public.sicoob_order_item_incident_outcomes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_item_incident_outcomes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes"
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "definition": "CREATE INDEX idx_fk_sicoob_order_item_logs_user_id_fkey ON public.sicoob_order_item_logs USING btree (user_id)",
@@ -92171,6 +93051,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['rotated_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.quote_approval_evidence_key_rotations.quote_approval_evidence_key_rotations_rotated_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['granted_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.sicoob_brand_competences.sicoob_brand_competences_granted_by_fkey",
         "severity": "BAIXA"
@@ -92243,68 +93129,20 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['order_item_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_item_incident_outcomes.sicoob_order_item_incident_outcomes_order_item_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['revoked_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.sicoob_order_item_incident_outcomes.sicoob_order_item_incident_outcomes_revoked_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['cost_center_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.sicoob_orders.sicoob_orders_cost_center_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2026_m11.Admins can insert audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2026_m11.Admins can view audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2026_m12.Admins can insert audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2026_m12.Admins can view audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2027_m01.Admins can insert audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2027_m01.Admins can view audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2027_m02.Admins can insert audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2027_m02.Admins can view audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2027_m03.Admins can insert audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.admin_audit_log_y2027_m03.Admins can view audit logs",
         "severity": "BAIXA"
       },
       {
@@ -92424,12 +93262,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "storage.objects.Users can upload own personalization images",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.Users can upload their own art files",
         "severity": "BAIXA"
       },
@@ -92521,6 +93353,12 @@
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
         "object": "public.product_views",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.quote_items",
         "severity": "INFO"
       },
       {
@@ -94150,10 +94988,34 @@
         "version": "20261213010000"
       },
       {
+        "name": "audit_log_partitions_rls_initplan",
+        "statements": 1,
+        "statements_sha": "c0f73bc1eed13b7e",
+        "version": "20261213020000"
+      },
+      {
+        "name": "plb13_campanha_no_orcamento",
+        "statements": 1,
+        "statements_sha": "2381de6d6808edef",
+        "version": "20261213030000"
+      },
+      {
         "name": "edg29_observacao_e_vendedor_na_projecao_publica",
         "statements": 1,
         "statements_sha": "a192cbf375ffca24",
         "version": "20261213040000"
+      },
+      {
+        "name": "db25_quote_items_no_realtime",
+        "statements": 1,
+        "statements_sha": "d34304644066cbf5",
+        "version": "20261213050000"
+      },
+      {
+        "name": "db25_hardening_realtime_mede_exposicao",
+        "statements": 1,
+        "statements_sha": "96336e5650cee72a",
+        "version": "20261213060000"
       },
       {
         "name": "revoke_execute_art_brand_incident_security_definer",
@@ -94162,10 +95024,100 @@
         "version": "20261213110000"
       },
       {
+        "name": "plb27_baixa_ocorrencia_por_item",
+        "statements": 1,
+        "statements_sha": "dc04b6333e3018cb",
+        "version": "20261213130000"
+      },
+      {
+        "name": "sic026_unificar_alcada_do_orcamento",
+        "statements": 1,
+        "statements_sha": "865694a55ca33a52",
+        "version": "20261213160000"
+      },
+      {
         "name": "plb18_arte_por_item",
         "statements": 1,
         "statements_sha": "8fd06da9f6a136d1",
         "version": "20261213170000"
+      },
+      {
+        "name": "adm03_newsletter_captacao",
+        "statements": 1,
+        "statements_sha": "1833689d65dc414c",
+        "version": "20261213180000"
+      },
+      {
+        "name": "db12_rotacao_chave_evidencia_e_travas_legadas",
+        "statements": 1,
+        "statements_sha": "3ba3405faab6db21",
+        "version": "20261216210000"
+      },
+      {
+        "name": "fix_generate_secure_token_extensions",
+        "statements": 1,
+        "statements_sha": "2d514b6b63edf3b5",
+        "version": "20261218130000"
+      },
+      {
+        "name": "ext_aud10_09_competencia_fuso_brasilia",
+        "statements": 1,
+        "statements_sha": "d906ecab5b996197",
+        "version": "20261218140000"
+      },
+      {
+        "name": "sic054_aprovacao_singular_servidor",
+        "statements": 1,
+        "statements_sha": "b0154413a72fa230",
+        "version": "20261218150000"
+      },
+      {
+        "name": "a05_delegacao_leitura_pedido",
+        "statements": 1,
+        "statements_sha": "75a84b7e9ad318c0",
+        "version": "20261218160000"
+      },
+      {
+        "name": "f01_verba_move_order_sem_cliente",
+        "statements": 1,
+        "statements_sha": "f57f6205a510a968",
+        "version": "20261218170000"
+      },
+      {
+        "name": "aud10_06_storage_personalization_upload",
+        "statements": 1,
+        "statements_sha": "6b59ef967cc82b8a",
+        "version": "20261218180000"
+      },
+      {
+        "name": "a07_reset_senha_insert_anon",
+        "statements": 1,
+        "statements_sha": "9a0cf600ffa289cf",
+        "version": "20261218190000"
+      },
+      {
+        "name": "plb10_tributos_no_salvamento_atomico",
+        "statements": 1,
+        "statements_sha": "5895071ac6c5bb1c",
+        "version": "20261218200000"
+      },
+      {
+        "name": "sic026_alcada_compatibilidade_texto",
+        "statements": 1,
+        "statements_sha": "e63aa0d208129a18",
+        "version": "20261218210000"
+      },
+      {
+        "name": "plb27_baixa_ocorrencia_reenvio",
+        "statements": 1,
+        "statements_sha": "d1f28fdafe39085c",
+        "version": "20261218220000"
+      },
+      {
+        "name": "whatsapp_provedor_zapp_web_v2",
+        "statements": 1,
+        "statements_sha": "c2e5f2a14699eb2c",
+        "version": "20261218230000"
       }
     ],
     "policies": [
@@ -94274,8 +95226,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2024",
@@ -94287,8 +95238,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2024",
@@ -94300,8 +95250,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2025",
@@ -94313,8 +95262,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2025",
@@ -94326,8 +95274,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m01",
@@ -94339,8 +95286,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m01",
@@ -94352,8 +95298,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m02",
@@ -94365,8 +95310,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m02",
@@ -94378,8 +95322,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m03",
@@ -94391,8 +95334,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m03",
@@ -94404,8 +95346,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m04",
@@ -94417,8 +95358,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m04",
@@ -94430,8 +95370,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m05",
@@ -94443,8 +95382,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m05",
@@ -94456,8 +95394,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m06",
@@ -94469,8 +95406,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m06",
@@ -94482,8 +95418,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m07",
@@ -94495,8 +95430,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m07",
@@ -94508,8 +95442,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m08",
@@ -94521,8 +95454,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m08",
@@ -94534,8 +95466,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m09",
@@ -94547,8 +95478,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m09",
@@ -94560,8 +95490,7 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m10",
@@ -94573,8 +95502,7 @@
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m10",
@@ -94591,7 +95519,7 @@
         "schema": "public",
         "table": "admin_audit_log_y2026_m11",
         "using": null,
-        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "SELECT",
@@ -94602,7 +95530,7 @@
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m11",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -94615,7 +95543,7 @@
         "schema": "public",
         "table": "admin_audit_log_y2026_m12",
         "using": null,
-        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "SELECT",
@@ -94626,7 +95554,7 @@
         ],
         "schema": "public",
         "table": "admin_audit_log_y2026_m12",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -94639,7 +95567,7 @@
         "schema": "public",
         "table": "admin_audit_log_y2027_m01",
         "using": null,
-        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "SELECT",
@@ -94650,7 +95578,7 @@
         ],
         "schema": "public",
         "table": "admin_audit_log_y2027_m01",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -94663,7 +95591,7 @@
         "schema": "public",
         "table": "admin_audit_log_y2027_m02",
         "using": null,
-        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "SELECT",
@@ -94674,7 +95602,7 @@
         ],
         "schema": "public",
         "table": "admin_audit_log_y2027_m02",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -94687,7 +95615,7 @@
         "schema": "public",
         "table": "admin_audit_log_y2027_m03",
         "using": null,
-        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
       },
       {
         "cmd": "SELECT",
@@ -94698,7 +95626,7 @@
         ],
         "schema": "public",
         "table": "admin_audit_log_y2027_m03",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -97512,7 +98440,7 @@
       },
       {
         "cmd": "INSERT",
-        "name": "sicoob_anon_newsletter_insert",
+        "name": "newsletter_anon_signup",
         "permissive": "PERMISSIVE",
         "roles": [
           "anon"
@@ -97520,7 +98448,7 @@
         "schema": "public",
         "table": "newsletter_subscribers",
         "using": null,
-        "with_check": "true"
+        "with_check": "((email IS NOT NULL) AND (email ~ '^[^[:space:]@<>]+@[^[:space:]@<>]+\\.[^[:space:]@<>]+$'::text) AND (length(email) <= 254) AND (is_active IS DISTINCT FROM false))"
       },
       {
         "cmd": "SELECT",
@@ -98987,6 +99915,18 @@
         "with_check": "(true AND (EXISTS ( SELECT 1\n   FROM user_roles\n  WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'dev'::app_role]))))))"
       },
       {
+        "cmd": "INSERT",
+        "name": "anon_cria_solicitacao_reset_pendente",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "anon"
+        ],
+        "schema": "public",
+        "table": "password_reset_requests",
+        "using": null,
+        "with_check": "((status = 'pending'::text) AND (reviewed_at IS NULL) AND (reviewed_by IS NULL) AND (user_id IS NULL))"
+      },
+      {
         "cmd": "SELECT",
         "name": "sicoob_merged_006b14a4c98c920c_select",
         "permissive": "PERMISSIVE",
@@ -100197,6 +101137,18 @@
         "schema": "public",
         "table": "query_telemetry",
         "using": "is_dev(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "deny_non_service_role",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "quote_approval_evidence_key_rotations",
+        "using": "false",
         "with_check": null
       },
       {
@@ -101590,6 +102542,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "sicoob_item_incident_outcomes_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_item_incident_outcomes",
+        "using": "sicoob_current_actor_can_read_order(order_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "sicoob_order_item_logs_read_scoped",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -101810,16 +102774,40 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Admins can manage singulares",
-        "permissive": "PERMISSIVE",
+        "cmd": "DELETE",
+        "name": "legado_sem_delete",
+        "permissive": "RESTRICTIVE",
         "roles": [
-          "authenticated"
+          "public"
         ],
         "schema": "public",
         "table": "singulares",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))",
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))"
+        "using": "false",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "legado_sem_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "singulares",
+        "using": "false",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "legado_somente_leitura",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "singulares",
+        "using": null,
+        "with_check": "false"
       },
       {
         "cmd": "SELECT",
@@ -102740,18 +103728,6 @@
         "with_check": "((bucket_id = 'personalization-images'::text) AND (owner = auth.uid()))"
       },
       {
-        "cmd": "INSERT",
-        "name": "Authenticated users can upload personalization images",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "storage",
-        "table": "objects",
-        "using": null,
-        "with_check": "(bucket_id = 'personalization-images'::text)"
-      },
-      {
         "cmd": "SELECT",
         "name": "Authenticated users can view personalization images",
         "permissive": "PERMISSIVE",
@@ -102941,7 +103917,7 @@
         "schema": "storage",
         "table": "objects",
         "using": null,
-        "with_check": "((bucket_id = 'personalization-images'::text) AND ((auth.uid())::text = split_part(name, '/'::text, 1)))"
+        "with_check": "((bucket_id = 'personalization-images'::text) AND (owner = ( SELECT auth.uid() AS uid)) AND ((storage.foldername(name))[1] IS NOT NULL) AND ((storage.foldername(name))[1] <> 'verified'::text) AND (storage.extension(name) = ANY (ARRAY['jpg'::text, 'jpeg'::text, 'png'::text, 'webp'::text, 'gif'::text, 'avif'::text, 'heic'::text, 'bmp'::text])))"
       },
       {
         "cmd": "INSERT",
@@ -103247,6 +104223,11 @@
           "publication": "supabase_realtime",
           "schema": "public",
           "table": "product_views"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "quote_items"
         },
         {
           "publication": "supabase_realtime",
@@ -106432,6 +107413,21 @@
         "schema": "public"
       },
       {
+        "comment": "DB-12: histórico de rotação da chave HMAC que assina a evidência de aceite. A chave ativa é a única com is_active em quote_approval_evidence_keys.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "quote_approval_evidence_key_rotations",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -106537,7 +107533,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -107217,6 +108213,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "sicoob_order_item_destinations",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "PLB-27: desfecho da ocorrencia por item do pedido (reposicao, coleta, credito, reembolso ou sem acao).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_order_item_incident_outcomes",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -109514,11 +110525,11 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER trg_quote_respects_pa_alcada BEFORE INSERT OR UPDATE OF status, total, pa_id ON quotes FOR EACH ROW EXECUTE FUNCTION tg_quote_respects_pa_alcada()",
-        "events": "INSERT OR UPDATE",
-        "function": "public.tg_quote_respects_pa_alcada",
+        "definition": "CREATE TRIGGER trg_quote_inherit_seller_scope BEFORE INSERT ON quotes FOR EACH ROW EXECUTE FUNCTION tg_quote_inherit_seller_scope()",
+        "events": "INSERT",
+        "function": "public.tg_quote_inherit_seller_scope",
         "level": "ROW",
-        "name": "trg_quote_respects_pa_alcada",
+        "name": "trg_quote_inherit_seller_scope",
         "schema": "public",
         "status": "enabled",
         "table": "quotes",
@@ -109596,6 +110607,17 @@
         "function": "public.guard_quote_price_attestation",
         "level": "ROW",
         "name": "zzz_guard_quote_price_attestation",
+        "schema": "public",
+        "status": "enabled",
+        "table": "quotes",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zzzz_quote_campaign_ativa BEFORE INSERT OR UPDATE OF campaign_id ON quotes FOR EACH ROW EXECUTE FUNCTION quote_campaign_ativa()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.quote_campaign_ativa",
+        "level": "ROW",
+        "name": "zzzz_quote_campaign_ativa",
         "schema": "public",
         "status": "enabled",
         "table": "quotes",
@@ -110135,6 +111157,17 @@
         "function": "public.update_updated_at_column",
         "level": "ROW",
         "name": "update_sicoob_orders_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "sicoob_orders",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER zzzz_sicoob_order_campaign_from_quote BEFORE INSERT ON sicoob_orders FOR EACH ROW EXECUTE FUNCTION sicoob_order_campaign_from_quote()",
+        "events": "INSERT",
+        "function": "public.sicoob_order_campaign_from_quote",
+        "level": "ROW",
+        "name": "zzzz_sicoob_order_campaign_from_quote",
         "schema": "public",
         "status": "enabled",
         "table": "sicoob_orders",

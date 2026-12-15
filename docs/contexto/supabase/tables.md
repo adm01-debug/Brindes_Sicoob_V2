@@ -156,7 +156,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.pa_category_thresholds](tables/public/pa_category_thresholds.md) | table | sim | 4 | 5 | não |  |
 | [public.pa_notification_settings](tables/public/pa_notification_settings.md) | table | sim | 6 | 7 | não |  |
 | [public.pa_singularidades](tables/public/pa_singularidades.md) | table | sim | 4 | 7 | não | LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
-| [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 8 | não |  |
+| [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 5 | 8 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 4 | 7 | não |  |
 | [public.personalization_simulations](tables/public/personalization_simulations.md) | table | sim | 4 | 12 | não |  |
 | [public.pontos_atendimento](tables/public/pontos_atendimento.md) | table | sim | 4 | 10 | não | LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
@@ -186,6 +186,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.qa_run_steps](tables/public/qa_run_steps.md) | table | sim | 4 | 6 | não |  |
 | [public.qa_runs](tables/public/qa_runs.md) | table | sim | 2 | 9 | não |  |
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 3 | 23 | não |  |
+| [public.quote_approval_evidence_key_rotations](tables/public/quote_approval_evidence_key_rotations.md) | table | sim | 1 | 6 | não | DB-12: histórico de rotação da chave HMAC que assina a evidência de aceite. A chave ativa é a única com is_active em quote_approval_evidence_keys. |
 | [public.quote_approval_evidence_keys](tables/public/quote_approval_evidence_keys.md) | table | sim | 1 | 5 | não |  |
 | [public.quote_approval_tokens](tables/public/quote_approval_tokens.md) | table | sim | 4 | 24 | não |  |
 | [public.quote_audit_logs](tables/public/quote_audit_logs.md) | table | sim | 1 | 8 | não |  |
@@ -193,10 +194,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quote_consolidations](tables/public/quote_consolidations.md) | table | sim | 1 | 7 | não |  |
 | [public.quote_history](tables/public/quote_history.md) | table | sim | 1 | 10 | não | Trilha de auditoria imutável de orçamentos; usuários autenticados apenas inserem eventos em seu próprio nome. |
 | [public.quote_item_personalizations](tables/public/quote_item_personalizations.md) | table | sim | 4 | 17 | não |  |
-| [public.quote_items](tables/public/quote_items.md) | table | sim | 4 | 31 | não |  |
+| [public.quote_items](tables/public/quote_items.md) | table | sim | 4 | 31 | sim | Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe. |
 | [public.quote_save_idempotency](tables/public/quote_save_idempotency.md) | table | sim | 2 | 5 | não |  |
 | [public.quote_templates](tables/public/quote_templates.md) | table | sim | 4 | 19 | não |  |
-| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 64 | sim |  |
+| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 65 | sim |  |
 | [public.request_rate_limits](tables/public/request_rate_limits.md) | table | sim | 2 | 8 | não |  |
 | [public.rls_denial_log](tables/public/rls_denial_log.md) | table | sim | 4 | 16 | não |  |
 | [public.role_migration_batches](tables/public/role_migration_batches.md) | table | sim | 4 | 14 | não |  |
@@ -239,6 +240,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_order_incidents](tables/public/sicoob_order_incidents.md) | table | sim | 1 | 17 | não | PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao. |
 | [public.sicoob_order_invoices](tables/public/sicoob_order_invoices.md) | table | sim | 1 | 11 | não |  |
 | [public.sicoob_order_item_destinations](tables/public/sicoob_order_item_destinations.md) | table | sim | 1 | 11 | não |  |
+| [public.sicoob_order_item_incident_outcomes](tables/public/sicoob_order_item_incident_outcomes.md) | table | sim | 1 | 11 | não | PLB-27: desfecho da ocorrencia por item do pedido (reposicao, coleta, credito, reembolso ou sem acao). |
 | [public.sicoob_order_item_logs](tables/public/sicoob_order_item_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.sicoob_order_items](tables/public/sicoob_order_items.md) | table | sim | 1 | 18 | não |  |
 | [public.sicoob_order_payments](tables/public/sicoob_order_payments.md) | table | sim | 1 | 17 | não |  |
@@ -251,7 +253,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_temas](tables/public/sicoob_temas.md) | table | sim | 1 | 5 | não |  |
 | [public.simulator_wizard_drafts](tables/public/simulator_wizard_drafts.md) | table | sim | 4 | 9 | não |  |
 | [public.sincronizacoes_execucoes](tables/public/sincronizacoes_execucoes.md) | table | sim | 1 | 10 | não | DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino. |
-| [public.singulares](tables/public/singulares.md) | table | sim | 1 | 9 | não | LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
+| [public.singulares](tables/public/singulares.md) | table | sim | 3 | 9 | não | LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
 | [public.step_up_audit_log](tables/public/step_up_audit_log.md) | table | sim | 1 | 11 | não |  |
 | [public.step_up_challenges](tables/public/step_up_challenges.md) | table | sim | 1 | 14 | não |  |
 | [public.step_up_tokens](tables/public/step_up_tokens.md) | table | sim | 1 | 10 | não |  |

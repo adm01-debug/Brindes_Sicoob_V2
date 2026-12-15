@@ -80,6 +80,7 @@
 | 62 | `bitrix_sync_attempts` | `integer` | não | `0` |  |  |
 | 63 | `bitrix_sync_last_error` | `text` | sim |  |  |  |
 | 64 | `bitrix_sync_next_retry_at` | `timestamp with time zone` | sim |  |  | EDG-12: proxima tentativa automatica (backoff 2^tentativas min, teto 180min). NULL com status failed = esgotou as 8 tentativas, exige reenvio manual pelo vendedor. |
+| 65 | `campaign_id` | `uuid` | sim |  |  | PLB-13/SIC-031: campanha institucional a que o orçamento pertence (opcional). Propaga ao pedido na conversão. |
 
 
 ## Constraints
@@ -89,6 +90,7 @@
 | quotes_approved_by_fkey | FOREIGN KEY | `FOREIGN KEY (approved_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 | quotes_bitrix_sync_attempts_check | CHECK | `CHECK (bitrix_sync_attempts >= 0)` |  |  | sim |
 | quotes_bitrix_sync_status_check | CHECK | `CHECK (bitrix_sync_status = ANY (ARRAY['pending'::text, 'synced'::text, 'failed'::text]))` |  |  | sim |
+| quotes_campaign_id_fkey | FOREIGN KEY | `FOREIGN KEY (campaign_id) REFERENCES sicoob_campaigns(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | quotes_catalog_not_reservation_check | CHECK | `CHECK (catalog_stock_is_reserved IS FALSE)` |  |  | sim |
 | quotes_catalog_validity_check | CHECK | `CHECK (catalog_valid_until IS NULL OR catalog_revalidated_at IS NOT NULL AND catalog_valid_until > catalog_revalidated_at)` |  |  | sim |
 | quotes_consolidation_id_fkey | FOREIGN KEY | `FOREIGN KEY (consolidation_id) REFERENCES quote_consolidations(id)` | NO ACTION | NO ACTION | sim |
@@ -146,6 +148,7 @@
 | idx_quotes_seller_updated_at | btree | seller_id, updated_at | não | sim |  | `CREATE INDEX idx_quotes_seller_updated_at ON public.quotes USING btree (seller_id, updated_at DESC)` |
 | idx_quotes_tags | gin | tags | não | sim |  | `CREATE INDEX idx_quotes_tags ON public.quotes USING gin (tags)` |
 | idx_quotes_version | btree | parent_quote_id, version | não | sim |  | `CREATE INDEX idx_quotes_version ON public.quotes USING btree (parent_quote_id, version)` |
+| quotes_campaign_idx | btree | campaign_id | não | sim | `(campaign_id IS NOT NULL)` | `CREATE INDEX quotes_campaign_idx ON public.quotes USING btree (campaign_id) WHERE (campaign_id IS NOT NULL)` |
 | quotes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quotes_pkey ON public.quotes USING btree (id)` |
 
 
@@ -207,7 +210,7 @@
 | trg_notify_singular_quote_decision | AFTER | UPDATE | ROW | enabled | public.notify_singular_quote_decision |
 | trg_notify_singular_quote_submission | AFTER | UPDATE | ROW | enabled | public.notify_singular_quote_submission |
 | trg_owner__quotes__seller_id | BEFORE | INSERT | ROW | enabled | public.enforce_seller_id_owner |
-| trg_quote_respects_pa_alcada | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_quote_respects_pa_alcada |
+| trg_quote_inherit_seller_scope | BEFORE | INSERT | ROW | enabled | public.tg_quote_inherit_seller_scope |
 | trg_quotes_row_version | BEFORE | UPDATE | ROW | enabled | public.handle_row_version |
 | trg_validate_quote_real_discount | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_quote_real_discount |
 | trg_validate_quote_status | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_status_fields |
@@ -215,6 +218,7 @@
 | trigger_generate_quote_number | BEFORE | INSERT | ROW | enabled | public.generate_quote_number |
 | update_quotes_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | zzz_guard_quote_price_attestation | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_quote_price_attestation |
+| zzzz_quote_campaign_ativa | BEFORE | INSERT OR UPDATE | ROW | enabled | public.quote_campaign_ativa |
 | zzzz_quote_respects_pa_alcada | BEFORE | INSERT OR UPDATE | ROW | enabled | public.quote_respects_pa_alcada |
 
 

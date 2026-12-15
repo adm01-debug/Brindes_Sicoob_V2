@@ -16,8 +16,8 @@ BEGIN
   SELECT b.limite_alcada INTO v_limite
     FROM public.pa_budgets b
    WHERE b.pa_id = NEW.pa_id
-     AND b.ano = EXTRACT(YEAR FROM COALESCE(NEW.created_at, now()))::integer
-     AND b.mes = EXTRACT(MONTH FROM COALESCE(NEW.created_at, now()))::integer;
+     AND b.ano = EXTRACT(YEAR FROM (COALESCE(NEW.created_at, now()) AT TIME ZONE 'America/Sao_Paulo'))::integer
+     AND b.mes = EXTRACT(MONTH FROM (COALESCE(NEW.created_at, now()) AT TIME ZONE 'America/Sao_Paulo'))::integer;
 
   IF v_limite IS NULL THEN
     RETURN NEW;

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0510af4f38b87c883e9fa697a945024ee5fe9804",
+  "sha": "8a40600c53104c1f61f8425ccbbf652911acebe2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 12:54 UTC",
+  "generated_at": "2026-12-15 14:22 UTC",
   "files_total": 6096,
   "code_files": 4566,
   "code_lines": 667234
@@ -307934,10 +307934,19 @@
   }
  },
  "git": {
-  "sha": "0510af4f38b87c883e9fa697a945024ee5fe9804",
+  "sha": "8a40600c53104c1f61f8425ccbbf652911acebe2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8a40600",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs"
+    ]
+   },
    {
     "sha": "0510af4",
     "date": "2026-12-15",
@@ -308433,29 +308442,15 @@
      "src/pages/admin/AdminCMSPage.tsx",
      "tests/components/cms/CmsSections.test.tsx"
     ]
-   },
-   {
-    "sha": "9c33d52",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(sicoob): PLB-13 e SIC-031 viram RESOLVIDO com a medicao do ledger (#1031)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/RECONCILIACAO-STATUS.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/services/sicoob/campaignService.ts",
-     "src/services/sicoob/orderDistributionService.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "scripts/db/apply-sicoob-migrations.mjs",
     8
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     7
    ],
    [

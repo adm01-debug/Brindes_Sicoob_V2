@@ -43,7 +43,7 @@
 
 ## Policies (RLS)
 
-### `sicoob_anon_newsletter_insert`
+### `newsletter_anon_signup`
 
 | campo | valor |
 |---|---|
@@ -51,7 +51,7 @@
 | tipo | PERMISSIVE |
 | roles | anon |
 | USING |  |
-| WITH CHECK | `true` |
+| WITH CHECK | `((email IS NOT NULL) AND (email ~ '^[^[:space:]@<>]+@[^[:space:]@<>]+\.[^[:space:]@<>]+$'::text) AND (length(email) <= 254) AND (is_active IS DISTINCT FROM false))` |
 
 ### `sicoob_merged_1d6cffad0396762b_select`
 

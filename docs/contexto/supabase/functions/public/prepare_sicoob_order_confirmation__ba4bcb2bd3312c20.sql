@@ -29,8 +29,8 @@ BEGIN
   SELECT limite_alcada INTO v_limit
     FROM public.pa_budgets
    WHERE pa_id = v_order.pa_id
-     AND ano = EXTRACT(YEAR FROM v_order.created_at)::integer
-     AND mes = EXTRACT(MONTH FROM v_order.created_at)::integer;
+     AND ano = EXTRACT(YEAR FROM (v_order.created_at AT TIME ZONE 'America/Sao_Paulo'))::integer
+     AND mes = EXTRACT(MONTH FROM (v_order.created_at AT TIME ZONE 'America/Sao_Paulo'))::integer;
 
   IF v_limit IS NULL OR COALESCE(v_order.total_amount, 0) > v_limit THEN
     RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'O pedido requer solicitação formal de aprovação.';

@@ -1,5 +1,7 @@
 # public.quote_items
 
+> Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -7,7 +9,7 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 4 |
-| realtime (publication) | não |
+| realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
 

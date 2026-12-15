@@ -57,6 +57,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.quotes | quotes_campaign_id_fkey | campaign_id | SET NULL |
 | public.sicoob_orders | sicoob_orders_campaign_id_fkey | campaign_id | SET NULL |
 
 

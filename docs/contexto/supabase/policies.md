@@ -13,40 +13,40 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.admin_audit_log | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.admin_audit_log_default | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | public.admin_audit_log_default | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2024 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2024 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2025 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2025 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m01 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m01 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m02 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m02 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m03 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m03 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m04 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m04 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m05 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m05 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m06 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m06 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m07 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m07 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m08 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m08 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m09 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m09 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m10 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m10 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m11 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m11 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2026_m12 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.admin_audit_log_y2026_m12 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2027_m01 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.admin_audit_log_y2027_m01 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2027_m02 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.admin_audit_log_y2027_m02 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2027_m03 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.admin_audit_log_y2027_m03 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2024 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2024 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2025 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2025 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m01 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m01 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m02 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m02 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m03 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m03 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m04 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m04 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m05 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m05 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m06 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m06 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m07 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m07 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m08 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m08 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m09 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m09 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m10 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m10 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m11 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m11 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2026_m12 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2026_m12 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2027_m01 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2027_m01 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2027_m02 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2027_m02 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2027_m03 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| public.admin_audit_log_y2027_m03 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.admin_config_audit | sicoob_merged_a388eff262f75596_select | SELECT | PERMISSIVE | authenticated, service_role | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (EXISTS ( SELECT 1    FROM profiles   WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'manager'::text])))))))` |  |
 | public.admin_settings | Admins can insert admin_settings | INSERT | PERMISSIVE | authenticated |  | `is_admin(( SELECT auth.uid() AS uid))` |
 | public.admin_settings | Admins can update admin_settings | UPDATE | PERMISSIVE | authenticated | `is_admin(( SELECT auth.uid() AS uid))` | `is_admin(( SELECT auth.uid() AS uid))` |
@@ -277,7 +277,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.mockup_templates | Users update own mockup templates | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.mockup_templates | Users view own mockup templates | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.monthly_health_reports | monthly_health_reports_admin_read | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.newsletter_subscribers | sicoob_anon_newsletter_insert | INSERT | PERMISSIVE | anon |  | `true` |
+| public.newsletter_subscribers | newsletter_anon_signup | INSERT | PERMISSIVE | anon |  | `((email IS NOT NULL) AND (email ~ '^[^[:space:]@<>]+@[^[:space:]@<>]+\.[^[:space:]@<>]+$'::text) AND (length(email) <= 254) AND (is_active IS DISTINCT FROM false))` |
 | public.newsletter_subscribers | sicoob_merged_1d6cffad0396762b_select | SELECT | PERMISSIVE | authenticated, service_role | `(true AND is_supervisor_or_above(( SELECT auth.uid() AS uid)))` |  |
 | public.newsletter_subscribers | sicoob_merged_236b8461d1c24398_delete | DELETE | PERMISSIVE | authenticated, service_role | `(true AND is_supervisor_or_above(( SELECT auth.uid() AS uid)))` |  |
 | public.newsletter_subscribers | sicoob_merged_d1dcebb13b54c844_insert | INSERT | PERMISSIVE | authenticated, service_role |  | `((true AND true) OR (true AND is_supervisor_or_above(( SELECT auth.uid() AS uid))))` |
@@ -397,6 +397,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.pa_singularidades | sicoob_merged_6e0b5897d7d3da98_insert | INSERT | PERMISSIVE | public |  | `(true AND (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'dev'::app_role]))))))` |
 | public.pa_singularidades | sicoob_merged_a75d9d2c389f2daf_delete | DELETE | PERMISSIVE | public | `(true AND (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'dev'::app_role]))))))` |  |
 | public.pa_singularidades | sicoob_merged_eaaa23730c71c651_update | UPDATE | PERMISSIVE | public | `(true AND (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'dev'::app_role]))))))` | `(true AND (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'dev'::app_role]))))))` |
+| public.password_reset_requests | anon_cria_solicitacao_reset_pendente | INSERT | PERMISSIVE | anon |  | `((status = 'pending'::text) AND (reviewed_at IS NULL) AND (reviewed_by IS NULL) AND (user_id IS NULL))` |
 | public.password_reset_requests | sicoob_merged_006b14a4c98c920c_select | SELECT | PERMISSIVE | authenticated, service_role | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role)))` |  |
 | public.password_reset_requests | sicoob_merged_2aafe781b0a49484_delete | DELETE | PERMISSIVE | authenticated, service_role | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role)))` |  |
 | public.password_reset_requests | sicoob_merged_4365bc3f2c7af168_update | UPDATE | PERMISSIVE | authenticated, service_role | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role)))` | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role)))` |
@@ -493,6 +494,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.query_telemetry | Authenticated users can insert own telemetry | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.query_telemetry | Devs can delete telemetry | DELETE | PERMISSIVE | authenticated | `is_dev(( SELECT auth.uid() AS uid))` |  |
 | public.query_telemetry | Devs can read telemetry | SELECT | PERMISSIVE | authenticated | `is_dev(( SELECT auth.uid() AS uid))` |  |
+| public.quote_approval_evidence_key_rotations | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public.quote_approval_evidence_keys | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public.quote_approval_tokens | qatokens_delete_scope | DELETE | PERMISSIVE | authenticated | `(can_view_all_sales() OR (seller_id = ( SELECT auth.uid() AS uid)))` |  |
 | public.quote_approval_tokens | qatokens_insert_scope | INSERT | PERMISSIVE | authenticated |  | `(can_view_all_sales() OR (seller_id = ( SELECT auth.uid() AS uid)))` |
@@ -606,6 +608,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sicoob_order_incidents | sicoob_order_incidents_le | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_invoices | sicoob_invoices_read_in_order_scope | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_item_destinations | sicoob_order_item_destinations_read | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM (sicoob_order_items oi      JOIN sicoob_orders o ON ((o.id = oi.order_id)))   WHERE (oi.id = sicoob_order_item_destinations.order_item_id)))` |  |
+| public.sicoob_order_item_incident_outcomes | sicoob_item_incident_outcomes_select | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_item_logs | sicoob_order_item_logs_read_scoped | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_items | sicoob_order_items_read_scoped | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_payments | sicoob_payments_read_in_order_scope | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
@@ -624,7 +627,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.simulator_wizard_drafts | Users can update own drafts | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.simulator_wizard_drafts | Users can view own drafts | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.sincronizacoes_execucoes | leitura_autenticada | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.singulares | Admins can manage singulares | ALL | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` |
+| public.singulares | legado_sem_delete | DELETE | RESTRICTIVE | public | `false` |  |
+| public.singulares | legado_sem_update | UPDATE | RESTRICTIVE | public | `false` |  |
+| public.singulares | legado_somente_leitura | INSERT | RESTRICTIVE | public |  | `false` |
 | public.step_up_audit_log | sicoob_merged_b696474cc38b7aca_select | SELECT | PERMISSIVE | authenticated, service_role | `((true AND is_dev(( SELECT auth.uid() AS uid))) OR (true AND (( SELECT auth.uid() AS uid) = user_id)))` |  |
 | public.step_up_challenges | Users can view own challenges | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.step_up_tokens | Users can view own tokens | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
@@ -700,7 +705,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | Authenticated upload personalization secondary | INSERT | PERMISSIVE | authenticated |  | `(bucket_id = 'personalization-images-secondary'::text)` |
 | storage.objects | Authenticated users can delete own personalization images | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'personalization-images'::text) AND (owner = auth.uid()))` |  |
 | storage.objects | Authenticated users can update own personalization images | UPDATE | PERMISSIVE | authenticated | `((bucket_id = 'personalization-images'::text) AND (owner = auth.uid()))` | `((bucket_id = 'personalization-images'::text) AND (owner = auth.uid()))` |
-| storage.objects | Authenticated users can upload personalization images | INSERT | PERMISSIVE | authenticated |  | `(bucket_id = 'personalization-images'::text)` |
 | storage.objects | Authenticated users can view personalization images | SELECT | PERMISSIVE | authenticated | `(bucket_id = 'personalization-images'::text)` |  |
 | storage.objects | Only admins can delete supplier logos | DELETE | PERMISSIVE | public | `((bucket_id = 'supplier-logos'::text) AND is_supervisor_or_above(auth.uid()))` |  |
 | storage.objects | Only admins can manage supplier logos | ALL | PERMISSIVE | authenticated | `((bucket_id = 'supplier-logos'::text) AND is_supervisor_or_above(auth.uid()))` | `((bucket_id = 'supplier-logos'::text) AND is_supervisor_or_above(auth.uid()))` |
@@ -716,7 +720,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | Supervisor uploads qa evidences | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'qa-evidences'::text) AND is_supervisor_or_above(auth.uid()))` |
 | storage.objects | Supervisores podem visualizar quarentena | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'quarantine'::text) AND ( SELECT is_supervisor_or_above(( SELECT auth.uid() AS uid)) AS is_supervisor_or_above))` |  |
 | storage.objects | Users can delete their own art files | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'mockup-art-files'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |  |
-| storage.objects | Users can upload own personalization images | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'personalization-images'::text) AND ((auth.uid())::text = split_part(name, '/'::text, 1)))` |
+| storage.objects | Users can upload own personalization images | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'personalization-images'::text) AND (owner = ( SELECT auth.uid() AS uid)) AND ((storage.foldername(name))[1] IS NOT NULL) AND ((storage.foldername(name))[1] <> 'verified'::text) AND (storage.extension(name) = ANY (ARRAY['jpg'::text, 'jpeg'::text, 'png'::text, 'webp'::text, 'gif'::text, 'avif'::text, 'heic'::text, 'bmp'::text])))` |
 | storage.objects | Users can upload their own art files | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'mockup-art-files'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |
 | storage.objects | Users can view their own export files | SELECT | PERMISSIVE | public | `((bucket_id = 'exports'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |  |
 | storage.objects | Users can view their own or shared art files | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'mockup-art-files'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_supervisor_or_above(auth.uid())))` |  |

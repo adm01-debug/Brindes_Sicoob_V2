@@ -59,6 +59,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.sicoob_order_incident_events | sicoob_order_incident_events_incident_id_fkey | incident_id | CASCADE |
+| public.sicoob_order_item_incident_outcomes | sicoob_order_item_incident_outcomes_incident_id_fkey | incident_id | CASCADE |
 
 
 ## Índices

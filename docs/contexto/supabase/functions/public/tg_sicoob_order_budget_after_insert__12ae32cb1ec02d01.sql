@@ -22,8 +22,8 @@ BEGIN
   SELECT * INTO v_budget
     FROM public.pa_budgets
    WHERE pa_id = NEW.pa_id
-     AND ano = EXTRACT(YEAR FROM NEW.created_at)::integer
-     AND mes = EXTRACT(MONTH FROM NEW.created_at)::integer
+     AND ano = EXTRACT(YEAR FROM (NEW.created_at AT TIME ZONE 'America/Sao_Paulo'))::integer
+     AND mes = EXTRACT(MONTH FROM (NEW.created_at AT TIME ZONE 'America/Sao_Paulo'))::integer
    LIMIT 1;
 
   IF NOT FOUND THEN

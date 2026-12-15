@@ -9,8 +9,8 @@ BEGIN
     SELECT b.cost_center_id INTO NEW.cost_center_id
       FROM public.pa_budgets b
      WHERE b.pa_id = NEW.pa_id
-       AND b.ano = EXTRACT(YEAR FROM COALESCE(NEW.created_at, now()))::INT
-       AND b.mes = EXTRACT(MONTH FROM COALESCE(NEW.created_at, now()))::INT
+       AND b.ano = EXTRACT(YEAR FROM (COALESCE(NEW.created_at, now()) AT TIME ZONE 'America/Sao_Paulo'))::INT
+       AND b.mes = EXTRACT(MONTH FROM (COALESCE(NEW.created_at, now()) AT TIME ZONE 'America/Sao_Paulo'))::INT
      LIMIT 1;
   END IF;
   RETURN NEW;

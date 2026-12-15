@@ -36,6 +36,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.quote_approval_evidence_key_rotations | quote_approval_evidence_key_rotations_key_id_fkey | key_id | RESTRICT |
 | public.quote_approval_tokens | quote_approval_tokens_signature_key_id_fkey | signature_key_id | NO ACTION |
 
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0510af4f38b87c883e9fa697a945024ee5fe9804",
+  "commit": "8a40600c53104c1f61f8425ccbbf652911acebe2",
   "branch": "main",
-  "data_commit": "2026-12-15T09:53:03-03:00",
+  "data_commit": "2026-12-15T11:13:48-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a40600",
+    "data": "2026-12-15",
+    "assunto": "fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)"
+   },
    {
     "sha": "0510af4",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "30220d6",
     "data": "2026-12-14",
     "assunto": "fix(db): autoriza 78 migrations ja aplicadas que estavam fora da allowlist (#985)"
-   },
-   {
-    "sha": "b6a65b1",
-    "data": "2026-12-14",
-    "assunto": "fix(admin): validade de precos passa para AdminRoute (ADM-11, recupera #1023) (#1029)"
    }
   ],
-  "arquivos_mudados_7d": 1202,
+  "arquivos_mudados_7d": 1175,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -184,12 +184,12 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 42
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 41
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 40
+    "pasta": "src/pages/sicoob",
+    "mudancas": 41
    },
    {
     "pasta": "src/components/orders",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",

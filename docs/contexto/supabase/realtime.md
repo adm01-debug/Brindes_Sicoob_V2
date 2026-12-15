@@ -19,6 +19,7 @@
 | supabase_realtime | public.notifications | default |
 | supabase_realtime | public.orders | full |
 | supabase_realtime | public.product_views | default |
+| supabase_realtime | public.quote_items | default |
 | supabase_realtime | public.quotes | full |
 | supabase_realtime | public.search_analytics | default |
 | supabase_realtime | public.sicoob_orders | full |

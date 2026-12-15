@@ -44,3 +44,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 80 | limpar-pre-login-ip-checks | `17 * * * *` | sim | postgres | postgres | `SELECT public.limpar_pre_login_ip_checks();` |
 | 81 | sicoob-quote-bitrix-retry | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_quote_bitrix_retry();` |
 | 82 | inbound-webhook-processor | `*/2 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_inbound_webhook_processor();` |
+| 85 | quote-approval-evidence-key-rotation | `15 5 * * *` | sim | postgres | postgres | `SELECT public.checar_rotacao_chave_evidencia();` |

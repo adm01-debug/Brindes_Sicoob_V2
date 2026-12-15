@@ -144,6 +144,8 @@
 | public.qa_releases | approved_by | auth.users | id | NO ACTION | NO ACTION |
 | public.qa_run_steps | run_id | public.qa_runs | id | CASCADE | NO ACTION |
 | public.qa_runs | executed_by | auth.users | id | NO ACTION | NO ACTION |
+| public.quote_approval_evidence_key_rotations | key_id | public.quote_approval_evidence_keys | id | RESTRICT | NO ACTION |
+| public.quote_approval_evidence_key_rotations | rotated_by | auth.users | id | SET NULL | NO ACTION |
 | public.quote_approval_tokens | seller_id | auth.users | id | CASCADE | NO ACTION |
 | public.quote_approval_tokens | signature_key_id | public.quote_approval_evidence_keys | id | NO ACTION | NO ACTION |
 | public.quote_audit_logs | quote_id | public.quotes | id | CASCADE | NO ACTION |
@@ -158,6 +160,7 @@
 | public.quote_save_idempotency | quote_id | public.quotes | id | CASCADE | NO ACTION |
 | public.quote_templates | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.quotes | approved_by | auth.users | id | NO ACTION | NO ACTION |
+| public.quotes | campaign_id | public.sicoob_campaigns | id | SET NULL | NO ACTION |
 | public.quotes | consolidation_id | public.quote_consolidations | id | NO ACTION | NO ACTION |
 | public.quotes | organization_id | public.organizations | id | NO ACTION | NO ACTION |
 | public.quotes | pa_id | public.postos_atendimento | id | NO ACTION | NO ACTION |
@@ -239,6 +242,10 @@
 | public.sicoob_order_item_destinations | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_item_destinations | order_item_id | public.sicoob_order_items | id | CASCADE | NO ACTION |
 | public.sicoob_order_item_destinations | pa_id | public.postos_atendimento | id | RESTRICT | NO ACTION |
+| public.sicoob_order_item_incident_outcomes | incident_id | public.sicoob_order_incidents | id | CASCADE | NO ACTION |
+| public.sicoob_order_item_incident_outcomes | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
+| public.sicoob_order_item_incident_outcomes | order_item_id | public.sicoob_order_items | id | CASCADE | NO ACTION |
+| public.sicoob_order_item_incident_outcomes | revoked_by | auth.users | id | SET NULL | NO ACTION |
 | public.sicoob_order_item_logs | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
 | public.sicoob_order_item_logs | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_items | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |

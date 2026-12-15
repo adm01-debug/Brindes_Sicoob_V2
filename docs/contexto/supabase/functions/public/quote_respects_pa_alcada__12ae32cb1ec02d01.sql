@@ -4,9 +4,9 @@ CREATE OR REPLACE FUNCTION public.quote_respects_pa_alcada()
  SET search_path TO 'pg_catalog', 'public'
 AS $function$
 DECLARE
-  v_commercial_statuses constant quote_status[] := ARRAY[
+  v_commercial_statuses constant text[] := ARRAY[
     'pending', 'sent', 'pending_approval', 'pending_singular_approval'
-  ]::quote_status[];
+  ];
   v_entering boolean := false;
   v_seller uuid;
   v_pa_id uuid;
@@ -18,11 +18,11 @@ BEGIN
   END IF;
 
   IF TG_OP = 'INSERT' THEN
-    v_entering := NEW.status = ANY (v_commercial_statuses);
+    v_entering := NEW.status::text = ANY (v_commercial_statuses);
   ELSE
-    v_entering := NEW.status = ANY (v_commercial_statuses)
+    v_entering := NEW.status::text = ANY (v_commercial_statuses)
       AND (
-        OLD.status <> ALL (v_commercial_statuses)
+        OLD.status::text <> ALL (v_commercial_statuses)
         OR NEW.total IS DISTINCT FROM OLD.total
       );
   END IF;

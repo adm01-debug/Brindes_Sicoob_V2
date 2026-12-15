@@ -9,6 +9,7 @@ DECLARE
   v_is_seller boolean := v_actor_is_active AND p_quote.seller_id = p_actor_id;
   v_is_manager boolean := public.can_manage_quote_scope(p_actor_id, p_quote.id);
   v_is_singular_buyer boolean;
+  v_is_pa_quote boolean := false;
 BEGIN
   SELECT EXISTS (
     SELECT 1
@@ -23,6 +24,21 @@ BEGIN
       )
   ) INTO v_is_singular_buyer;
 
+  -- SIC-054: orcamento de Ponto de Atendimento (PA/PAC) e identificado pelo
+  -- vinculo gravado no proprio orcamento ou pelo perfil do vendedor. Sem isto a
+  -- aprovacao da Singular valia apenas no navegador.
+  v_is_pa_quote := p_quote.pa_id IS NOT NULL
+    OR EXISTS (
+      SELECT 1
+      FROM public.profiles AS seller
+      WHERE seller.user_id = p_quote.seller_id
+        AND seller.is_active IS TRUE
+        AND seller.deleted_at IS NULL
+        AND seller.pa_id IS NOT NULL
+    )
+    OR public.has_role(p_quote.seller_id, 'gerente_pa'::public.app_role)
+    OR public.has_role(p_quote.seller_id, 'comprador_pac'::public.app_role);
+
   IF p_quote.deleted_at IS NOT NULL
      OR COALESCE(p_quote.is_latest_version, true) IS NOT TRUE THEN
     RAISE EXCEPTION USING
@@ -35,10 +51,31 @@ BEGIN
   END IF;
 
   IF v_is_seller AND (
-    (p_quote.status::text IN ('draft', 'revision', 'rejected', 'rejected_singular', 'expired')
-      AND p_new_status = 'draft')
-    OR (p_quote.status::text = 'draft'
-      AND p_new_status IN ('pending', 'sent', 'pending_singular_approval'))
+    p_quote.status::text IN ('draft', 'revision', 'rejected', 'rejected_singular', 'expired')
+      AND p_new_status = 'draft'
+  ) THEN
+    RETURN;
+  END IF;
+
+  IF v_is_seller
+     AND p_quote.status::text = 'draft'
+     AND p_new_status = 'pending_singular_approval' THEN
+    RETURN;
+  END IF;
+
+  -- SIC-054: o orcamento de PA so chega ao cliente depois da decisao da
+  -- Singular. O envio posterior usa o status approved_singular como prova.
+  IF v_is_seller AND v_is_pa_quote AND p_new_status IN ('pending', 'sent') THEN
+    IF p_quote.status::text = 'approved_singular' AND p_new_status = 'sent' THEN
+      RETURN;
+    END IF;
+    RAISE EXCEPTION USING
+      ERRCODE = '42501',
+      MESSAGE = 'Orçamento de Ponto de Atendimento exige a aprovação da Singular antes do envio ao cliente.';
+  END IF;
+
+  IF v_is_seller AND NOT v_is_pa_quote AND (
+    (p_quote.status::text = 'draft' AND p_new_status IN ('pending', 'sent'))
     OR (p_quote.status::text = 'pending' AND p_new_status = 'sent')
   ) THEN
     RETURN;

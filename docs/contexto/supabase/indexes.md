@@ -679,6 +679,8 @@ Uso e tamanho em `stats.md`.
 | public.query_telemetry | idx_query_telemetry_retry_count_created | btree | retry_count, created_at | não | sim | `(retry_count > 0)` |
 | public.query_telemetry | idx_query_telemetry_severity | btree | severity, created_at | não | sim |  |
 | public.query_telemetry | query_telemetry_pkey | btree | id | sim | sim |  |
+| public.quote_approval_evidence_key_rotations | quote_approval_evidence_key_rotations_key_idx | btree | key_id, rotated_at | não | sim |  |
+| public.quote_approval_evidence_key_rotations | quote_approval_evidence_key_rotations_pkey | btree | id | sim | sim |  |
 | public.quote_approval_evidence_keys | quote_approval_evidence_keys_pkey | btree | id | sim | sim |  |
 | public.quote_approval_evidence_keys | quote_approval_evidence_keys_vault_secret_name_key | btree | vault_secret_name | sim | sim |  |
 | public.quote_approval_evidence_keys | quote_approval_evidence_one_active_key | btree | is_active | sim | sim | `is_active` |
@@ -729,6 +731,7 @@ Uso e tamanho em `stats.md`.
 | public.quotes | idx_quotes_seller_updated_at | btree | seller_id, updated_at | não | sim |  |
 | public.quotes | idx_quotes_tags | gin | tags | não | sim |  |
 | public.quotes | idx_quotes_version | btree | parent_quote_id, version | não | sim |  |
+| public.quotes | quotes_campaign_idx | btree | campaign_id | não | sim | `(campaign_id IS NOT NULL)` |
 | public.quotes | quotes_pkey | btree | id | sim | sim |  |
 | public.request_rate_limits | idx_rate_limits_blocked_until | btree | blocked_until | não | sim | `(blocked_until IS NOT NULL)` |
 | public.request_rate_limits | idx_rate_limits_identifier_endpoint | btree | identifier, endpoint | sim | sim |  |
@@ -887,6 +890,9 @@ Uso e tamanho em `stats.md`.
 | public.sicoob_order_item_destinations | idx_sicoob_order_item_destinations_item | btree | order_item_id | não | sim |  |
 | public.sicoob_order_item_destinations | idx_sicoob_order_item_destinations_pa | btree | pa_id | não | sim |  |
 | public.sicoob_order_item_destinations | sicoob_order_item_destinations_pkey | btree | id | sim | sim |  |
+| public.sicoob_order_item_incident_outcomes | sicoob_item_incident_outcomes_order_idx | btree | order_id, order_item_id | não | sim | `ativo` |
+| public.sicoob_order_item_incident_outcomes | sicoob_item_incident_outcomes_uma_por_par | btree | incident_id, order_item_id | sim | sim |  |
+| public.sicoob_order_item_incident_outcomes | sicoob_order_item_incident_outcomes_pkey | btree | id | sim | sim |  |
 | public.sicoob_order_item_logs | idx_fk_sicoob_order_item_logs_user_id_fkey | btree | user_id | não | sim |  |
 | public.sicoob_order_item_logs | idx_sicoob_order_item_logs_item_id | btree | item_id | não | sim |  |
 | public.sicoob_order_item_logs | idx_sicoob_order_item_logs_order_id | btree | order_id | não | sim |  |

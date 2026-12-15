@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -48,6 +48,16 @@
 
 
 ## Policies (RLS)
+
+### `anon_cria_solicitacao_reset_pendente`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | anon |
+| USING |  |
+| WITH CHECK | `((status = 'pending'::text) AND (reviewed_at IS NULL) AND (reviewed_by IS NULL) AND (user_id IS NULL))` |
 
 ### `sicoob_merged_006b14a4c98c920c_select`
 

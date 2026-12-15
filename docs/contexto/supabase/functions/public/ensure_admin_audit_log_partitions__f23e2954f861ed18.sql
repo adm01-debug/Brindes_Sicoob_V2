@@ -15,14 +15,13 @@ BEGIN
       'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.admin_audit_log FOR VALUES FROM (%L) TO (%L)',
       v_name, v_month, v_month + interval '1 month'
     );
-    -- Toda particao nova precisa repetir RLS + policies + revoke de TRUNCATE
-    -- manualmente -- particao filha NAO herda isso do pai automaticamente.
-    -- Faltou aqui na primeira versao desta funcao (achado em 16/09/2026).
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', v_name);
     EXECUTE format('DROP POLICY IF EXISTS "Admins can insert audit logs" ON public.%I', v_name);
-    EXECUTE format($p$CREATE POLICY "Admins can insert audit logs" ON public.%I FOR INSERT WITH CHECK (has_role(auth.uid(), 'admin'::app_role))$p$, v_name);
+    EXECUTE format($p$CREATE POLICY "Admins can insert audit logs" ON public.%I FOR INSERT WITH CHECK (has_role((SELECT auth.uid()), 'admin'::app_role))$p$, v_name);
     EXECUTE format('DROP POLICY IF EXISTS "Admins can view audit logs" ON public.%I', v_name);
-    EXECUTE format($p$CREATE POLICY "Admins can view audit logs" ON public.%I FOR SELECT USING (has_role(auth.uid(), 'admin'::app_role))$p$, v_name);
+    EXECUTE format($p$CREATE POLICY "Admins can view audit logs" ON public.%I FOR SELECT USING (has_role((SELECT auth.uid()), 'admin'::app_role))$p$, v_name);
+      -- Toda particao nova precisa repetir RLS + policies + revoke de TRUNCATE
+    -- manualmente -- particao filha NAO herda isso do pai automaticamente.
     EXECUTE format('REVOKE TRUNCATE ON public.%I FROM anon, authenticated', v_name);
   END LOOP;
 END;

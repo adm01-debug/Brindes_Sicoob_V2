@@ -39,8 +39,8 @@ BEGIN
   SELECT limite_alcada INTO v_threshold
     FROM public.pa_budgets
    WHERE pa_id = v_order.pa_id
-     AND ano = EXTRACT(YEAR FROM v_order.created_at)::integer
-     AND mes = EXTRACT(MONTH FROM v_order.created_at)::integer;
+     AND ano = EXTRACT(YEAR FROM (v_order.created_at AT TIME ZONE 'America/Sao_Paulo'))::integer
+     AND mes = EXTRACT(MONTH FROM (v_order.created_at AT TIME ZONE 'America/Sao_Paulo'))::integer;
 
   IF v_threshold IS NULL THEN
     RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'A alçada do PA não está configurada para o período do pedido.';

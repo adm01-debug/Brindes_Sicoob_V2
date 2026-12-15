@@ -12,7 +12,7 @@ BEGIN
         limite_alcada
     FROM public.pa_budgets
     WHERE pa_id = p_pa_id 
-      AND ano = EXTRACT(YEAR FROM now()) 
-      AND mes = EXTRACT(MONTH FROM now());
+      AND ano = EXTRACT(YEAR FROM (now() AT TIME ZONE 'America/Sao_Paulo')) 
+      AND mes = EXTRACT(MONTH FROM (now() AT TIME ZONE 'America/Sao_Paulo'));
 END;
 $function$

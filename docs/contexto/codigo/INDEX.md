@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0510af4f38b87c883e9fa697a945024ee5fe9804` (2026-12-15T09:53:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a40600c53104c1f61f8425ccbbf652911acebe2` (2026-12-15T11:13:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -536,14 +536,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43815 nós · 74769 arestas · 3043 comunidades · grafo do commit `0510af4f`
+- 43815 nós · 74769 arestas · 3043 comunidades · grafo do commit `8a40600c`
 - comunidades maiores: ref_components (550), schema-baseline.sql (478), ref_lib (435), ref_integrations (426), react (412), @tanstack/react-query (343), ref_hooks (320), lucide-react (297), ref_node_fs (291), getCorsHeaders (249), react-router-dom (227), ref_pages (216)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (78)
-- scripts/db/apply-sicoob-migrations.mjs (40)
+- scripts/db/apply-sicoob-migrations.mjs (41)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (17)
 - src/integrations/supabase/types.ts (17)
 - scripts/automation.config.json (16)
@@ -788,6 +788,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `8a40600` fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)
 - 2026-12-15 `0510af4` feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)
 - 2026-12-15 `3af7545` feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)
 - 2026-12-15 `58896d8` chore(inventario): estado real do banco e do codigo [auto] (#1079)
@@ -802,7 +803,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `44049c8` feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)
 - 2026-12-14 `b487f86` feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)
 - 2026-12-14 `8437686` fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)
-- 2026-12-14 `976ef5f` fix: restringe market-intelligence-insights a supervisor/dev (#1055)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

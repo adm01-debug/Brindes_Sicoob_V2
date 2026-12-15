@@ -34,8 +34,8 @@ BEGIN
   SELECT id INTO v_budget_id
     FROM public.pa_budgets
    WHERE pa_id = v_pa_id
-     AND ano = EXTRACT(YEAR FROM v_created)::INT
-     AND mes = EXTRACT(MONTH FROM v_created)::INT
+     AND ano = EXTRACT(YEAR FROM (v_created AT TIME ZONE 'America/Sao_Paulo'))::INT
+     AND mes = EXTRACT(MONTH FROM (v_created AT TIME ZONE 'America/Sao_Paulo'))::INT
    LIMIT 1;
   IF v_budget_id IS NULL THEN
     RAISE EXCEPTION 'Pedido % não possui verba configurada para a competência.', p_order_id;

@@ -25,8 +25,8 @@ BEGIN
   SELECT id INTO v_budget
     FROM public.pa_budgets
    WHERE pa_id = v_pa_id
-     AND ano = EXTRACT(YEAR FROM v_created)::INT
-     AND mes = EXTRACT(MONTH FROM v_created)::INT
+     AND ano = EXTRACT(YEAR FROM (v_created AT TIME ZONE 'America/Sao_Paulo'))::INT
+     AND mes = EXTRACT(MONTH FROM (v_created AT TIME ZONE 'America/Sao_Paulo'))::INT
    LIMIT 1;
 
   RETURN v_budget;

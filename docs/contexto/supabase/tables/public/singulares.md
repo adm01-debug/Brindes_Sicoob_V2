@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -47,15 +47,35 @@
 
 ## Policies (RLS)
 
-### `Admins can manage singulares`
+### `legado_sem_delete`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` |
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | public |
+| USING | `false` |
+| WITH CHECK |  |
+
+### `legado_sem_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | public |
+| USING | `false` |
+| WITH CHECK |  |
+
+### `legado_somente_leitura`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | public |
+| USING |  |
+| WITH CHECK | `false` |
 
 
 ## Triggers

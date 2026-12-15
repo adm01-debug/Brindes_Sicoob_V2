@@ -91,6 +91,7 @@
 | public.sicoob_order_history | sicoob_order_history_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_incidents | sicoob_order_incidents_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_invoices | sicoob_order_invoices_order_id_fkey | order_id | RESTRICT |
+| public.sicoob_order_item_incident_outcomes | sicoob_order_item_incident_outcomes_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_item_logs | sicoob_order_item_logs_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_items | sicoob_order_items_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_payments | sicoob_order_payments_order_id_fkey | order_id | RESTRICT |
@@ -177,6 +178,7 @@
 | trg_validate_sicoob_order_budget_ins | AFTER | INSERT | ROW | enabled | public.tg_sicoob_order_budget_after_insert |
 | trigger_check_order_sla | BEFORE | INSERT OR UPDATE | ROW | enabled | public.check_order_sla |
 | update_sicoob_orders_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zzzz_sicoob_order_campaign_from_quote | BEFORE | INSERT | ROW | enabled | public.sicoob_order_campaign_from_quote |
 
 
 ## Grants

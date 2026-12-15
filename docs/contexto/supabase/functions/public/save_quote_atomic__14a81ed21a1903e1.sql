@@ -27,6 +27,8 @@ DECLARE
   v_discount_percent numeric;
   v_discount_amount numeric;
   v_shipping_cost numeric;
+  v_taxes_included text[];
+  v_taxes_pending text[];
   v_total numeric;
   v_action text;
   v_description text;
@@ -50,6 +52,8 @@ BEGIN
   v_discount_percent := COALESCE(NULLIF(p_quote ->> 'discount_percent', '')::numeric, 0);
   v_discount_amount := COALESCE(NULLIF(p_quote ->> 'discount_amount', '')::numeric, 0);
   v_shipping_cost := COALESCE(NULLIF(p_quote ->> 'shipping_cost', '')::numeric, 0);
+  v_taxes_included := public.quote_tax_list(p_quote, 'taxes_included');
+  v_taxes_pending := public.quote_tax_list(p_quote, 'taxes_pending');
   IF v_markup < 0 OR v_markup > 50
      OR v_discount_percent < 0 OR v_discount_percent > 100
      OR v_discount_amount < 0 OR v_shipping_cost < 0 THEN
@@ -168,7 +172,7 @@ BEGIN
       seller_id, organization_id, status, subtotal, discount_percent,
       discount_amount, total, total_cost, negotiation_markup_percent,
       payment_terms, delivery_time, shipping_type, shipping_cost, notes,
-      internal_notes, valid_until
+      internal_notes, valid_until, taxes_included, taxes_pending
     ) VALUES (
       NULLIF(p_quote ->> 'client_id', ''), NULLIF(p_quote ->> 'client_name', ''),
       NULLIF(p_quote ->> 'client_email', ''), NULLIF(p_quote ->> 'client_phone', ''),
@@ -177,7 +181,8 @@ BEGIN
       v_total_cost, v_markup, NULLIF(p_quote ->> 'payment_terms', ''),
       NULLIF(p_quote ->> 'delivery_time', ''), NULLIF(p_quote ->> 'shipping_type', ''),
       v_shipping_cost, NULLIF(p_quote ->> 'notes', ''),
-      NULLIF(p_quote ->> 'internal_notes', ''), NULLIF(p_quote ->> 'valid_until', '')::timestamptz
+      NULLIF(p_quote ->> 'internal_notes', ''), NULLIF(p_quote ->> 'valid_until', '')::timestamptz,
+      v_taxes_included, v_taxes_pending
     ) RETURNING * INTO v_quote;
     v_action := 'created';
   ELSE
@@ -249,6 +254,8 @@ BEGIN
       delivery_time = NULLIF(p_quote ->> 'delivery_time', ''),
       shipping_type = NULLIF(p_quote ->> 'shipping_type', ''),
       shipping_cost = v_shipping_cost,
+      taxes_included = CASE WHEN p_quote ? 'taxes_included' THEN v_taxes_included ELSE taxes_included END,
+      taxes_pending = CASE WHEN p_quote ? 'taxes_pending' THEN v_taxes_pending ELSE taxes_pending END,
       notes = NULLIF(p_quote ->> 'notes', ''),
       internal_notes = NULLIF(p_quote ->> 'internal_notes', ''),
       valid_until = NULLIF(p_quote ->> 'valid_until', '')::timestamptz,
