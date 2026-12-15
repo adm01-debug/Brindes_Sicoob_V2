@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "70f81aca4ed855e104b87ab7a07d20659b18bbe0",
+  "commit": "58896d8839e3b4c54a379e9431c3c92dc29284e5",
   "branch": "main",
-  "data_commit": "2026-12-14T22:47:47-03:00",
+  "data_commit": "2026-12-15T08:29:31Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "58896d8",
+    "data": "2026-12-15",
+    "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#1079)"
+   },
    {
     "sha": "70f81ac",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "743ebf6",
     "data": "2026-12-14",
     "assunto": "fix(ci): extrai a checagem do artefato de producao para scripts/qa (W027/PLC-08) (#1038)"
-   },
-   {
-    "sha": "1c8da07",
-    "data": "2026-12-14",
-    "assunto": "fix(dr): alegacoes de recuperacao passam a ser medidas (QA-66, recupera #1018) (#1030)"
    }
   ],
-  "arquivos_mudados_7d": 1209,
+  "arquivos_mudados_7d": 1210,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "src/pages/sicoob",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },

@@ -1001,7 +1001,7 @@
    "arquivos_puxados": 159
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -1174,7 +1174,7 @@
    "arquivos_puxados": 189
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -2139,7 +2139,7 @@
    "arquivos_puxados": 14
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -2459,7 +2459,7 @@
    "arquivos_puxados": 51
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -2882,7 +2882,7 @@
    "arquivos_puxados": 28
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -7441,7 +7441,7 @@
    "arquivos_puxados": 49
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -7932,7 +7932,7 @@
    "arquivos_puxados": 18
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -7973,7 +7973,7 @@
    "arquivos_puxados": 12
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -9310,7 +9310,7 @@
    "arquivos_puxados": 124
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [
     "RouteSuspense"
    ],

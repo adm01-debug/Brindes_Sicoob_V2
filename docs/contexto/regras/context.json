@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "70f81aca4ed855e104b87ab7a07d20659b18bbe0",
+  "sha": "58896d8839e3b4c54a379e9431c3c92dc29284e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 02:05 UTC",
+  "generated_at": "2026-12-15 09:23 UTC",
   "files_total": 6084,
   "code_files": 4557,
   "code_lines": 665866
@@ -306977,10 +306977,21 @@
   }
  },
  "git": {
-  "sha": "70f81aca4ed855e104b87ab7a07d20659b18bbe0",
+  "sha": "58896d8839e3b4c54a379e9431c3c92dc29284e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "58896d8",
+    "date": "2026-12-15",
+    "author": "github-actions[bot]",
+    "subject": "chore(inventario): estado real do banco e do codigo [auto] (#1079)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
    {
     "sha": "70f81ac",
     "date": "2026-12-14",
@@ -307461,23 +307472,12 @@
      "supabase/functions/_shared/cors.ts",
      "tests/edge-functions/cors.test.ts"
     ]
-   },
-   {
-    "sha": "621dffe",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(rascunho): recusa versao futura e limpa vencidos; fecha 8 lacunas do indice (#1026)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/hooks/useAutoSave.ts",
-     "tests/hooks/useAutoSave.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
+    7
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -307490,6 +307490,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "inventario/estado/rotas.json",
+    2
    ],
    [
     "docs/secrets.md",
@@ -307536,23 +307540,19 @@
     2
    ],
    [
+    "inventario/estado/banco.json",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
     "src/components/settings/NotificationPreferences.tsx",
     1
    ],
    [
     "src/lib/notification-channel-catalog.ts",
-    1
-   ],
-   [
-    "supabase/functions/dispatch-notification-queue/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts",
     1
    ]
   ]
