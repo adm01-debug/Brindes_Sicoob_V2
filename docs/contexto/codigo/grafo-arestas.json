@@ -12786,6 +12786,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/checkbox.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/lib/format.ts",

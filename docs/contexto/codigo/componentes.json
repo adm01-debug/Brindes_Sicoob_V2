@@ -16057,7 +16057,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -19591,7 +19591,7 @@
     "GestorApprovalsPage"
    ],
    "export_default": "GestorApprovalsPage",
-   "linhas": 208,
+   "linhas": 397,
    "dominio": "pages/sicoob",
    "hooks_locais": [],
    "tabelas": [],

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1279,
+ "total": 1280,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 55,
-  "unit": 1040
+  "unit": 1041
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 993
+   "arquivos": 994
   },
   {
    "padrao": "e2e/",
@@ -984,9 +984,9 @@
   {
    "arquivo": "e2e/routes/public/approve.spec.ts",
    "tipo": "e2e",
-   "linhas": 35,
+   "linhas": 81,
    "testa": [],
-   "casos": 0
+   "casos": 1
   },
   {
    "arquivo": "e2e/routes/public/colecao-publica.spec.ts",
@@ -10535,6 +10535,15 @@
    "casos": 17
   },
   {
+   "arquivo": "tests/services/sicoobApprovalBatch.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/services/sicoob/approvalService.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/services/sicoobApprovalService.test.ts",
    "tipo": "unit",
    "linhas": 127,
@@ -11958,7 +11967,7 @@
   "src/services/quotes/quoteVersionService.ts": 1,
   "src/services/sicoob/approvalDelegationService.ts": 1,
   "src/services/sicoob/approvalPolicyService.ts": 2,
-  "src/services/sicoob/approvalService.ts": 1,
+  "src/services/sicoob/approvalService.ts": 2,
   "src/services/sicoob/budgetService.ts": 1,
   "src/services/sicoob/campaignService.ts": 1,
   "src/services/sicoob/commonService.ts": 1,

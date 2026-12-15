@@ -7352,6 +7352,7 @@
    "arquivo": "src/pages/sicoob/GestorApprovalsPage.tsx",
    "definida_em": "src/routes/config/sicoob-rbac.ts",
    "hooks": [
+    "useApprovalBatch",
     "useAuth",
     "useAuthAAL",
     "useCallback",
@@ -7407,7 +7408,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,

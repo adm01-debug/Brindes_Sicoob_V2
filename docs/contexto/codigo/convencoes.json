@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (993)",
+   "tests/ (994)",
    "e2e/ (158)",
    "outro (65)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)",
+   "docs(lacunas): SIC-060, SIC-031, ADM-34, VAR-221 e FE-001 provadas resolvidas (#1087)",
+   "test(e2e): repor o cenario de token publico invalido na aprovacao (VAR-160) (#1088)",
    "infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)",
-   "docs(lacunas): SIC-021 resolvida — trilha do ajuste e policy legada removidas (#1085)",
-   "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#1078)",
-   "fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)",
-   "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)"
+   "docs(lacunas): SIC-021 resolvida — trilha do ajuste e policy legada removidas (#1085)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

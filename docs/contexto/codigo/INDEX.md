@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ffdde7b0dfc0af7bee647c24b1e0c31ca8848bd` (2026-12-15T15:58:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1a4b20e429117bfc26e31ef6bd9c97e4106cbc2` (2026-12-15T18:03:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3506), Markdown (1008), SQL (834), JSON (301), JavaScript (205), Python (76), YAML (29), CSS (7)
+- linguagens: TypeScript (3507), Markdown (1008), SQL (834), JSON (301), JavaScript (205), Python (76), YAML (29), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6095 |
-| arquivos_codigo | 3784 |
-| linhas_codigo | 587040 |
+| arquivos_total | 6096 |
+| arquivos_codigo | 3785 |
+| linhas_codigo | 587398 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 319 |
 | migrations | 738 |
 | cron_jobs | 49 |
-| testes | 1279 |
+| testes | 1280 |
 | workflows | 22 |
 | scripts | 136 |
 | docs_md | 1008 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1063), src/pages (180), src/contexts (10)
 - hooks: src/hooks (326), src/components (68), src/pages (25)
 - servicos_logica: src/lib (197), src/services (40), src/utils (34)
-- testes: tests/ (993), e2e/ (158), outro (65)
+- testes: tests/ (994), e2e/ (158), outro (65)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -536,13 +536,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43815 nós · 74769 arestas · 3043 comunidades · grafo do commit `4ffdde7b`
-- comunidades maiores: ref_components (550), schema-baseline.sql (478), ref_lib (435), ref_integrations (426), react (412), @tanstack/react-query (343), ref_hooks (320), lucide-react (297), ref_node_fs (291), getCorsHeaders (249), react-router-dom (227), ref_pages (216)
+- 43824 nós · 74787 arestas · 3049 comunidades · grafo do commit `c1a4b20e`
+- comunidades maiores: ref_lib (761), ref_integrations (596), ref_components (546), schema-baseline.sql (478), lucide-react (358), react (289), ref_node_fs (263), structured-logger.ts (263), ref_pages (224), framer-motion (221), ref_contexts (216), react-router-dom (213)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (78)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (75)
 - scripts/db/apply-sicoob-migrations.mjs (41)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (17)
 - src/integrations/supabase/types.ts (17)
@@ -788,6 +788,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-15 `c1a4b20` feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)
+- 2026-12-15 `7fee813` docs(lacunas): SIC-060, SIC-031, ADM-34, VAR-221 e FE-001 provadas resolvidas (#1087)
+- 2026-12-15 `5fb22d8` test(e2e): repor o cenario de token publico invalido na aprovacao (VAR-160) (#1088)
 - 2026-12-15 `4ffdde7` infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)
 - 2026-12-15 `a6f7611` docs(lacunas): SIC-021 resolvida — trilha do ajuste e policy legada removidas (#1085)
 - 2026-12-15 `d197a55` chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#1078)
@@ -800,9 +803,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `ccdf9ee` fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#106
 - 2026-12-14 `8268309` docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)
 - 2026-12-14 `aafbe42` fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)
-- 2026-12-14 `3b4d59d` fix: falha ao confirmar vinculo encerra a sessao (EXT-RECUP-01) (#1057)
-- 2026-12-14 `dd29db4` fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)
-- 2026-12-14 `4784e61` fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

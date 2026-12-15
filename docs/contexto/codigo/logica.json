@@ -7082,10 +7082,12 @@
    "camada": "services",
    "exports": [
     "ApprovalAuthority",
+    "OrderBatchFailure",
+    "OrderBatchResult",
     "sicoobApprovalService"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 311,
    "tabelas": [
     "limit_increase_requests",
     "profiles",
@@ -7112,7 +7114,7 @@
     "hooks",
     "pages/sicoob"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

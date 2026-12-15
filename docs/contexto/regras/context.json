@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4ffdde7b0dfc0af7bee647c24b1e0c31ca8848bd",
+  "sha": "c1a4b20e429117bfc26e31ef6bd9c97e4106cbc2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 20:00 UTC",
-  "files_total": 6096,
-  "code_files": 4566,
-  "code_lines": 667234
+  "generated_at": "2026-12-15 21:11 UTC",
+  "files_total": 6097,
+  "code_files": 4567,
+  "code_lines": 667592
  },
  "version": "1.3.2",
- "facts_hash": "1ef919d2d93b092a",
+ "facts_hash": "334721a4daf56e1e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -415,7 +415,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1816,
+   ".ts": 1817,
    ".tsx": 1685,
    ".sql": 834,
    ".mjs": 190,
@@ -74825,7 +74825,7 @@
   {
    "module": "e2e",
    "files": 158,
-   "lines": 12704,
+   "lines": 12750,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -76038,7 +76038,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59283,
+   "lines": 59472,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -76309,7 +76309,7 @@
   {
    "module": "src/services",
    "files": 40,
-   "lines": 5998,
+   "lines": 6039,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -76373,7 +76373,7 @@
     "quoteVersionService.ts: quoteVersionService",
     "approvalDelegationService.ts: ApprovalDelegation, DelegationCandidate, sicoobApprovalDelegationService",
     "approvalPolicyService.ts: ApprovalPolicy, PolicyScope, PublishPolicyInput, CloseActiveOptions, BASELINE_POLICY, isPolicyInForce",
-    "approvalService.ts: ApprovalAuthority, sicoobApprovalService",
+    "approvalService.ts: ApprovalAuthority, OrderBatchFailure, OrderBatchResult, sicoobApprovalService",
     "brandCompetenceService.ts: BrandCompetence, PendingBrandArtwork, brandCompetenceService",
     "budgetService.ts: BudgetPeriod, currentBudgetPeriod, sicoobBudgetService",
     "campaignService.ts: CampaignStatus, SicoobCampaign, CampaignInput, CampaignQuoteLink, campaignService",
@@ -77118,8 +77118,8 @@
   },
   {
    "module": "tests",
-   "files": 1017,
-   "lines": 122280,
+   "files": 1018,
+   "lines": 122362,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -91932,6 +91932,14 @@
    },
    {
     "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "msg": "${resultado.failures.length} pedido(s) não foram aprovados."
+   },
+   {
+    "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "msg": "Erro ao aprovar o lote de pedidos."
+   },
+   {
+    "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
     "msg": "Erro ao aprovar pedido."
    },
    {
@@ -96021,6 +96029,10 @@
    {
     "file": "src/services/sicoob/approvalPolicyService.ts",
     "text": "- `createdUntil`: substitui apenas versões criadas até este instante, evitando"
+   },
+   {
+    "file": "src/services/sicoob/approvalService.ts",
+    "text": "mesma validação de competência, valor e delegação do fluxo unitário. Uma"
    },
    {
     "file": "src/services/sicoob/approvalService.ts",
@@ -111822,7 +111834,7 @@
    {
     "file": "src/services/sicoob/approvalService.ts",
     "name": "UNAUTHENTICATED_MESSAGE",
-    "value": "\"Usuário não autenticado\""
+    "value": "'Usuário não autenticado'"
    },
    {
     "file": "src/services/sicoob/cooperativaBudgetService.ts",
@@ -133663,6 +133675,14 @@
    {
     "file": "e2e/flows/p0/08-password-recovery.spec.ts",
     "name": "negativo: solicitação de reset para email inexistente NÃO confirma existência (anti-enumeration)"
+   },
+   {
+    "file": "e2e/routes/public/approve.spec.ts",
+    "name": "VAR-160 - token público inválido não expõe outros orçamentos"
+   },
+   {
+    "file": "e2e/routes/public/approve.spec.ts",
+    "name": "recusa renderizar número, cliente, total ou itens de orçamento alheio"
    },
    {
     "file": "e2e/routes/public/login.spec.ts",
@@ -165851,6 +165871,22 @@
    {
     "file": "tests/services/sicoob-common-service.test.ts",
     "name": "cada inscricao escuta o mesmo postgres_changes"
+   },
+   {
+    "file": "tests/services/sicoobApprovalBatch.test.ts",
+    "name": "VAR-068 - aprovacao em lote na fila do gestor"
+   },
+   {
+    "file": "tests/services/sicoobApprovalBatch.test.ts",
+    "name": "aprova cada pedido pela RPC unitaria, que revalida a autoridade sob lock"
+   },
+   {
+    "file": "tests/services/sicoobApprovalBatch.test.ts",
+    "name": "nao derruba o lote quando um pedido e recusado pelo banco"
+   },
+   {
+    "file": "tests/services/sicoobApprovalBatch.test.ts",
+    "name": "exige sessao autenticada antes de tocar em qualquer pedido"
    },
    {
     "file": "tests/services/sicoobApprovalService.test.ts",
@@ -215594,8 +215630,19 @@
   },
   "e2e/routes/public/approve.spec.ts": {
    "path": "e2e/routes/public/approve.spec.ts",
-   "lines": 35,
-   "is_test": true
+   "lines": 81,
+   "is_test": true,
+   "rule_comments": [
+    "quote_id + seller_id) e a borda apenas repassa `{ quote: null }`; aqui a"
+   ],
+   "temporal": [
+    ").toBeVisible({ timeout: 8000 });",
+    "await settleAfterAction(page, { timeout: 3000 });"
+   ],
+   "tests": [
+    "VAR-160 - token público inválido não expõe outros orçamentos",
+    "recusa renderizar número, cliente, total ou itens de orçamento alheio"
+   ]
   },
   "e2e/routes/public/colecao-publica.spec.ts": {
    "path": "e2e/routes/public/colecao-publica.spec.ts",
@@ -266813,11 +266860,13 @@
   },
   "src/pages/sicoob/GestorApprovalsPage.tsx": {
    "path": "src/pages/sicoob/GestorApprovalsPage.tsx",
-   "lines": 208,
+   "lines": 397,
    "exports": [
     "function GestorApprovalsPage"
    ],
    "errors": [
+    "${resultado.failures.length} pedido(s) não foram aprovados.",
+    "Erro ao aprovar o lote de pedidos.",
     "Erro ao aprovar pedido.",
     "Erro ao rejeitar pedido."
    ],
@@ -269861,9 +269910,11 @@
   },
   "src/services/sicoob/approvalService.ts": {
    "path": "src/services/sicoob/approvalService.ts",
-   "lines": 270,
+   "lines": 311,
    "exports": [
     "type ApprovalAuthority",
+    "type OrderBatchFailure",
+    "type OrderBatchResult",
     "const sicoobApprovalService"
    ],
    "tables": [
@@ -269918,7 +269969,7 @@
    "params": [
     {
      "name": "UNAUTHENTICATED_MESSAGE",
-     "value": "\"Usuário não autenticado\""
+     "value": "'Usuário não autenticado'"
     }
    ],
    "status_values": [
@@ -269942,6 +269993,7 @@
     "true"
    ],
    "rule_comments": [
+    "mesma validação de competência, valor e delegação do fluxo unitário. Uma",
     "Fila de aprovação dos pedidos de aumento de verba. A RLS devolve apenas os"
    ]
   },
@@ -306514,6 +306566,23 @@
     "cada inscricao escuta o mesmo postgres_changes"
    ]
   },
+  "tests/services/sicoobApprovalBatch.test.ts": {
+   "path": "tests/services/sicoobApprovalBatch.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "params": [
+    {
+     "name": "GESTOR",
+     "value": "'11111111-1111-1111-1111-111111111111'"
+    }
+   ],
+   "tests": [
+    "VAR-068 - aprovacao em lote na fila do gestor",
+    "aprova cada pedido pela RPC unitaria, que revalida a autoridade sob lock",
+    "nao derruba o lote quando um pedido e recusado pelo banco",
+    "exige sessao autenticada antes de tocar em qualquer pedido"
+   ]
+  },
   "tests/services/sicoobApprovalService.test.ts": {
    "path": "tests/services/sicoobApprovalService.test.ts",
    "lines": 127,
@@ -307934,10 +308003,39 @@
   }
  },
  "git": {
-  "sha": "4ffdde7b0dfc0af7bee647c24b1e0c31ca8848bd",
+  "sha": "c1a4b20e429117bfc26e31ef6bd9c97e4106cbc2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c1a4b20",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)",
+    "files": [
+     "src/pages/sicoob/GestorApprovalsPage.tsx",
+     "src/services/sicoob/approvalService.ts",
+     "tests/services/sicoobApprovalBatch.test.ts"
+    ]
+   },
+   {
+    "sha": "7fee813",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): SIC-060, SIC-031, ADM-34, VAR-221 e FE-001 provadas resolvidas (#1087)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "5fb22d8",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "test(e2e): repor o cenario de token publico invalido na aprovacao (VAR-160) (#1088)",
+    "files": [
+     "e2e/routes/public/approve.spec.ts"
+    ]
+   },
    {
     "sha": "4ffdde7",
     "date": "2026-12-15",
@@ -308389,75 +308487,23 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "30220d6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): autoriza 78 migrations ja aplicadas que estavam fora da allowlist (#985)",
-    "files": [
-     "docs/RECUPERACAO/allowlist-migrations-passivo-2026-12-16.md",
-     "scripts/db/apply-sicoob-migrations.mjs"
-    ]
-   },
-   {
-    "sha": "b6a65b1",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(admin): validade de precos passa para AdminRoute (ADM-11, recupera #1023) (#1029)",
-    "files": [
-     "docs/ROUTES.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "inventario/estado/rotas.json",
-     "src/lib/navigation/restricted-routes.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/routes/config/admin.ts",
-     "src/routes/config/dev.ts"
-    ]
-   },
-   {
-    "sha": "b3eb47c",
-    "date": "2026-12-14",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps-dev): bump the development-all group with 3 updates (#1042)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    8
+    7
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    5
+    4
    ],
    [
     "scripts/automation.config.json",
     4
    ],
    [
-    "package.json",
-    3
-   ],
-   [
-    "docs/ROUTES.md",
-    2
-   ],
-   [
-    "src/lib/rbac/route-matrix.ts",
-    2
-   ],
-   [
-    "src/routes/config/admin.ts",
-    2
-   ],
-   [
-    "inventario/estado/rotas.json",
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     2
    ],
    [
@@ -308466,6 +308512,10 @@
    ],
    [
     "scripts/db/run-sicoob-scenarios.mjs",
+    2
+   ],
+   [
+    "package.json",
     2
    ],
    [
@@ -308489,15 +308539,23 @@
     2
    ],
    [
-    "package-lock.json",
-    2
-   ],
-   [
-    ".github/dependabot.yml",
+    "src/pages/sicoob/GestorApprovalsPage.tsx",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "src/services/sicoob/approvalService.ts",
+    1
+   ],
+   [
+    "tests/services/sicoobApprovalBatch.test.ts",
+    1
+   ],
+   [
+    "e2e/routes/public/approve.spec.ts",
+    1
+   ],
+   [
+    ".github/dependabot.yml",
     1
    ],
    [
@@ -308506,6 +308564,10 @@
    ],
    [
     "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md",
+    1
+   ],
+   [
+    "docs/ROUTES.md",
     1
    ]
   ]
