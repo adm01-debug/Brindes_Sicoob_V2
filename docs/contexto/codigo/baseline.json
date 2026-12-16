@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b0cfb41b69e28bd5ba42317b1988d75eebb27634",
+  "commit": "b7efd1c8ce9d8dd89e4e9a7d9ed9a44c2c21f493",
   "branch": "main",
-  "data_commit": "2026-12-16T17:13:28-03:00",
+  "data_commit": "2026-12-16T17:13:34-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b7efd1c",
+    "data": "2026-12-16",
+    "assunto": "chore(lacunas): marcar PLB-10, SIC-054 e DB-25 como concluidas com evidencia (#1101)"
+   },
    {
     "sha": "b0cfb41",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "8268309",
     "data": "2026-12-14",
     "assunto": "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)"
-   },
-   {
-    "sha": "aafbe42",
-    "data": "2026-12-14",
-    "assunto": "fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)"
    }
   ],
   "arquivos_mudados_7d": 946,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 6
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     "mudancas": 6
    },
    {

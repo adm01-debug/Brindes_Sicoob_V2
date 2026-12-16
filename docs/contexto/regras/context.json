@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b0cfb41b69e28bd5ba42317b1988d75eebb27634",
+  "sha": "b7efd1c8ce9d8dd89e4e9a7d9ed9a44c2c21f493",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-16 20:18 UTC",
+  "generated_at": "2026-12-16 20:23 UTC",
   "files_total": 6101,
   "code_files": 4571,
   "code_lines": 668024
@@ -308145,10 +308145,19 @@
   }
  },
  "git": {
-  "sha": "b0cfb41b69e28bd5ba42317b1988d75eebb27634",
+  "sha": "b7efd1c8ce9d8dd89e4e9a7d9ed9a44c2c21f493",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b7efd1c",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(lacunas): marcar PLB-10, SIC-054 e DB-25 como concluidas com evidencia (#1101)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "b0cfb41",
     "date": "2026-12-16",
@@ -308584,35 +308593,16 @@
      "tests/edge-functions/verify-email.test.ts",
      "tests/scenarios/artefatos-e-redirecionamentos.mjs"
     ]
-   },
-   {
-    "sha": "b487f86",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/quotes/QuoteCampaignField.tsx",
-     "src/hooks/quote/useQuoteCampaign.ts",
-     "src/hooks/quote/useQuoteInitialization.ts",
-     "src/hooks/quotes/quoteHelpers.ts",
-     "src/hooks/quotes/quoteTypes.ts",
-     "src/hooks/useQuoteBuilderState.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "src/types/quote.ts",
-     "supabase/migrations/20261213030000_plb13_campanha_no_orcamento.sql",
-     "tests/hooks/quoteHelpers.campaign.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
+    6
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    4
+    5
    ],
    [
     "scripts/automation.config.json",
@@ -308640,10 +308630,6 @@
    ],
    [
     "scripts/db/run-sicoob-scenarios.mjs",
-    2
-   ],
-   [
-    "src/hooks/quotes/quoteTypes.ts",
     2
    ],
    [
@@ -308684,6 +308670,10 @@
    ],
    [
     "src/utils/orderExportUtils.ts",
+    1
+   ],
+   [
+    "tests/lib/orderExportUtils.pdf.test.ts",
     1
    ]
   ]
