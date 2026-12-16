@@ -11,7 +11,7 @@
   "consumido_apos_cancelamento_esperado": 0,
   "consumido_apos_cancelamento_observado": 100.0,
   "falha_reproduzida": true,
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:44:37+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-verba-caddbc11f1)"
+  "sha": "b7efd1c8ce9d8dd89e4e9a7d9ed9a44c2c21f493",
+  "data": "2026-12-16T21:16:45+00:00",
+  "origem": "postgres descartavel em conteiner (sicoob-verba-c180badeb8)"
 }
