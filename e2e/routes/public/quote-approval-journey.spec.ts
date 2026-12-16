@@ -87,7 +87,7 @@ test.describe('QA-14 - jornada do orcamento aprovado', () => {
     await gotoAndSettle(page, '/approve/token-jornada-qa14');
 
     // 1. O cliente ve o orcamento certo antes de decidir.
-    await expect(page.getByText('ORC-2026-777')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /ORC-2026-777/ })).toBeVisible();
     await expect(page.getByText('Cooperativa Vale do Sol')).toBeVisible();
     await expect(page.getByText(/12\.?500[,.]00/)).toBeVisible();
 
@@ -103,7 +103,7 @@ test.describe('QA-14 - jornada do orcamento aprovado', () => {
     await page.reload();
     await settleAfterAction(page, { timeout: 5000 });
     await expect(page.getByRole('button', { name: /^Aprovar$/i })).toHaveCount(0);
-    await expect(page.getByText('ORC-2026-777')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /ORC-2026-777/ })).toBeVisible();
   });
 
   test('recusar consome a resposta e trava os botoes depois da recarga', async ({ page }) => {
