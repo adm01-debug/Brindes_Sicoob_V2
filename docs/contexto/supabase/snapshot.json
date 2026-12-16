@@ -68953,6 +68953,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/qa/var020_seed.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/functions/manage-users/index.ts",
               "hits": 1
             },
@@ -69059,13 +69063,9 @@
             {
               "file": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
               "hits": 3
-            },
-            {
-              "file": "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
-              "hits": 5
             }
           ],
-          "code_total_files": 32,
+          "code_total_files": 34,
           "cron": [],
           "db": [
             "public.can_manage_connections",
@@ -75316,6 +75316,10 @@
               "hits": 2
             },
             {
+              "file": "scripts/qa/simular-helper-vinculo-ativo.py",
+              "hits": 2
+            },
+            {
               "file": "scripts/qa/simular-taxonomia-marketing.py",
               "hits": 1
             },
@@ -75340,11 +75344,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.assert_quote_transition",

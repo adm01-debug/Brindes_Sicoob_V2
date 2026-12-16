@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 14:18 UTC
+
+- **functions** alterado (2): `public.is_supervisor_or_above(_user_id uuid)`, `public.sicoob_actor_is_active(_user_id uuid)`
+
 ## 2026-12-15 21:32 UTC
 
 - **functions** alterado (1): `public.approve_sicoob_order(p_request_id uuid, p_order_id uuid, p_manager_id uuid)`
