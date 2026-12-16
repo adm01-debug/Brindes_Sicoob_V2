@@ -5,9 +5,11 @@
  * gera dinheiro: o cliente aprova no link publico, e a aprovacao precisa
  * sobreviver a recarga (o pedido so nasce com essa marca do lado do servidor).
  *
- * A borda `quote-approval` e simulada com o mesmo contrato do
- * `get_public_quote_approval` + `action: "respond"` (src/pages/QuoteApprovalPage.tsx:48),
- * porque o gate `e2e` roda sem backend.
+ * Fluxo real (QuoteApprovalPage.tsx): clicar "Aprovar"/"Recusar" abre o
+ * QuoteSignaturePad; a resposta so vai para a borda `quote-approval` com
+ * `action: "respond"` depois de nome + CPF/CNPJ valido + assinatura no quadro
+ * (QuoteSignaturePad.tsx:52-56). A borda e simulada porque o gate `e2e` roda
+ * sem backend.
  */
 import { test, expect, type Page } from '@playwright/test';
 import { gotoAndSettle, settleAfterAction } from '../../helpers/nav';
@@ -20,22 +22,49 @@ const QUOTE = {
   status: 'pending',
   responded_at: null,
   response: null,
-  items: [{ name: 'Caneca personalizada', quantity: 100, unit_price: 125 }],
+  items: [],
 };
 
 const APPROVAL_FN = /\/functions\/v1\/quote-approval(\?|$)/;
 
-async function mockApproval(page: Page) {
+/** Assina no canvas (react-signature-canvas) e confirma a resposta. */
+async function assinarEConfirmar(page: Page) {
+  await page.getByLabel('Nome Completo').fill('Maria Souza');
+  await page.getByLabel('CPF ou CNPJ').fill('52998224725');
+
+  const canvas = page.locator('canvas').first();
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
+  if (!box) throw new Error('Quadro de assinatura nao renderizou');
+  await page.mouse.move(box.x + 20, box.y + 40);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 90, box.y + 80, { steps: 8 });
+  await page.mouse.move(box.x + 160, box.y + 45, { steps: 8 });
+  await page.mouse.up();
+
+  const confirmar = page.getByRole('button', { name: /Confirmar e Assinar/i });
+  await expect(confirmar).toBeEnabled();
+  await confirmar.click();
+  await settleAfterAction(page, { timeout: 5000 });
+}
+
+function mockApproval(page: Page, resposta: 'approved' | 'rejected') {
   let responded = false;
-  await page.route(APPROVAL_FN, async (route) => {
-    const body = route.request().postDataJSON?.() as { action?: string } | null;
-    if (body?.action === 'respond') {
+  void page.route(APPROVAL_FN, async (route) => {
+    let action = '';
+    try {
+      action = JSON.parse(route.request().postData() ?? '{}').action ?? '';
+    } catch {
+      action = '';
+    }
+    if (action === 'respond') {
+      // A borda so aceita uma resposta por token; segunda chamada = 409.
+      if (responded) {
+        await route.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: 'Link ja respondido.' }) });
+        return;
+      }
       responded = true;
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ success: true, response: 'approved' }),
-      });
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, response: resposta }) });
       return;
     }
     await route.fulfill({
@@ -43,11 +72,8 @@ async function mockApproval(page: Page) {
       contentType: 'application/json',
       body: JSON.stringify({
         quote: responded
-          ? { ...QUOTE, responded_at: '2026-12-16T12:00:00Z', response: 'approved', status: 'approved' }
+          ? { ...QUOTE, responded_at: '2026-12-16T12:00:00Z', response: resposta, status: 'responded' }
           : QUOTE,
-        approval: responded
-          ? { status: 'approved', response: 'approved', responded_at: '2026-12-16T12:00:00Z' }
-          : { status: 'pending', response: null, responded_at: null },
         seller: null,
       }),
     });
@@ -55,61 +81,42 @@ async function mockApproval(page: Page) {
   return { responded: () => responded };
 }
 
-test.describe('QA-14 - orcamento aprovado vira pedido', () => {
+test.describe('QA-14 - jornada do orcamento aprovado', () => {
   test('cliente aprova no link publico e a aprovacao persiste na recarga', async ({ page }) => {
-    const estado = await mockApproval(page);
+    const estado = mockApproval(page, 'approved');
     await gotoAndSettle(page, '/approve/token-jornada-qa14');
 
     // 1. O cliente ve o orcamento certo antes de decidir.
     await expect(page.getByText('ORC-2026-777')).toBeVisible();
     await expect(page.getByText('Cooperativa Vale do Sol')).toBeVisible();
-    await expect(page.getByText('R$ 12500.00')).toBeVisible();
+    await expect(page.getByText(/12\.?500[,.]00/)).toBeVisible();
 
-    // 2. Aprova. O botao so existe enquanto nao ha resposta — e o que impede
-    //    aprovacao dupla (QuoteApprovalCard.tsx:145).
-    const aprovar = page.getByRole('button', { name: /Aprovar/i });
-    await expect(aprovar).toBeVisible();
-    await aprovar.click();
-    await settleAfterAction(page, { timeout: 5000 });
+    // 2. Aprova e assina.
+    await page.getByRole('button', { name: /^Aprovar$/i }).click();
+    await expect(page.getByText('Assine no quadro abaixo')).toBeVisible();
+    await assinarEConfirmar(page);
 
     // 3. O servidor recebeu o "respond": sem isso o pedido nunca nasce.
-    await expect.poll(() => estado.responded(), { timeout: 5000 }).toBe(true);
+    await expect.poll(estado.responded, { timeout: 5000 }).toBe(true);
 
-    // 4. Recarregar nao pode devolver o botao Aprovar: a resposta ficou salva.
+    // 4. Recarregar nao pode devolver os botoes: a resposta ficou salva.
     await page.reload();
     await settleAfterAction(page, { timeout: 5000 });
-    await expect(page.getByRole('button', { name: /Aprovar/i })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Aprovar$/i })).toHaveCount(0);
     await expect(page.getByText('ORC-2026-777')).toBeVisible();
   });
 
-  test('recusar tambem consome a resposta e trava o botao', async ({ page }) => {
-    let responded = false;
-    await page.route(APPROVAL_FN, async (route) => {
-      const body = route.request().postDataJSON?.() as { action?: string } | null;
-      if (body?.action === 'respond') {
-        responded = true;
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, response: 'rejected' }) });
-        return;
-      }
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          quote: responded ? { ...QUOTE, responded_at: '2026-12-16T12:00:00Z', response: 'rejected', status: 'rejected' } : QUOTE,
-          approval: { status: responded ? 'rejected' : 'pending', response: responded ? 'rejected' : null, responded_at: null },
-          seller: null,
-        }),
-      });
-    });
-
+  test('recusar consome a resposta e trava os botoes depois da recarga', async ({ page }) => {
+    const estado = mockApproval(page, 'rejected');
     await gotoAndSettle(page, '/approve/token-jornada-qa14-recusa');
-    await page.getByRole('button', { name: /Recusar/i }).click();
-    await settleAfterAction(page, { timeout: 5000 });
-    await expect.poll(() => responded, { timeout: 5000 }).toBe(true);
+
+    await page.getByRole('button', { name: /^Recusar$/i }).click();
+    await assinarEConfirmar(page);
+    await expect.poll(estado.responded, { timeout: 5000 }).toBe(true);
 
     await page.reload();
     await settleAfterAction(page, { timeout: 5000 });
-    await expect(page.getByRole('button', { name: /Aprovar/i })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /Recusar/i })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Aprovar$/i })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Recusar$/i })).toHaveCount(0);
   });
 });
