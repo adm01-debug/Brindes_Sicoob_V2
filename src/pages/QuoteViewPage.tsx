@@ -119,14 +119,18 @@ function runNextAction(state: QuoteViewState, action: string) {
   if (action === "view_history") (document.querySelector('[aria-label="Mais opções"]') as HTMLElement | null)?.click();
 }
 
-function DiscountApprovalBanner({ quote, approval }: { quote: Quote; approval: DiscountApprovalRequest | null }) {
+function DiscountApprovalBanner({ quote, approval, readFailed }: { quote: Quote; approval: DiscountApprovalRequest | null; readFailed?: boolean }) {
   if (quote.status !== "pending_approval") return null;
+  if (readFailed && !approval) {
+    // VAR-185: leitura falhou — dizer isso em vez de fingir que nao ha solicitação.
+    return <div className="rounded-xl border border-destructive/40 bg-destructive/[0.06] px-4 py-3 flex items-center gap-3 print:hidden" role="alert"><div className="p-2 rounded-lg bg-destructive/15 shrink-0"><Shield className="h-5 w-5 text-destructive" /></div><div className="flex-1"><p className="font-semibold text-sm text-destructive">Não foi possível ler a solicitação de desconto</p><p className="text-xs text-muted-foreground mt-0.5">O orçamento está aguardando aprovação, mas o detalhe da solicitação não carregou. Recarregue a página para tentar de novo.</p></div><Badge variant="destructive" className="gap-1 shrink-0"><Shield className="h-3 w-3" /> Falha</Badge></div>;
+  }
   const description = approval ? `Desconto de ${approval.requested_discount_percent}% solicitado (limite: ${approval.max_allowed_percent}%). Aguardando decisão do administrador.` : "Este orçamento está aguardando a aprovação do administrador para o desconto aplicado.";
   return <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.06] px-4 py-3 flex items-center gap-3 print:hidden"><div className="p-2 rounded-lg bg-amber-500/15 shrink-0"><Shield className="h-5 w-5 text-amber-500" /></div><div className="flex-1"><p className="font-semibold text-sm text-amber-600">Aguardando aprovação de desconto</p><p className="text-xs text-muted-foreground mt-0.5">{description}</p></div><Badge variant="secondary" className="bg-amber-500/15 text-amber-600 border-amber-500/30 gap-1 shrink-0"><Shield className="h-3 w-3" /> Pendente</Badge></div>;
 }
 
-function QuoteApprovalSection({ state, quote, quoteId, approval }: { state: QuoteViewState; quote: Quote; quoteId: string; approval: DiscountApprovalRequest | null }) {
-  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><QuoteSingularRequestButton quoteId={quoteId} status={quote.status} paId={quote.pa_id} onRequested={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} /></>;
+function QuoteApprovalSection({ state, quote, quoteId, approval, approvalReadFailed }: { state: QuoteViewState; quote: Quote; quoteId: string; approval: DiscountApprovalRequest | null; approvalReadFailed?: boolean }) {
+  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><QuoteSingularRequestButton quoteId={quoteId} status={quote.status} paId={quote.pa_id} onRequested={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} readFailed={approvalReadFailed} /></>;
 }
 
 function CommercialTerm({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
@@ -166,8 +170,8 @@ function QuotePresentation({ state, quote }: { state: QuoteViewState; quote: Quo
   return <PresentationMode title={`Proposta ${quote.quote_number || ""}`} subtitle={quote.client_company || quote.client_name || undefined} brandName="Brindes Sicoob" onClose={() => state.setShowPresentation(false)} slides={quote.items.map(presentationSlide)} />;
 }
 
-function LoadedQuote({ state, quote, quoteId, navigate, approval }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction; approval: DiscountApprovalRequest | null }) {
-  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={aguardandoAprovacaoSingular(quote) ? undefined : state.handleSyncBitrix} isSyncing={state.isSyncing} onSyncCrm={state.canSyncCrm ? state.handleSyncCrm : undefined} isSyncingCrm={state.isSyncingCrm} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
+function LoadedQuote({ state, quote, quoteId, navigate, approval, approvalReadFailed }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction; approval: DiscountApprovalRequest | null; approvalReadFailed?: boolean }) {
+  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} approvalReadFailed={approvalReadFailed} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={aguardandoAprovacaoSingular(quote) ? undefined : state.handleSyncBitrix} isSyncing={state.isSyncing} onSyncCrm={state.canSyncCrm ? state.handleSyncCrm : undefined} isSyncingCrm={state.isSyncingCrm} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
 }
 
 export default function QuoteViewPage() {
@@ -202,5 +206,5 @@ export default function QuoteViewPage() {
   if (!state.quote) return <MissingQuote navigate={navigate} />;
   const quoteId = id || state.quote.id;
   if (!quoteId) return <MissingQuote navigate={navigate} />;
-  return <LoadedQuote state={state} quote={state.quote} quoteId={quoteId} navigate={navigate} approval={approvalRequest} />;
+  return <LoadedQuote state={state} quote={state.quote} quoteId={quoteId} navigate={navigate} approval={approvalRequest} approvalReadFailed={approvalReadFailed} />;
 }
