@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3432844181` · branch `main` · 2026-12-16 11:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6bfa54d33d` · branch `main` · 2026-12-16 14:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 428 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 429 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -372,6 +372,7 @@
 - `scripts/qa/simular-taxonomia-marketing.py`
 - `scripts/qa/simular-verba-e-sla-sicoob.py`
 - `scripts/qa/simular-webhook-internal-auth.py`
+- `scripts/qa/var020_seed.sql`
 - `scripts/regras_negocio/generate.py`
 - `scripts/scan-rls-security.mjs`
 - `scripts/seed-qa.mjs`
@@ -471,8 +472,7 @@
 - `supabase/functions/rls-matrix-export/index.ts`
 - `supabase/functions/seasonal-peak-reminders/index.ts`
 - `supabase/functions/secrets-manager/index.ts`
-- `supabase/functions/secrets-manager/list-contract.test.ts`
-- … +278 (lista completa em `context.json`)
+- … +279 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -972,7 +972,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert | `quote_save_idempotency`, `search_analytics`, `search_analytics`, `pa_budget_entries`, `limit_increase_requests` |
 | grant | authenticated | select, insert, update | `cost_centers`, `notification_channels` |
 | grant | authenticated | select, insert, update, delete | `notification_preferences`, `quote_save_idempotency`, `catalog_marketing_terms`, `catalog_product_marketing`, `pa_budget_allocations`, `sicoob_centrais`, `ai_workflows`, `notification_templates`, `component_media`, `seller_bitrix_map`, `sicoob_campaigns` |
-| grant | authenticated, anon | execute | `search_products_semantic`, `can_view_audit_logs`, `can_view_telemetry`, `can_view_connections`, `can_manage_connections` |
+| grant | authenticated, anon | execute | `search_products_semantic`, `can_view_audit_logs`, `can_view_telemetry`, `can_view_connections`, `can_manage_connections`, `can_view_telemetry`, `can_view_connections`, `can_manage_connections` |
 | grant | authenticated, service_role | execute | `get_web_vitals_regression`, `audit_ownership_orphans`, `audit_rls_coverage`, `audit_rls_matrix`, `audit_security_definer_acl`, `assert_database_auditor`, `audit_rls_matrix`, `audit_rls_coverage`, `check_tables_rls`, `audit_actor_email`, `copy_group_personalization_to_product`, `create_quote_version_atomic`, `consume_step_up_token`, `log_full_scope_grant`, `log_rls_denial` … +59 |
 | grant | authenticated, service_role | select | `v_full_scope_grants`, `catalog_marketing_term_usage`, `pa_budget_adjustments` |
 | grant | authenticated, service_role | select, insert, update, delete | `personalization_simulations` |

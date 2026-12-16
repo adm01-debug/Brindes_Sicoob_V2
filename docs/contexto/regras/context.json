@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "34328441813b7a8afe72a05e0ea4ff4aabc15c43",
+  "sha": "6bfa54d33d71595bf2bf8d5f248d30491b7b526a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-16 11:20 UTC",
-  "files_total": 6098,
-  "code_files": 4568,
-  "code_lines": 667758
+  "generated_at": "2026-12-16 14:14 UTC",
+  "files_total": 6101,
+  "code_files": 4571,
+  "code_lines": 667976
  },
  "version": "1.3.2",
- "facts_hash": "3c03e28fb01a45d4",
+ "facts_hash": "4d2e270070259748",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -417,9 +417,9 @@
   "languages": {
    ".ts": 1818,
    ".tsx": 1685,
-   ".sql": 834,
+   ".sql": 836,
    ".mjs": 190,
-   ".py": 76,
+   ".py": 77,
    ".cjs": 10,
    ".js": 6
   },
@@ -53140,6 +53140,7 @@
    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
+   "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
    "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
    "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
    "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
@@ -62691,6 +62692,30 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_view_telemetry",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_view_connections",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_manage_connections",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
    },
    {
     "kind": "revoke",
@@ -74973,8 +74998,8 @@
   },
   {
    "module": "scripts",
-   "files": 192,
-   "lines": 45745,
+   "files": 194,
+   "lines": 45910,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77000,8 +77025,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 738,
-   "lines": 72128,
+   "files": 739,
+   "lines": 72181,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -198438,6 +198463,7 @@
    "scripts/qa/simular-taxonomia-marketing.py",
    "scripts/qa/simular-verba-e-sla-sicoob.py",
    "scripts/qa/simular-webhook-internal-auth.py",
+   "scripts/qa/var020_seed.sql",
    "scripts/regras_negocio/generate.py",
    "scripts/scan-rls-security.mjs",
    "scripts/seed-qa.mjs",
@@ -208520,6 +208546,30 @@
     "src": "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_view_telemetry",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_view_connections",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "can_manage_connections",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "quote_approval_evidence_key_rotations",
@@ -217824,7 +217874,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2643,
+   "lines": 2647,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -219185,6 +219235,16 @@
    "path": "scripts/qa/simular-governanca-orcamento.sql",
    "lines": 221
   },
+  "scripts/qa/simular-helper-vinculo-ativo.py": {
+   "path": "scripts/qa/simular-helper-vinculo-ativo.py",
+   "lines": 88,
+   "exports": [
+    "def command",
+    "def sql",
+    "def flag"
+   ],
+   "doc": "!/usr/bin/env python3"
+  },
   "scripts/qa/simular-idempotencia-orcamento.py": {
    "path": "scripts/qa/simular-idempotencia-orcamento.py",
    "lines": 118,
@@ -219644,6 +219704,11 @@
     "class TestEvidencia"
    ],
    "doc": "!/usr/bin/env python3"
+  },
+  "scripts/qa/var020_seed.sql": {
+   "path": "scripts/qa/var020_seed.sql",
+   "lines": 73,
+   "uses_service_role": true
   },
   "scripts/regras_negocio/generate.py": {
    "path": "scripts/regras_negocio/generate.py",
@@ -288708,6 +288773,10 @@
    "path": "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
    "lines": 35
   },
+  "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql": {
+   "path": "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
+   "lines": 53
+  },
   "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql": {
    "path": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
    "lines": 249,
@@ -308057,10 +308126,24 @@
   }
  },
  "git": {
-  "sha": "34328441813b7a8afe72a05e0ea4ff4aabc15c43",
+  "sha": "6bfa54d33d71595bf2bf8d5f248d30491b7b526a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6bfa54d",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(var-020): vinculo ativo nos gates de telemetria e conexoes (#1098)",
+    "files": [
+     ".github/workflows/sicoob-ci.yml",
+     "scripts/automation.config.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "scripts/qa/simular-helper-vinculo-ativo.py",
+     "scripts/qa/var020_seed.sql",
+     "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
+    ]
+   },
    {
     "sha": "3432844",
     "date": "2026-12-16",
@@ -308498,29 +308581,20 @@
     "files": [
      "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql"
     ]
-   },
-   {
-    "sha": "976ef5f",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: restringe market-intelligence-insights a supervisor/dev (#1055)",
-    "files": [
-     ".orfaos/rotas.json",
-     ".orfaos/scan.json",
-     "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/market-intelligence-insights/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
+    7
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     4
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "package-lock.json",
@@ -308531,11 +308605,11 @@
     3
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    ".github/workflows/sicoob-ci.yml",
     2
    ],
    [
-    "scripts/automation.config.json",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ],
    [
@@ -308551,8 +308625,16 @@
     2
    ],
    [
-    "supabase/functions/market-intelligence-insights/index.ts",
-    2
+    "scripts/qa/simular-helper-vinculo-ativo.py",
+    1
+   ],
+   [
+    "scripts/qa/var020_seed.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
+    1
    ],
    [
     "scripts/qa/simular-verba-e-sla-sicoob.py",
@@ -308560,10 +308642,6 @@
    ],
    [
     ".github/workflows/codeql.yml",
-    1
-   ],
-   [
-    ".github/workflows/sicoob-ci.yml",
     1
    ],
    [
@@ -308584,14 +308662,6 @@
    ],
    [
     "tests/services/sicoobApprovalBatch.test.ts",
-    1
-   ],
-   [
-    "e2e/routes/public/approve.spec.ts",
-    1
-   ],
-   [
-    ".github/dependabot.yml",
     1
    ]
   ]

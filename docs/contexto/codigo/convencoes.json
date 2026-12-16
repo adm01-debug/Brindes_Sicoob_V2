@@ -23,7 +23,7 @@
   "testes": [
    "tests/ (995)",
    "e2e/ (158)",
-   "outro (65)"
+   "outro (66)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(var-020): vinculo ativo nos gates de telemetria e conexoes (#1098)",
    "fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)",
    "chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)",
    "chore(deps)(deps): bump @elevenlabs/react (#1089)",
-   "chore(deps)(deps-dev): bump postcss (#1090)",
-   "chore(ci): bump the codeql-action group with 3 updates (#1091)"
+   "chore(deps)(deps-dev): bump postcss (#1090)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

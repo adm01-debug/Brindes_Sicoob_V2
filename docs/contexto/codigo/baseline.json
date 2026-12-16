@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34328441813b7a8afe72a05e0ea4ff4aabc15c43",
+  "commit": "6bfa54d33d71595bf2bf8d5f248d30491b7b526a",
   "branch": "main",
-  "data_commit": "2026-12-16T08:09:06-03:00",
+  "data_commit": "2026-12-16T11:13:28-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6bfa54d",
+    "data": "2026-12-16",
+    "assunto": "fix(var-020): vinculo ativo nos gates de telemetria e conexoes (#1098)"
+   },
    {
     "sha": "3432844",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "3b4d59d",
     "data": "2026-12-14",
     "assunto": "fix: falha ao confirmar vinculo encerra a sessao (EXT-RECUP-01) (#1057)"
-   },
-   {
-    "sha": "dd29db4",
-    "data": "2026-12-14",
-    "assunto": "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)"
    }
   ],
-  "arquivos_mudados_7d": 968,
+  "arquivos_mudados_7d": 948,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/sicoob",
@@ -203,19 +203,19 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 16
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 6
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 5
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6097,
-  "arquivos_codigo": 3786,
-  "linhas_codigo": 587564,
+  "arquivos_total": 6100,
+  "arquivos_codigo": 3787,
+  "linhas_codigo": 587656,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 439,
   "edge_functions": 117,
   "tabelas": 319,
-  "migrations": 738,
+  "migrations": 739,
   "cron_jobs": 49,
-  "testes": 1281,
+  "testes": 1282,
   "workflows": 22,
   "scripts": 136,
   "docs_md": 1008
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5545
+   "linhas": 5549
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 49,
-   "linhas": 11932
+   "arquivos": 50,
+   "linhas": 12020
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2643
+   "linhas": 2647
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

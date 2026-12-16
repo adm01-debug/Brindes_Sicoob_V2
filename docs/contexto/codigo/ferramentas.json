@@ -5,10 +5,10 @@
   "linguagens": [
    "TypeScript (3508)",
    "Markdown (1008)",
-   "SQL (834)",
+   "SQL (836)",
    "JSON (301)",
    "JavaScript (205)",
-   "Python (76)",
+   "Python (77)",
    "YAML (29)",
    "CSS (7)"
   ],
@@ -1003,6 +1003,7 @@
     "scripts/qa/simular-escopo-gerencial-sicoob.py",
     "scripts/qa/simular-eventos-status-sicoob.py",
     "scripts/qa/simular-financeiro-arte-sicoob.py",
+    "scripts/qa/simular-helper-vinculo-ativo.py",
     "scripts/qa/simular-identidade-itens-orcamento.py",
     "scripts/qa/simular-kit-orcamento-sicoob.py",
     "scripts/qa/simular-logistica-canonica.py",

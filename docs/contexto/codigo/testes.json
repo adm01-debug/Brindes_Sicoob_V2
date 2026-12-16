@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1281,
+ "total": 1282,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
-  "qa": 55,
+  "qa": 56,
   "unit": 1042
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 65
+   "arquivos": 66
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1407,6 +1407,13 @@
    "arquivo": "scripts/qa/simular-financeiro-arte-sicoob.py",
    "tipo": "qa",
    "linhas": 356,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-helper-vinculo-ativo.py",
+   "tipo": "qa",
+   "linhas": 88,
    "testa": [],
    "casos": 0
   },
