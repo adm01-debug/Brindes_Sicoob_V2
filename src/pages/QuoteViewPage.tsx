@@ -177,9 +177,21 @@ export default function QuoteViewPage() {
   const navigate = useNavigate();
   const { getApprovalStatus } = useDiscountApproval();
   const [approvalRequest, setApprovalRequest] = useState<DiscountApprovalRequest | null>(null);
+  // VAR-185: separa "sem solicitação" de "não consegui ler". Sem isso o banner
+  // exibe "aguardando aprovação" mesmo quando a leitura falhou.
+  const [approvalReadFailed, setApprovalReadFailed] = useState(false);
   const state = useQuoteViewData(id);
   useEffect(() => {
-    if (id && state.quote?.status === "pending_approval") getApprovalStatus(id).then(setApprovalRequest);
+    if (!id || state.quote?.status !== "pending_approval") {
+      setApprovalReadFailed(false);
+      return;
+    }
+    let cancelado = false;
+    setApprovalReadFailed(false);
+    getApprovalStatus(id)
+      .then((atual) => { if (!cancelado) setApprovalRequest(atual); })
+      .catch(() => { if (!cancelado) setApprovalReadFailed(true); });
+    return () => { cancelado = true; };
   }, [id, state.quote?.status, getApprovalStatus]);
   const quoteNumber = state.quote?.quote_number;
   useEffect(() => {

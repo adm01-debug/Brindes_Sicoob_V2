@@ -355,21 +355,31 @@ export function useDiscountApproval() {
     }
   }, []);
 
-  // Get approval status for a specific quote
+  // Get approval status for a specific quote. VAR-185: antes engolia qualquer
+  // erro e devolvia null, entao falha de leitura (RLS/rede) virava "sem
+  // solicitacao" e o banner mentia sobre o estado do orcamento.
   const getApprovalStatus = useCallback(async (quoteId: string): Promise<DiscountApprovalRequest | null> => {
-    try {
-      const { data } = await supabase
-        // rls-allow: fluxo de aprovação admin/seller; RLS filtra por papel
-        .from("discount_approval_requests")
-        .select("*")
-        .eq("quote_id", quoteId)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      return (data as DiscountApprovalRequest) || null;
-    } catch {
-      return null;
+    const { data, error } = await supabase
+      // rls-allow: fluxo de aprovação admin/seller; RLS filtra por papel
+      .from("discount_approval_requests")
+      .select("*")
+      .eq("quote_id", quoteId)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error) {
+      await logRlsDenial(error, {
+        table: "discount_approval_requests",
+        op: "SELECT",
+        endpoint: "useDiscountApproval.getApprovalStatus",
+        targetId: quoteId,
+      });
+      throw new Error(
+        "Não foi possível ler a solicitação de desconto deste orçamento.",
+        { cause: error },
+      );
     }
+    return (data as DiscountApprovalRequest) || null;
   }, []);
 
   return {

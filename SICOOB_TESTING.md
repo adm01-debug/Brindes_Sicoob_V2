@@ -35,6 +35,11 @@ Os papéis seguem o enum `app_role` (hierarquia: dev > gestor_compras > comprado
 - **gestor_compras** (usuário Central): Aprovação de alçada e visão gerencial da Singular. Não existe papel de nível Central no sistema; a Central é apenas organização.
 - **supervisor** (usuário Gestor): Gestão comercial Promo Brindes, acesso a todas as cooperativas.
 
+> Os usuários `*_EMAIL_CENTRAL` não recebem papel de Central — esse papel não
+> existe no enum. A Central é só organização (`sicoob_centrais`); o usuário
+> criado com `SICOOB_TEST_EMAIL_CENTRAL` atua como `gestor_compras` da
+> Singular (`supabase/functions/sicoob-seed/index.ts:36-40`).
+
 ## Como Recriar o Ambiente
 
 Para resetar ou criar os usuários, use o botão **Recriar usuários de teste fixos** em `/admin/qa/preflight`
