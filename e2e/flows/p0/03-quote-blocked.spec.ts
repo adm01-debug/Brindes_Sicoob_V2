@@ -31,12 +31,12 @@ test.describe('P0 — Orçamento bloqueado', () => {
   });
 
   // VAR-159 — o seletor de empresa nao pode zerar quando o crm-db-bridge cai.
-  // Antes: data vinha vazio e o dropdown pintava "Nenhuma empresa encontrada",
+  // Antes: `data` vinha vazio e o dropdown pintava "Nenhuma empresa encontrada",
   // deixando o vendedor sem montar orcamento. Agora cai no ultimo diretorio lido
-  // e avisa (data-testid="crm-selector-offline").
+  // e avisa (`data-testid="crm-selector-offline"`).
   //
   // O aviso some depois do primeiro carregamento bem-sucedido, entao o seed do
-  // cache precisa entrar antes de qualquer chamada ao bridge: ddInitScript
+  // cache precisa entrar antes de qualquer chamada ao bridge: `addInitScript`
   // roda antes do bundle do app.
   test('crm-db-bridge 503: seletor de empresa cai pra lista local sem travar', async ({ page }) => {
     await page.addInitScript(() => {
