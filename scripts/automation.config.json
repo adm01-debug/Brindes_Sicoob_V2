@@ -1100,12 +1100,12 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-var020-helper-vinculo-ativo",
-      "kind": "legacy",
+      "id": "qa-var020-helper-vinculo-ativo",
+      "kind": "test",
       "files": ["scripts/qa/simular-helper-vinculo-ativo.py", "scripts/qa/var020_seed.sql"],
       "manual": ["python3", "scripts/qa/simular-helper-vinculo-ativo.py"],
-      "triggers": ["manual"],
-      "reason": "Simulador VAR-020: prova que can_manage_connections exige vinculo ativo do supervisor. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente no PostgreSQL 16 descartavel."
+      "triggers": ["pr", "push-main"],
+      "reason": "Simulador VAR-020: prova que can_manage_connections exige vinculo ativo do supervisor. Executado no job transacoes de .github/workflows/sicoob-ci.yml."
     },
     {
       "id": "legacy-03039184b3edd6b0",
