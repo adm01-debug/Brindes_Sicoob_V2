@@ -7264,6 +7264,7 @@
    "src/hooks/useQuoteViewedMap.ts"
   ],
   "src/components/quotes/QuoteWhatsAppShare.tsx": [
+   "src/components/pdf/proposal/ProposalTaxes.tsx",
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
@@ -11457,6 +11458,7 @@
   ],
   "src/pages/QuoteViewPage.tsx": [
    "src/components/pdf/ProposalHtmlTemplate.tsx",
+   "src/components/pdf/proposal/ProposalTaxes.tsx",
    "src/components/presentation/PresentationMode.tsx",
    "src/components/quotes/PdfGenerationDialog.tsx",
    "src/components/quotes/QuoteAccessLogCard.tsx",
@@ -12715,6 +12717,7 @@
   ],
   "src/pages/quote-view/useQuoteViewData.ts": [
    "src/components/pdf/ProposalHtmlTemplate.tsx",
+   "src/components/pdf/proposal/ProposalTaxes.tsx",
    "src/contexts/AuthContext.tsx",
    "src/hooks/quotes/useQuoteCrmSync.ts",
    "src/hooks/quotes/useQuotes.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6bfa54d33d` · branch `main` · 2026-12-16 14:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0cfb41b69` · branch `main` · 2026-12-16 20:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2853,6 +2853,10 @@ _nenhum item encontrado_
 - **taxSituationLines(data: Pick<ProposalTemplateData, "taxesIncluded" | "taxesPending" | "taxNote">)** — `src/components/pdf/proposal/ProposalTaxes.tsx`
   ```
   const included = (data.taxesIncluded ?? []).map(t => t.trim()).filter(Boolean); const pending = (data.taxesPending ?? []).map(t => t.trim()).filter(Boolean); const lines: string[] = []; if (included.length > 0) lines.push(`Incluídos no valor: ${included.join(", ")}.`); if (pending.length > 0) lines.push(`Não incluídos (calculados na emissão da nota): ${pending.join(", ")}.`); if (lines.length === 0) lines.push("Não informado nesta proposta. Confirme com o vendedor antes de aprovar."); if (data.t …
+  ```
+- **quoteTaxState(quote: { taxes_included?: string[] | null; taxes_pending?: string[] | null; tax_note?: string | null })** — `src/components/pdf/proposal/ProposalTaxes.tsx`
+  ```
+  const taxesIncluded = quote.taxes_included ?? []; const taxesPending = quote.taxes_pending ?? []; const taxNote = quote.tax_note ?? undefined; const lines = taxSituationLines({ taxesIncluded, taxesPending, taxNote }); const hasTaxes = taxesIncluded.length > 0 || taxesPending.length > 0 || !!taxNote; return { lines, hasTaxes };
   ```
 - **TotalHighlight({ total }: { total: number })** — `src/components/pdf/proposal/ProposalTotals.tsx`
   ```
@@ -7149,4 +7153,4 @@ _nenhum item encontrado_
 | Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
 | Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
-| … +585 linhas — lista completa em `context.json` | |
+| … +586 linhas — lista completa em `context.json` | |

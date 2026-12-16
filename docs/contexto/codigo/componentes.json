@@ -11214,12 +11214,12 @@
     "ProposalTaxes"
    ],
    "export_default": null,
-   "linhas": 34,
+   "linhas": 48,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -14053,7 +14053,7 @@
     "QuoteWhatsAppShare"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 91,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -19382,7 +19382,7 @@
     "QuoteViewPage"
    ],
    "export_default": "QuoteViewPage",
-   "linhas": 191,
+   "linhas": 195,
    "dominio": "pages",
    "hooks_locais": [
     "useDiscountApproval",
