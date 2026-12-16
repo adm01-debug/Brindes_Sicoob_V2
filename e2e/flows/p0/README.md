@@ -23,8 +23,8 @@ em `src/routes` (`/produtos`, `/reset-password`, `/favoritos`).
 | ------------------------------ | ----------------------------------------------- | ------------------ |
 | `01-auth-recovery.spec.ts`     | Auth fora do ar / sessão expirada               | 0 |
 | `02-catalog-degraded.spec.ts`  | DB externo offline → tela de erro, sem branco   | 3 |
-| `03-quote-blocked.spec.ts`     | Bitrix/CRM offline durante criação de orçamento | 1 |
-| `04-checkout-blocked.spec.ts`  | Edge functions de pagamento/order com 5xx       | 1 |
+| `03-quote-blocked.spec.ts`     | Edge `sync-quote-bitrix` offline durante o envio | 1 |
+| `04-checkout-blocked.spec.ts`  | RPC `convert_quote_to_sicoob_order` com 5xx      | 1 |
 | `05-admin-down.spec.ts`        | full-op-diagnostics ou MCP fora do ar           | 3 |
 | `06-auth-lifecycle.spec.ts`    | Login, refresh e logout (requer conta E2E)      | 4 |
 | `07-rls-enforcement.spec.ts`   | Isolamento remoto entre personas                | 2 |
