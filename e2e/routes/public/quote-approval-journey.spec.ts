@@ -97,7 +97,7 @@ test.describe('QA-14 - jornada do orcamento aprovado', () => {
     await assinarEConfirmar(page);
 
     // 3. O servidor recebeu o "respond": sem isso o pedido nunca nasce.
-    await expect.poll(estado.responded, { timeout: 5000 }).toBe(true);
+    await expect.poll(() => estado.responded(), { timeout: 5000 }).toBe(true);
 
     // 4. Recarregar nao pode devolver os botoes: a resposta ficou salva.
     await page.reload();
@@ -112,7 +112,7 @@ test.describe('QA-14 - jornada do orcamento aprovado', () => {
 
     await page.getByRole('button', { name: /^Recusar$/i }).click();
     await assinarEConfirmar(page);
-    await expect.poll(estado.responded, { timeout: 5000 }).toBe(true);
+    await expect.poll(() => estado.responded(), { timeout: 5000 }).toBe(true);
 
     await page.reload();
     await settleAfterAction(page, { timeout: 5000 });
