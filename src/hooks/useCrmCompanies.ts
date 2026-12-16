@@ -371,15 +371,46 @@ export interface CrmSelectorResult {
   cnpj: string | null;
 }
 
+/** Chave do ultimo diretorio que o seletor conseguiu ler do CRM. */
+export const CRM_SELECTOR_CACHE_KEY = "sicoob:crm-companies-selector-cache";
+
+/**
+ * Guarda o diretorio para o seletor continuar oferecendo empresas quando o
+ * bridge cai. Antes disso a queda virava "Nenhuma empresa encontrada" e o
+ * vendedor nao conseguia montar orcamento nenhum.
+ */
+function saveSelectorCache(rows: CrmSelectorResult[]): void {
+  if (rows.length === 0) return;
+  try {
+    localStorage.setItem(CRM_SELECTOR_CACHE_KEY, JSON.stringify(rows));
+  } catch {
+    // Modo privativo / cota cheia: sem cache, o caminho online segue valendo.
+  }
+}
+
+export function readSelectorCache(): CrmSelectorResult[] {
+  try {
+    const raw = localStorage.getItem(CRM_SELECTOR_CACHE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (row): row is CrmSelectorResult =>
+        typeof row === "object" && row !== null && typeof (row as CrmSelectorResult).id === "string",
+    );
+  } catch {
+    return [];
+  }
+}
+
 export function useCrmCompanySelector() {
-  return useQuery<CrmSelectorResult[]>({
+  const query = useQuery<CrmSelectorResult[]>({
     queryKey: ["crm-companies-selector"],
     queryFn: async () => {
       // Seletor de CLIENTE: o Edge forca is_customer = true, entao fornecedor e
       // transportadora deixam de aparecer aqui. E correcao, mas e visivel.
       const companies = await fetchDirectoryPages();
-
-      return companies.map((c) => ({
+      const rows = companies.map((c) => ({
         id: c.id,
         name: c.name,
         razao_social: c.razao_social,
@@ -391,9 +422,26 @@ export function useCrmCompanySelector() {
         logo_url: c.logo_url,
         cnpj: c.cnpj,
       }));
+      saveSelectorCache(rows);
+      return rows;
     },
     staleTime: 15 * 60 * 1000,
   });
+
+  // Queda do bridge nao pode zerar a lista: sem fallback o seletor mostrava
+  // "Nenhuma empresa encontrada" e o vendedor ficava sem montar orcamento.
+  // `dataUpdatedAt > 0` separa "nunca carregou" de "carregou e caiu depois".
+  const caiu = query.isError && query.dataUpdatedAt === 0;
+  const companies = caiu ? readSelectorCache() : query.data ?? [];
+  const isOfflineFallback = caiu && companies.length > 0;
+
+  return {
+    ...query,
+    data: companies,
+    isError: caiu && !isOfflineFallback ? query.isError : false,
+    isLoading: query.isLoading || (caiu && companies.length === 0 && query.isFetching),
+    isOfflineFallback,
+  };
 }
 
 /**
