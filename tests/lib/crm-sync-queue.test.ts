@@ -63,7 +63,12 @@ describe('fila local de reenvio do sync-quote-bitrix', () => {
 
   it('sai da fila depois do teto de tentativas e no sucesso', () => {
     const store = memoryStore();
-    for (let i = 0; i < MAX_CRM_SYNC_ATTEMPTS + 2; i += 1) enqueueCrmSyncFailure('q1', T0, store);
+    for (let i = 0; i < MAX_CRM_SYNC_ATTEMPTS; i += 1) enqueueCrmSyncFailure('q1', T0, store);
+    expect(readCrmSyncQueue(store)[0]?.attempts).toBe(MAX_CRM_SYNC_ATTEMPTS);
+
+    // A tentativa que estouraria o teto remove a entrada e não a recria: se
+    // recriasse, o contador voltaria a 1 e o reenvio nunca terminaria.
+    for (let i = 0; i < 2; i += 1) enqueueCrmSyncFailure('q1', T0, store);
     expect(readCrmSyncQueue(store)).toHaveLength(0);
 
     enqueueCrmSyncFailure('q2', T0, store);

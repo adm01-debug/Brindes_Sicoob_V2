@@ -102,13 +102,16 @@ export function enqueueCrmSyncFailure(
   if (!quoteId) return readCrmSyncQueue(storage);
   const entries = readCrmSyncQueue(storage);
   const current = entries.find((entry) => entry.quoteId === quoteId);
-  const next: CrmSyncQueueEntry = {
-    quoteId,
-    attempts: (current?.attempts ?? 0) + 1,
-    lastAttemptAt: now,
-  };
-  const updated = [...entries.filter((entry) => entry.quoteId !== quoteId), next]
-    .filter((entry) => entry.attempts <= MAX_CRM_SYNC_ATTEMPTS);
+  const attempts = (current?.attempts ?? 0) + 1;
+  // Entrada que já estourou o teto sai da fila e não é recriada aqui: senão o
+  // contador voltaria a 1 a cada falha e o reenvio nunca terminaria.
+  if (attempts > MAX_CRM_SYNC_ATTEMPTS) {
+    const cleaned = entries.filter((entry) => entry.quoteId !== quoteId);
+    writeCrmSyncQueue(cleaned, storage);
+    return cleaned;
+  }
+  const next: CrmSyncQueueEntry = { quoteId, attempts, lastAttemptAt: now };
+  const updated = [...entries.filter((entry) => entry.quoteId !== quoteId), next];
   writeCrmSyncQueue(updated, storage);
   return updated;
 }
