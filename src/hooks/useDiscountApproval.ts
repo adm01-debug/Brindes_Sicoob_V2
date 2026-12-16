@@ -375,8 +375,7 @@ export function useDiscountApproval() {
         targetId: quoteId,
       });
       throw new Error(
-        "Não foi possível ler a solicitação de desconto deste orçamento.",
-        { cause: error },
+        `Não foi possível ler a solicitação de desconto deste orçamento (${error.code ?? "erro de leitura"}).`,
       );
     }
     return (data as DiscountApprovalRequest) || null;
