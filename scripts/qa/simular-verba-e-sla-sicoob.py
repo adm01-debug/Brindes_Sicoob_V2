@@ -170,8 +170,12 @@ def como(corpo):
 
 
 try:
+    # Sem publicar porta: o psql entra por `docker exec`. A porta fixa 54329
+    # colidia com qualquer outro Postgres na mesma maquina (ja falhou assim
+    # localmente) e o simulador nao precisa dela.
     command(["docker", "run", "--rm", "-d", "--name", CONTAINER,
-             "-e", "POSTGRES_PASSWORD=postgres", "-p", "127.0.0.1:54329:5432", "postgres:16-alpine"])
+             "--network", "none", "-e", "POSTGRES_HOST_AUTH_METHOD=trust",
+             "postgres:16-alpine"])
     wait_for_postgres(command, CONTAINER)
     sql(STUBS)
     # Secao 2 do ciclo de vida: espelho verba_total <-> verba_planejada.
