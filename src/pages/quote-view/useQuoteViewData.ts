@@ -20,7 +20,7 @@ import { fetchQuoteDirectoryCompanies, selectCrmById } from '@/lib/crm-db';
 import { toast } from 'sonner';
 import { generateProposalPDFv2, downloadPDF } from '@/utils/proposalPdfReactGenerator';
 import { type ProposalTemplateData } from '@/components/pdf/ProposalHtmlTemplate';
-import { taxSituationLines } from '@/components/pdf/proposal/ProposalTaxes';
+import { quoteTaxState } from '@/components/pdf/proposal/ProposalTaxes';
 import { formatCurrency as formatCurrencyHelper, formatCNPJ } from './QuoteActionHandlers';
 import type { CrmCompany } from '@/types/crm';
 
@@ -124,12 +124,8 @@ function buildWhatsAppMessage(quote: Quote | null, approvalLink: string | null) 
   ];
   // PLB-10: o texto enviado ao cliente tem que declarar a mesma situacao
   // fiscal do PDF; antes so o total ia, escondendo tributo nao incluido.
-  const taxes = taxSituationLines({
-    taxesIncluded: quote?.taxes_included ?? [],
-    taxesPending: quote?.taxes_pending ?? [],
-    taxNote: quote?.tax_note ?? undefined,
-  });
-  if (taxes.length > 0) lines.push('', '🏷️ *Tributos*', ...taxes);
+  const taxes = quoteTaxState(quote ?? {});
+  if (taxes.hasTaxes) lines.push('', '🏷️ *Tributos*', ...taxes.lines);
   if (quote?.valid_until) {
     lines.push(
       `📅 Válida até: ${format(new Date(quote.valid_until), 'dd/MM/yyyy', { locale: ptBR })}`,

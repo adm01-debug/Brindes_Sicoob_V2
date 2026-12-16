@@ -35,7 +35,7 @@ import { PresentationMode } from "@/components/presentation/PresentationMode";
 import { QuoteClientInfo } from "@/components/quotes/QuoteClientInfo";
 import { QuoteItemsTable } from "@/components/quotes/QuoteItemsTable";
 import { QuoteTotalsSummary } from "@/components/quotes/QuoteTotalsSummary";
-import { taxSituationLines } from "@/components/pdf/proposal/ProposalTaxes";
+import { quoteTaxState } from "@/components/pdf/proposal/ProposalTaxes";
 import { PdfGenerationDialog } from "@/components/quotes/PdfGenerationDialog";
 import { isQuoteCommerciallyEditable, QUOTE_STATUS_CONFIG } from "@/lib/quote-status-config";
 import { useQuoteViewData } from "./quote-view/useQuoteViewData";
@@ -136,12 +136,7 @@ function CommercialTerm({ icon, label, value }: { icon: ReactNode; label: string
 function QuoteCommercialTerms({ quote }: { quote: Quote }) {
   // PLB-10: a situacao fiscal sempre aparece; antes a secao inteira sumia
   // quando nao havia pagamento nem prazo, e o cliente nunca via o tributo.
-  const taxLines = taxSituationLines({
-    taxesIncluded: quote.taxes_included ?? [],
-    taxesPending: quote.taxes_pending ?? [],
-    taxNote: quote.tax_note ?? undefined,
-  });
-  const hasTaxes = (quote.taxes_included ?? []).length > 0 || (quote.taxes_pending ?? []).length > 0 || !!quote.tax_note;
+  const { lines: taxLines, hasTaxes } = quoteTaxState(quote);
   if (!quote.payment_terms && !quote.delivery_time && !hasTaxes) return null;
   return <><Separator /><div><h3 className="font-display font-semibold mb-4">Condições Comerciais</h3><div className="grid grid-cols-1 sm:grid-cols-3 gap-4">{quote.payment_terms && <CommercialTerm icon={<CreditCard className="h-5 w-5 text-primary mt-0.5 shrink-0" />} label="Pagamento" value={formatPaymentTerms(quote.payment_terms) || quote.payment_terms} />}{quote.delivery_time && <CommercialTerm icon={<Package className="h-5 w-5 text-primary mt-0.5 shrink-0" />} label="Prazo de Entrega" value={formatDeliveryTime(quote.delivery_time) || quote.delivery_time} />}{quote.shipping_method && <CommercialTerm icon={<Truck className="h-5 w-5 text-primary mt-0.5 shrink-0" />} label="Frete" value={quote.shipping_method} />}</div>{hasTaxes && <div className="mt-4 rounded-lg border border-border/50 p-3"><p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">Tributos</p>{taxLines.map((line, index) => <p key={index} className="text-sm text-muted-foreground">{line}</p>)}</div>}</div></>;
 }
