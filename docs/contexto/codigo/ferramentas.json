@@ -994,6 +994,7 @@
     "scripts/ci/escopo-codigo.mjs",
     "scripts/qa/simular-aprovacao-desconto-atomica.py",
     "scripts/qa/simular-autoridade-verbas-sicoob.py",
+    "scripts/qa/simular-cadastro-centrais.py",
     "scripts/qa/simular-consolidacao-sicoob.py",
     "scripts/qa/simular-convites-sicoob.py",
     "scripts/qa/simular-delegacao-aprovacao-sicoob.py",
@@ -1012,7 +1013,9 @@
     "scripts/qa/simular-rls-cruzada-sicoob.py",
     "scripts/qa/simular-salvamento-orcamento-atomico.py",
     "scripts/qa/simular-sla-pedido-sicoob.py",
+    "scripts/qa/simular-taxonomia-marketing.py",
     "scripts/qa/simular-verba-atomica.py",
+    "scripts/qa/simular-verba-e-sla-sicoob.py",
     "scripts/qa/simular-verba-lifecycle.py",
     "scripts/qa/simular-versionamento-orcamento-atomico.py"
    ],

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9f3e73c518e6dd9f5bf51e0a4db980d264b90593",
+  "sha": "4efb71dcda411953295697272a50288c5e24c46f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-15 22:33 UTC",
+  "generated_at": "2026-12-16 10:13 UTC",
   "files_total": 6098,
   "code_files": 4568,
   "code_lines": 667754
@@ -308057,10 +308057,38 @@
   }
  },
  "git": {
-  "sha": "9f3e73c518e6dd9f5bf51e0a4db980d264b90593",
+  "sha": "4efb71dcda411953295697272a50288c5e24c46f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4efb71d",
+    "date": "2026-12-16",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps-dev): bump postcss (#1090)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "abbbdb1",
+    "date": "2026-12-16",
+    "author": "dependabot[bot]",
+    "subject": "chore(ci): bump the codeql-action group with 3 updates (#1091)",
+    "files": [
+     ".github/workflows/codeql.yml"
+    ]
+   },
+   {
+    "sha": "1b25678",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)",
+    "files": [
+     ".github/workflows/sicoob-ci.yml"
+    ]
+   },
    {
     "sha": "9f3e73c",
     "date": "2026-12-15",
@@ -308483,77 +308511,28 @@
     "files": [
      "playwright.config.ts"
     ]
-   },
-   {
-    "sha": "94932e8",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(edge): rate limit na pre-login-ip-check e guarda de CSP no cron (PLC-38/PLC-39) (#1048)",
-    "files": [
-     ".github/workflows/edge-published-drift.yml",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/PLA-T043-logout-revoga-o-e-troca-de-unidade.md",
-     "docs/pendencias/PLB-23-distribui-o-por-destino-definida-pelo-comprador.md",
-     "docs/pendencias/PLC-38-rate-limiting-s-em-parte-das-fun-es-e-ausente-na.md",
-     "docs/pendencias/PLC-39-csp-e-cabe-alhos-de-seguran-a-ausentes-na-raiz-d.md",
-     "docs/pendencias/SIC-026-al-adas-configur-veis-que-o-servidor-ignora.md",
-     "supabase/functions/pre-login-ip-check/index.ts"
-    ]
-   },
-   {
-    "sha": "9c61b9d",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(adm03): newsletter no site e disparo por campanha (recupera #1037) (#1049)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/newsletter/NewsletterSignupSection.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/admin/AdminNewsletterPage.tsx",
-     "src/utils/adminAudit.ts",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/send-newsletter/index.ts",
-     "supabase/functions/send-newsletter/newsletter-mail.test.ts",
-     "supabase/functions/send-newsletter/newsletter-mail.ts",
-     "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
-     "tests/components/newsletter/NewsletterSignupSection.test.tsx",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
-   },
-   {
-    "sha": "963d106",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): liga o gate de deriva do schema e reextrai o baseline (DB-01/PLC-24) (#1043)",
-    "files": [
-     ".github/workflows/schema-baseline-drift.yml",
-     "docs/execucao/db01-schema-baseline-2026-12-12.md",
-     "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
-     "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md",
-     "scripts/automation.config.json",
-     "scripts/db/dump-schema-baseline.mjs",
-     "supabase/schema-baseline.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
+    6
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     4
    ],
    [
+    "package.json",
+    2
+   ],
+   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    3
+    2
    ],
    [
     "scripts/automation.config.json",
-    3
+    2
    ],
    [
     "scripts/db/run-sicoob-scenarios.mjs",
@@ -308576,8 +308555,16 @@
     2
    ],
    [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
-    2
+    "package-lock.json",
+    1
+   ],
+   [
+    ".github/workflows/codeql.yml",
+    1
+   ],
+   [
+    ".github/workflows/sicoob-ci.yml",
+    1
    ],
    [
     "src/utils/orderExportUtils.ts",
@@ -308605,18 +308592,6 @@
    ],
    [
     ".github/dependabot.yml",
-    1
-   ],
-   [
-    ".github/workflows/pipeline-entrega.yml",
-    1
-   ],
-   [
-    "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md",
-    1
-   ],
-   [
-    "docs/ROUTES.md",
     1
    ]
   ]

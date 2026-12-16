@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps)(deps-dev): bump postcss (#1090)",
+   "chore(ci): bump the codeql-action group with 3 updates (#1091)",
+   "chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)",
    "fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)",
-   "chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)",
-   "feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)",
-   "docs(lacunas): SIC-060, SIC-031, ADM-34, VAR-221 e FE-001 provadas resolvidas (#1087)",
-   "test(e2e): repor o cenario de token publico invalido na aprovacao (VAR-160) (#1088)"
+   "chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

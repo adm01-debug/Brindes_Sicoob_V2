@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f3e73c518e6dd9f5bf51e0a4db980d264b90593",
+  "commit": "4efb71dcda411953295697272a50288c5e24c46f",
   "branch": "main",
-  "data_commit": "2026-12-15T19:15:21-03:00",
+  "data_commit": "2026-12-16T07:06:10-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4efb71d",
+    "data": "2026-12-16",
+    "assunto": "chore(deps)(deps-dev): bump postcss (#1090)"
+   },
+   {
+    "sha": "abbbdb1",
+    "data": "2026-12-16",
+    "assunto": "chore(ci): bump the codeql-action group with 3 updates (#1091)"
+   },
+   {
+    "sha": "1b25678",
+    "data": "2026-12-16",
+    "assunto": "chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)"
+   },
    {
     "sha": "9f3e73c",
     "data": "2026-12-15",
@@ -116,90 +131,75 @@
     "sha": "b487f86",
     "data": "2026-12-14",
     "assunto": "feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)"
-   },
-   {
-    "sha": "8437686",
-    "data": "2026-12-14",
-    "assunto": "fix(db): fecha o initplan das policies das particoes mensais de admin_audit_log (#936)"
-   },
-   {
-    "sha": "976ef5f",
-    "data": "2026-12-14",
-    "assunto": "fix: restringe market-intelligence-insights a supervisor/dev (#1055)"
-   },
-   {
-    "sha": "1c98288",
-    "data": "2026-12-14",
-    "assunto": "fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)"
    }
   ],
-  "arquivos_mudados_7d": 1180,
+  "arquivos_mudados_7d": 980,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 356
+    "mudancas": 348
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 143
-   },
-   {
-    "pasta": "src/pages/admin",
-    "mudancas": 135
+    "mudancas": 132
    },
    {
     "pasta": "docs/execucao/evidencias",
     "mudancas": 110
    },
    {
+    "pasta": "src/pages/admin",
+    "mudancas": 108
+   },
+   {
     "pasta": "src/components/products",
-    "mudancas": 101
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 90
+    "mudancas": 92
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 86
    },
    {
+    "pasta": "src/components/quotes",
+    "mudancas": 85
+   },
+   {
     "pasta": "src/components/ui",
     "mudancas": 61
    },
    {
-    "pasta": "src/components/mockup",
-    "mudancas": 49
+    "pasta": "src/components/kit-builder",
+    "mudancas": 45
    },
    {
-    "pasta": "src/components/kit-builder",
-    "mudancas": 46
+    "pasta": "src/components/mockup",
+    "mudancas": 45
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 44
-   },
-   {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 41
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 39
+    "pasta": "src/pages/sicoob",
+    "mudancas": 35
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 34
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 74
+    "mudancas": 72
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,18 +207,14 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 15
    },
    {
@@ -226,35 +222,27 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 12
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "docs/ROUTES.md",
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": "docs/ROUTES.md",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
    {
-    "arquivo": "src/routes/config/admin.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
    {
@@ -262,54 +250,66 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    "arquivo": "src/routes/config/admin.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "arquivo": "docs/EDGE_FUNCTIONS.md",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/e2e.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    "mudancas": 5
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 6
+    "mudancas": 5
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/admin/AdminTelemetriaPage.tsx",
-    "mudancas": 6
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 9
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 3
    }
   ]
  },

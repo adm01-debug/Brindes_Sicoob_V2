@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9f3e73c518e6dd9f5bf51e0a4db980d264b90593` (2026-12-15T19:15:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4efb71dcda411953295697272a50288c5e24c46f` (2026-12-16T07:06:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -536,27 +536,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43829 nós · 74801 arestas · 3059 comunidades · grafo do commit `9f3e73c5`
+- 43829 nós · 74801 arestas · 3059 comunidades · grafo do commit `4efb71dc`
 - comunidades maiores: ref_lib (658), schema-baseline.sql (478), react (464), @tanstack/react-query (429), ref_components (429), ref_integrations (352), ref_node_fs (314), ref_contexts (247), react-router-dom (241), getCorsHeaders (226), ref_pages (184), ref_node_assert (182)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (74)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (72)
 - scripts/db/apply-sicoob-migrations.mjs (41)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (17)
-- src/integrations/supabase/types.ts (17)
-- scripts/automation.config.json (16)
-- supabase/functions/_shared/edge-authz-manifest.ts (15)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (16)
+- src/integrations/supabase/types.ts (16)
+- scripts/automation.config.json (15)
 - docs/pendencias/_ordem.md (14)
-- src/lib/rbac/route-matrix.ts (14)
-- src/components/layout/SidebarReorganized.tsx (12)
-- docs/ROUTES.md (11)
-- .github/workflows/ci.yml (9)
+- supabase/functions/_shared/edge-authz-manifest.ts (14)
+- src/lib/rbac/route-matrix.ts (13)
+- src/components/layout/SidebarReorganized.tsx (11)
+- docs/ROUTES.md (10)
 - docs/agentes/cobertura-tabelas.md (9)
-- src/routes/config/admin.ts (9)
-- .github/workflows/deploy-sicoob-functions.yml (8)
-- docs/EDGE_FUNCTIONS.md (8)
+- .github/workflows/ci.yml (8)
+- package.json (8)
+- src/routes/config/admin.ts (8)
+- .github/workflows/deploy-sicoob-functions.yml (7)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -788,6 +788,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-16 `4efb71d` chore(deps)(deps-dev): bump postcss (#1090)
+- 2026-12-16 `abbbdb1` chore(ci): bump the codeql-action group with 3 updates (#1091)
+- 2026-12-16 `1b25678` chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)
 - 2026-12-15 `9f3e73c` fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)
 - 2026-12-15 `6403763` chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)
 - 2026-12-15 `c1a4b20` feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)
@@ -800,9 +803,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `0510af4` feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)
 - 2026-12-15 `3af7545` feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)
 - 2026-12-15 `58896d8` chore(inventario): estado real do banco e do codigo [auto] (#1079)
-- 2026-12-14 `70f81ac` feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)
-- 2026-12-14 `467c042` fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)
-- 2026-12-14 `ccdf9ee` fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#106
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
