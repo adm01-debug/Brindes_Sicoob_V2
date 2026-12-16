@@ -1108,6 +1108,14 @@
       "reason": "Simulador VAR-020: prova que can_manage_connections exige vinculo ativo do supervisor. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente no PostgreSQL 16 descartavel."
     },
     {
+      "id": "legacy-plc35-alertas-operacionais",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-plc35-alertas-operacionais.py"],
+      "manual": ["python3", "scripts/qa/simular-plc35-alertas-operacionais.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador PLC-35: prova que check_rls_denials e check_cron_jobs_failing disparam aviso para admin, respeitam o piso de amostra e deduplicam por incident_key. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente em PostgreSQL 16 descartavel."
+    },
+    {
       "id": "legacy-03039184b3edd6b0",
       "kind": "legacy",
       "files": ["scripts/qa/simular-verba-e-sla-sicoob.py"],
