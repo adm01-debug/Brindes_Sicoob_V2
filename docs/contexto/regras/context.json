@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b7efd1c8ce9d8dd89e4e9a7d9ed9a44c2c21f493",
+  "sha": "c9ff5085a3a9104cf21652c10d09e27f0f9fcf52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-16 20:23 UTC",
+  "generated_at": "2026-12-16 22:34 UTC",
   "files_total": 6101,
   "code_files": 4571,
   "code_lines": 668024
@@ -308145,10 +308145,19 @@
   }
  },
  "git": {
-  "sha": "b7efd1c8ce9d8dd89e4e9a7d9ed9a44c2c21f493",
+  "sha": "c9ff5085a3a9104cf21652c10d09e27f0f9fcf52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c9ff508",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
    {
     "sha": "b7efd1c",
     "date": "2026-12-16",
@@ -308506,93 +308515,6 @@
      "tests/e2e/orders-module.test.ts",
      "tests/services/sicoobOrderService.test.ts"
     ]
-   },
-   {
-    "sha": "44049c8",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging (#1047)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/check-edge-structured-logging.mjs",
-     "supabase/functions/ai-recommendations/index.ts",
-     "supabase/functions/analyze-logo-colors/index.ts",
-     "supabase/functions/bi-copilot/index.ts",
-     "supabase/functions/bi-share-dossier/index.ts",
-     "supabase/functions/block-ip-temporarily/index.ts",
-     "supabase/functions/categories-api/index.ts",
-     "supabase/functions/cleanup-notifications/index.ts",
-     "supabase/functions/cleanup-novelties/index.ts",
-     "supabase/functions/cnpj-lookup/index.ts",
-     "supabase/functions/collections-public-react/index.ts",
-     "supabase/functions/collections-watcher/index.ts",
-     "supabase/functions/commemorative-dates/index.ts",
-     "supabase/functions/comparison-ai-advisor/index.ts",
-     "supabase/functions/comparison-price-watcher/index.ts",
-     "supabase/functions/comparisons-public-react/index.ts",
-     "supabase/functions/connection-tester/index.ts",
-     "supabase/functions/connections-auto-test/index.ts",
-     "supabase/functions/connections-health-check/index.ts",
-     "supabase/functions/connections-hub-audit/index.ts",
-     "supabase/functions/crm-db-bridge/index.ts",
-     "supabase/functions/detect-new-device/index.ts",
-     "supabase/functions/dropbox-list/index.ts",
-     "supabase/functions/e2e-cleanup/index.ts",
-     "supabase/functions/elevenlabs-scribe-token/index.ts",
-     "supabase/functions/elevenlabs-tts/index.ts",
-     "supabase/functions/expert-chat/index.ts",
-     "supabase/functions/external-db-bridge/index.ts",
-     "supabase/functions/external-db-inspect/index.ts",
-     "supabase/functions/favorites-public-react/index.ts",
-     "supabase/functions/favorites-watcher/index.ts",
-     "supabase/functions/force-global-logout/index.ts",
-     "supabase/functions/full-op-diagnostics/index.ts",
-     "supabase/functions/generate-ad-image/index.ts",
-     "supabase/functions/generate-ad-prompt/index.ts",
-     "supabase/functions/generate-mockup-nanobanana/index.ts",
-     "supabase/functions/generate-mockup/index.ts",
-     "supabase/functions/generate-product-seo/index.ts",
-     "supabase/functions/get-visitor-info/index.ts",
-     "supabase/functions/github-credentials-test/index.ts",
-     "supabase/functions/health-check/index.ts",
-     "supabase/functions/image-proxy/index.ts",
-     "supabase/functions/kit-ai-builder/index.ts",
-     "supabase/functions/kit-identity-suggest/index.ts",
-     "supabase/functions/kit-public-view/index.ts",
-     "supabase/functions/magic-up-score/index.ts",
-     "supabase/functions/manage-users/index.ts",
-     "supabase/functions/market-intelligence-insights/index.ts",
-     "supabase/functions/materials-api/index.ts",
-     "supabase/functions/mcp-keys-issue/index.ts",
-     "supabase/functions/mcp-keys-rotate/index.ts",
-     "supabase/functions/mcp-keys-update/index.ts",
-     "supabase/functions/mcp-server/index.ts",
-     "supabase/functions/ownership-audit/index.ts",
-     "supabase/functions/ownership-repair/index.ts",
-     "supabase/functions/process-scheduled-reports/index.ts",
-     "supabase/functions/product-webhook/index.ts",
-     "supabase/functions/quote-followup-reminders/index.ts",
-     "supabase/functions/rate-limit-check/index.ts",
-     "supabase/functions/rls-audit/index.ts",
-     "supabase/functions/rls-integration-tests/index.ts",
-     "supabase/functions/rls-matrix-export/index.ts",
-     "supabase/functions/secrets-manager/index.ts",
-     "supabase/functions/semantic-search/index.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/functions/send-scheduled-reports/index.ts",
-     "supabase/functions/step-up-verify/index.ts",
-     "supabase/functions/trends-insights/index.ts",
-     "supabase/functions/validate-access/index.ts",
-     "supabase/functions/verify-email/index.ts",
-     "supabase/functions/visual-search/index.ts",
-     "supabase/functions/voice-agent/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts",
-     "supabase/functions/webhook-inbound/index.ts",
-     "tests/edge-functions/product-webhook.test.ts",
-     "tests/edge-functions/verify-email.test.ts",
-     "tests/scenarios/artefatos-e-redirecionamentos.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -308606,7 +308528,7 @@
    ],
    [
     "scripts/automation.config.json",
-    3
+    4
    ],
    [
     "package-lock.json",
@@ -308622,10 +308544,6 @@
    ],
    [
     ".github/workflows/sicoob-ci.yml",
-    2
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ],
    [
@@ -308674,6 +308592,10 @@
    ],
    [
     "tests/lib/orderExportUtils.pdf.test.ts",
+    1
+   ],
+   [
+    "src/pages/sicoob/GestorApprovalsPage.tsx",
     1
    ]
   ]

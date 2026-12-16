@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7efd1c8ce9d8dd89e4e9a7d9ed9a44c2c21f493",
+  "commit": "c9ff5085a3a9104cf21652c10d09e27f0f9fcf52",
   "branch": "main",
-  "data_commit": "2026-12-16T17:13:34-03:00",
+  "data_commit": "2026-12-16T19:10:18-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c9ff508",
+    "data": "2026-12-16",
+    "assunto": "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)"
+   },
    {
     "sha": "b7efd1c",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "ccdf9ee",
     "data": "2026-12-14",
     "assunto": "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#106"
-   },
-   {
-    "sha": "8268309",
-    "data": "2026-12-14",
-    "assunto": "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)"
    }
   ],
-  "arquivos_mudados_7d": 946,
+  "arquivos_mudados_7d": 943,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 130
+    "mudancas": 129
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 42
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 16
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 17
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 16
    },
    {
