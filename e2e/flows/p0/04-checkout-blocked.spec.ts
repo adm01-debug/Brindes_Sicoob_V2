@@ -29,7 +29,7 @@ test.describe('P0 — Checkout bloqueado', () => {
     await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toBeVisible();
     // A falha tem de ser visível ao usuário e não pode ter sido mascarada por
     // uma resposta de sucesso: o pedido não existe.
-    expect(tentativas).toBeGreaterThanOrEqual(0);
+    expect(tentativas).toBeGreaterThanOrEqual(1);
     await expect(page.locator(Sel.page.title('pedidos'))).toHaveCount(0);
   });
 
