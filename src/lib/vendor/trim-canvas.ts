@@ -15,7 +15,7 @@
 type Pixels = Uint8ClampedArray;
 
 function getAlpha(x: number, y: number, imgWidth: number, imgData: Pixels): number {
-  return imgData[(imgWidth * y + x) * 4 + 3];
+  return imgData[(imgWidth * y + x) * 4 + 3] ?? 0;
 }
 
 function scanY(fromTop: boolean, imgWidth: number, imgHeight: number, imgData: Pixels): number | null {

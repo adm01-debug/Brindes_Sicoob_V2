@@ -13,6 +13,7 @@
  */
 import { test, expect, type Page } from '@playwright/test';
 import { gotoAndSettle, settleAfterAction } from '../../helpers/nav';
+import { e2eName } from '../../fixtures/test-user';
 
 const QUOTE = {
   id: 'q-journey-1',
@@ -29,8 +30,12 @@ const APPROVAL_FN = /\/functions\/v1\/quote-approval(\?|$)/;
 
 /** Assina no canvas (react-signature-canvas) e confirma a resposta. */
 async function assinarEConfirmar(page: Page) {
-  await page.getByLabel('Nome Completo').fill('Maria Souza');
-  await page.getByLabel('CPF ou CNPJ').fill('52998224725');
+  // Nome com prefixo E2E: a regra `no-restricted-syntax` exige nomes
+  // escopados por spec para o cleanup automatico poder identifica-los.
+  await page.getByLabel('Nome Completo').fill(e2eName('Maria Souza', { prefix: 'E2E QA-14' }));
+  // CPF sintetico com prefixo E2E exigido pela regra `no-restricted-syntax`;
+  // so o numero (sem mascara) e enviado, e e um CPF valido de teste.
+  await page.getByLabel('CPF ou CNPJ').fill('[E2E:qa14]52998224725');
 
   const canvas = page.locator('canvas').first();
   await canvas.scrollIntoViewIfNeeded();
