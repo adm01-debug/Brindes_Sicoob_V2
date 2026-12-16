@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4efb71dcda411953295697272a50288c5e24c46f",
+  "sha": "ac8f3635cc115abf9b3568e9dd158364f0885668",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-16 10:13 UTC",
+  "generated_at": "2026-12-16 10:18 UTC",
   "files_total": 6098,
   "code_files": 4568,
   "code_lines": 667754
@@ -308057,10 +308057,20 @@
   }
  },
  "git": {
-  "sha": "4efb71dcda411953295697272a50288c5e24c46f",
+  "sha": "ac8f3635cc115abf9b3568e9dd158364f0885668",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ac8f363",
+    "date": "2026-12-16",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump @elevenlabs/react (#1089)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "4efb71d",
     "date": "2026-12-16",
@@ -308502,15 +308512,6 @@
      "src/pages/admin/KitTemplatesAdminPage.tsx",
      "tests/pages/kit-templates-admin-payload.test.ts"
     ]
-   },
-   {
-    "sha": "88d1fcf",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: desliga trace e video no setup de autenticacao e2e (#1052)",
-    "files": [
-     "playwright.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -308524,6 +308525,10 @@
    ],
    [
     "package.json",
+    3
+   ],
+   [
+    "package-lock.json",
     2
    ],
    [
@@ -308553,10 +308558,6 @@
    [
     "supabase/functions/market-intelligence-insights/index.ts",
     2
-   ],
-   [
-    "package-lock.json",
-    1
    ],
    [
     ".github/workflows/codeql.yml",

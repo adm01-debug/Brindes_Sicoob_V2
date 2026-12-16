@@ -1686,7 +1686,7 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.26.1"
+    "versao": "^1.26.3"
    },
    {
     "pacote": "@tanstack/react-query",
