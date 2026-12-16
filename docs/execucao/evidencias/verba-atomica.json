@@ -33,7 +33,7 @@
     "estados_debitados_sem_divergencia": "in_production, in_separation, in_transit, delivered"
   },
   "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:40:12+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-verba-atomica-9ebbb2e434)"
+  "sha": "6d599daefef98de02986fe1b1de00e92a3327bdc",
+  "data": "2026-12-16T21:44:48+00:00",
+  "origem": "postgres descartavel em conteiner (sicoob-verba-atomica-11e0770b7c)"
 }
