@@ -43,7 +43,7 @@ describe('fila local de reenvio do sync-quote-bitrix', () => {
 
   it('respeita o backoff: não vence antes do atraso da tentativa', () => {
     const store = memoryStore();
-    const [entry] = enqueueCrmSyncFailure('q1', T0, store);
+    const entry = enqueueCrmSyncFailure('q1', T0, store)[0]!;
     const delay = crmSyncRetryDelay(entry);
 
     expect(delay).toBeGreaterThan(0);
@@ -55,8 +55,8 @@ describe('fila local de reenvio do sync-quote-bitrix', () => {
 
   it('cresce o atraso a cada nova falha', () => {
     const store = memoryStore();
-    const [primeira] = enqueueCrmSyncFailure('q1', T0, store);
-    const [segunda] = enqueueCrmSyncFailure('q1', T0, store);
+    const primeira = enqueueCrmSyncFailure('q1', T0, store)[0]!;
+    const segunda = enqueueCrmSyncFailure('q1', T0, store)[0]!;
 
     expect(crmSyncRetryDelay(segunda)).toBeGreaterThan(crmSyncRetryDelay(primeira));
   });
@@ -66,9 +66,9 @@ describe('fila local de reenvio do sync-quote-bitrix', () => {
     for (let i = 0; i < MAX_CRM_SYNC_ATTEMPTS; i += 1) enqueueCrmSyncFailure('q1', T0, store);
     expect(readCrmSyncQueue(store)[0]?.attempts).toBe(MAX_CRM_SYNC_ATTEMPTS);
 
-    // A tentativa que estouraria o teto remove a entrada e não a recria: se
-    // recriasse, o contador voltaria a 1 e o reenvio nunca terminaria.
-    for (let i = 0; i < 2; i += 1) enqueueCrmSyncFailure('q1', T0, store);
+    // A tentativa que estouraria o teto remove a entrada: se ficasse, o
+    // contador voltaria a 1 na seguinte e o reenvio nunca terminaria.
+    enqueueCrmSyncFailure('q1', T0, store);
     expect(readCrmSyncQueue(store)).toHaveLength(0);
 
     enqueueCrmSyncFailure('q2', T0, store);

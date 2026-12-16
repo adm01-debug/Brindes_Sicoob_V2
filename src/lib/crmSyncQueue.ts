@@ -125,7 +125,8 @@ export function dequeueCrmSync(quoteId: string, storage: CrmSyncQueueStorage | n
 /** Espera em ms antes da próxima tentativa; `0` = pode tentar agora. */
 export function crmSyncRetryDelay(entry: CrmSyncQueueEntry): number {
   const index = Math.min(Math.max(entry.attempts - 1, 0), RETRY_DELAYS_MS.length - 1);
-  return RETRY_DELAYS_MS[index] ?? RETRY_DELAYS_MS[RETRY_DELAYS_MS.length - 1];
+  const delay = RETRY_DELAYS_MS[index];
+  return delay ?? RETRY_DELAYS_MS[RETRY_DELAYS_MS.length - 1] ?? 0;
 }
 
 export function isCrmSyncDue(entry: CrmSyncQueueEntry, now: number = Date.now()): boolean {

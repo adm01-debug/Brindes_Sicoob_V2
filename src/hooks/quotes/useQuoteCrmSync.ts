@@ -1,24 +1,12 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import {
   fetchQuoteCrmSyncEnabled,
   isQuoteEligibleForCrmSync,
   syncQuoteToCrm,
 } from '@/services/quoteCrmSync';
-import {
-  MAX_CRM_SYNC_ATTEMPTS,
-  crmSyncRetryDelay,
-  dueCrmSyncEntries,
-  dequeueCrmSync,
-  enqueueCrmSyncFailure,
-} from '@/lib/crmSyncQueue';
-
-/**
- * Intervalo de varredura da fila local. Não é o intervalo entre tentativas: é
- * só a frequência com que a aba aberta procura o que já venceu.
- */
-const QUEUE_POLL_MS = 60_000;
+import { MAX_CRM_SYNC_ATTEMPTS, crmSyncRetryDelay, dequeueCrmSync, enqueueCrmSyncFailure } from '@/lib/crmSyncQueue';
+import { useCrmSyncRetryQueue } from './useCrmSyncRetryQueue';
 
 interface UseQuoteCrmSyncParams {
   quoteId: string | undefined;
@@ -65,41 +53,7 @@ export function useQuoteCrmSync({ quoteId, status, onSynced }: UseQuoteCrmSyncPa
     },
   });
 
-  const queryClient = useQueryClient();
-  const retryingRef = useRef(false);
-  const retryDue = useCallback(async () => {
-    if (retryingRef.current) return;
-    const due = dueCrmSyncEntries();
-    // Sem a integração ligada no servidor não há o que reenviar.
-    if (due.length === 0 || queryClient.getQueryData(['quote-crm-sync-enabled']) !== true) return;
-    retryingRef.current = true;
-    try {
-      for (const entry of due) {
-        try {
-          await syncQuoteToCrm(entry.quoteId);
-          dequeueCrmSync(entry.quoteId);
-          toast.success('Orçamento pendente sincronizado com o CRM');
-          if (entry.quoteId === quoteId) onSynced();
-        } catch {
-          enqueueCrmSyncFailure(entry.quoteId);
-        }
-      }
-    } finally {
-      retryingRef.current = false;
-    }
-  }, [onSynced, queryClient, quoteId]);
-
-  useEffect(() => {
-    if (!eligible) return;
-    void retryDue();
-    const timer = window.setInterval(() => void retryDue(), QUEUE_POLL_MS);
-    const onOnline = () => void retryDue();
-    window.addEventListener('online', onOnline);
-    return () => {
-      window.clearInterval(timer);
-      window.removeEventListener('online', onOnline);
-    };
-  }, [eligible, retryDue]);
+  useCrmSyncRetryQueue({ enabled: eligible && probe.data === true, quoteId, onSynced });
 
   return {
     canSyncCrm: eligible && probe.data === true,
