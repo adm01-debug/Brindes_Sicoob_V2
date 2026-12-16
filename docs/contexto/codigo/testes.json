@@ -1525,7 +1525,7 @@
   {
    "arquivo": "scripts/qa/simular-verba-e-sla-sicoob.py",
    "tipo": "qa",
-   "linhas": 431,
+   "linhas": 435,
    "testa": [],
    "casos": 0
   },

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ac8f3635cc115abf9b3568e9dd158364f0885668",
+  "sha": "34328441813b7a8afe72a05e0ea4ff4aabc15c43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-16 10:18 UTC",
+  "generated_at": "2026-12-16 11:20 UTC",
   "files_total": 6098,
   "code_files": 4568,
-  "code_lines": 667754
+  "code_lines": 667758
  },
  "version": "1.3.2",
- "facts_hash": "c82fa6b9ee9f71b0",
+ "facts_hash": "3c03e28fb01a45d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -74974,7 +74974,7 @@
   {
    "module": "scripts",
    "files": 192,
-   "lines": 45741,
+   "lines": 45745,
    "tables": [
     "a",
     "admin_audit_log",
@@ -219506,7 +219506,7 @@
   },
   "scripts/qa/simular-verba-e-sla-sicoob.py": {
    "path": "scripts/qa/simular-verba-e-sla-sicoob.py",
-   "lines": 431,
+   "lines": 435,
    "exports": [
     "def command",
     "def sql",
@@ -308057,10 +308057,28 @@
   }
  },
  "git": {
-  "sha": "ac8f3635cc115abf9b3568e9dd158364f0885668",
+  "sha": "34328441813b7a8afe72a05e0ea4ff4aabc15c43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3432844",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)",
+    "files": [
+     "scripts/qa/simular-verba-e-sla-sicoob.py"
+    ]
+   },
+   {
+    "sha": "142d708",
+    "date": "2026-12-16",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "ac8f363",
     "date": "2026-12-16",
@@ -308493,25 +308511,6 @@
      "supabase/functions/_shared/edge-authz-manifest.ts",
      "supabase/functions/market-intelligence-insights/index.ts"
     ]
-   },
-   {
-    "sha": "1c98288",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: fecha SSRF em analyze-logo-colors com fetchExternal (#1054)",
-    "files": [
-     "supabase/functions/analyze-logo-colors/index.ts"
-    ]
-   },
-   {
-    "sha": "7697e20",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: edicao de template de kit deixa de apagar itens e personalizacao (#1053)",
-    "files": [
-     "src/pages/admin/KitTemplatesAdminPage.tsx",
-     "tests/pages/kit-templates-admin-payload.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -308524,12 +308523,12 @@
     4
    ],
    [
-    "package.json",
+    "package-lock.json",
     3
    ],
    [
-    "package-lock.json",
-    2
+    "package.json",
+    3
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -308552,12 +308551,12 @@
     2
    ],
    [
-    "supabase/functions/analyze-logo-colors/index.ts",
+    "supabase/functions/market-intelligence-insights/index.ts",
     2
    ],
    [
-    "supabase/functions/market-intelligence-insights/index.ts",
-    2
+    "scripts/qa/simular-verba-e-sla-sicoob.py",
+    1
    ],
    [
     ".github/workflows/codeql.yml",

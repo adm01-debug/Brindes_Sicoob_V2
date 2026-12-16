@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)",
+   "chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)",
    "chore(deps)(deps): bump @elevenlabs/react (#1089)",
    "chore(deps)(deps-dev): bump postcss (#1090)",
-   "chore(ci): bump the codeql-action group with 3 updates (#1091)",
-   "chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)",
-   "fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)"
+   "chore(ci): bump the codeql-action group with 3 updates (#1091)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
