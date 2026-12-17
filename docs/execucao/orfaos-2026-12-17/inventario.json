@@ -1,0 +1,2707 @@
+{
+ "gerado_em": "2026-12-17",
+ "commit": "c9ff508",
+ "metodo": [
+  "node scripts/auditoria-orfaos/scan.cjs . .orfaos/scan.json",
+  "node scripts/auditoria-orfaos/confirma.cjs .",
+  "node scripts/auditoria-orfaos/rotas.cjs ."
+ ],
+ "scan": {
+  "totais": {
+   "arquivos_src": 2117,
+   "testes_e_stories": 1158,
+   "alcancaveis_producao": 1929,
+   "orfaos": 139,
+   "orfaos_com_export": 136
+  },
+  "alcance_por_tipo": {
+   "codigo": 1929,
+   "barrel": 15,
+   "so_tipo": 28
+  },
+  "por_pasta": {
+   "src/components/products": 17,
+   "src/components/ui": 13,
+   "src/components/admin": 12,
+   "src/components/quotes": 9,
+   "src/lib/personalization": 8,
+   "src/hooks/gravacao": 5,
+   "src/components/categories": 4,
+   "src/components/effects": 4,
+   "src/components/layout": 4,
+   "src/components/pricing": 4,
+   "src/components/search": 4,
+   "src/components/common": 3,
+   "src/components/filters": 3,
+   "src/components/loading": 3,
+   "src/components/navigation": 3,
+   "src/components/personalization": 2,
+   "src/components/sicoob": 2,
+   "src/lib/validations": 2,
+   "src/components/BridgeStatusBanner.tsx": 1,
+   "src/components/LoadingScreen.tsx": 1,
+   "src/components/audit": 1,
+   "src/components/mobile": 1,
+   "src/components/novelties": 1,
+   "src/components/onboarding": 1,
+   "src/components/product-registration": 1,
+   "src/components/ramo-atividade": 1,
+   "src/hooks/cart": 1,
+   "src/hooks/orders": 1,
+   "src/hooks/quotes": 1,
+   "src/hooks/simulator": 1,
+   "src/hooks/useAccessSecurity.ts": 1,
+   "src/hooks/useCategoriesTree.ts": 1,
+   "src/hooks/useColors.ts": 1,
+   "src/hooks/useComparison.ts": 1,
+   "src/hooks/useFavorites.ts": 1,
+   "src/hooks/useInfiniteScroll.ts": 1,
+   "src/hooks/useProdutoPersonalizacao.ts": 1,
+   "src/hooks/useProdutoRamoAtividade.ts": 1,
+   "src/hooks/useQuotes.ts": 1,
+   "src/hooks/useRecentlyViewed.ts": 1,
+   "src/hooks/useTechniquePricingOptions.ts": 1,
+   "src/integrations/lovable": 1,
+   "src/lib/export-collection-pdf.ts": 1,
+   "src/lib/feature-flags.ts": 1,
+   "src/lib/order-status-config.ts": 1,
+   "src/pages/GestorApprovalsPage.tsx": 1,
+   "src/types/browser.d.ts": 1,
+   "src/types/gravacao-database.ts": 1,
+   "src/types/index.ts": 1,
+   "src/types/mockup.ts": 1,
+   "src/types/product.ts": 1,
+   "src/types/quote.ts": 1,
+   "src/types/speech-recognition.d.ts": 1,
+   "src/utils/resilience.ts": 1,
+   "src/vite-env.d.ts": 1
+  },
+  "entradas": [
+   "src/main.tsx"
+  ]
+ },
+ "por_categoria": {
+  "B": 87,
+  "A": 14,
+  "D": 24,
+  "C": 14
+ },
+ "rotas_sem_link": [
+  {
+   "path": "/dev/challenge-examples",
+   "file": "src/routes/config/admin.ts:150",
+   "referencias": []
+  },
+  {
+   "path": "/sicoob/qa/preflight",
+   "file": "src/routes/config/dev.ts:9",
+   "referencias": []
+  },
+  {
+   "path": "/approve/:token",
+   "file": "src/routes/config/public.ts:45",
+   "referencias": []
+  },
+  {
+   "path": "/dossie/:token",
+   "file": "src/routes/config/public.ts:61",
+   "referencias": []
+  },
+  {
+   "path": "/public/colecao/:token",
+   "file": "src/routes/config/public.ts:73",
+   "referencias": []
+  },
+  {
+   "path": "/public/orcamento/:token/aprovacao",
+   "file": "src/routes/config/public.ts:77",
+   "referencias": []
+  },
+  {
+   "path": "/public/kit/:token",
+   "file": "src/routes/config/public.ts:81",
+   "referencias": []
+  },
+  {
+   "path": "/public/comparativo/:token",
+   "file": "src/routes/config/public.ts:85",
+   "referencias": []
+  },
+  {
+   "path": "/public/dossie/:token",
+   "file": "src/routes/config/public.ts:89",
+   "referencias": []
+  },
+  {
+   "path": "/public/favoritos/:token",
+   "file": "src/routes/config/public.ts:93",
+   "referencias": []
+  }
+ ],
+ "itens": [
+  {
+   "arquivo": "src/components/admin/personalization/GroupInheritance.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Gestor de personalização de produto (versão legada): seção de herança de grupo",
+   "versao_viva": "src/components/admin/personalization-manager/GroupInheritanceSection.tsx:30",
+   "evidencia": "Exporta GroupInheritance em src/components/admin/personalization/GroupInheritance.tsx:13. O único importador é o gestor legado órfão src/components/admin/ProductPersonalizationManager.tsx:27. O arquivo já envolve a versão viva: GroupInheritance.tsx:6 importa GroupInheritanceSection de ../personalization-manager. Commit 6f109c44 (#461), que é a importação inicial.",
+   "exports": [
+    "GroupInheritance"
+   ],
+   "importado_por": [
+    "src/components/admin/ProductPersonalizationManager.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/admin/personalization/ProductSelector.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Gestor de personalização de produto (versão legada): seletor de produto",
+   "versao_viva": "src/components/admin/personalization-manager/ProductSelector.tsx:26",
+   "evidencia": "Exporta ProductSelector em src/components/admin/personalization/ProductSelector.tsx:58. O único importador é o gestor legado órfão src/components/admin/ProductPersonalizationManager.tsx:26. A versão viva homônima é src/components/admin/personalization-manager/ProductSelector.tsx:26, usada em personalization-manager/ProductPersonalizationManager.tsx:16 e :147. Commit 6f109c44 (#461).",
+   "exports": [
+    "ProductSelector"
+   ],
+   "importado_por": [
+    "src/components/admin/ProductPersonalizationManager.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/admin/personalization/usePersonalizationData.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Gestor de personalização de produto (versão legada): hook de dados",
+   "versao_viva": "src/components/admin/personalization-manager/usePersonalizationManager.ts:21",
+   "evidencia": "O hook usePersonalizationData fica em src/components/admin/personalization/usePersonalizationData.ts:70. Só o importam os três arquivos legados órfãos: admin/ProductPersonalizationManager.tsx:25, personalization/GroupInheritance.tsx e personalization/ProductSelector.tsx. O equivalente vivo é usePersonalizationManager. Commit 6f109c44 (#461). Doc: docs/RECUPERACAO/evidencias.md.",
+   "exports": [
+    "Product",
+    "ProductGroup",
+    "ProductGroupMember",
+    "Component",
+    "Location",
+    "Technique",
+    "LocationTechnique",
+    "usePersonalizationData"
+   ],
+   "importado_por": [
+    "src/components/admin/ProductPersonalizationManager.tsx",
+    "src/components/admin/personalization/GroupInheritance.tsx",
+    "src/components/admin/personalization/ProductSelector.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/admin/ProductPersonalizationManager.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Gestor de personalização de produto (versão legada)",
+   "versao_viva": "src/components/admin/personalization-manager/ProductPersonalizationManager.tsx:140 (renderizado em src/pages/EngravingRegistrationPage.tsx:63)",
+   "evidencia": "Cabeçalho em src/components/admin/ProductPersonalizationManager.tsx:1-4 diz 'refactored from 1256 lines... ComponentEditor (inline for now)'. Nenhum importador: grep 'admin/ProductPersonalizationManager' em src/e2e/tests vazio. A versão viva é src/components/admin/personalization-manager/ProductPersonalizationManager.tsx:140, montada em src/pages/EngravingRegistrationPage.tsx:8 e :63. Criado no commit 6f109c44 (#461), que é o primeiro commit do histórico (importação). Docs: docs/execucao/auditoria-pendencias-2026-12-05/README.md:490 (ADM-33: 'Remover ProductPersonalizationManager.tsx legado... a versão viva é personalization-manager/'); docs/qa/03-ACHADOS.md:1177 o chama de 'CODIGO MORTO'.",
+   "exports": [
+    "ProductPersonalizationManager"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepComplete.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "A",
+   "feature": "Importação em massa de produtos (CSV/XLSX) no admin",
+   "versao_viva": "nenhuma",
+   "evidencia": "Exporta StepImporting/StepComplete, só importados por BulkImportDialog.tsx:19 (órfão); usa generateErrorReportCSV (StepComplete.tsx:5). PENDENCIAS.md:791-792. Commit: clone raso, raiz 6f109c44 (#461), origem NÃO VERIFICADA.",
+   "exports": [
+    "StepImporting",
+    "StepComplete"
+   ],
+   "importado_por": [
+    "src/components/admin/products/BulkImportDialog.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "ligar junto com BulkImportDialog em src/components/admin/ProductsManager.tsx após decisão do dono"
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepMapping.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "A",
+   "feature": "Importação em massa de produtos (CSV/XLSX) no admin",
+   "versao_viva": "nenhuma",
+   "evidencia": "Só importado por BulkImportDialog.tsx:17 (órfão). PENDENCIAS.md:791-792. Commit: clone raso, raiz 6f109c44 (#461), origem NÃO VERIFICADA.",
+   "exports": [
+    "StepMapping"
+   ],
+   "importado_por": [
+    "src/components/admin/products/BulkImportDialog.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "ligar junto com BulkImportDialog em src/components/admin/ProductsManager.tsx após decisão do dono"
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepPreview.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "A",
+   "feature": "Importação em massa de produtos (CSV/XLSX) no admin",
+   "versao_viva": "nenhuma",
+   "evidencia": "Só importado por BulkImportDialog.tsx:18 (órfão); usa ImportMode de batch-import.ts (StepPreview.tsx:9). PENDENCIAS.md:791-792. Commit: clone raso, raiz 6f109c44 (#461), origem NÃO VERIFICADA.",
+   "exports": [
+    "StepPreview"
+   ],
+   "importado_por": [
+    "src/components/admin/products/BulkImportDialog.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "ligar junto com BulkImportDialog em src/components/admin/ProductsManager.tsx após decisão do dono"
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepUpload.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "A",
+   "feature": "Importação em massa de produtos (CSV/XLSX) no admin",
+   "versao_viva": "nenhuma",
+   "evidencia": "Só importado por BulkImportDialog.tsx:16 (órfão). Parser real CSV/XLSX via import('@e965/xlsx') em StepUpload.tsx:43 e :68. PENDENCIAS.md:791-792. Commit: clone raso, raiz 6f109c44 (#461), origem NÃO VERIFICADA.",
+   "exports": [
+    "StepUpload"
+   ],
+   "importado_por": [
+    "src/components/admin/products/BulkImportDialog.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "ligar junto com BulkImportDialog em src/components/admin/ProductsManager.tsx após decisão do dono"
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/types.ts",
+   "categoria": "A",
+   "categoria_anterior_14_12": "A",
+   "feature": "Importação em massa de produtos (CSV/XLSX) no admin",
+   "versao_viva": "nenhuma",
+   "evidencia": "Tipos e constantes (TARGET_FIELDS, ALIAS_MAP, MAX_ROWS=10_000 em types.ts:23) usados só pelos 5 arquivos da ilha; os 24 hits de grep do scanner para 'Step' são homônimos em outros componentes (ex.: BulkVariantWizard.tsx:61, comentário). PENDENCIAS.md:791-792. Commit: clone raso, raiz 6f109c44 (#461).",
+   "exports": [
+    "Step",
+    "SpreadsheetCell",
+    "SpreadsheetRow",
+    "TargetFieldKey",
+    "ColumnMapping",
+    "ValidationResult",
+    "MAX_ROWS",
+    "TARGET_FIELDS",
+    "TEMPLATE_EXAMPLES",
+    "ALIAS_MAP"
+   ],
+   "importado_por": [
+    "src/components/admin/products/BulkImportDialog.tsx",
+    "src/components/admin/products/bulk-import/StepComplete.tsx",
+    "src/components/admin/products/bulk-import/StepMapping.tsx",
+    "src/components/admin/products/bulk-import/StepPreview.tsx",
+    "src/components/admin/products/bulk-import/StepUpload.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "ligar junto com BulkImportDialog (faz parte da feature)"
+  },
+  {
+   "arquivo": "src/components/admin/products/BulkImportDialog.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "A",
+   "feature": "Importação em massa de produtos (CSV/XLSX) no admin",
+   "versao_viva": "nenhuma (não existe importação em massa viva; ProductsManager.tsx:2/171 é somente leitura do catálogo mestre)",
+   "evidencia": "Sem importador: grep -rnw BulkImportDialog src = 0 fora do próprio arquivo. Fluxo grava via executeBatchImport (BulkImportDialog.tsx:250) -> src/lib/external-db/batch-import.ts:84-90 ({table:'products', operation:'batch_insert'}) -> supabase/functions/_shared/external-read-only.ts:5 aceita só select/ping/rpc/batch-de-select -> supabase/functions/external-db-bridge/index.ts:503-504 devolve 403 CATALOG_READ_ONLY. Snapshot de produção (ctx14/docs/contexto/supabase/tables.md) não tem public.products no projeto oficial. Docs: PENDENCIAS.md:789-806 ('feature perdida desligada por regra', decisão A/B/C pendente com o dono) e PENDENCIAS.md:830-837; docs/execucao/auditoria-zero-perda-2026-12-09.md:128. Commit de criação: clone raso (git rev-parse --is-shallow-repository = true); 6f109c44 (#461) é só o commit-raiz disponível, autoria real NÃO VERIFICADA.",
+   "exports": [
+    "BulkImportDialog"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "ligar em src/components/admin/ProductsManager.tsx (aba Produtos de /admin/cadastros, AdminCadastrosPage.tsx:99) SOMENTE após o dono decidir o destino de gravação (PENDENCIAS.md:803-806)"
+  },
+  {
+   "arquivo": "src/components/admin/products/CategorySelect.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Seletor de categoria em árvore para o formulário de produto",
+   "versao_viva": "src/components/admin/products/ProductFormStepContent.tsx:95 (CategoryCascadeSelector)",
+   "evidencia": "Removido em 001247e0 (#519, 'zero referencias') e restaurado em 3081620b (#791) sem consumidor. docs/RECUPERACAO/lote-arquivos-soltos.md:15 diz 'sem consumidor: o form monta CategoryCascadeSelector ... mantido como reserva'. docs/execucao/auditoria-zero-perda-2026-12-09.md:111 diz 'CategorySelect → CategoryCascadeSelector, ProductFormStepContent.tsx:95'.",
+   "exports": [
+    "CategorySelect"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/admin/products/kit-components/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência de ProductKitComponentsSection",
+   "versao_viva": "src/components/admin/products/ProductFormStepContent.tsx:31 (import direto)",
+   "evidencia": "O barrel não tem importador. O componente está vivo e é importado direto do arquivo: src/components/admin/products/ProductFormStepContent.tsx:31 lazy import('../products/kit-components/ProductKitComponentsSection') e renderizado em :150. Os 2 resultados do grep são queryKey 'kit-components' (ProductKitComponentsSection.tsx:157,180), não imports. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/audit/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência da pasta audit",
+   "versao_viva": "N/A (barrel)",
+   "evidencia": "src/components/audit/index.ts:1 'export { AuditHistory } from \"./AuditHistory\"'; nenhum import do barrel — AuditHistory é carregado direto por caminho em src/pages/admin/AdminProductFormPage.tsx:23 (lazy import('@/components/audit/AuditHistory')) e AuditEventCard em src/pages/OrderAuditPage.tsx:18. As 23 linhas do grep do scanner são strings 'audit' de route-matrix. docs/qa/04-PLANO.md:14962 lista 'audit' entre os barrels inalcançáveis. Commit 6f109c44 (#461).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/BridgeStatusBanner.tsx",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Shim de reexportação do banner de status do bridge",
+   "versao_viva": "src/components/system/BridgeStatusBanner.tsx:31 (renderizado em src/components/layout/AuthenticatedShell.tsx:36)",
+   "evidencia": "O arquivo tem uma linha só, 'export { BridgeStatusBanner } from ./system/BridgeStatusBanner', e nenhum import aponta para ele. O componente real está vivo: src/components/layout/AuthenticatedShell.tsx:4 o importa direto de '@/components/system/BridgeStatusBanner' e o renderiza na :36. Criado em 6f109c44 (#461), importação inicial. Docs: docs/qa/04-PLANO.md:14962 (barrels/shims sem import)",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/categories/CategorySidebarPanel.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "B",
+   "feature": "Navegação em árvore de categorias (drill-down + breadcrumb)",
+   "versao_viva": "src/components/filters/ExternalCategoryFilter.tsx:25, usado em src/components/filters/FilterPanel.tsx:101",
+   "evidencia": "Só importado por src/components/categories/index.ts:2 (barrel órfão); grep -rnw CategorySidebarPanel fora do arquivo = 0 em código vivo. Mesmo TreeNode/expand/select de CategoryTreeNavigation, sobre useCategoriesTree. Commit 6f109c44 (#461, snapshot inicial). Listado em docs/execucao/auditoria-planejamento-2026-10-13/grafo-importacoes.json:369.",
+   "exports": [
+    "CategorySidebarPanel",
+    "default"
+   ],
+   "importado_por": [
+    "src/components/categories/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/categories/CategoryTreeNavigation.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "B",
+   "feature": "Navegação em árvore de categorias (drill-down + breadcrumb)",
+   "versao_viva": "src/components/filters/ExternalCategoryFilter.tsx:25 (buildCategoryTree + busca em :97 + ícones via useCategoryIcons :113), renderizado em src/components/filters/FilterPanel.tsx:101 e src/components/inventory/StockFilterToolbar.tsx:23",
+   "evidencia": "Só importado por src/components/categories/index.ts:1 e CategoryTreeNavigator.tsx:5 (ambos órfãos); grep -rnw CategoryTreeNavigation em src fora da ilha = 0. Usa useCategoriesTree (src/hooks/useCategoriesTree.ts:42, view categories_tree_visual + tabela category_icons). Criado no commit 6f109c44 (#461) — é o snapshot inicial do repo (5399 arquivos), sem PR de origem própria. Listado como órfão em docs/execucao/auditoria-planejamento-2026-10-13/grafo-importacoes.json:370.",
+   "exports": [
+    "CategoryTreeNavigation",
+    "default"
+   ],
+   "importado_por": [
+    "src/components/categories/CategoryTreeNavigator.tsx",
+    "src/components/categories/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/categories/CategoryTreeNavigator.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "D",
+   "feature": "Navegação em árvore de categorias (drill-down + breadcrumb)",
+   "versao_viva": "src/components/filters/ExternalCategoryFilter.tsx:25",
+   "evidencia": "Arquivo de 5 linhas: src/components/categories/CategoryTreeNavigator.tsx:5 'export { CategoryTreeNavigation as CategoryTreeNavigator }'. Zero importadores (grep de caminho = 0). Commit 6f109c44 (#461, snapshot inicial).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/categories/index.ts",
+   "categoria": "A",
+   "categoria_anterior_14_12": "D",
+   "feature": "Navegação em árvore de categorias (drill-down + breadcrumb)",
+   "versao_viva": "N/A (barrel)",
+   "evidencia": "src/components/categories/index.ts:1-3 só re-exporta CategoryTreeNavigation/CategorySidebarPanel; nenhum import de '@/components/categories' em src (as 30 linhas do grep são a string de tabela 'categories'). docs/qa/04-PLANO.md:14962 lista 'categories' entre os 18 barrels index.ts inalcançáveis. Commit 6f109c44 (#461).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/common/GlassElements.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Kit de 8 componentes 'glassmorphism' (GlassCard, GlassPanel, GlassButton, GlassInput...)",
+   "versao_viva": "src/components/layout/MainLayout.tsx:252 (classes bg-background/70 backdrop-blur-lg) + utilitários .glass em src/index.css:1281",
+   "evidencia": "Nenhum dos 8 exports tem importador em src/. Criado em 6f109c44 (#461, importação em massa). docs/execucao/auditoria-zero-perda-2026-12-09.md:129 diz '8 componentes de vidro superados pelas classes do design system (bg-background/70 backdrop-blur-lg em MainLayout)'. docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:998 registra '0 importadores'.",
+   "exports": [
+    "GlassCard",
+    "GlassPanel",
+    "GlassOverlay",
+    "GlassButton",
+    "GlassHeader",
+    "GlassSidebar",
+    "GlassInput",
+    "GlassTooltip"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/common/ImageWithFallback.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Imagem com variante de CDN, srcSet e fallback para a URL original",
+   "versao_viva": "src/components/common/OptimizedImage.tsx:104",
+   "evidencia": "grep -w ImageWithFallback fora do arquivo = 0. A mesma lógica (getCdnUrl/getSrcSet/getImageSizes de @/utils/image-utils + onError com fallback) existe em src/components/common/OptimizedImage.tsx:3,48,104, usado em src/components/products/ProductCardImage.tsx:9. Doc: docs/execucao/auditoria-zero-perda-2026-12-09.md:112 ('ImageWithFallback | 119 | OptimizedImage | ProductCardImage.tsx', seção 7.2 'Superado por componente já montado'). Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "ImageWithFallback"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/common/StatusTimeline.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "B",
+   "feature": "Timeline genérica de status (StatusTimeline, HorizontalStatusBar, CurrentStatus) para orçamento/pedido",
+   "versao_viva": "src/components/quotes/QuoteStatusTimeline.tsx:124; src/components/orders/OrderHistoryTimeline.tsx (em src/pages/sicoob/orders/OrderDetailPage.tsx:28)",
+   "evidencia": "Exporta em StatusTimeline.tsx:100/192/250. Zero hits para os 3 símbolos fora do arquivo; o graphify query também não mostra consumidor. Os estados (created/sent/viewed/approved/paid/shipped...) estão cobertos por timelines específicas vivas: QuoteStatusTimeline (src/components/quotes/QuoteStatusTimeline.tsx:124, usado em src/pages/QuoteViewPage.tsx:18) e OrderHistoryTimeline/OrderTrackingTimeline (src/pages/sicoob/orders/OrderDetailPage.tsx:28). Mencionado em docs/RECUPERACAO/auditoria-descartes-2026-12-08.md. Commit 6f109c44 (#461), clone raso.",
+   "exports": [
+    "StatusTimeline",
+    "HorizontalStatusBar",
+    "CurrentStatus"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/effects/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de efeitos visuais (MiniConfetti, SuccessCelebration, PageTransition)",
+   "versao_viva": "src/components/layout/MainLayout.tsx:27 (importa PageTransition direto)",
+   "evidencia": "Barrel sem importador (grep de 'components/effects' = 0). O único membro vivo, PageTransition, é importado direto do arquivo, sem passar pelo barrel: src/components/layout/MainLayout.tsx:26-27 lazy import('@/components/effects/PageTransition'). Commit de criação 6f109c44 (#461) é a raiz de um clone raso (git rev-parse --is-shallow-repository = true), então a origem real é NÃO VERIFICADO.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/effects/MiniConfetti.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Confete de celebração em framer-motion",
+   "versao_viva": "src/components/mockup/MockupResultCard.tsx:48 e src/pages/KitBuilderPage.tsx:259 (canvas-confetti)",
+   "evidencia": "Importado só pela ilha (SuccessCelebration.tsx:4 e effects/index.ts:1), 0 consumidores vivos. O confete em produção usa a lib canvas-confetti (package.json:185): src/pages/KitBuilderPage.tsx:10,259 e src/components/mockup/MockupResultCard.tsx:19,48. Commit 6f109c44 (#461) é a raiz do clone raso; origem real NÃO VERIFICADO.",
+   "exports": [
+    "MiniConfetti"
+   ],
+   "importado_por": [
+    "src/components/effects/SuccessCelebration.tsx",
+    "src/components/effects/index.ts"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/effects/SkeletonTransition.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Transição animada skeleton -> conteúdo (framer-motion)",
+   "versao_viva": "padrão vivo de transição: src/components/effects/PageTransition.tsx (lazy em src/components/layout/MainLayout.tsx:27)",
+   "evidencia": "0 importadores (grep -rnw SkeletonTransition src); não está no barrel src/components/effects/index.ts:1-3. Utilitário cosmético de 47 linhas. Docs: docs/execucao/auditoria-zero-perda-2026-12-09.md:134 ('utilitário cosmético; sem consumidor, aguarda a próxima tela nova'); docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1009. Commit: clone raso, raiz 6f109c44 (#461).",
+   "exports": [
+    "SkeletonTransition"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/effects/SuccessCelebration.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Overlay de celebração de sucesso com confete",
+   "versao_viva": "src/pages/KitBuilderPage.tsx:259; src/components/mockup/MockupResultCard.tsx:48",
+   "evidencia": "Só é reexportado pelo barrel morto effects/index.ts:2; grep -w SuccessCelebration fora do arquivo = 0 em código vivo. A celebração em produção é feita com canvas-confetti em KitBuilderPage.tsx:259 e MockupResultCard.tsx:48. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "SuccessCelebration"
+   ],
+   "importado_por": [
+    "src/components/effects/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/filters/FilterSection.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Seção colapsável do painel de filtros",
+   "versao_viva": "src/components/filters/filter-panel/FilterSection.tsx:78, renderizado em src/components/filters/FilterPanel.tsx:75",
+   "evidencia": "Zero importadores; o único import de './filter-panel/FilterSection' é de outro arquivo (src/components/filters/FilterPanel.tsx:22). Versão simples (badge + Collapsible) em src/components/filters/FilterSection.tsx:16. docs/qa/04-PLANO.md:14962 e :14966 a citam como 'cópia morta ao lado da viva' e recomendam apagar. Criado em 6f109c44 (#461), último toque 92b6b59f (#578, só lint).",
+   "exports": [
+    "FilterSection"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/filters/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência de SavedFilters",
+   "versao_viva": "imports diretos, ex.: src/pages/FiltersPage.tsx:11 importa @/components/filters/PresetsBar",
+   "evidencia": "src/components/filters/index.ts:4-13 reexporta só ./SavedFilters. Nenhum import de '@/components/filters' (os 12 hits do grep são a palavra 'filters' em objetos, ex.: FilterPresets.ts:129). docs/qa/03-ACHADOS.md:975 lista 'filters' entre os barrels sem consumidor. Commit 6f109c44 (#461), clone raso.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/filters/SavedFilters.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Filtros salvos em localStorage (useSavedFilters, SavedFilters, FilterChip, ActiveFiltersBar)",
+   "versao_viva": "src/components/filters/FilterPresets.ts:27 (useFilterPresets) + src/components/filters/PresetsBar.tsx:57 usado em src/pages/FiltersPage.tsx:320; chips ativos em src/components/catalog/CatalogActiveFilters.tsx",
+   "evidencia": "SavedFilters.tsx:63-84 persiste em localStorage (`filters_${storageKey}`). O único importador é o barrel órfão filters/index.ts. A versão viva persiste no banco por usuário com RLS: FilterPresets.ts:23-27 (useFilterPresets, tabela saved_filters), renderizada por PresetsBar em src/pages/FiltersPage.tsx:320. docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1016. Commit 6f109c44 (#461), clone raso.",
+   "exports": [
+    "SavedFilter",
+    "SavedFiltersProps",
+    "useSavedFilters",
+    "SavedFilters",
+    "FilterChipProps",
+    "FilterChip",
+    "ActiveFiltersBarProps",
+    "ActiveFiltersBar"
+   ],
+   "importado_por": [
+    "src/components/filters/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/layout/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência de layout (ProtectedRoute, MainLayout, Header, LayoutComponents, PanelComponents, SkeletonLoaders)",
+   "versao_viva": "imports diretos: src/components/layout/MainLayout.tsx, ProtectedRoute.tsx, SicoobRoute.tsx etc. (sem barrel)",
+   "evidencia": "Nenhum import de '@/components/layout' ou relativo para o diretório em src (grep vazio). Os consumidores importam direto do arquivo, por exemplo o lazy import em src/components/layout/MainLayout.tsx:37. docs/qa/03-ACHADOS.md:975 lista 'layout' entre os 18 barrels com ZERO consumidores, e docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv:14962-14966 recomenda apagar os 18 index.ts. O commit de criação aparece como 6f109c44 (#461), mas o clone é raso (git rev-parse --is-shallow-repository=true; o histórico começa em #461), então a origem real NÃO VERIFICADO.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/layout/LayoutComponents.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Primitivas genéricas de layout (Container, Section, Grid, Stack, Divider, Spacer, AnimatedContainer)",
+   "versao_viva": "Divider equivale a src/components/ui/separator.tsx (vivo); demais são utilitários Tailwind inline",
+   "evidencia": "Só é reexportado pelo barrel órfão src/components/layout/index.ts:9-17. Os 63 hits de grep para Container/Section/Grid/Stack são homônimos locais (ex.: src/components/admin/connections/ErrorDetailsDialog.tsx:40 define a própria function Section). O app compõe layout com Tailwind direto. docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1020 registra 'só importado por órfão'. Commit 6f109c44 (#461), limite do clone raso, origem NÃO VERIFICADO. Último toque: 92b6b59f (#578), só lint.",
+   "exports": [
+    "Container",
+    "Section",
+    "Grid",
+    "Stack",
+    "Divider",
+    "Spacer",
+    "AnimatedContainer"
+   ],
+   "importado_por": [
+    "src/components/layout/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/layout/PageHeader.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Cabeçalho de página genérico com breadcrumbs",
+   "versao_viva": "src/components/layout/MainLayout.tsx:271 (PersistentBreadcrumbs global); os títulos são feitos inline em cada página",
+   "evidencia": "Exporta PageHeader (src/components/layout/PageHeader.tsx:14) e PageHeaderCompact (:56) e não tem importador: grep_caminho deu 0. As páginas que têm 'PageHeader' definem um componente local próprio (src/pages/admin/AdminTestSuitesPage.tsx:276, src/pages/sicoob/orders/OrdersPage.tsx:261). Os breadcrumbs embutidos (PageHeader.tsx:2 e :26) duplicariam o breadcrumb global que o layout já monta (src/components/layout/MainLayout.tsx:271). Commit 6f109c44 (#461). Citado só em inventários: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md e docs/FUNCIONALIDADES_E_FERRAMENTAS.md.",
+   "exports": [
+    "PageHeader",
+    "PageHeaderCompact"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/layout/PanelComponents.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Painéis genéricos (SidePanel, CollapsibleSidebar, ResizablePanelGroup, ExpandablePanel)",
+   "versao_viva": "src/components/ui/sheet.tsx (painel lateral), src/components/ui/sidebar.tsx (sidebar colapsável), src/components/ui/collapsible.tsx (painel expansível), todos vivos",
+   "evidencia": "PanelComponents.tsx:29/119/204/233 definem os 4 componentes. Zero hits fora do arquivo para SidePanel|CollapsibleSidebar|ResizablePanelGroup|ExpandablePanel; o único import é do barrel órfão layout/index.ts:20-25. docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1022. Commit 6f109c44 (#461), clone raso, origem NÃO VERIFICADO.",
+   "exports": [
+    "SidePanel",
+    "CollapsibleSidebar",
+    "ResizablePanelGroup",
+    "ExpandablePanel"
+   ],
+   "importado_por": [
+    "src/components/layout/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/loading/index.ts",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Barrel dos componentes de loading antigos",
+   "versao_viva": "src/components/ui/skeleton.tsx:23 (184 importações)",
+   "evidencia": "0 importadores. Os 25 resultados do grep por 'loading' são props/variáveis, não importações do barrel. Ele reexporta só SkeletonShimmer.tsx e LoadingOverlay.tsx, os dois mortos. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/loading/LoadingOverlay.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "LoadingOverlay, Spinner, LoadingDots e ProgressLoader",
+   "versao_viva": "padrão Loader2 (lucide-react, 669 usos); src/components/ui/progress.tsx",
+   "evidencia": "Só é reexportado por loading/index.ts:21-26 (morto); grep dos 4 exports fora do arquivo = 0. O padrão de carregamento usado no repo é o Loader2 do lucide (669 ocorrências em src) com src/components/ui/progress.tsx. A outra cópia, src/components/ui/LoadingOverlay.tsx:75, também está órfã no scan. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "LoadingOverlay",
+    "Spinner",
+    "LoadingDots",
+    "ProgressLoader"
+   ],
+   "importado_por": [
+    "src/components/loading/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/loading/SkeletonShimmer.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Biblioteca de skeletons (texto, card, tabela, gráfico etc.)",
+   "versao_viva": "src/components/common/ContextualSkeleton.tsx:118 e src/components/ui/skeleton.tsx:23",
+   "evidencia": "Só é reexportado pelo barrel morto loading/index.ts:5-19. Os 17 resultados do grep são homônimos de outros arquivos: src/components/common/ContextualSkeleton.tsx:118 TableRowSkeleton, :130 TableSkeleton, :39 ProductCardSkeleton e src/pages/admin/telemetry/TelemetrySkeletons.tsx:14 CardSkeleton. ContextualSkeleton é usado em src/pages/QuotesListPage.tsx:51 e ui/skeleton em 184 imports. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "SkeletonShimmer",
+    "TextSkeleton",
+    "CardSkeleton",
+    "TableRowSkeleton",
+    "TableSkeleton",
+    "AvatarSkeleton",
+    "StatsCardSkeleton",
+    "ChartSkeleton",
+    "ProductCardSkeleton",
+    "ListItemSkeleton",
+    "FormSkeleton",
+    "PageHeaderSkeleton",
+    "PageSkeleton"
+   ],
+   "importado_por": [
+    "src/components/loading/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/LoadingScreen.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Tela de carregamento de página inteira (shim de reexportação)",
+   "versao_viva": "src/components/layout/SkeletonLoaders.tsx:338 (getFallback, usado como fallback do Suspense das rotas em src/App.tsx:53)",
+   "evidencia": "Arquivo de 1 linha: `export { default } from './ui/LoadingScreen'`. O grep por 'LoadingScreen' em src/ não acha nenhum importador. Criado em 6f109c44 (#461, importação em massa). Nenhuma menção em docs/ fora dos inventários gerados.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/mobile/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência da pasta mobile",
+   "versao_viva": "src/components/layout/MainLayout.tsx:42-43 (import direto de SmartMobileNav)",
+   "evidencia": "O arquivo tem uma linha só, que reexporta SmartMobileNav. Os consumidores vivos importam direto: src/components/layout/MainLayout.tsx:42-43 faz lazy import('@/components/mobile/SmartMobileNav') e :3 importa PullToRefreshIndicator; src/pages/ProductDetail.tsx:35 importa MobileProductActions. Docs: 05-frontend-nucleo.md:1027 ('0 importadores'), docs/qa/04-PLANO.md:14962. Criado em 6f109c44 (#461), importação inicial",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/navigation/Breadcrumbs.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Breadcrumbs de navegação (versão antiga)",
+   "versao_viva": "src/components/common/PersistentBreadcrumbs.tsx:101 (montado em src/components/layout/MainLayout.tsx:271)",
+   "evidencia": "Exporta Breadcrumbs (src/components/navigation/Breadcrumbs.tsx:64) e useBreadcrumbs (:129). O único importador é o PageHeader.tsx:2, que também é órfão. O app usa PersistentBreadcrumbs, carregado com lazy em src/components/layout/MainLayout.tsx:64-66 e renderizado em :271. Commit 6f109c44 (#461). Doc: docs/correcoes-validacao-2026-09-14.md:1428, que registra só a correção de tipos.",
+   "exports": [
+    "BreadcrumbItem",
+    "Breadcrumbs",
+    "useBreadcrumbs"
+   ],
+   "importado_por": [
+    "src/components/layout/PageHeader.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/navigation/DynamicBreadcrumbs.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Breadcrumbs dinâmicos por rota (versão alternativa)",
+   "versao_viva": "src/components/common/PersistentBreadcrumbs.tsx:101 (montado em src/components/layout/MainLayout.tsx:271)",
+   "evidencia": "Exporta DynamicBreadcrumbs (src/components/navigation/DynamicBreadcrumbs.tsx:115) e CompactBreadcrumbs (:180), com 0 importadores. Faz o mesmo papel (rótulo por segmento de rota e filtro de rota restrita) do PersistentBreadcrumbs, que é o montado globalmente em src/components/layout/MainLayout.tsx:271. Commit 6f109c44 (#461). Doc: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1029 ('0 importadores').",
+   "exports": [
+    "DynamicBreadcrumbs",
+    "CompactBreadcrumbs"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/navigation/FlowProgressBar.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Barra de progresso de etapas de fluxo",
+   "versao_viva": "src/components/simulator/wizard/WizardStepIndicator.tsx:48,69 (usado em src/pages/SimuladorWizard.tsx:13). Também há os steppers vivos src/components/quotes/QuoteBuilderStepper.tsx e src/components/admin/products/HorizontalStepper.tsx",
+   "evidencia": "0 importadores. A prop 'variant' é declarada e nunca usada (linha 13). Criado em 6f109c44 (#461). docs/execucao/auditoria-zero-perda-2026-12-09.md:115 diz 'FlowProgressBar → WizardStepIndicator, stepProgress no wizard do simulador'.",
+   "exports": [
+    "FlowProgressBar"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/novelties/NoveltiesSection.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Seção de novidades com filtro por período e fornecedor",
+   "versao_viva": "src/pages/NoveltiesPage.tsx:40 + src/components/novelties/NoveltyProductGrid.tsx:479",
+   "evidencia": "0 importadores; a única menção viva é um comentário em src/hooks/useNovelties.ts:335. A tela viva /novidades (src/routes/config/products.ts:22-23 → src/pages/NoveltiesPage.tsx) monta NoveltyStatsCards (:4,33), NoveltyProductGrid (:5,40) e ExpiringNoveltiesWidget (:6,45). NoveltyProductGrid já tem filtro de período e fornecedor (NoveltyProductGrid.tsx:28 NoveltyPeriod, :97 matchesPeriod) e usa o mesmo hook useNoveltiesWithDetails (:8). Docs: docs/FUNCIONALIDADES_E_FERRAMENTAS.md:290; docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1031 (0 importadores). Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "NoveltiesSection"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/onboarding/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência do onboarding (OnboardingTour, RestartTourButton)",
+   "versao_viva": "imports diretos em src/components/layout/MainLayout.tsx:37 e src/pages/HelpCenterPage.tsx:12",
+   "evidencia": "onboarding/index.ts:2-3. Os dois componentes estão vivos por import direto: src/components/layout/MainLayout.tsx:37 (lazy de @/components/onboarding/OnboardingTour) e src/pages/HelpCenterPage.tsx:12 (RestartTourButton). docs/qa/03-ACHADOS.md:975 lista 'onboarding' entre os barrels sem consumidor. Commit 6f109c44 (#461), clone raso.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/personalization/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência da pasta personalization",
+   "versao_viva": "N/A (barrel)",
+   "evidencia": "src/components/personalization/index.ts:1-2 re-exporta TechniqueSLACard e TechniqueSelector; nenhum import do barrel — o consumidor vivo importa direto do arquivo (src/pages/ProductDetail.tsx:30). docs/qa/04-PLANO.md:14962 lista 'personalization' entre os barrels inalcançáveis. Commit 6f109c44 (#461).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/personalization/TechniqueSelector.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Seletor de técnica de personalização com filtro de SLA",
+   "versao_viva": "src/components/personalization/TechniqueSLACard.tsx:216 (mesma query personalization_techniques :227 e mesmo filtro SLA :81-85), renderizado em src/pages/ProductDetail.tsx:325; seletor por produto vivo em src/components/pricing/simulator/TechniqueSelector.tsx via src/components/pricing/ProductPriceSimulator.tsx:13",
+   "evidencia": "Só importado pelo barrel órfão src/components/personalization/index.ts:2; os outros 'TechniqueSelector' do grep são homônimos (src/components/magic-up/PromptCustomizationPanel.tsx:35 é função local; src/components/pricing/simulator/index.ts:7 é outro arquivo). Consulta personalization_techniques via invokeExternalDb (TechniqueSelector.tsx:60) com filtro SLA express/standard/extended (:37-44). docs/correcoes-validacao-2026-09-14.md:3279 e :3303 registram que TechniqueSLACard é 'idêntico' (mesma interface, mesma query). Commit 6f109c44 (#461).",
+   "exports": [
+    "TechniqueSelector"
+   ],
+   "importado_por": [
+    "src/components/personalization/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/pricing/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência dos componentes de preço",
+   "versao_viva": "src/pages/PriceSimulatorPage.tsx:3-4 (import direto dos componentes)",
+   "evidencia": "src/components/pricing/index.ts:1-2 reexporta QuantityPriceCalculator e ProductPriceSimulator; os dois estão vivos, mas importados direto por src/pages/PriceSimulatorPage.tsx:3-4, sem passar pelo barrel. Criado em 6f109c44 (#461)",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/pricing/simulator/PriceResultV51.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Cartão de resultado de preço v5.1 do simulador (código de orçamento, faturamento mínimo)",
+   "versao_viva": "src/components/simulator/wizard/ComparisonCard.tsx:36 (budgetCode, 'Faturamento mínimo aplicado', faixa, setup), renderizado por src/components/simulator/wizard/StepComparison.tsx:18",
+   "evidencia": "Só reexportado no barrel src/components/pricing/simulator/index.ts:12; nenhum import do barrel em src (o único consumidor externo da pasta, UpsellSuggestions.tsx:10-15, importa subpaths upsell/types). Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:639 ('candidatos a remoção') e :1045; docs/FUNCIONALIDADES_E_FERRAMENTAS.md:942 (inventário). Commit: clone raso, raiz 6f109c44 (#461).",
+   "exports": [
+    "PriceResultV51",
+    "QuoteCodeBadge"
+   ],
+   "importado_por": [
+    "src/components/pricing/simulator/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/pricing/simulator/QuantityAndResult.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Resultado de preço do simulador para uma única gravação (v5.1)",
+   "versao_viva": "src/components/pricing/simulator/MultiEngravingResult.tsx:75, renderizado em src/components/pricing/ProductPriceSimulator.tsx:166 (etapa 'Quantidade e Resultado') na rota de src/pages/PriceSimulatorPage.tsx:46",
+   "evidencia": "Só re-exportado em src/components/pricing/simulator/index.ts:9 e nenhum consumidor importa o símbolo (src/components/pricing/ProductPriceSimulator.tsx:10-21 importa do barrel outros símbolos, não QuantityAndResult). Usa useCustomizationPriceLegacy (QuantityAndResult.tsx:36, export em :113) — o mesmo hook da versão multi-gravação. Listado em docs/execucao/auditoria-planejamento-2026-10-13/grafo-importacoes.json:780. Commit 6f109c44 (#461).",
+   "exports": [
+    "QuantityAndResult"
+   ],
+   "importado_por": [
+    "src/components/pricing/simulator/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/pricing/simulator/StepIndicator.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Indicador de etapas do simulador de preço",
+   "versao_viva": "src/components/simulator/wizard/WizardStepIndicator.tsx (renderizado em src/pages/SimuladorWizard.tsx:225)",
+   "evidencia": "Só reexportado no barrel simulator/index.ts:4. O único consumidor do barrel, src/components/pricing/ProductPriceSimulator.tsx:10-21, não importa StepIndicator (grep no arquivo: 0). O wizard vivo usa WizardStepIndicator em src/pages/SimuladorWizard.tsx:13,225. Criado em 6f109c44 (#461), importação inicial. Docs: 05-frontend-nucleo.md:1047; docs/FUNCIONALIDADES_E_FERRAMENTAS.md:946 ainda o lista como funcionalidade (doc divergente)",
+   "exports": [
+    "StepIndicator"
+   ],
+   "importado_por": [
+    "src/components/pricing/simulator/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/product-registration/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência do cadastro de produto",
+   "versao_viva": "src/pages/ProductRegistrationPage.tsx:9 (import direto dos componentes)",
+   "evidencia": "O arquivo tem 2 linhas e reexporta ProductRegistrationForm e BulkImportPanel. O consumidor vivo importa direto dos arquivos e não pelo barrel: src/pages/ProductRegistrationPage.tsx:9-10. Histórico: 6f109c44 (#461), removido em 001247e0 (#519, ADM-33) e recriado em 3081620b (#791). Doc: docs/execucao/auditoria-pendencias-2026-12-05/README.md:490 (ADM-33 o listava como removido).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/customization/ConfigurationPanel.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Personalização de produto por local (fluxo legado de 4 etapas: área > técnica > variação > configurar)",
+   "versao_viva": "src/components/products/customization/ConfigurationPanelV6.tsx (renderizado em src/components/products/customization/LocationPanel.tsx:61)",
+   "evidencia": "Só importado por LocationCard.tsx:22 (também órfão). A citação em src/pages/admin/engraving-schema-diff.ts:88 é uma string numa lista de 'consumers' de documentação, não um import. O fluxo vivo é ProductCustomizationOptions.tsx:16,83 > LocationPanel.tsx:11,61 > ConfigurationPanelV6. Criado em 6f109c44 (#461). Esse commit é a importação inicial do repo (5399 arquivos), então não mostra a PR de origem. Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1062 ('só importado por órfão') e docs/correcoes-validacao-2026-09-14.md:4832 (correção de TS)",
+   "exports": [
+    "ConfigurationPanel"
+   ],
+   "importado_por": [
+    "src/components/products/customization/LocationCard.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/customization/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência da pasta customization",
+   "versao_viva": "src/components/products/ProductCustomizationOptions.tsx:16 (import direto, sem barrel)",
+   "evidencia": "Nenhum import alcança o barrel: o grep de caminho por 'customization' dá 0 linhas. O consumidor vivo importa direto de './customization/LocationPanel' (ProductCustomizationOptions.tsx:16). As linhas 6-10 reexportam componentes marcados como 'Legacy'. Criado em 6f109c44 (#461), importação inicial",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/customization/LocationCard.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Personalização de produto por local (fluxo legado)",
+   "versao_viva": "src/components/products/customization/LocationPanel.tsx (importado em src/components/products/ProductCustomizationOptions.tsx:16 e usado na :83)",
+   "evidencia": "Só é reexportado no barrel órfão customization/index.ts:7, que traz o comentário 'Legacy exports (kept for backward compatibility)' (index.ts:6). O LocationCard em ProductPersonalizationRules.tsx:134 é outra função, local. O fluxo vivo é ProductCustomizationOptions.tsx:16 > LocationPanel. Criado em 6f109c44 (#461), importação inicial. Docs: 05-frontend-nucleo.md:1063",
+   "exports": [
+    "LocationGroupData",
+    "LocationCard"
+   ],
+   "importado_por": [
+    "src/components/products/customization/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/customization/TechniqueOption.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Personalização de produto por local (fluxo legado)",
+   "versao_viva": "src/components/products/customization/TechniqueCard.tsx (usado pelo LocationPanel.tsx vivo)",
+   "evidencia": "Importado apenas por LocationCard.tsx:20 e pelo barrel órfão index.ts:8, marcado como 'Legacy' em index.ts:6. As ocorrências vivas de 'TechniqueOption' são o tipo de src/types/customization.ts:13, não este componente. Criado em 6f109c44 (#461), importação inicial. Docs: 05-frontend-nucleo.md:1064",
+   "exports": [
+    "TechniqueOptionProps",
+    "TechniqueOption"
+   ],
+   "importado_por": [
+    "src/components/products/customization/LocationCard.tsx",
+    "src/components/products/customization/index.ts"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/customization/VariationSelector.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Personalização de produto por local (fluxo legado)",
+   "versao_viva": "src/components/products/customization/LocationPanel.tsx:21 (groupByGrupo + seleção de técnica)",
+   "evidencia": "Só importado por LocationCard.tsx:21, que é órfão. O grep do símbolo dá 0 linhas em código vivo (scan.json). O fluxo vivo é LocationPanel.tsx:21-61, que agrupa as técnicas por grupo e abre o ConfigurationPanelV6. Criado em 6f109c44 (#461), importação inicial. Docs: 05-frontend-nucleo.md:1065",
+   "exports": [
+    "VariationSelector"
+   ],
+   "importado_por": [
+    "src/components/products/customization/LocationCard.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/EnhancedProductCard.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Card de produto com ações rápidas (favoritar, comparar, quick-add, compartilhar)",
+   "versao_viva": "src/components/products/ProductCard.tsx:42-44,270,326, renderizado por src/components/products/ProductGrid.tsx:1 e VirtualizedProductGrid.tsx:6. Tem favoritar e comparar com desfazer, QuickAddToQuote e ProductQuickView.",
+   "evidencia": "Único importador é o barrel src/components/products/index.ts:7, e ninguém importa o barrel (grep de from '@/components/products' em src: 0). Os testes só o citam em comentário: tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx:6 e e2e/fixtures/selectors.ts:162. Criado em 6f109c44 (#461), que é a importação inicial em massa (5399 arquivos), então não existe PR de feature por trás. Docs: docs/execucao/auditoria-pendencias-2026-12-05/README.md:172 (FE-032, 'só src/components/products/index.ts') e docs/FUNCIONALIDADES_E_FERRAMENTAS.md:216.",
+   "exports": [
+    "EnhancedProductCard"
+   ],
+   "importado_por": [
+    "src/components/products/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência dos componentes de produto",
+   "versao_viva": "Não se aplica: os componentes vivos são importados por caminho direto, como src/components/products/ProductGrid.tsx:1.",
+   "evidencia": "src/components/products/index.ts:1-41 só reexporta. Nenhum arquivo importa o barrel: grep de from ['\"](@/components/products|./products|../products)['\"] em src/e2e/tests acha apenas src/lib/external-db/*, que é outro módulo './products'. Os consumidores vivos importam por caminho direto (ex.: src/pages/FavoritesPage.tsx:14). Reexporta 6 órfãos desta ilha. Criado em 6f109c44 (#461), importação inicial.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/KitVisualComposition.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Grade visual dos itens de um kit",
+   "versao_viva": "src/components/kit-builder/KitSummary.tsx:55 (KitCompositionCard)",
+   "evidencia": "O grep por KitItem dá falso positivo: os 67 hits são o tipo homônimo de @/lib/kit-builder (ex.: src/components/kit-builder/KitComparisonDialog.tsx:10), não este arquivo. O grep pelo caminho dá 0. Criado em 6f109c44 (#461). docs/execucao/auditoria-zero-perda-2026-12-09.md:120 diz 'KitVisualComposition → KitCompositionCard, kit-summary/'. Também é citado em docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:297 (FE-032).",
+   "exports": [
+    "KitItem",
+    "KitVisualComposition"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/ProductHoverPreview.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Pré-visualização do produto ao passar o mouse (HoverCard)",
+   "versao_viva": "src/components/products/ProductCard.tsx:326 (ProductQuickView, visualização rápida aberta pelo card) e ProductCard.tsx:249 (prazo no card).",
+   "evidencia": "Só o barrel src/components/products/index.ts:29 o reexporta. O próprio código vivo registra isso em src/components/products/ProductCard.tsx:246: 'ProductHoverPreview não tem consumidor na aplicação'. Criado em 6f109c44 (#461), importação inicial. Docs: docs/FUNCIONALIDADES_E_FERRAMENTAS.md:226 e docs/execucao/lacunas-funcionalidades-2026-11-29/README.md:1134 (FE-032).",
+   "exports": [
+    "ProductHoverPreview"
+   ],
+   "importado_por": [
+    "src/components/products/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/ProductIntelligence.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Bloco 'Inteligência do Produto' (conversão e comprados juntos) na ficha",
+   "versao_viva": "src/pages/ProductDetail.tsx:380 (FrequentlyBoughtTogetherCard, os 'comprados juntos'), :349 (IntelligenceBadges) e :391 (SalesHistoryChart).",
+   "evidencia": "Só o barrel src/components/products/index.ts:24 o reexporta; o grep do nome em código vivo dá 0. Usa useProductInsights e useProductRecommendations (src/components/products/ProductIntelligence.tsx:6). Criado em 6f109c44 (#461), importação inicial.",
+   "exports": [
+    "ProductIntelligence"
+   ],
+   "importado_por": [
+    "src/components/products/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/ProductVariations.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Chips de variação (cor/tamanho) do produto",
+   "versao_viva": "src/components/products/ProductColorSelector.tsx:85; src/components/simulator/wizard/ProductColorGrid.tsx:17",
+   "evidencia": "0 importadores; os 38 resultados do grep são a interface homônima src/types/product-catalog.ts:19. Há seletores vivos de cor: src/components/products/ProductColorSelector.tsx:85 (usado em ProductQuickView.tsx:16) e src/components/simulator/wizard/ProductColorGrid.tsx:17 (usado em StepProduct.tsx:25). Docs: docs/execucao/auditoria-zero-perda-2026-12-09.md:118 ('ProductVariations | 48 | ProductColorGrid | wizard do simulador'); FE-032 em docs/execucao/auditoria-pendencias-2026-12-05/README.md:172. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "ProductVariation",
+    "ProductVariations"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/RecentlyViewedBar.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Barra de produtos vistos recentemente",
+   "versao_viva": "src/components/products/RecentlyViewedPopover.tsx:30, com o mesmo store e as mesmas ações de remover e limpar, montado em src/components/catalog/CatalogHeader.tsx:152, que src/pages/Index.tsx:8 renderiza.",
+   "evidencia": "Só o barrel src/components/products/index.ts:41 o reexporta. FE-032 em docs/execucao/auditoria-pendencias-2026-12-05/README.md:172 pede 'decidir ligar (... RecentlyViewedBar) ou remover'. Usa o mesmo store useRecentlyViewedStore (RecentlyViewedBar.tsx:42). Criado em 6f109c44 (#461), importação inicial. Docs: docs/FUNCIONALIDADES_E_FERRAMENTAS.md:579.",
+   "exports": [
+    "RecentlyViewedBar"
+   ],
+   "importado_por": [
+    "src/components/products/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/RelatedProducts.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Produtos relacionados e recomendados na ficha",
+   "versao_viva": "src/pages/ProductDetail.tsx:384 (SimilarProducts, seção 'Similares' em :364, alimentada por useSimilarProducts em :214).",
+   "evidencia": "Só o barrel src/components/products/index.ts:21 o reexporta; RelatedProducts e RecommendedProducts têm 0 usos fora do arquivo. O cálculo é local, sobre allProducts (RelatedProducts.tsx:97,132). Criado em 6f109c44 (#461), importação inicial. Docs: docs/FUNCIONALIDADES_E_FERRAMENTAS.md:222 e FE-032 em docs/execucao/lacunas-funcionalidades-2026-11-29/README.md:1134.",
+   "exports": [
+    "RelatedProducts",
+    "RecommendedProducts"
+   ],
+   "importado_por": [
+    "src/components/products/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/zoomable-gallery/GalleryThumbnails.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Miniaturas da galeria com zoom (subcomponente do ZoomableGallery)",
+   "versao_viva": "src/components/products/gallery/GalleryFullscreen.tsx:98 e :144 (miniaturas da galeria viva).",
+   "evidencia": "Só é importado por src/components/products/ZoomableGallery.tsx:13, que também é órfão. Criado em 6f109c44 (#461), importação inicial.",
+   "exports": [
+    "GalleryThumbnails",
+    "FullscreenThumbnails",
+    "BlurThumb"
+   ],
+   "importado_por": [
+    "src/components/products/ZoomableGallery.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/zoomable-gallery/GalleryToolbar.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Barra de ferramentas da galeria com zoom",
+   "versao_viva": "src/components/products/ProductGallery.tsx:76-81 (overlays de rotacionar, maximizar e navegar).",
+   "evidencia": "Só é importado por src/components/products/ZoomableGallery.tsx:12, que também é órfão. Criado em 6f109c44 (#461), importação inicial. Citado em docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md.",
+   "exports": [
+    "GalleryToolbar"
+   ],
+   "importado_por": [
+    "src/components/products/ZoomableGallery.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/zoomable-gallery/useGalleryZoom.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Hook de zoom e pan da galeria",
+   "versao_viva": "src/components/products/ProductGallery.tsx:97,104,111-112 (zoom, pan, rotação e reset dentro da galeria viva).",
+   "evidencia": "Só é importado por src/components/products/ZoomableGallery.tsx:11, que também é órfão. Criado em 6f109c44 (#461), importação inicial. Citado em docs/plano-melhorias-50-etapas.md.",
+   "exports": [
+    "useGalleryZoom"
+   ],
+   "importado_por": [
+    "src/components/products/ZoomableGallery.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/products/ZoomableGallery.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Galeria de imagens com zoom e tela cheia",
+   "versao_viva": "src/components/products/ProductGallery.tsx:111-112 (zoom) e :6 (GalleryFullscreen), renderizado em src/pages/product-detail/ProductDetailHeroSections.tsx:113.",
+   "evidencia": "Só o barrel src/components/products/index.ts:14 o reexporta. FE-032 em docs/execucao/auditoria-pendencias-2026-12-05/README.md:172 o lista com '0 importadores fora de barrel'. Criado em 6f109c44 (#461), importação inicial. Docs: docs/FUNCIONALIDADES_E_FERRAMENTAS.md:219.",
+   "exports": [
+    "ZoomableGallery"
+   ],
+   "importado_por": [
+    "src/components/products/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/ClientPicker.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Formulário manual de dados do cliente no orçamento (nome, empresa, e-mail, telefone, CNPJ)",
+   "versao_viva": "src/components/quotes/QuoteClientSelector.tsx:16 (usado em src/pages/QuoteBuilderPage.tsx:24)",
+   "evidencia": "ClientPicker.tsx:23, comentário 'implementação minimalista (entrada manual)'. Os 2 hits de grep são uma function ClientPicker local e distinta em src/pages/ComparePage.tsx:77. O orçamento vivo usa QuoteClientSelector (src/pages/QuoteBuilderPage.tsx:24, src/components/quotes/QuoteClientSelector.tsx:16). docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:450-451 decidiu: 'ClientPicker é coberto pelo seletor da própria listagem'. Commit 6f109c44 (#461), clone raso.",
+   "exports": [
+    "ClientData",
+    "ClientPicker"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/ItemsListEditor.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Editor de linhas de itens do orçamento",
+   "versao_viva": "src/pages/QuoteBuilderPage.tsx:129 (DraggableQuoteItems, com quantidade, preço, remover e personalização).",
+   "evidencia": "Nenhum importador. Os homônimos QuoteItemRow em src/components/quotes/QuoteItemsTable.tsx:97 são outra função local. Criado em 6f109c44 (#461), importação inicial. Docs: docs/execucao/auditoria-zero-perda-2026-12-09.md:113 o classifica como 'Superado por DraggableQuoteItems (QuoteBuilderPage.tsx:129)'; FE-083 em docs/execucao/auditoria-pendencias-2026-12-05/README.md:175.",
+   "exports": [
+    "QuoteItemRow",
+    "ItemsListEditor"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/OneClickReorderQuote.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Recompra de orçamento aprovado em um clique",
+   "versao_viva": "src/pages/QuoteViewPage.tsx:83 (DropdownMenuItem Duplicar > reorderQuote) e src/pages/QuotesListPage.tsx:600",
+   "evidencia": "Só importado por QuoteCard.tsx:10, que é órfão. A mesma ação (useQuotes().reorderQuote, em src/hooks/quotes/useQuotes.ts:244) está viva no item 'Duplicar' de src/pages/QuoteViewPage.tsx:75-83 e em src/pages/QuotesListPage.tsx:600 (onDuplicate). Criado em 6f109c44 (#461), importação inicial. Docs: 05-frontend-nucleo.md:450,1076",
+   "exports": [
+    "OneClickReorderQuote"
+   ],
+   "importado_por": [
+    "src/components/quotes/QuoteCard.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/QuoteCard.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Card resumido de orçamento para listagem/Kanban",
+   "versao_viva": "src/components/quotes/QuoteKanbanBoard.tsx:427",
+   "evidencia": "0 importadores. O Kanban vivo tem um QuoteCard próprio em src/components/quotes/QuoteKanbanBoard.tsx:427, usado nas :158 e :368. Docs: docs/execucao/lacunas-funcionalidades-2026-11-29/README.md:1149 (FE-083) registra 'QuoteCard em QuoteKanbanBoard.tsx' como já resolvido, e 05-frontend-nucleo.md:1077. Criado em 6f109c44 (#461), importação inicial",
+   "exports": [
+    "QuoteCardData",
+    "QuoteCard"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/QuoteFilters.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Barra de filtros da lista de orçamentos (busca + status)",
+   "versao_viva": "src/pages/QuotesListPage.tsx:495-507",
+   "evidencia": "0 importadores (grep). A lista viva tem filtro próprio: busca e status inline em src/pages/QuotesListPage.tsx:177-179 e :495-507, sincronizados com a URL. Criado em 6f109c44 (#461). docs/execucao/auditoria-pendencias-2026-12-05/README.md:175 (FE-083: componente de orçamento de versão anterior, sem uso, remover)",
+   "exports": [
+    "QuoteFiltersValue",
+    "QuoteFilters"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/QuoteItemsList.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Lista de itens do orçamento (wrapper de DraggableQuoteItems + modo somente leitura)",
+   "versao_viva": "src/pages/QuoteBuilderPage.tsx:129 usa DraggableQuoteItems diretamente (import em QuoteBuilderPage.tsx:29)",
+   "evidencia": "0 importadores (grep -rnw QuoteItemsList src). É só um wrapper (QuoteItemsList.tsx:36) sobre DraggableQuoteItems. Docs: docs/execucao/auditoria-pendencias-2026-12-05/README.md:175 (FE-083, 'componentes de orçamento de versões anteriores sem uso'). Commit: clone raso, raiz 6f109c44 (#461); último toque 92b6b59f (#578) só lint.",
+   "exports": [
+    "QuoteItemsList"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/QuoteMetricsDashboard.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "4 cartões de KPI de orçamentos (total, aprovados, pendentes, valor)",
+   "versao_viva": "src/pages/QuotesDashboardPage.tsx:408-436 (StatCards) com métricas de src/pages/quotes-dashboard/useQuotesDashboard.ts:141, rota /orcamentos/dashboard em src/routes/config/quotes.ts:14",
+   "evidencia": "Zero importadores (grep -rnw QuoteMetricsDashboard = 0). Soma a lista de useQuotes no cliente (QuoteMetricsDashboard.tsx:13-20); docs/qa/04-PLANO.md:5557 aponta que essa soma já é errada acima de 500 orçamentos (base limitada em QuoteService.ts:257). Commit 6f109c44 (#461).",
+   "exports": [
+    "QuoteMetricsDashboard"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/QuotePersonalizationSelector.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Seletor de técnica de personalização no item do orçamento",
+   "versao_viva": "src/components/quotes/QuoteProductCustomization.tsx:15 (importado em src/pages/QuoteBuilderPage.tsx:23)",
+   "evidencia": "0 importadores (grep de símbolo e de caminho: 0). No construtor de orçamento, a personalização é feita por QuoteProductCustomization (src/pages/QuoteBuilderPage.tsx:23), que usa ProductCustomizationOptions (src/components/quotes/QuoteProductCustomization.tsx:15). Criado em 6f109c44 (#461); último commit 92b6b59f (#578, só lint). Docs: docs/execucao/auditoria-pendencias-2026-12-05/README.md:175 (FE-083, P3, 'remover os 6 componentes')",
+   "exports": [
+    "QuotePersonalizationSelector"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/quotes/QuoteTemplatePicker.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Seletor de template de orçamento (dropdown)",
+   "versao_viva": "src/components/quotes/QuoteTemplateSelector.tsx:30 (montado em src/pages/QuoteBuilderPage.tsx:78)",
+   "evidencia": "Exporta QuoteTemplatePicker (src/components/quotes/QuoteTemplatePicker.tsx:14), com 0 importadores. Ele lê quote_templates e devolve só o id. O construtor de orçamento usa a versão viva QuoteTemplateSelector (src/components/quotes/QuoteTemplateSelector.tsx:30), montada em src/pages/QuoteBuilderPage.tsx:78 com onSelect=state.applyTemplate. Commit 6f109c44 (#461). Doc: docs/execucao/auditoria-pendencias-2026-12-05/README.md:175 (FE-083: 'remover... ou ligar QuoteTemplatePicker no construtor'). O construtor já tem o seletor equivalente, então ligar este seria duplicar.",
+   "exports": [
+    "QuoteTemplatePicker"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ramo-atividade/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barril de conveniência dos componentes de Ramo de Atividade",
+   "versao_viva": "src/components/filters/filter-panel/sections/RamosFilter.tsx:5-6 (import direto de RamoAtividadeBadge e RamoAtividadeGroupAccordion)",
+   "evidencia": "O barril (linhas 2-4) não tem importador. Os consumidores vivos importam direto dos arquivos: src/components/filters/filter-panel/sections/RamosFilter.tsx:5-6. Os 3 hits do grep 'ramo-atividade' são queryKeys de React Query (src/hooks/useRamoAtividade.ts:9), não imports. Criado em 6f109c44 (#461).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/search/GlobalSearch.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "B",
+   "feature": "Busca global antiga (modal) com resultados mock",
+   "versao_viva": "src/components/search/GlobalSearchPalette.tsx:47 (montado em src/components/layout/Header.tsx:44)",
+   "evidencia": "0 importadores; o grep acha o homônimo useGlobalSearch.ts:362 (GlobalSearchPalette.tsx:6 importa de './useGlobalSearch', não deste arquivo). Usa dados falsos: GlobalSearch.tsx:68 MOCK_RESULTS, filtrados em :89. A busca viva é GlobalSearchPalette, montada em src/components/layout/Header.tsx:44,145. Docs: docs/execucao/auditoria-zero-perda-2026-12-09.md:108; FE-043 em docs/execucao/auditoria-pendencias-2026-12-05/README.md:173 ('apagar GlobalSearch.tsx'); docs/RECUPERACAO/itens.md:716. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "GlobalSearch",
+    "useGlobalSearch"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/search/SearchWithSuggestions.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Campo de busca com sugestões, buscas recentes e voz",
+   "versao_viva": "src/components/search/SmartSearchInput.tsx:588 (usado em src/components/catalog/CatalogHeader.tsx:2 e src/pages/FiltersPage.tsx:26)",
+   "evidencia": "SearchWithSuggestions.tsx:300. O único hit é o barrel vivo src/components/search/index.ts:1, mas nenhum consumidor do barrel importa esse símbolo: só importam SmartSearchInput (src/components/catalog/CatalogHeader.tsx:2, src/pages/FiltersPage.tsx:26). SmartSearchInput (src/components/search/SmartSearchInput.tsx:1-3, 'busca com autocomplete, voz e navegação por teclado') cobre a mesma função. Doc: docs/correcoes-validacao-2026-09-14.md:2733. Commit 6f109c44 (#461), clone raso.",
+   "exports": [
+    "SearchWithSuggestions"
+   ],
+   "importado_por": [
+    "src/components/search/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/search/SmartSuggestions.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Sugestões inteligentes de busca, sugestões inline e filtros sugeridos",
+   "versao_viva": "A busca viva é src/components/layout/Header.tsx:44,145 (GlobalSearchPalette, com estado inicial em src/components/search/GlobalSearchIdleState.tsx).",
+   "evidencia": "Nenhum importador. O SmartSuggestions vivo é outro componente, em src/components/cart/CartUtilComponents.tsx:129 (usado em src/pages/seller-carts/CartSidebar.tsx:145). Os dados são mock fixo: MOCK_SUGGESTIONS em src/components/search/SmartSuggestions.tsx:52-97 (inclui 'Agenda 2025', '20% OFF até sexta'), carregado por setTimeout em :104. Criado em 6f109c44 (#461), importação inicial. Citado só em docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md.",
+   "exports": [
+    "SmartSuggestions",
+    "InlineSuggestions",
+    "SmartFilters"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/search/voice/VoiceOverlaySections.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Seções do overlay de voz (sugestões, entrada de texto, rodapé)",
+   "versao_viva": "src/components/search/voice/VoiceSuggestionsPanel.tsx:164 (usado em src/components/search/VoiceSearchOverlay.tsx:17)",
+   "evidencia": "0 importadores de VoiceSuggestions/VoiceTextInput/VoiceOverlayFooter. O overlay vivo usa src/components/search/voice/VoiceSuggestionsPanel.tsx:164 (mesmas SUGGESTION_COMMANDS, input Send/Keyboard, onSimulateCommand), importado em src/components/search/VoiceSearchOverlay.tsx:17. Criado em 6f109c44 (#461); último toque 92b6b59f (#578, lint). docs/execucao/auditoria-zero-perda-2026-12-09.md:130: 'nunca houve tela que o consumisse'",
+   "exports": [
+    "VoiceSuggestions",
+    "VoiceTextInput",
+    "VoiceOverlayFooter"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/sicoob/orders/OrderAuditTimeline.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Trilha de auditoria do pedido com filtros, paginação e diff de status",
+   "versao_viva": "src/components/orders/OrderAuditTimeline.tsx:21 (em OrderDetailSheet.tsx:46) e src/pages/OrderAuditPage.tsx:20 (rota src/App.tsx:175)",
+   "evidencia": "Zero importadores. O grep só acha o homônimo vivo src/components/orders/OrderAuditTimeline.tsx:21, que usa o mesmo hook useOrderAudit (@/hooks/orders/extensions) com busca, filtro por tipo e paginação, e é renderizado em src/components/orders/OrderDetailSheet.tsx:46 (via /gestor/compras: sicoob-rbac.ts:18, GestorCompras.tsx:46, ApprovalKanbanBoard.tsx:16). Também existe a página filtrável src/pages/OrderAuditPage.tsx:20, rota /pedidos/:id/auditoria em src/App.tsx:175, aberta por OrderDetailSheet.tsx:86. indice-lacunas.csv:14962 a classifica como 'cópia morta ao lado da viva'. A lacuna VAR-078 (indice-lacunas.csv:362) nota que /sicoob/pedidos/:id (src/pages/sicoob/orders/OrderDetailPage.tsx:303) mostra só OrderHistoryTimeline e sugere ligar como aba OU apagar. Commit 6f109c44 (#461), clone raso, origem NÃO VERIFICADO.",
+   "exports": [
+    "OrderAuditTimeline"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/sicoob/orders/OrderHistoryDiff.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Diff antigo→novo de status, usado só pela trilha Sicoob órfã",
+   "versao_viva": "src/components/orders/OrderAuditTimeline.tsx:127",
+   "evidencia": "OrderHistoryDiff.tsx:9 é importado só por sicoob/orders/OrderAuditTimeline.tsx:13 (também órfão). A versão viva mostra a transição old→new com ArrowRight em src/components/orders/OrderAuditTimeline.tsx:127. VAR-078 em docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv:362. Commit 6f109c44 (#461), clone raso.",
+   "exports": [
+    "OrderHistoryDiff"
+   ],
+   "importado_por": [
+    "src/components/sicoob/orders/OrderAuditTimeline.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/carousel.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Carousel shadcn (embla) genérico",
+   "versao_viva": "src/components/cms/BannerCarousel.tsx:11 (BannerCarousel com embla-carousel-react, usado em src/pages/Index.tsx:15)",
+   "evidencia": "Único importador é o barrel órfão src/components/ui/index.ts:17 (export * from './carousel'); grep por 'ui/carousel' em src/tests/e2e = 0. O carrossel vivo usa embla direto: src/components/cms/BannerCarousel.tsx:3 (useEmblaCarousel), montado em src/pages/Index.tsx:15. Criado em bebc3a20 2025-01-01 'template: new_style_vite_react_shadcn_ts' (template Lovable/shadcn, sem PR; via gh api, o clone local é shallow e mostra 6f109c44 #461 só como fronteira). Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1107 já o lista como órfão.",
+   "exports": [
+    "CarouselApi",
+    "Carousel",
+    "CarouselContent",
+    "CarouselItem",
+    "CarouselPrevious",
+    "CarouselNext"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/DataCard.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Card de métrica (DataCard/DataCardGrid/MiniStatCard)",
+   "versao_viva": "src/components/ui/StatCard.tsx:134 (MiniStatCard) + src/components/ui/KpiCard.tsx (usado em src/components/intelligence/IntelligenceKPICards.tsx:5)",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:58 (barrel órfão). MiniStatCard tem homônimo vivo em src/components/ui/StatCard.tsx:134; StatCard é importado em src/pages/QuotesDashboardPage.tsx:9 e KpiCard em src/components/intelligence/IntelligenceKPICards.tsx:5. Criado em de839b22 2026-01-07 'Changes' (Lovable, sem PR). Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1098 (órfão).",
+   "exports": [
+    "DataCard",
+    "DataCardGrid",
+    "MiniStatCard"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/FocusTrap.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "FocusTrap / useFocusTrap / AccessibleModal",
+   "versao_viva": "src/components/ui/dialog.tsx:30 (Radix Dialog com focus trap nativo); src/components/a11y/AccessibilityProvider.tsx:168 (useFocusTrap) — vivacidade do a11y NÃO VERIFICADA",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:64 (barrel órfão); grep 'ui/FocusTrap' = 0. Existe outro useFocusTrap em src/components/a11y/AccessibilityProvider.tsx:168 (reexportado em src/components/a11y/index.ts:6) e os modais vivos usam Radix Dialog (src/components/ui/dialog.tsx:30, DialogPrimitive.Content), que já prende o foco. Criado em 785a908e 2026-01-12 'Changes' (Lovable, sem PR). Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1099; docs/correcoes-validacao-2026-09-14.md:376 (só correção de tipos).",
+   "exports": [
+    "FocusTrap",
+    "useFocusTrap",
+    "AccessibleModal"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência de src/components/ui",
+   "versao_viva": "n/a (imports diretos por arquivo, ex. src/pages/QuotesDashboardPage.tsx:9)",
+   "evidencia": "Nenhum import de '@/components/ui' (sem sufixo) em src: grep_caminho do scan = 0 linhas; os consumidores importam direto do arquivo (ex.: src/pages/QuotesDashboardPage.tsx:9 '@/components/ui/StatCard'). Só scripts/ai-context/cenarios.mjs:106 e gerar.unit.mjs:52 simulam esse import em fixtures de teste. Criado em 785a908e 2026-01-12 'Changes' (Lovable, sem PR). Docs: docs/qa/04-PLANO.md:14962/14966 (lista ui/index.ts:54 entre barrels a limpar).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/input-otp.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Input OTP shadcn (input-otp)",
+   "versao_viva": "src/components/security/MfaChallengeDialog.tsx:42 (Input para código TOTP)",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:27; grep InputOTP fora do arquivo = 0. A entrada de código MFA/step-up viva usa Input comum: src/components/security/MfaChallengeDialog.tsx:42 (montado em src/components/layout/MfaGate.tsx:5 e AdminRoute.tsx:7), src/components/security/TwoFactorSetup.tsx:201, src/components/auth/StepUpAuthDialog.tsx:113-122. Criado em bebc3a20 2025-01-01 'template: new_style_vite_react_shadcn_ts' (template, sem PR). Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1109.",
+   "exports": [
+    "InputOTP",
+    "InputOTPGroup",
+    "InputOTPSlot",
+    "InputOTPSeparator"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/LoadingButton.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "LoadingButton / IconButton",
+   "versao_viva": "src/components/ui/button.tsx + Loader2 inline (ex. src/components/auth/StepUpAuthDialog.tsx:84)",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:51; grep 'LoadingButton|IconButton' em código vivo = 0. Padrão vivo é Button + Loader2 inline (284 arquivos .tsx usam Loader2; ex. src/components/auth/StepUpAuthDialog.tsx:7/84). Também colide de nome com LoadingButton de src/components/ui/LoadingState.tsx:172. Criado em 71047958 2026-01-11 'Changes' (Lovable, sem PR). Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1100.",
+   "exports": [
+    "LoadingButton",
+    "IconButton"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/LoadingOverlay.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "LoadingOverlay / InlineLoader / SkeletonPulse",
+   "versao_viva": "nenhuma viva (duplicata em src/components/loading/LoadingOverlay.tsx também órfã); padrão vivo: Loader2 inline",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:53; grep 'LoadingOverlay|InlineLoader|SkeletonPulse' em código vivo = 0. Existe cópia homônima mais completa em src/components/loading/LoadingOverlay.tsx (reexportada em src/components/loading/index.ts:26), mas ela também é órfã no scan — não há overlay vivo. docs/qa/04-PLANO.md:14962/14966 aponta a duplicação e recomenda apagar a versão de ui/. Criado em d3044cd6 2026-05-19 'Changes' (Lovable, sem PR).",
+   "exports": [
+    "LoadingOverlay",
+    "InlineLoader",
+    "SkeletonPulse",
+    "default"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/LoadingScreen.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Tela de carregamento com mensagens rotativas",
+   "versao_viva": "src/components/layout/SkeletonLoaders.tsx:338 via src/App.tsx:53",
+   "evidencia": "Só é importado pelo shim src/components/LoadingScreen.tsx:1 (órfão) e por tests/components/LoadingScreen.test.tsx. O fallback das rotas em src/App.tsx:53 usa getFallback (skeleton por rota). Criado em 6f109c44 (#461).",
+   "exports": [
+    "default"
+   ],
+   "importado_por": [
+    "src/components/LoadingScreen.tsx"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/LoadingState.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "LoadingState / LoadingSkeleton / LoadingCard / LoadingTable",
+   "versao_viva": "src/components/ui/skeleton.tsx (110 importadores em src)",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:52; os 18 hits de grep são funções locais homônimas (ex. src/components/ai/AIRecommendationsPanel.tsx:115, src/components/orders/OrderFulfillmentManager.tsx:33). Os estados de carregamento vivos usam src/components/ui/skeleton.tsx (110 importadores) e Loader2. Criado em 8c43c7ad 2025-12-28 '🎨 F.1: Loading states' (sem PR). Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1103.",
+   "exports": [
+    "LoadingState",
+    "LoadingSkeleton",
+    "LoadingCard",
+    "LoadingTable",
+    "LoadingButton"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/pagination.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Pagination shadcn",
+   "versao_viva": "src/components/admin/common/AdminDataTable.tsx:195",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:29; os hits de 'Pagination' em código vivo são implementações locais: src/components/admin/common/AdminDataTable.tsx:195 (function Pagination) usada em :354. docs/qa/04-PLANO.md:15168 confirma que PaginationPrevious/Next não são importados fora de ui/pagination.tsx ('código morto'). Criado em bebc3a20 2025-01-01 'template: new_style_vite_react_shadcn_ts' (template, sem PR).",
+   "exports": [
+    "Pagination",
+    "PaginationContent",
+    "PaginationEllipsis",
+    "PaginationItem",
+    "PaginationLink",
+    "PaginationNext",
+    "PaginationPrevious"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/Sparkline.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Sparkline genérico",
+   "versao_viva": "src/components/products/ProductSparkline.tsx:125 (usado em src/components/products/ProductCard.tsx:23); src/components/compare/PriceSparkline.tsx:73",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:60; os imports vivos de sparkline são de componentes específicos: src/components/products/ProductCard.tsx:23 importa ProductSparkline (src/components/products/ProductSparkline.tsx:125) e src/components/compare/CompareTableView.tsx:18 importa PriceSparkline (src/components/compare/PriceSparkline.tsx:73). Criado em d52eae1a 2026-05-09 'Changes' (Lovable, sem PR). Docs: docs/qa/04-PLANO.md:10332 cita só ProductSparkline como vivo.",
+   "exports": [
+    "Sparkline"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/StatusBadge.tsx",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "StatusBadge genérico + mapToStatus",
+   "versao_viva": "src/components/sicoob/orders/OrderStatusBadge.tsx:9; src/components/sicoob/SicoobStatusBadge.tsx:13",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:54; os 21 hits vivos são StatusBadge locais (src/components/admin/telemetry/OptimizationQueuePanel.tsx:28) ou badges de domínio: src/components/sicoob/orders/OrderStatusBadge.tsx:9 (importado em src/pages/sicoob/orders/OrderDetailPage.tsx:24), src/components/sicoob/SicoobStatusBadge.tsx:13 (src/pages/admin/ColorDocumentationPage.tsx:6), ConnectionStatusBadge em admin/connections. Criado em 96e664d1 2026-01-06 'Changes' (Lovable, sem PR).",
+   "exports": [
+    "StatusBadge",
+    "mapToStatus"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/components/ui/UrgencyBadge.tsx",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Badges de urgência de e-commerce (FlashSale/Trending/LastUnits/LimitedStock)",
+   "versao_viva": "nenhuma",
+   "evidencia": "Só reexportado em src/components/ui/index.ts:55; grep dos 5 exports em código vivo = 0. São gatilhos de varejo B2C ('flash sale', 'trending') sem aplicação no portal corporativo Sicoob (verba de PA/aprovação). Sem PR/doc pedindo; só aparece em inventários automáticos (docs/execucao/auditoria-planejamento-2026-10-13/marcadores-codigo.json). Criado em d3044cd6 2026-05-19 'Changes' (Lovable, sem PR).",
+   "exports": [
+    "UrgencyBadge",
+    "LimitedStockBadge",
+    "TrendingBadge",
+    "FlashSaleBadge",
+    "LastUnitsBadge"
+   ],
+   "importado_por": [
+    "src/components/ui/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/cart/useCart.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Carrinho pessoal por usuário (tabela cart_items)",
+   "versao_viva": "src/hooks/useSellerCarts.ts:72 (seller_cart_items) via src/contexts/SellerCartContext.tsx:43 (SellerCartProvider em src/components/layout/MainLayout.tsx:31)",
+   "evidencia": "Só reexportado em src/hooks/index.ts:16 (export *); grep -rnw useCart src sem consumidor; os hits de AddToCartInput são da interface homônima em src/hooks/useSellerCarts.ts:46. Nenhum outro código usa cart_items. Tabela public.cart_items existe em produção (ctx14 tables.md:47), sem uso. Docs: docs/qa/03-ACHADOS.md:1245-1250 e :1309 (achados de QA em arquivo morto). Commit: clone raso, raiz 6f109c44 (#461).",
+   "exports": [
+    "CartItem",
+    "AddToCartInput",
+    "useCart"
+   ],
+   "importado_por": [
+    "src/hooks/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/gravacao/gravacao-constants.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Constantes e helpers de gravação (cores/ícones de técnica, faixa de preço, setup)",
+   "versao_viva": "src/types/gravacao.ts:176 (TECHNIQUE_COLORS) e :198 (TECHNIQUE_ICONS); src/components/admin/products/sections/engraving/types.ts:114-119 (getTechniqueIcon/getTechniqueColor, usados em ProductEngravingSection.tsx:221); src/lib/personalization/calculators.ts:91 (findPriceTier)",
+   "evidencia": "Só re-exportado em src/hooks/useGravacaoV2.ts:15-19 ('backward compat') e no barrel órfão src/hooks/gravacao/index.ts:26-34; nenhum consumidor importa esses símbolos de useGravacaoV2 (consumidores vivos de useGravacaoV2 pegam só useCustomizationPriceLegacy/CustomizationPriceV2: MultiEngravingResult.tsx:38, PriceResultV51.tsx:29). Listado em docs/execucao/auditoria-planejamento-2026-10-13/grafo-importacoes.json:1177. Commit 6f109c44 (#461).",
+   "exports": [
+    "TECHNIQUE_COLORS",
+    "TECHNIQUE_ICONS",
+    "AREA_SHAPES",
+    "QUANTITY_TIERS_REFERENCE",
+    "getTechniqueColor",
+    "getTechniqueIcon",
+    "formatPrice",
+    "calculateTotalWithColorDiscount",
+    "calculateSetupCost",
+    "findPriceTier",
+    "calculateCustomizationTotal"
+   ],
+   "importado_por": [
+    "src/hooks/useGravacaoV2.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/gravacao/index.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Hooks CRUD de técnicas de gravação via external-db-bridge (barrel)",
+   "versao_viva": "src/hooks/tecnicas/index.ts:16-27 (useTecnicasList, useTecnicaMutations), em uso",
+   "evidencia": "src/hooks/gravacao/index.ts:1-4 só reexporta os 3 hooks da pasta; grep por import de '@/hooks/gravacao' ou './gravacao' em src = 0. Criado em 6f109c44 (#461), commit de importação em massa (5399 arquivos), sem PR de origem própria. docs/pendencias/EDG-05-telas-de-administra-o-do-cat-logo-escrevem-num-c.md:13 lista useTecnicasGravacao/useVariantesGravacao/useFornecedoresGravacao como código que tenta escrever no catálogo externo, que é somente leitura (src/lib/external-db/bridge.ts:101 CATALOG_MASTER_READ_ONLY = true)",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/gravacao/useFornecedoresGravacao.ts",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "CRUD de fornecedores de gravação",
+   "versao_viva": "nenhuma (preços por fornecedor são lidos como alias customization_price_tables → tabela_preco_fornecedores_gravacao, src/lib/external-db/tables.ts:95)",
+   "evidencia": "src/hooks/gravacao/useFornecedoresGravacao.ts:30/:42/:62 usam a tabela 'fornecedor_gravacao', que não está na lista de tabelas do bridge (src/lib/external-db/tables.ts:66-75 só tem 'tabela_preco_fornecedores_gravacao') nem nos aliases (supabase/functions/_shared/external-db-aliases.ts:8-22), e o catálogo é somente leitura (src/lib/external-db/bridge.ts:101). A tabela já não existe pelo bridge, então o hook não tem propósito atual. Criado em 6f109c44 (#461). Citado em docs/pendencias/EDG-05-...md:13 como escrita indevida no catálogo",
+   "exports": [
+    "useFornecedoresGravacao"
+   ],
+   "importado_por": [
+    "src/hooks/gravacao/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/gravacao/useTecnicasGravacao.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "CRUD de técnicas de gravação (tecnica_gravacao + variantes)",
+   "versao_viva": "src/hooks/tecnicas/useTecnicasList.ts:152 (leitura de tecnica_gravacao) e src/hooks/tecnicas/useTecnicaMutations.ts:15; repositório src/lib/personalization/repositories/technique.repository.ts:161",
+   "evidencia": "src/hooks/gravacao/useTecnicasGravacao.ts:3 usa invokeExternalDb; :60/:84/:128 fazem insert/update/delete em 'tecnica_gravacao', que o bridge recusa (catálogo somente leitura, src/lib/external-db/bridge.ts:92-101). 0 importadores fora do barrel morto. Criado em 6f109c44 (#461). Citado em docs/pendencias/EDG-05-...md:13 e em docs/execucao/auditoria-pendencias-2026-12-05/README.md:450 (PLA-X01: escrita no catálogo a remover)",
+   "exports": [
+    "useTecnicasGravacao",
+    "useTecnicaGravacao"
+   ],
+   "importado_por": [
+    "src/hooks/gravacao/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/gravacao/useVariantesGravacao.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "CRUD de variantes de técnica de gravação",
+   "versao_viva": "src/lib/personalization/repositories/technique.repository.ts:6 e :161 (tecnica_gravacao / tecnica_gravacao_variante), consumido por src/hooks/tecnicas/",
+   "evidencia": "src/hooks/gravacao/useVariantesGravacao.ts:33-125 lê e escreve em 'tecnica_gravacao_variante' (alias do bridge, supabase/functions/_shared/external-db-aliases.ts:16-18); a escrita é bloqueada pelo catálogo somente leitura (src/lib/external-db/bridge.ts:101). 0 importadores fora do barrel morto. Criado em 6f109c44 (#461). Citado em docs/pendencias/EDG-05-...md:13",
+   "exports": [
+    "useVariantesGravacao"
+   ],
+   "importado_por": [
+    "src/hooks/gravacao/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/orders/useOrderHistory.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Histórico/auditoria do pedido (order_audit_events)",
+   "versao_viva": "src/hooks/orders/extensions/useOrderAudit.ts:43 (via src/services/OrderService.ts:355)",
+   "evidencia": "Só reexportado em src/hooks/index.ts:7. Nenhum consumidor do barrel '@/hooks' usa useOrderHistory. A mesma consulta (from order_audit_events select '*, created_at:occurred_at' order occurred_at) existe em OrderService.listAuditEvents (src/services/OrderService.ts:355-360), com filtros. Ela é usada por useOrderAudit (src/hooks/orders/extensions/useOrderAudit.ts:43), que é renderizado em src/components/sicoob/orders/OrderAuditTimeline.tsx:67 e src/components/orders/OrderAuditTimeline.tsx:24. Criado em 6f109c44 (#461), importação inicial. Docs: docs/qa/03-ACHADOS.md:478 cita este arquivo como 'a timeline exibida ao usuario', o que é falso: o arquivo é órfão",
+   "exports": [
+    "useOrderHistory"
+   ],
+   "importado_por": [
+    "src/hooks/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/quotes/usePendingQuotesCount.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Contador de orçamentos com status pending",
+   "versao_viva": "src/pages/quotes-dashboard/useQuotesDashboard.ts:161 (badge da sidebar em src/components/layout/SidebarReorganized.tsx:734)",
+   "evidencia": "Exporta o hook em src/hooks/quotes/usePendingQuotesCount.ts:4 e é reexportado em src/hooks/index.ts:14, mas nenhum arquivo chama usePendingQuotesCount (grep só acha o barrel). A contagem de pendentes já existe viva no dashboard de orçamentos (src/pages/quotes-dashboard/useQuotesDashboard.ts:161 e src/components/quotes/QuoteMetricsDashboard.tsx:18). Os badges da sidebar contam pending_singular_approval e discount_approval_requests (src/components/layout/SidebarReorganized.tsx:718-747). O hook não tem escopo de vendedor nem enabled por papel. Commit 6f109c44 (#461). Citado só em inventário: docs/execucao/auditoria-planejamento-2026-10-13/local-AUDITORIA.md.",
+   "exports": [
+    "usePendingQuotesCount"
+   ],
+   "importado_por": [
+    "src/hooks/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/simulator/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barril de conveniência dos hooks do simulador",
+   "versao_viva": "src/components/simulator/wizard/StepSpecs.tsx:9 e StepProduct.tsx:27 (imports diretos dos hooks)",
+   "evidencia": "O barril (linhas 7-9) não tem importador. Os consumidores vivos importam direto: src/components/simulator/wizard/StepSpecs.tsx:9 (useLivePricePreview), src/components/simulator/wizard/StepProduct.tsx:27 (useWizardDrafts), src/components/simulator/wizard/StepComparison.tsx:16. Os hits do grep 'simulator' são ids/strings de menu (src/components/command/commandActions.tsx:65). Criado em 6f109c44 (#461). Listado em docs/qa/04-PLANO.md:11366 entre os barris sem import.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useAccessSecurity.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Arquivo de reexportação (shim) de useAccessSecurity",
+   "versao_viva": "src/hooks/admin/useAccessSecurity.ts:46",
+   "evidencia": "Só reexporta src/hooks/admin/useAccessSecurity (:1-7). O hook real está vivo e é importado direto: src/components/admin/AccessSecurityManager.tsx:5 import de '@/hooks/admin/useAccessSecurity', e também via src/hooks/index.ts:11. Nenhum import aponta para '@/hooks/useAccessSecurity'. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useCategoriesTree.ts",
+   "categoria": "A",
+   "categoria_anterior_14_12": "B",
+   "feature": "Navegação em árvore de categorias (drill-down + breadcrumb)",
+   "versao_viva": "src/hooks/useExternalCategoriesQuery.ts + src/hooks/useCategoryIcons.ts:14, consumidos em src/components/filters/ExternalCategoryFilter.tsx:10-11 e :113",
+   "evidencia": "Importado só por CategorySidebarPanel.tsx e CategoryTreeNavigation.tsx:3 (órfãos); grep de caminho 'useCategoriesTree' = 0 fora da ilha. Lê category_icons (src/hooks/useCategoriesTree.ts:52) e categories_tree_visual via external-db (:75). docs/execucao/auditoria-planejamento-2026-10-13/local-AUDITORIA.md:561 o cita. Commit 6f109c44 (#461).",
+   "exports": [
+    "CategoryTreeItem",
+    "CategoryNode",
+    "CategoryOption",
+    "useCategoriesTree",
+    "useCategorySelection"
+   ],
+   "importado_por": [
+    "src/components/categories/CategorySidebarPanel.tsx",
+    "src/components/categories/CategoryTreeNavigation.tsx"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useColors.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Alias de compatibilidade useColors → useColorSystem",
+   "versao_viva": "src/hooks/useColorSystem.ts:140",
+   "evidencia": "useColors.ts:5 só faz `export { useColorSystem as useColors }`. Zero importadores de useColors. O hook real está vivo em src/hooks/useColorSystem.ts:140, importado por src/components/filters/ColorGroupFilter.tsx:18 e InlineColorGroupFilter.tsx:12. docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1121 ('0 importadores'). Commit 6f109c44 (#461), clone raso.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useComparison.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Lista de comparação de produtos (hook useState legado)",
+   "versao_viva": "src/stores/useComparisonStore.ts:83",
+   "evidencia": "Sem importador em src (scan: importado_por=[]); só tests/hooks/useComparison.test.tsx:17. Substituído pela store Zustand src/stores/useComparisonStore.ts:83, que usa a mesma chave 'product-comparison' (:3) e é consumida em src/components/layout/Header.tsx:25, src/components/catalog/useCatalogSelection.ts:9, src/components/replenishments/ReplenishmentProductGrid.tsx:13. docs/qa/04-PLANO.md:14950/14954 recomenda apagar. Criado em f8704a2b 2025-12-14 'Changes' (Lovable, sem PR).",
+   "exports": [
+    "useComparison"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useFavorites.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Hook de favoritos em localStorage",
+   "versao_viva": "src/stores/useFavoritesStore.ts:5,15 (mesma STORAGE_KEY, FavoriteItem com variante), consumido em src/pages/FavoritesPage.tsx:5,211.",
+   "evidencia": "Só é importado por testes: src/tests/hooks/useFavorites.test.ts:8 e tests/hooks/useFavorites.test.ts:14. Usa a mesma chave 'product-favorites' (src/hooks/useFavorites.ts:5) que o store vivo. Criado em 6f109c44 (#461), importação inicial.",
+   "exports": [
+    "FavoriteItem",
+    "useFavorites"
+   ],
+   "importado_por": [
+    "src/tests/hooks/useFavorites.test.ts"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useInfiniteScroll.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Hook de scroll infinito com sentinela (IntersectionObserver)",
+   "versao_viva": "src/components/dashboard/widget-filters/useInfiniteScroll.ts:9",
+   "evidencia": "0 importadores de '@/hooks/useInfiniteScroll'; os widgets usam uma cópia local: src/components/dashboard/MyPendingOrdersWidget.tsx:23, MyClientsWidget.tsx:25 e MyRecentQuotesWidget.tsx:25 importam './widget-filters/useInfiniteScroll'. Criado em 6f109c44 (#461). Citado em docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+   "exports": [
+    "useInfiniteScroll"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useProdutoPersonalizacao.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Regras de personalização do produto (componentes + locais)",
+   "versao_viva": "src/components/products/ProductPersonalizationRules.tsx:170-200 (product_components em :177 + RPC fn_get_product_customization_options), renderizado em src/components/products/ProductQuickActions.tsx:56; CRUD admin em src/components/admin/personalization-manager/usePersonalizationManager.ts:101-113",
+   "evidencia": "Zero importadores (grep de exports e de caminho = 0). Lê product_components e product_component_locations (useProdutoPersonalizacao.ts:35-50). docs/qa/04-PLANO.md:14938 o lista entre os hooks inalcançáveis a partir de src/main.tsx. Commit 6f109c44 (#461).",
+   "exports": [
+    "ComponentLocation",
+    "ComponentWithLocations",
+    "useProdutoPersonalizacao"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useProdutoRamoAtividade.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Ramos de atividade vinculados a um produto",
+   "versao_viva": "src/services/ramoAtividadeService.ts:233 (usado em src/components/admin/products/ProductRamosSection.tsx:118)",
+   "evidencia": "0 importadores (grep de símbolo e de caminho: 0). Os vínculos produto-ramo são lidos e gravados por ramoAtividadeService.getRamosDoProduto (src/services/ramoAtividadeService.ts:233-235, tabela produto_ramo_atividade). Essa função é usada em src/components/admin/products/ProductRamosSection.tsx:118, renderizado em sections/ProductClassificationSection.tsx:10. Criado em 6f109c44 (#461), importação inicial. Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1130 ('0 importadores'); docs/FUNCIONALIDADES_E_FERRAMENTAS.md:350 ainda o lista como funcionalidade",
+   "exports": [
+    "ProdutoRamo",
+    "useProdutoRamoAtividade"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useQuotes.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Shim de compatibilidade do hook de orçamentos",
+   "versao_viva": "src/hooks/quotes/useQuotes.ts (reexportado em src/hooks/index.ts:15)",
+   "evidencia": "O arquivo tem 7 linhas e só reexporta useQuotes e tipos de './quotes/useQuotes' (src/hooks/useQuotes.ts:1-7). Em src nenhum arquivo importa '@/hooks/useQuotes', mas ele é consumido pelos testes: tests/hooks/quotes-smoke.test.ts:13, tests/hooks/useQuoteFunnel.test.ts:7 e tests/components/QuoteBuilderSummaryColumn.*.test.tsx. O código de produção usa src/hooks/quotes/useQuotes.ts (vivo, via src/hooks/index.ts:15). Commit 6f109c44 (#461).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useRecentlyViewed.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Hook fachada do histórico de produtos vistos recentemente",
+   "versao_viva": "src/stores/useRecentlyViewedStore.ts, consumido direto em src/components/products/RecentlyViewedPopover.tsx:7,32, src/components/products/RecentlyViewedBar.tsx:39 e src/pages/ProductDetail.tsx:211,238 (addToRecentlyViewed)",
+   "evidencia": "0 importadores de useRecentlyViewed. É só um wrapper do store zustand, e o código vivo usa o store direto. Criado em 6f109c44 (#461).",
+   "exports": [
+    "useRecentlyViewed"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/hooks/useTechniquePricingOptions.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Opções de cor/tamanho por tabela de preço de técnica (customization_price_tables via external-db-bridge)",
+   "versao_viva": "src/hooks/tecnicas/useTabelasPreco.ts:78 (useTabelasPorTecnica)",
+   "evidencia": "O único consumidor era src/hooks/useSimulation.ts:172 (useMultipleTechniquePricing), apagado no commit 560062a4 'chore(DOC-24): remove subsistema orfao do simulador heuristico (#886)'. A mesma leitura de customization_price_tables existe com react-query em src/hooks/tecnicas/useTabelasPreco.ts:55/78, usada em src/components/engraving/PricingPanel.tsx:46, que é montado em src/pages/EngravingRegistrationPage.tsx:5. O hook órfão ainda tem o N+1 documentado em docs/qa/03-ACHADOS.md:1095-1100 e docs/qa/04-PLANO.md:14626. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [
+    "ColorOption",
+    "SizeOption",
+    "TechniquePricingInfo",
+    "useTechniquePricingOptions",
+    "useMultipleTechniquePricing"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/integrations/lovable/index.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Broker OAuth Lovable (signInWithOAuth google/apple), arquivo auto-gerado pelo Lovable",
+   "versao_viva": "src/components/auth/GoogleLoginButton.tsx:91 (usado em src/pages/Auth.tsx:13)",
+   "evidencia": "lovable/index.ts:1 diz 'auto-generated by Lovable', e lovable/index.ts:14 expõe signInWithOAuth. Zero importadores; o único hit é um comentário em src/pages/SSOCallbackPage.tsx:21. O login social vivo usa supabase.auth.signInWithOAuth em src/components/auth/GoogleLoginButton.tsx:91, renderizado por src/pages/Auth.tsx:13. docs/execucao/auditoria-pendencias-2026-12-05/README.md:50 (DOC-04) e :625 (FE-160) o chamam de 'código morto'. docs/qa/03-ACHADOS.md:975. A dependência @lovable.dev/cloud-auth-js segue em package.json:143. Commit 6f109c44 (#461), clone raso.",
+   "exports": [
+    "lovable"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/export-collection-pdf.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Exportar coleção em PDF",
+   "versao_viva": "src/components/collections/ExportCollectionButton.tsx:201 (PDF da coleção, usado em src/components/collections/CollectionDetailHeader.tsx:85)",
+   "evidencia": "exportCollectionPDF sem importadores (grep = 0). A exportação PDF viva da coleção está embutida em src/components/collections/ExportCollectionButton.tsx:201-255 (jsPDF dinâmico, doc.save), montado em src/components/collections/CollectionDetailHeader.tsx:9/85. docs/execucao/auditoria-pendencias-2026-12-05/README.md:174 (FE-062) e docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv:970 mandam remover. Criado em 5a657829 2026-04-12 'Atualizou Coleções com melhorias' (sem PR).",
+   "exports": [
+    "exportCollectionPDF"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/feature-flags.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Registro legado de feature flags (isFeatureEnabled, canary)",
+   "versao_viva": "src/lib/system-features.ts:29 (SYSTEM_FEATURES, lido de system_settings; usado por useSystemFeature no MainLayout segundo DOC-37).",
+   "evidencia": "Nenhum importador em src; só tests/lib/feature-flags-legacy.test.ts:2-8 (FE-180). docs/pendencias/DOC-37-feature-flags-e-toggles-do-sistema-sem-efeito.md diz que 'O registro antigo sem efeito foi mantido só como histórico documentado'. Defaults sem efeito em src/lib/feature-flags.ts:39-70 (mfa=false, custom_kits_v2=false). Criado em 6f109c44 (#461), importação inicial; último toque em d5c5e9b5 (#771).",
+   "exports": [
+    "FeatureFlag",
+    "isFeatureEnabled",
+    "setFeatureFlag",
+    "getAllFlags",
+    "getFlagRegistry",
+    "isUserInCanary"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/order-status-config.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Rótulos, ícones e cores dos status de pedido (vocabulário em português)",
+   "versao_viva": "src/constants/orders.ts:3-40 (ORDER_STATUS_FLOW/LABELS/COLORS), usado em src/hooks/orders/useOrders.ts e src/components/orders/OrderTrackingTimeline.tsx",
+   "evidencia": "Reexportado em src/lib/index.ts:29, mas o único consumidor de '@/lib' (src/components/layout/Header.tsx:34) só usa cn e lazyWithRetry; getOrderStatusLabel tem 0 usos, e os outros nomes (OrderStatus, ORDER_STATUS_CONFIG) vêm de arquivos vivos homônimos. Criado em 6f109c44 (#461). docs/qa/04-PLANO.md:7602 registra que o mesmo vocabulário está duplicado em src/types/orders.ts, src/lib/order-status-config.ts e src/constants/orders.ts",
+   "exports": [
+    "OrderStatus",
+    "OrderStatusConfig",
+    "ORDER_STATUS_CONFIG",
+    "getOrderStatusLabel"
+   ],
+   "importado_por": [
+    "src/lib/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/adapters/print-area.adapter.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Adapter de normalização de linhas de print_area_techniques",
+   "versao_viva": "src/lib/personalization/adapters/raw-row.adapter.ts:196 (adaptPrintAreaTechniqueRows), usado em src/lib/fetch-print-areas.ts:65",
+   "evidencia": "Só reexportado em src/lib/personalization/adapters/index.ts:18-22; adaptPrintAreaRow/adaptPrintAreaRows sem consumidor. O próprio cabeçalho (print-area.adapter.ts:5-8) admite que os consumidores normalizam por outro caminho. Docs: docs/RECUPERACAO/lote-arquivos-soltos.md:39 ('descartado: sem consumidor e equivalente na main'); 05-frontend-nucleo.md:1149. Commit: clone raso, raiz 6f109c44 (#461).",
+   "exports": [
+    "NormalizedPrintAreaRow",
+    "adaptPrintAreaRow",
+    "adaptPrintAreaRows"
+   ],
+   "importado_por": [
+    "src/lib/personalization/adapters/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/calculators.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Funções puras de cálculo de preço por faixa/cores/área (calculatePrice, findPriceTier, calculateSavings, suggestNextTier...)",
+   "versao_viva": "src/hooks/gravacao/gravacao-constants.ts:131 (findPriceTier vivo, usado por src/hooks/useGravacaoV2.ts:18) e src/hooks/useCustomizationPrice.ts:41 (preço por RPC)",
+   "evidencia": "Só é importado por src/lib/personalization/index.ts:24 (export *) e por pricing.service.ts:9, que também é órfão. Os símbolos de mesmo nome no código vivo são definições locais e não imports deste arquivo: src/hooks/gravacao/gravacao-constants.ts:131 (findPriceTier), src/lib/kit-builder/price-calculator.ts:93 (calculateSavings), src/hooks/quote/quote-url-prefill.ts:116 (getMinimumQuantity), src/hooks/useCustomizationPrice.ts:41 (calculatePrice). adjustPriceByColors, adjustPriceByArea, getMaximumQuantity, suggestNextTier e calculateMultiTechniquePrice não têm nenhum uso em src. Criado em 6f109c44 (#461, importação em massa). docs/correcoes-validacao-2026-09-14.md:2208.",
+   "exports": [
+    "calculatePrice",
+    "findPriceTier",
+    "adjustPriceByColors",
+    "adjustPriceByArea",
+    "calculateSavings",
+    "getMinimumQuantity",
+    "getMaximumQuantity",
+    "suggestNextTier",
+    "calculateMultiTechniquePrice"
+   ],
+   "importado_por": [
+    "src/lib/personalization/index.ts",
+    "src/lib/personalization/services/pricing.service.ts"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/repositories/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel de conveniência dos repositórios de personalização",
+   "versao_viva": "src/lib/personalization/repositories/priceTable.repository.ts (importado direto em pricing.service.ts:8)",
+   "evidencia": "repositories/index.ts:7-8 só reexporta TechniqueRepository e PriceTableRepository; ninguém importa '@/lib/personalization/repositories' (grep vazio). Os consumidores vivos importam o arquivo direto: src/lib/personalization/services/pricing.service.ts:8 e src/components/admin/techniques-manager/TechniquePriceTiersDialog.tsx:11 (priceTable.repository). personalization/index.ts:28 faz export * dele, sem símbolo usado. Commit: clone raso, raiz 6f109c44 (#461).",
+   "exports": [],
+   "importado_por": [
+    "src/lib/personalization/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/repositories/technique.repository.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Repositório CRUD de técnicas de gravação (tecnica_gravacao no catálogo externo)",
+   "versao_viva": "src/hooks/tecnicas/useTecnicasList.ts:152 (lê tecnica_gravacao) via src/hooks/useTecnicasUnificadas.ts:66-67, consumido por src/components/admin/TechniquesManager.tsx:8 (rota EngravingRegistrationPage.tsx:9)",
+   "evidencia": "Nenhum consumidor de TechniqueRepository: só reexportado em src/lib/personalization/index.ts:40 e repositories/index.ts:7; grep -rn TechniqueRepository src sem uso. CRUD (create/update/remove em technique.repository.ts:198-267) escreveria no catálogo externo, bloqueado por external-read-only.ts:5 e external-db-bridge/index.ts:503-504. Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:662 ('segue como reserva; o admin só lê o catálogo externo'). Commit: clone raso, raiz 6f109c44 (#461).",
+   "exports": [
+    "TechniqueFilters",
+    "TechniqueOrderBy",
+    "TechniqueQueryOptions",
+    "findAll",
+    "findById",
+    "findByCode",
+    "findActiveForDropdown",
+    "findCategories",
+    "create",
+    "update",
+    "toggleActive",
+    "remove",
+    "TechniqueRepository",
+    "default"
+   ],
+   "importado_por": [
+    "src/lib/personalization/index.ts",
+    "src/lib/personalization/repositories/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/selectors.ts",
+   "categoria": "A",
+   "categoria_anterior_14_12": "B",
+   "feature": "Ranking ponderado de tabela de preço de gravação",
+   "versao_viva": "src/lib/personalization/repositories/priceTable.repository.ts:61 (selectBestTable local, chamado em :162)",
+   "evidencia": "Só re-exportado por src/lib/personalization/index.ts:26 (export *); o único consumidor do barrel, src/hooks/tecnicas/useTabelasPreco.ts:9-12, importa só rawToTabelaPrecoTecnica/transformRawToTabelas. Nenhum dos 11 exports (selectBestTable :64, rankTablesByCriteria :270 etc.) é usado fora do arquivo. Commit 6f109c44 (#461).",
+   "exports": [
+    "selectBestTable",
+    "filterTablesByTechnique",
+    "groupTablesByTechnique",
+    "filterTechniquesByCategory",
+    "getUniqueTechniques",
+    "getUniqueCategories",
+    "extractColorOptions",
+    "extractSizeOptions",
+    "extractQuantityOptions",
+    "calculateTableScore",
+    "rankTablesByCriteria"
+   ],
+   "importado_por": [
+    "src/lib/personalization/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/services/index.ts",
+   "categoria": "C",
+   "categoria_anterior_14_12": "C",
+   "feature": "Barril dos serviços de personalização",
+   "versao_viva": "NÃO SE APLICA: só reexporta o serviço morto",
+   "evidencia": "Reexporta só o PricingService e os tipos dele (linhas 7-15). É reexportado por src/lib/personalization/index.ts:29, mas nenhum consumidor vivo usa algum símbolo dele. docs/qa/04-PLANO.md:8607 manda remover o bloco 8-15 no mesmo commit em que pricing.service.ts for apagado. Criado em 6f109c44 (#461).",
+   "exports": [],
+   "importado_por": [
+    "src/lib/personalization/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/services/pricing.service.ts",
+   "categoria": "C",
+   "categoria_anterior_14_12": "B",
+   "feature": "Cálculo de preço de personalização no cliente (PricingService: calculatePricing/comparePricing/findBestTechnique/calculateQuantitySavings)",
+   "versao_viva": "src/hooks/useCustomizationPrice.ts:41 (calculatePrice via RPC, com validateRpcPayload/PRICE_CONTRACT) e src/hooks/tecnicas/usePrecoCalculation.ts:153,214",
+   "evidencia": "Só é reexportado pelos barris src/lib/personalization/index.ts:44 e src/lib/personalization/services/index.ts:8-15. O único consumidor do barril (src/hooks/tecnicas/useTabelasPreco.ts:9-12) importa só rawToTabelaPrecoTecnica e transformRawToTabelas. Fora isso, só é usado por tests/lib/personalization/pricing-service.test.ts:27-30. O preço oficial vem por RPC. Criado em 6f109c44 (#461), que é a importação em massa de 5399 arquivos, sem PR de origem própria. docs/qa/04-PLANO.md:8599-8625 pede para apagar ('350 linhas de regra de preco paralela, sem chamador'). docs/audits/AUDITORIA_10_10_2026-11-28.md:330,339 diz o mesmo.",
+   "exports": [
+    "PricingRequest",
+    "PricingResponse",
+    "BatchPricingRequest",
+    "BatchPricingResponse",
+    "ComparisonRequest",
+    "ComparisonResponse",
+    "calculatePricing",
+    "calculateBatchPricing",
+    "comparePricing",
+    "findBestTechnique",
+    "calculateQuantitySavings",
+    "PricingService",
+    "default"
+   ],
+   "importado_por": [
+    "src/lib/personalization/index.ts",
+    "src/lib/personalization/services/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/personalization/validators.ts",
+   "categoria": "A",
+   "categoria_anterior_14_12": "B",
+   "feature": "Pré-validação client-side de gravação (cores/dimensões/quantidade) com avisos",
+   "versao_viva": "src/hooks/useCustomizationPrice.ts:10-11 (validateRpcPayload + PRICE_CONTRACT de src/lib/personalization/rpc-validator.ts e rpc-contracts.ts)",
+   "evidencia": "Só é importado por src/lib/personalization/index.ts:25 (export *) e por pricing.service.ts:10, que é órfão. validateTableForParams, validateQuantity, validateColors, validateArea, requiresSetup e calculateHandlingCost têm 0 usos fora do módulo. Hoje a validação do preço é feita pelo contrato da RPC. Criado em 6f109c44 (#461, importação em massa).",
+   "exports": [
+    "validateTableForParams",
+    "validateTechniqueForParams",
+    "validateQuantityRange",
+    "validateQuantity",
+    "validateColors",
+    "validateArea",
+    "requiresSetup",
+    "calculateHandlingCost"
+   ],
+   "importado_por": [
+    "src/lib/personalization/index.ts",
+    "src/lib/personalization/services/pricing.service.ts"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/validations/authSchema.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Schemas zod de login/cadastro/esqueci/reset de senha",
+   "versao_viva": "src/lib/auth/login-validation.ts (usado em src/pages/Auth.tsx:25); src/components/auth/ForgotPasswordForm.tsx:12; src/pages/ResetPassword.tsx:16",
+   "evidencia": "Só reexportado em src/lib/validations/index.ts:1-2. O único consumidor do barrel (src/hooks/useQuoteBuilderState.ts:12) importa apenas validateQuoteForm e QUOTE_FIELD_LABELS. As telas vivas de auth usam validação própria: src/pages/Auth.tsx:25-29 (validateLoginCredentials de @/lib/auth/login-validation), src/components/auth/ForgotPasswordForm.tsx:12 (forgotPasswordSchema local) e src/pages/ResetPassword.tsx:16 (resetPasswordSchema local). Criado em 6f109c44 (#461), importação inicial",
+   "exports": [
+    "loginSchema",
+    "signupSchema",
+    "forgotPasswordSchema",
+    "resetPasswordSchema",
+    "LoginFormData",
+    "SignupFormData",
+    "ForgotPasswordFormData",
+    "ResetPasswordFormData"
+   ],
+   "importado_por": [
+    "src/lib/validations/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/lib/validations/goalSchema.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Schema zod de meta de vendas",
+   "versao_viva": "src/components/goals/SalesGoalsCard.tsx:34 (GoalDialog com CreateGoalInput de src/hooks/useSalesGoals.ts)",
+   "evidencia": "Exporta salesGoalSchema (src/lib/validations/goalSchema.ts:3) e é reexportado em src/lib/validations/index.ts:10-11, sem uso em código de produção. Só os testes o usam: tests/lib/validations/goalSchema.test.ts:11 e tests/lib/sales-goal-schema.test.ts:2. O schema (title, period, notes, goal_type revenue/quotes/orders) não bate com a tabela real sales_goals: o snapshot ctx14/supabase/tables/public/sales_goals.md tem goal_type, target_value, target_quotes, target_conversions e start/end_date, sem title/period/notes. O formulário vivo de metas é o GoalDialog em src/components/goals/SalesGoalsCard.tsx:34, que usa CreateGoalInput de useSalesGoals. Commit 6f109c44 (#461). Doc: docs/RECUPERACAO/capacidades.md:147 (só a cobertura de teste).",
+   "exports": [
+    "salesGoalSchema",
+    "SalesGoalFormData"
+   ],
+   "importado_por": [
+    "src/lib/validations/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": true,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/pages/GestorApprovalsPage.tsx",
+   "categoria": "A",
+   "categoria_anterior_14_12": "B",
+   "feature": "Auditoria de aprovações de pedidos (order_approval_history) + export CSV",
+   "versao_viva": "src/pages/sicoob/GestorApprovalsPage.tsx:27 (rota em src/routes/config/sicoob-rbac.ts:22; aprovação via src/services/sicoob/approvalService.ts com RPC; canais reais em ManagerNotificationChannelsCard, linha 203)",
+   "evidencia": "Nada importa @/pages/GestorApprovalsPage. A rota /gestor/aprovacoes carrega src/pages/sicoob/GestorApprovalsPage.tsx (src/routes/config/sicoob-rbac.ts:22), e o menu tem a entrada em src/components/layout/SidebarReorganized.tsx:211. A versão antiga aprova/reprova com UPDATE direto em orders (linhas 141-149 e 166-174), fora da RPC de alçada. A aba Canais é decorativa: Switch/Input sem estado nem submit (linhas 373, 380, 384). Criado em 6f109c44 (#461). Documentado como duplicata órfã em docs/qa/03-ACHADOS.md:907,920 e em docs/execucao/auditoria-pendencias-2026-12-05/README.md:177 (FE-096). Só existe nela a aba de histórico consolidado com exportação CSV (linhas 66-137). O histórico por pedido é vivo em src/components/orders/OrderStatusTimeline.tsx:37 (OrderService.getApprovalHistory).",
+   "exports": [
+    "default"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/types/browser.d.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Declaração global de tipos do Window/Navigator (webkitAudioContext, SpeechRecognition, standalone, deviceMemory, __DIAGNOSTICS__)",
+   "versao_viva": "n/a (consumido pelo tsc via tsconfig.app.json:38-40)",
+   "evidencia": "É um .d.ts com declare global (:12-32). Nenhum arquivo o importa porque o tsc o carrega pelo include 'src' (tsconfig.app.json:38-40). O código vivo depende dele: src/lib/diagnostics.ts:39 window.__DIAGNOSTICS__ = this e src/lib/sw-register.ts:71 window.navigator.standalone. Remover quebraria o typecheck. Commit 6f109c44 (#461) é a raiz do clone raso.",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": true,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/types/gravacao-database.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Tipos do esquema de gravação (TecnicaGravacao, Variante, Fornecedor)",
+   "versao_viva": "src/types/gravacao.ts:17 (interface TecnicaGravacao), reexportada em src/hooks/tecnicas/index.ts:58-66",
+   "evidencia": "Só os hooks mortos de src/hooks/gravacao/ e o barrel morto src/types/index.ts:11 importam o arquivo; a única outra menção é uma string em src/pages/admin/engraving-schema-diff.ts:144 (lista de consumidores, não é import). Criado em 6f109c44 (#461). Citado em docs/correcoes-validacao-2026-09-14.md",
+   "exports": [
+    "TecnicaGravacao",
+    "TecnicaGravacaoVariante",
+    "FornecedorGravacao",
+    "TecnicaFaixaArea",
+    "TecnicaFaixaPontos",
+    "HotStampingFitaOpcao",
+    "LaserAcabamentoOpcao",
+    "TecnicaTipoFilme",
+    "TecnicaGravacaoWithVariantes",
+    "Json",
+    "TecnicaGravacaoFormData",
+    "VarianteFormData",
+    "Database"
+   ],
+   "importado_por": [
+    "src/hooks/gravacao/useFornecedoresGravacao.ts",
+    "src/hooks/gravacao/useTecnicasGravacao.ts",
+    "src/hooks/gravacao/useVariantesGravacao.ts",
+    "src/types/index.ts"
+   ],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/types/index.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Barrel central de tipos (SSOT)",
+   "versao_viva": "imports diretos, ex. src/constants/orders.ts:1 (@/types/orders)",
+   "evidencia": "src/types/index.ts:1-25 é só export * / export type; grep por \"from '@/types'\" ou '@/types/index' em src = 0 (os consumidores importam direto de '@/types/<arquivo>'). Criado em 6f109c44 (#461)",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/types/mockup.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Tipos de rascunho de mockup (MockupDraft, PersonalizationArea)",
+   "versao_viva": "src/hooks/useMockupDraft.ts:10 (MockupDraftData) e src/components/mockup/MultiAreaManager.tsx:16 (PersonalizationArea)",
+   "evidencia": "Só o barrel morto src/types/index.ts:24 o importa; grep por '@/types/mockup' = 0. Os nomes têm definições vivas próprias em outros arquivos. Criado em 6f109c44 (#461)",
+   "exports": [
+    "MockupDraft",
+    "PersonalizationArea",
+    "LogoData",
+    "GeneratedMockup"
+   ],
+   "importado_por": [
+    "src/types/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/types/product.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Tipo Product do catálogo",
+   "versao_viva": "src/types/product-catalog.ts:30 (interface Product)",
+   "evidencia": "Só o barrel morto src/types/index.ts:14-22 o importa; grep por '@/types/product' (exato) = 0. Criado em 6f109c44 (#461)",
+   "exports": [
+    "Product",
+    "ProductColor",
+    "ProductVariation",
+    "KitItem",
+    "ProductMetadata",
+    "ProductFilters",
+    "ProductListItem"
+   ],
+   "importado_por": [
+    "src/types/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/types/quote.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Tipos de orçamento (Quote, QuoteItem, QuoteStatus)",
+   "versao_viva": "src/hooks/quotes/quoteTypes.ts:22 (QuoteItem)",
+   "evidencia": "Só o barrel morto src/types/index.ts:23 o importa; grep por '@/types/quote' (exato) = 0. O tipo vivo vem dos hooks: src/types/quote-builder.ts:2 importa QuoteItem de '@/hooks/quotes/useQuotes'. Criado em 6f109c44 (#461). Citado em docs/qa/04-PLANO.md",
+   "exports": [
+    "QuoteStatus",
+    "ClientResponse",
+    "Quote",
+    "QuoteItem",
+    "QuoteWithItems",
+    "QuoteInput",
+    "QuoteItemInput"
+   ],
+   "importado_por": [
+    "src/types/index.ts"
+   ],
+   "so_reexportado_em_barrel": true,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/types/speech-recognition.d.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Declaração ambiente da Web Speech API",
+   "versao_viva": "n/a (tipos ambientes consumidos pelo typecheck)",
+   "evidencia": ".d.ts global sem export, incluído pelo tsconfig.app.json:38-40 (include 'src'); fornece tipos usados em código vivo, ex. SpeechRecognitionEvent em src/components/search/SearchWithSuggestions.tsx:242 (declarado em src/types/speech-recognition.d.ts:26). Comentários de src/hooks/useSpeechRecognition.ts:18-19 e src/hooks/voice/webSpeechFallback.ts:8 apontam para ele. Não entra no grafo de import por natureza (só typecheck). Criado em 8b02bbfe 2026-06-14 'fix: restaura cliente Supabase e corrige erros de import/runtime em todo o app' (sem nº de PR).",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": true,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/utils/resilience.ts",
+   "categoria": "B",
+   "categoria_anterior_14_12": "B",
+   "feature": "Circuit breaker com instâncias fixas (Bitrix, ERP, IA, DB)",
+   "versao_viva": "src/lib/circuit-breaker.ts:89 (getCircuitBreaker, usado em src/lib/edge-function-client.ts:2, src/lib/crm-db.ts:12 e src/lib/external-db/invoke.ts:11) e src/lib/security/circuit-breaker.ts:20 (usado em src/lib/external-rpc.ts:12).",
+   "evidencia": "Nenhum importador: o grep de 'utils/resilience' em src dá 0, e as instâncias bitrixCircuitBreaker/erpCircuitBreaker só existem no próprio arquivo (src/utils/resilience.ts:89-96). Criado em 6f109c44 (#461), importação inicial. Docs: docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:1284-1285. Pela memória do usuário, o Bitrix24 sai do ecossistema, então a instância bitrixCircuitBreaker não tem futuro.",
+   "exports": [
+    "CircuitBreaker",
+    "bitrixCircuitBreaker",
+    "erpCircuitBreaker",
+    "aiCircuitBreaker",
+    "databaseCircuitBreaker"
+   ],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": false,
+   "destino": "só relatório"
+  },
+  {
+   "arquivo": "src/vite-env.d.ts",
+   "categoria": "D",
+   "categoria_anterior_14_12": "D",
+   "feature": "Declaração ambiente do Vite (vite/client, __ENABLE_DEMO_PAGES__, ImportMetaEnv)",
+   "versao_viva": "o próprio arquivo (incluído pelo tsconfig)",
+   "evidencia": "Arquivo .d.ts ambiente: entra no build pelo 'include' de tsconfig.app.json:38, não por import. É necessário: declara __ENABLE_DEMO_PAGES__ (src/vite-env.d.ts:3), usado em src/routes/config/public.ts:10. Criado em 6f109c44 (#461); último toque 615d97d7 (#589). NÃO remover",
+   "exports": [],
+   "importado_por": [],
+   "so_reexportado_em_barrel": false,
+   "usado_por_teste": false,
+   "so_tipos": true,
+   "destino": "só relatório"
+  }
+ ]
+}
