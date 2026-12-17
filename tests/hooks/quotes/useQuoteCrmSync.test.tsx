@@ -8,7 +8,9 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke: (...args: unknown[]) => invoke(...args) } },
 }));
 
-const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+// O hook usa success, warning (reenvio agendado) e error (falha definitiva):
+// mockar so success/error derrubava a fila de reenvio com TypeError.
+const toast = vi.hoisted(() => ({ success: vi.fn(), warning: vi.fn(), error: vi.fn() }));
 vi.mock('sonner', () => ({ toast }));
 
 import { useQuoteCrmSync } from '@/hooks/quotes/useQuoteCrmSync';
@@ -105,9 +107,13 @@ describe('useQuoteCrmSync', () => {
     await waitFor(() => expect(result.current.canSyncCrm).toBe(true));
 
     act(() => result.current.handleSyncCrm());
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Não foi possível sincronizar com o CRM', {
-      description: 'Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo.',
-    }));
+    // Primeira falha do CRM nao e definitiva: o orcamento entra na fila de
+    // reenvio e o usuario e avisado por toast.warning, com o texto da edge.
+    await waitFor(() => expect(toast.warning).toHaveBeenCalled());
+    const [titulo, opcoes] = toast.warning.mock.calls[0] as [string, { description: string }];
+    expect(titulo).toBe('CRM indisponível — reenvio agendado');
+    expect(opcoes.description).toContain('Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo.');
+    expect(toast.error).not.toHaveBeenCalled();
     expect(onSynced).not.toHaveBeenCalled();
   });
 });
