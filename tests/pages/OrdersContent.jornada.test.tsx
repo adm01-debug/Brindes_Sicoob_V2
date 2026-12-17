@@ -8,13 +8,13 @@
  */
 import { render, screen, fireEvent } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Order } from '@/hooks/orders/useOrders';
+import type { OrderRow } from '@/types/orders';
 
 const navegar = vi.fn();
 vi.mock('react-router-dom', () => ({ useNavigate: () => navegar }));
 
 vi.mock('@/components/orders/OrderCard', () => ({
-  OrderCard: ({ order, onClick }: { order: Order; onClick: () => void }) => (
+  OrderCard: ({ order, onClick }: { order: { order_number?: string | null; status?: string }; onClick: () => void }) => (
     <button type="button" onClick={onClick}>
       Pedido {order.order_number} — {order.status}
     </button>
@@ -23,14 +23,14 @@ vi.mock('@/components/orders/OrderCard', () => ({
 
 import { OrdersContent } from '@/pages/OrdersPage';
 
-function pedido(over: Partial<Order> & { id: string; order_number: string; status: string }): Order {
-  return { created_at: '2026-11-20T12:00:00Z', total: 1500, ...over } as unknown as Order;
+function pedido(over: Partial<OrderRow> & { id: string; order_number: string; status: string }): OrderRow {
+  return { created_at: '2026-11-20T12:00:00Z', total: 1500, ...over } as unknown as OrderRow;
 }
 
 const PEDIDOS = [
-  pedido({ id: 'a1', order_number: 'PED-101', status: 'pending' }),
-  pedido({ id: 'b2', order_number: 'PED-102', status: 'shipped' }),
-  pedido({ id: 'c3', order_number: 'PED-103', status: 'completed' }),
+  pedido({ id: 'a1', order_number: 'PED-101', status: 'rascunho' }),
+  pedido({ id: 'b2', order_number: 'PED-102', status: 'em_transporte' }),
+  pedido({ id: 'c3', order_number: 'PED-103', status: 'concluido' }),
 ];
 
 describe('OrdersContent — jornada do pedido (VAR-171)', () => {
@@ -39,15 +39,15 @@ describe('OrdersContent — jornada do pedido (VAR-171)', () => {
   it('mostra cada pedido com o estado em que esta', () => {
     render(<OrdersContent orders={PEDIDOS} isLoading={false} search="" />);
 
-    expect(screen.getByText('Pedido PED-101 — pending')).toBeTruthy();
-    expect(screen.getByText('Pedido PED-102 — shipped')).toBeTruthy();
-    expect(screen.getByText('Pedido PED-103 — completed')).toBeTruthy();
+    expect(screen.getByText('Pedido PED-101 — rascunho')).toBeTruthy();
+    expect(screen.getByText('Pedido PED-102 — em_transporte')).toBeTruthy();
+    expect(screen.getByText('Pedido PED-103 — concluido')).toBeTruthy();
   });
 
   it('abrir um pedido navega para o detalhe daquele pedido', () => {
     render(<OrdersContent orders={PEDIDOS} isLoading={false} search="" />);
 
-    fireEvent.click(screen.getByText('Pedido PED-102 — shipped'));
+    fireEvent.click(screen.getByText('Pedido PED-102 — em_transporte'));
 
     expect(navegar).toHaveBeenCalledWith('/pedidos/b2');
   });
