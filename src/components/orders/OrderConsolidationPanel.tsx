@@ -11,6 +11,7 @@ import { formatCurrency } from "@/utils/quote-calculations";
 import { cn } from "@/lib/utils";
 import { ConsolidationHistoryColumn } from "@/components/orders/ConsolidationHistoryColumn";
 import { QUOTE_CONSOLIDATIONS_KEY } from "@/hooks/quotes/useQuoteConsolidations";
+import { dispatchQuoteConsolidation } from "@/services/quoteConsolidationService";
 
 interface Props {
   singularId: string | null;
@@ -98,13 +99,31 @@ export function OrderConsolidationPanel({ singularId }: Props) {
 
     setIsConsolidating(true);
     try {
-      await QuoteService.consolidate({
+      const consolidacao = await QuoteService.consolidate({
         singularId,
         quoteIds: selectedQuoteIds,
         notes: `Consolidação de ${selectedQuoteIds.length} orçamentos.`
-      });
+      }) as { id?: string } | null;
 
-      toast.success("Orçamentos consolidados com sucesso!");
+      // SIC-046: a consolidação nasce em `pending`. Se o vínculo já tem os
+      // destinos definidos, desdobramos nos pedidos agora; se não, o botão
+      // "Converter" da coluna de histórico faz isso depois — o status deixa
+      // de ficar parado em `pending` sem ninguém saber por quê.
+      const destino = consolidacao?.id
+        ? await dispatchQuoteConsolidation(consolidacao.id, true).catch(() => null)
+        : null;
+
+      if (destino?.status === 'consolidated') {
+        toast.success(
+          destino.orders.length > 0
+            ? `Orçamentos consolidados e convertidos em ${destino.orders.length} pedido(s).`
+            : 'Orçamentos consolidados e convertidos.',
+        );
+      } else if (destino?.failed.length) {
+        toast.warning(`Consolidado, mas ${destino.failed.length} orçamento(s) não viraram pedido.`);
+      } else {
+        toast.success('Orçamentos consolidados. Faltam os destinos para gerar os pedidos.');
+      }
       setSelectedQuoteIds([]);
       qc.invalidateQueries({ queryKey: ["quotes"] });
       qc.invalidateQueries({ queryKey: [QUOTE_CONSOLIDATIONS_KEY] });
