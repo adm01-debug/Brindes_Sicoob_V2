@@ -5,6 +5,8 @@ import {
   isQuoteEligibleForCrmSync,
   syncQuoteToCrm,
 } from '@/services/quoteCrmSync';
+import { MAX_CRM_SYNC_ATTEMPTS, crmSyncRetryDelay, dequeueCrmSync, enqueueCrmSyncFailure } from '@/lib/crmSyncQueue';
+import { useCrmSyncRetryQueue } from './useCrmSyncRetryQueue';
 
 interface UseQuoteCrmSyncParams {
   quoteId: string | undefined;
@@ -28,14 +30,30 @@ export function useQuoteCrmSync({ quoteId, status, onSynced }: UseQuoteCrmSyncPa
   });
   const mutation = useMutation({
     mutationFn: (id: string) => syncQuoteToCrm(id),
-    onSuccess: () => {
+    onSuccess: (_data, id) => {
+      dequeueCrmSync(id);
       toast.success('Orçamento sincronizado com o CRM');
       onSynced();
     },
-    onError: (error: Error) => {
-      toast.error('Não foi possível sincronizar com o CRM', { description: error.message });
+    // Falha do CRM enfileira o orçamento para reenvio automático em vez de
+    // perder o vínculo: o servidor é idempotente pelo código do orçamento.
+    onError: (error: Error, id) => {
+      const entry = enqueueCrmSyncFailure(id).find((item) => item.quoteId === id);
+      if (entry && entry.attempts >= MAX_CRM_SYNC_ATTEMPTS) {
+        dequeueCrmSync(id);
+        toast.error('Sincronização com o CRM falhou definitivamente', {
+          description: `${error.message} Peça ao administrador para reenviar este orçamento.`,
+        });
+        return;
+      }
+      const espera = entry ? Math.max(1, Math.round(crmSyncRetryDelay(entry) / 60_000)) : 1;
+      toast.warning('CRM indisponível — reenvio agendado', {
+        description: `${error.message} Nova tentativa automática em ${espera} min.`,
+      });
     },
   });
+
+  useCrmSyncRetryQueue({ enabled: eligible && probe.data === true, quoteId, onSynced });
 
   return {
     canSyncCrm: eligible && probe.data === true,

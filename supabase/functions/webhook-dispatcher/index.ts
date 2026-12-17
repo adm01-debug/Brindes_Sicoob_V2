@@ -18,6 +18,8 @@ import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-en
 import { fetchExternal } from "../_shared/external-fetch.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
 import { decidirAssinatura, validateWebhookDispatchModes } from "../_shared/webhook-dispatcher-contract.ts";
+import { classificarErro, registrarMetricaDeEntrega } from "./delivery-metrics.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
 import {
   backoffDelayMs,
@@ -336,6 +338,10 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
       timestamp: new Date().toISOString(),
     });
     const phash = await payloadHash(bodyJson);
+    // VAR-114: correlaciona as tentativas deste evento no painel de observabilidade.
+    // Reaproveita o trace do cliente quando veio no header.
+    const dispatchRequestId = getOrCreateRequestId(req);
+    const payloadBytes = new TextEncoder().encode(bodyJson).byteLength;
     const results: Array<Record<string, unknown>> = [];
 
     for (const hook of hooks) {
@@ -346,6 +352,7 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
 
       while (attempt < max && !success) {
         attempt++;
+        const attemptStartedAt = Date.now();
         try {
           const headers: Record<string, string> = buildDeliveryHeaders({
             event,
@@ -360,6 +367,13 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
               webhook_id: hook.id, event, payload: payload ?? null, payload_hash: phash,
               status_code: null, response_body_truncated: assinatura.erro.slice(0, 4000),
               attempt, success: false, error_message: assinatura.erro,
+            });
+            await registrarMetricaDeEntrega(supabase, {
+              request_id: dispatchRequestId, source: "outbound_webhook",
+              event_type: event, endpoint: hook.url, http_status: null,
+              duration_ms: null, attempt, success: false,
+              error_class: "SignatureError", error_message: assinatura.erro,
+              payload_bytes: payloadBytes,
             });
             attempt = max;
             break;
@@ -384,6 +398,14 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
             success: res.ok,
             error_message: res.ok ? null : `HTTP ${res.status}`,
           });
+          await registrarMetricaDeEntrega(supabase, {
+            request_id: dispatchRequestId, source: "outbound_webhook",
+            event_type: event, endpoint: hook.url, http_status: res.status,
+            duration_ms: Date.now() - attemptStartedAt, attempt, success: res.ok,
+            error_class: res.ok ? null : `Http${res.status}`,
+            error_message: res.ok ? null : `HTTP ${res.status}`,
+            payload_bytes: payloadBytes,
+          });
 
           if (res.ok) {
             success = true;
@@ -402,6 +424,13 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
             webhook_id: hook.id, event, payload: payload ?? null, payload_hash: phash,
             status_code: null, response_body_truncated: msg.slice(0, 4000),
             attempt, success: false, error_message: msg,
+          });
+          await registrarMetricaDeEntrega(supabase, {
+            request_id: dispatchRequestId, source: "outbound_webhook",
+            event_type: event, endpoint: hook.url, http_status: null,
+            duration_ms: Date.now() - attemptStartedAt, attempt, success: false,
+            error_class: classificarErro(err), error_message: msg,
+            payload_bytes: payloadBytes,
           });
           if (attempt < max) {
             await new Promise((r) => setTimeout(r, backoffDelayMs(policy, attempt)));

@@ -11,6 +11,8 @@ import { format, addDays } from 'date-fns';
 import { toast } from 'sonner';
 import { validateQuoteForm, QUOTE_FIELD_LABELS } from '@/lib/validations';
 import { parseTaxList } from '@/lib/taxSituation';
+import { readPaBudgetAmounts } from '@/lib/sicoob/paBudgetState';
+import { useSystemFeature } from '@/contexts/SystemFeaturesContext';
 import {
   useQuotes,
   type Quote,
@@ -235,12 +237,21 @@ function validateTransactionLimit(total: number, limit: number): boolean {
   return false;
 }
 
-function validateMonthlyBudget(
+export function validateMonthlyBudget(
   total: number,
-  budget: { verba_total: number; verba_consumida: number | null },
+  budget: {
+    verba_total: number;
+    verba_planejada?: number | null;
+    verba_reservada?: number | null;
+    verba_comprometida?: number | null;
+    verba_consumida: number | null;
+  },
 ): boolean {
-  const remaining = budget.verba_total - (budget.verba_consumida || 0);
-  if (budget.verba_total <= 0 || total <= remaining) return true;
+  // Fonte unica: reservado e empenhado ja estao ocupados. Descontar so o
+  // consumido liberaria a mesma verba duas vezes para novos pedidos.
+  const { planejada, disponivel } = readPaBudgetAmounts(budget);
+  const remaining = disponivel;
+  if (planejada <= 0 || total <= remaining) return true;
   toast.error('Verba insuficiente!', {
     description: `Você possui apenas R$ ${remaining.toLocaleString()} de verba disponível este mês.`,
   });
@@ -549,6 +560,7 @@ export function useQuoteBuilderState() {
   const isEditMode = Boolean(quoteId);
 
   const { user, profile, roles: userRoles, isGerentePa } = useAuth();
+  const verbaObrigatoria = useSystemFeature("feature_budget_enforcement");
   const {
     createQuote,
     updateQuote,
@@ -996,7 +1008,9 @@ export function useQuoteBuilderState() {
       // enviada e seria dada como salva.
       const submittedFormSnapshot = JSON.stringify(formSnapshotRef.current);
       const isPaUser = isPaPurchaser(isGerentePa, userRoles);
-      const validBudget = await validatePaBudget({
+      // DOC-37: a flag `feature_budget_enforcement` existia em system_settings
+      // e nenhum código a lia. Desligada, o envio não é bloqueado por verba.
+      const validBudget = !verbaObrigatoria || await validatePaBudget({
         status,
         isPaUser,
         paId: profile?.pa_id,

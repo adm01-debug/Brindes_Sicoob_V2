@@ -59,3 +59,8 @@ a1f3f00cdcb6e0238ca5efd250c94f659d59075f:tests/services/quoteReorder.test.ts:gen
 f1e9b08bb0f5ef416ce0d3aa60bdb42297fc3a92:scripts/supabase_snapshot/test_snapshot.py:generic-api-key:906
 f1e9b08bb0f5ef416ce0d3aa60bdb42297fc3a92:scripts/supabase_snapshot/test_snapshot.py:generic-api-key:910
 f1e9b08bb0f5ef416ce0d3aa60bdb42297fc3a92:scripts/supabase_snapshot/test_snapshot.py:jwt:913
+
+# Triagem 17/12/2026 - QA-16: o texto do indice (e a mensagem do dec547aea)
+# CITA `password123` apenas para registrar que ele foi REMOVIDO como senha
+# padrao do doc de teste. Nao e segredo: e o placeholder que se queria eliminar.
+96f958a7317eeb942f6b3e39a40f2e5e4d18102c:docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv:generic-api-key:205
