@@ -38,7 +38,7 @@
       "files": ["scripts/db/test-restore.mjs"],
       "manual": ["node", "scripts/db/test-restore.mjs"],
       "triggers": ["manual"],
-      "reason": "Prova de restore executada a mao conforme docs/RUNBOOKS/DATABASE_RESTORE.md; precisa de um Postgres descartavel, entao nao roda em CI."
+      "reason": "Prova de restore disparada a mao por .github/workflows/prova-de-restore.yml (workflow_dispatch, environment construction); o dump roda no runner e nunca escreve no banco de origem."
     },
     {
       "id": "legacy-provision-webhook-dispatcher-secret",
