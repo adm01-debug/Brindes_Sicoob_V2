@@ -1,19 +1,19 @@
 {
- "gerado_em_commit": "c9ff508",
+ "gerado_em_commit": "aa1a181",
  "entradas": [
   "src/main.tsx"
  ],
  "alcance_por_tipo": {
-  "codigo": 1929,
-  "barrel": 15,
+  "codigo": 1931,
+  "barrel": 16,
   "so_tipo": 28
  },
  "totais": {
   "arquivos_src": 2117,
   "testes_e_stories": 1158,
-  "alcancaveis_producao": 1929,
-  "orfaos": 139,
-  "orfaos_com_export": 136
+  "alcancaveis_producao": 1931,
+  "orfaos": 136,
+  "orfaos_com_export": 133
  },
  "por_pasta": {
   "src/components/products": 17,
@@ -22,7 +22,6 @@
   "src/components/quotes": 9,
   "src/lib/personalization": 8,
   "src/hooks/gravacao": 5,
-  "src/components/categories": 4,
   "src/components/effects": 4,
   "src/components/layout": 4,
   "src/components/pricing": 4,
@@ -31,6 +30,7 @@
   "src/components/filters": 3,
   "src/components/loading": 3,
   "src/components/navigation": 3,
+  "src/components/categories": 2,
   "src/components/personalization": 2,
   "src/components/sicoob": 2,
   "src/lib/validations": 2,
@@ -47,7 +47,6 @@
   "src/hooks/quotes": 1,
   "src/hooks/simulator": 1,
   "src/hooks/useAccessSecurity.ts": 1,
-  "src/hooks/useCategoriesTree.ts": 1,
   "src/hooks/useColors.ts": 1,
   "src/hooks/useComparison.ts": 1,
   "src/hooks/useFavorites.ts": 1,
@@ -86,21 +85,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"GroupInheritance\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/personalization/GroupInheritance.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?GroupInheritance['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/personalization/GroupInheritance.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 37
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/personalization/ProductSelector.tsx",
@@ -115,28 +100,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ProductSelector\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/personalization/ProductSelector.tsx:'",
-    "linhas_em_codigo_vivo": 3,
-    "amostra": [
-     "src/components/admin/personalization-manager/ProductPersonalizationManager.tsx:16:import { ProductSelector } from \"./ProductSelector\";",
-     "src/components/admin/personalization-manager/ProductPersonalizationManager.tsx:147:      {(<ProductSelector",
-     "src/components/admin/personalization-manager/ProductSelector.tsx:26:export function ProductSelector({"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ProductSelector['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/personalization/ProductSelector.tsx:'",
-    "linhas": 3,
-    "em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/admin/personalization-manager/ProductPersonalizationManager.tsx:16:import { ProductSelector } from \"./ProductSelector\";",
-     "src/components/mockup/MockupConfigPanel.tsx:19:import { MockupProductSelector, type MockupProductSelection } from \"./MockupProductSelector\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 94
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/personalization/usePersonalizationData.ts",
@@ -160,25 +124,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"Product|ProductGroup|ProductGroupMember|Component\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/personalization/usePersonalizationData.ts:'",
-    "linhas_em_codigo_vivo": 674,
-    "amostra": [
-     "src/types/simulation.ts:10:  SimulationProduct as Product,",
-     "src/types/mockup-approval.ts:27:  /** Product info */",
-     "src/types/quote-builder.ts:5:export interface Product {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?usePersonalizationData['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/personalization/usePersonalizationData.ts:'",
-    "linhas": 3,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 317
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/ProductPersonalizationManager.tsx",
@@ -191,27 +137,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ProductPersonalizationManager\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/ProductPersonalizationManager.tsx:'",
-    "linhas_em_codigo_vivo": 5,
-    "amostra": [
-     "src/components/admin/personalization-manager/index.ts:1:export { ProductPersonalizationManager } from \"./ProductPersonalizationManager\";",
-     "src/components/admin/personalization-manager/ProductPersonalizationManager.tsx:2: * ProductPersonalizationManager — Orchestrator component.",
-     "src/components/admin/personalization-manager/ProductPersonalizationManager.tsx:140:export function ProductPersonalizationManager() {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ProductPersonalizationManager['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/ProductPersonalizationManager.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/admin/personalization-manager/index.ts:1:export { ProductPersonalizationManager } from \"./ProductPersonalizationManager\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 296
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/bulk-import/StepComplete.tsx",
@@ -227,21 +153,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"StepImporting|StepComplete\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepComplete.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?StepComplete['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepComplete.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 110
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/bulk-import/StepMapping.tsx",
@@ -256,21 +168,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"StepMapping\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepMapping.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?StepMapping['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepMapping.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 68
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/bulk-import/StepPreview.tsx",
@@ -285,21 +183,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"StepPreview\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepPreview.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?StepPreview['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepPreview.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 107
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/bulk-import/StepUpload.tsx",
@@ -314,21 +198,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"StepUpload\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepUpload.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?StepUpload['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/StepUpload.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 149
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/bulk-import/types.ts",
@@ -356,29 +226,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"Step|SpreadsheetCell|SpreadsheetRow|TargetFieldKey\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/types.ts:'",
-    "linhas_em_codigo_vivo": 24,
-    "amostra": [
-     "src/components/catalog/BulkVariantWizard.tsx:61:/* ── Step: variant picker for a single product ── */",
-     "src/components/admin/users/PromotionDialog.tsx:200:              Step-up de segurança — exigido para alterações de papel.",
-     "src/components/admin/connections/McpTab.tsx:74:    // Step-up obrigatório: senha + OTP recentes antes de revogar."
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?types['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/bulk-import/types.ts:'",
-    "linhas": 109,
-    "em_codigo_vivo": 98,
-    "amostra": [
-     "src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts:8:import type { PendingDelete, RamoFormValues, SegmentoFormValues } from \"./types\";",
-     "src/components/admin/ramos-segmentos-manager/parts.tsx:15:import type { PendingDelete, RamoComSegmentos } from \"./types\";",
-     "src/components/admin/ramos-segmentos-manager/useRamosSegmentosManager.ts:5:import type { RamoComSegmentos } from \"./types\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 146
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/BulkImportDialog.tsx",
@@ -391,21 +239,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"BulkImportDialog\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/BulkImportDialog.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?BulkImportDialog['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/BulkImportDialog.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 335
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/CategorySelect.tsx",
@@ -418,21 +252,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"CategorySelect\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/CategorySelect.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?CategorySelect['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/CategorySelect.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 244
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/admin/products/kit-components/index.ts",
@@ -443,19 +263,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?kit-components['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/admin/products/kit-components/index.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/admin/products/kit-components/ProductKitComponentsSection.tsx:157:    queryKey: ['kit-components', productId],",
-     "src/components/admin/products/kit-components/ProductKitComponentsSection.tsx:180:    queryClient.invalidateQueries({ queryKey: ['kit-components', productId] });"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 1
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/audit/index.ts",
@@ -466,20 +274,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?audit['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/audit/index.ts:'",
-    "linhas": 23,
-    "em_codigo_vivo": 23,
-    "amostra": [
-     "src/lib/rbac/route-matrix.ts:35:    | \"audit\"",
-     "src/lib/rbac/route-matrix.ts:122:  { path: \"/pedidos/:id/auditoria\", label: \"Auditoria do pedido\", guard: \"ProtectedRoute\", role: \"authenticated\", mfaAal2: false, category: \"audit\" },",
-     "src/lib/rbac/route-matrix.ts:153:  { path: \"/admin/auditoria\", label: \"Trilha de auditoria\", guard: \"AdminRoute\", role: \"admin\", mfaAal2: true, rlsHelper: \"can_view_audit_logs\", category: \"audit\" },"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 1
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/BridgeStatusBanner.tsx",
@@ -490,46 +285,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?BridgeStatusBanner['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/BridgeStatusBanner.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 1
-  },
-  {
-   "arquivo": "src/components/categories/CategorySidebarPanel.tsx",
-   "tem_export": true,
-   "exports": [
-    "CategorySidebarPanel",
-    "default"
-   ],
-   "importado_por": [
-    "src/components/categories/index.ts"
-   ],
-   "importado_por_producao": [],
-   "so_reexportado_em_barrel": true,
-   "barrel_vivo_reexporta": false,
-   "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"CategorySidebarPanel\" src --include=*.ts --include=*.tsx | grep -v '^src/components/categories/CategorySidebarPanel.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?CategorySidebarPanel['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/categories/CategorySidebarPanel.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 151
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/categories/CategoryTreeNavigation.tsx",
@@ -544,23 +300,9 @@
    ],
    "importado_por_producao": [],
    "so_reexportado_em_barrel": true,
-   "barrel_vivo_reexporta": false,
+   "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"CategoryTreeNavigation\" src --include=*.ts --include=*.tsx | grep -v '^src/components/categories/CategoryTreeNavigation.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?CategoryTreeNavigation['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/categories/CategoryTreeNavigation.tsx:'",
-    "linhas": 3,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 301
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/categories/CategoryTreeNavigator.tsx",
@@ -571,40 +313,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?CategoryTreeNavigator['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/categories/CategoryTreeNavigator.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 5
-  },
-  {
-   "arquivo": "src/components/categories/index.ts",
-   "tem_export": true,
-   "exports": [],
-   "importado_por": [],
-   "importado_por_producao": [],
-   "so_reexportado_em_barrel": false,
-   "barrel_vivo_reexporta": false,
-   "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?categories['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/categories/index.ts:'",
-    "linhas": 30,
-    "em_codigo_vivo": 30,
-    "amostra": [
-     "src/components/admin/products/ProductFiltersBar.tsx:252:        table: 'categories',",
-     "src/components/admin/products/NewCategoryDialog.tsx:37:        table: 'categories',",
-     "src/components/admin/products/NewCategoryDialog.tsx:72:        table: 'categories',"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 3
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/common/GlassElements.tsx",
@@ -624,21 +333,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"GlassCard|GlassPanel|GlassOverlay|GlassButton\" src --include=*.ts --include=*.tsx | grep -v '^src/components/common/GlassElements.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?GlassElements['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/common/GlassElements.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 215
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/common/ImageWithFallback.tsx",
@@ -651,21 +346,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ImageWithFallback\" src --include=*.ts --include=*.tsx | grep -v '^src/components/common/ImageWithFallback.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ImageWithFallback['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/common/ImageWithFallback.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 119
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/common/StatusTimeline.tsx",
@@ -680,21 +361,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"StatusTimeline|HorizontalStatusBar|CurrentStatus\" src --include=*.ts --include=*.tsx | grep -v '^src/components/common/StatusTimeline.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?StatusTimeline['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/common/StatusTimeline.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 279
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/effects/index.ts",
@@ -705,16 +372,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?effects['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/effects/index.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 3
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/effects/MiniConfetti.tsx",
@@ -730,21 +388,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"MiniConfetti\" src --include=*.ts --include=*.tsx | grep -v '^src/components/effects/MiniConfetti.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?MiniConfetti['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/effects/MiniConfetti.tsx:'",
-    "linhas": 2,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 110
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/effects/SkeletonTransition.tsx",
@@ -757,21 +401,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"SkeletonTransition\" src --include=*.ts --include=*.tsx | grep -v '^src/components/effects/SkeletonTransition.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?SkeletonTransition['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/effects/SkeletonTransition.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 47
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/effects/SuccessCelebration.tsx",
@@ -786,21 +416,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"SuccessCelebration\" src --include=*.ts --include=*.tsx | grep -v '^src/components/effects/SuccessCelebration.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?SuccessCelebration['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/effects/SuccessCelebration.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 229
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/filters/FilterSection.tsx",
@@ -813,27 +429,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"FilterSection\" src --include=*.ts --include=*.tsx | grep -v '^src/components/filters/FilterSection.tsx:'",
-    "linhas_em_codigo_vivo": 33,
-    "amostra": [
-     "src/components/filters/filter-panel/FilterSection.tsx:78:export function FilterSection({",
-     "src/components/filters/FilterPanel.tsx:22:import { FilterSection, GroupSeparator } from \"./filter-panel/FilterSection\";",
-     "src/components/filters/FilterPanel.tsx:75:      <FilterSection"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?FilterSection['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/filters/FilterSection.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/filters/FilterPanel.tsx:22:import { FilterSection, GroupSeparator } from \"./filter-panel/FilterSection\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 48
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/filters/index.ts",
@@ -844,20 +440,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?filters['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/filters/index.ts:'",
-    "linhas": 12,
-    "em_codigo_vivo": 12,
-    "amostra": [
-     "src/components/filters/FilterPresets.ts:129:    async (id: string, updates: Partial<Pick<FilterPreset, \"name\" | \"description\" | \"icon\" | \"color\" | \"filters\">>): Promise<FilterPreset | null> => {",
-     "src/components/filters/FilterPanel.tsx:39:  filters: FilterPanelProps['filters'],",
-     "src/components/command/commandActions.tsx:152:      id: \"filters\","
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 13
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/filters/SavedFilters.tsx",
@@ -879,21 +462,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"SavedFilter|SavedFiltersProps|useSavedFilters|SavedFilters\" src --include=*.ts --include=*.tsx | grep -v '^src/components/filters/SavedFilters.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?SavedFilters['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/filters/SavedFilters.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 475
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/layout/index.ts",
@@ -904,20 +473,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?layout['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/layout/index.ts:'",
-    "linhas": 4,
-    "em_codigo_vivo": 4,
-    "amostra": [
-     "src/components/ai/AIMockupAssistant.tsx:128:        assistantMode=\"layout\"",
-     "src/components/ai/AIChat.tsx:50:  assistantMode?: \"sales\" | \"layout\";",
-     "src/components/ai/AIChat.tsx:98:  assistantMode?: \"sales\" | \"layout\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 29
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/layout/LayoutComponents.tsx",
@@ -938,25 +494,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"Container|Section|Grid|Stack\" src --include=*.ts --include=*.tsx | grep -v '^src/components/layout/LayoutComponents.tsx:'",
-    "linhas_em_codigo_vivo": 63,
-    "amostra": [
-     "src/components/ai/AIRecommendationsPanel.tsx:8: * - Grid de cards com produto, score (%), motivo",
-     "src/components/admin/connections/ErrorDetailsDialog.tsx:40:function Section({ title, defaultOpen = true, children }: SectionProps) {",
-     "src/components/admin/connections/ErrorDetailsDialog.tsx:96:    <Section title=\"Timing detalhado\">"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LayoutComponents['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/layout/LayoutComponents.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 282
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/layout/PageHeader.tsx",
@@ -970,25 +508,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"PageHeader|PageHeaderCompact\" src --include=*.ts --include=*.tsx | grep -v '^src/components/layout/PageHeader.tsx:'",
-    "linhas_em_codigo_vivo": 4,
-    "amostra": [
-     "src/pages/admin/AdminTestSuitesPage.tsx:276:function PageHeader() {",
-     "src/pages/admin/AdminTestSuitesPage.tsx:309:      <PageHeader />",
-     "src/pages/sicoob/orders/OrdersPage.tsx:261:function PageHeader({ controller }: { controller: OrdersController }) {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?PageHeader['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/layout/PageHeader.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 77
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/layout/PanelComponents.tsx",
@@ -1006,21 +526,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"SidePanel|CollapsibleSidebar|ResizablePanelGroup|ExpandablePanel\" src --include=*.ts --include=*.tsx | grep -v '^src/components/layout/PanelComponents.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?PanelComponents['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/layout/PanelComponents.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 266
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/loading/index.ts",
@@ -1031,20 +537,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?loading['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/loading/index.ts:'",
-    "linhas": 28,
-    "em_codigo_vivo": 25,
-    "amostra": [
-     "src/components/admin/connections/LastSyncRunPanel.tsx:141:function LastSyncHeader({ load, loading, runManual, running }: Pick<ReturnType<typeof useLastSyncRun>, \"load\" | \"loading\" | \"runManual\" | \"running\">) {",
-     "src/components/admin/connections/ErrorDetailsDialog.tsx:178:function DetailsDialogHeader({ error, title, loading, onCopy }: Pick<Props, \"error\" | \"title\" | \"loading\"> & { onCopy: () => void }) {",
-     "src/components/admin/security/keys/audit/StepUpAttemptsPanel.tsx:153:function AttemptsList({ rows, loading }: Pick<AttemptsState, 'rows' | 'loading'>) {"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 26
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/loading/LoadingOverlay.tsx",
@@ -1062,21 +555,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"LoadingOverlay|Spinner|LoadingDots|ProgressLoader\" src --include=*.ts --include=*.tsx | grep -v '^src/components/loading/LoadingOverlay.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LoadingOverlay['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/loading/LoadingOverlay.tsx:'",
-    "linhas": 2,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 168
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/loading/SkeletonShimmer.tsx",
@@ -1103,25 +582,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"SkeletonShimmer|TextSkeleton|CardSkeleton|TableRowSkeleton\" src --include=*.ts --include=*.tsx | grep -v '^src/components/loading/SkeletonShimmer.tsx:'",
-    "linhas_em_codigo_vivo": 18,
-    "amostra": [
-     "src/components/common/ContextualSkeleton.tsx:118:export function TableRowSkeleton({ columns = 5 }: { columns?: number }) {",
-     "src/components/common/ContextualSkeleton.tsx:145:            <TableRowSkeleton key={i} columns={columns} />",
-     "src/pages/admin/telemetry/TelemetrySkeletons.tsx:14:export function CardSkeleton({ height = 120, label }: { height?: number; label?: string }) {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?SkeletonShimmer['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/loading/SkeletonShimmer.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 358
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/LoadingScreen.tsx",
@@ -1132,16 +593,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LoadingScreen['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/LoadingScreen.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 1
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/mobile/index.ts",
@@ -1152,20 +604,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?mobile['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/mobile/index.ts:'",
-    "linhas": 8,
-    "em_codigo_vivo": 8,
-    "amostra": [
-     "src/components/admin/telemetry/WebVitalsPanel.tsx:12:  device: 'mobile' | 'desktop' | 'tablet';",
-     "src/components/admin/telemetry/WebVitalsPanel.tsx:47:      { name: 'LCP', value: 3200, rating: NEEDS_IMPROVEMENT, device: 'mobile', version: '2.0.0' },",
-     "src/components/admin/telemetry/WebVitalsPanel.tsx:49:      { name: 'INP', value: 150, rating: 'good', device: 'mobile', version: '2.0.0' },"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 1
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/navigation/Breadcrumbs.tsx",
@@ -1182,25 +621,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"BreadcrumbItem|Breadcrumbs|useBreadcrumbs\" src --include=*.ts --include=*.tsx | grep -v '^src/components/navigation/Breadcrumbs.tsx:'",
-    "linhas_em_codigo_vivo": 15,
-    "amostra": [
-     "src/components/ui/breadcrumb.tsx:29:const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWithoutRef<\"li\">>(",
-     "src/components/ui/breadcrumb.tsx:34:BreadcrumbItem.displayName = \"BreadcrumbItem\";",
-     "src/components/ui/breadcrumb.tsx:85:  BreadcrumbItem,"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?Breadcrumbs['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/navigation/Breadcrumbs.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 133
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/navigation/DynamicBreadcrumbs.tsx",
@@ -1214,21 +635,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"DynamicBreadcrumbs|CompactBreadcrumbs\" src --include=*.ts --include=*.tsx | grep -v '^src/components/navigation/DynamicBreadcrumbs.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?DynamicBreadcrumbs['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/navigation/DynamicBreadcrumbs.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 204
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/navigation/FlowProgressBar.tsx",
@@ -1241,21 +648,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"FlowProgressBar\" src --include=*.ts --include=*.tsx | grep -v '^src/components/navigation/FlowProgressBar.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?FlowProgressBar['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/navigation/FlowProgressBar.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 56
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/novelties/NoveltiesSection.tsx",
@@ -1268,23 +661,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"NoveltiesSection\" src --include=*.ts --include=*.tsx | grep -v '^src/components/novelties/NoveltiesSection.tsx:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/useNovelties.ts:335: * Hook para buscar novidades via interface simplificada (compatível com NoveltiesSection)"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?NoveltiesSection['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/novelties/NoveltiesSection.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 256
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/onboarding/index.ts",
@@ -1295,18 +672,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?onboarding['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/onboarding/index.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/kit-builder/KitOccasionSelector.tsx:42:    boxKeywords: ['onboarding', 'kraft', 'rígida'],"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 3
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/personalization/index.ts",
@@ -1317,20 +683,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?personalization['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/personalization/index.ts:'",
-    "linhas": 16,
-    "em_codigo_vivo": 16,
-    "amostra": [
-     "src/types/domain/simulation.ts:7:import type { PriceCalculationResult } from './personalization';",
-     "src/types/domain/index.ts:8:export * from './personalization';",
-     "src/components/kit-builder/KitPersonalizationPreview.tsx:21:type PersonalizationConfig = NonNullable<KitState[\"personalization\"][\"box\"]>;"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 2
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/personalization/TechniqueSelector.tsx",
@@ -1345,27 +698,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"TechniqueSelector\" src --include=*.ts --include=*.tsx | grep -v '^src/components/personalization/TechniqueSelector.tsx:'",
-    "linhas_em_codigo_vivo": 8,
-    "amostra": [
-     "src/components/magic-up/PromptCustomizationPanel.tsx:35:function TechniqueSelector({ techniques, areaId, value, onChange }: { techniques: PrintTechnique[]; areaId: string | null; value: string | null; onChange: (value: string) => void }) {",
-     "src/components/magic-up/PromptCustomizationPanel.tsx:81:        <TechniqueSelector techniques={availableTechniques} areaId={selectedAreaId} value={selectedTechId} onChange={onTechChange} />",
-     "src/components/pricing/simulator/index.ts:7:export { TechniqueSelector } from './TechniqueSelector';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?TechniqueSelector['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/personalization/TechniqueSelector.tsx:'",
-    "linhas": 2,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/pricing/simulator/index.ts:7:export { TechniqueSelector } from './TechniqueSelector';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 208
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/pricing/index.ts",
@@ -1376,20 +709,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?pricing['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/pricing/index.ts:'",
-    "linhas": 4,
-    "em_codigo_vivo": 4,
-    "amostra": [
-     "src/types/domain/simulator-wizard.ts:273:  | { type: 'RECALC_PERSONALIZATION_PRICING'; payload: { personalizationId: string; pricing: Personalization['pricing'] } }",
-     "src/hooks/simulator/wizardReducer.ts:131:function recalculatePersonalization(state: SimulatorWizardState, personalizationId: string, pricing: SimulatorWizardState['personalizations'][number]['pricing']): SimulatorWizardState {",
-     "src/pages/EngravingRegistrationPage.tsx:24:          <TabsTrigger value=\"pricing\" className=\"flex items-center gap-2\">"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 2
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/pricing/simulator/PriceResultV51.tsx",
@@ -1405,25 +725,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"PriceResultV51|QuoteCodeBadge\" src --include=*.ts --include=*.tsx | grep -v '^src/components/pricing/simulator/PriceResultV51.tsx:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/pricing/simulator/index.ts:12:export { PriceResultV51, QuoteCodeBadge } from './PriceResultV51';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?PriceResultV51['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/pricing/simulator/PriceResultV51.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/pricing/simulator/index.ts:12:export { PriceResultV51, QuoteCodeBadge } from './PriceResultV51';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 148
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/pricing/simulator/QuantityAndResult.tsx",
@@ -1438,25 +740,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuantityAndResult\" src --include=*.ts --include=*.tsx | grep -v '^src/components/pricing/simulator/QuantityAndResult.tsx:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/pricing/simulator/index.ts:9:export { QuantityAndResult } from './QuantityAndResult';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?QuantityAndResult['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/pricing/simulator/QuantityAndResult.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/pricing/simulator/index.ts:9:export { QuantityAndResult } from './QuantityAndResult';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 169
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/pricing/simulator/StepIndicator.tsx",
@@ -1471,28 +755,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"StepIndicator\" src --include=*.ts --include=*.tsx | grep -v '^src/components/pricing/simulator/StepIndicator.tsx:'",
-    "linhas_em_codigo_vivo": 7,
-    "amostra": [
-     "src/components/admin/products/HorizontalStepper.tsx:85:function StepIndicator({ state }: { state: StepState }) {",
-     "src/components/admin/products/HorizontalStepper.tsx:134:        <StepIndicator state={state} />",
-     "src/components/quotes/QuoteBuilderStepper.tsx:65:function StepIndicator({"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?StepIndicator['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/pricing/simulator/StepIndicator.tsx:'",
-    "linhas": 2,
-    "em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/simulator/wizard/index.ts:5:export { WizardStepIndicator } from './WizardStepIndicator';",
-     "src/components/pricing/simulator/index.ts:4:export { StepIndicator } from './StepIndicator';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 39
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/product-registration/index.ts",
@@ -1503,16 +766,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?product-registration['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/product-registration/index.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 2
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/customization/ConfigurationPanel.tsx",
@@ -1527,25 +781,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ConfigurationPanel\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/ConfigurationPanel.tsx:'",
-    "linhas_em_codigo_vivo": 3,
-    "amostra": [
-     "src/pages/MockupGenerator.tsx:303:function ConfigurationPanel({ mg, technique }: { mg: MockupState; technique: TechniqueState }) {",
-     "src/pages/MockupGenerator.tsx:314:  return <div className=\"grid grid-cols-1 lg:grid-cols-2 gap-6\"><ConfigurationPanel mg={mg} technique={technique} />",
-     "src/pages/admin/engraving-schema-diff.ts:88:      'src/components/products/customization/ConfigurationPanel.tsx',"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ConfigurationPanel['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/ConfigurationPanel.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 151
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/customization/index.ts",
@@ -1556,16 +792,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?customization['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/index.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 9
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/customization/LocationCard.tsx",
@@ -1581,26 +808,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"LocationGroupData|LocationCard\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/LocationCard.tsx:'",
-    "linhas_em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/products/ProductPersonalizationRules.tsx:134:function LocationCard({ location }: { location: LocationInfo }) {",
-     "src/components/products/ProductPersonalizationRules.tsx:148:      <AccordionContent className=\"pb-4\"><div className=\"space-y-4 pl-11\">{component.locations.map((location) => <LocationCard key={location.id} location={location} />)}</div></AccordionContent>"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LocationCard['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/LocationCard.tsx:'",
-    "linhas": 3,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/admin/group-personalization/GroupComponentCard.tsx:14:import { GroupLocationCard } from \"./GroupLocationCard\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 163
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/customization/TechniqueOption.tsx",
@@ -1617,25 +825,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"TechniqueOptionProps|TechniqueOption\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/TechniqueOption.tsx:'",
-    "linhas_em_codigo_vivo": 26,
-    "amostra": [
-     "src/types/customization.ts:13:export interface TechniqueOption {",
-     "src/types/customization.ts:43:  options: TechniqueOption[];",
-     "src/types/advancedFilters.ts:22:export interface TechniqueOption {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?TechniqueOption['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/TechniqueOption.tsx:'",
-    "linhas": 3,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 47
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/customization/VariationSelector.tsx",
@@ -1650,21 +840,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"VariationSelector\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/VariationSelector.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?VariationSelector['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/customization/VariationSelector.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 73
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/EnhancedProductCard.tsx",
@@ -1679,21 +855,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"EnhancedProductCard\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/EnhancedProductCard.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?EnhancedProductCard['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/EnhancedProductCard.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 163
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/index.ts",
@@ -1704,20 +866,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?products['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/index.ts:'",
-    "linhas": 115,
-    "em_codigo_vivo": 113,
-    "amostra": [
-     "src/components/catalog/CatalogContent.tsx:168:  return <div className={`${CONTAINER_CLASS} p-4`} role=\"alert\"><EmptyState variant=\"products\" title={configurationMissing ? \"Catálogo temporariamente indisponível\" : \"Não foi possível carregar o catálogo\"} description={configurationMissing ? \"A consulta aos produtos ainda precisa ser configurada. Tente novamente mais tarde ou fale com a equipe responsável.\" : \"Houve uma falha na consulta aos produtos. Tente novamente em instantes.\"} action={action} className=\"min-h-[420px]\" /></div>;",
-     "src/components/catalog/CatalogContent.tsx:173:  return <div className={`${CONTAINER_CLASS} p-4`}><EmptyState variant={constrained ? \"search\" : \"products\"} title={constrained ? \"Nenhum resultado para sua busca\" : \"Catálogo indisponível no momento\"} description={constrained ? \"Tente ajustar os filtros ou remover termos da busca para ampliar os resultados técnicos.\" : \"O catálogo ainda não retornou itens para exibição.\"} action={action} className=\"min-h-[420px]\" /></div>;",
-     "src/components/admin/connections/DataSourceDebugTab.tsx:191:      snippet: \"// Edge function lê EXTERNAL_PROMOBRIND_URL + _SERVICE_ROLE_KEY\\n// (de integration_credentials, via secrets-manager interno)\\n// e cria um client Supabase apontando para o BD do catálogo.\\nconst client = createClient(URL, SERVICE_ROLE_KEY);\\nawait client.from('products').select(...);\","
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 41
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/KitVisualComposition.tsx",
@@ -1731,25 +880,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"KitItem|KitVisualComposition\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/KitVisualComposition.tsx:'",
-    "linhas_em_codigo_vivo": 67,
-    "amostra": [
-     "src/components/kit-builder/KitComparisonDialog.tsx:10:import { formatCurrency, type KitBox, type KitItem } from '@/lib/kit-builder';",
-     "src/components/kit-builder/KitComparisonDialog.tsx:18:  items_data: KitItem[];",
-     "src/components/kit-builder/KitSmartSuggestions.tsx:14:import type { KitItem } from '@/lib/kit-builder';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?KitVisualComposition['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/KitVisualComposition.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 47
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/ProductHoverPreview.tsx",
@@ -1764,23 +895,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ProductHoverPreview\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ProductHoverPreview.tsx:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/products/ProductCard.tsx:246: * `ProductHoverPreview` não tem consumidor na aplicação — só a reexportação no"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ProductHoverPreview['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ProductHoverPreview.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 113
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/ProductIntelligence.tsx",
@@ -1795,21 +910,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ProductIntelligence\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ProductIntelligence.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ProductIntelligence['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ProductIntelligence.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 120
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/ProductVariations.tsx",
@@ -1823,25 +924,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ProductVariation|ProductVariations\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ProductVariations.tsx:'",
-    "linhas_em_codigo_vivo": 38,
-    "amostra": [
-     "src/types/product-catalog.ts:19:export interface ProductVariation {",
-     "src/types/product-catalog.ts:95:  variations?: ProductVariation[];",
-     "src/data/mockData.ts:30:  variations?: ProductVariation[];"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ProductVariations['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ProductVariations.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 48
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/RecentlyViewedBar.tsx",
@@ -1856,21 +939,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"RecentlyViewedBar\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/RecentlyViewedBar.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?RecentlyViewedBar['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/RecentlyViewedBar.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 79
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/RelatedProducts.tsx",
@@ -1886,21 +955,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"RelatedProducts|RecommendedProducts\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/RelatedProducts.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?RelatedProducts['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/RelatedProducts.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 155
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/zoomable-gallery/GalleryThumbnails.tsx",
@@ -1917,24 +972,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"GalleryThumbnails|FullscreenThumbnails|BlurThumb\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/zoomable-gallery/GalleryThumbnails.tsx:'",
-    "linhas_em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/products/gallery/GalleryFullscreen.tsx:98:function GalleryThumbnails(props: Pick<GalleryFullscreenProps, \"allMedia\" | \"selectedIndex\" | \"productName\" | \"isVideo\" | \"onSelectIndex\">) {",
-     "src/components/products/gallery/GalleryFullscreen.tsx:144:        <GalleryThumbnails allMedia={allMedia} selectedIndex={selectedIndex} productName={productName} isVideo={isVideo} onSelectIndex={onSelectIndex} />"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?GalleryThumbnails['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/zoomable-gallery/GalleryThumbnails.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 68
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/zoomable-gallery/GalleryToolbar.tsx",
@@ -1949,21 +987,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"GalleryToolbar\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/zoomable-gallery/GalleryToolbar.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?GalleryToolbar['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/zoomable-gallery/GalleryToolbar.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 54
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/zoomable-gallery/useGalleryZoom.ts",
@@ -1978,21 +1002,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useGalleryZoom\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/zoomable-gallery/useGalleryZoom.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useGalleryZoom['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/zoomable-gallery/useGalleryZoom.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 75
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/products/ZoomableGallery.tsx",
@@ -2007,21 +1017,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ZoomableGallery\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ZoomableGallery.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ZoomableGallery['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/products/ZoomableGallery.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 83
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/ClientPicker.tsx",
@@ -2035,26 +1031,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ClientData|ClientPicker\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/ClientPicker.tsx:'",
-    "linhas_em_codigo_vivo": 2,
-    "amostra": [
-     "src/pages/ComparePage.tsx:77:function ClientPicker({",
-     "src/pages/ComparePage.tsx:124:      <ClientPicker client={client} setClient={setClient} />"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ClientPicker['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/ClientPicker.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/favorites/CreateListDialog.tsx:10:import { FavoritesClientPicker } from \"./FavoritesClientPicker\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 59
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/ItemsListEditor.tsx",
@@ -2068,24 +1045,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuoteItemRow|ItemsListEditor\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/ItemsListEditor.tsx:'",
-    "linhas_em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/quotes/QuoteItemsTable.tsx:97:function QuoteItemRow({ item, index, hasPersonalizations }: { item: QuoteItem; index: number; hasPersonalizations: boolean }) {",
-     "src/components/quotes/QuoteItemsTable.tsx:105:  return <tbody>{Array.from(kitGroups.entries()).map(([groupId, group]) => <React.Fragment key={groupId}><tr className=\"bg-accent/60 border-b border-border\"><td colSpan={columnCount} className=\"p-3\"><div className=\"flex items-center gap-2\"><Package className=\"h-4 w-4 text-primary\" /><span className=\"font-bold text-sm text-primary\">Kit: {group.name}</span><Badge variant=\"outline\" className=\"text-xs ml-1\">{group.items.length} itens</Badge></div></td></tr>{group.items.map((item, index) => <QuoteItemRow key={item.id || `item-${index}`} item={item} index={index} hasPersonalizations={hasPersonalizations} />)}</React.Fragment>)}{kitGroups.size > 0 && looseItems.length > 0 && <tr className=\"bg-muted/30 border-b border-border\"><td colSpan={columnCount} className=\"p-2 px-3\"><span className=\"text-xs font-semibold text-muted-foreground uppercase tracking-wide\">Itens Avulsos</span></td></tr>}{looseItems.map((item, index) => <QuoteItemRow key={item.id || `item-${index}`} item={item} index={index} hasPersonalizations={hasPersonalizations} />)}</tbody>;"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ItemsListEditor['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/ItemsListEditor.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 104
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/OneClickReorderQuote.tsx",
@@ -2100,21 +1060,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"OneClickReorderQuote\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/OneClickReorderQuote.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?OneClickReorderQuote['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/OneClickReorderQuote.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 55
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/QuoteCard.tsx",
@@ -2128,25 +1074,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuoteCardData|QuoteCard\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteCard.tsx:'",
-    "linhas_em_codigo_vivo": 3,
-    "amostra": [
-     "src/components/quotes/QuoteKanbanBoard.tsx:158:    {activeId && quote ? <QuoteCard quote={quote} isOverlay /> : null}",
-     "src/components/quotes/QuoteKanbanBoard.tsx:368:      <QuoteCard ",
-     "src/components/quotes/QuoteKanbanBoard.tsx:427:function QuoteCard(props: ExtendedQuoteCardProps) {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?QuoteCard['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteCard.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 124
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/QuoteFilters.tsx",
@@ -2160,21 +1088,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuoteFiltersValue|QuoteFilters\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteFilters.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?QuoteFilters['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteFilters.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 52
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/QuoteItemsList.tsx",
@@ -2187,21 +1101,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuoteItemsList\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteItemsList.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?QuoteItemsList['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteItemsList.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 63
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/QuoteMetricsDashboard.tsx",
@@ -2214,21 +1114,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuoteMetricsDashboard\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteMetricsDashboard.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?QuoteMetricsDashboard['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteMetricsDashboard.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 30
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/QuotePersonalizationSelector.tsx",
@@ -2241,21 +1127,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuotePersonalizationSelector\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuotePersonalizationSelector.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?QuotePersonalizationSelector['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuotePersonalizationSelector.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 54
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/quotes/QuoteTemplatePicker.tsx",
@@ -2268,21 +1140,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuoteTemplatePicker\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteTemplatePicker.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?QuoteTemplatePicker['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/quotes/QuoteTemplatePicker.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 47
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ramo-atividade/index.ts",
@@ -2293,20 +1151,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ramo-atividade['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ramo-atividade/index.ts:'",
-    "linhas": 3,
-    "em_codigo_vivo": 3,
-    "amostra": [
-     "src/hooks/useRamoAtividadeFilho.ts:85:      queryClient.invalidateQueries({ queryKey: ['ramo-atividade'] });",
-     "src/hooks/useRamoAtividadeFilho.ts:122:      queryClient.invalidateQueries({ queryKey: ['ramo-atividade'] });",
-     "src/hooks/useRamoAtividade.ts:9:const QUERY_KEY = ['ramo-atividade'];"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 4
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/search/GlobalSearch.tsx",
@@ -2320,29 +1165,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"GlobalSearch|useGlobalSearch\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/GlobalSearch.tsx:'",
-    "linhas_em_codigo_vivo": 8,
-    "amostra": [
-     "src/components/search/GlobalSearchPalette.tsx:6:import { useGlobalSearch, type SearchResult } from './useGlobalSearch';",
-     "src/components/search/GlobalSearchPalette.tsx:12:type GlobalSearchState = ReturnType<typeof useGlobalSearch>;",
-     "src/components/search/GlobalSearchPalette.tsx:48:  const search = useGlobalSearch();"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?GlobalSearch['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/GlobalSearch.tsx:'",
-    "linhas": 3,
-    "em_codigo_vivo": 3,
-    "amostra": [
-     "src/components/search/GlobalSearchPalette.tsx:6:import { useGlobalSearch, type SearchResult } from './useGlobalSearch';",
-     "src/components/search/searchCache.ts:9:import type { SearchResult } from \"./useGlobalSearch\";",
-     "src/components/search/GlobalSearchPaletteView.tsx:34:import type { SearchResult, useGlobalSearch } from './useGlobalSearch';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 529
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/search/SearchWithSuggestions.tsx",
@@ -2357,25 +1180,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"SearchWithSuggestions\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/SearchWithSuggestions.tsx:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/search/index.ts:1:export { SearchWithSuggestions } from \"./SearchWithSuggestions\";"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?SearchWithSuggestions['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/SearchWithSuggestions.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/search/index.ts:1:export { SearchWithSuggestions } from \"./SearchWithSuggestions\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 341
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/search/SmartSuggestions.tsx",
@@ -2390,25 +1195,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"SmartSuggestions|InlineSuggestions|SmartFilters\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/SmartSuggestions.tsx:'",
-    "linhas_em_codigo_vivo": 3,
-    "amostra": [
-     "src/components/cart/CartUtilComponents.tsx:129:export function SmartSuggestions({ cart, allProducts }: { cart: SellerCart; allProducts: ProductLike[] }) {",
-     "src/pages/seller-carts/CartSidebar.tsx:20:  formatCurrency, getStatusCfg, SmartSuggestions, ActionHistoryPanel,",
-     "src/pages/seller-carts/CartSidebar.tsx:145:        <SmartSuggestions"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?SmartSuggestions['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/SmartSuggestions.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 361
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/search/voice/VoiceOverlaySections.tsx",
@@ -2423,21 +1210,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"VoiceSuggestions|VoiceTextInput|VoiceOverlayFooter\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/voice/VoiceOverlaySections.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?VoiceOverlaySections['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/search/voice/VoiceOverlaySections.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 207
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/sicoob/orders/OrderAuditTimeline.tsx",
@@ -2450,27 +1223,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"OrderAuditTimeline\" src --include=*.ts --include=*.tsx | grep -v '^src/components/sicoob/orders/OrderAuditTimeline.tsx:'",
-    "linhas_em_codigo_vivo": 5,
-    "amostra": [
-     "src/components/orders/OrderAuditTimeline.tsx:21:export function OrderAuditTimeline({ orderId }: OrderAuditTimelineProps) {",
-     "src/components/orders/OrderDetailSheet.tsx:9:import { OrderAuditTimeline } from \"./OrderAuditTimeline\";",
-     "src/components/orders/OrderDetailSheet.tsx:46:        <div className=\"space-y-4\"><OrderAuditTimeline orderId={orderId} /></div>"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?OrderAuditTimeline['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/sicoob/orders/OrderAuditTimeline.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/orders/OrderDetailSheet.tsx:9:import { OrderAuditTimeline } from \"./OrderAuditTimeline\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 107
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/sicoob/orders/OrderHistoryDiff.tsx",
@@ -2485,21 +1238,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"OrderHistoryDiff\" src --include=*.ts --include=*.tsx | grep -v '^src/components/sicoob/orders/OrderHistoryDiff.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?OrderHistoryDiff['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/sicoob/orders/OrderHistoryDiff.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 34
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/carousel.tsx",
@@ -2519,23 +1258,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"CarouselApi|Carousel|CarouselContent|CarouselItem\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/carousel.tsx:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/compare/ComparisonMobileView.tsx:2: * ComparisonMobileView — Carousel vertical de atributos para mobile (<768px)."
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?carousel['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/carousel.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 224
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/DataCard.tsx",
@@ -2552,23 +1275,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"DataCard|DataCardGrid|MiniStatCard\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/DataCard.tsx:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/components/ui/StatCard.tsx:134:export function MiniStatCard({"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?DataCard['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/DataCard.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 207
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/FocusTrap.tsx",
@@ -2585,24 +1292,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"FocusTrap|useFocusTrap|AccessibleModal\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/FocusTrap.tsx:'",
-    "linhas_em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/a11y/index.ts:6:  useFocusTrap,",
-     "src/components/a11y/AccessibilityProvider.tsx:168:export function useFocusTrap(ref: RefObject<HTMLElement>, isActive: boolean) {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?FocusTrap['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/FocusTrap.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 288
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/index.ts",
@@ -2613,16 +1303,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?ui['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/index.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 64
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/input-otp.tsx",
@@ -2640,21 +1321,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"InputOTP|InputOTPGroup|InputOTPSlot|InputOTPSeparator\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/input-otp.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?input-otp['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/input-otp.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 66
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/LoadingButton.tsx",
@@ -2670,21 +1337,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"LoadingButton|IconButton\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/LoadingButton.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LoadingButton['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/LoadingButton.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 133
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/LoadingOverlay.tsx",
@@ -2702,21 +1355,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"LoadingOverlay|InlineLoader|SkeletonPulse\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/LoadingOverlay.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LoadingOverlay['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/LoadingOverlay.tsx:'",
-    "linhas": 2,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 140
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/LoadingScreen.tsx",
@@ -2731,16 +1370,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LoadingScreen['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/LoadingScreen.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 31
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/LoadingState.tsx",
@@ -2759,25 +1389,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"LoadingState|LoadingSkeleton|LoadingCard|LoadingTable\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/LoadingState.tsx:'",
-    "linhas_em_codigo_vivo": 18,
-    "amostra": [
-     "src/components/ai/AIRecommendationsPanel.tsx:115:function LoadingSkeleton() {",
-     "src/components/ai/AIRecommendationsPanel.tsx:262:  return visible ? <LoadingSkeleton /> : null;",
-     "src/components/orders/OrderFulfillmentManager.tsx:33:function LoadingCard() {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?LoadingState['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/LoadingState.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 185
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/pagination.tsx",
@@ -2798,25 +1410,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"Pagination|PaginationContent|PaginationEllipsis|PaginationItem\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/pagination.tsx:'",
-    "linhas_em_codigo_vivo": 9,
-    "amostra": [
-     "src/components/admin/common/AdminDataTable.tsx:195:function Pagination({ actualCount, currentPage, onPageChange, pageSize, totalPages }: PaginationProps) {",
-     "src/components/admin/common/AdminDataTable.tsx:354:      <Pagination actualCount={actualCount} currentPage={currentPage} onPageChange={handlePageChange}",
-     "src/components/quotes/QuotesConfigurableList.tsx:179:type Pagination = ReturnType<typeof useQuotePagination>;"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?pagination['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/pagination.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 81
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/Sparkline.tsx",
@@ -2831,28 +1425,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"Sparkline\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/Sparkline.tsx:'",
-    "linhas_em_codigo_vivo": 8,
-    "amostra": [
-     "src/components/admin/connections/ConnectionTimelineDrawer.tsx:4: * - Sparkline de latência últimos 7 dias (recharts)",
-     "src/components/admin/connections/ConnectionTimelineDrawer.tsx:152:  // Sparkline: últimos 7 dias agregados por hora (média)",
-     "src/components/admin/connections/ConnectionTestHistoryPanel.tsx:157:    <svg ref={ref} width={width} height={height} viewBox={`0 0 ${width} ${height}`} className=\"shrink-0 overflow-visible\" aria-label={`Sparkline de latência: ${min}–${max}ms`} role=\"img\">"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?Sparkline['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/Sparkline.tsx:'",
-    "linhas": 3,
-    "em_codigo_vivo": 2,
-    "amostra": [
-     "src/components/compare/CompareTableView.tsx:18:import { PriceSparkline } from \"./PriceSparkline\";",
-     "src/components/products/ProductCard.tsx:23:import { ProductSparkline } from \"./ProductSparkline\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 34
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/StatusBadge.tsx",
@@ -2868,29 +1441,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"StatusBadge|mapToStatus\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/StatusBadge.tsx:'",
-    "linhas_em_codigo_vivo": 23,
-    "amostra": [
-     "src/components/admin/telemetry/OptimizationQueuePanel.tsx:28:function StatusBadge({ status }: { status: OptimizationItem['status'] }) {",
-     "src/components/admin/telemetry/OptimizationQueuePanel.tsx:208:                    <td className=\"p-2\"><StatusBadge status={it.status} /></td>",
-     "src/components/admin/telemetry/AppHealthDashboard.tsx:319:                <td className=\"px-2 py-1.5 text-right\"><StatusBadge status={event.http_status} success={event.success} /></td>"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?StatusBadge['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/StatusBadge.tsx:'",
-    "linhas": 6,
-    "em_codigo_vivo": 5,
-    "amostra": [
-     "src/components/admin/connections/SupabaseConnectionsTab.tsx:6:import { ConnectionStatusBadge } from \"./ConnectionStatusBadge\";",
-     "src/components/admin/connections/Bitrix24Tab.tsx:5:import { ConnectionStatusBadge } from \"./ConnectionStatusBadge\";",
-     "src/components/admin/connections/ConnectionDetailsDialog.tsx:25:import { ConnectionStatusBadge } from \"./ConnectionStatusBadge\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 163
+   "so_tipos": false
   },
   {
    "arquivo": "src/components/ui/UrgencyBadge.tsx",
@@ -2909,21 +1460,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"UrgencyBadge|LimitedStockBadge|TrendingBadge|FlashSaleBadge\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/UrgencyBadge.tsx:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?UrgencyBadge['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/components/ui/UrgencyBadge.tsx:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 97
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/cart/useCart.ts",
@@ -2940,27 +1477,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"CartItem|AddToCartInput|useCart\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/cart/useCart.ts:'",
-    "linhas_em_codigo_vivo": 6,
-    "amostra": [
-     "src/hooks/index.ts:16:export * from './cart/useCart';",
-     "src/hooks/useSellerCarts.ts:46:export interface AddToCartInput {",
-     "src/hooks/useSellerCarts.ts:163:    mutationFn: async ({ cartId, item }: { cartId: string; item: AddToCartInput }) => {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useCart['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/cart/useCart.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/index.ts:16:export * from './cart/useCart';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 283
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/gravacao/gravacao-constants.ts",
@@ -2987,27 +1504,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"TECHNIQUE_COLORS|TECHNIQUE_ICONS|AREA_SHAPES|QUANTITY_TIERS_REFERENCE\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/gravacao-constants.ts:'",
-    "linhas_em_codigo_vivo": 7,
-    "amostra": [
-     "src/types/gravacao.ts:176:export const TECHNIQUE_COLORS: Record<string, string> = {",
-     "src/types/gravacao.ts:198:export const TECHNIQUE_ICONS: Record<string, string> = {",
-     "src/components/admin/products/sections/engraving/types.ts:6:import { TECHNIQUE_ICONS } from '@/types/gravacao';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?gravacao-constants['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/gravacao-constants.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/useGravacaoV2.ts:19:} from './gravacao/gravacao-constants';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 184
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/gravacao/index.ts",
@@ -3018,16 +1515,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?gravacao['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/index.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 34
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/gravacao/useFornecedoresGravacao.ts",
@@ -3042,21 +1530,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useFornecedoresGravacao\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/useFornecedoresGravacao.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useFornecedoresGravacao['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/useFornecedoresGravacao.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 103
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/gravacao/useTecnicasGravacao.ts",
@@ -3072,21 +1546,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useTecnicasGravacao|useTecnicaGravacao\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/useTecnicasGravacao.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useTecnicasGravacao['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/useTecnicasGravacao.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 192
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/gravacao/useVariantesGravacao.ts",
@@ -3101,21 +1561,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useVariantesGravacao\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/useVariantesGravacao.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useVariantesGravacao['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/gravacao/useVariantesGravacao.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 158
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/orders/useOrderHistory.ts",
@@ -3130,25 +1576,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useOrderHistory\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/orders/useOrderHistory.ts:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/index.ts:7:export * from './orders/useOrderHistory';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useOrderHistory['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/orders/useOrderHistory.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/index.ts:7:export * from './orders/useOrderHistory';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 20
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/quotes/usePendingQuotesCount.ts",
@@ -3163,25 +1591,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"usePendingQuotesCount\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/quotes/usePendingQuotesCount.ts:'",
-    "linhas_em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/index.ts:14:export * from './quotes/usePendingQuotesCount';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?usePendingQuotesCount['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/quotes/usePendingQuotesCount.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/index.ts:14:export * from './quotes/usePendingQuotesCount';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 18
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/simulator/index.ts",
@@ -3192,20 +1602,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?simulator['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/simulator/index.ts:'",
-    "linhas": 6,
-    "em_codigo_vivo": 6,
-    "amostra": [
-     "src/components/common/spotlight/SpotlightItems.ts:53:    { id: \"simulator\", title: \"Simulador de Custos\", description: \"Calcular personalização\", icon: React.createElement(Calculator, { className: \"h-4 w-4\" }), action: nav(\"/simulador\"), path: \"/simulador\", category: \"Ferramentas\" },",
-     "src/components/command/commandActions.tsx:65:      id: \"simulator\",",
-     "src/components/quote/QuickQuoteFAB.tsx:42:    id: \"simulator\","
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 9
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useAccessSecurity.ts",
@@ -3216,56 +1613,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useAccessSecurity['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useAccessSecurity.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/hooks/index.ts:11:export * from './admin/useAccessSecurity';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 7
-  },
-  {
-   "arquivo": "src/hooks/useCategoriesTree.ts",
-   "tem_export": true,
-   "exports": [
-    "CategoryTreeItem",
-    "CategoryNode",
-    "CategoryOption",
-    "useCategoriesTree",
-    "useCategorySelection"
-   ],
-   "importado_por": [
-    "src/components/categories/CategorySidebarPanel.tsx",
-    "src/components/categories/CategoryTreeNavigation.tsx"
-   ],
-   "importado_por_producao": [],
-   "so_reexportado_em_barrel": false,
-   "barrel_vivo_reexporta": false,
-   "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"CategoryTreeItem|CategoryNode|CategoryOption|useCategoriesTree\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useCategoriesTree.ts:'",
-    "linhas_em_codigo_vivo": 33,
-    "amostra": [
-     "src/types/advancedFilters.ts:12:export interface CategoryOption {",
-     "src/types/advancedFilters.ts:19:  children?: CategoryOption[];",
-     "src/components/admin/products/ProductFiltersBar.tsx:37:interface CategoryOption {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useCategoriesTree['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useCategoriesTree.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 271
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useColors.ts",
@@ -3276,16 +1624,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useColors['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useColors.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 5
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useComparison.ts",
@@ -3298,21 +1637,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useComparison\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useComparison.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useComparison['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useComparison.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 141
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useFavorites.ts",
@@ -3328,25 +1653,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"FavoriteItem|useFavorites\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useFavorites.ts:'",
-    "linhas_em_codigo_vivo": 12,
-    "amostra": [
-     "src/stores/useFavoritesStore.ts:15:export interface FavoriteItem {",
-     "src/stores/useFavoritesStore.ts:22:  favorites: FavoriteItem[];",
-     "src/stores/useFavoritesStore.ts:47:function isFavoriteItem(value: unknown): value is FavoriteItem {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useFavorites['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useFavorites.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 124
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useInfiniteScroll.ts",
@@ -3359,29 +1666,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useInfiniteScroll\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useInfiniteScroll.ts:'",
-    "linhas_em_codigo_vivo": 10,
-    "amostra": [
-     "src/components/dashboard/MyPendingOrdersWidget.tsx:23:import { useInfiniteScroll } from \"./widget-filters/useInfiniteScroll\";",
-     "src/components/dashboard/MyPendingOrdersWidget.tsx:88:  const sentinelRef = useInfiniteScroll<HTMLDivElement>(handleLoadMore, {",
-     "src/components/dashboard/MyClientsWidget.tsx:25:import { useInfiniteScroll } from './widget-filters/useInfiniteScroll';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useInfiniteScroll['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useInfiniteScroll.ts:'",
-    "linhas": 4,
-    "em_codigo_vivo": 4,
-    "amostra": [
-     "src/components/dashboard/MyPendingOrdersWidget.tsx:23:import { useInfiniteScroll } from \"./widget-filters/useInfiniteScroll\";",
-     "src/components/dashboard/MyClientsWidget.tsx:25:import { useInfiniteScroll } from './widget-filters/useInfiniteScroll';",
-     "src/components/dashboard/MyRecentQuotesWidget.tsx:25:import { useInfiniteScroll } from \"./widget-filters/useInfiniteScroll\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 39
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useProdutoPersonalizacao.ts",
@@ -3396,21 +1681,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ComponentLocation|ComponentWithLocations|useProdutoPersonalizacao\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useProdutoPersonalizacao.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useProdutoPersonalizacao['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useProdutoPersonalizacao.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 62
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useProdutoRamoAtividade.ts",
@@ -3424,21 +1695,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ProdutoRamo|useProdutoRamoAtividade\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useProdutoRamoAtividade.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useProdutoRamoAtividade['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useProdutoRamoAtividade.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 32
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useQuotes.ts",
@@ -3449,19 +1706,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useQuotes['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useQuotes.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 2,
-    "amostra": [
-     "src/hooks/index.ts:15:export * from './quotes/useQuotes';",
-     "src/hooks/useQuoteVersions.ts:6:import { useQuotes, type Quote } from './quotes/useQuotes';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 7
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useRecentlyViewed.ts",
@@ -3474,21 +1719,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"useRecentlyViewed\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useRecentlyViewed.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useRecentlyViewed['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useRecentlyViewed.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 28
+   "so_tipos": false
   },
   {
    "arquivo": "src/hooks/useTechniquePricingOptions.ts",
@@ -3505,25 +1736,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"ColorOption|SizeOption|TechniquePricingInfo|useTechniquePricingOptions\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useTechniquePricingOptions.ts:'",
-    "linhas_em_codigo_vivo": 20,
-    "amostra": [
-     "src/types/domain/personalization.ts:249:export interface ColorOption {",
-     "src/types/domain/personalization.ts:257:export interface SizeOption {",
-     "src/types/advancedFilters.ts:5:export interface ColorOption {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?useTechniquePricingOptions['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/hooks/useTechniquePricingOptions.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 289
+   "so_tipos": false
   },
   {
    "arquivo": "src/integrations/lovable/index.ts",
@@ -3536,25 +1749,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"lovable\" src --include=*.ts --include=*.tsx | grep -v '^src/integrations/lovable/index.ts:'",
-    "linhas_em_codigo_vivo": 3,
-    "amostra": [
-     "src/components/admin/connections/WebhooksTab.tsx:213:                    <div><Label>Sistema de origem</Label><Input value={formIn.source_system} onChange={(e) => setFormIn({ ...formIn, source_system: e.target.value })} placeholder=\"Ex: lovable-projeto-x\" /></div>",
-     "src/lib/request-id-injection.ts:21:    const isSupabase = url.includes('supabase.co') || url.includes('.lovable.app/functions/');",
-     "src/pages/SSOCallbackPage.tsx:21: *  1. Broker Lovable (`lovable.auth.signInWithOAuth`): tokens já foram"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?lovable['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/integrations/lovable/index.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 38
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/export-collection-pdf.ts",
@@ -3567,21 +1762,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"exportCollectionPDF\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/export-collection-pdf.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?export-collection-pdf['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/export-collection-pdf.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 105
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/feature-flags.ts",
@@ -3599,21 +1780,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"FeatureFlag|isFeatureEnabled|setFeatureFlag|getAllFlags\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/feature-flags.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?feature-flags['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/feature-flags.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 145
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/order-status-config.ts",
@@ -3631,27 +1798,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"OrderStatus|OrderStatusConfig|ORDER_STATUS_CONFIG|getOrderStatusLabel\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/order-status-config.ts:'",
-    "linhas_em_codigo_vivo": 104,
-    "amostra": [
-     "src/types/sicoob/orders.ts:3:export type OrderStatus = 'draft' | 'pending' | 'waiting_approval' | 'escalated_to_board' | 'confirmed' | 'logistic' | 'in_production' | 'in_separation' | 'in_transit' | 'delivered' | 'rejected' | 'completed' | 'cancelled';",
-     "src/types/sicoob/orders.ts:10:export const ORDER_STATUS_CONFIG: Record<OrderStatus, StatusConfig> = {",
-     "src/types/sicoob/orders.ts:26:export const ORDER_STATUS_OPTIONS = Object.keys(ORDER_STATUS_CONFIG) as OrderStatus[];"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?order-status-config['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/order-status-config.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/index.ts:29:export * from \"./order-status-config\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 106
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/adapters/print-area.adapter.ts",
@@ -3668,27 +1815,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"NormalizedPrintAreaRow|adaptPrintAreaRow|adaptPrintAreaRows\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/adapters/print-area.adapter.ts:'",
-    "linhas_em_codigo_vivo": 3,
-    "amostra": [
-     "src/lib/personalization/adapters/index.ts:19:  adaptPrintAreaRow,",
-     "src/lib/personalization/adapters/index.ts:20:  adaptPrintAreaRows,",
-     "src/lib/personalization/adapters/index.ts:21:  type NormalizedPrintAreaRow,"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?print-area.adapter['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/adapters/print-area.adapter.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/adapters/index.ts:22:} from './print-area.adapter';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 73
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/calculators.ts",
@@ -3712,27 +1839,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"calculatePrice|findPriceTier|adjustPriceByColors|adjustPriceByArea\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/calculators.ts:'",
-    "linhas_em_codigo_vivo": 17,
-    "amostra": [
-     "src/components/pricing/simulator/MultiEngravingResult.tsx:81:  const { calculatePrice } = useCustomizationPriceLegacy();",
-     "src/components/pricing/simulator/MultiEngravingResult.tsx:103:            const priceData = await calculatePrice(",
-     "src/components/pricing/simulator/MultiEngravingResult.tsx:132:  }, [engravings, quantity, calculatePrice]);"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?calculators['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/calculators.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/index.ts:24:export * from './calculators';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 280
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/repositories/index.ts",
@@ -3745,18 +1852,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?repositories['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/repositories/index.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/index.ts:28:export * from './repositories';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 8
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/repositories/technique.repository.ts",
@@ -3785,27 +1881,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"TechniqueFilters|TechniqueOrderBy|TechniqueQueryOptions|findAll\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/repositories/technique.repository.ts:'",
-    "linhas_em_codigo_vivo": 7,
-    "amostra": [
-     "src/types/domain/personalization.ts:314:export interface TechniqueFilters {",
-     "src/components/personalization/TechniqueSLACard.tsx:129:function TechniqueFilters({ query, setQuery, sla, setSla, priceRange, setPriceRange, quantity, activeCount, onClear }: TechniqueFiltersProps) {",
-     "src/components/personalization/TechniqueSLACard.tsx:259:  return <Card className={className}><TechniqueHeader sortBy={sortBy} setSortBy={setSortBy} expanded={isExpanded} toggle={() => setIsExpanded((value) => !value)} />{isExpanded && <TechniqueFilters query={searchQuery} setQuery={setSearchQuery} sla={slaFilter} setSla={setSlaFilter} priceRange={priceRange} setPriceRange={setPriceRange} quantity={quantity} activeCount={activeFiltersCount} onClear={clearFilters} />}{isExpanded && (sorted.length > 0 ? <TechniqueList techniques={sorted} quantity={quantity} selectedId={selectedTechniqueId} onSelect={onSelectTechnique} recommendations={recommendations} summary={hasRecommendations ? recommendationSummary : undefined} /> : <NoMatchesCard onClear={clearFilters} />)}</Card>;"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?technique.repository['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/repositories/technique.repository.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/index.ts:40:export { TechniqueRepository } from './repositories/technique.repository';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 353
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/selectors.ts",
@@ -3830,26 +1906,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"selectBestTable|filterTablesByTechnique|groupTablesByTechnique|filterTechniquesByCategory\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/selectors.ts:'",
-    "linhas_em_codigo_vivo": 2,
-    "amostra": [
-     "src/lib/personalization/repositories/priceTable.repository.ts:61:function selectBestTable(tables: TabelaPrecoTecnica[], colors?: number) {",
-     "src/lib/personalization/repositories/priceTable.repository.ts:162:  const selected = selectBestTable(tabelas, colors);"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?selectors['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/selectors.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/index.ts:26:export * from './selectors';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 279
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/services/index.ts",
@@ -3862,18 +1919,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?services['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/services/index.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/index.ts:29:export * from './services';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 15
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/services/pricing.service.ts",
@@ -3901,23 +1947,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"PricingRequest|PricingResponse|BatchPricingRequest|BatchPricingResponse\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/services/pricing.service.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?pricing.service['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/services/pricing.service.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/index.ts:44:export { PricingService } from './services/pricing.service';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 350
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/personalization/validators.ts",
@@ -3940,23 +1970,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"validateTableForParams|validateTechniqueForParams|validateQuantityRange|validateQuantity\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/validators.ts:'",
-    "linhas_em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?validators['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/personalization/validators.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 1,
-    "amostra": [
-     "src/lib/personalization/index.ts:25:export * from './validators';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 318
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/validations/authSchema.ts",
@@ -3978,28 +1992,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"loginSchema|signupSchema|forgotPasswordSchema|resetPasswordSchema\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/validations/authSchema.ts:'",
-    "linhas_em_codigo_vivo": 7,
-    "amostra": [
-     "src/components/auth/ForgotPasswordForm.tsx:12:const forgotPasswordSchema = z.object({",
-     "src/components/auth/ForgotPasswordForm.tsx:16:type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;",
-     "src/components/auth/ForgotPasswordForm.tsx:29:    resolver: zodResolver(forgotPasswordSchema),"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?authSchema['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/validations/authSchema.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 2,
-    "amostra": [
-     "src/lib/validations/index.ts:1:export { loginSchema, signupSchema, forgotPasswordSchema, resetPasswordSchema } from \"./authSchema\";",
-     "src/lib/validations/index.ts:2:export type { LoginFormData, SignupFormData, ForgotPasswordFormData, ResetPasswordFormData } from \"./authSchema\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 55
+   "so_tipos": false
   },
   {
    "arquivo": "src/lib/validations/goalSchema.ts",
@@ -4015,27 +2008,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": true,
    "usado_por_teste": true,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"salesGoalSchema|SalesGoalFormData\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/validations/goalSchema.ts:'",
-    "linhas_em_codigo_vivo": 2,
-    "amostra": [
-     "src/lib/validations/index.ts:10:export { salesGoalSchema } from \"./goalSchema\";",
-     "src/lib/validations/index.ts:11:export type { SalesGoalFormData } from \"./goalSchema\";"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?goalSchema['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/lib/validations/goalSchema.ts:'",
-    "linhas": 2,
-    "em_codigo_vivo": 2,
-    "amostra": [
-     "src/lib/validations/index.ts:10:export { salesGoalSchema } from \"./goalSchema\";",
-     "src/lib/validations/index.ts:11:export type { SalesGoalFormData } from \"./goalSchema\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 28
+   "so_tipos": false
   },
   {
    "arquivo": "src/pages/GestorApprovalsPage.tsx",
@@ -4048,16 +2021,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?GestorApprovalsPage['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/pages/GestorApprovalsPage.tsx:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 394
+   "so_tipos": false
   },
   {
    "arquivo": "src/types/browser.d.ts",
@@ -4068,16 +2032,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": true,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?browser.d['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/types/browser.d.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 32
+   "so_tipos": true
   },
   {
    "arquivo": "src/types/gravacao-database.ts",
@@ -4107,25 +2062,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"TecnicaGravacao|TecnicaGravacaoVariante|FornecedorGravacao|TecnicaFaixaArea\" src --include=*.ts --include=*.tsx | grep -v '^src/types/gravacao-database.ts:'",
-    "linhas_em_codigo_vivo": 6,
-    "amostra": [
-     "src/types/gravacao.ts:17:export interface TecnicaGravacao {",
-     "src/hooks/tecnicas/index.ts:59:  TecnicaGravacao,",
-     "src/hooks/usePrintAreas.ts:9:import type { AreaShape, PrintAreaWithTechniques, TecnicaGravacao } from '@/types/gravacao';"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?gravacao-database['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/types/gravacao-database.ts:'",
-    "linhas": 1,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 178
+   "so_tipos": false
   },
   {
    "arquivo": "src/types/index.ts",
@@ -4136,20 +2073,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?types['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/types/index.ts:'",
-    "linhas": 109,
-    "em_codigo_vivo": 98,
-    "amostra": [
-     "src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts:8:import type { PendingDelete, RamoFormValues, SegmentoFormValues } from \"./types\";",
-     "src/components/admin/ramos-segmentos-manager/parts.tsx:15:import type { PendingDelete, RamoComSegmentos } from \"./types\";",
-     "src/components/admin/ramos-segmentos-manager/useRamosSegmentosManager.ts:5:import type { RamoComSegmentos } from \"./types\";"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 25
+   "so_tipos": false
   },
   {
    "arquivo": "src/types/mockup.ts",
@@ -4167,29 +2091,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"MockupDraft|PersonalizationArea|LogoData|GeneratedMockup\" src --include=*.ts --include=*.tsx | grep -v '^src/types/mockup.ts:'",
-    "linhas_em_codigo_vivo": 91,
-    "amostra": [
-     "src/components/mockup/MockupTemplateMenu.tsx:18:import type { PersonalizationArea } from './MultiAreaManager';",
-     "src/components/mockup/MockupTemplateMenu.tsx:20:export function toTemplateAreas(areas: PersonalizationArea[]): MockupTemplateArea[] {",
-     "src/components/mockup/MockupTemplateMenu.tsx:32:export function fromTemplateAreas(areas: MockupTemplateArea[]): PersonalizationArea[] {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?mockup['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/types/mockup.ts:'",
-    "linhas": 12,
-    "em_codigo_vivo": 10,
-    "amostra": [
-     "src/components/admin/products/image-gallery/types.ts:40:  { value: 'mockup', label: 'Mockup', icon: Eye, color: PRIMARY_TEXT },",
-     "src/components/search/useGlobalSearch.ts:38:  | 'mockup'",
-     "src/components/search/useGlobalSearch.ts:189:  if (wants('mockup')) others.push(executeMockupSearch(intent));"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 56
+   "so_tipos": false
   },
   {
    "arquivo": "src/types/product.ts",
@@ -4210,29 +2112,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"Product|ProductColor|ProductVariation|KitItem\" src --include=*.ts --include=*.tsx | grep -v '^src/types/product.ts:'",
-    "linhas_em_codigo_vivo": 791,
-    "amostra": [
-     "src/types/simulation.ts:10:  SimulationProduct as Product,",
-     "src/types/simulation.ts:19:  ProductColor,",
-     "src/types/mockup-approval.ts:27:  /** Product info */"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?product['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/types/product.ts:'",
-    "linhas": 71,
-    "em_codigo_vivo": 66,
-    "amostra": [
-     "src/types/stock.ts:283:  | 'product'",
-     "src/types/stock.ts:295:  groupBy: 'product',",
-     "src/types/domain/simulation.ts:148:export type SimulatorStep = 'product' | 'techniques' | 'results';"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 106
+   "so_tipos": false
   },
   {
    "arquivo": "src/types/quote.ts",
@@ -4253,29 +2133,7 @@
    "so_reexportado_em_barrel": true,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"QuoteStatus|ClientResponse|Quote|QuoteItem\" src --include=*.ts --include=*.tsx | grep -v '^src/types/quote.ts:'",
-    "linhas_em_codigo_vivo": 277,
-    "amostra": [
-     "src/types/quote-builder.ts:2:import type { QuoteItem } from \"@/hooks/quotes/useQuotes\";",
-     "src/types/quote-builder.ts:40:  items: QuoteItem[];",
-     "src/components/bi/ConfirmQuoteSuggestionsModal.tsx:3: * Vendedor revisa quais produtos sugeridos quer levar para o Quote Builder."
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?quote['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/types/quote.ts:'",
-    "linhas": 36,
-    "em_codigo_vivo": 32,
-    "amostra": [
-     "src/components/catalog/BulkVariantWizard.tsx:22:export type BulkWizardMode = 'cart' | 'quote' | 'favorite' | 'compare' | 'collection';",
-     "src/components/catalog/useCatalogSelection.ts:86:    if (wizard.wizardMode === \"quote\") {",
-     "src/components/catalog/useCatalogSelection.ts:111:    handleBulkCollection: () => wizard.openWizard(\"collection\"), handleBulkQuote: () => wizard.openWizard(\"quote\"), handleBulkCart: () => wizard.openWizard(\"cart\") }), [wizard]);"
-    ]
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "b487f86 2026-12-14 feat(sicoob): vincula o orcamento a campanha institucional (PLB-13, recupera #1032) (#1050)",
-   "linhas": 111
+   "so_tipos": false
   },
   {
    "arquivo": "src/types/speech-recognition.d.ts",
@@ -4286,16 +2144,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": true,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?speech-recognition.d['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/types/speech-recognition.d.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 49
+   "so_tipos": true
   },
   {
    "arquivo": "src/utils/resilience.ts",
@@ -4312,25 +2161,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": false,
-   "grep_exports": {
-    "cmd": "grep -rnwE \"CircuitBreaker|bitrixCircuitBreaker|erpCircuitBreaker|aiCircuitBreaker\" src --include=*.ts --include=*.tsx | grep -v '^src/utils/resilience.ts:'",
-    "linhas_em_codigo_vivo": 13,
-    "amostra": [
-     "src/lib/index.ts:14:export { CircuitBreaker } from \"./circuit-breaker\";",
-     "src/lib/external-rpc.ts:12:import { CircuitBreaker } from \"@/lib/security/circuit-breaker\";",
-     "src/lib/external-rpc.ts:14:const externalRpcBreaker = new CircuitBreaker('ExternalRPC', {"
-    ]
-   },
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?resilience['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/utils/resilience.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 96
+   "so_tipos": false
   },
   {
    "arquivo": "src/vite-env.d.ts",
@@ -4341,16 +2172,7 @@
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,
    "usado_por_teste": false,
-   "so_tipos": true,
-   "grep_caminho": {
-    "cmd": "grep -rnE \"['\\\"](@/|\\.{1,2}/[^'\\\"]*)?vite-env.d['\\\"]\" src --include=*.ts --include=*.tsx | grep -v '^src/vite-env.d.ts:'",
-    "linhas": 0,
-    "em_codigo_vivo": 0,
-    "amostra": []
-   },
-   "criado_em": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "ultimo_commit": "f35419a 2026-12-14 docs(pendencias): fecha 5 pendencias cujo trabalho ja esta no codigo (#1028)",
-   "linhas": 11
+   "so_tipos": true
   }
  ]
 }

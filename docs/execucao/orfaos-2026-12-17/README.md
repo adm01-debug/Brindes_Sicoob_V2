@@ -1,5 +1,9 @@
 # Órfãos de `src/` — auditoria de 17/12/2026
 
+> **Desfecho (17/12/2026, re-scan em `aa1a181`):** a feature A2 foi ligada e mergeada
+> (PR #1107); as contagens por categoria mudaram — veja a seção 7. As seções 1 a 6 abaixo
+> são a medição original em `c9ff508`, preservada como estava quando a auditoria foi commitada.
+
 Commit medido: `c9ff508`. Varredura e confirmação pelos scripts versionados do repositório
 (`scripts/auditoria-orfaos/`), sem alterar código:
 
@@ -373,3 +377,57 @@ Hardcode: pesos fixos em `:248-264`, fallback `[1,10,50,100,500]` em `:223`.
 | `src/types/index.ts` | D |  | — | imports diretos, ex. src/constants/orders.ts:1 (@/types/orders) | só relatório |
 | `src/types/speech-recognition.d.ts` | D |  | — | n/a (tipos ambientes consumidos pelo typecheck) | só relatório |
 | `src/vite-env.d.ts` | D |  | — | o próprio arquivo (incluído pelo tsconfig) | só relatório |
+
+## 7. Desfecho — o que foi ligado, reclassificado e bloqueado
+
+Re-scan depois dos merges (`aa1a181`, com as PRs #1106 e #1107 já na `main`):
+
+```bash
+$ node scripts/auditoria-orfaos/scan.cjs . .orfaos/scan.json
+{"arquivos_src":2117,"testes_e_stories":1158,"alcancaveis_producao":1931,"orfaos":136,"orfaos_com_export":133}
+```
+
+Antes: `alcancaveis_producao=1929`, `orfaos=139`. Os 3 arquivos ligados saíram da lista
+(`jq '.orfaos[].arquivo' | grep -i categor` não devolve mais `CategorySidebarPanel.tsx`,
+`index.ts` nem `useCategoriesTree.ts`).
+
+### LIGADO
+
+| Arquivo | Onde | Prova |
+| --- | --- | --- |
+| `src/hooks/useCategoriesTree.ts` | `src/components/categories/CategorySidebarPanel.tsx:123` | PR #1107 (merge `e0ee82a`) |
+| `src/components/categories/index.ts` | `src/pages/Index.tsx:9` | idem |
+| `src/components/categories/CategorySidebarPanel.tsx` | `src/pages/Index.tsx:155` | idem |
+
+Deploy de produção: deployment GitHub `8620638122`, ref `e0ee82a7`, estado `success` em
+`2026-12-17T03:08:15Z`.
+
+### RECLASSIFICADO para B na reanálise
+
+- `src/components/categories/CategoryTreeNavigation.tsx` e `CategoryTreeNavigator.tsx` —
+  superadas por `CategorySidebarPanel`, que é superconjunto (busca, breadcrumb, rail colapsado).
+- `src/pages/GestorApprovalsPage.tsx` — substituída por `src/pages/sicoob/GestorApprovalsPage.tsx`
+  (`/gestor/aprovacoes`, `src/routes/config/sicoob-rbac.ts:22`), que já cobre a aba "Canais" com
+  `ManagerNotificationChannelsCard`. A aba "Auditoria" da órfã lê `public.order_approval_history`,
+  que tem **0 linhas** no projeto oficial e não é escrita pelo fluxo vivo (que usa
+  `public.sicoob_approval_requests`, 4 linhas, última de 2026-10-16) — portá-la entregaria tela
+  sempre vazia.
+
+### BLOQUEADO (regra do `AGENTS.md`)
+
+- **A1 — importação em massa de produtos (6 arquivos):** grava no catálogo externo
+  `doufsxqlfjyuvxuezpln`, que o `AGENTS.md` declara somente leitura e o código impõe com
+  `403 CATALOG_READ_ONLY` (`supabase/functions/_shared/external-read-only.ts:5-10`).
+- **A4 — `src/lib/personalization/validators.ts` e A5 — `selectors.ts`:** ligar muda preço/custo
+  cobrado do cliente (`validators.ts:289,300-313`; `selectors.ts:236-265,270`). `AGENTS.md`
+  manda chamar o dono em trade-off de negócio.
+
+### Categorias depois da reanálise
+
+| Categoria | Antes (17/12) | Depois |
+| --- | --- | --- |
+| A | 14 | 11 (3 ligados, 8 bloqueados) |
+| B | 87 | 90 |
+| C | 14 | 14 |
+| D | 24 | 24 |
+
