@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)",
    "feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)",
    "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)",
    "docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)",
-   "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)",
-   "chore(lacunas): marcar PLB-10, SIC-054 e DB-25 como concluidas com evidencia (#1101)"
+   "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

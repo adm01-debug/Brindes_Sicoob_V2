@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "aa1a1819d1349e5d5abddeb5b7619a38b90538bd",
+  "sha": "b6a3b78bd3620d575d4118325e1ea309022e3fec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-17 05:10 UTC",
+  "generated_at": "2026-12-17 10:13 UTC",
   "files_total": 6104,
   "code_files": 4571,
   "code_lines": 668114
@@ -308162,10 +308162,21 @@
   }
  },
  "git": {
-  "sha": "aa1a1819d1349e5d5abddeb5b7619a38b90538bd",
+  "sha": "b6a3b78bd3620d575d4118325e1ea309022e3fec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b6a3b78",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)",
+    "files": [
+     ".orfaos/scan.json",
+     "docs/execucao/orfaos-2026-12-17/README.md",
+     "docs/execucao/orfaos-2026-12-17/inventario.json"
+    ]
+   },
    {
     "sha": "aa1a181",
     "date": "2026-12-17",
@@ -308515,20 +308526,6 @@
     "files": [
      "docs/execucao/auditoria-branches-2026-12-14.md"
     ]
-   },
-   {
-    "sha": "aafbe42",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): acaba com testes P0 que passavam sem verificar nada (QA-18) (#1058)",
-    "files": [
-     "e2e/flows/p0/03-quote-blocked.spec.ts",
-     "e2e/flows/p0/04-checkout-blocked.spec.ts",
-     "e2e/flows/p0/05-admin-down.spec.ts",
-     "e2e/flows/p0/README.md",
-     "e2e/flows/pwa-performance.spec.ts",
-     "scripts/check-critical-test-skip-budget.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -308551,6 +308548,18 @@
    [
     "package.json",
     3
+   ],
+   [
+    ".orfaos/scan.json",
+    2
+   ],
+   [
+    "docs/execucao/orfaos-2026-12-17/README.md",
+    2
+   ],
+   [
+    "docs/execucao/orfaos-2026-12-17/inventario.json",
+    2
    ],
    [
     "src/pages/QuoteViewPage.tsx",
@@ -308582,18 +308591,6 @@
    ],
    [
     ".orfaos/rotas.json",
-    1
-   ],
-   [
-    ".orfaos/scan.json",
-    1
-   ],
-   [
-    "docs/execucao/orfaos-2026-12-17/README.md",
-    1
-   ],
-   [
-    "docs/execucao/orfaos-2026-12-17/inventario.json",
     1
    ],
    [

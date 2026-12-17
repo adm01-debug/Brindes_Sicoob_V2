@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aa1a1819d1349e5d5abddeb5b7619a38b90538bd",
+  "commit": "b6a3b78bd3620d575d4118325e1ea309022e3fec",
   "branch": "main",
-  "data_commit": "2026-12-17T00:55:36-03:00",
+  "data_commit": "2026-12-17T09:49:31Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b6a3b78",
+    "data": "2026-12-17",
+    "assunto": "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)"
+   },
    {
     "sha": "aa1a181",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "3af7545",
     "data": "2026-12-15",
     "assunto": "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)"
-   },
-   {
-    "sha": "58896d8",
-    "data": "2026-12-15",
-    "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#1079)"
    }
   ],
-  "arquivos_mudados_7d": 928,
+  "arquivos_mudados_7d": 819,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 127
+    "mudancas": 126
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 287
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 10
    },
    {
     "autor": "github-actions[bot]",
