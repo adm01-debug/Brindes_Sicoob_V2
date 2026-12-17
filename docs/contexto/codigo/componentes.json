@@ -18596,7 +18596,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 301,
+   "linhas": 325,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalogState"

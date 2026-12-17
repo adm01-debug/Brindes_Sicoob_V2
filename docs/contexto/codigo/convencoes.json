@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)",
+   "docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)",
    "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)",
    "chore(lacunas): marcar PLB-10, SIC-054 e DB-25 como concluidas com evidencia (#1101)",
-   "fix(plb10): tributos na tela e nas mensagens de WhatsApp da proposta (#1100)",
-   "fix(var-020): vinculo ativo nos gates de telemetria e conexoes (#1098)",
-   "fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)"
+   "fix(plb10): tributos na tela e nas mensagens de WhatsApp da proposta (#1100)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

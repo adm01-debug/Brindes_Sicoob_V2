@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c9ff5085a3a9104cf21652c10d09e27f0f9fcf52",
+  "sha": "e0ee82a74bfd0386b2e3acc995e0e4ecac764262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-16 22:34 UTC",
-  "files_total": 6101,
+  "generated_at": "2026-12-17 03:41 UTC",
+  "files_total": 6103,
   "code_files": 4571,
-  "code_lines": 668024
+  "code_lines": 668114
  },
  "version": "1.3.2",
- "facts_hash": "2875e7d758db8276",
+ "facts_hash": "2c329011dbf79e0e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -64808,7 +64808,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 237
+    "deps_count": 241
    },
    {
     "path": "",
@@ -76063,7 +76063,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59481,
+   "lines": 59505,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77144,7 +77144,7 @@
   {
    "module": "tests",
    "files": 1019,
-   "lines": 122437,
+   "lines": 122503,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -143615,6 +143615,14 @@
    {
     "file": "tests/components/pages/Index.test.tsx",
     "name": "renders without crashing"
+   },
+   {
+    "file": "tests/components/pages/Index.test.tsx",
+    "name": "monta a trilha de categorias no catalogo"
+   },
+   {
+    "file": "tests/components/pages/Index.test.tsx",
+    "name": "selecionar categoria na trilha alimenta o filtro do catalogo"
    },
    {
     "file": "tests/components/pages/MagicUp.test.tsx",
@@ -262061,7 +262069,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 301,
+   "lines": 325,
    "exports": [
     "function Index"
    ],
@@ -293615,12 +293623,14 @@
   },
   "tests/components/pages/Index.test.tsx": {
    "path": "tests/components/pages/Index.test.tsx",
-   "lines": 173,
+   "lines": 239,
    "is_test": true,
    "doc": "Render tests for Index page (667 lines)",
    "tests": [
     "Index Page",
-    "renders without crashing"
+    "renders without crashing",
+    "monta a trilha de categorias no catalogo",
+    "selecionar categoria na trilha alimenta o filtro do catalogo"
    ]
   },
   "tests/components/pages/MagicUp.test.tsx": {
@@ -308145,10 +308155,32 @@
   }
  },
  "git": {
-  "sha": "c9ff5085a3a9104cf21652c10d09e27f0f9fcf52",
+  "sha": "e0ee82a74bfd0386b2e3acc995e0e4ecac764262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e0ee82a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)",
+    "files": [
+     "src/pages/Index.tsx",
+     "tests/components/pages/Index.test.tsx"
+    ]
+   },
+   {
+    "sha": "ac95aa8",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)",
+    "files": [
+     ".orfaos/rotas.json",
+     ".orfaos/scan.json",
+     "docs/execucao/orfaos-2026-12-17/README.md",
+     "docs/execucao/orfaos-2026-12-17/inventario.json"
+    ]
+   },
    {
     "sha": "c9ff508",
     "date": "2026-12-16",
@@ -308488,33 +308520,6 @@
      "src/contexts/AuthContext.tsx",
      "tests/contexts/AuthContext.test.tsx"
     ]
-   },
-   {
-    "sha": "dd29db4",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(auth): bloqueio de forca bruta e log de login decididos pelo servidor (EXT-AUD10-07) (#1059)",
-    "files": [
-     "src/contexts/AuthContext.tsx",
-     "src/hooks/useIPValidation.ts",
-     "src/lib/loginLockout.ts",
-     "supabase/functions/log-login-attempt/contract.ts",
-     "supabase/functions/log-login-attempt/index.ts",
-     "tests/edge-functions/log-login-attempt-contrato.test.ts",
-     "tests/hooks/useIPValidation.test.ts"
-    ]
-   },
-   {
-    "sha": "4784e61",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: aprovação do pedido Sicoob em pendente dentro da alçada (C-01) (#1056)",
-    "files": [
-     "src/types/sicoob/orders.ts",
-     "tests/constants/order-status-transitions.test.ts",
-     "tests/e2e/orders-module.test.ts",
-     "tests/services/sicoobOrderService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -308551,8 +308556,28 @@
     2
    ],
    [
-    "src/contexts/AuthContext.tsx",
-    2
+    "src/pages/Index.tsx",
+    1
+   ],
+   [
+    "tests/components/pages/Index.test.tsx",
+    1
+   ],
+   [
+    ".orfaos/rotas.json",
+    1
+   ],
+   [
+    ".orfaos/scan.json",
+    1
+   ],
+   [
+    "docs/execucao/orfaos-2026-12-17/README.md",
+    1
+   ],
+   [
+    "docs/execucao/orfaos-2026-12-17/inventario.json",
+    1
    ],
    [
     "src/components/pdf/proposal/ProposalTaxes.tsx",
@@ -308576,26 +308601,6 @@
    ],
    [
     "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
-    1
-   ],
-   [
-    "scripts/qa/simular-verba-e-sla-sicoob.py",
-    1
-   ],
-   [
-    ".github/workflows/codeql.yml",
-    1
-   ],
-   [
-    "src/utils/orderExportUtils.ts",
-    1
-   ],
-   [
-    "tests/lib/orderExportUtils.pdf.test.ts",
-    1
-   ],
-   [
-    "src/pages/sicoob/GestorApprovalsPage.tsx",
     1
    ]
   ]

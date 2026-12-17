@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2506,
- "arestas": 10376,
+ "arestas": 10377,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -329,7 +329,6 @@
   "src/components/admin/products/kit-components/index.ts",
   "src/components/audit/index.ts",
   "src/components/categories/CategoryTreeNavigator.tsx",
-  "src/components/categories/index.ts",
   "src/components/common/GlassElements.tsx",
   "src/components/common/ImageWithFallback.tsx",
   "src/components/common/StatusTimeline.tsx",
@@ -398,7 +397,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 87,
+   "depende_de": 88,
    "importado_por": 3
   },
   {

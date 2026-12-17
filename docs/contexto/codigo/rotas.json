@@ -52,10 +52,12 @@
     "useCatalogState",
     "useCatalogStats",
     "useCategoriesByIds",
+    "useCategoriesTree",
     "useCategoryById",
     "useCategoryDescendants",
     "useCategoryIcons",
     "useCategoryProductIds",
+    "useCategorySelection",
     "useCloseOnOutsideClick",
     "useClosingTransition",
     "useCmsConfig",
@@ -277,9 +279,11 @@
     "useCatalogState",
     "useCatalogStats",
     "useCategoriesByIds",
+    "useCategoriesTree",
     "useCategoryById",
     "useCategoryDescendants",
     "useCategoryIcons",
+    "useCategorySelection",
     "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
@@ -482,7 +486,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 288
+   "arquivos_puxados": 292
   },
   {
    "protegida": false,

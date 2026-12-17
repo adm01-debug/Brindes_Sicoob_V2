@@ -11014,6 +11014,7 @@
    "src/components/catalog/CatalogStorefrontHero.tsx",
    "src/components/catalog/CatalogToolbar.tsx",
    "src/components/catalog/FavoritePickerFlow.tsx",
+   "src/components/categories/index.ts",
    "src/components/cms/BannerCarousel.tsx",
    "src/components/cms/CmsSections.tsx",
    "src/components/cms/PortfolioShowcase.tsx",

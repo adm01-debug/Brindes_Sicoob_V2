@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c9ff5085a3a9104cf21652c10d09e27f0f9fcf52",
+  "commit": "e0ee82a74bfd0386b2e3acc995e0e4ecac764262",
   "branch": "main",
-  "data_commit": "2026-12-16T19:10:18-03:00",
+  "data_commit": "2026-12-17T03:07:08Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e0ee82a",
+    "data": "2026-12-17",
+    "assunto": "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)"
+   },
+   {
+    "sha": "ac95aa8",
+    "data": "2026-12-17",
+    "assunto": "docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)"
+   },
    {
     "sha": "c9ff508",
     "data": "2026-12-16",
@@ -121,19 +131,9 @@
     "sha": "70f81ac",
     "data": "2026-12-14",
     "assunto": "feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)"
-   },
-   {
-    "sha": "467c042",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): cria os papeis do cluster antes dos cenarios paralelos (#1073)"
-   },
-   {
-    "sha": "ccdf9ee",
-    "data": "2026-12-14",
-    "assunto": "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#106"
    }
   ],
-  "arquivos_mudados_7d": 943,
+  "arquivos_mudados_7d": 927,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 129
+    "mudancas": 127
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 69
+    "mudancas": 67
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6100,
+  "arquivos_total": 6102,
   "arquivos_codigo": 3787,
-  "linhas_codigo": 587704,
+  "linhas_codigo": 587794,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 1282,
   "workflows": 22,
   "scripts": 136,
-  "docs_md": 1008
+  "docs_md": 1009
  },
  "por_pasta": {
   "docs/execucao": {
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59481
+   "linhas": 59505
   },
   "src/routes": {
    "arquivos": 9,
@@ -940,7 +940,7 @@
   },
   "tests/components": {
    "arquivos": 253,
-   "linhas": 38177
+   "linhas": 38243
   },
   "tests/constants": {
    "arquivos": 1,
