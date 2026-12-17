@@ -506,8 +506,8 @@ function RespondApprovalDialog({ state, setState, onRespond }: RespondApprovalDi
           <div className="space-y-4 py-2">
             <RespondRequestDetails request={state.request} />
             <div className="space-y-2">
-              <Label>{copy.label}</Label>
-              <Textarea value={state.notes} onChange={(event) => setState((current) => ({ ...current, notes: event.target.value }))}
+              <Label htmlFor="discount-response-notes">{copy.label}</Label>
+              <Textarea id="discount-response-notes" value={state.notes} onChange={(event) => setState((current) => ({ ...current, notes: event.target.value }))}
                 placeholder={copy.placeholder} rows={3} autoFocus />
             </div>
           </div>
