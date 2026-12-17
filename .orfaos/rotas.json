@@ -1,9 +1,9 @@
 {
- "total": 147,
+ "total": 148,
  "sem_link": [
   {
    "path": "/dev/challenge-examples",
-   "file": "src/routes/config/admin.ts:146",
+   "file": "src/routes/config/admin.ts:150",
    "referencias": []
   },
   {
@@ -132,7 +132,7 @@
    "path": "/admin/qualidade/suites",
    "file": "src/routes/config/admin.ts:46",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:418"
+    "src/components/layout/SidebarReorganized.tsx:424"
    ]
   },
   {
@@ -169,44 +169,51 @@
    ]
   },
   {
-   "path": "/admin/cooperativas",
+   "path": "/admin/evidencia-aceite",
    "file": "src/routes/config/admin.ts:66",
+   "referencias": [
+    "src/components/layout/SidebarReorganized.tsx:349"
+   ]
+  },
+  {
+   "path": "/admin/cooperativas",
+   "file": "src/routes/config/admin.ts:70",
    "referencias": [
     "src/components/layout/SidebarReorganized.tsx:343"
    ]
   },
   {
    "path": "/admin/cms",
-   "file": "src/routes/config/admin.ts:70",
+   "file": "src/routes/config/admin.ts:74",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:354"
+    "src/components/layout/SidebarReorganized.tsx:360"
    ]
   },
   {
    "path": "/admin/newsletter",
-   "file": "src/routes/config/admin.ts:74",
+   "file": "src/routes/config/admin.ts:78",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:352",
-    "src/components/layout/SidebarReorganized.tsx:798"
+    "src/components/layout/SidebarReorganized.tsx:358",
+    "src/components/layout/SidebarReorganized.tsx:804"
    ]
   },
   {
    "path": "/admin/campanhas",
-   "file": "src/routes/config/admin.ts:78",
+   "file": "src/routes/config/admin.ts:82",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:353"
+    "src/components/layout/SidebarReorganized.tsx:359"
    ]
   },
   {
    "path": "/admin/verbas",
-   "file": "src/routes/config/admin.ts:82",
+   "file": "src/routes/config/admin.ts:86",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:362"
+    "src/components/layout/SidebarReorganized.tsx:368"
    ]
   },
   {
    "path": "/admin/validade-precos",
-   "file": "src/routes/config/admin.ts:90",
+   "file": "src/routes/config/admin.ts:94",
    "referencias": [
     "src/components/layout/SidebarReorganized.tsx:328",
     "src/components/products/PriceFreshnessThresholdEditor.tsx:162"
@@ -214,101 +221,101 @@
   },
   {
    "path": "/admin/limites-desconto",
-   "file": "src/routes/config/admin.ts:94",
+   "file": "src/routes/config/admin.ts:98",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:450"
+    "src/components/layout/SidebarReorganized.tsx:456"
    ]
   },
   {
    "path": "/admin/permissoes",
-   "file": "src/routes/config/admin.ts:98",
+   "file": "src/routes/config/admin.ts:102",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:465"
+    "src/components/layout/SidebarReorganized.tsx:471"
    ]
   },
   {
    "path": "/admin/roles",
-   "file": "src/routes/config/admin.ts:102",
+   "file": "src/routes/config/admin.ts:106",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:466"
+    "src/components/layout/SidebarReorganized.tsx:472"
    ]
   },
   {
    "path": "/admin/role-permissoes",
-   "file": "src/routes/config/admin.ts:106",
+   "file": "src/routes/config/admin.ts:110",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:467",
+    "src/components/layout/SidebarReorganized.tsx:473",
     "src/pages/RolesPage.tsx:36"
    ]
   },
   {
    "path": "/admin/video-variantes",
-   "file": "src/routes/config/admin.ts:110",
+   "file": "src/routes/config/admin.ts:114",
    "referencias": [
     "src/components/layout/SidebarReorganized.tsx:330"
    ]
   },
   {
    "path": "/admin/kit-templates",
-   "file": "src/routes/config/admin.ts:114",
+   "file": "src/routes/config/admin.ts:118",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:451"
+    "src/components/layout/SidebarReorganized.tsx:457"
    ]
   },
   {
    "path": "/admin/usuarios/promover",
-   "file": "src/routes/config/admin.ts:118",
+   "file": "src/routes/config/admin.ts:122",
    "referencias": [
     "src/pages/admin/AdminUsuariosPage.tsx:371"
    ]
   },
   {
    "path": "/admin/auditoria",
-   "file": "src/routes/config/admin.ts:122",
+   "file": "src/routes/config/admin.ts:126",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:434"
+    "src/components/layout/SidebarReorganized.tsx:440"
    ]
   },
   {
    "path": "/admin/business",
-   "file": "src/routes/config/admin.ts:126",
+   "file": "src/routes/config/admin.ts:130",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:457"
+    "src/components/layout/SidebarReorganized.tsx:463"
    ]
   },
   {
    "path": "/admin/kit-templates/metricas",
-   "file": "src/routes/config/admin.ts:130",
+   "file": "src/routes/config/admin.ts:134",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:455",
-    "src/pages/admin/KitTemplatesAdminPage.tsx:102"
+    "src/components/layout/SidebarReorganized.tsx:461",
+    "src/pages/admin/KitTemplatesAdminPage.tsx:111"
    ]
   },
   {
    "path": "/admin/auditoria/evidencias",
-   "file": "src/routes/config/admin.ts:134",
+   "file": "src/routes/config/admin.ts:138",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:435",
+    "src/components/layout/SidebarReorganized.tsx:441",
     "src/pages/admin/AdminAuditPage.tsx:232"
    ]
   },
   {
    "path": "/admin/qa/run/:id",
-   "file": "src/routes/config/admin.ts:138",
+   "file": "src/routes/config/admin.ts:142",
    "referencias": [
     "src/pages/admin/qa/PreflightPage.tsx:174"
    ]
   },
   {
    "path": "/admin/auditoria/enterprise",
-   "file": "src/routes/config/admin.ts:142",
+   "file": "src/routes/config/admin.ts:146",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:436"
+    "src/components/layout/SidebarReorganized.tsx:442"
    ]
   },
   {
    "path": "/dev/challenge-examples",
-   "file": "src/routes/config/admin.ts:146",
+   "file": "src/routes/config/admin.ts:150",
    "referencias": []
   },
   {
@@ -321,14 +328,14 @@
    "file": "src/routes/config/dev.ts:11",
    "referencias": [
     "src/components/common/spotlight/SpotlightItems.ts:63",
-    "src/components/layout/SidebarReorganized.tsx:364"
+    "src/components/layout/SidebarReorganized.tsx:370"
    ]
   },
   {
    "path": "/admin/performance",
    "file": "src/routes/config/dev.ts:15",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:377"
+    "src/components/layout/SidebarReorganized.tsx:383"
    ]
   },
   {
@@ -336,7 +343,7 @@
    "file": "src/routes/config/dev.ts:19",
    "referencias": [
     "src/components/common/spotlight/SpotlightItems.ts:65",
-    "src/components/layout/SidebarReorganized.tsx:365",
+    "src/components/layout/SidebarReorganized.tsx:371",
     "src/pages/admin/AdminMigracaoPapeisPage.tsx:34",
     "src/pages/admin/AdminSegurancaChavesPage.tsx:41",
     "src/pages/admin/RlsDenialsAdminPage.tsx:307"
@@ -346,7 +353,7 @@
    "path": "/admin/seguranca-acesso",
    "file": "src/routes/config/dev.ts:23",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:366"
+    "src/components/layout/SidebarReorganized.tsx:372"
    ]
   },
   {
@@ -354,7 +361,7 @@
    "file": "src/routes/config/dev.ts:27",
    "referencias": [
     "src/components/common/spotlight/SpotlightItems.ts:64",
-    "src/components/layout/SidebarReorganized.tsx:367",
+    "src/components/layout/SidebarReorganized.tsx:373",
     "src/pages/admin/notificacoes/CanaisTab.tsx:71"
    ]
   },
@@ -362,7 +369,7 @@
    "path": "/admin/conexoes/status",
    "file": "src/routes/config/dev.ts:31",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:407"
+    "src/components/layout/SidebarReorganized.tsx:413"
    ]
   },
   {
@@ -371,21 +378,21 @@
    "referencias": [
     "src/components/admin/connections/ConnectionDetailsDialog.tsx:280",
     "src/components/admin/connections/SupabaseConnectionsTab.tsx:328",
-    "src/components/layout/SidebarReorganized.tsx:397"
+    "src/components/layout/SidebarReorganized.tsx:403"
    ]
   },
   {
    "path": "/external-db-test",
    "file": "src/routes/config/dev.ts:39",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:401"
+    "src/components/layout/SidebarReorganized.tsx:407"
    ]
   },
   {
    "path": "/admin/prompts-ia",
    "file": "src/routes/config/dev.ts:43",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:368"
+    "src/components/layout/SidebarReorganized.tsx:374"
    ]
   },
   {
@@ -393,7 +400,7 @@
    "file": "src/routes/config/dev.ts:47",
    "referencias": [
     "src/components/common/spotlight/SpotlightItems.ts:66",
-    "src/components/layout/SidebarReorganized.tsx:369"
+    "src/components/layout/SidebarReorganized.tsx:375"
    ]
   },
   {
@@ -401,14 +408,14 @@
    "file": "src/routes/config/dev.ts:51",
    "referencias": [
     "src/components/common/spotlight/SpotlightItems.ts:67",
-    "src/components/layout/SidebarReorganized.tsx:370"
+    "src/components/layout/SidebarReorganized.tsx:376"
    ]
   },
   {
    "path": "/admin/qa/preflight",
    "file": "src/routes/config/dev.ts:56",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:421",
+    "src/components/layout/SidebarReorganized.tsx:427",
     "src/pages/admin/qa/QARunDetailPage.tsx:256"
    ]
   },
@@ -416,77 +423,77 @@
    "path": "/admin/qa/laboratorio",
    "file": "src/routes/config/dev.ts:60",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:413"
+    "src/components/layout/SidebarReorganized.tsx:419"
    ]
   },
   {
    "path": "/admin/qa/release-evidences",
    "file": "src/routes/config/dev.ts:64",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:425"
+    "src/components/layout/SidebarReorganized.tsx:431"
    ]
   },
   {
    "path": "/admin/seguranca/rls",
    "file": "src/routes/config/dev.ts:68",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:428"
+    "src/components/layout/SidebarReorganized.tsx:434"
    ]
   },
   {
    "path": "/admin/seguranca/chaves",
    "file": "src/routes/config/dev.ts:72",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:477"
+    "src/components/layout/SidebarReorganized.tsx:483"
    ]
   },
   {
    "path": "/admin/seguranca/migracao-papeis",
    "file": "src/routes/config/dev.ts:76",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:471"
+    "src/components/layout/SidebarReorganized.tsx:477"
    ]
   },
   {
    "path": "/admin/rate-limit",
    "file": "src/routes/config/dev.ts:80",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:388"
+    "src/components/layout/SidebarReorganized.tsx:394"
    ]
   },
   {
    "path": "/admin/login-attempts",
    "file": "src/routes/config/dev.ts:84",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:394"
+    "src/components/layout/SidebarReorganized.tsx:400"
    ]
   },
   {
    "path": "/admin/consumo-ia",
    "file": "src/routes/config/dev.ts:88",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:378"
+    "src/components/layout/SidebarReorganized.tsx:384"
    ]
   },
   {
    "path": "/admin/rls-denials",
    "file": "src/routes/config/dev.ts:92",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:382"
+    "src/components/layout/SidebarReorganized.tsx:388"
    ]
   },
   {
    "path": "/admin/auditoria-propriedade",
    "file": "src/routes/config/dev.ts:96",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:440"
+    "src/components/layout/SidebarReorganized.tsx:446"
    ]
   },
   {
    "path": "/status",
    "file": "src/routes/config/dev.ts:100",
    "referencias": [
-    "src/components/layout/SidebarReorganized.tsx:376"
+    "src/components/layout/SidebarReorganized.tsx:382"
    ]
   },
   {
@@ -639,7 +646,7 @@
     "src/components/layout/SidebarReorganized.tsx:271",
     "src/hooks/bi/useSeasonalPeakNotifications.ts:73",
     "src/pages/ClientComparatorPage.tsx:52",
-    "src/pages/QuoteBuilderPage.tsx:97"
+    "src/pages/QuoteBuilderPage.tsx:98"
    ]
   },
   {
@@ -818,7 +825,7 @@
    "path": "/orcamentos/lista",
    "file": "src/routes/config/quotes.ts:18",
    "referencias": [
-    "src/pages/QuoteBuilderPage.tsx:200"
+    "src/pages/QuoteBuilderPage.tsx:201"
    ]
   },
   {
