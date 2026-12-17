@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e0ee82a74bfd0386b2e3acc995e0e4ecac764262",
+  "commit": "aa1a1819d1349e5d5abddeb5b7619a38b90538bd",
   "branch": "main",
-  "data_commit": "2026-12-17T03:07:08Z",
+  "data_commit": "2026-12-17T00:55:36-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "aa1a181",
+    "data": "2026-12-17",
+    "assunto": "feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)"
+   },
    {
     "sha": "e0ee82a",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "58896d8",
     "data": "2026-12-15",
     "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#1079)"
-   },
-   {
-    "sha": "70f81ac",
-    "data": "2026-12-14",
-    "assunto": "feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)"
    }
   ],
-  "arquivos_mudados_7d": 927,
+  "arquivos_mudados_7d": 928,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -266,7 +266,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6102,
+  "arquivos_total": 6103,
   "arquivos_codigo": 3787,
   "linhas_codigo": 587794,
   "rotas": 171,
@@ -329,7 +329,7 @@
   "migrations": 739,
   "cron_jobs": 49,
   "testes": 1282,
-  "workflows": 22,
+  "workflows": 23,
   "scripts": 136,
   "docs_md": 1009
  },

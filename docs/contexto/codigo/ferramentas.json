@@ -9,7 +9,7 @@
    "JSON (302)",
    "JavaScript (205)",
    "Python (77)",
-   "YAML (29)",
+   "YAML (30)",
    "CSS (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -854,6 +854,32 @@
     "actions/checkout",
     "actions/setup-node",
     "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/prova-de-restore.yml",
+   "nome": "Prova de restauração (PLC-27)",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "restore"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/db/test-restore.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
    ]
   },
   {

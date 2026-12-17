@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e0ee82a74bfd0386b2e3acc995e0e4ecac764262` (2026-12-17T03:07:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aa1a1819d1349e5d5abddeb5b7619a38b90538bd` (2026-12-17T00:55:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3508), Markdown (1009), SQL (836), JSON (302), JavaScript (205), Python (77), YAML (29), CSS (7)
+- linguagens: TypeScript (3508), Markdown (1009), SQL (836), JSON (302), JavaScript (205), Python (77), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6102 |
+| arquivos_total | 6103 |
 | arquivos_codigo | 3787 |
 | linhas_codigo | 587794 |
 | rotas | 171 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 739 |
 | cron_jobs | 49 |
 | testes | 1282 |
-| workflows | 22 |
+| workflows | 23 |
 | scripts | 136 |
 | docs_md | 1009 |
 
@@ -536,7 +536,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43857 nós · 74840 arestas · 3052 comunidades · grafo do commit `e0ee82a7`
+- 43857 nós · 74840 arestas · 3052 comunidades · grafo do commit `aa1a1819`
 - comunidades maiores: schema-baseline.sql (478), ref_lib (377), @testing-library/react (336), react (335), ref_node_fs (315), ref_hooks (314), ref_components (273), react-router-dom (263), structured-logger.ts (253), ref_pages (235), ref_node_assert (222), withStructuredLogging (218)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -544,7 +544,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (67)
 - scripts/db/apply-sicoob-migrations.mjs (42)
-- scripts/automation.config.json (17)
+- scripts/automation.config.json (18)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (16)
 - src/integrations/supabase/types.ts (16)
 - docs/pendencias/_ordem.md (14)
@@ -553,9 +553,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/layout/SidebarReorganized.tsx (11)
 - docs/ROUTES.md (10)
 - docs/agentes/cobertura-tabelas.md (9)
-- package.json (9)
 - .github/workflows/ci.yml (8)
-- package-lock.json (8)
+- docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (8)
+- package.json (8)
 - src/routes/config/admin.ts (8)
 
 ## Workflows
@@ -577,6 +577,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `lighthouse.yml` — Lighthouse Performance Audit (pull_request)
 - `migration-ledger-drift.yml` — Migration ledger drift (schedule, workflow_dispatch; cron 0 6 * * *)
 - `pipeline-entrega.yml` — Pipeline de entrega (pull_request, workflow_dispatch)
+- `prova-de-restore.yml` — Prova de restauração (PLC-27) (workflow_dispatch)
 - `schema-baseline-drift.yml` — Schema baseline drift (schedule, workflow_dispatch; cron 17 7 * * 2)
 - `security-compliance.yml` — Enterprise Compliance & Audit Reporting (push, schedule, workflow_dispatch; cron 0 0 * * 0)
 - `security.yml` — Security Scan (pull_request, push, schedule; cron 30 6 * * 1)
@@ -788,6 +789,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `aa1a181` feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)
 - 2026-12-17 `e0ee82a` feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)
 - 2026-12-17 `ac95aa8` docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)
 - 2026-12-16 `c9ff508` fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)
@@ -802,7 +804,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `1b25678` chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)
 - 2026-12-15 `9f3e73c` fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)
 - 2026-12-15 `6403763` chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)
-- 2026-12-15 `c1a4b20` feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,7 +1,7 @@
 # Graph Report - Brindes_Sicoob_V2  (2026-12-17)
 
 ## Corpus Check
-- 5491 files · ~4,161,368 words
+- 5491 files · ~4,161,572 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 13, .csv 9, .toml 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e0ee82a7`
+- Built from commit: `aa1a1819`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -10552,7 +10552,7 @@ Nodes (6): Aplicação prática, Escopo, Estratégia para 5 migrations só no re
 
 ### Community 1999 - "Runbook — Restauração do banco canônico"
 Cohesion: 0.29
-Nodes (6): Comando único, Fatos medidos (2026-12-13), Limite conhecido — PITR não verificado, O que o script faz, Recuperação real (incidente), Runbook — Restauração do banco canônico
+Nodes (6): Como disparar, Fatos medidos (2026-12-13), Limite conhecido — PITR não verificado, O que o script faz, Recuperação real (incidente), Runbook — Restauração do banco canônico
 
 ### Community 2000 - "Security Best Practices"
 Cohesion: 0.29

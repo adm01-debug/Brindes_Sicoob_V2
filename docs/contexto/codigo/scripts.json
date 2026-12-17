@@ -782,7 +782,9 @@
     "SUPABASE_DB_URL"
    ],
    "npm_scripts": [],
-   "workflows": [],
+   "workflows": [
+    "prova-de-restore.yml"
+   ],
    "orfao": false
   },
   {
