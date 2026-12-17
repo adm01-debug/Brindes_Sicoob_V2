@@ -7,7 +7,8 @@
 
 export type SystemFeatureKey =
   | "feature_cart_system"
-  | "feature_marketing_newsletter";
+  | "feature_marketing_newsletter"
+  | "feature_budget_enforcement";
 
 export interface SystemFeatureDefinition {
   key: SystemFeatureKey;
@@ -36,6 +37,13 @@ export const SYSTEM_FEATURES: readonly SystemFeatureDefinition[] = [
     key: "feature_marketing_newsletter",
     defaultValue: true,
     description: "Ativa o módulo de captura de newsletter",
+  },
+  {
+    // DOC-37: a flag era gravada pelo admin e nenhum código a lia. Ela
+    // controla a validação de verba do PA antes de enviar o orçamento.
+    key: "feature_budget_enforcement",
+    defaultValue: true,
+    description: "Ativa a validação de verbas (PAC) no checkout",
   },
 ] as const;
 

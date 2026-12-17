@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 import { validateQuoteForm, QUOTE_FIELD_LABELS } from '@/lib/validations';
 import { parseTaxList } from '@/lib/taxSituation';
 import { readPaBudgetAmounts } from '@/lib/sicoob/paBudgetState';
+import { useSystemFeature } from '@/contexts/SystemFeaturesContext';
 import {
   useQuotes,
   type Quote,
@@ -559,6 +560,7 @@ export function useQuoteBuilderState() {
   const isEditMode = Boolean(quoteId);
 
   const { user, profile, roles: userRoles, isGerentePa } = useAuth();
+  const verbaObrigatoria = useSystemFeature("feature_budget_enforcement");
   const {
     createQuote,
     updateQuote,
@@ -1006,7 +1008,9 @@ export function useQuoteBuilderState() {
       // enviada e seria dada como salva.
       const submittedFormSnapshot = JSON.stringify(formSnapshotRef.current);
       const isPaUser = isPaPurchaser(isGerentePa, userRoles);
-      const validBudget = await validatePaBudget({
+      // DOC-37: a flag `feature_budget_enforcement` existia em system_settings
+      // e nenhum código a lia. Desligada, o envio não é bloqueado por verba.
+      const validBudget = !verbaObrigatoria || await validatePaBudget({
         status,
         isPaUser,
         paId: profile?.pa_id,
