@@ -11,6 +11,7 @@ import { format, addDays } from 'date-fns';
 import { toast } from 'sonner';
 import { validateQuoteForm, QUOTE_FIELD_LABELS } from '@/lib/validations';
 import { parseTaxList } from '@/lib/taxSituation';
+import { readPaBudgetAmounts } from '@/lib/sicoob/paBudgetState';
 import {
   useQuotes,
   type Quote,
@@ -235,12 +236,21 @@ function validateTransactionLimit(total: number, limit: number): boolean {
   return false;
 }
 
-function validateMonthlyBudget(
+export function validateMonthlyBudget(
   total: number,
-  budget: { verba_total: number; verba_consumida: number | null },
+  budget: {
+    verba_total: number;
+    verba_planejada?: number | null;
+    verba_reservada?: number | null;
+    verba_comprometida?: number | null;
+    verba_consumida: number | null;
+  },
 ): boolean {
-  const remaining = budget.verba_total - (budget.verba_consumida || 0);
-  if (budget.verba_total <= 0 || total <= remaining) return true;
+  // Fonte unica: reservado e empenhado ja estao ocupados. Descontar so o
+  // consumido liberaria a mesma verba duas vezes para novos pedidos.
+  const { planejada, disponivel } = readPaBudgetAmounts(budget);
+  const remaining = disponivel;
+  if (planejada <= 0 || total <= remaining) return true;
   toast.error('Verba insuficiente!', {
     description: `Você possui apenas R$ ${remaining.toLocaleString()} de verba disponível este mês.`,
   });
