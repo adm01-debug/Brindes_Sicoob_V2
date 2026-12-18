@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1295,
+ "total": 1296,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 58,
-  "unit": 1053
+  "unit": 1054
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1007
+   "arquivos": 1008
   },
   {
    "padrao": "e2e/",
@@ -9391,6 +9391,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/pages/useQuoteViewData.carregamento.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/pages/quote-view/useQuoteViewData.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/pdf/plb31-rodape-verificacao.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -12073,7 +12082,7 @@
   "src/pages/magic-up/MagicUpResultPanel.tsx": 1,
   "src/pages/magic-up/magicUpStrategy.ts": 4,
   "src/pages/product-detail/ProductDetailHeroSections.tsx": 3,
-  "src/pages/quote-view/useQuoteViewData.ts": 1,
+  "src/pages/quote-view/useQuoteViewData.ts": 2,
   "src/pages/sicoob/PAWalletPage.tsx": 1,
   "src/pages/sicoob/SicoobInvitationAcceptPage.tsx": 2,
   "src/pages/sicoob/SicoobInvitationsPage.tsx": 1,

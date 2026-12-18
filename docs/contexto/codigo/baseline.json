@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c7df4803bae4dd6349b18576be6abef84d46e2ce",
+  "commit": "6bb64c9ffe1d9d54df0168273e0c496b269d97b8",
   "branch": "main",
-  "data_commit": "2026-12-18T07:14:03Z",
+  "data_commit": "2026-12-18T07:21:12Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6bb64c9",
+    "data": "2026-12-18",
+    "assunto": "fix(orcamento): tela do orcamento sai do esqueleto eterno sem id ou com falha (#1125)"
+   },
    {
     "sha": "c7df480",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "b7efd1c",
     "data": "2026-12-16",
     "assunto": "chore(lacunas): marcar PLB-10, SIC-054 e DB-25 como concluidas com evidencia (#1101)"
-   },
-   {
-    "sha": "b0cfb41",
-    "data": "2026-12-16",
-    "assunto": "fix(plb10): tributos na tela e nas mensagens de WhatsApp da proposta (#1100)"
    }
   ],
-  "arquivos_mudados_7d": 812,
+  "arquivos_mudados_7d": 813,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6129,
-  "arquivos_codigo": 3802,
-  "linhas_codigo": 589723,
+  "arquivos_total": 6130,
+  "arquivos_codigo": 3803,
+  "linhas_codigo": 589825,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1295,
+  "testes": 1296,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1019
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59637
+   "linhas": 59663
   },
   "src/routes": {
    "arquivos": 9,
@@ -1019,8 +1019,8 @@
    "linhas": 1083
   },
   "tests/pages": {
-   "arquivos": 57,
-   "linhas": 5930
+   "arquivos": 58,
+   "linhas": 6006
   },
   "tests/pdf": {
    "arquivos": 1,
