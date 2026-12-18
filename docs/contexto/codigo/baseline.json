@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6bb64c9ffe1d9d54df0168273e0c496b269d97b8",
+  "commit": "8375bbd2a23388ae58ab4db65815232fcb04e937",
   "branch": "main",
-  "data_commit": "2026-12-18T07:21:12Z",
+  "data_commit": "2026-12-18T07:53:31Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8375bbd",
+    "data": "2026-12-18",
+    "assunto": "fix(simulador): leva o codigo da tabela de preco para o orcamento (#1129)"
+   },
    {
     "sha": "6bb64c9",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "c9ff508",
     "data": "2026-12-16",
     "assunto": "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)"
-   },
-   {
-    "sha": "b7efd1c",
-    "data": "2026-12-16",
-    "assunto": "chore(lacunas): marcar PLB-10, SIC-054 e DB-25 como concluidas com evidencia (#1101)"
    }
   ],
-  "arquivos_mudados_7d": 813,
+  "arquivos_mudados_7d": 814,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 121
+    "mudancas": 119
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -210,12 +210,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6130,
-  "arquivos_codigo": 3803,
-  "linhas_codigo": 589825,
+  "arquivos_total": 6131,
+  "arquivos_codigo": 3804,
+  "linhas_codigo": 589971,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1296,
+  "testes": 1297,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1019
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182944
+   "linhas": 182950
   },
   "src/constants": {
    "arquivos": 3,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 257,
-   "linhas": 38585
+   "arquivos": 258,
+   "linhas": 38704
   },
   "tests/constants": {
    "arquivos": 1,
@@ -988,7 +988,7 @@
   },
   "tests/hooks": {
    "arquivos": 210,
-   "linhas": 22957
+   "linhas": 22978
   },
   "tests/integration": {
    "arquivos": 3,

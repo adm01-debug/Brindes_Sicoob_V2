@@ -11413,7 +11413,7 @@
     "ProductPriceSimulator"
    ],
    "export_default": "ProductPriceSimulator",
-   "linhas": 424,
+   "linhas": 430,
    "dominio": "components/pricing",
    "hooks_locais": [
     "useSimulatorPreferences"
