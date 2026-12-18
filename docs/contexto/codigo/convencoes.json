@@ -6,13 +6,13 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1063)",
+   "src/components (1064)",
    "src/pages (180)",
    "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (326)",
-   "src/components (68)",
+   "src/components (69)",
    "src/pages (25)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (995)",
+   "tests/ (996)",
    "e2e/ (158)",
    "outro (67)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1256)"
+  ".tsx (1257)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)",
    "docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)",
    "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)",
    "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)",
-   "feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)",
-   "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)"
+   "feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -10163,6 +10163,7 @@
     "useBitrixSync",
     "useBodyScrollLock",
     "useCallback",
+    "useCanRespondDiscountApproval",
     "useCatalogRecord",
     "useCmsConfig",
     "useCommentItemState",
@@ -10208,6 +10209,7 @@
     "useRBAC",
     "useRealtimeSync",
     "useRef",
+    "useRespondController",
     "useSalesScope",
     "useSellerScopeFilter",
     "useState",
@@ -10220,6 +10222,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCanRespondDiscountApproval",
     "useCmsConfig",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
@@ -10330,7 +10333,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 171
   },
   {
    "protegida": true,
@@ -10541,6 +10544,7 @@
     "useBitrixSync",
     "useBodyScrollLock",
     "useCallback",
+    "useCanRespondDiscountApproval",
     "useCatalogRecord",
     "useCmsConfig",
     "useCommentItemState",
@@ -10586,6 +10590,7 @@
     "useRBAC",
     "useRealtimeSync",
     "useRef",
+    "useRespondController",
     "useSalesScope",
     "useSellerScopeFilter",
     "useState",
@@ -10598,6 +10603,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCanRespondDiscountApproval",
     "useCmsConfig",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
@@ -10708,7 +10714,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 171
   },
   {
    "protegida": true,

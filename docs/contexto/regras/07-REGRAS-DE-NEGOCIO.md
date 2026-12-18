@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8344617cc` · branch `main` · 2026-12-18 02:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7044a5530` · branch `main` · 2026-12-18 04:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2196,6 +2196,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pilot-mockup-url` | type=url | `src/components/orders/PilotApprovalPanel.tsx` |
 | `custom-qty` | type=number, min=minQuantity | `src/components/products/inline-price/QuantityCalculator.tsx` |
 | `custom-qty-col` | type=number, min=minQuantity | `src/components/products/inline-price/QuantityCalculator.tsx` |
+| `discount-reject-reason` | max | `src/components/quotes/QuoteDiscountApprovalActions.tsx` |
 | `sig-doc` | disabled=disabled | `src/components/quotes/QuoteSignaturePad.tsx` |
 | `sig-notes` | max | `src/components/quotes/QuoteSignaturePad.tsx` |
 | `validity` | type=number, min=1, max=365 | `src/components/quotes/QuoteTemplateForm.tsx` |
@@ -4398,9 +4399,9 @@ _nenhum item encontrado_
   ```
   state.setQuote(await state.fetchQuote(quoteId));
   ```
-- **DiscountApprovalBanner({ quote, approval }: { quote: Quote; approval: DiscountApprovalRequest | null })** — `src/pages/QuoteViewPage.tsx`
+- **DiscountApprovalBanner({ quote, approval, onResponded }: { quote: Quote; approval: DiscountApprovalRequest | null; onResponded?: ()** — `src/pages/QuoteViewPage.tsx`
   ```
-  if (quote.status !== "pending_approval") return null; const description = approval ? `Desconto de ${approval.requested_discount_percent}% solicitado (limite: ${approval.max_allowed_percent}%). Aguardando decisão do administrador.` : "Este orçamento está aguardando a aprovação do administrador para o desconto aplicado."; return <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.06] px-4 py-3 flex items-center gap-3 print:hidden"><div className="p-2 rounded-lg bg-amber-500/15 sh …
+  void }) {
   ```
 - **quoteTotal(quote: Quote)** — `src/pages/QuotesListPage.tsx`
   ```
@@ -6219,7 +6220,7 @@ _nenhum item encontrado_
 | Não foi possível remover | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| … +1226 linhas — lista completa em `context.json` | |
+| … +1227 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6335,7 +6336,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9121 testes em 1053 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9126 testes em 1054 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6639,7 +6640,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
 | `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
-| … +753 linhas — lista completa em `context.json` | | |
+| … +754 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7043,6 +7044,8 @@ _nenhum item encontrado_
 | em duas abas tem a mesma chave, e o descarte de uma não pode apagar o | `src/components/quotes/QuoteAutoSave.tsx` |
 | * QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
 | * Estado visual dos avisos de desconto/margem, isolado do JSX. */ | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
+| * Quem tem alcada para responder a solicitacao de desconto na propria tela do orcamento. | `src/components/quotes/QuoteDiscountApprovalActions.tsx` |
+| * Botoes Aprovar/Reprovar do desconto acima da alcada, na tela do orcamento. | `src/components/quotes/QuoteDiscountApprovalActions.tsx` |
 | A permissão de aprovar/rejeitar é decidida no banco (RPC | `src/components/quotes/QuoteItemArtVersionsPanel.tsx` |
 | pode, mas um clique sem permissão simplesmente falha com toast de erro. | `src/components/quotes/QuoteItemArtVersionsPanel.tsx` |
 | * Quando true, mostra apenas se houver pedido (silencia loading). */ | `src/components/quotes/QuoteOrderBadge.tsx` |
@@ -7151,6 +7154,4 @@ _nenhum item encontrado_
 | Falha de uma das consultas não pode virar "produto sem indicadores": o painel | `src/hooks/useProductIntelligenceBadges.ts` |
 | só vale quando há selo/valor na tela — e isso vem apenas da inteligência. | `src/hooks/useProductIntelligenceBadges.ts` |
 | Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
-| Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
-| falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
-| … +586 linhas — lista completa em `context.json` | |
+| … +588 linhas — lista completa em `context.json` | |

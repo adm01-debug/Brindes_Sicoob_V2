@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 439,
+ "total": 440,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1531,6 +1531,29 @@
     "src/components/products/ZoomableGallery.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/quotes/QuoteDiscountApprovalActions.tsx",
+   "hooks_exportados": [
+    "useCanRespondDiscountApproval"
+   ],
+   "linhas": 87,
+   "dominio": "components/quotes",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useDiscountApproval",
+    "useRBAC",
+    "useRespondController",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/QuoteViewPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/search/GlobalSearch.tsx",
@@ -6024,13 +6047,14 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/admin/DiscountManagementPanel.tsx",
+    "src/components/quotes/QuoteDiscountApprovalActions.tsx",
     "src/hooks/useQuoteBuilderState.ts",
     "src/pages/QuoteViewPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useDropboxFiles.ts",
@@ -8934,11 +8958,12 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
     "src/components/kit-builder/KitBuilderHeader.tsx",
     "src/components/layout/sidebar/SidebarNavGroup.tsx",
+    "src/components/quotes/QuoteDiscountApprovalActions.tsx",
     "src/components/quotes/QuoteKanbanBoard.tsx",
     "src/hooks/quotes/useQuotes.ts",
     "src/pages/KitBuilderPage.tsx",

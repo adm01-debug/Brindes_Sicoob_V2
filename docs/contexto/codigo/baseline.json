@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f8344617ccb23c50a071a0b1fb8e2cd760641580",
+  "commit": "e7044a55301bc0cb7fbd36a595def32fc4769932",
   "branch": "main",
-  "data_commit": "2026-12-18T02:10:45Z",
+  "data_commit": "2026-12-18T03:27:22Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e7044a5",
+    "data": "2026-12-18",
+    "assunto": "fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)"
+   },
    {
     "sha": "f834461",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "d197a55",
     "data": "2026-12-15",
     "assunto": "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#1078)"
-   },
-   {
-    "sha": "8a40600",
-    "data": "2026-12-15",
-    "assunto": "fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)"
    }
   ],
-  "arquivos_mudados_7d": 782,
+  "arquivos_mudados_7d": 778,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 124
+    "mudancas": 123
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -160,11 +160,11 @@
     "mudancas": 92
    },
    {
-    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
-    "mudancas": 86
+    "pasta": "src/components/quotes",
+    "mudancas": 87
    },
    {
-    "pasta": "src/components/quotes",
+    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 86
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6105,
-  "arquivos_codigo": 3788,
-  "linhas_codigo": 587980,
+  "arquivos_total": 6109,
+  "arquivos_codigo": 3790,
+  "linhas_codigo": 588161,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 137,
   "modulos": 150,
-  "componentes": 1256,
-  "hooks": 439,
+  "componentes": 1257,
+  "hooks": 440,
   "edge_functions": 117,
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1283,
+  "testes": 1284,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1009
+  "docs_md": 1011
  },
  "por_pasta": {
   "docs/execucao": {
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1203,
-   "linhas": 182769
+   "arquivos": 1204,
+   "linhas": 182856
   },
   "src/constants": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59505
+   "linhas": 59510
   },
   "src/routes": {
    "arquivos": 9,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 253,
-   "linhas": 38243
+   "arquivos": 254,
+   "linhas": 38332
   },
   "tests/constants": {
    "arquivos": 1,
