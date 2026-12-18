@@ -50,13 +50,75 @@ function isSelectedInfo(value: unknown): value is SelectedCompanyInfo & Selected
 
 type QuoteBuilderState = ReturnType<typeof useQuoteBuilderState>;
 
-function restoreQuoteDraft(state: QuoteBuilderState, data: Record<string, unknown>) {
-  state.setClientId(typeof data.clientId === "string" ? data.clientId : "");
-  state.setValidUntil(typeof data.validUntil === "string" ? data.validUntil : format(addDays(new Date(), 30), "yyyy-MM-dd"));
+/** Campos do rascunho local. Tem que casar com `restoreQuoteDraft` (PR #112). */
+export function montarRascunhoDoOrcamento(state: QuoteBuilderState) {
+  return {
+    clientId: state.clientId,
+    contactId: state.contactId,
+    companyInfo: state.companyInfo,
+    contactInfo: state.contactInfo,
+    validityDays: state.validityDays,
+    validUntil: state.validUntil,
+    discountType: state.discountType,
+    discountValue: state.discountValue,
+    negotiationMarkup: state.negotiationMarkup,
+    notes: state.notes,
+    internalNotes: state.internalNotes,
+    campaignId: state.campaignId,
+    paymentTerms: state.paymentTerms,
+    deliveryMode: state.deliveryMode,
+    deliveryDate: state.deliveryDate,
+    deliveryTime: state.deliveryTime,
+    shippingType: state.shippingType,
+    shippingCost: state.shippingCost,
+    taxesIncluded: state.taxesIncluded,
+    taxesPending: state.taxesPending,
+    items: state.items,
+    tags: state.tags,
+  };
+}
+
+function texto(value: unknown, padrao = ""): string {
+  return typeof value === "string" ? value : padrao;
+}
+
+function numero(value: unknown, padrao = 0): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : padrao;
+}
+
+/**
+ * PR #112: o rascunho guardava 8 campos e restaurava os mesmos 8, mas a tela tem
+ * 22 — contato, empresa, validade em dias, markup de negociação, condição de
+ * pagamento, entrega, frete e impostos ficavam de fora. O toast dizia "Rascunho
+ * restaurado!" do mesmo jeito, então o vendedor reabria achando que tinha tudo e
+ * refazia as condições comerciais sem perceber.
+ */
+export function restoreQuoteDraft(state: QuoteBuilderState, data: Record<string, unknown>) {
+  state.setClientId(texto(data.clientId));
+  state.setContactId(texto(data.contactId));
+  state.setCompanyInfo(isSelectedInfo(data.companyInfo) ? data.companyInfo : null);
+  state.setContactInfo(isSelectedInfo(data.contactInfo) ? data.contactInfo : null);
+  state.setValidityDays(texto(data.validityDays, "7"));
+  state.setValidUntil(texto(data.validUntil, format(addDays(new Date(), 30), "yyyy-MM-dd")));
   state.setDiscountType(data.discountType === "amount" ? "amount" : "percent");
-  state.setDiscountValue(typeof data.discountValue === "number" ? data.discountValue : 0);
-  state.setNotes(typeof data.notes === "string" ? data.notes : "");
-  state.setInternalNotes(typeof data.internalNotes === "string" ? data.internalNotes : "");
+  state.setDiscountValue(numero(data.discountValue));
+  state.setNegotiationMarkup(numero(data.negotiationMarkup));
+  state.setNotes(texto(data.notes));
+  state.setInternalNotes(texto(data.internalNotes));
+  state.setCampaignId(texto(data.campaignId));
+  state.setPaymentTerms(texto(data.paymentTerms));
+  state.setDeliveryMode(data.deliveryMode === "data" ? "data" : "prazo");
+  // O rascunho vai para o localStorage em JSON: a data volta como string ISO.
+  state.setDeliveryDate(
+    typeof data.deliveryDate === "string" && !Number.isNaN(Date.parse(data.deliveryDate))
+      ? new Date(data.deliveryDate)
+      : undefined,
+  );
+  state.setDeliveryTime(texto(data.deliveryTime));
+  state.setShippingType(texto(data.shippingType));
+  state.setShippingCost(numero(data.shippingCost));
+  state.setTaxesIncluded(texto(data.taxesIncluded));
+  state.setTaxesPending(texto(data.taxesPending));
   state.setItems(Array.isArray(data.items) ? data.items as QuoteBuilderState["items"] : []);
   state.setTags(Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === "string") : []);
   toast.success("Rascunho restaurado!");
@@ -170,16 +232,7 @@ export default function QuoteBuilderPage() {
   const [aiRecommendationsOpen, setAIRecommendationsOpen] = useState(false);
   // Sair sem salvar descarta também o rascunho local: senão a edição recusada
   // volta sozinha na próxima vez que o orçamento abrir.
-  const dadosDoRascunho = {
-    clientId: state.clientId,
-    validUntil: state.validUntil,
-    discountType: state.discountType,
-    discountValue: state.discountValue,
-    notes: state.notes,
-    internalNotes: state.internalNotes,
-    items: state.items,
-    tags: state.tags,
-  };
+  const dadosDoRascunho = montarRascunhoDoOrcamento(state);
   const descartarRascunhoLocal = useDescartarRascunhoAoDesmontar(() =>
     limparRascunhoDoOrcamento({
       scopeId: state.draftScopeId,
