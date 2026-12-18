@@ -3460,6 +3460,7 @@
     "useKitVariants",
     "useKitWizardShortcuts",
     "useLegacyFavoritesMigration",
+    "useLinkedOrder",
     "useLivePricePreview",
     "useLogoColorAnalysis",
     "useLogoDrag",
@@ -4309,6 +4310,7 @@
     "useKitVariants",
     "useKitWizardShortcuts",
     "useLegacyFavoritesMigration",
+    "useLinkedOrder",
     "useLivePricePreview",
     "useLogoColorAnalysis",
     "useLogoDrag",
@@ -6204,13 +6206,13 @@
   },
   {
    "modulo": "components/quotes",
-   "arquivos": 77,
+   "arquivos": 78,
    "testes": 0,
-   "linhas": 10226,
+   "linhas": 10280,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 75,
+   "componentes": 76,
    "hooks_locais": [
     "useAIRecommendations",
     "useAuth",
@@ -6224,6 +6226,7 @@
     "useCustomizationPriceV2",
     "useDiscountApproval",
     "useExternalVariantStock",
+    "useLinkedOrder",
     "useOrderActions",
     "useOrderDetail",
     "useOrders",
@@ -6253,7 +6256,8 @@
     "useUserRoles"
    ],
    "hooks_definidos": [
-    "useCanRespondDiscountApproval"
+    "useCanRespondDiscountApproval",
+    "useLinkedOrder"
    ],
    "edges": [
     "crm-db-bridge",
@@ -7920,7 +7924,7 @@
    "modulo": "hooks",
    "arquivos": 232,
    "testes": 0,
-   "linhas": 38797,
+   "linhas": 38833,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11369,6 +11373,7 @@
     "useKitVariants",
     "useKitWizardShortcuts",
     "useLegacyFavoritesMigration",
+    "useLinkedOrder",
     "useLivePricePreview",
     "useLogoColorAnalysis",
     "useLogoDrag",
@@ -12924,7 +12929,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21572,
+   "linhas": 21574,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",
@@ -13267,6 +13272,7 @@
     "useKitVariants",
     "useKitWizardShortcuts",
     "useLegacyFavoritesMigration",
+    "useLinkedOrder",
     "useLivePricePreview",
     "useLogisticsTracking",
     "useLogoColorAnalysis",
@@ -16629,6 +16635,7 @@
     "useKitVariants",
     "useKitWizardShortcuts",
     "useLegacyFavoritesMigration",
+    "useLinkedOrder",
     "useLivePricePreview",
     "useLoginAttemptStats",
     "useLoginAttempts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b171d64da` · branch `main` · 2026-12-18 06:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f3b831de7` · branch `main` · 2026-12-18 06:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1442,7 +1442,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `conflict` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
 | `status` | `connecting` | compara | `src/hooks/useVoiceAgent.ts` |
 | `status` | `consolidated` | compara, escreve | `src/components/orders/ConsolidationHistoryColumn.tsx`<br>`src/services/quoteConsolidationService.ts` |
-| `status` | `converted` | compara, filtra | `src/components/quote/MarginInsightBadge.tsx`<br>`src/components/quotes/QuoteCard.tsx`<br>`src/components/quotes/QuoteRowQuickActions.tsx`<br>`src/hooks/useQuoteFunnel.ts`<br>`supabase/functions/expert-chat/index.ts` |
+| `status` | `converted` | compara, filtra | `src/components/quote/MarginInsightBadge.tsx`<br>`src/components/quotes/ConvertedQuoteNotice.tsx`<br>`src/components/quotes/QuoteCard.tsx`<br>`src/components/quotes/QuoteRowQuickActions.tsx`<br>`src/hooks/useQuoteFunnel.ts`<br>… +1 |
 | `status` | `crit` | compara | `src/components/admin/telemetry/PlatformFailureCards.tsx` |
 | `status` | `critical` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/components/sicoob/orders/SLABadge.tsx`<br>`src/pages/sicoob/orders/OrdersKanbanPage.tsx`<br>`src/types/stock.ts` |
 | `status` | `current` | compara | `src/components/mockup/GeneratingOverlay.tsx`<br>`src/components/orders/MultiLevelTracker.tsx`<br>`src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
@@ -3082,6 +3082,10 @@ _nenhum item encontrado_
 - **calculateTotal(template: QuoteTemplate)** — `src/components/quotes/AdminTemplatesManager.tsx`
   ```
   const itemsTotal = (template.items_data ?? []).reduce((sum, item) => { const personalizationCost = item.personalizations?.reduce( (personalizationSum, personalization) => personalizationSum + (personalization.unitCost || 0) * item.quantity + (personalization.setupCost || 0), 0) || 0; return sum + item.quantity * item.unitPrice + personalizationCost; }, 0); const discountPercent = template.discount_percent ?? 0; const discountAmount = template.discount_amount ?? 0; return itemsTotal - (discountPe …
+  ```
+- **ConvertedQuoteNotice({ quoteId, status }: ConvertedQuoteNoticeProps)** — `src/components/quotes/ConvertedQuoteNotice.tsx`
+  ```
+  const navigate = useNavigate(); const order = useLinkedOrder(status === "converted" ? quoteId : ""); if (status !== "converted") return null; return ( <Alert data-testid="converted-quote-notice"> <Lock className="h-4 w-4" /> <AlertTitle>Orçamento convertido em pedido</AlertTitle> <AlertDescription className="space-y-2"> <p> Este orçamento está em modo somente leitura. Para alterações, edite o pedido vinculado. </p> {order && ( <Button variant="outline" size="sm" onClick={() => navigate(`/pedidos …
   ```
 - **generate()** — `src/components/quotes/QuoteApprovalLinkCard.tsx`
   ```
@@ -6220,7 +6224,7 @@ _nenhum item encontrado_
 | Não foi possível remover | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| … +1230 linhas — lista completa em `context.json` | |
+| … +1231 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6336,7 +6340,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9163 testes em 1061 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9171 testes em 1063 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6640,7 +6644,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
 | `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
-| … +761 linhas — lista completa em `context.json` | | |
+| … +763 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

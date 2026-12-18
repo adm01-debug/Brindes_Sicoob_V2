@@ -6,13 +6,13 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1064)",
+   "src/components (1065)",
    "src/pages (180)",
    "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (326)",
-   "src/components (69)",
+   "src/components (70)",
    "src/pages (25)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1003)",
+   "tests/ (1005)",
    "e2e/ (158)",
    "outro (67)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1257)"
+  ".tsx (1258)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)",
+   "fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)",
+   "docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)",
    "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)",
-   "docs(pendencias): 4 fichas e 2 docs de agente diziam coisa que a main já não confirma (#1119)",
-   "fix(quotes): painel de historico do orcamento volta a ter estado de erro (#1116)",
-   "fix(quotes): rascunho do orcamento guarda os 22 campos e troca de orcamento reseta (#1117)",
-   "fix(favoritos): chave de cache carrega o dono e para de vazar entre contas (#1113)"
+   "docs(pendencias): 4 fichas e 2 docs de agente diziam coisa que a main já não confirma (#1119)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -6889,6 +6889,11 @@
    "src/lib/crm-db.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/quotes/ConvertedQuoteNotice.tsx": [
+   "src/components/quotes/QuoteOrderBadge.tsx",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx"
+  ],
   "src/components/quotes/DraggableQuoteItems.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -11472,6 +11477,7 @@
    "src/components/pdf/ProposalHtmlTemplate.tsx",
    "src/components/pdf/proposal/ProposalTaxes.tsx",
    "src/components/presentation/PresentationMode.tsx",
+   "src/components/quotes/ConvertedQuoteNotice.tsx",
    "src/components/quotes/PdfGenerationDialog.tsx",
    "src/components/quotes/QuoteAccessLogCard.tsx",
    "src/components/quotes/QuoteApprovalLinkCard.tsx",
@@ -11484,6 +11490,7 @@
    "src/components/quotes/QuoteItemsTable.tsx",
    "src/components/quotes/QuoteMobileActionBar.tsx",
    "src/components/quotes/QuoteNextActionBanner.tsx",
+   "src/components/quotes/QuoteOrderBadge.tsx",
    "src/components/quotes/QuoteSingularApprovalActions.tsx",
    "src/components/quotes/QuoteSingularRequestButton.tsx",
    "src/components/quotes/QuoteStatusTimeline.tsx",

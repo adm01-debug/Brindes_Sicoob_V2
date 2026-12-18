@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3b171d64da0e8185e75c27da314c916b90af3b59",
+  "commit": "6f3b831de72734686ef1686e744dc9f0507ba133",
   "branch": "main",
-  "data_commit": "2026-12-18T05:47:29Z",
+  "data_commit": "2026-12-18T06:30:50Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f3b831",
+    "data": "2026-12-18",
+    "assunto": "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)"
+   },
+   {
+    "sha": "b9306f6",
+    "data": "2026-12-18",
+    "assunto": "fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)"
+   },
+   {
+    "sha": "9d8c1be",
+    "data": "2026-12-18",
+    "assunto": "docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)"
+   },
    {
     "sha": "3b171d6",
     "data": "2026-12-18",
@@ -116,24 +131,9 @@
     "sha": "ac8f363",
     "data": "2026-12-16",
     "assunto": "chore(deps)(deps): bump @elevenlabs/react (#1089)"
-   },
-   {
-    "sha": "4efb71d",
-    "data": "2026-12-16",
-    "assunto": "chore(deps)(deps-dev): bump postcss (#1090)"
-   },
-   {
-    "sha": "abbbdb1",
-    "data": "2026-12-16",
-    "assunto": "chore(ci): bump the codeql-action group with 3 updates (#1091)"
-   },
-   {
-    "sha": "1b25678",
-    "data": "2026-12-16",
-    "assunto": "chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)"
    }
   ],
-  "arquivos_mudados_7d": 800,
+  "arquivos_mudados_7d": 806,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 107
+    "mudancas": 105
    },
    {
     "pasta": "src/components/products",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 88
+    "mudancas": 90
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -176,11 +176,11 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/components/mockup",
-    "mudancas": 44
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 43
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "pasta": "src/components/mockup",
     "mudancas": 43
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": ".github/workflows/e2e.yml",
     "mudancas": 5
    },
@@ -292,20 +296,16 @@
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 9
    },
    {
     "autor": "github-actions[bot]",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6121,
-  "arquivos_codigo": 3797,
-  "linhas_codigo": 589246,
+  "arquivos_total": 6125,
+  "arquivos_codigo": 3800,
+  "linhas_codigo": 589491,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 137,
   "modulos": 150,
-  "componentes": 1257,
-  "hooks": 440,
+  "componentes": 1258,
+  "hooks": 441,
   "edge_functions": 117,
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1291,
+  "testes": 1293,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1016
+  "docs_md": 1017
  },
  "por_pasta": {
   "docs/execucao": {
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1204,
-   "linhas": 182873
+   "arquivos": 1205,
+   "linhas": 182927
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 352,
-   "linhas": 53684
+   "linhas": 53720
   },
   "src/integrations": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59615
+   "linhas": 59617
   },
   "src/routes": {
    "arquivos": 9,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 255,
-   "linhas": 38402
+   "arquivos": 257,
+   "linhas": 38555
   },
   "tests/constants": {
    "arquivos": 1,

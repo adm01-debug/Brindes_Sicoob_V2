@@ -8192,6 +8192,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
+    "useLinkedOrder",
     "useOrganization",
     "useProductPrintAreasV2",
     "useQuoteApproval",
@@ -9283,6 +9284,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
+    "useLinkedOrder",
     "useOrganization",
     "useProductPrintAreasV2",
     "useQuoteApproval",
@@ -10081,6 +10083,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
+    "useLinkedOrder",
     "useOrganization",
     "useProductPrintAreasV2",
     "useQuoteApproval",
@@ -10177,6 +10180,7 @@
     "useFullscreen",
     "useId",
     "useKeyboardNavigation",
+    "useLinkedOrder",
     "useLoadedQuote",
     "useLoadedQuoteHistory",
     "useMemo",
@@ -10228,6 +10232,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDiscountApproval",
+    "useLinkedOrder",
     "useOrderActions",
     "useOrderDetail",
     "useOrders",
@@ -10326,6 +10331,7 @@
    "papeis": [
     "admin",
     "alert",
+    "button",
     "dev",
     "dialog",
     "manager",
@@ -10333,7 +10339,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,
@@ -10558,6 +10564,7 @@
     "useFullscreen",
     "useId",
     "useKeyboardNavigation",
+    "useLinkedOrder",
     "useLoadedQuote",
     "useLoadedQuoteHistory",
     "useMemo",
@@ -10609,6 +10616,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDiscountApproval",
+    "useLinkedOrder",
     "useOrderActions",
     "useOrderDetail",
     "useOrders",
@@ -10707,6 +10715,7 @@
    "papeis": [
     "admin",
     "alert",
+    "button",
     "dev",
     "dialog",
     "manager",
@@ -10714,7 +10723,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,
@@ -11069,6 +11078,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
+    "useLinkedOrder",
     "useOrganization",
     "useProductPrintAreasV2",
     "useQuoteApproval",

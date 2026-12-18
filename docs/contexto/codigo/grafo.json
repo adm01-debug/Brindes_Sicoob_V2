@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2507,
- "arestas": 10387,
+ "nos": 2508,
+ "arestas": 10392,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 708
+   "importado_por": 709
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 54
+   "importado_por": 55
   },
   {
    "arquivo": "src/lib/kit-builder/index.ts",

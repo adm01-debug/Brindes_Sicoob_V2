@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3b171d64da0e8185e75c27da314c916b90af3b59",
+  "sha": "6f3b831de72734686ef1686e744dc9f0507ba133",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 06:28 UTC",
-  "files_total": 6122,
-  "code_files": 4582,
-  "code_lines": 669716
+  "generated_at": "2026-12-18 06:45 UTC",
+  "files_total": 6126,
+  "code_files": 4585,
+  "code_lines": 669961
  },
  "version": "1.3.2",
- "facts_hash": "032303c576e5be8a",
+ "facts_hash": "68554a3b78c39bbd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1820,
-   ".tsx": 1692,
+   ".tsx": 1695,
    ".sql": 837,
    ".mjs": 190,
    ".py": 78,
@@ -65793,7 +65793,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 184
+    "deps_count": 186
    },
    {
     "path": "",
@@ -72186,7 +72186,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1460,
+  "components_count": 1463,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -72443,6 +72443,10 @@
    {
     "name": "useCanRespondDiscountApproval",
     "file": "src/components/quotes/QuoteDiscountApprovalActions.tsx"
+   },
+   {
+    "name": "useLinkedOrder",
+    "file": "src/components/quotes/QuoteOrderBadge.tsx"
    },
    {
     "name": "useGlobalSearch",
@@ -75352,8 +75356,8 @@
   },
   {
    "module": "src/components",
-   "files": 1204,
-   "lines": 182873,
+   "files": 1205,
+   "lines": 182927,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75707,7 +75711,7 @@
   {
    "module": "src/hooks",
    "files": 352,
-   "lines": 53684,
+   "lines": 53720,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76181,7 +76185,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59615,
+   "lines": 59617,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77261,8 +77265,8 @@
   },
   {
    "module": "tests",
-   "files": 1027,
-   "lines": 123448,
+   "files": 1029,
+   "lines": 123601,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -79237,6 +79241,7 @@
      "src/hooks/useKitCollaboration.ts",
      "src/hooks/useQuoteAccessLog.ts",
      "src/hooks/useQuoteComments.ts",
+     "src/hooks/useQuoteHistory.ts",
      "src/hooks/useSalesHistory.ts",
      "src/hooks/useScheduledReports.ts",
      "src/hooks/useSimulatorPreferences.ts",
@@ -89794,6 +89799,10 @@
    {
     "file": "src/components/quotes/AdminTemplatesManager.tsx",
     "msg": "Erro ao clonar template"
+   },
+   {
+    "file": "src/components/quotes/ConvertedQuoteNotice.tsx",
+    "msg": ";\nimport { Button } from "
    },
    {
     "file": "src/components/quotes/PdfGenerationDialog.tsx",
@@ -115956,6 +115965,18 @@
     "kind": "filtra"
    },
    {
+    "file": "src/components/quotes/ConvertedQuoteNotice.tsx",
+    "field": "status",
+    "value": "converted",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quotes/ConvertedQuoteNotice.tsx",
+    "field": "status",
+    "value": "converted",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/quotes/PdfGenerationDialog.tsx",
     "field": "stage",
     "value": "preview",
@@ -127488,6 +127509,12 @@
     "name": "calculateTotal",
     "params": "template: QuoteTemplate",
     "body": "const itemsTotal = (template.items_data ?? []).reduce((sum, item) => { const personalizationCost = item.personalizations?.reduce( (personalizationSum, personalization) => personalizationSum + (personalization.unitCost || 0) * item.quantity + (personalization.setupCost || 0), 0) || 0; return sum + item.quantity * item.unitPrice + personalizationCost; }, 0); const discountPercent = template.discount_percent ?? 0; const discountAmount = template.discount_amount ?? 0; return itemsTotal - (discountPe …"
+   },
+   {
+    "file": "src/components/quotes/ConvertedQuoteNotice.tsx",
+    "name": "ConvertedQuoteNotice",
+    "params": "{ quoteId, status }: ConvertedQuoteNoticeProps",
+    "body": "const navigate = useNavigate(); const order = useLinkedOrder(status === \"converted\" ? quoteId : \"\"); if (status !== \"converted\") return null; return ( <Alert data-testid=\"converted-quote-notice\"> <Lock className=\"h-4 w-4\" /> <AlertTitle>Orçamento convertido em pedido</AlertTitle> <AlertDescription className=\"space-y-2\"> <p> Este orçamento está em modo somente leitura. Para alterações, edite o pedido vinculado. </p> {order && ( <Button variant=\"outline\" size=\"sm\" onClick={() => navigate(`/pedidos …"
    },
    {
     "file": "src/components/quotes/QuoteApprovalLinkCard.tsx",
@@ -144590,6 +144617,18 @@
     "name": "renders with selected company"
    },
    {
+    "file": "tests/components/quotes/ConvertedQuoteNotice.test.tsx",
+    "name": "ConvertedQuoteNotice"
+   },
+   {
+    "file": "tests/components/quotes/ConvertedQuoteNotice.test.tsx",
+    "name": "explica a trava e oferece o pedido vinculado quando o orcamento foi convertido"
+   },
+   {
+    "file": "tests/components/quotes/ConvertedQuoteNotice.test.tsx",
+    "name": "nao aparece em orcamento que ainda nao virou pedido"
+   },
+   {
     "file": "tests/components/quotes/QuoteAIRecommendationsDialog.test.tsx",
     "name": "QuoteAIRecommendationsDialog"
    },
@@ -144716,6 +144755,26 @@
    {
     "file": "tests/components/quotes/QuoteDiscountApprovalActions.test.tsx",
     "name": "nao avisa a tela quando a RPC recusa a decisao"
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
+    "name": "QuoteHistoryPanel — autor da alteração"
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
+    "name": "mostra o nome de cada autor na linha do tempo"
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
+    "name": "cai para "
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
+    "name": "falha ao resolver o nome não vira tela de erro: o histórico continua na tela"
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
+    "name": "não consulta perfis quando o histórico está vazio"
    },
    {
     "file": "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
@@ -193455,6 +193514,7 @@
       "escreve:supabase/functions/system-healthcheck/index.ts"
      ],
      "converted": [
+      "compara:src/components/quotes/ConvertedQuoteNotice.tsx",
       "compara:src/components/quotes/QuoteCard.tsx",
       "compara:src/components/quotes/QuoteRowQuickActions.tsx",
       "compara:src/hooks/useQuoteFunnel.ts",
@@ -238136,6 +238196,39 @@
     "queryKey: [\"quote-company-contacts\", companyId], queryFn: () => fetchContacts(companyId), enabled: Boolean(companyId), staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/components/quotes/ConvertedQuoteNotice.tsx": {
+   "path": "src/components/quotes/ConvertedQuoteNotice.tsx",
+   "lines": 49,
+   "exports": [
+    "function ConvertedQuoteNotice"
+   ],
+   "navigates": [
+    "/pedidos/"
+   ],
+   "errors": [
+    ";\nimport { Button } from "
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "converted",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "converted",
+     "kind": "compara"
+    }
+   ],
+   "doc": "ConvertedQuoteNotice — avisa que o orçamento virou pedido e por isso não aceita mais alteração, com atalho para o pedido vinculado. Recuperado de `src/pages/QuoteDetailPage.tsx`, apagada pela #499: a tela roteada (`QuoteViewPage`) herdou a trava de edição (`EDITABLE_QUOTE_STATUSES` em `src/lib/quote …",
+   "calc_fns": [
+    {
+     "name": "ConvertedQuoteNotice",
+     "params": "{ quoteId, status }: ConvertedQuoteNoticeProps",
+     "body": "const navigate = useNavigate(); const order = useLinkedOrder(status === \"converted\" ? quoteId : \"\"); if (status !== \"converted\") return null; return ( <Alert data-testid=\"converted-quote-notice\"> <Lock className=\"h-4 w-4\" /> <AlertTitle>Orçamento convertido em pedido</AlertTitle> <AlertDescription className=\"space-y-2\"> <p> Este orçamento está em modo somente leitura. Para alterações, edite o pedido vinculado. </p> {order && ( <Button variant=\"outline\" size=\"sm\" onClick={() => navigate(`/pedidos …"
+    }
+   ]
+  },
   "src/components/quotes/DraggableQuoteItems.tsx": {
    "path": "src/components/quotes/DraggableQuoteItems.tsx",
    "lines": 542,
@@ -238615,7 +238708,7 @@
   },
   "src/components/quotes/QuoteHistoryPanel.tsx": {
    "path": "src/components/quotes/QuoteHistoryPanel.tsx",
-   "lines": 206,
+   "lines": 211,
    "exports": [
     "function QuoteHistoryPanel"
    ],
@@ -238828,6 +238921,7 @@
    "path": "src/components/quotes/QuoteOrderBadge.tsx",
    "lines": 77,
    "exports": [
+    "function useLinkedOrder",
     "function QuoteOrderBadge"
    ],
    "tables": [
@@ -238851,6 +238945,9 @@
     "* Quando true, mostra apenas se houver pedido (silencia loading). */"
    ],
    "doc": "QuoteOrderBadge — badge clicável que indica que o orçamento foi convertido em pedido. Navega para /pedidos/:id ao clicar.",
+   "hooks": [
+    "useLinkedOrder"
+   ],
    "pagination": [
     "1"
    ]
@@ -249908,18 +250005,26 @@
   },
   "src/hooks/useQuoteHistory.ts": {
    "path": "src/hooks/useQuoteHistory.ts",
-   "lines": 158,
+   "lines": 194,
    "exports": [
     "interface QuoteHistoryEntry",
     "function useQuoteHistory"
    ],
    "tables": [
     {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
      "table": "quote_history",
      "op": "select"
     }
    ],
    "table_cols": {
+    "profiles": [
+     "full_name",
+     "user_id"
+    ],
     "quote_history": [
      "quote_id"
     ]
@@ -263306,7 +263411,7 @@
   },
   "src/pages/QuoteViewPage.tsx": {
    "path": "src/pages/QuoteViewPage.tsx",
-   "lines": 200,
+   "lines": 202,
    "exports": [
     "function QuoteViewPage"
    ],
@@ -294492,6 +294597,16 @@
     "renders with selected company"
    ]
   },
+  "tests/components/quotes/ConvertedQuoteNotice.test.tsx": {
+   "path": "tests/components/quotes/ConvertedQuoteNotice.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "ConvertedQuoteNotice",
+    "explica a trava e oferece o pedido vinculado quando o orcamento foi convertido",
+    "nao aparece em orcamento que ainda nao virou pedido"
+   ]
+  },
   "tests/components/quotes/QuoteAIRecommendationsDialog.test.tsx": {
    "path": "tests/components/quotes/QuoteAIRecommendationsDialog.test.tsx",
    "lines": 101,
@@ -294572,6 +294687,22 @@
     "aprova o desconto pela propria tela do orcamento",
     "exige motivo para reprovar e envia o motivo digitado",
     "nao avisa a tela quando a RPC recusa a decisao"
+   ]
+  },
+  "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx": {
+   "path": "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it("
+   ],
+   "doc": "FE-001 / triagem de apagados: `QuoteHistoryTimeline.tsx` (apagado por `bbef329e3`) mostrava QUEM fez cada alteração; o `QuoteHistoryPanel` que o substituiu mostrava o que mudou e quando, e nunca por quem — `user_id` vinha no `select('*')` e morria no hook. Em orçamento tocado por mais de uma pessoa …",
+   "tests": [
+    "QuoteHistoryPanel — autor da alteração",
+    "mostra o nome de cada autor na linha do tempo",
+    "cai para ",
+    "falha ao resolver o nome não vira tela de erro: o histórico continua na tela",
+    "não consulta perfis quando o histórico está vazio"
    ]
   },
   "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx": {
@@ -308781,10 +308912,44 @@
   }
  },
  "git": {
-  "sha": "3b171d64da0e8185e75c27da314c916b90af3b59",
+  "sha": "6f3b831de72734686ef1686e744dc9f0507ba133",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6f3b831",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)",
+    "files": [
+     "src/components/quotes/QuoteHistoryPanel.tsx",
+     "src/hooks/useQuoteHistory.ts",
+     "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx"
+    ]
+   },
+   {
+    "sha": "b9306f6",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)",
+    "files": [
+     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
+     "src/components/quotes/ConvertedQuoteNotice.tsx",
+     "src/components/quotes/QuoteOrderBadge.tsx",
+     "src/pages/QuoteViewPage.tsx",
+     "tests/components/quotes/ConvertedQuoteNotice.test.tsx"
+    ]
+   },
+   {
+    "sha": "9d8c1be",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)",
+    "files": [
+     "docs/RECUPERACAO/README.md",
+     "docs/RECUPERACAO/veredito-41-prs-sem-registro-2026-12-18.md"
+    ]
+   },
    {
     "sha": "3b171d6",
     "date": "2026-12-18",
@@ -309086,42 +309251,9 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "c1a4b20",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)",
-    "files": [
-     "src/pages/sicoob/GestorApprovalsPage.tsx",
-     "src/services/sicoob/approvalService.ts",
-     "tests/services/sicoobApprovalBatch.test.ts"
-    ]
-   },
-   {
-    "sha": "7fee813",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): SIC-060, SIC-031, ADM-34, VAR-221 e FE-001 provadas resolvidas (#1087)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "5fb22d8",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "test(e2e): repor o cenario de token publico invalido na aprovacao (VAR-160) (#1088)",
-    "files": [
-     "e2e/routes/public/approve.spec.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    5
-   ],
    [
     "package.json",
     4
@@ -309129,6 +309261,14 @@
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    4
+   ],
+   [
+    "src/pages/QuoteViewPage.tsx",
+    3
    ],
    [
     ".github/workflows/sicoob-ci.yml",
@@ -309139,11 +309279,15 @@
     3
    ],
    [
-    "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
+    "src/components/quotes/QuoteHistoryPanel.tsx",
     2
    ],
    [
-    "src/pages/QuoteViewPage.tsx",
+    "src/hooks/useQuoteHistory.ts",
+    2
+   ],
+   [
+    "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
     2
    ],
    [
@@ -309163,39 +309307,31 @@
     2
    ],
    [
-    "docs/pendencias/PLC-47-telas-de-cadastro-e-edi-o-de-cat-logo-gravam-no-.md",
+    "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
     1
    ],
    [
-    "src/hooks/useProductRegistration.ts",
+    "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
     1
    ],
    [
-    "src/pages/ProductRegistrationPage.tsx",
+    "src/components/quotes/ConvertedQuoteNotice.tsx",
     1
    ],
    [
-    "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
+    "src/components/quotes/QuoteOrderBadge.tsx",
     1
    ],
    [
-    "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
+    "tests/components/quotes/ConvertedQuoteNotice.test.tsx",
     1
    ],
    [
-    "AGENTS.md",
+    "docs/RECUPERACAO/README.md",
     1
    ],
    [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-01-gest-o-de-cat-logo-admin-produtos-fornecedores-g.md",
-    1
-   ],
-   [
-    "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
+    "docs/RECUPERACAO/veredito-41-prs-sem-registro-2026-12-18.md",
     1
    ]
   ]
