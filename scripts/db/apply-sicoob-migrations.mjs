@@ -1053,6 +1053,10 @@ const TARGETS = [
     sha256: "981a89855744cabf9d465c80a95eb67a4d3462e5272b4aae3830c95ba7d494f1",
   },
   {
+    file: "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
+    sha256: "caedeace52486bbda75ae11bbba290a05f5004df0547ad6efda92b4d199c14a4",
+  },
+  {
     file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
     sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
   },
