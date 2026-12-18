@@ -52,9 +52,13 @@ function historyRpcParams(
 export function useQuoteHistory() {
   const [history, setHistory] = useState<QuoteHistoryEntry[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  // PR #187: a falha era engolida (só `console.error` + `[]`), então quem
+  // consome não conseguia distinguir "sem histórico" de "não deu para carregar".
+  const [isError, setIsError] = useState(false);
 
   const fetchHistory = async (quoteId: string): Promise<QuoteHistoryEntry[]> => {
     setIsLoading(true);
+    setIsError(false);
     try {
       const { data, error } = await supabase
         .from("quote_history")
@@ -69,6 +73,7 @@ export function useQuoteHistory() {
       return entries;
     } catch (err) {
       console.error("Error fetching history:", err);
+      setIsError(true);
       return [];
     } finally {
       setIsLoading(false);
@@ -137,6 +142,7 @@ export function useQuoteHistory() {
   return {
     history,
     isLoading,
+    isError,
     fetchHistory,
     addHistoryEntry,
     logQuoteCreated,
