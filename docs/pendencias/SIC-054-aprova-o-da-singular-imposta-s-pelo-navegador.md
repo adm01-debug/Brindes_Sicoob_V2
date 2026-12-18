@@ -6,40 +6,92 @@
 
 ## Estado real conferido
 
-PARCIAL (gate de status server-side; aprovacao da Singular NAO e obrigatoria por RPC).
+Reconferido em 18/12/2026 contra produção (`cfmzkthhgliqelozlmwu`, leitura). **As duas metades que esta
+ficha pedia já estavam feitas** — a ficha é que estava desatualizada:
 
-- Convers?o quote?pedido: `convert_quote_to_sicoob_order` (migration `20260922224500` e wrapper `20261013120512`) exige `v_quote.status IN ('approved','approved_singular')` ? "Apenas or?amentos aprovados podem ser convertidos." RPC SECURITY DEFINER; o core ? REVOKE de authenticated (`convert_quote_to_sicoob_order_core_20261013`), s? cham?vel via wrapper com contexto `app.quote_governance_write=true`.
-- Aprova??o server-side: `approve_quote_with_pdf_atomic` valida `p_manager_id IS DISTINCT FROM v_actor_id` (err 42501 ? identidade do aprovador) e `sicoob_actor_can_approve` rejeita self-approval (`NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id`).
-- Transi??o de status: `guard_sicoob_approval_status_transition` (trigger) s? aceita `pending?waiting_approval` via opera??o 'prepare'/'request', `waiting_approval?escalated_to_board` via 'escalate', `?confirmed` via 'confirm'/'approve' ? updates diretos pelo navegador s?o bloqueados (err 42501).
-- `freeze_sicoob_order_while_approval_pending` bloqueia alterar valor/itens de pedido em `waiting_approval`/`escalated_to_board`.
-- Escopo: `sicoob_actor_can_approve` resolve a pol?tica `get_sicoob_order_approval_policy(o.id)` com a Singular do ator ? aprova??o ? ligada ? unidade, n?o ao navegador.
+- **UI — feita.** `src/components/quotes/QuoteSingularApprovalActions.tsx:107,109` já libera
+  `comprador_singular`: `const { isGestorCompras, isCompradorSingular, isDev } = useAuth();` e
+  `if (!(isGestorCompras || isCompradorSingular || isDev) || status !== "pending_singular_approval") return null;`.
+  O texto antigo desta ficha ("restringe a isGestorCompras||isDev") não vale mais.
+- **RPC — feita por outro agente.** `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql`
+  (mergeada pela #1068, na allowlist, aplicada em produção — corpo da função byte a byte igual ao do repo,
+  md5 `f4cb835f8c16521d6dfca50963d13d46`, 3207 bytes). Ela põe o gate em `assert_quote_transition`, por onde
+  passa todo caminho de status (`bulk_update_quote_status_atomic_core_20261013` chama `assert_quote_transition`
+  antes de escrever): orçamento de PA **não vai para `pending` nem `sent`** sem a decisão da Singular, e o
+  `pa_id`/`singular_id` passou a ser herdado do perfil do vendedor no INSERT
+  (`trg_quote_inherit_seller_scope`).
+- A âncora que esta ficha citava (`approve_quote_with_pdf_atomic`, l.675-688) **está obsoleta**: em produção a
+  função tem 1016 caracteres, é só um wrapper de contexto e não cita `can_manage_quote_scope`. Quem valida é
+  `approve_quote_with_pdf_atomic_core_20261013`, e ela exige `status IN ('pending','sent')` — ou seja, depois do
+  gate acima, um orçamento de PA só chega lá vindo de `approved_singular`.
+- `guard_quote_governance_write` (trigger) recusa qualquer mudança de status vinda direto do navegador: só passa
+  com `app.quote_governance_write='true'`, que apenas as RPCs SECURITY DEFINER setam.
 
-Ou seja: um PA n?o converte sem status aprovado. POREM `approve_quote_with_pdf_atomic` (20260927171216_quote_approval_security_hardening.sql:675-688) usa `can_manage_quote_scope`, que tambem autoriza manager/supervisor do mesmo PA (l.771-792) — aprova??o pela Singular (comprador_singular) NAO e obrigatoria. E `QuoteSingularApprovalActions.tsx:107-109` restringe a isGestorCompras||isDev, sem liberar comprador_singular.
+### Resíduo encontrado e corrigido em 18/12/2026
+
+O ramo que concede a decisão da Singular aceitava `v_is_manager`, e `can_manage_quote_scope` (definição em
+produção) autoriza `manager`/`supervisor` cujo perfil aponta para o **mesmo `pa_id` do orçamento**
+(ramo `q.pa_id = (SELECT p.pa_id FROM profiles ...)`). Resultado: a gerência do próprio PA assinava o aval da
+Singular — o dano desta ficha, agora no nível de papel em vez do navegador.
+
+Medido em Postgres descartável (16.15), com os stubs e os 10 cenários de
+`scripts/qa/simular-aval-singular-fora-do-pa.sql`:
+
+| # | Cenário | Função da `main` | Com `20261219030000` |
+|---|---|---|---|
+| 1 | supervisor do próprio PA concede `approved_singular` | **permitido** | recusado |
+| 2 | supervisor do próprio PA rejeita pela Singular | **permitido** | recusado |
+| 3 | admin do próprio PA concede `approved_singular` | **permitido** | recusado |
+| 4 | supervisor da Singular, fora do PA, concede | permitido | permitido |
+| 5 | `comprador_singular` concede | permitido | permitido |
+| 6 | `dev` lotado no PA concede (break-glass) | permitido | permitido |
+| 7 | orçamento sem PA: supervisor concede | permitido | permitido |
+| 8 | vendedor do PA tenta `pending` | recusado | recusado |
+| 9 | vendedor do PA tenta `sent` | recusado | recusado |
+| 10 | ator sem vínculo nenhum | recusado | recusado |
+
+Correção: `supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql` — três inserções
+na função, nada mais muda. Catraca de CI (sem banco):
+`tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts`.
 
 ## O que falta (auditoria)
 
-RPC — obrigar orçamentos de PA a passar pela Singular; UI — liberar a ação a `comprador_singular`.
+1. **Auto-aprovação do próprio vendedor** (achado novo, **não corrigido** aqui). Medido no mesmo Postgres
+   descartável: um vendedor que também tem o papel `comprador_singular` da Singular do orçamento envia o
+   próprio orçamento para `pending_singular_approval` e, em seguida, concede o `approved_singular` dele mesmo —
+   `assert_quote_transition` não tem checagem de identidade nesse ramo. Em pedido isso é barrado por
+   `sicoob_actor_can_approve` (`NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id`);
+   em orçamento não há equivalente. Decidir se o orçamento passa a seguir a mesma política
+   (`get_sicoob_order_approval_policy`) é escolha de negócio: é dono.
+2. A tabela `quotes` está **vazia em produção** (0 linhas, medido em 18/12/2026) — o fluxo ainda não rodou com
+   dado real, então nada precisa ser corrigido retroativamente.
 
 ## Camadas afetadas
 
-- 
+- Banco: `assert_quote_transition`, `can_manage_quote_scope` (leitura), `bulk_update_quote_status_atomic`.
+- Front: `src/components/quotes/QuoteSingularApprovalActions.tsx` (já pronto).
 
 ## Regras de negocio
 
 - ver `docs/agentes/regras-dominio.md`
+- Hierarquia: `admin` e `manager` são aliases legados de `supervisor` (`src/lib/roles.ts:32-36`) — por isso
+  nenhum dos dois é break-glass da recusa nova; só `dev`.
 
 ## Raio de impacto
 
-- 
+- Quem decide pela Singular num orçamento de PA. Continuam podendo decidir: `comprador_singular` e
+  `gestor_compras` da Singular, `manager`/`supervisor` de fora do PA, `admin` de fora do PA e `dev`.
 
 ## Dependencias
 
-- 
+- Nenhuma. A migration depende apenas de `20261218150000` já estar aplicada (está).
 
 ## Criterio de aceite
 
-- 
+- Os 10 cenários de `scripts/qa/simular-aval-singular-fora-do-pa.sql` passando em Postgres descartável.
+- `tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts` verde.
 
 ## Estado final
 
-- PARCIAL (status gate pronto; obrigatoriedade da Singular pendente)
+- PARCIAL — gate de status pronto, obrigatoriedade da Singular pronta e o aval do próprio PA recusado.
+  Resta só a auto-aprovação do próprio vendedor (item 1 acima), que é decisão do dono.
