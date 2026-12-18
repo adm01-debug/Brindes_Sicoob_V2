@@ -158,15 +158,45 @@ function findingDigest(finding) {
   return hash(findingFingerprint(finding));
 }
 
+// PR #187: o redator anterior cobria so `Bearer X` e `(access|service|publishable|
+// api)_key|token = valor`. Passavam sem redacao, entre outros, URL de Postgres com
+// senha (`postgresql://user:senha@host/db`), JWT, `sb_secret_*` e
+// `service_role_key=...` — e este log vai para o Actions de um repositorio PUBLICO
+// (.github/workflows/migration-ledger-drift.yml). Padroes recuperados da PR #187,
+// sem o `\b` que ela usava antes da alternacao de palavras-chave: com ele,
+// `SUPABASE_ACCESS_TOKEN=x` nao casa, porque o `_` antes de `TOKEN` ja e caractere
+// de palavra.
+const PALAVRAS_DE_SEGREDO =
+  'pass(?:word|wd)|secret|token|apikey|authorization|credentials?|set-cookie|cookie' +
+  '|(?:api|access|service|publishable|anon|private|refresh|encryption|signing)[_-]?key' +
+  '|service[_-]?role[_-]?key|session[_-]?(?:id|token)|csrf[_-]?token';
+
+// A ordem importa: cada padrao substitui por um marcador `[...]`, e um padrao
+// seguinte que pare no espaco deixaria a cauda do marcador anterior no texto. Os
+// que engolem mais vem antes, e o ultimo aceita um marcador como valor.
+const REDACOES = [
+  [/Bearer\s+[A-Za-z0-9._~+/-]+=*/gi, 'Bearer [redigido]'],
+  [/Basic\s+[A-Za-z0-9+/]+=*/gi, 'Basic [redigido]'],
+  // URL inteira: credencial embutida (`user:senha@`), query string e path podem
+  // carregar segredo, e nenhum deles e necessario para diagnosticar o gate.
+  [/[a-z][a-z\d+.-]{0,20}:\/\/[^\s"'<>]+/gi, '[URL redigida]'],
+  [/eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[JWT redigido]'],
+  [/sb[_-](?:secret|publishable)[_-][A-Za-z0-9_-]+/gi, '[chave Supabase redigida]'],
+  [/sbp_[A-Za-z0-9]{8,}/gi, '[chave Supabase redigida]'],
+  [
+    new RegExp(
+      `["']?(${PALAVRAS_DE_SEGREDO})["']?(\\s*[:=]\\s*)("[^"]*"|'[^']*'|\\[[^\\]]*\\]|[^\\s,;}"']+)`,
+      'gi',
+    ),
+    '$1$2[redigido]',
+  ],
+];
+
 export function formatLedgerError(error) {
-  const message = error instanceof Error ? error.message : String(error);
-  return message
-    .replace(/Bearer\s+\S+/gi, 'Bearer [redigido]')
-    .replace(
-      /((?:access|service|publishable|api)[_-]?key|token)\s*[:=]\s*[^\s,;]+/gi,
-      '$1=[redigido]',
-    )
-    .slice(0, 240);
+  const bruto = error instanceof Error ? error.message : String(error ?? '');
+  const message = REDACOES.reduce((texto, [padrao, troca]) => texto.replace(padrao, troca), bruto);
+  // Quebra de linha vira espaco: mensagem multilinha escondia o resto no log.
+  return message.replace(/[\r\n\t]+/g, ' ').slice(0, 300);
 }
 
 function normalizeBaselineFindings(baselineFindings) {
