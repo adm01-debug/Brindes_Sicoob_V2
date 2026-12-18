@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (997)",
+   "tests/ (1001)",
    "e2e/ (158)",
    "outro (67)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(sicoob): historico de verba do PA mostra o acrescimo e nao o teto (#1114)",
-   "fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)",
-   "fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)",
-   "docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)",
-   "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)"
+   "fix(quotes): painel de historico do orcamento volta a ter estado de erro (#1116)",
+   "fix(quotes): rascunho do orcamento guarda os 22 campos e troca de orcamento reseta (#1117)",
+   "fix(favoritos): chave de cache carrega o dono e para de vazar entre contas (#1113)",
+   "fix(ci): redator do gate de ledger para de vazar segredo em log publico (#1115)",
+   "fix(sicoob): historico de verba do PA mostra o acrescimo e nao o teto (#1114)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

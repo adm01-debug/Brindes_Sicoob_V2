@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6e8fa0684` · branch `main` · 2026-12-18 05:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `385ba7f28c` · branch `main` · 2026-12-18 05:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3709,19 +3709,19 @@ _nenhum item encontrado_
   ```
 - **applyQuoteClient(quote: Quote, setters: QuoteSetters)** — `src/hooks/quote/useQuoteInitialization.ts`
   ```
-  if (quote.client_name) { setters.setContactInfo({ id: "", name: quote.client_name, email: quote.client_email || undefined, phone: quote.client_phone || undefined, }); } if (quote.client_company) { setters.setCompanyInfo({ id: quote.client_id || "", name: quote.client_company, cnpj: quote.client_cnpj || undefined, ramo_atividade: undefined, }); }
+  setters.setContactInfo( quote.client_name ? { id: "", name: quote.client_name, email: quote.client_email || undefined, phone: quote.client_phone || undefined, } : null, ); setters.setCompanyInfo( quote.client_company ? { id: quote.client_id || "", name: quote.client_company, cnpj: quote.client_cnpj || undefined, ramo_atividade: undefined, } : null, );
   ```
 - **applyQuoteDiscount(quote: Quote, setters: QuoteSetters)** — `src/hooks/quote/useQuoteInitialization.ts`
   ```
-  if (quote.discount_percent && quote.discount_percent > 0) { setters.setDiscountType("percent"); setters.setDiscountValue(quote.discount_percent); return; } if (quote.discount_amount && quote.discount_amount > 0) { setters.setDiscountType("amount"); setters.setDiscountValue(quote.discount_amount); }
+  if (quote.discount_percent && quote.discount_percent > 0) { setters.setDiscountType("percent"); setters.setDiscountValue(quote.discount_percent); return; } if (quote.discount_amount && quote.discount_amount > 0) { setters.setDiscountType("amount"); setters.setDiscountValue(quote.discount_amount); return; } setters.setDiscountType("percent"); setters.setDiscountValue(0);
   ```
 - **applyQuoteConditions(quote: Quote, setters: QuoteSetters)** — `src/hooks/quote/useQuoteInitialization.ts`
   ```
-  if (typeof quote.negotiation_markup_percent === "number") setters.setNegotiationMarkup(quote.negotiation_markup_percent); if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms); if (quote.shipping_type) setters.setShippingType(quote.shipping_type); if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost); setters.setTaxesIncluded(formatTaxList(quote.taxes_included)); setters.setTaxesPending(formatTaxList(quote.taxes_pending)); if (quote.items) setters.setItems(quote.i …
+  setters.setNegotiationMarkup( typeof quote.negotiation_markup_percent === "number" ? quote.negotiation_markup_percent : 0, ); setters.setPaymentTerms(fallback(quote.payment_terms, "")); setters.setShippingType(fallback(quote.shipping_type, "")); setters.setShippingCost(fallback(quote.shipping_cost, 0)); setters.setTaxesIncluded(formatTaxList(quote.taxes_included)); setters.setTaxesPending(formatTaxList(quote.taxes_pending)); setters.setItems(quote.items ?? []); setters.setTags(quote.tags ?? []); …
   ```
 - **applyQuoteDelivery(quote: Quote, setters: QuoteSetters)** — `src/hooks/quote/useQuoteInitialization.ts`
   ```
-  if (!quote.delivery_time) return; if (quote.delivery_time.startsWith("date:")) { setters.setDeliveryMode("data"); setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`)); } else { setters.setDeliveryMode("prazo"); } setters.setDeliveryTime(quote.delivery_time);
+  if (!quote.delivery_time) { setters.setDeliveryMode("prazo"); setters.setDeliveryDate(undefined); setters.setDeliveryTime(""); return; } if (quote.delivery_time.startsWith("date:")) { setters.setDeliveryMode("data"); setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`)); } else { setters.setDeliveryMode("prazo"); setters.setDeliveryDate(undefined); } setters.setDeliveryTime(quote.delivery_time);
   ```
 - **applyExistingQuote(quote: Quote, setters: QuoteSetters)** — `src/hooks/quote/useQuoteInitialization.ts`
   ```
@@ -5739,7 +5739,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/pages/ProductDetail.tsx` |
 | `gcTime: 30 * 60 * 1000,` | `src/pages/ProductMatchPage.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/pages/ProductMatchPage.tsx` |
-| `state.setValidUntil(typeof data.validUntil === "string" ? data.validUntil : format(addDays(new Date(), 30), "yyyy-MM-dd"));` | `src/pages/QuoteBuilderPage.tsx` |
+| `state.setValidUntil(texto(data.validUntil, format(addDays(new Date(), 30), "yyyy-MM-dd")));` | `src/pages/QuoteBuilderPage.tsx` |
 | `setTimeout(() => { navigate('/'); }, 3000);` | `src/pages/ResetPassword.tsx` |
 | `window.setTimeout( () => setHighlightZone((cur) => (cur === anchorId ? null : cur)), 1800,` | `src/pages/admin/AdminConexoesPage.tsx` |
 | `window.setTimeout(() => setHighlightZone((cur) => (cur === anchorId ? null : cur)), 1800);` | `src/pages/admin/AdminConexoesPage.tsx` |
@@ -6220,7 +6220,7 @@ _nenhum item encontrado_
 | Não foi possível remover | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| … +1227 linhas — lista completa em `context.json` | |
+| … +1228 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6336,7 +6336,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9131 testes em 1055 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9157 testes em 1059 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6640,7 +6640,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
 | `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
-| … +755 linhas — lista completa em `context.json` | | |
+| … +759 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7154,4 +7154,4 @@ _nenhum item encontrado_
 | Falha de uma das consultas não pode virar "produto sem indicadores": o painel | `src/hooks/useProductIntelligenceBadges.ts` |
 | só vale quando há selo/valor na tela — e isso vem apenas da inteligência. | `src/hooks/useProductIntelligenceBadges.ts` |
 | Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
-| … +588 linhas — lista completa em `context.json` | |
+| … +589 linhas — lista completa em `context.json` | |

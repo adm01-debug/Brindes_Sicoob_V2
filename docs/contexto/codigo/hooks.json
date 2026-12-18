@@ -3553,7 +3553,7 @@
    "hooks_exportados": [
     "useQuoteInitialization"
    ],
-   "linhas": 478,
+   "linhas": 524,
    "dominio": "hooks/quote",
    "tabelas": [],
    "rpcs": [],
@@ -3569,7 +3569,7 @@
    "usado_por_arquivos": [
     "src/hooks/useQuoteBuilderState.ts"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/quote/useQuoteProductSearch.ts",
@@ -6400,7 +6400,7 @@
     "useFavoriteTrash",
     "useLegacyFavoritesMigration"
    ],
-   "linhas": 515,
+   "linhas": 529,
    "dominio": "hooks",
    "tabelas": [
     "favorite_items",
@@ -6435,7 +6435,7 @@
     "src/hooks/useFavoriteQuickAdd.ts",
     "src/pages/FavoritesPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useFavoriteQuickAdd.ts",
@@ -8734,7 +8734,7 @@
    "hooks_exportados": [
     "useQuoteHistory"
    ],
-   "linhas": 152,
+   "linhas": 158,
    "dominio": "hooks",
    "tabelas": [
     "quote_history"

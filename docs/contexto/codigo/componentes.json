@@ -13541,7 +13541,7 @@
     "QuoteHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 206,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useQuoteHistory"
@@ -19293,7 +19293,7 @@
     "QuoteBuilderPage"
    ],
    "export_default": "QuoteBuilderPage",
-   "linhas": 209,
+   "linhas": 262,
    "dominio": "pages",
    "hooks_locais": [
     "useDescartarRascunhoAoDesmontar",

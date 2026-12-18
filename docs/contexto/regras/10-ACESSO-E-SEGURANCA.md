@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6e8fa0684` · branch `main` · 2026-12-18 05:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `385ba7f28c` · branch `main` · 2026-12-18 05:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 431 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 433 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -337,6 +337,7 @@
 - `scripts/db-performance-audit.mjs`
 - `scripts/db/apply-sicoob-migrations.mjs`
 - `scripts/db/check-live-api-inventory.mjs`
+- `scripts/db/check-migration-ledger-drift.mjs`
 - `scripts/db/check-runtime-refs.mjs`
 - `scripts/db/run-sicoob-scenarios.mjs`
 - `scripts/db/test-restore.mjs`
@@ -471,8 +472,7 @@
 - `supabase/functions/rls-audit/index.ts`
 - `supabase/functions/rls-integration-tests/index.ts`
 - `supabase/functions/rls-matrix-export/index.ts`
-- `supabase/functions/seasonal-peak-reminders/index.ts`
-- … +281 (lista completa em `context.json`)
+- … +283 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

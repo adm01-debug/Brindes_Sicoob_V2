@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3511)",
-   "Markdown (1012)",
+   "TypeScript (3515)",
+   "Markdown (1016)",
    "SQL (837)",
    "JSON (302)",
    "JavaScript (205)",
@@ -1487,7 +1487,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 690
+   "arquivos_md": 694
   },
   {
    "pasta": "docs/execucao",
@@ -1803,6 +1803,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.supabase.co",
+    "arquivos": 3
+   },
+   {
     "host": "imagedelivery.net",
     "arquivos": 3
    },
@@ -1824,10 +1828,6 @@
    },
    {
     "host": "catalogo.example",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.supabase.co",
     "arquivos": 2
    },
    {
@@ -2332,7 +2332,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 98
+    "ocorrencias": 99
    },
    {
     "papel": "status",

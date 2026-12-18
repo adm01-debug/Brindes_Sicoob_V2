@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f6e8fa068450f6e42519adca5704d72b7125082f",
+  "sha": "385ba7f28c4b83901d4a04799a72aca17ffd0e85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 05:03 UTC",
-  "files_total": 6112,
-  "code_files": 4576,
-  "code_lines": 668822
+  "generated_at": "2026-12-18 05:51 UTC",
+  "files_total": 6120,
+  "code_files": 4580,
+  "code_lines": 669552
  },
  "version": "1.3.2",
- "facts_hash": "4f08985c14ded712",
+ "facts_hash": "93cae413946f17c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1818,
-   ".tsx": 1688,
+   ".ts": 1820,
+   ".tsx": 1690,
    ".sql": 837,
    ".mjs": 190,
    ".py": 78,
@@ -72177,7 +72177,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1459,
+  "components_count": 1460,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -75108,7 +75108,7 @@
   {
    "module": "scripts",
    "files": 195,
-   "lines": 46096,
+   "lines": 46126,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75344,7 +75344,7 @@
   {
    "module": "src/components",
    "files": 1204,
-   "lines": 182856,
+   "lines": 182873,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75698,7 +75698,7 @@
   {
    "module": "src/hooks",
    "files": 352,
-   "lines": 53607,
+   "lines": 53673,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76172,7 +76172,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59533,
+   "lines": 59586,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77252,8 +77252,8 @@
   },
   {
    "module": "tests",
-   "files": 1021,
-   "lines": 122760,
+   "files": 1025,
+   "lines": 123324,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -89823,6 +89823,10 @@
     "msg": "Informe o motivo da reprovacao"
    },
    {
+    "file": "src/components/quotes/QuoteHistoryPanel.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/quotes/QuoteItemArtVersionsPanel.tsx",
     "msg": "Falha ao gerar link de download"
    },
@@ -95269,6 +95273,10 @@
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "text": "validação. O contato fica vazio até seleção real no formulário — inclusive"
+   },
+   {
+    "file": "src/hooks/quote/useQuoteInitialization.ts",
+    "text": "valor do anterior — empresa, contato, desconto, markup, pagamento, frete,"
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
@@ -128396,25 +128404,25 @@
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "name": "applyQuoteClient",
     "params": "quote: Quote, setters: QuoteSetters",
-    "body": "if (quote.client_name) { setters.setContactInfo({ id: \"\", name: quote.client_name, email: quote.client_email || undefined, phone: quote.client_phone || undefined, }); } if (quote.client_company) { setters.setCompanyInfo({ id: quote.client_id || \"\", name: quote.client_company, cnpj: quote.client_cnpj || undefined, ramo_atividade: undefined, }); }"
+    "body": "setters.setContactInfo( quote.client_name ? { id: \"\", name: quote.client_name, email: quote.client_email || undefined, phone: quote.client_phone || undefined, } : null, ); setters.setCompanyInfo( quote.client_company ? { id: quote.client_id || \"\", name: quote.client_company, cnpj: quote.client_cnpj || undefined, ramo_atividade: undefined, } : null, );"
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "name": "applyQuoteDiscount",
     "params": "quote: Quote, setters: QuoteSetters",
-    "body": "if (quote.discount_percent && quote.discount_percent > 0) { setters.setDiscountType(\"percent\"); setters.setDiscountValue(quote.discount_percent); return; } if (quote.discount_amount && quote.discount_amount > 0) { setters.setDiscountType(\"amount\"); setters.setDiscountValue(quote.discount_amount); }"
+    "body": "if (quote.discount_percent && quote.discount_percent > 0) { setters.setDiscountType(\"percent\"); setters.setDiscountValue(quote.discount_percent); return; } if (quote.discount_amount && quote.discount_amount > 0) { setters.setDiscountType(\"amount\"); setters.setDiscountValue(quote.discount_amount); return; } setters.setDiscountType(\"percent\"); setters.setDiscountValue(0);"
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "name": "applyQuoteConditions",
     "params": "quote: Quote, setters: QuoteSetters",
-    "body": "if (typeof quote.negotiation_markup_percent === \"number\") setters.setNegotiationMarkup(quote.negotiation_markup_percent); if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms); if (quote.shipping_type) setters.setShippingType(quote.shipping_type); if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost); setters.setTaxesIncluded(formatTaxList(quote.taxes_included)); setters.setTaxesPending(formatTaxList(quote.taxes_pending)); if (quote.items) setters.setItems(quote.i …"
+    "body": "setters.setNegotiationMarkup( typeof quote.negotiation_markup_percent === \"number\" ? quote.negotiation_markup_percent : 0, ); setters.setPaymentTerms(fallback(quote.payment_terms, \"\")); setters.setShippingType(fallback(quote.shipping_type, \"\")); setters.setShippingCost(fallback(quote.shipping_cost, 0)); setters.setTaxesIncluded(formatTaxList(quote.taxes_included)); setters.setTaxesPending(formatTaxList(quote.taxes_pending)); setters.setItems(quote.items ?? []); setters.setTags(quote.tags ?? []); …"
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "name": "applyQuoteDelivery",
     "params": "quote: Quote, setters: QuoteSetters",
-    "body": "if (!quote.delivery_time) return; if (quote.delivery_time.startsWith(\"date:\")) { setters.setDeliveryMode(\"data\"); setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`)); } else { setters.setDeliveryMode(\"prazo\"); } setters.setDeliveryTime(quote.delivery_time);"
+    "body": "if (!quote.delivery_time) { setters.setDeliveryMode(\"prazo\"); setters.setDeliveryDate(undefined); setters.setDeliveryTime(\"\"); return; } if (quote.delivery_time.startsWith(\"date:\")) { setters.setDeliveryMode(\"data\"); setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`)); } else { setters.setDeliveryMode(\"prazo\"); setters.setDeliveryDate(undefined); } setters.setDeliveryTime(quote.delivery_time);"
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
@@ -131422,7 +131430,7 @@
    },
    {
     "file": "src/pages/QuoteBuilderPage.tsx",
-    "line": "state.setValidUntil(typeof data.validUntil === \"string\" ? data.validUntil : format(addDays(new Date(), 30), \"yyyy-MM-dd\"));"
+    "line": "state.setValidUntil(texto(data.validUntil, format(addDays(new Date(), 30), \"yyyy-MM-dd\")));"
    },
    {
     "file": "src/pages/ResetPassword.tsx",
@@ -144685,6 +144693,22 @@
     "name": "nao avisa a tela quando a RPC recusa a decisao"
    },
    {
+    "file": "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
+    "name": "QuoteHistoryPanel — falha de carregamento"
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
+    "name": "apresenta erro, e não "
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
+    "name": "mantém "
+   },
+   {
+    "file": "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
+    "name": "não apresenta erro quando o histórico carrega"
+   },
+   {
     "file": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
     "name": "QuoteItemArtVersionsPanel"
    },
@@ -150445,6 +150469,38 @@
     "name": "sem produto informado, mantém o comportamento antigo (item mais recente)"
    },
    {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "chaves de cache dos favoritos"
+   },
+   {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "separa as listas por usuario"
+   },
+   {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "separa os itens por usuario, mesmo na mesma lista"
+   },
+   {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "separa os itens por lista, dentro do mesmo usuario"
+   },
+   {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "separa a lixeira por usuario"
+   },
+   {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "nao devolve a mesma chave para sessao anonima e usuario real"
+   },
+   {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "mantem o prefixo, para as invalidacoes por prefixo de outros hooks"
+   },
+   {
+    "file": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+    "name": "e estavel entre chamadas, para nao refazer query a cada render"
+   },
+   {
     "file": "tests/hooks/useFavoriteQuickAdd.test.tsx",
     "name": "useFavoriteQuickAdd"
    },
@@ -152335,6 +152391,38 @@
    {
     "file": "tests/hooks/useQuoteInitialization.suggestions.test.ts",
     "name": "ignora produto vazio, longo ou com caractere de controle"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "trocar de orçamento na mesma montagem"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "zera empresa e contato quando o orçamento novo não os tem"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "zera desconto, markup, pagamento, frete, campanha, itens e etiquetas"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "zera a entrega: volta para prazo e larga a data do orçamento anterior"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "larga a data quando o orçamento novo é por prazo, não por data"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "importação do simulador"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "leva a localização e o código de orçamento para as notas da gravação"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "name": "não inventa nota quando o simulador não manda localização"
    },
    {
     "file": "tests/hooks/useQuoteProductSearch.suggestions.test.ts",
@@ -162335,6 +162423,30 @@
    {
     "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
     "name": "invalida a verba ao enviar o pedido, para o próximo nascer com a base certa"
+   },
+   {
+    "file": "tests/pages/quote-builder-rascunho-completo.test.ts",
+    "name": "rascunho do orçamento — ida e volta"
+   },
+   {
+    "file": "tests/pages/quote-builder-rascunho-completo.test.ts",
+    "name": "guarda todos os campos que a tela edita"
+   },
+   {
+    "file": "tests/pages/quote-builder-rascunho-completo.test.ts",
+    "name": "devolve cada campo guardado, sem perder nenhum no caminho"
+   },
+   {
+    "file": "tests/pages/quote-builder-rascunho-completo.test.ts",
+    "name": "restaura os valores, não apenas as chaves"
+   },
+   {
+    "file": "tests/pages/quote-builder-rascunho-completo.test.ts",
+    "name": "traz a data de entrega de volta como Date, não como string do JSON"
+   },
+   {
+    "file": "tests/pages/quote-builder-rascunho-completo.test.ts",
+    "name": "não quebra com rascunho vazio ou com lixo"
    },
    {
     "file": "tests/pages/quote-view-total-do-banco.test.ts",
@@ -198661,6 +198773,7 @@
    "scripts/db-performance-audit.mjs",
    "scripts/db/apply-sicoob-migrations.mjs",
    "scripts/db/check-live-api-inventory.mjs",
+   "scripts/db/check-migration-ledger-drift.mjs",
    "scripts/db/check-runtime-refs.mjs",
    "scripts/db/run-sicoob-scenarios.mjs",
    "scripts/db/test-restore.mjs",
@@ -199042,6 +199155,7 @@
    "tests/scenarios/f01-verba-move-order.scenario.mjs",
    "tests/scenarios/followup-auditoria-cron.mjs",
    "tests/scenarios/industry-top-products-acl.scenario.mjs",
+   "tests/scenarios/migration-ledger.mjs",
    "tests/scenarios/notificacoes-aprovacao.mjs",
    "tests/scenarios/notification-guard-postgres.scenario.mjs",
    "tests/scenarios/notification-helpers-acl.scenario.mjs",
@@ -218337,7 +218451,7 @@
   },
   "scripts/db/check-migration-ledger-drift.mjs": {
    "path": "scripts/db/check-migration-ledger-drift.mjs",
-   "lines": 315,
+   "lines": 345,
    "exports": [
     "function normalizedSql",
     "function collectLocalMigrations",
@@ -218355,7 +218469,8 @@
      "value": "'cfmzkthhgliqelozlmwu'"
     }
    ],
-   "doc": "!/usr/bin/env node Reconciliação bidirecional; nunca aplica arquivos nem repara o ledger."
+   "doc": "!/usr/bin/env node Reconciliação bidirecional; nunca aplica arquivos nem repara o ledger.",
+   "uses_service_role": true
   },
   "scripts/db/check-runtime-refs.mjs": {
    "path": "scripts/db/check-runtime-refs.mjs",
@@ -238451,9 +238566,12 @@
   },
   "src/components/quotes/QuoteHistoryPanel.tsx": {
    "path": "src/components/quotes/QuoteHistoryPanel.tsx",
-   "lines": 189,
+   "lines": 206,
    "exports": [
     "function QuoteHistoryPanel"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/quotes/QuoteItemArtVersionsPanel.tsx": {
@@ -246115,10 +246233,13 @@
   },
   "src/hooks/useFavoriteLists.ts": {
    "path": "src/hooks/useFavoriteLists.ts",
-   "lines": 515,
+   "lines": 529,
    "exports": [
     "interface FavoriteList",
     "interface FavoriteListItem",
+    "const favoriteListsQueryKey",
+    "const favoriteItemsQueryKey",
+    "const favoriteTrashQueryKey",
     "function useFavoriteLists",
     "function useFavoriteListItems",
     "function useFavoriteTrash",
@@ -249735,7 +249856,7 @@
   },
   "src/hooks/useQuoteHistory.ts": {
    "path": "src/hooks/useQuoteHistory.ts",
-   "lines": 152,
+   "lines": 158,
    "exports": [
     "interface QuoteHistoryEntry",
     "function useQuoteHistory"
@@ -254013,7 +254134,7 @@
   },
   "src/hooks/quote/useQuoteInitialization.ts": {
    "path": "src/hooks/quote/useQuoteInitialization.ts",
-   "lines": 478,
+   "lines": 524,
    "exports": [
     "const QUOTE_LOAD_FAILED",
     "const QUOTE_LOAD_NOT_FOUND",
@@ -254040,6 +254161,7 @@
    ],
    "rule_comments": [
     "validação. O contato fica vazio até seleção real no formulário — inclusive",
+    "valor do anterior — empresa, contato, desconto, markup, pagamento, frete,",
     "colunas). Rehidrata do catálogo (SSOT) para o badge/validação de"
    ],
    "hooks": [
@@ -254059,22 +254181,22 @@
     {
      "name": "applyQuoteClient",
      "params": "quote: Quote, setters: QuoteSetters",
-     "body": "if (quote.client_name) { setters.setContactInfo({ id: \"\", name: quote.client_name, email: quote.client_email || undefined, phone: quote.client_phone || undefined, }); } if (quote.client_company) { setters.setCompanyInfo({ id: quote.client_id || \"\", name: quote.client_company, cnpj: quote.client_cnpj || undefined, ramo_atividade: undefined, }); }"
+     "body": "setters.setContactInfo( quote.client_name ? { id: \"\", name: quote.client_name, email: quote.client_email || undefined, phone: quote.client_phone || undefined, } : null, ); setters.setCompanyInfo( quote.client_company ? { id: quote.client_id || \"\", name: quote.client_company, cnpj: quote.client_cnpj || undefined, ramo_atividade: undefined, } : null, );"
     },
     {
      "name": "applyQuoteDiscount",
      "params": "quote: Quote, setters: QuoteSetters",
-     "body": "if (quote.discount_percent && quote.discount_percent > 0) { setters.setDiscountType(\"percent\"); setters.setDiscountValue(quote.discount_percent); return; } if (quote.discount_amount && quote.discount_amount > 0) { setters.setDiscountType(\"amount\"); setters.setDiscountValue(quote.discount_amount); }"
+     "body": "if (quote.discount_percent && quote.discount_percent > 0) { setters.setDiscountType(\"percent\"); setters.setDiscountValue(quote.discount_percent); return; } if (quote.discount_amount && quote.discount_amount > 0) { setters.setDiscountType(\"amount\"); setters.setDiscountValue(quote.discount_amount); return; } setters.setDiscountType(\"percent\"); setters.setDiscountValue(0);"
     },
     {
      "name": "applyQuoteConditions",
      "params": "quote: Quote, setters: QuoteSetters",
-     "body": "if (typeof quote.negotiation_markup_percent === \"number\") setters.setNegotiationMarkup(quote.negotiation_markup_percent); if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms); if (quote.shipping_type) setters.setShippingType(quote.shipping_type); if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost); setters.setTaxesIncluded(formatTaxList(quote.taxes_included)); setters.setTaxesPending(formatTaxList(quote.taxes_pending)); if (quote.items) setters.setItems(quote.i …"
+     "body": "setters.setNegotiationMarkup( typeof quote.negotiation_markup_percent === \"number\" ? quote.negotiation_markup_percent : 0, ); setters.setPaymentTerms(fallback(quote.payment_terms, \"\")); setters.setShippingType(fallback(quote.shipping_type, \"\")); setters.setShippingCost(fallback(quote.shipping_cost, 0)); setters.setTaxesIncluded(formatTaxList(quote.taxes_included)); setters.setTaxesPending(formatTaxList(quote.taxes_pending)); setters.setItems(quote.items ?? []); setters.setTags(quote.tags ?? []); …"
     },
     {
      "name": "applyQuoteDelivery",
      "params": "quote: Quote, setters: QuoteSetters",
-     "body": "if (!quote.delivery_time) return; if (quote.delivery_time.startsWith(\"date:\")) { setters.setDeliveryMode(\"data\"); setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`)); } else { setters.setDeliveryMode(\"prazo\"); } setters.setDeliveryTime(quote.delivery_time);"
+     "body": "if (!quote.delivery_time) { setters.setDeliveryMode(\"prazo\"); setters.setDeliveryDate(undefined); setters.setDeliveryTime(\"\"); return; } if (quote.delivery_time.startsWith(\"date:\")) { setters.setDeliveryMode(\"data\"); setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`)); } else { setters.setDeliveryMode(\"prazo\"); setters.setDeliveryDate(undefined); } setters.setDeliveryTime(quote.delivery_time);"
     },
     {
      "name": "applyExistingQuote",
@@ -263098,8 +263220,10 @@
   },
   "src/pages/QuoteBuilderPage.tsx": {
    "path": "src/pages/QuoteBuilderPage.tsx",
-   "lines": 209,
+   "lines": 262,
    "exports": [
+    "function montarRascunhoDoOrcamento",
+    "function restoreQuoteDraft",
     "function QuoteBuilderDialogs",
     "function QuoteBuilderPage"
    ],
@@ -263111,7 +263235,7 @@
    ],
    "doc": "QuoteBuilderPage — Módulo de criação/edição de orçamentos Refatorado: lógica em useQuoteBuilderState, UI em sub-componentes.",
    "temporal": [
-    "state.setValidUntil(typeof data.validUntil === \"string\" ? data.validUntil : format(addDays(new Date(), 30), \"yyyy-MM-dd\"));"
+    "state.setValidUntil(texto(data.validUntil, format(addDays(new Date(), 30), \"yyyy-MM-dd\")));"
    ]
   },
   "src/pages/QuoteTemplatesPage.tsx": {
@@ -294391,6 +294515,23 @@
     "nao avisa a tela quando a RPC recusa a decisao"
    ]
   },
+  "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx": {
+   "path": "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it(",
+    ");\n    expect(alerta.textContent).toContain(",
+    ");\n    mockFromOnce({ data: [ENTRADA], error: null });\n    await user.click(screen.getByRole("
+   ],
+   "doc": "FE-187 / PR #187: o painel de histórico só tinha `isLoading` e \"vazio\", e `useQuoteHistory.fetchHistory` engolia a falha (`console.error` + `[]`). Uma falha de rede aparecia como \"Nenhum histórico disponível\", então o vendedor concluía que o orçamento não tinha rastro de alteração nenhum. O componen …",
+   "tests": [
+    "QuoteHistoryPanel — falha de carregamento",
+    "apresenta erro, e não ",
+    "mantém ",
+    "não apresenta erro quando o histórico carrega"
+   ]
+  },
   "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx": {
    "path": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
    "lines": 82,
@@ -297528,6 +297669,24 @@
     "sem produto informado, mantém o comportamento antigo (item mais recente)"
    ]
   },
+  "tests/hooks/useFavoriteListsQueryKeys.test.ts": {
+   "path": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "rule_comments": [
+    "usuario nao pode mudar o primeiro segmento."
+   ],
+   "tests": [
+    "chaves de cache dos favoritos",
+    "separa as listas por usuario",
+    "separa os itens por usuario, mesmo na mesma lista",
+    "separa os itens por lista, dentro do mesmo usuario",
+    "separa a lixeira por usuario",
+    "nao devolve a mesma chave para sessao anonima e usuario real",
+    "mantem o prefixo, para as invalidacoes por prefixo de outros hooks",
+    "e estavel entre chamadas, para nao refazer query a cada render"
+   ]
+  },
   "tests/hooks/useFavoriteQuickAdd.test.tsx": {
    "path": "tests/hooks/useFavoriteQuickAdd.test.tsx",
    "lines": 169,
@@ -298472,6 +298631,25 @@
     "aceita ?produto= sem a origem de sugestões do BI",
     "junta ?produto= com a lista do BI sem duplicar",
     "ignora produto vazio, longo ou com caractere de controle"
+   ]
+  },
+  "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx": {
+   "path": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+   "lines": 233,
+   "is_test": true,
+   "rule_comments": [
+    "montagem herdava empresa, contato, desconto, markup, condição de pagamento,"
+   ],
+   "doc": "FE-112 / PR #112: os `applyQuote*` só atribuíam quando o campo vinha preenchido (`if (quote.campo)`), então abrir outro orçamento na mesma montagem herdava empresa, contato, desconto, markup, condição de pagamento, frete, itens, etiquetas, campanha e entrega do orçamento anterior. O vendedor via dad …",
+   "tests": [
+    "trocar de orçamento na mesma montagem",
+    "zera empresa e contato quando o orçamento novo não os tem",
+    "zera desconto, markup, pagamento, frete, campanha, itens e etiquetas",
+    "zera a entrega: volta para prazo e larga a data do orçamento anterior",
+    "larga a data quando o orçamento novo é por prazo, não por data",
+    "importação do simulador",
+    "leva a localização e o código de orçamento para as notas da gravação",
+    "não inventa nota quando o simulador não manda localização"
    ]
   },
   "tests/hooks/useQuoteProductSearch.suggestions.test.ts": {
@@ -303710,6 +303888,27 @@
     "invalida a verba ao enviar o pedido, para o próximo nascer com a base certa"
    ]
   },
+  "tests/pages/quote-builder-rascunho-completo.test.ts": {
+   "path": "tests/pages/quote-builder-rascunho-completo.test.ts",
+   "lines": 164,
+   "is_test": true,
+   "doc": "FE-112 / PR #112: o rascunho local guardava 8 campos e restaurava os mesmos 8, mas a tela tem 22. Contato, empresa, validade em dias, markup de negociação, condição de pagamento, entrega, frete e impostos ficavam de fora — e o toast dizia \"Rascunho restaurado!\" igual, então o vendedor reabria achand …",
+   "calc_fns": [
+    {
+     "name": "roundTrip",
+     "params": "estado: Record<string, unknown>",
+     "body": "const rascunho = montarRascunhoDoOrcamento(estado as never); const serializado = JSON.parse(JSON.stringify(rascunho)) as Record<string, unknown>; const { state, recebido } = createStateSpy(); restoreQuoteDraft(state as never, serializado); return { rascunho, serializado, recebido };"
+    }
+   ],
+   "tests": [
+    "rascunho do orçamento — ida e volta",
+    "guarda todos os campos que a tela edita",
+    "devolve cada campo guardado, sem perder nenhum no caminho",
+    "restaura os valores, não apenas as chaves",
+    "traz a data de entrega de volta como Date, não como string do JSON",
+    "não quebra com rascunho vazio ou com lixo"
+   ]
+  },
   "tests/pages/quote-view-total-do-banco.test.ts": {
    "path": "tests/pages/quote-view-total-do-banco.test.ts",
    "lines": 39,
@@ -304735,7 +304934,7 @@
   },
   "tests/scenarios/migration-ledger.mjs": {
    "path": "tests/scenarios/migration-ledger.mjs",
-   "lines": 118,
+   "lines": 155,
    "status_values": [
     {
      "field": "status",
@@ -304757,7 +304956,8 @@
      "value": "versao_ativa_duplicada",
      "kind": "compara"
     }
-   ]
+   ],
+   "uses_service_role": true
   },
   "tests/scenarios/notificacoes-aprovacao.mjs": {
    "path": "tests/scenarios/notificacoes-aprovacao.mjs",
@@ -308492,10 +308692,58 @@
   }
  },
  "git": {
-  "sha": "f6e8fa068450f6e42519adca5704d72b7125082f",
+  "sha": "385ba7f28c4b83901d4a04799a72aca17ffd0e85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "385ba7f",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(quotes): painel de historico do orcamento volta a ter estado de erro (#1116)",
+    "files": [
+     "docs/RECUPERACAO/prs.md",
+     "docs/pendencias/FE-187-painel-de-historico-sem-estado-de-erro.md",
+     "src/components/quotes/QuoteHistoryPanel.tsx",
+     "src/hooks/useQuoteHistory.ts",
+     "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx"
+    ]
+   },
+   {
+    "sha": "0cfb4b7",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(quotes): rascunho do orcamento guarda os 22 campos e troca de orcamento reseta (#1117)",
+    "files": [
+     "docs/pendencias/FE-112-rascunho-do-orcamento-perdia-14-campos.md",
+     "src/hooks/quote/useQuoteInitialization.ts",
+     "src/pages/QuoteBuilderPage.tsx",
+     "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+     "tests/pages/quote-builder-rascunho-completo.test.ts"
+    ]
+   },
+   {
+    "sha": "098e6ec",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(favoritos): chave de cache carrega o dono e para de vazar entre contas (#1113)",
+    "files": [
+     "docs/pendencias/FE-112-favoritos-vazam-entre-contas-pelo-cache.md",
+     "src/hooks/useFavoriteLists.ts",
+     "tests/hooks/useFavoriteListsQueryKeys.test.ts"
+    ]
+   },
+   {
+    "sha": "a3f8da0",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(ci): redator do gate de ledger para de vazar segredo em log publico (#1115)",
+    "files": [
+     "docs/pendencias/SEC-187-redator-do-gate-de-ledger-vazava-segredo-em-log-publico.md",
+     "scripts/db/check-migration-ledger-drift.mjs",
+     "tests/scenarios/migration-ledger.mjs"
+    ]
+   },
    {
     "sha": "f6e8fa0",
     "date": "2026-12-18",
@@ -308769,66 +309017,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "d197a55",
-    "date": "2026-12-15",
-    "author": "dependabot[bot]",
-    "subject": "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#1078)",
-    "files": [
-     ".github/workflows/pipeline-entrega.yml"
-    ]
-   },
-   {
-    "sha": "8a40600",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs"
-    ]
-   },
-   {
-    "sha": "0510af4",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)",
-    "files": [
-     "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md",
-     "docs/ROUTES.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/DB-12-evid-ncia-de-aprova-o-p-blica-verifica-o-e-rota-.md",
-     "docs/pendencias/SIC-006-tabelas-de-hierarquia-duplicadas-sem-decis-o.md",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/hooks/useQuoteEvidence.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
-     "src/routes/config/admin.ts",
-     "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
-     "tests/migrations/db12-rotacao-chave-evidencia.test.ts"
-    ]
-   },
-   {
-    "sha": "3af7545",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)",
-    "files": [
-     "docs/RECUPERACAO/db25-realtime-quote-items-2026-12-16.md",
-     "scripts/automation.config.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/qa/check-realtime-coverage.mjs",
-     "scripts/qa/realtime-publication.json",
-     "src/components/admin/security/HardeningHealthCard.tsx",
-     "supabase/migrations/20261213050000_db25_quote_items_no_realtime.sql",
-     "supabase/migrations/20261213060000_db25_hardening_realtime_mede_exposicao.sql",
-     "tests/migrations/db25-realtime-quote-items.test.ts",
-     "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
-     "tests/scripts/realtime-coverage.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -308837,15 +309025,11 @@
     6
    ],
    [
-    "scripts/automation.config.json",
-    5
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    5
-   ],
-   [
     "package.json",
+    4
+   ],
+   [
+    "scripts/automation.config.json",
     4
    ],
    [
@@ -308865,6 +309049,10 @@
     2
    ],
    [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
+   ],
+   [
     ".orfaos/scan.json",
     2
    ],
@@ -308877,39 +309065,39 @@
     2
    ],
    [
-    "docs/pendencias/SIC-458-verba-do-cache-virava-teto-errado-no-aumento.md",
+    "docs/RECUPERACAO/prs.md",
     1
    ],
    [
-    "src/pages/sicoob/PAWalletPage.tsx",
+    "docs/pendencias/FE-187-painel-de-historico-sem-estado-de-erro.md",
     1
    ],
    [
-    "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    "src/components/quotes/QuoteHistoryPanel.tsx",
     1
    ],
    [
-    "docs/pendencias/FE-499-aprovacao-de-desconto-sumiu-da-tela-do-orcamento.md",
+    "src/hooks/useQuoteHistory.ts",
     1
    ],
    [
-    "src/components/quotes/QuoteDiscountApprovalActions.tsx",
+    "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
     1
    ],
    [
-    "tests/components/quotes/QuoteDiscountApprovalActions.test.tsx",
+    "docs/pendencias/FE-112-rascunho-do-orcamento-perdia-14-campos.md",
     1
    ],
    [
-    "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
+    "src/hooks/quote/useQuoteInitialization.ts",
     1
    ],
    [
-    "docs/pendencias/DB-30-login-por-passkey-webauthn.md",
+    "src/pages/QuoteBuilderPage.tsx",
     1
    ],
    [
-    "docs/pendencias/DOC-13-passkeys-webauthn-hook-com-retorno-fixo.md",
+    "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
     1
    ]
   ]

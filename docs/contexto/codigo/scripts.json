@@ -666,7 +666,7 @@
   {
    "arquivo": "scripts/db/check-migration-ledger-drift.mjs",
    "descricao": "Reconciliação bidirecional; nunca aplica arquivos nem repara o ledger. Preserva literais e corpos SQL; diferenças normalizadas exigem revisão,",
-   "linhas": 315,
+   "linhas": 345,
    "env": [],
    "npm_scripts": [],
    "workflows": [

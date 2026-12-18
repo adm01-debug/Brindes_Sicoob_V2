@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1285,
+ "total": 1289,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 57,
-  "unit": 1044
+  "unit": 1048
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 997
+   "arquivos": 1001
   },
   {
    "padrao": "e2e/",
@@ -4400,6 +4400,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/quotes/QuoteHistoryPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/components/quotes/QuoteItemArtVersionsPanel.test.tsx",
    "tipo": "unit",
    "linhas": 82,
@@ -6508,6 +6517,15 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/hooks/useFavoriteListsQueryKeys.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/hooks/useFavoriteLists.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/hooks/useFavoriteQuickAdd.test.tsx",
    "tipo": "unit",
    "linhas": 169,
@@ -7034,6 +7052,15 @@
    "linhas": 99,
    "testa": [
     "src/components/bi/ConfirmQuoteSuggestionsModal.tsx",
+    "src/hooks/quote/useQuoteInitialization.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 233,
+   "testa": [
     "src/hooks/quote/useQuoteInitialization.ts"
    ],
    "casos": 6
@@ -9180,6 +9207,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/pages/quote-builder-rascunho-completo.test.ts",
+   "tipo": "unit",
+   "linhas": 164,
+   "testa": [
+    "src/pages/QuoteBuilderPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/pages/quote-view-total-do-banco.test.ts",
    "tipo": "unit",
    "linhas": 39,
@@ -9707,11 +9743,11 @@
   {
    "arquivo": "tests/scenarios/migration-ledger.mjs",
    "tipo": "unit",
-   "linhas": 118,
+   "linhas": 155,
    "testa": [
     "scripts/db/check-migration-ledger-drift.mjs"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "tests/scenarios/notificacoes-aprovacao.mjs",
@@ -11554,6 +11590,7 @@
   "src/components/quotes/QuoteBuilderSummaryColumn.tsx": 5,
   "src/components/quotes/QuoteConsolidationPanel.tsx": 1,
   "src/components/quotes/QuoteDiscountApprovalActions.tsx": 1,
+  "src/components/quotes/QuoteHistoryPanel.tsx": 1,
   "src/components/quotes/QuoteItemArtVersionsPanel.tsx": 1,
   "src/components/quotes/QuoteProductSelector.tsx": 1,
   "src/components/quotes/QuoteShareDialog.tsx": 1,
@@ -11653,7 +11690,7 @@
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
   "src/hooks/orders/useOrders.ts": 1,
   "src/hooks/quote/quote-url-prefill.ts": 2,
-  "src/hooks/quote/useQuoteInitialization.ts": 6,
+  "src/hooks/quote/useQuoteInitialization.ts": 7,
   "src/hooks/quote/useQuoteProductSearch.ts": 1,
   "src/hooks/quote/useQuotesStockStatus.ts": 1,
   "src/hooks/quotes/quoteHelpers.ts": 3,
@@ -11722,7 +11759,7 @@
   "src/hooks/useExpertConversations.tsx": 1,
   "src/hooks/useExternalCategoriesQuery.ts": 1,
   "src/hooks/useExternalVariantStock.ts": 2,
-  "src/hooks/useFavoriteLists.ts": 1,
+  "src/hooks/useFavoriteLists.ts": 2,
   "src/hooks/useFavoriteQuickAdd.ts": 1,
   "src/hooks/useFavorites.ts": 2,
   "src/hooks/useFavoritesUrlIntent.ts": 1,
@@ -11951,7 +11988,7 @@
   "src/pages/ProductMatchPage.tsx": 3,
   "src/pages/PublicFavoriteListPage.tsx": 1,
   "src/pages/QuoteApprovalPage.tsx": 1,
-  "src/pages/QuoteBuilderPage.tsx": 1,
+  "src/pages/QuoteBuilderPage.tsx": 2,
   "src/pages/QuotesListPage.tsx": 1,
   "src/pages/TestDashboard.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,

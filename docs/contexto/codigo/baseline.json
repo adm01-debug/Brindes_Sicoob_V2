@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6e8fa068450f6e42519adca5704d72b7125082f",
+  "commit": "385ba7f28c4b83901d4a04799a72aca17ffd0e85",
   "branch": "main",
-  "data_commit": "2026-12-18T04:20:15Z",
+  "data_commit": "2026-12-18T05:08:28Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "385ba7f",
+    "data": "2026-12-18",
+    "assunto": "fix(quotes): painel de historico do orcamento volta a ter estado de erro (#1116)"
+   },
+   {
+    "sha": "0cfb4b7",
+    "data": "2026-12-18",
+    "assunto": "fix(quotes): rascunho do orcamento guarda os 22 campos e troca de orcamento reseta (#1117)"
+   },
+   {
+    "sha": "098e6ec",
+    "data": "2026-12-18",
+    "assunto": "fix(favoritos): chave de cache carrega o dono e para de vazar entre contas (#1113)"
+   },
+   {
+    "sha": "a3f8da0",
+    "data": "2026-12-18",
+    "assunto": "fix(ci): redator do gate de ledger para de vazar segredo em log publico (#1115)"
+   },
    {
     "sha": "f6e8fa0",
     "data": "2026-12-18",
@@ -111,29 +131,9 @@
     "sha": "6403763",
     "data": "2026-12-15",
     "assunto": "chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)"
-   },
-   {
-    "sha": "c1a4b20",
-    "data": "2026-12-15",
-    "assunto": "feat(var-068): aprovar em lote na fila de aprovacoes do gestor (#1086)"
-   },
-   {
-    "sha": "7fee813",
-    "data": "2026-12-15",
-    "assunto": "docs(lacunas): SIC-060, SIC-031, ADM-34, VAR-221 e FE-001 provadas resolvidas (#1087)"
-   },
-   {
-    "sha": "5fb22d8",
-    "data": "2026-12-15",
-    "assunto": "test(e2e): repor o cenario de token publico invalido na aprovacao (VAR-160) (#1088)"
-   },
-   {
-    "sha": "4ffdde7",
-    "data": "2026-12-15",
-    "assunto": "infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)"
    }
   ],
-  "arquivos_mudados_7d": 781,
+  "arquivos_mudados_7d": 792,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 123
+    "mudancas": 121
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 87
+    "mudancas": 88
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 63
+    "mudancas": 61
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6111,
-  "arquivos_codigo": 3791,
-  "linhas_codigo": 588352,
+  "arquivos_total": 6119,
+  "arquivos_codigo": 3795,
+  "linhas_codigo": 589082,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1285,
+  "testes": 1289,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1012
+  "docs_md": 1016
  },
  "por_pasta": {
   "docs/execucao": {
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5553
+   "linhas": 5583
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1204,
-   "linhas": 182856
+   "linhas": 182873
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 352,
-   "linhas": 53607
+   "linhas": 53673
   },
   "src/integrations": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59533
+   "linhas": 59586
   },
   "src/routes": {
    "arquivos": 9,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 254,
-   "linhas": 38332
+   "arquivos": 255,
+   "linhas": 38402
   },
   "tests/constants": {
    "arquivos": 1,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 207,
-   "linhas": 22594
+   "arquivos": 209,
+   "linhas": 22887
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1019,8 +1019,8 @@
    "linhas": 1083
   },
   "tests/pages": {
-   "arquivos": 54,
-   "linhas": 5643
+   "arquivos": 55,
+   "linhas": 5807
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1044,7 +1044,7 @@
   },
   "tests/scenarios": {
    "arquivos": 53,
-   "linhas": 5947
+   "linhas": 5984
   },
   "tests/scripts": {
    "arquivos": 54,
@@ -1247,7 +1247,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 88
+  "arquivos_acima_500_linhas": 89
  },
  "todos": [
   {
