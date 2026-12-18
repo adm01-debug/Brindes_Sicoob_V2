@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4197c15937` · branch `main` · 2026-12-18 08:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce24a25b77` · branch `main` · 2026-12-18 10:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3114,6 +3114,10 @@ _nenhum item encontrado_
 - **DiscountHints({ props }: { props: Props })** — `src/components/quotes/QuoteBuilderSummaryColumn.tsx`
   ```
   // FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props); return <>{mostraLimite && <p className="text-xs text-muted-foreground"> Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>} {mostraInsight && <MarginInsightBadge currentMarginPerc …
+  ```
+- **freteDoResumo(props: Props)** — `src/components/quotes/QuoteBuilderSummaryColumn.tsx`
+  ```
+  return props.shippingCost ?? 0;
   ```
 - **convertQuote()** — `src/components/quotes/QuoteConvertToOrder.tsx`
   ```
@@ -6340,7 +6344,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9192 testes em 1067 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9203 testes em 1068 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6552,6 +6556,7 @@ _nenhum item encontrado_
 | `tests/admin/route-ref-checker.test.ts` | 11 | route-ref checker — estado atual do projeto · passa no projeto real (zero violações) · route-ref checker — detecta padrões problemáticos · regra 1: detecta forwardRef em route guard … |
 | `tests/components/PriceFreshnessBadge.nullDate.test.tsx` | 11 | PriceFreshnessBadge — priceUpdatedAt null/undefined · hosts compactos sem alwaysShow → SEMPRE ocultos · ${host.name} (${host.variant}) · priceUpdatedAt=null não renderiza · ${host.name} (${host.variant}) · priceUpdatedAt=undefined não renderiza … |
 | `tests/components/PriceFreshnessBadge.test.tsx` | 11 | PriceFreshnessBadge · renders inline variant with full label for fresh status · does NOT render compact variant when status is fresh · renders compact variant when status is aging … |
+| `tests/components/QuoteBuilderSummaryColumn.frete.test.tsx` | 11 | QuoteBuilderSummaryColumn — frete no resumo (PLB-09) · mostra a linha de frete com o valor que entrou no total · mantém o subtotal sem o frete, para o resumo fechar · não inventa frete quando o tipo não cobra à parte … |
 | `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 11 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/magic-up/MagicUpFeedbackPanel.test.tsx` | 11 | MagicUpFeedbackPanel · pede uma geração antes de aceitar comentário · mostra a falha de leitura como alerta, não como  · diz que não há comentário quando a consulta volta vazia … |
 | `tests/components/mockup/MockupTemplatesMenu.test.tsx` | 11 | aplicarTemplateNasAreas · troca só a geometria e preserva nome, logo e limites oficiais da área · mantém rotação e escala da área quando o template não traz esses valores · não cria nem apaga área quando o template tem quantidade diferente … |
@@ -6643,8 +6648,7 @@ _nenhum item encontrado_
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
-| `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
-| … +767 linhas — lista completa em `context.json` | | |
+| … +768 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

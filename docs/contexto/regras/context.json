@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4197c15937662659a4ebc9a3b9087c4c4205a373",
+  "sha": "ce24a25b77ace496dc848c21817b08620aae8bed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 08:12 UTC",
-  "files_total": 6133,
-  "code_files": 4590,
-  "code_lines": 670536
+  "generated_at": "2026-12-18 10:43 UTC",
+  "files_total": 6134,
+  "code_files": 4591,
+  "code_lines": 670683
  },
  "version": "1.3.2",
- "facts_hash": "7d39649dca84295c",
+ "facts_hash": "db03bf3ff569beca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1821,
-   ".tsx": 1698,
+   ".tsx": 1699,
    ".sql": 837,
    ".mjs": 190,
    ".py": 79,
@@ -67058,7 +67058,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 163
+    "deps_count": 164
    },
    {
     "path": "",
@@ -72252,7 +72252,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1464,
+  "components_count": 1465,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -75423,7 +75423,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182950,
+   "lines": 182958,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75777,7 +75777,7 @@
   {
    "module": "src/hooks",
    "files": 352,
-   "lines": 53720,
+   "lines": 53725,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76251,7 +76251,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59675,
+   "lines": 59676,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77331,8 +77331,8 @@
   },
   {
    "module": "tests",
-   "files": 1034,
-   "lines": 124100,
+   "files": 1035,
+   "lines": 124233,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -127630,6 +127630,12 @@
     "body": "// FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props); return <>{mostraLimite && <p className=\"text-xs text-muted-foreground\"> Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>} {mostraInsight && <MarginInsightBadge currentMarginPerc …"
    },
    {
+    "file": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    "name": "freteDoResumo",
+    "params": "props: Props",
+    "body": "return props.shippingCost ?? 0;"
+   },
+   {
     "file": "src/components/quotes/QuoteConvertToOrder.tsx",
     "name": "convertQuote",
     "params": "",
@@ -139686,6 +139692,50 @@
    {
     "file": "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx",
     "name": "CTA do diálogo concorda em singular quando há apenas 1 pendente"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "QuoteBuilderSummaryColumn — frete no resumo (PLB-09)"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "mostra a linha de frete com o valor que entrou no total"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "mantém o subtotal sem o frete, para o resumo fechar"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "não inventa frete quando o tipo não cobra à parte"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "sem a prop de frete o painel segue sem a linha (compatibilidade)"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "subtotal do fallback desconta o frete quando não há subtotal real"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "quoteShippingCost — fonte única do frete cobrado (PLB-09)"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "cobra apenas FOB e FOB pré-pago"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "catraca: o painel não pode voltar a zerar o frete (PLB-09)"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "QuoteBuilderSummaryColumn não passa shippingCost fixo em zero"
+   },
+   {
+    "file": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+    "name": "QuoteBuilderPage calcula o frete pelo helper canônico"
    },
    {
     "file": "tests/components/QuoteBuilderSummaryColumn.marginInsight.test.tsx",
@@ -238646,7 +238696,7 @@
   },
   "src/components/quotes/QuoteBuilderSummaryColumn.tsx": {
    "path": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-   "lines": 308,
+   "lines": 316,
    "exports": [
     "function QuoteBuilderSummaryColumn"
    ],
@@ -238687,6 +238737,11 @@
      "name": "DiscountHints",
      "params": "{ props }: { props: Props }",
      "body": "// FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props); return <>{mostraLimite && <p className=\"text-xs text-muted-foreground\"> Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>} {mostraInsight && <MarginInsightBadge currentMarginPerc …"
+    },
+    {
+     "name": "freteDoResumo",
+     "params": "props: Props",
+     "body": "return props.shippingCost ?? 0;"
     }
    ],
    "percents": [
@@ -254588,10 +254643,11 @@
   },
   "src/hooks/quotes/quoteHelpers.ts": {
    "path": "src/hooks/quotes/quoteHelpers.ts",
-   "lines": 294,
+   "lines": 299,
    "exports": [
     "type QuotesInsertComCampanha",
     "type QuotesUpdateComCampanha",
+    "function quoteShippingCost",
     "function calculateQuoteTotals",
     "function buildInsertPayload",
     "function buildUpdatePayload",
@@ -263535,7 +263591,7 @@
   },
   "src/pages/QuoteBuilderPage.tsx": {
    "path": "src/pages/QuoteBuilderPage.tsx",
-   "lines": 282,
+   "lines": 283,
    "exports": [
     "function montarRascunhoDoOrcamento",
     "function restoreQuoteDraft",
@@ -291956,6 +292012,36 @@
     "CTA do diálogo concorda em singular quando há apenas 1 pendente"
    ]
   },
+  "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx": {
+   "path": "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx",
+   "lines": 133,
+   "is_test": true,
+   "rule_comments": [
+    "com valor > 0, o vendedor via \"subtotal - desconto = total\" que não fechava.",
+    "* Subtotal 120, desconto 5% = 6, frete FOB 30 => total 144. */"
+   ],
+   "doc": "@vitest-environment jsdom PLB-09: `calculateQuoteTotals` soma o frete FOB ao total (quoteHelpers.ts), mas o painel do vendedor passava `shippingCost={0}` ao `QuoteSummary`. Como a linha de frete só aparece com valor > 0, o vendedor via \"subtotal - desconto = total\" que não fechava.",
+   "calc_fns": [
+    {
+     "name": "temValor",
+     "params": "rotulo: string, valor: string",
+     "body": "const label = screen.getByText(rotulo); const linha = label.closest(\"div\"); return (linha?.textContent ?? \"\").replace(/\\s/g, \" \").includes(valor);"
+    }
+   ],
+   "tests": [
+    "QuoteBuilderSummaryColumn — frete no resumo (PLB-09)",
+    "mostra a linha de frete com o valor que entrou no total",
+    "mantém o subtotal sem o frete, para o resumo fechar",
+    "não inventa frete quando o tipo não cobra à parte",
+    "sem a prop de frete o painel segue sem a linha (compatibilidade)",
+    "subtotal do fallback desconta o frete quando não há subtotal real",
+    "quoteShippingCost — fonte única do frete cobrado (PLB-09)",
+    "cobra apenas FOB e FOB pré-pago",
+    "catraca: o painel não pode voltar a zerar o frete (PLB-09)",
+    "QuoteBuilderSummaryColumn não passa shippingCost fixo em zero",
+    "QuoteBuilderPage calcula o frete pelo helper canônico"
+   ]
+  },
   "tests/components/QuoteBuilderSummaryColumn.marginInsight.test.tsx": {
    "path": "tests/components/QuoteBuilderSummaryColumn.marginInsight.test.tsx",
    "lines": 94,
@@ -309132,10 +309218,23 @@
   }
  },
  "git": {
-  "sha": "4197c15937662659a4ebc9a3b9087c4c4205a373",
+  "sha": "ce24a25b77ace496dc848c21817b08620aae8bed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ce24a25",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(quotes): mostrar no resumo o frete que ja entra no total (#1134)",
+    "files": [
+     "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
+     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+     "src/hooks/quotes/quoteHelpers.ts",
+     "src/pages/QuoteBuilderPage.tsx",
+     "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx"
+    ]
+   },
    {
     "sha": "4197c15",
     "date": "2026-12-18",
@@ -309467,21 +309566,16 @@
      "scripts/qa/var020_seed.sql",
      "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
     ]
-   },
-   {
-    "sha": "3432844",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)",
-    "files": [
-     "scripts/qa/simular-verba-e-sla-sicoob.py"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "src/pages/QuoteBuilderPage.tsx",
+    3
    ],
    [
     "src/pages/QuoteViewPage.tsx",
@@ -309493,10 +309587,6 @@
    ],
    [
     "src/pages/quote-view/useQuoteViewData.ts",
-    2
-   ],
-   [
-    "src/pages/QuoteBuilderPage.tsx",
     2
    ],
    [
@@ -309548,15 +309638,15 @@
     2
    ],
    [
-    "src/pages/ClientsPage.tsx",
+    "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
     1
    ],
    [
-    "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx",
+    "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
     1
    ],
    [
-    "src/components/pricing/ProductPriceSimulator.tsx",
+    "src/hooks/quotes/quoteHelpers.ts",
     1
    ]
   ]

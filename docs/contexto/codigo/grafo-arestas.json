@@ -11455,6 +11455,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/hooks/quotes/quoteHelpers.ts",
    "src/hooks/useDescartarRascunhoAoDesmontar.ts",
    "src/hooks/useQuoteBuilderState.ts",
    "src/hooks/useScreenDirtyState.ts",

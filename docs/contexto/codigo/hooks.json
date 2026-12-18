@@ -3809,7 +3809,7 @@
     "src/types/quote-builder.ts",
     "src/utils/quote-calculations.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/search/usePopularSearchItems.ts",
