@@ -21,7 +21,7 @@ interface LinkedOrder {
   created_at: string;
 }
 
-function useLinkedOrder(quoteId: string): LinkedOrder | null {
+export function useLinkedOrder(quoteId: string): LinkedOrder | null {
   const [order, setOrder] = useState<LinkedOrder | null>(null);
   useEffect(() => {
     if (!quoteId) return;
