@@ -1072,6 +1072,10 @@ const TARGETS = [
     file: "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
     sha256: "c5638d715ab1fa1426039e55790119aa37f6b94c5f810c19357967babcff2a0e",
   },
+  {
+    file: "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    sha256: "1381c4d510c139ca96240debb9abb73f4860f4c422702ee970078fd89f087733",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
