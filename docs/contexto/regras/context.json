@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f3b831de72734686ef1686e744dc9f0507ba133",
+  "sha": "6f28d890b25ac502664e520b9c13ffabe23e4e98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 06:45 UTC",
+  "generated_at": "2026-12-18 06:56 UTC",
   "files_total": 6126,
   "code_files": 4585,
-  "code_lines": 669961
+  "code_lines": 670008
  },
  "version": "1.3.2",
- "facts_hash": "68554a3b78c39bbd",
+ "facts_hash": "eac18584c14b5cdc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -75357,7 +75357,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182927,
+   "lines": 182944,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77266,7 +77266,7 @@
   {
    "module": "tests",
    "files": 1029,
-   "lines": 123601,
+   "lines": 123631,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -138255,6 +138255,22 @@
    {
     "file": "tests/components/GlobalExitGuard.test.tsx",
     "name": "autorização vencida volta a pedir confirmação"
+   },
+   {
+    "file": "tests/components/GlobalExitGuard.test.tsx",
+    "name": "fechar ou recarregar a aba"
+   },
+   {
+    "file": "tests/components/GlobalExitGuard.test.tsx",
+    "name": "avisa quando a tela declarou trabalho pendente"
+   },
+   {
+    "file": "tests/components/GlobalExitGuard.test.tsx",
+    "name": "não avisa quando a tela está limpa"
+   },
+   {
+    "file": "tests/components/GlobalExitGuard.test.tsx",
+    "name": "rota que não declarou estado continua sem aviso"
    },
    {
     "file": "tests/components/GlobalExitGuard.test.tsx",
@@ -239799,7 +239815,7 @@
   },
   "src/components/routing/GlobalExitGuard.tsx": {
    "path": "src/components/routing/GlobalExitGuard.tsx",
-   "lines": 103,
+   "lines": 120,
    "exports": [
     "function GlobalExitGuard"
    ],
@@ -291036,7 +291052,7 @@
   },
   "tests/components/GlobalExitGuard.test.tsx": {
    "path": "tests/components/GlobalExitGuard.test.tsx",
-   "lines": 363,
+   "lines": 393,
    "is_test": true,
    "routes": [
     {
@@ -291073,6 +291089,10 @@
     "rota que não declarou estado continua sem aviso — não é este guard que muda isso",
     "quem já confirmou a saída não é perguntado de novo",
     "autorização vencida volta a pedir confirmação",
+    "fechar ou recarregar a aba",
+    "avisa quando a tela declarou trabalho pendente",
+    "não avisa quando a tela está limpa",
+    "rota que não declarou estado continua sem aviso",
     "voltar do navegador com histórico de verdade",
     "segue avisando mesmo depois de a tela reescrever o histórico (importação de carrinho)",
     "voltar do navegador com trabalho pendente",
@@ -308912,10 +308932,20 @@
   }
  },
  "git": {
-  "sha": "6f3b831de72734686ef1686e744dc9f0507ba133",
+  "sha": "6f28d890b25ac502664e520b9c13ffabe23e4e98",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6f28d89",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)",
+    "files": [
+     "src/components/routing/GlobalExitGuard.tsx",
+     "tests/components/GlobalExitGuard.test.tsx"
+    ]
+   },
    {
     "sha": "6f3b831",
     "date": "2026-12-18",
@@ -309242,15 +309272,6 @@
      "src/utils/orderExportUtils.ts",
      "tests/lib/orderExportUtils.pdf.test.ts"
     ]
-   },
-   {
-    "sha": "6403763",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -309263,15 +309284,15 @@
     4
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    4
-   ],
-   [
     "src/pages/QuoteViewPage.tsx",
     3
    ],
    [
     ".github/workflows/sicoob-ci.yml",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     3
    ],
    [
@@ -309307,6 +309328,14 @@
     2
    ],
    [
+    "src/components/routing/GlobalExitGuard.tsx",
+    1
+   ],
+   [
+    "tests/components/GlobalExitGuard.test.tsx",
+    1
+   ],
+   [
     "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
     1
    ],
@@ -309324,14 +309353,6 @@
    ],
    [
     "tests/components/quotes/ConvertedQuoteNotice.test.tsx",
-    1
-   ],
-   [
-    "docs/RECUPERACAO/README.md",
-    1
-   ],
-   [
-    "docs/RECUPERACAO/veredito-41-prs-sem-registro-2026-12-18.md",
     1
    ]
   ]

@@ -3348,14 +3348,14 @@
   {
    "arquivo": "tests/components/GlobalExitGuard.test.tsx",
    "tipo": "unit",
-   "linhas": 363,
+   "linhas": 393,
    "testa": [
     "src/components/routing/GlobalExitGuard.tsx",
     "src/hooks/useQuoteBuilderState.ts",
     "src/hooks/useScreenDirtyState.ts",
     "src/lib/navigation/dirty-registry.ts"
    ],
-   "casos": 16
+   "casos": 19
   },
   {
    "arquivo": "tests/components/help-center-shortcuts.test.ts",

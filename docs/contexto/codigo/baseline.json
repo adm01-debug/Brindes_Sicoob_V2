@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f3b831de72734686ef1686e744dc9f0507ba133",
+  "commit": "6f28d890b25ac502664e520b9c13ffabe23e4e98",
   "branch": "main",
-  "data_commit": "2026-12-18T06:30:50Z",
+  "data_commit": "2026-12-18T06:38:19Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f28d89",
+    "data": "2026-12-18",
+    "assunto": "fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)"
+   },
    {
     "sha": "6f3b831",
     "data": "2026-12-18",
@@ -126,18 +131,13 @@
     "sha": "142d708",
     "data": "2026-12-16",
     "assunto": "chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)"
-   },
-   {
-    "sha": "ac8f363",
-    "data": "2026-12-16",
-    "assunto": "chore(deps)(deps): bump @elevenlabs/react (#1089)"
    }
   ],
-  "arquivos_mudados_7d": 806,
+  "arquivos_mudados_7d": 808,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 348
+    "mudancas": 347
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6125,
   "arquivos_codigo": 3800,
-  "linhas_codigo": 589491,
+  "linhas_codigo": 589538,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182927
+   "linhas": 182944
   },
   "src/constants": {
    "arquivos": 3,
@@ -940,7 +940,7 @@
   },
   "tests/components": {
    "arquivos": 257,
-   "linhas": 38555
+   "linhas": 38585
   },
   "tests/constants": {
    "arquivos": 1,

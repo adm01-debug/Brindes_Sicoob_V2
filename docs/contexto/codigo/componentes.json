@@ -14345,7 +14345,7 @@
     "GlobalExitGuard"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 120,
    "dominio": "components/routing",
    "hooks_locais": [],
    "tabelas": [],

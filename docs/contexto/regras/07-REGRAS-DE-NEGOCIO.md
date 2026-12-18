@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f3b831de7` · branch `main` · 2026-12-18 06:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f28d890b2` · branch `main` · 2026-12-18 06:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6340,7 +6340,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9171 testes em 1063 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9175 testes em 1063 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6407,6 +6407,7 @@ _nenhum item encontrado_
 | `tests/lib/product-types.test.ts` | 22 | getProductImageUrl · should prefer primary_image_url · should fallback to image_url · should fallback to first image in images array … |
 | `tests/rls/telemetry-logs-connections-access.test.ts` | 22 | Helpers semânticos — alinhamento com gates primitivos · can_view_audit_logs(${r}) === is_dev(${r}) · can_view_telemetry(${r}) === is_supervisor_or_above(${r}) · can_view_connections(${r}) === is_supervisor_or_above(${r}) … |
 | `tests/utils/price-freshness.extreme-thresholds.test.ts` | 22 | getPriceFreshness — thresholds inválidos voltam ao default 60d · threshold $label → default 60d e classifica corretamente · getPriceFreshness — threshold = 1 dia (cotação volátil) · hoje (0d) ainda é fresh — vendedor não é alarmado no mesmo dia … |
+| `tests/components/GlobalExitGuard.test.tsx` | 21 | aviso global de saída · segura a navegação quando a tela declarou trabalho pendente · não descarta quando a navegação mantém a tela montada (só muda a query) · tela limpa sai sem ser interrogada … |
 | `tests/components/PriceFreshnessBadge.a11y.test.tsx` | 21 | PriceFreshnessBadge — acessibilidade · aria-label rico por status · fresh: menciona  · aging: menciona  … |
 | `tests/components/admin/connections/NotificationWebhooksPanel.test.tsx` | 21 | NotificationWebhooksPanel: estados · carregando: mostra esqueleto, sem lista nem aviso de vazio · erro: mostra a mensagem e deixa tentar de novo · vazio: convida a cadastrar o primeiro destino … |
 | `tests/edge-functions/quote-price-attestation.test.ts` | 21 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita somente o preço vigente do produto e deriva custo conforme a regra do editor … |
@@ -6447,7 +6448,6 @@ _nenhum item encontrado_
 | `tests/utils/masks.test.ts` | 18 | maskCnpj · formats a complete CNPJ · formats partial input progressively · strips non-digit characters … |
 | `tests/admin/route-guards-ref-warning.test.tsx` | 17 | Route guards — React ref warning guard · AdminRoute (loading) — sem warning de ref · AdminRoute (sem user → Navigate /login) — sem warning de ref · AdminRoute (admin com MFA OK → Outlet) — sem warning de ref … |
 | `tests/admin/skeleton-fallbacks-ref-warning.test.tsx` | 17 | SkeletonLoaders — nenhum ref warning · render direto: %s · como fallback de <Suspense>: %s · getFallback( … |
-| `tests/components/GlobalExitGuard.test.tsx` | 17 | aviso global de saída · segura a navegação quando a tela declarou trabalho pendente · não descarta quando a navegação mantém a tela montada (só muda a query) · tela limpa sai sem ser interrogada … |
 | `tests/components/PriceFreshnessBadge.invalid-dates.test.tsx` | 17 | PriceFreshnessBadge — datas ausentes/inválidas · variant inline (PDP, sempre renderiza) · mostra  · mostra  … |
 | `tests/components/products/ColumnSelector.test.tsx` | 17 | ColumnSelector · shows all 5 options on a 1600px screen · hides options whose minWidth exceeds screen width · shows only 3-col option on a 400px screen (mobile) … |
 | `tests/edge-functions/hub-notificacoes-edge.test.ts` | 17 | catálogo de canais · linha ausente = ativo; só is_active=false desliga; NULL conta como ativo · lê só name e is_active (config nunca sai do banco) e usa cache de 60 s · catálogo fora do ar não cala ninguém: canal segue ativo e o erro é logado … |

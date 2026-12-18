@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f3b831de72734686ef1686e744dc9f0507ba133` (2026-12-18T06:30:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f28d890b25ac502664e520b9c13ffabe23e4e98` (2026-12-18T06:38:19Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6125 |
 | arquivos_codigo | 3800 |
-| linhas_codigo | 589491 |
+| linhas_codigo | 589538 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -538,8 +538,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44034 nós · 75137 arestas · 3050 comunidades · grafo do commit `6f3b831d`
-- comunidades maiores: ref_lib (1024), ref_components (541), schema-baseline.sql (478), @tanstack/react-query (393), structured-logger.ts (323), ref_integrations (289), ref_node_fs (269), react (257), framer-motion (243), react-router-dom (235), ref_contexts (229), ref_pages (224)
+- 44035 nós · 75138 arestas · 3075 comunidades · grafo do commit `6f28d890`
+- comunidades maiores: ref_integrations (625), ref_components (602), ref_lib (525), schema-baseline.sql (478), ref_hooks (345), react (325), lucide-react (318), ref_node_fs (304), framer-motion (249), getCorsHeaders (239), react-router-dom (235), date-fns (219)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -791,6 +791,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `6f28d89` fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)
 - 2026-12-18 `6f3b831` fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)
 - 2026-12-18 `b9306f6` fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)
 - 2026-12-18 `9d8c1be` docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)
@@ -805,7 +806,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `e7044a5` fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)
 - 2026-12-18 `f834461` docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)
 - 2026-12-17 `88b3640` feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)
-- 2026-12-17 `b6a3b78` docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

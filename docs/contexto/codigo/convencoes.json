@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)",
    "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)",
    "fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)",
    "docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)",
-   "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)",
-   "docs(pendencias): 4 fichas e 2 docs de agente diziam coisa que a main já não confirma (#1119)"
+   "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
