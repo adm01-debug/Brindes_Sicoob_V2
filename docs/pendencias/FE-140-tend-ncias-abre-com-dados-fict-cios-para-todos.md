@@ -28,9 +28,34 @@ nada.
 
 - 
 
+## Correcao da evidencia — 18/12/2026
+
+O fechamento de 10/12 afirmou que "as consultas reais funcionam" tendo medido `product_views`
+(73 linhas) e so conferido que `search_analytics` "responde sem erro de schema". **Contei as linhas:
+`search_analytics` tinha ZERO, nunca escrita** (`product_views` hoje tem 77, ultima em 14/12). A
+consulta respondia porque a tabela existe; ela so nao tinha dado nenhum.
+
+Causa medida: `useProductAnalytics` exporta `trackProductView` (ligado em varias telas) e
+`trackSearch`, mas `trackSearch` so era chamado em `src/components/search/AdvancedSearch.tsx:114`,
+montado unicamente na rota `/busca-avancada` (`src/routes/config/tools.ts:54`). A busca principal do
+catalogo (`SmartSearchInput` em `src/components/catalog/CatalogHeader.tsx:170,173` e
+`src/pages/FiltersPage.tsx`) nunca registrava. Seis indices, a RLS, tres paineis
+(`unmet-demand-query.ts`, `ConversionFunnel.tsx`, `trends-queries.ts`) e a edge `trends-insights`
+liam uma tabela permanentemente vazia — o painel de demanda nao atendida nunca mostrou nada, e nao
+por falta de demanda.
+
+Ligado nesta entrega: `src/hooks/useSearchTelemetry.ts` novo, chamado em `FiltersPage`, registrando
+so quando a contagem e confiavel (catalogo carregado e filtro aplicado) — registrar antes gravaria
+"0 resultados" falso, que e exatamente o sinal que `idx_search_analytics_zero_results` existe para
+achar. Travado por `tests/hooks/useSearchTelemetry.test.ts` (11 casos; tirando a guarda de
+carregamento, 3 quebram).
+
+O veredito de 10/12 sobre o modo demo continua valido: dado real por padrao, demo so com `?demo=1`.
+
 ## Criterio de aceite
 
-- 
+- Tendencias abre com dado real por padrao. ✅ 10/12
+- `search_analytics` recebe as buscas do catalogo. ✅ 18/12, coberto por teste
 
 ## Estado final
 
