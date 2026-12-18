@@ -19308,10 +19308,11 @@
    "arquivo": "src/pages/QuoteBuilderPage.tsx",
    "exports": [
     "QuoteBuilderDialogs",
-    "QuoteBuilderPage"
+    "QuoteBuilderPage",
+    "ReadOnlyFieldset"
    ],
    "export_default": "QuoteBuilderPage",
-   "linhas": 262,
+   "linhas": 282,
    "dominio": "pages",
    "hooks_locais": [
     "useDescartarRascunhoAoDesmontar",

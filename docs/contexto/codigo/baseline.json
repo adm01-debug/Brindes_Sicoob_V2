@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f28d890b25ac502664e520b9c13ffabe23e4e98",
+  "commit": "c7df4803bae4dd6349b18576be6abef84d46e2ce",
   "branch": "main",
-  "data_commit": "2026-12-18T06:38:19Z",
+  "data_commit": "2026-12-18T07:14:03Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c7df480",
+    "data": "2026-12-18",
+    "assunto": "fix(orcamento): somente leitura do orcamento passa a barrar o teclado (#1127)"
+   },
+   {
+    "sha": "a5b02f8",
+    "data": "2026-12-18",
+    "assunto": "fix(qa): simulador plc35 usa a espera compartilhada do Postgres (#1126)"
+   },
+   {
+    "sha": "8fed5ac",
+    "data": "2026-12-18",
+    "assunto": "docs(recuperacao): veredito dos arquivos apagados e dos criados por PRs fechadas (#1124)"
+   },
    {
     "sha": "6f28d89",
     "data": "2026-12-18",
@@ -116,24 +131,9 @@
     "sha": "b0cfb41",
     "data": "2026-12-16",
     "assunto": "fix(plb10): tributos na tela e nas mensagens de WhatsApp da proposta (#1100)"
-   },
-   {
-    "sha": "6bfa54d",
-    "data": "2026-12-16",
-    "assunto": "fix(var-020): vinculo ativo nos gates de telemetria e conexoes (#1098)"
-   },
-   {
-    "sha": "3432844",
-    "data": "2026-12-16",
-    "assunto": "fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)"
-   },
-   {
-    "sha": "142d708",
-    "data": "2026-12-16",
-    "assunto": "chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)"
    }
   ],
-  "arquivos_mudados_7d": 808,
+  "arquivos_mudados_7d": 812,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/QuoteViewPage.tsx",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6125,
-  "arquivos_codigo": 3800,
-  "linhas_codigo": 589538,
+  "arquivos_total": 6129,
+  "arquivos_codigo": 3802,
+  "linhas_codigo": 589723,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1293,
+  "testes": 1295,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1017
+  "docs_md": 1019
  },
  "por_pasta": {
   "docs/execucao": {
@@ -740,7 +740,7 @@
   },
   "scripts/qa": {
    "arquivos": 51,
-   "linhas": 12202
+   "linhas": 12197
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59617
+   "linhas": 59637
   },
   "src/routes": {
    "arquivos": 9,
@@ -1019,8 +1019,8 @@
    "linhas": 1083
   },
   "tests/pages": {
-   "arquivos": 56,
-   "linhas": 5861
+   "arquivos": 57,
+   "linhas": 5930
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1047,8 +1047,8 @@
    "linhas": 5984
   },
   "tests/scripts": {
-   "arquivos": 54,
-   "linhas": 5550
+   "arquivos": 55,
+   "linhas": 5651
   },
   "tests/search": {
    "arquivos": 1,

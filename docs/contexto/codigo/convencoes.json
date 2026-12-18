@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1005)",
+   "tests/ (1007)",
    "e2e/ (158)",
    "outro (67)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamento): somente leitura do orcamento passa a barrar o teclado (#1127)",
+   "fix(qa): simulador plc35 usa a espera compartilhada do Postgres (#1126)",
+   "docs(recuperacao): veredito dos arquivos apagados e dos criados por PRs fechadas (#1124)",
    "fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)",
-   "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)",
-   "fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)",
-   "docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)",
-   "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)"
+   "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f28d890b25ac502664e520b9c13ffabe23e4e98",
+  "sha": "c7df4803bae4dd6349b18576be6abef84d46e2ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 06:56 UTC",
-  "files_total": 6126,
-  "code_files": 4585,
-  "code_lines": 670008
+  "generated_at": "2026-12-18 07:19 UTC",
+  "files_total": 6130,
+  "code_files": 4587,
+  "code_lines": 670193
  },
  "version": "1.3.2",
- "facts_hash": "eac18584c14b5cdc",
+ "facts_hash": "9e7136cdd55cf4c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,10 +423,10 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1820,
-   ".tsx": 1695,
+   ".tsx": 1696,
    ".sql": 837,
    ".mjs": 190,
-   ".py": 78,
+   ".py": 79,
    ".cjs": 10,
    ".js": 6
   },
@@ -66996,6 +66996,63 @@
    },
    {
     "path": "",
+    "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
+    "component": "quote-builder-somente-leitura.test",
+    "tables_transitive": [
+     "admin_audit_log",
+     "cms_config",
+     "discount_approval_requests",
+     "organization_members",
+     "organizations",
+     "pa_budgets",
+     "profiles",
+     "quote_item_personalizations",
+     "quote_items",
+     "quote_templates",
+     "quotes",
+     "role_permissions",
+     "seller_cart_items",
+     "seller_carts",
+     "seller_discount_limits",
+     "sicoob_campaigns",
+     "sicoob_order_comments",
+     "sicoob_order_item_logs",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt",
+     "send-transactional-email",
+     "sicoob-reorder"
+    ],
+    "rpc_transitive": [
+     "append_quote_history_note",
+     "bulk_update_quote_status_atomic",
+     "confirm_sicoob_order",
+     "consolidate_sicoob_quotes",
+     "create_organization_with_owner",
+     "escalate_sicoob_order_above_board_ceiling",
+     "get_quote_save_idempotent_replay",
+     "get_sicoob_access_state",
+     "log_rls_denial",
+     "prepare_sicoob_order_confirmation",
+     "request_discount_approval_atomic",
+     "request_sicoob_order_approval",
+     "respond_discount_approval_atomic",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested",
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
+    ],
+    "deps_count": 163
+   },
+   {
+    "path": "",
     "file": "tests/pages/quotes-list-filtros-na-url.test.tsx",
     "component": "quotes-list-filtros-na-url.test",
     "tables_transitive": [
@@ -75121,7 +75178,7 @@
   {
    "module": "scripts",
    "files": 195,
-   "lines": 46126,
+   "lines": 46121,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76185,7 +76242,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59617,
+   "lines": 59637,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77265,8 +77322,8 @@
   },
   {
    "module": "tests",
-   "files": 1029,
-   "lines": 123631,
+   "files": 1031,
+   "lines": 123801,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -77297,6 +77354,7 @@
     "basic-smoke.js: options, function",
     "_contracts.ts: source, expectContract, expectInOrder, filesRecursively",
     "_mocks.ts: SupabaseFnInvokeResult, createSupabaseClientMock, EdgeFnResponseSpec, mockEdgeFunctionFetch, bitrixWebhookOk, bitrixWebhook5xx",
+    "test_postgres_ready_wait.py: resultado, FakeDocker, TestWaitForPostgres",
     "test_start_supabase_postgres.py: resultado, FakeDocker, TestStartSupabasePostgres",
     "deterministicTime.ts: DeterministicClock, installDeterministicClock"
    ],
@@ -88089,10 +88147,6 @@
     "msg": "A função anônima obteve acesso indevido às preferências"
    },
    {
-    "file": "scripts/qa/simular-plc35-alertas-operacionais.py",
-    "msg": "Postgres do simulador nao subiu"
-   },
-   {
     "file": "scripts/qa/simular-politica-aprovacao-sicoob.py",
     "msg": "A consulta não retornou o valor esperado"
    },
@@ -95987,6 +96041,14 @@
    {
     "file": "src/pages/ProductRegistrationPage.tsx",
     "text": "somente leitura por contrato (`_shared/external-db-config.ts` mantem"
+   },
+   {
+    "file": "src/pages/QuoteBuilderPage.tsx",
+    "text": "* Somente leitura das colunas de cliente e de itens era só visual:"
+   },
+   {
+    "file": "src/pages/QuoteBuilderPage.tsx",
+    "text": "sem permissão de edição o Tab ainda alcançava cliente, contato, condições"
    },
    {
     "file": "src/pages/QuoteViewPage.tsx",
@@ -162573,6 +162635,26 @@
     "name": "não quebra com rascunho vazio ou com lixo"
    },
    {
+    "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
+    "name": "QuoteBuilderPage — somente leitura alcanca o teclado"
+   },
+   {
+    "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
+    "name": "desliga todo controle de formulario quando nao pode editar"
+   },
+   {
+    "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
+    "name": "tira do caminho do Tab, nao so do clique"
+   },
+   {
+    "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
+    "name": "nao atrapalha nada quando pode editar"
+   },
+   {
+    "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
+    "name": "nao cria caixa propria: o layout das colunas fica igual"
+   },
+   {
     "file": "tests/pages/quote-view-total-do-banco.test.ts",
     "name": "PDF do orçamento (EXT-AUD10-02)"
    },
@@ -219874,15 +219956,11 @@
   },
   "scripts/qa/simular-plc35-alertas-operacionais.py": {
    "path": "scripts/qa/simular-plc35-alertas-operacionais.py",
-   "lines": 182,
+   "lines": 177,
    "exports": [
     "def command",
-    "def wait_for_postgres",
     "def sql",
     "def main"
-   ],
-   "errors": [
-    "Postgres do simulador nao subiu"
    ],
    "doc": "!/usr/bin/env python3",
    "temporal": [
@@ -263400,10 +263478,11 @@
   },
   "src/pages/QuoteBuilderPage.tsx": {
    "path": "src/pages/QuoteBuilderPage.tsx",
-   "lines": 262,
+   "lines": 282,
    "exports": [
     "function montarRascunhoDoOrcamento",
     "function restoreQuoteDraft",
+    "function ReadOnlyFieldset",
     "function QuoteBuilderDialogs",
     "function QuoteBuilderPage"
    ],
@@ -263412,6 +263491,10 @@
    ],
    "errors": [
     ">{state.quoteLoadError}</p>\n      <div className="
+   ],
+   "rule_comments": [
+    "* Somente leitura das colunas de cliente e de itens era só visual:",
+    "sem permissão de edição o Tab ainda alcançava cliente, contato, condições"
    ],
    "doc": "QuoteBuilderPage — Módulo de criação/edição de orçamentos Refatorado: lógica em useQuoteBuilderState, UI em sub-componentes.",
    "temporal": [
@@ -304149,6 +304232,21 @@
     "não quebra com rascunho vazio ou com lixo"
    ]
   },
+  "tests/pages/quote-builder-somente-leitura.test.tsx": {
+   "path": "tests/pages/quote-builder-somente-leitura.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "rule_comments": [
+    "* Em orcamento sem permissao de edicao, as colunas de cliente e de itens eram"
+   ],
+   "tests": [
+    "QuoteBuilderPage — somente leitura alcanca o teclado",
+    "desliga todo controle de formulario quando nao pode editar",
+    "tira do caminho do Tab, nao so do clique",
+    "nao atrapalha nada quando pode editar",
+    "nao cria caixa propria: o layout das colunas fica igual"
+   ]
+  },
   "tests/pages/quote-view-total-do-banco.test.ts": {
    "path": "tests/pages/quote-view-total-do-banco.test.ts",
    "lines": 39,
@@ -306963,6 +307061,16 @@
     "mantém a lista publicada no workflow em paridade com o verificador"
    ]
   },
+  "tests/scripts/qa/test_postgres_ready_wait.py": {
+   "path": "tests/scripts/qa/test_postgres_ready_wait.py",
+   "lines": 101,
+   "exports": [
+    "def resultado",
+    "class FakeDocker",
+    "class TestWaitForPostgres"
+   ],
+   "doc": "Prova que a espera do Postgres descartável ignora o servidor do initdb. Roda sem Docker: `command` e `time.sleep` são substituídos por dublês."
+  },
   "tests/scripts/qa/test_start_supabase_postgres.py": {
    "path": "tests/scripts/qa/test_start_supabase_postgres.py",
    "lines": 108,
@@ -308932,10 +309040,41 @@
   }
  },
  "git": {
-  "sha": "6f28d890b25ac502664e520b9c13ffabe23e4e98",
+  "sha": "c7df4803bae4dd6349b18576be6abef84d46e2ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c7df480",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): somente leitura do orcamento passa a barrar o teclado (#1127)",
+    "files": [
+     "src/pages/QuoteBuilderPage.tsx",
+     "tests/pages/quote-builder-somente-leitura.test.tsx"
+    ]
+   },
+   {
+    "sha": "a5b02f8",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(qa): simulador plc35 usa a espera compartilhada do Postgres (#1126)",
+    "files": [
+     "scripts/qa/simular-plc35-alertas-operacionais.py",
+     "tests/scripts/qa/test_postgres_ready_wait.py"
+    ]
+   },
+   {
+    "sha": "8fed5ac",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): veredito dos arquivos apagados e dos criados por PRs fechadas (#1124)",
+    "files": [
+     "docs/RECUPERACAO/README.md",
+     "docs/RECUPERACAO/veredito-arquivos-apagados-2026-12-18.md",
+     "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md"
+    ]
+   },
    {
     "sha": "6f28d89",
     "date": "2026-12-18",
@@ -309243,35 +309382,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "abbbdb1",
-    "date": "2026-12-16",
-    "author": "dependabot[bot]",
-    "subject": "chore(ci): bump the codeql-action group with 3 updates (#1091)",
-    "files": [
-     ".github/workflows/codeql.yml"
-    ]
-   },
-   {
-    "sha": "1b25678",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)",
-    "files": [
-     ".github/workflows/sicoob-ci.yml"
-    ]
-   },
-   {
-    "sha": "9f3e73c",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-     "src/utils/orderExportUtils.ts",
-     "tests/lib/orderExportUtils.pdf.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -309288,16 +309398,20 @@
     3
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
-    3
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    3
-   ],
-   [
     "package-lock.json",
     3
+   ],
+   [
+    "src/pages/QuoteBuilderPage.tsx",
+    2
+   ],
+   [
+    "scripts/qa/simular-plc35-alertas-operacionais.py",
+    2
+   ],
+   [
+    "docs/RECUPERACAO/README.md",
+    2
    ],
    [
     "src/components/quotes/QuoteHistoryPanel.tsx",
@@ -309309,6 +309423,10 @@
    ],
    [
     "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
+    2
+   ],
+   [
+    ".github/workflows/sicoob-ci.yml",
     2
    ],
    [
@@ -309328,31 +309446,23 @@
     2
    ],
    [
-    "src/components/routing/GlobalExitGuard.tsx",
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    2
+   ],
+   [
+    "tests/pages/quote-builder-somente-leitura.test.tsx",
     1
    ],
    [
-    "tests/components/GlobalExitGuard.test.tsx",
+    "tests/scripts/qa/test_postgres_ready_wait.py",
     1
    ],
    [
-    "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx",
+    "docs/RECUPERACAO/veredito-arquivos-apagados-2026-12-18.md",
     1
    ],
    [
-    "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
-    1
-   ],
-   [
-    "src/components/quotes/ConvertedQuoteNotice.tsx",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteOrderBadge.tsx",
-    1
-   ],
-   [
-    "tests/components/quotes/ConvertedQuoteNotice.test.tsx",
+    "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md",
     1
    ]
   ]
