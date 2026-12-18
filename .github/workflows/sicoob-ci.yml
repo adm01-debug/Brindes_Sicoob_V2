@@ -65,6 +65,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      - name: Executar testes unitarios em Python
+        run: |
+          # Descoberta por glob, nao lista fixa: toda `test_*.py` nova entra
+          # sozinha. A lista fixa dos simuladores logo abaixo deixou 10 deles
+          # sem execucao por meses (QA-51) e nao se repete aqui.
+          mapfile -t arquivos < <(git ls-files '*/test_*.py' 'test_*.py' | sort)
+          if [ "${#arquivos[@]}" -eq 0 ]; then
+            echo "::error::nenhum teste Python encontrado — o glob quebrou"
+            exit 1
+          fi
+          echo "Arquivos encontrados: ${#arquivos[@]}"
+          for arquivo in "${arquivos[@]}"; do
+            echo "--- $arquivo"
+            python3 "$arquivo"
+          done
       - name: Executar PostgreSQL isolado e casos concorrentes
         run: |
           python3 scripts/qa/simular-verba-atomica.py
