@@ -501,6 +501,10 @@ const TARGETS = [
     sha256: "32677ef5b482f32c9bec94f959406b058348bd37a5546f3bde7737ccc33df745",
   },
   {
+    file: "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    sha256: "564dde410df8c3283c420a8de64859819a2dcd85ca00aa3f641e85495fb8ea10",
+  },
+  {
     file: "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
     sha256: "3da21a7d512978e6965d0a3ab0b6a63ba63bb5cb00e13ee9a752d83508181215",
   },

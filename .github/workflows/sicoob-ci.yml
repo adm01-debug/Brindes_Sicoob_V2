@@ -95,6 +95,7 @@ jobs:
           python3 scripts/qa/simular-verba-e-sla-sicoob.py
           python3 scripts/qa/simular-taxonomia-marketing.py
           python3 scripts/qa/simular-helper-vinculo-ativo.py
+          python3 scripts/qa/simular-plc35-alertas-operacionais.py
 
   experiencia:
     needs: escopo
