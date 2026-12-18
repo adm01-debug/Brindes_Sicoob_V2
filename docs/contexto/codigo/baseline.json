@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "88b3640eae115ff6c8d410c645bff876a9e381d2",
+  "commit": "f8344617ccb23c50a071a0b1fb8e2cd760641580",
   "branch": "main",
-  "data_commit": "2026-12-17T21:42:17-03:00",
+  "data_commit": "2026-12-18T02:10:45Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f834461",
+    "data": "2026-12-18",
+    "assunto": "docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)"
+   },
    {
     "sha": "88b3640",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "8a40600",
     "data": "2026-12-15",
     "assunto": "fix(db): contrato c51 acompanha a policy que a ADM-03 deixou no banco (#1082)"
-   },
-   {
-    "sha": "0510af4",
-    "data": "2026-12-15",
-    "assunto": "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)"
    }
   ],
-  "arquivos_mudados_7d": 798,
+  "arquivos_mudados_7d": 782,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 125
+    "mudancas": 124
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",

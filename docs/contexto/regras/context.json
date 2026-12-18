@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "88b3640eae115ff6c8d410c645bff876a9e381d2",
+  "sha": "f8344617ccb23c50a071a0b1fb8e2cd760641580",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 00:52 UTC",
+  "generated_at": "2026-12-18 02:53 UTC",
   "files_total": 6106,
   "code_files": 4573,
   "code_lines": 668450
@@ -308332,10 +308332,24 @@
   }
  },
  "git": {
-  "sha": "88b3640eae115ff6c8d410c645bff876a9e381d2",
+  "sha": "f8344617ccb23c50a071a0b1fb8e2cd760641580",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f834461",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)",
+    "files": [
+     "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
+     "docs/pendencias/DB-30-login-por-passkey-webauthn.md",
+     "docs/pendencias/DOC-13-passkeys-webauthn-hook-com-retorno-fixo.md",
+     "docs/pendencias/EDG-33-desafio-webauthn-no-servidor-webauthn-challenge.md",
+     "docs/pendencias/FE-161-passkeys-biometria-hook-stub.md",
+     "docs/pendencias/PLC-48-login-por-passkey-webauthn-exposto-na-ui-mas-des.md"
+    ]
+   },
    {
     "sha": "88b3640",
     "date": "2026-12-17",
@@ -308660,55 +308674,11 @@
     "files": [
      "scripts/db/run-sicoob-scenarios.mjs"
     ]
-   },
-   {
-    "sha": "ccdf9ee",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(sicoob): fila de 12 migrations — alçada do orçamento, baixa por item, tributos, token de aprovação e segurança (#1068)",
-    "files": [
-     "docs/execucao/evidencias/verba-lifecycle.json",
-     "docs/regras-orcamento.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/db/run-sicoob-scenarios.mjs",
-     "scripts/qa/simular-aprovacao-publica.py",
-     "scripts/qa/simular-verba-lifecycle.py",
-     "src/components/quotes/QuoteSingularRequestButton.tsx",
-     "src/hooks/quotes/quoteTypes.ts",
-     "src/pages/QuoteViewPage.tsx",
-     "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
-     "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
-     "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
-     "supabase/migrations/20261218160000_a05_delegacao_leitura_pedido.sql",
-     "supabase/migrations/20261218170000_f01_verba_move_order_sem_cliente.sql",
-     "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
-     "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
-     "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
-     "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
-     "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
-     "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
-     "tests/scenarios/a07-reset-senha-anon.scenario.mjs",
-     "tests/scenarios/alcada-orcamento-unificada.scenario.mjs",
-     "tests/scenarios/aud10-06-storage-personalization.scenario.mjs",
-     "tests/scenarios/audit-log-particoes-initplan.scenario.mjs",
-     "tests/scenarios/f01-verba-move-order.scenario.mjs",
-     "tests/scenarios/plb10-tributos-no-salvamento.scenario.mjs",
-     "tests/scenarios/plb27-baixa-ocorrencia-por-item.scenario.mjs",
-     "tests/scenarios/quote-pa-alcada.scenario.mjs",
-     "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
-     "tests/scenarios/sql/public-quote-approval-fixture.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
-   ],
-   [
-    "scripts/automation.config.json",
     6
    ],
    [
@@ -308716,15 +308686,15 @@
     6
    ],
    [
+    "scripts/automation.config.json",
+    5
+   ],
+   [
     ".github/workflows/sicoob-ci.yml",
     3
    ],
    [
     "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -308740,12 +308710,32 @@
     2
    ],
    [
-    "src/pages/QuoteViewPage.tsx",
+    "package.json",
     2
    ],
    [
-    "scripts/db/run-sicoob-scenarios.mjs",
-    2
+    "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
+    1
+   ],
+   [
+    "docs/pendencias/DB-30-login-por-passkey-webauthn.md",
+    1
+   ],
+   [
+    "docs/pendencias/DOC-13-passkeys-webauthn-hook-com-retorno-fixo.md",
+    1
+   ],
+   [
+    "docs/pendencias/EDG-33-desafio-webauthn-no-servidor-webauthn-challenge.md",
+    1
+   ],
+   [
+    "docs/pendencias/FE-161-passkeys-biometria-hook-stub.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLC-48-login-por-passkey-webauthn-exposto-na-ui-mas-des.md",
+    1
    ],
    [
     "scripts/qa/simular-plc35-alertas-operacionais.py",
@@ -308765,22 +308755,6 @@
    ],
    [
     "src/pages/Index.tsx",
-    1
-   ],
-   [
-    "tests/components/pages/Index.test.tsx",
-    1
-   ],
-   [
-    ".orfaos/rotas.json",
-    1
-   ],
-   [
-    "src/components/pdf/proposal/ProposalTaxes.tsx",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteWhatsAppShare.tsx",
     1
    ]
   ]

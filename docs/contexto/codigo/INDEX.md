@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `88b3640eae115ff6c8d410c645bff876a9e381d2` (2026-12-17T21:42:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8344617ccb23c50a071a0b1fb8e2cd760641580` (2026-12-18T02:10:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -538,13 +538,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43870 nós · 74861 arestas · 3070 comunidades · grafo do commit `88b3640e`
-- comunidades maiores: schema-baseline.sql (478), ref_lib (375), @testing-library/react (343), react (305), ref_node_fs (295), ref_components (285), ref_hooks (284), structured-logger.ts (258), react-router-dom (238), withStructuredLogging (224), ref_pages (195), ref_node_assert (185)
+- 43875 nós · 74871 arestas · 3068 comunidades · grafo do commit `f8344617`
+- comunidades maiores: ref_components (588), ref_integrations (512), schema-baseline.sql (478), ref_lib (449), react (446), @tanstack/react-query (360), ref_hooks (335), lucide-react (313), ref_node_fs (284), structured-logger.ts (265), ref_pages (233), react-router-dom (230)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (65)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (64)
 - scripts/db/apply-sicoob-migrations.mjs (43)
 - scripts/automation.config.json (19)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (16)
@@ -791,6 +791,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `f834461` docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)
 - 2026-12-17 `88b3640` feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)
 - 2026-12-17 `b6a3b78` docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)
 - 2026-12-17 `aa1a181` feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)
@@ -805,7 +806,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `ac8f363` chore(deps)(deps): bump @elevenlabs/react (#1089)
 - 2026-12-16 `4efb71d` chore(deps)(deps-dev): bump postcss (#1090)
 - 2026-12-16 `abbbdb1` chore(ci): bump the codeql-action group with 3 updates (#1091)
-- 2026-12-16 `1b25678` chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

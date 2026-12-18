@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)",
    "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)",
    "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)",
    "feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)",
-   "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)",
-   "docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)"
+   "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
