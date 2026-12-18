@@ -11,7 +11,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
-import { X, Check, Minus, Crown, AlertTriangle } from "lucide-react";
+import { X, Check, Minus, Crown, AlertTriangle, GripVertical } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useComparisonHighlight, highlightClasses } from "./ComparisonHighlights";
@@ -22,7 +22,6 @@ import { ImageZoomCell } from "./ImageZoomCell";
 import { HistoricalPriceOverlay } from "./HistoricalPriceOverlay";
 import { useComparisonStore, type CompareVariantInfo } from "@/stores/useComparisonStore";
 import { SortableColumnsProvider, useSortableColumn } from "./SortableColumnWrapper";
-import { GripVertical } from "lucide-react";
 import type { Product, ProductColor } from "@/hooks/useProducts";
 
 interface CompareEntry {
@@ -72,6 +71,27 @@ function prazoLabel(dias: number): string {
   return dias === SEM_PRAZO_DIAS ? "Prazo n\u00e3o informado" : `${dias} dias \u00fateis`;
 }
 
+// PLB-04: o custo total saia de `preco * minimo DO PROPRIO produto`, com
+// "menor e melhor". Comparar um produto de minimo 50 contra um de minimo 500
+// assim premia quem tem o menor minimo, nao quem e mais barato. A quantidade
+// comparavel e a menor que TODOS conseguem atender: o maior dos minimos.
+export function quantidadeNormalizada(products: Array<{ minQuantity?: number | null }>): number {
+  const minimos = products
+    .map((p) => Number(p.minQuantity ?? 0))
+    .filter((q) => Number.isFinite(q) && q > 0);
+  return minimos.length > 0 ? Math.max(...minimos) : 1;
+}
+
+/** Custo da mesma quantidade para todos os comparados, para o confronto ser justo. */
+export function custoTotalNormalizado(preco: unknown, quantidade: number): number {
+  const unitario = Number(preco ?? 0);
+  return Number.isFinite(unitario) && unitario > 0 ? unitario * quantidade : 0;
+}
+
+export function rotuloCustoTotal(quantidade: number): string {
+  return `Custo total (${quantidade.toLocaleString("pt-BR")} un.)`;
+}
+
 function allEqual<T>(arr: T[]): boolean {
   if (arr.length < 2) return true;
   const first = JSON.stringify(arr[0]);
@@ -96,6 +116,7 @@ export function CompareTableView({
   const headerSentinelRef = useRef<HTMLDivElement | null>(null);
   const [headerStuck, setHeaderStuck] = useState(false);
   const [hoveredVariant, setHoveredVariant] = useState<Record<number, string | null>>({});
+  const qtdNormalizada = quantidadeNormalizada(products);
 
   // Sticky thumbnails: IntersectionObserver on top of table
   useEffect(() => {
@@ -245,7 +266,7 @@ export function CompareTableView({
               </TableRow>
 
               <HighlightedNumberRow label="Quantidade mínima" products={products} valueFn={(p) => p.minQuantity} renderFn={(v) => `${v} un.`} mode="lower-is-better" />
-              <HighlightedNumberRow label="Custo total (qtd. mín.)" products={products} valueFn={(p) => Number(p.price ?? 0) * Number(p.minQuantity ?? 1)} renderFn={(v) => formatCurrency(v)} mode="lower-is-better" subtitle="TCO" />
+              <HighlightedNumberRow label={rotuloCustoTotal(qtdNormalizada)} products={products} valueFn={(p) => custoTotalNormalizado(p.price, qtdNormalizada)} renderFn={(v) => formatCurrency(v)} mode="lower-is-better" subtitle="MESMA QUANTIDADE" />
               <HighlightedNumberRow label="Estoque" products={products} valueFn={(p) => p.stock ?? 0} renderFn={(v) => `${v.toLocaleString("pt-BR")} un.`} mode="higher-is-better" />
               <HighlightedNumberRow label="Prazo de entrega" products={products} valueFn={(p) => prazoDias(p)} renderFn={(v) => prazoLabel(v)} mode="lower-is-better" />
               <HighlightedNumberRow label="Variedade de cores" products={products} valueFn={(p) => (p.colors?.length ?? 0)} renderFn={(v) => `${v} cores`} mode="higher-is-better" />
