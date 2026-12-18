@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6a3b78bd3620d575d4118325e1ea309022e3fec` (2026-12-17T09:49:31Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `88b3640eae115ff6c8d410c645bff876a9e381d2` (2026-12-17T21:42:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3508), Markdown (1009), SQL (836), JSON (302), JavaScript (205), Python (77), YAML (30), CSS (7)
+- linguagens: TypeScript (3508), Markdown (1009), SQL (837), JSON (302), JavaScript (205), Python (78), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6103 |
-| arquivos_codigo | 3787 |
-| linhas_codigo | 587794 |
+| arquivos_total | 6105 |
+| arquivos_codigo | 3788 |
+| linhas_codigo | 587980 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 439 |
 | edge_functions | 117 |
 | tabelas | 319 |
-| migrations | 739 |
-| cron_jobs | 49 |
-| testes | 1282 |
+| migrations | 740 |
+| cron_jobs | 51 |
+| testes | 1283 |
 | workflows | 23 |
 | scripts | 136 |
 | docs_md | 1009 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1063), src/pages (180), src/contexts (10)
 - hooks: src/hooks (326), src/components (68), src/pages (25)
 - servicos_logica: src/lib (197), src/services (40), src/utils (34)
-- testes: tests/ (995), e2e/ (158), outro (66)
+- testes: tests/ (995), e2e/ (158), outro (67)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -487,6 +487,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `sicoob-approval-outbox-retention` 23 3 * * * (20260922225300_sicoob_approval_outbox_reconciliation.sql)
 - `sicoob-approval-outbox-worker` * * * * * (20260922224300_schedule_sicoob_approval_worker.sql)
 - `sicoob-bitrix-sync-full` 10 7 * * * (20261207240000_edg10_agenda_sync_full_bitrix.sql)
+- `sicoob-cron-job-health` 7 * * * * (20261216230000_plc35_alertas_operacionais.sql)
 - `sicoob-error-monitor` */10 * * * * (20261206233000_agenda_monitor_de_erros.sql)
 - `sicoob-materialize-overdue-payments` 17 * * * * (20260922225200_materialize_overdue_sicoob_payments.sql)
 - `sicoob-monthly-health-report` 10 7 1 * * (20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql)
@@ -497,6 +498,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `sicoob-quote-bitrix-retry` */10 * * * * (20261212020000_edg12_cron_retry_bitrix.sql)
 - `sicoob-quote-followup` 20 6 * * * (20261202013000_agenda_followup_e_auditoria_de_dono.sql)
 - `sicoob-refresh-order-sla` */15 * * * * (20261126120000_sicoob_order_sla_lifecycle.sql)
+- `sicoob-rls-denial-health` */15 * * * * (20261216230000_plc35_alertas_operacionais.sql)
 - `sicoob-seasonal-peak-reminders` 10 11 * * * (20261207380000_adm35_lembrete_sazonal_client_id_text.sql)
 - `sicoob-sincroniza-cadastros` 20 4 * * * (20261203010000_espelho_de_cadastros_externos.sql)
 - `sicoob-webhook-health` */15 * * * * (20261207280000_qa63_alerta_de_webhooks.sql)
@@ -536,15 +538,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43857 nós · 74840 arestas · 3052 comunidades · grafo do commit `b6a3b78b`
-- comunidades maiores: schema-baseline.sql (478), ref_lib (377), @testing-library/react (336), react (335), ref_node_fs (315), ref_hooks (314), ref_components (273), react-router-dom (263), structured-logger.ts (253), ref_pages (235), ref_node_assert (222), withStructuredLogging (218)
+- 43870 nós · 74861 arestas · 3070 comunidades · grafo do commit `88b3640e`
+- comunidades maiores: schema-baseline.sql (478), ref_lib (375), @testing-library/react (343), react (305), ref_node_fs (295), ref_components (285), ref_hooks (284), structured-logger.ts (258), react-router-dom (238), withStructuredLogging (224), ref_pages (195), ref_node_assert (185)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (66)
-- scripts/db/apply-sicoob-migrations.mjs (42)
-- scripts/automation.config.json (18)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (65)
+- scripts/db/apply-sicoob-migrations.mjs (43)
+- scripts/automation.config.json (19)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (16)
 - src/integrations/supabase/types.ts (16)
 - docs/pendencias/_ordem.md (14)
@@ -789,6 +791,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-17 `88b3640` feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)
 - 2026-12-17 `b6a3b78` docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)
 - 2026-12-17 `aa1a181` feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)
 - 2026-12-17 `e0ee82a` feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)
@@ -803,7 +806,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `4efb71d` chore(deps)(deps-dev): bump postcss (#1090)
 - 2026-12-16 `abbbdb1` chore(ci): bump the codeql-action group with 3 updates (#1091)
 - 2026-12-16 `1b25678` chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)
-- 2026-12-15 `9f3e73c` fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

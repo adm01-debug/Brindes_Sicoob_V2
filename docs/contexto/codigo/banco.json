@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 739,
+ "migrations": 740,
  "seeds": [],
  "avisos": [
   "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -167,6 +167,7 @@
   "checar_rotacao_chave_evidencia",
   "check_ai_quota",
   "check_budget_availability",
+  "check_cron_jobs_failing",
   "check_fulfillment_transition",
   "check_hardening_status",
   "check_ip_access",
@@ -174,6 +175,7 @@
   "check_order_constraints_trigger",
   "check_order_sla",
   "check_rate_limit",
+  "check_rls_denials",
   "check_rls_enabled",
   "check_security_health",
   "check_seller_cart_limit",
@@ -2209,6 +2211,11 @@
    "migration": "20261207240000_edg10_agenda_sync_full_bitrix.sql"
   },
   {
+   "nome": "sicoob-cron-job-health",
+   "agenda": "7 * * * *",
+   "migration": "20261216230000_plc35_alertas_operacionais.sql"
+  },
+  {
    "nome": "sicoob-error-monitor",
    "agenda": "*/10 * * * *",
    "migration": "20261206233000_agenda_monitor_de_erros.sql"
@@ -2257,6 +2264,11 @@
    "nome": "sicoob-refresh-order-sla",
    "agenda": "*/15 * * * *",
    "migration": "20261126120000_sicoob_order_sla_lifecycle.sql"
+  },
+  {
+   "nome": "sicoob-rls-denial-health",
+   "agenda": "*/15 * * * *",
+   "migration": "20261216230000_plc35_alertas_operacionais.sql"
   },
   {
    "nome": "sicoob-seasonal-peak-reminders",

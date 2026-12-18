@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b6a3b78bd3620d575d4118325e1ea309022e3fec",
+  "sha": "88b3640eae115ff6c8d410c645bff876a9e381d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-17 10:13 UTC",
-  "files_total": 6104,
-  "code_files": 4571,
-  "code_lines": 668114
+  "generated_at": "2026-12-18 00:52 UTC",
+  "files_total": 6106,
+  "code_files": 4573,
+  "code_lines": 668450
  },
  "version": "1.3.2",
- "facts_hash": "39977019b4e71b56",
+ "facts_hash": "ac1b290a1ad617b7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -424,9 +424,9 @@
   "languages": {
    ".ts": 1818,
    ".tsx": 1685,
-   ".sql": 836,
+   ".sql": 837,
    ".mjs": 190,
-   ".py": 77,
+   ".py": 78,
    ".cjs": 10,
    ".js": 6
   },
@@ -46581,6 +46581,36 @@
      "vault"
     ]
    },
+   "check_rls_denials": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_table text; v_total bigint; v_usuarios bigint; v_abertos jsonb := '[]'::jsonb; v_janela interval := interval '15 minutes'; v_minimo bigint := 25; BEGIN FOR v_table, v_total, v_usuarios IN SELECT d.table_name, count(*), count(DISTINCT d.user_id) FROM public.rls_denial_log d WHERE d.created_at > now() - v_janela GROUP BY d.table_name HAVING count(*) >= v_minimo LOOP v_abertos := v_abertos || jsonb_build_object( 'table', v_table, 'denials', v_total, 'usuarios', v_usuarios ); IF EXISTS ( SELECT 1 FROM public.workspace_notifications n WHERE n.metadata ->> 'incident_key' = 'rls_denial_burst:' || v_table AND n.created_at > now() - v_janela ) THEN CONTINUE; END IF; INSERT INTO public.works …",
+    "raises": [],
+    "tables": [
+     "rls_denial_log",
+     "user_roles",
+     "workspace_notifications"
+    ]
+   },
+   "check_cron_jobs_failing": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_job text; v_falhas bigint; v_ultimo timestamptz; v_msg text; v_abertos jsonb := '[]'::jsonb; v_janela interval := interval '1 hour'; BEGIN FOR v_job, v_falhas, v_ultimo, v_msg IN SELECT d.jobname, count(*), max(d.start_time), max(d.return_message) FROM cron.job_run_details d WHERE d.start_time > now() - v_janela AND d.status = 'failed' GROUP BY d.jobname HAVING count(*) >= 2 LOOP v_abertos := v_abertos || jsonb_build_object( 'job', v_job, 'falhas', v_falhas, 'ultima', v_ultimo ); IF EXISTS ( SELECT 1 FROM public.workspace_notifications n WHERE n.metadata ->> 'incident_key' = 'cron_job_failing:' || v_job AND n.created_at > now() - v_janela ) THEN CONTINUE; END IF; INSERT INTO public …",
+    "raises": [],
+    "tables": [
+     "cron",
+     "user_roles",
+     "workspace_notifications"
+    ]
+   },
    "tg_quote_respects_pa_alcada": {
     "args": "",
     "returns": "trigger",
@@ -53149,6 +53179,7 @@
    "supabase/migrations/20261213180000_adm03_newsletter_captacao.sql",
    "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
    "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+   "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
    "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
    "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
    "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
@@ -62851,6 +62882,38 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
    },
    {
     "kind": "revoke",
@@ -75005,8 +75068,8 @@
   },
   {
    "module": "scripts",
-   "files": 194,
-   "lines": 45910,
+   "files": 195,
+   "lines": 46096,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77032,8 +77095,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 739,
-   "lines": 72181,
+   "files": 740,
+   "lines": 72331,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -87966,6 +88029,10 @@
    {
     "file": "scripts/qa/simular-notification-preferences-auth.py",
     "msg": "A função anônima obteve acesso indevido às preferências"
+   },
+   {
+    "file": "scripts/qa/simular-plc35-alertas-operacionais.py",
+    "msg": "Postgres do simulador nao subiu"
    },
    {
     "file": "scripts/qa/simular-politica-aprovacao-sicoob.py",
@@ -131946,6 +132013,14 @@
    {
     "file": "supabase/migrations/20261213020000_audit_log_partitions_rls_initplan.sql",
     "line": "v_name, v_month, v_month + interval '1 month'"
+   },
+   {
+    "file": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "line": "v_janela interval := interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "line": "v_janela interval := interval '15 minutes';"
    },
    {
     "file": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
@@ -188312,6 +188387,36 @@
      "vault"
     ]
    },
+   "check_rls_denials": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_table text; v_total bigint; v_usuarios bigint; v_abertos jsonb := '[]'::jsonb; v_janela interval := interval '15 minutes'; v_minimo bigint := 25; BEGIN FOR v_table, v_total, v_usuarios IN SELECT d.table_name, count(*), count(DISTINCT d.user_id) FROM public.rls_denial_log d WHERE d.created_at > now() - v_janela GROUP BY d.table_name HAVING count(*) >= v_minimo LOOP v_abertos := v_abertos || jsonb_build_object( 'table', v_table, 'denials', v_total, 'usuarios', v_usuarios ); IF EXISTS ( SELECT 1 FROM public.workspace_notifications n WHERE n.metadata ->> 'incident_key' = 'rls_denial_burst:' || v_table AND n.created_at > now() - v_janela ) THEN CONTINUE; END IF; INSERT INTO public.works …",
+    "raises": [],
+    "tables": [
+     "rls_denial_log",
+     "user_roles",
+     "workspace_notifications"
+    ]
+   },
+   "check_cron_jobs_failing": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_job text; v_falhas bigint; v_ultimo timestamptz; v_msg text; v_abertos jsonb := '[]'::jsonb; v_janela interval := interval '1 hour'; BEGIN FOR v_job, v_falhas, v_ultimo, v_msg IN SELECT d.jobname, count(*), max(d.start_time), max(d.return_message) FROM cron.job_run_details d WHERE d.start_time > now() - v_janela AND d.status = 'failed' GROUP BY d.jobname HAVING count(*) >= 2 LOOP v_abertos := v_abertos || jsonb_build_object( 'job', v_job, 'falhas', v_falhas, 'ultima', v_ultimo ); IF EXISTS ( SELECT 1 FROM public.workspace_notifications n WHERE n.metadata ->> 'incident_key' = 'cron_job_failing:' || v_job AND n.created_at > now() - v_janela ) THEN CONTINUE; END IF; INSERT INTO public …",
+    "raises": [],
+    "tables": [
+     "cron",
+     "user_roles",
+     "workspace_notifications"
+    ]
+   },
    "tg_quote_respects_pa_alcada": {
     "args": "",
     "returns": "trigger",
@@ -198480,6 +198585,7 @@
    "scripts/qa/simular-logistica-canonica.py",
    "scripts/qa/simular-notification-preferences-auth.py",
    "scripts/qa/simular-outbox-aprovacao.py",
+   "scripts/qa/simular-plc35-alertas-operacionais.py",
    "scripts/qa/simular-reacoes-favoritos-rls.py",
    "scripts/qa/simular-recompra-sicoob.py",
    "scripts/qa/simular-relatorios-agendados-cron.py",
@@ -198794,6 +198900,7 @@
    "supabase/migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql",
    "supabase/migrations/20261213170000_plb18_arte_por_item.sql",
    "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
+   "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
    "supabase/migrations/20261218170000_f01_verba_move_order_sem_cliente.sql",
    "supabase/migrations/20261218180000_aud10_06_storage_personalization_upload.sql",
    "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
@@ -198922,11 +199029,13 @@
    "checar_rotacao_chave_evidencia",
    "check_ai_quota",
    "check_budget_availability",
+   "check_cron_jobs_failing",
    "check_hardening_status",
    "check_ip_access",
    "check_mcp_abuse_threshold",
    "check_order_constraints_trigger",
    "check_rate_limit",
+   "check_rls_denials",
    "check_rls_enabled",
    "check_security_health",
    "check_seller_cart_limit",
@@ -208725,6 +208834,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "generate_secure_token",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -217899,7 +218040,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2647,
+   "lines": 2651,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -219385,6 +219526,26 @@
     "sql(f\"UPDATE public.sicoob_approval_deliveries SET lease_expires_at=now()-interval '1 second' WHERE id='{first_id}';\")",
     "sql(f\"UPDATE public.sicoob_approval_deliveries SET state='retry',attempts=1,available_at=now()-interval '1 second',last_error_code='provider_timeout' WHERE id=' …",
     "sql(f\"UPDATE public.sicoob_approval_deliveries SET updated_at=now()-interval '181 days', delivered_at=now()-interval '181 days' WHERE id='{receipt_row['id']}';\" …"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/qa/simular-plc35-alertas-operacionais.py": {
+   "path": "scripts/qa/simular-plc35-alertas-operacionais.py",
+   "lines": 182,
+   "exports": [
+    "def command",
+    "def wait_for_postgres",
+    "def sql",
+    "def main"
+   ],
+   "errors": [
+    "Postgres do simulador nao subiu"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "('sicoob-rls-denial-health', now() - interval '20 minutes', 'failed', 'boom'),",
+    "('sicoob-rls-denial-health', now() - interval '5 minutes', 'failed', 'boom'),",
+    "('sicoob-webhook-health', now() - interval '5 minutes', 'succeeded', NULL);"
    ],
    "uses_service_role": true
   },
@@ -288816,6 +288977,15 @@
    "lines": 249,
    "uses_service_role": true
   },
+  "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql": {
+   "path": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+   "lines": 150,
+   "temporal": [
+    "v_janela interval := interval '1 hour';",
+    "v_janela interval := interval '15 minutes';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql": {
    "path": "supabase/migrations/20261218130000_fix_generate_secure_token_extensions.sql",
    "lines": 26
@@ -308162,10 +308332,23 @@
   }
  },
  "git": {
-  "sha": "b6a3b78bd3620d575d4118325e1ea309022e3fec",
+  "sha": "88b3640eae115ff6c8d410c645bff876a9e381d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "88b3640",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)",
+    "files": [
+     ".github/workflows/sicoob-ci.yml",
+     "scripts/automation.config.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "scripts/qa/simular-plc35-alertas-operacionais.py",
+     "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+    ]
+   },
    {
     "sha": "b6a3b78",
     "date": "2026-12-17",
@@ -308517,29 +308700,24 @@
      "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
      "tests/scenarios/sql/public-quote-approval-fixture.sql"
     ]
-   },
-   {
-    "sha": "8268309",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): 728 branches locais preservadas e 63 tags de resgate (#1071)",
-    "files": [
-     "docs/execucao/auditoria-branches-2026-12-14.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    7
+   ],
+   [
+    "scripts/automation.config.json",
+    6
+   ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     6
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    6
-   ],
-   [
-    "scripts/automation.config.json",
-    5
+    ".github/workflows/sicoob-ci.yml",
+    3
    ],
    [
     "package-lock.json",
@@ -308566,12 +308744,16 @@
     2
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
+    "scripts/db/run-sicoob-scenarios.mjs",
     2
    ],
    [
-    "scripts/db/run-sicoob-scenarios.mjs",
-    2
+    "scripts/qa/simular-plc35-alertas-operacionais.py",
+    1
+   ],
+   [
+    "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    1
    ],
    [
     ".github/workflows/prova-de-restore.yml",
@@ -308599,14 +308781,6 @@
    ],
    [
     "src/components/quotes/QuoteWhatsAppShare.tsx",
-    1
-   ],
-   [
-    "src/pages/quote-view/useQuoteViewData.ts",
-    1
-   ],
-   [
-    "scripts/qa/simular-helper-vinculo-ativo.py",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6a3b78bd3` · branch `main` · 2026-12-17 10:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `88b3640eae` · branch `main` · 2026-12-18 00:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5763,7 +5763,7 @@ _nenhum item encontrado_
 | `export const FULL_SCOPE_MAX_TTL_MS = 180 * 24 * 60 * 60 * 1000;` | `supabase/functions/_shared/mcp-scopes.ts` |
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
-| … +151 linhas — lista completa em `context.json` | |
+| … +153 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6113,6 +6113,7 @@ _nenhum item encontrado_
 | A consulta não retornou valor | `scripts/qa/simular-identidade-itens-orcamento.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-kit-orcamento-sicoob.py` |
 | A função anônima obteve acesso indevido às preferências | `scripts/qa/simular-notification-preferences-auth.py` |
+| Postgres do simulador nao subiu | `scripts/qa/simular-plc35-alertas-operacionais.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-politica-aprovacao-sicoob.py` |
 | A consulta não retornou valor | `scripts/qa/simular-reacoes-favoritos-rls.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-recompra-sicoob.py` |
@@ -6218,8 +6219,7 @@ _nenhum item encontrado_
 | Não foi possível remover | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
-| … +1225 linhas — lista completa em `context.json` | |
+| … +1226 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

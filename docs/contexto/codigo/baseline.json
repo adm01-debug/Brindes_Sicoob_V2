@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6a3b78bd3620d575d4118325e1ea309022e3fec",
+  "commit": "88b3640eae115ff6c8d410c645bff876a9e381d2",
   "branch": "main",
-  "data_commit": "2026-12-17T09:49:31Z",
+  "data_commit": "2026-12-17T21:42:17-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "88b3640",
+    "data": "2026-12-17",
+    "assunto": "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)"
+   },
    {
     "sha": "b6a3b78",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "0510af4",
     "data": "2026-12-15",
     "assunto": "feat(db12): rotação da chave de evidência e travas legadas sobre a main (#1081)"
-   },
-   {
-    "sha": "3af7545",
-    "data": "2026-12-15",
-    "assunto": "feat(db25): realtime do orçamento e guarda de cobertura reintegrados sobre a main (#1080)"
    }
   ],
-  "arquivos_mudados_7d": 819,
+  "arquivos_mudados_7d": 798,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 126
+    "mudancas": 125
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -180,12 +180,12 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/components/sicoob",
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 43
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 42
+    "pasta": "src/components/sicoob",
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/sicoob",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -262,16 +262,16 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/EDGE_FUNCTIONS.md",
     "mudancas": 7
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6103,
-  "arquivos_codigo": 3787,
-  "linhas_codigo": 587794,
+  "arquivos_total": 6105,
+  "arquivos_codigo": 3788,
+  "linhas_codigo": 587980,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 439,
   "edge_functions": 117,
   "tabelas": 319,
-  "migrations": 739,
-  "cron_jobs": 49,
-  "testes": 1282,
+  "migrations": 740,
+  "cron_jobs": 51,
+  "testes": 1283,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1009
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5549
+   "linhas": 5553
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -739,8 +739,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 50,
-   "linhas": 12020
+   "arquivos": 51,
+   "linhas": 12202
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2647
+   "linhas": 2651
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

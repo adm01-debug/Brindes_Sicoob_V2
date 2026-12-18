@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1282,
+ "total": 1283,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
-  "qa": 56,
+  "qa": 57,
   "unit": 1042
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 66
+   "arquivos": 67
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1463,6 +1463,13 @@
    "arquivo": "scripts/qa/simular-outbox-aprovacao.py",
    "tipo": "qa",
    "linhas": 171,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-plc35-alertas-operacionais.py",
+   "tipo": "qa",
+   "linhas": 182,
    "testa": [],
    "casos": 0
   },
