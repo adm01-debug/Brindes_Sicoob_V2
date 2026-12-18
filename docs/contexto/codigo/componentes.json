@@ -15923,7 +15923,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -19137,7 +19137,7 @@
     "ProductRegistrationPage"
    ],
    "export_default": "ProductRegistrationPage",
-   "linhas": 101,
+   "linhas": 130,
    "dominio": "pages",
    "hooks_locais": [
     "useProductRegistration"

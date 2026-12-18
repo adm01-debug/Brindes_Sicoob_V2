@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1289,
+ "total": 1291,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 57,
-  "unit": 1048
+  "unit": 1050
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1001
+   "arquivos": 1003
   },
   {
    "padrao": "e2e/",
@@ -6917,6 +6917,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/hooks/useProductRegistration.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/hooks/useProducts.search-relevance.test.tsx",
    "tipo": "unit",
    "linhas": 41,
@@ -9135,6 +9144,16 @@
     "src/pages/sicoob/PAWalletPage.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/external-db/bridge.ts",
+    "src/pages/ProductRegistrationPage.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/pages/ProductDetail.intelligence-errors.test.tsx",
@@ -11800,6 +11819,7 @@
   "src/hooks/useProductMatch.ts": 1,
   "src/hooks/useProductPriceHistory.ts": 1,
   "src/hooks/useProductRecommendations.ts": 1,
+  "src/hooks/useProductRegistration.ts": 1,
   "src/hooks/useProducts.ts": 9,
   "src/hooks/useProductsByCategory.ts": 1,
   "src/hooks/useProductsByColor.ts": 1,
@@ -11880,7 +11900,7 @@
   "src/lib/error-reporter.ts": 1,
   "src/lib/external-db-prewarm.ts": 1,
   "src/lib/external-db/bridge-status-events.ts": 4,
-  "src/lib/external-db/bridge.ts": 5,
+  "src/lib/external-db/bridge.ts": 6,
   "src/lib/external-db/catalog-quality.ts": 1,
   "src/lib/external-db/cold-start-recorder.ts": 1,
   "src/lib/external-db/immutableCache.ts": 2,
@@ -11986,6 +12006,7 @@
   "src/pages/PWAInstallPage.tsx": 1,
   "src/pages/ProductDetail.tsx": 1,
   "src/pages/ProductMatchPage.tsx": 3,
+  "src/pages/ProductRegistrationPage.tsx": 1,
   "src/pages/PublicFavoriteListPage.tsx": 1,
   "src/pages/QuoteApprovalPage.tsx": 1,
   "src/pages/QuoteBuilderPage.tsx": 2,
@@ -12204,7 +12225,6 @@
    "src/pages/PermissionsPage.tsx",
    "src/pages/PersonalizationSimulator.tsx",
    "src/pages/PriceSimulatorPage.tsx",
-   "src/pages/ProductRegistrationPage.tsx",
    "src/pages/PublicCollectionPage.tsx",
    "src/pages/PublicComparisonPage.tsx",
    "src/pages/PublicDossierPage.tsx",
@@ -12461,7 +12481,6 @@
    "src/hooks/useProductFuzzySearch.ts",
    "src/hooks/useProductImages.ts",
    "src/hooks/useProductInsights.ts",
-   "src/hooks/useProductRegistration.ts",
    "src/hooks/useProductRegistrationImport.ts",
    "src/hooks/useProductsByMaterial.ts",
    "src/hooks/useProductSeoAI.ts",

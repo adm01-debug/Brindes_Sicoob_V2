@@ -7920,7 +7920,7 @@
    "modulo": "hooks",
    "arquivos": 232,
    "testes": 0,
-   "linhas": 38786,
+   "linhas": 38797,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12924,7 +12924,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21543,
+   "linhas": 21572,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",

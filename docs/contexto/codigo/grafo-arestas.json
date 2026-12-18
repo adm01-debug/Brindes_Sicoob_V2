@@ -9769,7 +9769,8 @@
   "src/hooks/useProductRegistration.ts": [
    "src/hooks/admin/useAuditLog.ts",
    "src/hooks/useExternalDatabase.ts",
-   "src/hooks/useProductRegistrationImport.ts"
+   "src/hooks/useProductRegistrationImport.ts",
+   "src/lib/external-db/bridge.ts"
   ],
   "src/hooks/useProductRegistrationImport.ts": [
    "src/hooks/useExternalDatabase.ts",
@@ -11356,8 +11357,10 @@
    "src/components/product-registration/BulkImportPanel.tsx",
    "src/components/product-registration/ProductRegistrationForm.tsx",
    "src/components/seo/PageSEO.tsx",
+   "src/components/ui/alert.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/useProductRegistration.ts"
+   "src/hooks/useProductRegistration.ts",
+   "src/lib/external-db/bridge.ts"
   ],
   "src/pages/PublicCollectionPage.tsx": [
    "src/components/ui/button.tsx",

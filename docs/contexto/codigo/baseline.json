@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "385ba7f28c4b83901d4a04799a72aca17ffd0e85",
+  "commit": "3b171d64da0e8185e75c27da314c916b90af3b59",
   "branch": "main",
-  "data_commit": "2026-12-18T05:08:28Z",
+  "data_commit": "2026-12-18T05:47:29Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b171d6",
+    "data": "2026-12-18",
+    "assunto": "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)"
+   },
+   {
+    "sha": "5dc24a0",
+    "data": "2026-12-18",
+    "assunto": "docs(pendencias): 4 fichas e 2 docs de agente diziam coisa que a main já não confirma (#1119)"
+   },
    {
     "sha": "385ba7f",
     "data": "2026-12-18",
@@ -121,19 +131,9 @@
     "sha": "1b25678",
     "data": "2026-12-16",
     "assunto": "chore(ci): rodar os 3 simuladores orfaos restantes no job transacoes (QA-51) (#1095)"
-   },
-   {
-    "sha": "9f3e73c",
-    "data": "2026-12-15",
-    "assunto": "fix(var-180): exportacao de PDF real em orcamentos, pedidos e detalhe do pedido (#1093)"
-   },
-   {
-    "sha": "6403763",
-    "data": "2026-12-15",
-    "assunto": "chore(lacunas): PLB-04, FE-020 e DOC-24 ja resolvidas na main (#1094)"
    }
   ],
-  "arquivos_mudados_7d": 792,
+  "arquivos_mudados_7d": 800,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "arquivo": "package.json",
     "mudancas": 9
    },
    {
@@ -270,15 +270,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 6
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6119,
-  "arquivos_codigo": 3795,
-  "linhas_codigo": 589082,
+  "arquivos_total": 6121,
+  "arquivos_codigo": 3797,
+  "linhas_codigo": 589246,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1289,
+  "testes": 1291,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1016
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 352,
-   "linhas": 53673
+   "linhas": 53684
   },
   "src/integrations": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59586
+   "linhas": 59615
   },
   "src/routes": {
    "arquivos": 9,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 209,
-   "linhas": 22887
+   "arquivos": 210,
+   "linhas": 22957
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1019,8 +1019,8 @@
    "linhas": 1083
   },
   "tests/pages": {
-   "arquivos": 55,
-   "linhas": 5807
+   "arquivos": 56,
+   "linhas": 5861
   },
   "tests/pdf": {
    "arquivos": 1,

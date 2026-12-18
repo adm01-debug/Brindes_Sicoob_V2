@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "385ba7f28c4b83901d4a04799a72aca17ffd0e85",
+  "sha": "3b171d64da0e8185e75c27da314c916b90af3b59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 05:51 UTC",
-  "files_total": 6120,
-  "code_files": 4580,
-  "code_lines": 669552
+  "generated_at": "2026-12-18 06:28 UTC",
+  "files_total": 6122,
+  "code_files": 4582,
+  "code_lines": 669716
  },
  "version": "1.3.2",
- "facts_hash": "93cae413946f17c5",
+ "facts_hash": "032303c576e5be8a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1820,
-   ".tsx": 1690,
+   ".tsx": 1692,
    ".sql": 837,
    ".mjs": 190,
    ".py": 78,
@@ -65527,7 +65527,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 94
+    "deps_count": 98
    },
    {
     "path": "",
@@ -66984,6 +66984,15 @@
      "sicoob_current_actor_approval_authority"
     ],
     "deps_count": 74
+   },
+   {
+    "path": "",
+    "file": "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
+    "component": "product-registration-catalogo-somente-leitura.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 3
    },
    {
     "path": "",
@@ -75698,7 +75707,7 @@
   {
    "module": "src/hooks",
    "files": 352,
-   "lines": 53673,
+   "lines": 53684,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76172,7 +76181,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59586,
+   "lines": 59615,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77252,8 +77261,8 @@
   },
   {
    "module": "tests",
-   "files": 1025,
-   "lines": 123324,
+   "files": 1027,
+   "lines": 123448,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -91547,6 +91556,14 @@
     "msg": " data-testid="
    },
    {
+    "file": "src/pages/ProductRegistrationPage.tsx",
+    "msg": ";\nimport { CATALOG_MASTER_READ_ONLY, CATALOG_READ_ONLY_MESSAGE } from "
+   },
+   {
+    "file": "src/pages/ProductRegistrationPage.tsx",
+    "msg": ">\n          <Lock className="
+   },
+   {
     "file": "src/pages/PublicCollectionPage.tsx",
     "msg": "Coleção não encontrada ou link inválido."
    },
@@ -95051,6 +95068,10 @@
     "text": "Falha de consulta nao pode virar \"sem historico\": o grafico tem estado de"
    },
    {
+    "file": "src/hooks/useProductRegistration.ts",
+    "text": "somente leitura por contrato (`PERMISSIONS.products = ['select']` em"
+   },
+   {
     "file": "src/hooks/usePushNotifications.tsx",
     "text": "Permissão só libera notificação local. A inscrição torna o dispositivo"
    },
@@ -95953,6 +95974,10 @@
    {
     "file": "src/pages/MockupGenerator.tsx",
     "text": "* Business logic in useMockupGenerator hook."
+   },
+   {
+    "file": "src/pages/ProductRegistrationPage.tsx",
+    "text": "somente leitura por contrato (`_shared/external-db-config.ts` mantem"
    },
    {
     "file": "src/pages/QuoteViewPage.tsx",
@@ -151997,6 +152022,18 @@
     "name": "falha de consulta vira isError, para a tela não chamar de "
    },
    {
+    "file": "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
+    "name": "useProductRegistration — catálogo somente leitura"
+   },
+   {
+    "file": "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
+    "name": "recusa o cadastro sem tocar no banco externo e explica o motivo"
+   },
+   {
+    "file": "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
+    "name": "não deixa o botão preso em "
+   },
+   {
     "file": "tests/hooks/useProducts.search-relevance.test.tsx",
     "name": "relevância da busca de produtos"
    },
@@ -162423,6 +162460,18 @@
    {
     "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
     "name": "invalida a verba ao enviar o pedido, para o próximo nascer com a base certa"
+   },
+   {
+    "file": "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
+    "name": "cadastro de produto — catálogo somente leitura"
+   },
+   {
+    "file": "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
+    "name": "a página declara o somente-leitura antes de qualquer clique"
+   },
+   {
+    "file": "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
+    "name": "o catálogo mestre segue declarado como somente leitura"
    },
    {
     "file": "tests/pages/quote-builder-rascunho-completo.test.ts",
@@ -248923,7 +248972,7 @@
   },
   "src/hooks/useProductRegistration.ts": {
    "path": "src/hooks/useProductRegistration.ts",
-   "lines": 252,
+   "lines": 263,
    "exports": [
     "interface ProductFormData",
     "interface ProductImageInput",
@@ -249042,6 +249091,9 @@
      "value": "number",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "somente leitura por contrato (`PERMISSIONS.products = ['select']` em"
    ],
    "hooks": [
     "useProductRegistration"
@@ -262991,9 +263043,16 @@
   },
   "src/pages/ProductRegistrationPage.tsx": {
    "path": "src/pages/ProductRegistrationPage.tsx",
-   "lines": 101,
+   "lines": 130,
    "exports": [
     "function ProductRegistrationPage"
+   ],
+   "errors": [
+    ";\nimport { CATALOG_MASTER_READ_ONLY, CATALOG_READ_ONLY_MESSAGE } from ",
+    ">\n          <Lock className="
+   ],
+   "rule_comments": [
+    "somente leitura por contrato (`_shared/external-db-config.ts` mantem"
    ],
    "doc": "ProductRegistrationPage — cadastro de produtos do catalogo mestre. Tres modos: formulario rapido, formulario completo (todas as secoes do catalogo) e importacao em massa. O modo completo envia o payload integral para o banco externo."
   },
@@ -298427,6 +298486,20 @@
     "falha de consulta vira isError, para a tela não chamar de "
    ]
   },
+  "tests/hooks/useProductRegistration.somente-leitura.test.tsx": {
+   "path": "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "rule_comments": [
+    "`useProductRegistration.createProduct`, e o catalogo mestre e somente leitura"
+   ],
+   "doc": "PLC-47 / ADM-01: as tres entradas de cadastro de produto (formulario rapido, catalogo completo e importacao em massa) passam por `useProductRegistration.createProduct`, e o catalogo mestre e somente leitura por contrato. Antes deste guarda, o hook criava o registro, subia as imagens e gravava log de …",
+   "tests": [
+    "useProductRegistration — catálogo somente leitura",
+    "recusa o cadastro sem tocar no banco externo e explica o motivo",
+    "não deixa o botão preso em "
+   ]
+  },
   "tests/hooks/useProducts.search-relevance.test.tsx": {
    "path": "tests/hooks/useProducts.search-relevance.test.tsx",
    "lines": 41,
@@ -303888,6 +303961,22 @@
     "invalida a verba ao enviar o pedido, para o próximo nascer com a base certa"
    ]
   },
+  "tests/pages/product-registration-catalogo-somente-leitura.test.tsx": {
+   "path": "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "rule_comments": [
+    "catalogo somente leitura por contrato — `PERMISSIONS.products = ['select']`"
+   ],
+   "tests": [
+    "cadastro de produto — catálogo somente leitura",
+    "a página declara o somente-leitura antes de qualquer clique",
+    "o catálogo mestre segue declarado como somente leitura"
+   ]
+  },
   "tests/pages/quote-builder-rascunho-completo.test.ts": {
    "path": "tests/pages/quote-builder-rascunho-completo.test.ts",
    "lines": 164,
@@ -308692,10 +308781,37 @@
   }
  },
  "git": {
-  "sha": "385ba7f28c4b83901d4a04799a72aca17ffd0e85",
+  "sha": "3b171d64da0e8185e75c27da314c916b90af3b59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3b171d6",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)",
+    "files": [
+     "docs/pendencias/PLC-47-telas-de-cadastro-e-edi-o-de-cat-logo-gravam-no-.md",
+     "src/hooks/useProductRegistration.ts",
+     "src/pages/ProductRegistrationPage.tsx",
+     "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
+     "tests/pages/product-registration-catalogo-somente-leitura.test.tsx"
+    ]
+   },
+   {
+    "sha": "5dc24a0",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): 4 fichas e 2 docs de agente diziam coisa que a main já não confirma (#1119)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/github-ci.md",
+     "docs/pendencias/ADM-01-gest-o-de-cat-logo-admin-produtos-fornecedores-g.md",
+     "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
+     "docs/pendencias/FE-005-admin-cadastros-aponta-para-a-p-gina-errada-subm.md",
+     "docs/pendencias/FE-110-salvar-kit-completo-grava-status-inv-lido-ciclo-.md"
+    ]
+   },
    {
     "sha": "385ba7f",
     "date": "2026-12-18",
@@ -308999,30 +309115,12 @@
     "files": [
      "e2e/routes/public/approve.spec.ts"
     ]
-   },
-   {
-    "sha": "4ffdde7",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)",
-    "files": [
-     ".github/dependabot.yml"
-    ]
-   },
-   {
-    "sha": "a6f7611",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): SIC-021 resolvida — trilha do ajuste e policy legada removidas (#1085)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    6
+    5
    ],
    [
     "package.json",
@@ -309065,39 +309163,39 @@
     2
    ],
    [
-    "docs/RECUPERACAO/prs.md",
+    "docs/pendencias/PLC-47-telas-de-cadastro-e-edi-o-de-cat-logo-gravam-no-.md",
     1
    ],
    [
-    "docs/pendencias/FE-187-painel-de-historico-sem-estado-de-erro.md",
+    "src/hooks/useProductRegistration.ts",
     1
    ],
    [
-    "src/components/quotes/QuoteHistoryPanel.tsx",
+    "src/pages/ProductRegistrationPage.tsx",
     1
    ],
    [
-    "src/hooks/useQuoteHistory.ts",
+    "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
     1
    ],
    [
-    "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx",
+    "tests/pages/product-registration-catalogo-somente-leitura.test.tsx",
     1
    ],
    [
-    "docs/pendencias/FE-112-rascunho-do-orcamento-perdia-14-campos.md",
+    "AGENTS.md",
     1
    ],
    [
-    "src/hooks/quote/useQuoteInitialization.ts",
+    "docs/agentes/github-ci.md",
     1
    ],
    [
-    "src/pages/QuoteBuilderPage.tsx",
+    "docs/pendencias/ADM-01-gest-o-de-cat-logo-admin-produtos-fornecedores-g.md",
     1
    ],
    [
-    "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
     1
    ]
   ]

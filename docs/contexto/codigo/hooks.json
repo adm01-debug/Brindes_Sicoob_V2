@@ -8159,7 +8159,7 @@
    "hooks_exportados": [
     "useProductRegistration"
    ],
-   "linhas": 252,
+   "linhas": 263,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8188,7 +8188,7 @@
     "src/hooks/useProductRegistrationImport.ts",
     "src/pages/ProductRegistrationPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useProductRegistrationImport.ts",
