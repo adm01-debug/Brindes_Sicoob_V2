@@ -229,4 +229,25 @@ describe('importação do simulador', () => {
     await waitFor(() => expect(call('setItems')).toHaveBeenCalled());
     expect(notaDaPrimeiraGravacao(call('setItems'))).toBeUndefined();
   });
+
+  it('registra o código da tabela quando o simulador só manda ele', async () => {
+    // Formato do `ProductPriceSimulator`: não tem localização nem medidas, só o
+    // `tableCode` casado por cores + tamanho. Sem este caso, a correção de
+    // FE-087 no emissor passaria sem ninguém provar que vira nota.
+    const { setters, call } = createSetters();
+    renderHook(() =>
+      useQuoteInitialization(
+        simulatorParams(setters, [
+          {
+            technique: { id: 't1', name: 'Serigrafia' },
+            specs: { colors: 2 },
+            pricing: { budgetCode: 'SERI-02' },
+          },
+        ]),
+      ),
+    );
+
+    await waitFor(() => expect(call('setItems')).toHaveBeenCalled());
+    expect(notaDaPrimeiraGravacao(call('setItems'))).toBe('SERI-02');
+  });
 });
