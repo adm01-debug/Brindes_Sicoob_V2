@@ -28,6 +28,7 @@ import { QuoteAccessLogCard } from "@/components/quotes/QuoteAccessLogCard";
 import { QuoteApprovalLinkCard } from "@/components/quotes/QuoteApprovalLinkCard";
 import { QuoteVersionHistory } from "@/components/quotes/QuoteVersionHistory";
 import { QuoteApprovalNotes } from "@/components/quotes/QuoteApprovalNotes";
+import { QuoteDiscountApprovalActions, useCanRespondDiscountApproval } from "@/components/quotes/QuoteDiscountApprovalActions";
 import { QuoteNextActionBanner } from "@/components/quotes/QuoteNextActionBanner";
 import { TagManager } from "@/components/quotes/TagManager";
 import { QuoteWhatsAppShare } from "@/components/quotes/QuoteWhatsAppShare";
@@ -119,14 +120,18 @@ function runNextAction(state: QuoteViewState, action: string) {
   if (action === "view_history") (document.querySelector('[aria-label="Mais opções"]') as HTMLElement | null)?.click();
 }
 
-function DiscountApprovalBanner({ quote, approval }: { quote: Quote; approval: DiscountApprovalRequest | null }) {
+function DiscountApprovalBanner({ quote, approval, onResponded }: { quote: Quote; approval: DiscountApprovalRequest | null; onResponded?: () => void }) {
+  // FE-499: quem tem alcada responde aqui mesmo. Antes so a fila /admin/usuarios?tab=discounts
+  // tinha os botoes, embora a RPC autorize gestor e supervisor do escopo.
+  const canRespond = useCanRespondDiscountApproval();
   if (quote.status !== "pending_approval") return null;
-  const description = approval ? `Desconto de ${approval.requested_discount_percent}% solicitado (limite: ${approval.max_allowed_percent}%). Aguardando decisão do administrador.` : "Este orçamento está aguardando a aprovação do administrador para o desconto aplicado.";
-  return <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.06] px-4 py-3 flex items-center gap-3 print:hidden"><div className="p-2 rounded-lg bg-amber-500/15 shrink-0"><Shield className="h-5 w-5 text-amber-500" /></div><div className="flex-1"><p className="font-semibold text-sm text-amber-600">Aguardando aprovação de desconto</p><p className="text-xs text-muted-foreground mt-0.5">{description}</p></div><Badge variant="secondary" className="bg-amber-500/15 text-amber-600 border-amber-500/30 gap-1 shrink-0"><Shield className="h-3 w-3" /> Pendente</Badge></div>;
+  const pendente = approval?.status === "pending";
+  const description = approval ? `Desconto de ${approval.requested_discount_percent}% solicitado (limite: ${approval.max_allowed_percent}%). ${canRespond && pendente ? "Aprove ou reprove abaixo." : "Aguardando decisão do administrador."}` : "Este orçamento está aguardando a aprovação do administrador para o desconto aplicado.";
+  return <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.06] px-4 py-3 flex flex-col md:flex-row md:items-center gap-3 print:hidden"><div className="p-2 rounded-lg bg-amber-500/15 shrink-0 self-start md:self-auto"><Shield className="h-5 w-5 text-amber-500" /></div><div className="flex-1"><p className="font-semibold text-sm text-amber-600">Aguardando aprovação de desconto</p><p className="text-xs text-muted-foreground mt-0.5">{description}</p></div>{canRespond && approval && pendente ? <QuoteDiscountApprovalActions request={approval} onResponded={onResponded} /> : <Badge variant="secondary" className="bg-amber-500/15 text-amber-600 border-amber-500/30 gap-1 shrink-0"><Shield className="h-3 w-3" /> Pendente</Badge>}</div>;
 }
 
 function QuoteApprovalSection({ state, quote, quoteId, approval }: { state: QuoteViewState; quote: Quote; quoteId: string; approval: DiscountApprovalRequest | null }) {
-  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><QuoteSingularRequestButton quoteId={quoteId} status={quote.status} paId={quote.pa_id} onRequested={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} /></>;
+  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><QuoteSingularRequestButton quoteId={quoteId} status={quote.status} paId={quote.pa_id} onRequested={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} onResponded={() => refreshQuote(state, quoteId)} /></>;
 }
 
 function CommercialTerm({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
