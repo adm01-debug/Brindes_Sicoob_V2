@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d65572b87c` · branch `main` · 2026-12-18 04:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6e8fa0684` · branch `main` · 2026-12-18 05:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6336,7 +6336,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9126 testes em 1054 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9131 testes em 1055 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6640,7 +6640,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
 | `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
-| … +754 linhas — lista completa em `context.json` | | |
+| … +755 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

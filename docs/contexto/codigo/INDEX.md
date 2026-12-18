@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d65572b87ce7d38a6987f3675b253da52ab1d42c` (2026-12-18T04:04:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f6e8fa068450f6e42519adca5704d72b7125082f` (2026-12-18T04:20:15Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3510), Markdown (1011), SQL (837), JSON (302), JavaScript (205), Python (78), YAML (30), CSS (7)
+- linguagens: TypeScript (3511), Markdown (1012), SQL (837), JSON (302), JavaScript (205), Python (78), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6109 |
-| arquivos_codigo | 3790 |
-| linhas_codigo | 588161 |
+| arquivos_total | 6111 |
+| arquivos_codigo | 3791 |
+| linhas_codigo | 588352 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 319 |
 | migrations | 740 |
 | cron_jobs | 51 |
-| testes | 1284 |
+| testes | 1285 |
 | workflows | 23 |
 | scripts | 136 |
-| docs_md | 1011 |
+| docs_md | 1012 |
 
 ## Onde ficam as coisas
 - telas: src/pages (148)
 - componentes: src/components (1064), src/pages (180), src/contexts (10)
 - hooks: src/hooks (326), src/components (69), src/pages (25)
 - servicos_logica: src/lib (197), src/services (40), src/utils (34)
-- testes: tests/ (996), e2e/ (158), outro (67)
+- testes: tests/ (997), e2e/ (158), outro (67)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -538,8 +538,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43900 nós · 74911 arestas · 3069 comunidades · grafo do commit `d65572b8`
-- comunidades maiores: ref_lib (801), ref_components (534), schema-baseline.sql (478), @tanstack/react-query (380), lucide-react (327), ref_node_fs (298), ref_integrations (287), react (264), structured-logger.ts (250), framer-motion (247), react-router-dom (218), withStructuredLogging (210)
+- 43915 nós · 74932 arestas · 3041 comunidades · grafo do commit `f6e8fa06`
+- comunidades maiores: ref_lib (722), ref_components (620), react (529), schema-baseline.sql (478), @tanstack/react-query (382), ref_node_fs (289), ref_integrations (276), structured-logger.ts (267), ref_contexts (232), react-router-dom (230), framer-motion (227), ref_pages (218)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -787,10 +787,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (167 linhas)
-- subpastas de docs/: docs/pendencias (689), docs/execucao (116), docs/plano-implementacao (24), docs/RECUPERACAO (23), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1)
+- subpastas de docs/: docs/pendencias (690), docs/execucao (116), docs/plano-implementacao (24), docs/RECUPERACAO (23), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `f6e8fa0` fix(sicoob): historico de verba do PA mostra o acrescimo e nao o teto (#1114)
 - 2026-12-18 `d65572b` fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)
 - 2026-12-18 `e7044a5` fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)
 - 2026-12-18 `f834461` docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)
@@ -805,7 +806,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `6bfa54d` fix(var-020): vinculo ativo nos gates de telemetria e conexoes (#1098)
 - 2026-12-16 `3432844` fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)
 - 2026-12-16 `142d708` chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)
-- 2026-12-16 `ac8f363` chore(deps)(deps): bump @elevenlabs/react (#1089)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1284,
+ "total": 1285,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 57,
-  "unit": 1043
+  "unit": 1044
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 996
+   "arquivos": 997
   },
   {
    "padrao": "e2e/",
@@ -9100,6 +9100,16 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+   "tipo": "unit",
+   "linhas": 168,
+   "testa": [
+    "src/components/ui/tooltip.tsx",
+    "src/pages/sicoob/PAWalletPage.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/pages/ProductDetail.intelligence-errors.test.tsx",
    "tipo": "unit",
    "linhas": 144,
@@ -11604,7 +11614,7 @@
   "src/components/ui/popover.tsx": 2,
   "src/components/ui/scroll-area.tsx": 1,
   "src/components/ui/textarea.tsx": 1,
-  "src/components/ui/tooltip.tsx": 39,
+  "src/components/ui/tooltip.tsx": 40,
   "src/components/workflows/WorkflowEditDialog.tsx": 1,
   "src/constants/filters.ts": 1,
   "src/constants/onboarding.ts": 2,
@@ -11971,6 +11981,7 @@
   "src/pages/magic-up/magicUpStrategy.ts": 4,
   "src/pages/product-detail/ProductDetailHeroSections.tsx": 3,
   "src/pages/quote-view/useQuoteViewData.ts": 1,
+  "src/pages/sicoob/PAWalletPage.tsx": 1,
   "src/pages/sicoob/SicoobInvitationAcceptPage.tsx": 2,
   "src/pages/sicoob/SicoobInvitationsPage.tsx": 1,
   "src/pages/sicoob/orders/OrderDetailPage.tsx": 1,
@@ -12228,7 +12239,6 @@
    "src/pages/sicoob/GestorMetasPage.tsx",
    "src/pages/sicoob/LogisticsReportPage.tsx",
    "src/pages/sicoob/PADashboardPage.tsx",
-   "src/pages/sicoob/PAWalletPage.tsx",
    "src/pages/sicoob/StorePage.tsx",
    "src/pages/sicoob/StorefrontDemoPage.tsx",
    "src/pages/sicoob/admin/BrandCompetencesPage.tsx",

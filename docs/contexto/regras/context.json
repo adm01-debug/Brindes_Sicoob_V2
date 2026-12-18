@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d65572b87ce7d38a6987f3675b253da52ab1d42c",
+  "sha": "f6e8fa068450f6e42519adca5704d72b7125082f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 04:31 UTC",
-  "files_total": 6110,
-  "code_files": 4575,
-  "code_lines": 668631
+  "generated_at": "2026-12-18 05:03 UTC",
+  "files_total": 6112,
+  "code_files": 4576,
+  "code_lines": 668822
  },
  "version": "1.3.2",
- "facts_hash": "3005cffb5f0373af",
+ "facts_hash": "4f08985c14ded712",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1818,
-   ".tsx": 1687,
+   ".tsx": 1688,
    ".sql": 837,
    ".mjs": 190,
    ".py": 78,
@@ -66952,6 +66952,41 @@
    },
    {
     "path": "",
+    "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    "component": "pa-wallet-aumento-de-verba.test",
+    "tables_transitive": [
+     "limit_increase_requests",
+     "pa_budgets",
+     "postos_atendimento",
+     "profiles",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_approval_requests",
+     "sicoob_budget_audit",
+     "sicoob_order_settlement_audit",
+     "system_settings",
+     "user_onboarding",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "approve_sicoob_order",
+     "can_decide_limit_increase",
+     "decide_limit_increase_request",
+     "get_sicoob_access_state",
+     "reject_sicoob_order",
+     "reject_sicoob_order_without_approval",
+     "request_sicoob_order_approval",
+     "sicoob_budget_close_blockers",
+     "sicoob_current_actor_approval_authority"
+    ],
+    "deps_count": 74
+   },
+   {
+    "path": "",
     "file": "tests/pages/quotes-list-filtros-na-url.test.tsx",
     "component": "quotes-list-filtros-na-url.test",
     "tables_transitive": [
@@ -76137,7 +76172,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59510,
+   "lines": 59533,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77217,8 +77252,8 @@
   },
   {
    "module": "tests",
-   "files": 1020,
-   "lines": 122592,
+   "files": 1021,
+   "lines": 122760,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -162280,6 +162315,26 @@
    {
     "file": "tests/pages/orders-filtros-na-url.test.ts",
     "name": "ida e volta preserva o filtro inteiro"
+   },
+   {
+    "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    "name": "PAWalletPage — histórico de aumento de verba"
+   },
+   {
+    "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    "name": "mostra o acréscimo pedido, não o teto total"
+   },
+   {
+    "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    "name": "não chama o teto total de "
+   },
+   {
+    "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    "name": "rebusca a verba ao remontar, mesmo com o cache ainda fresco"
+   },
+   {
+    "file": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    "name": "invalida a verba ao enviar o pedido, para o próximo nascer com a base certa"
    },
    {
     "file": "tests/pages/quote-view-total-do-banco.test.ts",
@@ -267509,7 +267564,7 @@
   },
   "src/pages/sicoob/PAWalletPage.tsx": {
    "path": "src/pages/sicoob/PAWalletPage.tsx",
-   "lines": 414,
+   "lines": 437,
    "exports": [
     "function PAWalletPage"
    ],
@@ -303639,6 +303694,22 @@
     "ida e volta preserva o filtro inteiro"
    ]
   },
+  "tests/pages/pa-wallet-aumento-de-verba.test.tsx": {
+   "path": "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+   "lines": 168,
+   "is_test": true,
+   "temporal": [
+    "gcTime: 10 * 60 * 1000,",
+    "staleTime: 5 * 60 * 1000,"
+   ],
+   "tests": [
+    "PAWalletPage — histórico de aumento de verba",
+    "mostra o acréscimo pedido, não o teto total",
+    "não chama o teto total de ",
+    "rebusca a verba ao remontar, mesmo com o cache ainda fresco",
+    "invalida a verba ao enviar o pedido, para o próximo nascer com a base certa"
+   ]
+  },
   "tests/pages/quote-view-total-do-banco.test.ts": {
    "path": "tests/pages/quote-view-total-do-banco.test.ts",
    "lines": 39,
@@ -308421,10 +308492,21 @@
   }
  },
  "git": {
-  "sha": "d65572b87ce7d38a6987f3675b253da52ab1d42c",
+  "sha": "f6e8fa068450f6e42519adca5704d72b7125082f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f6e8fa0",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(sicoob): historico de verba do PA mostra o acrescimo e nao o teto (#1114)",
+    "files": [
+     "docs/pendencias/SIC-458-verba-do-cache-virava-teto-errado-no-aumento.md",
+     "src/pages/sicoob/PAWalletPage.tsx",
+     "tests/pages/pa-wallet-aumento-de-verba.test.tsx"
+    ]
+   },
    {
     "sha": "d65572b",
     "date": "2026-12-18",
@@ -308747,17 +308829,6 @@
      "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
      "tests/scripts/realtime-coverage.test.ts"
     ]
-   },
-   {
-    "sha": "58896d8",
-    "date": "2026-12-15",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): estado real do banco e do codigo [auto] (#1079)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
    }
   ],
   "hot_files": [
@@ -308806,6 +308877,18 @@
     2
    ],
    [
+    "docs/pendencias/SIC-458-verba-do-cache-virava-teto-errado-no-aumento.md",
+    1
+   ],
+   [
+    "src/pages/sicoob/PAWalletPage.tsx",
+    1
+   ],
+   [
+    "tests/pages/pa-wallet-aumento-de-verba.test.tsx",
+    1
+   ],
+   [
     "docs/pendencias/FE-499-aprovacao-de-desconto-sumiu-da-tela-do-orcamento.md",
     1
    ],
@@ -308827,18 +308910,6 @@
    ],
    [
     "docs/pendencias/DOC-13-passkeys-webauthn-hook-com-retorno-fixo.md",
-    1
-   ],
-   [
-    "docs/pendencias/EDG-33-desafio-webauthn-no-servidor-webauthn-challenge.md",
-    1
-   ],
-   [
-    "docs/pendencias/FE-161-passkeys-biometria-hook-stub.md",
-    1
-   ],
-   [
-    "docs/pendencias/PLC-48-login-por-passkey-webauthn-exposto-na-ui-mas-des.md",
     1
    ]
   ]

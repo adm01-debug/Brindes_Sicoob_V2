@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d65572b87ce7d38a6987f3675b253da52ab1d42c",
+  "commit": "f6e8fa068450f6e42519adca5704d72b7125082f",
   "branch": "main",
-  "data_commit": "2026-12-18T04:04:45Z",
+  "data_commit": "2026-12-18T04:20:15Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f6e8fa0",
+    "data": "2026-12-18",
+    "assunto": "fix(sicoob): historico de verba do PA mostra o acrescimo e nao o teto (#1114)"
+   },
    {
     "sha": "d65572b",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "4ffdde7",
     "data": "2026-12-15",
     "assunto": "infra(ci): agrupa github/codeql-action para init, autobuild e analyze subirem juntos (#1084)"
-   },
-   {
-    "sha": "a6f7611",
-    "data": "2026-12-15",
-    "assunto": "docs(lacunas): SIC-021 resolvida — trilha do ajuste e policy legada removidas (#1085)"
    }
   ],
-  "arquivos_mudados_7d": 778,
+  "arquivos_mudados_7d": 781,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/components/layout",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6109,
-  "arquivos_codigo": 3790,
-  "linhas_codigo": 588161,
+  "arquivos_total": 6111,
+  "arquivos_codigo": 3791,
+  "linhas_codigo": 588352,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1284,
+  "testes": 1285,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1011
+  "docs_md": 1012
  },
  "por_pasta": {
   "docs/execucao": {
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59510
+   "linhas": 59533
   },
   "src/routes": {
    "arquivos": 9,
@@ -1019,8 +1019,8 @@
    "linhas": 1083
   },
   "tests/pages": {
-   "arquivos": 53,
-   "linhas": 5475
+   "arquivos": 54,
+   "linhas": 5643
   },
   "tests/pdf": {
    "arquivos": 1,

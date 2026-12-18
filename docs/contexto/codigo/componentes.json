@@ -19849,7 +19849,7 @@
     "PAWalletPage"
    ],
    "export_default": "PAWalletPage",
-   "linhas": 414,
+   "linhas": 437,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"
