@@ -78,6 +78,7 @@ sustenta exclusão. Agora cada item tem a justificativa inteira no anexo corresp
 | [`veredito-41-prs-sem-registro-2026-12-18.md`](veredito-41-prs-sem-registro-2026-12-18.md) | as 41 PRs fechadas sem merge **depois** de 02/12 que não tinham veredito nenhum aqui: 41 de 41 já cobertas na `main`, zero refutada pelo cético — e a armadilha de medir diff contra a `main` de hoje em vez do merge-base |
 | [`veredito-arquivos-apagados-2026-12-18.md`](veredito-arquivos-apagados-2026-12-18.md) | os 42 arquivos de código apagados da `main` por 14 commits mergeados e nunca devolvidos: 1 `PERDA_REAL`, 1 lacuna, 8 que dependem do dono |
 | [`veredito-arquivos-de-prs-fechadas-2026-12-18.md`](veredito-arquivos-de-prs-fechadas-2026-12-18.md) | os 135 arquivos de maior peso entre os 301 criados por 33 PRs fechadas sem merge: 13 `PERDIDO_UTIL`, 6 deles P1 |
+| [`veredito-11-prs-ci-docs-2026-12-18.md`](veredito-11-prs-ci-docs-2026-12-18.md) | as 11 PRs que cairam **entre** os recortes de data das duas varreduras anteriores (#137–#188, #911, #912): 9 `JA_COBERTO`, 2 `OBSOLETO`, zero perda — e por que reaplicar o pin do CodeQL de 3 delas seria downgrade |
 
 ## O que a segunda rodada mudou
 
