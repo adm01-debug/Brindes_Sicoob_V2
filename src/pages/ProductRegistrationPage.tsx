@@ -12,10 +12,23 @@ import { ProductFormFullscreen } from "@/components/admin/products/ProductFormFu
 import type { ProductFormData as AdminProductFormData } from "@/components/admin/products/ProductFormSchema";
 import { useProductRegistration, type ProductFormData as HookProductFormData } from "@/hooks/useProductRegistration";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { CATALOG_MASTER_READ_ONLY, CATALOG_READ_ONLY_MESSAGE } from "@/lib/external-db/bridge";
+import { toast } from "sonner";
 import { PageSEO } from "@/components/seo/PageSEO";
-import { Package, Upload, Layers } from "lucide-react";
+import { Package, Upload, Layers, Lock } from "lucide-react";
 
 const RETURN_PATH = "/admin/cadastros?tab=products";
+
+/**
+ * PLC-47 / ADM-01: as tres abas desta tela gravam no catalogo mestre, que e
+ * somente leitura por contrato (`_shared/external-db-config.ts` mantem
+ * `PERMISSIONS.products = ['select']`, aplicado em
+ * `external-db-bridge/index.ts`). O usuario preenchia o formulario inteiro — ou
+ * subia uma planilha — e so descobria no 403 do fim. `AdminProductFormPage.tsx`
+ * ja declarava isso antes do clique; esta tela tinha ficado de fora.
+ */
+const CATALOG_READ_ONLY = CATALOG_MASTER_READ_ONLY;
 
 function toQuickFormValues(data: AdminProductFormData, images: string[]): HookProductFormData {
   return {
@@ -49,6 +62,10 @@ export default function ProductRegistrationPage() {
   const [tab, setTab] = useState("single");
 
   const handleFullSubmit = useCallback(async (data: AdminProductFormData, images: string[]) => {
+    if (CATALOG_READ_ONLY) {
+      toast.error(CATALOG_READ_ONLY_MESSAGE);
+      return;
+    }
     // Payload integral do catalogo mestre: campos sem equivalente no form rapido
     // (NCM, packing, dimensoes da caixa, fiscal, SEO) seguem para o banco externo.
     // `video_url` nao tem coluna em products (o catalogo guarda `videos` jsonb), entao sai aqui.
@@ -67,6 +84,18 @@ export default function ProductRegistrationPage() {
         <h1 className="font-display text-2xl font-semibold">Cadastro de Produtos</h1>
         <p className="text-sm text-muted-foreground">Cadastro manual, catalogo completo ou importacao em massa.</p>
       </header>
+
+      {CATALOG_READ_ONLY && (
+        <Alert data-testid="catalog-read-only-alert">
+          <Lock className="h-4 w-4" />
+          <AlertTitle>Catálogo somente leitura</AlertTitle>
+          <AlertDescription>
+            Os produtos deste catálogo são mantidos no Promo Gifts V4 e chegam aqui pela
+            sincronização. O cadastro precisa ser feito lá: as três abas abaixo não gravam neste
+            catálogo.
+          </AlertDescription>
+        </Alert>
+      )}
 
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>

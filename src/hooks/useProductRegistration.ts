@@ -17,6 +17,7 @@ import {
   type ExternalSupplierColor,
   type ExternalSupplierMaterial,
 } from './useExternalDatabase';
+import { CATALOG_MASTER_READ_ONLY, CATALOG_READ_ONLY_MESSAGE } from '@/lib/external-db/bridge';
 import { useAuditLog } from './admin/useAuditLog';
 import { useProductImport } from './useProductRegistrationImport';
 
@@ -183,6 +184,16 @@ export function useProductRegistration() {
     // Campos extras do formulario completo (catalogo mestre) repassados ao banco externo.
     extra?: Record<string, unknown>,
   ): Promise<ExternalProduct | null> => {
+    // PLC-47 / ADM-01: as tres entradas de cadastro (formulario rapido, catalogo
+    // completo e importacao em massa) passam por aqui, e o catalogo mestre e
+    // somente leitura por contrato (`PERMISSIONS.products = ['select']` em
+    // `_shared/external-db-config.ts`, aplicado em `external-db-bridge`). Barrar
+    // aqui evita gravar imagem e log de auditoria de um produto que o 403 do
+    // bridge ia recusar, e vale tambem para a planilha, que tentava linha a linha.
+    if (CATALOG_MASTER_READ_ONLY) {
+      toast.error(CATALOG_READ_ONLY_MESSAGE);
+      return null;
+    }
     setIsSubmitting(true);
     try {
       const productData = buildProductPayload(data, extra);
