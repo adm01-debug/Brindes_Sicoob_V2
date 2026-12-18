@@ -103,6 +103,33 @@ function validTimestamp(value: unknown): string | null {
   return typeof value === 'string' && value.trim() !== '' ? value : null;
 }
 
+/**
+ * "Mais vendido" só vale enquanto a curadoria do catálogo mantém a marcação vigente.
+ * Sem data de validade, a marcação vale; com data no passado, não vale mais.
+ */
+export function bestsellerVigente(
+  flag: boolean | null | undefined,
+  expiraEm: string | null | undefined,
+): boolean {
+  if (flag !== true) return false;
+  const limite = validTimestamp(expiraEm);
+  if (limite === null) return true;
+  const prazo = Date.parse(limite);
+  return Number.isNaN(prazo) || prazo > Date.now();
+}
+
+function marcacoesDoCatalogo(
+  p: PromobrindProduct,
+): Pick<Product, 'featured' | 'bestseller' | 'newArrival' | 'onSale' | 'isKit'> {
+  return {
+    featured: Boolean(p.is_featured),
+    bestseller: bestsellerVigente(p.is_bestseller, p.is_bestseller_expires_at),
+    newArrival: Boolean(p.is_new),
+    onSale: Boolean(p.is_on_sale),
+    isKit: Boolean(p.is_kit),
+  };
+}
+
 function validPositiveNumber(value: unknown): number | null {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
 }
@@ -196,10 +223,7 @@ export function mapPromobrindToProduct(p: PromobrindProduct): Product {
     is_active: p.is_active,
     minQuantity: firstTruthyOr(1, p.min_quantity),
     stockStatus: getStockStatus(stock),
-    featured: Boolean(p.is_featured),
-    newArrival: Boolean(p.is_new),
-    onSale: Boolean(p.is_on_sale),
-    isKit: Boolean(p.is_kit),
+    ...marcacoesDoCatalogo(p),
     gender: firstTruthyOr<string | null>(null, p.gender),
     category: {
       id: categoryId,
