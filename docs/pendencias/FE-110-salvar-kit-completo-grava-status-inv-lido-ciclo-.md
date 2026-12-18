@@ -1,7 +1,7 @@
 # FE-110 — Salvar kit completo grava status inválido; ciclo de vida do kit não implementado
 
 - Origem: 11. Kits (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: o vendedor recebe erro ao salvar um kit pronto e não consegue organizar kits por estágio.
 
 ## Estado real conferido
@@ -16,7 +16,8 @@ PRONTO (verificado em main e877d0c58).
 
 ## O que falta (auditoria)
 
-mapear para `ready`, marcar `shared` ao gerar link e permitir arquivar.
+Nada. Os tres itens foram feitos: `ready` ja era gravado, `shared` e derivado do token de
+compartilhamento e o arquivamento existe ponta a ponta — ver "Estado final".
 
 ## Camadas afetadas
 
@@ -41,3 +42,20 @@ mapear para `ready`, marcar `shared` ao gerar link e permitir arquivar.
 ## Estado final
 
 - PARCIAL em main e877d0c58 (salvar kit grava status valido e ciclo de status correto); arquivamento AINDA pendente: KitLibraryPage.tsx:319-321 e useCustomKitPersistence.ts:112-120 excluem fisicamente o registro; sem action de arquivar em src (`archived` so como enum/rotulo/comentario)
+
+- **RESOLVIDO (remedido em 18/12/2026).** O residuo de arquivamento tambem foi fechado. O caminho existe
+  inteiro, nao so o enum:
+
+| peca | onde |
+| --- | --- |
+| botao "Arquivar" no card do kit | `src/components/kit-library/KitCard.tsx:42,70,146` |
+| acao da biblioteca | `src/pages/KitLibraryPage.tsx:84,144,583` (`archive: (kit) => void archiveKit(kit.id, true)`) |
+| gravacao no banco | `src/hooks/useCustomKitPersistence.ts:140-162` — `update({ status: ARCHIVED, is_pinned: false })` com `eq('user_id', user.id)` |
+| aba "Arquivados" | `src/pages/KitLibraryPage.tsx:683-686, 726-728` (so aparece quando ha kit arquivado) |
+| lista de arquivados | `src/pages/KitLibraryPage.tsx:436-438` (`myKits.filter(kit => kit.status === 'archived')`) |
+| botao "Restaurar" | `src/pages/KitLibraryPage.tsx:240-273, 586-588` — volta o kit para `ready` |
+| estado vazio | `ArchivedKitsTab`, `src/pages/KitLibraryPage.tsx:247-254` |
+
+- A exclusao fisica continua existindo, mas agora como a opcao *extra* ("Excluir", com dialogo de
+  confirmacao em `KitLibraryPage.tsx:744-760`), nao como unica saida. O arquivar tambem desafixa o kit
+  (`is_pinned: false`), senao um kit arquivado continuaria preso no topo da biblioteca.
