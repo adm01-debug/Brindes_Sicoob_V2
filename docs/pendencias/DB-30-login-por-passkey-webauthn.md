@@ -1,16 +1,18 @@
 # DB-30 — Login por passkey (WebAuthn)
 
 - Origem: Segurança/RBAC (Banco e migrations)
-- Status auditoria: STUB/MOCK | Prioridade: P3 | Esforco: M
-- Impacto no negocio: login sem senha anunciado não funciona; se a tela aparecer, o usuário vê opção morta.
+- Status auditoria: PARCIAL | Prioridade: P3 | Esforco: M
+- Impacto no negocio: login sem senha implementado ponta a ponta; fora do ar so por falta de vaga de
+  edge function (EDG-55).
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+SUPERADO — ver "Medicao 2026-12-18" no fim desta ficha: implementado no codigo,
+nao publicado em producao.
 
 ## O que falta (auditoria)
 
-tabela, Edge de *challenge*/verificação (`@simplewebauthn/server`) e a correção do documento, ou retirar os componentes.
+publicar a edge `webauthn` (precisa de vaga — EDG-55). Tabela, desafio e verificacao ja existem.
 
 ## Camadas afetadas
 
@@ -34,4 +36,28 @@ tabela, Edge de *challenge*/verificação (`@simplewebauthn/server`) e a correç
 
 ## Estado final
 
-- NAO INICIADO
+- PARCIAL — codigo completo e testado, bloqueado por vaga de funcao em producao (EDG-55).
+  Nao e stub: ver "Medicao 2026-12-18". Nao remova a aba nem o botao sem decisao do dono.
+
+## Medicao 2026-12-18 (cadeia conferida ponta a ponta)
+
+IMPLEMENTADO NO CODIGO, NAO PUBLICADO EM PRODUCAO. Cadeia real, arquivo a arquivo:
+
+- Rota `/admin/seguranca` em `src/routes/config/dev.ts:19` -> `src/pages/admin/AdminSegurancaPage.tsx:4,34`
+  -> `src/components/security/SecurityDashboardSections.tsx:40,682` monta `<PasskeyManager />`.
+- `src/components/security/PasskeyManager.tsx:264,294` usa `usePasskeyManager`; `src/hooks/useWebAuthn.ts`
+  tem 273 linhas reais (base64url, `isUserVerifyingPlatformAuthenticatorAvailable()`, mapeamento de
+  `NotAllowedError`/`InvalidStateError`/`SecurityError`, `tabela('user_passkeys')`) e invoca a edge em
+  `src/hooks/useWebAuthn.ts:79`. Nao ha retorno fixo nem mock.
+- `supabase/functions/webauthn/index.ts` tem 336 linhas: `verifyRegistrationResponse` e
+  `verifyAuthenticationResponse` (@simplewebauthn/server), desafio de uso unico em
+  `public.webauthn_challenges` (insert :105, select :81-82, delete :90), allowlist de origem :156-157,
+  `RP_ID` :58 e `RP_ORIGINS`/`APP_ORIGIN` :59.
+- Banco: `supabase/migrations/20261207160000_passkeys_webauthn.sql` e
+  `20261209240000_webauthn_challenges_rls.sql`. Teste: `tests/hooks/useWebAuthn.test.tsx`.
+- Autorizacao: `supabase/functions/_shared/edge-authz-manifest.ts:94`. Publicacao:
+  `.github/workflows/deploy-sicoob-functions.yml:46` (laco de prioridade) e `:78`.
+
+Unico bloqueio real: a edge `webauthn` responde 404 em producao (medido por ping) porque o `PUBLICAR`
+falha com `402 entitlement_required / function.max_count` — o plano Supabase esta no teto de funcoes
+(EDG-55). Falta tambem confirmar `RP_ID` e `RP_ORIGINS` nos secrets da funcao.
