@@ -18341,7 +18341,7 @@
     "ClientsPage"
    ],
    "export_default": "ClientsPage",
-   "linhas": 525,
+   "linhas": 537,
    "dominio": "pages",
    "hooks_locais": [
     "useClientsPortfolioKpis",

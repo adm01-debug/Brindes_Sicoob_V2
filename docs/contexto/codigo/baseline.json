@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8375bbd2a23388ae58ab4db65815232fcb04e937",
+  "commit": "4197c15937662659a4ebc9a3b9087c4c4205a373",
   "branch": "main",
-  "data_commit": "2026-12-18T07:53:31Z",
+  "data_commit": "2026-12-18T07:57:56Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4197c15",
+    "data": "2026-12-18",
+    "assunto": "fix(clientes): corrige pagina fora de faixa quando a base encolhe (#1130)"
+   },
    {
     "sha": "8375bbd",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "ac95aa8",
     "data": "2026-12-17",
     "assunto": "docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)"
-   },
-   {
-    "sha": "c9ff508",
-    "data": "2026-12-16",
-    "assunto": "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)"
    }
   ],
-  "arquivos_mudados_7d": 814,
+  "arquivos_mudados_7d": 816,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6131,
-  "arquivos_codigo": 3804,
-  "linhas_codigo": 589971,
+  "arquivos_total": 6132,
+  "arquivos_codigo": 3805,
+  "linhas_codigo": 590066,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 319,
   "migrations": 740,
   "cron_jobs": 51,
-  "testes": 1297,
+  "testes": 1298,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1019
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59663
+   "linhas": 59675
   },
   "src/routes": {
    "arquivos": 9,
@@ -1019,8 +1019,8 @@
    "linhas": 1083
   },
   "tests/pages": {
-   "arquivos": 58,
-   "linhas": 6006
+   "arquivos": 59,
+   "linhas": 6089
   },
   "tests/pdf": {
    "arquivos": 1,

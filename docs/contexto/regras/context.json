@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8375bbd2a23388ae58ab4db65815232fcb04e937",
+  "sha": "4197c15937662659a4ebc9a3b9087c4c4205a373",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 08:00 UTC",
-  "files_total": 6132,
-  "code_files": 4589,
-  "code_lines": 670441
+  "generated_at": "2026-12-18 08:12 UTC",
+  "files_total": 6133,
+  "code_files": 4590,
+  "code_lines": 670536
  },
  "version": "1.3.2",
- "facts_hash": "a803fcd22766c7c3",
+ "facts_hash": "7d39649dca84295c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1821,
-   ".tsx": 1697,
+   ".tsx": 1698,
    ".sql": 837,
    ".mjs": 190,
    ".py": 79,
@@ -66344,6 +66344,15 @@
    },
    {
     "path": "",
+    "file": "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx",
+    "component": "ClientsPage.pagina-fora-de-faixa.test",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 3
+   },
+   {
+    "path": "",
     "file": "tests/pages/FixedUsersSeedCard.test.tsx",
     "component": "FixedUsersSeedCard.test",
     "tables_transitive": [],
@@ -76242,7 +76251,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59663,
+   "lines": 59675,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77322,8 +77331,8 @@
   },
   {
    "module": "tests",
-   "files": 1033,
-   "lines": 124017,
+   "files": 1034,
+   "lines": 124100,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -161801,6 +161810,18 @@
    {
     "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
     "name": "o botao abre o Flow passando o id e o nome do cliente da ficha"
+   },
+   {
+    "file": "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx",
+    "name": "ClientsPage — índice de página fora de faixa"
+   },
+   {
+    "file": "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx",
+    "name": "volta para a última página existente quando o total encolhe"
+   },
+   {
+    "file": "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx",
+    "name": "não mexe no índice enquanto ele está dentro da faixa"
    },
    {
     "file": "tests/pages/FixedUsersSeedCard.test.tsx",
@@ -262422,7 +262443,7 @@
   },
   "src/pages/ClientsPage.tsx": {
    "path": "src/pages/ClientsPage.tsx",
-   "lines": 525,
+   "lines": 537,
    "exports": [
     "function ClientsPage"
    ],
@@ -303684,6 +303705,17 @@
     "o botao abre o Flow passando o id e o nome do cliente da ficha"
    ]
   },
+  "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx": {
+   "path": "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "doc": "Lista de clientes: quando a base encolhe (remoção, ou filtro que o bridge aplica no servidor), `totalPages` cai e o índice da página ficava fora de faixa — lista vazia, rodapé \"Página 3 de 2\" e \"Próxima\" desabilitada.",
+   "tests": [
+    "ClientsPage — índice de página fora de faixa",
+    "volta para a última página existente quando o total encolhe",
+    "não mexe no índice enquanto ele está dentro da faixa"
+   ]
+  },
   "tests/pages/FixedUsersSeedCard.test.tsx": {
    "path": "tests/pages/FixedUsersSeedCard.test.tsx",
    "lines": 93,
@@ -309100,10 +309132,20 @@
   }
  },
  "git": {
-  "sha": "8375bbd2a23388ae58ab4db65815232fcb04e937",
+  "sha": "4197c15937662659a4ebc9a3b9087c4c4205a373",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4197c15",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(clientes): corrige pagina fora de faixa quando a base encolhe (#1130)",
+    "files": [
+     "src/pages/ClientsPage.tsx",
+     "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx"
+    ]
+   },
    {
     "sha": "8375bbd",
     "date": "2026-12-18",
@@ -309434,15 +309476,6 @@
     "files": [
      "scripts/qa/simular-verba-e-sla-sicoob.py"
     ]
-   },
-   {
-    "sha": "142d708",
-    "date": "2026-12-16",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
@@ -309515,15 +309548,15 @@
     2
    ],
    [
+    "src/pages/ClientsPage.tsx",
+    1
+   ],
+   [
+    "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx",
+    1
+   ],
+   [
     "src/components/pricing/ProductPriceSimulator.tsx",
-    1
-   ],
-   [
-    "tests/components/pricing/ProductPriceSimulator.codigo-de-tabela.test.tsx",
-    1
-   ],
-   [
-    "tests/pages/useQuoteViewData.carregamento.test.ts",
     1
    ]
   ]
