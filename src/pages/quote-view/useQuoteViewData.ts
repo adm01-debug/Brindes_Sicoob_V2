@@ -144,14 +144,37 @@ function getWhatsAppUrl(phone: string | undefined, message: string) {
 type QuoteFetcher = ReturnType<typeof useQuotes>['fetchQuote'];
 type HistoryLogger = ReturnType<typeof useQuotes>['logQuoteHistory'];
 
+/**
+ * `fetchQuote` é `QuoteService.getById` cru, sem try/catch próprio
+ * (`src/hooks/quotes/useQuotes.ts:79`): sem este envelope a falha subia como
+ * rejeição não tratada e o `setIsLoadingQuote(false)` nunca rodava, deixando a
+ * tela em esqueleto para sempre.
+ */
+async function buscarOrcamento(id: string, fetchQuote: QuoteFetcher): Promise<Quote | null> {
+  try {
+    return await fetchQuote(id);
+  } catch (err) {
+    console.error("Error loading quote:", err);
+    return null;
+  }
+}
+
 function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [isLoadingQuote, setIsLoadingQuote] = useState(true);
   const [clientCnpj, setClientCnpj] = useState<string | undefined>(undefined);
   const loadQuote = useCallback(async () => {
-    if (!id) return;
+    // `isLoadingQuote` nasce ligado, e `QuoteViewPage.tsx:194` devolve o
+    // esqueleto enquanto ele estiver ligado. Sair daqui sem desligar deixava a
+    // tela em esqueleto para sempre, e a tela "Orçamento não encontrado"
+    // (`:195`) nunca era alcançada: rota sem identificador travava a aba.
+    if (!id) {
+      setQuote(null);
+      setIsLoadingQuote(false);
+      return;
+    }
     setIsLoadingQuote(true);
-    const data = await fetchQuote(id);
+    const data = await buscarOrcamento(id, fetchQuote);
     setQuote(data);
     setIsLoadingQuote(false);
     if (!data?.client_id) return;
@@ -176,8 +199,11 @@ function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
     }
   }, [fetchQuote, id]);
   useEffect(() => {
-    if (id) void loadQuote();
-  }, [id, loadQuote]);
+    // Sem a chamada incondicional, rota sem identificador nem entrava em
+    // `loadQuote`, então `isLoadingQuote` continuava ligado desde o estado
+    // inicial. O próprio `loadQuote` já trata o caso de não haver `id`.
+    void loadQuote();
+  }, [loadQuote]);
   return { quote, setQuote, isLoadingQuote, clientCnpj };
 }
 
