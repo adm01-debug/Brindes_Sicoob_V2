@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e7044a55301bc0cb7fbd36a595def32fc4769932` (2026-12-18T03:27:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d65572b87ce7d38a6987f3675b253da52ab1d42c` (2026-12-18T04:04:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -538,8 +538,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 43899 nós · 74910 arestas · 3028 comunidades · grafo do commit `e7044a55`
-- comunidades maiores: ref_lib (726), ref_components (513), schema-baseline.sql (478), @tanstack/react-query (320), lucide-react (315), ref_node_fs (306), react (262), ref_integrations (262), structured-logger.ts (259), sonner (248), ref_contexts (238), react-router-dom (233)
+- 43900 nós · 74911 arestas · 3069 comunidades · grafo do commit `d65572b8`
+- comunidades maiores: ref_lib (801), ref_components (534), schema-baseline.sql (478), @tanstack/react-query (380), lucide-react (327), ref_node_fs (298), ref_integrations (287), react (264), structured-logger.ts (250), framer-motion (247), react-router-dom (218), withStructuredLogging (210)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -554,8 +554,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/lib/rbac/route-matrix.ts (13)
 - src/components/layout/SidebarReorganized.tsx (11)
 - docs/ROUTES.md (10)
+- package.json (10)
 - docs/agentes/cobertura-tabelas.md (9)
-- package.json (9)
 - .github/workflows/ci.yml (8)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (8)
 - src/routes/config/admin.ts (8)
@@ -791,6 +791,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-18 `d65572b` fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)
 - 2026-12-18 `e7044a5` fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)
 - 2026-12-18 `f834461` docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)
 - 2026-12-17 `88b3640` feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)
@@ -805,7 +806,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `3432844` fix(qa-51): simulador de verba e SLA sem porta fixa (#1097)
 - 2026-12-16 `142d708` chore(deps)(deps): bump semver from 6.3.1 to 6.3.2 (#1096)
 - 2026-12-16 `ac8f363` chore(deps)(deps): bump @elevenlabs/react (#1089)
-- 2026-12-16 `4efb71d` chore(deps)(deps-dev): bump postcss (#1090)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

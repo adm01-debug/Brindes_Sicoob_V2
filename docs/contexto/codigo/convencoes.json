@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)",
    "fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)",
    "docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)",
    "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)",
-   "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)",
-   "feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)"
+   "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

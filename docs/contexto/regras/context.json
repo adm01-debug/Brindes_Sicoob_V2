@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e7044a55301bc0cb7fbd36a595def32fc4769932",
+  "sha": "d65572b87ce7d38a6987f3675b253da52ab1d42c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 04:06 UTC",
+  "generated_at": "2026-12-18 04:31 UTC",
   "files_total": 6110,
   "code_files": 4575,
   "code_lines": 668631
@@ -308421,10 +308421,20 @@
   }
  },
  "git": {
-  "sha": "e7044a55301bc0cb7fbd36a595def32fc4769932",
+  "sha": "d65572b87ce7d38a6987f3675b253da52ab1d42c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d65572b",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)",
+    "files": [
+     "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
+     "package.json"
+    ]
+   },
    {
     "sha": "e7044a5",
     "date": "2026-12-18",
@@ -308748,33 +308758,9 @@
      "inventario/estado/edges.json",
      "inventario/estado/rotas.json"
     ]
-   },
-   {
-    "sha": "70f81ac",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(notificacoes): WhatsApp sai pelo Zapp Web V2 (porta unica) (#1074)",
-    "files": [
-     "docs/secrets.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/settings/NotificationPreferences.tsx",
-     "src/lib/notification-channel-catalog.ts",
-     "supabase/functions/dispatch-notification-queue/index.ts",
-     "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
-     "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts",
-     "supabase/functions/dispatch-notification-queue/queue-runner.ts",
-     "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
-     "tests/hooks/useNotificationHub.test.tsx",
-     "tests/pages/AdminNotificacoesPage.test.tsx",
-     "tests/settings/notification-channels-honestos.test.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    6
-   ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     6
@@ -308784,8 +308770,12 @@
     5
    ],
    [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    5
+   ],
+   [
     "package.json",
-    3
+    4
    ],
    [
     ".github/workflows/sicoob-ci.yml",
@@ -308794,6 +308784,10 @@
    [
     "package-lock.json",
     3
+   ],
+   [
+    "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
+    2
    ],
    [
     "src/pages/QuoteViewPage.tsx",
@@ -308810,10 +308804,6 @@
    [
     "docs/execucao/orfaos-2026-12-17/inventario.json",
     2
-   ],
-   [
-    "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
-    1
    ],
    [
     "docs/pendencias/FE-499-aprovacao-de-desconto-sumiu-da-tela-do-orcamento.md",
