@@ -74,8 +74,20 @@ function useLoadedQuoteHistory(quoteId: string) {
   return historyState;
 }
 
+/** Mesmo texto e papel do bloco que vivia em `QuoteHistoryTimeline.tsx`, apagado por `bbef329e3`. */
+function HistoryLoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div role="alert" className="space-y-3 py-8 text-center text-sm text-muted-foreground">
+      <p>Não foi possível carregar o histórico deste orçamento.</p>
+      <Button variant="outline" size="sm" onClick={onRetry}>
+        Tentar novamente
+      </Button>
+    </div>
+  );
+}
+
 export function QuoteHistoryPanel({ quoteId }: QuoteHistoryPanelProps) {
-  const { history, isLoading } = useLoadedQuoteHistory(quoteId);
+  const { history, isLoading, isError, fetchHistory } = useLoadedQuoteHistory(quoteId);
 
   if (isLoading) {
     return (
@@ -92,6 +104,11 @@ export function QuoteHistoryPanel({ quoteId }: QuoteHistoryPanelProps) {
       </div>
     );
   }
+
+  // PR #187: sem este ramo, uma falha de rede aparecia como "Nenhum histórico
+  // disponível" — o vendedor concluía que o orçamento não tinha rastro de
+  // alteração nenhum, quando o histórico só não tinha chegado.
+  if (isError) return <HistoryLoadError onRetry={() => void fetchHistory(quoteId)} />;
 
   if (history.length === 0) {
     return (
