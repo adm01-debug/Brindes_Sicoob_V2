@@ -45,16 +45,26 @@ export interface FavoriteListItem {
   updated_at: string;
 }
 
-const LISTS_KEY = ["favorite-lists"];
+const FAVORITE_LISTS_KEY = "favorite-lists";
 const FAVORITE_ITEMS_KEY = "favorite-items";
 const FAVORITE_TRASH_KEY = "favorite-trash";
 const NOT_AUTHENTICATED_ERROR = "not-authenticated";
-const ITEMS_KEY = (listId: string) => [FAVORITE_ITEMS_KEY, listId];
+
+// FE-112: a chave carrega o dono dos dados. Com chave global, trocar de conta na
+// mesma aba servia as listas da conta anterior pelo cache — o QueryClient vive em
+// escopo de modulo (src/App.tsx) e sobrevive ao logout SPA, e o padrao global e
+// `refetchOnMount: false` (src/lib/query-config.ts), entao o dado obsoleto era
+// entregue sem refetch. O prefixo continua igual, logo as invalidacoes por
+// prefixo de outros hooks (src/hooks/useFavoriteQuickAdd.ts) seguem valendo.
+export const favoriteListsQueryKey = (userId?: string | null) => [FAVORITE_LISTS_KEY, userId ?? "anon"];
+export const favoriteItemsQueryKey = (userId?: string | null, listId?: string | null) => [FAVORITE_ITEMS_KEY, userId ?? "anon", listId ?? "none"];
+export const favoriteTrashQueryKey = (userId?: string | null) => [FAVORITE_TRASH_KEY, userId ?? "anon"];
 
 /** Hook principal — gerencia listas do usuário autenticado (sync com Supabase). */
 export function useFavoriteLists() {
   const { user } = useAuth();
   const qc = useQueryClient();
+  const LISTS_KEY = favoriteListsQueryKey(user?.id);
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
 
   const listsQuery = useQuery({
@@ -213,6 +223,9 @@ export function useFavoriteLists() {
 export function useFavoriteListItems(listId: string | null) {
   const { user } = useAuth();
   const qc = useQueryClient();
+  const LISTS_KEY = favoriteListsQueryKey(user?.id);
+  const ITEMS_KEY = (alvo: string | null) => favoriteItemsQueryKey(user?.id, alvo);
+  const TRASH_KEY = favoriteTrashQueryKey(user?.id);
 
   const itemsQuery = useQuery({
     queryKey: ITEMS_KEY(listId ?? "none"),
@@ -292,7 +305,7 @@ export function useFavoriteListItems(listId: string | null) {
     onSuccess: (_id, variables) => {
       qc.invalidateQueries({ queryKey: ITEMS_KEY(listId ?? "none") });
       qc.invalidateQueries({ queryKey: LISTS_KEY });
-      qc.invalidateQueries({ queryKey: [FAVORITE_TRASH_KEY] });
+      qc.invalidateQueries({ queryKey: TRASH_KEY });
       // Toast com undo: restaura o item que acabou de sair (o trigger moveu para a lixeira)
       if (!user) return;
       const productName = variables.productName?.trim() || "Item";
@@ -329,7 +342,7 @@ export function useFavoriteListItems(listId: string | null) {
             await supabase.from("favorite_items_trash").delete().eq("id", trashed.id);
             qc.invalidateQueries({ queryKey: ITEMS_KEY(listId ?? "none") });
             qc.invalidateQueries({ queryKey: LISTS_KEY });
-            qc.invalidateQueries({ queryKey: [FAVORITE_TRASH_KEY] });
+            qc.invalidateQueries({ queryKey: TRASH_KEY });
             toast.success("Item restaurado");
           },
         },
@@ -369,7 +382,8 @@ export function useFavoriteListItems(listId: string | null) {
 export function useFavoriteTrash() {
   const { user } = useAuth();
   const qc = useQueryClient();
-  const KEY = [FAVORITE_TRASH_KEY];
+  const LISTS_KEY = favoriteListsQueryKey(user?.id);
+  const KEY = favoriteTrashQueryKey(user?.id);
 
   const trashQuery = useQuery({
     queryKey: KEY,
