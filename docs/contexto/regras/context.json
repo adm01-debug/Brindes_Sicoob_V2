@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ce24a25b77ace496dc848c21817b08620aae8bed",
+  "sha": "a416f536b318470713c3fc61601b8fb619d53262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-18 10:43 UTC",
-  "files_total": 6134,
-  "code_files": 4591,
-  "code_lines": 670683
+  "generated_at": "2026-12-19 22:16 UTC",
+  "files_total": 6136,
+  "code_files": 4593,
+  "code_lines": 671257
  },
  "version": "1.3.2",
- "facts_hash": "db03bf3ff569beca",
+ "facts_hash": "16318b96d8bf776b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,9 +422,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1821,
+   ".ts": 1822,
    ".tsx": 1699,
-   ".sql": 837,
+   ".sql": 838,
    ".mjs": 190,
    ".py": 79,
    ".cjs": 10,
@@ -43834,7 +43834,7 @@
     "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid DEFAULT NULL, p_expected_row_version integer DEFAULT NULL, p_history jsonb DEFAULT '[]'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+    "src": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_quote public.quotes%ROWTYPE; v_item jsonb; v_personalization jsonb; v_history_entry jsonb; v_ordinal bigint; v_item_id uuid; v_organization_id uuid; v_status text; v_quantity integer; v_personalized_quantity integer; v_unit_price numeric; v_unit_cost numeric; v_setup_cost numeric; v_personalization_unit_cost numeric; v_personalization_total numeric; v_real_subtotal numeric := 0; v_total_cost numeric := 0; v_markup numeric; v_subtotal numeric; v_discount_percent numeric; v_discount_amount numeric; v_shipping_cost numeric; v_taxes_included text[]; v_taxes_pending text[]; v_total numeric; v_action text; v_description text; v_declared_item_ids uuid[]; v_s …",
@@ -53191,6 +53191,7 @@
    "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
    "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
    "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
+   "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -63002,6 +63003,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "save_quote_atomic",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "save_quote_atomic",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql"
    }
   ],
   "raises": [
@@ -75187,7 +75204,7 @@
   {
    "module": "scripts",
    "files": 195,
-   "lines": 46121,
+   "lines": 46125,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77213,8 +77230,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 740,
-   "lines": 72331,
+   "files": 741,
+   "lines": 72811,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77331,8 +77348,8 @@
   },
   {
    "module": "tests",
-   "files": 1035,
-   "lines": 124233,
+   "files": 1036,
+   "lines": 124323,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -160946,6 +160963,26 @@
     "name": "libera a leitura apenas da chave freight_table para autenticados"
    },
    {
+    "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
+    "name": "save_quote_atomic — a ultima redefinicao nao pode largar a campanha"
+   },
+   {
+    "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
+    "name": "existe pelo menos uma redefinicao para auditar"
+   },
+   {
+    "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
+    "name": "grava campaign_id ao criar o orcamento (ultima: ${ultima})"
+   },
+   {
+    "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
+    "name": "preserva campaign_id ao editar o orcamento (ultima: ${ultima})"
+   },
+   {
+    "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
+    "name": "a redefinicao mais recente e a de 20261219020000 (PLB-13 de volta)"
+   },
+   {
     "file": "tests/migrations/search-analytics-reconciliation.test.ts",
     "name": "migration de reconciliação da telemetria de busca"
    },
@@ -186167,7 +186204,7 @@
     "args": "p_quote jsonb, p_items jsonb, p_quote_id uuid DEFAULT NULL, p_expected_row_version integer DEFAULT NULL, p_history jsonb DEFAULT '[]'::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
+    "src": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_quote public.quotes%ROWTYPE; v_item jsonb; v_personalization jsonb; v_history_entry jsonb; v_ordinal bigint; v_item_id uuid; v_organization_id uuid; v_status text; v_quantity integer; v_personalized_quantity integer; v_unit_price numeric; v_unit_cost numeric; v_setup_cost numeric; v_personalization_unit_cost numeric; v_personalization_total numeric; v_real_subtotal numeric := 0; v_total_cost numeric := 0; v_markup numeric; v_subtotal numeric; v_discount_percent numeric; v_discount_amount numeric; v_shipping_cost numeric; v_taxes_included text[]; v_taxes_pending text[]; v_total numeric; v_action text; v_description text; v_declared_item_ids uuid[]; v_s …",
@@ -209481,6 +209518,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "save_quote_atomic",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "save_quote_atomic",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql"
    }
   ],
   "guards": [
@@ -218571,7 +218624,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2651,
+   "lines": 2655,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -289673,6 +289726,10 @@
    "path": "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
    "lines": 30
   },
+  "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql": {
+   "path": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+   "lines": 480
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -303257,6 +303314,28 @@
     "libera a leitura apenas da chave freight_table para autenticados"
    ]
   },
+  "tests/migrations/save-quote-atomic-preserva-campanha.test.ts": {
+   "path": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
+   "lines": 90,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DIR",
+     "value": "'supabase/migrations'"
+    },
+    {
+     "name": "ASSINATURA",
+     "value": "'CREATE OR REPLACE FUNCTION public.save_quote_atomic('"
+    }
+   ],
+   "tests": [
+    "save_quote_atomic — a ultima redefinicao nao pode largar a campanha",
+    "existe pelo menos uma redefinicao para auditar",
+    "grava campaign_id ao criar o orcamento (ultima: ${ultima})",
+    "preserva campaign_id ao editar o orcamento (ultima: ${ultima})",
+    "a redefinicao mais recente e a de 20261219020000 (PLB-13 de volta)"
+   ]
+  },
   "tests/migrations/search-analytics-reconciliation.test.ts": {
    "path": "tests/migrations/search-analytics-reconciliation.test.ts",
    "lines": 124,
@@ -309218,10 +309297,22 @@
   }
  },
  "git": {
-  "sha": "ce24a25b77ace496dc848c21817b08620aae8bed",
+  "sha": "a416f536b318470713c3fc61601b8fb619d53262",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a416f53",
+    "date": "2026-12-19",
+    "author": "adm01-debug",
+    "subject": "fix(db): devolve campaign_id ao save_quote_atomic e trava a regressao (#1133)",
+    "files": [
+     "docs/pendencias/PLB-13-campanha-institucional-com-briefing.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+     "tests/migrations/save-quote-atomic-preserva-campanha.test.ts"
+    ]
+   },
    {
     "sha": "ce24a25",
     "date": "2026-12-18",
@@ -309552,27 +309643,9 @@
      "src/pages/QuoteViewPage.tsx",
      "src/pages/quote-view/useQuoteViewData.ts"
     ]
-   },
-   {
-    "sha": "6bfa54d",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(var-020): vinculo ativo nos gates de telemetria e conexoes (#1098)",
-    "files": [
-     ".github/workflows/sicoob-ci.yml",
-     "scripts/automation.config.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/qa/simular-helper-vinculo-ativo.py",
-     "scripts/qa/var020_seed.sql",
-     "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "scripts/automation.config.json",
-    4
-   ],
    [
     "src/pages/QuoteBuilderPage.tsx",
     3
@@ -309580,6 +309653,14 @@
    [
     "src/pages/QuoteViewPage.tsx",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
    ],
    [
     "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
@@ -309614,14 +309695,6 @@
     2
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
-    2
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    2
-   ],
-   [
     ".orfaos/scan.json",
     2
    ],
@@ -309638,15 +309711,19 @@
     2
    ],
    [
+    "docs/pendencias/PLB-13-campanha-institucional-com-briefing.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+    1
+   ],
+   [
+    "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
+    1
+   ],
+   [
     "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-    1
-   ],
-   [
-    "src/hooks/quotes/quoteHelpers.ts",
     1
    ]
   ]
