@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-19 23:13 UTC
+
+- **functions** alterado (4): `public.append_quote_history_note(p_quote_id uuid, p_action text, p_description text, p_field_changed text, p_old_value text, p_new_value text, p_metadata jsonb)`, `public.can_view_all_sales(_user_id uuid)`, `public.get_user_org_ids(_user_id uuid)`, `public.quote_tax_list(p_quote jsonb, p_key text)`
+
 ## 2026-12-16 14:18 UTC
 
 - **functions** alterado (2): `public.is_supervisor_or_above(_user_id uuid)`, `public.sicoob_actor_is_active(_user_id uuid)`

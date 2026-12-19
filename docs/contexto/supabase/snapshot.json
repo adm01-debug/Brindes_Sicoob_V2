@@ -58719,9 +58719,13 @@
             {
               "file": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.save_quote_atomic"
@@ -60531,9 +60535,13 @@
             {
               "file": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.duplicate_order_atomic",
@@ -66806,7 +66814,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 33,
+          "code_total_files": 34,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -72001,9 +72009,13 @@
             {
               "file": "supabase/migrations/20261218200000_plb10_tributos_no_salvamento_atomico.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.save_quote_atomic"
