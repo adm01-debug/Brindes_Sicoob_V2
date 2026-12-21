@@ -1,16 +1,10 @@
 /** Formulário do negócio do CRM nativo (tabela crm_deals). */
+import { CRM_DEAL_STAGES, type CrmDealStage } from "@/services/crmDealsService";
+
+export { CRM_DEAL_STAGES };
+export type { CrmDealStage };
 
 export type CrmDealMode = "create" | "edit";
-
-export const CRM_DEAL_STAGES = [
-  { value: "novo", label: "Novo" },
-  { value: "em_negociacao", label: "Em negociação" },
-  { value: "proposta_enviada", label: "Proposta enviada" },
-  { value: "ganho", label: "Ganho" },
-  { value: "perdido", label: "Perdido" },
-] as const;
-
-export type CrmDealStage = (typeof CRM_DEAL_STAGES)[number]["value"];
 
 export interface CrmDealFormState {
   id: string;

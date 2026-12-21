@@ -6,6 +6,20 @@ import { supabase } from '@/integrations/supabase/client';
 
 export const CRM_DEALS_QUERY_KEY = ['crm-deals'] as const;
 
+export const CRM_DEAL_STAGES = [
+  { value: 'novo', label: 'Novo' },
+  { value: 'em_negociacao', label: 'Em negociação' },
+  { value: 'proposta_enviada', label: 'Proposta enviada' },
+  { value: 'ganho', label: 'Ganho' },
+  { value: 'perdido', label: 'Perdido' },
+] as const;
+
+export type CrmDealStage = (typeof CRM_DEAL_STAGES)[number]['value'];
+
+export function crmDealStageLabel(stage: string): string {
+  return CRM_DEAL_STAGES.find((option) => option.value === stage)?.label ?? stage;
+}
+
 export interface CrmDeal {
   id: string;
   quote_id: string | null;
