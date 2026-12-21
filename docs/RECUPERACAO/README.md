@@ -223,6 +223,7 @@ PR #105 (#336) e contrato de runtime das edge functions (#335).
 | #1139 | aberta (CI) | registro do simulador `scripts/qa/simular-cotas-ia.py` no job `transacoes` (depende da #1145) |
 | #1140 | aberta (DDL) | PLC-43: remove colunas legadas do Bitrix24 de `quotes` |
 | #1144 | aberta | corrige o contrato de idempotência do apply (volta a esperar 16 índices cobertos) |
+| #1148 | aberta (DDL + CI) | resgata a PR #1105: 35 commits (QA-51, VAR-102, VAR-159, VAR-162, VAR-185, FE-499, trim-canvas da assinatura, métricas do webhook-dispatcher) adaptados ao CRM nativo — a fila de reenvio agora usa `sync_quote_to_crm`, a edge `sync-quote-bitrix` não volta |
 
 Vereditos sem trabalho pendente na `main`:
 
