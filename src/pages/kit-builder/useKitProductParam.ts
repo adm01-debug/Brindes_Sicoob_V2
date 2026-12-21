@@ -19,12 +19,14 @@ interface UseKitProductParamArgs {
 /**
  * Abre o montador já com o produto de `?product=`.
  *
- * A trava é por id (`appliedProductIdRef`), não um booleano: `addItem` e
- * `setKitName` vêm do `useKitBuilder` e mudam de identidade a cada item do
- * kit. Com um booleano, a primeira inclusão travava a trava para sempre e um
- * `?product=` diferente na mesma tela montada nunca era aplicado. O id
- * aplicado também impede que a mesma inclusão seja reaplicada (e o produto
- * duplicado no kit) quando `addItem` muda.
+ * A trava é o id já confirmado no kit (`appliedProductIdRef`), não um
+ * booleano: `addItem` e `setKitName` vêm do `useKitBuilder` e mudam de
+ * identidade a cada item/box do kit. Com um booleano, a primeira tentativa
+ * travava a trava para sempre — abrir `?product=` antes de escolher a caixa
+ * (addItem devolve `fits: false`) perdia o produto, e um `?product=` diferente
+ * na mesma tela montada nunca era aplicado. Enquanto não entra (`fits` falso),
+ * a troca da caixa reaplica; depois de entrar, mudança de itens não repete a
+ * inclusão.
  */
 export function useKitProductParam({
   productIdParam,
@@ -38,7 +40,6 @@ export function useKitProductParam({
   useEffect(() => {
     if (!productIdParam || kitIdParam || templateIdParam) return;
     if (appliedProductIdRef.current === productIdParam) return;
-    appliedProductIdRef.current = productIdParam;
     (async () => {
       try {
         const result = await invokeExternalDb<ExternalProductForKit>({
@@ -50,13 +51,19 @@ export function useKitProductParam({
         });
         const product = result.records?.[0];
         if (product) {
-          addItem(transformToKitItem(product));
+          const compatibility = addItem(transformToKitItem(product));
+          if (compatibility?.fits === false) return;
+          appliedProductIdRef.current = productIdParam;
           setKitName(product.name || '');
           toast.success(`"${product.name}" adicionado ao kit!`, {
             description: 'Selecione uma caixa e continue montando.',
           });
-        } else toast.error('Produto não encontrado no catálogo');
+        } else {
+          appliedProductIdRef.current = productIdParam;
+          toast.error('Produto não encontrado no catálogo');
+        }
       } catch (err) {
+        appliedProductIdRef.current = productIdParam;
         logger.warn('[kit-builder] Failed to load product:', err);
         toast.error('Erro ao carregar produto');
       }
