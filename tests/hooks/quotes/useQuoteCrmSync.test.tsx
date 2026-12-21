@@ -4,8 +4,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
 const rpc = vi.hoisted(() => vi.fn());
+const maybeSingle = vi.hoisted(() => vi.fn());
+const from = vi.hoisted(() => vi.fn(() => ({
+  select: () => ({ eq: () => ({ maybeSingle }) }),
+})));
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: (...args: unknown[]) => rpc(...args) },
+  supabase: { rpc: (...args: unknown[]) => rpc(...args), from: (...args: unknown[]) => from(...args) },
 }));
 
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
@@ -25,6 +29,7 @@ function rpcError(code: string, message: string) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  maybeSingle.mockResolvedValue({ data: null, error: null });
 });
 
 describe('serviço quoteCrmSync', () => {
@@ -98,14 +103,32 @@ describe('useQuoteCrmSync', () => {
     const localWrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 
     const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'approved', onSynced }), { wrapper: localWrapper });
-    expect(result.current.canSyncCrm).toBe(true);
+    await waitFor(() => expect(result.current.canSyncCrm).toBe(true));
 
     act(() => result.current.handleSyncCrm());
     await waitFor(() => expect(onSynced).toHaveBeenCalledTimes(1));
     expect(rpc).toHaveBeenCalledWith('sync_quote_to_crm', { p_quote_id: 'q-1' });
     expect(toast.success).toHaveBeenCalledWith('Orçamento enviado ao CRM');
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['crm-deals'] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['quote-crm-deal', 'q-1'] });
     await waitFor(() => expect(result.current.isSyncingCrm).toBe(false));
+  });
+
+  it('CRM nativo ainda não aplicado no banco: botão não aparece e a RPC não é chamada', async () => {
+    maybeSingle.mockResolvedValueOnce({ data: null, error: rpcError('PGRST205', "Could not find the table 'public.crm_deals' in the schema cache") });
+    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'approved', onSynced: vi.fn() }), { wrapper });
+    await waitFor(() => expect(from).toHaveBeenCalledWith('crm_deals'));
+    expect(result.current.canSyncCrm).toBe(false);
+    expect(result.current.crmDealId).toBeNull();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('negócio já vinculado ao orçamento aparece como crmDealId', async () => {
+    maybeSingle.mockResolvedValueOnce({ data: { id: 'deal-9' }, error: null });
+    const onSynced = vi.fn();
+    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'sent', onSynced }), { wrapper });
+    await waitFor(() => expect(result.current.crmDealId).toBe('deal-9'));
+    expect(result.current.canSyncCrm).toBe(true);
   });
 
   it('sucesso ao atualizar: avisa que o negócio foi atualizado', async () => {

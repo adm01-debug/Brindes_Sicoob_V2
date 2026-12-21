@@ -35,6 +35,20 @@ jobs:
           test -n "$SUPABASE_ACCESS_TOKEN"
           test -n "$SUPABASE_PROJECT_ID"
 
+      - name: Retirar funções obsoletas do Bitrix24
+        run: |
+          set -euo pipefail
+          # PLC-42: o Bitrix24 foi substituído pelo CRM nativo e estas funções saíram
+          # do repositório/allowlist. Sem apagá-las, continuam publicadas e ocupam
+          # vagas do teto de funções (EDG-55). Idempotente: só apaga o que existir.
+          supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/functions-bitrix.json
+          for fn_obsoleta in bitrix-sync retry-quote-bitrix-sync sync-quote-bitrix; do
+            if python3 -c 'import json,sys; data=json.load(open("/tmp/functions-bitrix.json")); itens=data if isinstance(data,list) else data.get("functions",[]); sys.exit(0 if any((f.get("slug") or f.get("name"))==sys.argv[1] for f in itens) else 1)' "$fn_obsoleta"; then
+              supabase functions delete "$fn_obsoleta" --project-ref "$SUPABASE_PROJECT_ID" --yes
+              echo "Removida função obsoleta do Bitrix24: $fn_obsoleta"
+            fi
+          done
+
       - name: Publicar funções Sicoob
         run: |
           set -euo pipefail
