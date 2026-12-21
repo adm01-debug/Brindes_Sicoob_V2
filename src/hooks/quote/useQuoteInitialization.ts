@@ -60,14 +60,29 @@ interface InitParams {
   };
 }
 
-interface SimulatorPersonalization {
+export interface SimulatorPersonalization {
   technique?: { id?: string; name?: string };
   // O wizard envia a localização da gravação e o código de orçamento
   // (`StepComparison.tsx` passa a `Personalization` inteira). Sem eles o
   // orçamento importado não dizia ONDE grava nem com qual código de tabela.
   location?: { locationName?: string; locationCode?: string };
-  specs?: { colors?: number; width?: number; height?: number };
-  pricing?: { setupPrice?: number; unitPrice?: number; totalPrice?: number; budgetCode?: string };
+  specs?: {
+    colors?: number;
+    width?: number;
+    height?: number;
+    locationName?: string;
+    locationCode?: string;
+    composedCode?: string;
+    techniqueCode?: string;
+  };
+  pricing?: {
+    setupPrice?: number;
+    handlingPrice?: number;
+    unitPrice?: number;
+    totalPrice?: number;
+    budgetCode?: string;
+  };
+  notes?: string;
 }
 
 interface SimulatorImportData {
@@ -288,19 +303,43 @@ function applyExistingQuote(quote: Quote, setters: QuoteSetters): void {
  * origens lerem igual na tela e no PDF.
  */
 function simulatorNotesHeader(item: SimulatorPersonalization): string {
-  const local = item.location?.locationName ?? "";
-  const codigo = item.pricing?.budgetCode ?? item.location?.locationCode ?? "";
-  return [local.trim(), codigo.trim()].filter(Boolean).join(" — ");
+  const local =
+    item.specs?.locationName?.trim() ||
+    item.location?.locationName?.trim() ||
+    "";
+  const codigoCurto =
+    item.specs?.locationCode?.trim() ||
+    item.pricing?.budgetCode?.trim() ||
+    item.location?.locationCode?.trim() ||
+    "";
+  const codigoComposto =
+    item.specs?.composedCode?.trim() || item.specs?.techniqueCode?.trim() || "";
+
+  if (!local && !codigoCurto && !codigoComposto) return "";
+
+  // O simulador passou a mandar o par local/código dentro de `specs`
+  // (`locationName`/`locationCode`/`composedCode`/`techniqueCode`). Nesse
+  // formato a localização e o código composto ficam explícitos na nota.
+  if (item.specs?.locationName || item.specs?.composedCode || item.specs?.techniqueCode) {
+    const localParte = local ? `Local: ${local}${codigoCurto ? ` (${codigoCurto})` : ""}` : "";
+    const codigoParte = codigoComposto ? `Código: ${codigoComposto}` : "";
+    return [localParte, codigoParte].filter(Boolean).join(" · ");
+  }
+
+  return [local, codigoCurto].filter(Boolean).join(" — ");
 }
 
 function simulatorPersonalizationNotes(item: SimulatorPersonalization): string | undefined {
   const cabecalho = simulatorNotesHeader(item);
-  if (!cabecalho) return undefined;
+  const notas = item.notes?.trim();
+  if (!cabecalho && !notas) return undefined;
   const { width, height } = item.specs ?? {};
-  return width && height ? `${cabecalho} | ${width}×${height}cm` : cabecalho;
+  const dimensoes = width && height ? `${width}×${height}cm` : "";
+  const detalhe = [cabecalho, dimensoes].filter(Boolean).join(" | ");
+  return [notas, detalhe].filter(Boolean).join(" · ");
 }
 
-function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemPersonalization {
+export function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemPersonalization {
   const { technique = {}, specs = {}, pricing = {} } = item;
   const width = fallback(specs.width, 0);
   const height = fallback(specs.height, 0);
@@ -313,7 +352,9 @@ function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemP
     width_cm: fallback(specs.width, undefined),
     height_cm: fallback(specs.height, undefined),
     area_cm2: width * height,
-    setup_cost: fallback(pricing.setupPrice, 0),
+    // O custo fixo da personalização é setup + manuseio: o orçamento soma
+    // `unit_cost × qtd + setup_cost` em `calculateItemPersonalizationCost`.
+    setup_cost: fallback(pricing.setupPrice, 0) + fallback(pricing.handlingPrice, 0),
     unit_cost: fallback(pricing.unitPrice, 0),
     total_cost: fallback(pricing.totalPrice, 0),
     ...(notes ? { notes } : {}),
