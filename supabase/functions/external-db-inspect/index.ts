@@ -100,7 +100,7 @@ Deno.serve(async (req) => {
       'variation_types', 'variation_values', 'stock_movements',
       'collections', 'collection_products',
       'ramo_atividade', 'ramo_atividade_filho', 'produto_ramo_atividade',
-      'bitrix_clients', 'organizations', 'client_contacts', 'business_sectors',
+      'organizations', 'client_contacts', 'business_sectors',
       'mockup_drafts', 'generated_mockups',
     ];
 

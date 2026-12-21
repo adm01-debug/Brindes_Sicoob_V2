@@ -440,11 +440,15 @@
 | Seller Signature | `src/components/pdf/proposal/ProposalSellerSignature.tsx` | React |
 | Logo Transparent BG | `src/components/pdf/proposal/LogoWithTransparentBg.tsx` | React |
 
-### 4.7 Sincronização com Bitrix
+### 4.7 Sincronização com o CRM nativo
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
-| Edge Function Sync | `supabase/functions/quote-sync/index.ts` | Deno, N8N Webhooks |
-| Edge Function Sync Bitrix | `supabase/functions/sync-quote-bitrix/index.ts` | Deno, Bitrix24 API |
+| Envio do orçamento ao cliente | `src/pages/quote-view/QuoteBitrixSync.ts` (nome legado de `sendQuoteToClient`) | React, estado do orçamento |
+| Sync orçamento → CRM | `src/services/quoteCrmSync.ts` + RPC `sync_quote_to_crm` | Supabase RPC |
+| Badge do deal no orçamento | `src/components/quotes/QuoteCrmBadge.tsx` | React |
+
+> O fluxo de Bitrix24 (edges `quote-sync`, `sync-quote-bitrix`, `bitrix-sync`, `retry-quote-bitrix-sync`)
+> foi removido em 21/12/2026 — ver `docs/adr/0011-crm-nativo-substitui-bitrix24.md`.
 
 ---
 
@@ -468,14 +472,15 @@
 | Seletor no Carrinho | `src/components/cart/CartCompanyPicker.tsx` | React |
 | Tabelas: `companies`, `company_contacts`, `company_addresses`, `contact_emails`, `contact_phones` | Supabase Database | PostgreSQL |
 
-### 6.2 Integração Bitrix24
+### 6.2 CRM nativo (substitui o Bitrix24)
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
-| Página Sync V2 | `src/pages/BitrixSyncPageV2.tsx` | React |
-| Edge Function | `supabase/functions/bitrix-sync/index.ts` | Deno, Bitrix24 API |
-| Hook | `src/hooks/useBitrixSync.ts` | Supabase Functions |
-| Hook Async | `src/hooks/useBitrixSyncAsync.ts` | Supabase Functions |
-| Tabelas: `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs` | Supabase Database | PostgreSQL |
+| Aba CRM em `/admin/conexoes` | `src/components/admin/connections/CrmTab.tsx` | React |
+| Painel de deals | `src/components/admin/connections/CrmDealsPanel.tsx` | React |
+| Diálogo de deal | `src/components/admin/connections/CrmDealDialog.tsx`, `crmDealForm.ts` | React Hook Form, Zod |
+| Vínculo vendedor ↔ CRM | `src/components/admin/connections/SellerCrmMapPanel.tsx`, `src/hooks/useSellerCrmMap.ts` | Supabase |
+| Serviço/hook de deals | `src/services/crmDealsService.ts`, `src/hooks/useCrmDeals.ts` | Supabase |
+| Tabelas: `crm_deals`, `seller_crm_map`, `crm_companies` | Supabase Database | PostgreSQL |
 
 ### 6.3 Datas Comemorativas
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
@@ -830,11 +835,11 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 | Hook External Simulator | `src/hooks/useExternalSimulator.ts` | React |
 | Página de Teste | `src/pages/ExternalDatabaseTest.tsx` | React |
 
-### 20.3 Bitrix24
+### 20.3 CRM nativo
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
-| Edge Function | `supabase/functions/bitrix-sync/index.ts` | Deno, REST API |
-| Webhooks | N8N Integration | N8N Webhooks |
+| RPC de sync | `supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql` | PostgreSQL (SECURITY DEFINER) |
+| CRM externo | `supabase/functions/crm-db-bridge/index.ts` | Deno, PostgreSQL |
 
 ### 20.4 Lovable AI Gateway
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
@@ -1115,7 +1120,6 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 |---------------|-----------|--------------|
 | `ai-recommendations` | Recomendações IA de produtos | Lovable AI Gateway |
 | `analyze-logo-colors` | Análise de cores de logos | Lovable AI Gateway |
-| `bitrix-sync` | Sincronização com Bitrix24 | Bitrix24 REST API |
 | `categories-api` | API de categorias | External PostgreSQL |
 | `cleanup-notifications` | Limpeza de notificações antigas | Supabase |
 | `cleanup-novelties` | Limpeza de novidades expiradas | Supabase |
@@ -1136,12 +1140,10 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 | `process-queue` | Processamento de filas | Supabase |
 | `product-webhook` | Webhook de sincronização de produtos | Supabase |
 | `quote-approval` | Aprovação pública de orçamentos | Rate Limiter |
-| `quote-sync` | Sync de orçamentos N8N | N8N Webhooks |
 | `rate-limit-check` | Verificação de rate limit | In-memory cache |
 | `semantic-search` | Busca semântica por IA | Lovable AI Gateway, Cache TTL |
 | `send-digest` | Envio de digest/resumo | Supabase |
 | `send-notification` | Envio de notificações | Supabase |
-| `sync-quote-bitrix` | Sync de orçamento com Bitrix | Bitrix24 API |
 | `validate-access` | Validação de acesso por IP/Geo | Supabase |
 | `verify-email` | Verificação de email | Supabase |
 | `visual-search` | Busca visual por imagem | Lovable AI Gateway |
@@ -1214,7 +1216,7 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 - `magic_up_generations`
 
 ### Clientes e CRM
-- `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`
+- `crm_deals`, `seller_crm_map`, `crm_companies`
 - `companies`, `company_contacts`, `company_addresses`
 - `contact_emails`, `contact_phones`
 - `expert_conversations`, `expert_messages`
@@ -1282,7 +1284,6 @@ Painel estratégico com KPIs, rankings e narrativa de IA acionável a partir das
 | `SUPABASE_URL` | Conexão backend |
 | `SUPABASE_ANON_KEY` | Auth pública |
 | `SUPABASE_SERVICE_ROLE_KEY` | Operações admin |
-| `BITRIX_WEBHOOK_URL` | Integração Bitrix24 |
 | `N8N_WEBHOOK_URL` | Automações N8N |
 | `PRODUCT_WEBHOOK_SECRET` | Sync de produtos |
 | `EXTERNAL_DB_URL` | Banco externo Promobrind |
@@ -1354,8 +1355,8 @@ está abaixo para que nenhuma auditoria futura volte a tratar estes nomes como f
 | `src/contexts/RecentlyViewedContext.tsx` | nunca existiu em nenhuma branch |
 | `src/hooks/use-mobile.tsx` | breakpoint mobile resolvido por Tailwind |
 | `src/hooks/useAutoSave.tsx` | nunca existiu em nenhuma branch |
-| `src/hooks/useBitrixSync.ts` | nunca existiu em nenhuma branch |
-| `src/hooks/useBitrixSyncAsync.ts` | sync Bitrix vive em `src/hooks/useBitrixSync*` (arquivo real com outro nome) |
+| `src/hooks/useBitrixSync.ts` | nunca existiu; a sync com CRM virou `src/hooks/useCrmDeals.ts` (ADR-0011) |
+| `src/hooks/useBitrixSyncAsync.ts` | nunca existiu; idem |
 | `src/hooks/useCaptcha.ts` | **não existe CAPTCHA no código** — ver `docs/pendencias/DOC-14-*` |
 | `src/hooks/useClickOutside.ts` | sem equivalente confirmado |
 | `src/hooks/useConfirmDialog.tsx` | nunca existiu em nenhuma branch |
@@ -1380,7 +1381,7 @@ está abaixo para que nenhuma auditoria futura volte a tratar estes nomes como f
 | `src/lib/external-db.ts` | nunca existiu em nenhuma branch |
 | `src/lib/print-area-grouping.ts` | nunca existiu em nenhuma branch |
 | `src/pages/AdminPanel.tsx` | o painel admin é composto por rotas em `src/routes/config/admin.ts` |
-| `src/pages/BitrixSyncPageV2.tsx` | a tela real vive em `src/pages/admin/` |
+| `src/pages/BitrixSyncPageV2.tsx` | nunca existiu; o CRM virou a aba CRM de `/admin/conexoes` |
 | `src/pages/ProfilePage.tsx` | a tela real é `src/pages/MeuPerfilPage.tsx` |
 | `src/pages/PublicQuoteApproval.tsx` | nunca existiu em nenhuma branch |
 | `src/pages/RewardsStorePage.tsx` | nunca existiu em nenhuma branch |

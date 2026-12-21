@@ -108,7 +108,6 @@ jobs:
             error-monitor \
             qa-block-monitor \
             bi-share-dossier \
-            bitrix-sync \
             categories-api \
             cnpj-lookup \
             collections-public-react \
@@ -138,13 +137,11 @@ jobs:
             process-scheduled-reports \
             quote-approval \
             rate-limit-check \
-            retry-quote-bitrix-sync \
             rls-audit \
             rls-integration-tests \
             send-digest \
             sicoob-seed \
             sicoob-seed-qa \
-            sync-quote-bitrix \
             system-healthcheck \
             validate-access \
             visual-search \

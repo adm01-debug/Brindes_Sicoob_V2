@@ -7,6 +7,14 @@ const migrationDir = join(root, 'supabase/migrations');
 const workflowPath = join(root, '.github/workflows/deploy-sicoob-functions.yml');
 const verifyScriptPath = join(root, 'scripts/ci/verify-supabase-functions-published.mjs');
 
+/**
+ * Funções que já tiveram cron no histórico das migrations mas foram retiradas
+ * de propósito — a migration que as aposenta desagenda o job e apaga o
+ * dispatcher (PLC-42, 20261221120000_plc42_crm_nativo_substitui_bitrix24.sql).
+ * Sem esta lista o teste exigiria publicar de novo uma edge apagada.
+ */
+const RETIRADAS_COM_O_CRON = new Set(['bitrix-sync', 'retry-quote-bitrix-sync']);
+
 function cronManagedEdgeFunctions(): Set<string> {
   const functions = new Set<string>();
   for (const file of readdirSync(migrationDir)) {
@@ -46,6 +54,7 @@ describe('paridade entre os workers cron Sicoob e o workflow de publicação', (
     expect(deploy.size).toBeGreaterThan(0);
     expect(confirmed.size).toBeGreaterThan(0);
     for (const functionName of cronFunctions) {
+      if (RETIRADAS_COM_O_CRON.has(functionName)) continue;
       expect(existsSync(join(root, 'supabase/functions', functionName, 'index.ts'))).toBe(true);
       expect(deploy.has(functionName), `${functionName} ausente na lista de deploy`).toBe(true);
       expect(confirmed.has(functionName), `${functionName} ausente na confirmação`).toBe(true);

@@ -68,7 +68,7 @@ do Sicoob que integra:
 | **Backend** | Supabase (Auth, DB, Storage, Edge Functions) |
 | **Banco Externo** | PostgreSQL via Edge Function bridge (Promobrind) |
 | **IA** | Lovable AI Gateway (Gemini, GPT-5) |
-| **Integrações** | Bitrix24 CRM, n8n automações, ElevenLabs TTS |
+| **Integrações** | CRM nativo (Supabase), n8n automações, ElevenLabs TTS |
 | **Testes** | Vitest, Testing Library |
 
 ---
@@ -84,7 +84,7 @@ do Sicoob que integra:
 │  expert-chat │ external-db-bridge │ mockup-gen   │
 ├──────────┬──────────┬───────────────────────────┤
 │ Supabase │ External │ Integrações               │
-│ Database │ DB (PG)  │ Bitrix24 · n8n · ElevenLabs│
+│ Database │ DB (PG)  │ CRM nativo · n8n · ElevenLabs│
 └──────────┴──────────┴───────────────────────────┘
 ```
 
@@ -274,7 +274,7 @@ supabase/
 | **IA** | `expert-chat`, `generate-ad-image`, `generate-mockup-*` |
 | **Dados** | `external-db-bridge`, `fetch-product-details` |
 | **Auth** | `verify-email`, `rate-limit-check` |
-| **Integrações** | `bitrix-*`, `webhook-dispatcher` |
+| **Integrações** | `webhook-dispatcher`, `crm-db-bridge` |
 | **Utilitários** | `generate-pdf`, `send-email`, `tts-*` |
 
 ### Padrões
@@ -289,7 +289,7 @@ supabase/
 
 | Sistema | Uso | Protocolo |
 |---|---|---|
-| **Bitrix24** | CRM, contatos, deals | REST API + OAuth2 |
+| **CRM nativo** | Contatos, empresas e deals em `crm_companies`/`crm_deals` (substitui o Bitrix24 — ADR-0011) | Supabase RPC |
 | **n8n** | Automações (webhooks, emails) | Webhooks |
 | **ElevenLabs** | Text-to-Speech no Agente de Voz | WebSocket |
 | **Lovable AI** | Chat IA, geração de imagens | API Gateway |

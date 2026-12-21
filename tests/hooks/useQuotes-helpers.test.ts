@@ -1,6 +1,10 @@
 /**
- * Tests for the pure helper functions extracted from useQuotes.
- * These are the encoding/decoding functions for shipping and bitrix product IDs.
+ * Contrato de serializacao das anotacoes do orcamento.
+ *
+ * `useQuotes` foi removido em 21/12/2026 junto com o espelho do CRM externo (PLC-42)
+ * e os helpers de `|||FRETE:` / `|||BPID:` nao existem mais em `src` — o teste
+ * media so a propria copia, entao o bloco do BPID saiu. O que ficou e o
+ * contrato vivo: `shipping_type`/frete no orcamento (useQuoteBuilderState).
  */
 import { describe, it, expect } from 'vitest';
 
@@ -10,8 +14,6 @@ import { describe, it, expect } from 'vitest';
 
 const SHIPPING_MARKER = "|||FRETE:";
 const SHIPPING_END = "|||";
-const BPID_MARKER = "|||BPID:";
-const BPID_END = "|||";
 
 function encodeShippingInNotes(internalNotes: string | null | undefined, shippingType?: string | null, shippingCost?: number | null): string | null {
   const base = (internalNotes || "").replace(/\|\|\|FRETE:.*?\|\|\|/g, "").trimEnd();
@@ -28,22 +30,6 @@ function decodeShippingFromNotes(internalNotes: string | null | undefined): { cl
   const shippingCost = match[2] ? parseFloat(match[2]) : null;
   const cleanNotes = raw.replace(/\s*\|\|\|FRETE:.*?\|\|\|/g, "").trim() || null;
   return { cleanNotes, shippingType, shippingCost };
-}
-
-function encodeBitrixProductIdInNotes(notes: string | null | undefined, bitrixProductId?: string | number | null): string | null {
-  const base = (notes || "").replace(/\|\|\|BPID:[^|]*\|\|\|/g, "").trimEnd();
-  if (!bitrixProductId) return base || null;
-  const suffix = `${BPID_MARKER}${bitrixProductId}${BPID_END}`;
-  return base ? `${base} ${suffix}` : suffix;
-}
-
-function decodeBitrixProductIdFromNotes(notes: string | null | undefined): { cleanNotes: string | null; bitrixProductId: string | null } {
-  const raw = notes || "";
-  const match = raw.match(/\|\|\|BPID:([^|]*)\|\|\|/);
-  if (!match) return { cleanNotes: raw || null, bitrixProductId: null };
-  const bitrixProductId = match[1] || null;
-  const cleanNotes = raw.replace(/\s*\|\|\|BPID:[^|]*\|\|\|/g, "").trim() || null;
-  return { cleanNotes, bitrixProductId };
 }
 
 describe('Shipping encoding/decoding', () => {
@@ -94,35 +80,5 @@ describe('Shipping encoding/decoding', () => {
     expect(decoded.cleanNotes).toBe('My note');
     expect(decoded.shippingType).toBe('fob_pre');
     expect(decoded.shippingCost).toBe(99.9);
-  });
-});
-
-describe('BitrixProductId encoding/decoding', () => {
-  it('encodes bitrix product id', () => {
-    const result = encodeBitrixProductIdInNotes('Item note', 12345);
-    expect(result).toBe('Item note |||BPID:12345|||');
-  });
-
-  it('returns base notes when no bitrixProductId', () => {
-    expect(encodeBitrixProductIdInNotes('note', null)).toBe('note');
-    expect(encodeBitrixProductIdInNotes(null, null)).toBeNull();
-  });
-
-  it('decodes bitrix product id', () => {
-    const result = decodeBitrixProductIdFromNotes('Item note |||BPID:12345|||');
-    expect(result.cleanNotes).toBe('Item note');
-    expect(result.bitrixProductId).toBe('12345');
-  });
-
-  it('returns null bitrixProductId when not present', () => {
-    const result = decodeBitrixProductIdFromNotes('Just a note');
-    expect(result.bitrixProductId).toBeNull();
-  });
-
-  it('roundtrips encode/decode', () => {
-    const encoded = encodeBitrixProductIdInNotes('Note', '99887');
-    const decoded = decodeBitrixProductIdFromNotes(encoded);
-    expect(decoded.cleanNotes).toBe('Note');
-    expect(decoded.bitrixProductId).toBe('99887');
   });
 });

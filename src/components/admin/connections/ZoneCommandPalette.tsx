@@ -60,7 +60,7 @@ export const DEFAULT_MODULES: ZoneCommandEntry[] = [
   // Conexões
   { zone: "connections", label: "Tabela de Conexões", hint: "Conexões", keywords: ["overview", "lista", "table"] },
   { zone: "connections", label: "Bancos de Dados", hint: CONNECTIONS_TAB_HINT, keywords: ["supabase", "postgres", "db"] },
-  { zone: "connections", label: "Bitrix24", hint: CONNECTIONS_TAB_HINT, keywords: ["crm", "bitrix"] },
+  { zone: "connections", label: "CRM nativo", hint: CONNECTIONS_TAB_HINT, keywords: ["crm", "negocios", "vendedores"] },
   { zone: "connections", label: "n8n", hint: CONNECTIONS_TAB_HINT, keywords: ["workflow", "automação"] },
   { zone: "connections", label: "MCP (Claude)", hint: CONNECTIONS_TAB_HINT, keywords: ["claude", "anthropic", "mcp"] },
   { zone: "connections", label: "Webhooks", hint: CONNECTIONS_TAB_HINT, keywords: ["webhook", "events", "outbound"] },

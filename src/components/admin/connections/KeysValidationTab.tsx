@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ShieldCheck, AlertTriangle, XCircle, CheckCircle2, RefreshCw, Search, X, ChevronDown, ChevronRight, Database, Briefcase, Workflow, Plug } from "lucide-react";
+import { ShieldCheck, AlertTriangle, XCircle, CheckCircle2, RefreshCw, Search, X, ChevronDown, ChevronRight, Database, Workflow, Plug } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -83,35 +83,6 @@ const FEATURE_GROUPS: FeatureGroup[] = [
         name: "EXTERNAL_CRM_ANON_KEY",
         severity: "recommended",
         impact: "Reservada para fluxos públicos. Hoje opcional.",
-      },
-    ],
-  },
-  {
-    id: "bitrix24",
-    label: "Bitrix24",
-    description: "Integração CRM Bitrix24 (sync de orçamentos, deals e contatos).",
-    Icon: Briefcase,
-    uiSurfaces: ["Sync de orçamentos → Bitrix24", "/admin/conexoes › Bitrix24"],
-    keys: [
-      {
-        name: "BITRIX24_WEBHOOK_URL",
-        severity: "required",
-        impact: "Sem webhook, nenhum payload é entregue ao Bitrix24.",
-      },
-      {
-        name: "BITRIX24_DOMAIN",
-        severity: "required",
-        impact: "Necessário para construir URLs e validar tenant.",
-      },
-      {
-        name: "BITRIX24_USER_ID",
-        severity: "required",
-        impact: "Identifica o usuário-bot que cria os registros.",
-      },
-      {
-        name: "BITRIX24_TOKEN",
-        severity: "required",
-        impact: "Token de autenticação do webhook Bitrix24.",
       },
     ],
   },

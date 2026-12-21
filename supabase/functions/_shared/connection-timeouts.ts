@@ -1,12 +1,11 @@
 // SSOT for per-connection-type timeouts. Shared between `connection-tester`
 // (manual) and `connections-auto-test` (cron). Keeps defaults realistic per
 // destination latency profile and clamps user-provided overrides.
-export type ConnectionType = "supabase" | "bitrix24" | "n8n" | "mcp" | "webhook_outbound";
+export type ConnectionType = "supabase" | "n8n" | "mcp" | "webhook_outbound";
 
 /** Per-type defaults (ms). Tuned to real-world latency expectations. */
 export const DEFAULT_TIMEOUTS_MS: Record<ConnectionType, number> = {
   supabase: 6000,           // PostgREST direto, deve responder rápido
-  bitrix24: 12000,          // CRM externo, pode ter lag de WAN
   n8n: 10000,               // automação self-hosted, médio
   mcp: 8000,                // chamada interna ao próprio backend
   webhook_outbound: 15000,  // webhooks arbitrários de terceiros

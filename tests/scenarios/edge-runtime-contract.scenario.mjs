@@ -71,7 +71,7 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
     'migrate-helper',
     'product-webhook',
     'quote-public-view',
-    'quote-sync',
+    // quote-sync apagada em 21/12/2026 (PLC-42): era stub 410 do fluxo Bitrix.
     'sicoob-artwork-register',
     'sicoob-seed-debug',
     'verify-email',
