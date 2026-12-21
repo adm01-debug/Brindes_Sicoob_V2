@@ -612,47 +612,6 @@
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/admin/connections/Bitrix24Tab.tsx": [
-   "src/components/admin/connections/BitrixSyncButton.tsx",
-   "src/components/admin/connections/BitrixSyncPanel.tsx",
-   "src/components/admin/connections/ConnectionPreflightAlert.tsx",
-   "src/components/admin/connections/ConnectionStatusBadge.tsx",
-   "src/components/admin/connections/ConnectionTestDetailsDialog.tsx",
-   "src/components/admin/connections/ConnectionTestHistoryPanel.tsx",
-   "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
-   "src/components/admin/connections/LastTestLine.tsx",
-   "src/components/admin/connections/RefreshFromDbButton.tsx",
-   "src/components/admin/connections/RetestButton.tsx",
-   "src/components/admin/connections/RetestCooldownSelector.tsx",
-   "src/components/admin/connections/SecretField.tsx",
-   "src/components/admin/connections/SellerBitrixMapPanel.tsx",
-   "src/components/admin/connections/TestProgressIndicator.tsx",
-   "src/components/admin/connections/secretValidators.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/hooks/useConnectionTester.ts",
-   "src/hooks/useSecretsManager.ts"
-  ],
-  "src/components/admin/connections/BitrixDealDialog.tsx": [
-   "src/components/admin/connections/bitrixDealForm.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/textarea.tsx",
-   "src/services/bitrixSyncService.ts"
-  ],
-  "src/components/admin/connections/BitrixSyncButton.tsx": [
-   "src/components/ui/button.tsx",
-   "src/integrations/supabase/client.ts"
-  ],
-  "src/components/admin/connections/BitrixSyncPanel.tsx": [
-   "src/components/admin/connections/BitrixDealDialog.tsx",
-   "src/components/admin/connections/bitrixDealForm.ts",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/services/bitrixSyncService.ts"
-  ],
   "src/components/admin/connections/BridgeProductsPreviewPanel.tsx": [
    "src/components/admin/utils/nullish.ts",
    "src/components/ui/badge.tsx",
@@ -819,6 +778,28 @@
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useSecretsManager.ts"
+  ],
+  "src/components/admin/connections/CrmDealDialog.tsx": [
+   "src/components/admin/connections/crmDealForm.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useCrmDeals.ts",
+   "src/services/crmDealsService.ts"
+  ],
+  "src/components/admin/connections/CrmDealsPanel.tsx": [
+   "src/components/admin/connections/CrmDealDialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useCrmDeals.ts",
+   "src/services/crmDealsService.ts"
+  ],
+  "src/components/admin/connections/CrmTab.tsx": [
+   "src/components/admin/connections/CrmDealsPanel.tsx",
+   "src/components/admin/connections/SellerCrmMapPanel.tsx"
   ],
   "src/components/admin/connections/DataSourceDebugTab.tsx": [
    "src/components/admin/connections/BridgeProductsPreviewPanel.tsx",
@@ -1191,12 +1172,12 @@
    "src/lib/telemetry/requestId.ts",
    "src/lib/telemetry/secretsManagerCallMetrics.ts"
   ],
-  "src/components/admin/connections/SellerBitrixMapPanel.tsx": [
+  "src/components/admin/connections/SellerCrmMapPanel.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
-   "src/hooks/useSellerBitrixMap.ts"
+   "src/hooks/useSellerCrmMap.ts"
   ],
   "src/components/admin/connections/SeverityFilterControl.tsx": [
    "src/components/admin/connections/SeverityFilterContext.tsx",
@@ -1307,8 +1288,8 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/admin/connections/bitrixDealForm.ts": [
-   "src/services/bitrixSyncService.ts"
+  "src/components/admin/connections/crmDealForm.ts": [
+   "src/services/crmDealsService.ts"
   ],
   "src/components/admin/connections/incidentZoneMapping.ts": [
    "src/components/admin/connections/useRecentIncidents.ts"
@@ -7052,6 +7033,10 @@
    "src/hooks/orders/useOrders.ts",
    "src/hooks/useTransactionalEmail.ts"
   ],
+  "src/components/quotes/QuoteCrmBadge.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/hooks/quotes/useQuotes.ts"
+  ],
   "src/components/quotes/QuoteDiscountApprovalActions.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -8966,6 +8951,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/quotes/useQuoteCrmSync.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/crmDealsService.ts",
    "src/services/quoteCrmSync.ts"
   ],
   "src/hooks/quotes/useQuoteItemArtVersions.ts": [
@@ -9360,6 +9347,9 @@
    "src/lib/bi/demoClient.ts",
    "src/lib/crm-db.ts",
    "src/types/crm.ts"
+  ],
+  "src/hooks/useCrmDeals.ts": [
+   "src/services/crmDealsService.ts"
   ],
   "src/hooks/useCurrentOrgId.ts": [
    "src/contexts/OrganizationContext.tsx"
@@ -9978,11 +9968,11 @@
    "src/lib/telemetry/requestId.ts",
    "src/lib/telemetry/secretsManagerCallMetrics.ts"
   ],
-  "src/hooks/useSellerBitrixMap.ts": [
+  "src/hooks/useSellerCarts.ts": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts"
   ],
-  "src/hooks/useSellerCarts.ts": [
+  "src/hooks/useSellerCrmMap.ts": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts"
   ],
@@ -11486,6 +11476,7 @@
    "src/components/quotes/QuoteClientInfo.tsx",
    "src/components/quotes/QuoteCommentsSection.tsx",
    "src/components/quotes/QuoteConvertToOrder.tsx",
+   "src/components/quotes/QuoteCrmBadge.tsx",
    "src/components/quotes/QuoteDiscountApprovalActions.tsx",
    "src/components/quotes/QuoteHistoryPanel.tsx",
    "src/components/quotes/QuoteItemsTable.tsx",
@@ -11830,7 +11821,6 @@
   "src/pages/admin/AdminConexoesPage.tsx": [
    "src/components/admin/connections/AutoTestIntervalCard.tsx",
    "src/components/admin/connections/AutoTestJobStatusCard.tsx",
-   "src/components/admin/connections/Bitrix24Tab.tsx",
    "src/components/admin/connections/ConnectionsIncidentStrip.tsx",
    "src/components/admin/connections/ConnectionsOverviewTable.tsx",
    "src/components/admin/connections/ConnectionsPulseBar.tsx",
@@ -11838,6 +11828,7 @@
    "src/components/admin/connections/CredentialsSourceFilter.tsx",
    "src/components/admin/connections/CredentialsSourceFilterContext.tsx",
    "src/components/admin/connections/CredentialsSourceIndicator.tsx",
+   "src/components/admin/connections/CrmTab.tsx",
    "src/components/admin/connections/DataSourceDebugTab.tsx",
    "src/components/admin/connections/ExplainModeContext.tsx",
    "src/components/admin/connections/ExplainModeToggle.tsx",
@@ -13372,7 +13363,7 @@
   "src/services/authService.ts": [
    "src/integrations/supabase/client.ts"
   ],
-  "src/services/bitrixSyncService.ts": [
+  "src/services/crmDealsService.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/services/favorites/publicFavoriteListService.ts": [
@@ -13700,15 +13691,6 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/bi-share-dossier/contract.ts"
-  ],
-  "supabase/functions/bitrix-sync/index.ts": [
-   "supabase/functions/_shared/authorize.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/credentials.ts",
-   "supabase/functions/_shared/external-fetch.ts",
-   "supabase/functions/_shared/internal-service-auth.ts",
-   "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/block-ip-temporarily/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -14242,25 +14224,11 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
-  "supabase/functions/quote-sync/index.ts": [
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/credentials.ts",
-   "supabase/functions/_shared/public-endpoint-guard.ts",
-   "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/zod-validate.ts"
-  ],
   "supabase/functions/rate-limit-check/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/rate-limit-check/contract.ts"
-  ],
-  "supabase/functions/retry-quote-bitrix-sync/index.ts": [
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/internal-service-auth.ts",
-   "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/rls-audit/index.ts": [
    "supabase/functions/_shared/authorize.ts",
@@ -14429,17 +14397,6 @@
    "supabase/functions/_shared/step-up-otp-delivery.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
-  ],
-  "supabase/functions/sync-quote-bitrix/index.ts": [
-   "supabase/functions/_shared/authorize.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/credentials.ts",
-   "supabase/functions/_shared/external-fetch.ts",
-   "supabase/functions/_shared/internal-service-auth.ts",
-   "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/zod-validate.ts",
-   "supabase/functions/sync-quote-bitrix/sync-rules.ts"
   ],
   "supabase/functions/system-healthcheck/index.ts": [
    "supabase/functions/_shared/authorize.ts",

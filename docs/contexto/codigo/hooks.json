@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 441,
+ "total": 442,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1416,7 +1416,7 @@
    "hooks_exportados": [
     "useBreadcrumbs"
    ],
-   "linhas": 134,
+   "linhas": 133,
    "dominio": "components/navigation",
    "tabelas": [],
    "rpcs": [],
@@ -3713,14 +3713,17 @@
    "hooks_exportados": [
     "useQuoteCrmSync"
    ],
-   "linhas": 48,
+   "linhas": 86,
    "dominio": "hooks/quotes",
-   "tabelas": [],
+   "tabelas": [
+    "crm_deals"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useMutation",
-    "useQuery"
+    "useQuery",
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -3778,12 +3781,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "usado_por_arquivos": [
     "src/components/dashboard/QuickActionsPanel.tsx",
     "src/components/quotes/OneClickReorderQuote.tsx",
     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
     "src/components/quotes/QuoteBulkActionsToolbar.tsx",
+    "src/components/quotes/QuoteCrmBadge.tsx",
     "src/components/quotes/QuoteKanbanBoard.tsx",
     "src/components/quotes/QuoteListCellRenderer.tsx",
     "src/components/quotes/QuoteMetricsDashboard.tsx",
@@ -5646,9 +5650,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 14,
+   "usado_por": 13,
    "usado_por_arquivos": [
-    "src/components/admin/connections/Bitrix24Tab.tsx",
     "src/components/admin/connections/ConnectionTestDetailsDialog.tsx",
     "src/components/admin/connections/ConnectionTestHistoryPanel.tsx",
     "src/components/admin/connections/ConnectionsOverviewTable.tsx",
@@ -5767,6 +5770,29 @@
     "src/pages/ClientsPage.tsx"
    ],
    "coberto_por_testes": 4
+  },
+  {
+   "arquivo": "src/hooks/useCrmDeals.ts",
+   "hooks_exportados": [
+    "useCrmDeals"
+   ],
+   "linhas": 38,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/connections/CrmDealDialog.tsx",
+    "src/components/admin/connections/CrmDealsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useCurrentOrgId.ts",
@@ -9449,9 +9475,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 27,
    "usado_por_arquivos": [
-    "src/components/admin/connections/Bitrix24Tab.tsx",
     "src/components/admin/connections/CardSourceDiagnostic.tsx",
     "src/components/admin/connections/ConnectionDetailsDialog.tsx",
     "src/components/admin/connections/ConnectionRowSourceBadge.tsx",
@@ -9481,31 +9506,6 @@
     "src/pages/admin/AdminConexoesPage.tsx"
    ],
    "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/hooks/useSellerBitrixMap.ts",
-   "hooks_exportados": [
-    "useSellerBitrixMap"
-   ],
-   "linhas": 82,
-   "dominio": "hooks",
-   "tabelas": [
-    "seller_bitrix_map"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useAuth",
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/admin/connections/SellerBitrixMapPanel.tsx"
-   ],
-   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSellerCarts.ts",
@@ -9543,6 +9543,31 @@
     "src/pages/seller-carts/useSellerCartsPage.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useSellerCrmMap.ts",
+   "hooks_exportados": [
+    "useSellerCrmMap"
+   ],
+   "linhas": 89,
+   "dominio": "hooks",
+   "tabelas": [
+    "seller_crm_map"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/connections/SellerCrmMapPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSellerDiscountLimits.ts",
@@ -10965,7 +10990,6 @@
    "hooks_internos": [
     "useApprovalShare",
     "useAuth",
-    "useBitrixSync",
     "useCallback",
     "useEffect",
     "useLoadedQuote",
@@ -10975,6 +10999,7 @@
     "useQuoteApproval",
     "useQuoteCrmSync",
     "useQuotes",
+    "useSendQuoteToClient",
     "useState"
    ],
    "canais_realtime": [],

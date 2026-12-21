@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 742,
+ "migrations": 743,
  "seeds": [],
  "avisos": [
-  "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -225,12 +225,10 @@
   "decide_sicoob_order_artwork",
   "desativar_ausentes_espelho",
   "determine_sicoob_order_flow_status",
-  "dispatch_bitrix_sync_full",
   "dispatch_digest_notifications",
   "dispatch_error_monitor",
   "dispatch_inbound_webhook_processor",
   "dispatch_notification_queue",
-  "dispatch_quote_bitrix_retry",
   "dispatch_quote_webhook_event",
   "dispatch_scheduled_reports",
   "dispatch_seasonal_peak_reminders",
@@ -359,7 +357,6 @@
   "is_vendedor_role",
   "issue_sicoob_invitation",
   "limpar_pre_login_ip_checks",
-  "list_quotes_due_for_bitrix_retry",
   "list_sicoob_approval_delegate_candidates",
   "list_sicoob_pending_artworks_for_brand_actor",
   "log_access_denied",
@@ -445,8 +442,6 @@
   "record_mcp_access_violation",
   "record_platform_failure",
   "record_public_token_failure",
-  "record_quote_bitrix_sync",
-  "record_quote_bitrix_sync_failure",
   "record_sicoob_delivery_receipt",
   "record_sicoob_order_payment",
   "record_sicoob_order_status_event",
@@ -492,11 +487,13 @@
   "search_records_rerank",
   "seed_discount_test_users",
   "seed_qa_scenario",
+  "seller_crm_map_fill_user_id",
   "send_notification",
   "set_art_attachment_version",
   "set_component_media_cover",
   "set_connection_failure_window_minutes",
   "set_connections_auto_test_interval",
+  "set_crm_deals_updated_at",
   "set_custom_kit_pinned",
   "set_magic_up_updated_at",
   "set_optimization_queue_updated_at",
@@ -546,6 +543,7 @@
   "submit_signed_quote_response",
   "sync_external_connections_from_credentials",
   "sync_is_active_with_deleted_at",
+  "sync_quote_to_crm",
   "tg_cooperativa_budget_not_below_distributed",
   "tg_pa_budget_entries_competencia_aberta",
   "tg_pa_budget_entries_immutable",
@@ -824,6 +822,13 @@
    "evento": "update",
    "tabela": "coupons",
    "funcao": "handle_updated_at"
+  },
+  {
+   "nome": "trg_crm_deals_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "crm_deals",
+   "funcao": "set_crm_deals_updated_at"
   },
   {
    "nome": "trg_validate_kit_status",
@@ -1701,6 +1706,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_seller_crm_map_fill_user_id",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "seller_crm_map",
+   "funcao": "seller_crm_map_fill_user_id"
+  },
+  {
    "nome": "update_seller_discount_limits_updated_at",
    "quando": "before",
    "evento": "update",
@@ -2399,6 +2411,45 @@
   }
  ],
  "tabelas": {
+  "_backup_bitrix_clients_20261221": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": true,
+   "nao_usada": true
+  },
+  "_backup_bitrix_deals_20261221": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": true,
+   "nao_usada": true
+  },
+  "_backup_bitrix_sync_logs_20261221": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": true,
+   "nao_usada": true
+  },
   "_backup_custom_kits_pinned_20261118": {
    "colunas": {
     "backed_up_at": {
@@ -5067,456 +5118,6 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
-  },
-  "bitrix_clients": {
-   "colunas": {
-    "address": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "bitrix_id": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "email": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "last_purchase_date": {
-     "tipo": "timestamptz",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "logo_url": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "nicho": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "phone": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "primary_color_hex": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "primary_color_name": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "ramo": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "total_spent": {
-     "tipo": "numeric(12,2)",
-     "nn": true,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Authenticated users can view clients",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "deny_non_service_role",
-     "comando": "all",
-     "para": "PUBLIC",
-     "tipo": "restrictive"
-    },
-    {
-     "nome": "Service can manage clients",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_bitrix_clients_bitrix_id",
-     "colunas": "bitrix_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_clients_email",
-     "colunas": "email",
-     "unico": false
-    },
-    {
-     "nome": "idx_clients_name_search",
-     "colunas": "to_tsvector('portuguese', name",
-     "unico": false
-    },
-    {
-     "nome": "idx_clients_segment",
-     "colunas": "segment",
-     "unico": false
-    }
-   ],
-   "fks": [],
-   "criada_em": "20251214185703_ccfe43ae-d38d-40bd-a327-56e2c378b26e.sql",
-   "colunas_types": {
-    "address": "string | null",
-    "bitrix_id": "string",
-    "created_at": "string",
-    "email": "string | null",
-    "id": "string",
-    "last_purchase_date": "string | null",
-    "logo_url": "string | null",
-    "name": "string",
-    "nicho": "string | null",
-    "phone": "string | null",
-    "primary_color_hex": "string | null",
-    "primary_color_name": "string | null",
-    "ramo": "string | null",
-    "synced_at": "string",
-    "total_spent": "number",
-    "updated_at": "string"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix-sync"
-   ],
-   "triggers": [
-    "update_bitrix_clients_updated_at"
-   ],
-   "sem_rls": false,
-   "nao_usada": false
-  },
-  "bitrix_deals": {
-   "colunas": {
-    "bitrix_client_id": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "bitrix_id": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "close_date": {
-     "tipo": "timestamptz",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "created_at_bitrix": {
-     "tipo": "timestamptz",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "currency": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": "'BRL'",
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "stage": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "title": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "value": {
-     "tipo": "numeric(12,2)",
-     "nn": true,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Authenticated users can view deals",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "deny_non_service_role",
-     "comando": "all",
-     "para": "PUBLIC",
-     "tipo": "restrictive"
-    },
-    {
-     "nome": "Service can manage deals",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "bitrix_deals_client_idx",
-     "colunas": "bitrix_client_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_bitrix_deals_client_id",
-     "colunas": "bitrix_client_id",
-     "unico": false
-    }
-   ],
-   "fks": [],
-   "criada_em": "20251214185703_ccfe43ae-d38d-40bd-a327-56e2c378b26e.sql",
-   "colunas_types": {
-    "bitrix_client_id": "string",
-    "bitrix_id": "string",
-    "close_date": "string | null",
-    "created_at": "string",
-    "created_at_bitrix": "string | null",
-    "currency": "string",
-    "id": "string",
-    "stage": "string | null",
-    "synced_at": "string",
-    "title": "string",
-    "value": "number"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix-sync"
-   ],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": false
-  },
-  "bitrix_sync_logs": {
-   "colunas": {
-    "clients_synced": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "completed_at": {
-     "tipo": "timestamptz",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "deals_synced": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "error_message": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "started_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "status": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": "'pending'",
-     "ref": null
-    },
-    "synced_by": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": "auth"
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Authenticated users can view sync logs",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "deny_non_service_role",
-     "comando": "all",
-     "para": "PUBLIC",
-     "tipo": "restrictive"
-    },
-    {
-     "nome": "Service can manage sync logs",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "bitrix_sync_logs_started_idx",
-     "colunas": "started_at DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_bitrix_sync_logs_synced_by",
-     "colunas": "synced_by",
-     "unico": false
-    }
-   ],
-   "fks": [
-    "synced_by->auth"
-   ],
-   "criada_em": "20251214185703_ccfe43ae-d38d-40bd-a327-56e2c378b26e.sql",
-   "colunas_types": {
-    "clients_synced": "number",
-    "completed_at": "string | null",
-    "deals_synced": "number",
-    "error_message": "string | null",
-    "id": "string",
-    "started_at": "string",
-    "status": "string",
-    "synced_by": "string | null"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [
-    "bitrix-sync"
-   ],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": false
   },
   "blog_posts": {
    "colunas": {
@@ -8232,8 +7833,7 @@
    "usada_em_edges": [
     "crm-db-bridge",
     "expert-chat",
-    "seasonal-peak-reminders",
-    "sync-quote-bitrix"
+    "seasonal-peak-reminders"
    ],
    "triggers": [
     "update_companies_updated_at"
@@ -10029,6 +9629,219 @@
    "usada_em_edges": [],
    "triggers": [
     "set_updated_at_coupons"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "crm_deals": {
+   "colunas": {
+    "close_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "comments": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "currency": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'BRL'",
+     "ref": null
+    },
+    "discount_percent": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "freight": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "products": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "quote_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "quotes"
+    },
+    "seller_color": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "seller_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "seller_user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "stage": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'novo'",
+     "ref": null
+    },
+    "title": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "value": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "crm_deals_delete_conexoes",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "crm_deals_insert_conexoes",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "crm_deals_select_escopo",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "crm_deals_update_conexoes",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_crm_deals_created_at",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_crm_deals_seller_user",
+     "colunas": "seller_user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "quote_id->quotes",
+    "seller_user_id->auth"
+   ],
+   "criada_em": "20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+   "colunas_types": {
+    "close_date": "string | null",
+    "comments": "string | null",
+    "company_id": "string | null",
+    "company_name": "string | null",
+    "created_at": "string",
+    "created_by": "string | null",
+    "currency": "string",
+    "discount_percent": "number | null",
+    "freight": "Json | null",
+    "id": "string",
+    "products": "Json",
+    "quote_id": "string | null",
+    "seller_color": "string | null",
+    "seller_email": "string | null",
+    "seller_user_id": "string | null",
+    "stage": "string",
+    "title": "string",
+    "updated_at": "string",
+    "value": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 2,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_crm_deals_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -27621,7 +27434,6 @@
     "manage-users",
     "monthly-health-report",
     "process-scheduled-reports",
-    "quote-sync",
     "rls-audit",
     "send-scheduled-reports",
     "send-transactional-email",
@@ -29794,9 +29606,7 @@
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [
-    "sync-quote-bitrix"
-   ],
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -30010,8 +29820,7 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "quote-price-attestation",
-    "sicoob-reorder",
-    "sync-quote-bitrix"
+    "sicoob-reorder"
    ],
    "triggers": [
     "aaa_guard_quote_personalization_content_write",
@@ -30374,9 +30183,7 @@
    "usada_em_edges": [
     "_shared",
     "quote-price-attestation",
-    "quote-sync",
-    "sicoob-reorder",
-    "sync-quote-bitrix"
+    "sicoob-reorder"
    ],
    "triggers": [
     "aaa_guard_quote_item_content_write",
@@ -31281,11 +31088,6 @@
      "unico": false
     },
     {
-     "nome": "idx_quotes_bitrix_sync_retry",
-     "colunas": "bitrix_sync_next_retry_at",
-     "unico": false
-    },
-    {
      "nome": "idx_quotes_client",
      "colunas": "client_id",
      "unico": false
@@ -31504,11 +31306,9 @@
     "process-batch-export",
     "quote-followup-reminders",
     "quote-price-attestation",
-    "quote-sync",
     "rls-audit",
     "seasonal-peak-reminders",
-    "sicoob-reorder",
-    "sync-quote-bitrix"
+    "sicoob-reorder"
    ],
    "triggers": [
     "aaa_guard_quote_governance_write",
@@ -33657,101 +33457,6 @@
    "sem_rls": false,
    "nao_usada": true
   },
-  "seller_bitrix_map": {
-   "colunas": {
-    "ativo": {
-     "tipo": "boolean",
-     "nn": true,
-     "pk": false,
-     "default": "true",
-     "ref": null
-    },
-    "bitrix_seller_id": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "color_hex": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "email": {
-     "tipo": "text",
-     "nn": false,
-     "pk": true,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "updated_by": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "seller_bitrix_map_delete_conexoes",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "seller_bitrix_map_insert_conexoes",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "seller_bitrix_map_select_conexoes",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "seller_bitrix_map_update_conexoes",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [],
-   "fks": [],
-   "criada_em": "20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
-   "colunas_types": {
-    "ativo": "boolean",
-    "bitrix_seller_id": "number",
-    "color_hex": "string | null",
-    "email": "string",
-    "updated_at": "string",
-    "updated_by": "string | null"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
-   },
-   "usada_no_front": 1,
-   "usada_em_edges": [
-    "sync-quote-bitrix"
-   ],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": false
-  },
   "seller_cart_items": {
    "colunas": {
     "cart_id": {
@@ -34041,6 +33746,111 @@
    "triggers": [
     "enforce_seller_cart_limit",
     "update_seller_carts_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "seller_crm_map": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "color_hex": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "legacy_bitrix_seller_id": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "seller_crm_map_delete_conexoes",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "seller_crm_map_insert_conexoes",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "seller_crm_map_select_conexoes",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "seller_crm_map_update_conexoes",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "user_id->auth"
+   ],
+   "criada_em": "20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "color_hex": "string | null",
+    "email": "string",
+    "legacy_bitrix_seller_id": "number | null",
+    "updated_at": "string",
+    "updated_by": "string | null",
+    "user_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_seller_crm_map_fill_user_id"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -43893,7 +43703,7 @@
   {
    "nome": "check_rate_limit",
    "definida": true,
-   "usada_em": 7
+   "usada_em": 6
   },
   {
    "nome": "check_rls_enabled",
@@ -44341,11 +44151,6 @@
    "usada_em": 1
   },
   {
-   "nome": "list_quotes_due_for_bitrix_retry",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "list_sicoob_approval_delegate_candidates",
    "definida": true,
    "usada_em": 1
@@ -44462,16 +44267,6 @@
   },
   {
    "nome": "record_public_token_failure",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "record_quote_bitrix_sync",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "record_quote_bitrix_sync_failure",
    "definida": true,
    "usada_em": 1
   },
@@ -44687,6 +44482,11 @@
   },
   {
    "nome": "sync_external_connections_from_credentials",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "sync_quote_to_crm",
    "definida": true,
    "usada_em": 1
   },

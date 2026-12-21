@@ -537,67 +537,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/admin/connections/Bitrix24Tab.tsx",
-   "exports": [
-    "Bitrix24Tab"
-   ],
-   "export_default": null,
-   "linhas": 105,
-   "dominio": "components/admin",
-   "hooks_locais": [
-    "useConnectionTester",
-    "useSecretsManager"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/admin/connections/BitrixDealDialog.tsx",
-   "exports": [
-    "BitrixDealDialog"
-   ],
-   "export_default": null,
-   "linhas": 124,
-   "dominio": "components/admin",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/admin/connections/BitrixSyncButton.tsx",
-   "exports": [
-    "BitrixSyncButton"
-   ],
-   "export_default": null,
-   "linhas": 52,
-   "dominio": "components/admin",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [
-    "bitrix-sync"
-   ],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/admin/connections/BitrixSyncPanel.tsx",
-   "exports": [
-    "BitrixSyncPanel"
-   ],
-   "export_default": null,
-   "linhas": 99,
-   "dominio": "components/admin",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/admin/connections/BridgeProductsPreviewPanel.tsx",
    "exports": [
     "BridgeProductsPreviewPanel"
@@ -656,7 +595,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -696,7 +635,7 @@
     "ConnectionsOverviewFilters"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 258,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -710,7 +649,7 @@
     "ConnectionsOverviewTable"
    ],
    "export_default": null,
-   "linhas": 547,
+   "linhas": 545,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnectionTester",
@@ -754,7 +693,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -770,7 +709,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -786,7 +725,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -803,7 +742,7 @@
     "external_connections"
    ],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -892,6 +831,52 @@
    ],
    "export_default": null,
    "linhas": 306,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/connections/CrmDealDialog.tsx",
+   "exports": [
+    "CrmDealDialog"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useCrmDeals"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/connections/CrmDealsPanel.tsx",
+   "exports": [
+    "CrmDealsPanel"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useCrmDeals"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/connections/CrmTab.tsx",
+   "exports": [
+    "CrmTab"
+   ],
+   "export_default": null,
+   "linhas": 22,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -1248,7 +1233,7 @@
     "KeysValidationTab"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 376,
    "dominio": "components/admin",
    "hooks_locais": [
     "useSecretsManager"
@@ -1303,7 +1288,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -1472,7 +1457,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1488,7 +1473,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1504,7 +1489,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1587,7 +1572,7 @@
     "SecretField"
    ],
    "export_default": null,
-   "linhas": 921,
+   "linhas": 920,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnectionTestDetails",
@@ -1596,7 +1581,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -1646,15 +1631,15 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/admin/connections/SellerBitrixMapPanel.tsx",
+   "arquivo": "src/components/admin/connections/SellerCrmMapPanel.tsx",
    "exports": [
-    "SellerBitrixMapPanel"
+    "SellerCrmMapPanel"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 119,
    "dominio": "components/admin",
    "hooks_locais": [
-    "useSellerBitrixMap"
+    "useSellerCrmMap"
    ],
    "tabelas": [],
    "edges": [],
@@ -1773,7 +1758,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -10333,7 +10318,7 @@
     "Breadcrumbs"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 133,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useAuth",
@@ -13519,6 +13504,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/quotes/QuoteCrmBadge.tsx",
+   "exports": [
+    "QuoteCrmBadge"
+   ],
+   "export_default": null,
+   "linhas": 25,
+   "dominio": "components/quotes",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/quotes/QuoteDiscountApprovalActions.tsx",
    "exports": [
     "QuoteDiscountApprovalActions"
@@ -15972,7 +15971,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 556,
+   "usado_por": 557,
    "orfao": false
   },
   {
@@ -16007,7 +16006,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 703,
+   "usado_por": 701,
    "orfao": false
   },
   {
@@ -16041,7 +16040,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 436,
+   "usado_por": 435,
    "orfao": false
   },
   {
@@ -16621,7 +16620,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 187,
+   "usado_por": 188,
    "orfao": false
   },
   {
@@ -19419,7 +19418,7 @@
     "QuoteViewPage"
    ],
    "export_default": "QuoteViewPage",
-   "linhas": 202,
+   "linhas": 203,
    "dominio": "pages",
    "hooks_locais": [
     "useCanRespondDiscountApproval",

@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3527)",
-   "Markdown (1020)",
-   "SQL (839)",
-   "JSON (302)",
+   "TypeScript (3522)",
+   "Markdown (1021)",
+   "SQL (840)",
+   "JSON (301)",
    "JavaScript (205)",
    "Python (79)",
    "YAML (30)",
@@ -1261,7 +1261,7 @@
   {
    "arquivo": "docs/EDGE_FUNCTIONS.md",
    "titulo": "Edge Functions — Referência histórica",
-   "linhas": 97
+   "linhas": 95
   },
   {
    "arquivo": "docs/EDGE_FUNCTIONS_DRIFT.md",
@@ -1286,7 +1286,7 @@
   {
    "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
    "titulo": "📋 Inventário Completo de Funcionalidades e Ferramentas",
-   "linhas": 1396
+   "linhas": 1397
   },
   {
    "arquivo": "docs/GO_LIVE_CHECKLIST.md",
@@ -1381,7 +1381,7 @@
   {
    "arquivo": "docs/RUNBOOK.md",
    "titulo": "📘 Runbook Operacional — Promo Brindes",
-   "linhas": 212
+   "linhas": 211
   },
   {
    "arquivo": "docs/RUNBOOK_CONNECTIONS.md",
@@ -1481,7 +1481,7 @@
   {
    "arquivo": "docs/secrets.md",
    "titulo": "Inventário de segredos e variáveis de ambiente",
-   "linhas": 167
+   "linhas": 164
   }
  ],
  "docs_em_subpastas": [
@@ -1502,12 +1502,12 @@
    "arquivos_md": 24
   },
   {
-   "pasta": "docs/pesquisa",
+   "pasta": "docs/adr",
    "arquivos_md": 11
   },
   {
-   "pasta": "docs/adr",
-   "arquivos_md": 10
+   "pasta": "docs/pesquisa",
+   "arquivos_md": 11
   },
   {
    "pasta": "docs/audits",
@@ -1585,14 +1585,11 @@
    "LOG_CREDENTIAL_RESOLUTION",
    "LOG_CRM_BRIDGE_VERBOSE",
    "LOVABLE_API_KEY",
-   "N8N_QUOTE_WEBHOOK_URL",
    "NOTIFICATION_FROM_EMAIL",
    "PUBLIC_APP_URL",
-   "QUOTE_SYNC_API_KEY",
    "RESEND_API_KEY",
    "RP_ID",
    "RP_ORIGINS",
-   "SALESPRO_WEBHOOK_URL",
    "SICOOB_APPROVAL_WORKER_SECRET",
    "SICOOB_MALWARE_SCANNER_TOKEN",
    "SICOOB_MALWARE_SCANNER_URL",
@@ -1859,10 +1856,6 @@
     "arquivos": 2
    },
    {
-    "host": "seudominio.bitrix24.com.br",
-    "arquivos": 2
-   },
-   {
     "host": "storage.test",
     "arquivos": 2
    },
@@ -1892,10 +1885,6 @@
    },
    {
     "host": "abc.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "acme.bitrix24.com.br",
     "arquivos": 1
    },
    {
@@ -2264,10 +2253,7 @@
    "GITHUB_TOKEN",
    "INTERNAL_FUNCTION_SECRET",
    "LOVABLE_API_KEY",
-   "N8N_QUOTE_WEBHOOK_URL",
-   "QUOTE_SYNC_API_KEY",
    "RESEND_API_KEY",
-   "SALESPRO_WEBHOOK_URL",
    "SICOOB_APPROVAL_WORKER_SECRET",
    "SICOOB_MALWARE_SCANNER_TOKEN",
    "VIRUSTOTAL_API_KEY",
@@ -2275,7 +2261,6 @@
    "ZAPP_MENSAGENS_SECRET"
   ],
   "webhooks_recebidos": [
-   "bitrix-sync",
    "cleanup-notifications",
    "collections-watcher",
    "comparison-price-watcher",
@@ -2305,8 +2290,6 @@
    "qa-block-monitor",
    "quote-approval",
    "quote-followup-reminders",
-   "quote-sync",
-   "retry-quote-bitrix-sync",
    "seasonal-peak-reminders",
    "send-digest",
    "send-notification",
@@ -2332,7 +2315,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 99
+    "ocorrencias": 101
    },
    {
     "papel": "status",
@@ -2340,11 +2323,11 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 50
+    "ocorrencias": 49
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 35
+    "ocorrencias": 34
    },
    {
     "papel": "user",
@@ -2359,12 +2342,12 @@
     "ocorrencias": 26
    },
    {
-    "papel": "agente",
-    "ocorrencias": 18
-   },
-   {
     "papel": "system",
     "ocorrencias": 17
+   },
+   {
+    "papel": "agente",
+    "ocorrencias": 16
    },
    {
     "papel": "button",
@@ -2821,6 +2804,9 @@
    }
   ],
   "tabelas_sem_rls": [
+   "_backup_bitrix_clients_20261221",
+   "_backup_bitrix_deals_20261221",
+   "_backup_bitrix_sync_logs_20261221",
    "admin_audit_log_default",
    "admin_audit_log_y2024",
    "admin_audit_log_y2025",

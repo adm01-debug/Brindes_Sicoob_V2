@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80c1667beb` · branch `main` · 2026-12-21 18:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5f72f8bff` · branch `main` · 2026-12-21 19:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -43,9 +43,6 @@
 | `audit_evidence` | PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel. | 13 colunas | migration |
 | `audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `audit_trail` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `bitrix_clients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `bitrix_deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `bitrix_sync_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `blog_posts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `bot_detection_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `cache_entries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -83,6 +80,7 @@
 | `cost_centers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `coupon_redemptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `coupons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `crm_deals` | CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM). | 19 colunas | migration |
 | `custom_kits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `device_login_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `discount_approval_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -246,9 +244,9 @@
 | `secret_rotation_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `security_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `seller_achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `seller_bitrix_map` | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. | 6 colunas | migration |
 | `seller_cart_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `seller_carts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `seller_crm_map` | CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes. | 7 colunas | migration |
 | `seller_discount_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `seller_gamification` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `sensitive_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -307,7 +305,9 @@
 | `template_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `test_suites_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `two_factor_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| … +254 linhas — lista completa em `context.json` | | | |
+| `user_2fa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `user_allowed_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| … +253 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -354,7 +354,6 @@
 | status | valor `partially_received` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | status | valor `received` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | status | valor `received_with_issues` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
-| status | valor `in_progress` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/bitrix-sync/index.ts` |
 | status | valor `scope_mismatch` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/e2e-cleanup/index.ts` |
 | status | valor `alert_sent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/error-monitor/index.ts` |
 | status | valor `tentativa` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/github-fix-config/index.ts` |
@@ -376,6 +375,12 @@
 | status | valor `closed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/voice/feedbackSounds.ts` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/voice/feedbackSounds.ts` |
 | status | valor `installed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/sw-register.ts` |
+| status | valor `generating` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/PdfGenerationDialog.tsx` |
+| status | valor `Criados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
+| status | valor `Enviados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
+| status | valor `Respondidos` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
+| status | valor `Aprovados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
+| status | valor `connection` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/connection-test-runner.ts` |
 | status | valor `booting` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/search/voice/VoiceOrb.tsx` |
 | status | valor `password` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/StepUpAuthDialog.tsx` |
 | status | valor `otp` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/StepUpAuthDialog.tsx` |
@@ -390,12 +395,6 @@
 | status | valor `cancel` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/step-up-verify/index.ts`<br>`escreve:src/hooks/useStepUpAuth.ts` |
 | status | valor `string` para `old_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/OrderAuditTimeline.tsx` |
 | status | valor `string` para `new_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/OrderAuditTimeline.tsx` |
-| status | valor `generating` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/PdfGenerationDialog.tsx` |
-| status | valor `Criados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
-| status | valor `Enviados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
-| status | valor `Respondidos` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
-| status | valor `Aprovados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
-| status | valor `connection` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/connection-test-runner.ts` |
 | status | valor `restrito` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/system/MigrationHealthCard.tsx`<br>`escreve:src/components/system/MigrationHealthCard.tsx` |
 | status | valor `vencido` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
 | status | valor `ilegivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
@@ -435,7 +434,6 @@
 | coluna | coluna `stock_quantity` usada no código não existe no schema de `products` |  |
 | coluna | coluna `subcategory` usada no código não existe no schema de `products` |  |
 | coluna | coluna `tags` usada no código não existe no schema de `products` |  |
-| coluna | coluna `bitrix_company_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_customer` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_demo` usada no código não existe no schema de `companies` |  |
@@ -468,7 +466,7 @@
 | tabela | tabela `product_category_assignments` usada no código não existe nas migrations/types do repo | `supabase/functions/categories-api/index.ts`<br>`supabase/functions/expert-chat/index.ts` |
 | tabela | tabela `product_images` usada no código não existe nas migrations/types do repo | `supabase/functions/quote-price-attestation/handler.ts` |
 | tabela | tabela `product_materials` usada no código não existe nas migrations/types do repo | `supabase/functions/materials-api/index.ts` |
-| tabela | tabela `product_variants` usada no código não existe nas migrations/types do repo | `supabase/functions/quote-price-attestation/handler.ts`<br>`supabase/functions/sync-quote-bitrix/index.ts` |
+| tabela | tabela `product_variants` usada no código não existe nas migrations/types do repo | `supabase/functions/quote-price-attestation/handler.ts` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `t` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -572,8 +570,6 @@
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
-- `bitrix_deals.stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `bitrix_sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `quotes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `products.stock_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `quote_approval_tokens.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -645,7 +641,7 @@
 - `sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 284/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_item_personalizations` …
+- 281/320 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

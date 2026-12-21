@@ -189,7 +189,7 @@
   {
    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
    "descricao": "* check-critical-test-skip-budget.mjs",
-   "linhas": 150,
+   "linhas": 152,
    "env": [
     "CI"
    ],
@@ -286,7 +286,7 @@
   {
    "arquivo": "scripts/check-migration-immutability.mjs",
    "descricao": "* check-migration-immutability",
-   "linhas": 139,
+   "linhas": 143,
    "env": [
     "GITHUB_BASE_REF",
     "GITHUB_EVENT_BEFORE",
@@ -360,7 +360,7 @@
   {
    "arquivo": "scripts/check-secrets-inventory.mjs",
    "descricao": "* EDG-54: verificador do inventario de segredos.",
-   "linhas": 155,
+   "linhas": 162,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -521,7 +521,7 @@
   {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 242,
+   "linhas": 239,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -958,7 +958,7 @@
   {
    "arquivo": "scripts/fix-edge-cors-allowlist.mjs",
    "descricao": "* fix-edge-cors-allowlist",
-   "linhas": 66,
+   "linhas": 65,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -1266,7 +1266,7 @@
   {
    "arquivo": "scripts/migrate-edge-cors-allowlist.mjs",
    "descricao": "* migrate-edge-cors-allowlist",
-   "linhas": 161,
+   "linhas": 160,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "80c1667beb6e0fda36038ce932c6a51af5ec129a",
+  "commit": "c5f72f8bff0d04036b6292d3a10d218464f49d13",
   "branch": "main",
-  "data_commit": "2026-12-21T18:04:49Z",
+  "data_commit": "2026-12-21T18:44:43Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c5f72f8",
+    "data": "2026-12-21",
+    "assunto": "feat(crm): CRM nativo substitui o Bitrix24 (PLC-42) (#1138)"
+   },
+   {
+    "sha": "d0691e4",
+    "data": "2026-12-21",
+    "assunto": "ci: executa os 139 testes Python que nenhum runner rodava (#1128)"
+   },
    {
     "sha": "80c1667",
     "data": "2026-12-21",
@@ -121,23 +131,13 @@
     "sha": "a3f8da0",
     "data": "2026-12-18",
     "assunto": "fix(ci): redator do gate de ledger para de vazar segredo em log publico (#1115)"
-   },
-   {
-    "sha": "f6e8fa0",
-    "data": "2026-12-18",
-    "assunto": "fix(sicoob): historico de verba do PA mostra o acrescimo e nao o teto (#1114)"
-   },
-   {
-    "sha": "d65572b",
-    "data": "2026-12-18",
-    "assunto": "fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)"
    }
   ],
-  "arquivos_mudados_7d": 169,
+  "arquivos_mudados_7d": 257,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 347
+    "mudancas": 367
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 105
+    "mudancas": 106
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 101
    },
    {
     "pasta": "src/components/products",
     "mudancas": 98
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 92
-   },
-   {
     "pasta": "src/components/quotes",
-    "mudancas": 91
+    "mudancas": 92
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -172,16 +172,16 @@
     "mudancas": 61
    },
    {
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 45
+   },
+   {
     "pasta": "src/components/kit-builder",
     "mudancas": 45
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 44
-   },
-   {
     "pasta": "src/components/mockup",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/components/sicoob",
@@ -192,8 +192,8 @@
     "mudancas": 36
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 34
+    "pasta": "tests/components/admin",
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -211,7 +211,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
+   },
+   {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -219,10 +223,6 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 14
    },
    {
@@ -246,11 +246,23 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/EDGE_FUNCTIONS.md",
     "mudancas": 8
    },
    {
@@ -258,15 +270,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 7
    },
    {
@@ -278,24 +282,20 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/decisoes_pendentes.md",
-    "mudancas": 6
+    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "arquivo": "docs/secrets.md",
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-    "mudancas": 5
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6138,
-  "arquivos_codigo": 3808,
-  "linhas_codigo": 590394,
+  "arquivos_total": 6134,
+  "arquivos_codigo": 3803,
+  "linhas_codigo": 588099,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 137,
   "modulos": 150,
   "componentes": 1258,
-  "hooks": 441,
-  "edge_functions": 117,
-  "tabelas": 319,
-  "migrations": 742,
+  "hooks": 442,
+  "edge_functions": 113,
+  "tabelas": 320,
+  "migrations": 743,
   "cron_jobs": 51,
-  "testes": 1301,
+  "testes": 1300,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1020
+  "docs_md": 1021
  },
  "por_pasta": {
   "docs/execucao": {
@@ -392,7 +392,7 @@
   },
   "e2e/flows": {
    "arquivos": 41,
-   "linhas": 5431
+   "linhas": 5417
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -528,7 +528,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "arquivos": 1,
-   "linhas": 150
+   "linhas": 152
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,
@@ -556,7 +556,7 @@
   },
   "scripts/check-migration-immutability.mjs": {
    "arquivos": 1,
-   "linhas": 139
+   "linhas": 143
   },
   "scripts/check-npm-audit.mjs": {
    "arquivos": 1,
@@ -580,7 +580,7 @@
   },
   "scripts/check-secrets-inventory.mjs": {
    "arquivos": 1,
-   "linhas": 155
+   "linhas": 162
   },
   "scripts/check-security-definer-acl.mjs": {
    "arquivos": 1,
@@ -608,7 +608,7 @@
   },
   "scripts/ci": {
    "arquivos": 8,
-   "linhas": 880
+   "linhas": 877
   },
   "scripts/ci-health-snapshot.mjs": {
    "arquivos": 1,
@@ -680,7 +680,7 @@
   },
   "scripts/fix-edge-cors-allowlist.mjs": {
    "arquivos": 1,
-   "linhas": 66
+   "linhas": 65
   },
   "scripts/generate-audit-dossier.mjs": {
    "arquivos": 1,
@@ -732,7 +732,7 @@
   },
   "scripts/migrate-edge-cors-allowlist.mjs": {
    "arquivos": 1,
-   "linhas": 161
+   "linhas": 160
   },
   "scripts/provision-webhook-dispatcher-secret.mjs": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "scripts/qa": {
    "arquivos": 51,
-   "linhas": 12197
+   "linhas": 12192
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182958
+   "linhas": 182745
   },
   "src/constants": {
    "arquivos": 3,
@@ -851,12 +851,12 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 352,
-   "linhas": 53725
+   "arquivos": 353,
+   "linhas": 53808
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14465
+   "linhas": 14403
   },
   "src/lib": {
    "arquivos": 197,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59676
+   "linhas": 59677
   },
   "src/routes": {
    "arquivos": 9,
@@ -876,7 +876,7 @@
   },
   "src/services": {
    "arquivos": 40,
-   "linhas": 6039
+   "linhas": 6077
   },
   "src/stores": {
    "arquivos": 6,
@@ -896,11 +896,11 @@
   },
   "src/utils": {
    "arquivos": 34,
-   "linhas": 4819
+   "linhas": 4818
   },
   "supabase/functions": {
-   "arquivos": 273,
-   "linhas": 46957
+   "arquivos": 267,
+   "linhas": 44828
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 259,
-   "linhas": 38837
+   "arquivos": 260,
+   "linhas": 38918
   },
   "tests/constants": {
    "arquivos": 1,
@@ -971,8 +971,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 51,
-   "linhas": 4623
+   "arquivos": 49,
+   "linhas": 4395
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -988,7 +988,7 @@
   },
   "tests/hooks": {
    "arquivos": 210,
-   "linhas": 22978
+   "linhas": 22976
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1000,7 +1000,7 @@
   },
   "tests/lib": {
    "arquivos": 127,
-   "linhas": 12990
+   "linhas": 12982
   },
   "tests/load": {
    "arquivos": 1,
@@ -1016,7 +1016,7 @@
   },
   "tests/p0": {
    "arquivos": 12,
-   "linhas": 1083
+   "linhas": 1028
   },
   "tests/pages": {
    "arquivos": 59,
@@ -1036,7 +1036,7 @@
   },
   "tests/rls": {
    "arquivos": 13,
-   "linhas": 1419
+   "linhas": 1567
   },
   "tests/routes": {
    "arquivos": 2,
@@ -1048,7 +1048,7 @@
   },
   "tests/scripts": {
    "arquivos": 55,
-   "linhas": 5651
+   "linhas": 5662
   },
   "tests/search": {
    "arquivos": 1,
@@ -1059,8 +1059,8 @@
    "linhas": 1633
   },
   "tests/services": {
-   "arquivos": 25,
-   "linhas": 3002
+   "arquivos": 26,
+   "linhas": 3054
   },
   "tests/settings": {
    "arquivos": 1,
@@ -1142,7 +1142,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14354
+   "linhas": 14292
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -1190,7 +1190,7 @@
   },
   {
    "arquivo": "src/components/admin/connections/SecretField.tsx",
-   "linhas": 921
+   "linhas": 920
   },
   {
    "arquivo": "src/components/quotes/QuoteConsolidationPanel.tsx",
@@ -1207,10 +1207,6 @@
   {
    "arquivo": "src/data/mockData.ts",
    "linhas": 825
-  },
-  {
-   "arquivo": "supabase/functions/bitrix-sync/index.ts",
-   "linhas": 813
   },
   {
    "arquivo": "src/pages/FavoritesPage.tsx",
@@ -1239,15 +1235,19 @@
   {
    "arquivo": "src/pages/Auth.tsx",
    "linhas": 743
+  },
+  {
+   "arquivo": "src/pages/KitBuilderPage.tsx",
+   "linhas": 742
   }
  ],
  "qualidade": {
-  "any": 512,
-  "console_log": 545,
+  "any": 492,
+  "console_log": 539,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 89
+  "arquivos_acima_500_linhas": 86
  },
  "todos": [
   {
@@ -1406,6 +1406,9 @@
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [
+   "_backup_bitrix_clients_20261221",
+   "_backup_bitrix_deals_20261221",
+   "_backup_bitrix_sync_logs_20261221",
    "admin_audit_log_default",
    "admin_audit_log_y2024",
    "admin_audit_log_y2025",
