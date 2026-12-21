@@ -22,6 +22,20 @@ GATE_MIGRATION = ROOT / "supabase/migrations/20261117092000_quote_price_attestat
 LEGACY_GUARD_COLUMNS_MIGRATION = (
     ROOT / "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql"
 )
+
+
+def legacy_guard_sql():
+    """Recorta só a reescrita do guard da PLC-43.
+
+    A migration inteira não roda aqui: o fixture não tem as colunas Bitrix que
+    o passivo do snapshot lê. O cenário quer o guard vigente em produção.
+    """
+    texto = LEGACY_GUARD_COLUMNS_MIGRATION.read_text()
+    inicio = texto.index("CREATE OR REPLACE FUNCTION public.guard_quote_governance_write()")
+    fim = texto.index("$function$;", inicio) + len("$function$;")
+    return texto[inicio:fim]
+
+
 IDEMPOTENCY_MIGRATION = ROOT / "supabase/migrations/20260928162048_quote_save_idempotency.sql"
 HARDEN_IDEMPOTENCY_MIGRATION = ROOT / "supabase/migrations/20260928173500_harden_quote_save_idempotency.sql"
 SELLER = "11111111-1111-4111-8111-111111111111"
@@ -208,6 +222,7 @@ try:
     sql(IDEMPOTENCY_MIGRATION.read_text())
     sql(HARDEN_IDEMPOTENCY_MIGRATION.read_text())
     sql(GATE_MIGRATION.read_text())
+    sql(legacy_guard_sql())
 
     assert scalar(sql("""
       SELECT has_function_privilege(
