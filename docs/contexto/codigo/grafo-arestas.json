@@ -9963,6 +9963,9 @@
    "src/hooks/useSuppliers.ts",
    "src/utils/product-search.ts"
   ],
+  "src/hooks/useSearchTelemetry.ts": [
+   "src/hooks/useProductAnalytics.ts"
+  ],
   "src/hooks/useSecretsManager.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/telemetry/requestId.ts",
@@ -10950,6 +10953,7 @@
    "src/constants/filters.ts",
    "src/hooks/useExternalVariantStock.ts",
    "src/hooks/useProducts.ts",
+   "src/hooks/useSearchTelemetry.ts",
    "src/hooks/voice/types.ts",
    "src/lib/utils.ts",
    "src/pages/filters/useFiltersPageState.ts",
@@ -13615,6 +13619,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
    "supabase/functions/_shared/external-read-only.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/_shared/connection-test-runner.ts": [

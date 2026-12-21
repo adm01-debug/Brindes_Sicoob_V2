@@ -2228,7 +2228,7 @@
     "shouldFallbackSelect"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 176,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8511,11 +8511,12 @@
    "arquivo": "src/utils/product-mapper.ts",
    "camada": "utils",
    "exports": [
+    "bestsellerVigente",
     "mapPromobrindToProduct",
     "parseMaterials"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 247,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8530,7 +8531,7 @@
     "hooks",
     "hooks/quote"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

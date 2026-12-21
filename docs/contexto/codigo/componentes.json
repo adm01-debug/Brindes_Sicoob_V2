@@ -6222,7 +6222,7 @@
     "TrustBadgesRow"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 468,
    "dominio": "components/common",
    "hooks_locais": [],
    "tabelas": [],
@@ -6314,7 +6314,7 @@
     "CompareTableView"
    ],
    "export_default": null,
-   "linhas": 372,
+   "linhas": 393,
    "dominio": "components/compare",
    "hooks_locais": [
     "useComparisonHighlight",
@@ -18525,14 +18525,15 @@
     "FiltersPage"
    ],
    "export_default": "FiltersPage",
-   "linhas": 527,
+   "linhas": 536,
    "dominio": "pages",
    "hooks_locais": [
     "useComparisonStore",
     "useFavoritesStore",
     "useFiltersPageState",
     "useFiltersSelectionMode",
-    "useOracleVoiceBridge"
+    "useOracleVoiceBridge",
+    "useSearchTelemetry"
    ],
    "tabelas": [],
    "edges": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5f72f8bff` · branch `main` · 2026-12-21 19:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `664d115d9b` · branch `main` · 2026-12-21 22:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2558,6 +2558,10 @@ _nenhum item encontrado_
   ```
   const qualifiesForFreeShipping = productFlags?.freeShipping === true || (productFlags?.minQuantity ?? 0) >= 500; if (qualifiesForFreeShipping) { badges.push(<TrustBadge key="freeShipping" type="freeShipping" tooltip="Frete grátis para pedidos acima da quantidade mínima" />); }
   ```
+- **custoTotalNormalizado(preco: unknown, quantidade: number)** — `src/components/compare/CompareTableView.tsx`
+  ```
+  const unitario = Number(preco ?? 0); return Number.isFinite(unitario) && unitario > 0 ? unitario * quantidade : 0;
+  ```
 - **prazoScore(dias: number | null | undefined)** — `src/components/compare/ComparisonRadarChart.tsx`
   ```
   const valor = Number(dias ?? 0); if (!Number.isFinite(valor) || valor <= 0) return 0; if (valor <= 3) return 100; if (valor <= 7) return 80; if (valor <= 15) return 60; if (valor <= 30) return 40; return 20;
@@ -4828,7 +4832,7 @@ _nenhum item encontrado_
   ```
 - **applyRateLimit(req: Request, limiter: RateLimiter, getIdentifier: (req: Request)** — `supabase/functions/_shared/rate-limiter.ts`
   ```
-  string = (r) => r.headers.get('x-forwarded-for') || 'anonymous'
+  string = (r) => r.headers.get('x-forwarded-for') || 'anonymous',
   ```
 - **validateRequired(body: Record<string, unknown> | null, fields: string[])** — `supabase/functions/_shared/validate.ts`
   ```
@@ -6312,7 +6316,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9207 testes em 1069 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9260 testes em 1073 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6464,6 +6468,7 @@ _nenhum item encontrado_
 | `tests/hooks/useAutoSave.test.tsx` | 14 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
 | `tests/hooks/useCollections.test.ts` | 14 | useCollections — variant architecture · creates a collection with empty productItems · stores variant info when adding product to collection · stores product without variant when none is provided … |
 | `tests/hooks/useMarketIntelligenceMacro.order.test.tsx` | 14 | janela de consulta do mercado macro · pagina por id (ordem total) para não repetir nem omitir dias empatados · entrega a série em ordem cronológica mesmo paginando por id · amplia a janela no servidor: 360 dias pede um corte anterior ao de 30 dias … |
+| `tests/hooks/useSearchTelemetry.test.ts` | 14 | termoRegistravel · normaliza como a tabela guarda · trata ausencia e espaco em branco como  · deveRegistrar … |
 | `tests/lib/freight-estimate.test.ts` | 14 | regionFactor · usa fator 1 para SP · trata UF vazia como referencia (fator 1) · cobra mais caro quanto mais distante o destino … |
 | `tests/lib/theme-radius-smoke.test.ts` | 14 | Smoke E2E — boot fresh com defaults pós-bump · boot fresh sem localStorage usa defaults novos (corporate, radius=14) · botões (rounded-md = --radius - 2px) ficam com 12px no estado padrão · cards (rounded-lg = --radius) ficam com 14px no estado padrão … |
 | `tests/migrations/db25-realtime-quote-items.test.ts` | 14 | DB-25 — publicação de quote_items no Realtime · adiciona quote_items à publicação seletiva · exige publicação seletiva existente · recusa tabela sem RLS … |
@@ -6473,6 +6478,8 @@ _nenhum item encontrado_
 | `tests/unit/scheduled-report-invoice-amount.test.ts` | 14 | faturamento por nota fiscal no relatorio agendado · preserva o valor informado no anexo anterior quando o mais recente vem em branco · nao soma em ajustes o anexo atrasado de nota que ja esta no faturamento · nao soma a mesma nota duas vezes nos ajustes quando os dois anexos trazem valor … |
 | `e2e/rbac-navigation.spec.ts` | 13 | RBAC e navegação · Perfil vendedor · acessa as áreas comerciais · recebe 403 nas áreas administrativas … |
 | `tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx` | 13 | Quick View / hosts compactos — alwaysShow=false respeita aging\|stale · variant=%s sem alwaysShow · fresh: NÃO renderiza badge · unknown: NÃO renderiza badge … |
+| `tests/components/compare-custo-total-quantidade-normalizada.test.ts` | 13 | quantidadeNormalizada · usa o maior minimo, que e a menor quantidade que todos atendem · ignora minimo ausente, zero ou invalido em vez de zerar a conta · cai em 1 quando nenhum produto tem minimo utilizavel … |
+| `tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx` | 13 | bestsellerVigente — a marcacao so vale enquanto a curadoria mantem · nao marca quando o catalogo nao marcou · marca sem data de validade · deixa de marcar depois da validade … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
 | `tests/components/sicoob/OrderInvoicesTab.amount.test.ts` | 13 | parseAmountBR · lê milhar sem decimais como milhar · lê o separador decimal correto · lê milhar no formato US com centavos … |
 | `tests/hooks/useConnectionTester.test.tsx` | 13 | webhook_outbound · useConnectionTester · Timeout: preserva error_kind, timeout_ms, latency e dispara toast  · Network error: kind preservado e toast  … |
@@ -6485,6 +6492,7 @@ _nenhum item encontrado_
 | `tests/pages/Auth.test.ts` | 13 | Auth - Login Schema Validation · rejects empty email · rejects invalid email · rejects short password … |
 | `tests/rls/test_suites_runs.test.ts` | 13 | policies de test_suites_runs · RLS segue ligada · remove a policy antiga ALL/public sem WITH CHECK · cria uma única policy, de SELECT, para authenticated, com helper semântico … |
 | `tests/scripts/rules-checkers-detalhe.test.ts` | 13 | rules/checkers — detalhe por ocorrência · mantém as linhas com arquivo e tabela, não só o cabeçalho · corrigir uma violação e introduzir outra aparece como 1 novo + 1 resolvido · remove cor ANSI e limita o volume … |
+| `tests/security/catalogo-edges-com-rate-limit.test.ts` | 13 | rate-limiter compartilhado · tem um limitador nomeado para o catálogo externo · o teto do catálogo é por minuto e finito · a resposta 429 aceita cabeçalhos extras, para o CORS chegar ao navegador … |
 | `tests/services/sicoobBudgetService.test.ts` | 13 | sicoobBudgetService.getBudgets · resolve os PAs da cooperativa antes de filtrar as verbas · retorna vazio sem consultar verbas quando a cooperativa não possui PA · mantém o filtro direto por PA … |
 | `tests/unit/notification-template-parity.test.ts` | 13 | render e validação (%s) · substitui variáveis declaradas, com ou sem espaços nas chaves · variável desconhecida ou sem valor invalida o texto inteiro (cai no padrão) · chave solta ou mal formada invalida o texto … |
 | `tests/unit/lib/system/dev-gate/DevInfraGate.test.ts` | 13 | parseGateFlag · identifica valores verdadeiros · identifica valores falsos · retorna  … |
@@ -6612,11 +6620,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
-| `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
-| `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
-| `tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx` | 9 | trocar de orçamento na mesma montagem · zera empresa e contato quando o orçamento novo não os tem · zera desconto, markup, pagamento, frete, campanha, itens e etiquetas · zera a entrega: volta para prazo e larga a data do orçamento anterior … |
-| `tests/hooks/useQuotes-helpers.test.ts` | 9 | Shipping encoding/decoding · encodes shipping into notes · returns null for empty notes without shipping · preserves base notes when no shipping … |
-| … +769 linhas — lista completa em `context.json` | | |
+| … +773 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6929,6 +6933,9 @@ _nenhum item encontrado_
 | Dev / Técnico (visível apenas a dev — filtrado em runtime) | `src/components/common/spotlight/SpotlightItems.ts` |
 | PLB-04: prazo vem de `product.leadTimeDays` (a mesma coluna que a ficha do | `src/components/compare/CompareTableView.tsx` |
 | estoque -- prazo que ninguem prometeu. Produto sem prazo cadastrado cai no | `src/components/compare/CompareTableView.tsx` |
+| PLB-04: o custo total saia de `preco * minimo DO PROPRIO produto`, com | `src/components/compare/CompareTableView.tsx` |
+| "menor e melhor". Comparar um produto de minimo 50 contra um de minimo 500 | `src/components/compare/CompareTableView.tsx` |
+| assim premia quem tem o menor minimo, nao quem e mais barato. A quantidade | `src/components/compare/CompareTableView.tsx` |
 | Eixos: Preço (invertido), Estoque, Variedade de cores, Qtd mínima (invertido), Prazo de entrega. | `src/components/compare/ComparisonRadarChart.tsx` |
 | PLB-04: eixo de prazo real do catalogo (leadTimeDays), em dias uteis. | `src/components/compare/ComparisonRadarChart.tsx` |
 | Sem prazo cadastrado o produto pontua zero, nao uma media inventada. | `src/components/compare/ComparisonRadarChart.tsx` |
@@ -7124,7 +7131,4 @@ _nenhum item encontrado_
 | - Fuse index é recriado apenas quando os produtos mudam (referência estável) | `src/hooks/useProductFuzzySearch.ts` |
 | - Busca com debounce deve ser feita pelo consumidor (ex: useDebounce) | `src/hooks/useProductFuzzySearch.ts` |
 | Recriar Fuse index apenas quando a lista de produtos realmente muda | `src/hooks/useProductFuzzySearch.ts` |
-| Resolucao tolerante por campo: um original removido nao pode descartar as | `src/hooks/useProductImages.ts` |
-| * Busca apenas a imagem principal de um produto | `src/hooks/useProductImages.ts` |
-| * Hook para buscar apenas a imagem principal | `src/hooks/useProductImages.ts` |
-| … +590 linhas — lista completa em `context.json` | |
+| … +597 linhas — lista completa em `context.json` | |

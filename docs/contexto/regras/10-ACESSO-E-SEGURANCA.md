@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5f72f8bff` · branch `main` · 2026-12-21 19:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `664d115d9b` · branch `main` · 2026-12-21 22:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 430 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 432 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -414,6 +414,7 @@
 - `supabase/functions/_shared/internal-service-auth.ts`
 - `supabase/functions/_shared/mfa.ts`
 - `supabase/functions/_shared/public-endpoint-guard.ts`
+- `supabase/functions/_shared/rate-limiter.ts`
 - `supabase/functions/_shared/scheduled-report-data.ts`
 - `supabase/functions/admin-audit-hook/index.ts`
 - `supabase/functions/auth-integrity-check/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/rls-matrix-export/index.ts`
 - `supabase/functions/seasonal-peak-reminders/index.ts`
 - `supabase/functions/secrets-manager/index.ts`
-- `supabase/functions/secrets-manager/list-contract.test.ts`
-- … +280 (lista completa em `context.json`)
+- … +282 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

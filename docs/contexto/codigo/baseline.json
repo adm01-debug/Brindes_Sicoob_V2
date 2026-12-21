@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c5f72f8bff0d04036b6292d3a10d218464f49d13",
+  "commit": "664d115d9bfef64066344e4f5b8cbdffec2797e8",
   "branch": "main",
-  "data_commit": "2026-12-21T18:44:43Z",
+  "data_commit": "2026-12-21T18:28:01-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "664d115",
+    "data": "2026-12-21",
+    "assunto": "feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#"
+   },
    {
     "sha": "c5f72f8",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "098e6ec",
     "data": "2026-12-18",
     "assunto": "fix(favoritos): chave de cache carrega o dono e para de vazar entre contas (#1113)"
-   },
-   {
-    "sha": "a3f8da0",
-    "data": "2026-12-18",
-    "assunto": "fix(ci): redator do gate de ledger para de vazar segredo em log publico (#1115)"
    }
   ],
-  "arquivos_mudados_7d": 257,
+  "arquivos_mudados_7d": 276,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 103
    },
    {
     "pasta": "src/components/products",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6134,
-  "arquivos_codigo": 3803,
-  "linhas_codigo": 588099,
+  "arquivos_total": 6140,
+  "arquivos_codigo": 3808,
+  "linhas_codigo": 588747,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 137,
   "modulos": 150,
   "componentes": 1258,
-  "hooks": 442,
+  "hooks": 443,
   "edge_functions": 113,
   "tabelas": 320,
   "migrations": 743,
   "cron_jobs": 51,
-  "testes": 1300,
+  "testes": 1304,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1021
+  "docs_md": 1022
  },
  "por_pasta": {
   "docs/execucao": {
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182745
+   "linhas": 182767
   },
   "src/constants": {
    "arquivos": 3,
@@ -851,8 +851,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 353,
-   "linhas": 53808
+   "arquivos": 354,
+   "linhas": 53879
   },
   "src/integrations": {
    "arquivos": 3,
@@ -860,7 +860,7 @@
   },
   "src/lib": {
    "arquivos": 197,
-   "linhas": 25644
+   "linhas": 25645
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 220,
-   "linhas": 59677
+   "linhas": 59686
   },
   "src/routes": {
    "arquivos": 9,
@@ -892,15 +892,15 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 4032
+   "linhas": 4034
   },
   "src/utils": {
    "arquivos": 34,
-   "linhas": 4818
+   "linhas": 4842
   },
   "supabase/functions": {
    "arquivos": 267,
-   "linhas": 44828
+   "linhas": 44856
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 260,
-   "linhas": 38918
+   "arquivos": 262,
+   "linhas": 39147
   },
   "tests/constants": {
    "arquivos": 1,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 210,
-   "linhas": 22976
+   "arquivos": 211,
+   "linhas": 23125
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1055,8 +1055,8 @@
    "linhas": 54
   },
   "tests/security": {
-   "arquivos": 11,
-   "linhas": 1633
+   "arquivos": 12,
+   "linhas": 1746
   },
   "tests/services": {
    "arquivos": 26,

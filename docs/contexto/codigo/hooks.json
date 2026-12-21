@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 442,
+ "total": 443,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -7958,11 +7958,12 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/search/AdvancedSearch.tsx",
     "src/hooks/useComparison.ts",
     "src/hooks/useFavorites.ts",
+    "src/hooks/useSearchTelemetry.ts",
     "src/pages/ProductDetail.tsx"
    ],
    "coberto_por_testes": 1
@@ -9455,6 +9456,27 @@
     "src/components/search/SmartSearchInput.tsx",
     "src/components/search/useGlobalSearch.ts",
     "src/hooks/catalog/useCatalogSearchState.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSearchTelemetry.ts",
+   "hooks_exportados": [
+    "useSearchTelemetry"
+   ],
+   "linhas": 71,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useProductAnalytics"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/FiltersPage.tsx"
    ],
    "coberto_por_testes": 1
   },

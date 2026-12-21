@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3522)",
-   "Markdown (1021)",
+   "TypeScript (3527)",
+   "Markdown (1022)",
    "SQL (840)",
    "JSON (301)",
    "JavaScript (205)",
@@ -1495,7 +1495,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 26
+   "arquivos_md": 27
   },
   {
    "pasta": "docs/plano-implementacao",
@@ -2323,7 +2323,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 49
+    "ocorrencias": 50
    },
    {
     "papel": "supervisor",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c5f72f8bff0d04036b6292d3a10d218464f49d13",
+  "sha": "664d115d9bfef64066344e4f5b8cbdffec2797e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-21 19:22 UTC",
-  "files_total": 6135,
-  "code_files": 4591,
-  "code_lines": 669635
+  "generated_at": "2026-12-21 22:58 UTC",
+  "files_total": 6141,
+  "code_files": 4596,
+  "code_lines": 670283
  },
  "version": "1.3.2",
- "facts_hash": "46259993b9167c9f",
+ "facts_hash": "886bd3c20a2e2bc0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1817,
-   ".tsx": 1700,
+   ".ts": 1821,
+   ".tsx": 1701,
    ".sql": 840,
    ".mjs": 190,
    ".py": 79,
@@ -64745,7 +64745,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 265
+    "deps_count": 266
    },
    {
     "path": "",
@@ -67644,7 +67644,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [],
     "env": [
      "CNPJA_API_KEY",
@@ -72228,7 +72228,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1466,
+  "components_count": 1468,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -74335,6 +74335,10 @@
     "file": "src/hooks/useSearch.ts"
    },
    {
+    "name": "useSearchTelemetry",
+    "file": "src/hooks/useSearchTelemetry.ts"
+   },
+   {
     "name": "useSecretsManager",
     "file": "src/hooks/useSecretsManager.ts"
    },
@@ -75403,7 +75407,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182745,
+   "lines": 182767,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75756,8 +75760,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 353,
-   "lines": 53808,
+   "files": 354,
+   "lines": 53879,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76063,7 +76067,7 @@
   {
    "module": "src/lib",
    "files": 197,
-   "lines": 25644,
+   "lines": 25645,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -76232,7 +76236,7 @@
   {
    "module": "src/pages",
    "files": 220,
-   "lines": 59677,
+   "lines": 59686,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -76725,7 +76729,7 @@
   {
    "module": "src/types",
    "files": 28,
-   "lines": 4115,
+   "lines": 4117,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -76801,7 +76805,7 @@
   {
    "module": "src/utils",
    "files": 34,
-   "lines": 4818,
+   "lines": 4842,
    "tables": [
     "orders",
     "quotes"
@@ -76828,7 +76832,7 @@
     "pixMask.ts: applyPixMask, validateCpfDigits, validateCnpjDigits, validatePixKey, pixPlaceholder",
     "price-freshness.ts: PriceFreshnessStatus, PriceFreshness, DEFAULT_PRICE_FRESHNESS_THRESHOLD_DAYS, formatPriceDateShort, formatPriceDateLong, getPriceFreshness",
     "product-colors.ts: findKnownHex, detectColorGroup, normalizeColors",
-    "product-mapper.ts: parseMaterials, mapPromobrindToProduct",
+    "product-mapper.ts: parseMaterials, bestsellerVigente, mapPromobrindToProduct",
     "product-search.ts: SearchableProductLike, normalizeProductSearch, dedupeById, createProductFuseOptions, rankProductSearchResults",
     "product-sorting.ts: sortProducts",
     "productPdfExport.ts: exportProductPdf",
@@ -76922,7 +76926,7 @@
   {
    "module": "supabase/functions",
    "files": 267,
-   "lines": 44828,
+   "lines": 44856,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77308,8 +77312,8 @@
   },
   {
    "module": "tests",
-   "files": 1037,
-   "lines": 124405,
+   "files": 1041,
+   "lines": 124896,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -94093,6 +94097,18 @@
     "text": "estoque -- prazo que ninguem prometeu. Produto sem prazo cadastrado cai no"
    },
    {
+    "file": "src/components/compare/CompareTableView.tsx",
+    "text": "PLB-04: o custo total saia de `preco * minimo DO PROPRIO produto`, com"
+   },
+   {
+    "file": "src/components/compare/CompareTableView.tsx",
+    "text": "\"menor e melhor\". Comparar um produto de minimo 50 contra um de minimo 500"
+   },
+   {
+    "file": "src/components/compare/CompareTableView.tsx",
+    "text": "assim premia quem tem o menor minimo, nao quem e mais barato. A quantidade"
+   },
+   {
     "file": "src/components/compare/ComparisonRadarChart.tsx",
     "text": "Eixos: Preço (invertido), Estoque, Variedade de cores, Qtd mínima (invertido), Prazo de entrega."
    },
@@ -94955,6 +94971,18 @@
    {
     "file": "src/hooks/useSearch.ts",
     "text": "useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md."
+   },
+   {
+    "file": "src/hooks/useSearchTelemetry.ts",
+    "text": "* Regra que nao pode ser quebrada: o catalogo carrega em etapas, entao registrar"
+   },
+   {
+    "file": "src/hooks/useSearchTelemetry.ts",
+    "text": "sinal de negocio que o painel procura (`idx_search_analytics_zero_results`)."
+   },
+   {
+    "file": "src/hooks/useSearchTelemetry.ts",
+    "text": "* Decide se esta busca deve virar linha agora. Separado do efeito para poder ser"
    },
    {
     "file": "src/hooks/useSecretsManager.ts",
@@ -96263,6 +96291,10 @@
    {
     "file": "supabase/functions/_shared/bot-protection.ts",
     "text": "2. Persistent rate limit via DB function"
+   },
+   {
+    "file": "supabase/functions/_shared/catalog-client.ts",
+    "text": "estas APIs o consultam com service_role nosso — sem limite, um usuário"
    },
    {
     "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
@@ -126446,6 +126478,12 @@
     "body": "const qualifiesForFreeShipping = productFlags?.freeShipping === true || (productFlags?.minQuantity ?? 0) >= 500; if (qualifiesForFreeShipping) { badges.push(<TrustBadge key=\"freeShipping\" type=\"freeShipping\" tooltip=\"Frete grátis para pedidos acima da quantidade mínima\" />); }"
    },
    {
+    "file": "src/components/compare/CompareTableView.tsx",
+    "name": "custoTotalNormalizado",
+    "params": "preco: unknown, quantidade: number",
+    "body": "const unitario = Number(preco ?? 0); return Number.isFinite(unitario) && unitario > 0 ? unitario * quantidade : 0;"
+   },
+   {
     "file": "src/components/compare/ComparisonRadarChart.tsx",
     "name": "prazoScore",
     "params": "dias: number | null | undefined",
@@ -129851,7 +129889,7 @@
     "file": "supabase/functions/_shared/rate-limiter.ts",
     "name": "applyRateLimit",
     "params": "req: Request, limiter: RateLimiter, getIdentifier: (req: Request",
-    "body": "string = (r) => r.headers.get('x-forwarded-for') || 'anonymous'"
+    "body": "string = (r) => r.headers.get('x-forwarded-for') || 'anonymous',"
    },
    {
     "file": "supabase/functions/_shared/validate.ts",
@@ -139788,6 +139826,58 @@
     "name": "aceita um rotulo que diz o que a saida faz com o trabalho"
    },
    {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "quantidadeNormalizada"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "usa o maior minimo, que e a menor quantidade que todos atendem"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "ignora minimo ausente, zero ou invalido em vez de zerar a conta"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "cai em 1 quando nenhum produto tem minimo utilizavel"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "custoTotalNormalizado"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "cobra a mesma quantidade de todos, entao quem e mais barato por unidade vence"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "o produto de minimo menor nao vence mais so por ter minimo menor"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "preco ausente ou invalido vira zero em vez de NaN na tabela"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "rotuloCustoTotal"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "diz na tela qual quantidade esta sendo cobrada"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "a linha da tabela usa os helpers, nao o minimo de cada produto"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "nao multiplica preco pelo minimo do proprio produto"
+   },
+   {
+    "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+    "name": "a linha de custo total chama custoTotalNormalizado e rotuloCustoTotal"
+   },
+   {
     "file": "tests/components/data-trust-indicators.test.tsx",
     "name": "integridade dos indicadores comerciais"
    },
@@ -140602,6 +140692,58 @@
    {
     "file": "tests/components/quoteConsolidationHelpers.test.ts",
     "name": "escapa CSV e neutraliza fórmulas em campos textuais"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "bestsellerVigente — a marcacao so vale enquanto a curadoria mantem"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "nao marca quando o catalogo nao marcou"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "marca sem data de validade"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "deixa de marcar depois da validade"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "data invalida nao apaga a marcacao do catalogo"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "mapPromobrindToProduct — destaque nao vira mais vendido"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "produto so com is_featured nao fica marcado como mais vendido"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "produto com is_bestseller vigente fica marcado"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "produto com is_bestseller vencido deixa de ficar marcado"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "DynamicTrustBadges — o selo so aparece com a marcacao certa"
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "nao promete "
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "mostra "
+   },
+   {
+    "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+    "name": "o produto mapeado alimenta o selo pelo campo certo, ponta a ponta"
    },
    {
     "file": "tests/components/supplier-trust-badges.test.tsx",
@@ -152606,6 +152748,62 @@
    {
     "file": "tests/hooks/useSearch.test.ts",
     "name": "cada sugestão tem label e icon"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "termoRegistravel"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "normaliza como a tabela guarda"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "trata ausencia e espaco em branco como "
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "deveRegistrar"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "nao registra sem termo"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "nao registra enquanto a contagem nao e confiavel"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "nao repete o termo ja registrado"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "useSearchTelemetry"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "nao registra enquanto o catalogo ainda carrega"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "registra uma vez quando a contagem fica confiavel"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "registra busca sem resultado, que e o sinal de demanda nao atendida"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "registra o termo novo quando o vendedor troca a busca"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "apagar a busca libera o mesmo termo para ser registrado de novo"
+   },
+   {
+    "file": "tests/hooks/useSearchTelemetry.test.ts",
+    "name": "leva os filtros ativos junto, para o painel separar busca de filtro"
    },
    {
     "file": "tests/hooks/useSellerCarts.test.tsx",
@@ -165522,6 +165720,58 @@
    {
     "file": "tests/security/apply-seller-scope.spec.ts",
     "name": "integra com builder mockado tipo PostgrestFilterBuilder"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "rate-limiter compartilhado"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "tem um limitador nomeado para o catálogo externo"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "o teto do catálogo é por minuto e finito"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "a resposta 429 aceita cabeçalhos extras, para o CORS chegar ao navegador"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "porteiro das APIs do catálogo"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "aplica o limitador do catálogo"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "identifica pelo usuário autenticado, não pelo IP"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "devolve o 429 com os cabeçalhos de CORS da requisição"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "barra antes de abrir cliente do catálogo (o teto vem antes do custo)"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "cobertura: nenhuma API do catálogo escapa do porteiro"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "toda função que abre o cliente legado do catálogo tem alguma barreira"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "as três APIs privadas do catálogo seguem no porteiro autenticado"
+   },
+   {
+    "file": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+    "name": "há pelo menos uma função do catálogo coberta (a catraca não é vazia)"
    },
    {
     "file": "tests/security/dashboard-widgets-seller-scope.spec.ts",
@@ -198801,6 +199051,7 @@
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/mfa.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/scheduled-report-data.ts",
    "supabase/functions/admin-audit-hook/index.ts",
    "supabase/functions/auth-integrity-check/index.ts",
@@ -199137,6 +199388,7 @@
    "tests/scripts/e2e-workflow-preflight.test.ts",
    "tests/scripts/gates-hardening.test.ts",
    "tests/scripts/test-suite-run-recorder.test.ts",
+   "tests/security/catalogo-edges-com-rate-limit.test.ts",
    "tests/security/edge-authz-bypass.test.ts",
    "tests/unit/e2e-cleanup-client.test.ts"
   ],
@@ -230443,7 +230695,7 @@
   },
   "src/components/common/SocialProof.tsx": {
    "path": "src/components/common/SocialProof.tsx",
-   "lines": 467,
+   "lines": 468,
    "exports": [
     "function PopularityBadge",
     "const TrustBadge",
@@ -230589,8 +230841,11 @@
   },
   "src/components/compare/CompareTableView.tsx": {
    "path": "src/components/compare/CompareTableView.tsx",
-   "lines": 372,
+   "lines": 393,
    "exports": [
+    "function quantidadeNormalizada",
+    "function custoTotalNormalizado",
+    "function rotuloCustoTotal",
     "function CompareTableView"
    ],
    "navigates": [
@@ -230604,9 +230859,19 @@
    ],
    "rule_comments": [
     "PLB-04: prazo vem de `product.leadTimeDays` (a mesma coluna que a ficha do",
-    "estoque -- prazo que ninguem prometeu. Produto sem prazo cadastrado cai no"
+    "estoque -- prazo que ninguem prometeu. Produto sem prazo cadastrado cai no",
+    "PLB-04: o custo total saia de `preco * minimo DO PROPRIO produto`, com",
+    "\"menor e melhor\". Comparar um produto de minimo 50 contra um de minimo 500",
+    "assim premia quem tem o menor minimo, nao quem e mais barato. A quantidade"
    ],
-   "doc": "CompareTableView — Tabela detalhada de comparação (10/10). Sticky thumbnails ao rolar, hover swatch troca foto, AnimatePresence em colunas, sparkline 30d, badge risco estoque, linha \"outros fornecedores\"."
+   "doc": "CompareTableView — Tabela detalhada de comparação (10/10). Sticky thumbnails ao rolar, hover swatch troca foto, AnimatePresence em colunas, sparkline 30d, badge risco estoque, linha \"outros fornecedores\".",
+   "calc_fns": [
+    {
+     "name": "custoTotalNormalizado",
+     "params": "preco: unknown, quantidade: number",
+     "body": "const unitario = Number(preco ?? 0); return Number.isFinite(unitario) && unitario > 0 ? unitario * quantidade : 0;"
+    }
+   ]
   },
   "src/components/compare/ComparisonDuelView.tsx": {
    "path": "src/components/compare/ComparisonDuelView.tsx",
@@ -250915,6 +251180,24 @@
     "useSearch"
    ]
   },
+  "src/hooks/useSearchTelemetry.ts": {
+   "path": "src/hooks/useSearchTelemetry.ts",
+   "lines": 71,
+   "exports": [
+    "interface EntradaDeTelemetriaDeBusca",
+    "function termoRegistravel",
+    "function deveRegistrar",
+    "function useSearchTelemetry"
+   ],
+   "rule_comments": [
+    "* Regra que nao pode ser quebrada: o catalogo carrega em etapas, entao registrar",
+    "sinal de negocio que o painel procura (`idx_search_analytics_zero_results`).",
+    "* Decide se esta busca deve virar linha agora. Separado do efeito para poder ser"
+   ],
+   "hooks": [
+    "useSearchTelemetry"
+   ]
+  },
   "src/hooks/useSecretsManager.ts": {
    "path": "src/hooks/useSecretsManager.ts",
    "lines": 264,
@@ -259005,7 +259288,7 @@
   },
   "src/lib/external-db/product-types.ts": {
    "path": "src/lib/external-db/product-types.ts",
-   "lines": 175,
+   "lines": 176,
    "exports": [
     "interface PromobrindProduct",
     "function getProductImageUrl",
@@ -262452,7 +262735,7 @@
   },
   "src/pages/FiltersPage.tsx": {
    "path": "src/pages/FiltersPage.tsx",
-   "lines": 527,
+   "lines": 536,
    "exports": [
     "function FiltersPage"
    ],
@@ -272094,7 +272377,7 @@
   },
   "src/types/product-catalog.ts": {
    "path": "src/types/product-catalog.ts",
-   "lines": 184,
+   "lines": 186,
    "exports": [
     "interface ProductColor",
     "interface ProductVariation",
@@ -273167,9 +273450,10 @@
   },
   "src/utils/product-mapper.ts": {
    "path": "src/utils/product-mapper.ts",
-   "lines": 223,
+   "lines": 247,
    "exports": [
     "function parseMaterials",
+    "function bestsellerVigente",
     "function mapPromobrindToProduct"
    ],
    "doc": "Product Mapper Converts raw PromobrindProduct to the internal Product format.",
@@ -273774,7 +274058,7 @@
   },
   "supabase/functions/_shared/catalog-client.ts": {
    "path": "supabase/functions/_shared/catalog-client.ts",
-   "lines": 119,
+   "lines": 134,
    "exports": [
     "function resetCatalogClientCache",
     "function getReadOnlyCatalogClient",
@@ -273782,6 +274066,9 @@
     "function prepareAuthenticatedCatalogRequest",
     "function createExternalCatalogClient",
     "function catalogFunctionErrorResponse"
+   ],
+   "rule_comments": [
+    "estas APIs o consultam com service_role nosso — sem limite, um usuário"
    ],
    "doc": "Cliente de leitura do catálogo externo (`doufsxqlfjyuvxuezpln`). O portal local NÃO tem tabela `products` — ela vive no sistema de origem. Credencial resolvida DB-first (`integration_credentials`), com fallback para env, igual ao `external-db-bridge`.",
    "calc_fns": [
@@ -274963,7 +275250,7 @@
   },
   "supabase/functions/_shared/rate-limiter.ts": {
    "path": "supabase/functions/_shared/rate-limiter.ts",
-   "lines": 114,
+   "lines": 127,
    "exports": [
     "class RateLimiter",
     "const rateLimiters",
@@ -274977,9 +275264,10 @@
     {
      "name": "applyRateLimit",
      "params": "req: Request, limiter: RateLimiter, getIdentifier: (req: Request",
-     "body": "string = (r) => r.headers.get('x-forwarded-for') || 'anonymous'"
+     "body": "string = (r) => r.headers.get('x-forwarded-for') || 'anonymous',"
     }
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/_shared/read-limited-body.test.ts": {
    "path": "supabase/functions/_shared/read-limited-body.test.ts",
@@ -291629,6 +291917,37 @@
     "aceita um rotulo que diz o que a saida faz com o trabalho"
    ]
   },
+  "tests/components/compare-custo-total-quantidade-normalizada.test.ts": {
+   "path": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CAMINHO",
+     "value": "'src/components/compare/CompareTableView.tsx'"
+    }
+   ],
+   "rule_comments": [
+    "\"menor e melhor\". Num confronto entre um produto de minimo 50 e um de minimo",
+    "500, isso premia automaticamente quem tem o menor minimo, nao quem entrega",
+    "minimos. A outra metade da ficha (prazo inventado) ja foi corrigida antes,"
+   ],
+   "tests": [
+    "quantidadeNormalizada",
+    "usa o maior minimo, que e a menor quantidade que todos atendem",
+    "ignora minimo ausente, zero ou invalido em vez de zerar a conta",
+    "cai em 1 quando nenhum produto tem minimo utilizavel",
+    "custoTotalNormalizado",
+    "cobra a mesma quantidade de todos, entao quem e mais barato por unidade vence",
+    "o produto de minimo menor nao vence mais so por ter minimo menor",
+    "preco ausente ou invalido vira zero em vez de NaN na tabela",
+    "rotuloCustoTotal",
+    "diz na tela qual quantidade esta sendo cobrada",
+    "a linha da tabela usa os helpers, nao o minimo de cada produto",
+    "nao multiplica preco pelo minimo do proprio produto",
+    "a linha de custo total chama custoTotalNormalizado e rotuloCustoTotal"
+   ]
+  },
   "tests/components/data-trust-indicators.test.tsx": {
    "path": "tests/components/data-trust-indicators.test.tsx",
    "lines": 208,
@@ -291988,6 +292307,29 @@
     "function renderWithProviders"
    ],
    "doc": "Shared render helpers and mocks for component render tests."
+  },
+  "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx": {
+   "path": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+   "lines": 136,
+   "is_test": true,
+   "rule_comments": [
+    "O campo que o negocio usa para mais vendido e `is_bestseller` (rotulado"
+   ],
+   "tests": [
+    "bestsellerVigente — a marcacao so vale enquanto a curadoria mantem",
+    "nao marca quando o catalogo nao marcou",
+    "marca sem data de validade",
+    "deixa de marcar depois da validade",
+    "data invalida nao apaga a marcacao do catalogo",
+    "mapPromobrindToProduct — destaque nao vira mais vendido",
+    "produto so com is_featured nao fica marcado como mais vendido",
+    "produto com is_bestseller vigente fica marcado",
+    "produto com is_bestseller vencido deixa de ficar marcado",
+    "DynamicTrustBadges — o selo so aparece com a marcacao certa",
+    "nao promete ",
+    "mostra ",
+    "o produto mapeado alimenta o selo pelo campo certo, ponta a ponta"
+   ]
   },
   "tests/components/supplier-trust-badges.test.tsx": {
    "path": "tests/components/supplier-trust-badges.test.tsx",
@@ -298718,6 +299060,30 @@
     "Quick suggestions",
     "retorna sugestões rápidas",
     "cada sugestão tem label e icon"
+   ]
+  },
+  "tests/hooks/useSearchTelemetry.test.ts": {
+   "path": "tests/hooks/useSearchTelemetry.test.ts",
+   "lines": 149,
+   "is_test": true,
+   "rule_comments": [
+    "chamado em `AdvancedSearch.tsx`, montado apenas na rota `/busca-avancada`."
+   ],
+   "tests": [
+    "termoRegistravel",
+    "normaliza como a tabela guarda",
+    "trata ausencia e espaco em branco como ",
+    "deveRegistrar",
+    "nao registra sem termo",
+    "nao registra enquanto a contagem nao e confiavel",
+    "nao repete o termo ja registrado",
+    "useSearchTelemetry",
+    "nao registra enquanto o catalogo ainda carrega",
+    "registra uma vez quando a contagem fica confiavel",
+    "registra busca sem resultado, que e o sinal de demanda nao atendida",
+    "registra o termo novo quando o vendedor troca a busca",
+    "apagar a busca libera o mesmo termo para ser registrado de novo",
+    "leva os filtros ativos junto, para o painel separar busca de filtro"
    ]
   },
   "tests/hooks/useSellerCarts.test.tsx": {
@@ -306648,6 +307014,38 @@
     "integra com builder mockado tipo PostgrestFilterBuilder"
    ]
   },
+  "tests/security/catalogo-edges-com-rate-limit.test.ts": {
+   "path": "tests/security/catalogo-edges-com-rate-limit.test.ts",
+   "lines": 113,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SHARED",
+     "value": "\"supabase/functions/_shared\""
+    }
+   ],
+   "rule_comments": [
+    "com service_role nosso: sem limite, um único usuário autenticado martelava a",
+    "que toda API do catálogo o herde. Se alguém tirar o limite de lá, ou criar uma"
+   ],
+   "doc": "PLA-T095: as APIs privadas do catálogo (`commemorative-dates`, `materials-api`, `quote-price-attestation`) autenticavam o chamador mas não tinham teto de requisições. O catálogo é banco de terceiro (`doufsxqlfjyuvxuezpln`) consultado com service_role nosso: sem limite, um único usuário autenticado m …",
+   "tests": [
+    "rate-limiter compartilhado",
+    "tem um limitador nomeado para o catálogo externo",
+    "o teto do catálogo é por minuto e finito",
+    "a resposta 429 aceita cabeçalhos extras, para o CORS chegar ao navegador",
+    "porteiro das APIs do catálogo",
+    "aplica o limitador do catálogo",
+    "identifica pelo usuário autenticado, não pelo IP",
+    "devolve o 429 com os cabeçalhos de CORS da requisição",
+    "barra antes de abrir cliente do catálogo (o teto vem antes do custo)",
+    "cobertura: nenhuma API do catálogo escapa do porteiro",
+    "toda função que abre o cliente legado do catálogo tem alguma barreira",
+    "as três APIs privadas do catálogo seguem no porteiro autenticado",
+    "há pelo menos uma função do catálogo coberta (a catraca não é vazia)"
+   ],
+   "uses_service_role": true
+  },
   "tests/security/dashboard-widgets-seller-scope.spec.ts": {
    "path": "tests/security/dashboard-widgets-seller-scope.spec.ts",
    "lines": 58,
@@ -308577,10 +308975,39 @@
   }
  },
  "git": {
-  "sha": "c5f72f8bff0d04036b6292d3a10d218464f49d13",
+  "sha": "664d115d9bfef64066344e4f5b8cbdffec2797e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "664d115",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#1142)",
+    "files": [
+     "docs/RECUPERACAO/README.md",
+     "docs/RECUPERACAO/veredito-11-prs-ci-docs-2026-12-18.md",
+     "docs/pendencias/FE-030-selos-de-intelig-ncia-de-mercado-com-dados-fict-.md",
+     "docs/pendencias/FE-140-tend-ncias-abre-com-dados-fict-cios-para-todos.md",
+     "docs/pendencias/PLA-T095-seguran-a-e-privacidade-integradas.md",
+     "docs/pendencias/PLB-04-compara-o-nas-dimens-es-de-decis-o-sicoob-prazo-.md",
+     "src/components/common/SocialProof.tsx",
+     "src/components/compare/CompareTableView.tsx",
+     "src/hooks/useSearchTelemetry.ts",
+     "src/lib/external-db/product-types.ts",
+     "src/pages/FiltersPage.tsx",
+     "src/pages/product-detail/ProductDetailHeroSections.tsx",
+     "src/types/product-catalog.ts",
+     "src/utils/product-mapper.ts",
+     "supabase/functions/_shared/catalog-client.ts",
+     "supabase/functions/_shared/rate-limiter.ts",
+     "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
+     "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
+     "tests/components/supplier-trust-badges.test.tsx",
+     "tests/hooks/useSearchTelemetry.test.ts",
+     "tests/security/catalogo-edges-com-rate-limit.test.ts"
+    ]
+   },
    {
     "sha": "c5f72f8",
     "date": "2026-12-21",
@@ -309026,25 +309453,16 @@
      "docs/pendencias/FE-161-passkeys-biometria-hook-stub.md",
      "docs/pendencias/PLC-48-login-por-passkey-webauthn-exposto-na-ui-mas-des.md"
     ]
-   },
-   {
-    "sha": "88b3640",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)",
-    "files": [
-     ".github/workflows/sicoob-ci.yml",
-     "scripts/automation.config.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/qa/simular-plc35-alertas-operacionais.py",
-     "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
-    ]
    }
   ],
   "hot_files": [
    [
+    "docs/RECUPERACAO/README.md",
+    3
+   ],
+   [
     "scripts/db/apply-sicoob-migrations.mjs",
-    4
+    3
    ],
    [
     "src/pages/QuoteViewPage.tsx",
@@ -309063,19 +309481,7 @@
     2
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
-    2
-   ],
-   [
     "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
-    2
-   ],
-   [
-    "scripts/qa/simular-plc35-alertas-operacionais.py",
-    2
-   ],
-   [
-    "docs/RECUPERACAO/README.md",
     2
    ],
    [
@@ -309091,35 +309497,43 @@
     2
    ],
    [
-    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    "docs/RECUPERACAO/veredito-11-prs-ci-docs-2026-12-18.md",
     1
    ],
    [
-    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    "docs/pendencias/FE-030-selos-de-intelig-ncia-de-mercado-com-dados-fict-.md",
     1
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
+    "docs/pendencias/FE-140-tend-ncias-abre-com-dados-fict-cios-para-todos.md",
     1
    ],
    [
-    ".github/workflows/schema-baseline-drift.yml",
+    "docs/pendencias/PLA-T095-seguran-a-e-privacidade-integradas.md",
     1
    ],
    [
-    "README.md",
+    "docs/pendencias/PLB-04-compara-o-nas-dimens-es-de-decis-o-sicoob-prazo-.md",
     1
    ],
    [
-    "docs/EDGE_FUNCTIONS.md",
+    "src/components/common/SocialProof.tsx",
     1
    ],
    [
-    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+    "src/components/compare/CompareTableView.tsx",
     1
    ],
    [
-    "docs/RUNBOOK.md",
+    "src/hooks/useSearchTelemetry.ts",
+    1
+   ],
+   [
+    "src/lib/external-db/product-types.ts",
+    1
+   ],
+   [
+    "src/pages/FiltersPage.tsx",
     1
    ]
   ]
