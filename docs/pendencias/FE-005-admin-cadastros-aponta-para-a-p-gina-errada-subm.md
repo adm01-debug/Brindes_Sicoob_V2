@@ -1,16 +1,17 @@
 # FE-005 — `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrados
 
 - Origem: 1. Rotas e navegação (Frontend núcleo)
-- Status auditoria: ORFA | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: a gestão de fornecedores, de técnicas de gravação e a edição de produto ficam fora de alcance para o admin.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+RESOLVIDO. Ver "Estado final" — medido em 01/12/2026 e reconferido em 18/12/2026.
 
 ## O que falta (auditoria)
 
-rotear `AdminCadastrosPage` e `AdminProductFormPage`, ou ajustar o menu.
+Nada. `AdminCadastrosPage` e `AdminProductFormPage` estao roteadas e o menu aponta para elas — ver
+"Estado final".
 
 ## Camadas afetadas
 
@@ -44,7 +45,12 @@ rotear `AdminCadastrosPage` e `AdminProductFormPage`, ou ajustar o menu.
   `/admin/cadastros?tab=products|suppliers|personalizacao`, e
   `src/pages/admin/AdminCadastrosPage.tsx:32-37` le `searchParams.get("tab")`, valida contra
   `VALID_TABS` e sincroniza a aba ativa de volta na URL.
-- Unico residuo: nao existe rota dedicada de edicao de produto (`AdminProductFormPage` nao existe
-  no repositorio). Isso nao e lacuna de roteamento e sim consequencia do catalogo mestre ser
-  somente leitura (ADM-02 / EDG-05 / PLC-47): uma tela de edicao nao teria onde gravar. Fica
-  amarrado a decisao daqueles itens, nao a este.
+- **Correcao de 18/12/2026:** o "unico residuo" registrado em 01/12 — "nao existe rota dedicada de
+  edicao de produto (`AdminProductFormPage` nao existe no repositorio)" — **nao e mais verdade**, e
+  o item fica sem residuo nenhum:
+  - `src/pages/admin/AdminProductFormPage.tsx` existe (22.969 bytes) e vem da #805, endurecida pela #909.
+  - `src/routes/config/admin.ts:33-35` registra `/admin/cadastros/produtos/:id` apontando para ela.
+  - O botao "Editar" de cada linha da lista leva ate la: `src/components/admin/ProductsManager.tsx:73-75`
+    (o `Link` monta `/admin/cadastros/produtos/` + `product.id`).
+  - A questao do catalogo somente leitura segue valendo, mas ja esta **declarada na tela** em vez de
+    virar 403 silencioso (PLC-47, resolvido em 18/12/2026) — nao e lacuna de roteamento.

@@ -52,6 +52,23 @@ export function GlobalExitGuard() {
     limparAutorizacaoDeSaida();
   }, [location.key]);
 
+  // Fechar ou recarregar a aba não passa pelo roteador, então o `useBlocker`
+  // acima não alcança. Sem isto, tela que declarou estado mas não usa
+  // `useUnsavedChangesGuard` (gerador de mockup e simulador) avisava ao clicar
+  // no menu e perdia o trabalho em silêncio no F5. Mesma política do registro:
+  // rota que não declarou estado continua sem aviso.
+  useEffect(() => {
+    const aoFechar = (evento: BeforeUnloadEvent) => {
+      if (!rotaTemEstadoDeclarado(location.pathname)) return;
+      if (!rotaEstaSuja(location.pathname)) return;
+      evento.preventDefault();
+      // Exigido por navegadores antigos para o diálogo nativo aparecer.
+      evento.returnValue = '';
+    };
+    window.addEventListener('beforeunload', aoFechar);
+    return () => window.removeEventListener('beforeunload', aoFechar);
+  }, [location.pathname]);
+
   // `blocker.state` é o valor do render em que o diálogo foi montado, então ele
   // continua "blocked" logo depois do `proceed()`; o fechamento automático do
   // diálogo (Radix) chamaria a resposta contrária na mesma batida. Esta trava

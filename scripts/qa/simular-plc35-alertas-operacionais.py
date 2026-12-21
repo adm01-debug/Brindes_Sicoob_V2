@@ -18,9 +18,10 @@ import json
 import os
 import subprocess
 import sys
-import time
 import uuid
 from pathlib import Path
+
+from postgres_ready import wait_for_postgres
 
 RAIZ = Path(__file__).resolve().parents[2]
 MIGRATION = RAIZ / "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
@@ -28,20 +29,8 @@ CONTAINER = f"sicoob-plc35-{uuid.uuid4().hex[:10]}"
 ADMIN = str(uuid.uuid4())
 
 
-def command(cmd, **kwargs):
-    return subprocess.run(cmd, check=True, capture_output=True, text=True, **kwargs)
-
-
-def wait_for_postgres():
-    for _ in range(60):
-        pronto = subprocess.run(
-            ["docker", "exec", CONTAINER, "pg_isready", "-U", "postgres"],
-            capture_output=True, text=True,
-        )
-        if pronto.returncode == 0:
-            return
-        time.sleep(0.5)
-    raise RuntimeError("Postgres do simulador nao subiu")
+def command(args, *, stdin=None, check=True):
+    return subprocess.run(args, input=stdin, check=check, capture_output=True, text=True)
 
 
 def sql(texto: str):
@@ -99,7 +88,13 @@ def main() -> int:
         command(["docker", "run", "--rm", "-d", "--name", CONTAINER,
                  "--network", "none", "-e", "POSTGRES_HOST_AUTH_METHOD=trust",
                  "postgres:16-alpine"])
-        wait_for_postgres()
+        # `pg_isready` sozinho responde durante o initdb, quando o entrypoint
+        # ainda mantem um servidor temporario que sera derrubado: aceitar esse
+        # primeiro sinal fazia o `sql()` seguinte morrer com "connection to
+        # server on socket ... No such file or directory" e derrubar o job
+        # inteiro (PRs #1121 e #1125, as duas em arquivos sem relacao com banco).
+        # O helper compartilhado so libera com o marcador de fim do initdb.
+        wait_for_postgres(command, CONTAINER)
         sql(CONTEXTO)
 
         corpo = MIGRATION.read_text(encoding="utf-8")

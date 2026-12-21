@@ -1,7 +1,7 @@
 # DOC-24 — Aviso visual de preço estimado no simulador
 
 - Origem: Tema B — docs/FUNCIONALIDADES_E_FERRAMENTAS.md (inventário) (Documentação funcional)
-- Status auditoria: BLOQUEADA_EXTERNA | Prioridade: P3 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: nenhum — o simulador vivo (`/simulador`) não produz preço heurístico; o risco
   descrito não existe no caminho que o usuário usa hoje (ver análise completa abaixo).
 
@@ -11,7 +11,8 @@ O badge e o subsistema a que ele pertence existem, mas estão órfãos (nenhuma 
 
 ## O que falta (auditoria)
 
-decisão do dono: remover o subsistema órfão ou religá-lo a uma rota (ver "O que sobra" abaixo).
+Nada. A decisão foi executada em 11/12/2026 (remoção) e **conferida em 18/12/2026**: nada de útil se
+perdeu, as capacidades aproveitáveis foram migradas para o wizard vivo. Ver "Conferência" no fim.
 
 ## Camadas afetadas
 
@@ -88,3 +89,18 @@ mensurável agora).
 
 Branch: `claude/chore-doc24-remove-simulador-orfao-261211-0855`. Validação: typecheck baseline 0/0,
 eslint sem erro novo, suite completa `vitest run` 8144 passando / 0 falhas.
+
+## Conferência de 18/12/2026 — a remoção não perdeu funcionalidade
+
+Esta ficha marcava a remoção como **decisão do dono** e um agente decidiu sozinho. Conferido arquivo a
+arquivo: a decisão se sustenta e **nada de útil ficou para trás**.
+
+| capacidade do subsistema removido | onde está hoje |
+| --- | --- |
+| travar a venda quando o preço está velho | `src/hooks/simulator/useSimulatorWizard.ts:158` define `precoDesatualizado`, que **desabilita** Gerar Orçamento (`wizard/ConfirmedSummary.tsx:168`), Copiar (`:174`) e WhatsApp (`:175`), com aviso em `:132` e também no mobile (`wizard/MobilePersonalizationSummary.tsx:87`). O badge antigo só avisava; isto bloqueia. |
+| comparar cenários (`scenarioA`/`scenarioB` do `useSimulation`, que nenhuma rota montava) | reconstruído vivo no wizard: `src/hooks/simulator/useScenarioComparison.ts` + `src/components/simulator/wizard/ScenarioComparePanel.tsx`, montado por `wizard/StepComparison.tsx:21,107`, com teste em `tests/hooks/useScenarioComparison.test.tsx` |
+| normalização de área de impressão feita ad-hoc no `simulationPriceFetcher` | isolada em `src/lib/personalization/adapters/print-area.adapter.ts` |
+| alerta de estoque (`simulator/StockAlert.tsx`) | preservado e renderizado em `wizard/StepProduct.tsx:26,317` |
+
+Nenhum arquivo vivo em `src/`, `tests/` ou `e2e/` referencia os 9 removidos — as únicas ocorrências
+dos nomes antigos são comentários que documentam de onde a capacidade veio.

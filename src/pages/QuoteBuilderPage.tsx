@@ -16,7 +16,7 @@ import {
 import { toast } from "sonner";
 import { format, addDays } from "date-fns";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { QuoteTemplateSelector } from "@/components/quotes/QuoteTemplateSelector";
 import { QuoteAIRecommendationsDialog } from "@/components/quotes/QuoteAIRecommendationsDialog";
 import { SaveAsTemplateButton } from "@/components/quotes/SaveAsTemplateButton";
@@ -31,6 +31,7 @@ import { DraggableQuoteItems } from "@/components/quotes/DraggableQuoteItems";
 import { CommercialConditions } from "@/components/quotes/builder/CommercialConditions";
 import { ValidityPicker } from "@/components/quotes/builder/ValidityPicker";
 import { useQuoteBuilderState } from "@/hooks/useQuoteBuilderState";
+import { quoteShippingCost } from "@/hooks/quotes/quoteHelpers";
 import { useUnsavedChangesGuard } from "@/hooks/useUnsavedChangesGuard";
 import { useScreenDirtyState } from "@/hooks/useScreenDirtyState";
 import { useDescartarRascunhoAoDesmontar } from "@/hooks/useDescartarRascunhoAoDesmontar";
@@ -50,13 +51,75 @@ function isSelectedInfo(value: unknown): value is SelectedCompanyInfo & Selected
 
 type QuoteBuilderState = ReturnType<typeof useQuoteBuilderState>;
 
-function restoreQuoteDraft(state: QuoteBuilderState, data: Record<string, unknown>) {
-  state.setClientId(typeof data.clientId === "string" ? data.clientId : "");
-  state.setValidUntil(typeof data.validUntil === "string" ? data.validUntil : format(addDays(new Date(), 30), "yyyy-MM-dd"));
+/** Campos do rascunho local. Tem que casar com `restoreQuoteDraft` (PR #112). */
+export function montarRascunhoDoOrcamento(state: QuoteBuilderState) {
+  return {
+    clientId: state.clientId,
+    contactId: state.contactId,
+    companyInfo: state.companyInfo,
+    contactInfo: state.contactInfo,
+    validityDays: state.validityDays,
+    validUntil: state.validUntil,
+    discountType: state.discountType,
+    discountValue: state.discountValue,
+    negotiationMarkup: state.negotiationMarkup,
+    notes: state.notes,
+    internalNotes: state.internalNotes,
+    campaignId: state.campaignId,
+    paymentTerms: state.paymentTerms,
+    deliveryMode: state.deliveryMode,
+    deliveryDate: state.deliveryDate,
+    deliveryTime: state.deliveryTime,
+    shippingType: state.shippingType,
+    shippingCost: state.shippingCost,
+    taxesIncluded: state.taxesIncluded,
+    taxesPending: state.taxesPending,
+    items: state.items,
+    tags: state.tags,
+  };
+}
+
+function texto(value: unknown, padrao = ""): string {
+  return typeof value === "string" ? value : padrao;
+}
+
+function numero(value: unknown, padrao = 0): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : padrao;
+}
+
+/**
+ * PR #112: o rascunho guardava 8 campos e restaurava os mesmos 8, mas a tela tem
+ * 22 — contato, empresa, validade em dias, markup de negociação, condição de
+ * pagamento, entrega, frete e impostos ficavam de fora. O toast dizia "Rascunho
+ * restaurado!" do mesmo jeito, então o vendedor reabria achando que tinha tudo e
+ * refazia as condições comerciais sem perceber.
+ */
+export function restoreQuoteDraft(state: QuoteBuilderState, data: Record<string, unknown>) {
+  state.setClientId(texto(data.clientId));
+  state.setContactId(texto(data.contactId));
+  state.setCompanyInfo(isSelectedInfo(data.companyInfo) ? data.companyInfo : null);
+  state.setContactInfo(isSelectedInfo(data.contactInfo) ? data.contactInfo : null);
+  state.setValidityDays(texto(data.validityDays, "7"));
+  state.setValidUntil(texto(data.validUntil, format(addDays(new Date(), 30), "yyyy-MM-dd")));
   state.setDiscountType(data.discountType === "amount" ? "amount" : "percent");
-  state.setDiscountValue(typeof data.discountValue === "number" ? data.discountValue : 0);
-  state.setNotes(typeof data.notes === "string" ? data.notes : "");
-  state.setInternalNotes(typeof data.internalNotes === "string" ? data.internalNotes : "");
+  state.setDiscountValue(numero(data.discountValue));
+  state.setNegotiationMarkup(numero(data.negotiationMarkup));
+  state.setNotes(texto(data.notes));
+  state.setInternalNotes(texto(data.internalNotes));
+  state.setCampaignId(texto(data.campaignId));
+  state.setPaymentTerms(texto(data.paymentTerms));
+  state.setDeliveryMode(data.deliveryMode === "data" ? "data" : "prazo");
+  // O rascunho vai para o localStorage em JSON: a data volta como string ISO.
+  state.setDeliveryDate(
+    typeof data.deliveryDate === "string" && !Number.isNaN(Date.parse(data.deliveryDate))
+      ? new Date(data.deliveryDate)
+      : undefined,
+  );
+  state.setDeliveryTime(texto(data.deliveryTime));
+  state.setShippingType(texto(data.shippingType));
+  state.setShippingCost(numero(data.shippingCost));
+  state.setTaxesIncluded(texto(data.taxesIncluded));
+  state.setTaxesPending(texto(data.taxesPending));
   state.setItems(Array.isArray(data.items) ? data.items as QuoteBuilderState["items"] : []);
   state.setTags(Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === "string") : []);
   toast.success("Rascunho restaurado!");
@@ -98,9 +161,29 @@ function ClientAnalyticsLink({ state }: { state: QuoteBuilderState }) {
   return <a href={`/ferramentas/bi?clientId=${state.companyInfo.id}`} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-2xl border border-dashed border-primary/30 bg-primary/5 p-3 hover:bg-primary/10 hover:border-primary/50 transition-colors"><div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><Sparkles className="h-4 w-4 text-primary" /></div><div className="flex-1 min-w-0"><p className="font-display font-semibold text-sm leading-tight">Inteligência completa deste cliente</p><p className="text-[11px] text-muted-foreground leading-tight mt-0.5">Histórico, afinidade, sazonalidade e tendência do setor</p></div><ExternalLink className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0" /></a>;
 }
 
+/**
+ * Somente leitura das colunas de cliente e de itens era só visual:
+ * `pointer-events-none` barra o mouse e não barra o teclado, então em orçamento
+ * sem permissão de edição o Tab ainda alcançava cliente, contato, condições
+ * comerciais, etiquetas e o botão "Produto", e o vendedor digitava num
+ * formulário que a tela dizia estar travado.
+ *
+ * `<fieldset disabled>` desliga todo controle de formulário descendente pelo
+ * próprio HTML, teclado incluído. `display: contents` mantém o layout
+ * exatamente como estava — o `fieldset` não vira caixa nenhuma. As classes de
+ * aparência continuam no `div` de fora porque `fieldset` não alcança link
+ * (`ClientAnalyticsLink`).
+ *
+ * A coluna de resumo já tratava isso direito, por `readOnly` explícito
+ * (`QuoteSummaryColumn`), e por isso não usa este portão.
+ */
+export function ReadOnlyFieldset({ canEdit, children }: { canEdit: boolean; children: ReactNode }) {
+  return <fieldset disabled={!canEdit} className="contents">{children}</fieldset>;
+}
+
 function QuoteClientColumn({ state }: { state: QuoteBuilderState }) {
   const hasClientError = state.validationErrors.includes("empresa") || state.validationErrors.includes("contato");
-  return <div className={cn("lg:col-span-3", !state.canEdit && "pointer-events-none grayscale-[0.3] opacity-80")}><div className="sticky top-24 space-y-3 overflow-y-auto max-h-[calc(100vh-7rem)] pr-1"><div className={cn("rounded-2xl border bg-card p-4 space-y-4", hasClientError ? "border-destructive/50" : "border-border/50")}><QuoteClientSelector clientId={state.clientId} contactId={state.contactId} onClientChange={state.setClientId} onContactChange={state.setContactId} onClientInfoChange={(info) => state.setCompanyInfo(isSelectedInfo(info) ? info : null)} onContactInfoChange={(info) => state.setContactInfo(isSelectedInfo(info) ? info : null)} /><QuoteClientValidation state={state} /></div><QuoteCampaignField campaignId={state.campaignId} onChange={state.setCampaignId} disabled={!state.canEdit} /><ValidityPicker validityDays={state.validityDays} setValidityDays={state.setValidityDays} setValidUntil={state.setValidUntil} /><CommercialConditions paymentTerms={state.paymentTerms} setPaymentTerms={state.setPaymentTerms} deliveryMode={state.deliveryMode} setDeliveryMode={state.setDeliveryMode} deliveryTime={state.deliveryTime} setDeliveryTime={state.setDeliveryTime} deliveryDate={state.deliveryDate} setDeliveryDate={state.setDeliveryDate} shippingType={state.shippingType} setShippingType={state.setShippingType} shippingCost={state.shippingCost} setShippingCost={state.setShippingCost} taxesIncluded={state.taxesIncluded} setTaxesIncluded={state.setTaxesIncluded} taxesPending={state.taxesPending} setTaxesPending={state.setTaxesPending} validationErrors={state.validationErrors} /><div className="rounded-2xl border border-border/50 bg-card p-4 space-y-3"><h3 className="font-display font-semibold text-sm flex items-center gap-2"><span className="text-primary">🏷️</span>Etiquetas</h3><TagManager tags={state.tags} onChange={state.setTags} /><p className="text-[10px] text-muted-foreground">Etiquetas ajudam a organizar e filtrar orçamentos depois.</p></div><CoachSlot state={state} /><ClientAnalyticsLink state={state} /></div></div>;
+  return <div className={cn("lg:col-span-3", !state.canEdit && "pointer-events-none grayscale-[0.3] opacity-80")}><ReadOnlyFieldset canEdit={state.canEdit}><div className="sticky top-24 space-y-3 overflow-y-auto max-h-[calc(100vh-7rem)] pr-1"><div className={cn("rounded-2xl border bg-card p-4 space-y-4", hasClientError ? "border-destructive/50" : "border-border/50")}><QuoteClientSelector clientId={state.clientId} contactId={state.contactId} onClientChange={state.setClientId} onContactChange={state.setContactId} onClientInfoChange={(info) => state.setCompanyInfo(isSelectedInfo(info) ? info : null)} onContactInfoChange={(info) => state.setContactInfo(isSelectedInfo(info) ? info : null)} /><QuoteClientValidation state={state} /></div><QuoteCampaignField campaignId={state.campaignId} onChange={state.setCampaignId} disabled={!state.canEdit} /><ValidityPicker validityDays={state.validityDays} setValidityDays={state.setValidityDays} setValidUntil={state.setValidUntil} /><CommercialConditions paymentTerms={state.paymentTerms} setPaymentTerms={state.setPaymentTerms} deliveryMode={state.deliveryMode} setDeliveryMode={state.setDeliveryMode} deliveryTime={state.deliveryTime} setDeliveryTime={state.setDeliveryTime} deliveryDate={state.deliveryDate} setDeliveryDate={state.setDeliveryDate} shippingType={state.shippingType} setShippingType={state.setShippingType} shippingCost={state.shippingCost} setShippingCost={state.setShippingCost} taxesIncluded={state.taxesIncluded} setTaxesIncluded={state.setTaxesIncluded} taxesPending={state.taxesPending} setTaxesPending={state.setTaxesPending} validationErrors={state.validationErrors} /><div className="rounded-2xl border border-border/50 bg-card p-4 space-y-3"><h3 className="font-display font-semibold text-sm flex items-center gap-2"><span className="text-primary">🏷️</span>Etiquetas</h3><TagManager tags={state.tags} onChange={state.setTags} /><p className="text-[10px] text-muted-foreground">Etiquetas ajudam a organizar e filtrar orçamentos depois.</p></div><CoachSlot state={state} /><ClientAnalyticsLink state={state} /></div></ReadOnlyFieldset></div>;
 }
 
 function CoachSlot({ state }: { state: QuoteBuilderState }) {
@@ -136,11 +219,11 @@ function QuoteItemsContent({ state }: { state: QuoteBuilderState }) {
 }
 
 function QuoteItemsColumn({ state, onOpenAIRecommendations }: { state: QuoteBuilderState; onOpenAIRecommendations?: () => void }) {
-  return <div className={cn("lg:col-span-5", !state.canEdit && "pointer-events-none grayscale-[0.3] opacity-80")}><div className="sticky top-24 flex flex-col max-h-[calc(100vh-7rem)]"><div className="rounded-2xl border border-border/50 bg-card overflow-hidden flex flex-col flex-1 min-h-0"><div className="flex items-center justify-between p-4 pb-3 shrink-0"><div><h3 className="font-display font-semibold text-sm">Itens do Orçamento</h3><p className="text-xs text-muted-foreground mt-0.5">{state.items.length} item(ns) adicionado(s)</p></div><div className="flex items-center gap-2"><Button size="sm" variant="outline" onClick={() => onOpenAIRecommendations?.()} disabled={!state.canEdit || state.filteredProducts.length === 0} title="Sugestões de produtos geradas por IA a partir do perfil do cliente"><Sparkles className="h-3.5 w-3.5 mr-1.5" />Sugerir</Button><Button size="sm" onClick={() => state.setProductSearchOpen(true)}><Plus className="h-3.5 w-3.5 mr-1.5" />Produto</Button></div></div><div className="flex-1 min-h-0 overflow-y-auto px-4 pb-4"><QuoteItemsContent state={state} /></div></div></div></div>;
+  return <div className={cn("lg:col-span-5", !state.canEdit && "pointer-events-none grayscale-[0.3] opacity-80")}><ReadOnlyFieldset canEdit={state.canEdit}><div className="sticky top-24 flex flex-col max-h-[calc(100vh-7rem)]"><div className="rounded-2xl border border-border/50 bg-card overflow-hidden flex flex-col flex-1 min-h-0"><div className="flex items-center justify-between p-4 pb-3 shrink-0"><div><h3 className="font-display font-semibold text-sm">Itens do Orçamento</h3><p className="text-xs text-muted-foreground mt-0.5">{state.items.length} item(ns) adicionado(s)</p></div><div className="flex items-center gap-2"><Button size="sm" variant="outline" onClick={() => onOpenAIRecommendations?.()} disabled={!state.canEdit || state.filteredProducts.length === 0} title="Sugestões de produtos geradas por IA a partir do perfil do cliente"><Sparkles className="h-3.5 w-3.5 mr-1.5" />Sugerir</Button><Button size="sm" onClick={() => state.setProductSearchOpen(true)}><Plus className="h-3.5 w-3.5 mr-1.5" />Produto</Button></div></div><div className="flex-1 min-h-0 overflow-y-auto px-4 pb-4"><QuoteItemsContent state={state} /></div></div></div></ReadOnlyFieldset></div>;
 }
 
 function QuoteSummaryColumn({ state }: { state: QuoteBuilderState }) {
-  return <QuoteBuilderSummaryColumn readOnly={!state.canEdit} items={state.items} activeItemIndex={state.activeItemIndex} setActiveItemIndex={state.setActiveItemIndex} removeItem={state.removeItem} discountType={state.discountType} setDiscountType={state.setDiscountType} discountValue={state.discountValue} setDiscountValue={state.setDiscountValue} discountAmount={state.discountAmount} total={state.total} isFormValid={state.isFormValid} isDraftValid={state.isDraftValid} validationErrors={state.validationErrors} quotesLoading={state.quotesLoading} isEditMode={state.isEditMode} formatCurrency={state.formatCurrency} calculateItemPersonalizationTotal={state.calculateItemPersonalizationTotal} calculateItemTotal={state.calculateItemTotal} onSave={state.handleSaveQuote} maxDiscountPercent={state.maxDiscountPercent} isDiscountExceeded={state.isDiscountExceeded} negotiationMarkup={state.negotiationMarkup} setNegotiationMarkup={state.setNegotiationMarkup} realSubtotal={state.realSubtotal} realDiscountPercent={state.realDiscountPercent} confirmItemPrice={state.confirmItemPrice} confirmAllStalePrices={state.confirmAllStalePrices} selectedIndexes={state.selectedItemIndexes} onToggleSelection={state.toggleItemSelection} onGroupItems={state.groupItemsIntoKit} onUngroup={state.ungroupItems} onClearSelection={() => state.setSelectedItemIndexes(new Set())} />;
+  return <QuoteBuilderSummaryColumn readOnly={!state.canEdit} items={state.items} activeItemIndex={state.activeItemIndex} setActiveItemIndex={state.setActiveItemIndex} removeItem={state.removeItem} discountType={state.discountType} setDiscountType={state.setDiscountType} discountValue={state.discountValue} setDiscountValue={state.setDiscountValue} discountAmount={state.discountAmount} total={state.total} shippingCost={quoteShippingCost({ shipping_type: state.shippingType, shipping_cost: state.shippingCost })} isFormValid={state.isFormValid} isDraftValid={state.isDraftValid} validationErrors={state.validationErrors} quotesLoading={state.quotesLoading} isEditMode={state.isEditMode} formatCurrency={state.formatCurrency} calculateItemPersonalizationTotal={state.calculateItemPersonalizationTotal} calculateItemTotal={state.calculateItemTotal} onSave={state.handleSaveQuote} maxDiscountPercent={state.maxDiscountPercent} isDiscountExceeded={state.isDiscountExceeded} negotiationMarkup={state.negotiationMarkup} setNegotiationMarkup={state.setNegotiationMarkup} realSubtotal={state.realSubtotal} realDiscountPercent={state.realDiscountPercent} confirmItemPrice={state.confirmItemPrice} confirmAllStalePrices={state.confirmAllStalePrices} selectedIndexes={state.selectedItemIndexes} onToggleSelection={state.toggleItemSelection} onGroupItems={state.groupItemsIntoKit} onUngroup={state.ungroupItems} onClearSelection={() => state.setSelectedItemIndexes(new Set())} />;
 }
 
 /** Só os campos que o seletor consome: o diálogo não precisa do estado inteiro. */
@@ -170,16 +253,7 @@ export default function QuoteBuilderPage() {
   const [aiRecommendationsOpen, setAIRecommendationsOpen] = useState(false);
   // Sair sem salvar descarta também o rascunho local: senão a edição recusada
   // volta sozinha na próxima vez que o orçamento abrir.
-  const dadosDoRascunho = {
-    clientId: state.clientId,
-    validUntil: state.validUntil,
-    discountType: state.discountType,
-    discountValue: state.discountValue,
-    notes: state.notes,
-    internalNotes: state.internalNotes,
-    items: state.items,
-    tags: state.tags,
-  };
+  const dadosDoRascunho = montarRascunhoDoOrcamento(state);
   const descartarRascunhoLocal = useDescartarRascunhoAoDesmontar(() =>
     limparRascunhoDoOrcamento({
       scopeId: state.draftScopeId,

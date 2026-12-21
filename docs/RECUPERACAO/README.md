@@ -75,6 +75,9 @@ sustenta exclusão. Agora cada item tem a justificativa inteira no anexo corresp
 | [`cobertura-refs.md`](cobertura-refs.md) | as 89 branches remotas, uma por uma: onde está o veredito de cada e o que ainda falta nelas |
 | [`handoff-sessao-261202.md`](handoff-sessao-261202.md) | a passagem de bastão de 01–02/12: o que entrou na `main`, o que ficou aberto, as medições que não precisam ser refeitas, as decisões com motivo e as armadilhas de fila |
 | [`evidencias.md`](evidencias.md) | a medição bruta e as refutações, sem corte |
+| [`veredito-41-prs-sem-registro-2026-12-18.md`](veredito-41-prs-sem-registro-2026-12-18.md) | as 41 PRs fechadas sem merge **depois** de 02/12 que não tinham veredito nenhum aqui: 41 de 41 já cobertas na `main`, zero refutada pelo cético — e a armadilha de medir diff contra a `main` de hoje em vez do merge-base |
+| [`veredito-arquivos-apagados-2026-12-18.md`](veredito-arquivos-apagados-2026-12-18.md) | os 42 arquivos de código apagados da `main` por 14 commits mergeados e nunca devolvidos: 1 `PERDA_REAL`, 1 lacuna, 8 que dependem do dono |
+| [`veredito-arquivos-de-prs-fechadas-2026-12-18.md`](veredito-arquivos-de-prs-fechadas-2026-12-18.md) | os 135 arquivos de maior peso entre os 301 criados por 33 PRs fechadas sem merge: 13 `PERDIDO_UTIL`, 6 deles P1 |
 
 ## O que a segunda rodada mudou
 

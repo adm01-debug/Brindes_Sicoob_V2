@@ -605,6 +605,10 @@ const TARGETS = [
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
   },
   {
+    file: "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+    sha256: "30c6bfb1063d87feb9a28409647a14b491d096499d5200d943f4bfdc040e5080",
+  },
+  {
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
     sha256: "93cf53cb660b4529d00116357f7d93dc3867ef6a4ca1b918b1675ed435a883f8",
   },
