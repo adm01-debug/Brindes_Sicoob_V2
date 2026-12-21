@@ -39,7 +39,14 @@ test.describe('P0 — Auth recovery', () => {
     await expectOnRoute(page, '/login');
   });
 
-  test('force-global-logout encerra todas as abas em < 5s', async ({ context }) => {
+  // VAR-156: este caso se chamava "force-global-logout encerra todas as abas
+  // em < 5 s" e provava o contrario — abria uma aba sem sessao e so conferia
+  // o redirect para /login. Nada de logout global era exercitado. O contrato
+  // de seguranca do dialogo (token obrigatorio, corpo por alcance, erro
+  // virando toast) agora esta em
+  // tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx, que roda
+  // sem backend. Aqui fica so o que este job publico consegue provar.
+  test('rota protegida sem sessao redireciona qualquer aba para /login', async ({ context }) => {
     const second = await context.newPage();
     await gotoAndSettle(second, '/produtos');
     await expect(second).toHaveURL(/\/login/, { timeout: 5000 });

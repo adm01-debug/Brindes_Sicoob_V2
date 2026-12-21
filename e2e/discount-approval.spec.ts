@@ -3,6 +3,11 @@ import { gotoAndSettle, waitForRouteIdle } from './helpers/nav';
  * E2E: Discount Approval Workflow — Smoke
  * Verifica que a aba de aprovações dentro de Usuários é protegida
  * e que a unificação de URLs (legacy → tab) funciona.
+ *
+ * A jornada de aprovacao em si (ver o pedido com o limite, aprovar,
+ * rejeitar e filtrar) e coberta em
+ * tests/components/DiscountManagementPanel.var172.test.tsx, com
+ * solicitacoes deterministicas: aqui so se prova a protecao da rota.
  */
 import { test, expect } from '@playwright/test';
 

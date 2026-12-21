@@ -12,7 +12,9 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { rpc: (...args: unknown[]) => rpc(...args), from: (...args: unknown[]) => from(...args) },
 }));
 
-const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+// O hook usa success, warning (reenvio agendado) e error (falha definitiva):
+// mockar so success/error derrubava a fila de reenvio com TypeError.
+const toast = vi.hoisted(() => ({ success: vi.fn(), warning: vi.fn(), error: vi.fn() }));
 vi.mock('sonner', () => ({ toast }));
 
 import { useQuoteCrmSync } from '@/hooks/quotes/useQuoteCrmSync';
@@ -29,6 +31,7 @@ function rpcError(code: string, message: string) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  window.localStorage.removeItem('sicoob:quote-crm-sync-queue');
   maybeSingle.mockResolvedValue({ data: null, error: null });
 });
 
@@ -140,16 +143,39 @@ describe('useQuoteCrmSync', () => {
     expect(onSynced).toHaveBeenCalledTimes(1);
   });
 
-  it('erro: mostra a mensagem traduzida e não recarrega', async () => {
+  it('erro: agenda reenvio automático com aviso (não é falha definitiva) e não recarrega', async () => {
     rpc.mockResolvedValue({ data: null, error: rpcError('42501', 'permission denied for function sync_quote_to_crm') });
     const onSynced = vi.fn();
     const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'sent', onSynced }), { wrapper });
     act(() => result.current.handleSyncCrm());
-    await waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith('Não foi possível sincronizar com o CRM', {
-        description: 'Faça login novamente para sincronizar o orçamento com o CRM.',
-      }),
-    );
+    await waitFor(() => expect(toast.warning).toHaveBeenCalled());
+    const [titulo, opcoes] = toast.warning.mock.calls[0] as [string, { description: string }];
+    expect(titulo).toBe('CRM indisponível — reenvio agendado');
+    expect(opcoes.description).toContain('Faça login novamente para sincronizar o orçamento com o CRM.');
+    expect(toast.error).not.toHaveBeenCalled();
     expect(onSynced).not.toHaveBeenCalled();
+    expect(JSON.parse(window.localStorage.getItem('sicoob:quote-crm-sync-queue') ?? '[]')).toEqual([
+      expect.objectContaining({ quoteId: 'q-1', attempts: 1 }),
+    ]);
+  });
+
+  it('falha definitiva (teto de tentativas): sai da fila e pede reenvio manual', async () => {
+    rpc.mockResolvedValue({ data: null, error: rpcError('XX000', 'crm fora do ar') });
+    window.localStorage.setItem(
+      'sicoob:quote-crm-sync-queue',
+      JSON.stringify([{ quoteId: 'q-1', attempts: 4, lastAttemptAt: Date.now() }]),
+    );
+    const onSynced = vi.fn();
+    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'sent', onSynced }), { wrapper });
+    act(() => result.current.handleSyncCrm());
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith(
+        'Sincronização com o CRM falhou definitivamente',
+        expect.objectContaining({ description: expect.stringContaining('crm fora do ar') }),
+      ),
+    );
+    expect(toast.warning).not.toHaveBeenCalled();
+    expect(onSynced).not.toHaveBeenCalled();
+    expect(JSON.parse(window.localStorage.getItem('sicoob:quote-crm-sync-queue') ?? '[]')).toEqual([]);
   });
 });
