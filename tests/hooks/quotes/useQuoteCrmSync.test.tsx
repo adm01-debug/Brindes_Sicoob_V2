@@ -3,111 +3,130 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
-const invoke = vi.hoisted(() => vi.fn());
+const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { functions: { invoke: (...args: unknown[]) => invoke(...args) } },
+  supabase: { rpc: (...args: unknown[]) => rpc(...args) },
 }));
 
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 vi.mock('sonner', () => ({ toast }));
 
 import { useQuoteCrmSync } from '@/hooks/quotes/useQuoteCrmSync';
-import { fetchQuoteCrmSyncEnabled, syncQuoteToCrm } from '@/services/quoteCrmSync';
+import { isQuoteEligibleForCrmSync, syncQuoteToCrm } from '@/services/quoteCrmSync';
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }
 
-function httpError(status: number, body: unknown) {
-  return { message: 'Edge Function returned a non-2xx status code', context: new Response(JSON.stringify(body), { status }) };
+function rpcError(code: string, message: string) {
+  return { code, message, details: null, hint: null };
 }
-
-type InvokeBody = { body: Record<string, unknown> };
 
 beforeEach(() => {
   vi.clearAllMocks();
 });
 
 describe('serviço quoteCrmSync', () => {
-  it('consulta o status e invoca a edge pelo id do orçamento, sem IDs externos do navegador', async () => {
-    invoke.mockResolvedValueOnce({ data: { success: true, enabled: true }, error: null });
-    await expect(fetchQuoteCrmSyncEnabled()).resolves.toBe(true);
-    expect(invoke).toHaveBeenCalledWith('sync-quote-bitrix', { body: { action: 'status' } });
-
-    invoke.mockResolvedValueOnce({ data: { success: true }, error: null });
-    await syncQuoteToCrm('q-1');
-    expect(invoke).toHaveBeenLastCalledWith('sync-quote-bitrix', { body: { quoteId: 'q-1' } });
+  it('chama a RPC sync_quote_to_crm pelo id do orçamento, sem IDs externos do navegador', async () => {
+    rpc.mockResolvedValueOnce({ data: { deal_id: 'deal-1', created: true }, error: null });
+    await expect(syncQuoteToCrm('q-1')).resolves.toEqual({ deal_id: 'deal-1', created: true });
+    expect(rpc).toHaveBeenCalledWith('sync_quote_to_crm', { p_quote_id: 'q-1' });
   });
 
-  it('traduz a recusa da edge na mensagem pública, com código e status', async () => {
-    invoke.mockResolvedValueOnce({
-      data: null,
-      error: httpError(409, { success: false, error: 'O cliente vinculado ao orçamento não possui ID válido no Bitrix24.', code: 'client_without_bitrix_id' }),
-    });
+  it('reexecução do mesmo orçamento devolve created=false (negócio é único)', async () => {
+    rpc.mockResolvedValueOnce({ data: { deal_id: 'deal-1', created: false }, error: null });
+    await expect(syncQuoteToCrm('q-1')).resolves.toEqual({ deal_id: 'deal-1', created: false });
+  });
+
+  it('traduz a recusa da RPC na mensagem que o vendedor vê, com o código', async () => {
+    rpc.mockResolvedValueOnce({ data: null, error: rpcError('42501', 'permission denied for function sync_quote_to_crm') });
     await expect(syncQuoteToCrm('q-1')).rejects.toMatchObject({
-      message: 'O cliente vinculado ao orçamento não possui ID válido no Bitrix24.',
-      code: 'client_without_bitrix_id',
-      status: 409,
+      message: 'Faça login novamente para sincronizar o orçamento com o CRM.',
+      code: '42501',
+      name: 'QuoteCrmSyncError',
     });
   });
 
-  it('sem corpo legível usa mensagem genérica; sem resposta HTTP, mensagem de rede', async () => {
-    invoke.mockResolvedValueOnce({ data: null, error: { context: new Response('<html>', { status: 502 }) } });
-    await expect(syncQuoteToCrm('q-1')).rejects.toMatchObject({ status: 502, message: 'Não foi possível sincronizar este orçamento com o CRM.' });
-    invoke.mockResolvedValueOnce({ data: null, error: new Error('rede') });
-    await expect(syncQuoteToCrm('q-1')).rejects.toMatchObject({ message: 'Não foi possível falar com o servidor. Tente novamente.' });
+  it.each([
+    ['P0002', 'Orçamento não encontrado.'],
+    ['P0001', 'Sincronize apenas orçamentos enviados ou aprovados.'],
+    ['22023', 'Sincronize apenas orçamentos enviados ou aprovados.'],
+  ])('sem mensagem legível (%s) usa a tradução do código', async (code, message) => {
+    rpc.mockResolvedValueOnce({ data: null, error: rpcError(code, '   ') });
+    await expect(syncQuoteToCrm('q-1')).rejects.toMatchObject({ message, code });
   });
 
-  it('não aceita sucesso sem success:true', async () => {
-    invoke.mockResolvedValueOnce({ data: {}, error: null });
+  it('mostra a mensagem do banco quando ela existe', async () => {
+    rpc.mockResolvedValueOnce({ data: null, error: rpcError('P0001', 'Orçamento recusado pelo cliente não entra no CRM.') });
+    await expect(syncQuoteToCrm('q-1')).rejects.toMatchObject({ message: 'Orçamento recusado pelo cliente não entra no CRM.' });
+  });
+
+  it('código desconhecido sem mensagem cai na mensagem genérica', async () => {
+    rpc.mockResolvedValueOnce({ data: null, error: rpcError('XX000', '') });
+    await expect(syncQuoteToCrm('q-1')).rejects.toMatchObject({ message: 'Não foi possível sincronizar este orçamento com o CRM.' });
+  });
+
+  it('não aceita resultado sem deal_id', async () => {
+    rpc.mockResolvedValueOnce({ data: {}, error: null });
     await expect(syncQuoteToCrm('q-1')).rejects.toThrow('O CRM não confirmou a sincronização.');
+  });
+
+  it('elegibilidade espelha os status aceitos pela RPC', () => {
+    for (const status of ['sent', 'viewed', 'approved', 'approved_singular']) expect(isQuoteEligibleForCrmSync(status)).toBe(true);
+    for (const status of ['draft', 'rejected', 'expired', null, undefined]) expect(isQuoteEligibleForCrmSync(status)).toBe(false);
   });
 });
 
 describe('useQuoteCrmSync', () => {
-  it('orçamento rascunho: não consulta a edge e não mostra o botão', () => {
+  it('orçamento rascunho: não mostra o botão nem chama a RPC', () => {
     const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'draft', onSynced: vi.fn() }), { wrapper });
     expect(result.current.canSyncCrm).toBe(false);
-    expect(invoke).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalled();
   });
 
-  it('integração desligada no servidor: botão oculto', async () => {
-    invoke.mockResolvedValue({ data: { success: true, enabled: false }, error: null });
-    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'sent', onSynced: vi.fn() }), { wrapper });
-    await waitFor(() => expect(invoke).toHaveBeenCalledTimes(1));
+  it('sem id do orçamento: botão oculto', () => {
+    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: undefined, status: 'sent', onSynced: vi.fn() }), { wrapper });
     expect(result.current.canSyncCrm).toBe(false);
   });
 
-  it('sucesso: avisa e recarrega o orçamento', async () => {
+  it('sucesso ao criar: avisa, recarrega o orçamento e invalida a lista de negócios', async () => {
+    rpc.mockResolvedValue({ data: { deal_id: 'deal-1', created: true }, error: null });
     const onSynced = vi.fn();
-    invoke.mockImplementation(async (_name: string, { body }: InvokeBody) => {
-      if (body.action === 'status') return { data: { success: true, enabled: true }, error: null };
-      return { data: { success: true }, error: null };
-    });
-    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'approved', onSynced }), { wrapper });
-    await waitFor(() => expect(result.current.canSyncCrm).toBe(true));
+    const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
+    const invalidate = vi.spyOn(client, 'invalidateQueries');
+    const localWrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+
+    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'approved', onSynced }), { wrapper: localWrapper });
+    expect(result.current.canSyncCrm).toBe(true);
 
     act(() => result.current.handleSyncCrm());
     await waitFor(() => expect(onSynced).toHaveBeenCalledTimes(1));
-    expect(invoke).toHaveBeenLastCalledWith('sync-quote-bitrix', { body: { quoteId: 'q-1' } });
-    expect(toast.success).toHaveBeenCalledWith('Orçamento sincronizado com o CRM');
+    expect(rpc).toHaveBeenCalledWith('sync_quote_to_crm', { p_quote_id: 'q-1' });
+    expect(toast.success).toHaveBeenCalledWith('Orçamento enviado ao CRM');
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['crm-deals'] });
     await waitFor(() => expect(result.current.isSyncingCrm).toBe(false));
   });
 
-  it('erro: mostra a mensagem da edge e não recarrega', async () => {
+  it('sucesso ao atualizar: avisa que o negócio foi atualizado', async () => {
+    rpc.mockResolvedValue({ data: { deal_id: 'deal-1', created: false }, error: null });
     const onSynced = vi.fn();
-    invoke.mockImplementation(async (_name: string, { body }: InvokeBody) => {
-      if (body.action === 'status') return { data: { success: true, enabled: true }, error: null };
-      return { data: null, error: httpError(429, { success: false, error: 'Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo.', code: 'rate_limited' }) };
-    });
     const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'sent', onSynced }), { wrapper });
-    await waitFor(() => expect(result.current.canSyncCrm).toBe(true));
-
     act(() => result.current.handleSyncCrm());
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Não foi possível sincronizar com o CRM', {
-      description: 'Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo.',
-    }));
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Negócio do CRM atualizado'));
+    expect(onSynced).toHaveBeenCalledTimes(1);
+  });
+
+  it('erro: mostra a mensagem traduzida e não recarrega', async () => {
+    rpc.mockResolvedValue({ data: null, error: rpcError('42501', 'permission denied for function sync_quote_to_crm') });
+    const onSynced = vi.fn();
+    const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'sent', onSynced }), { wrapper });
+    act(() => result.current.handleSyncCrm());
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith('Não foi possível sincronizar com o CRM', {
+        description: 'Faça login novamente para sincronizar o orçamento com o CRM.',
+      }),
+    );
     expect(onSynced).not.toHaveBeenCalled();
   });
 });

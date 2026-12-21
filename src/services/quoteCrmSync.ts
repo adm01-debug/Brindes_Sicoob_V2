@@ -27,18 +27,23 @@ export interface QuoteCrmSyncResult {
   created: boolean;
 }
 
+/** Mensagem padrão por código de erro da RPC `sync_quote_to_crm`. */
+const FALLBACK_BY_CODE: Record<string, string> = {
+  P0002: 'Orçamento não encontrado.',
+  '42501': 'Você não tem permissão para sincronizar este orçamento com o CRM.',
+  P0001: 'Sincronize apenas orçamentos enviados ou aprovados.',
+  '22023': 'Sincronize apenas orçamentos enviados ou aprovados.',
+};
+
 /** Traduz o erro da RPC nas mensagens que o vendedor vê. */
 function readRpcFailure(error: { code?: string | null; message?: string | null }): QuoteCrmSyncError {
   const message = (error.message ?? '').trim();
-  if (error.code === 'P0002') return new QuoteCrmSyncError(message || 'Orçamento não encontrado.', error.code);
-  if (error.code === '42501') return new QuoteCrmSyncError(message || 'Você não tem permissão para sincronizar este orçamento com o CRM.', error.code);
-  if (error.code === 'P0001' || error.code === '22023') {
-    return new QuoteCrmSyncError(message || 'Sincronize apenas orçamentos enviados ou aprovados.', error.code);
-  }
+  const code = error.code ?? null;
   if (/permission denied for (function|table)/i.test(message)) {
-    return new QuoteCrmSyncError('Faça login novamente para sincronizar o orçamento com o CRM.', error.code ?? null);
+    return new QuoteCrmSyncError('Faça login novamente para sincronizar o orçamento com o CRM.', code);
   }
-  return new QuoteCrmSyncError('Não foi possível sincronizar este orçamento com o CRM.', error.code ?? null);
+  const fallback = (code && FALLBACK_BY_CODE[code]) || 'Não foi possível sincronizar este orçamento com o CRM.';
+  return new QuoteCrmSyncError(message || fallback, code);
 }
 
 export async function syncQuoteToCrm(quoteId: string): Promise<QuoteCrmSyncResult> {
