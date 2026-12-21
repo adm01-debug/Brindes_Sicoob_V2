@@ -33,17 +33,17 @@ Medir sempre contra o **merge-base** da PR. O caso concreto esta registrado em
 | --- | --- | --- | --- |
 | `src/components/navigation/NavigationBlockerBridge.tsx` | #119 (= #308, #318) | P1 | **resolvido** pela PR #1121 (listener de `beforeunload` no `GlobalExitGuard`) |
 | `tests/hooks/useFavoriteListsQueryKeys.test.ts` | 112 | P1 | **resolvido** (cache de favoritos por usuario) |
-| `tests/hooks/useQuoteInitialization.mapping.test.ts` | 112 | P1 | em aberto |
+| `tests/hooks/useQuoteInitialization.mapping.test.ts` | 112 | P1 | **resolvido** (mapeamento de local/notas e custo de manuseio + teste) |
 | `tests/hooks/useQuoteInitialization.reset.test.ts` | 112 | P1 | **resolvido** (reset ao trocar de orcamento) |
-| `tests/pages/QuoteBuilderPage.behavior.test.tsx` | 112 | P1 | em aberto |
-| `tests/pages/useQuoteViewData.loading.test.tsx` | 119 | P1 | em aberto |
-| `scripts/qa/simular-cotas-ia.py` | 112 | P2 | em aberto |
-| `supabase/migrations/20261029102059_block_inactive_quote_status_retries.sql` | 157 | P2 | em aberto |
-| `tests/components/inventory/ProductRiskDetail.loading.test.ts` | 112 | P2 | em aberto |
-| `tests/e2e/auth-role-contract.test.ts` | #178 | P2 | em aberto |
-| `tests/pages/ClientsPage.pagination.test.tsx` | 112 | P2 | em aberto |
-| `tests/pages/kit-builder/useKitProductParam.test.ts` | 119 | P2 | em aberto |
-| `tests/stores/useNavigationStore.history.test.ts` | 119 | P2 | em aberto |
+| `tests/pages/QuoteBuilderPage.behavior.test.tsx` | 112 | P1 | **resolvido** (coberto na main por `quote-builder-rascunho-completo.test.ts` e `quote-builder-somente-leitura.test.tsx`) |
+| `tests/pages/useQuoteViewData.loading.test.tsx` | 119 | P1 | **resolvido** (`quoteLoadError`/`retryQuoteLoad` + tela `QuoteLoadError` + teste) |
+| `scripts/qa/simular-cotas-ia.py` | 112 | P2 | **resolvido** (script recuperado e registrado no bloco de simuladores do CI) |
+| `supabase/migrations/20261029102059_block_inactive_quote_status_retries.sql` | 157 | P2 | **resolvido** na main por `20261030210000_require_active_actor_for_quote_status_retry.sql` (wrapper exige ator ativo antes do núcleo, que é inacessível por REVOKE) |
+| `tests/components/inventory/ProductRiskDetail.loading.test.ts` | 112 | P2 | **resolvido** (`shouldShowProductRiskLoading` + teste) |
+| `tests/e2e/auth-role-contract.test.ts` | #178 | P2 | **resolvido** (contrato de credenciais por papel + teste) |
+| `tests/pages/ClientsPage.pagination.test.tsx` | 112 | P2 | **resolvido** (coberto pela PR #1130) |
+| `tests/pages/kit-builder/useKitProductParam.test.ts` | 119 | P2 | **resolvido** (`useKitProductParam` extraído e testado) |
+| `tests/stores/useNavigationStore.history.test.ts` | 119 | P2 | **resolvido** (histórico do store de navegação + teste) |
 
 ## Veredito arquivo por arquivo
 
