@@ -3011,7 +3011,8 @@ export type Database = {
           value?: number
         }
         Relationships: []
-      }      custom_kits: {
+      }
+      custom_kits: {
         Row: {
           box_data: Json | null
           box_price: number
@@ -9595,7 +9596,8 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
-      }      seller_cart_items: {
+      }
+      seller_cart_items: {
         Row: {
           cart_id: string
           color_hex: string | null
