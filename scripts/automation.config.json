@@ -1761,6 +1761,14 @@
       "manual": ["node", "scripts/db/check-dr-claims.mjs"],
       "triggers": ["manual"],
       "reason": "Prova das alegacoes de recuperacao (QA-66) executada a mao contra SUPABASE_DB_URL; precisa do banco real, entao nao roda em CI."
+    },
+    {
+      "id": "legacy-simular-cotas-ia",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-cotas-ia.py"],
+      "manual": ["python3", "scripts/qa/simular-cotas-ia.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador de cotas de IA por papel e isolamento do ator; roda no job transacoes de .github/workflows/ci.yml e manualmente em PostgreSQL 16 descartavel."
     }
   ],
   "ci": [
