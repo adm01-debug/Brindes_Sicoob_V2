@@ -1062,7 +1062,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
-    sha256: "0c055907486b5b3d5849de6c4c21cb7d9785500129b38e2768e2132ad072f945",
+    sha256: "32f775704c6e095bfcd2f9764299425d4d159b9b7b9341a4e850229a46efc84e",
   },
   {
     file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",

@@ -50,14 +50,33 @@ export interface CrmDealUpsert {
 const SELECTED_COLUMNS =
   'id, quote_id, title, company_name, value, currency, stage, close_date, comments, seller_email, seller_color, products, created_at, updated_at';
 
-export async function listCrmDeals(limit = 50): Promise<CrmDeal[]> {
-  const { data, error } = await supabase
-    .from('crm_deals')
-    .select(SELECTED_COLUMNS)
-    .order('created_at', { ascending: false })
-    .limit(limit);
-  if (error) throw new Error(error.message);
-  return (data ?? []) as unknown as CrmDeal[];
+/** Tamanho de cada página lida do PostgREST (o teto do próprio Supabase é 1.000 linhas por resposta). */
+export const CRM_DEALS_PAGE_SIZE = 500;
+/** Limite de linhas reunidas antes de falhar explicitamente, em vez de exibir uma lista truncada em silêncio. */
+export const CRM_DEALS_MAX_ROWS = 10_000;
+
+/**
+ * Lista os negócios do CRM nativo percorrendo todas as páginas, ordenados de forma estável
+ * (`created_at desc, id desc`). Antes devolvia no máximo 50 linhas e sumia com o resto da base.
+ */
+export async function listCrmDeals(pageSize = CRM_DEALS_PAGE_SIZE): Promise<CrmDeal[]> {
+  const size = Math.min(Math.max(Math.trunc(pageSize), 1), 1000);
+  const deals: CrmDeal[] = [];
+  for (let from = 0; ; from += size) {
+    if (deals.length >= CRM_DEALS_MAX_ROWS) {
+      throw new Error(`A lista de negócios do CRM excede ${CRM_DEALS_MAX_ROWS} registros e não pode ser exibida completa.`);
+    }
+    const { data, error } = await supabase
+      .from('crm_deals')
+      .select(SELECTED_COLUMNS)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range(from, from + size - 1);
+    if (error) throw new Error(error.message);
+    const page = (data ?? []) as unknown as CrmDeal[];
+    deals.push(...page);
+    if (page.length < size) return deals;
+  }
 }
 
 export async function createCrmDeal(payload: CrmDealUpsert): Promise<{ id: string }> {

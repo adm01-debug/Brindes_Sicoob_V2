@@ -18,4 +18,10 @@ describe('QuoteCrmBadge', () => {
     render(<QuoteCrmBadge quote={{ synced_to_bitrix: true, bitrix_quote_id: null }} />);
     expect(screen.getByText('No CRM')).toBeTruthy();
   });
+
+  it('vínculo nativo em crm_deals aparece mesmo com as colunas legadas vazias', () => {
+    render(<QuoteCrmBadge quote={{ synced_to_bitrix: false, bitrix_quote_id: null }} crmDealId="abcdef12-3456-7890-abcd-ef1234567890" />);
+    expect(screen.getByText('No CRM #abcdef12')).toBeTruthy();
+    expect(screen.getByTitle('Orçamento já enviado ao CRM')).toBeTruthy();
+  });
 });

@@ -174,8 +174,11 @@ describe('sync_quote_to_crm: RPC do orçamento → negócio', () => {
     expect(RPC).toMatch(/NOT IN \('sent', 'viewed', 'approved', 'approved_singular'\)/);
   });
 
-  it('é idempotente por quote_id e registra a trilha em quote_history', () => {
-    expect(RPC).toMatch(/FROM public\.crm_deals d[\s\S]*?WHERE d\.quote_id = p_quote_id[\s\S]*?FOR UPDATE/);
+  it('é idempotente por quote_id e registra a trilha em quote_history só quando há mudança', () => {
+    expect(RPC).toMatch(/INSERT INTO public\.crm_deals AS d \(/);
+    expect(RPC).toMatch(/ON CONFLICT \(quote_id\) DO UPDATE SET/);
+    expect(RPC).toMatch(/WHERE d\.id = v_deal_id/);
+    expect(RPC).toMatch(/IF v_created[\s\S]*?IS DISTINCT FROM v_snapshot ->> 'title'/);
     expect(RPC).toMatch(/INSERT INTO public\.quote_history/);
     expect(RPC).toMatch(/'crm_sync_success'/);
     expect(RPC).toMatch(/RETURN jsonb_build_object\('deal_id', v_deal\.id, 'created', v_created\)/);

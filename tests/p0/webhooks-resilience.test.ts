@@ -33,7 +33,8 @@ describe("P0 — webhooks resilientes", () => {
 
     expectContract(migration, [
       "CREATE OR REPLACE FUNCTION public.sync_quote_to_crm(p_quote_id uuid)",
-      "INSERT INTO public.crm_deals (",
+      "INSERT INTO public.crm_deals AS d (",
+      "ON CONFLICT (quote_id) DO UPDATE SET",
       "'channel', 'crm_nativo'",
       "GRANT EXECUTE ON FUNCTION public.sync_quote_to_crm(uuid) TO authenticated, service_role",
     ]);
