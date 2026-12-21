@@ -843,15 +843,18 @@ describe("StatsPopover rendering", () => {
 describe("FavoritesStore — localStorage edge cases", () => {
   beforeEach(() => { vi.restoreAllMocks(); });
 
-  it("handles corrupted localStorage gracefully", () => {
-    const spy = vi.spyOn(Storage.prototype, "getItem").mockReturnValue("not-json{{{");
-    try {
-      const stored = localStorage.getItem("product-favorites");
-      JSON.parse(stored!);
-    } catch {
-      expect(true).toBe(true);
-    }
-    spy.mockRestore();
+  it("handles corrupted localStorage gracefully", async () => {
+    // QA-18: antes o teste so provava que o proprio try/catch dele funcionava.
+    // Agora a store real e recarregada sobre o valor corrompido e precisa
+    // subir vazia, sem lancar.
+    vi.resetModules();
+    const stored = "not-json{{{";
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation((key: string) =>
+      key === "product-favorites" ? stored : null,
+    );
+    const { useFavoritesStore } = await import("@/stores/useFavoritesStore");
+    expect(useFavoritesStore.getState().favorites).toEqual([]);
+    expect(useFavoritesStore.getState().isLoaded).toBe(true);
   });
 
   it("handles localStorage quota exceeded", () => {
