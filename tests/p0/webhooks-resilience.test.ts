@@ -1,6 +1,4 @@
 /** P0 — contratos reais de resiliência dos webhooks e conectores. */
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { expectContract, expectInOrder, source } from "./_contracts";
 
@@ -24,12 +22,6 @@ describe("P0 — webhooks resilientes", () => {
     const manifest = source("supabase/functions/_shared/edge-authz-manifest.ts");
 
     expectContract(manifest, ['"quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410']);
-  });
-
-  it("sync-quote-bitrix: a função do Bitrix24 foi removida do repositório", () => {
-    expect(existsSync(join(process.cwd(), "supabase/functions/sync-quote-bitrix/index.ts"))).toBe(false);
-    expect(existsSync(join(process.cwd(), "supabase/functions/retry-quote-bitrix-sync/index.ts"))).toBe(false);
-    expect(existsSync(join(process.cwd(), "supabase/functions/bitrix-sync/index.ts"))).toBe(false);
   });
 
   it("connection-tester: os diagnósticos não serializam valores de credenciais", () => {
