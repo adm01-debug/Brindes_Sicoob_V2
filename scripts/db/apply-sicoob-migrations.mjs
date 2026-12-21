@@ -609,6 +609,10 @@ const TARGETS = [
     sha256: "30c6bfb1063d87feb9a28409647a14b491d096499d5200d943f4bfdc040e5080",
   },
   {
+    file: "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
+    sha256: "ac8974f2cd0fc4ae19dc482840f2dc873d4921f3c64c49c588d025d2e653f336",
+  },
+  {
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
     sha256: "93cf53cb660b4529d00116357f7d93dc3867ef6a4ca1b918b1675ed435a883f8",
   },
