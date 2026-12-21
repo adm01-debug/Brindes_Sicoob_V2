@@ -63,6 +63,10 @@ function MissingQuote({ navigate }: { navigate: NavigateFunction }) {
   return <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in"><div className="text-center py-12"><FileText className="h-16 w-16 mx-auto text-muted-foreground mb-4" /><h2 className="font-display text-xl font-semibold">Orçamento não encontrado</h2><p className="text-muted-foreground mt-2">O orçamento solicitado não existe ou foi removido.</p><Button variant="outline" className="mt-4" onClick={() => navigate("/orcamentos")}><ArrowLeft className="h-4 w-4 mr-2" /> Voltar para Orçamentos</Button></div></div>;
 }
 
+function QuoteLoadError({ message, onRetry, navigate }: { message: string; onRetry: () => void; navigate: NavigateFunction }) {
+  return <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in"><div role="alert" className="text-center py-12"><FileText className="h-16 w-16 mx-auto text-destructive mb-4" /><h2 className="font-display text-xl font-semibold">Não foi possível carregar o orçamento</h2><p className="text-muted-foreground mt-2">{message}</p><div className="mt-4 flex items-center justify-center gap-2"><Button className="gap-2" onClick={onRetry}><RefreshCw className="h-4 w-4" /> Tentar novamente</Button><Button variant="outline" onClick={() => navigate("/orcamentos")}><ArrowLeft className="h-4 w-4 mr-2" /> Voltar para Orçamentos</Button></div></div></div>;
+}
+
 async function cancelSync(state: QuoteViewState, quote: Quote) {
   if (!quote.id) return;
   try {
@@ -195,6 +199,7 @@ export default function QuoteViewPage() {
     void registrarAcessoOrcamento(id, "viewed", { quote_number: quoteNumber });
   }, [id, quoteNumber]);
   if (state.isLoadingQuote) return <LoadingQuote />;
+  if (state.quoteLoadError) return <QuoteLoadError message={state.quoteLoadError} onRetry={() => { void state.retryQuoteLoad(); }} navigate={navigate} />;
   if (!state.quote) return <MissingQuote navigate={navigate} />;
   const quoteId = id || state.quote.id;
   if (!quoteId) return <MissingQuote navigate={navigate} />;

@@ -183,14 +183,23 @@ function PriceChangesNotice({ count }: { count: number }) {
   return <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground"><DollarSign className="h-3 w-3" />{count === 1 ? '1 alteração' : `${count} alterações`} de preço nos últimos 30 dias</div>;
 }
 
+/**
+ * O painel só mostra métricas finais depois que todas as fontes terminam:
+ * uma fonte lenta (velocidade ou inteligência) não pode aparecer como zero
+ * ao lado do histórico já carregado.
+ */
+export function shouldShowProductRiskLoading(sources: boolean[]): boolean {
+  return sources.some(Boolean);
+}
+
 export function ProductRiskDetail({ productId, productName }: ProductRiskDetailProps) {
   const navigate = useNavigate();
   const [period, setPeriod] = useState<string>('30');
   const [chartExpanded, setChartExpanded] = useState(false);
   const days = Number(period);
-  const { data: summaries, isLoading, error: summaryError, refetch: refetchSummary } = useStockDailySummary(productId, days);
-  const { data: velocity, error: velocityError, refetch: refetchVelocity } = useStockVelocity(productId);
-  const { data: intelligence, error: intelligenceError, refetch: refetchIntelligence } = useProductIntelligenceData(productId);
+  const { data: summaries, isLoading: isLoadingSummary, error: summaryError, refetch: refetchSummary } = useStockDailySummary(productId, days);
+  const { data: velocity, isLoading: isLoadingVelocity, error: velocityError, refetch: refetchVelocity } = useStockVelocity(productId);
+  const { data: intelligence, isLoading: isLoadingIntelligence, error: intelligenceError, refetch: refetchIntelligence } = useProductIntelligenceData(productId);
   const hasData = Boolean(summaries?.length);
   const hasError = [summaryError, velocityError, intelligenceError].some(Boolean);
   const semHistorico = !hasData && !hasError;
@@ -199,7 +208,7 @@ export function ProductRiskDetail({ productId, productName }: ProductRiskDetailP
   const bestVelocity = selectBestVelocity(velocity);
   const flags = useMemo(() => deriveFlags(effectiveIntelligence), [effectiveIntelligence]);
   const handleRetry = () => { void refetchSummary(); void refetchVelocity(); void refetchIntelligence(); };
-  if (isLoading) return <RiskLoading />;
+  if (shouldShowProductRiskLoading([isLoadingSummary, isLoadingVelocity, isLoadingIntelligence])) return <RiskLoading />;
   if (hasError && !hasData) return <RiskError onRetry={handleRetry} />;
   if (semHistorico) return <RiskSemHistorico onRetry={handleRetry} />;
   const priceChanges = safePriceChanges(bestVelocity);
