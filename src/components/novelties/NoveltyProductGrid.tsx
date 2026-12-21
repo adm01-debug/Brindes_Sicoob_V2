@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -178,7 +178,7 @@ interface LoadingIndicatorProps {
   readonly progress: boolean;
 }
 
-function LoadingIndicator({ isLoading, progress }: LoadingIndicatorProps) {
+function LoadingIndicator({ progress }: LoadingIndicatorProps) {
   return (
     <AnimatePresence>
       {progress && (

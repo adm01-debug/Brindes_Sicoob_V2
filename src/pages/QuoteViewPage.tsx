@@ -123,14 +123,24 @@ function runNextAction(state: QuoteViewState, action: string) {
   if (action === "view_history") (document.querySelector('[aria-label="Mais opções"]') as HTMLElement | null)?.click();
 }
 
+function approvalReadFailure(readFailed: boolean | undefined, quote: Quote, approval: DiscountApprovalRequest | null): boolean {
+  return Boolean(readFailed) && !approval && quote.status === "pending_approval";
+}
+
+function DiscountApprovalReadFailureBanner() {
+  return <div className="rounded-xl border border-destructive/40 bg-destructive/[0.06] px-4 py-3 flex items-center gap-3 print:hidden" role="alert"><div className="p-2 rounded-lg bg-destructive/15 shrink-0"><Shield className="h-5 w-5 text-destructive" /></div><div className="flex-1"><p className="font-semibold text-sm text-destructive">Não foi possível ler a solicitação de desconto</p><p className="text-xs text-muted-foreground mt-0.5">O orçamento está aguardando aprovação, mas o detalhe da solicitação não carregou. Recarregue a página para tentar de novo.</p></div><Badge variant="destructive" className="gap-1 shrink-0"><Shield className="h-3 w-3" /> Falha</Badge></div>;
+}
+
 function DiscountApprovalBanner({ quote, approval, onResponded, readFailed }: { quote: Quote; approval: DiscountApprovalRequest | null; onResponded?: () => void; readFailed?: boolean }) {
   // FE-499: quem tem alcada responde aqui mesmo. Antes so a fila /admin/usuarios?tab=discounts
   // tinha os botoes, embora a RPC autorize gestor e supervisor do escopo.
   const canRespond = useCanRespondDiscountApproval();
+  // VAR-185: leitura que falhou nao pode virar "sem solicitacao".
+  if (approvalReadFailure(readFailed, quote, approval)) return <DiscountApprovalReadFailureBanner />;
   if (quote.status !== "pending_approval") return null;
   if (readFailed && !approval) {
     // VAR-185: leitura falhou — dizer isso em vez de fingir que nao ha solicitação.
-    return <div className="rounded-xl border border-destructive/40 bg-destructive/[0.06] px-4 py-3 flex items-center gap-3 print:hidden" role="alert"><div className="p-2 rounded-lg bg-destructive/15 shrink-0"><Shield className="h-5 w-5 text-destructive" /></div><div className="flex-1"><p className="font-semibold text-sm text-destructive">Não foi possível ler a solicitação de desconto</p><p className="text-xs text-muted-foreground mt-0.5">O orçamento está aguardando aprovação, mas o detalhe da solicitação não carregou. Recarregue a página para tentar de novo.</p></div><Badge variant="destructive" className="gap-1 shrink-0"><Shield className="h-3 w-3" /> Falha</Badge></div>;
+    return <DiscountApprovalReadFailureBanner />;
   }
   const pendente = approval?.status === "pending";
   const description = approval ? `Desconto de ${approval.requested_discount_percent}% solicitado (limite: ${approval.max_allowed_percent}%). ${canRespond && pendente ? "Aprove ou reprove abaixo." : "Aguardando decisão do administrador."}` : "Este orçamento está aguardando a aprovação do administrador para o desconto aplicado.";
@@ -179,7 +189,7 @@ function QuotePresentation({ state, quote }: { state: QuoteViewState; quote: Quo
 }
 
 function LoadedQuote({ state, quote, quoteId, navigate, approval, approvalReadFailed }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction; approval: DiscountApprovalRequest | null; approvalReadFailed?: boolean }) {
-  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={aguardandoAprovacaoSingular(quote) ? undefined : state.handleSendToClient} isSyncing={state.isSyncing} onSyncCrm={state.canSyncCrm ? state.handleSyncCrm : undefined} isSyncingCrm={state.isSyncingCrm} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
+  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} approvalReadFailed={approvalReadFailed} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={aguardandoAprovacaoSingular(quote) ? undefined : state.handleSendToClient} isSyncing={state.isSyncing} onSyncCrm={state.canSyncCrm ? state.handleSyncCrm : undefined} isSyncingCrm={state.isSyncingCrm} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
 }
 
 export default function QuoteViewPage() {
