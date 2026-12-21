@@ -214,14 +214,6 @@ Uso e tamanho em `stats.md`.
 | public.audit_log | idx_audit_log_created_at | btree | created_at | não | sim |  |
 | public.audit_log | idx_audit_log_entity | btree | entity_type, entity_id | não | sim |  |
 | public.audit_log | idx_audit_log_user_id | btree | user_id | não | sim |  |
-| public.bitrix_clients | bitrix_clients_bitrix_id_key | btree | bitrix_id | sim | sim |  |
-| public.bitrix_clients | bitrix_clients_pkey | btree | id | sim | sim |  |
-| public.bitrix_deals | bitrix_deals_bitrix_id_key | btree | bitrix_id | sim | sim |  |
-| public.bitrix_deals | bitrix_deals_client_idx | btree | bitrix_client_id | não | sim |  |
-| public.bitrix_deals | bitrix_deals_pkey | btree | id | sim | sim |  |
-| public.bitrix_sync_logs | bitrix_sync_logs_pkey | btree | id | sim | sim |  |
-| public.bitrix_sync_logs | bitrix_sync_logs_started_idx | btree | started_at | não | sim |  |
-| public.bitrix_sync_logs | idx_bitrix_sync_logs_synced_by | btree | synced_by | não | sim |  |
 | public.blog_posts | blog_posts_pkey | btree | id | sim | sim |  |
 | public.blog_posts | blog_posts_slug_key | btree | slug | sim | sim |  |
 | public.blog_posts | idx_fk_blog_posts_author_id_fkey | btree | author_id | não | sim |  |
@@ -293,6 +285,10 @@ Uso e tamanho em `stats.md`.
 | public.coupon_redemptions | coupon_redemptions_pkey | btree | id | sim | sim |  |
 | public.coupons | coupons_code_key | btree | code | sim | sim |  |
 | public.coupons | coupons_pkey | btree | id | sim | sim |  |
+| public.crm_deals | crm_deals_pkey | btree | id | sim | sim |  |
+| public.crm_deals | crm_deals_quote_id_key | btree | quote_id | sim | sim |  |
+| public.crm_deals | idx_crm_deals_created_at | btree | created_at | não | sim |  |
+| public.crm_deals | idx_crm_deals_seller_user | btree | seller_user_id | não | sim | `(seller_user_id IS NOT NULL)` |
 | public.custom_kits | custom_kits_pkey | btree | id | sim | sim |  |
 | public.custom_kits | idx_custom_kits_one_pinned_per_user | btree | user_id | sim | sim | `is_pinned` |
 | public.custom_kits | idx_custom_kits_tag | btree | tag | não | sim |  |
@@ -718,7 +714,6 @@ Uso e tamanho em `stats.md`.
 | public.quotes | idx_fk_quotes_consolidation_id_fkey | btree | consolidation_id | não | sim |  |
 | public.quotes | idx_fk_quotes_pa_id_fkey | btree | pa_id | não | sim |  |
 | public.quotes | idx_fk_quotes_singular_id_fkey | btree | singular_id | não | sim |  |
-| public.quotes | idx_quotes_bitrix_sync_retry | btree | bitrix_sync_next_retry_at | não | sim | `((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))` |
 | public.quotes | idx_quotes_created_at | btree | created_at | não | sim |  |
 | public.quotes | idx_quotes_one_latest_version_per_family | btree |  | sim | sim | `(is_latest_version AND (deleted_at IS NULL))` |
 | public.quotes | idx_quotes_organization_id | btree | organization_id | não | sim |  |
@@ -775,11 +770,11 @@ Uso e tamanho em `stats.md`.
 | public.secret_rotation_log | idx_secret_rotation_log_name_time | btree | secret_name, rotated_at | não | sim |  |
 | public.secret_rotation_log | idx_secret_rotation_log_secret_action | btree | secret_name, action_type, rotated_at | não | sim |  |
 | public.secret_rotation_log | secret_rotation_log_pkey | btree | id | sim | sim |  |
-| public.seller_bitrix_map | seller_bitrix_map_pkey | btree | email | sim | sim |  |
 | public.seller_cart_items | idx_seller_cart_items_cart_id | btree | cart_id | não | sim |  |
 | public.seller_cart_items | seller_cart_items_pkey | btree | id | sim | sim |  |
 | public.seller_carts | idx_seller_carts_seller_id | btree | seller_id | não | sim |  |
 | public.seller_carts | seller_carts_pkey | btree | id | sim | sim |  |
+| public.seller_crm_map | seller_bitrix_map_pkey | btree | email | sim | sim |  |
 | public.seller_discount_limits | idx_seller_discount_limits_user_id | btree | user_id | não | sim |  |
 | public.seller_discount_limits | seller_discount_limits_pkey | btree | id | sim | sim |  |
 | public.seller_discount_limits | seller_discount_limits_user_id_key | btree | user_id | sim | sim |  |

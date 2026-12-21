@@ -172,7 +172,8 @@ BEGIN
       seller_id, organization_id, status, subtotal, discount_percent,
       discount_amount, total, total_cost, negotiation_markup_percent,
       payment_terms, delivery_time, shipping_type, shipping_cost, notes,
-      internal_notes, valid_until, taxes_included, taxes_pending
+      internal_notes, valid_until, taxes_included, taxes_pending,
+      campaign_id
     ) VALUES (
       NULLIF(p_quote ->> 'client_id', ''), NULLIF(p_quote ->> 'client_name', ''),
       NULLIF(p_quote ->> 'client_email', ''), NULLIF(p_quote ->> 'client_phone', ''),
@@ -182,7 +183,8 @@ BEGIN
       NULLIF(p_quote ->> 'delivery_time', ''), NULLIF(p_quote ->> 'shipping_type', ''),
       v_shipping_cost, NULLIF(p_quote ->> 'notes', ''),
       NULLIF(p_quote ->> 'internal_notes', ''), NULLIF(p_quote ->> 'valid_until', '')::timestamptz,
-      v_taxes_included, v_taxes_pending
+      v_taxes_included, v_taxes_pending,
+      NULLIF(p_quote ->> 'campaign_id', '')::uuid
     ) RETURNING * INTO v_quote;
     v_action := 'created';
   ELSE
@@ -259,6 +261,9 @@ BEGIN
       notes = NULLIF(p_quote ->> 'notes', ''),
       internal_notes = NULLIF(p_quote ->> 'internal_notes', ''),
       valid_until = NULLIF(p_quote ->> 'valid_until', '')::timestamptz,
+      campaign_id = CASE WHEN p_quote ? 'campaign_id'
+        THEN NULLIF(p_quote ->> 'campaign_id', '')::uuid
+        ELSE campaign_id END,
       updated_at = clock_timestamp()
       WHERE id = p_quote_id AND row_version = p_expected_row_version
       RETURNING * INTO v_quote;

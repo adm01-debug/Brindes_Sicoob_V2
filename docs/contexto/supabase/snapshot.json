@@ -337,6 +337,461 @@
         "identity": null,
         "is_enum": false,
         "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ramo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nicho",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "primary_color_name",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "primary_color_hex",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "phone",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "address",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "logo_url",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "total_spent",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_purchase_date",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "synced_at",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "_backup_bitrix_clients_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_client_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "title",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "value",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "currency",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stage",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "close_date",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at_bitrix",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "synced_at",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "_backup_bitrix_deals_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "synced_by",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "clients_synced",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deals_synced",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_message",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "started_at",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_at",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "_backup_bitrix_sync_logs_20261221",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
         "nullable": false,
         "position": 1,
         "schema": "public",
@@ -6437,461 +6892,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "bitrix_clients",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "bitrix_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "name",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "ramo",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "nicho",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "primary_color_name",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "primary_color_hex",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "email",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "phone",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "address",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "logo_url",
-        "nullable": true,
-        "position": 11,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "total_spent",
-        "nullable": false,
-        "position": 12,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "numeric(12,2)"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_purchase_date",
-        "nullable": true,
-        "position": 13,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_at",
-        "nullable": false,
-        "position": 14,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 15,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 16,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "bitrix_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "bitrix_client_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "title",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "value",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "numeric(12,2)"
-      },
-      {
-        "comment": null,
-        "default": "'BRL'::text",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "currency",
-        "nullable": false,
-        "position": 6,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "stage",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "close_date",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at_bitrix",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_at",
-        "nullable": false,
-        "position": 10,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 11,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_by",
-        "nullable": true,
-        "position": 2,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "clients_synced",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "deals_synced",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": "'pending'::text",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "status",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "error_message",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "started_at",
-        "nullable": false,
-        "position": 7,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "completed_at",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "blog_posts",
         "type": "uuid"
       },
@@ -10221,6 +10221,253 @@
         "position": 13,
         "schema": "public",
         "table": "coupons",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quote_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "title",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "company_name",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "value",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "'BRL'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "currency",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'novo'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stage",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "close_date",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "comments",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "seller_email",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "seller_user_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "seller_color",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "products",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "freight",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "discount_percent",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "crm_deals",
         "type": "timestamp with time zone"
       },
       {
@@ -31792,84 +32039,6 @@
       },
       {
         "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "email",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "bitrix_seller_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": "true",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "ativo",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "boolean"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_by",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "uuid"
-      },
-      {
-        "comment": "EDG-12: cor (hex, ex: #1E90FF) do vendedor; sync-quote-bitrix manda como payload.seller_color para o n8n aplicar no responsavel no Bitrix24. NULL = sem cor definida, payload nao inclui o campo.",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "color_hex",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "text"
-      },
-      {
-        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -32179,6 +32348,97 @@
         "schema": "public",
         "table": "seller_carts",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "text"
+      },
+      {
+        "comment": "Legado Bitrix24 (somente historico; nao usado pelo CRM nativo). O responsavel e resolvido por e-mail / user_id.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "legacy_bitrix_seller_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_by",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "uuid"
+      },
+      {
+        "comment": "EDG-12: cor (hex, ex: #1E90FF) do vendedor; sync-quote-bitrix manda como payload.seller_color para o n8n aplicar no responsavel no Bitrix24. NULL = sem cor definida, payload nao inclui o campo.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "color_hex",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "text"
+      },
+      {
+        "comment": "Usuario de auth.users resolvido pelo e-mail do vendedor (trigger seller_crm_map_fill_user_id).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -42699,110 +42959,6 @@
       },
       {
         "columns": [
-          "bitrix_id"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (bitrix_id)",
-        "name": "bitrix_clients_bitrix_id_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "bitrix_clients_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix_clients",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "bitrix_id"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (bitrix_id)",
-        "name": "bitrix_deals_bitrix_id_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "bitrix_deals_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix_deals",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "bitrix_sync_logs_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "synced_by"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (synced_by) REFERENCES auth.users(id)",
-        "name": "bitrix_sync_logs_synced_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "auth",
-        "ref_table": "users",
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "author_id"
         ],
         "deferrable": false,
@@ -44119,6 +44275,248 @@
         "schema": "public",
         "table": "coupons",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "company_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (company_id IS NULL OR length(btrim(company_id)) >= 1 AND length(btrim(company_id)) <= 120)",
+        "name": "crm_deals_company_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "currency"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (currency ~ '^[A-Z]{3}$'::text)",
+        "name": "crm_deals_currency_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "discount_percent"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (discount_percent IS NULL OR discount_percent >= 0::numeric AND discount_percent <= 100::numeric)",
+        "name": "crm_deals_discount_percent_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "freight"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (freight IS NULL OR jsonb_typeof(freight) = 'object'::text)",
+        "name": "crm_deals_freight_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "crm_deals_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "products"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(products) = 'array'::text)",
+        "name": "crm_deals_products_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "quote_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE SET NULL",
+        "name": "crm_deals_quote_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "quotes",
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "quote_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (quote_id)",
+        "name": "crm_deals_quote_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "seller_color"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (seller_color IS NULL OR seller_color ~ '^#[0-9A-Fa-f]{6}$'::text)",
+        "name": "crm_deals_seller_color_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "seller_email"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (seller_email IS NULL OR seller_email = lower(btrim(seller_email)))",
+        "name": "crm_deals_seller_email_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "seller_user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (seller_user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "crm_deals_seller_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "stage"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (stage = ANY (ARRAY['novo'::text, 'em_negociacao'::text, 'proposta_enviada'::text, 'ganho'::text, 'perdido'::text]))",
+        "name": "crm_deals_stage_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "title"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(title)) >= 1 AND length(btrim(title)) <= 200)",
+        "name": "crm_deals_title_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "value"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (value >= 0::numeric)",
+        "name": "crm_deals_value_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "crm_deals",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -52181,74 +52579,6 @@
       },
       {
         "columns": [
-          "bitrix_seller_id"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (bitrix_seller_id > 0)",
-        "name": "seller_bitrix_map_bitrix_seller_id_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "color_hex"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (color_hex IS NULL OR color_hex ~ '^#[0-9A-Fa-f]{6}$'::text)",
-        "name": "seller_bitrix_map_color_hex_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "email"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (email = lower(btrim(email)) AND length(email) >= 5 AND length(email) <= 254 AND POSITION(('@'::text) IN (email)) > 1)",
-        "name": "seller_bitrix_map_email_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "email"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (email)",
-        "name": "seller_bitrix_map_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "cart_id"
         ],
         "deferrable": false,
@@ -52316,6 +52646,93 @@
         "ref_table": "users",
         "schema": "public",
         "table": "seller_carts",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "legacy_bitrix_seller_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (legacy_bitrix_seller_id > 0)",
+        "name": "seller_bitrix_map_bitrix_seller_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "color_hex"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (color_hex IS NULL OR color_hex ~ '^#[0-9A-Fa-f]{6}$'::text)",
+        "name": "seller_bitrix_map_color_hex_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "email"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (email = lower(btrim(email)) AND length(email) >= 5 AND length(email) <= 254 AND POSITION(('@'::text) IN (email)) > 1)",
+        "name": "seller_bitrix_map_email_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "email"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (email)",
+        "name": "seller_bitrix_map_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "seller_crm_map",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "seller_crm_map_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "seller_crm_map",
         "type": "FOREIGN KEY",
         "validated": true
       },
@@ -58095,15 +58512,6 @@
         },
         {
           "active": true,
-          "command": "SELECT public.dispatch_bitrix_sync_full();",
-          "database": "postgres",
-          "jobid": 69,
-          "jobname": "sicoob-bitrix-sync-full",
-          "schedule": "10 7 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "SELECT public.probe_sicoob_portal_health();",
           "database": "postgres",
           "jobid": 70,
@@ -58149,15 +58557,6 @@
         },
         {
           "active": true,
-          "command": "SELECT public.dispatch_quote_bitrix_retry();",
-          "database": "postgres",
-          "jobid": 81,
-          "jobname": "sicoob-quote-bitrix-retry",
-          "schedule": "*/10 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "SELECT public.dispatch_inbound_webhook_processor();",
           "database": "postgres",
           "jobid": 82,
@@ -58172,6 +58571,24 @@
           "jobid": 85,
           "jobname": "quote-approval-evidence-key-rotation",
           "schedule": "15 5 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.check_rls_denials();",
+          "database": "postgres",
+          "jobid": 86,
+          "jobname": "sicoob-rls-denial-health",
+          "schedule": "*/15 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.check_cron_jobs_failing();",
+          "database": "postgres",
+          "jobid": 87,
+          "jobname": "sicoob-cron-job-health",
+          "schedule": "7 * * * *",
           "username": "postgres"
         }
       ]
@@ -60289,21 +60706,27 @@
             {
               "file": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+              "hits": 12
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.sync_quote_to_crm"
+          ],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Permite criar/alterar/excluir credenciais de integração, webhooks e controle de IP. Exige vínculo ativo (VAR-020); mesma alçada que can_view_connections.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4879ade397ee7145",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "366e9c23114dc718",
+        "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -60621,13 +61044,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Permite leitura de credenciais de integração, webhooks e controle de IP. Exige vínculo ativo (VAR-020) além do papel dev, supervisor, admin (legado) ou manager (legado).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "98713ac34cb54882",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "7643a72414c8bc81",
+        "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -60664,13 +61087,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Permite leitura de telemetria, logs de IA, quotas e logs de detecção de bots. Exige vínculo ativo (VAR-020) além do papel dev, supervisor, admin (legado) ou manager (legado).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "bdb036b42d3fcf7f",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "bc123e4406dce6bf",
+        "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -60846,6 +61269,47 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/qa/simular-plc35-alertas-operacionais.py",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [
+            "87:sicoob-cron-job-health"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "be71b8487c9ae497",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "check_cron_jobs_failing",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -61134,13 +61598,9 @@
             {
               "file": "supabase/functions/send-transactional-email/index.ts",
               "hits": 1
-            },
-            {
-              "file": "supabase/functions/sync-quote-bitrix/index.ts",
-              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61159,6 +61619,47 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "check_rate_limit",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/qa/simular-plc35-alertas-operacionais.py",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [
+            "86:sicoob-rls-denial-health"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "7c978f4265dc97a1",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "check_rls_denials",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -63277,47 +63778,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [
-            "69:sicoob-bitrix-sync-full"
-          ],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "EDG-10: enfileira sync_full da edge bitrix-sync (empresas + negocios do Bitrix24 para o espelho local). Le URL e segredo do Vault a cada execucao.",
-        "config": [
-          "search_path=pg_catalog, public, vault, net"
-        ],
-        "definition": null,
-        "definition_sha": "e486913df3836b80",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "dispatch_bitrix_sync_full",
-        "owner": "postgres",
-        "returns": "integer",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
               "file": "supabase/migrations/20261207170000_digest_notificacoes_produtor.sql",
               "hits": 1
             }
@@ -63456,43 +63916,6 @@
         "name": "dispatch_notification_queue",
         "owner": "postgres",
         "returns": "bigint",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [
-            "81:sicoob-quote-bitrix-retry"
-          ],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "EDG-12: enfileira o reenvio automatico (retry-quote-bitrix-sync) dos orcamentos com bitrix_sync_status=failed e next_retry_at vencido. Le URL e segredo do Vault a cada execucao.",
-        "config": [
-          "search_path=pg_catalog, public, vault, net"
-        ],
-        "definition": null,
-        "definition_sha": "c96abac503383cba",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "dispatch_quote_bitrix_retry",
-        "owner": "postgres",
-        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -69254,45 +69677,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_limit integer",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/functions/retry-quote-bitrix-sync/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "EDG-12: orcamentos com sync falhado e proxima tentativa vencida; consumida pela edge retry-quote-bitrix-sync (cron).",
-        "config": [
-          "search_path=pg_catalog, public"
-        ],
-        "definition": null,
-        "definition_sha": "99cb3ca60e702059",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "list_quotes_due_for_bitrix_retry",
-        "owner": "postgres",
-        "returns": "TABLE(quote_id uuid)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "",
         "callers": {
           "code": [
@@ -72303,88 +72687,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_quote_id uuid, p_bitrix_quote_id text, p_bitrix_deal_id text",
-        "callers": {
-          "code": [
-            {
-              "file": "scripts/qa/simular-aprovacao-publica.py",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/sync-quote-bitrix/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 3,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=pg_catalog, public"
-        ],
-        "definition": null,
-        "definition_sha": "5cdc805f62a3d39e",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "record_quote_bitrix_sync",
-        "owner": "postgres",
-        "returns": "TABLE(quote_id uuid, bitrix_quote_id text, bitrix_deal_id text, synced_at timestamp with time zone)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "p_quote_id uuid, p_error text",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/functions/sync-quote-bitrix/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
-              "hits": 2
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "EDG-12: registra falha de sync-quote-bitrix (n8n recusou ou circuito aberto) e agenda o proximo reenvio automatico com backoff exponencial (teto 8 tentativas).",
-        "config": [
-          "search_path=pg_catalog, public"
-        ],
-        "definition": null,
-        "definition_sha": "233648f10330f987",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "record_quote_bitrix_sync_failure",
-        "owner": "postgres",
-        "returns": "TABLE(quote_id uuid, bitrix_sync_status text, bitrix_sync_attempts integer, bitrix_sync_next_retry_at timestamp with time zone)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_allocation_id uuid, p_idempotency_key uuid, p_received_quantity integer, p_damaged_quantity integer, p_missing_quantity integer, p_notes text",
         "callers": {
           "code": [
@@ -74006,7 +74308,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "3ec3cc76e6173daa",
+        "definition_sha": "e08ee172e72a0a4d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74290,6 +74592,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.seller_crm_map.trg_seller_crm_map_fill_user_id"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, auth"
+        ],
+        "definition": null,
+        "definition_sha": "23bfcc5e2ec8e0b2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "seller_crm_map_fill_user_id",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_user_id uuid, p_title text, p_message text, p_type text, p_category text, p_action_url text, p_metadata jsonb",
         "callers": {
           "code": [
@@ -74477,6 +74816,43 @@
         "returns": "integer",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.crm_deals.trg_crm_deals_updated_at"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "dbfe9fb6b2b3f0ad",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "set_crm_deals_updated_at",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -75369,7 +75745,10 @@
           "db": [
             "public.assert_quote_transition",
             "public.bulk_update_quote_status_atomic",
+            "public.can_manage_connections",
             "public.can_manage_quote_scope",
+            "public.can_view_connections",
+            "public.can_view_telemetry",
             "public.has_role",
             "public.is_admin",
             "public.is_dev",
@@ -76710,6 +77089,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_quote_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/quoteCrmSync.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "CRM nativo (substitui sync-quote-bitrix): cria/atualiza o negocio do orcamento em crm_deals (idempotente por quote_id), registra a trilha em quote_history e devolve {deal_id, created}. Exige vendedor dono ou can_manage_connections; status enviado/visto/aprovado.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "a9940dabcc309992",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sync_quote_to_crm",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -77691,7 +78109,6 @@
           "triggers": [
             "public.admin_settings.update_admin_settings_updated_at",
             "public.art_file_attachments.update_art_files_updated_at",
-            "public.bitrix_clients.update_bitrix_clients_updated_at",
             "public.blog_posts.update_blog_posts_updated_at",
             "public.cart_items.update_cart_items_updated_at",
             "public.cms_config.update_cms_config_updated_at",
@@ -81731,118 +82148,6 @@
       },
       {
         "columns": [
-          "bitrix_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix_clients_bitrix_id_key ON public.bitrix_clients USING btree (bitrix_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix_clients_bitrix_id_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_clients"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix_clients_pkey ON public.bitrix_clients USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix_clients_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_clients"
-      },
-      {
-        "columns": [
-          "bitrix_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix_deals_bitrix_id_key ON public.bitrix_deals USING btree (bitrix_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix_deals_bitrix_id_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_deals"
-      },
-      {
-        "columns": [
-          "bitrix_client_id"
-        ],
-        "definition": "CREATE INDEX bitrix_deals_client_idx ON public.bitrix_deals USING btree (bitrix_client_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix_deals_client_idx",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_deals"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix_deals_pkey ON public.bitrix_deals USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix_deals_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_deals"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX bitrix_sync_logs_pkey ON public.bitrix_sync_logs USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix_sync_logs_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_sync_logs"
-      },
-      {
-        "columns": [
-          "started_at"
-        ],
-        "definition": "CREATE INDEX bitrix_sync_logs_started_idx ON public.bitrix_sync_logs USING btree (started_at DESC)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "bitrix_sync_logs_started_idx",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_sync_logs"
-      },
-      {
-        "columns": [
-          "synced_by"
-        ],
-        "definition": "CREATE INDEX idx_bitrix_sync_logs_synced_by ON public.bitrix_sync_logs USING btree (synced_by)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_bitrix_sync_logs_synced_by",
-        "predicate": null,
-        "schema": "public",
-        "table": "bitrix_sync_logs"
-      },
-      {
-        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX blog_posts_pkey ON public.blog_posts USING btree (id)",
@@ -82858,6 +83163,62 @@
         "predicate": null,
         "schema": "public",
         "table": "coupons"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX crm_deals_pkey ON public.crm_deals USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "crm_deals_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "crm_deals"
+      },
+      {
+        "columns": [
+          "quote_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX crm_deals_quote_id_key ON public.crm_deals USING btree (quote_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "crm_deals_quote_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "crm_deals"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_crm_deals_created_at ON public.crm_deals USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_crm_deals_created_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "crm_deals"
+      },
+      {
+        "columns": [
+          "seller_user_id"
+        ],
+        "definition": "CREATE INDEX idx_crm_deals_seller_user ON public.crm_deals USING btree (seller_user_id) WHERE (seller_user_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_crm_deals_seller_user",
+        "predicate": "(seller_user_id IS NOT NULL)",
+        "schema": "public",
+        "table": "crm_deals"
       },
       {
         "columns": [
@@ -88930,20 +89291,6 @@
       },
       {
         "columns": [
-          "bitrix_sync_next_retry_at"
-        ],
-        "definition": "CREATE INDEX idx_quotes_bitrix_sync_retry ON public.quotes USING btree (bitrix_sync_next_retry_at) WHERE ((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_quotes_bitrix_sync_retry",
-        "predicate": "((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))",
-        "schema": "public",
-        "table": "quotes"
-      },
-      {
-        "columns": [
           "created_at"
         ],
         "definition": "CREATE INDEX idx_quotes_created_at ON public.quotes USING btree (created_at DESC)",
@@ -89746,20 +90093,6 @@
       },
       {
         "columns": [
-          "email"
-        ],
-        "definition": "CREATE UNIQUE INDEX seller_bitrix_map_pkey ON public.seller_bitrix_map USING btree (email)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "seller_bitrix_map_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "seller_bitrix_map"
-      },
-      {
-        "columns": [
           "cart_id"
         ],
         "definition": "CREATE INDEX idx_seller_cart_items_cart_id ON public.seller_cart_items USING btree (cart_id)",
@@ -89813,6 +90146,20 @@
         "predicate": null,
         "schema": "public",
         "table": "seller_carts"
+      },
+      {
+        "columns": [
+          "email"
+        ],
+        "definition": "CREATE UNIQUE INDEX seller_bitrix_map_pkey ON public.seller_crm_map USING btree (email)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "seller_bitrix_map_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "seller_crm_map"
       },
       {
         "columns": [
@@ -93010,6 +93357,42 @@
     ],
     "lints": [
       {
+        "code": "no_primary_key",
+        "detail": "Sem chave primária: Realtime/replicação e updates por linha ficam frágeis.",
+        "object": "public._backup_bitrix_clients_20261221",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "no_primary_key",
+        "detail": "Sem chave primária: Realtime/replicação e updates por linha ficam frágeis.",
+        "object": "public._backup_bitrix_deals_20261221",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "no_primary_key",
+        "detail": "Sem chave primária: Realtime/replicação e updates por linha ficam frágeis.",
+        "object": "public._backup_bitrix_sync_logs_20261221",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public._backup_bitrix_clients_20261221",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public._backup_bitrix_deals_20261221",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public._backup_bitrix_sync_logs_20261221",
+        "severity": "MÉDIA"
+      },
+      {
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.art_file_attachments.art_file_attachments_reviewed_by_fkey",
@@ -93073,6 +93456,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['rotated_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.quote_approval_evidence_key_rotations.quote_approval_evidence_key_rotations_rotated_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.seller_crm_map.seller_crm_map_user_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -93385,6 +93774,36 @@
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
         "object": "public.search_analytics",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.can_manage_connections(_user_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.can_view_connections(_user_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.can_view_telemetry(_user_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.check_cron_jobs_failing()",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.check_rls_denials()",
         "severity": "INFO"
       },
       {
@@ -95068,10 +95487,22 @@
         "version": "20261213180000"
       },
       {
+        "name": "var020_vinculo_ativo_nos_gates",
+        "statements": 1,
+        "statements_sha": "f9410b9375c32619",
+        "version": "20261215190000"
+      },
+      {
         "name": "db12_rotacao_chave_evidencia_e_travas_legadas",
         "statements": 1,
         "statements_sha": "3ba3405faab6db21",
         "version": "20261216210000"
+      },
+      {
+        "name": "plc35_alertas_operacionais",
+        "statements": 1,
+        "statements_sha": "e1de355cf7627fcb",
+        "version": "20261216230000"
       },
       {
         "name": "fix_generate_secure_token_extensions",
@@ -95138,6 +95569,24 @@
         "statements": 1,
         "statements_sha": "c2e5f2a14699eb2c",
         "version": "20261218230000"
+      },
+      {
+        "name": "plb40_restaura_escopo_do_insert_de_comentario",
+        "statements": 1,
+        "statements_sha": "4e6e78ac1bc94da4",
+        "version": "20261219000000"
+      },
+      {
+        "name": "plb13_campanha_volta_ao_salvamento_atomico",
+        "statements": 1,
+        "statements_sha": "b06a83cd60a367ea",
+        "version": "20261219020000"
+      },
+      {
+        "name": "plc42_crm_nativo_substitui_bitrix24",
+        "statements": 1,
+        "statements_sha": "def1b772b0a8450b",
+        "version": "20261221120000"
       }
     ],
     "policies": [
@@ -96002,42 +96451,6 @@
         "table": "audit_log",
         "using": null,
         "with_check": "((user_id = ( SELECT auth.uid() AS uid)) OR (user_id IS NULL))"
-      },
-      {
-        "cmd": "ALL",
-        "name": "deny_non_service_role",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "bitrix_clients",
-        "using": "false",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "deny_non_service_role",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "bitrix_deals",
-        "using": "false",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "deny_non_service_role",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "bitrix_sync_logs",
-        "using": "false",
-        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -96967,6 +97380,54 @@
         "table": "coupons",
         "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))",
         "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "crm_deals_delete_conexoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "crm_deals",
+        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "crm_deals_insert_conexoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "crm_deals",
+        "using": null,
+        "with_check": "(can_manage_connections(( SELECT auth.uid() AS uid)) AND (created_by = ( SELECT auth.uid() AS uid)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "crm_deals_select_escopo",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "crm_deals",
+        "using": "(can_manage_connections(( SELECT auth.uid() AS uid)) OR (seller_user_id = ( SELECT auth.uid() AS uid)) OR (created_by = ( SELECT auth.uid() AS uid)))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "crm_deals_update_conexoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "crm_deals",
+        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
+        "with_check": "can_manage_connections(( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "UPDATE",
@@ -102004,54 +102465,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "seller_bitrix_map_delete_conexoes",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "seller_bitrix_map_insert_conexoes",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "using": null,
-        "with_check": "(can_manage_connections(( SELECT auth.uid() AS uid)) AND (NOT (updated_by IS DISTINCT FROM ( SELECT auth.uid() AS uid))))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "seller_bitrix_map_select_conexoes",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
-        "with_check": null
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "seller_bitrix_map_update_conexoes",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "seller_bitrix_map",
-        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
-        "with_check": "(can_manage_connections(( SELECT auth.uid() AS uid)) AND (NOT (updated_by IS DISTINCT FROM ( SELECT auth.uid() AS uid))))"
-      },
-      {
         "cmd": "ALL",
         "name": "Users can manage own cart items",
         "permissive": "PERMISSIVE",
@@ -102074,6 +102487,54 @@
         "table": "seller_carts",
         "using": "(seller_id = ( SELECT auth.uid() AS uid))",
         "with_check": "(seller_id = ( SELECT auth.uid() AS uid))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "seller_crm_map_delete_conexoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "seller_crm_map",
+        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "seller_crm_map_insert_conexoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "seller_crm_map",
+        "using": null,
+        "with_check": "(can_manage_connections(( SELECT auth.uid() AS uid)) AND (NOT (updated_by IS DISTINCT FROM ( SELECT auth.uid() AS uid))))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "seller_crm_map_select_conexoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "seller_crm_map",
+        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "seller_crm_map_update_conexoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "seller_crm_map",
+        "using": "can_manage_connections(( SELECT auth.uid() AS uid))",
+        "with_check": "(can_manage_connections(( SELECT auth.uid() AS uid)) AND (NOT (updated_by IS DISTINCT FROM ( SELECT auth.uid() AS uid))))"
       },
       {
         "cmd": "DELETE",
@@ -102462,7 +102923,7 @@
         "schema": "public",
         "table": "sicoob_order_comments",
         "using": null,
-        "with_check": "(author_id = ( SELECT auth.uid() AS uid))"
+        "with_check": "((author_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1\n   FROM sicoob_orders o\n  WHERE (o.id = sicoob_order_comments.order_id))))"
       },
       {
         "cmd": "SELECT",
@@ -104733,6 +105194,51 @@
         "schema": "private"
       },
       {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "_backup_bitrix_clients_20261221",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "_backup_bitrix_deals_20261221",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "_backup_bitrix_sync_logs_20261221",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem.",
         "from_extension": false,
         "is_partition": false,
@@ -105217,51 +105723,6 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "bitrix_clients",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "bitrix_deals",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "bitrix_sync_logs",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "blog_posts",
         "owner": "postgres",
         "parent": null,
@@ -105623,6 +106084,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "coupons",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "crm_deals",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -107808,21 +108284,6 @@
         "schema": "public"
       },
       {
-        "comment": "EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role.",
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "seller_bitrix_map",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -107843,6 +108304,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "seller_carts",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "seller_crm_map",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -108153,7 +108629,7 @@
         "schema": "public"
       },
       {
-        "comment": "Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders.",
+        "comment": "PLB-40: comentarios do pedido Sicoob. Leitura e escrita herdam o escopo da RLS de sicoob_orders pelo EXISTS; o INSERT tambem exige author_id = auth.uid().",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -108884,17 +109360,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER update_bitrix_clients_updated_at BEFORE UPDATE ON bitrix_clients FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "update_bitrix_clients_updated_at",
-        "schema": "public",
-        "status": "enabled",
-        "table": "bitrix_clients",
-        "timing": "BEFORE"
-      },
-      {
         "definition": "CREATE TRIGGER update_blog_posts_updated_at BEFORE UPDATE ON blog_posts FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -109112,6 +109577,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "coupons",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_crm_deals_updated_at BEFORE UPDATE ON crm_deals FOR EACH ROW EXECUTE FUNCTION set_crm_deals_updated_at()",
+        "events": "UPDATE",
+        "function": "public.set_crm_deals_updated_at",
+        "level": "ROW",
+        "name": "trg_crm_deals_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "crm_deals",
         "timing": "BEFORE"
       },
       {
@@ -110762,6 +111238,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "seller_carts",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_seller_crm_map_fill_user_id BEFORE INSERT ON seller_crm_map FOR EACH ROW EXECUTE FUNCTION seller_crm_map_fill_user_id()",
+        "events": "INSERT",
+        "function": "public.seller_crm_map_fill_user_id",
+        "level": "ROW",
+        "name": "trg_seller_crm_map_fill_user_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "seller_crm_map",
         "timing": "BEFORE"
       },
       {

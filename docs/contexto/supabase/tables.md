@@ -6,6 +6,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 |---|---|---|---|---|---|---|
 | [private._backup_workspace_notifications_20261202](tables/private/backup_workspace_notifications_20261202.md) | table | sim | 0 | 11 | não |  |
 | [private.quote_price_attestations](tables/private/quote_price_attestations.md) | table | sim | 0 | 14 | não | Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo. |
+| [public._backup_bitrix_clients_20261221](tables/public/backup_bitrix_clients_20261221.md) | table | sim | 0 | 16 | não |  |
+| [public._backup_bitrix_deals_20261221](tables/public/backup_bitrix_deals_20261221.md) | table | sim | 0 | 11 | não |  |
+| [public._backup_bitrix_sync_logs_20261221](tables/public/backup_bitrix_sync_logs_20261221.md) | table | sim | 0 | 8 | não |  |
 | [public._backup_custom_kits_pinned_20261118](tables/public/backup_custom_kits_pinned_20261118.md) | table | sim | 1 | 6 | não | Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem. |
 | [public.access_blocked_log](tables/public/access_blocked_log.md) | table | sim | 2 | 10 | não |  |
 | [public.access_security_settings](tables/public/access_security_settings.md) | table | sim | 1 | 8 | não |  |
@@ -38,9 +41,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.art_file_attachments](tables/public/art_file_attachments.md) | table | sim | 4 | 20 | não |  |
 | [public.audit_evidence](tables/public/audit_evidence.md) | table | sim | 2 | 13 | não | PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel. |
 | [public.audit_log](tables/public/audit_log.md) | table | sim | 2 | 10 | não |  |
-| [public.bitrix_clients](tables/public/bitrix_clients.md) | table | sim | 1 | 16 | não |  |
-| [public.bitrix_deals](tables/public/bitrix_deals.md) | table | sim | 1 | 11 | não |  |
-| [public.bitrix_sync_logs](tables/public/bitrix_sync_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.blog_posts](tables/public/blog_posts.md) | table | sim | 4 | 12 | não |  |
 | [public.bot_detection_log](tables/public/bot_detection_log.md) | table | sim | 2 | 9 | não |  |
 | [public.campaigns](tables/public/campaigns.md) | table | sim | 1 | 9 | não |  |
@@ -66,6 +66,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cost_centers](tables/public/cost_centers.md) | table | sim | 2 | 8 | não |  |
 | [public.coupon_redemptions](tables/public/coupon_redemptions.md) | table | sim | 2 | 10 | não |  |
 | [public.coupons](tables/public/coupons.md) | table | sim | 1 | 13 | não |  |
+| [public.crm_deals](tables/public/crm_deals.md) | table | sim | 4 | 19 | não | CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM). |
 | [public.custom_kits](tables/public/custom_kits.md) | table | sim | 4 | 23 | sim |  |
 | [public.device_login_notifications](tables/public/device_login_notifications.md) | table | sim | 1 | 9 | sim |  |
 | [public.discount_approval_requests](tables/public/discount_approval_requests.md) | table | sim | 1 | 15 | sim |  |
@@ -211,9 +212,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scheduled_reports](tables/public/scheduled_reports.md) | table | sim | 4 | 12 | não |  |
 | [public.search_analytics](tables/public/search_analytics.md) | table | sim | 2 | 8 | sim | Telemetria imutável de buscas: authenticated possui apenas SELECT/INSERT sujeitos à RLS. |
 | [public.secret_rotation_log](tables/public/secret_rotation_log.md) | table | sim | 2 | 8 | não |  |
-| [public.seller_bitrix_map](tables/public/seller_bitrix_map.md) | table | sim | 4 | 6 | não | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. |
 | [public.seller_cart_items](tables/public/seller_cart_items.md) | table | sim | 1 | 14 | não |  |
 | [public.seller_carts](tables/public/seller_carts.md) | table | sim | 1 | 10 | não |  |
+| [public.seller_crm_map](tables/public/seller_crm_map.md) | table | sim | 4 | 7 | não | CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes. |
 | [public.seller_discount_limits](tables/public/seller_discount_limits.md) | table | sim | 4 | 7 | não |  |
 | [public.sensitive_access_logs](tables/public/sensitive_access_logs.md) | table | sim | 1 | 7 | não |  |
 | [public.sicoob_approval_delegations](tables/public/sicoob_approval_delegations.md) | table | sim | 1 | 13 | não |  |
@@ -234,7 +235,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_kit_quote_requests](tables/public/sicoob_kit_quote_requests.md) | table | sim | 1 | 6 | não |  |
 | [public.sicoob_manager_audit](tables/public/sicoob_manager_audit.md) | table | sim | 1 | 7 | não |  |
 | [public.sicoob_order_artwork_versions](tables/public/sicoob_order_artwork_versions.md) | table | sim | 1 | 16 | não |  |
-| [public.sicoob_order_comments](tables/public/sicoob_order_comments.md) | table | sim | 5 | 12 | não | Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders. |
+| [public.sicoob_order_comments](tables/public/sicoob_order_comments.md) | table | sim | 5 | 12 | não | PLB-40: comentarios do pedido Sicoob. Leitura e escrita herdam o escopo da RLS de sicoob_orders pelo EXISTS; o INSERT tambem exige author_id = auth.uid(). |
 | [public.sicoob_order_history](tables/public/sicoob_order_history.md) | table | sim | 2 | 7 | não |  |
 | [public.sicoob_order_incident_events](tables/public/sicoob_order_incident_events.md) | table | sim | 1 | 8 | não |  |
 | [public.sicoob_order_incidents](tables/public/sicoob_order_incidents.md) | table | sim | 1 | 17 | não | PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao. |

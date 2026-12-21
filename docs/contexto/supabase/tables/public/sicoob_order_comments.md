@@ -1,6 +1,6 @@
 # public.sicoob_order_comments
 
-> Chat por pedido Sicoob (PLB-40). Dominio proprio, isolado de public.order_comments (legado), que referencia public.orders e nao public.sicoob_orders.
+> PLB-40: comentarios do pedido Sicoob. Leitura e escrita herdam o escopo da RLS de sicoob_orders pelo EXISTS; o INSERT tambem exige author_id = auth.uid().
 
 | propriedade | valor |
 |---|---|
@@ -89,7 +89,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(author_id = ( SELECT auth.uid() AS uid))` |
+| WITH CHECK | `((author_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1    FROM sicoob_orders o   WHERE (o.id = sicoob_order_comments.order_id))))` |
 
 ### `sicoob_comments_select_in_order_scope`
 

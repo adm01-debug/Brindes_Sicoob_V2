@@ -112,6 +112,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.crm_deals | crm_deals_quote_id_fkey | quote_id | SET NULL |
 | public.discount_approval_requests | discount_approval_requests_quote_id_fkey | quote_id | CASCADE |
 | public.orders | orders_quote_id_fkey | quote_id | NO ACTION |
 | public.quote_audit_logs | quote_audit_logs_quote_id_fkey | quote_id | CASCADE |
@@ -135,7 +136,6 @@
 | idx_fk_quotes_consolidation_id_fkey | btree | consolidation_id | não | sim |  | `CREATE INDEX idx_fk_quotes_consolidation_id_fkey ON public.quotes USING btree (consolidation_id)` |
 | idx_fk_quotes_pa_id_fkey | btree | pa_id | não | sim |  | `CREATE INDEX idx_fk_quotes_pa_id_fkey ON public.quotes USING btree (pa_id)` |
 | idx_fk_quotes_singular_id_fkey | btree | singular_id | não | sim |  | `CREATE INDEX idx_fk_quotes_singular_id_fkey ON public.quotes USING btree (singular_id)` |
-| idx_quotes_bitrix_sync_retry | btree | bitrix_sync_next_retry_at | não | sim | `((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))` | `CREATE INDEX idx_quotes_bitrix_sync_retry ON public.quotes USING btree (bitrix_sync_next_retry_at) WHERE ((bitrix_sync_status = 'failed'::text) AND (deleted_at IS NULL))` |
 | idx_quotes_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_quotes_created_at ON public.quotes USING btree (created_at DESC)` |
 | idx_quotes_one_latest_version_per_family | btree |  | sim | sim | `(is_latest_version AND (deleted_at IS NULL))` | `CREATE UNIQUE INDEX idx_quotes_one_latest_version_per_family ON public.quotes USING btree (COALESCE(parent_quote_id, id)) WHERE (is_latest_version AND (deleted_at IS NULL))` |
 | idx_quotes_organization_id | btree | organization_id | não | sim |  | `CREATE INDEX idx_quotes_organization_id ON public.quotes USING btree (organization_id)` |

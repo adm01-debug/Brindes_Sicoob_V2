@@ -1,0 +1,55 @@
+# public._backup_bitrix_deals_20261221
+
+| propriedade | valor |
+|---|---|
+| tipo | table |
+| owner | postgres |
+| RLS habilitado | sim |
+| RLS forçado (owner) | não |
+| policies | 0 |
+| realtime (publication) | não |
+| replica identity | default |
+| vem de extensão | não |
+
+
+## Colunas
+
+| # | coluna | tipo | nullable | default | identity/generated | comentário |
+|---|---|---|---|---|---|---|
+| 1 | `id` | `uuid` | sim |  |  |  |
+| 2 | `bitrix_id` | `text` | sim |  |  |  |
+| 3 | `bitrix_client_id` | `text` | sim |  |  |  |
+| 4 | `title` | `text` | sim |  |  |  |
+| 5 | `value` | `numeric(12,2)` | sim |  |  |  |
+| 6 | `currency` | `text` | sim |  |  |  |
+| 7 | `stage` | `text` | sim |  |  |  |
+| 8 | `close_date` | `timestamp with time zone` | sim |  |  |  |
+| 9 | `created_at_bitrix` | `timestamp with time zone` | sim |  |  |  |
+| 10 | `synced_at` | `timestamp with time zone` | sim |  |  |  |
+| 11 | `created_at` | `timestamp with time zone` | sim |  |  |  |
+
+
+## Constraints
+
+_nenhum_
+
+
+## Índices
+
+_nenhum_
+
+
+## Policies (RLS)
+
+> ⚠️ RLS habilitado **sem policies**: nenhum acesso via API (anon/authenticated).
+
+
+
+## Triggers
+
+_nenhum_
+
+
+## Grants
+
+_nenhum_

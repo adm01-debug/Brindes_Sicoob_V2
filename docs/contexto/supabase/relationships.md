@@ -11,7 +11,6 @@
 | public.art_file_attachments | reviewed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.audit_evidence | reviewed_by | auth.users | id | SET NULL | NO ACTION |
 | public.audit_log | user_id | auth.users | id | SET NULL | NO ACTION |
-| public.bitrix_sync_logs | synced_by | auth.users | id | NO ACTION | NO ACTION |
 | public.blog_posts | author_id | auth.users | id | NO ACTION | NO ACTION |
 | public.cart_items | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.cart_templates | user_id | auth.users | id | CASCADE | NO ACTION |
@@ -29,6 +28,8 @@
 | public.cost_centers | cooperativa_id | public.cooperativas | id | CASCADE | NO ACTION |
 | public.coupon_redemptions | coupon_id | public.coupons | id | CASCADE | NO ACTION |
 | public.coupon_redemptions | user_id | auth.users | id | SET NULL | NO ACTION |
+| public.crm_deals | quote_id | public.quotes | id | SET NULL | NO ACTION |
+| public.crm_deals | seller_user_id | auth.users | id | SET NULL | NO ACTION |
 | public.device_login_notifications | device_id | public.user_known_devices | id | CASCADE | NO ACTION |
 | public.discount_approval_requests | quote_id | public.quotes | id | CASCADE | NO ACTION |
 | public.entity_versions | changed_by | auth.users | id | NO ACTION | NO ACTION |
@@ -174,6 +175,7 @@
 | public.scheduled_notifications | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.seller_cart_items | cart_id | public.seller_carts | id | CASCADE | NO ACTION |
 | public.seller_carts | seller_id | auth.users | id | CASCADE | NO ACTION |
+| public.seller_crm_map | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.seller_discount_limits | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.sensitive_access_logs | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_approval_delegations | cooperative_id | public.cooperativas | id | NO ACTION | NO ACTION |

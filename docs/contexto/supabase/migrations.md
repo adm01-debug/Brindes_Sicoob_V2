@@ -284,7 +284,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261213160000 | [sic026_unificar_alcada_do_orcamento](migrations/20261213160000_sic026_unificar_alcada_do_orcamento.sql) | 1 |
 | 20261213170000 | [plb18_arte_por_item](migrations/20261213170000_plb18_arte_por_item.sql) | 1 |
 | 20261213180000 | [adm03_newsletter_captacao](migrations/20261213180000_adm03_newsletter_captacao.sql) | 1 |
+| 20261215190000 | [var020_vinculo_ativo_nos_gates](migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql) | 1 |
 | 20261216210000 | [db12_rotacao_chave_evidencia_e_travas_legadas](migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql) | 1 |
+| 20261216230000 | [plc35_alertas_operacionais](migrations/20261216230000_plc35_alertas_operacionais.sql) | 1 |
 | 20261218130000 | [fix_generate_secure_token_extensions](migrations/20261218130000_fix_generate_secure_token_extensions.sql) | 1 |
 | 20261218140000 | [ext_aud10_09_competencia_fuso_brasilia](migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql) | 1 |
 | 20261218150000 | [sic054_aprovacao_singular_servidor](migrations/20261218150000_sic054_aprovacao_singular_servidor.sql) | 1 |
@@ -296,3 +298,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261218210000 | [sic026_alcada_compatibilidade_texto](migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql) | 1 |
 | 20261218220000 | [plb27_baixa_ocorrencia_reenvio](migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql) | 1 |
 | 20261218230000 | [whatsapp_provedor_zapp_web_v2](migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql) | 1 |
+| 20261219000000 | [plb40_restaura_escopo_do_insert_de_comentario](migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql) | 1 |
+| 20261219020000 | [plb13_campanha_volta_ao_salvamento_atomico](migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql) | 1 |
+| 20261221120000 | [plc42_crm_nativo_substitui_bitrix24](migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql) | 1 |

@@ -36,12 +36,12 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 65 | sicoob-monthly-health-report | `10 7 1 * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_monthly_health_report();` |
 | 67 | sicoob-error-monitor | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_error_monitor();` |
 | 68 | digest-notifications | `0 8 * * *` | sim | postgres | postgres | `SELECT public.dispatch_digest_notifications();` |
-| 69 | sicoob-bitrix-sync-full | `10 7 * * *` | sim | postgres | postgres | `SELECT public.dispatch_bitrix_sync_full();` |
 | 70 | sicoob-portal-health-probe | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.probe_sicoob_portal_health();` |
 | 71 | sicoob-portal-health-collect | `2-59/5 * * * *` | sim | postgres | postgres | `SELECT public.collect_sicoob_portal_health();` |
 | 72 | sicoob-webhook-health | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.check_webhook_delivery_health();` |
 | 79 | expurgo-cache-insights-ia | `41 3 * * *` | sim | postgres | postgres | `     DELETE FROM public.ai_insights_cache     WHERE expires_at < now();   ` |
 | 80 | limpar-pre-login-ip-checks | `17 * * * *` | sim | postgres | postgres | `SELECT public.limpar_pre_login_ip_checks();` |
-| 81 | sicoob-quote-bitrix-retry | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_quote_bitrix_retry();` |
 | 82 | inbound-webhook-processor | `*/2 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_inbound_webhook_processor();` |
 | 85 | quote-approval-evidence-key-rotation | `15 5 * * *` | sim | postgres | postgres | `SELECT public.checar_rotacao_chave_evidencia();` |
+| 86 | sicoob-rls-denial-health | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.check_rls_denials();` |
+| 87 | sicoob-cron-job-health | `7 * * * *` | sim | postgres | postgres | `SELECT public.check_cron_jobs_failing();` |
