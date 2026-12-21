@@ -43,6 +43,12 @@ export const SENSITIVE_LOCAL_STORAGE_PREFIXES = [
   'voice-command-history',
   'voice_command_history',
   'simulator_preferences',
+  // VAR-158: fila de reenvio do sync-quote-bitrix. Um usuário não pode
+  // reenviar o orçamento de outro na mesma aba.
+  'sicoob:quote-crm-sync-queue',
+  // VAR-159: cache do diretorio de empresas do seletor. Expoe razao social e
+  // CNPJ de clientes da base para quem abrir a mesma maquina depois.
+  'sicoob:crm-companies-selector-cache',
 ] as const;
 
 export const SENSITIVE_LOCAL_STORAGE_KEYS = [
