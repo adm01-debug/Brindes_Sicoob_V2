@@ -86,7 +86,6 @@ export class CircuitBreaker {
 }
 
 // Singleton instances for shared services with explicit names for Sicoob monitoring
-export const bitrixCircuitBreaker = new CircuitBreaker({ serviceName: "Bitrix24_CRM" });
 export const erpCircuitBreaker = new CircuitBreaker({ serviceName: "External_ERP" });
 export const aiCircuitBreaker = new CircuitBreaker({ 
   serviceName: "Sicoob_AI_Gateway",

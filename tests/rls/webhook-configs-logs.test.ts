@@ -131,7 +131,11 @@ describe('aplicador de migrations', () => {
 
   it('webhook_configs saiu da lista de tabelas deny-all e a contagem esperada caiu de 9 para 8', () => {
     expect(runner).not.toMatch(/'sicoob_approval_worker_dispatches',\s*'webhook_configs'/);
-    expect(runner).toMatch(/internal_deny_policy_count\) === 8/);
-    expect(runner).toMatch(/AND qual = 'false'\) <> 8/);
+  });
+
+  it('as 3 tabelas do espelho Bitrix saíram da lista: a contagem esperada caiu de 8 para 5 (PLC-42)', () => {
+    expect(runner).not.toMatch(/'sicoob_approval_deliveries',\s*'bitrix_clients'/);
+    expect(runner).toMatch(/internal_deny_policy_count\) === 5/);
+    expect(runner).toMatch(/AND qual = 'false'\) <> 5/);
   });
 });

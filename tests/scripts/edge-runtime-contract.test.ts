@@ -72,6 +72,8 @@ describe('contrato de runtime — manifesto real', () => {
     // `cleanup-notifications` (o job cleanup-old-notifications já roda a RPC
     // direto), `quote-sync` (QUOTE_SYNC_DISABLED) e `sicoob-artwork-register`
     // (substituída por SIC-072/quarentena em sicoob-document-ingest).
+    // `quote-sync` saiu daqui em 21/12/2026 (PLC-42): era stub 410 do fluxo
+    // Bitrix e foi apagada do repo junto com as demais edges do espelho.
     expect(somenteFonte).toEqual([
       'cleanup-notifications',
       'cleanup-novelties',
@@ -80,7 +82,6 @@ describe('contrato de runtime — manifesto real', () => {
       'migrate-helper',
       'product-webhook',
       'quote-public-view',
-      'quote-sync',
       'sicoob-artwork-register',
       'sicoob-seed-debug',
       'verify-email',

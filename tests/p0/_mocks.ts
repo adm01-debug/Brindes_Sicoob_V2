@@ -87,22 +87,6 @@ export function mockEdgeFunctionFetch(byPath: Record<string, EdgeFnResponseSpec>
 /* Webhooks externos                                                   */
 /* ------------------------------------------------------------------ */
 
-export const bitrixWebhookOk: EdgeFnResponseSpec = {
-  status: 200,
-  body: { result: { ID: "12345" } },
-};
-
-export const bitrixWebhook5xx: EdgeFnResponseSpec = {
-  status: 502,
-  body: { error: "BAD_GATEWAY", description: "Upstream Bitrix offline" },
-};
-
-export const bitrixWebhookTimeout: EdgeFnResponseSpec = {
-  status: 504,
-  body: { error: "GATEWAY_TIMEOUT" },
-  delayMs: 30_000,
-};
-
 export const n8nWebhookOk: EdgeFnResponseSpec = {
   status: 200,
   body: { executionId: "exec_abc123", status: "running" },

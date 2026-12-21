@@ -1,13 +1,14 @@
 /**
- * Sincronização do orçamento com o CRM (Bitrix24, via n8n) pela edge `sync-quote-bitrix`.
+ * Sincronização do orçamento com o CRM nativo (`sync_quote_to_crm`).
  *
- * Toda decisão fica no servidor: posse/escopo do vendedor, status do orçamento, IDs do CRM
- * e do catálogo (nunca vêm do navegador) e limite de tentativas. O n8n cria ou atualiza
- * pelo código do orçamento, então reenviar é seguro.
+ * Toda decisão fica no servidor: posse/escopo do vendedor, status do orçamento, montagem dos
+ * itens e da trilha. O negócio é único por orçamento (idempotente), então reenviar é seguro.
+ * Substituiu a edge `sync-quote-bitrix` (Bitrix24) — ver
+ * `supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql`.
  */
 import { supabase } from '@/integrations/supabase/client';
 
-/** Espelha CRM_SYNC_ELIGIBLE_STATUSES da edge (supabase/functions/sync-quote-bitrix/sync-rules.ts). */
+/** Espelha os status aceitos por `sync_quote_to_crm`. */
 const CRM_SYNC_ELIGIBLE_STATUSES: readonly string[] = ['sent', 'viewed', 'approved', 'approved_singular'];
 
 export function isQuoteEligibleForCrmSync(status: string | null | undefined): boolean {
@@ -21,37 +22,36 @@ export class QuoteCrmSyncError extends Error {
   }
 }
 
-interface EdgeFailureBody {
-  error?: unknown;
-  code?: unknown;
+export interface QuoteCrmSyncResult {
+  deal_id: string;
+  created: boolean;
 }
 
-async function readEdgeFailure(error: unknown): Promise<QuoteCrmSyncError> {
-  const context = (error as { context?: unknown } | null)?.context;
-  if (context instanceof Response) {
-    try {
-      const body = (await context.json()) as EdgeFailureBody;
-      const message = typeof body.error === 'string' && body.error ? body.error : null;
-      if (message) return new QuoteCrmSyncError(message, typeof body.code === 'string' ? body.code : null, context.status);
-    } catch {
-      // corpo ilegível: cai na mensagem genérica abaixo
-    }
-    return new QuoteCrmSyncError('Não foi possível sincronizar este orçamento com o CRM.', null, context.status);
+/** Mensagem padrão por código de erro da RPC `sync_quote_to_crm`. */
+const FALLBACK_BY_CODE: Record<string, string> = {
+  P0002: 'Orçamento não encontrado.',
+  '42501': 'Você não tem permissão para sincronizar este orçamento com o CRM.',
+  P0001: 'Sincronize apenas orçamentos enviados ou aprovados.',
+  '22023': 'Sincronize apenas orçamentos enviados ou aprovados.',
+};
+
+/** Traduz o erro da RPC nas mensagens que o vendedor vê. */
+function readRpcFailure(error: { code?: string | null; message?: string | null }): QuoteCrmSyncError {
+  const message = (error.message ?? '').trim();
+  const code = error.code ?? null;
+  if (/permission denied for (function|table)/i.test(message)) {
+    return new QuoteCrmSyncError('Faça login novamente para sincronizar o orçamento com o CRM.', code);
   }
-  return new QuoteCrmSyncError('Não foi possível falar com o servidor. Tente novamente.');
+  const fallback = (code && FALLBACK_BY_CODE[code]) || 'Não foi possível sincronizar este orçamento com o CRM.';
+  return new QuoteCrmSyncError(message || fallback, code);
 }
 
-/** A integração está configurada no servidor (URL do n8n)? Não toca no CRM. */
-export async function fetchQuoteCrmSyncEnabled(): Promise<boolean> {
-  const { data, error } = await supabase.functions.invoke('sync-quote-bitrix', { body: { action: 'status' } });
-  if (error) throw await readEdgeFailure(error);
-  return (data as { enabled?: unknown } | null)?.enabled === true;
-}
-
-export async function syncQuoteToCrm(quoteId: string): Promise<void> {
-  const { data, error } = await supabase.functions.invoke('sync-quote-bitrix', { body: { quoteId } });
-  if (error) throw await readEdgeFailure(error);
-  if ((data as { success?: unknown } | null)?.success !== true) {
+export async function syncQuoteToCrm(quoteId: string): Promise<QuoteCrmSyncResult> {
+  const { data, error } = await supabase.rpc('sync_quote_to_crm', { p_quote_id: quoteId });
+  if (error) throw readRpcFailure(error);
+  const result = data as Partial<QuoteCrmSyncResult> | null;
+  if (!result || typeof result.deal_id !== 'string') {
     throw new QuoteCrmSyncError('O CRM não confirmou a sincronização.');
   }
+  return { deal_id: result.deal_id, created: result.created === true };
 }

@@ -12,7 +12,6 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   RefreshCw,
   Database,
-  Briefcase,
   Workflow,
   Plug,
   Webhook,
@@ -39,7 +38,6 @@ import { ConnectionRowSourceBadge } from "./ConnectionRowSourceBadge";
 
 const TYPE_META: Record<string, { label: string; Icon: typeof Database }> = {
   supabase: { label: "Banco", Icon: Database },
-  bitrix24: { label: "Bitrix24", Icon: Briefcase },
   n8n: { label: "n8n", Icon: Workflow },
   mcp: { label: "MCP", Icon: Plug },
   webhook_outbound: { label: "Webhook", Icon: Webhook },

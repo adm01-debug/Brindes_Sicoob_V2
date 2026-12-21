@@ -90,49 +90,6 @@ function normalizeJwt(raw: string): NormalizationResult {
   return { value: v, changes };
 }
 
-function normalizeBitrixWebhook(raw: string): NormalizationResult {
-  const changes: string[] = [];
-  let v = trimEdges(raw, changes);
-  v = stripQuotes(v, changes);
-  try {
-    const u = new URL(v);
-    if (u.search) changes.push(QUERY_REMOVED);
-    if (u.hash) changes.push(FRAGMENT_REMOVED);
-    let path = u.pathname;
-    if (!path.endsWith("/")) {
-      path += "/";
-      changes.push("barra final adicionada");
-    }
-    return { value: `${u.protocol}//${u.hostname.toLowerCase()}${path}`, changes };
-  } catch {
-    return { value: v, changes };
-  }
-}
-
-function normalizeBitrixDomain(raw: string): NormalizationResult {
-  const changes: string[] = [];
-  let v = trimEdges(raw, changes);
-  v = stripQuotes(v, changes);
-  const before = v;
-  v = v.replace(/^https?:\/\//i, "");
-  if (v !== before) changes.push("protocolo removido");
-  if (v.endsWith("/")) {
-    v = v.replace(/\/+$/, "");
-    changes.push(TRAILING_SLASH_REMOVED);
-  }
-  const lower = v.toLowerCase();
-  if (lower !== v) changes.push("host normalizado para minúsculas");
-  return { value: lower, changes };
-}
-
-function normalizeDigitsOnly(raw: string): NormalizationResult {
-  const changes: string[] = [];
-  const v = trimEdges(raw, changes);
-  const stripped = v.replace(/\D+/g, "");
-  if (stripped !== v) changes.push("caracteres não-numéricos removidos");
-  return { value: stripped, changes };
-}
-
 function normalizeN8nBaseUrl(raw: string): NormalizationResult {
   const changes: string[] = [];
   let v = trimEdges(raw, changes);
@@ -179,10 +136,6 @@ const SECRET_NORMALIZERS: Record<string, SecretNormalizer> = {
   EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY: normalizeJwt,
   EXTERNAL_CRM_ANON_KEY: normalizeJwt,
   EXTERNAL_CRM_SERVICE_ROLE_KEY: normalizeJwt,
-  BITRIX24_WEBHOOK_URL: normalizeBitrixWebhook,
-  BITRIX24_DOMAIN: normalizeBitrixDomain,
-  BITRIX24_USER_ID: normalizeDigitsOnly,
-  BITRIX24_TOKEN: normalizeSecretToken,
   N8N_BASE_URL: normalizeN8nBaseUrl,
   N8N_API_KEY: normalizeJwt,
   MCP_SERVER_URL: normalizeMcpUrl,

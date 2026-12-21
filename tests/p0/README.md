@@ -30,7 +30,7 @@ Cada cenário documenta:
 | Cenário RUNBOOK                          | Vitest                              | Playwright                           |
 |------------------------------------------|-------------------------------------|--------------------------------------|
 | Edge functions com falha typecheck       | `edge-functions-failing.test.ts`    | —                                    |
-| Webhooks (Bitrix, n8n) caídos / 5xx      | `webhooks-resilience.test.ts`       | —                                    |
+| Webhooks (n8n, inbound) caídos / 5xx     | `webhooks-resilience.test.ts`       | —                                    |
 | Integrações externas (CRM, Cloudflare)   | `external-integrations.test.ts`     | —                                    |
 | RLS exposto / dados corrompidos          | `rls-data-integrity.test.ts`        | —                                    |
 | Auth quebrado / sessão inválida          | `auth-recovery.test.ts`             | `01-auth-recovery.spec.ts`           |

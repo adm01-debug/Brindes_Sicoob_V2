@@ -23,10 +23,8 @@ export interface SecretImpact {
   severity: "critical" | "high" | "medium" | "low";
 }
 
-const BITRIX_SCREEN = "/admin/conexoes → aba Bitrix24";
 const MCP_SCREEN = "/admin/conexoes → aba MCP";
 const MCP_SOURCE_TOOLS = "Tools de código-fonte do MCP server";
-const QUOTES_SCREEN = "/orcamentos";
 
 const PROMOBRIND_FULL: SecretImpact = {
   system: "Banco externo Promobrind (catálogo SSOT)",
@@ -67,7 +65,7 @@ const CRM_FULL: SecretImpact = {
   ],
   flows: [
     "Busca de empresas/contatos no carrinho e orçamento",
-    "Sincronização de orçamento com Bitrix24/SalesPro",
+    "Sincronização de orçamento com o CRM nativo",
     "Aprovação pública e assinatura eletrônica (lookup de cliente)",
   ],
   severity: "high",
@@ -92,40 +90,6 @@ export const SECRET_IMPACT_MAP: Readonly<Record<string, SecretImpact>> = {
   EXTERNAL_CRM_URL: CRM_FULL,
   EXTERNAL_CRM_SERVICE_ROLE_KEY: CRM_FULL,
   EXTERNAL_CRM_ANON_KEY: CRM_READONLY,
-
-  // Bitrix24 (sync de orçamentos)
-  BITRIX24_WEBHOOK_URL: {
-    system: "Bitrix24 — webhook de sincronização",
-    screens: [
-      "/orcamentos (status sync)",
-      "/orcamentos/:id (push para Bitrix)",
-      BITRIX_SCREEN,
-    ],
-    flows: [
-      "Push de orçamentos aprovados como deals",
-      "Atualização de status no funil",
-      "Notificação de assinatura eletrônica",
-    ],
-    severity: "high",
-  },
-  BITRIX24_DOMAIN: {
-    system: "Bitrix24 — base URL",
-    screens: [QUOTES_SCREEN, BITRIX_SCREEN],
-    flows: ["Resolução de URL para todas as chamadas Bitrix"],
-    severity: "high",
-  },
-  BITRIX24_USER_ID: {
-    system: "Bitrix24 — autenticação",
-    screens: [QUOTES_SCREEN, BITRIX_SCREEN],
-    flows: ["Autenticação de webhooks; deals criados sem owner correto"],
-    severity: "medium",
-  },
-  BITRIX24_TOKEN: {
-    system: "Bitrix24 — autenticação",
-    screens: [QUOTES_SCREEN, BITRIX_SCREEN],
-    flows: ["Validação de webhook; sync falha em 401"],
-    severity: "high",
-  },
 
   // n8n (automações)
   N8N_BASE_URL: {

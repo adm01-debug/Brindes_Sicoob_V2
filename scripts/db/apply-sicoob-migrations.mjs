@@ -1057,6 +1057,10 @@ const TARGETS = [
     sha256: "981a89855744cabf9d465c80a95eb67a4d3462e5272b4aae3830c95ba7d494f1",
   },
   {
+    file: "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+    sha256: "0c055907486b5b3d5849de6c4c21cb7d9785500129b38e2768e2132ad072f945",
+  },
+  {
     file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
     sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
   },
@@ -1537,8 +1541,7 @@ async function validateContract(client, targets) {
         FROM pg_policies
         WHERE schemaname = 'public'
           AND tablename = ANY(ARRAY[
-            'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
-            'order_duplicate_requests', 'quote_approval_evidence_keys',
+                        'order_duplicate_requests', 'quote_approval_evidence_keys',
             'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
             'sicoob_approval_worker_dispatches'
           ])
@@ -1593,8 +1596,7 @@ async function validateContract(client, targets) {
       ) AS mcp_write_guard_enabled,
       (SELECT count(*)
         FROM unnest(ARRAY[
-          'public.idx_bitrix_sync_logs_synced_by',
-          'public.idx_password_reset_requests_reviewed_by',
+           'public.idx_password_reset_requests_reviewed_by',
           'public.idx_password_reset_requests_user_id',
           'public.idx_quote_approval_tokens_signature_key_id',
           'public.idx_quote_save_idempotency_quote_id',
@@ -1862,7 +1864,7 @@ async function validateContract(client, targets) {
     && result.save_atomic_security_safe && result.save_atomic_authenticated_execute
     && !result.save_atomic_anon_execute && !result.save_atomic_public_execute
     && !result.foreign_execute_granted
-    && Number(result.internal_deny_policy_count) === 8
+    && Number(result.internal_deny_policy_count) === 5
     && Number(result.obsolete_cron_count) === 0
     && result.archive_function_removed
     && result.trim_trigger_safe
@@ -2123,8 +2125,7 @@ ${renderContractGuard(`
      OR (SELECT count(*) FROM pg_policies
          WHERE schemaname = 'public'
            AND tablename = ANY(ARRAY[
-             'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
-             'order_duplicate_requests', 'quote_approval_evidence_keys',
+                          'order_duplicate_requests', 'quote_approval_evidence_keys',
              'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
              'sicoob_approval_worker_dispatches'
            ])
@@ -2132,7 +2133,7 @@ ${renderContractGuard(`
            AND permissive = 'RESTRICTIVE'
            AND roles = ARRAY['public']::name[]
            AND cmd = 'ALL'
-           AND qual = 'false') <> 8
+           AND qual = 'false') <> 5
      OR EXISTS (
        SELECT 1 FROM cron.job
        WHERE jobname IN ('archive-old-admin-audit-logs', 'trim-connection-test-history')
@@ -2171,7 +2172,6 @@ ${renderContractGuard(`
      )
      OR (SELECT count(*)
        FROM unnest(ARRAY[
-         'public.idx_bitrix_sync_logs_synced_by',
          'public.idx_password_reset_requests_reviewed_by',
          'public.idx_password_reset_requests_user_id',
          'public.idx_quote_approval_tokens_signature_key_id',
@@ -2189,7 +2189,7 @@ ${renderContractGuard(`
          'public.idx_sicoob_shipments_photo_uploaded_by',
          'public.idx_sicoob_reorder_requests_quote_id'
        ]::text[]) AS expected(index_name)
-       WHERE to_regclass(expected.index_name) IS NOT NULL) <> 17
+       WHERE to_regclass(expected.index_name) IS NOT NULL) <> 16
      OR EXISTS (
        SELECT 1
        FROM unnest(ARRAY[

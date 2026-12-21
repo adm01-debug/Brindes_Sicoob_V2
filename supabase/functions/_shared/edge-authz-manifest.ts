@@ -210,9 +210,6 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "kit-identity-suggest": { category: "authenticated", rationale: "Sugestão visual do user", gatewayVerifyJwt: false },
   "magic-up-score": { category: "authenticated", rationale: "Scoring criativo do user" },
   "voice-agent": { category: "authenticated", rationale: "Voice agent do user" },
-  "quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410 (Bitrix24/SalesPro em desligamento); o corpo antigo sai no desligamento do Bitrix", gatewayVerifyJwt: false, runtime: "source-only" },
-  "sync-quote-bitrix": { category: "authenticated", rationale: "Botão Sincronizar com CRM do orçamento: agente só o próprio (seller_id), supervisor/dev pelo escopo RLS; status consulta se a integração está ligada" },
-  "retry-quote-bitrix-sync": { category: "service", rationale: "pg_cron (dispatch_quote_bitrix_retry, migration 20261212020000) — reenvio automático de orçamentos com sync Bitrix falhado; reinvoca sync-quote-bitrix com o mesmo segredo interno" },
   "trends-insights": { category: "authenticated", rationale: "Insights do BI" },
   "comparison-ai-advisor": { category: "authenticated", rationale: "Conselheiro IA na comparação" },
   "market-intelligence-insights": { category: "supervisor", rationale: "BI global: faturamento/pedidos/conversao de toda a plataforma, agregado com service role (ignora RLS) — so supervisor/dev", enforcedBy: "shared-authorize" },
@@ -225,7 +222,6 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "secure-upload": { category: "authenticated", rationale: "Upload com scan VirusTotal anti-malware — exige JWT (uso de SERVICE_ROLE_KEY interno; auditoria em file_scan_logs com user_id obrigatório)" },
 
   // ---------------- Supervisor (admin) ----------------
-  "bitrix-sync": { category: "supervisor", rationale: "Sync no CRM externo — admin/dev", enforcedBy: "shared-authorize" },
   "manage-users": { category: "supervisor", rationale: "Gestão de usuários via has_role inline", enforcedBy: "custom" },
   "block-ip-temporarily": { category: "supervisor", rationale: "Bloqueio de IP — has_role inline", enforcedBy: "custom" },
   "ownership-repair": { category: "supervisor", rationale: "Reparo de órfãos com autorização central e validação adicional na RPC", enforcedBy: "shared-authorize" },

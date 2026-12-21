@@ -104,8 +104,6 @@ describe('verifyPublishedFunctions', () => {
     // função nunca publicada.
     // EDG-41 encadeada: +3 watchers de preço (20261201220000) e +2 rotinas
     // diárias que persistem resultado (20261201230000).
-    // EDG-12 (PR #887): +1 `retry-quote-bitrix-sync`, worker de pg_cron do
-    // reenvio automático (migration 20261212020000).
     // +10 edges de IA (PR #580): sem elas na allowlist, o endurecimento
     // contra injecao de prompt nao chega a producao.
     // +10 edges cuja correcao ja estava na `main` sem caminho de deploy:
@@ -130,7 +128,10 @@ describe('verifyPublishedFunctions', () => {
     // +1 em 15/12/2026 (ADM-03): `send-newsletter` e disparada pelo painel
     // `/admin/newsletter`; fora da allowlist uma correcao de envio nunca chegaria
     // ao ar. Entra com a publicacao aberta na fila de capacidade (EDG-55).
-    expect(requiredFunctions).toHaveLength(103);
+    // -3 em 21/12/2026 (PLC-42): o Bitrix24 saiu do runtime — `bitrix-sync`,
+    // `sync-quote-bitrix` e `retry-quote-bitrix-sync` foram apagadas junto com o
+    // espelho; o CRM nativo (`crm_deals` + RPC `sync_quote_to_crm`) faz o papel.
+    expect(requiredFunctions).toHaveLength(100);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',

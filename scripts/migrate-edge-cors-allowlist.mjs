@@ -70,7 +70,6 @@ const TARGETS = [
   "ownership-repair",
   "ownership-audit",
   "rls-matrix-export",
-  "quote-sync",
   "github-credentials-test",
   "block-ip-temporarily",
   "force-global-logout",
