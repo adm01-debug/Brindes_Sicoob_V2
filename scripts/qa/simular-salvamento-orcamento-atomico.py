@@ -16,6 +16,12 @@ BASE_MIGRATION = ROOT / "supabase/migrations/20261002160000_quote_items_id_forma
 GOVERNANCE_MIGRATION = ROOT / "supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql"
 MIGRATION = ROOT / "supabase/migrations/20261013123000_preserve_atomic_quote_save_under_governance.sql"
 GATE_MIGRATION = ROOT / "supabase/migrations/20261117092000_quote_price_attestation_gate.sql"
+# O guard extraído abaixo é o anterior à PLC-42; desde a PLC-43 ele referencia
+# colunas que não existem mais em `quotes`. A versão vigente é aplicada por
+# cima depois do fixture para o cenário usar o mesmo guard da produção.
+LEGACY_GUARD_COLUMNS_MIGRATION = (
+    ROOT / "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql"
+)
 IDEMPOTENCY_MIGRATION = ROOT / "supabase/migrations/20260928162048_quote_save_idempotency.sql"
 HARDEN_IDEMPOTENCY_MIGRATION = ROOT / "supabase/migrations/20260928173500_harden_quote_save_idempotency.sql"
 SELLER = "11111111-1111-4111-8111-111111111111"
