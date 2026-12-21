@@ -150,18 +150,11 @@ type HistoryLogger = ReturnType<typeof useQuotes>['logQuoteHistory'];
  * rejeição não tratada e o `setIsLoadingQuote(false)` nunca rodava, deixando a
  * tela em esqueleto para sempre.
  */
-async function buscarOrcamento(id: string, fetchQuote: QuoteFetcher): Promise<Quote | null> {
-  try {
-    return await fetchQuote(id);
-  } catch (err) {
-    console.error("Error loading quote:", err);
-    return null;
-  }
-}
 
-function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
+export function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [isLoadingQuote, setIsLoadingQuote] = useState(true);
+  const [quoteLoadError, setQuoteLoadError] = useState<string | null>(null);
   const [clientCnpj, setClientCnpj] = useState<string | undefined>(undefined);
   const loadQuote = useCallback(async () => {
     // `isLoadingQuote` nasce ligado, e `QuoteViewPage.tsx:194` devolve o
@@ -170,11 +163,30 @@ function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
     // (`:195`) nunca era alcançada: rota sem identificador travava a aba.
     if (!id) {
       setQuote(null);
+      setQuoteLoadError(null);
       setIsLoadingQuote(false);
       return;
     }
     setIsLoadingQuote(true);
-    const data = await buscarOrcamento(id, fetchQuote);
+    setQuoteLoadError(null);
+    let data: Quote | null;
+    try {
+      data = await fetchQuote(id);
+    } catch (err) {
+      // `fetchQuote` é `QuoteService.getById` cru, sem try/catch próprio
+      // (`src/hooks/quotes/useQuotes.ts:79`): sem este envelope a falha subia como
+      // rejeição não tratada e o `setIsLoadingQuote(false)` nunca rodava, deixando a
+      // tela em esqueleto para sempre.
+      console.error("Error loading quote:", err);
+      setQuote(null);
+      setQuoteLoadError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Não foi possível carregar o orçamento. Tente novamente.',
+      );
+      setIsLoadingQuote(false);
+      return;
+    }
     setQuote(data);
     setIsLoadingQuote(false);
     if (!data?.client_id) return;
@@ -204,7 +216,14 @@ function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
     // inicial. O próprio `loadQuote` já trata o caso de não haver `id`.
     void loadQuote();
   }, [loadQuote]);
-  return { quote, setQuote, isLoadingQuote, clientCnpj };
+  return {
+    quote,
+    setQuote,
+    isLoadingQuote,
+    quoteLoadError,
+    retryQuoteLoad: loadQuote,
+    clientCnpj,
+  };
 }
 
 function useProposalData(quote: Quote | null, clientCnpj: string | undefined) {
