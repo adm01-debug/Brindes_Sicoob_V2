@@ -2,11 +2,11 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/config/*.ts, src/App.tsx, src/components/layout/SidebarReorganized.tsx e os imports de cada pagina)",
   "resumo": {
-    "rotas": 165,
+    "rotas": 166,
     "grupos": 8,
     "grupos_nao_montados": 0,
-    "itens_de_menu": 118,
-    "hooks_distintos": 431,
+    "itens_de_menu": 119,
+    "hooks_distintos": 435,
     "problemas": 21
   },
   "rotas": [
@@ -1597,6 +1597,53 @@
       "edges": [],
       "rpcs": [
         "reconciliar_estrutura_legada"
+      ],
+      "tabelas": [
+        "cms_config"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/evidencia-aceite",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
+      "importado": "@/pages/admin/AdminEvidenciaAprovacaoPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/admin/evidencia-aceite",
+          "rotulo": "Evidência de aceite",
+          "grupo": "Admin",
+          "grupo_id": "admin",
+          "pai": null,
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": true,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 4,
+      "hooks": [
+        "useCmsConfig",
+        "useEvidenciaAprovacao",
+        "useRotacionarChaveEvidencia"
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "rotate_quote_approval_evidence_key",
+        "verificar_evidencia_aprovacao"
       ],
       "tabelas": [
         "cms_config"
@@ -12791,12 +12838,13 @@
       "importado": "@/pages/QuoteViewPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 373,
+      "arquivos_lidos": 376,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
         "useAuth",
         "useAuthAAL",
+        "useCanRespondDiscountApproval",
         "useCartTemplates",
         "useCatalogDisplay",
         "useCatalogFiltering",
@@ -12861,6 +12909,7 @@
         "useKitUndoRedo",
         "useKitWizardShortcuts",
         "useLegacyFavoritesMigration",
+        "useLinkedOrder",
         "useLogoColorAnalysis",
         "useMagicUpGeneration",
         "useMagicUpState",
@@ -13349,12 +13398,13 @@
       "importado": "@/pages/QuoteViewPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 373,
+      "arquivos_lidos": 376,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
         "useAuth",
         "useAuthAAL",
+        "useCanRespondDiscountApproval",
         "useCartTemplates",
         "useCatalogDisplay",
         "useCatalogFiltering",
@@ -13419,6 +13469,7 @@
         "useKitUndoRedo",
         "useKitWizardShortcuts",
         "useLegacyFavoritesMigration",
+        "useLinkedOrder",
         "useLogoColorAnalysis",
         "useMagicUpGeneration",
         "useMagicUpState",
@@ -18286,6 +18337,19 @@
       "cabecalho": false
     },
     {
+      "href": "/admin/evidencia-aceite",
+      "rotulo": "Evidência de aceite",
+      "grupo": "Admin",
+      "grupo_id": "admin",
+      "pai": null,
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": true,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/admin/external-db",
       "rotulo": "Banco externo",
       "grupo": "Admin",
@@ -20034,6 +20098,13 @@
         "/admin/seguranca/chaves"
       ]
     },
+    "useCanRespondDiscountApproval": {
+      "arquivo": "src/components/quotes/QuoteDiscountApprovalActions.tsx",
+      "rotas": [
+        "/orcamentos/:id",
+        "/orcamentos/:id/visualizar"
+      ]
+    },
     "useCartTemplates": {
       "arquivo": "src/hooks/cart/useCartTemplates.ts",
       "rotas": [
@@ -20685,6 +20756,7 @@
         "/admin/consumo-ia",
         "/admin/cooperativas",
         "/admin/estrutura-legada",
+        "/admin/evidencia-aceite",
         "/admin/external-db",
         "/admin/kit-templates",
         "/admin/kit-templates/metricas",
@@ -22039,6 +22111,12 @@
       "arquivo": "src/hooks/useEstruturaLegada.ts",
       "rotas": [
         "/admin/estrutura-legada"
+      ]
+    },
+    "useEvidenciaAprovacao": {
+      "arquivo": "src/hooks/useQuoteEvidence.ts",
+      "rotas": [
+        "/admin/evidencia-aceite"
       ]
     },
     "useExplainMode": {
@@ -23585,6 +23663,13 @@
         "/simulador",
         "/simulador-precos",
         "/tendencias"
+      ]
+    },
+    "useLinkedOrder": {
+      "arquivo": "src/components/quotes/QuoteOrderBadge.tsx",
+      "rotas": [
+        "/orcamentos/:id",
+        "/orcamentos/:id/visualizar"
       ]
     },
     "useLivePricePreview": {
@@ -26537,6 +26622,12 @@
       "arquivo": "src/hooks/useRoleMigration.ts",
       "rotas": [
         "/admin/seguranca/migracao-papeis"
+      ]
+    },
+    "useRotacionarChaveEvidencia": {
+      "arquivo": "src/hooks/useQuoteEvidence.ts",
+      "rotas": [
+        "/admin/evidencia-aceite"
       ]
     },
     "useSalesGoals": {
