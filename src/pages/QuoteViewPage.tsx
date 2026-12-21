@@ -138,10 +138,6 @@ function DiscountApprovalBanner({ quote, approval, onResponded, readFailed }: { 
   // VAR-185: leitura que falhou nao pode virar "sem solicitacao".
   if (approvalReadFailure(readFailed, quote, approval)) return <DiscountApprovalReadFailureBanner />;
   if (quote.status !== "pending_approval") return null;
-  if (readFailed && !approval) {
-    // VAR-185: leitura falhou — dizer isso em vez de fingir que nao ha solicitação.
-    return <DiscountApprovalReadFailureBanner />;
-  }
   const pendente = approval?.status === "pending";
   const description = approval ? `Desconto de ${approval.requested_discount_percent}% solicitado (limite: ${approval.max_allowed_percent}%). ${canRespond && pendente ? "Aprove ou reprove abaixo." : "Aguardando decisão do administrador."}` : "Este orçamento está aguardando a aprovação do administrador para o desconto aplicado.";
   return <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.06] px-4 py-3 flex flex-col md:flex-row md:items-center gap-3 print:hidden"><div className="p-2 rounded-lg bg-amber-500/15 shrink-0 self-start md:self-auto"><Shield className="h-5 w-5 text-amber-500" /></div><div className="flex-1"><p className="font-semibold text-sm text-amber-600">Aguardando aprovação de desconto</p><p className="text-xs text-muted-foreground mt-0.5">{description}</p></div>{canRespond && approval && pendente ? <QuoteDiscountApprovalActions request={approval} onResponded={onResponded} /> : <Badge variant="secondary" className="bg-amber-500/15 text-amber-600 border-amber-500/30 gap-1 shrink-0"><Shield className="h-3 w-3" /> Pendente</Badge>}</div>;
