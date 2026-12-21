@@ -217,12 +217,12 @@ PR #105 (#336) e contrato de runtime das edge functions (#335).
 | #1127 | mergeada | somente leitura do orçamento passa a barrar o teclado (`<fieldset disabled>`) |
 | #1130 | mergeada | lista de clientes corrige página fora de faixa |
 | #1138 | mergeada | CRM nativo substitui o Bitrix24 (PLC-42) |
-| #1142 | aberta | 5 parciais de front, edge e docs (`PLB-04`, `FE-030`, `PLA-T095`, `FE-140`) |
+| #1142 | mergeada | 5 parciais de front, edge e docs (`PLB-04` custo total do comparador, `FE-030` selo "Mais vendido" por `is_bestseller`, `PLA-T095` rate limit das edges do catálogo, `FE-140` telemetria de busca) + o veredito das 11 PRs fechadas sem registro (`veredito-11-prs-ci-docs-2026-12-18.md`) |
 | #1143 | aberta (DDL) | SIC-054 (aval da Singular fora do próprio PA) e PLA-T056 (verba mensal do PA no servidor) |
 | #1145 | aberta | finaliza os 10 `PERDIDO_UTIL` ainda em aberto no veredito de arquivos |
 | #1139 | aberta (CI) | registro do simulador `scripts/qa/simular-cotas-ia.py` no job `transacoes` (depende da #1145) |
 | #1140 | fechada (resgatada pela #1151) | PLC-43: remove colunas legadas do Bitrix24 de `quotes` |
-| #1144 | aberta | corrige o contrato de idempotência do apply (volta a esperar 16 índices cobertos) |
+| #1144 | mergeada | corrige o contrato de idempotência do apply (volta a esperar 16 índices cobertos) |
 | #1148 | aberta (DDL + CI) | resgata a PR #1105: 35 commits (QA-51, VAR-102, VAR-159, VAR-162, VAR-185, FE-499, trim-canvas da assinatura, métricas do webhook-dispatcher) adaptados ao CRM nativo — a fila de reenvio agora usa `sync_quote_to_crm`, a edge `sync-quote-bitrix` não volta; revisada em 21/12: `mcp_api_keys` declarada no manifesto Realtime (VAR-162) e o spec `03-quote-blocked` volta a `fixme` (o gate público não monta o seletor) |
 | #1149 | aberta (DDL) | resgata a PR #1132: `auth.uid()` por linha nas policies de `sicoob_order_comments` e `art_file_attachments` (migration + teste estático, 7 casos passando) |
 | #1150 | aberta (deps) | atualiza `jsdom` de 20.0.3 para 31.3.0 e fecha o CVE high do `parse5` (GHSA-wp8c-jm64-5g84) que derrubava o security gate herdado da `main` (`npm run check:npm-audit`); 276 arquivos / 2512 testes passando |
