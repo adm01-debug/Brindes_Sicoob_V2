@@ -13,6 +13,37 @@ export interface QuoteHistoryEntry {
   description: string;
   metadata?: Record<string, Json>;
   created_at: string;
+  /**
+   * Nome de quem fez a alteração. `null` quando a RLS de `profiles` não libera
+   * o perfil para quem está lendo — a tela mostra "Usuário" nesse caso, mesma
+   * política de `useQuoteComments`.
+   */
+  author_name?: string | null;
+}
+
+/**
+ * `quote_history.user_id` não tem FK para `profiles` (conferido no banco
+ * oficial), então não dá para embutir `profiles(full_name)` no PostgREST:
+ * resolve em lote, como `useQuoteComments` já faz para os comentários.
+ */
+async function resolveAuthorNames(userIds: string[]): Promise<Record<string, string | null>> {
+  const unicos = [...new Set(userIds.filter(Boolean))];
+  if (unicos.length === 0) return {};
+
+  // O nome é complemento: nenhuma falha aqui pode transformar um histórico que
+  // carregou em tela de erro, então a exceção morre nesta função.
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("user_id, full_name")
+      .in("user_id", unicos);
+
+    if (error || !data) return {};
+    return Object.fromEntries(data.map((p) => [p.user_id as string, p.full_name as string | null]));
+  } catch (err) {
+    console.error("Error resolving history authors:", err);
+    return {};
+  }
 }
 
 function valueOr<T>(value: T | null | undefined | false | "", fallback: T): T {
@@ -68,7 +99,12 @@ export function useQuoteHistory() {
         .limit(200);
 
       if (error) throw error;
-      const entries = (data as unknown[] || []) as QuoteHistoryEntry[];
+      const linhas = (data as unknown[] || []) as QuoteHistoryEntry[];
+      const nomes = await resolveAuthorNames(linhas.map((linha) => linha.user_id));
+      const entries = linhas.map((linha) => ({
+        ...linha,
+        author_name: nomes[linha.user_id] ?? null,
+      }));
       setHistory(entries);
       return entries;
     } catch (err) {

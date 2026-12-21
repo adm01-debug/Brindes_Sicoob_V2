@@ -375,6 +375,12 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
     const personalizations = engravings.map((engraving) => ({
       technique: { id: engraving.technique.id, name: engraving.technique.techniqueName },
       specs: { colors: engraving.colors },
+      // FE-087: `tableCode` é a tabela de preço que a própria tela casou a
+      // partir de cores + tamanho (`CustomizationOptions.tsx:96`) e era
+      // descartada aqui — o orçamento gerado não dizia com qual tabela o preço
+      // foi feito. `useQuoteInitialization` lê `pricing.budgetCode` e escreve
+      // a nota da gravação a partir dele.
+      ...(engraving.tableCode ? { pricing: { budgetCode: engraving.tableCode } } : {}),
     }));
     navigate('/orcamentos/novo', {
       state: {

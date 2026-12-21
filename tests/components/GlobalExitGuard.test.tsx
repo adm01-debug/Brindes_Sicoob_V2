@@ -242,6 +242,36 @@ describe('aviso global de saída', () => {
   });
 });
 
+describe('fechar ou recarregar a aba', () => {
+  function fechar() {
+    const evento = new Event('beforeunload', { cancelable: true }) as BeforeUnloadEvent;
+    window.dispatchEvent(evento);
+    return evento;
+  }
+
+  it('avisa quando a tela declarou trabalho pendente', async () => {
+    montar({ sujo: true });
+    await esperarDeclaracao(true);
+
+    // Só `defaultPrevented` serve de asserção: no jsdom `returnValue` é o alias
+    // legado de cancelamento, não a string do `BeforeUnloadEvent` do navegador.
+    expect(fechar().defaultPrevented).toBe(true);
+  });
+
+  it('não avisa quando a tela está limpa', async () => {
+    montar({ sujo: false });
+    await esperarDeclaracao(false);
+
+    expect(fechar().defaultPrevented).toBe(false);
+  });
+
+  it('rota que não declarou estado continua sem aviso', async () => {
+    montar({ sujo: true, entrada: '/outra' });
+
+    expect(fechar().defaultPrevented).toBe(false);
+  });
+});
+
 describe('voltar do navegador com histórico de verdade', () => {
   it('segue avisando mesmo depois de a tela reescrever o histórico (importação de carrinho)', async () => {
     // useQuoteInitialization.ts:351 faz window.history.replaceState({}, title)

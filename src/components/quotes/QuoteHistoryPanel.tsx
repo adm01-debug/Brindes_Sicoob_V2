@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { History, Plus, Edit2, RefreshCw, Trash2, CheckCircle, XCircle, Clock, Package, FileText, AlertTriangle, Zap, Monitor, Globe, ShieldCheck, ChevronDown, ChevronUp } from "lucide-react";
+import { History, Plus, Edit2, RefreshCw, Trash2, CheckCircle, XCircle, Clock, Package, FileText, AlertTriangle, Zap, Monitor, Globe, ShieldCheck, ChevronDown, ChevronUp, User } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useQuoteHistory, type QuoteHistoryEntry } from "@/hooks/useQuoteHistory";
@@ -160,6 +160,11 @@ function EntryHeader({ entry, hasAudit, showDetails, onToggle }: {
     <p className="text-sm font-semibold text-foreground leading-tight">{entry.description}</p><div className="flex items-center gap-3 mt-1.5 flex-wrap">
       <span className="text-[10px] text-muted-foreground flex items-center gap-1"><Clock className="h-3 w-3" />
         {format(new Date(entry.created_at), "dd 'de' MMM 'às' HH:mm", { locale: ptBR })}</span>
+      {/* Quem fez a alteração: o `QuoteHistoryTimeline.tsx` apagado mostrava o autor
+          e o painel que o substituiu não mostrava, então a linha do tempo dizia o que
+          mudou e quando, mas nunca por quem. */}
+      <span className="text-[10px] text-muted-foreground flex items-center gap-1" data-testid="history-entry-author">
+        <User className="h-3 w-3" />{entry.author_name || "Usuário"}</span>
       {hasAudit && <Badge variant="outline" className="h-4 px-1 text-[8px] bg-primary/5 text-primary border-primary/20 flex items-center gap-1">
         <ShieldCheck className="h-2.5 w-2.5" />Auditado</Badge>}
     </div></div>
