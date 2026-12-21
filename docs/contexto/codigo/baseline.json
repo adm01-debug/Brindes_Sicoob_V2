@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a416f536b318470713c3fc61601b8fb619d53262",
+  "commit": "44a5c66ff024187509921a43fcf9f6cbe6833320",
   "branch": "main",
-  "data_commit": "2026-12-19T22:16:08Z",
+  "data_commit": "2026-12-21T10:58:37Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "44a5c66",
+    "data": "2026-12-21",
+    "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#1137)"
+   },
    {
     "sha": "a416f53",
     "data": "2026-12-19",
@@ -126,14 +131,9 @@
     "sha": "b6a3b78",
     "data": "2026-12-17",
     "assunto": "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)"
-   },
-   {
-    "sha": "aa1a181",
-    "data": "2026-12-17",
-    "assunto": "feat(plc27): prova de restore vira workflow disparavel e nao passo manual (#1103)"
    }
   ],
-  "arquivos_mudados_7d": 603,
+  "arquivos_mudados_7d": 300,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 287
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },

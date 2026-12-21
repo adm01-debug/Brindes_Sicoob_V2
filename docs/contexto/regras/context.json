@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a416f536b318470713c3fc61601b8fb619d53262",
+  "sha": "44a5c66ff024187509921a43fcf9f6cbe6833320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-19 22:16 UTC",
+  "generated_at": "2026-12-21 11:15 UTC",
   "files_total": 6136,
   "code_files": 4593,
   "code_lines": 671257
@@ -309297,10 +309297,21 @@
   }
  },
  "git": {
-  "sha": "a416f536b318470713c3fc61601b8fb619d53262",
+  "sha": "44a5c66ff024187509921a43fcf9f6cbe6833320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "44a5c66",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore(inventario): estado real do banco e do codigo [auto] (#1137)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
    {
     "sha": "a416f53",
     "date": "2026-12-19",
@@ -309631,27 +309642,11 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "b0cfb41",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(plb10): tributos na tela e nas mensagens de WhatsApp da proposta (#1100)",
-    "files": [
-     "src/components/pdf/proposal/ProposalTaxes.tsx",
-     "src/components/quotes/QuoteWhatsAppShare.tsx",
-     "src/pages/QuoteViewPage.tsx",
-     "src/pages/quote-view/useQuoteViewData.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/QuoteBuilderPage.tsx",
-    3
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
     3
    ],
    [
@@ -309664,10 +309659,6 @@
    ],
    [
     "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
-    2
-   ],
-   [
-    "src/pages/quote-view/useQuoteViewData.ts",
     2
    ],
    [
@@ -309684,6 +309675,10 @@
    ],
    [
     "src/hooks/useQuoteHistory.ts",
+    2
+   ],
+   [
+    "src/pages/QuoteViewPage.tsx",
     2
    ],
    [
@@ -309711,19 +309706,23 @@
     2
    ],
    [
+    "inventario/estado/banco.json",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "inventario/estado/rotas.json",
+    1
+   ],
+   [
     "docs/pendencias/PLB-13-campanha-institucional-com-briefing.md",
     1
    ],
    [
     "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
-    1
-   ],
-   [
-    "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
     1
    ]
   ]

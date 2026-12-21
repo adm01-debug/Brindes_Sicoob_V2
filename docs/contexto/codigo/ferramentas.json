@@ -2658,12 +2658,11 @@
    "src/components/layout/ProtectedRoute.tsx",
    "src/components/routing/GlobalExitGuard.tsx"
   ],
-  "rotas_protegidas": 142,
+  "rotas_protegidas": 143,
   "rotas_publicas": [
    "/*",
    "/*",
    "/403",
-   "/admin/evidencia-aceite",
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",

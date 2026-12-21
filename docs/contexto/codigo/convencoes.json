@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(inventario): estado real do banco e do codigo [auto] (#1137)",
    "fix(db): devolve campaign_id ao save_quote_atomic e trava a regressao (#1133)",
    "fix(quotes): mostrar no resumo o frete que ja entra no total (#1134)",
    "fix(clientes): corrige pagina fora de faixa quando a base encolhe (#1130)",
-   "fix(simulador): leva o codigo da tabela de preco para o orcamento (#1129)",
-   "fix(orcamento): tela do orcamento sai do esqueleto eterno sem id ou com falha (#1125)"
+   "fix(simulador): leva o codigo da tabela de preco para o orcamento (#1129)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

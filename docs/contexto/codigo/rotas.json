@@ -2181,7 +2181,7 @@
    "arquivos_puxados": 13
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
