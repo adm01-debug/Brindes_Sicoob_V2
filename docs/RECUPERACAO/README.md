@@ -245,7 +245,7 @@ o `DIFERE` que sobra vem só de arquivos compartilhados em que a `main` está **
 `automation.config.json`, `run-sicoob-scenarios.mjs`, `simular-aprovacao-publica.py`,
 `docs/regras-orcamento.md`, `verba-lifecycle.json`, `quoteTypes.ts`, `QuoteViewPage.tsx`).
 
-Resultado: **22 branches não têm nada a recuperar** e foram apagadas em 21/12/2026, cada uma com tag
+Resultado: **23 branches (22 vereditos; a linha `db12` cobre 2 branches) não têm nada a recuperar** e foram apagadas em 21/12/2026, cada uma com tag
 `arquivo/20261221/<branch-com-hifens>` já enviada ao GitHub apontando para o commit da branch
 (conferido: commit da tag = `git rev-parse origin/<branch>` antes do delete).
 
