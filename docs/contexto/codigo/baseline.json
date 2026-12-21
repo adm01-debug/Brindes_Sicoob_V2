@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "44a5c66ff024187509921a43fcf9f6cbe6833320",
+  "commit": "80c1667beb6e0fda36038ce932c6a51af5ec129a",
   "branch": "main",
-  "data_commit": "2026-12-21T10:58:37Z",
+  "data_commit": "2026-12-21T18:04:49Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "80c1667",
+    "data": "2026-12-21",
+    "assunto": "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)"
+   },
+   {
+    "sha": "9044bda",
+    "data": "2026-12-21",
+    "assunto": "fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)"
+   },
+   {
+    "sha": "132e6dc",
+    "data": "2026-12-21",
+    "assunto": "chore(inventario): renova contrato da Data API [auto] (#1099)"
+   },
+   {
+    "sha": "ef6edbf",
+    "data": "2026-12-21",
+    "assunto": "fix(db): restaura escopo de pedido no INSERT de comentario Sicoob (#1112)"
+   },
    {
     "sha": "44a5c66",
     "data": "2026-12-21",
@@ -111,29 +131,9 @@
     "sha": "d65572b",
     "data": "2026-12-18",
     "assunto": "fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)"
-   },
-   {
-    "sha": "e7044a5",
-    "data": "2026-12-18",
-    "assunto": "fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)"
-   },
-   {
-    "sha": "f834461",
-    "data": "2026-12-18",
-    "assunto": "docs(pendencias): corrige 6 fichas de passkey que diziam stub sem ser (#1109)"
-   },
-   {
-    "sha": "88b3640",
-    "data": "2026-12-17",
-    "assunto": "feat(plc35): alertas de negacao de RLS e de rotina agendada falhando (#1102)"
-   },
-   {
-    "sha": "b6a3b78",
-    "data": "2026-12-17",
-    "assunto": "docs(orfaos): registrar desfecho da auditoria de orfaos de src/ (#1108)"
    }
   ],
-  "arquivos_mudados_7d": 300,
+  "arquivos_mudados_7d": 169,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 118
+    "mudancas": 115
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 59
+    "mudancas": 57
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 9
+    "arquivo": "package.json",
+    "mudancas": 10
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 7
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 6
    },
    {
@@ -301,22 +301,22 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 10
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 5
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 6135,
-  "arquivos_codigo": 3807,
-  "linhas_codigo": 590307,
+  "arquivos_total": 6138,
+  "arquivos_codigo": 3808,
+  "linhas_codigo": 590394,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 441,
   "edge_functions": 117,
   "tabelas": 319,
-  "migrations": 741,
+  "migrations": 742,
   "cron_jobs": 51,
-  "testes": 1300,
+  "testes": 1301,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1019
+  "docs_md": 1020
  },
  "por_pasta": {
   "docs/execucao": {
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5587
+   "linhas": 5591
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1007,8 +1007,8 @@
    "linhas": 41
   },
   "tests/migrations": {
-   "arquivos": 6,
-   "linhas": 524
+   "arquivos": 7,
+   "linhas": 607
   },
   "tests/observability": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2655
+   "linhas": 2659
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

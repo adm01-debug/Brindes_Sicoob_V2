@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44a5c66ff0` · branch `main` · 2026-12-21 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80c1667beb` · branch `main` · 2026-12-21 18:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5004,6 +5004,8 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
+| `// 2.600 ms reprovava por ~2% em PR que nao toca o front: /login mede` | `.lighthouserc.cjs` |
+| `// Com 2.800 ms sobra ~6% de margem e a nota de performance continua` | `.lighthouserc.cjs` |
 | `// 80% combinado) — trocar por 9 entradas individuais de 80% seria` | `vitest.config.ts` |
 | `// Piso por módulo crítico (QA-01). Os valores abaixo do 80% global` | `vitest.config.ts` |
 | `// QA-01: piso por módulo crítico. O gate de 80% acima (orçamento) cobre` | `vitest.config.ts` |
@@ -6344,7 +6346,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9208 testes em 1069 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9217 testes em 1070 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6648,7 +6650,7 @@ _nenhum item encontrado_
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
-| … +769 linhas — lista completa em `context.json` | | |
+| … +770 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1012)",
+   "tests/ (1013)",
    "e2e/ (158)",
    "outro (67)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(inventario): estado real do banco e do codigo [auto] (#1137)",
-   "fix(db): devolve campaign_id ao save_quote_atomic e trava a regressao (#1133)",
-   "fix(quotes): mostrar no resumo o frete que ja entra no total (#1134)",
-   "fix(clientes): corrige pagina fora de faixa quando a base encolhe (#1130)",
-   "fix(simulador): leva o codigo da tabela de preco para o orcamento (#1129)"
+   "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)",
+   "fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)",
+   "chore(inventario): renova contrato da Data API [auto] (#1099)",
+   "fix(db): restaura escopo de pedido no INSERT de comentario Sicoob (#1112)",
+   "chore(inventario): estado real do banco e do codigo [auto] (#1137)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

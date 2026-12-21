@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1300,
+ "total": 1301,
  "por_tipo": {
   "contrato": 14,
   "e2e": 167,
   "pytest": 2,
   "qa": 58,
-  "unit": 1058
+  "unit": 1059
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1012
+   "arquivos": 1013
   },
   {
    "padrao": "e2e/",
@@ -8763,6 +8763,13 @@
    "linhas": 29,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [],
+   "casos": 8
   },
   {
    "arquivo": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",

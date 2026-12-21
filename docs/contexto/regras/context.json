@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "44a5c66ff024187509921a43fcf9f6cbe6833320",
+  "sha": "80c1667beb6e0fda36038ce932c6a51af5ec129a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-21 11:15 UTC",
-  "files_total": 6136,
-  "code_files": 4593,
-  "code_lines": 671257
+  "generated_at": "2026-12-21 18:45 UTC",
+  "files_total": 6139,
+  "code_files": 4595,
+  "code_lines": 671389
  },
  "version": "1.3.2",
- "facts_hash": "16318b96d8bf776b",
+ "facts_hash": "4232c56d846d3be3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22,12 +22,12 @@
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.120.0",
+    "version": "^2.120.1",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.108.7",
+    "version": "^5.108.8",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -57,7 +57,7 @@
     "in": "package.json"
    },
    "react-router-dom": {
-    "version": "7.18.7",
+    "version": "7.18.8",
     "role": "Roteamento (React Router)",
     "in": "package.json"
    },
@@ -422,9 +422,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1822,
+   ".ts": 1823,
    ".tsx": 1699,
-   ".sql": 838,
+   ".sql": 839,
    ".mjs": 190,
    ".py": 79,
    ".cjs": 10,
@@ -37111,16 +37111,6 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
-    "name": "sicoob_comments_insert_in_order_scope",
-    "table": "sicoob_order_comments",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "author_id = (SELECT auth.uid())",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
     "name": "sicoob_comments_update_self",
     "table": "sicoob_order_comments",
     "cmd": "UPDATE",
@@ -37249,6 +37239,16 @@
     "using": "",
     "check": "status = 'pending' AND reviewed_at IS NULL AND reviewed_by IS NULL AND user_id IS NULL",
     "src": "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql"
+   },
+   {
+    "name": "sicoob_comments_insert_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "author_id = (SELECT auth.uid()) AND EXISTS ( SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id )",
+    "src": "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql"
    }
   ],
   "triggers": [
@@ -53191,6 +53191,7 @@
    "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
    "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
    "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
+   "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
    "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
@@ -74868,7 +74869,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1303,
+   "lines": 1309,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -75204,7 +75205,7 @@
   {
    "module": "scripts",
    "files": 195,
-   "lines": 46125,
+   "lines": 46129,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77230,8 +77231,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 741,
-   "lines": 72811,
+   "files": 742,
+   "lines": 72850,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77348,8 +77349,8 @@
   },
   {
    "module": "tests",
-   "files": 1036,
-   "lines": 124323,
+   "files": 1037,
+   "lines": 124406,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -132289,6 +132290,14 @@
   ],
   "percents": [
    {
+    "file": ".lighthouserc.cjs",
+    "line": "// 2.600 ms reprovava por ~2% em PR que nao toca o front: /login mede"
+   },
+   {
+    "file": ".lighthouserc.cjs",
+    "line": "// Com 2.800 ms sobra ~6% de margem e a nota de performance continua"
+   },
+   {
     "file": "vitest.config.ts",
     "line": "// 80% combinado) — trocar por 9 entradas individuais de 80% seria"
    },
@@ -160963,6 +160972,42 @@
     "name": "libera a leitura apenas da chave freight_table para autenticados"
    },
    {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "PLB-40 — escopo de pedido no INSERT de comentario"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "recria a policy de INSERT com o EXISTS de sicoob_orders"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "mantem a exigencia de autoria junto do escopo"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "respeita a clausula c44: nenhum auth.uid() cru no predicado"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "respeita a clausula c50: a policy declara TO authenticated"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "e idempotente"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "nao mexe nas outras 4 policies da tabela"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "documenta a regressao que corrige: a 20261212270000 perdeu o EXISTS"
+   },
+   {
+    "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    "name": "esta na allowlist de aplicacao com o sha256 do arquivo"
+   },
+   {
     "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
     "name": "save_quote_atomic — a ultima redefinicao nao pode largar a campanha"
    },
@@ -179481,16 +179526,6 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
-    "name": "sicoob_comments_insert_in_order_scope",
-    "table": "sicoob_order_comments",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "author_id = (SELECT auth.uid())",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
     "name": "sicoob_comments_update_self",
     "table": "sicoob_order_comments",
     "cmd": "UPDATE",
@@ -179619,6 +179654,16 @@
     "using": "",
     "check": "status = 'pending' AND reviewed_at IS NULL AND reviewed_by IS NULL AND user_id IS NULL",
     "src": "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql"
+   },
+   {
+    "name": "sicoob_comments_insert_in_order_scope",
+    "table": "sicoob_order_comments",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "author_id = (SELECT auth.uid()) AND EXISTS ( SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id )",
+    "src": "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql"
    }
   ],
   "db_triggers": [
@@ -198354,7 +198399,7 @@
     ],
     "INSERT": [
      "anon: false",
-     "authenticated: author_id = (SELECT auth.uid())"
+     "authenticated: author_id = (SELECT auth.uid()) AND EXISTS ( SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id )"
     ],
     "UPDATE": [
      "anon: false",
@@ -213515,7 +213560,11 @@
  "code_files": {
   ".lighthouserc.cjs": {
    "path": ".lighthouserc.cjs",
-   "lines": 49
+   "lines": 55,
+   "percents": [
+    "// 2.600 ms reprovava por ~2% em PR que nao toca o front: /login mede",
+    "// Com 2.800 ms sobra ~6% de margem e a nota de performance continua"
+   ]
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -218624,7 +218673,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2655,
+   "lines": 2659,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -289726,6 +289775,10 @@
    "path": "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
    "lines": 30
   },
+  "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql": {
+   "path": "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
+   "lines": 39
+  },
   "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql": {
    "path": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
    "lines": 480
@@ -303314,6 +303367,22 @@
     "libera a leitura apenas da chave freight_table para autenticados"
    ]
   },
+  "tests/migrations/plb40-escopo-insert-comentario.test.ts": {
+   "path": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "PLB-40 — escopo de pedido no INSERT de comentario",
+    "recria a policy de INSERT com o EXISTS de sicoob_orders",
+    "mantem a exigencia de autoria junto do escopo",
+    "respeita a clausula c44: nenhum auth.uid() cru no predicado",
+    "respeita a clausula c50: a policy declara TO authenticated",
+    "e idempotente",
+    "nao mexe nas outras 4 policies da tabela",
+    "documenta a regressao que corrige: a 20261212270000 perdeu o EXISTS",
+    "esta na allowlist de aplicacao com o sha256 do arquivo"
+   ]
+  },
   "tests/migrations/save-quote-atomic-preserva-campanha.test.ts": {
    "path": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
    "lines": 90,
@@ -309297,10 +309366,50 @@
   }
  },
  "git": {
-  "sha": "44a5c66ff024187509921a43fcf9f6cbe6833320",
+  "sha": "80c1667beb6e0fda36038ce932c6a51af5ec129a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "80c1667",
+    "date": "2026-12-21",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "9044bda",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)",
+    "files": [
+     ".lighthouserc.cjs"
+    ]
+   },
+   {
+    "sha": "132e6dc",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore(inventario): renova contrato da Data API [auto] (#1099)",
+    "files": [
+     "scripts/db/.inventory-cache.json"
+    ]
+   },
+   {
+    "sha": "ef6edbf",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(db): restaura escopo de pedido no INSERT de comentario Sicoob (#1112)",
+    "files": [
+     "docs/pendencias/DB-46-rls-de-comentario-do-pedido-sem-escopo-no-insert.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
+     "tests/migrations/plb40-escopo-insert-comentario.test.ts"
+    ]
+   },
    {
     "sha": "44a5c66",
     "date": "2026-12-21",
@@ -309602,60 +309711,20 @@
      "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
      "scripts/automation.config.json"
     ]
-   },
-   {
-    "sha": "e0ee82a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(catalogo): ligar trilha de categorias na pagina do catalogo (#1107)",
-    "files": [
-     "src/pages/Index.tsx",
-     "tests/components/pages/Index.test.tsx"
-    ]
-   },
-   {
-    "sha": "ac95aa8",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs(orfaos): auditoria de orfaos de src/ no HEAD c9ff508 (#1106)",
-    "files": [
-     ".orfaos/rotas.json",
-     ".orfaos/scan.json",
-     "docs/execucao/orfaos-2026-12-17/README.md",
-     "docs/execucao/orfaos-2026-12-17/inventario.json"
-    ]
-   },
-   {
-    "sha": "c9ff508",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(automation): registrar simulador VAR-020 com a referencia real do CI (#1104)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
-   },
-   {
-    "sha": "b7efd1c",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(lacunas): marcar PLB-10, SIC-054 e DB-25 como concluidas com evidencia (#1101)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/QuoteBuilderPage.tsx",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
+    "package.json",
     3
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    2
+    3
+   ],
+   [
+    "src/pages/QuoteBuilderPage.tsx",
+    3
    ],
    [
     "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
@@ -309686,24 +309755,32 @@
     2
    ],
    [
-    "package.json",
+    "scripts/automation.config.json",
     2
    ],
    [
-    ".orfaos/scan.json",
-    2
+    "package-lock.json",
+    1
    ],
    [
-    "docs/execucao/orfaos-2026-12-17/README.md",
-    2
+    ".lighthouserc.cjs",
+    1
    ],
    [
-    "docs/execucao/orfaos-2026-12-17/inventario.json",
-    2
+    "scripts/db/.inventory-cache.json",
+    1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    2
+    "docs/pendencias/DB-46-rls-de-comentario-do-pedido-sem-escopo-no-insert.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
+    1
+   ],
+   [
+    "tests/migrations/plb40-escopo-insert-comentario.test.ts",
+    1
    ],
    [
     "inventario/estado/banco.json",
@@ -309715,14 +309792,6 @@
    ],
    [
     "inventario/estado/rotas.json",
-    1
-   ],
-   [
-    "docs/pendencias/PLB-13-campanha-institucional-com-briefing.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
     1
    ]
   ]

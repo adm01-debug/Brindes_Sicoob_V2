@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `44a5c66ff024187509921a43fcf9f6cbe6833320` (2026-12-21T10:58:37Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `80c1667beb6e0fda36038ce932c6a51af5ec129a` (2026-12-21T18:04:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3526), Markdown (1019), SQL (838), JSON (302), JavaScript (205), Python (79), YAML (30), CSS (7)
+- linguagens: TypeScript (3527), Markdown (1020), SQL (839), JSON (302), JavaScript (205), Python (79), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6135 |
-| arquivos_codigo | 3807 |
-| linhas_codigo | 590307 |
+| arquivos_total | 6138 |
+| arquivos_codigo | 3808 |
+| linhas_codigo | 590394 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,19 +46,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 441 |
 | edge_functions | 117 |
 | tabelas | 319 |
-| migrations | 741 |
+| migrations | 742 |
 | cron_jobs | 51 |
-| testes | 1300 |
+| testes | 1301 |
 | workflows | 23 |
 | scripts | 136 |
-| docs_md | 1019 |
+| docs_md | 1020 |
 
 ## Onde ficam as coisas
 - telas: src/pages (148)
 - componentes: src/components (1065), src/pages (180), src/contexts (10)
 - hooks: src/hooks (326), src/components (70), src/pages (25)
 - servicos_logica: src/lib (197), src/services (40), src/utils (34)
-- testes: tests/ (1012), e2e/ (158), outro (67)
+- testes: tests/ (1013), e2e/ (158), outro (67)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -538,24 +538,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44268 nós · 75447 arestas · 3098 comunidades · grafo do commit `44a5c66f`
-- comunidades maiores: schema-baseline.sql (478), ref_components (430), ref_lib (397), ref_hooks (382), ref_integrations (377), react (295), ref_node_fs (278), lucide-react (270), structured-logger.ts (257), react-router-dom (214), withStructuredLogging (199), ref_pages (197)
+- 44283 nós · 75463 arestas · 3066 comunidades · grafo do commit `80c1667b`
+- comunidades maiores: ref_components (524), schema-baseline.sql (478), ref_lib (417), react (381), ref_hooks (356), ref_node_fs (295), structured-logger.ts (273), react-router-dom (256), ref_integrations (217), ref_pages (208), lucide-react (204), ref_node_assert (185)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (59)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (57)
 - scripts/db/apply-sicoob-migrations.mjs (44)
 - scripts/automation.config.json (19)
 - src/integrations/supabase/types.ts (16)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (15)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (14)
 - docs/pendencias/_ordem.md (14)
 - supabase/functions/_shared/edge-authz-manifest.ts (14)
 - src/lib/rbac/route-matrix.ts (13)
 - src/components/layout/SidebarReorganized.tsx (11)
 - docs/ROUTES.md (10)
+- package.json (10)
 - docs/agentes/cobertura-tabelas.md (9)
-- package.json (9)
 - .github/workflows/ci.yml (8)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (8)
 - src/routes/config/admin.ts (8)
@@ -787,10 +787,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (167 linhas)
-- subpastas de docs/: docs/pendencias (694), docs/execucao (116), docs/RECUPERACAO (26), docs/plano-implementacao (24), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1)
+- subpastas de docs/: docs/pendencias (695), docs/execucao (116), docs/RECUPERACAO (26), docs/plano-implementacao (24), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `80c1667` chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)
+- 2026-12-21 `9044bda` fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)
+- 2026-12-21 `132e6dc` chore(inventario): renova contrato da Data API [auto] (#1099)
+- 2026-12-21 `ef6edbf` fix(db): restaura escopo de pedido no INSERT de comentario Sicoob (#1112)
 - 2026-12-21 `44a5c66` chore(inventario): estado real do banco e do codigo [auto] (#1137)
 - 2026-12-19 `a416f53` fix(db): devolve campaign_id ao save_quote_atomic e trava a regressao (#1133)
 - 2026-12-18 `ce24a25` fix(quotes): mostrar no resumo o frete que ja entra no total (#1134)
@@ -802,10 +806,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `8fed5ac` docs(recuperacao): veredito dos arquivos apagados e dos criados por PRs fechadas (#1124)
 - 2026-12-18 `6f28d89` fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)
 - 2026-12-18 `6f3b831` fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)
-- 2026-12-18 `b9306f6` fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)
-- 2026-12-18 `9d8c1be` docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)
-- 2026-12-18 `3b171d6` fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)
-- 2026-12-18 `5dc24a0` docs(pendencias): 4 fichas e 2 docs de agente diziam coisa que a main já não confirma (#1119)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

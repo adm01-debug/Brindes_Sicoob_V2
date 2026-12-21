@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3526)",
-   "Markdown (1019)",
-   "SQL (838)",
+   "TypeScript (3527)",
+   "Markdown (1020)",
+   "SQL (839)",
    "JSON (302)",
    "JavaScript (205)",
    "Python (79)",
@@ -169,9 +169,9 @@
   "dependencias": 104,
   "dev_dependencias": 22,
   "principais": {
-   "@supabase/supabase-js": "^2.120.0",
-   "@tanstack/react-query": "^5.108.7",
-   "@tanstack/react-virtual": "^3.14.34",
+   "@supabase/supabase-js": "^2.120.1",
+   "@tanstack/react-query": "^5.108.8",
+   "@tanstack/react-virtual": "^3.15.3",
    "date-fns": "^2.30.0",
    "framer-motion": "^11.0.0",
    "react": "^18.3.1",
@@ -182,7 +182,7 @@
    "react-hot-toast": "^2.6.1",
    "react-markdown": "^10.1.0",
    "react-resizable-panels": "^2.0.11",
-   "react-router-dom": "7.18.7",
+   "react-router-dom": "7.18.8",
    "react-signature-canvas": "^1.1.0-alpha.2",
    "recharts": "^2.10.3",
    "vitest": "^4.1.12",
@@ -1487,7 +1487,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 694
+   "arquivos_md": 695
   },
   {
    "pasta": "docs/execucao",
@@ -1714,12 +1714,12 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.26.3"
+    "versao": "^1.26.6"
    },
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.7"
+    "versao": "^5.108.8"
    },
    {
     "pacote": "@sentry/react",
@@ -1729,7 +1729,7 @@
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.120.0"
+    "versao": "^2.120.1"
    },
    {
     "pacote": "zod",

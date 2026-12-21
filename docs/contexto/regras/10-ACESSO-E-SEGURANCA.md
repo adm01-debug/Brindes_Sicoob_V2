@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44a5c66ff0` · branch `main` · 2026-12-21 11:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80c1667beb` · branch `main` · 2026-12-21 18:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -281,7 +281,7 @@
 | `sicoob_manager_audit` | enabled | public: auth.uid() = manager_id<br>public: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `sicoob_order_artwork_version_changes` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `sicoob_order_artwork_versions` | enabled | authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
-| `sicoob_order_comments` | enabled | authenticated: EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)<br>anon: false | anon: false<br>authenticated: author_id = (SELECT auth.uid()) | anon: false<br>authenticated: author_id = (SELECT auth.uid()) | anon: false<br>authenticated: author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.ui |
+| `sicoob_order_comments` | enabled | authenticated: EXISTS (SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id)<br>anon: false | anon: false<br>authenticated: author_id = (SELECT auth.uid()) AND EXISTS ( SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id ) | anon: false<br>authenticated: author_id = (SELECT auth.uid()) | anon: false<br>authenticated: author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.ui |
 | `sicoob_order_history` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role) OR EXISTS (SELECT 1 FROM public.sicoob_orders <br>authenticated: public.sicoob_current_actor_can_read_order(order_id) | public: auth.uid() = user_id | — | — |
 | `sicoob_order_incident_events` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.sicoob_order_incidents i WHERE i.id = incident_id AND public.sicoob_current_actor_can_read_orde | — | — | — |
 | `sicoob_order_incidents` | enabled | authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
