@@ -302,30 +302,42 @@ function applyExistingQuote(quote: Quote, setters: QuoteSetters): void {
  * manual já produz em `QuoteProductCustomization.tsx:36-37`, para as duas
  * origens lerem igual na tela e no PDF.
  */
+function firstNonEmpty(...values: Array<string | undefined>): string {
+  for (const value of values) {
+    const trimmed = value?.trim();
+    if (trimmed) return trimmed;
+  }
+  return "";
+}
+
+function formatSpecsHeader(local: string, codigoCurto: string, codigoComposto: string): string {
+  const localParte = local ? `Local: ${local}${codigoCurto ? ` (${codigoCurto})` : ""}` : "";
+  const codigoParte = codigoComposto ? `Código: ${codigoComposto}` : "";
+  return [localParte, codigoParte].filter(Boolean).join(" · ");
+}
+
+function usesSpecsHeader(item: SimulatorPersonalization): boolean {
+  const { specs } = item;
+  return Boolean(specs?.locationName || specs?.composedCode || specs?.techniqueCode);
+}
+
+function simulatorHeaderParts(item: SimulatorPersonalization) {
+  const { specs, location, pricing } = item;
+  return {
+    local: firstNonEmpty(specs?.locationName, location?.locationName),
+    codigoCurto: firstNonEmpty(specs?.locationCode, pricing?.budgetCode, location?.locationCode),
+    codigoComposto: firstNonEmpty(specs?.composedCode, specs?.techniqueCode),
+  };
+}
+
 function simulatorNotesHeader(item: SimulatorPersonalization): string {
-  const local =
-    item.specs?.locationName?.trim() ||
-    item.location?.locationName?.trim() ||
-    "";
-  const codigoCurto =
-    item.specs?.locationCode?.trim() ||
-    item.pricing?.budgetCode?.trim() ||
-    item.location?.locationCode?.trim() ||
-    "";
-  const codigoComposto =
-    item.specs?.composedCode?.trim() || item.specs?.techniqueCode?.trim() || "";
-
-  if (!local && !codigoCurto && !codigoComposto) return "";
-
+  const { local, codigoCurto, codigoComposto } = simulatorHeaderParts(item);
   // O simulador passou a mandar o par local/código dentro de `specs`
   // (`locationName`/`locationCode`/`composedCode`/`techniqueCode`). Nesse
   // formato a localização e o código composto ficam explícitos na nota.
-  if (item.specs?.locationName || item.specs?.composedCode || item.specs?.techniqueCode) {
-    const localParte = local ? `Local: ${local}${codigoCurto ? ` (${codigoCurto})` : ""}` : "";
-    const codigoParte = codigoComposto ? `Código: ${codigoComposto}` : "";
-    return [localParte, codigoParte].filter(Boolean).join(" · ");
+  if (usesSpecsHeader(item)) {
+    return formatSpecsHeader(local, codigoCurto, codigoComposto);
   }
-
   return [local, codigoCurto].filter(Boolean).join(" — ");
 }
 

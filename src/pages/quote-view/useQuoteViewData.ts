@@ -151,6 +151,37 @@ type HistoryLogger = ReturnType<typeof useQuotes>['logQuoteHistory'];
  * tela em esqueleto para sempre.
  */
 
+function quoteLoadErrorMessage(err: unknown): string {
+  return err instanceof Error && err.message
+    ? err.message
+    : 'Não foi possível carregar o orçamento. Tente novamente.';
+}
+
+async function fillClientCnpj(
+  clientId: string,
+  setClientCnpj: (value: string | undefined) => void,
+): Promise<void> {
+  try {
+    // Vendedor e agente abrem /orcamentos/:id sem guarda de papel, e o select
+    // genérico do crm-db-bridge é negado para eles. O contrato fechado projeta
+    // o cnpj, que é o único campo que esta tela usa daqui: `bitrix_company_id`
+    // era estado morto, sem nenhum leitor em src, tests ou e2e.
+    const [company] = await fetchQuoteDirectoryCompanies({ companyId: clientId, limit: 1 });
+    if (company?.cnpj) {
+      setClientCnpj(formatCNPJ(company.cnpj));
+      return;
+    }
+    // O Edge impõe `is_customer = true` no contrato fechado. Empresa de
+    // orçamento que não esteja marcada como cliente só aparece pelo select por
+    // id, que supervisão ainda pode — sem isto o CNPJ desapareceria do card e
+    // do PDF até para dev nesses orçamentos.
+    const full = await selectCrmById<Pick<CrmCompany, 'cnpj'>>('companies', clientId);
+    if (full?.cnpj) setClientCnpj(formatCNPJ(full.cnpj));
+  } catch {
+    // Empresa não encontrada no CRM ou leitura negada para este papel.
+  }
+}
+
 export function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [isLoadingQuote, setIsLoadingQuote] = useState(true);
@@ -179,36 +210,13 @@ export function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher)
       // tela em esqueleto para sempre.
       console.error("Error loading quote:", err);
       setQuote(null);
-      setQuoteLoadError(
-        err instanceof Error && err.message
-          ? err.message
-          : 'Não foi possível carregar o orçamento. Tente novamente.',
-      );
+      setQuoteLoadError(quoteLoadErrorMessage(err));
       setIsLoadingQuote(false);
       return;
     }
     setQuote(data);
     setIsLoadingQuote(false);
-    if (!data?.client_id) return;
-    try {
-      // Vendedor e agente abrem /orcamentos/:id sem guarda de papel, e o select
-      // genérico do crm-db-bridge é negado para eles. O contrato fechado projeta
-      // o cnpj, que é o único campo que esta tela usa daqui: `bitrix_company_id`
-      // era estado morto, sem nenhum leitor em src, tests ou e2e.
-      const [company] = await fetchQuoteDirectoryCompanies({ companyId: data.client_id, limit: 1 });
-      if (company?.cnpj) {
-        setClientCnpj(formatCNPJ(company.cnpj));
-        return;
-      }
-      // O Edge impõe `is_customer = true` no contrato fechado. Empresa de
-      // orçamento que não esteja marcada como cliente só aparece pelo select por
-      // id, que supervisão ainda pode — sem isto o CNPJ desapareceria do card e
-      // do PDF até para dev nesses orçamentos.
-      const full = await selectCrmById<Pick<CrmCompany, 'cnpj'>>('companies', data.client_id);
-      if (full?.cnpj) setClientCnpj(formatCNPJ(full.cnpj));
-    } catch {
-      // Empresa não encontrada no CRM ou leitura negada para este papel.
-    }
+    if (data?.client_id) await fillClientCnpj(data.client_id, setClientCnpj);
   }, [fetchQuote, id]);
   useEffect(() => {
     // Sem a chamada incondicional, rota sem identificador nem entrava em
