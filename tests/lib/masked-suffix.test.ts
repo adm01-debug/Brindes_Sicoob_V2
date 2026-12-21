@@ -62,8 +62,8 @@ describe("diagnoseMaskedSuffix — status + mensagem", () => {
   });
 
   it("0 chars com secretName → mensagem personalizada", () => {
-    const d = diagnoseMaskedSuffix("", { secretName: "BITRIX24_TOKEN" });
-    expect(d.message).toContain('"BITRIX24_TOKEN"');
+    const d = diagnoseMaskedSuffix("", { secretName: "N8N_API_KEY" });
+    expect(d.message).toContain('"N8N_API_KEY"');
   });
 
   it("1 char → status 'short' + label '(1/4)'", () => {

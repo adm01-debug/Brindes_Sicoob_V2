@@ -61,7 +61,7 @@ describe("quoteHelpers — persistência do price_confirmed_at (save)", () => {
 });
 
 describe("quoteHelpers — vínculo da variante do catálogo", () => {
-  it("persiste a variante selecionada para validar estoque e sincronizar o Bitrix", () => {
+  it("persiste a variante selecionada para validar estoque e sincronizar o CRM", () => {
     const [payload] = buildItemsInsertPayload(
       [makeItem({ source_variant_id: "variant-1", source_variant_sku: "CAN-001-VERDE" })],
       "quote-1",

@@ -19,7 +19,7 @@ interface CompareMockup {
   mockup_url: string;
   layout_url?: string | null;
   created_at: string;
-  bitrix_clients?: { name: string } | null;
+  clients?: { name: string } | null;
 }
 
 interface MockupCompareDialogProps {
@@ -67,8 +67,8 @@ export function MockupCompareDialog({
                 <div className="p-3 space-y-1">
                   <p className="font-medium text-sm truncate">{mockup.product_name}</p>
                   <Badge variant="secondary" className="text-[10px]">{mockup.technique_name}</Badge>
-                  {mockup.bitrix_clients?.name && (
-                    <p className="text-xs text-primary">👤 {mockup.bitrix_clients.name}</p>
+                  {mockup.clients?.name && (
+                    <p className="text-xs text-primary">👤 {mockup.clients.name}</p>
                   )}
                   <p className="text-[10px] text-muted-foreground">
                     {formatDistanceToNow(new Date(mockup.created_at), { addSuffix: true, locale: ptBR })}

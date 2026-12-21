@@ -1803,138 +1803,6 @@ export type Database = {
         }
         Relationships: []
       }
-      bitrix_clients: {
-        Row: {
-          address: string | null
-          bitrix_id: string
-          created_at: string
-          email: string | null
-          id: string
-          last_purchase_date: string | null
-          logo_url: string | null
-          name: string
-          nicho: string | null
-          phone: string | null
-          primary_color_hex: string | null
-          primary_color_name: string | null
-          ramo: string | null
-          synced_at: string
-          total_spent: number
-          updated_at: string
-        }
-        Insert: {
-          address?: string | null
-          bitrix_id: string
-          created_at?: string
-          email?: string | null
-          id?: string
-          last_purchase_date?: string | null
-          logo_url?: string | null
-          name: string
-          nicho?: string | null
-          phone?: string | null
-          primary_color_hex?: string | null
-          primary_color_name?: string | null
-          ramo?: string | null
-          synced_at?: string
-          total_spent?: number
-          updated_at?: string
-        }
-        Update: {
-          address?: string | null
-          bitrix_id?: string
-          created_at?: string
-          email?: string | null
-          id?: string
-          last_purchase_date?: string | null
-          logo_url?: string | null
-          name?: string
-          nicho?: string | null
-          phone?: string | null
-          primary_color_hex?: string | null
-          primary_color_name?: string | null
-          ramo?: string | null
-          synced_at?: string
-          total_spent?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      bitrix_deals: {
-        Row: {
-          bitrix_client_id: string
-          bitrix_id: string
-          close_date: string | null
-          created_at: string
-          created_at_bitrix: string | null
-          currency: string
-          id: string
-          stage: string | null
-          synced_at: string
-          title: string
-          value: number
-        }
-        Insert: {
-          bitrix_client_id: string
-          bitrix_id: string
-          close_date?: string | null
-          created_at?: string
-          created_at_bitrix?: string | null
-          currency?: string
-          id?: string
-          stage?: string | null
-          synced_at?: string
-          title: string
-          value?: number
-        }
-        Update: {
-          bitrix_client_id?: string
-          bitrix_id?: string
-          close_date?: string | null
-          created_at?: string
-          created_at_bitrix?: string | null
-          currency?: string
-          id?: string
-          stage?: string | null
-          synced_at?: string
-          title?: string
-          value?: number
-        }
-        Relationships: []
-      }
-      bitrix_sync_logs: {
-        Row: {
-          clients_synced: number
-          completed_at: string | null
-          deals_synced: number
-          error_message: string | null
-          id: string
-          started_at: string
-          status: string
-          synced_by: string | null
-        }
-        Insert: {
-          clients_synced?: number
-          completed_at?: string | null
-          deals_synced?: number
-          error_message?: string | null
-          id?: string
-          started_at?: string
-          status?: string
-          synced_by?: string | null
-        }
-        Update: {
-          clients_synced?: number
-          completed_at?: string | null
-          deals_synced?: number
-          error_message?: string | null
-          id?: string
-          started_at?: string
-          status?: string
-          synced_by?: string | null
-        }
-        Relationships: []
-      }
       blog_posts: {
         Row: {
           author_id: string | null
@@ -2943,6 +2811,72 @@ export type Database = {
           redeemed_at?: string
           source?: string
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      crm_deals: {
+        Row: {
+          close_date: string | null
+          comments: string | null
+          company_id: string | null
+          company_name: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          discount_percent: number | null
+          freight: Json | null
+          id: string
+          products: Json
+          quote_id: string | null
+          seller_color: string | null
+          seller_email: string | null
+          seller_user_id: string | null
+          stage: string
+          title: string
+          updated_at: string
+          value: number
+        }
+        Insert: {
+          close_date?: string | null
+          comments?: string | null
+          company_id?: string | null
+          company_name?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          discount_percent?: number | null
+          freight?: Json | null
+          id?: string
+          products?: Json
+          quote_id?: string | null
+          seller_color?: string | null
+          seller_email?: string | null
+          seller_user_id?: string | null
+          stage?: string
+          title: string
+          updated_at?: string
+          value?: number
+        }
+        Update: {
+          close_date?: string | null
+          comments?: string | null
+          company_id?: string | null
+          company_name?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          discount_percent?: number | null
+          freight?: Json | null
+          id?: string
+          products?: Json
+          quote_id?: string | null
+          seller_color?: string | null
+          seller_email?: string | null
+          seller_user_id?: string | null
+          stage?: string
+          title?: string
+          updated_at?: string
+          value?: number
         }
         Relationships: []
       }
@@ -9501,30 +9435,33 @@ export type Database = {
         }
         Relationships: []
       }
-      seller_bitrix_map: {
+      seller_crm_map: {
         Row: {
           ativo: boolean
-          bitrix_seller_id: number
           color_hex: string | null
           email: string
+          legacy_bitrix_seller_id: number | null
           updated_at: string
           updated_by: string | null
+          user_id: string | null
         }
         Insert: {
           ativo?: boolean
-          bitrix_seller_id: number
           color_hex?: string | null
           email: string
+          legacy_bitrix_seller_id?: number | null
           updated_at?: string
           updated_by?: string | null
+          user_id?: string | null
         }
         Update: {
           ativo?: boolean
-          bitrix_seller_id?: number
           color_hex?: string | null
           email?: string
+          legacy_bitrix_seller_id?: number | null
           updated_at?: string
           updated_by?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -14044,6 +13981,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      sync_quote_to_crm: { Args: { p_quote_id: string }; Returns: Json }
       sync_external_connections_from_credentials:
         | { Args: never; Returns: Json }
         | {

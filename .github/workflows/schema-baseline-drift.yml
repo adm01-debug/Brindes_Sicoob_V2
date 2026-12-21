@@ -5,8 +5,8 @@
 # `schema-baseline.sql` fecha essa lacuna (restaura o schema `public` num projeto vazio), mas
 # nenhum workflow rodava o `--check`, entao a deriva entre banco e repositorio passava muda.
 # Medido em 13/12/2026: 268 tabelas x baseline desatualizado — `quotes` ja tinha
-# `bitrix_sync_status` (EDG-12), `assert_sicoob_brand_actor` e `claim_inbound_webhook_events`,
-# nada disso no arquivo versionado.
+# `bitrix_sync_status` (EDG-12, removido em 21/12/2026 com o desligamento do Bitrix24),
+# `assert_sicoob_brand_actor` e `claim_inbound_webhook_events`, nada disso no arquivo versionado.
 #
 # Fecha DB-01/PLC-24 no que e automatizavel: o `--check` passa a rodar semanalmente e no
 # dispatch. O que sobra de DB-01/PLC-24 e a curadoria semantica, arquivo a arquivo, das

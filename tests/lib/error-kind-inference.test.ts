@@ -49,7 +49,7 @@ describe("inferErrorKind", () => {
 
   it("classifica config via mensagem", () => {
     expect(inferErrorKind({ errorMessage: "Missing SUPABASE_URL env" })).toBe("config");
-    expect(inferErrorKind({ errorMessage: "missing secret BITRIX_TOKEN" })).toBe("config");
+    expect(inferErrorKind({ errorMessage: "missing secret N8N_API_KEY" })).toBe("config");
   });
 
   it("retorna unknown como fallback final", () => {

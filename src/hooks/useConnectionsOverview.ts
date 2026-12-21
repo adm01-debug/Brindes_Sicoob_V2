@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 export interface OverviewRow {
   key: string;
   id: string | null;
-  type: "supabase" | "bitrix24" | "n8n" | "mcp" | "webhook_outbound" | string;
+  type: "supabase" | "n8n" | "mcp" | "webhook_outbound" | string;
   name: string;
   env_key: "promobrind" | "crm" | null;
   status: string;

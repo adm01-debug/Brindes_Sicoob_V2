@@ -37,12 +37,6 @@ export async function mockCrmBridgeOffline(page: Page) {
   });
 }
 
-export async function mockBitrixWebhookFail(page: Page) {
-  return mockEdgeFunctionFailure(page, "bitrix-sync", 502, {
-    error: "BAD_GATEWAY",
-  });
-}
-
 export async function mockAllEdgeFunctions5xx(page: Page) {
   await page.route(FN_BASE, async route => {
     await route.fulfill({

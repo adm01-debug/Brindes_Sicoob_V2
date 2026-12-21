@@ -2,7 +2,7 @@
 // Used by `connection-tester` (manual, JWT-protected) and
 // `connections-auto-test` (cron, service-role).
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
-import { getCredential, resolveBitrixWebhookBase } from "./credentials.ts";
+import { getCredential } from "./credentials.ts";
 import { type ConnectionType, resolveTimeout } from "./connection-timeouts.ts";
 
 export type { ConnectionType };
@@ -88,7 +88,6 @@ function defaultConnectionName(
       ? "Catálogo Promobrind"
       : "Supabase";
   }
-  if (type === "bitrix24") return "Bitrix24";
   if (type === "n8n") return "n8n";
   if (type === "mcp") return "MCP Server";
   if (type === "webhook_outbound") return "Webhook (saída)";
@@ -167,28 +166,6 @@ async function pingSupabase(url: string, key: string, timeoutMs: number) {
     });
     await res.text();
     return { ok: res.ok, status: res.status, latency_ms: Date.now() - start };
-  } finally {
-    cancel();
-  }
-}
-
-async function pingBitrix(webhookUrl: string, timeoutMs: number) {
-  const start = Date.now();
-  const { signal, cancel } = withTimeout(timeoutMs);
-  try {
-    const url = webhookUrl.replace(/\/$/, "") + "/crm.contact.fields.json";
-    const res = await fetch(url, { signal });
-    const body = await res.text();
-    let parsed: unknown = null;
-    try {
-      parsed = JSON.parse(body);
-    } catch { /* ignore */ }
-    return {
-      ok: res.ok && !!parsed && !(parsed as Record<string, unknown>).error,
-      status: res.status,
-      latency_ms: Date.now() - start,
-      error: (parsed as { error?: string })?.error,
-    };
   } finally {
     cancel();
   }
@@ -432,11 +409,6 @@ export async function runConnectionTest(opts: RunOptions): Promise<RunResult> {
         throw new Error("URL/key ausente — configure as credenciais primeiro");
       }
       result = await pingSupabase(url, key, timeoutMs);
-    } else if (type === "bitrix24") {
-      // EDG-14: mesma base do bitrix-sync — Webhook URL completa ou as tres partes.
-      const url = config.webhook_url || (await resolveBitrixWebhookBase(service)) || "";
-      if (!url) throw new Error("Webhook URL (ou dominio + user id + token) ausente");
-      result = await pingBitrix(url, timeoutMs);
     } else if (type === "n8n") {
       const base = config.base_url ||
         (await getCredential("N8N_BASE_URL", service)) || "";
