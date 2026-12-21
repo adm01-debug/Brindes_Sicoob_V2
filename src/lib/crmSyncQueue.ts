@@ -1,10 +1,10 @@
 /**
- * Fila local de reenvio do `sync-quote-bitrix` (VAR-158).
+ * Fila local de reenvio do `sync_quote_to_crm` (VAR-158).
  *
- * O servidor já é idempotente (o n8n cria ou atualiza pelo código do orçamento),
- * então reenviar é seguro. Antes desta fila, uma falha do CRM só gerava um toast
- * "Não foi possível sincronizar com o CRM" e o orçamento ficava sem vínculo —
- * sem nenhuma nova tentativa.
+ * A RPC do CRM nativo é idempotente pelo id do orçamento (cria o negócio ou
+ * devolve o já vinculado), então reenviar é seguro. Antes desta fila, uma falha
+ * do CRM só gerava um toast e o orçamento ficava sem vínculo — sem nenhuma nova
+ * tentativa.
  *
  * A fila guarda apenas o id do orçamento e o instante da última tentativa.
  * Nada de payload, credencial ou dado do cliente: o servidor resolve o resto.

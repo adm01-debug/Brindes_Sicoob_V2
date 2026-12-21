@@ -1,9 +1,8 @@
 /**
- * Varredura da fila local de reenvio do `sync-quote-bitrix` (VAR-158).
+ * Varredura da fila local de reenvio do `sync_quote_to_crm` (VAR-158).
  * Separado do botão para o hook do botão caber no limite de linhas do lint.
  */
 import { useCallback, useEffect, useRef } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { syncQuoteToCrm } from '@/services/quoteCrmSync';
 import { dueCrmSyncEntries, dequeueCrmSync, enqueueCrmSyncFailure } from '@/lib/crmSyncQueue';
@@ -19,13 +18,11 @@ interface UseCrmSyncRetryQueueParams {
 }
 
 export function useCrmSyncRetryQueue({ enabled, quoteId, onSynced }: UseCrmSyncRetryQueueParams) {
-  const queryClient = useQueryClient();
   const runningRef = useRef(false);
   const retryDue = useCallback(async () => {
     if (runningRef.current) return;
     const due = dueCrmSyncEntries();
-    // Sem a integração ligada no servidor não há o que reenviar.
-    if (due.length === 0 || queryClient.getQueryData(['quote-crm-sync-enabled']) !== true) return;
+    if (due.length === 0) return;
     runningRef.current = true;
     try {
       for (const entry of due) {
@@ -41,7 +38,7 @@ export function useCrmSyncRetryQueue({ enabled, quoteId, onSynced }: UseCrmSyncR
     } finally {
       runningRef.current = false;
     }
-  }, [onSynced, queryClient, quoteId]);
+  }, [onSynced, quoteId]);
 
   useEffect(() => {
     if (!enabled) return;
