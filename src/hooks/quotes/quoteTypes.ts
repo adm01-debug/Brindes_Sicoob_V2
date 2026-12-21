@@ -95,10 +95,6 @@ export interface Quote {
   real_discount_percent?: number;
   internal_notes?: string;
   valid_until?: string;
-  bitrix_deal_id?: string;
-  bitrix_quote_id?: string;
-  synced_to_bitrix?: boolean;
-  synced_at?: string;
   client_response?: string;
   client_response_at?: string;
   client_response_notes?: string;
