@@ -631,24 +631,22 @@ try:
     sync_row_version = sql(
       f"SELECT row_version FROM public.quotes WHERE id='{fixed_quote}';"
     ).stdout.strip()
-    forged_sync = actor(
-      f"UPDATE public.quotes SET synced_to_bitrix=true, synced_at=now(), "
-      f"bitrix_quote_id='FORJADO-Q', bitrix_deal_id='FORJADO-D' WHERE id='{fixed_quote}';",
-      check=False,
-    )
+    # PLC-43: as colunas legadas do Bitrix24 sairam de quotes junto com a RPC
+    # record_quote_bitrix_sync (PLC-42). O contrato passa a ser a ausencia.
     authorized_sync = actor(
-      "BEGIN; SELECT count(*) FROM public.record_quote_bitrix_sync("
-      f"'{fixed_quote}','BITRIX-Q-1','BITRIX-D-1');"
-      "SELECT COALESCE(NULLIF(current_setting('app.quote_sync_metadata',true),''),'restaurado'); COMMIT;",
+      f"SELECT count(*) FROM public.record_quote_bitrix_sync('{fixed_quote}','BITRIX-Q-1','BITRIX-D-1');",
       role='service_role',
     )
-    checks['metadados_bitrix_so_pelo_fluxo_autorizado'] = (
-      forged_sync.returncode != 0
-      and authorized_sync.stdout.strip() == '1\nrestaurado'
+    checks['legado_bitrix_removido_de_quotes'] = (
+      authorized_sync.returncode != 0
       and sql(
-        "SELECT synced_to_bitrix AND synced_at IS NOT NULL "
-        "AND bitrix_quote_id='BITRIX-Q-1' AND bitrix_deal_id='BITRIX-D-1' "
-        f"AND row_version={sync_row_version} FROM public.quotes WHERE id='{fixed_quote}';"
+        "SELECT count(*)=0 FROM information_schema.columns "
+        "WHERE table_schema='public' AND table_name='quotes' AND column_name IN "
+        "('bitrix_deal_id','bitrix_quote_id','synced_to_bitrix','synced_at',"
+        "'bitrix_sync_status','bitrix_sync_attempts','bitrix_sync_last_error','bitrix_sync_next_retry_at');"
+      ).stdout.strip() == 't'
+      and sql(
+        "SELECT to_regprocedure('public.record_quote_bitrix_sync(text,text,text)') IS NULL;"
       ).stdout.strip() == 't'
     )
     forged_context = actor(

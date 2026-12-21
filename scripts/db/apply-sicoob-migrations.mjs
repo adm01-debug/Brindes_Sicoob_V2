@@ -1061,6 +1061,10 @@ const TARGETS = [
     sha256: "caedeace52486bbda75ae11bbba290a05f5004df0547ad6efda92b4d199c14a4",
   },
   {
+    file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
+    sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
+  },
+  {
     file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
     sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
   },

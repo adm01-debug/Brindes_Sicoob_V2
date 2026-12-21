@@ -9,7 +9,7 @@ import {
 interface UseQuoteCrmSyncParams {
   quoteId: string | undefined;
   status: string | null | undefined;
-  /** Chamado após o CRM confirmar, para recarregar o orçamento (bitrix_quote_id, synced_at). */
+  /** Chamado após o CRM confirmar, para recarregar o orçamento (crm_deal_id). */
   onSynced: () => void;
 }
 
