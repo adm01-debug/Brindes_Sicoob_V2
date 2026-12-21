@@ -38,7 +38,7 @@
       "files": ["scripts/db/test-restore.mjs"],
       "manual": ["node", "scripts/db/test-restore.mjs"],
       "triggers": ["manual"],
-      "reason": "Prova de restore executada a mao conforme docs/RUNBOOKS/DATABASE_RESTORE.md; precisa de um Postgres descartavel, entao nao roda em CI."
+      "reason": "Prova de restore disparada a mao por .github/workflows/prova-de-restore.yml (workflow_dispatch, environment construction); o dump roda no runner e nunca escreve no banco de origem."
     },
     {
       "id": "legacy-provision-webhook-dispatcher-secret",
@@ -1100,12 +1100,20 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-var020-helper-vinculo-ativo",
+      "id": "qa-transacoes-var020-vinculo-ativo",
       "kind": "legacy",
       "files": ["scripts/qa/simular-helper-vinculo-ativo.py", "scripts/qa/var020_seed.sql"],
       "manual": ["python3", "scripts/qa/simular-helper-vinculo-ativo.py"],
       "triggers": ["manual"],
-      "reason": "Simulador VAR-020: prova que can_manage_connections exige vinculo ativo do supervisor. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente no PostgreSQL 16 descartavel."
+      "reason": "Simulador VAR-020: prova que can_manage_connections exige vinculo ativo do supervisor. Referencia literal: .github/workflows/sicoob-ci.yml (job transacoes, linha do python3 simular-helper-vinculo-ativo.py)."
+    },
+    {
+      "id": "legacy-plc35-alertas-operacionais",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-plc35-alertas-operacionais.py"],
+      "manual": ["python3", "scripts/qa/simular-plc35-alertas-operacionais.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador PLC-35: prova que check_rls_denials e check_cron_jobs_failing disparam aviso para admin, respeitam o piso de amostra e deduplicam por incident_key. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente em PostgreSQL 16 descartavel."
     },
     {
       "id": "legacy-03039184b3edd6b0",

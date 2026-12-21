@@ -501,6 +501,10 @@ const TARGETS = [
     sha256: "32677ef5b482f32c9bec94f959406b058348bd37a5546f3bde7737ccc33df745",
   },
   {
+    file: "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    sha256: "564dde410df8c3283c420a8de64859819a2dcd85ca00aa3f641e85495fb8ea10",
+  },
+  {
     file: "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
     sha256: "3da21a7d512978e6965d0a3ab0b6a63ba63bb5cb00e13ee9a752d83508181215",
   },
@@ -599,6 +603,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
+  },
+  {
+    file: "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+    sha256: "30c6bfb1063d87feb9a28409647a14b491d096499d5200d943f4bfdc040e5080",
   },
   {
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",

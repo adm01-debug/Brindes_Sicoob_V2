@@ -431,6 +431,18 @@ export default function ClientsPage() {
     setPageIndex(0);
   }, [search, sort]);
 
+  // `totalPages` encolhe quando cliente sai da base (remoção, ou filtro que o
+  // bridge aplica no servidor) e o índice ficava fora de faixa: a lista voltava
+  // vazia, o rodapé dizia "Página 3 de 2" e "Próxima" ficava desabilitada — sem
+  // caminho de volta além de clicar "Anterior". Só reage com página carregada:
+  // durante o refetch `pagina` é `undefined` e o padrão `totalPages: 1` jogaria
+  // o usuário na primeira página a cada troca de página.
+  useEffect(() => {
+    if (!pagina) return;
+    const ultimaPagina = pagina.totalPages - 1;
+    if (ultimaPagina >= 0 && pageIndex > ultimaPagina) setPageIndex(ultimaPagina);
+  }, [pagina, pageIndex]);
+
   const visao = derivarVisaoDaLista({ pagina, isLoading, isError, kpisQuery, sort });
 
   // Exporta a base filtrada inteira, não só a página visível. `fetchAllCrmCompanies`

@@ -62,8 +62,12 @@ interface InitParams {
 
 interface SimulatorPersonalization {
   technique?: { id?: string; name?: string };
+  // O wizard envia a localização da gravação e o código de orçamento
+  // (`StepComparison.tsx` passa a `Personalization` inteira). Sem eles o
+  // orçamento importado não dizia ONDE grava nem com qual código de tabela.
+  location?: { locationName?: string; locationCode?: string };
   specs?: { colors?: number; width?: number; height?: number };
-  pricing?: { setupPrice?: number; unitPrice?: number; totalPrice?: number };
+  pricing?: { setupPrice?: number; unitPrice?: number; totalPrice?: number; budgetCode?: string };
 }
 
 interface SimulatorImportData {
@@ -194,23 +198,32 @@ function applyQuoteIdentity(quote: Quote, setters: QuoteSetters): void {
   setters.setExpectedRowVersion(validRowVersion(quote.row_version));
 }
 
+// PR #112: os applyQuote* abaixo só atribuíam quando o campo vinha preenchido
+// (`if (quote.campo)`), então abrir outro orçamento na mesma montagem herdava o
+// valor do anterior — empresa, contato, desconto, markup, pagamento, frete,
+// itens, etiquetas, campanha e entrega. `applyQuoteIdentity` já atribuía sempre,
+// com default explícito; o resto agora segue o mesmo padrão.
 function applyQuoteClient(quote: Quote, setters: QuoteSetters): void {
-  if (quote.client_name) {
-    setters.setContactInfo({
-      id: "",
-      name: quote.client_name,
-      email: quote.client_email || undefined,
-      phone: quote.client_phone || undefined,
-    });
-  }
-  if (quote.client_company) {
-    setters.setCompanyInfo({
-      id: quote.client_id || "",
-      name: quote.client_company,
-      cnpj: quote.client_cnpj || undefined,
-      ramo_atividade: undefined,
-    });
-  }
+  setters.setContactInfo(
+    quote.client_name
+      ? {
+          id: "",
+          name: quote.client_name,
+          email: quote.client_email || undefined,
+          phone: quote.client_phone || undefined,
+        }
+      : null,
+  );
+  setters.setCompanyInfo(
+    quote.client_company
+      ? {
+          id: quote.client_id || "",
+          name: quote.client_company,
+          cnpj: quote.client_cnpj || undefined,
+          ramo_atividade: undefined,
+        }
+      : null,
+  );
 }
 
 function applyQuoteDiscount(quote: Quote, setters: QuoteSetters): void {
@@ -222,28 +235,39 @@ function applyQuoteDiscount(quote: Quote, setters: QuoteSetters): void {
   if (quote.discount_amount && quote.discount_amount > 0) {
     setters.setDiscountType("amount");
     setters.setDiscountValue(quote.discount_amount);
+    return;
   }
+  setters.setDiscountType("percent");
+  setters.setDiscountValue(0);
 }
 
 function applyQuoteConditions(quote: Quote, setters: QuoteSetters): void {
-  if (typeof quote.negotiation_markup_percent === "number") setters.setNegotiationMarkup(quote.negotiation_markup_percent);
-  if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms);
-  if (quote.shipping_type) setters.setShippingType(quote.shipping_type);
-  if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost);
+  setters.setNegotiationMarkup(
+    typeof quote.negotiation_markup_percent === "number" ? quote.negotiation_markup_percent : 0,
+  );
+  setters.setPaymentTerms(fallback(quote.payment_terms, ""));
+  setters.setShippingType(fallback(quote.shipping_type, ""));
+  setters.setShippingCost(fallback(quote.shipping_cost, 0));
   setters.setTaxesIncluded(formatTaxList(quote.taxes_included));
   setters.setTaxesPending(formatTaxList(quote.taxes_pending));
-  if (quote.items) setters.setItems(quote.items);
-  if (quote.tags) setters.setTags(quote.tags);
-  if (quote.campaign_id) setters.setCampaignId(quote.campaign_id);
+  setters.setItems(quote.items ?? []);
+  setters.setTags(quote.tags ?? []);
+  setters.setCampaignId(fallback(quote.campaign_id, ""));
 }
 
 function applyQuoteDelivery(quote: Quote, setters: QuoteSetters): void {
-  if (!quote.delivery_time) return;
+  if (!quote.delivery_time) {
+    setters.setDeliveryMode("prazo");
+    setters.setDeliveryDate(undefined);
+    setters.setDeliveryTime("");
+    return;
+  }
   if (quote.delivery_time.startsWith("date:")) {
     setters.setDeliveryMode("data");
     setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`));
   } else {
     setters.setDeliveryMode("prazo");
+    setters.setDeliveryDate(undefined);
   }
   setters.setDeliveryTime(quote.delivery_time);
 }
@@ -256,10 +280,31 @@ function applyExistingQuote(quote: Quote, setters: QuoteSetters): void {
   applyQuoteDelivery(quote, setters);
 }
 
+/**
+ * PR #112: a localização e o código de orçamento vinham do wizard e eram
+ * descartados aqui, e `notes` nunca era escrito — o orçamento gerado pelo
+ * simulador não dizia onde a gravação entra. Monta a mesma nota que o caminho
+ * manual já produz em `QuoteProductCustomization.tsx:36-37`, para as duas
+ * origens lerem igual na tela e no PDF.
+ */
+function simulatorNotesHeader(item: SimulatorPersonalization): string {
+  const local = item.location?.locationName ?? "";
+  const codigo = item.pricing?.budgetCode ?? item.location?.locationCode ?? "";
+  return [local.trim(), codigo.trim()].filter(Boolean).join(" — ");
+}
+
+function simulatorPersonalizationNotes(item: SimulatorPersonalization): string | undefined {
+  const cabecalho = simulatorNotesHeader(item);
+  if (!cabecalho) return undefined;
+  const { width, height } = item.specs ?? {};
+  return width && height ? `${cabecalho} | ${width}×${height}cm` : cabecalho;
+}
+
 function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemPersonalization {
   const { technique = {}, specs = {}, pricing = {} } = item;
   const width = fallback(specs.width, 0);
   const height = fallback(specs.height, 0);
+  const notes = simulatorPersonalizationNotes(item);
   return {
     technique_id: fallback(technique.id, ""),
     technique_name: fallback(technique.name, ""),
@@ -271,6 +316,7 @@ function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemP
     setup_cost: fallback(pricing.setupPrice, 0),
     unit_cost: fallback(pricing.unitPrice, 0),
     total_cost: fallback(pricing.totalPrice, 0),
+    ...(notes ? { notes } : {}),
   };
 }
 
