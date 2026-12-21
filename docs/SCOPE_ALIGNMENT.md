@@ -36,7 +36,7 @@ Estas funcionalidades são fundamentais para o sucesso do Portal Sicoob e estão
 Estas funcionalidades foram identificadas no inventário, mas **NÃO** serão implementadas no Portal Sicoob para manter o foco e a simplicidade.
 
 ### 🔌 Integrações Legadas
-- **Bitrix24 (CRM)**: O projeto é Greenfield. A sincronização com Bitrix do sistema antigo não será replicada.
+- **CRM**: O projeto é Greenfield e o CRM é nativo (Supabase). O Bitrix24 foi substituído em 21/12/2026 pela migration `20261221120000_plc42_crm_nativo_substitui_bitrix24.sql` — ver ADR-0011. Nenhuma dependência de Bitrix permanece no código.
 - **109 Tabelas Externas**: O esquema de banco de dados foi simplificado e otimizado para Supabase, ignorando tabelas redundantes do sistema anterior.
 
 ### 🛡️ Segurança de Redundância
@@ -54,7 +54,7 @@ Estas funcionalidades foram identificadas no inventário, mas **NÃO** serão im
 |-----------------------|------------------|--------|
 | `customization_price_tables` | Lógica de `tier_pricing` no `order_items` | ✅ Mapeado |
 | `mockup_approval_links` | `order_pilot_approvals` (Workflow nativo) | ✅ Mapeado |
-| `bitrix_clients` | Tabela `clients` nativa no Supabase | ✅ Mapeado |
+| ~~`bitrix_clients`~~ | Descontinuada em 21/12/2026: clientes vivem em `crm_companies` (ADR-0011) | ✅ Concluído |
 | `geo_allowed_countries` | Ignorado (Acesso restrito Brasil/Sicoob) | 🚫 Ignorado |
 | `seller_gamification` | Ignorado (Foco em performance operacional) | 🚫 Ignorado |
 

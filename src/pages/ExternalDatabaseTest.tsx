@@ -225,7 +225,7 @@ function DatabaseTabs({
       </TabsList>
       <TabsContent value="companies">
         <ExternalDataPanel
-          title="Dados das Empresas (bitrix_clients)"
+          title="Dados das Empresas (CRM nativo)"
           data={companies}
           isLoading={loadingCompanies}
         />

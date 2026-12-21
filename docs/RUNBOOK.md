@@ -51,11 +51,11 @@ npx supabase functions deploy <nome-da-funcao>
    ```sql
    SELECT count(*) FROM profiles WHERE is_active = true;
    ```
-4. **Integrações:** Testar endpoint Bitrix24 via Edge Function `quote-sync`
+4. **Integrações:** Testar o CRM nativo (`SELECT count(*) FROM crm_deals;`) e o vínculo de vendedores em `/admin/conexoes` > aba CRM
 
 ### Rotação de Secrets
 
-1. Gerar nova chave no provedor (Bitrix24, Dropbox, etc.)
+1. Gerar nova chave no provedor (Dropbox, ElevenLabs, CNPJa, etc.)
 2. Atualizar via `secrets--update_secret` no Lovable
 3. Verificar Edge Functions afetadas
 4. Testar endpoints críticos
@@ -176,11 +176,10 @@ AND tablename NOT IN (
 3. Solicitar restauração de backup
 4. Validar integridade após restauração
 
-#### Cenário 4: Integração Bitrix24 Offline
-1. Orçamentos continuam funcionando localmente
-2. Sincronizações pendentes ficam na fila
-3. Quando Bitrix voltar, executar sync manual
-4. Verificar dados duplicados
+#### Cenário 4: CRM nativo indisponível
+1. Orçamentos continuam funcionando localmente (o CRM não é caminho obrigatório para salvar/aprovar)
+2. O envio ao cliente falha de forma visível: a RPC `sync_quote_to_crm` devolve erro e o orçamento não muda de status
+3. Reexecutar o envio pelo próprio orçamento (reprocessa `sync_quote_to_crm`)
 
 ---
 

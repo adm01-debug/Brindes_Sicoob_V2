@@ -68,7 +68,7 @@ describe('CredentialsChangedBanner', () => {
   });
 
   it('fica invisível quando nada mudou desde a primeira listagem', async () => {
-    list.mockResolvedValue([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' }]);
+    list.mockResolvedValue([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' }]);
     await montar();
     await passarUmCiclo();
     expect(screen.queryByRole('status')).toBeNull();
@@ -76,19 +76,19 @@ describe('CredentialsChangedBanner', () => {
 
   it('avisa "alterada" quando o updated_at de uma credencial avança', async () => {
     list
-      .mockResolvedValueOnce([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' }])
-      .mockResolvedValue([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T11:00:00Z' }]);
+      .mockResolvedValueOnce([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' }])
+      .mockResolvedValue([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T11:00:00Z' }]);
     await montar();
     await passarUmCiclo();
     expect(screen.getByRole('status').textContent).toContain('Credenciais alteradas no banco');
-    expect(screen.getByRole('status').textContent).toContain('"BITRIX_TOKEN" alterada');
+    expect(screen.getByRole('status').textContent).toContain('"N8N_API_KEY" alterada');
   });
 
   it('avisa "criada" quando aparece uma credencial nova', async () => {
     list
-      .mockResolvedValueOnce([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' }])
+      .mockResolvedValueOnce([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' }])
       .mockResolvedValue([
-        { name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' },
+        { name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' },
         { name: 'RESEND_API_KEY', updated_at: '2026-12-01T11:00:00Z' },
       ]);
     await montar();
@@ -99,10 +99,10 @@ describe('CredentialsChangedBanner', () => {
   it('avisa "removida" quando uma credencial deixa a lista', async () => {
     list
       .mockResolvedValueOnce([
-        { name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' },
+        { name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' },
         { name: 'RESEND_API_KEY', updated_at: '2026-12-01T10:00:00Z' },
       ])
-      .mockResolvedValue([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' }]);
+      .mockResolvedValue([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' }]);
     await montar();
     await passarUmCiclo();
     expect(screen.getByRole('status').textContent).toContain('"RESEND_API_KEY" removida');
@@ -110,7 +110,7 @@ describe('CredentialsChangedBanner', () => {
 
   it('listagem vazia depois de uma com itens é erro, não exclusão', async () => {
     list
-      .mockResolvedValueOnce([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' }])
+      .mockResolvedValueOnce([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' }])
       .mockResolvedValue([]);
     await montar();
     await passarUmCiclo();
@@ -119,8 +119,8 @@ describe('CredentialsChangedBanner', () => {
 
   it('"Atualizar agora" invalida o cache, relê a lista e esconde o aviso', async () => {
     list
-      .mockResolvedValueOnce([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T10:00:00Z' }])
-      .mockResolvedValue([{ name: 'BITRIX_TOKEN', updated_at: '2026-12-01T11:00:00Z' }]);
+      .mockResolvedValueOnce([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T10:00:00Z' }])
+      .mockResolvedValue([{ name: 'N8N_API_KEY', updated_at: '2026-12-01T11:00:00Z' }]);
     await montar();
     await passarUmCiclo();
     await act(async () => {

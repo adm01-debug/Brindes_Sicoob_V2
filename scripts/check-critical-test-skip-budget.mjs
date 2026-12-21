@@ -52,6 +52,8 @@ export const BASELINE_BY_FILE = {
   //     a exigir erro visível, sem tela branca. 04 e 05: os cenários cujo corpo
   //     nunca foi escrito viraram `test.fixme` (dívida visível, não verde falso)
   //     e saíram da contagem; o que sobrou é só o que depende de sessão.
+  // 03: o cenário do Bitrix 502 saiu com a edge `bitrix-sync` (PLC-42, 21/12/2026);
+  //     sobrou o do bridge de CRM offline, que depende de sessão.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 1,
   "e2e/flows/p0/05-admin-down.spec.ts": 3,

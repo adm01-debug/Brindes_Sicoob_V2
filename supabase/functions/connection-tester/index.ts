@@ -10,7 +10,7 @@ import { getOrCreateRequestId } from "../_shared/request-id.ts";
 
 const BodySchema = z.object({
   action: z.enum(["test", "last_test", "test_history", "last_test_full", "consecutive_failures_overview"]).optional().default("test"),
-  type: z.enum(["supabase", "bitrix24", "n8n", "mcp", "webhook_outbound"]),
+  type: z.enum(["supabase", "n8n", "mcp", "webhook_outbound"]),
   config: z.record(z.string()).optional(),
   connection_id: z.string().uuid().optional(),
   env_key: z.enum(["promobrind", "crm"]).optional(),
@@ -23,7 +23,7 @@ const BodySchema = z.object({
 function maskUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   let out = url;
-  // Bitrix: /rest/<userId>/<token>/
+  // Webhooks com token no caminho: /rest/<id>/<token>/
   out = out.replace(/(\/rest\/\d+\/)[A-Za-z0-9]+(\/)/g, "$1••••$2");
   // ?auth=, ?apikey=, ?token=
   out = out.replace(/([?&](?:auth|apikey|api_key|token|access_token|key)=)[^&#]+/gi, "$1••••");
