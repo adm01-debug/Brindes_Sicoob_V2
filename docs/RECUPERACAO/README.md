@@ -208,6 +208,28 @@ Saíram desta lista por terem PR aberta ou mergeada: métricas do Gestor de Comp
 mergeada, #333), trava otimista e fila única do Kit Builder (#327, #334, #341), auditoria da
 PR #105 (#336) e contrato de runtime das edge functions (#335).
 
+## Recuperações de dezembro/2026 (registro)
+
+| PR | estado | o que recupera |
+|---|---|---|
+| #1121 | mergeada | aviso ao fechar/recarregar a aba com trabalho pendente (`NavigationBlockerBridge`, item P1 do veredito de arquivos) |
+| #1124 | mergeada | veredito dos arquivos apagados e criados por PRs fechadas |
+| #1125 | mergeada | tela do orçamento sem esqueleto eterno (`isLoadingQuote`/erro/retry) |
+| #1127 | mergeada | somente leitura do orçamento passa a barrar o teclado (`<fieldset disabled>`) |
+| #1130 | mergeada | lista de clientes corrige página fora de faixa |
+| #1138 | mergeada | CRM nativo substitui o Bitrix24 (PLC-42) |
+| #1142 | aberta | 5 parciais de front, edge e docs (`PLB-04`, `FE-030`, `PLA-T095`, `FE-140`) |
+| #1143 | aberta (DDL) | SIC-054 (aval da Singular fora do próprio PA) e PLA-T056 (verba mensal do PA no servidor) |
+| #1145 | aberta | finaliza os 10 `PERDIDO_UTIL` ainda em aberto no veredito de arquivos |
+| #1139 | aberta (CI) | registro do simulador `scripts/qa/simular-cotas-ia.py` no job `transacoes` (depende da #1145) |
+| #1140 | aberta (DDL) | PLC-43: remove colunas legadas do Bitrix24 de `quotes` |
+| #1144 | aberta | corrige o contrato de idempotência do apply (volta a esperar 16 índices cobertos) |
+
+Vereditos sem trabalho pendente na `main`:
+
+- `edg41` — incorporada em `supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql` (#576).
+- `tests/pages/QuoteBuilderPage.behavior.test.tsx` — coberto na `main` por `tests/pages/quote-builder-rascunho-completo.test.ts` e `tests/pages/quote-builder-somente-leitura.test.tsx`.
+- `tests/pages/ClientsPage.pagination.test.tsx` — coberto na `main` por `tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx` (clamp de `pageIndex` em `src/pages/ClientsPage.tsx:434-444`).
 ## Quando uma branch pode ser apagada
 
 Só quando **todos** os itens que a citam neste documento estiverem com PR **mergeada**, ou
