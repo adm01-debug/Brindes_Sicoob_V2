@@ -163,7 +163,7 @@ describe('useQuoteCrmSync', () => {
     rpc.mockResolvedValue({ data: null, error: rpcError('XX000', 'crm fora do ar') });
     window.localStorage.setItem(
       'sicoob:quote-crm-sync-queue',
-      JSON.stringify([{ quoteId: 'q-1', attempts: 4, lastAttemptAt: Date.now() - 3_600_000 }]),
+      JSON.stringify([{ quoteId: 'q-1', attempts: 4, lastAttemptAt: Date.now() }]),
     );
     const onSynced = vi.fn();
     const { result } = renderHook(() => useQuoteCrmSync({ quoteId: 'q-1', status: 'sent', onSynced }), { wrapper });

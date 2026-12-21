@@ -39,7 +39,7 @@ workflow falhar de forma estranha.
 | Branch protection — conversas | **`required_conversation_resolution: true`** — comentário de bot não resolvido **bloqueia** o merge |
 | Force push / deleção / assinatura | `allow_force_pushes: false` · `allow_deletions: false` · `required_signatures: false` · `lock_branch: false` |
 | Rulesets | **nenhum** (`GET /rulesets` → `[]`) — a proteção é só o branch protection clássico |
-| Merge | `allow_squash_merge: true` · `allow_merge_commit: true` · `allow_rebase_merge: true` · `allow_auto_merge: true` · `delete_branch_on_merge: true`. **Não é squash-only**; com histórico linear exigido, merge-commit falha na prática — use squash |
+| Merge | `allow_squash_merge: true` · `allow_merge_commit: false` · `allow_rebase_merge: false` · `allow_auto_merge: true` · `delete_branch_on_merge: true`. **É squash-only** (verificado na API em 18/12/2026): o único caminho de merge é squash, o que já garante na prática o histórico linear exigido abaixo |
 | Squash | `squash_merge_commit_title: COMMIT_OR_PR_TITLE` · `squash_merge_commit_message: COMMIT_MESSAGES` · `use_squash_pr_title_as_default: false` |
 | Environments | **7**: `construction` (branch policy = só branches protegidas, sem revisor) · `copilot` · `e2e-qa` (criado em 08/11/2026, sem secrets — ver abaixo) · `e2e-staging` (revisor obrigatório `adm01-debug`, `can_admins_bypass: false`) · `Preview` · `Production` · `Production – sicoob-csp-…` |
 | Segurança | secret scanning **on**, push protection **on**, dependabot security updates **on**, `secret_scanning_non_provider_patterns` **off** |

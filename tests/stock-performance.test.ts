@@ -733,7 +733,5 @@ describe('Memory Pressure', () => {
       expect(Array.isArray(alerts)).toBe(true);
       expect(Array.isArray(filtered)).toBe(true);
     }
-    // If we reach here, no OOM
-    expect(true).toBe(true);
   });
 });
