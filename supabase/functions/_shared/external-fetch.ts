@@ -3,7 +3,7 @@
  *
  * Uso:
  *   import { fetchWithBreaker } from "../_shared/external-fetch.ts";
- *   const res = await fetchWithBreaker("bitrix", "https://api.bitrix.com/...", { method: "POST" });
+ *   const res = await fetchWithBreaker("n8n", "https://n8n.exemplo.com/...", { method: "POST" });
  *
  * Hardening defensivo:
  * - Rejeita URLs sem HTTPS e destinos locais/reservados (anti-SSRF). Em testes locais, `ALLOW_HTTP_FETCH=1` libera HTTP.

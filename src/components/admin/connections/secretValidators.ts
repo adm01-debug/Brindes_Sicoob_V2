@@ -91,32 +91,6 @@ export const SECRET_VALIDATORS: Record<string, ValidatorRule> = {
     hint: SUPABASE_JWT_HINT,
     minLength: 100,
   },
-  BITRIX24_WEBHOOK_URL: {
-    test: (v) => {
-      const u = isHttpsUrl(v);
-      if (!u) return false;
-      if (!v.includes("/rest/")) return false;
-      if (!v.endsWith("/")) return false;
-      return true;
-    },
-    message: "Webhook deve ser https://…/rest/<id>/<token>/ (com barra no final).",
-    hint: "Ex: https://seudominio.bitrix24.com.br/rest/1/abc123xyz/",
-    minLength: 60,
-  },
-  BITRIX24_DOMAIN: {
-    test: (v) => /^[a-z0-9-]+\.bitrix24\.[a-z.]+$/i.test(v) && !v.includes("://"),
-    message: "Domínio sem https://, ex: minhaempresa.bitrix24.com.br",
-    hint: "Apenas o host (sem https://, sem barra)",
-  },
-  BITRIX24_USER_ID: {
-    test: (v) => /^[1-9][0-9]*$/.test(v),
-    message: "User ID deve ser um inteiro positivo.",
-    hint: "Ex: 1",
-  },
-  BITRIX24_TOKEN: {
-    test: (v) => /^[a-z0-9]{10,60}$/i.test(v),
-    message: "Token deve ser alfanumérico (10–60 caracteres).",
-  },
   N8N_BASE_URL: {
     test: (v) => {
       const u = isHttpsUrl(v);
@@ -191,7 +165,7 @@ export function validateSecret(name: string, value: string): ValidationResult {
   }
   // Guarda inviolável: sufixo mascarado exige exatamente 4 caracteres.
   // Aplicada antes do validador específico para garantir mensagem clara
-  // mesmo em secrets com regras customizadas (ex: BITRIX24_DOMAIN).
+  // mesmo em secrets com regras customizadas (ex: EXTERNAL_CRM_URL).
   if (value.length < MIN_SUFFIX_LENGTH) {
     return {
       ok: false,

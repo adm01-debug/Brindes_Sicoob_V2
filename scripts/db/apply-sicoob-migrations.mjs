@@ -1061,8 +1061,8 @@ const TARGETS = [
     sha256: "caedeace52486bbda75ae11bbba290a05f5004df0547ad6efda92b4d199c14a4",
   },
   {
-    file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
-    sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
+    file: "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+    sha256: "32f775704c6e095bfcd2f9764299425d4d159b9b7b9341a4e850229a46efc84e",
   },
   {
     file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
@@ -1071,6 +1071,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
     sha256: "c5638d715ab1fa1426039e55790119aa37f6b94c5f810c19357967babcff2a0e",
+  },
+  {
+    file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
+    sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
@@ -1545,8 +1549,7 @@ async function validateContract(client, targets) {
         FROM pg_policies
         WHERE schemaname = 'public'
           AND tablename = ANY(ARRAY[
-            'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
-            'order_duplicate_requests', 'quote_approval_evidence_keys',
+                        'order_duplicate_requests', 'quote_approval_evidence_keys',
             'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
             'sicoob_approval_worker_dispatches'
           ])
@@ -1601,8 +1604,7 @@ async function validateContract(client, targets) {
       ) AS mcp_write_guard_enabled,
       (SELECT count(*)
         FROM unnest(ARRAY[
-          'public.idx_bitrix_sync_logs_synced_by',
-          'public.idx_password_reset_requests_reviewed_by',
+           'public.idx_password_reset_requests_reviewed_by',
           'public.idx_password_reset_requests_user_id',
           'public.idx_quote_approval_tokens_signature_key_id',
           'public.idx_quote_save_idempotency_quote_id',
@@ -1870,7 +1872,7 @@ async function validateContract(client, targets) {
     && result.save_atomic_security_safe && result.save_atomic_authenticated_execute
     && !result.save_atomic_anon_execute && !result.save_atomic_public_execute
     && !result.foreign_execute_granted
-    && Number(result.internal_deny_policy_count) === 8
+    && Number(result.internal_deny_policy_count) === 5
     && Number(result.obsolete_cron_count) === 0
     && result.archive_function_removed
     && result.trim_trigger_safe
@@ -2131,8 +2133,7 @@ ${renderContractGuard(`
      OR (SELECT count(*) FROM pg_policies
          WHERE schemaname = 'public'
            AND tablename = ANY(ARRAY[
-             'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
-             'order_duplicate_requests', 'quote_approval_evidence_keys',
+                          'order_duplicate_requests', 'quote_approval_evidence_keys',
              'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
              'sicoob_approval_worker_dispatches'
            ])
@@ -2140,7 +2141,7 @@ ${renderContractGuard(`
            AND permissive = 'RESTRICTIVE'
            AND roles = ARRAY['public']::name[]
            AND cmd = 'ALL'
-           AND qual = 'false') <> 8
+           AND qual = 'false') <> 5
      OR EXISTS (
        SELECT 1 FROM cron.job
        WHERE jobname IN ('archive-old-admin-audit-logs', 'trim-connection-test-history')
@@ -2179,7 +2180,6 @@ ${renderContractGuard(`
      )
      OR (SELECT count(*)
        FROM unnest(ARRAY[
-         'public.idx_bitrix_sync_logs_synced_by',
          'public.idx_password_reset_requests_reviewed_by',
          'public.idx_password_reset_requests_user_id',
          'public.idx_quote_approval_tokens_signature_key_id',
@@ -2197,7 +2197,7 @@ ${renderContractGuard(`
          'public.idx_sicoob_shipments_photo_uploaded_by',
          'public.idx_sicoob_reorder_requests_quote_id'
        ]::text[]) AS expected(index_name)
-       WHERE to_regclass(expected.index_name) IS NOT NULL) <> 17
+       WHERE to_regclass(expected.index_name) IS NOT NULL) <> 16
      OR EXISTS (
        SELECT 1
        FROM unnest(ARRAY[

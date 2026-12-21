@@ -3,25 +3,42 @@ import { describe, expect, it } from "vitest";
 import { expectContract, expectInOrder, source } from "./_contracts";
 
 describe("P0 — webhooks resilientes", () => {
-  // quote-sync foi desativada em 28/11/2026 (aceitava chamada anônima e gravava
-  // no CRM externo). Enquanto o corpo antigo não sai, no desligamento do
-  // Bitrix24, o contrato P0 é o desligamento: nada roda antes do 410.
-  it("quote-sync desativada: responde 410 antes de criar client ou chamar n8n", () => {
-    const quoteSync = source("supabase/functions/quote-sync/index.ts");
+  it("backoff compartilhado: limita tentativas, usa jitter e respeita orçamento", () => {
+    const retry = source("supabase/functions/_shared/retry-backoff.ts");
 
-    expectContract(quoteSync, ["const QUOTE_SYNC_DISABLED = true;"]);
-    expectInOrder(quoteSync, [
-      "Deno.serve(async (req) => {",
-      "if (QUOTE_SYNC_DISABLED) {",
-      "status: 410",
-      "createClient(supabaseUrl, supabaseServiceKey)",
+    expectContract(retry, [
+      "const maxAttempts = opts.maxAttempts ?? 3",
+      "nextDelayMs(prevDelay, baseMs, capMs)",
+      "remainingBudget",
+      "attempt === maxAttempts",
     ]);
   });
 
-  it("quote-sync desativada: o manifesto a trata como stub público de 410", () => {
-    const manifest = source("supabase/functions/_shared/edge-authz-manifest.ts");
+  it("backoff compartilhado: não repete erros permanentes", () => {
+    const retry = source("supabase/functions/_shared/retry-backoff.ts");
 
-    expectContract(manifest, ['"quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410']);
+    expectContract(retry, [
+      "export function isTransientError",
+      "if (!transient(err) || attempt === maxAttempts)",
+      "throw err",
+    ]);
+  });
+
+  // 21/12/2026: o Bitrix24 saiu do banco e do runtime (PLC-42). O contrato P0
+  // agora é o CRM nativo escrever o negócio sem depender de serviço externo.
+  it("CRM nativo: sync_quote_to_crm escreve o negócio local, sem chamada externa", () => {
+    const migration = source(
+      "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+    );
+
+    expectContract(migration, [
+      "CREATE OR REPLACE FUNCTION public.sync_quote_to_crm(p_quote_id uuid)",
+      "INSERT INTO public.crm_deals AS d (",
+      "ON CONFLICT (quote_id) DO UPDATE SET",
+      "'channel', 'crm_nativo'",
+      "GRANT EXECUTE ON FUNCTION public.sync_quote_to_crm(uuid) TO authenticated, service_role",
+    ]);
+    expect(migration).not.toMatch(/net\.(http_post|http_get)|extensions\.http/i);
   });
 
   it("connection-tester: os diagnósticos não serializam valores de credenciais", () => {

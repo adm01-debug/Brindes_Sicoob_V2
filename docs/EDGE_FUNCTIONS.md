@@ -15,7 +15,6 @@
 |---|---|---|---|---|---|
 | `ai-recommendations` | Public | Restrita | Zod | DB | Recomendações de produtos via Lovable AI |
 | `analyze-logo-colors` | JWT | Restrita | Zod | RateLimiter | Extrai paleta de cores dominante de um logo |
-| `bitrix-sync` | JWT | Restrita | Zod | Não | Sincroniza orçamento ↔ Bitrix24 CRM |
 | `categories-api` | JWT | Restrita | Zod | Não | CRUD de categorias do catálogo externo |
 | `cleanup-notifications` | Service | Restrita | N/A | Não | Job pg_cron — apaga notificações > 90d lidas |
 | `cleanup-novelties` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
@@ -53,7 +52,6 @@
 | `send-notification` | JWT | Restrita | Zod | Não | Dispara notificação workspace |
 | `send-scheduled-reports` | Service | Restrita | N/A | Não | Job pg_cron `scheduled-reports-worker` (*/10) — envia os relatórios vencidos |
 | `send-transactional-email` | JWT | Restrita | Zod | RateLimiter | Email transacional |
-| `sync-quote-bitrix` | JWT | Restrita | Zod | Não | Botão "Sincronizar com CRM" do orçamento (`/orcamentos/:id`) → n8n/Bitrix24; só orçamento enviado/aprovado; responsável por `seller_bitrix_map`; POST assinado com HMAC se `N8N_QUOTE_WEBHOOK_SECRET`; sem fila nem cron (reenvio manual) |
 | `tests` | Service | Restrita | N/A | Não | Smoke tests |
 | `trends-insights` | JWT | Restrita | Zod | DB (ai) | Insights de tendências do mercado |
 | `validate-access` | JWT | Restrita | Zod | DB | Valida permissões de feature/recurso |

@@ -6,6 +6,13 @@ O [relatório de execução](correcoes-reconciliacao-20260922.md) distingue corr
 locais testadas, aplicação remota e aceite funcional ainda abertos.
 
 ## 1. `bitrix_clients`/`bitrix_deals`/`bitrix_sync_logs` — a sync com Bitrix24 ainda é ativa?
+
+> **RESOLVIDA em 21/12/2026 (PLC-42):** a sync foi abandonada. As 3 tabelas (0 linhas em produção,
+> medido em 21/12/2026) foram dropadas pela migration `20261221120000_plc42_crm_nativo_substitui_bitrix24.sql`,
+> as edge functions de Bitrix foram removidas do repositório e o CRM passou a ser nativo
+> (`crm_companies`, `crm_deals`, `seller_crm_map`). Ver `docs/adr/0011-crm-nativo-substitui-bitrix24.md`.
+> Texto original preservado abaixo como registro histórico.
+
 **Pergunta:** a integração `bitrix-sync` (edge function, webhook real com Bitrix24) ainda é usada? Se sim, ela precisa de tabelas de sync-cache próprias — mas **não** deve ressuscitar `bitrix_clients` como fonte de cliente do resto do app, porque 2 migrations (`20260213151101`, `20260301143055`) já documentam a migração pra `companies`/CRM externo.
 **Se "sim, ainda ativa":** desenhar as 3 tabelas do zero (RLS correta, não o `USING(true)` original) e corrigir `QuotesKanbanPage.tsx`/`personalization_simulations` pra não depender delas como cliente genérico.
 **Se "não, abandonada":** remover a edge function `bitrix-sync` e o código morto associado; fechar como código morto.

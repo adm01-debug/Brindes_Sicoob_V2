@@ -274,15 +274,15 @@ function useApprovalShare(input: ApprovalShareInput) {
   return { approvalLink, handleGenerateApprovalLink, handleWhatsAppShare, handleShareLink };
 }
 
-interface BitrixSyncInput {
+interface SendQuoteToClientInput {
   quote: Quote | null;
   setQuote: Dispatch<SetStateAction<Quote | null>>;
   logQuoteHistory: HistoryLogger;
 }
 
-function useBitrixSync(input: BitrixSyncInput) {
+function useSendQuoteToClient(input: SendQuoteToClientInput) {
   const [isSyncing, setIsSyncing] = useState(false);
-  const handleSyncBitrix = async () => {
+  const handleSendToClient = async () => {
     if (!input.quote) return;
     setIsSyncing(true);
     try {
@@ -301,7 +301,7 @@ function useBitrixSync(input: BitrixSyncInput) {
       setIsSyncing(false);
     }
   };
-  return { isSyncing, handleSyncBitrix };
+  return { isSyncing, handleSendToClient };
 }
 
 export function useQuoteViewData(id: string | undefined) {
@@ -316,7 +316,7 @@ export function useQuoteViewData(id: string | undefined) {
     generateApprovalLink: approval.generateApprovalLink,
     copyToClipboard: approval.copyToClipboard,
   });
-  const bitrix = useBitrixSync({
+  const clientDelivery = useSendQuoteToClient({
     quote: loaded.quote,
     setQuote: loaded.setQuote,
     logQuoteHistory,
@@ -333,7 +333,7 @@ export function useQuoteViewData(id: string | undefined) {
     ...loaded,
     ...pdf,
     ...sharing,
-    ...bitrix,
+    ...clientDelivery,
     ...crmSync,
     showPresentation,
     setShowPresentation,

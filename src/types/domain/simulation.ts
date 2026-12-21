@@ -134,7 +134,7 @@ export interface SavedSimulation {
   created_at: string;
   updated_at: string;
   client_id: string | null;
-  bitrix_clients?: {
+  clients?: {
     id: string;
     name: string;
     ramo: string | null;

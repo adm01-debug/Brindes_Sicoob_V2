@@ -12,17 +12,14 @@ graph TD
     System[Promo Gifts App]
     
     subgraph External_Systems [Ecossistema Externo]
-        Bitrix[Bitrix24 CRM]
         N8N[n8n Workflows]
         Providers[APIs de Fornecedores]
     end
     
     User -->|Navega/Cota| System
     PublicUser -->|Aprova Cotação| System
-    System -->|Push Quote| Bitrix
+    System -->|"Deal do orçamento (RPC sync_quote_to_crm)"| System
     N8N -->|Ingere Dados| System
-    N8N -->|Sincroniza| Bitrix
-    Bitrix -->|Webhook| N8N
     N8N -->|Fetch| Providers
 ```
 
@@ -47,7 +44,7 @@ graph TD
     
     Edge -->|Query| DB
     Edge -->|Auth Verification| DB
-    Edge -->|External API| Bitrix[Bitrix24]
+    Edge -->|RPC| DB
     Edge -->|External DB| ExtDB[(Bancos Externos: Catálogo/CRM)]
 ```
 
@@ -61,7 +58,7 @@ graph TD
     subgraph Edge_Functions_Logic [Edge Functions]
         Bridge[CRM/Catalog Bridge]
         AuthHook[Auth Integrity Hook]
-        Sync[Bitrix Sync Service]
+        Crm[RPC sync_quote_to_crm — CRM nativo]
         Security[Anti-Scraping / Rate Limit]
     end
 
@@ -69,12 +66,15 @@ graph TD
     UI --> Security
     AuthHook -->|Verify| DB
     Bridge -->|invokeExternalDb| ExtDB
-    Sync -->|OAuth2| Bitrix
+    UI -->|Deals e vínculo de vendedores| Crm
+    Crm -->|Insert/Update| DB
 ```
 
 ## Entidades Principais
 - **User**: Atua no front-office (venda) ou back-office (gestão).
 - **SPA (React)**: Container de interface, gerencia estado complexo e caching (React Query).
 - **Edge Functions**: Camada de federação de dados e segurança, protegendo chaves de bancos externos.
-- **DB Local**: Mantém orçamentos, roles, configurações e cache de integridade.
+- **DB Local**: Mantém orçamentos, roles, configurações, cache de integridade e o **CRM nativo**
+  (`crm_companies`, `crm_deals`, `seller_crm_map`). O Bitrix24 foi removido em 21/12/2026 — nenhuma
+  integração OAuth2 ou de webhook com Bitrix existe (ver `docs/adr/0011-crm-nativo-substitui-bitrix24.md`).
 - **n8n**: O "maestro" do backend, garantindo que o catálogo esteja sempre atualizado via APIs de fornecedores.

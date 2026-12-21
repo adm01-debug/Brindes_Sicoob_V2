@@ -136,7 +136,7 @@ Deno.test("resolveCredential: DB tem prioridade sobre env (regression do bug ori
 
 Deno.test("resolveCredential: cache de 60s evita re-leitura do DB", async () => {
   invalidateCredentialCache();
-  clearEnv("BITRIX24_TOKEN");
+  clearEnv("N8N_API_KEY");
 
   let dbReads = 0;
   // deno-lint-ignore no-explicit-any
@@ -151,9 +151,9 @@ Deno.test("resolveCredential: cache de 60s evita re-leitura do DB", async () => 
   // deno-lint-ignore no-explicit-any
   const client = { from: () => builder } as any;
 
-  const r1 = await resolveCredential("BITRIX24_TOKEN", client);
-  const r2 = await resolveCredential("BITRIX24_TOKEN", client);
-  const r3 = await resolveCredential("BITRIX24_TOKEN", client);
+  const r1 = await resolveCredential("N8N_API_KEY", client);
+  const r2 = await resolveCredential("N8N_API_KEY", client);
+  const r3 = await resolveCredential("N8N_API_KEY", client);
 
   assertEquals(r1.value, "cached-token");
   assertEquals(r2.value, "cached-token");

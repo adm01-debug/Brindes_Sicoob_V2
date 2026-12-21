@@ -628,26 +628,19 @@ try:
         f"SELECT row_version<>999 AND sent_at IS NULL AND deleted_at IS NULL AND is_active FROM public.quotes WHERE id='{fixed_quote}';"
       ).stdout.strip() == 't'
     )
-    sync_row_version = sql(
-      f"SELECT row_version FROM public.quotes WHERE id='{fixed_quote}';"
-    ).stdout.strip()
-    # PLC-43: as colunas legadas do Bitrix24 sairam de quotes junto com a RPC
-    # record_quote_bitrix_sync (PLC-42). O contrato passa a ser a ausencia.
-    authorized_sync = actor(
-      f"SELECT count(*) FROM public.record_quote_bitrix_sync('{fixed_quote}','BITRIX-Q-1','BITRIX-D-1');",
-      role='service_role',
-    )
+    # PLC-43 (21/12/2026): as colunas legadas do Bitrix24 sairam de public.quotes.
+    # O vinculo hoje vive so em crm_deals (sync_quote_to_crm), entao aqui se prova
+    # que a coluna sumiu, que a RPC antiga nao existe mais e que o guard nao usa o legado.
     checks['legado_bitrix_removido_de_quotes'] = (
-      authorized_sync.returncode != 0
-      and sql(
-        "SELECT count(*)=0 FROM information_schema.columns "
-        "WHERE table_schema='public' AND table_name='quotes' AND column_name IN "
-        "('bitrix_deal_id','bitrix_quote_id','synced_to_bitrix','synced_at',"
-        "'bitrix_sync_status','bitrix_sync_attempts','bitrix_sync_last_error','bitrix_sync_next_retry_at');"
-      ).stdout.strip() == 't'
-      and sql(
-        "SELECT to_regprocedure('public.record_quote_bitrix_sync(text,text,text)') IS NULL;"
-      ).stdout.strip() == 't'
+        sql(
+            "SELECT count(*)=0 FROM information_schema.columns WHERE table_schema='public' "
+            "AND table_name='quotes' AND column_name IN ('synced_to_bitrix','synced_at',"
+            "'bitrix_deal_id','bitrix_quote_id','bitrix_sync_status','bitrix_sync_attempts',"
+            "'bitrix_sync_last_error','bitrix_sync_next_retry_at');"
+        ).stdout.strip() == 't'
+        and sql(
+            "SELECT to_regprocedure('public.record_quote_bitrix_sync(text,text,text)') IS NULL;"
+        ).stdout.strip() == 't'
     )
     forged_context = actor(
       "BEGIN; SELECT set_config('app.quote_governance_write','true',true); "
