@@ -639,7 +639,8 @@ try:
             "'bitrix_sync_last_error','bitrix_sync_next_retry_at');"
         ).stdout.strip() == 't'
         and sql(
-            "SELECT to_regprocedure('public.record_quote_bitrix_sync(text,text,text)') IS NULL;"
+            "SELECT to_regprocedure('public.record_quote_bitrix_sync(uuid,text,text)') IS NULL "
+            "AND to_regprocedure('public.record_quote_bitrix_sync_failure(uuid,text)') IS NULL;"
         ).stdout.strip() == 't'
     )
     forged_context = actor(
