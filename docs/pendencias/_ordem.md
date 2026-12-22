@@ -108,7 +108,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 102 | PLA-T099 | P1 | BLOQUEADA_EXTERNA | Piloto e operação real (30 dias) |
 | 103 | PLB-04 | P1 | STUB/MOCK | Comparação nas dimensões de decisão Sicoob (prazo inventado) |
 | 104 | PLB-09 | P1 | STUB/MOCK | Frete por destino (tabela fixa) |
-| 105 | PLB-10 | P1 | NAO_INICIADA | Tributos incluídos ou pendentes na proposta |
+| 105 | PLB-10 | P1 | IMPLEMENTADO | Tributos incluídos ou pendentes na proposta |
 | 106 | PLB-13 | P1 | NAO_INICIADA | Campanha institucional com briefing |
 | 107 | PLB-18 | P1 | PARCIAL | Prova técnica ligada ao item, à especificação e à proposta |
 | 108 | PLB-19 | P1 | NAO_INICIADA | Competência de marca e fila de aprovação de artes |
