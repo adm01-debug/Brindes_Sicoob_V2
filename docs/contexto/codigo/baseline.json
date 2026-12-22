@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2471ab5a0c133b38733663c49567bebd22750336",
+  "commit": "d1da8803236a3a6e803d2fd862df3e75183b1f46",
   "branch": "main",
-  "data_commit": "2026-12-22T06:36:40Z",
+  "data_commit": "2026-12-22T04:51:19-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d1da880",
+    "data": "2026-12-22",
+    "assunto": "fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)"
+   },
+   {
+    "sha": "b634bd1",
+    "data": "2026-12-22",
+    "assunto": "chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)"
+   },
+   {
+    "sha": "45faa40",
+    "data": "2026-12-22",
+    "assunto": "chore(ci): bump the codeql-action group with 3 updates (#1152)"
+   },
+   {
+    "sha": "f00dcbd",
+    "data": "2026-12-22",
+    "assunto": "chore(ci): roda o simulador de cotas de IA no job transacoes (#1139)"
+   },
    {
     "sha": "2471ab5",
     "data": "2026-12-22",
@@ -111,29 +131,9 @@
     "sha": "4197c15",
     "data": "2026-12-18",
     "assunto": "fix(clientes): corrige pagina fora de faixa quando a base encolhe (#1130)"
-   },
-   {
-    "sha": "8375bbd",
-    "data": "2026-12-18",
-    "assunto": "fix(simulador): leva o codigo da tabela de preco para o orcamento (#1129)"
-   },
-   {
-    "sha": "6bb64c9",
-    "data": "2026-12-18",
-    "assunto": "fix(orcamento): tela do orcamento sai do esqueleto eterno sem id ou com falha (#1125)"
-   },
-   {
-    "sha": "c7df480",
-    "data": "2026-12-18",
-    "assunto": "fix(orcamento): somente leitura do orcamento passa a barrar o teclado (#1127)"
-   },
-   {
-    "sha": "a5b02f8",
-    "data": "2026-12-18",
-    "assunto": "fix(qa): simulador plc35 usa a espera compartilhada do Postgres (#1126)"
    }
   ],
-  "arquivos_mudados_7d": 305,
+  "arquivos_mudados_7d": 316,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -152,11 +152,11 @@
     "mudancas": 105
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 99
+    "pasta": "src/components/products",
+    "mudancas": 98
    },
    {
-    "pasta": "src/components/products",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 98
    },
    {
@@ -254,6 +254,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 8
    },
@@ -268,10 +272,6 @@
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 12
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6168,
-  "arquivos_codigo": 3822,
-  "linhas_codigo": 590310,
+  "arquivos_total": 6174,
+  "arquivos_codigo": 3824,
+  "linhas_codigo": 590485,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 444,
   "edge_functions": 113,
   "tabelas": 320,
-  "migrations": 743,
+  "migrations": 745,
   "cron_jobs": 51,
-  "testes": 1317,
+  "testes": 1319,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1023
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5591
+   "linhas": 5599
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1007,8 +1007,8 @@
    "linhas": 41
   },
   "tests/migrations": {
-   "arquivos": 7,
-   "linhas": 607
+   "arquivos": 9,
+   "linhas": 774
   },
   "tests/observability": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2659
+   "linhas": 2667
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

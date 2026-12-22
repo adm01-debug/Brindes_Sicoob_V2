@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2471ab5a0c133b38733663c49567bebd22750336` (2026-12-22T06:36:40Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d1da8803236a3a6e803d2fd862df3e75183b1f46` (2026-12-22T04:51:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3534), Markdown (1023), SQL (853), JSON (301), JavaScript (205), Python (86), YAML (30), CSS (7)
+- linguagens: TypeScript (3536), Markdown (1023), SQL (857), JSON (301), JavaScript (205), Python (86), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6168 |
-| arquivos_codigo | 3822 |
-| linhas_codigo | 590310 |
+| arquivos_total | 6174 |
+| arquivos_codigo | 3824 |
+| linhas_codigo | 590485 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 444 |
 | edge_functions | 113 |
 | tabelas | 320 |
-| migrations | 743 |
+| migrations | 745 |
 | cron_jobs | 51 |
-| testes | 1317 |
+| testes | 1319 |
 | workflows | 23 |
 | scripts | 136 |
 | docs_md | 1023 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1065), src/pages (180), src/contexts (10)
 - hooks: src/hooks (328), src/components (70), src/pages (26)
 - servicos_logica: src/lib (197), src/services (40), src/utils (34)
-- testes: tests/ (1023), e2e/ (158), outro (74)
+- testes: tests/ (1025), e2e/ (158), outro (74)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -534,8 +534,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44441 nós · 75647 arestas · 3076 comunidades · grafo do commit `2471ab5a`
-- comunidades maiores: ref_lib (1101), ref_integrations (595), ref_components (548), schema-baseline.sql (478), ref_node_fs (299), react (268), structured-logger.ts (261), framer-motion (249), ref_pages (244), react-router-dom (238), ref_contexts (224), date-fns (218)
+- 44478 nós · 75694 arestas · 3053 comunidades · grafo do commit `d1da8803`
+- comunidades maiores: ref_lib (716), ref_components (595), schema-baseline.sql (478), react (455), @tanstack/react-query (330), ref_node_fs (277), lucide-react (271), structured-logger.ts (253), sonner (245), ref_pages (242), withStructuredLogging (241), framer-motion (241)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -554,7 +554,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/agentes/cobertura-tabelas.md (9)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (9)
 - package-lock.json (9)
-- .github/workflows/deploy-sicoob-functions.yml (8)
+- .github/workflows/ci.yml (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -787,6 +787,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `d1da880` fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)
+- 2026-12-22 `b634bd1` chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)
+- 2026-12-22 `45faa40` chore(ci): bump the codeql-action group with 3 updates (#1152)
+- 2026-12-22 `f00dcbd` chore(ci): roda o simulador de cotas de IA no job transacoes (#1139)
 - 2026-12-22 `2471ab5` test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)
 - 2026-12-22 `855d0d7` docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)
 - 2026-12-22 `1c7b841` docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)
@@ -798,10 +802,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `702069a` fix(deps): sobe jsdom para 31.3.0 e fecha CVE high do parse5 no security gate (#1150)
 - 2026-12-21 `43b1ee8` fix(db): contrato de idempotencia volta a esperar 16 indices cobertos (#1144)
 - 2026-12-21 `664d115` feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#
-- 2026-12-21 `c5f72f8` feat(crm): CRM nativo substitui o Bitrix24 (PLC-42) (#1138)
-- 2026-12-21 `d0691e4` ci: executa os 139 testes Python que nenhum runner rodava (#1128)
-- 2026-12-21 `80c1667` chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)
-- 2026-12-21 `9044bda` fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

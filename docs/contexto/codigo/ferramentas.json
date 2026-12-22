@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3534)",
+   "TypeScript (3536)",
    "Markdown (1023)",
-   "SQL (853)",
+   "SQL (857)",
    "JSON (301)",
    "JavaScript (205)",
    "Python (86)",
@@ -370,6 +370,7 @@
     "scripts/qa/simular-consolidacao-orcamentos.py",
     "scripts/qa/simular-controles-auditoria.py",
     "scripts/qa/simular-conversao-pedido-sicoob.py",
+    "scripts/qa/simular-cotas-ia.py",
     "scripts/qa/simular-documentos-sicoob.py",
     "scripts/qa/simular-escopo-orcamento-ativo.py",
     "scripts/qa/simular-governanca-orcamento.sh",

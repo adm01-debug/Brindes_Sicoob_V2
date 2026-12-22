@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2471ab5a0c` · branch `main` · 2026-12-22 07:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1da880323` · branch `main` · 2026-12-22 07:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6313,6 +6313,11 @@ _nenhum item encontrado_
 | `comprador_singular` | `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql` |
 | `gerente_pa` | `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql` |
 | `gestor_compras` | `supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql` |
+| `comprador_pac` | `supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql` |
+| `comprador_singular` | `supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql` |
+| `dev` | `supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql` |
+| `gerente_pa` | `supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql` |
+| `gestor_compras` | `supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql` |
 | `admin` | `tests/scenarios/pa-budget-autoridade.scenario.mjs` |
 | `dev` | `tests/scenarios/sql/audit-controls-fixture.sql` |
 | `admin` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
@@ -6320,7 +6325,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9287 testes em 1079 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9303 testes em 1081 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6624,7 +6629,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
-| … +779 linhas — lista completa em `context.json` | | |
+| … +781 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

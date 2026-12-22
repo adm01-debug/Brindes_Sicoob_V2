@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1023)",
+   "tests/ (1025)",
    "e2e/ (158)",
    "outro (74)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)",
-   "docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)",
-   "docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)",
-   "chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)",
-   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)"
+   "fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)",
+   "chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)",
+   "chore(ci): bump the codeql-action group with 3 updates (#1152)",
+   "chore(ci): roda o simulador de cotas de IA no job transacoes (#1139)",
+   "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

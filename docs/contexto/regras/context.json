@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2471ab5a0c133b38733663c49567bebd22750336",
+  "sha": "d1da8803236a3a6e803d2fd862df3e75183b1f46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 07:20 UTC",
-  "files_total": 6171,
-  "code_files": 4623,
-  "code_lines": 672404
+  "generated_at": "2026-12-22 07:58 UTC",
+  "files_total": 6177,
+  "code_files": 4629,
+  "code_lines": 673357
  },
  "version": "1.3.2",
- "facts_hash": "4c17b7fbf67df614",
+ "facts_hash": "470ab1ddbdeedf60",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,9 +422,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1827,
+   ".ts": 1829,
    ".tsx": 1702,
-   ".sql": 853,
+   ".sql": 857,
    ".mjs": 190,
    ".py": 86,
    ".cjs": 10,
@@ -46274,18 +46274,17 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_commercial_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval' ]; v_entering boolean := false; v_seller uuid; v_pa_id uuid; v_limit numeric; v_competence timestamptz; BEGIN IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN v_entering := NEW.status::text = ANY (v_commercial_statuses); ELSE v_entering := NEW.status::text = ANY (v_commercial_statuses) AND ( OLD.status::text <> ALL (v_commercial_statuses) OR NEW.total IS DISTINCT FROM OLD.total ); END IF; IF NOT v_entering THEN RETURN NEW; END IF; v_seller := COALESCE(NEW.seller_id, auth.uid()); …",
+    "body": "DECLARE v_commercial_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval' ]; v_entering boolean := false; v_seller uuid; v_pa_id uuid; v_competence timestamptz; v_verba record; v_total numeric; BEGIN IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN v_entering := NEW.status::text = ANY (v_commercial_statuses); ELSE v_entering := NEW.status::text = ANY (v_commercial_statuses) AND ( OLD.status::text <> ALL (v_commercial_statuses) OR NEW.total IS DISTINCT FROM OLD.total ); END IF; IF NOT v_entering THEN RETURN NEW; END IF; v_seller := COALESCE(NEW.seller_i …",
     "raises": [],
     "tables": [
      "OLD",
-     "pa_budgets",
+     "pa_verba_estado_para_orcamento",
      "profiles",
-     "v_competence",
-     "v_limit",
-     "v_pa_id"
+     "v_pa_id",
+     "v_verba"
     ]
    },
    "quote_campaign_ativa": {
@@ -46513,6 +46512,21 @@
      "jsonb_array_elements",
      "jsonb_array_elements_text",
      "v_list"
+    ]
+   },
+   "pa_verba_estado_para_orcamento": {
+    "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
+    "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_em_voo_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval', 'approved', 'approved_singular' ]; v_ano integer := EXTRACT(YEAR FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_mes integer := EXTRACT(MONTH FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_budget public.pa_budgets%ROWTYPE; v_planejada numeric; BEGIN IF p_pa_id IS NULL THEN RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric; RETURN; END IF; SELECT * INTO v_budget FROM public.pa_budgets b WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes; IF NOT FOUND THEN RETURN QUERY SELECT false, NULL::numeric …",
+    "raises": [],
+    "tables": [
+     "pa_budgets",
+     "quotes",
+     "v_budget"
     ]
    },
    "seller_crm_map_fill_user_id": {
@@ -53169,6 +53183,8 @@
    "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
    "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
    "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+   "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+   "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
    "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
@@ -62998,6 +63014,30 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -75194,8 +75234,8 @@
   },
   {
    "module": "scripts",
-   "files": 202,
-   "lines": 47119,
+   "files": 204,
+   "lines": 47523,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77218,8 +77258,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 743,
-   "lines": 73391,
+   "files": 745,
+   "lines": 73773,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77336,8 +77376,8 @@
   },
   {
    "module": "tests",
-   "files": 1049,
-   "lines": 125697,
+   "files": 1051,
+   "lines": 125864,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -93696,6 +93736,26 @@
    },
    {
     "file": "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
+    "value": "gestor_compras"
+   },
+   {
+    "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    "value": "comprador_pac"
+   },
+   {
+    "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    "value": "comprador_singular"
+   },
+   {
+    "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    "value": "dev"
+   },
+   {
+    "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    "value": "gerente_pa"
+   },
+   {
+    "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
     "value": "gestor_compras"
    },
    {
@@ -160604,6 +160664,34 @@
     "name": "continua aceitando os valores válidos da meta"
    },
    {
+    "file": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+    "name": "assert_quote_transition — aval da Singular fora do proprio PA"
+   },
+   {
+    "file": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+    "name": "a definicao vigente e a migration do fix ou mais nova"
+   },
+   {
+    "file": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+    "name": "resolve o PA do orcamento mesmo quando a coluna nasceu nula"
+   },
+   {
+    "file": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+    "name": "recusa a decisao da Singular tomada por quem esta lotado no proprio PA"
+   },
+   {
+    "file": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+    "name": "mantem dev como unico break-glass dessa recusa"
+   },
+   {
+    "file": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+    "name": "nao afrouxa o gate de envio do orcamento de PA ja existente"
+   },
+   {
+    "file": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+    "name": "a migration do fix esta na allowlist de aplicacao"
+   },
+   {
     "file": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
     "name": "DB-12 — histórico de rotação"
    },
@@ -160722,6 +160810,42 @@
    {
     "file": "tests/migrations/db25-realtime-quote-items.test.ts",
     "name": "mantém as duas funções admin-only"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "quote_respects_pa_alcada — verba do PA no servidor"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "a definicao vigente e a migration do fix ou mais nova"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "resolve o PA do vendedor por user_id, nunca por profiles.id"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "prefere o vinculo gravado no proprio orcamento"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "consulta a verba da competencia e recusa quando nao ha linha"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "recusa quando o orcamento mais os em voo passam do saldo livre"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "mantem o teto por transacao (limite_alcada)"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "o helper usa os quatro estados da verba, nao a conta antiga"
+   },
+   {
+    "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    "name": "a migration do fix esta na allowlist de aplicacao"
    },
    {
     "file": "tests/migrations/plb09-freight-table.test.ts",
@@ -188748,18 +188872,17 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_commercial_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval' ]; v_entering boolean := false; v_seller uuid; v_pa_id uuid; v_limit numeric; v_competence timestamptz; BEGIN IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN v_entering := NEW.status::text = ANY (v_commercial_statuses); ELSE v_entering := NEW.status::text = ANY (v_commercial_statuses) AND ( OLD.status::text <> ALL (v_commercial_statuses) OR NEW.total IS DISTINCT FROM OLD.total ); END IF; IF NOT v_entering THEN RETURN NEW; END IF; v_seller := COALESCE(NEW.seller_id, auth.uid()); …",
+    "body": "DECLARE v_commercial_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval' ]; v_entering boolean := false; v_seller uuid; v_pa_id uuid; v_competence timestamptz; v_verba record; v_total numeric; BEGIN IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN v_entering := NEW.status::text = ANY (v_commercial_statuses); ELSE v_entering := NEW.status::text = ANY (v_commercial_statuses) AND ( OLD.status::text <> ALL (v_commercial_statuses) OR NEW.total IS DISTINCT FROM OLD.total ); END IF; IF NOT v_entering THEN RETURN NEW; END IF; v_seller := COALESCE(NEW.seller_i …",
     "raises": [],
     "tables": [
      "OLD",
-     "pa_budgets",
+     "pa_verba_estado_para_orcamento",
      "profiles",
-     "v_competence",
-     "v_limit",
-     "v_pa_id"
+     "v_pa_id",
+     "v_verba"
     ]
    },
    "quote_campaign_ativa": {
@@ -188987,6 +189110,21 @@
      "jsonb_array_elements",
      "jsonb_array_elements_text",
      "v_list"
+    ]
+   },
+   "pa_verba_estado_para_orcamento": {
+    "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
+    "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_em_voo_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval', 'approved', 'approved_singular' ]; v_ano integer := EXTRACT(YEAR FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_mes integer := EXTRACT(MONTH FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_budget public.pa_budgets%ROWTYPE; v_planejada numeric; BEGIN IF p_pa_id IS NULL THEN RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric; RETURN; END IF; SELECT * INTO v_budget FROM public.pa_budgets b WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes; IF NOT FOUND THEN RETURN QUERY SELECT false, NULL::numeric …",
+    "raises": [],
+    "tables": [
+     "pa_budgets",
+     "quotes",
+     "v_budget"
     ]
    },
    "seller_crm_map_fill_user_id": {
@@ -199168,6 +199306,7 @@
    "scripts/qa/simular-storage-acl-hardening.py",
    "scripts/qa/simular-taxonomia-marketing.py",
    "scripts/qa/simular-verba-e-sla-sicoob.py",
+   "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql",
    "scripts/qa/simular-webhook-internal-auth.py",
    "scripts/qa/var020_seed.sql",
    "scripts/regras_negocio/generate.py",
@@ -199478,6 +199617,7 @@
    "supabase/migrations/20261218190000_a07_reset_senha_insert_anon.sql",
    "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
    "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
+   "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
    "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
@@ -199828,6 +199968,7 @@
    "pa_budget_reconcile",
    "pa_budget_replace_allocations",
    "pa_budget_validate_allocations",
+   "pa_verba_estado_para_orcamento",
    "password_verification_hook",
    "permanent_delete_record",
    "prepare_sicoob_order_confirmation",
@@ -209544,6 +209685,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "seller_crm_map_fill_user_id",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -218749,7 +218914,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2659,
+   "lines": 2667,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -219881,6 +220046,18 @@
    ],
    "doc": "!/usr/bin/env python3"
   },
+  "scripts/qa/simular-aval-singular-fora-do-pa.sql": {
+   "path": "scripts/qa/simular-aval-singular-fora-do-pa.sql",
+   "lines": 211,
+   "role_checks": [
+    "admin",
+    "comprador_singular",
+    "dev",
+    "gestor_compras",
+    "manager",
+    "supervisor"
+   ]
+  },
   "scripts/qa/simular-cadastro-centrais.py": {
    "path": "scripts/qa/simular-cadastro-centrais.py",
    "lines": 281,
@@ -220619,6 +220796,11 @@
     "# a ultima cota em 0% (arredondamento do editor). A reserva tem que lancar",
     "# de 100% passaria mesmo se a cota de 0% tivesse sido descartada no salvamento."
    ]
+  },
+  "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql": {
+   "path": "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql",
+   "lines": 185,
+   "uses_service_role": true
   },
   "scripts/qa/simular-versionamento-orcamento-atomico.py": {
    "path": "scripts/qa/simular-versionamento-orcamento-atomico.py",
@@ -289634,6 +289816,22 @@
    "path": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
    "lines": 480
   },
+  "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql": {
+   "path": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+   "lines": 146,
+   "role_checks": [
+    "comprador_pac",
+    "comprador_singular",
+    "dev",
+    "gerente_pa",
+    "gestor_compras"
+   ]
+  },
+  "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql": {
+   "path": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+   "lines": 236,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql": {
    "path": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
    "lines": 541,
@@ -303218,6 +303416,32 @@
     "http_req_failed: ['rate<0.01'], // Error rate below 1%"
    ]
   },
+  "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts": {
+   "path": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "errors": [
+    "nenhuma migration define assert_quote_transition"
+   ],
+   "params": [
+    {
+     "name": "ASSINATURA",
+     "value": "'CREATE OR REPLACE FUNCTION public.assert_quote_transition'"
+    }
+   ],
+   "rule_comments": [
+    "* SIC-054 — o aval da Singular nao pode partir de quem esta lotado no proprio"
+   ],
+   "tests": [
+    "assert_quote_transition — aval da Singular fora do proprio PA",
+    "a definicao vigente e a migration do fix ou mais nova",
+    "resolve o PA do orcamento mesmo quando a coluna nasceu nula",
+    "recusa a decisao da Singular tomada por quem esta lotado no proprio PA",
+    "mantem dev como unico break-glass dessa recusa",
+    "nao afrouxa o gate de envio do orcamento de PA ja existente",
+    "a migration do fix esta na allowlist de aplicacao"
+   ]
+  },
   "tests/migrations/db12-rotacao-chave-evidencia.test.ts": {
    "path": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
    "lines": 114,
@@ -303263,6 +303487,31 @@
     "mantém as duas funções admin-only"
    ],
    "uses_service_role": true
+  },
+  "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts": {
+   "path": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "errors": [
+    "nenhuma migration define quote_respects_pa_alcada"
+   ],
+   "params": [
+    {
+     "name": "ASSINATURA",
+     "value": "'CREATE OR REPLACE FUNCTION public.quote_respects_pa_alcada'"
+    }
+   ],
+   "tests": [
+    "quote_respects_pa_alcada — verba do PA no servidor",
+    "a definicao vigente e a migration do fix ou mais nova",
+    "resolve o PA do vendedor por user_id, nunca por profiles.id",
+    "prefere o vinculo gravado no proprio orcamento",
+    "consulta a verba da competencia e recusa quando nao ha linha",
+    "recusa quando o orcamento mais os em voo passam do saldo livre",
+    "mantem o teto por transacao (limite_alcada)",
+    "o helper usa os quatro estados da verba, nao a conta antiga",
+    "a migration do fix esta na allowlist de aplicacao"
+   ]
   },
   "tests/migrations/plb09-freight-table.test.ts": {
    "path": "tests/migrations/plb09-freight-table.test.ts",
@@ -309379,10 +309628,55 @@
   }
  },
  "git": {
-  "sha": "2471ab5a0c133b38733663c49567bebd22750336",
+  "sha": "d1da8803236a3a6e803d2fd862df3e75183b1f46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d1da880",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)",
+    "files": [
+     "docs/pendencias/PLA-T056-verba-na-aprova-o-servidor-e-exce-o.md",
+     "docs/pendencias/SIC-054-aprova-o-da-singular-imposta-s-pelo-navegador.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "scripts/qa/simular-aval-singular-fora-do-pa.sql",
+     "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql",
+     "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+     "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+     "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+     "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts"
+    ]
+   },
+   {
+    "sha": "b634bd1",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)",
+    "files": [
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/inventario-runtime-semanal.yml"
+    ]
+   },
+   {
+    "sha": "45faa40",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(ci): bump the codeql-action group with 3 updates (#1152)",
+    "files": [
+     ".github/workflows/codeql.yml"
+    ]
+   },
+   {
+    "sha": "f00dcbd",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(ci): roda o simulador de cotas de IA no job transacoes (#1139)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "2471ab5",
     "date": "2026-12-22",
@@ -309823,60 +310117,16 @@
      "docs/RECUPERACAO/veredito-arquivos-apagados-2026-12-18.md",
      "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md"
     ]
-   },
-   {
-    "sha": "6f28d89",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)",
-    "files": [
-     "src/components/routing/GlobalExitGuard.tsx",
-     "tests/components/GlobalExitGuard.test.tsx"
-    ]
-   },
-   {
-    "sha": "6f3b831",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)",
-    "files": [
-     "src/components/quotes/QuoteHistoryPanel.tsx",
-     "src/hooks/useQuoteHistory.ts",
-     "tests/components/quotes/QuoteHistoryPanel.autor.test.tsx"
-    ]
-   },
-   {
-    "sha": "b9306f6",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)",
-    "files": [
-     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
-     "src/components/quotes/ConvertedQuoteNotice.tsx",
-     "src/components/quotes/QuoteOrderBadge.tsx",
-     "src/pages/QuoteViewPage.tsx",
-     "tests/components/quotes/ConvertedQuoteNotice.test.tsx"
-    ]
-   },
-   {
-    "sha": "9d8c1be",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)",
-    "files": [
-     "docs/RECUPERACAO/README.md",
-     "docs/RECUPERACAO/veredito-41-prs-sem-registro-2026-12-18.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/RECUPERACAO/README.md",
-    6
+    "scripts/db/apply-sicoob-migrations.mjs",
+    5
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    4
+    "docs/RECUPERACAO/README.md",
+    5
    ],
    [
     "package-lock.json",
@@ -309884,10 +310134,6 @@
    ],
    [
     "package.json",
-    3
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
     3
    ],
    [
@@ -309903,51 +310149,55 @@
     2
    ],
    [
+    "src/pages/QuoteViewPage.tsx",
+    2
+   ],
+   [
     "src/pages/QuoteBuilderPage.tsx",
     2
    ],
    [
-    "docs/RECUPERACAO/testes-pr119.md",
+    "docs/pendencias/PLA-T056-verba-na-aprova-o-servidor-e-exce-o.md",
     1
    ],
    [
-    "scripts/qa/simular-access-log-marketing-acl.py",
+    "docs/pendencias/SIC-054-aprova-o-da-singular-imposta-s-pelo-navegador.md",
     1
    ],
    [
-    "scripts/qa/simular-kit-fixado-atomico.py",
+    "scripts/qa/simular-aval-singular-fora-do-pa.sql",
     1
    ],
    [
-    "scripts/qa/simular-realtime-negocio.py",
+    "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql",
     1
    ],
    [
-    "scripts/qa/simular-search-analytics-legado.py",
+    "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
     1
    ],
    [
-    "scripts/qa/simular-storage-acl-hardening.py",
+    "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
     1
    ],
    [
-    "scripts/qa/simular-views-notifications-hardening.py",
+    "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
     1
    ],
    [
-    "tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql",
+    "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
     1
    ],
    [
-    "tests/scenarios/sql/storage-acl-hardening-fixture.sql",
+    ".github/workflows/inventario-estado-semanal.yml",
     1
    ],
    [
-    "docs/RECUPERACAO/cobertura-refs.md",
+    ".github/workflows/inventario-runtime-semanal.yml",
     1
    ],
    [
-    ".gitignore",
+    ".github/workflows/codeql.yml",
     1
    ]
   ]

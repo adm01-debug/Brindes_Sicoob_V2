@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1317,
+ "total": 1319,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
   "qa": 65,
-  "unit": 1067
+  "unit": 1069
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1023
+   "arquivos": 1025
   },
   {
    "padrao": "e2e/",
@@ -8832,6 +8832,13 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
    "tipo": "unit",
    "linhas": 114,
@@ -8844,6 +8851,13 @@
    "linhas": 88,
    "testa": [],
    "casos": 12
+  },
+  {
+   "arquivo": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [],
+   "casos": 8
   },
   {
    "arquivo": "tests/migrations/plb09-freight-table.test.ts",
