@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "664d115d9bfef64066344e4f5b8cbdffec2797e8",
+  "commit": "43b1ee83baba2e9aafe0c59d1c6487185bc4e729",
   "branch": "main",
-  "data_commit": "2026-12-21T18:28:01-03:00",
+  "data_commit": "2026-12-21T18:35:34-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "43b1ee8",
+    "data": "2026-12-21",
+    "assunto": "fix(db): contrato de idempotencia volta a esperar 16 indices cobertos (#1144)"
+   },
    {
     "sha": "664d115",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "0cfb4b7",
     "data": "2026-12-18",
     "assunto": "fix(quotes): rascunho do orcamento guarda os 22 campos e troca de orcamento reseta (#1117)"
-   },
-   {
-    "sha": "098e6ec",
-    "data": "2026-12-18",
-    "assunto": "fix(favoritos): chave de cache carrega o dono e para de vazar entre contas (#1113)"
    }
   ],
   "arquivos_mudados_7d": 276,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/kit-builder",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "scripts/automation.config.json",

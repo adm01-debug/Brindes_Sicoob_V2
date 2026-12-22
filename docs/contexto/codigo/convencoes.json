@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): contrato de idempotencia volta a esperar 16 indices cobertos (#1144)",
    "feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#1142)",
    "feat(crm): CRM nativo substitui o Bitrix24 (PLC-42) (#1138)",
    "ci: executa os 139 testes Python que nenhum runner rodava (#1128)",
-   "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)",
-   "fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)"
+   "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

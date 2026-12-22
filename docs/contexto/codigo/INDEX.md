@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `664d115d9bfef64066344e4f5b8cbdffec2797e8` (2026-12-21T18:28:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `43b1ee83baba2e9aafe0c59d1c6487185bc4e729` (2026-12-21T18:35:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -534,14 +534,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44311 nós · 75372 arestas · 3016 comunidades · grafo do commit `664d115d`
+- 44311 nós · 75372 arestas · 3016 comunidades · grafo do commit `43b1ee83`
 - comunidades maiores: ref_lib (751), ref_integrations (488), ref_components (485), schema-baseline.sql (478), @tanstack/react-query (450), lucide-react (295), ref_node_fs (288), react (270), ref_contexts (250), getCorsHeaders (230), ref_pages (227), framer-motion (225)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (57)
-- scripts/db/apply-sicoob-migrations.mjs (45)
+- scripts/db/apply-sicoob-migrations.mjs (46)
 - scripts/automation.config.json (19)
 - src/integrations/supabase/types.ts (17)
 - supabase/functions/_shared/edge-authz-manifest.ts (15)
@@ -787,6 +787,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-21 `43b1ee8` fix(db): contrato de idempotencia volta a esperar 16 indices cobertos (#1144)
 - 2026-12-21 `664d115` feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#
 - 2026-12-21 `c5f72f8` feat(crm): CRM nativo substitui o Bitrix24 (PLC-42) (#1138)
 - 2026-12-21 `d0691e4` ci: executa os 139 testes Python que nenhum runner rodava (#1128)
@@ -801,7 +802,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `8375bbd` fix(simulador): leva o codigo da tabela de preco para o orcamento (#1129)
 - 2026-12-18 `6bb64c9` fix(orcamento): tela do orcamento sai do esqueleto eterno sem id ou com falha (#1125)
 - 2026-12-18 `c7df480` fix(orcamento): somente leitura do orcamento passa a barrar o teclado (#1127)
-- 2026-12-18 `a5b02f8` fix(qa): simulador plc35 usa a espera compartilhada do Postgres (#1126)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
