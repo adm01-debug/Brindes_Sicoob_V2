@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""QA-14: jornada transacional orçamento -> envio -> aprova��o -> pedido -> verba.
+"""QA-14: jornada transacional orçamento -> envio -> aprovação -> pedido -> verba.
 
-Prova, em PostgreSQL 16 descart�vel, as RPCs que sustentam a jornada que gera
+Prova, em PostgreSQL 16 descartável, as RPCs que sustentam a jornada que gera
 receita: `get_public_quote_approval`, `submit_signed_quote_response` (link
 público assinado) e `convert_quote_to_sicoob_order` (orçamento aprovado vira
 pedido Sicoob com os componentes comerciais brl-v1). O spec Playwright cobre a
@@ -52,11 +52,11 @@ checks = {}
 try:
     command(['docker','run','--rm','-d','--name',CONTAINER,'--network','none','-e','POSTGRES_HOST_AUTH_METHOD=trust','postgres:16-alpine'])
     wait_for_postgres(command, CONTAINER)
-    sql("CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;")
-    preflight = sql('BEGIN;\n' + SNAPSHOT.read_text() + '\nROLLBACK;', check=False)
-    if preflight.returncode:
-        raise RuntimeError('snapshot pré-aprova��o falhou: ' + preflight.stderr)
-    sql(SNAPSHOT.read_text())
+    try:
+        sql(SNAPSHOT.read_text())
+        sql(APPROVAL.read_text())
+    except RuntimeError as failure:
+        raise RuntimeError('migração/snapshot da jornada falhou: ' + str(failure)[:1200])
 
     # 1. Leitura pública sem custo/margem; token expirado, recusado e orçamento de outro vendedor ficam fora.
     public = as_anon(f"SELECT public.get_public_quote_approval('{TOKEN}')::text;").stdout.strip()
@@ -72,7 +72,7 @@ try:
     checks['documento_assinatura_invalido_recusado'] = bad_doc.returncode != 0 and scalar(
         "SELECT status FROM quotes WHERE quote_number='ORC-QA14-0001';") == 'sent'
 
-    # 3. Aprova��o assinada grava resposta, assinatura e histórico na mesma transa��o.
+    # 3. Aprovação assinada grava resposta, assinatura e histórico na mesma transação.
     approved = as_anon(f"SELECT public.submit_signed_quote_response('{TOKEN}','approved','Cliente QA','12345678901','{PNG}');")
     checks['aprovacao_assinada_efetivada'] = approved.stdout.strip() == 't' and scalar(
         "SELECT status||'|'||client_response FROM quotes WHERE quote_number='ORC-QA14-0001';") == 'approved|approved'
@@ -110,6 +110,6 @@ try:
     checks['conversao_idempotente'] = again == order_id and scalar("SELECT count(*) FROM sicoob_orders;") == '1'
 
     assert all(checks.values()), checks
-    print(json.dumps({'ambiente':'PostgreSQL 16 descart�vel sem rede','remote_validated':False,'cenarios':checks}, ensure_ascii=False, indent=2))
+    print(json.dumps({'ambiente':'PostgreSQL 16 descartável sem rede','remote_validated':False,'cenarios':checks}, ensure_ascii=False, indent=2))
 finally:
     command(['docker','rm','-f','-v',CONTAINER], check=False)
