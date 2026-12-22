@@ -9,6 +9,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { authErrorResponse } from "../_shared/auth.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
+import { parseBodyWithSchema, z } from "../_shared/zod-validate.ts";
 
 const FUNCTION_NAME = "market-intelligence-insights";
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6h
@@ -22,16 +23,18 @@ function limitFilterName(value: string | null | undefined): string | null {
   return typeof value === "string" ? value.slice(0, MAX_FILTER_NAME_CHARS) : null;
 }
 
-interface RequestBody {
-  days?: number;
-  categoryId?: string | null;
-  supplierId?: string | null;
-  productId?: string | null;
-  categoryName?: string | null;
-  supplierName?: string | null;
-  productName?: string | null;
-  forceRefresh?: boolean;
-}
+const RequestBodySchema = z.object({
+  days: z.number().int().min(1).max(3650).optional(),
+  categoryId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(),
+  supplierId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(),
+  productId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(),
+  categoryName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(),
+  supplierName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(),
+  productName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(),
+  forceRefresh: z.boolean().optional(),
+});
+
+type RequestBody = z.infer<typeof RequestBodySchema>;
 
 interface AggregatedSummary {
   period_days: number;
@@ -242,7 +245,9 @@ Deno.serve(withStructuredLogging("market-intelligence-insights", async (req) => 
     if (!auth.ok) return auth.response;
     userId = auth.user.id;
     const serviceClient = auth.supabaseAdmin;
-    const body = (await req.json().catch(() => ({}))) as RequestBody;
+    const parsedBody = await parseBodyWithSchema(req, RequestBodySchema, corsHeaders);
+    if ("error" in parsedBody) return parsedBody.error;
+    const body = parsedBody.data;
     const cacheKey = await buildCacheKey(body);
 
     // 1) Cache lookup (skip if forceRefresh)
