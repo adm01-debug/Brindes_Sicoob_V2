@@ -219,15 +219,21 @@ PR #105 (#336) e contrato de runtime das edge functions (#335).
 | #1130 | mergeada | lista de clientes corrige página fora de faixa |
 | #1138 | mergeada | CRM nativo substitui o Bitrix24 (PLC-42) |
 | #1142 | mergeada | 5 parciais de front, edge e docs (`PLB-04` custo total do comparador, `FE-030` selo "Mais vendido" por `is_bestseller`, `PLA-T095` rate limit das edges do catálogo, `FE-140` telemetria de busca) + o veredito das 11 PRs fechadas sem registro (`veredito-11-prs-ci-docs-2026-12-18.md`) |
+| #1136 | mergeada | `dependabot`: bump do grupo `development-all` (2 pacotes de desenvolvimento) |
+| #1139 | aberta (CI) | registro do simulador `scripts/qa/simular-cotas-ia.py` no job `transacoes`; a dependência da #1145 caiu com o merge dela em 22/12. Só sai com liberação do dono (workflow/CI) |
+| #1140 | fechada (resgatada pela #1151) | PLC-43: remove colunas legadas do Bitrix24 de `quotes`. A branch `copilot/chore-remove-colunas-bitrix-etapa2-261221-1809` tem os mesmos 12 arquivos da #1151 (`git diff 033d95875 bc3275b8d` só mostra as 4 correções da #1151: `apply-sicoob-migrations.mjs`, `simular-aprovacao-publica.py`, `QuoteViewPage.tsx`, fixture) e só é apagada depois que a #1151 mergear |
+| #1141 | mergeada | resgate de DDL de bancos Docker órfãos (só preservação, `docs/resgate-bd-docker/`) |
 | #1143 | aberta (DDL) | SIC-054 (aval da Singular fora do próprio PA) e PLA-T056 (verba mensal do PA no servidor) |
-| #1145 | aberta | finaliza os 10 `PERDIDO_UTIL` ainda em aberto no veredito de arquivos |
-| #1139 | aberta (CI) | registro do simulador `scripts/qa/simular-cotas-ia.py` no job `transacoes` (depende da #1145) |
-| #1140 | fechada (resgatada pela #1151) | PLC-43: remove colunas legadas do Bitrix24 de `quotes` |
 | #1144 | mergeada | corrige o contrato de idempotência do apply (volta a esperar 16 índices cobertos) |
+| #1145 | mergeada | finaliza os 10 `PERDIDO_UTIL` ainda em aberto no veredito de arquivos |
+| #1146 | mergeada | registra as recuperações de dezembro e os vereditos fechados neste ledger |
+| #1147 | mergeada | versiona o grafo do Graphify (`graphify-out/`, `scripts/graphify/README.md`) |
 | #1148 | aberta (DDL + CI) | resgata a PR #1105: 35 commits (QA-51, VAR-102, VAR-159, VAR-162, VAR-185, FE-499, trim-canvas da assinatura, métricas do webhook-dispatcher) adaptados ao CRM nativo — a fila de reenvio agora usa `sync_quote_to_crm`, a edge `sync-quote-bitrix` não volta; revisada em 21/12: `mcp_api_keys` declarada no manifesto Realtime (VAR-162) e o spec `03-quote-blocked` volta a `fixme` (o gate público não monta o seletor) |
 | #1149 | aberta (DDL) | resgata a PR #1132: `auth.uid()` por linha nas policies de `sicoob_order_comments` e `art_file_attachments` (migration + teste estático, 7 casos passando) |
-| #1150 | aberta (deps) | atualiza `jsdom` de 20.0.3 para 31.3.0 e fecha o CVE high do `parse5` (GHSA-wp8c-jm64-5g84) que derrubava o security gate herdado da `main` (`npm run check:npm-audit`); 276 arquivos / 2512 testes passando |
-| #1151 | aberta (DDL) | resgata a PLC-43 da #1140 com a correção que faltava no simulador: `guard_quote_governance_write` passa a ler a reescrita vigente (sem as colunas `bitrix_*`) em vez da migration antiga — `simular-salvamento-orcamento-atomico.py` aprovado e os 5 simuladores seguintes exit=0 |
+| #1150 | mergeada | atualiza `jsdom` de 20.0.3 para 31.3.0 e fecha o CVE high do `parse5` (GHSA-wp8c-jm64-5g84) que derrubava o security gate herdado da `main` (`npm run check:npm-audit`); 276 arquivos / 2512 testes passando |
+| #1151 | aberta (DDL) | resgata a PLC-43 da #1140 com a correção que faltava no simulador: `guard_quote_governance_write` passa a ler a reescrita vigente (sem as colunas `bitrix_*`) em vez da migration antiga — `simular-salvamento-orcamento-atomico.py` aprovado e os 5 simuladores seguintes exit=0. Corrigida em 22/12 (`bc3275b8d`): o fixture `tests/scenarios/sql/public-quote-approval-fixture.sql` repõe as 8 colunas legadas que os guards antigos reaplicados pelo roteiro leem, e `scripts/qa/simular-aprovacao-publica.py` derruba `record_quote_bitrix_sync`/`record_quote_bitrix_sync_failure` e aplica a PLC-43 verbatim — validado localmente em Postgres 16 descartável (todos os checks `true`, exit 0). O auto-merge que estava ligado foi desligado: DDL em produção é regra 8 |
+| #1152 | aberta (CI) | `dependabot`: bump do grupo `codeql-action` (workflow, regra 8) |
+| #1153 | aberta (CI) | `dependabot`: bump de `peter-evans/create-pull-request` 8.1.3 → 8.1.4 (workflow, regra 8) |
 
 Vereditos sem trabalho pendente na `main`:
 
@@ -274,11 +280,14 @@ Resultado: **23 branches (22 vereditos; a linha `db12` cobre 2 branches) não t�
 | `copilot/audit-db25-realtime-261215-1320` | obsoleta | só altera `run-sicoob-scenarios.mjs` (chamada dupla); a `main` tem `limparAnteriores()` + `garantirPapeisDoCluster()` |
 | `copilot/fix-contrato-newsletter-adm03-261214-1630` | coberta | só altera `apply-sicoob-migrations.mjs`; a policy renomeada `sicoob_anon_newsletter_insert` (com o sha256 novo) já está na `main` |
 
-As branches que **continuam de pé** são só as que têm PR aberta (#1139, #1141, #1143, #1145, #1146,
-#1147, #1148, #1149, #1150, #1151), as fontes de PR aberta que ainda não mergearam
-(`claude/fix-aval-da-singular-…` e `claude/fix-verba-mensal-…` → #1143; `claude/fix-escopo-de-pedido-…`
-→ #1149), `chore/resgate-bd-docker-20261221` (#1141), `automation/inventario-estado`, `dependabot/…`
-e `contexto` (que não se apaga).
+As branches que **continuam de pé** em 22/12/2026 são só as que têm PR aberta (#1139, #1143, #1148, #1149,
+#1151, #1105, #1152, #1153) e suas cabeças (`copilot/fix-recupera-parciais-…`, `copilot/fix-recupera-ddl-aval-verba-…`,
+`copilot/fix-resgata-qa51-var-…`, `copilot/fix-resgata-auth-uid-policies-…`, `copilot/fix-guard-bitrix-colunas-…`,
+`copilot/fix-qa51-verba-legada-no-ci-…`, `dependabot/github_actions/…`), as fontes de PR aberta que ainda não
+mergearam (`claude/fix-aval-da-singular-…` e `claude/fix-verba-mensal-…` → #1143; `claude/fix-escopo-de-pedido-…`
+→ #1149), `copilot/chore-remove-colunas-bitrix-etapa2-261221-1809` (conteúdo já na #1151; sai quando a #1151
+mergear), `automation/inventario-estado` e `contexto` (que não se apaga). As branches das PRs mergeadas em
+22/12 (#1136, #1141, #1145, #1146, #1147, #1150) já foram apagadas pelo merge.
 ## Quando uma branch pode ser apagada
 
 Só quando **todos** os itens que a citam neste documento estiverem com PR **mergeada**, ou
