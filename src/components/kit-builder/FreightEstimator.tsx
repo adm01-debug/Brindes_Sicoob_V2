@@ -44,6 +44,31 @@ interface FreightEstimatorProps {
  * real do espelho quando existe, ou a referência interna quando há destino
  * informado. Sem destino, a referência SP não é repassada.
  */
+function destinoParaOrcamento(
+  temDestino: boolean,
+  cotacoes: CotacaoTransportadora[],
+  quote: FreightQuote,
+  kitQuantity: number,
+): FreightQuote | null {
+  return temDestino ? cotacaoParaOrcamento(cotacoes, quote, kitQuantity) : null;
+}
+
+/** Botão/aviso que leva a cotação do montador ao orçamento (PLB-09). */
+function FreightBudgetAction({ cotacao, onAplicar }: { cotacao: FreightQuote | null; onAplicar: () => void }) {
+  if (!cotacao) {
+    return (
+      <p className="text-[11px] text-muted-foreground text-center">
+        Informe o destino para levar o frete ao orçamento.
+      </p>
+    );
+  }
+  return (
+    <Button type="button" className="w-full" size="sm" onClick={onAplicar}>
+      Usar {formatCurrency(cotacao.total)} no orçamento
+    </Button>
+  );
+}
+
 export function cotacaoParaOrcamento(
   cotacoes: CotacaoTransportadora[],
   quote: FreightQuote,
@@ -249,19 +274,17 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
   // PLB-09: sem callback, o orçamento não tem como saber que existe estimativa
   // para este kit.
   const temDestino = Boolean(destinationUf);
-  const destinoPendente = Boolean(onCotacao) && !cotacaoParaOrcamento(cotacoes, quote, kitQuantity);
+  const cotacaoAtual = destinoParaOrcamento(temDestino, cotacoes, quote, kitQuantity);
   useEffect(() => {
     if (!onCotacao) return;
-    onCotacao(temDestino ? cotacaoParaOrcamento(cotacoes, quote, kitQuantity) : null);
+    onCotacao(destinoParaOrcamento(temDestino, cotacoes, quote, kitQuantity));
   }, [onCotacao, temDestino, cotacoes, quote, kitQuantity]);
 
   const aplicarNoOrcamento = () => {
-    if (!onCotacao) return;
-    const escolhida = cotacaoParaOrcamento(cotacoes, quote, kitQuantity);
-    if (!escolhida) return;
-    onCotacao(escolhida);
+    if (!onCotacao || !cotacaoAtual) return;
+    onCotacao(cotacaoAtual);
     toast.success('Frete aplicado ao orçamento.', {
-      description: `${formatCurrency(escolhida.total)} para ${escolhida.uf ?? FREIGHT_REFERENCE_UF}.`,
+      description: `${formatCurrency(cotacaoAtual.total)} para ${cotacaoAtual.uf ?? FREIGHT_REFERENCE_UF}.`,
     });
   };
 
@@ -303,15 +326,7 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
         ) : null}
         <DestinationCarriers uf={destinationUf} />
         {onCotacao ? (
-          !destinoPendente ? (
-            <Button type="button" className="w-full" size="sm" onClick={aplicarNoOrcamento}>
-              Usar {formatCurrency(cotacaoParaOrcamento(cotacoes, quote, kitQuantity)?.total ?? quote.total)} no orçamento
-            </Button>
-          ) : (
-            <p className="text-[11px] text-muted-foreground text-center">
-              Informe o destino para levar o frete ao orçamento.
-            </p>
-          )
+          <FreightBudgetAction cotacao={cotacaoAtual} onAplicar={aplicarNoOrcamento} />
         ) : null}
       </CardContent>
     </Card>
