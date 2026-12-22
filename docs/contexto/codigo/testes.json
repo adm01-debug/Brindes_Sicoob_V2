@@ -7891,7 +7891,7 @@
   {
    "arquivo": "tests/lib/client-export.test.ts",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 81,
    "testa": [
     "src/lib/crm/client-export.ts",
     "src/types/crm.ts"
