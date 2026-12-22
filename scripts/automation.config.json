@@ -1109,6 +1109,7 @@
     },
     {
       "id": "legacy-plc35-alertas-operacionais",
+      "kind": "legacy",
       "files": ["scripts/qa/simular-plc35-alertas-operacionais.py"],
       "manual": ["python3", "scripts/qa/simular-plc35-alertas-operacionais.py"],
       "triggers": ["manual"],
