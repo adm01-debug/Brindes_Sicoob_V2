@@ -15,21 +15,9 @@
 -- v_quote.valid_until::date < CURRENT_DATE THEN RETURN false"). Falta o lado
 -- do fornecedor: marcar e bloquear.
 
--- 1) Status de expiração.
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_enum e
-    JOIN pg_type t ON t.oid = e.enumtypid
-    WHERE t.typname = 'quote_status' AND e.enumlabel = 'expired'
-  ) THEN
-    ALTER TYPE public.quote_status ADD VALUE IF NOT EXISTS 'expired';
-  END IF;
-EXCEPTION WHEN undefined_object THEN
-  -- O status de orçamento é text/varchar em parte do schema; nesse caso não há
-  -- enum a estender e o UPDATE abaixo funciona sem alteração.
-  NULL;
-END $$;
+-- 1) O status `expired` já existe em public.quote_status desde
+-- 20251214194907 e no mapa de UI (src/lib/quote-status-config.ts). O que faltava
+-- era algo que efetivamente o atribuísse — que é o passo 2.
 
 -- 2) Marcação em lote. Só toca orçamento que ainda pode virar pedido: vencido,
 -- vigente (is_latest_version) e em status pré-decisão. Nunca mexe em rascunho
