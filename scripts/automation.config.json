@@ -1771,6 +1771,14 @@
       "reason": "Simulador de cotas de IA por papel e isolamento do ator; roda manualmente em PostgreSQL 16 descartavel."
     },
     {
+      "id": "legacy-simular-search-analytics-legado",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-search-analytics-legado.py"],
+      "manual": ["python3", "scripts/qa/simular-search-analytics-legado.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador de compatibilidade, autoria e ACL de search_analytics recuperado da PR #119; roda em PostgreSQL descartavel e esta no bloco de simuladores do ci.yml."
+    },
+    {
       "id": "legacy-simular-access-log-marketing-acl",
       "kind": "legacy",
       "files": ["scripts/qa/simular-access-log-marketing-acl.py"],
