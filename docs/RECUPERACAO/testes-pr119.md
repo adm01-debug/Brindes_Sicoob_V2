@@ -42,6 +42,10 @@ execução separa os dois casos.
 traz não entra agora apenas pela regra de fila do `AGENTS.md` (no máximo 5 PRs minhas
 abertas).
 
+> **Atualização 22/12/2026:** os 8 arquivos já estão na `main` (conferido um a um), assim como
+> os 3 cenários `.mjs` aprovados e o `business-realtime-contract`. A condição de exclusão da
+> ref está satisfeita (ver o veredito no fim do documento).
+
 ### Os 52 que falham
 
 Cada linha abaixo é uma afirmação sobre o sistema que a `main` **não** cumpre hoje. Não são
@@ -84,7 +88,10 @@ reprodução não registro como defeito confirmado.
 **Decisão:** o nome único entra assim mesmo (PR #342). É uma linha, não muda comportamento
 observável, elimina por construção toda a classe de colisão de tópico e é exatamente o que o
 cenário cobra — não depende de a falha estar acontecendo hoje para valer a pena.
-**Pendente — o cenário entra junto da PR dos 8 arquivos.**
+**Atualização 22/12/2026:** o nome único está na `main` (`src/services/sicoob/commonService.ts`
+usa `sicoob-orders-realtime:${crypto.randomUUID()}`) e o cenário
+`tests/scenarios/business-realtime-contract.scenario.mjs` também. O cenário **não está ligado a
+nenhum workflow do CI** (conferido em 22/12/2026): é uma linha em workflow (regra 8).
 
 ## Tabela completa
 
@@ -176,11 +183,14 @@ devolveria a quem subiu o PDF o poder de apagá-lo depois de perder o escopo do 
 regressão. Os dois casos passaram a afirmar o contrato vigente
 (`delete_proposals_restrito_ao_escopo_do_orcamento` e `dono_nao_exclui_proposta_fora_do_orcamento`).
 
-Ficaram **fora do CI nesta PR**: ligar os seis exige uma linha em `.github/workflows/sicoob-ci.yml`
-(lista do job `transacoes`), arquivo já tocado pelas PRs abertas #1148 e #1105 e sujeito à regra 8
-(workflow é do dono). O job `transacoes` leva ~3 min hoje (run `50903275645`) e sobe Postgres
-descartável com `postgres_ready`, então incluir os seis na mesma lista não exige passo novo nem
-imagem nova — quando o workflow destravar, é uma PR de uma linha por simulador.
+Ficaram **fora do CI na #1155**: ligar os seis exige uma linha em `.github/workflows/sicoob-ci.yml`
+(lista do job `transacoes`), sujeito à regra 8 (workflow é do dono). Conferido na `main` em
+22/12/2026: nenhum dos seis (`simular-access-log-marketing-acl`, `simular-kit-fixado-atomico`,
+`simular-realtime-negocio`, `simular-search-analytics-legado`, `simular-storage-acl-hardening`,
+`simular-views-notifications-hardening`) está na lista do job `transacoes`. A #1160 (aberta,
+regra 8) leva o `simular-search-analytics-legado` ao `ci.yml`, em passo próprio. O job
+`transacoes` sobe Postgres descartável com `postgres_ready`, então incluir os seis na mesma
+lista não exige passo novo nem imagem nova.
 
 **Veredito:** a suíte da PR #119 está encerrada. Não sobra nada dela para a `main` — os testes
 que ainda falhariam dependem da implementação da própria PR (lacunas medidas em
