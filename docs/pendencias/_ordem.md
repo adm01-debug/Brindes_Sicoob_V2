@@ -88,7 +88,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 82 | PLA-T009 | P1 | RESOLVIDO | Proveniência das evidências: evidencia.py (PR #598) já implementa as 3 regras |
 | 83 | PLA-T012 | P1 | PARCIAL | Gates honestos e obrigatórios |
 | 84 | PLA-T018 | P1 | PARCIAL | Homologar E2E, visual e desempenho |
-| 85 | PLA-T019 | P1 | NAO_INICIADA | Proteger revisão, merge e publicação |
+| 85 | PLA-T019 | P1 | IMPLEMENTADO | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
 | 87 | PLA-T035 | P1 | PARCIAL | Criação idempotente: tabela e chave persistente |
 | 88 | PLA-T037 | P3 | PARCIAL | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
@@ -108,7 +108,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 102 | PLA-T099 | P1 | BLOQUEADA_EXTERNA | Piloto e operação real (30 dias) |
 | 103 | PLB-04 | P1 | STUB/MOCK | Comparação nas dimensões de decisão Sicoob (prazo inventado) |
 | 104 | PLB-09 | P1 | STUB/MOCK | Frete por destino (tabela fixa) |
-| 105 | PLB-10 | P1 | NAO_INICIADA | Tributos incluídos ou pendentes na proposta |
+| 105 | PLB-10 | P1 | IMPLEMENTADO | Tributos incluídos ou pendentes na proposta |
 | 106 | PLB-13 | P1 | NAO_INICIADA | Campanha institucional com briefing |
 | 107 | PLB-18 | P1 | PARCIAL | Prova técnica ligada ao item, à especificação e à proposta |
 | 108 | PLB-19 | P1 | NAO_INICIADA | Competência de marca e fila de aprovação de artes |
