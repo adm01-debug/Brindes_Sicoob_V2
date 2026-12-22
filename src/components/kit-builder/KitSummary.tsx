@@ -32,10 +32,12 @@ interface KitSummaryProps {
   currentKitId?: string;
   /** PLB-09: cotação de frete escolhida no montador, levada ao orçamento. */
   onFreightQuoteChange?: (quote: FreightQuote | null) => void;
-  freightQuote?: FreightQuote | null;
+  /** PLB-09: UF de destino controlada pelo pai (sobrevive à remontagem do resumo). */
+  freightUf?: string;
+  onFreightUfChange?: (uf: string) => void;
 }
 
-export function KitSummary({ kitState, kitQuantity, kitName, onKitNameChange, onKitQuantityChange, onAddToQuote, onExportPDF, isAddingToQuote, currentKitId, onFreightQuoteChange, freightQuote }: KitSummaryProps) {
+export function KitSummary({ kitState, kitQuantity, kitName, onKitNameChange, onKitQuantityChange, onAddToQuote, onExportPDF, isAddingToQuote, currentKitId, onFreightQuoteChange, freightUf, onFreightUfChange }: KitSummaryProps) {
   const { box, items, personalization } = kitState;
   const pricing = calculateTotalKitPrice(box, items, personalization, kitQuantity);
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -87,7 +89,8 @@ export function KitSummary({ kitState, kitQuantity, kitName, onKitNameChange, on
       <FreightEstimator
         totalWeightGrams={kitState.totalWeight}
         kitQuantity={kitQuantity}
-        uf={freightQuote?.uf ?? null}
+        uf={freightUf}
+        onUfChange={onFreightUfChange}
         onCotacao={onFreightQuoteChange}
       />
 

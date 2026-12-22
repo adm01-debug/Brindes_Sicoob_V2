@@ -6,7 +6,7 @@
  * - Subtle noise BG + motion transitions
  */
 
-import { useState, useEffect, useRef, lazy, Suspense, type MutableRefObject } from 'react';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense, type MutableRefObject } from 'react';
 import confetti from 'canvas-confetti';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { downloadKitPDF } from '@/utils/kitPdfGenerator';
@@ -175,7 +175,23 @@ export default function KitBuilderPage() {
   const templateIdParam = searchParams.get('template');
   const [currentKitId, setCurrentKitId] = useState<string | undefined>(kitIdParam || undefined);
   // PLB-09: cotação de frete escolhida no resumo, consumida pelo orçamento.
+  // A UF fica no pai porque o passo "Resumo" é recriado a cada render.
+  const [freightUf, setFreightUf] = useState('');
   const [freightQuote, setFreightQuote] = useState<FreightQuote | null>(null);
+  const handleFreightQuoteChange = useCallback((next: FreightQuote | null) => {
+    setFreightQuote((prev) => {
+      if (!prev && !next) return prev;
+      if (
+        prev && next &&
+        prev.total === next.total &&
+        prev.perUnit === next.perUnit &&
+        prev.uf === next.uf &&
+        prev.method === next.method &&
+        prev.assumedReference === next.assumedReference
+      ) return prev;
+      return next;
+    });
+  }, []);
   const [occasion, setOccasion] = useState<Occasion | null>(null);
   const hasLoadedRef = useRef(false);
   const hasBumpedRef = useRef(false);
@@ -591,7 +607,7 @@ export default function KitBuilderPage() {
       <KitSummary kitState={kitState} kitQuantity={kitQuantity} kitName={kitState.name} onKitNameChange={setKitName}
         onKitQuantityChange={setKitQuantity} onAddToQuote={() => handleAddToQuote(kitState, kitQuantity, freightQuote)}
         onExportPDF={handleExportPDF} isAddingToQuote={isCreatingQuote} currentKitId={resolvedKitId}
-        onFreightQuoteChange={setFreightQuote} freightQuote={freightQuote} />
+        onFreightQuoteChange={handleFreightQuoteChange} freightUf={freightUf} onFreightUfChange={setFreightUf} />
     </div>;
   }
 
