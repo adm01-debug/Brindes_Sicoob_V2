@@ -156,12 +156,12 @@ jobs:
             send-digest \
             sicoob-seed \
             sicoob-seed-qa \
-            sicoob-document-orphans \
             system-healthcheck \
             validate-access \
             visual-search \
             ai-workflow-step \
-            health-check
+            health-check \
+            sicoob-document-orphans \
           do
             # Uma função que falha (ex.: 402 do teto do plano ao CRIAR função nova)
             # não pode abortar as demais: com `set -e` seco, o erro em `webauthn`
