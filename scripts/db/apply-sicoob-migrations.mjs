@@ -609,6 +609,10 @@ const TARGETS = [
     sha256: "30c6bfb1063d87feb9a28409647a14b491d096499d5200d943f4bfdc040e5080",
   },
   {
+    file: "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
+    sha256: "ac8974f2cd0fc4ae19dc482840f2dc873d4921f3c64c49c588d025d2e653f336",
+  },
+  {
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
     sha256: "93cf53cb660b4529d00116357f7d93dc3867ef6a4ca1b918b1675ed435a883f8",
   },
@@ -1071,6 +1075,14 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
     sha256: "c5638d715ab1fa1426039e55790119aa37f6b94c5f810c19357967babcff2a0e",
+  },
+  {
+    file: "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    sha256: "1381c4d510c139ca96240debb9abb73f4860f4c422702ee970078fd89f087733",
+  },
+  {
+    file: "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+    sha256: "6a17d23b8b72296fdd9bcd9ea71b03a61345fc5809d977c947e8385401e763f1",
   },
   {
     file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",

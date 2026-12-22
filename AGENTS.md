@@ -164,7 +164,7 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
 - Automação em `scripts/<nome>/` com README (leia antes de alterar); nunca em `supabase/` nem `src/`.
 
 ## Grafo de código (graphify)
-Grafo em `graphify-out/` (`npm run graph:setup`; ver `mapa-repo.md`), fora do Git — cada clone gera o seu.
+Grafo em `graphify-out/` (`npm run graph:setup`; ver `mapa-repo.md`), só `GRAPH_REPORT.md` e `manifest.json` vão para o Git (`graph.json` é local: `graphify update .`).
 Quando `graphify-out/graph.json` existir: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`,
 `graphify explain "<conceito>"` antes de buscar por texto; `GRAPH_REPORT.md` só para revisão ampla.
 Alterou código ou o report não é do HEAD atual → `npm run graph:update` (só AST). Em nuvem o grafo é gerado

@@ -1084,12 +1084,12 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml, .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-a42f1db340b7ba39",
+      "id": "qa-transacoes-verba-legada",
       "kind": "legacy",
       "files": ["scripts/qa/simular-verba-legada.py"],
       "manual": ["python3", "scripts/qa/simular-verba-legada.py"],
       "triggers": ["manual"],
-      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
+      "reason": "Simulador de verba legada: reproduz em PostgreSQL 17.6 descartavel o debito dobrado no cancelamento e a verba nao devolvida. Referencia literal: .github/workflows/sicoob-ci.yml (job transacoes)."
     },
     {
       "id": "legacy-9c995025fe4f4292",
@@ -1769,6 +1769,54 @@
       "manual": ["python3", "scripts/qa/simular-cotas-ia.py"],
       "triggers": ["manual"],
       "reason": "Simulador de cotas de IA por papel e isolamento do ator; roda manualmente em PostgreSQL 16 descartavel."
+    },
+    {
+      "id": "legacy-simular-access-log-marketing-acl",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-access-log-marketing-acl.py"],
+      "manual": ["python3", "scripts/qa/simular-access-log-marketing-acl.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador do ACL de access_log e marketing recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-simular-kit-fixado-atomico",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-kit-fixado-atomico.py"],
+      "manual": ["python3", "scripts/qa/simular-kit-fixado-atomico.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador do pin de kit customizado atomico recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-simular-realtime-negocio",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-realtime-negocio.py"],
+      "manual": ["python3", "scripts/qa/simular-realtime-negocio.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador de realtime seletivo de negocio recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-simular-search-analytics-legado",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-search-analytics-legado.py"],
+      "manual": ["python3", "scripts/qa/simular-search-analytics-legado.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador do contrato de search analytics legado recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-simular-storage-acl-hardening",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-storage-acl-hardening.py"],
+      "manual": ["python3", "scripts/qa/simular-storage-acl-hardening.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador do endurecimento de ACL de storage e favoritos publicos recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-simular-views-notifications-hardening",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-views-notifications-hardening.py"],
+      "manual": ["python3", "scripts/qa/simular-views-notifications-hardening.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     }
   ],
   "ci": [

@@ -11,7 +11,7 @@
     "ator_fora_do_escopo_rejeitado": true,
     "acl_minima": true
   },
-  "sha": "e7f932a3fc234848a779ae1b68477b3e48aac8a2",
-  "data": "2026-12-22T07:26:24+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-logistica-3772892ffc)"
+  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
+  "data": "2026-12-04T03:45:34+00:00",
+  "origem": "postgres descartavel em conteiner (sicoob-logistica-2d8cabdd5b)"
 }

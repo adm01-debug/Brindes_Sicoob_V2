@@ -1,7 +1,7 @@
 # scripts/graphify
 
 Instala e configura o [graphify](https://pypi.org/project/graphifyy/) neste clone: grafo de código em
-`graphify-out/` (fora do Git — ver `.gitignore`), usado antes de buscar por texto.
+`graphify-out/` (só `GRAPH_REPORT.md` e `manifest.json` vão para o Git — ver `.gitignore`), usado antes de buscar por texto.
 
 - `npm run graph:setup` → `setup.sh`: instala o graphify (via `uv` ou `pipx`), registra os hooks
   `post-commit`/`post-checkout` do graphify em `.husky/` e gera o grafo.

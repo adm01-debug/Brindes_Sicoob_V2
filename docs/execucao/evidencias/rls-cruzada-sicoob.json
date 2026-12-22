@@ -7,7 +7,7 @@
   "producao_verificada": false,
   "cenario_s20": "gestores e comprador PA viram apenas o próprio escopo; UUID alheio, itens, histórico, logs, aprovação cruzada e verba de outra cooperativa retornaram zero; perfil inativo perdeu acesso; supervisor manteve escopo global explícito; visitante e usuário sem persona não leem pedidos nem verbas",
   "resultado": "aprovado",
-  "sha": "e7f932a3fc234848a779ae1b68477b3e48aac8a2",
-  "data": "2026-12-22T07:26:33+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-rls-1081fd4a74)"
+  "sha": "f1f41cf01c9b5526f3cce2cc3e2d8ff83225361f",
+  "data": "2026-12-04T15:41:38+00:00",
+  "origem": "postgres descartavel em conteiner (sicoob-rls-1555211d92)"
 }
