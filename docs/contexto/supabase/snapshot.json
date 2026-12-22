@@ -59661,6 +59661,10 @@
               "hits": 13
             },
             {
+              "file": "scripts/qa/simular-aval-singular-fora-do-pa.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/qa/simular-escopo-orcamento-ativo.py",
               "hits": 5
             },
@@ -59681,7 +59685,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.bulk_update_quote_status_atomic_core_20261013"
@@ -60307,9 +60311,13 @@
             {
               "file": "supabase/migrations/20260419125044_030d3b11-a20a-4092-8fd3-f30da17ff7e8.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60791,9 +60799,13 @@
             {
               "file": "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.append_quote_history_note",
@@ -60870,9 +60882,13 @@
             {
               "file": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.can_approve_discount",
@@ -67149,6 +67165,10 @@
               "hits": 3
             },
             {
+              "file": "scripts/qa/simular-aval-singular-fora-do-pa.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/qa/simular-conversao-pedido-sicoob.py",
               "hits": 3
             },
@@ -67259,13 +67279,9 @@
             {
               "file": "supabase/migrations/20261014124500_canonicalize_quote_insert_timestamps.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 34,
+          "code_total_files": 35,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -68100,6 +68116,10 @@
               "hits": 3
             },
             {
+              "file": "scripts/qa/simular-aval-singular-fora-do-pa.sql",
+              "hits": 6
+            },
+            {
               "file": "scripts/qa/simular-conversao-pedido-sicoob.py",
               "hits": 3
             },
@@ -68210,13 +68230,9 @@
             {
               "file": "supabase/migrations/20260109125132_c8eb2ca4-378d-455c-b380-0f1b3b55efd6.sql",
               "hits": 6
-            },
-            {
-              "file": "supabase/migrations/20260109154430_b2728cb8-f45f-418c-932f-56d27e5e3a44.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 177,
+          "code_total_files": 180,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -70838,9 +70854,13 @@
             {
               "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -72390,6 +72410,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
               "hits": 1
             },
@@ -72398,7 +72422,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -75740,6 +75764,10 @@
               "hits": 3
             },
             {
+              "file": "scripts/qa/simular-aval-singular-fora-do-pa.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/qa/simular-conversao-pedido-sicoob.py",
               "hits": 3
             },
@@ -75782,9 +75810,13 @@
             {
               "file": "supabase/migrations/20261218150000_sic054_aprovacao_singular_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.assert_quote_transition",
@@ -76831,9 +76863,13 @@
             {
               "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],

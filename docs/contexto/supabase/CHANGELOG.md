@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 08:22 UTC
+
+- **functions** alterado (10): `public.assert_quote_transition(p_actor_id uuid, p_quote quotes, p_new_status text)`, `public.auto_block_extreme_offenders()`, `public.can_manage_quote_scope(p_actor_id uuid, p_quote_id uuid)`, `public.can_manage_quotes(_user_id uuid)`, `public.get_user_org_ids(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.notify_hardening_regression()`, `public.quote_respects_pa_alcada()`, `public.sicoob_actor_is_active(_user_id uuid)`, `public.snapshot_hardening_status()`
+
 ## 2026-12-22 07:23 UTC
 
 - **functions** alterado (9): `public.audit_security_definer_acl()`, `public.dispatch_sicoob_connections_health_check()`, `public.get_connections_hub_operational_evidence()`, `public.get_public_favorite_list(_token text)`, `public.get_public_favorite_reactions(_token text, _anon_id text)`, `public.is_manager_or_admin()`, `public.normalize_search_analytics_insert()`, `public.notify_hardening_regression()`, `public.set_custom_kit_pinned(p_kit_id uuid, p_pinned boolean)`
