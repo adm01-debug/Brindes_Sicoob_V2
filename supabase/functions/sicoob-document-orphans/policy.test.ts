@@ -165,9 +165,9 @@ Deno.test("ensaio de interrupção: lote com erro não derruba os outros e nada 
     HOJE,
     2,
   );
-  // Lote do meio falhou; o último lote foi apagado mesmo assim e o arquivo
-  // referenciado nunca entrou no plano.
-  assertEquals(apagados, orfaos.slice(2));
+  // Primeiro lote apagado, segundo recusado pelo Storage; o arquivo referenciado
+  // nunca entrou no plano e não depende do resultado do Storage.
+  assertEquals(apagados, [orfaos[0], orfaos[1]]);
   assertEquals(resultado.removidos.length, 2);
   assertEquals(resultado.falhas.length, 1);
   assertEquals(resultado.falhas[0].erro, "storage fora do ar");

@@ -13,6 +13,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { requireInternalService } from '../_shared/internal-service-auth.ts';
+import { guardPublicEndpoint, publicEndpointBudgets } from '../_shared/public-endpoint-guard.ts';
 import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import {
   FINAL_BUCKET,
@@ -27,7 +28,9 @@ const MAX_PAGINAS = 100;
 const MAX_LISTAGENS = 2000;
 const MAX_PROFUNDIDADE = 8;
 
-type Cliente = ReturnType<typeof createClient>;
+// Sem schema gerado aqui: a tipagem do banco vem do que cada consulta
+// seleciona, e o que importa é o valor devolvido em tempo de execução.
+type Cliente = ReturnType<typeof createClient<any, 'public', any>>;
 
 function json(req: Request, body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -37,14 +40,14 @@ function json(req: Request, body: Record<string, unknown>, status = 200): Respon
 }
 
 async function paginar<T>(
-  buscar: (de: number, ate: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+  buscar: (de: number, ate: number) => PromiseLike<{ data: unknown; error: unknown }>,
 ): Promise<T[]> {
   const linhas: T[] = [];
   let de = 0;
   for (let pagina = 0; pagina < MAX_PAGINAS; pagina += 1) {
     const { data, error } = await buscar(de, de + PAGINA - 1);
     if (error) throw error;
-    const lote = data ?? [];
+    const lote = (data ?? []) as T[];
     linhas.push(...lote);
     if (lote.length < PAGINA) return linhas;
     de += lote.length;
@@ -150,6 +153,11 @@ Deno.serve(withStructuredLogging('sicoob-document-orphans', async (req) => {
 
   const denied = await requireInternalService(req);
   if (denied) return denied;
+
+  // PLC-38: endpoint publico (verify_jwt=false) com teto por IP, igual aos
+  // demais workers internos. O cron nao bate no teto; um chamador anonimo sim.
+  const limitado = await guardPublicEndpoint(req, 'sicoob-document-orphans', publicEndpointBudgets.generic);
+  if (limitado) return limitado;
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');

@@ -14,6 +14,7 @@ const workers = [
   'favorites-watcher',
   'comparison-price-watcher',
   'ownership-audit',
+  'sicoob-document-orphans',
 ];
 
 const config = readFileSync('supabase/config.toml', 'utf8');
