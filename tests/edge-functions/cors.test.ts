@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getCorsHeaders } from '../../supabase/functions/_shared/cors';
 
@@ -37,5 +39,17 @@ describe('allowlist CORS das Edge Functions', () => {
     }));
 
     expect(headers['Access-Control-Allow-Origin']).toBe(origin);
+  });
+});
+
+describe('cleanup-notifications: fim do curinga CORS (EDG-39)', () => {
+  const codigo = readFileSync(
+    resolve(process.cwd(), 'supabase/functions/cleanup-notifications/index.ts'),
+    'utf8',
+  );
+
+  it('usa getCorsHeaders(req) e não traz Access-Control-Allow-Origin: *', () => {
+    expect(codigo).not.toMatch(/Access-Control-Allow-Origin['"]\s*:\s*['"]\*['"]/);
+    expect(codigo).toContain('getCorsHeaders(req)');
   });
 });
