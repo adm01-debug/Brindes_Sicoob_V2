@@ -112,6 +112,7 @@ jobs:
           python3 scripts/qa/simular-verba-legada.py
           python3 scripts/qa/simular-helper-vinculo-ativo.py
           python3 scripts/qa/simular-plc35-alertas-operacionais.py
+          python3 scripts/qa/simular-jornada-receita.py
 
   experiencia:
     needs: escopo
