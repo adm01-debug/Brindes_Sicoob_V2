@@ -29,19 +29,27 @@ export async function registrarAcessoDadoPessoal({
   campos = [],
   finalidade = "operacao",
 }: RegistroAcessoParams): Promise<void> {
-  const { error } = await supabase.rpc("consultar_dado_pessoal", {
-    _recurso: recurso,
-    _registro_id: registroId ?? undefined,
-    _campos: campos,
-    _finalidade: finalidade,
-  });
-  if (error) {
-    // Auditoria nunca derruba a operacao; o console serve de rastro local e o
-    // alerta fica visivel nos testes de contrato.
-    console.warn("[LGPD] falha ao registrar acesso a dado pessoal", {
+  // Auditoria nunca derruba a operacao: erro do RPC, cliente sem `rpc`
+  // (teste/mock) ou rede fora deixam apenas o rastro local no console.
+  try {
+    const { error } = await supabase.rpc("consultar_dado_pessoal", {
+      _recurso: recurso,
+      _registro_id: registroId ?? undefined,
+      _campos: campos,
+      _finalidade: finalidade,
+    });
+    if (error) {
+      console.warn("[LGPD] falha ao registrar acesso a dado pessoal", {
+        recurso,
+        finalidade,
+        erro: error.message,
+      });
+    }
+  } catch (erro) {
+    console.warn("[LGPD] auditoria indisponivel", {
       recurso,
       finalidade,
-      erro: error.message,
+      erro: erro instanceof Error ? erro.message : String(erro),
     });
   }
 }
