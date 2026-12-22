@@ -1640,7 +1640,7 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Gera public/ci-health.json a partir do estado real da CI; operacao manual, sem chamador literal no inventario. O dispatcher nao executa esta operacao porque fala com a API do GitHub."
+      "reason": "Gera ci-health.json (raiz, fora do bundle publico desde o QA-33) a partir do estado real da CI; operacao manual, sem chamador literal no inventario. O dispatcher nao executa esta operacao porque fala com a API do GitHub."
     },
     {
       "id": "legacy-deploy-contrato-publicacao",
