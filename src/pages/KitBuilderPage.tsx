@@ -41,6 +41,7 @@ import { cn } from '@/lib/utils';
 import { PageSEO } from "@/components/seo/PageSEO";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { useKitBuilderQuote } from './kit-builder/useKitBuilderQuote';
+import type { FreightQuote } from '@/lib/freight-estimate';
 import { useKitProductParam } from './kit-builder/useKitProductParam';
 import { useKitWizardShortcuts } from '@/hooks/useKitWizardShortcuts';
 import { useTemplateSnapshot } from '@/hooks/useTemplateSnapshot';
@@ -173,6 +174,8 @@ export default function KitBuilderPage() {
   const productIdParam = searchParams.get('product');
   const templateIdParam = searchParams.get('template');
   const [currentKitId, setCurrentKitId] = useState<string | undefined>(kitIdParam || undefined);
+  // PLB-09: cotação de frete escolhida no resumo, consumida pelo orçamento.
+  const [freightQuote, setFreightQuote] = useState<FreightQuote | null>(null);
   const [occasion, setOccasion] = useState<Occasion | null>(null);
   const hasLoadedRef = useRef(false);
   const hasBumpedRef = useRef(false);
@@ -586,8 +589,9 @@ export default function KitBuilderPage() {
   function SummaryStep() {
     return <div className="space-y-4"><StepHeading number="04" title="Resumo" description="Pronto para encantar seu cliente" />
       <KitSummary kitState={kitState} kitQuantity={kitQuantity} kitName={kitState.name} onKitNameChange={setKitName}
-        onKitQuantityChange={setKitQuantity} onAddToQuote={() => handleAddToQuote(kitState, kitQuantity)}
-        onExportPDF={handleExportPDF} isAddingToQuote={isCreatingQuote} currentKitId={resolvedKitId} />
+        onKitQuantityChange={setKitQuantity} onAddToQuote={() => handleAddToQuote(kitState, kitQuantity, freightQuote)}
+        onExportPDF={handleExportPDF} isAddingToQuote={isCreatingQuote} currentKitId={resolvedKitId}
+        onFreightQuoteChange={setFreightQuote} freightQuote={freightQuote} />
     </div>;
   }
 

@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatCurrency } from '@/lib/kit-builder';
+import { toast } from 'sonner';
 import { useFreightTable } from '@/hooks/useFreightTable';
 import {
   FREIGHT_METHODS,
@@ -46,13 +47,14 @@ interface FreightEstimatorProps {
 export function cotacaoParaOrcamento(
   cotacoes: CotacaoTransportadora[],
   quote: FreightQuote,
+  kitQuantity: number,
 ): FreightQuote | null {
   const tarifaReal = cotacoes[0];
   if (tarifaReal && Number.isFinite(tarifaReal.total) && tarifaReal.total > 0) {
     return {
       ...quote,
       total: tarifaReal.total,
-      perUnit: quote.totalWeightKg >= 0 ? tarifaReal.total / Math.max(1, quote.perUnit > 0 ? Math.round(tarifaReal.total / quote.perUnit) : 1) : 0,
+      perUnit: tarifaReal.total / Math.max(1, kitQuantity),
       assumedReference: false,
     };
   }
@@ -198,7 +200,7 @@ function DestinationCarriers({ uf }: { uf: string }) {
   );
 }
 
-export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange }: FreightEstimatorProps) {
+export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange, onCotacao }: FreightEstimatorProps) {
   const [method, setMethod] = useState<FreightMethod>('transportadora');
   const [internalUf, setInternalUf] = useState<string>('');
   const destinationUf = uf !== undefined ? (uf ?? '') : internalUf;
@@ -244,6 +246,25 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
     };
   }, [destinationUf, totalWeightKg]);
 
+  // PLB-09: sem callback, o orçamento não tem como saber que existe estimativa
+  // para este kit.
+  const temDestino = Boolean(destinationUf);
+  const destinoPendente = Boolean(onCotacao) && !cotacaoParaOrcamento(cotacoes, quote, kitQuantity);
+  useEffect(() => {
+    if (!onCotacao) return;
+    onCotacao(temDestino ? cotacaoParaOrcamento(cotacoes, quote, kitQuantity) : null);
+  }, [onCotacao, temDestino, cotacoes, quote, kitQuantity]);
+
+  const aplicarNoOrcamento = () => {
+    if (!onCotacao) return;
+    const escolhida = cotacaoParaOrcamento(cotacoes, quote, kitQuantity);
+    if (!escolhida) return;
+    onCotacao(escolhida);
+    toast.success('Frete aplicado ao orçamento.', {
+      description: `${formatCurrency(escolhida.total)} para ${escolhida.uf ?? FREIGHT_REFERENCE_UF}.`,
+    });
+  };
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -281,6 +302,17 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
           </p>
         ) : null}
         <DestinationCarriers uf={destinationUf} />
+        {onCotacao ? (
+          !destinoPendente ? (
+            <Button type="button" className="w-full" size="sm" onClick={aplicarNoOrcamento}>
+              Usar {formatCurrency(cotacaoParaOrcamento(cotacoes, quote, kitQuantity)?.total ?? quote.total)} no orçamento
+            </Button>
+          ) : (
+            <p className="text-[11px] text-muted-foreground text-center">
+              Informe o destino para levar o frete ao orçamento.
+            </p>
+          )
+        ) : null}
       </CardContent>
     </Card>
   );

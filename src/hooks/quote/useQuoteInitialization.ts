@@ -160,8 +160,29 @@ function safeIdentifier(value: string | null): string | null {
   return normalized;
 }
 
-export function parseQuoteSuggestionParams(searchParams: URLSearchParams): QuoteSuggestionParams | null {
-  const fromSuggestions = searchParams.get("source") === "bi-suggestions";
+/**
+ * PLB-09: frete estimado no montador de kit chega ao orçamento por parâmetro,
+ * para o vendedor não ter de redigitar o número. Só valores plausíveis: até
+ * R$ 1 milhão, com no máximo 2 casas.
+ */
+export interface QuoteFreightParams {
+  shippingCost: number;
+  uf: string | null;
+}
+
+export function parseQuoteFreightParams(searchParams: URLSearchParams): QuoteFreightParams | null {
+  const raw = searchParams.get("frete");
+  if (raw === null) return null;
+  const valor = Number(raw.replace(",", "."));
+  if (!Number.isFinite(valor) || valor <= 0 || valor > 1_000_000) return null;
+  const uf = (searchParams.get("freteUf") ?? "").trim().toUpperCase();
+  return {
+    shippingCost: Math.round(valor * 100) / 100,
+    uf: /^[A-Z]{2}$/.test(uf) ? uf : null,
+  };
+}
+
+export function parseQuoteSuggestionParams(searchParams: URLSearchParams): QuoteSuggestionParams | null {  const fromSuggestions = searchParams.get("source") === "bi-suggestions";
   const singleProductId = safeIdentifier(searchParams.get("produto"));
   if (!fromSuggestions && !singleProductId) return null;
   const rawIds = fromSuggestions ? (searchParams.get("productIds") ?? "").split(",") : [];
