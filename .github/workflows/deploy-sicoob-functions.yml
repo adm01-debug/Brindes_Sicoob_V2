@@ -156,6 +156,7 @@ jobs:
             send-digest \
             sicoob-seed \
             sicoob-seed-qa \
+            sicoob-document-orphans \
             system-healthcheck \
             validate-access \
             visual-search \

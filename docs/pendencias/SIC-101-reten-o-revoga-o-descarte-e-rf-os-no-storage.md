@@ -12,6 +12,14 @@ NAO IMPLEMENTADO
 
 regra de retenção com responsável, job de coleta de órfãos e teste de restauração conjunta de metadados e arquivos.
 
+## Andamento (parcial)
+
+A parte "coleta de órfãos" foi entregue em PLA-T074
+(`supabase/functions/sicoob-document-orphans` + cron `sicoob-document-orphans`,
+`12 5 * * *`): só apaga objeto sem referência em tabela e com mais de 6h.
+Retenção formal com responsável, revogação e teste de restauração conjunta de
+metadados e arquivos continuam pendentes.
+
 ## Camadas afetadas
 
 - 
