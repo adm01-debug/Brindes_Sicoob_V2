@@ -218,8 +218,9 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
   const { logPdfGenerated } = useQuoteHistory();
   const [open, setOpen] = useState(false);
   const preferences = usePdfPreferences(profile);
-  // PLB-31: imprime a versão real do orçamento; sem ela, a do template ou v1.
-  const version = quoteVersion ?? proposalData?.version ?? 1;
+  // PLB-31: imprime a versão real do orçamento; cada download é uma nova
+  // emissão do documento e incrementa a versão impressa.
+  const [version, setVersion] = useState(quoteVersion ?? proposalData?.version ?? 1);
   const effectiveData = useMemo<ProposalTemplateData | null>(() => proposalData ? {
     ...proposalData,
     ...(quoteId ? { quoteId } : {}),
@@ -236,6 +237,7 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
   const download = () => {
     if (!document.blob) return;
     downloadPDF(document.blob, `proposta-${quoteNumber || "sem-numero"}-v${version}.pdf`);
+    setVersion((current) => current + 1);
   };
   if (!proposalData || !effectiveData) return null;
   const stage = document.stage === "preview"
