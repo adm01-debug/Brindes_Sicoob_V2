@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f607b8af1c` · branch `main` · 2026-12-22 18:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5752897608` · branch `main` · 2026-12-22 18:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6110,6 +6110,7 @@ _nenhum item encontrado_
 | A consulta não retornou o valor esperado | `scripts/qa/simular-eventos-status-sicoob.py` |
 | A consulta não retornou valor | `scripts/qa/simular-financeiro-arte-sicoob.py` |
 | A consulta não retornou valor | `scripts/qa/simular-identidade-itens-orcamento.py` |
+| migração/snapshot da jornada falhou:  | `scripts/qa/simular-jornada-receita.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-kit-orcamento-sicoob.py` |
 | A função anônima obteve acesso indevido às preferências | `scripts/qa/simular-notification-preferences-auth.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-politica-aprovacao-sicoob.py` |
@@ -6217,8 +6218,7 @@ _nenhum item encontrado_
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
 | >         <p className= | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Falha ao disparar o teste | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| Não foi possível alterar o destino | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| … +1213 linhas — lista completa em `context.json` | |
+| … +1214 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

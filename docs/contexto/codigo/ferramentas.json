@@ -5,10 +5,10 @@
   "linguagens": [
    "TypeScript (3558)",
    "Markdown (1024)",
-   "SQL (862)",
+   "SQL (863)",
    "JSON (301)",
    "JavaScript (205)",
-   "Python (86)",
+   "Python (87)",
    "YAML (30)",
    "CSS (7)"
   ],
@@ -1033,6 +1033,7 @@
     "scripts/qa/simular-financeiro-arte-sicoob.py",
     "scripts/qa/simular-helper-vinculo-ativo.py",
     "scripts/qa/simular-identidade-itens-orcamento.py",
+    "scripts/qa/simular-jornada-receita.py",
     "scripts/qa/simular-kit-orcamento-sicoob.py",
     "scripts/qa/simular-logistica-canonica.py",
     "scripts/qa/simular-notificacao-decisao-singular.py",
@@ -1638,6 +1639,7 @@
    "GEN_TYPES",
    "PGDUMP",
    "PGDUMP_SCHEMAS",
+   "QA_KEEP",
    "REPO_ROOT",
    "SICOOB_QA_PG_IMAGES",
    "SNAPSHOT_DIR",

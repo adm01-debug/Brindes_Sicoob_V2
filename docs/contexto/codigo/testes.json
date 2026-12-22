@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1337,
+ "total": 1338,
  "por_tipo": {
   "contrato": 14,
   "e2e": 169,
   "pytest": 2,
-  "qa": 65,
+  "qa": 66,
   "unit": 1086
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 74
+   "arquivos": 75
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1449,6 +1449,13 @@
    "arquivo": "scripts/qa/simular-identidade-itens-orcamento.py",
    "tipo": "qa",
    "linhas": 285,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-jornada-receita.py",
+   "tipo": "qa",
+   "linhas": 127,
    "testa": [],
    "casos": 0
   },

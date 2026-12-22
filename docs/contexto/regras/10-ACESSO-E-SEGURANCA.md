@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f607b8af1c` · branch `main` · 2026-12-22 18:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5752897608` · branch `main` · 2026-12-22 18:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 440 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 441 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -379,6 +379,7 @@
 - `scripts/qa/simular-verba-e-sla-sicoob.py`
 - `scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql`
 - `scripts/qa/simular-webhook-internal-auth.py`
+- `scripts/qa/sql/qa14_pre_approval_snapshot.sql`
 - `scripts/qa/var020_seed.sql`
 - `scripts/regras_negocio/generate.py`
 - `scripts/scan-rls-security.mjs`
@@ -471,8 +472,7 @@
 - `supabase/functions/quote-approval/index.ts`
 - `supabase/functions/quote-followup-reminders/index.ts`
 - `supabase/functions/quote-price-attestation/handler.ts`
-- `supabase/functions/rate-limit-check/index.ts`
-- … +290 (lista completa em `context.json`)
+- … +291 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

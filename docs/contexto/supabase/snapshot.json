@@ -60100,6 +60100,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/qa/simular-jornada-receita.py",
+              "hits": 1
+            },
+            {
               "file": "scripts/qa/simular-storage-acl-hardening.py",
               "hits": 2
             },
@@ -60136,7 +60140,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62900,6 +62904,10 @@
               "hits": 12
             },
             {
+              "file": "scripts/qa/simular-jornada-receita.py",
+              "hits": 3
+            },
+            {
               "file": "src/services/OrderService.ts",
               "hits": 1
             },
@@ -62912,7 +62920,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.dispatch_sicoob_quote_consolidation"
@@ -66355,6 +66363,10 @@
               "hits": 9
             },
             {
+              "file": "scripts/qa/simular-jornada-receita.py",
+              "hits": 5
+            },
+            {
               "file": "supabase/functions/quote-approval/index.ts",
               "hits": 1
             },
@@ -66371,7 +66383,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.get_quote_token_by_value"
@@ -76908,6 +76920,10 @@
               "hits": 2
             },
             {
+              "file": "scripts/qa/simular-jornada-receita.py",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260922190000_audit_effective_function_acl.sql",
               "hits": 1
             },
@@ -76916,7 +76932,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76951,6 +76967,10 @@
               "hits": 8
             },
             {
+              "file": "scripts/qa/simular-jornada-receita.py",
+              "hits": 3
+            },
+            {
               "file": "supabase/functions/quote-approval/index.ts",
               "hits": 1
             },
@@ -76963,7 +76983,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76998,6 +77018,10 @@
               "hits": 8
             },
             {
+              "file": "scripts/qa/simular-jornada-receita.py",
+              "hits": 3
+            },
+            {
               "file": "supabase/functions/quote-approval/index.ts",
               "hits": 1
             },
@@ -77010,7 +77034,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],

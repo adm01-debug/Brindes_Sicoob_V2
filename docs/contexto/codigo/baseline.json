@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f607b8af1ccb5e3ea39589153025c6861afa3c9d",
+  "commit": "5752897608b6136b255f4a94197a34ccef98ae5b",
   "branch": "main",
-  "data_commit": "2026-12-22T14:51:04-03:00",
+  "data_commit": "2026-12-22T14:51:10-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5752897",
+    "data": "2026-12-22",
+    "assunto": "feat(qa14): prova em banco a jornada orçamento → aprovação → pedido (#1176)"
+   },
    {
     "sha": "f607b8a",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "855d0d7",
     "data": "2026-12-22",
     "assunto": "docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)"
-   },
-   {
-    "sha": "1c7b841",
-    "data": "2026-12-22",
-    "assunto": "docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)"
    }
   ],
-  "arquivos_mudados_7d": 387,
+  "arquivos_mudados_7d": 390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -180,12 +180,12 @@
     "mudancas": 45
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "pasta": "src/components/sicoob",
     "mudancas": 42
    },
    {
-    "pasta": "src/components/sicoob",
-    "mudancas": 42
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/sicoob",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,6 +246,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     "mudancas": 9
    },
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6202,
-  "arquivos_codigo": 3846,
-  "linhas_codigo": 592923,
+  "arquivos_total": 6204,
+  "arquivos_codigo": 3847,
+  "linhas_codigo": 593050,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 320,
   "migrations": 750,
   "cron_jobs": 57,
-  "testes": 1337,
+  "testes": 1338,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1024
@@ -739,8 +739,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 58,
-   "linhas": 13179
+   "arquivos": 59,
+   "linhas": 13306
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
