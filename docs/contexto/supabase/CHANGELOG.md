@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 19:15 UTC
+
+- **functions** alterado (2): `public.get_user_org_ids(_user_id uuid)`, `public.guard_quote_governance_write()`
+
 ## 2026-12-22 18:23 UTC
 
 - **functions** alterado (6): `public.audit_security_definer_acl()`, `public.convert_quote_to_sicoob_order(p_quote_id uuid)`, `public.get_public_quote_approval(_token text)`, `public.submit_quote_response(_token text, _response text, _response_notes text)`, `public.submit_signed_quote_response(_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text)`, `public.submit_signed_quote_response(_token text, _response text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text)`

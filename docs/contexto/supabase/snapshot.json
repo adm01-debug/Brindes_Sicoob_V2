@@ -67297,7 +67297,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 35,
+          "code_total_files": 36,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -67694,7 +67694,7 @@
             },
             {
               "file": "scripts/qa/simular-salvamento-orcamento-atomico.py",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/migrations/20260927171216_quote_approval_security_hardening.sql",
