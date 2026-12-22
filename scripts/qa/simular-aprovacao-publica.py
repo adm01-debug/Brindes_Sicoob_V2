@@ -337,6 +337,16 @@ try:
     ).stdout.strip() == 't'
     sql(governance_fix)
     sql(TIMESTAMP_FIX.read_text())
+    # PLC-42/PLC-43 (21/12/2026): o roteiro acima reaplica migrations antigas
+    # que leem as colunas legadas do Bitrix24, motivo pelo qual a fixture
+    # mantem o schema historico. Fechada a cadeia, aplica-se o descarte igual
+    # ao de producao: a PLC-42 derruba as RPCs antigas e a PLC-43 remove as
+    # colunas e reescreve o guard de governanca.
+    sql(
+      "DROP FUNCTION IF EXISTS public.record_quote_bitrix_sync(uuid, text, text) CASCADE;"
+      "DROP FUNCTION IF EXISTS public.record_quote_bitrix_sync_failure(uuid, text) CASCADE;"
+    )
+    sql((ROOT/'supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql').read_text())
 
     forged_insert_quote = str(uuid.uuid4())
     forged_insert = actor(
