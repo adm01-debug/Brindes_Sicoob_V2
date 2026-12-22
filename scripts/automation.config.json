@@ -1116,6 +1116,14 @@
       "reason": "Simulador PLC-35: prova que check_rls_denials e check_cron_jobs_failing disparam aviso para admin, respeitam o piso de amostra e deduplicam por incident_key. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente em PostgreSQL 16 descartavel."
     },
     {
+      "id": "legacy-qa14-jornada-receita",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-jornada-receita.py"],
+      "manual": ["python3", "scripts/qa/simular-jornada-receita.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA-14: prova em PostgreSQL 16 descartavel a jornada orcamento -> link publico assinado -> aprovacao -> pedido Sicoob, com formula brl-v1, idempotencia e bloqueio de terceiros. Roda no job transacoes de .github/workflows/sicoob-ci.yml."
+    },
+    {
       "id": "legacy-03039184b3edd6b0",
       "kind": "legacy",
       "files": ["scripts/qa/simular-verba-e-sla-sicoob.py"],
@@ -1640,7 +1648,7 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Gera public/ci-health.json a partir do estado real da CI; operacao manual, sem chamador literal no inventario. O dispatcher nao executa esta operacao porque fala com a API do GitHub."
+      "reason": "Gera ci-health.json (raiz, fora do bundle publico desde o QA-33) a partir do estado real da CI; operacao manual, sem chamador literal no inventario. O dispatcher nao executa esta operacao porque fala com a API do GitHub."
     },
     {
       "id": "legacy-deploy-contrato-publicacao",
@@ -1770,7 +1778,7 @@
       "triggers": ["manual"],
       "reason": "Simulador de cotas de IA por papel e isolamento do ator; roda manualmente em PostgreSQL 16 descartavel."
     },
-    {
+       {
       "id": "legacy-simular-access-log-marketing-acl",
       "kind": "legacy",
       "files": ["scripts/qa/simular-access-log-marketing-acl.py"],

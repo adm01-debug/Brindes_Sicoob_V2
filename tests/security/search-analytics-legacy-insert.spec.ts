@@ -8,10 +8,11 @@
  * `filters_used` só alimenta `search_context` quando o canônico não veio e
  * apenas no formato aceito (objeto JSON dentro do limite de tamanho).
  *
- * Por que não o fixture original: ele exige Postgres descartável e um
- * `scripts/qa/simular-*.py` que a `main` não tem (nenhum script consome
- * fixture de search_analytics), e `tests/scenarios/**` está fora do Vitest
- * (`vitest.config.ts:39`). A regra, porém, está viva nas migrations — e o
+ * O fixture original voltou com `scripts/qa/simular-search-analytics-legado.py`
+ * (resgate da PR #119, registrado no bloco de simuladores do `.github/workflows/ci.yml`),
+ * que o executa em Postgres descartável. Esta suíte continua servindo porque
+ * `tests/scenarios/**` fica fora do Vitest (`vitest.config.ts:39`) e trava a
+ * regra estaticamente, sem depender de Docker. A regra está viva nas migrations — e o
  * front ainda escreve o payload legado (`src/hooks/useProductAnalytics.ts:50`).
  * Esta suíte trava o contrato no último estado declarado das migrations, de
  * modo que uma migration futura não possa afrouxá-lo em silêncio.
