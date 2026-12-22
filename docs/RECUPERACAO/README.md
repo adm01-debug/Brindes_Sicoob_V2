@@ -178,8 +178,15 @@ que abriam em vez de fechar (`external-db-bridge`, `mcp-server`), corrigidos na 
    `edge-runtime-contract.test.mjs` fica **descartado como obsoleto** — o contrato foi
    reimplementado por outro caminho na PR #335 — e `critical-test-skips.scenario.mjs` também,
    porque a `main` já fiscaliza a mesma regra por `scripts/check-critical-test-skip-budget.mjs`.
-   Os 7 simuladores `.py` exigem Docker, não rodam neste ambiente e seguem pendentes de
-   medição, sem bloquear a ref.
+   Os **7 simuladores `.py`** exigiam Docker e ficaram "pendentes de medição" em 18/11.
+   Medidos em 22/12/2026 contra `supabase/postgres:17.12.0.012` descartável: **6 entraram**
+   pela PR #1155 (`simular-access-log-marketing-acl`, `simular-kit-fixado-atomico`,
+   `simular-realtime-negocio`, `simular-search-analytics-legado`,
+   `simular-storage-acl-hardening`, `simular-views-notifications-hardening`; 13+8+7+17+21+4
+   checks, todos exit 0) com as 2 fixtures; o sétimo, `supabase_postgres_container.py` e seu
+   unittest, **descartado** porque duplicava `scripts/qa/postgres_ready.py`. Detalhe por
+   arquivo em [`testes-pr119.md`](testes-pr119.md#22122026--simuladores-recuperados).
+   **Com isso a lista fechada está completa e a condição de exclusão da ref, satisfeita.**
 3. ~~**`crm-db-bridge` na allowlist de publicação**~~ — **RESOLVIDO em 26/11/2026**:
    `.github/workflows/deploy-sicoob-functions.yml` lista `crm-db-bridge` no laço de
    `supabase functions deploy` (com `connections-auto-test` e `send-transactional-email`).
@@ -234,6 +241,8 @@ PR #105 (#336) e contrato de runtime das edge functions (#335).
 | #1151 | aberta (DDL) | resgata a PLC-43 da #1140 com a correção que faltava no simulador: `guard_quote_governance_write` passa a ler a reescrita vigente (sem as colunas `bitrix_*`) em vez da migration antiga — `simular-salvamento-orcamento-atomico.py` aprovado e os 5 simuladores seguintes exit=0. Corrigida em 22/12 (`bc3275b8d`): o fixture `tests/scenarios/sql/public-quote-approval-fixture.sql` repõe as 8 colunas legadas que os guards antigos reaplicados pelo roteiro leem, e `scripts/qa/simular-aprovacao-publica.py` derruba `record_quote_bitrix_sync`/`record_quote_bitrix_sync_failure` e aplica a PLC-43 verbatim — validado localmente em Postgres 16 descartável (todos os checks `true`, exit 0). O auto-merge que estava ligado foi desligado: DDL em produção é regra 8 |
 | #1152 | aberta (CI) | `dependabot`: bump do grupo `codeql-action` (workflow, regra 8) |
 | #1153 | aberta (CI) | `dependabot`: bump de `peter-evans/create-pull-request` 8.1.3 → 8.1.4 (workflow, regra 8) |
+| #1154 | mergeada | ledger de 22/12 até a rodada da #1151 (mergeada em 22/12 06:02 UTC) |
+| #1155 | mergeada | recupera os 6 simuladores PostgreSQL da PR #119 (o 7º, helper de container, duplicava `postgres_ready.py`) com as 2 fixtures, adaptados às migrations renumeradas e ao DELETE de `proposals` restrito ao escopo do orçamento |
 
 Vereditos sem trabalho pendente na `main`:
 
