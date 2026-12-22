@@ -238,17 +238,17 @@ PR #105 (#336) e contrato de runtime das edge functions (#335).
 | #1148 | mergeada em 22/12 | resgata a PR #1105: 35 commits (QA-51, VAR-102, VAR-159, VAR-162, VAR-185, FE-499, trim-canvas da assinatura, métricas do webhook-dispatcher) adaptados ao CRM nativo — a fila de reenvio agora usa `sync_quote_to_crm`, a edge `sync-quote-bitrix` não volta; revisada em 21/12: `mcp_api_keys` declarada no manifesto Realtime (VAR-162) e o spec `03-quote-blocked` volta a `fixme` (o gate público não monta o seletor) |
 | #1149 | mergeada em 22/12 | resgata a PR #1132: `auth.uid()` por linha nas policies de `sicoob_order_comments` e `art_file_attachments` (migration + teste estático, 7 casos passando) |
 | #1150 | mergeada | atualiza `jsdom` de 20.0.3 para 31.3.0 e fecha o CVE high do `parse5` (GHSA-wp8c-jm64-5g84) que derrubava o security gate herdado da `main` (`npm run check:npm-audit`); 276 arquivos / 2512 testes passando |
-| #1151 | aberta (DDL) | resgata a PLC-43 da #1140 com a correção que faltava no simulador: `guard_quote_governance_write` passa a ler a reescrita vigente (sem as colunas `bitrix_*`) em vez da migration antiga — `simular-salvamento-orcamento-atomico.py` aprovado e os 5 simuladores seguintes exit=0. Corrigida em 22/12 (`bc3275b8d`): o fixture `tests/scenarios/sql/public-quote-approval-fixture.sql` repõe as 8 colunas legadas que os guards antigos reaplicados pelo roteiro leem, e `scripts/qa/simular-aprovacao-publica.py` derruba `record_quote_bitrix_sync`/`record_quote_bitrix_sync_failure` e aplica a PLC-43 verbatim — validado localmente em Postgres 16 descartável (todos os checks `true`, exit 0). O auto-merge que estava ligado foi desligado: DDL em produção é regra 8 |
+| #1151 | aberta (DDL) | resgata a PLC-43 da #1140 com a correção que faltava no simulador: `guard_quote_governance_write` passa a ler a reescrita vigente (sem as colunas `bitrix_*`) em vez da migration antiga — `simular-salvamento-orcamento-atomico.py` aprovado e os 5 simuladores seguintes exit=0. Corrigida em 22/12 (`bc3275b8d`): o fixture `tests/scenarios/sql/public-quote-approval-fixture.sql` repõe as 8 colunas legadas que os guards antigos reaplicados pelo roteiro leem, e `scripts/qa/simular-aprovacao-publica.py` derruba `record_quote_bitrix_sync`/`record_quote_bitrix_sync_failure` e aplica a PLC-43 verbatim — validado localmente em Postgres 16 descartável (todos os checks `true`, exit 0). O auto-merge que estava ligado foi desligado: DDL em produção é regra 8. Rebased em 22/12 (`6e7dd5c32`): conflito da allowlist resolvido mantendo `sic054` e `pla_t056` e acrescentando `plc43`; `node scripts/db/apply-sicoob-migrations.mjs --verify-files` rc=0 (sha256 `51df96fd…` confere) |
 | #1152 | mergeada em 22/12 | `dependabot`: bump do grupo `codeql-action` (workflow) |
 | #1153 | mergeada em 22/12 | `dependabot`: bump de `peter-evans/create-pull-request` 8.1.3 → 8.1.4 nos 2 workflows de inventário (workflow) |
 | #1154 | mergeada | ledger de 22/12 até a rodada da #1151 (mergeada em 22/12 06:02 UTC) |
 | #1157 | aberta (DDL) | põe `deny_non_service_role` (RESTRICTIVE `USING (false)`) nas 3 tabelas `_backup_bitrix_*` que o gate "Enterprise Compliance & Audit Reporting" acusou sem policy na `main` (run 51004359732). Tolerante a tabela ausente (`to_regclass`); testada 2× seguidas em Postgres 17 descartável (`qa_rls57`), rc=0 nas duas. Rebased em 22/12 (`c19de59e9`), conflito da allowlist resolvido mantendo `sic054`, `pla_t056` e `rls_backup_bitrix` |
 | #1155 | mergeada | recupera os 6 simuladores PostgreSQL da PR #119 (o 7º, helper de container, duplicava `postgres_ready.py`) com as 2 fixtures, adaptados às migrations renumeradas e ao DELETE de `proposals` restrito ao escopo do orçamento |
 
-| #1158 | aberta (front) | diretório do orçamento fala o schema real do Singu V2 (#493) |
+| #1158 | mergeada em 22/12 | diretório do orçamento fala o schema real do Singu V2 (#493) — fecha a issue #493: `QUOTE_COMPANY_SELECT` projeta `nome_crm`, `razao_social`, `nome_fantasia`, `ramo_atividade`, `cnpj`, `logo_url`, `website`; `cidade`/`estado` vêm de `company_addresses`; busca por razão social→ramo→CNPJ→nome fantasia→nome_crm; 32/32 testes Deno |
 | #1159 | aberta (CI) | check de deriva do schema cai para o pooler `aws-1-cfmz` quando o host direto só tem IPv6 (workflow, regra 8) |
 | #1160 | aberta (CI) | resgate do `scripts/qa/simular-search-analytics-legado.py` e da fixture `search-analytics-legacy-compatibility-fixture.sql` da PR #119 (verbatim, só o import trocado para `postgres_ready`), passo novo no `ci.yml` e comentário do teste de catraca atualizado — o teste afirmava que nenhum script consumia a fixture |
-| #1161 | aberta (front + docs) | **F0 do plano de substituição do Bitrix24**: remove `useCrmCompaniesLegacy`, `useCrmCompanyLegacy`, `LegacyClientFormat`, `toLegacyClient` e os 4 campos `bitrix_*` de `CrmCompany`/`CrmContact` — medido, sem nenhum consumidor em `src`/`tests`/`e2e`. Vem com `docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md` (mapa completo e fases F0→F4) |
+| #1161 | mergeada em 22/12 | **F0 do plano de substituição do Bitrix24**: remove `useCrmCompaniesLegacy`, `useCrmCompanyLegacy`, `LegacyClientFormat`, `toLegacyClient` e os 4 campos `bitrix_*` de `CrmCompany`/`CrmContact` — medido, sem nenhum consumidor em `src`/`tests`/`e2e`. Vem com `docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md` (mapa completo e fases F0→F4). Mergeada em 22/12; corrigida antes (`d6fa6d97e`): `tests/lib/client-export.test.ts:42` ainda tinha `bitrix_created_at: null` (o cast `as CrmCompany` escondia do tsc) — linha removida, 12/12 vitest e `tsc --noEmit` 0 erros, CI 22 SUCCESS |
 
 > **Estado operacional em 22/12/2026.** Os merges de #1143, #1148 e #1149 puseram na `main`
 > migrations novas (SIC-054, PLA-T056, crons VAR-102/DB-32/VAR-162). O workflow
@@ -304,7 +304,7 @@ Resultado: **23 branches (22 vereditos; a linha `db12` cobre 2 branches) não t�
 | `claude/fix-verba-mensal-do-pa-no-servidor-261218-1030` | coberta | migration `20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql`, `scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql`, `tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts` e `docs/pendencias/PLA-T056-…md` idênticos aos da #1143. Tag `arquivo/20261222/claude/fix-verba-mensal-do-pa-no-servidor-261218-1030`; branch apagada |
 | `copilot/fix-contrato-newsletter-adm03-261214-1630` | coberta | só altera `apply-sicoob-migrations.mjs`; a policy renomeada `sicoob_anon_newsletter_insert` (com o sha256 novo) já está na `main` |
 
-As branches que **continuam de pé** em 22/12/2026, medidas com `git ls-remote --heads origin` (9 no total),
+As branches que **continuam de pé** em 22/12/2026, medidas com `git ls-remote --heads origin` (7 no total),
 são só as que têm PR aberta e as duas permanentes:
 
 | branch | o que é |
@@ -314,12 +314,10 @@ são só as que têm PR aberta e as duas permanentes:
 | `automation/inventario-estado` | inventário semanal de estado, criado e reescrito pelo próprio workflow; nunca mergeia |
 | `copilot/fix-guard-bitrix-colunas-261221-1900` | #1151 (PLC-43) |
 | `copilot/fix-rls-backup-bitrix-261222-0354` | #1157 |
-| `copilot/fix-crm-diretorio-schema-singu-261222-0359` | #1158 |
 | `copilot/infra-schema-drift-pooler-261222-0810` | #1159 |
 | `copilot/test-resgata-search-analytics-119-261222-0830` | #1160 |
-| `copilot/chore-limpa-adaptador-bitrix-f0-261222-0915` | #1161 |
 
-As branches das 8 PRs mergeadas em 22/12 (#1139, #1143, #1148, #1149, #1152, #1153 e, antes, #1136/#1141/#1145/#1146/#1147/#1150)
+As branches das PRs mergeadas em 22/12 (#1139, #1143, #1148, #1149, #1152, #1153, #1154, #1158, #1161, #1162 e, antes, #1136/#1141/#1145/#1146/#1147/#1150)
 já foram apagadas no merge. A `copilot/chore-remove-colunas-bitrix-etapa2-261221-1809` (#1140) **também foi
 apagada** em 22/12, com tag `arquivo/20261221/chore-remove-colunas-bitrix-etapa2-261221-1809` enviada antes: o conteúdo dela são os 12 arquivos da #1151 e a
 diferença é só a correção que a #1151 fez (`git diff 033d95875 bc3275b8d`). Nenhuma branch sem PR aberta ficou
