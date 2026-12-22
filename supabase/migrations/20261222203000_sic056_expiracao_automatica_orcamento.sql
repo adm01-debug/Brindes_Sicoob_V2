@@ -31,6 +31,11 @@ AS $$
 DECLARE
   v_qtd integer;
 BEGIN
+  -- O guard vigente (guard_quote_governance_write) recusa mudar `status` fora
+  -- de fluxo autorizado. Esta rotina é o fluxo autorizado da expiração: abre a
+  -- exceção dela e só dela, pelo nome da função de origem.
+  PERFORM set_config('app.quote_governance_write', 'true', true);
+
   WITH alvo AS (
     UPDATE public.quotes q
        SET status = 'expired',
