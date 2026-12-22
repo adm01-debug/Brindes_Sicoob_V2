@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1311,
+ "total": 1317,
  "por_tipo": {
   "contrato": 14,
   "e2e": 168,
   "pytest": 2,
-  "qa": 59,
+  "qa": 65,
   "unit": 1067
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 68
+   "arquivos": 74
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1271,6 +1271,13 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/qa/simular-access-log-marketing-acl.py",
+   "tipo": "qa",
+   "linhas": 135,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/qa/simular-acl-efetiva.py",
    "tipo": "qa",
    "linhas": 74,
@@ -1439,6 +1446,13 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/qa/simular-kit-fixado-atomico.py",
+   "tipo": "qa",
+   "linhas": 135,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/qa/simular-kit-orcamento-sicoob.py",
    "tipo": "qa",
    "linhas": 262,
@@ -1495,6 +1509,13 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/qa/simular-realtime-negocio.py",
+   "tipo": "qa",
+   "linhas": 109,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/qa/simular-recompra-sicoob.py",
    "tipo": "qa",
    "linhas": 302,
@@ -1523,9 +1544,23 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/qa/simular-search-analytics-legado.py",
+   "tipo": "qa",
+   "linhas": 174,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/qa/simular-sla-pedido-sicoob.py",
    "tipo": "qa",
    "linhas": 261,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-storage-acl-hardening.py",
+   "tipo": "qa",
+   "linhas": 190,
    "testa": [],
    "casos": 0
   },
@@ -1568,6 +1603,13 @@
    "arquivo": "scripts/qa/simular-versionamento-orcamento-atomico.py",
    "tipo": "qa",
    "linhas": 356,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-views-notifications-hardening.py",
+   "tipo": "qa",
+   "linhas": 91,
    "testa": [],
    "casos": 0
   },

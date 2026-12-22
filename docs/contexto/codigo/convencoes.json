@@ -23,7 +23,7 @@
   "testes": [
    "tests/ (1023)",
    "e2e/ (158)",
-   "outro (68)"
+   "outro (74)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)",
    "docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)",
    "docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)",
    "chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)",
-   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)"
+   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "855d0d7ce9c549cacd3e1dace35eafb32ca98578",
+  "commit": "2471ab5a0c133b38733663c49567bebd22750336",
   "branch": "main",
-  "data_commit": "2026-12-22T06:20:59Z",
+  "data_commit": "2026-12-22T06:36:40Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2471ab5",
+    "data": "2026-12-22",
+    "assunto": "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)"
+   },
    {
     "sha": "855d0d7",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "a5b02f8",
     "data": "2026-12-18",
     "assunto": "fix(qa): simulador plc35 usa a espera compartilhada do Postgres (#1126)"
-   },
-   {
-    "sha": "8fed5ac",
-    "data": "2026-12-18",
-    "assunto": "docs(recuperacao): veredito dos arquivos apagados e dos criados por PRs fechadas (#1124)"
    }
   ],
-  "arquivos_mudados_7d": 296,
+  "arquivos_mudados_7d": 305,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 99
    },
    {
     "pasta": "src/components/products",
@@ -207,18 +207,18 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 17
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 15
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 14
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 14
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 10
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6160,
-  "arquivos_codigo": 3816,
-  "linhas_codigo": 589476,
+  "arquivos_total": 6168,
+  "arquivos_codigo": 3822,
+  "linhas_codigo": 590310,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 320,
   "migrations": 743,
   "cron_jobs": 51,
-  "testes": 1311,
+  "testes": 1317,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1023
@@ -739,8 +739,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 52,
-   "linhas": 12345
+   "arquivos": 58,
+   "linhas": 13179
   },
   "scripts/regras_negocio": {
    "arquivos": 3,

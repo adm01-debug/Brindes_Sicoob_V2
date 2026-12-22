@@ -60092,6 +60092,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/qa/simular-storage-acl-hardening.py",
+              "hits": 2
+            },
+            {
               "file": "src/components/admin/security/DatabaseIntegrityCard.tsx",
               "hits": 1
             },
@@ -60124,7 +60128,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64134,11 +64138,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-storage-acl-hardening.py",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20261118130000_harden_storage_and_public_favorites_acl.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "39:connections-health-check"
           ],
@@ -65924,6 +65932,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-storage-acl-hardening.py",
+              "hits": 3
+            },
+            {
               "file": "supabase/functions/connections-hub-audit/index.ts",
               "hits": 1
             },
@@ -65936,7 +65948,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66197,6 +66209,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/qa/simular-storage-acl-hardening.py",
+              "hits": 1
+            },
+            {
               "file": "src/services/favorites/publicFavoriteListService.ts",
               "hits": 1
             },
@@ -66217,7 +66233,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.audit_security_definer_acl"
@@ -66254,6 +66270,10 @@
               "hits": 4
             },
             {
+              "file": "scripts/qa/simular-storage-acl-hardening.py",
+              "hits": 1
+            },
+            {
               "file": "src/services/favorites/publicFavoriteListService.ts",
               "hits": 1
             },
@@ -66278,7 +66298,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.audit_security_definer_acl"
@@ -69172,6 +69192,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-search-analytics-legado.py",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260320141635_9ecbea1e-b434-4261-872a-30b190585e19.sql",
               "hits": 1
             },
@@ -69224,7 +69248,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70634,6 +70658,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-search-analytics-legado.py",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261015235500_search_analytics_legacy_insert_compatibility.sql",
               "hits": 2
             },
@@ -70646,7 +70674,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -70792,6 +70820,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-realtime-negocio.py",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20260419121414_3259f186-81ef-478e-80da-0d5950fc86fe.sql",
               "hits": 1
             },
@@ -70808,7 +70840,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -74869,6 +74901,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-kit-fixado-atomico.py",
+              "hits": 5
+            },
+            {
               "file": "src/hooks/useCustomKitPersistence.ts",
               "hits": 1
             },
@@ -74877,7 +74913,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],

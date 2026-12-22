@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 07:23 UTC
+
+- **functions** alterado (9): `public.audit_security_definer_acl()`, `public.dispatch_sicoob_connections_health_check()`, `public.get_connections_hub_operational_evidence()`, `public.get_public_favorite_list(_token text)`, `public.get_public_favorite_reactions(_token text, _anon_id text)`, `public.is_manager_or_admin()`, `public.normalize_search_analytics_insert()`, `public.notify_hardening_regression()`, `public.set_custom_kit_pinned(p_kit_id uuid, p_pinned boolean)`
+
 ## 2026-12-22 04:29 UTC
 
 - **functions** alterado (2): `public.acquire_ai_quota(_user_id uuid, _function_name text, _model text)`, `public.check_ai_quota(_user_id uuid)`

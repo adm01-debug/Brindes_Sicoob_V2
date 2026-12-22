@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `855d0d7ce9` · branch `main` · 2026-12-22 06:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2471ab5a0c` · branch `main` · 2026-12-22 07:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 433 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 437 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -350,6 +350,7 @@
 - `scripts/inventario/gerar-banco.mjs`
 - `scripts/lib/test-suite-run-recorder.mjs`
 - `scripts/load-test.mjs`
+- `scripts/qa/simular-access-log-marketing-acl.py`
 - `scripts/qa/simular-acl-efetiva.py`
 - `scripts/qa/simular-agendamento-outbox.py`
 - `scripts/qa/simular-aprovacao-publica.py`
@@ -371,7 +372,9 @@
 - `scripts/qa/simular-recompra-sicoob.py`
 - `scripts/qa/simular-relatorios-agendados-cron.py`
 - `scripts/qa/simular-salvamento-orcamento-atomico.py`
+- `scripts/qa/simular-search-analytics-legado.py`
 - `scripts/qa/simular-sla-pedido-sicoob.py`
+- `scripts/qa/simular-storage-acl-hardening.py`
 - `scripts/qa/simular-taxonomia-marketing.py`
 - `scripts/qa/simular-verba-e-sla-sicoob.py`
 - `scripts/qa/simular-webhook-internal-auth.py`
@@ -469,10 +472,7 @@
 - `supabase/functions/quote-price-attestation/handler.ts`
 - `supabase/functions/rate-limit-check/index.ts`
 - `supabase/functions/rls-audit/index.ts`
-- `supabase/functions/rls-integration-tests/index.ts`
-- `supabase/functions/rls-matrix-export/index.ts`
-- `supabase/functions/seasonal-peak-reminders/index.ts`
-- … +283 (lista completa em `context.json`)
+- … +287 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

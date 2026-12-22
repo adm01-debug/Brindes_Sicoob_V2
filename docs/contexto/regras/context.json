@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "855d0d7ce9c549cacd3e1dace35eafb32ca98578",
+  "sha": "2471ab5a0c133b38733663c49567bebd22750336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 06:28 UTC",
-  "files_total": 6163,
-  "code_files": 4615,
-  "code_lines": 671159
+  "generated_at": "2026-12-22 07:20 UTC",
+  "files_total": 6171,
+  "code_files": 4623,
+  "code_lines": 672404
  },
  "version": "1.3.2",
- "facts_hash": "d3325106f48fe5a0",
+ "facts_hash": "4c17b7fbf67df614",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -424,9 +424,9 @@
   "languages": {
    ".ts": 1827,
    ".tsx": 1702,
-   ".sql": 851,
+   ".sql": 853,
    ".mjs": 190,
-   ".py": 80,
+   ".py": 86,
    ".cjs": 10,
    ".js": 6
   },
@@ -72174,6 +72174,11 @@
    },
    {
     "kind": "cron (código)",
+    "detail": "7,22,37,52 * * * *",
+    "file": "scripts/qa/simular-storage-acl-hardening.py"
+   },
+   {
+    "kind": "cron (código)",
     "detail": "daily_orders 0 0 * * *",
     "file": "scripts/regras_negocio/test_generate.py"
    },
@@ -75189,8 +75194,8 @@
   },
   {
    "module": "scripts",
-   "files": 196,
-   "lines": 46285,
+   "files": 202,
+   "lines": 47119,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77331,8 +77336,8 @@
   },
   {
    "module": "tests",
-   "files": 1047,
-   "lines": 125286,
+   "files": 1049,
+   "lines": 125697,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -88032,6 +88037,14 @@
     "msg": "A consulta não retornou valor"
    },
    {
+    "file": "scripts/qa/simular-realtime-negocio.py",
+    "msg": "A migration aceitou publicação sem RLS."
+   },
+   {
+    "file": "scripts/qa/simular-realtime-negocio.py",
+    "msg": "Falha nas asserções: "
+   },
+   {
     "file": "scripts/qa/simular-recompra-sicoob.py",
     "msg": "A consulta não retornou o valor esperado"
    },
@@ -88054,6 +88067,10 @@
    {
     "file": "scripts/qa/simular-versionamento-orcamento-atomico.py",
     "msg": "A consulta não retornou o valor esperado"
+   },
+   {
+    "file": "scripts/qa/simular-views-notifications-hardening.py",
+    "msg": "Falha nas asserções: "
    },
    {
     "file": "scripts/qa/simular-webhook-internal-auth.py",
@@ -199124,6 +199141,7 @@
    "scripts/inventario/gerar-banco.mjs",
    "scripts/lib/test-suite-run-recorder.mjs",
    "scripts/load-test.mjs",
+   "scripts/qa/simular-access-log-marketing-acl.py",
    "scripts/qa/simular-acl-efetiva.py",
    "scripts/qa/simular-agendamento-outbox.py",
    "scripts/qa/simular-aprovacao-publica.py",
@@ -199145,7 +199163,9 @@
    "scripts/qa/simular-recompra-sicoob.py",
    "scripts/qa/simular-relatorios-agendados-cron.py",
    "scripts/qa/simular-salvamento-orcamento-atomico.py",
+   "scripts/qa/simular-search-analytics-legado.py",
    "scripts/qa/simular-sla-pedido-sicoob.py",
+   "scripts/qa/simular-storage-acl-hardening.py",
    "scripts/qa/simular-taxonomia-marketing.py",
    "scripts/qa/simular-verba-e-sla-sicoob.py",
    "scripts/qa/simular-webhook-internal-auth.py",
@@ -199514,6 +199534,7 @@
    "tests/scenarios/sql/sicoob-notification-outbox-fixture.sql",
    "tests/scenarios/sql/sicoob-order-sla-fixture.sql",
    "tests/scenarios/sql/sicoob-reorder-fixture.sql",
+   "tests/scenarios/sql/storage-acl-hardening-fixture.sql",
    "tests/scenarios/sql/verba-lifecycle-fixture.sql",
    "tests/scenarios/supabase-sql-client.scenario.mjs",
    "tests/scenarios/view-notification-hardening.scenario.mjs",
@@ -219756,6 +219777,17 @@
    ],
    "doc": "Sincronização robusta com o servidor final das imagens oficiais PostgreSQL. Importado por todas as simulações de `scripts/qa/`. Além de esperar o Postgres descartável, este módulo decide o que acontece quando não há Docker: - no CI (`CI`/`GITHUB_ACTIONS`), a simulação é uma prova obrigatória: sem Do …"
   },
+  "scripts/qa/simular-access-log-marketing-acl.py": {
+   "path": "scripts/qa/simular-access-log-marketing-acl.py",
+   "lines": 135,
+   "exports": [
+    "def command",
+    "def sql",
+    "def actor"
+   ],
+   "doc": "Simula o hardening de ACL/RLS de logs e da view de taxonomia de marketing.",
+   "uses_service_role": true
+  },
   "scripts/qa/simular-acl-efetiva.py": {
    "path": "scripts/qa/simular-acl-efetiva.py",
    "lines": 74,
@@ -220150,6 +220182,22 @@
     "catalog_valid_until = now() + interval '5 minutes',"
    ]
   },
+  "scripts/qa/simular-kit-fixado-atomico.py": {
+   "path": "scripts/qa/simular-kit-fixado-atomico.py",
+   "lines": 135,
+   "exports": [
+    "def command",
+    "def sql",
+    "def actor_call"
+   ],
+   "rule_comments": [
+    "Reaplicar deve preservar o contrato e os dados."
+   ],
+   "doc": "Valida a troca transacional de kit fixado em PostgreSQL 17 descartável.",
+   "temporal": [
+    "('{KIT_A}', '{ACTOR}', true, now() - interval '1 day'),"
+   ]
+  },
   "scripts/qa/simular-kit-orcamento-sicoob.py": {
    "path": "scripts/qa/simular-kit-orcamento-sicoob.py",
    "lines": 262,
@@ -220286,6 +220334,22 @@
    ],
    "uses_service_role": true
   },
+  "scripts/qa/simular-realtime-negocio.py": {
+   "path": "scripts/qa/simular-realtime-negocio.py",
+   "lines": 109,
+   "exports": [
+    "def command",
+    "def sql"
+   ],
+   "errors": [
+    "A migration aceitou publicação sem RLS.",
+    "Falha nas asserções: "
+   ],
+   "doc": "Valida publicação Realtime seletiva em PostgreSQL Supabase descartável.",
+   "side_effects": [
+    "notify_hardening_regression"
+   ]
+  },
   "scripts/qa/simular-recompra-sicoob.py": {
    "path": "scripts/qa/simular-recompra-sicoob.py",
    "lines": 302,
@@ -220389,6 +220453,19 @@
    ],
    "uses_service_role": true
   },
+  "scripts/qa/simular-search-analytics-legado.py": {
+   "path": "scripts/qa/simular-search-analytics-legado.py",
+   "lines": 174,
+   "exports": [
+    "def command",
+    "def sql"
+   ],
+   "rule_comments": [
+    "A migration de certificação não produz estado e deve ser reentrante."
+   ],
+   "doc": "Valida compatibilidade, autoria e ACL de search_analytics sem rede.",
+   "uses_service_role": true
+  },
   "scripts/qa/simular-sla-pedido-sicoob.py": {
    "path": "scripts/qa/simular-sla-pedido-sicoob.py",
    "lines": 261,
@@ -220418,6 +220495,20 @@
    ],
    "percents": [
     "# 6. Limiar documentado (80% do prazo = 9 h 36 min restantes de 48 h), tanto na"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/qa/simular-storage-acl-hardening.py": {
+   "path": "scripts/qa/simular-storage-acl-hardening.py",
+   "lines": 190,
+   "exports": [
+    "def command",
+    "def sql",
+    "def actor"
+   ],
+   "doc": "Valida o hardening de Storage/ACL em PostgreSQL Supabase descartável.",
+   "cron": [
+    "7,22,37,52 * * * *"
    ],
    "uses_service_role": true
   },
@@ -220545,6 +220636,19 @@
    "temporal": [
     "process.wait(timeout=20)"
    ]
+  },
+  "scripts/qa/simular-views-notifications-hardening.py": {
+   "path": "scripts/qa/simular-views-notifications-hardening.py",
+   "lines": 91,
+   "exports": [
+    "def command",
+    "def sql",
+    "def authenticated"
+   ],
+   "errors": [
+    "Falha nas asserções: "
+   ],
+   "doc": "Simula a proteção de views e da criação de notificações em PostgreSQL Supabase."
   },
   "scripts/qa/simular-webhook-internal-auth.py": {
    "path": "scripts/qa/simular-webhook-internal-auth.py",
@@ -305875,6 +305979,10 @@
    "path": "tests/scenarios/sql/quote-versionamento-atomico-fixture.sql",
    "lines": 146
   },
+  "tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql": {
+   "path": "tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql",
+   "lines": 118
+  },
   "tests/scenarios/sql/sicoob-approval-policy-fixture.sql": {
    "path": "tests/scenarios/sql/sicoob-approval-policy-fixture.sql",
    "lines": 179,
@@ -305935,6 +306043,11 @@
   "tests/scenarios/sql/singular-quote-notification-fixture.sql": {
    "path": "tests/scenarios/sql/singular-quote-notification-fixture.sql",
    "lines": 50
+  },
+  "tests/scenarios/sql/storage-acl-hardening-fixture.sql": {
+   "path": "tests/scenarios/sql/storage-acl-hardening-fixture.sql",
+   "lines": 293,
+   "uses_service_role": true
   },
   "tests/scenarios/sql/verba-atomica-fixture.sql": {
    "path": "tests/scenarios/sql/verba-atomica-fixture.sql",
@@ -309266,10 +309379,28 @@
   }
  },
  "git": {
-  "sha": "855d0d7ce9c549cacd3e1dace35eafb32ca98578",
+  "sha": "2471ab5a0c133b38733663c49567bebd22750336",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "2471ab5",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)",
+    "files": [
+     "docs/RECUPERACAO/testes-pr119.md",
+     "scripts/automation.config.json",
+     "scripts/qa/simular-access-log-marketing-acl.py",
+     "scripts/qa/simular-kit-fixado-atomico.py",
+     "scripts/qa/simular-realtime-negocio.py",
+     "scripts/qa/simular-search-analytics-legado.py",
+     "scripts/qa/simular-storage-acl-hardening.py",
+     "scripts/qa/simular-views-notifications-hardening.py",
+     "tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql",
+     "tests/scenarios/sql/storage-acl-hardening-fixture.sql"
+    ]
+   },
    {
     "sha": "855d0d7",
     "date": "2026-12-22",
@@ -309736,19 +309867,6 @@
      "docs/RECUPERACAO/README.md",
      "docs/RECUPERACAO/veredito-41-prs-sem-registro-2026-12-18.md"
     ]
-   },
-   {
-    "sha": "3b171d6",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)",
-    "files": [
-     "docs/pendencias/PLC-47-telas-de-cadastro-e-edi-o-de-cat-logo-gravam-no-.md",
-     "src/hooks/useProductRegistration.ts",
-     "src/pages/ProductRegistrationPage.tsx",
-     "tests/hooks/useProductRegistration.somente-leitura.test.tsx",
-     "tests/pages/product-registration-catalogo-somente-leitura.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -309777,6 +309895,10 @@
     3
    ],
    [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md",
     2
    ],
@@ -309785,51 +309907,47 @@
     2
    ],
    [
+    "docs/RECUPERACAO/testes-pr119.md",
+    1
+   ],
+   [
+    "scripts/qa/simular-access-log-marketing-acl.py",
+    1
+   ],
+   [
+    "scripts/qa/simular-kit-fixado-atomico.py",
+    1
+   ],
+   [
+    "scripts/qa/simular-realtime-negocio.py",
+    1
+   ],
+   [
+    "scripts/qa/simular-search-analytics-legado.py",
+    1
+   ],
+   [
+    "scripts/qa/simular-storage-acl-hardening.py",
+    1
+   ],
+   [
+    "scripts/qa/simular-views-notifications-hardening.py",
+    1
+   ],
+   [
+    "tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql",
+    1
+   ],
+   [
+    "tests/scenarios/sql/storage-acl-hardening-fixture.sql",
+    1
+   ],
+   [
     "docs/RECUPERACAO/cobertura-refs.md",
     1
    ],
    [
     ".gitignore",
-    1
-   ],
-   [
-    "AGENTS.md",
-    1
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    1
-   ],
-   [
-    "graphify-out/manifest.json",
-    1
-   ],
-   [
-    "scripts/graphify/README.md",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/025e51429d08.sql",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/1b0af37ae6b4.sql",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/4c79f431c6cf.sql",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/5425ebb81fb4.sql",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/60c06082b9eb.sql",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/66be9a371a7c.sql",
     1
    ]
   ]

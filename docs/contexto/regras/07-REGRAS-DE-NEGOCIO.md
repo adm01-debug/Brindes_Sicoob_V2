@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `855d0d7ce9` · branch `main` · 2026-12-22 06:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2471ab5a0c` · branch `main` · 2026-12-22 07:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6101,12 +6101,15 @@ _nenhum item encontrado_
 | A função anônima obteve acesso indevido às preferências | `scripts/qa/simular-notification-preferences-auth.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-politica-aprovacao-sicoob.py` |
 | A consulta não retornou valor | `scripts/qa/simular-reacoes-favoritos-rls.py` |
+| A migration aceitou publicação sem RLS. | `scripts/qa/simular-realtime-negocio.py` |
+| Falha nas asserções:  | `scripts/qa/simular-realtime-negocio.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-recompra-sicoob.py` |
 | initdb não concluiu | `scripts/qa/simular-relatorios-agendados-cron.py` |
 | postgres não ficou pronto | `scripts/qa/simular-relatorios-agendados-cron.py` |
 | A consulta não retornou valor | `scripts/qa/simular-rls-cruzada-sicoob.py` |
 | A consulta não retornou valor | `scripts/qa/simular-salvamento-orcamento-atomico.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-versionamento-orcamento-atomico.py` |
+| Falha nas asserções:  | `scripts/qa/simular-views-notifications-hardening.py` |
 | A consulta não retornou valor | `scripts/qa/simular-webhook-internal-auth.py` |
 | FORBIDDEN_PROJECT_IDS vazio | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | scripts/e2e-target.mjs sem FORBIDDEN_PROJECT_IDS | `scripts/release/gerar-manifesto-ambientes.mjs` |
@@ -6202,10 +6205,7 @@ _nenhum item encontrado_
 | >         <p className= | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Falha ao disparar o teste | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Não foi possível alterar o destino | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| Não foi possível criar o destino | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| Não foi possível remover | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| … +1206 linhas — lista completa em `context.json` | |
+| … +1209 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
