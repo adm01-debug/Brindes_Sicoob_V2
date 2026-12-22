@@ -13722,6 +13722,7 @@
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/cleanup-notifications/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/structured-logger.ts"

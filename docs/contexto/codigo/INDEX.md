@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5fe58b5268a9bc3c08d42db80073c30003098a95` (2026-12-22T06:11:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `70446853d379a77f6425321f3f9177b048588109` (2026-12-22T09:49:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6196 |
 | arquivos_codigo | 3841 |
-| linhas_codigo | 592440 |
+| linhas_codigo | 592452 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -540,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44588 nós · 75867 arestas · 3009 comunidades · grafo do commit `5fe58b52`
-- comunidades maiores: ref_lib (829), ref_components (582), schema-baseline.sql (478), lucide-react (463), ref_integrations (449), @tanstack/react-query (374), react (317), ref_node_fs (286), structured-logger.ts (259), react-router-dom (242), ref_contexts (221), ref_pages (212)
+- 44587 nós · 75870 arestas · 3053 comunidades · grafo do commit `70446853`
+- comunidades maiores: ref_lib (800), ref_components (550), schema-baseline.sql (478), @tanstack/react-query (396), lucide-react (301), ref_node_fs (289), react (253), getCorsHeaders (246), react-router-dom (240), ref_integrations (230), sonner (228), ref_contexts (219)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -793,6 +793,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `7044685` fix(edge): cleanup-notifications deixa de responder CORS com curinga (EDG-39) (#1164)
 - 2026-12-22 `5fe58b5` docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)
 - 2026-12-22 `d344ea5` chore(crm): remove o adaptador legado do Bitrix do front (F0 da substituição) (#1161)
 - 2026-12-22 `cb311af` fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)
@@ -807,7 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `855d0d7` docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)
 - 2026-12-22 `1c7b841` docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)
 - 2026-12-22 `ec12b23` chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)
-- 2026-12-22 `e23992f` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

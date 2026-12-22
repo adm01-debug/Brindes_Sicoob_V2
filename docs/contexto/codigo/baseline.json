@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5fe58b5268a9bc3c08d42db80073c30003098a95",
+  "commit": "70446853d379a77f6425321f3f9177b048588109",
   "branch": "main",
-  "data_commit": "2026-12-22T06:11:47-03:00",
+  "data_commit": "2026-12-22T09:49:25Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7044685",
+    "data": "2026-12-22",
+    "assunto": "fix(edge): cleanup-notifications deixa de responder CORS com curinga (EDG-39) (#1164)"
+   },
    {
     "sha": "5fe58b5",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "80c1667",
     "data": "2026-12-21",
     "assunto": "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)"
-   },
-   {
-    "sha": "9044bda",
-    "data": "2026-12-21",
-    "assunto": "fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 374,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -262,10 +262,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 8
    },
@@ -276,6 +272,10 @@
    {
     "arquivo": "docs/EDGE_FUNCTIONS.md",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6196,
   "arquivos_codigo": 3841,
-  "linhas_codigo": 592440,
+  "linhas_codigo": 592452,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -900,7 +900,7 @@
   },
   "supabase/functions": {
    "arquivos": 270,
-   "linhas": 45155
+   "linhas": 45153
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 49,
-   "linhas": 4395
+   "linhas": 4409
   },
   "tests/fixtures": {
    "arquivos": 1,

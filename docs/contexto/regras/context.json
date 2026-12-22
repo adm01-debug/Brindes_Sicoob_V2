@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5fe58b5268a9bc3c08d42db80073c30003098a95",
+  "sha": "70446853d379a77f6425321f3f9177b048588109",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 09:19 UTC",
+  "generated_at": "2026-12-22 10:31 UTC",
   "files_total": 6199,
   "code_files": 4650,
-  "code_lines": 675606
+  "code_lines": 675618
  },
  "version": "1.3.2",
- "facts_hash": "bb9630c7162977b1",
+ "facts_hash": "1f5f845871a3cc24",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77233,7 +77233,7 @@
   {
    "module": "supabase/functions",
    "files": 270,
-   "lines": 45155,
+   "lines": 45153,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77622,7 +77622,7 @@
   {
    "module": "tests",
    "files": 1062,
-   "lines": 126949,
+   "lines": 126963,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -147255,6 +147255,14 @@
    {
     "file": "tests/edge-functions/cors.test.ts",
     "name": "mantém os previews do próprio projeto aceitos: %s"
+   },
+   {
+    "file": "tests/edge-functions/cors.test.ts",
+    "name": "cleanup-notifications: fim do curinga CORS (EDG-39)"
+   },
+   {
+    "file": "tests/edge-functions/cors.test.ts",
+    "name": "usa getCorsHeaders(req) e não traz Access-Control-Allow-Origin: *"
    },
    {
     "file": "tests/edge-functions/credencial-placeholder.test.ts",
@@ -277622,7 +277630,7 @@
   },
   "supabase/functions/cleanup-notifications/index.ts": {
    "path": "supabase/functions/cleanup-notifications/index.ts",
-   "lines": 69,
+   "lines": 67,
    "rpc": [
     "cleanup_old_notifications"
    ],
@@ -297338,13 +297346,15 @@
   },
   "tests/edge-functions/cors.test.ts": {
    "path": "tests/edge-functions/cors.test.ts",
-   "lines": 42,
+   "lines": 56,
    "is_test": true,
    "tests": [
     "allowlist CORS das Edge Functions",
     "aceita a origem Vercel do próprio portal: %s",
     "não abre a allowlist para origens externas: %s",
-    "mantém os previews do próprio projeto aceitos: %s"
+    "mantém os previews do próprio projeto aceitos: %s",
+    "cleanup-notifications: fim do curinga CORS (EDG-39)",
+    "usa getCorsHeaders(req) e não traz Access-Control-Allow-Origin: *"
    ]
   },
   "tests/edge-functions/credencial-placeholder.test.ts": {
@@ -310804,10 +310814,21 @@
   }
  },
  "git": {
-  "sha": "5fe58b5268a9bc3c08d42db80073c30003098a95",
+  "sha": "70446853d379a77f6425321f3f9177b048588109",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7044685",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(edge): cleanup-notifications deixa de responder CORS com curinga (EDG-39) (#1164)",
+    "files": [
+     "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
+     "supabase/functions/cleanup-notifications/index.ts",
+     "tests/edge-functions/cors.test.ts"
+    ]
+   },
    {
     "sha": "5fe58b5",
     "date": "2026-12-22",
@@ -311338,19 +311359,6 @@
      "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
      "tests/migrations/save-quote-atomic-preserva-campanha.test.ts"
     ]
-   },
-   {
-    "sha": "ce24a25",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(quotes): mostrar no resumo o frete que ja entra no total (#1134)",
-    "files": [
-     "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
-     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-     "src/hooks/quotes/quoteHelpers.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -311415,23 +311423,23 @@
     2
    ],
    [
+    "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
+    1
+   ],
+   [
+    "supabase/functions/cleanup-notifications/index.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/cors.test.ts",
+    1
+   ],
+   [
     "docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md",
     1
    ],
    [
     "src/types/crm.ts",
-    1
-   ],
-   [
-    "tests/lib/client-export.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/crm-db-bridge/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
     1
    ]
   ]

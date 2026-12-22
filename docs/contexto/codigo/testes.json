@@ -5274,11 +5274,11 @@
   {
    "arquivo": "tests/edge-functions/cors.test.ts",
    "tipo": "unit",
-   "linhas": 42,
+   "linhas": 56,
    "testa": [
     "supabase/functions/_shared/cors.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "tests/edge-functions/credencial-placeholder.test.ts",

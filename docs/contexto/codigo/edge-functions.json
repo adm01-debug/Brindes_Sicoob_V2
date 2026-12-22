@@ -430,7 +430,7 @@
    "nome": "cleanup-notifications",
    "entrada": "supabase/functions/cleanup-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 69,
+   "linhas": 67,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -448,6 +448,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "cors.ts",
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
     "structured-logger.ts"
