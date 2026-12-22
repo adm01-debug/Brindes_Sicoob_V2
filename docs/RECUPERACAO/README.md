@@ -208,6 +208,77 @@ Saíram desta lista por terem PR aberta ou mergeada: métricas do Gestor de Comp
 mergeada, #333), trava otimista e fila única do Kit Builder (#327, #334, #341), auditoria da
 PR #105 (#336) e contrato de runtime das edge functions (#335).
 
+## Recuperações de dezembro/2026 (registro)
+
+| PR | estado | o que recupera |
+|---|---|---|
+| #1121 | mergeada | aviso ao fechar/recarregar a aba com trabalho pendente (`NavigationBlockerBridge`, item P1 do veredito de arquivos) |
+| #1124 | mergeada | veredito dos arquivos apagados e criados por PRs fechadas |
+| #1125 | mergeada | tela do orçamento sem esqueleto eterno (`isLoadingQuote`/erro/retry) |
+| #1127 | mergeada | somente leitura do orçamento passa a barrar o teclado (`<fieldset disabled>`) |
+| #1130 | mergeada | lista de clientes corrige página fora de faixa |
+| #1138 | mergeada | CRM nativo substitui o Bitrix24 (PLC-42) |
+| #1142 | mergeada | 5 parciais de front, edge e docs (`PLB-04` custo total do comparador, `FE-030` selo "Mais vendido" por `is_bestseller`, `PLA-T095` rate limit das edges do catálogo, `FE-140` telemetria de busca) + o veredito das 11 PRs fechadas sem registro (`veredito-11-prs-ci-docs-2026-12-18.md`) |
+| #1143 | aberta (DDL) | SIC-054 (aval da Singular fora do próprio PA) e PLA-T056 (verba mensal do PA no servidor) |
+| #1145 | aberta | finaliza os 10 `PERDIDO_UTIL` ainda em aberto no veredito de arquivos |
+| #1139 | aberta (CI) | registro do simulador `scripts/qa/simular-cotas-ia.py` no job `transacoes` (depende da #1145) |
+| #1140 | fechada (resgatada pela #1151) | PLC-43: remove colunas legadas do Bitrix24 de `quotes` |
+| #1144 | mergeada | corrige o contrato de idempotência do apply (volta a esperar 16 índices cobertos) |
+| #1148 | aberta (DDL + CI) | resgata a PR #1105: 35 commits (QA-51, VAR-102, VAR-159, VAR-162, VAR-185, FE-499, trim-canvas da assinatura, métricas do webhook-dispatcher) adaptados ao CRM nativo — a fila de reenvio agora usa `sync_quote_to_crm`, a edge `sync-quote-bitrix` não volta; revisada em 21/12: `mcp_api_keys` declarada no manifesto Realtime (VAR-162) e o spec `03-quote-blocked` volta a `fixme` (o gate público não monta o seletor) |
+| #1149 | aberta (DDL) | resgata a PR #1132: `auth.uid()` por linha nas policies de `sicoob_order_comments` e `art_file_attachments` (migration + teste estático, 7 casos passando) |
+| #1150 | aberta (deps) | atualiza `jsdom` de 20.0.3 para 31.3.0 e fecha o CVE high do `parse5` (GHSA-wp8c-jm64-5g84) que derrubava o security gate herdado da `main` (`npm run check:npm-audit`); 276 arquivos / 2512 testes passando |
+| #1151 | aberta (DDL) | resgata a PLC-43 da #1140 com a correção que faltava no simulador: `guard_quote_governance_write` passa a ler a reescrita vigente (sem as colunas `bitrix_*`) em vez da migration antiga — `simular-salvamento-orcamento-atomico.py` aprovado e os 5 simuladores seguintes exit=0 |
+
+Vereditos sem trabalho pendente na `main`:
+
+- `edg41` — incorporada em `supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql` (#576).
+- `tests/pages/QuoteBuilderPage.behavior.test.tsx` — coberto na `main` por `tests/pages/quote-builder-rascunho-completo.test.ts` e `tests/pages/quote-builder-somente-leitura.test.tsx`.
+- `tests/pages/ClientsPage.pagination.test.tsx` — coberto na `main` por `tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx` (clamp de `pageIndex` em `src/pages/ClientsPage.tsx:434-444`).
+### Branches pendentes reauditadas em 21/12/2026
+
+Reauditoria de tudo que restava fora da `main` (24 refs além de `main`/`contexto`). Método:
+`merge-base` de cada branch com a `main`, lista de arquivos alterados nesse intervalo e comparação
+**blob a blob** (`git rev-parse <ref>:<arquivo>` dos dois lados). Onde os arquivos próprios da branch
+(migration, teste, cenário, doc, tela) existem na `main` com o **mesmo blob**, a branch está coberta:
+o `DIFERE` que sobra vem só de arquivos compartilhados em que a `main` está **à frente**
+(`apply-sicoob-migrations.mjs` com mais entradas na allowlist, `types.ts`, `package.json`,
+`automation.config.json`, `run-sicoob-scenarios.mjs`, `simular-aprovacao-publica.py`,
+`docs/regras-orcamento.md`, `verba-lifecycle.json`, `quoteTypes.ts`, `QuoteViewPage.tsx`).
+
+Resultado: **23 branches (22 vereditos; a linha `db12` cobre 2 branches) não têm nada a recuperar** e foram apagadas em 21/12/2026, cada uma com tag
+`arquivo/20261221/<branch-com-hifens>` já enviada ao GitHub apontando para o commit da branch
+(conferido: commit da tag = `git rev-parse origin/<branch>` antes do delete).
+
+| Branch (apagada) | veredito | prova por conteúdo |
+|---|---|---|
+| `computador_local` | coberta | 0 arquivos vs `merge-base`; a ref só apontava para commit já contido na `main` |
+| `claude_pink/funny-fermat-yt5lnx` | coberta | 0 commits próprios (`merge-base` = ponta da branch) |
+| `claude/docs-veredito-11-prs-ci-docs-261218-0826` | coberta | 0 arquivos vs `merge-base`; entregue pela #1142 (`docs/RECUPERACAO/veredito-11-prs-ci-docs-2026-12-18.md`) |
+| `claude/feat-telemetria-de-busca-no-catalogo-261218-0915` | coberta | 0 arquivos vs `merge-base`; FE-140 recuperado pela #1142 |
+| `claude/fix-custo-total-do-comparador-261218-0900` | coberta | 0 arquivos vs `merge-base`; PLB-04 recuperado pela #1142 |
+| `claude/fix-rate-limit-nas-edges-do-catalogo-261218-1130` | coberta | 0 arquivos vs `merge-base`; PLA-T095 recuperado pela #1142 |
+| `claude/fix-selo-mais-vendido-fabricado-261218-0850` | coberta | 0 arquivos vs `merge-base`; FE-030 recuperado pela #1142 |
+| `claude/fix-mojibake-comparison-price-watcher-261210-1055` | coberta | `diff` vs `merge-base` = 0 arquivos (o fix + o revert da branch se anulam); correção final veio pela #860 |
+| `claude/arquivo-edg41-cron-auditorias-ja-incorporado-261218-0001` | coberta | migration idêntica (`git diff` vazio) a `supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql` da `main`, renomeada para não colidir de versão com `20261201230000_pin_search_path_helpers_notificacao.sql`; cenário, teste, `verify-supabase-functions-published.mjs` e workflow da branch são versões **anteriores** dos da `main` (main com +11/+61/+113/+129 linhas) |
+| `claude/feat-db12-rotacao-evidencia-consolidada-18122400` e `claude/feat-db12-sic006-rotacao-evidencia-261215-1000` | cobertas | 11 de 15 arquivos com blob idêntico na `main` (migration `20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql`, teste, `useQuoteEvidence.ts`, `AdminEvidenciaAprovacaoPage.tsx`, `route-matrix.ts`, `admin.ts`, `SidebarReorganized.tsx`, docs); os 4 restantes (`types.ts`, allowlist, `apply-sicoob-migrations.mjs`, `indice-lacunas.csv`) são a versão anterior da `main` (ex.: `types.ts` da branch ainda tem `bitrix_clients`, removido pela #1138) |
+| `claude/fix-a05-delegacao-leitura-pedido-261219-0010` | coberta | migration `20261218160000_a05_delegacao_leitura_pedido.sql` e cenário com blob idêntico; só `apply-sicoob-migrations.mjs` difere (main à frente) |
+| `claude/fix-a07-reset-senha-insert-anon-261219-1045` | coberta | migration `20261218190000_a07_reset_senha_insert_anon.sql` e cenário idênticos; allowlist main à frente |
+| `claude/fix-aud10-06-storage-personalization-261219-0120` | coberta | migration `20261218180000_aud10_06_storage_personalization_upload.sql` e cenário idênticos; allowlist main à frente |
+| `claude/fix-aud10-09-competencia-fuso-261218-1600` | coberta | migration `20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql` e `simular-verba-lifecycle.py` idênticos; `verba-lifecycle.json` da branch é o resultado anterior (sha `0ffd8e2a8`, 12:41) — main está à frente |
+| `claude/fix-db25-realtime-consolidada-18122200` | coberta | 8 de 12 arquivos com blob idêntico (2 migrations `20261213050000/20261213060000`, `check-realtime-coverage.mjs`, `realtime-publication.json`, `HardeningHealthCard.tsx`, 3 testes, doc); `package.json`, `automation.config.json`, `run-sicoob-scenarios.mjs` e allowlist são versões anteriores da `main` (ex.: branch sem `qa-transacoes-var020-vinculo-ativo` e com `@elevenlabs/react ^1.26.1`) |
+| `claude/fix-db25-realtime-quote-items-261215-1330` | coberta | 9 de 11 arquivos idênticos; `automation.config.json` e allowlist são versões anteriores da `main` |
+| `claude/fix-f01-verba-move-order-261219-0040` | coberta | migration `20261218170000_f01_verba_move_order_sem_cliente.sql` e cenário idênticos; allowlist main à frente |
+| `claude/fix-novo12-generate-secure-token-261218-1500` | coberta | migration `20261218130000_fix_generate_secure_token_extensions.sql` e fixture SQL idênticos; `simular-aprovacao-publica.py` da branch é a versão anterior ao CRM nativo (espera `record_quote_bitrix_sync`) e allowlist anterior |
+| `claude/fix-plb10-tributos-salvamento-18121800` | coberta | migration `20261218200000_plb10_tributos_no_salvamento_atomico.sql` idêntica; `docs/regras-orcamento.md` e cenário da main têm **mais** (parágrafo SIC-026 da alçada do PA; `EXCEPTION WHEN duplicate_object` no cenário); allowlist anterior |
+| `claude/fix-sic054-aprovacao-singular-servidor-261218-1700` | coberta | migration `20261218150000_sic054_aprovacao_singular_servidor.sql`, cenário e `QuoteSingularRequestButton.tsx` idênticos; `quoteTypes.ts` e `QuoteViewPage.tsx` da branch são anteriores ao CRM nativo (#1138: ainda usam `handleSyncBitrix`, `QuoteCrmBadge`, `quote.bitrix_quote_id` e não têm `campaign_id`); allowlist anterior |
+| `copilot/audit-db25-realtime-261215-1320` | obsoleta | só altera `run-sicoob-scenarios.mjs` (chamada dupla); a `main` tem `limparAnteriores()` + `garantirPapeisDoCluster()` |
+| `copilot/fix-contrato-newsletter-adm03-261214-1630` | coberta | só altera `apply-sicoob-migrations.mjs`; a policy renomeada `sicoob_anon_newsletter_insert` (com o sha256 novo) já está na `main` |
+
+As branches que **continuam de pé** são só as que têm PR aberta (#1139, #1141, #1143, #1145, #1146,
+#1147, #1148, #1149, #1150, #1151), as fontes de PR aberta que ainda não mergearam
+(`claude/fix-aval-da-singular-…` e `claude/fix-verba-mensal-…` → #1143; `claude/fix-escopo-de-pedido-…`
+→ #1149), `chore/resgate-bd-docker-20261221` (#1141), `automation/inventario-estado`, `dependabot/…`
+e `contexto` (que não se apaga).
 ## Quando uma branch pode ser apagada
 
 Só quando **todos** os itens que a citam neste documento estiverem com PR **mergeada**, ou
