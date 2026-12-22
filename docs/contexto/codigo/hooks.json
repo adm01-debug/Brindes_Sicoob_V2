@@ -3804,13 +3804,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 29,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/components/dashboard/QuickActionsPanel.tsx",
     "src/components/quotes/OneClickReorderQuote.tsx",
     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
     "src/components/quotes/QuoteBulkActionsToolbar.tsx",
-    "src/components/quotes/QuoteCrmBadge.tsx",
     "src/components/quotes/QuoteKanbanBoard.tsx",
     "src/components/quotes/QuoteListCellRenderer.tsx",
     "src/components/quotes/QuoteMetricsDashboard.tsx",

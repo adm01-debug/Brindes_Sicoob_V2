@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5752897608b6136b255f4a94197a34ccef98ae5b",
+  "commit": "2dc1c20554143df01b4dc8a927c62fad63ba26ac",
   "branch": "main",
-  "data_commit": "2026-12-22T14:51:10-03:00",
+  "data_commit": "2026-12-22T18:45:51Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2dc1c20",
+    "data": "2026-12-22",
+    "assunto": "fix(db): resgata PLC-43 (remove colunas bitrix de quotes) com o guard vigente no simulador (#1151)"
+   },
    {
     "sha": "5752897",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "2471ab5",
     "data": "2026-12-22",
     "assunto": "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)"
-   },
-   {
-    "sha": "855d0d7",
-    "data": "2026-12-22",
-    "assunto": "docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)"
    }
   ],
-  "arquivos_mudados_7d": 390,
+  "arquivos_mudados_7d": 397,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 106
+    "mudancas": 105
    },
    {
     "pasta": "src/pages/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 93
+    "mudancas": 94
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -180,12 +180,12 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/components/sicoob",
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 42
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 41
+    "pasta": "src/components/sicoob",
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/sicoob",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -226,6 +226,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 11
    },
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/QuoteViewPage.tsx",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6204,
+  "arquivos_total": 6205,
   "arquivos_codigo": 3847,
-  "linhas_codigo": 593050,
+  "linhas_codigo": 593086,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -325,8 +325,8 @@
   "componentes": 1258,
   "hooks": 445,
   "edge_functions": 113,
-  "tabelas": 320,
-  "migrations": 750,
+  "tabelas": 321,
+  "migrations": 751,
   "cron_jobs": 57,
   "testes": 1338,
   "workflows": 23,
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5667
+   "linhas": 5671
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -740,7 +740,7 @@
   },
   "scripts/qa": {
    "arquivos": 59,
-   "linhas": 13306
+   "linhas": 13355
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182939
+   "linhas": 182936
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 355,
-   "linhas": 54105
+   "linhas": 54101
   },
   "src/integrations": {
    "arquivos": 3,
@@ -892,7 +892,7 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 3977
+   "linhas": 3973
   },
   "src/utils": {
    "arquivos": 34,
@@ -940,7 +940,7 @@
   },
   "tests/components": {
    "arquivos": 266,
-   "linhas": 39621
+   "linhas": 39615
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2675
+   "linhas": 2679
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

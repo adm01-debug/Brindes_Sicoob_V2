@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 750,
+ "migrations": 751,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2545,6 +2545,19 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261118130400_pin_custom_kit_atomically.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "_backup_quotes_bitrix_legado_20261221": {
+   "colunas": {},
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -30604,48 +30617,6 @@
      "default": "NULL",
      "ref": null
     },
-    "bitrix_deal_id": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "bitrix_quote_id": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "bitrix_sync_attempts": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "bitrix_sync_last_error": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "bitrix_sync_next_retry_at": {
-     "tipo": "timestamptz",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "bitrix_sync_status": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": "'pending'",
-     "ref": null
-    },
     "campaign_id": {
      "tipo": "uuid",
      "nn": false,
@@ -30961,20 +30932,6 @@
      "default": "NULL",
      "ref": null
     },
-    "synced_at": {
-     "tipo": "timestamp with time zone",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_to_bitrix": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "false",
-     "ref": null
-    },
     "tags": {
      "tipo": "text[]",
      "nn": false,
@@ -31120,11 +31077,6 @@
     {
      "nome": "idx_quotes_bitrix_deal_id",
      "colunas": "bitrix_deal_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_quotes_bitrix_quote_id",
-     "colunas": "bitrix_quote_id",
      "unico": false
     },
     {
@@ -31327,13 +31279,14 @@
    },
    "drift": {
     "so_na_migration": [
-     "bitrix_sync_status",
-     "bitrix_sync_attempts",
-     "bitrix_sync_last_error",
-     "bitrix_sync_next_retry_at",
      "campaign_id"
     ],
-    "so_no_types": []
+    "so_no_types": [
+     "bitrix_deal_id",
+     "bitrix_quote_id",
+     "synced_at",
+     "synced_to_bitrix"
+    ]
    },
    "usada_no_front": 21,
    "usada_em_edges": [

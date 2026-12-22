@@ -1315,7 +1315,7 @@
   {
    "arquivo": "scripts/qa/simular-aprovacao-publica.py",
    "tipo": "qa",
-   "linhas": 751,
+   "linhas": 758,
    "testa": [],
    "casos": 0
   },
@@ -1357,7 +1357,7 @@
   {
    "arquivo": "scripts/qa/simular-conversao-pedido-sicoob.py",
    "tipo": "qa",
-   "linhas": 423,
+   "linhas": 444,
    "testa": [],
    "casos": 0
   },
@@ -1553,7 +1553,7 @@
   {
    "arquivo": "scripts/qa/simular-salvamento-orcamento-atomico.py",
    "tipo": "qa",
-   "linhas": 405,
+   "linhas": 426,
    "testa": [],
    "casos": 0
   },
@@ -4552,11 +4552,11 @@
   {
    "arquivo": "tests/components/quotes/QuoteCrmBadge.test.tsx",
    "tipo": "unit",
-   "linhas": 28,
+   "linhas": 22,
    "testa": [
     "src/components/quotes/QuoteCrmBadge.tsx"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "tests/components/quotes/QuoteDiscountApprovalActions.test.tsx",

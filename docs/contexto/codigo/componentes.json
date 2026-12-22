@@ -13509,7 +13509,7 @@
     "QuoteCrmBadge"
    ],
    "export_default": null,
-   "linhas": 25,
+   "linhas": 22,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],

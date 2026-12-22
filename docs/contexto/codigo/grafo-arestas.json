@@ -7036,8 +7036,7 @@
    "src/hooks/useTransactionalEmail.ts"
   ],
   "src/components/quotes/QuoteCrmBadge.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/hooks/quotes/useQuotes.ts"
+   "src/components/ui/badge.tsx"
   ],
   "src/components/quotes/QuoteDiscountApprovalActions.tsx": [
    "src/components/ui/button.tsx",

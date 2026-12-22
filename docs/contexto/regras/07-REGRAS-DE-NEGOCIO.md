@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5752897608` · branch `main` · 2026-12-22 18:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2dc1c20554` · branch `main` · 2026-12-22 18:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6339,7 +6339,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9411 testes em 1099 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9410 testes em 1099 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -7052,7 +7052,7 @@ _nenhum item encontrado_
 | em duas abas tem a mesma chave, e o descarte de uma não pode apagar o | `src/components/quotes/QuoteAutoSave.tsx` |
 | * QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
 | * Estado visual dos avisos de desconto/margem, isolado do JSX. */ | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
-| * Id do negócio em `crm_deals` (fonte nativa do vínculo, criado por `sync_quote_to_crm`). */ | `src/components/quotes/QuoteCrmBadge.tsx` |
+| * Id do negócio em `crm_deals` (fonte única do vínculo, criado por `sync_quote_to_crm`). */ | `src/components/quotes/QuoteCrmBadge.tsx` |
 | * Quem tem alcada para responder a solicitacao de desconto na propria tela do orcamento. | `src/components/quotes/QuoteDiscountApprovalActions.tsx` |
 | * Botoes Aprovar/Reprovar do desconto acima da alcada, na tela do orcamento. | `src/components/quotes/QuoteDiscountApprovalActions.tsx` |
 | A permissão de aprovar/rejeitar é decidida no banco (RPC | `src/components/quotes/QuoteItemArtVersionsPanel.tsx` |
