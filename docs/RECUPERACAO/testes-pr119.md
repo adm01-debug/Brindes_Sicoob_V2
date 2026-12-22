@@ -150,3 +150,39 @@ cenário cobra — não depende de a falha estar acontecendo hoje para valer a p
 | `tests/pages/GestorCompras.metrics.test.ts` | import ausente | @/lib/orders/purchasing-sla |
 | `tests/pages/kit-builder/useKitProductParam.test.ts` | import ausente | @/pages/kit-builder/useKitProductParam |
 | `tests/stores/useNavigationGuardStore.test.ts` | import ausente | @/stores/useNavigationGuardStore |
+
+## 22/12/2026 — simuladores recuperados
+
+Os 7 simuladores `.py` que a tabela acima marcou como "não executáveis neste ambiente" foram
+executados agora contra `supabase/postgres:17.12.0.012` descartável, com as migrations
+recuperadas da própria PR #119 (`20261118130000` a `20261118130400`):
+
+| simulador | resultado | o que mudou para rodar na `main` |
+|---|---|---|
+| `simular-access-log-marketing-acl.py` | 13/13 | carimbo da migration (`20261018131850` → `20261118130300`) |
+| `simular-kit-fixado-atomico.py` | 8/8 | carimbo (`20261016193000` → `20261118130400`) |
+| `simular-realtime-negocio.py` | 7/7 | carimbo (`20261016190000` → `20261118130100`) |
+| `simular-views-notifications-hardening.py` | 4/4 | carimbo (`20261016201500` → `20261118130200`) |
+| `simular-storage-acl-hardening.py` | 21/21 | carimbo (`20261016180000` → `20261118130000`) + 2 casos adaptados (abaixo) |
+| `simular-search-analytics-legado.py` | 17/17 | nada: as migrations que ele usa já estão na `main` com os carimbos originais |
+| `supabase_postgres_container.py` e `test_supabase_postgres_container.py` | descartados | duplicavam `scripts/qa/postgres_ready.py`, que a `main` já tem com backoff, espelho de registry e `SICOOB_QA_PG_IMAGES` |
+
+**O que adaptar no de storage.** Os casos `delete_proposals_equivale_select` e
+`dono_exclui_proposta` descreviam o contrato antigo — DELETE de `proposals` igual ao SELECT,
+com ramo `owner`. A `main` estreitou esse DELETE em
+`20261106200300_restrict_proposals_delete_scope.sql`: o DELETE cobre `quotes/<uuid>` via
+`seller_id`/`can_manage_quote_scope` e **não** tem `owner`. Recuperar o predicado antigo
+devolveria a quem subiu o PDF o poder de apagá-lo depois de perder o escopo do orçamento —
+regressão. Os dois casos passaram a afirmar o contrato vigente
+(`delete_proposals_restrito_ao_escopo_do_orcamento` e `dono_nao_exclui_proposta_fora_do_orcamento`).
+
+Ficaram **fora do CI nesta PR**: ligar os seis exige uma linha em `.github/workflows/sicoob-ci.yml`
+(lista do job `transacoes`), arquivo já tocado pelas PRs abertas #1148 e #1105 e sujeito à regra 8
+(workflow é do dono). O job `transacoes` leva ~3 min hoje (run `50903275645`) e sobe Postgres
+descartável com `postgres_ready`, então incluir os seis na mesma lista não exige passo novo nem
+imagem nova — quando o workflow destravar, é uma PR de uma linha por simulador.
+
+**Veredito:** a suíte da PR #119 está encerrada. Não sobra nada dela para a `main` — os testes
+que ainda falhariam dependem da implementação da própria PR (lacunas medidas em
+[`capacidades.md`](capacidades.md)), e os cenários `.mjs` que sobraram têm o contrato coberto
+por `scripts/check-critical-test-skip-budget.mjs` e pelos cenários da `main`.
