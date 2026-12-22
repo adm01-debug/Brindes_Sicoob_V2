@@ -1,53 +1,56 @@
--- DB-26 — Log de acesso a dados sensíveis (LGPD).
+-- DB-26 — Log de acesso a dados pessoais (LGPD art. 37).
 --
 -- Achado: nenhuma consulta a dado pessoal de cooperado deixava rastro. Numa
 -- fiscalização da ANPD não havia como responder "quem consultou o CPF/contato
 -- de quem". `audit_log` (20260916190000) registra alteração, não leitura, e é
--- escrita pelo cliente — não serve como prova de acesso.
+-- escrito pelo cliente — não serve como prova de acesso.
 --
--- Aqui o registro é feito no servidor: RPC `registrar_acesso_dado_pessoal`
--- grava com `auth.uid()` capturado no próprio banco (o cliente não escolhe o
--- autor), e a leitura fica restrita a admin/dev (o encarregado/DPO hoje é
--- atendido por esses papéis — não existe papel `dpo` no enum app_role).
+-- A tabela `sensitive_access_logs` já existia (20260503210856) e estava órfã:
+-- nenhuma policy de INSERT, nenhum REVOKE e nenhuma trigger. Resultado: qualquer
+-- usuário logado podia inserir linha forjando autor, e nada era gravado de fato.
+-- Esta migration reusa a tabela (sem duplicar), acrescenta o que faltava para
+-- prestar contas (finalidade do acesso, e-mail e user-agent) e fecha a escrita
+-- para que o autor venha SEMPRE de auth.uid() no servidor.
 
-CREATE TABLE IF NOT EXISTS public.lgpd_acesso_dado_pessoal (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid REFERENCES auth.users(id) ON DELETE SET NULL,
-  user_email text,
-  recurso text NOT NULL CHECK (length(btrim(recurso)) BETWEEN 1 AND 120),
-  registro_id text,
-  campos text[] NOT NULL DEFAULT '{}',
-  finalidade text NOT NULL DEFAULT 'operacao'
-    CHECK (finalidade IN ('operacao', 'suporte', 'auditoria', 'exportacao')),
-  ip_address text,
-  user_agent text,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
+ALTER TABLE public.sensitive_access_logs
+  ADD COLUMN IF NOT EXISTS user_email text,
+  ADD COLUMN IF NOT EXISTS user_agent text,
+  ADD COLUMN IF NOT EXISTS purpose text NOT NULL DEFAULT 'operacao';
 
-CREATE INDEX IF NOT EXISTS idx_lgpd_acesso_created_at
-  ON public.lgpd_acesso_dado_pessoal (created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_lgpd_acesso_recurso
-  ON public.lgpd_acesso_dado_pessoal (recurso, created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_lgpd_acesso_user
-  ON public.lgpd_acesso_dado_pessoal (user_id, created_at DESC);
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint WHERE conname = 'sensitive_access_logs_purpose_check'
+  ) THEN
+    ALTER TABLE public.sensitive_access_logs
+      ADD CONSTRAINT sensitive_access_logs_purpose_check
+      CHECK (purpose IN ('operacao', 'suporte', 'auditoria', 'exportacao'));
+  END IF;
+END $$;
 
-ALTER TABLE public.lgpd_acesso_dado_pessoal ENABLE ROW LEVEL SECURITY;
+CREATE INDEX IF NOT EXISTS idx_sensitive_access_logs_access_time
+  ON public.sensitive_access_logs (access_time DESC);
+CREATE INDEX IF NOT EXISTS idx_sensitive_access_logs_table_time
+  ON public.sensitive_access_logs (table_name, access_time DESC);
+CREATE INDEX IF NOT EXISTS idx_sensitive_access_logs_user_time
+  ON public.sensitive_access_logs (user_id, access_time DESC);
 
--- Sem policy de INSERT para `authenticated`: o único caminho de escrita é a
--- RPC SECURITY DEFINER abaixo. Isso impede forjar autor ou apagar rastro.
-DROP POLICY IF EXISTS lgpd_acesso_leitura_auditor ON public.lgpd_acesso_dado_pessoal;
-CREATE POLICY lgpd_acesso_leitura_auditor ON public.lgpd_acesso_dado_pessoal
+-- Trilha de auditoria é append-only: nada de reescrever nem apagar o registro.
+REVOKE ALL ON public.sensitive_access_logs FROM anon, authenticated;
+GRANT SELECT ON public.sensitive_access_logs TO authenticated;
+REVOKE UPDATE, DELETE, TRUNCATE ON public.sensitive_access_logs FROM anon, authenticated;
+
+-- Sem policy de INSERT: o único caminho de escrita é a RPC SECURITY DEFINER
+-- abaixo. Isso impede forjar autor ou apagar rastro.
+DROP POLICY IF EXISTS sensitive_access_logs_leitura_auditor ON public.sensitive_access_logs;
+CREATE POLICY sensitive_access_logs_leitura_auditor ON public.sensitive_access_logs
   FOR SELECT TO authenticated
   USING (
     has_role(auth.uid(), 'admin'::app_role)
     OR has_role(auth.uid(), 'dev'::app_role)
   );
 
-REVOKE ALL ON public.lgpd_acesso_dado_pessoal FROM anon, authenticated;
-GRANT SELECT ON public.lgpd_acesso_dado_pessoal TO authenticated;
-REVOKE TRUNCATE, DELETE, UPDATE ON public.lgpd_acesso_dado_pessoal FROM anon, authenticated;
-
--- Consulta de dado pessoal por cooperado: quem pediu e o quê.
+-- Consulta de dado pessoal por cooperado: quem pediu, o quê e para quê.
 CREATE OR REPLACE FUNCTION public.consultar_dado_pessoal(
   _recurso text,
   _registro_id text DEFAULT NULL,
@@ -67,15 +70,19 @@ BEGIN
     RAISE EXCEPTION 'consulta exige usuario autenticado' USING ERRCODE = '28000';
   END IF;
 
+  IF _recurso IS NULL OR length(btrim(_recurso)) = 0 THEN
+    RAISE EXCEPTION 'recurso obrigatorio' USING ERRCODE = '22023';
+  END IF;
+
   SELECT u.email INTO v_email FROM auth.users u WHERE u.id = v_id;
 
-  INSERT INTO public.lgpd_acesso_dado_pessoal
-    (user_id, user_email, recurso, registro_id, campos, finalidade, ip_address, user_agent)
+  INSERT INTO public.sensitive_access_logs
+    (user_id, user_email, table_name, record_id, columns_accessed, purpose, client_ip, user_agent)
   VALUES (
     v_id,
     v_email,
-    left(_recurso, 120),
-    _registro_id,
+    left(btrim(_recurso), 120),
+    CASE WHEN _registro_id ~* '^[0-9a-f-]{36}$' THEN _registro_id::uuid ELSE NULL END,
     COALESCE(_campos, '{}'),
     CASE WHEN _finalidade IN ('operacao','suporte','auditoria','exportacao')
          THEN _finalidade ELSE 'operacao' END,
@@ -90,12 +97,14 @@ $$;
 REVOKE ALL ON FUNCTION public.consultar_dado_pessoal(text, text, text[], text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.consultar_dado_pessoal(text, text, text[], text) TO authenticated;
 
-COMMENT ON TABLE public.lgpd_acesso_dado_pessoal IS
-  'DB-26: trilha de acesso a dado pessoal (LGPD art. 37). Escrita só pela RPC consultar_dado_pessoal.';
+COMMENT ON TABLE public.sensitive_access_logs IS
+  'DB-26: trilha de acesso a dado pessoal (LGPD art. 37). Append-only; escrita só pela RPC consultar_dado_pessoal.';
+COMMENT ON COLUMN public.sensitive_access_logs.purpose IS
+  'DB-26: finalidade declarada do acesso (LGPD art. 37, principio da finalidade).';
 COMMENT ON FUNCTION public.consultar_dado_pessoal(text, text, text[], text) IS
-  'DB-26: registra e autoriza a consulta de dado pessoal; autor vem de auth.uid(), nunca do cliente.';
+  'DB-26: registra a consulta de dado pessoal; autor vem de auth.uid(), nunca do cliente.';
 
--- Relatório do encarregado: agregação por usuário no período, sem expor a lista.
+-- Relatório do encarregado: agregação por usuário/recurso no período.
 CREATE OR REPLACE FUNCTION public.lgpd_resumo_acesso(
   _dias integer DEFAULT 30
 )
@@ -107,11 +116,11 @@ SET search_path = public, pg_temp
 AS $$
   SELECT
     COALESCE(a.user_email, 'desconhecido') AS user_email,
-    a.recurso,
+    a.table_name AS recurso,
     count(*) AS acessos,
-    max(a.created_at) AS ultimo_acesso
-  FROM public.lgpd_acesso_dado_pessoal a
-  WHERE a.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 30), 1))
+    max(a.access_time) AS ultimo_acesso
+  FROM public.sensitive_access_logs a
+  WHERE a.access_time >= now() - make_interval(days => GREATEST(COALESCE(_dias, 30), 1))
   GROUP BY 1, 2
   ORDER BY 3 DESC;
 $$;
