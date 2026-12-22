@@ -182,7 +182,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 176 | ADM-05 | P2 | PARCIAL | Estrutura Sicoob: Singulares, PAs, Parceiros e Centrais |
 | 177 | ADM-06 | P2 | RESOLVIDO | "Promover Agente": rota registrada, botao linka corretamente |
 | 178 | ADM-07 | P2 | RESOLVIDO | Trilha de auditoria administrativa: rota e item de menu existem |
-| 179 | ADM-09 | P2 | NAO_INICIADA | Views `sicoob_budget_audit` e `v_full_scope_grants` sem tela |
+| 179 | ADM-09 | P2 | RESOLVIDA | `sicoob_budget_audit` em `BudgetAuditCard` (GestorAuditPage.tsx:204); `v_full_scope_grants` em `FullScopeGrantsPanel` (AdminSegurancaChavesPage.tsx:67) |
 | 180 | ADM-10 | P2 | RESOLVIDO | Dashboard Executivo e Metas de Vendas ligados ao funil |
 | 181 | ADM-11 | P2 | PARCIAL | Ferramentas prontas agora no menu; falta entrada para validade de precos |
 | 182 | ADM-13 | P2 | PARCIAL | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
@@ -196,7 +196,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 190 | ADM-37 | P3 | RESOLVIDO | ADM-37: botão gera o link público do dossiê via bi-share-dossier |
 | 191 | ADM-44 | P3 | RESOLVIDO | ADM-44: gráfico de Inteligência de Mercado usa dado real, sem série aleatória |
 | 192 | ADM-45 | P2 | RESOLVIDO | ADM-45 — blocos de segmentação/top clientes/oportunidades/tendência já ligados à página |
-| 193 | ADM-46 | P2 | NAO_INICIADA | Exportação de relatórios da Inteligência Comercial não existe |
+| 193 | ADM-46 | P2 | RESOLVIDA | dropdown "Exportar CSV" com 7 relatorios via `useIntelligenceExport` (CommercialIntelligencePage.tsx:126-148) |
 | 194 | ADM-47 | P2 | RESOLVIDO | ADM-47 — risco do produto já usa estado vazio real, não dado sintético |
 | 195 | ADM-49 | P2 | RESOLVIDO | ADM-49 — templates de mockup já salvam e reaplicam a configuração |
 | 196 | ADM-50 | P2 | ORFA | Anexo de arquivo de arte vetorial ao mockup |
@@ -211,7 +211,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
 | 206 | DB-15 | P2 | NAO_INICIADA | Política unificada de soft-delete (lixeira) para entidades de negócio |
 | 207 | DB-16 | P3 | PARCIAL | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
-| 208 | DB-23 | P2 | NAO_INICIADA | Web Push, SMS e WhatsApp |
+| 208 | DB-23 | P2 | RESOLVIDA | edges `send-notification`, `dispatch-notification-queue` e `cleanup-notifications`; web push em `public/sw.js:162` |
 | 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
 | 210 | DB-26 | P2 | NAO_INICIADA | Log de acesso a dados sensíveis (LGPD) |
 | 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
@@ -225,7 +225,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 219 | DOC-08 | P2 | STUB/MOCK | Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa |
 | 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
 | 221 | DOC-12 | P3 | RESOLVIDO | BI não mais mostra dados simulados como reais para cliente sem histórico |
-| 222 | DOC-15 | P2 | NAO_INICIADA | Perfil e configurações do próprio usuário |
+| 222 | DOC-15 | P2 | RESOLVIDA | `MeuPerfilPage.tsx` em `/perfil` e `/seguranca` (`MinhaSegurancaPage.tsx`), no menu do usuario |
 | 223 | DOC-16 | P2 | ORFA | Integração Bitrix24 (sincronização de empresas/negócios) sem interface nem agend |
 | 224 | DOC-18 | P2 | ORFA | Gerador de mockups: templates de posicionamento e upload de arquivo de arte |
 | 225 | DOC-20 | P2 | STUB/MOCK | Cadastros administrativos (produtos, fornecedores, preços de gravação) não grava |
@@ -280,7 +280,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 274 | FE-004 | P3 | RESOLVIDO | Itens de Marketing/QA da sidebar já têm rota registrada (sem 404) |
 | 275 | FE-006 | P3 | RESOLVIDO | Abas de Estrutura SICOOB já têm página dedicada cada (não caem em Cooperativas) |
 | 276 | FE-007 | P2 | STUB/MOCK | Command palette (⌘K) com destinos e ações sem efeito |
-| 277 | FE-008 | P2 | NAO_INICIADA | Central de Ajuda inexistente |
+| 277 | FE-008 | P2 | RESOLVIDA | `HelpCenterPage` roteada em `/ajuda` (src/routes/config/tools.ts:10) |
 | 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
 | 280 | FE-013 | P2 | RESOLVIDA | "Minha conta" / perfil: `src/pages/MeuPerfilPage.tsx` em `/perfil` e `/configuracoes` (App.tsx:124-125) e no menu do usuário (Header.tsx:131); avatar com policy `avatars_own_write` (20261130140000_fe013_avatar_proprio.sql), senha, 2FA e sessoes ativas |
@@ -306,7 +306,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 300 | FE-132 | P2 | STUB/MOCK | Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos |
 | 301 | FE-141 | P3 | RESOLVIDO | Cards Oportunidades e Receita no período já estão na tela |
 | 302 | FE-143 | P3 | RESOLVIDO | Card de meta mensal já está no dashboard do vendedor |
-| 303 | FE-150 | P2 | NAO_INICIADA | Push e sincronização offline do PWA não implementados |
+| 303 | FE-150 | P2 | RESOLVIDA | `public/sw.js` (201 linhas) com fetch offline e push; registro em `src/lib/sw-register.ts` |
 | 304 | FE-151 | P2 | RESOLVIDO | Relatórios agendados sem disparo |
 | 305 | FE-160 | P2 | RESOLVIDO | Login social (Google/SSO) desligado |
 | 306 | FE-170 | P2 | PARCIAL | PWA não instalável e "Instalar App" leva a 404 |
