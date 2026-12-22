@@ -10,12 +10,18 @@
  * "sem dados" em vez de exibir um n?mero que n?o existe.
  *
  * Uso:
- *   node scripts/ci-health-snapshot.mjs           # grava public/ci-health.json
+ *   node scripts/ci-health-snapshot.mjs           # grava ci-health.json na raiz
  *   node scripts/ci-health-snapshot.mjs --check   # falha se desatualizado
+ *
+ * QA-33: o arquivo nasceu em `public/`, ou seja, era servido junto do site e
+ * qualquer visitante lia cobertura, piso dos gates e estado do pipeline do
+ * produto Sicoob. Passou para a raiz do repositorio, que nao entra no bundle:
+ * a tela `/admin/saude-testes` carrega via `import ?url` (o Vite publica o
+ * arquivo com hash e o painel, que ja e `AdminRoute` + MFA AAL2, busca por ele).
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const SAIDA = "public/ci-health.json";
+const SAIDA = "ci-health.json";
 const BASELINE = "scripts/coverage-baseline.json";
 const SMOKE_DOC = "docs/E2E_SMOKE_COVERAGE.md";
 const COVERAGE_SUMMARY = "coverage/coverage-summary.json";
