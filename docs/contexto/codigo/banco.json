@@ -8035,12 +8035,14 @@
    ],
    "criada_em": "20260108014732_22444765-aa2c-47b2-afb4-f942541d622d.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "crm-db-bridge"
+   ],
    "triggers": [
     "update_company_addresses_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "company_contacts": {
    "colunas": {

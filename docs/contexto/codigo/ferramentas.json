@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3552)",
+   "TypeScript (3553)",
    "Markdown (1023)",
    "SQL (861)",
    "JSON (301)",
@@ -2175,6 +2175,10 @@
    },
    {
     "host": "scanner.test",
+    "arquivos": 1
+   },
+   {
+    "host": "sicoob.com.br",
     "arquivos": 1
    },
    {

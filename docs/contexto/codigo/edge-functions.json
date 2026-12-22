@@ -877,7 +877,7 @@
    "nome": "crm-db-bridge",
    "entrada": "supabase/functions/crm-db-bridge/index.ts",
    "arquivos": 2,
-   "linhas": 1345,
+   "linhas": 1415,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -886,6 +886,7 @@
    ],
    "tabelas": [
     "companies",
+    "company_addresses",
     "contact_emails",
     "contact_phones",
     "contacts",
@@ -919,7 +920,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 9
+   "testes": 10
   },
   {
    "nome": "detect-new-device",

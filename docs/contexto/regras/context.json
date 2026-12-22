@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c24b9c47e125cc50514c6cba6f9d88578d2c528a",
+  "sha": "cb311af0c0072d33125a6f2c1831236426f88758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 08:02 UTC",
-  "files_total": 6197,
-  "code_files": 4649,
-  "code_lines": 675543
+  "generated_at": "2026-12-22 08:56 UTC",
+  "files_total": 6198,
+  "code_files": 4650,
+  "code_lines": 675688
  },
  "version": "1.3.2",
- "facts_hash": "aaee6fc7ce6d896e",
+ "facts_hash": "aec0eff67a6da1ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1840,
+   ".ts": 1841,
    ".tsx": 1707,
    ".sql": 861,
    ".mjs": 190,
@@ -68202,6 +68202,7 @@
     "tables": [
      "bot_detection_log",
      "companies",
+     "company_addresses",
      "contact_emails",
      "contact_phones",
      "contacts",
@@ -77239,8 +77240,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 269,
-   "lines": 45022,
+   "files": 270,
+   "lines": 45155,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77255,6 +77256,7 @@
     "collection_items",
     "collections",
     "companies",
+    "company_addresses",
     "comparison_reactions",
     "connection_test_history",
     "contact_emails",
@@ -77628,7 +77630,7 @@
   {
    "module": "tests",
    "files": 1062,
-   "lines": 126938,
+   "lines": 126950,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78173,6 +78175,11 @@
      "supabase/functions/crm-db-bridge/index.ts",
      "supabase/functions/expert-chat/index.ts",
      "supabase/functions/seasonal-peak-reminders/index.ts"
+    ]
+   },
+   "company_addresses": {
+    "select": [
+     "supabase/functions/crm-db-bridge/index.ts"
     ]
    },
    "comparison_reactions": {
@@ -80918,6 +80925,11 @@
     "ramo_atividade",
     "razao_social",
     "title"
+   ],
+   "company_addresses": [
+    "cidade",
+    "company_id",
+    "estado"
    ],
    "comparison_reactions": [
     "comparison_id",
@@ -84911,7 +84923,6 @@
    "color_groups",
    "color_nuances",
    "color_variations",
-   "company_addresses",
    "company_contacts",
    "entity_versions",
    "feature_flags",
@@ -112580,6 +112591,11 @@
    },
    {
     "file": "supabase/functions/crm-db-bridge/index.ts",
+    "name": "QUOTE_COMPANY_ORDER_COLUMN",
+    "value": "\"razao_social\""
+   },
+   {
+    "file": "supabase/functions/crm-db-bridge/index.ts",
     "name": "INDUSTRY_PEERS_LIMIT",
     "value": "500"
    },
@@ -134981,6 +134997,18 @@
     "name": "logInsertResultIfAnomalous: emits log for empty-array as well"
    },
    {
+    "file": "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
+    "name": "mapQuoteCompanyRow: usa nome_crm e endereco de company_addresses"
+   },
+   {
+    "file": "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
+    "name": "mapQuoteCompanyRow: sem nome_crm cai para nome_fantasia e depois razao_social"
+   },
+   {
+    "file": "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
+    "name": "mapQuoteCompanyRow: preserva title do contrato legado na frente de nome_crm"
+   },
+   {
     "file": "supabase/functions/crm-db-bridge/search-pattern.test.ts",
     "name": "escapeIlikeSearchTerm trata % e _ como caracteres literais"
    },
@@ -135007,6 +135035,10 @@
    {
     "file": "supabase/functions/crm-db-bridge/search-query.test.ts",
     "name": "buildCompanySearchOr: escapa caracteres do filtro em vez de aceitar cláusulas PostgREST"
+   },
+   {
+    "file": "supabase/functions/crm-db-bridge/search-query.test.ts",
+    "name": "buildCompanySearchOr: aceita nome_crm (nome de exibicao no Singu V2)"
    },
    {
     "file": "supabase/functions/crm-db-bridge/search-query.test.ts",
@@ -278578,7 +278610,7 @@
   },
   "supabase/functions/crm-db-bridge/index.ts": {
    "path": "supabase/functions/crm-db-bridge/index.ts",
-   "lines": 1320,
+   "lines": 1389,
    "exports": [
     "function getCrmClient",
     "function __getClientBootStateForTests",
@@ -278587,7 +278619,8 @@
     "type InsertResultShape",
     "interface InsertResultDiagnostic",
     "function inspectInsertResult",
-    "function logInsertResultIfAnomalous"
+    "function logInsertResultIfAnomalous",
+    "function mapQuoteCompanyRow"
    ],
    "tables": [
     {
@@ -278609,6 +278642,10 @@
     {
      "table": "quotes",
      "op": "update"
+    },
+    {
+     "table": "company_addresses",
+     "op": "select"
     },
     {
      "table": "companies",
@@ -278654,6 +278691,11 @@
     "quotes": [
      "id",
      "quote_number"
+    ],
+    "company_addresses": [
+     "cidade",
+     "company_id",
+     "estado"
     ],
     "contacts": [
      "company_id",
@@ -278703,6 +278745,10 @@
     {
      "name": "PREVIEW_MAX",
      "value": "400"
+    },
+    {
+     "name": "QUOTE_COMPANY_ORDER_COLUMN",
+     "value": "\"razao_social\""
     },
     {
      "name": "INDUSTRY_PEERS_LIMIT",
@@ -278791,6 +278837,16 @@
     "VITE_SUPABASE_URL"
    ]
   },
+  "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts": {
+   "path": "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "mapQuoteCompanyRow: usa nome_crm e endereco de company_addresses",
+    "mapQuoteCompanyRow: sem nome_crm cai para nome_fantasia e depois razao_social",
+    "mapQuoteCompanyRow: preserva title do contrato legado na frente de nome_crm"
+   ]
+  },
   "supabase/functions/crm-db-bridge/search-pattern.test.ts": {
    "path": "supabase/functions/crm-db-bridge/search-pattern.test.ts",
    "lines": 25,
@@ -278804,18 +278860,19 @@
   },
   "supabase/functions/crm-db-bridge/search-query.test.ts": {
    "path": "supabase/functions/crm-db-bridge/search-query.test.ts",
-   "lines": 28,
+   "lines": 35,
    "is_test": true,
    "tests": [
     "buildCompanySearchOr: monta busca por nome, CNPJ e cidade",
     "buildCompanySearchOr: admite segmento da empresa na busca restrita",
     "buildCompanySearchOr: escapa caracteres do filtro em vez de aceitar cláusulas PostgREST",
+    "buildCompanySearchOr: aceita nome_crm (nome de exibicao no Singu V2)",
     "buildCompanySearchOr: rejeita nomes de coluna fora da allow-list"
    ]
   },
   "supabase/functions/crm-db-bridge/search-query.ts": {
    "path": "supabase/functions/crm-db-bridge/search-query.ts",
-   "lines": 25,
+   "lines": 26,
    "exports": [
     "function buildCompanySearchOr"
    ],
@@ -308969,7 +309026,7 @@
   },
   "tests/security/privileged-client-data-guards.test.ts": {
    "path": "tests/security/privileged-client-data-guards.test.ts",
-   "lines": 336,
+   "lines": 348,
    "is_test": true,
    "tables": [
     {
@@ -310761,10 +310818,33 @@
   }
  },
  "git": {
-  "sha": "c24b9c47e125cc50514c6cba6f9d88578d2c528a",
+  "sha": "cb311af0c0072d33125a6f2c1831236426f88758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "cb311af",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)",
+    "files": [
+     "docs/RECUPERACAO/README.md",
+     "supabase/functions/crm-db-bridge/index.ts",
+     "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
+     "supabase/functions/crm-db-bridge/search-query.test.ts",
+     "supabase/functions/crm-db-bridge/search-query.ts",
+     "tests/security/privileged-client-data-guards.test.ts"
+    ]
+   },
+   {
+    "sha": "927c6c8",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)",
+    "files": [
+     "docs/RECUPERACAO/README.md"
+    ]
+   },
    {
     "sha": "c24b9c4",
     "date": "2026-12-22",
@@ -311284,36 +311364,16 @@
      "tests/components/pricing/ProductPriceSimulator.codigo-de-tabela.test.tsx",
      "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx"
     ]
-   },
-   {
-    "sha": "6bb64c9",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): tela do orcamento sai do esqueleto eterno sem id ou com falha (#1125)",
-    "files": [
-     "src/pages/quote-view/useQuoteViewData.ts",
-     "tests/pages/useQuoteViewData.carregamento.test.ts"
-    ]
-   },
-   {
-    "sha": "c7df480",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): somente leitura do orcamento passa a barrar o teclado (#1127)",
-    "files": [
-     "src/pages/QuoteBuilderPage.tsx",
-     "tests/pages/quote-builder-somente-leitura.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/RECUPERACAO/README.md",
     6
    ],
    [
-    "docs/RECUPERACAO/README.md",
-    4
+    "scripts/db/apply-sicoob-migrations.mjs",
+    6
    ],
    [
     "scripts/automation.config.json",
@@ -311329,10 +311389,6 @@
    ],
    [
     "package.json",
-    3
-   ],
-   [
-    "src/pages/quote-view/useQuoteViewData.ts",
     3
    ],
    [
@@ -311360,8 +311416,28 @@
     2
    ],
    [
-    "src/pages/QuoteBuilderPage.tsx",
+    "src/pages/quote-view/useQuoteViewData.ts",
     2
+   ],
+   [
+    "supabase/functions/crm-db-bridge/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/crm-db-bridge/search-query.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/crm-db-bridge/search-query.ts",
+    1
+   ],
+   [
+    "tests/security/privileged-client-data-guards.test.ts",
+    1
    ],
    [
     "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
@@ -311369,22 +311445,6 @@
    ],
    [
     "tests/rls/policies-auth-uid-initplan.test.ts",
-    1
-   ],
-   [
-    "SICOOB_TESTING.md",
-    1
-   ],
-   [
-    "docs/CASOS_TESTE_E2E_POR_PAPEL.md",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/verba-atomica.json",
     1
    ]
   ]

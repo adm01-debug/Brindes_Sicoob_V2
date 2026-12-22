@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c24b9c47e125cc50514c6cba6f9d88578d2c528a",
+  "commit": "cb311af0c0072d33125a6f2c1831236426f88758",
   "branch": "main",
-  "data_commit": "2026-12-22T04:51:31-03:00",
+  "data_commit": "2026-12-22T05:48:05-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "cb311af",
+    "data": "2026-12-22",
+    "assunto": "fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)"
+   },
+   {
+    "sha": "927c6c8",
+    "data": "2026-12-22",
+    "assunto": "docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)"
+   },
    {
     "sha": "c24b9c4",
     "data": "2026-12-22",
@@ -121,19 +131,9 @@
     "sha": "ef6edbf",
     "data": "2026-12-21",
     "assunto": "fix(db): restaura escopo de pedido no INSERT de comentario Sicoob (#1112)"
-   },
-   {
-    "sha": "44a5c66",
-    "data": "2026-12-21",
-    "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#1137)"
-   },
-   {
-    "sha": "a416f53",
-    "data": "2026-12-19",
-    "assunto": "fix(db): devolve campaign_id ao save_quote_atomic e trava a regressao (#1133)"
    }
   ],
-  "arquivos_mudados_7d": 363,
+  "arquivos_mudados_7d": 368,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,11 +169,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 61
+    "mudancas": 59
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "src/components/kit-builder",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "tests/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -242,6 +242,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/RECUPERACAO/README.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
@@ -278,15 +282,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/RECUPERACAO/README.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/secrets.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6194,
-  "arquivos_codigo": 3840,
-  "linhas_codigo": 592377,
+  "arquivos_total": 6195,
+  "arquivos_codigo": 3841,
+  "linhas_codigo": 592522,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 320,
   "migrations": 749,
   "cron_jobs": 57,
-  "testes": 1332,
+  "testes": 1333,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1023
@@ -899,8 +899,8 @@
    "linhas": 4842
   },
   "supabase/functions": {
-   "arquivos": 269,
-   "linhas": 45022
+   "arquivos": 270,
+   "linhas": 45155
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1056,7 +1056,7 @@
   },
   "tests/security": {
    "arquivos": 12,
-   "linhas": 1746
+   "linhas": 1758
   },
   "tests/services": {
    "arquivos": 26,
@@ -1166,7 +1166,7 @@
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/index.ts",
-   "linhas": 1320
+   "linhas": 1389
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",

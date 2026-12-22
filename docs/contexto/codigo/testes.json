@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1332,
+ "total": 1333,
  "por_tipo": {
   "contrato": 14,
   "e2e": 169,
   "pytest": 2,
   "qa": 65,
-  "unit": 1081
+  "unit": 1082
  },
  "onde_ficam": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 60
+   "arquivos": 61
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2040,6 +2040,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "supabase/functions/crm-db-bridge/index.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/crm-db-bridge/search-pattern.test.ts",
    "tipo": "unit",
    "linhas": 25,
@@ -2051,11 +2060,11 @@
   {
    "arquivo": "supabase/functions/crm-db-bridge/search-query.test.ts",
    "tipo": "unit",
-   "linhas": 28,
+   "linhas": 35,
    "testa": [
     "supabase/functions/crm-db-bridge/search-query.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/singleton-client.test.ts",
@@ -10782,7 +10791,7 @@
   {
    "arquivo": "tests/security/privileged-client-data-guards.test.ts",
    "tipo": "unit",
-   "linhas": 336,
+   "linhas": 348,
    "testa": [],
    "casos": 11
   },
@@ -12515,7 +12524,7 @@
   "supabase/functions/connections-auto-test/index.ts": 3,
   "supabase/functions/connections-health-check/health-core.ts": 1,
   "supabase/functions/connections-hub-audit/audit-core.ts": 2,
-  "supabase/functions/crm-db-bridge/index.ts": 3,
+  "supabase/functions/crm-db-bridge/index.ts": 4,
   "supabase/functions/crm-db-bridge/search-query.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-channels.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts": 1,
