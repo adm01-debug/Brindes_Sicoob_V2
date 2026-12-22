@@ -1770,7 +1770,7 @@
       "triggers": ["manual"],
       "reason": "Simulador de cotas de IA por papel e isolamento do ator; roda manualmente em PostgreSQL 16 descartavel."
     },
-    {
+       {
       "id": "legacy-simular-access-log-marketing-acl",
       "kind": "legacy",
       "files": ["scripts/qa/simular-access-log-marketing-acl.py"],
