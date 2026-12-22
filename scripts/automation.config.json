@@ -1768,7 +1768,7 @@
       "files": ["scripts/qa/simular-cotas-ia.py"],
       "manual": ["python3", "scripts/qa/simular-cotas-ia.py"],
       "triggers": ["manual"],
-      "reason": "Simulador de cotas de IA por papel e isolamento do ator; roda no job transacoes de .github/workflows/ci.yml e manualmente em PostgreSQL 16 descartavel."
+      "reason": "Simulador de cotas de IA por papel e isolamento do ator; roda manualmente em PostgreSQL 16 descartavel."
     }
   ],
   "ci": [

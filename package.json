@@ -199,7 +199,7 @@
     "husky": "^9.1.7",
     "input-otp": "^1.5.0",
     "jest-axe": "^10.0.0",
-    "jsdom": "^20.0.3",
+    "jsdom": "^31.3.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "jszip": "^3.10.2",

@@ -41,7 +41,7 @@ Medir sempre contra o **merge-base** da PR. O caso concreto esta registrado em
 | `supabase/migrations/20261029102059_block_inactive_quote_status_retries.sql` | 157 | P2 | **resolvido** na main por `20261030210000_require_active_actor_for_quote_status_retry.sql` (wrapper exige ator ativo antes do núcleo, que é inacessível por REVOKE) |
 | `tests/components/inventory/ProductRiskDetail.loading.test.ts` | 112 | P2 | **resolvido** (`shouldShowProductRiskLoading` + teste) |
 | `tests/e2e/auth-role-contract.test.ts` | #178 | P2 | **resolvido** (contrato de credenciais por papel + teste) |
-| `tests/pages/ClientsPage.pagination.test.tsx` | 112 | P2 | **resolvido** (coberto pela PR #1130) |
+| `tests/pages/ClientsPage.pagination.test.tsx` | 112 | P2 | **resolvido** na main por `tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx` (clamp de `pageIndex`) |
 | `tests/pages/kit-builder/useKitProductParam.test.ts` | 119 | P2 | **resolvido** (`useKitProductParam` extraído e testado) |
 | `tests/stores/useNavigationStore.history.test.ts` | 119 | P2 | **resolvido** (histórico do store de navegação + teste) |
 
