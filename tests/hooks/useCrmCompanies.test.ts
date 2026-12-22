@@ -16,7 +16,12 @@ import {
   selectCrmById,
   searchCrm,
 } from '@/lib/crm-db';
-import { useCrmCompanies, useCrmCompany, useCrmCompanySelector } from '@/hooks/useCrmCompanies';
+import {
+  CRM_SELECTOR_CACHE_KEY,
+  useCrmCompanies,
+  useCrmCompany,
+  useCrmCompanySelector,
+} from '@/hooks/useCrmCompanies';
 import type { QuoteDirectoryCompany } from '@/lib/crm-db';
 
 vi.mock('@/lib/crm-db', () => ({
@@ -122,6 +127,35 @@ describe('useCrmCompanySelector', () => {
     expect(result.current.data).toHaveLength(101);
     expect(result.current.data?.[0]?.name).toBe('Empresa 0');
     expect(selectCrm).not.toHaveBeenCalled();
+  });
+
+  // VAR-159: sem fallback, a queda do bridge virava "Nenhuma empresa
+  // encontrada" e o vendedor nao montava orcamento nenhum.
+  it('cai no ultimo diretorio lido quando o bridge falha', async () => {
+    localStorage.setItem(
+      CRM_SELECTOR_CACHE_KEY,
+      JSON.stringify([directoryCompany('c-cache', 'Sicoob Cache')]),
+    );
+    vi.mocked(fetchQuoteDirectoryCompanies).mockRejectedValue(new Error('CRM unreachable'));
+
+    const { result } = renderHook(() => useCrmCompanySelector(), { wrapper });
+
+    await waitFor(() => expect(result.current.isOfflineFallback).toBe(true));
+    expect(result.current.data).toHaveLength(1);
+    expect(result.current.data?.[0]?.id).toBe('c-cache');
+    // Com lista local o seletor nao esta quebrado: nao pinta erro.
+    expect(result.current.isError).toBe(false);
+  });
+
+  it('mantem o erro quando o bridge falha e nao ha diretorio guardado', async () => {
+    localStorage.removeItem(CRM_SELECTOR_CACHE_KEY);
+    vi.mocked(fetchQuoteDirectoryCompanies).mockRejectedValue(new Error('CRM unreachable'));
+
+    const { result } = renderHook(() => useCrmCompanySelector(), { wrapper });
+
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.isOfflineFallback).toBe(false);
+    expect(result.current.data).toHaveLength(0);
   });
 });
 

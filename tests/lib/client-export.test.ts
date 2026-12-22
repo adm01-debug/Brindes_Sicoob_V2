@@ -39,7 +39,6 @@ function empresa(overrides: Partial<CrmCompany>): CrmCompany {
     grupo_economico_id: null,
     matriz_id: null,
     central_id: null,
-    bitrix_created_at: null,
     _deprecated_email: null,
     _deprecated_phone: null,
     created_at: "2026-03-10T12:00:00.000Z",

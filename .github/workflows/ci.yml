@@ -171,6 +171,9 @@ jobs:
       - name: Simular autoridade e isolamento das verbas Sicoob
         run: python3 scripts/qa/simular-autoridade-verbas-sicoob.py
 
+      - name: Simular cotas de IA por papel e isolamento do ator
+        run: python3 scripts/qa/simular-cotas-ia.py
+
       - name: Simular isolamento das reações públicas de favoritos
         run: python3 scripts/qa/simular-reacoes-favoritos-rls.py
 
