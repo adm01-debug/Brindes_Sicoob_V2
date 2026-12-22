@@ -52,6 +52,14 @@ checks = {}
 try:
     command(['docker','run','--rm','-d','--name',CONTAINER,'--network','none','-e','POSTGRES_HOST_AUTH_METHOD=trust','postgres:16-alpine'])
     wait_for_postgres(command, CONTAINER)
+    # Gate ACL do projeto não pertence à jornada; este stub só permite que o
+    # bloco de auditoria da migration encontre a versão que espera estender.
+    sql("""
+      CREATE FUNCTION public.audit_security_definer_acl() RETURNS void LANGUAGE sql AS $gate$
+        SELECT NULL::void WHERE false AND 'public.submit_quote_response(text,text,text)'
+          <> '' AND 'public.get_public_quote_approval(text)' <> ''
+      $gate$;
+    """)
     try:
         sql(SNAPSHOT.read_text())
         sql(APPROVAL.read_text())

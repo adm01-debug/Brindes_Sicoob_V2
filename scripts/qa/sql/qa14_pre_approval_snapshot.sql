@@ -21,7 +21,8 @@ CREATE TABLE public.user_roles (user_id uuid, role text);
 CREATE FUNCTION public.has_role(_user_id uuid, _role text) RETURNS boolean LANGUAGE sql STABLE
   AS $$SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role)$$;
 
-CREATE TYPE public.quote_status AS ENUM ('draft','pending','sent','approved','rejected','expired');
+CREATE TYPE public.quote_status AS ENUM ('draft','pending','sent','approved','rejected','expired',
+  'pending_approval','pending_singular_approval','approved_singular','rejected_singular','revision','viewed','converted');
 CREATE TABLE public.quotes (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   quote_number text NOT NULL UNIQUE, client_id uuid,
