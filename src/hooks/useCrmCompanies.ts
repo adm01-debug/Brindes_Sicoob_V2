@@ -12,7 +12,7 @@ import {
   fetchQuoteDirectoryCompanies,
   type QuoteDirectoryCompany,
 } from "@/lib/crm-db";
-import { type CrmCompany, type CrmCompanyFilters, type CrmCustomer, toLegacyClient } from "@/types/crm";
+import { type CrmCompany, type CrmCompanyFilters, type CrmCustomer } from "@/types/crm";
 import {  DEMO_COMPANY, isDemoClient } from "@/lib/bi/demoClient";
 
 function setDefinedFilter(target: Record<string, unknown>, key: string, value: unknown): void {
@@ -328,30 +328,6 @@ export function useCrmCompany(id: string | null | undefined) {
     enabled: !!id,
     staleTime: 10 * 60 * 1000,
   });
-}
-
-/**
- * Hook de compatibilidade: retorna dados no formato legado (BitrixClient)
- */
-export function useCrmCompaniesLegacy(filters?: CrmCompanyFilters) {
-  const query = useCrmCompanies(filters);
-
-  return {
-    ...query,
-    data: query.data?.map(c => toLegacyClient(c)) || [],
-  };
-}
-
-/**
- * Hook de compatibilidade: empresa individual no formato legado
- */
-export function useCrmCompanyLegacy(id: string | null | undefined) {
-  const query = useCrmCompany(id);
-
-  return {
-    ...query,
-    data: query.data ? toLegacyClient(query.data) : null,
-  };
 }
 
 /**
