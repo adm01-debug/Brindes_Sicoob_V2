@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { navGroups, withItemBadge } from '@/components/layout/SidebarReorganized';
 
-describe('navegação lateral por papel', () => {
-  it('expõe os painéis de gestão aos papéis Sicoob autorizados', () => {
+describe('navegaÃ§Ã£o lateral por papel', () => {
+  it('expÃµe os painÃ©is de gestÃ£o aos papÃ©is Sicoob autorizados', () => {
     const portal = navGroups.find((group) => group.id === 'sicoob-portal');
     const quotes = navGroups.find((group) => group.id === 'quotes');
     const manager = portal?.items.find((item) => item.href === '/gestor');
@@ -13,7 +13,7 @@ describe('navegação lateral por papel', () => {
     expect(approvals?.allowedRoles).toContain('gerente_pa');
   });
 
-  it('aplica contadores também a itens filhos', () => {
+  it('aplica contadores tambÃ©m a itens filhos', () => {
     const admin = navGroups.find((group) => group.id === 'admin');
     expect(admin).toBeDefined();
 
@@ -24,5 +24,21 @@ describe('navegação lateral por papel', () => {
     );
 
     expect(discounts?.badge).toBe(4);
+  });
+
+  it('FE-011: oferece a fila "Aprovações Singular" apontando para a lista filtrada', () => {
+    const quotes = navGroups.find((group) => group.id === 'quotes');
+    const item = quotes?.items.find((i) => i.label === 'Aprovações Singular');
+    expect(item?.href).toBe('/orcamentos?status=pending_singular_approval');
+    expect(item?.allowedRoles).toEqual(['dev', 'gestor_compras', 'comprador_singular']);
+  });
+
+  it('FE-011: o contador de aprovações Singular aparece no item da fila, não em Gestão Singular', () => {
+    const quotes = navGroups.find((group) => group.id === 'quotes');
+    const enriched = withItemBadge(quotes!, '/orcamentos?status=pending_singular_approval', 3);
+    const fila = enriched.items.find((i) => i.label === 'Aprovações Singular');
+    const gestao = enriched.items.find((i) => i.href === '/gestor/orcamentos');
+    expect(fila?.badge).toBe(3);
+    expect(gestao?.badge).toBeUndefined();
   });
 });
