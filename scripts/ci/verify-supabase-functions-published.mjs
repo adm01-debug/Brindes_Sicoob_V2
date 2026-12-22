@@ -155,9 +155,9 @@ export const requiredFunctions = [
   // PLC-06: o drift de 03/12/2026 mediu `health-check` publicado ATRÁS do repo
   // (sem `createLivenessResponse`/`guardPublicEndpoint`). Sem allowlist a
   // sonda de liveness nunca seria republicada.
+  'health-check',
   // PLA-T074: coleta agendada de orfaos do Storage documental (cron 05:12).
   'sicoob-document-orphans',
-  'health-check',
 ];
 
 function getFunctions(payload, label) {
