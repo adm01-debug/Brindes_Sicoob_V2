@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 444,
+ "total": 445,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -3663,6 +3663,28 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/quotes/useCrmSyncRetryQueue.ts",
+   "hooks_exportados": [
+    "useCrmSyncRetryQueue"
+   ],
+   "linhas": 55,
+   "dominio": "hooks/quotes",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/quotes/useQuoteCrmSync.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/quotes/usePendingQuotesCount.ts",
    "hooks_exportados": [
     "usePendingQuotesCount"
@@ -3713,7 +3735,7 @@
    "hooks_exportados": [
     "useQuoteCrmSync"
    ],
-   "linhas": 86,
+   "linhas": 105,
    "dominio": "hooks/quotes",
    "tabelas": [
     "crm_deals"
@@ -3721,6 +3743,7 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useCrmSyncRetryQueue",
     "useMutation",
     "useQuery",
     "useQueryClient"
@@ -5752,7 +5775,7 @@
     "useCrmCompanySelector",
     "useCrmCustomer"
    ],
-   "linhas": 417,
+   "linhas": 465,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5769,7 +5792,7 @@
     "src/pages/ClientDetailPage.tsx",
     "src/pages/ClientsPage.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useCrmDeals.ts",
@@ -6077,7 +6100,7 @@
    "hooks_exportados": [
     "useDiscountApproval"
    ],
-   "linhas": 384,
+   "linhas": 393,
    "dominio": "hooks",
    "tabelas": [
     "admin_audit_log",
@@ -6105,7 +6128,7 @@
     "src/hooks/useQuoteBuilderState.ts",
     "src/pages/QuoteViewPage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useDropboxFiles.ts",
@@ -8211,7 +8234,7 @@
    "hooks_exportados": [
     "useProductRegistration"
    ],
-   "linhas": 263,
+   "linhas": 277,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8240,7 +8263,7 @@
     "src/hooks/useProductRegistrationImport.ts",
     "src/pages/ProductRegistrationPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useProductRegistrationImport.ts",
@@ -8673,7 +8696,7 @@
    "hooks_exportados": [
     "useQuoteBuilderState"
    ],
-   "linhas": 1220,
+   "linhas": 1232,
    "dominio": "hooks",
    "tabelas": [
     "pa_budgets"
@@ -11302,7 +11325,7 @@
     "src/pages/ProductDetail.tsx",
     "src/pages/filters/useFiltersSelectionMode.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/stores/useNavigationStore.ts",

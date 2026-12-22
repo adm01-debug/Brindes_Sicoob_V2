@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d1da8803236a3a6e803d2fd862df3e75183b1f46",
+  "sha": "c24b9c47e125cc50514c6cba6f9d88578d2c528a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 07:58 UTC",
-  "files_total": 6177,
-  "code_files": 4629,
-  "code_lines": 673357
+  "generated_at": "2026-12-22 08:02 UTC",
+  "files_total": 6197,
+  "code_files": 4649,
+  "code_lines": 675543
  },
  "version": "1.3.2",
- "facts_hash": "470ab1ddbdeedf60",
+ "facts_hash": "aaee6fc7ce6d896e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,9 +422,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1829,
-   ".tsx": 1702,
-   ".sql": 857,
+   ".ts": 1840,
+   ".tsx": 1707,
+   ".sql": 861,
    ".mjs": 190,
    ".py": 86,
    ".cjs": 10,
@@ -31058,36 +31058,6 @@
     "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
    },
    {
-    "name": "Users insert own art files",
-    "table": "art_file_attachments",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
-    "name": "Users update own art files",
-    "table": "art_file_attachments",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
-    "name": "Users delete own art files",
-    "table": "art_file_attachments",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
     "name": "Users view own art files in storage",
     "table": "storage.objects",
     "cmd": "SELECT",
@@ -36948,36 +36918,6 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
-    "name": "sicoob_comments_update_self",
-    "table": "sicoob_order_comments",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = (SELECT auth.uid())",
-    "check": "author_id = (SELECT auth.uid())",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
-    "name": "sicoob_comments_delete_self_or_admin",
-    "table": "sicoob_order_comments",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.uid()), 'dev'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
-    "name": "art_file_attachments_select_scope",
-    "table": "art_file_attachments",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid()))) )",
-    "check": "",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
     "name": "Users can view versions",
     "table": "entity_versions",
     "cmd": "SELECT",
@@ -37086,6 +37026,66 @@
     "using": "",
     "check": "author_id = (SELECT auth.uid()) AND EXISTS ( SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id )",
     "src": "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql"
+   },
+   {
+    "name": "sicoob_comments_update_self",
+    "table": "sicoob_order_comments",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid())",
+    "check": "author_id = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "sicoob_comments_delete_self_or_admin",
+    "table": "sicoob_order_comments",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.uid()), 'dev'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "art_file_attachments_select_scope",
+    "table": "art_file_attachments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND ( q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid())) ) )",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "Users insert own art files",
+    "table": "art_file_attachments",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "(SELECT auth.uid()) = user_id",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "Users update own art files",
+    "table": "art_file_attachments",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = user_id",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "Users delete own art files",
+    "table": "art_file_attachments",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = user_id",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
    },
    {
     "name": "seller_crm_map_select_conexoes",
@@ -46514,6 +46514,90 @@
      "v_list"
     ]
    },
+   "dispatch_internal_edge": {
+    "args": "p_func text, p_body jsonb",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'VAR-102: sem sicoob_project_url/sicoob_internal_function_secret no Vault; % nao disparada', p_func; RETURN NULL; END IF; IF p_func !~ '^[a-z0-9-]+$' …",
+    "raises": [
+     "VAR-102: nome de funcao invalido: %"
+    ],
+    "tables": [
+     "v_project_url",
+     "v_request_id",
+     "v_secret",
+     "vault"
+    ]
+   },
+   "run_collections_watcher": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('collections-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_favorites_watcher": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('favorites-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_comparison_price_watcher": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('comparison-price-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_cleanup_notifications": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('cleanup-notifications', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_process_queue": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('process-queue', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_process_scheduled_reports": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('process-scheduled-reports', '{\"action\":\"process\",\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
    "pa_verba_estado_para_orcamento": {
     "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
     "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
@@ -52399,6 +52483,42 @@
     "schedule": "20 4 * * *",
     "body": "SELECT public.dispatch_sincronizacao_cadastros()",
     "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "job": "comparison-price-watcher",
+    "schedule": "17 4 * * *",
+    "body": "SELECT public.run_comparison_price_watcher();",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "job": "favorites-watcher",
+    "schedule": "37 5 * * *",
+    "body": "SELECT public.run_favorites_watcher();",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "job": "collections-watcher",
+    "schedule": "47 5 * * *",
+    "body": "SELECT public.run_collections_watcher();",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "job": "cleanup-notifications",
+    "schedule": "23 3 * * 0",
+    "body": "SELECT public.run_cleanup_notifications();",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "job": "process-queue",
+    "schedule": "*/5 * * * *",
+    "body": "SELECT public.run_process_queue();",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "job": "process-scheduled-reports",
+    "schedule": "*/15 * * * *",
+    "body": "SELECT public.run_process_scheduled_reports();",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
    }
   ],
   "views": {
@@ -53181,7 +53301,11 @@
    "supabase/migrations/20261218210000_sic026_alcada_compatibilidade_texto.sql",
    "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
    "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
+   "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+   "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+   "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql",
    "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
+   "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
    "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
    "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
    "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
@@ -63002,6 +63126,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "dispatch_internal_edge",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_collections_watcher",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_favorites_watcher",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_comparison_price_watcher",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_cleanup_notifications",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_process_queue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_process_scheduled_reports",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "save_quote_atomic",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -63639,6 +63819,11 @@
     "function": "verificar_evidencia_aprovacao",
     "msg": "acesso negado",
     "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "dispatch_internal_edge",
+    "msg": "VAR-102: nome de funcao invalido: %",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -65831,7 +66016,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 192
+    "deps_count": 194
    },
    {
     "path": "",
@@ -65938,7 +66123,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 188
+    "deps_count": 190
    },
    {
     "path": "",
@@ -66649,6 +66834,66 @@
    },
    {
     "path": "",
+    "file": "tests/pages/OrdersContent.jornada.test.tsx",
+    "component": "OrdersContent.jornada.test",
+    "tables_transitive": [
+     "access_blocked_log",
+     "access_security_settings",
+     "admin_settings",
+     "audit_log",
+     "cart_items",
+     "cart_templates",
+     "city_whitelist",
+     "cms_config",
+     "export_jobs",
+     "ip_whitelist",
+     "notification_preferences",
+     "notifications",
+     "order_approval_history",
+     "order_audit_events",
+     "order_comments",
+     "order_invoices",
+     "order_items",
+     "order_logistics",
+     "order_pilot_approvals",
+     "order_templates",
+     "orders",
+     "pa_budgets",
+     "pa_category_thresholds",
+     "profiles",
+     "quotes",
+     "scheduled_exports",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_order_invoices",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "add_sicoob_order_invoice",
+     "bulk_update_quote_status_atomic",
+     "convert_quote_to_sicoob_order",
+     "duplicate_order_atomic",
+     "get_sicoob_access_state",
+     "get_unread_count",
+     "is_dnd_active",
+     "log_order_audit_event",
+     "log_rls_denial",
+     "mark_all_notifications_read",
+     "mark_notification_read",
+     "retry_own_sicoob_export_job"
+    ],
+    "deps_count": 107
+   },
+   {
+    "path": "",
     "file": "tests/pages/OrdersPage.content.test.tsx",
     "component": "OrdersPage.content.test",
     "tables_transitive": [
@@ -67203,7 +67448,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 164
+    "deps_count": 166
    },
    {
     "path": "",
@@ -70208,6 +70453,7 @@
      "user_roles",
      "webhook_configs",
      "webhook_deliveries",
+     "webhook_delivery_metrics",
      "webhook_logs"
     ],
     "env": [
@@ -72273,7 +72519,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1469,
+  "components_count": 1472,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -72886,6 +73132,10 @@
    {
     "name": "useQuotesStockStatus",
     "file": "src/hooks/quote/useQuotesStockStatus.ts"
+   },
+   {
+    "name": "useCrmSyncRetryQueue",
+    "file": "src/hooks/quotes/useCrmSyncRetryQueue.ts"
    },
    {
     "name": "usePendingQuotesCount",
@@ -74888,7 +75138,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1309,
+   "lines": 1316,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -75085,8 +75335,8 @@
   },
   {
    "module": "e2e",
-   "files": 158,
-   "lines": 12748,
+   "files": 159,
+   "lines": 13007,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -75096,7 +75346,7 @@
     "selectors.ts: TID, TID_PREFIX, PageSlug, Sel",
     "test-base.ts: E2eResources, test, requireAuth, requireAdmin",
     "test-user.ts: getTestUserEmail, getTestUserPassword, getTestPrefix, e2eScope, e2eName, isE2eName",
-    "_mocks.ts: mockEdgeFunctionFailure, mockExternalDbOffline, mockCrmBridgeOffline, mockAllEdgeFunctions5xx, mockSessionExpired",
+    "_mocks.ts: mockEdgeFunctionFailure, mockExternalDbOffline, mockRpcFailure, mockCrmBridgeOffline, mockAllEdgeFunctions5xx, mockSessionExpired",
     "auth.ts: LoginCreds, Role, storedSessionEmail, credentialsForRole, loginViaUI, loginAs",
     "cart-public-mock.ts: envProductionUrl, projectRefOf, fakeSession, installFakeSession, LONG_LIST_LENGTH, ACTIVE_CART_ITEMS",
     "catalog-fixture.ts: installCatalogFixture",
@@ -75235,7 +75485,7 @@
   {
    "module": "scripts",
    "files": 204,
-   "lines": 47523,
+   "lines": 47527,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75471,7 +75721,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182800,
+   "lines": 182849,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75824,8 +76074,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 354,
-   "lines": 53932,
+   "files": 355,
+   "lines": 54089,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76130,8 +76380,8 @@
   },
   {
    "module": "src/lib",
-   "files": 197,
-   "lines": 25645,
+   "files": 198,
+   "lines": 25806,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -76153,6 +76403,7 @@
     "connection-error-copy.ts: ErrorTone, ErrorCopy, getErrorCopy, getKindBadgeClass, getKindLabel",
     "connections-config.ts: CONSECUTIVE_FAILURE_THRESHOLD",
     "crm-db.ts: CrmQuery, CrmResponse, CrmBatchQuery, invokeCrmBatch, isUnconfiguredMessage, getCrmHttpStatus",
+    "crmSyncQueue.ts: MAX_CRM_SYNC_ATTEMPTS, CrmSyncQueueEntry, CrmSyncQueueStorage, readCrmSyncQueue, enqueueCrmSyncFailure, dequeueCrmSync",
     "date-utils.ts: formatDate, formatDateTime, formatTime, formatDateRelative, formatDateRelativeFull, formatDateCompact",
     "diagnostics.ts: DiagnosticLog, AppHealthStatus, DiagnosticsManager, diagnostics",
     "edge-function-client.ts: invokeEdgeFunction",
@@ -76178,8 +76429,7 @@
     "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
     "notification-webhooks.ts: MAX_DESTINOS, MAX_RETRIES_LIMITE, RETRY_DELAY_MIN_SEGUNDOS, RETRY_DELAY_MAX_SEGUNDOS, ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS, ORCAMENTO_DE_ESPERA_SEGUNDOS",
     "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget",
-    "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel",
-    "overlay.ts: OPEN_OVERLAY_SELECTOR, hasOpenOverlay, isOverlayDismissEvent, dismissTopmostOverlay"
+    "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -76228,6 +76478,7 @@
     "src/lib/connection-error-copy.ts",
     "src/lib/connections-config.ts",
     "src/lib/crm-db.ts",
+    "src/lib/crmSyncQueue.ts",
     "src/lib/date-utils.ts",
     "src/lib/diagnostics.ts",
     "src/lib/edge-function-client.ts",
@@ -76293,14 +76544,13 @@
     "src/lib/access/log-access-denied.ts",
     "src/lib/access/request-dev-access.ts",
     "src/lib/access/role-policy.ts",
-    "src/lib/admin/ramos-slug.ts",
-    "src/lib/auth/apply-seller-scope.ts"
+    "src/lib/admin/ramos-slug.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 221,
-   "lines": 59774,
+   "lines": 59789,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -76989,8 +77239,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 267,
-   "lines": 44856,
+   "files": 269,
+   "lines": 45022,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77107,6 +77357,7 @@
     "webauthn_challenges",
     "webhook_configs",
     "webhook_deliveries",
+    "webhook_delivery_metrics",
     "webhook_logs",
     "workspace_notifications"
    ],
@@ -77258,8 +77509,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 745,
-   "lines": 73773,
+   "files": 749,
+   "lines": 74067,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77376,8 +77627,8 @@
   },
   {
    "module": "tests",
-   "files": 1051,
-   "lines": 125864,
+   "files": 1062,
+   "lines": 126938,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -77519,6 +77770,7 @@
     "tests/components/DevInfraGateStability.test.tsx",
     "tests/components/DevOnlyBridgeOverlay.test.tsx",
     "tests/components/DevRoute.test.tsx",
+    "tests/components/DiscountManagementPanel.var172.test.tsx",
     "tests/components/EnhancedErrorBoundary.test.tsx",
     "tests/components/ErrorBoundary.test.tsx",
     "tests/components/FinancialPanel.test.tsx",
@@ -77543,8 +77795,7 @@
     "tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx",
     "tests/components/PriceFreshnessBadge.colorAndIcon.test.tsx",
     "tests/components/PriceFreshnessBadge.colorMatrix.test.tsx",
-    "tests/components/PriceFreshnessBadge.confirmation-and-tooltip.test.tsx",
-    "tests/components/PriceFreshnessBadge.copyAssertions.test.tsx"
+    "tests/components/PriceFreshnessBadge.confirmation-and-tooltip.test.tsx"
    ]
   }
  ],
@@ -80381,6 +80632,11 @@
     ],
     "insert": [
      "supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
+   "webhook_delivery_metrics": {
+    "insert": [
+     "supabase/functions/webhook-dispatcher/delivery-metrics.ts"
     ]
    },
    "webhook_logs": {
@@ -84152,6 +84408,9 @@
    "kit-comments-${kitId}": [
     "src/hooks/useKitCollaboration.ts"
    ],
+   "mcp_api_keys_admin": [
+    "src/components/admin/connections/McpTab.tsx"
+   ],
    "security-notifications": [
     "src/hooks/usePushNotifications.tsx"
    ],
@@ -84710,7 +84969,6 @@
    "user_allowed_ips",
    "user_filter_presets",
    "user_rewards",
-   "webhook_delivery_metrics",
    "webhook_retry_claims",
    "websocket_sessions"
   ],
@@ -86723,7 +86981,7 @@
    {
     "file": "src/lib/system-features.ts",
     "name": "SystemFeatureKey",
-    "values": "feature_cart_system | feature_marketing_newsletter"
+    "values": "feature_cart_system | feature_marketing_newsletter | feature_budget_enforcement"
    },
    {
     "file": "src/lib/access/dev-route-telemetry.ts",
@@ -86738,7 +86996,7 @@
    {
     "file": "src/lib/auth/sensitive-browser-data.ts",
     "name": "SENSITIVE_LOCAL_STORAGE_PREFIXES",
-    "values": "'autosave_', 'mockup_draft_v1_', 'search-history', 'simulator_wizard_session', 'voice-command-history', 'voice_command_history', 'simulator_preferences',"
+    "values": "'autosave_', 'mockup_draft_v1_', 'search-history', 'simulator_wizard_session', 'voice-command-history', 'voice_command_history', 'simulator_preferences', // VAR-158: fila de reenvio do sync_quote_to_crm (CRM nativo). Um usuário não // pode reenviar o orçamento de outro na mesma aba. 'sicoob:quote-cr …"
    },
    {
     "file": "src/lib/auth/sensitive-browser-data.ts",
@@ -89742,6 +90000,10 @@
    },
    {
     "file": "src/components/orders/OrderConsolidationPanel.tsx",
+    "msg": "Consolidado, mas ${destino.failed.length} orçamento(s) não viraram pedido."
+   },
+   {
+    "file": "src/components/orders/OrderConsolidationPanel.tsx",
     "msg": "Erro ao consolidar orçamentos"
    },
    {
@@ -90359,6 +90621,10 @@
    {
     "file": "src/hooks/useDiscountApproval.ts",
     "msg": "Erro ao solicitar aprovação"
+   },
+   {
+    "file": "src/hooks/useDiscountApproval.ts",
+    "msg": "Não foi possível ler a solicitação de desconto deste orçamento (${error.code ?? "
    },
    {
     "file": "src/hooks/useDiscountApproval.ts",
@@ -91206,7 +91472,11 @@
    },
    {
     "file": "src/hooks/quotes/useQuoteCrmSync.ts",
-    "msg": "Não foi possível sincronizar com o CRM"
+    "msg": "CRM indisponível — reenvio agendado"
+   },
+   {
+    "file": "src/hooks/quotes/useQuoteCrmSync.ts",
+    "msg": "Sincronização com o CRM falhou definitivamente"
    },
    {
     "file": "src/hooks/quotes/useQuoteItemArtVersions.ts",
@@ -91611,6 +91881,10 @@
    {
     "file": "src/pages/QuoteViewPage.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/pages/QuoteViewPage.tsx",
+    "msg": "><div className="
    },
    {
     "file": "src/pages/QuoteViewPage.tsx",
@@ -93739,6 +94013,10 @@
     "value": "gestor_compras"
    },
    {
+    "file": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
+    "value": "admin"
+   },
+   {
     "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
     "value": "comprador_pac"
    },
@@ -94373,6 +94651,10 @@
     "text": "* How many consecutive seconds the ratio must stay ≥ threshold to fire the warning. */"
    },
    {
+    "file": "src/components/novelties/NoveltyProductGrid.tsx",
+    "text": "grade nao sabe quantas paginas faltam, entao o indicador era apenas"
+   },
+   {
     "file": "src/components/onboarding/OnboardingTour.tsx",
     "text": "implementações da mesma regra."
    },
@@ -94821,6 +95103,10 @@
     "text": "Retorna apenas campos essenciais para performance"
    },
    {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "text": "Queda do bridge nao pode zerar a lista: sem fallback o seletor mostrava"
+   },
+   {
     "file": "src/hooks/useCustomKitPersistence.ts",
     "text": "* Fixa/desfixa kit em destaque (apenas 1 por usuário). */"
    },
@@ -95011,6 +95297,14 @@
    {
     "file": "src/hooks/useProductPriceHistory.ts",
     "text": "Falha de consulta nao pode virar \"sem historico\": o grafico tem estado de"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "text": "nao pode ler \"Erro ao acessar banco externo | CATALOG_READ_ONLY | ...\" e"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "text": "sair sem saber onde cadastrar — esta funcao devolve a orientacao de negocio."
    },
    {
     "file": "src/hooks/useProductRegistration.ts",
@@ -95285,6 +95579,10 @@
     "text": "* Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */"
    },
    {
+    "file": "src/hooks/quotes/useCrmSyncRetryQueue.ts",
+    "text": "Separado do botão para o hook do botão caber no limite de linhas do lint."
+   },
+   {
     "file": "src/hooks/quotes/useQuoteCrmSync.ts",
     "text": "* Chamado após o CRM confirmar, para recarregar o orçamento (negócio, status da sync). */"
    },
@@ -95359,6 +95657,18 @@
    {
     "file": "src/lib/crm-db.ts",
     "text": "múltiplas ordenações; este wrapper apenas expõe o contrato no cliente."
+   },
+   {
+    "file": "src/lib/crmSyncQueue.ts",
+    "text": "* A RPC do CRM nativo é idempotente pelo id do orçamento (cria o negócio ou"
+   },
+   {
+    "file": "src/lib/crmSyncQueue.ts",
+    "text": "* A fila guarda apenas o id do orçamento e o instante da última tentativa."
+   },
+   {
+    "file": "src/lib/crmSyncQueue.ts",
+    "text": "* Usado no logout: a fila de um usuário não pode ser reenviada por outro. */"
    },
    {
     "file": "src/lib/date-utils.ts",
@@ -95471,6 +95781,10 @@
    {
     "file": "src/lib/system-features.ts",
     "text": "nenhum código as lia — desligar \"Carrinho\" ou \"Validação de Verbas\" não"
+   },
+   {
+    "file": "src/lib/system-features.ts",
+    "text": "controla a validação de verba do PA antes de enviar o orçamento."
    },
    {
     "file": "src/lib/trending-score.ts",
@@ -95951,6 +96265,10 @@
    {
     "file": "src/pages/QuoteBuilderPage.tsx",
     "text": "sem permissão de edição o Tab ainda alcançava cliente, contato, condições"
+   },
+   {
+    "file": "src/pages/QuoteViewPage.tsx",
+    "text": "VAR-185: leitura que falhou nao pode virar \"sem solicitacao\"."
    },
    {
     "file": "src/pages/QuoteViewPage.tsx",
@@ -111131,6 +111449,11 @@
     "value": "20"
    },
    {
+    "file": "src/hooks/quotes/useCrmSyncRetryQueue.ts",
+    "name": "QUEUE_POLL_MS",
+    "value": "60"
+   },
+   {
     "file": "src/hooks/simulator/useUndoRedo.ts",
     "name": "MAX_HISTORY",
     "value": "30"
@@ -115509,6 +115832,12 @@
     "file": "src/components/orders/OrderCard.tsx",
     "field": "status",
     "value": "cancelado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/orders/OrderConsolidationPanel.tsx",
+    "field": "status",
+    "value": "consolidated",
     "kind": "compara"
    },
    {
@@ -121149,6 +121478,12 @@
     "file": "src/pages/QuoteViewPage.tsx",
     "field": "status",
     "value": "approved_singular",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/QuoteViewPage.tsx",
+    "field": "status",
+    "value": "pending_approval",
     "kind": "compara"
    },
    {
@@ -128020,8 +128355,8 @@
    {
     "file": "src/hooks/useQuoteBuilderState.ts",
     "name": "validateMonthlyBudget",
-    "params": "total: number, budget: { verba_total: number; verba_consumida: number | null },",
-    "body": "const remaining = budget.verba_total - (budget.verba_consumida || 0); if (budget.verba_total <= 0 || total <= remaining) return true; toast.error('Verba insuficiente!', { description: `Você possui apenas R$ ${remaining.toLocaleString()} de verba disponível este mês.`, }); return false;"
+    "params": "total: number, budget: { verba_total: number; verba_planejada?: number | null; verba_reservada?: number | null; verba_co",
+    "body": "// Fonte unica: reservado e empenhado ja estao ocupados. Descontar so o // consumido liberaria a mesma verba duas vezes para novos pedidos. const { planejada, disponivel } = readPaBudgetAmounts(budget); const remaining = disponivel; if (planejada <= 0 || total <= remaining) return true; toast.error('Verba insuficiente!', { description: `Você possui apenas R$ ${remaining.toLocaleString()} de verba disponível este mês.`, }); return false;"
    },
    {
     "file": "src/hooks/useQuoteBuilderState.ts",
@@ -129327,9 +129662,15 @@
    },
    {
     "file": "src/pages/QuoteViewPage.tsx",
+    "name": "DiscountApprovalReadFailureBanner",
+    "params": "",
+    "body": "return <div className=\"rounded-xl border border-destructive/40 bg-destructive/[0.06] px-4 py-3 flex items-center gap-3 print:hidden\" role=\"alert\"><div className=\"p-2 rounded-lg bg-destructive/15 shrink-0\"><Shield className=\"h-5 w-5 text-destructive\" /></div><div className=\"flex-1\"><p className=\"font-semibold text-sm text-destructive\">Não foi possível ler a solicitação de desconto</p><p className=\"text-xs text-muted-foreground mt-0.5\">O orçamento está aguardando aprovação, mas o detalhe da solici …"
+   },
+   {
+    "file": "src/pages/QuoteViewPage.tsx",
     "name": "DiscountApprovalBanner",
-    "params": "{ quote, approval, onResponded }: { quote: Quote; approval: DiscountApprovalRequest | null; onResponded?: (",
-    "body": "void }) {"
+    "params": "{ quote, approval, onResponded, readFailed }: { quote: Quote; approval: DiscountApprovalRequest | null; onResponded?: (",
+    "body": "void; readFailed?: boolean }) {"
    },
    {
     "file": "src/pages/QuotesListPage.tsx",
@@ -133121,7 +133462,19 @@
    },
    {
     "file": "e2e/critical-flows/order-lifecycle.spec.ts",
-    "name": "deve visualizar lista de pedidos e detalhes"
+    "name": "a lista mostra cada pedido com o estado em que esta"
+   },
+   {
+    "file": "e2e/critical-flows/order-lifecycle.spec.ts",
+    "name": "abrir um pedido leva para a pagina de detalhe daquele pedido"
+   },
+   {
+    "file": "e2e/critical-flows/order-lifecycle.spec.ts",
+    "name": "so o pedido concluido oferece recompra"
+   },
+   {
+    "file": "e2e/critical-flows/order-lifecycle.spec.ts",
+    "name": "lista vazia explica o que fazer em vez de ficar em branco"
    },
    {
     "file": "e2e/flows/01-auth.spec.ts",
@@ -133637,7 +133990,7 @@
    },
    {
     "file": "e2e/flows/p0/01-auth-recovery.spec.ts",
-    "name": "force-global-logout encerra todas as abas em < 5s"
+    "name": "rota protegida sem sessao redireciona qualquer aba para /login"
    },
    {
     "file": "e2e/flows/p0/02-catalog-degraded.spec.ts",
@@ -133665,7 +134018,7 @@
    },
    {
     "file": "e2e/flows/p0/04-checkout-blocked.spec.ts",
-    "name": "create-order 500: carrinho permanece intacto, mostra erro acionável"
+    "name": "convert_quote_to_sicoob_order 500: erro acionável, nenhum pedido criado"
    },
    {
     "file": "e2e/flows/p0/05-admin-down.spec.ts",
@@ -133798,6 +134151,18 @@
    {
     "file": "e2e/routes/public/login.spec.ts",
     "name": "@mobile layout 390x844 sem overflow horizontal"
+   },
+   {
+    "file": "e2e/routes/public/quote-approval-journey.spec.ts",
+    "name": "QA-14 - jornada do orcamento aprovado"
+   },
+   {
+    "file": "e2e/routes/public/quote-approval-journey.spec.ts",
+    "name": "cliente aprova no link publico e a aprovacao persiste na recarga"
+   },
+   {
+    "file": "e2e/routes/public/quote-approval-journey.spec.ts",
+    "name": "recusar consome a resposta e trava os botoes depois da recarga"
    },
    {
     "file": "e2e/routes/public/reset-password.spec.ts",
@@ -135342,6 +135707,26 @@
    {
     "file": "supabase/functions/tests/external-fetch_test.ts",
     "name": "external-fetch cancela uma dependência externa que não responde"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
+    "name": "grava a metrica em webhook_delivery_metrics com direction outbound"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
+    "name": "trunca error_message em 1000 caracteres"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
+    "name": "telemetria nunca lanca: erro de insert e engolido"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
+    "name": "telemetria nunca lanca: cliente que explode e engolido"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
+    "name": "classificarErro separa timeout, auth, rate limit e rede"
    },
    {
     "file": "supabase/functions/webhook-dispatcher/dispatch-policy.test.ts",
@@ -137974,6 +138359,30 @@
    {
     "file": "tests/components/DevRoute.test.tsx",
     "name": "${persona} → ${area}: ${expectAccess ? "
+   },
+   {
+    "file": "tests/components/DiscountManagementPanel.var172.test.tsx",
+    "name": "Approval de desconto (VAR-172)"
+   },
+   {
+    "file": "tests/components/DiscountManagementPanel.var172.test.tsx",
+    "name": "admin ve o pedido com desconto solicitado e limite autorizado"
+   },
+   {
+    "file": "tests/components/DiscountManagementPanel.var172.test.tsx",
+    "name": "aprovar exige confirmacao e registra a decisao vinculada ao pedido"
+   },
+   {
+    "file": "tests/components/DiscountManagementPanel.var172.test.tsx",
+    "name": "rejeitar leva o motivo e registra como rejeicao"
+   },
+   {
+    "file": "tests/components/DiscountManagementPanel.var172.test.tsx",
+    "name": "filtro por pendentes separa o que ainda espera decisao"
+   },
+   {
+    "file": "tests/components/DiscountManagementPanel.var172.test.tsx",
+    "name": "sem solicitacoes a tela diz que nao ha nada pendente, em vez de ficar em branco"
    },
    {
     "file": "tests/components/EnhancedErrorBoundary.test.tsx",
@@ -141764,6 +142173,26 @@
     "name": "simulação real: payload do secrets-manager para Promobrind"
    },
    {
+    "file": "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
+    "name": "ForceGlobalLogoutDialog"
+   },
+   {
+    "file": "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
+    "name": "mantém o botão desabilitado até o token FORCE_LOGOUT_ALL ser digitado"
+   },
+   {
+    "file": "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
+    "name": "não chama a edge function com token inválido"
+   },
+   {
+    "file": "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
+    "name": "invoca force-global-logout com confirmação global e avisa quantas sessões caíram"
+   },
+   {
+    "file": "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
+    "name": "propaga erro da edge function como toast destrutivo e mantém o diálogo aberto"
+   },
+   {
     "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
     "name": "FullScopeGrantsPanel"
    },
@@ -143710,6 +144139,26 @@
    {
     "file": "tests/components/orders/OrderCard.duplicar.test.tsx",
     "name": "enquanto duplica o botão fica desabilitado"
+   },
+   {
+    "file": "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
+    "name": "SIC-046 — consolidacao desdobra em pedidos"
+   },
+   {
+    "file": "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
+    "name": "converte os orcamentos quando o vinculo ja tem destinos"
+   },
+   {
+    "file": "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
+    "name": "avisa quando o vinculo ainda nao tem destinos em vez de dizer que o pedido foi gerado"
+   },
+   {
+    "file": "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
+    "name": "relata os orcamentos que nao viraram pedido"
+   },
+   {
+    "file": "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
+    "name": "nao quebra a consolidacao quando o desdobramento falha"
    },
    {
     "file": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
@@ -149881,6 +150330,14 @@
    },
    {
     "file": "tests/hooks/useCrmCompanies.test.ts",
+    "name": "cai no ultimo diretorio lido quando o bridge falha"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanies.test.ts",
+    "name": "mantem o erro quando o bridge falha e nao ha diretorio guardado"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanies.test.ts",
     "name": "useCrmCompany"
    },
    {
@@ -149894,6 +150351,26 @@
    {
     "file": "tests/hooks/useCrmCompanies.test.ts",
     "name": "devolve nulo quando a empresa não existe em nenhum dos dois caminhos"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanySelector.offline.test.tsx",
+    "name": "useCrmCompanySelector — CRM fora do ar (VAR-159)"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanySelector.offline.test.tsx",
+    "name": "guarda o diretorio que veio do CRM"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanySelector.offline.test.tsx",
+    "name": "cai para o diretorio salvo quando o bridge responde 503"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanySelector.offline.test.tsx",
+    "name": "sem cache continua expondo o erro, sem lista falsa"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanySelector.offline.test.tsx",
+    "name": "descarta cache corrompido em vez de quebrar o seletor"
    },
    {
     "file": "tests/hooks/useCurrentOrgId.test.ts",
@@ -150358,6 +150835,22 @@
    {
     "file": "tests/hooks/useDiscountApproval.test.ts",
     "name": "subscribes to correct table"
+   },
+   {
+    "file": "tests/hooks/useDiscountApproval.var185.test.ts",
+    "name": "useDiscountApproval.getApprovalStatus (VAR-185)"
+   },
+   {
+    "file": "tests/hooks/useDiscountApproval.var185.test.ts",
+    "name": "devolve null quando nao existe solicitacao"
+   },
+   {
+    "file": "tests/hooks/useDiscountApproval.var185.test.ts",
+    "name": "devolve a solicitacao quando a leitura funciona"
+   },
+   {
+    "file": "tests/hooks/useDiscountApproval.var185.test.ts",
+    "name": "rejeita quando a leitura falha, em vez de fingir que nao ha solicitacao"
    },
    {
     "file": "tests/hooks/useErrorHandler.test.ts",
@@ -152234,6 +152727,22 @@
    {
     "file": "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
     "name": "devolve a verba consultada quando o banco confirma a competência"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
+    "name": "validateMonthlyBudget considera verba reservada e empenhada"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
+    "name": "recusa quando total cabe no consumido mas nao no disponivel real"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
+    "name": "usa verba_planejada quando existe, e nao verba_total"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
+    "name": "libera tudo quando a verba nao foi configurada"
    },
    {
     "file": "tests/hooks/useQuoteBuilderState.saidaAposSalvar.test.ts",
@@ -154365,7 +154874,11 @@
    },
    {
     "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
-    "name": "erro: mostra a mensagem traduzida e não recarrega"
+    "name": "erro: agenda reenvio automático com aviso (não é falha definitiva) e não recarrega"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "falha definitiva (teto de tentativas): sai da fila e pede reenvio manual"
    },
    {
     "file": "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx",
@@ -155028,6 +155541,22 @@
     "name": "usa "
    },
    {
+    "file": "tests/lib/cadastro-catalogo-readonly.test.ts",
+    "name": "DOC-20 mensagem de cadastro em catalogo somente leitura"
+   },
+   {
+    "file": "tests/lib/cadastro-catalogo-readonly.test.ts",
+    "name": "traduz CATALOG_READ_ONLY para orientacao de negocio"
+   },
+   {
+    "file": "tests/lib/cadastro-catalogo-readonly.test.ts",
+    "name": "preserva a mensagem original quando o erro nao e do catalogo"
+   },
+   {
+    "file": "tests/lib/cadastro-catalogo-readonly.test.ts",
+    "name": "degrada para a mensagem padrao sem error"
+   },
+   {
     "file": "tests/lib/campaign-timeline.test.ts",
     "name": "calcularViabilidadeCampanha"
    },
@@ -155586,6 +156115,42 @@
    {
     "file": "tests/lib/crm-db-fixed.test.ts",
     "name": "degrada sem throw quando o bridge responde HTTP 500 de CRM nao configurado"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "fila local de reenvio do sync-quote-bitrix"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "enfileira a falha sem duplicar o mesmo orçamento"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "mantém orçamentos distintos em paralelo"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "respeita o backoff: não vence antes do atraso da tentativa"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "cresce o atraso a cada nova falha"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "sai da fila depois do teto de tentativas e no sucesso"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "descarta entrada corrompida em vez de travar a sincronização"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "ignora itens que não são entradas válidas"
+   },
+   {
+    "file": "tests/lib/crm-sync-queue.test.ts",
+    "name": "limpa a fila no logout"
    },
    {
     "file": "tests/lib/custom-kit-status.test.ts",
@@ -157616,6 +158181,22 @@
     "name": "uses "
    },
    {
+    "file": "tests/lib/novidades-progresso-indeterminado.test.ts",
+    "name": "NOV-041 progresso de carregamento das novidades"
+   },
+   {
+    "file": "tests/lib/novidades-progresso-indeterminado.test.ts",
+    "name": "nao interpola percentual no texto de carregamento"
+   },
+   {
+    "file": "tests/lib/novidades-progresso-indeterminado.test.ts",
+    "name": "nao inventa progresso com aleatoriedade"
+   },
+   {
+    "file": "tests/lib/novidades-progresso-indeterminado.test.ts",
+    "name": "usa barra indeterminada com repeticao infinita"
+   },
+   {
     "file": "tests/lib/onboarding-tour-targets.test.ts",
     "name": "FE-172 - alvos do tour de onboarding"
    },
@@ -159634,6 +160215,22 @@
    {
     "file": "tests/lib/theme-radius-smoke.test.ts",
     "name": "clássicas (10) usam o radius do slider; GX (9) força 10px via preset"
+   },
+   {
+    "file": "tests/lib/trim-canvas.vendor.test.ts",
+    "name": "trim-canvas (vendor shim)"
+   },
+   {
+    "file": "tests/lib/trim-canvas.vendor.test.ts",
+    "name": "recorta para a area com pixels e devolve o mesmo canvas"
+   },
+   {
+    "file": "tests/lib/trim-canvas.vendor.test.ts",
+    "name": "nao quebra quando o quadro esta em branco (assinatura vazia)"
+   },
+   {
+    "file": "tests/lib/trim-canvas.vendor.test.ts",
+    "name": "sem contexto 2d devolve o canvas sem alterar dimensoes"
    },
    {
     "file": "tests/lib/usage-telemetry.test.ts",
@@ -161960,6 +162557,26 @@
     "name": "logs 404 error on mount"
    },
    {
+    "file": "tests/pages/OrdersContent.jornada.test.tsx",
+    "name": "OrdersContent — jornada do pedido (VAR-171)"
+   },
+   {
+    "file": "tests/pages/OrdersContent.jornada.test.tsx",
+    "name": "mostra cada pedido com o estado em que esta"
+   },
+   {
+    "file": "tests/pages/OrdersContent.jornada.test.tsx",
+    "name": "abrir um pedido navega para o detalhe daquele pedido"
+   },
+   {
+    "file": "tests/pages/OrdersContent.jornada.test.tsx",
+    "name": "lista vazia explica o que fazer em vez de ficar em branco"
+   },
+   {
+    "file": "tests/pages/OrdersContent.jornada.test.tsx",
+    "name": "enquanto carrega mostra esqueleto, nao a mensagem de lista vazia"
+   },
+   {
     "file": "tests/pages/OrdersPage.content.test.tsx",
     "name": "OrdersContent"
    },
@@ -163382,6 +163999,38 @@
    {
     "file": "tests/rls/personas.test.ts",
     "name": "reads bot_detection_log"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "policies de PLB-40/PLB-18 — auth.uid() por query, nao por linha"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "nenhuma policy recriada deixa auth.uid() solto"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "recria exatamente as 6 policies divergentes, e nenhuma a mais"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "nao toca o INSERT de comentario (assunto da PR #1112 / DB-46)"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "todo CREATE vem com DROP IF EXISTS antes (idempotente)"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "a leitura de arte por escopo de item volta restrita a authenticated"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "o DELETE de comentario mantem autor, admin e dev"
+   },
+   {
+    "file": "tests/rls/policies-auth-uid-initplan.test.ts",
+    "name": "o UPDATE de comentario segue preso ao autor nos dois lados"
    },
    {
     "file": "tests/rls/redeem-coupon-execute.test.ts",
@@ -170624,6 +171273,10 @@
     "call": "notify_hardening_regression"
    },
    {
+    "file": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+    "call": "notify_hardening_regression"
+   },
+   {
     "file": "tests/scenarios/business-realtime-contract.scenario.mjs",
     "call": "notify_hardening_regression"
    },
@@ -173648,36 +174301,6 @@
    {
     "name": "Users delete own mockup templates",
     "table": "mockup_templates",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
-    "name": "Users insert own art files",
-    "table": "art_file_attachments",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
-    "name": "Users update own art files",
-    "table": "art_file_attachments",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id",
-    "check": "",
-    "src": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql"
-   },
-   {
-    "name": "Users delete own art files",
-    "table": "art_file_attachments",
     "cmd": "DELETE",
     "roles": "public",
     "mode": "permissive",
@@ -179546,36 +180169,6 @@
     "src": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql"
    },
    {
-    "name": "sicoob_comments_update_self",
-    "table": "sicoob_order_comments",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = (SELECT auth.uid())",
-    "check": "author_id = (SELECT auth.uid())",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
-    "name": "sicoob_comments_delete_self_or_admin",
-    "table": "sicoob_order_comments",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.uid()), 'dev'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
-    "name": "art_file_attachments_select_scope",
-    "table": "art_file_attachments",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND (q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid()))) )",
-    "check": "",
-    "src": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql"
-   },
-   {
     "name": "Users can view versions",
     "table": "entity_versions",
     "cmd": "SELECT",
@@ -179684,6 +180277,66 @@
     "using": "",
     "check": "author_id = (SELECT auth.uid()) AND EXISTS ( SELECT 1 FROM public.sicoob_orders o WHERE o.id = order_id )",
     "src": "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql"
+   },
+   {
+    "name": "sicoob_comments_update_self",
+    "table": "sicoob_order_comments",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid())",
+    "check": "author_id = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "sicoob_comments_delete_self_or_admin",
+    "table": "sicoob_order_comments",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "author_id = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin'::app_role) OR public.has_role((SELECT auth.uid()), 'dev'::app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "art_file_attachments_select_scope",
+    "table": "art_file_attachments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_file_attachments.quote_item_id AND ( q.seller_id = (SELECT auth.uid()) OR public.can_manage_quotes((SELECT auth.uid())) ) )",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "Users insert own art files",
+    "table": "art_file_attachments",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "(SELECT auth.uid()) = user_id",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "Users update own art files",
+    "table": "art_file_attachments",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = user_id",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
+   },
+   {
+    "name": "Users delete own art files",
+    "table": "art_file_attachments",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(SELECT auth.uid()) = user_id",
+    "check": "",
+    "src": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql"
    },
    {
     "name": "seller_crm_map_select_conexoes",
@@ -189112,6 +189765,90 @@
      "v_list"
     ]
    },
+   "dispatch_internal_edge": {
+    "args": "p_func text, p_body jsonb",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'VAR-102: sem sicoob_project_url/sicoob_internal_function_secret no Vault; % nao disparada', p_func; RETURN NULL; END IF; IF p_func !~ '^[a-z0-9-]+$' …",
+    "raises": [
+     "VAR-102: nome de funcao invalido: %"
+    ],
+    "tables": [
+     "v_project_url",
+     "v_request_id",
+     "v_secret",
+     "vault"
+    ]
+   },
+   "run_collections_watcher": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('collections-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_favorites_watcher": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('favorites-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_comparison_price_watcher": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('comparison-price-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_cleanup_notifications": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('cleanup-notifications', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_process_queue": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('process-queue', '{\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
+   "run_process_scheduled_reports": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT public.dispatch_internal_edge('process-scheduled-reports', '{\"action\":\"process\",\"origem\":\"cron-var102\"}'::jsonb);",
+    "raises": [],
+    "tables": []
+   },
    "pa_verba_estado_para_orcamento": {
     "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
     "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
@@ -189970,6 +190707,11 @@
     "function": "verificar_evidencia_aprovacao",
     "msg": "acesso negado",
     "src": "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
+   },
+   {
+    "function": "dispatch_internal_edge",
+    "msg": "VAR-102: nome de funcao invalido: %",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -193899,6 +194641,7 @@
      ],
      "consolidated": [
       "compara:src/components/orders/ConsolidationHistoryColumn.tsx",
+      "compara:src/components/orders/OrderConsolidationPanel.tsx",
       "compara:src/services/quoteConsolidationService.ts",
       "escreve:src/services/quoteConsolidationService.ts"
      ],
@@ -195112,13 +195855,13 @@
      "authenticated: (SELECT auth.uid()) = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHER"
     ],
     "INSERT": [
-     "public: auth.uid() = user_id"
+     "public: (SELECT auth.uid()) = user_id"
     ],
     "UPDATE": [
-     "public: auth.uid() = user_id"
+     "public: (SELECT auth.uid()) = user_id"
     ],
     "DELETE": [
-     "public: auth.uid() = user_id"
+     "public: (SELECT auth.uid()) = user_id"
     ]
    },
    "audit_evidence": {
@@ -199802,6 +200545,7 @@
    "dispatch_digest_notifications",
    "dispatch_error_monitor",
    "dispatch_inbound_webhook_processor",
+   "dispatch_internal_edge",
    "dispatch_notification_queue",
    "dispatch_quote_bitrix_retry",
    "dispatch_quote_webhook_event",
@@ -200033,6 +200777,12 @@
    "revoke_sicoob_invitation",
    "revoke_sicoob_user_access",
    "rotate_quote_approval_evidence_key",
+   "run_cleanup_notifications",
+   "run_collections_watcher",
+   "run_comparison_price_watcher",
+   "run_favorites_watcher",
+   "run_process_queue",
+   "run_process_scheduled_reports",
    "search_products_semantic",
    "search_records_rerank",
    "seed_discount_test_users",
@@ -209669,6 +210419,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "dispatch_internal_edge",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_collections_watcher",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_favorites_watcher",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_comparison_price_watcher",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_cleanup_notifications",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_process_queue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_process_scheduled_reports",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "save_quote_atomic",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -212125,6 +212931,7 @@
     "msg": "valor `consolidated` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/orders/ConsolidationHistoryColumn.tsx",
+     "compara:src/components/orders/OrderConsolidationPanel.tsx",
      "compara:src/services/quoteConsolidationService.ts",
      "escreve:src/services/quoteConsolidationService.ts"
     ]
@@ -213837,7 +214644,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 156,
+   "lines": 163,
    "exports": [
     "default defineConfig"
    ],
@@ -214704,9 +215511,10 @@
   },
   "e2e/discount-approval.spec.ts": {
    "path": "e2e/discount-approval.spec.ts",
-   "lines": 41,
+   "lines": 46,
    "is_test": true,
    "rule_comments": [
+    "* A jornada de aprovacao em si (ver o pedido com o limite, aprovar,",
     "O path legado deve sempre redirecionar (não 404), provando que o Navigate replace está ativo.",
     "Em qualquer fluxo (auth ou não) o usuário NÃO deve ficar na URL legada."
    ],
@@ -215018,11 +215826,15 @@
   },
   "e2e/critical-flows/order-lifecycle.spec.ts": {
    "path": "e2e/critical-flows/order-lifecycle.spec.ts",
-   "lines": 19,
+   "lines": 95,
    "is_test": true,
+   "doc": "VAR-171 — ciclo de vida do pedido. O spec anterior so abria /pedidos e clicava no primeiro pedido \"se existir\": sem dado em tela, passava sem verificar nada. Aqui a lista recebe pedidos deterministicos por rota mockada e cada caso afirma o que o pedido mostra em cada etapa (rotulo, SLA, prioridade e …",
    "tests": [
     "Ciclo de Vida do Pedido",
-    "deve visualizar lista de pedidos e detalhes"
+    "a lista mostra cada pedido com o estado em que esta",
+    "abrir um pedido leva para a pagina de detalhe daquele pedido",
+    "so o pedido concluido oferece recompra",
+    "lista vazia explica o que fazer em vez de ficar em branco"
    ]
   },
   "e2e/fixtures/auth.setup.ts": {
@@ -215858,7 +216670,7 @@
   },
   "e2e/flows/p0/01-auth-recovery.spec.ts": {
    "path": "e2e/flows/p0/01-auth-recovery.spec.ts",
-   "lines": 48,
+   "lines": 55,
    "is_test": true,
    "params": [
     {
@@ -215876,7 +216688,7 @@
     "P0 — Auth recovery",
     "login: auth retornando 503 mostra erro amigável e mantém form interativo",
     "sessão expirada durante navegação redireciona para /login",
-    "force-global-logout encerra todas as abas em < 5s"
+    "rota protegida sem sessao redireciona qualquer aba para /login"
    ]
   },
   "e2e/flows/p0/02-catalog-degraded.spec.ts": {
@@ -215899,10 +216711,11 @@
   },
   "e2e/flows/p0/03-quote-blocked.spec.ts": {
    "path": "e2e/flows/p0/03-quote-blocked.spec.ts",
-   "lines": 24,
+   "lines": 28,
    "is_test": true,
    "rule_comments": [
-    "Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid."
+    "Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid.",
+    "VAR-159 — o seletor de empresa nao pode zerar quando o crm-db-bridge cai."
    ],
    "tests": [
     "P0 — Orçamento bloqueado"
@@ -215910,14 +216723,15 @@
   },
   "e2e/flows/p0/04-checkout-blocked.spec.ts": {
    "path": "e2e/flows/p0/04-checkout-blocked.spec.ts",
-   "lines": 27,
+   "lines": 42,
    "is_test": true,
    "rule_comments": [
-    "Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid."
+    "* Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid.",
+    "A falha tem de ser visível ao usuário e não pode ter sido mascarada por"
    ],
    "tests": [
     "P0 — Checkout bloqueado",
-    "create-order 500: carrinho permanece intacto, mostra erro acionável"
+    "convert_quote_to_sicoob_order 500: erro acionável, nenhum pedido criado"
    ]
   },
   "e2e/flows/p0/05-admin-down.spec.ts": {
@@ -216030,10 +216844,11 @@
   },
   "e2e/flows/p0/_mocks.ts": {
    "path": "e2e/flows/p0/_mocks.ts",
-   "lines": 59,
+   "lines": 84,
    "exports": [
     "function mockEdgeFunctionFailure",
     "function mockExternalDbOffline",
+    "function mockRpcFailure",
     "function mockCrmBridgeOffline",
     "function mockAllEdgeFunctions5xx",
     "function mockSessionExpired"
@@ -216832,6 +217647,28 @@
     "5xx: auth offline mostra erro amigável",
     "@a11y básico",
     "@mobile layout 390x844 sem overflow horizontal"
+   ]
+  },
+  "e2e/routes/public/quote-approval-journey.spec.ts": {
+   "path": "e2e/routes/public/quote-approval-journey.spec.ts",
+   "lines": 127,
+   "is_test": true,
+   "errors": [
+    "Quadro de assinatura nao renderizou"
+   ],
+   "rule_comments": [
+    "Nome com prefixo E2E: a regra `no-restricted-syntax` exige nomes",
+    "CPF sintetico com prefixo E2E exigido pela regra `no-restricted-syntax`;",
+    "4. Recarregar nao pode devolver os botoes: a resposta ficou salva."
+   ],
+   "temporal": [
+    "await expect.poll(() => estado.responded(), { timeout: 5000 }).toBe(true);",
+    "await settleAfterAction(page, { timeout: 5000 });"
+   ],
+   "tests": [
+    "QA-14 - jornada do orcamento aprovado",
+    "cliente aprova no link publico e a aprovacao persiste na recarga",
+    "recusar consome a resposta e trava os botoes depois da recarga"
    ]
   },
   "e2e/routes/public/reset-password.spec.ts": {
@@ -218914,7 +219751,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2667,
+   "lines": 2671,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -222368,7 +223205,7 @@
   },
   "src/components/admin/SystemFeatureToggles.tsx": {
    "path": "src/components/admin/SystemFeatureToggles.tsx",
-   "lines": 189,
+   "lines": 191,
    "exports": [
     "function SystemFeatureToggles"
    ],
@@ -223970,7 +224807,7 @@
   },
   "src/components/admin/connections/McpTab.tsx": {
    "path": "src/components/admin/connections/McpTab.tsx",
-   "lines": 279,
+   "lines": 294,
    "exports": [
     "function McpTab"
    ],
@@ -223982,6 +224819,9 @@
    ],
    "invokes": [
     "mcp-keys-revoke"
+   ],
+   "channels": [
+    "mcp_api_keys_admin"
    ],
    "errors": [
     "Erro ao carregar chaves",
@@ -235272,7 +236112,7 @@
   },
   "src/components/mockup/MockupClientSelector.tsx": {
    "path": "src/components/mockup/MockupClientSelector.tsx",
-   "lines": 121,
+   "lines": 136,
    "exports": [
     "function MockupClientSelector"
    ],
@@ -235970,12 +236810,15 @@
   },
   "src/components/novelties/NoveltyProductGrid.tsx": {
    "path": "src/components/novelties/NoveltyProductGrid.tsx",
-   "lines": 587,
+   "lines": 585,
    "exports": [
     "function NoveltyProductGrid"
    ],
    "navigates": [
     "/produto/"
+   ],
+   "rule_comments": [
+    "grade nao sabe quantas paginas faltam, entao o indicador era apenas"
    ]
   },
   "src/components/novelties/NoveltyStatsCards.tsx": {
@@ -236236,13 +237079,21 @@
   },
   "src/components/orders/OrderConsolidationPanel.tsx": {
    "path": "src/components/orders/OrderConsolidationPanel.tsx",
-   "lines": 121,
+   "lines": 140,
    "exports": [
     "function OrderConsolidationPanel"
    ],
    "errors": [
+    "Consolidado, mas ${destino.failed.length} orçamento(s) não viraram pedido.",
     "Erro ao consolidar orçamentos",
     "Selecione ao menos 2 orçamentos para consolidar"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "consolidated",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/orders/OrderDetailSheet.tsx": {
@@ -246203,7 +247054,7 @@
   },
   "src/hooks/useCrmCompanies.ts": {
    "path": "src/hooks/useCrmCompanies.ts",
-   "lines": 417,
+   "lines": 465,
    "exports": [
     "function useCrmCompanies",
     "const CRM_CLIENTS_PAGE_SIZE",
@@ -246217,6 +247068,8 @@
     "function useCrmCompaniesLegacy",
     "function useCrmCompanyLegacy",
     "interface CrmSelectorResult",
+    "const CRM_SELECTOR_CACHE_KEY",
+    "function readSelectorCache",
     "function useCrmCompanySelector",
     "function useCrmCustomer"
    ],
@@ -246256,7 +247109,8 @@
     "libera apenas para dev, supervisor, admin e manager.",
     "* Antes a tela pedia `limit: 200` sem paginação: a lista truncava em 200",
     "empresas e os indicadores contavam apenas essas 200. Aqui a varredura vira",
-    "Retorna apenas campos essenciais para performance"
+    "Retorna apenas campos essenciais para performance",
+    "Queda do bridge nao pode zerar a lista: sem fallback o seletor mostrava"
    ],
    "doc": "Hook para acessar empresas/clientes do CRM externo Substitui useClients (que usava bitrix_clients)",
    "hooks": [
@@ -246559,7 +247413,7 @@
   },
   "src/hooks/useDiscountApproval.ts": {
    "path": "src/hooks/useDiscountApproval.ts",
-   "lines": 384,
+   "lines": 393,
    "exports": [
     "interface DiscountApprovalRequest",
     "interface DiscountApprovalWithQuote",
@@ -246648,6 +247502,7 @@
     "Decisão registrada, mas a notificação precisa ser reenviada.",
     "Erro ao responder solicitação",
     "Erro ao solicitar aprovação",
+    "Não foi possível ler a solicitação de desconto deste orçamento (${error.code ?? ",
     "Solicitação registrada, mas a notificação precisa ser reenviada."
    ],
    "status_values": [
@@ -249769,13 +250624,14 @@
   },
   "src/hooks/useProductRegistration.ts": {
    "path": "src/hooks/useProductRegistration.ts",
-   "lines": 263,
+   "lines": 277,
    "exports": [
     "interface ProductFormData",
     "interface ProductImageInput",
     "interface BulkImportRow",
     "interface ImportValidationResult",
     "interface ColumnMapping",
+    "function traduzirErroDeCadastro",
     "function useProductRegistration",
     "const PRODUCT_FIELDS"
    ],
@@ -249890,6 +250746,8 @@
     }
    ],
    "rule_comments": [
+    "nao pode ler \"Erro ao acessar banco externo | CATALOG_READ_ONLY | ...\" e",
+    "sair sem saber onde cadastrar — esta funcao devolve a orientacao de negocio.",
     "somente leitura por contrato (`PERMISSIONS.products = ['select']` em"
    ],
    "hooks": [
@@ -250405,9 +251263,10 @@
   },
   "src/hooks/useQuoteBuilderState.ts": {
    "path": "src/hooks/useQuoteBuilderState.ts",
-   "lines": 1220,
+   "lines": 1232,
    "exports": [
     "function validateBudgetForSubmission",
+    "function validateMonthlyBudget",
     "function applyQuoteTransition",
     "function completeQuoteSave",
     "function useQuoteBuilderState"
@@ -250547,8 +251406,8 @@
     },
     {
      "name": "validateMonthlyBudget",
-     "params": "total: number, budget: { verba_total: number; verba_consumida: number | null },",
-     "body": "const remaining = budget.verba_total - (budget.verba_consumida || 0); if (budget.verba_total <= 0 || total <= remaining) return true; toast.error('Verba insuficiente!', { description: `Você possui apenas R$ ${remaining.toLocaleString()} de verba disponível este mês.`, }); return false;"
+     "params": "total: number, budget: { verba_total: number; verba_planejada?: number | null; verba_reservada?: number | null; verba_co",
+     "body": "// Fonte unica: reservado e empenhado ja estao ocupados. Descontar so o // consumido liberaria a mesma verba duas vezes para novos pedidos. const { planejada, disponivel } = readPaBudgetAmounts(budget); const remaining = disponivel; if (planejada <= 0 || total <= remaining) return true; toast.error('Verba insuficiente!', { description: `Você possui apenas R$ ${remaining.toLocaleString()} de verba disponível este mês.`, }); return false;"
     },
     {
      "name": "validatePaBudget",
@@ -255240,6 +256099,26 @@
     "function findMergeableQuoteItemIndex"
    ]
   },
+  "src/hooks/quotes/useCrmSyncRetryQueue.ts": {
+   "path": "src/hooks/quotes/useCrmSyncRetryQueue.ts",
+   "lines": 55,
+   "exports": [
+    "function useCrmSyncRetryQueue"
+   ],
+   "params": [
+    {
+     "name": "QUEUE_POLL_MS",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "Separado do botão para o hook do botão caber no limite de linhas do lint."
+   ],
+   "doc": "Varredura da fila local de reenvio do `sync_quote_to_crm` (VAR-158). Separado do botão para o hook do botão caber no limite de linhas do lint.",
+   "hooks": [
+    "useCrmSyncRetryQueue"
+   ]
+  },
   "src/hooks/quotes/usePendingQuotesCount.ts": {
    "path": "src/hooks/quotes/usePendingQuotesCount.ts",
    "lines": 19,
@@ -255306,7 +256185,7 @@
   },
   "src/hooks/quotes/useQuoteCrmSync.ts": {
    "path": "src/hooks/quotes/useQuoteCrmSync.ts",
-   "lines": 86,
+   "lines": 105,
    "exports": [
     "const QUOTE_CRM_DEAL_QUERY_KEY",
     "function useQuoteCrmSync"
@@ -255324,7 +256203,8 @@
     ]
    },
    "errors": [
-    "Não foi possível sincronizar com o CRM"
+    "CRM indisponível — reenvio agendado",
+    "Sincronização com o CRM falhou definitivamente"
    ],
    "rule_comments": [
     "* Chamado após o CRM confirmar, para recarregar o orçamento (negócio, status da sync). */",
@@ -257078,6 +257958,28 @@
     "invoke("
    ]
   },
+  "src/lib/crmSyncQueue.ts": {
+   "path": "src/lib/crmSyncQueue.ts",
+   "lines": 147,
+   "exports": [
+    "const MAX_CRM_SYNC_ATTEMPTS",
+    "interface CrmSyncQueueEntry",
+    "interface CrmSyncQueueStorage",
+    "function readCrmSyncQueue",
+    "function enqueueCrmSyncFailure",
+    "function dequeueCrmSync",
+    "function crmSyncRetryDelay",
+    "function isCrmSyncDue",
+    "function dueCrmSyncEntries",
+    "function clearCrmSyncQueue"
+   ],
+   "rule_comments": [
+    "* A RPC do CRM nativo é idempotente pelo id do orçamento (cria o negócio ou",
+    "* A fila guarda apenas o id do orçamento e o instante da última tentativa.",
+    "* Usado no logout: a fila de um usuário não pode ser reenviada por outro. */"
+   ],
+   "doc": "Fila local de reenvio do `sync_quote_to_crm` (VAR-158). A RPC do CRM nativo é idempotente pelo id do orçamento (cria o negócio ou devolve o já vinculado), então reenviar é seguro. Antes desta fila, uma falha do CRM só gerava um toast e o orçamento ficava sem vínculo — sem nenhuma nova tentativa. A f …"
+  },
   "src/lib/date-utils.ts": {
    "path": "src/lib/date-utils.ts",
    "lines": 152,
@@ -258401,7 +259303,7 @@
   },
   "src/lib/system-features.ts": {
    "path": "src/lib/system-features.ts",
-   "lines": 129,
+   "lines": 137,
    "exports": [
     "type SystemFeatureKey",
     "interface SystemFeatureDefinition",
@@ -258418,11 +259320,12 @@
    "enums": [
     {
      "name": "SystemFeatureKey",
-     "values": "feature_cart_system | feature_marketing_newsletter"
+     "values": "feature_cart_system | feature_marketing_newsletter | feature_budget_enforcement"
     }
    ],
    "rule_comments": [
-    "nenhum código as lia — desligar \"Carrinho\" ou \"Validação de Verbas\" não"
+    "nenhum código as lia — desligar \"Carrinho\" ou \"Validação de Verbas\" não",
+    "controla a validação de verba do PA antes de enviar o orçamento."
    ],
    "doc": "ADM-19: feature flags de `system_settings` eram gravadas pelo admin e nenhum código as lia — desligar \"Carrinho\" ou \"Validação de Verbas\" não mudava nada. Este módulo concentra a leitura e o catálogo de flags em um só lugar, com default explícito para quando a chave não existe."
   },
@@ -259102,7 +260005,7 @@
   },
   "src/lib/auth/sensitive-browser-data.ts": {
    "path": "src/lib/auth/sensitive-browser-data.ts",
-   "lines": 84,
+   "lines": 90,
    "exports": [
     "const SENSITIVE_LOCAL_STORAGE_PREFIXES",
     "const SENSITIVE_LOCAL_STORAGE_KEYS",
@@ -259111,7 +260014,7 @@
    "enums": [
     {
      "name": "SENSITIVE_LOCAL_STORAGE_PREFIXES",
-     "values": "'autosave_', 'mockup_draft_v1_', 'search-history', 'simulator_wizard_session', 'voice-command-history', 'voice_command_history', 'simulator_preferences',"
+     "values": "'autosave_', 'mockup_draft_v1_', 'search-history', 'simulator_wizard_session', 'voice-command-history', 'voice_command_history', 'simulator_preferences', // VAR-158: fila de reenvio do sync_quote_to_crm (CRM nativo). Um usuário não // pode reenviar o orçamento de outro na mesma aba. 'sicoob:quote-cr …"
     },
     {
      "name": "SENSITIVE_LOCAL_STORAGE_KEYS",
@@ -264148,7 +265051,7 @@
   },
   "src/pages/QuoteViewPage.tsx": {
    "path": "src/pages/QuoteViewPage.tsx",
-   "lines": 208,
+   "lines": 223,
    "exports": [
     "function QuoteViewPage"
    ],
@@ -264158,6 +265061,7 @@
    ],
    "errors": [
     " className=",
+    "><div className=",
     "Erro ao cancelar"
    ],
    "status_values": [
@@ -264193,6 +265097,11 @@
     },
     {
      "field": "status",
+     "value": "pending_approval",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "pending",
      "kind": "compara"
     },
@@ -264203,6 +265112,7 @@
     }
    ],
    "rule_comments": [
+    "VAR-185: leitura que falhou nao pode virar \"sem solicitacao\".",
     "quando nao havia pagamento nem prazo, e o cliente nunca via o tributo."
    ],
    "calc_fns": [
@@ -264212,9 +265122,14 @@
      "body": "state.setQuote(await state.fetchQuote(quoteId));"
     },
     {
+     "name": "DiscountApprovalReadFailureBanner",
+     "params": "",
+     "body": "return <div className=\"rounded-xl border border-destructive/40 bg-destructive/[0.06] px-4 py-3 flex items-center gap-3 print:hidden\" role=\"alert\"><div className=\"p-2 rounded-lg bg-destructive/15 shrink-0\"><Shield className=\"h-5 w-5 text-destructive\" /></div><div className=\"flex-1\"><p className=\"font-semibold text-sm text-destructive\">Não foi possível ler a solicitação de desconto</p><p className=\"text-xs text-muted-foreground mt-0.5\">O orçamento está aguardando aprovação, mas o detalhe da solici …"
+    },
+    {
      "name": "DiscountApprovalBanner",
-     "params": "{ quote, approval, onResponded }: { quote: Quote; approval: DiscountApprovalRequest | null; onResponded?: (",
-     "body": "void }) {"
+     "params": "{ quote, approval, onResponded, readFailed }: { quote: Quote; approval: DiscountApprovalRequest | null; onResponded?: (",
+     "body": "void; readFailed?: boolean }) {"
     }
    ]
   },
@@ -285889,6 +286804,37 @@
     "1"
    ]
   },
+  "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts": {
+   "path": "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "errors": [
+    "rede caiu"
+   ],
+   "tests": [
+    "grava a metrica em webhook_delivery_metrics com direction outbound",
+    "trunca error_message em 1000 caracteres",
+    "telemetria nunca lanca: erro de insert e engolido",
+    "telemetria nunca lanca: cliente que explode e engolido",
+    "classificarErro separa timeout, auth, rate limit e rede"
+   ]
+  },
+  "supabase/functions/webhook-dispatcher/delivery-metrics.ts": {
+   "path": "supabase/functions/webhook-dispatcher/delivery-metrics.ts",
+   "lines": 69,
+   "exports": [
+    "type MetricaEntrega",
+    "function classificarErro",
+    "function registrarMetricaDeEntrega"
+   ],
+   "tables": [
+    {
+     "table": "webhook_delivery_metrics",
+     "op": "insert"
+    }
+   ],
+   "doc": "VAR-114: o painel /admin/observability (useAppHealth) le public.webhook_delivery_metrics, mas nenhuma edge function gravava ali — os KPIs ficavam permanentemente zerados. Este helper e o unico escritor: chamado a cada tentativa de entrega do webhook-dispatcher. Best-effort de proposito: telemetria n …"
+  },
   "supabase/functions/webhook-dispatcher/dispatch-policy.test.ts": {
    "path": "supabase/functions/webhook-dispatcher/dispatch-policy.test.ts",
    "lines": 133,
@@ -285948,7 +286894,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 457,
+   "lines": 486,
    "tables": [
     {
      "table": "webhook_logs",
@@ -289808,9 +290754,31 @@
    "path": "supabase/migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql",
    "lines": 30
   },
+  "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql": {
+   "path": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+   "lines": 118
+  },
+  "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql": {
+   "path": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+   "lines": 52,
+   "side_effects": [
+    "notify_hardening_regression"
+   ]
+  },
+  "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql": {
+   "path": "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql",
+   "lines": 27
+  },
   "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql": {
    "path": "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
    "lines": 39
+  },
+  "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql": {
+   "path": "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
+   "lines": 97,
+   "role_checks": [
+    "admin"
+   ]
   },
   "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql": {
    "path": "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
@@ -290257,7 +291225,7 @@
   },
   "tests/stock-performance.test.ts": {
    "path": "tests/stock-performance.test.ts",
-   "lines": 740,
+   "lines": 738,
    "is_test": true,
    "doc": "Stock Module — Comprehensive Performance & Stress Test Suite Tests: data processing, filtering, alerts, aggregation, memory, edge cases",
    "calc_fns": [
@@ -291358,6 +292326,24 @@
     "navega de volta para o mesmo path (não para fallback)",
     "Matriz role × área técnica — apenas dev passa",
     "${persona} → ${area}: ${expectAccess ? "
+   ]
+  },
+  "tests/components/DiscountManagementPanel.var172.test.tsx": {
+   "path": "tests/components/DiscountManagementPanel.var172.test.tsx",
+   "lines": 155,
+   "is_test": true,
+   "rule_comments": [
+    "* VAR-172 - jornada de aprovacao de desconto.",
+    "jornada real - vendedor pede, admin ve o pedido com o limite, aprova ou"
+   ],
+   "doc": "VAR-172 - jornada de aprovacao de desconto. O spec E2E existente so confirma que /admin/usuarios?tab=discounts manda para /login quando nao ha sessao: redirecionamento nao e a jornada. Aqui a jornada real - vendedor pede, admin ve o pedido com o limite, aprova ou rejeita - e verificada com solicitac …",
+   "tests": [
+    "Approval de desconto (VAR-172)",
+    "admin ve o pedido com desconto solicitado e limite autorizado",
+    "aprovar exige confirmacao e registra a decisao vinculada ao pedido",
+    "rejeitar leva o motivo e registra como rejeicao",
+    "filtro por pendentes separa o que ainda espera decisao",
+    "sem solicitacoes a tela diz que nao ha nada pendente, em vez de ficar em branco"
    ]
   },
   "tests/components/EnhancedErrorBoundary.test.tsx": {
@@ -293372,6 +294358,22 @@
    ],
    "uses_service_role": true
   },
+  "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx": {
+   "path": "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "doc": "VAR-156: o spec P0 \"logout global encerra todas as abas em < 5s\" abria uma segunda aba em /produtos sem sessão e só conferia o redirect para /login — provava zero sobre logout global. A UI que dispara a ação (ForceGlobalLogoutDialog) nunca tinha teste nenhum. Os casos abaixo fixam o contrato de segu …",
+   "tests": [
+    "ForceGlobalLogoutDialog",
+    "mantém o botão desabilitado até o token FORCE_LOGOUT_ALL ser digitado",
+    "não chama a edge function com token inválido",
+    "invoca force-global-logout com confirmação global e avisa quantas sessões caíram",
+    "propaga erro da edge function como toast destrutivo e mantém o diálogo aberto"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "tests/components/admin/security/FullScopeGrantsPanel.test.tsx": {
    "path": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
    "lines": 104,
@@ -294615,6 +295617,18 @@
     "enquanto duplica o botão fica desabilitado"
    ]
   },
+  "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx": {
+   "path": "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
+   "lines": 121,
+   "is_test": true,
+   "tests": [
+    "SIC-046 — consolidacao desdobra em pedidos",
+    "converte os orcamentos quando o vinculo ja tem destinos",
+    "avisa quando o vinculo ainda nao tem destinos em vez de dizer que o pedido foi gerado",
+    "relata os orcamentos que nao viraram pedido",
+    "nao quebra a consolidacao quando o desdobramento falha"
+   ]
+  },
   "tests/components/orders/OrderStatsBar.error-state.test.tsx": {
    "path": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
    "lines": 99,
@@ -294943,7 +295957,7 @@
   },
   "tests/components/products/StatsPopover.test.tsx": {
    "path": "tests/components/products/StatsPopover.test.tsx",
-   "lines": 865,
+   "lines": 868,
    "is_test": true,
    "doc": "Exhaustive test suite for StatsPopover + statBadges calculation logic (POST-FIX) Tests: rendering, edge cases, data integrity, performance, accessibility",
    "calc_fns": [
@@ -297968,7 +298982,7 @@
   },
   "tests/hooks/useCrmCompanies.test.ts": {
    "path": "tests/hooks/useCrmCompanies.test.ts",
-   "lines": 179,
+   "lines": 213,
    "is_test": true,
    "doc": "Contrato de leitura do CRM no hook compartilhado. É o hook de maior risco da migração: alimenta a ficha do cliente, o seletor do BI e o seletor de mockup, e é usado tanto por `vendedor`/`agente` (que só podem o contrato fechado) quanto por supervisão (que ainda pode o `select` genérico). O que estes …",
    "tests": [
@@ -297979,10 +298993,29 @@
     "mantém o select genérico quando não há is_customer",
     "useCrmCompanySelector",
     "pagina em lotes de 100 e para na página incompleta",
+    "cai no ultimo diretorio lido quando o bridge falha",
+    "mantem o erro quando o bridge falha e nao ha diretorio guardado",
     "useCrmCompany",
     "entrega a empresa inteira para quem pode o select genérico, sem recorrer ao diretório",
     "recua para o contrato fechado quando o select genérico é negado",
     "devolve nulo quando a empresa não existe em nenhum dos dois caminhos"
+   ]
+  },
+  "tests/hooks/useCrmCompanySelector.offline.test.tsx": {
+   "path": "tests/hooks/useCrmCompanySelector.offline.test.tsx",
+   "lines": 112,
+   "is_test": true,
+   "rule_comments": [
+    "* VAR-159 — seletor de empresa nao pode zerar quando o crm-db-bridge cai.",
+    "Com lista local o dropdown nao pode pintar estado de erro."
+   ],
+   "doc": "VAR-159 — seletor de empresa nao pode zerar quando o crm-db-bridge cai. Antes: a query estourava, `data` vinha `undefined` e o dropdown mostrava \"Nenhuma empresa encontrada\" — o vendedor ficava sem montar orcamento. Agora: cai no ultimo diretorio salvo, com aviso visivel (`crm-selector-offline`).",
+   "tests": [
+    "useCrmCompanySelector — CRM fora do ar (VAR-159)",
+    "guarda o diretorio que veio do CRM",
+    "cai para o diretorio salvo quando o bridge responde 503",
+    "sem cache continua expondo o erro, sem lista falsa",
+    "descarta cache corrompido em vez de quebrar o seletor"
    ]
   },
   "tests/hooks/useCurrentOrgId.test.ts": {
@@ -298227,6 +299260,21 @@
     "Realtime channel configuration",
     "uses correct channel name",
     "subscribes to correct table"
+   ]
+  },
+  "tests/hooks/useDiscountApproval.var185.test.ts": {
+   "path": "tests/hooks/useDiscountApproval.var185.test.ts",
+   "lines": 70,
+   "is_test": true,
+   "rule_comments": [
+    "* VAR-185 — getApprovalStatus nao pode transformar falha de leitura em"
+   ],
+   "doc": "VAR-185 — getApprovalStatus nao pode transformar falha de leitura em \"sem solicitacao\". Antes devolvia null em qualquer erro (inclusive RLS), e o banner do orcamento mentia sobre o estado.",
+   "tests": [
+    "useDiscountApproval.getApprovalStatus (VAR-185)",
+    "devolve null quando nao existe solicitacao",
+    "devolve a solicitacao quando a leitura funciona",
+    "rejeita quando a leitura falha, em vez de fingir que nao ha solicitacao"
    ]
   },
   "tests/hooks/useErrorHandler.test.ts": {
@@ -299190,13 +300238,17 @@
   },
   "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts": {
    "path": "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
-   "lines": 25,
+   "lines": 66,
    "is_test": true,
    "tests": [
     "validação de verba antes de enviar orçamento",
     "falha fechado quando a consulta da competência retorna erro",
     "falha fechado quando a competência não foi configurada",
-    "devolve a verba consultada quando o banco confirma a competência"
+    "devolve a verba consultada quando o banco confirma a competência",
+    "validateMonthlyBudget considera verba reservada e empenhada",
+    "recusa quando total cabe no consumido mas nao no disponivel real",
+    "usa verba_planejada quando existe, e nao verba_total",
+    "libera tudo quando a verba nao foi configurada"
    ]
   },
   "tests/hooks/useQuoteBuilderState.saidaAposSalvar.test.ts": {
@@ -300487,7 +301539,7 @@
   },
   "tests/hooks/quotes/useQuoteCrmSync.test.tsx": {
    "path": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
-   "lines": 156,
+   "lines": 182,
    "is_test": true,
    "tests": [
     "serviço quoteCrmSync",
@@ -300506,7 +301558,8 @@
     "CRM nativo ainda não aplicado no banco: botão não aparece e a RPC não é chamada",
     "negócio já vinculado ao orçamento aparece como crmDealId",
     "sucesso ao atualizar: avisa que o negócio foi atualizado",
-    "erro: mostra a mensagem traduzida e não recarrega"
+    "erro: agenda reenvio automático com aviso (não é falha definitiva) e não recarrega",
+    "falha definitiva (teto de tentativas): sai da fila e pede reenvio manual"
    ]
   },
   "tests/hooks/quotes/useQuoteItemArtVersions.test.tsx": {
@@ -300950,6 +302003,18 @@
     "usa "
    ]
   },
+  "tests/lib/cadastro-catalogo-readonly.test.ts": {
+   "path": "tests/lib/cadastro-catalogo-readonly.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "doc": "DOC-20 — a ficha de produto do /admin/cadastros/produtos/novo envia escrita ao external-db-bridge, que responde 403 CATALOG_READ_ONLY para toda operacao != select (index.ts:505). O erro chegava cru ao cooperado.",
+   "tests": [
+    "DOC-20 mensagem de cadastro em catalogo somente leitura",
+    "traduz CATALOG_READ_ONLY para orientacao de negocio",
+    "preserva a mensagem original quando o erro nao e do catalogo",
+    "degrada para a mensagem padrao sem error"
+   ]
+  },
   "tests/lib/campaign-timeline.test.ts": {
    "path": "tests/lib/campaign-timeline.test.ts",
    "lines": 49,
@@ -301193,6 +302258,22 @@
     "throws on batch failure",
     "degrada sem throw quando o CRM ainda nao esta configurado (envelope)",
     "degrada sem throw quando o bridge responde HTTP 500 de CRM nao configurado"
+   ]
+  },
+  "tests/lib/crm-sync-queue.test.ts": {
+   "path": "tests/lib/crm-sync-queue.test.ts",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "fila local de reenvio do sync-quote-bitrix",
+    "enfileira a falha sem duplicar o mesmo orçamento",
+    "mantém orçamentos distintos em paralelo",
+    "respeita o backoff: não vence antes do atraso da tentativa",
+    "cresce o atraso a cada nova falha",
+    "sai da fila depois do teto de tentativas e no sucesso",
+    "descarta entrada corrompida em vez de travar a sincronização",
+    "ignora itens que não são entradas válidas",
+    "limpa a fila no logout"
    ]
   },
   "tests/lib/custom-kit-status.test.ts": {
@@ -302023,6 +303104,18 @@
     "uses "
    ]
   },
+  "tests/lib/novidades-progresso-indeterminado.test.ts": {
+   "path": "tests/lib/novidades-progresso-indeterminado.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "doc": "NOV-041 — a grade de novidades mostrava \"Carregando 47% dos produtos...\" com um percentual sorteado por Math.random() a cada 300 ms. Era informacao inventada apresentada como medida. Trava o contrato: nenhum percentual na tela de carregamento e nenhum Math.random no caminho de progresso.",
+   "tests": [
+    "NOV-041 progresso de carregamento das novidades",
+    "nao interpola percentual no texto de carregamento",
+    "nao inventa progresso com aleatoriedade",
+    "usa barra indeterminada com repeticao infinita"
+   ]
+  },
   "tests/lib/onboarding-tour-targets.test.ts": {
    "path": "tests/lib/onboarding-tour-targets.test.ts",
    "lines": 62,
@@ -302523,7 +303616,7 @@
   },
   "tests/lib/system-features.test.ts": {
    "path": "tests/lib/system-features.test.ts",
-   "lines": 136,
+   "lines": 141,
    "is_test": true,
    "tests": [
     "catálogo de feature flags (ADM-19)",
@@ -302852,6 +303945,18 @@
     "usuário antigo com radius=4 (canon GX antigo) é preservado",
     "Smoke E2E — todas as 19 skins aplicam radius coerente",
     "clássicas (10) usam o radius do slider; GX (9) força 10px via preset"
+   ]
+  },
+  "tests/lib/trim-canvas.vendor.test.ts": {
+   "path": "tests/lib/trim-canvas.vendor.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "doc": "trim-canvas (shim) — o pacote original quebrava a aprovacao publica: o Vite resolvia o build UMD, o import default virava `undefined` e `getTrimmedCanvas()` estourava \"(0, import_trim_canvas.default) is not a function\". Sem o recorte, nenhuma resposta de aprovacao/recusa era enviada.",
+   "tests": [
+    "trim-canvas (vendor shim)",
+    "recorta para a area com pixels e devolve o mesmo canvas",
+    "nao quebra quando o quadro esta em branco (assinatura vazia)",
+    "sem contexto 2d devolve o canvas sem alterar dimensoes"
    ]
   },
   "tests/lib/usage-telemetry.test.ts": {
@@ -304190,6 +305295,19 @@
     "logs 404 error on mount"
    ]
   },
+  "tests/pages/OrdersContent.jornada.test.tsx": {
+   "path": "tests/pages/OrdersContent.jornada.test.tsx",
+   "lines": 70,
+   "is_test": true,
+   "doc": "VAR-171 — ciclo de vida do pedido. O spec E2E anterior so abria /pedidos e clicava no primeiro pedido \"se existir\": sem dado em tela ele passava sem verificar nada. Aqui a mesma jornada e verificada com pedidos deterministicos, nos estados que o card precisa mostrar e na acao que cada estado oferece …",
+   "tests": [
+    "OrdersContent — jornada do pedido (VAR-171)",
+    "mostra cada pedido com o estado em que esta",
+    "abrir um pedido navega para o detalhe daquele pedido",
+    "lista vazia explica o que fazer em vez de ficar em branco",
+    "enquanto carrega mostra esqueleto, nao a mensagem de lista vazia"
+   ]
+  },
   "tests/pages/OrdersPage.content.test.tsx": {
    "path": "tests/pages/OrdersPage.content.test.tsx",
    "lines": 55,
@@ -305245,6 +306363,21 @@
     "1",
     "10",
     "50"
+   ]
+  },
+  "tests/rls/policies-auth-uid-initplan.test.ts": {
+   "path": "tests/rls/policies-auth-uid-initplan.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "policies de PLB-40/PLB-18 — auth.uid() por query, nao por linha",
+    "nenhuma policy recriada deixa auth.uid() solto",
+    "recria exatamente as 6 policies divergentes, e nenhuma a mais",
+    "nao toca o INSERT de comentario (assunto da PR #1112 / DB-46)",
+    "todo CREATE vem com DROP IF EXISTS antes (idempotente)",
+    "a leitura de arte por escopo de item volta restrita a authenticated",
+    "o DELETE de comentario mantem autor, admin e dev",
+    "o UPDATE de comentario segue preso ao autor nos dois lados"
    ]
   },
   "tests/rls/redeem-coupon-execute.test.ts": {
@@ -309628,10 +310761,85 @@
   }
  },
  "git": {
-  "sha": "d1da8803236a3a6e803d2fd862df3e75183b1f46",
+  "sha": "c24b9c47e125cc50514c6cba6f9d88578d2c528a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c24b9c4",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
+     "tests/rls/policies-auth-uid-initplan.test.ts"
+    ]
+   },
+   {
+    "sha": "4cf09df",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(qa51): resgata os trabalhos da PR #1105 adaptados ao CRM nativo (#1148)",
+    "files": [
+     ".github/workflows/sicoob-ci.yml",
+     "SICOOB_TESTING.md",
+     "docs/CASOS_TESTE_E2E_POR_PAPEL.md",
+     "docs/agentes/github-ci.md",
+     "docs/execucao/evidencias/verba-atomica.json",
+     "docs/execucao/evidencias/verba-legada.json",
+     "e2e/critical-flows/order-lifecycle.spec.ts",
+     "e2e/discount-approval.spec.ts",
+     "e2e/flows/p0/01-auth-recovery.spec.ts",
+     "e2e/flows/p0/03-quote-blocked.spec.ts",
+     "e2e/flows/p0/04-checkout-blocked.spec.ts",
+     "e2e/flows/p0/README.md",
+     "e2e/flows/p0/_mocks.ts",
+     "e2e/routes/public/quote-approval-journey.spec.ts",
+     "scripts/automation.config.json",
+     "scripts/qa/realtime-publication.json",
+     "src/components/admin/DiscountManagementPanel.tsx",
+     "src/components/admin/SystemFeatureToggles.tsx",
+     "src/components/admin/connections/McpTab.tsx",
+     "src/components/mockup/MockupClientSelector.tsx",
+     "src/components/novelties/NoveltyProductGrid.tsx",
+     "src/components/orders/OrderConsolidationPanel.tsx",
+     "src/hooks/quotes/useCrmSyncRetryQueue.ts",
+     "src/hooks/quotes/useQuoteCrmSync.ts",
+     "src/hooks/useCrmCompanies.ts",
+     "src/hooks/useDiscountApproval.ts",
+     "src/hooks/useProductRegistration.ts",
+     "src/hooks/useQuoteBuilderState.ts",
+     "src/lib/auth/sensitive-browser-data.ts",
+     "src/lib/crmSyncQueue.ts",
+     "src/lib/system-features.ts",
+     "src/lib/vendor/trim-canvas.ts",
+     "src/pages/QuoteViewPage.tsx",
+     "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
+     "supabase/functions/webhook-dispatcher/delivery-metrics.ts",
+     "supabase/functions/webhook-dispatcher/index.ts",
+     "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+     "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+     "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql",
+     "tests/components/DiscountManagementPanel.var172.test.tsx",
+     "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
+     "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
+     "tests/components/products/StatsPopover.test.tsx",
+     "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+     "tests/hooks/useCrmCompanies.test.ts",
+     "tests/hooks/useCrmCompanySelector.offline.test.tsx",
+     "tests/hooks/useDiscountApproval.var185.test.ts",
+     "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
+     "tests/lib/cadastro-catalogo-readonly.test.ts",
+     "tests/lib/crm-sync-queue.test.ts",
+     "tests/lib/novidades-progresso-indeterminado.test.ts",
+     "tests/lib/system-features.test.ts",
+     "tests/lib/trim-canvas.vendor.test.ts",
+     "tests/pages/OrdersContent.jornada.test.tsx",
+     "tests/stock-performance.test.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "d1da880",
     "date": "2026-12-22",
@@ -310096,37 +311304,24 @@
      "src/pages/QuoteBuilderPage.tsx",
      "tests/pages/quote-builder-somente-leitura.test.tsx"
     ]
-   },
-   {
-    "sha": "a5b02f8",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(qa): simulador plc35 usa a espera compartilhada do Postgres (#1126)",
-    "files": [
-     "scripts/qa/simular-plc35-alertas-operacionais.py",
-     "tests/scripts/qa/test_postgres_ready_wait.py"
-    ]
-   },
-   {
-    "sha": "8fed5ac",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "docs(recuperacao): veredito dos arquivos apagados e dos criados por PRs fechadas (#1124)",
-    "files": [
-     "docs/RECUPERACAO/README.md",
-     "docs/RECUPERACAO/veredito-arquivos-apagados-2026-12-18.md",
-     "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    5
+    6
    ],
    [
     "docs/RECUPERACAO/README.md",
-    5
+    4
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "src/pages/QuoteViewPage.tsx",
+    3
    ],
    [
     "package-lock.json",
@@ -310141,15 +311336,27 @@
     3
    ],
    [
-    "scripts/automation.config.json",
+    ".github/workflows/sicoob-ci.yml",
     2
    ],
    [
-    "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md",
+    "e2e/flows/p0/03-quote-blocked.spec.ts",
     2
    ],
    [
-    "src/pages/QuoteViewPage.tsx",
+    "e2e/flows/p0/README.md",
+    2
+   ],
+   [
+    "e2e/flows/p0/_mocks.ts",
+    2
+   ],
+   [
+    "src/hooks/quotes/useQuoteCrmSync.ts",
+    2
+   ],
+   [
+    "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
     2
    ],
    [
@@ -310157,47 +311364,27 @@
     2
    ],
    [
-    "docs/pendencias/PLA-T056-verba-na-aprova-o-servidor-e-exce-o.md",
+    "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
     1
    ],
    [
-    "docs/pendencias/SIC-054-aprova-o-da-singular-imposta-s-pelo-navegador.md",
+    "tests/rls/policies-auth-uid-initplan.test.ts",
     1
    ],
    [
-    "scripts/qa/simular-aval-singular-fora-do-pa.sql",
+    "SICOOB_TESTING.md",
     1
    ],
    [
-    "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql",
+    "docs/CASOS_TESTE_E2E_POR_PAPEL.md",
     1
    ],
    [
-    "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    "docs/agentes/github-ci.md",
     1
    ],
    [
-    "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
-    1
-   ],
-   [
-    "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
-    1
-   ],
-   [
-    "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-runtime-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/codeql.yml",
+    "docs/execucao/evidencias/verba-atomica.json",
     1
    ]
   ]

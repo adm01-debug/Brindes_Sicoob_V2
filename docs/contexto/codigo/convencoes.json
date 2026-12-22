@@ -11,18 +11,18 @@
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (328)",
+   "src/hooks (329)",
    "src/components (70)",
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (197)",
+   "src/lib (198)",
    "src/services (40)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1025)",
-   "e2e/ (158)",
+   "tests/ (1036)",
+   "e2e/ (159)",
    "outro (74)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)",
+   "fix(qa51): resgata os trabalhos da PR #1105 adaptados ao CRM nativo (#1148)",
    "fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)",
    "chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)",
-   "chore(ci): bump the codeql-action group with 3 updates (#1152)",
-   "chore(ci): roda o simulador de cotas de IA no job transacoes (#1139)",
-   "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)"
+   "chore(ci): bump the codeql-action group with 3 updates (#1152)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

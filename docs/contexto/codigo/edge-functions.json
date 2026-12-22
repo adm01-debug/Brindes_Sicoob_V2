@@ -4119,8 +4119,8 @@
   {
    "nome": "webhook-dispatcher",
    "entrada": "supabase/functions/webhook-dispatcher/index.ts",
-   "arquivos": 3,
-   "linhas": 874,
+   "arquivos": 4,
+   "linhas": 972,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -4129,6 +4129,7 @@
     "outbound_webhooks",
     "webhook_configs",
     "webhook_deliveries",
+    "webhook_delivery_metrics",
     "webhook_logs"
    ],
    "rpcs": [
@@ -4149,6 +4150,7 @@
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
     "read-limited-body.ts",
+    "request-id.ts",
     "structured-logger.ts",
     "webhook-dispatcher-contract.ts"
    ],
@@ -4162,7 +4164,7 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "webhook-inbound",

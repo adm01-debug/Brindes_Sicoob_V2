@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3536)",
+   "TypeScript (3552)",
    "Markdown (1023)",
-   "SQL (857)",
+   "SQL (861)",
    "JSON (301)",
    "JavaScript (205)",
    "Python (86)",
@@ -1045,6 +1045,7 @@
     "scripts/qa/simular-taxonomia-marketing.py",
     "scripts/qa/simular-verba-atomica.py",
     "scripts/qa/simular-verba-e-sla-sicoob.py",
+    "scripts/qa/simular-verba-legada.py",
     "scripts/qa/simular-verba-lifecycle.py",
     "scripts/qa/simular-versionamento-orcamento-atomico.py"
    ],
@@ -1142,7 +1143,7 @@
   {
    "arquivo": "SICOOB_TESTING.md",
    "titulo": "Módulo Sicoob - Documentação de Usuários de Teste",
-   "linhas": 40
+   "linhas": 50
   },
   {
    "arquivo": "docs/01_CRIAR_PRIMEIRA_ORGANIZATION.md",
@@ -1217,7 +1218,7 @@
   {
    "arquivo": "docs/CASOS_TESTE_E2E_POR_PAPEL.md",
    "titulo": "Casos de Teste E2E por Papel",
-   "linhas": 41
+   "linhas": 88
   },
   {
    "arquivo": "docs/CI_CD.md",
@@ -1754,7 +1755,7 @@
    },
    {
     "host": "exemplo.test",
-    "arquivos": 6
+    "arquivos": 7
    },
    {
     "host": "hooks.slack.com",
@@ -2309,6 +2310,7 @@
    "b",
    "discount-approvals-badge",
    "kit-comments-${kitId}",
+   "mcp_api_keys_admin",
    "security-notifications",
    "sicoob-orders-realtime:${crypto.randomUUID()}",
    "trends-realtime",
@@ -2324,7 +2326,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 63
+    "ocorrencias": 66
    },
    {
     "papel": "dev",

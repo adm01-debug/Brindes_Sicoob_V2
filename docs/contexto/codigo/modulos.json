@@ -172,7 +172,7 @@
    "modulo": "components/admin",
    "arquivos": 330,
    "testes": 1,
-   "linhas": 57801,
+   "linhas": 57818,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -517,7 +517,8 @@
     "supplier-logos"
    ],
    "canais_realtime": [
-    "discount-approvals-badge"
+    "discount-approvals-badge",
+    "mcp_api_keys_admin"
    ],
    "env": [
     "DEV",
@@ -4734,7 +4735,7 @@
    "modulo": "components/mockup",
    "arquivos": 42,
    "testes": 0,
-   "linhas": 6512,
+   "linhas": 6527,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4820,6 +4821,7 @@
     "listbox",
     "manager",
     "menu",
+    "status",
     "tooltip"
    ],
    "diretos": {
@@ -5111,7 +5113,7 @@
    "modulo": "components/novelties",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 1348,
+   "linhas": 1346,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5301,7 +5303,7 @@
    "modulo": "components/orders",
    "arquivos": 32,
    "testes": 0,
-   "linhas": 3196,
+   "linhas": 3215,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7928,7 +7930,7 @@
    "modulo": "hooks",
    "arquivos": 234,
    "testes": 0,
-   "linhas": 38949,
+   "linhas": 39032,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10402,9 +10404,9 @@
   },
   {
    "modulo": "hooks/quotes",
-   "arquivos": 9,
+   "arquivos": 10,
    "testes": 0,
-   "linhas": 1119,
+   "linhas": 1193,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10412,6 +10414,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCrmSyncRetryQueue",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useExternalVariantStock",
@@ -10430,6 +10433,7 @@
     "useUserRoles"
    ],
    "hooks_definidos": [
+    "useCrmSyncRetryQueue",
     "usePendingQuotesCount",
     "useQuoteConsolidations",
     "useQuoteCrmSync",
@@ -10522,6 +10526,7 @@
     "contexts",
     "hooks",
     "integrations/supabase",
+    "lib",
     "lib/auth",
     "lib/external-db",
     "lib/telemetry",
@@ -11206,9 +11211,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 74,
+   "arquivos": 75,
    "testes": 0,
-   "linhas": 9659,
+   "linhas": 9814,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11867,6 +11872,7 @@
     "hooks/infrastructure",
     "hooks/mockup",
     "hooks/quote",
+    "hooks/quotes",
     "hooks/simulator",
     "hooks/stock",
     "hooks/tecnicas",
@@ -12013,7 +12019,7 @@
    "modulo": "lib/auth",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 794,
+   "linhas": 800,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12944,7 +12950,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21605,
+   "linhas": 21620,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",
@@ -13172,6 +13178,7 @@
     "useCrmCompanyLegacy",
     "useCrmCompanySelector",
     "useCrmCustomer",
+    "useCrmSyncRetryQueue",
     "useCurrentOrgId",
     "useCustomKitPersistence",
     "useCustomKitsRealtime",
@@ -14543,6 +14550,7 @@
     "supplier-logos"
    ],
    "canais_realtime": [
+    "mcp_api_keys_admin",
     "security-notifications"
    ],
    "env": [
@@ -15616,6 +15624,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCrmSyncRetryQueue",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useLoadedQuote",
@@ -16535,6 +16544,7 @@
     "useCrmCompanySelector",
     "useCrmCustomer",
     "useCrmDeals",
+    "useCrmSyncRetryQueue",
     "useCurrentOrgId",
     "useCustomKitPersistence",
     "useCustomKitsRealtime",
@@ -17371,6 +17381,7 @@
    ],
    "canais_realtime": [
     "kit-comments-${kitId}",
+    "mcp_api_keys_admin",
     "security-notifications",
     "sicoob-orders-realtime:${crypto.randomUUID()}",
     "trends-realtime",

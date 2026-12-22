@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 745,
+ "migrations": 749,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -228,6 +228,7 @@
   "dispatch_digest_notifications",
   "dispatch_error_monitor",
   "dispatch_inbound_webhook_processor",
+  "dispatch_internal_edge",
   "dispatch_notification_queue",
   "dispatch_quote_webhook_event",
   "dispatch_scheduled_reports",
@@ -479,6 +480,12 @@
   "revoke_sicoob_invitation",
   "revoke_sicoob_user_access",
   "rotate_quote_approval_evidence_key",
+  "run_cleanup_notifications",
+  "run_collections_watcher",
+  "run_comparison_price_watcher",
+  "run_favorites_watcher",
+  "run_process_queue",
+  "run_process_scheduled_reports",
   "salvar_verba_pa",
   "save_quote_atomic",
   "save_quote_atomic_attested",
@@ -2078,7 +2085,7 @@
   {
    "nome": "auto-block-extreme-offenders",
    "agenda": "*/15 * * * *",
-   "migration": "20260419125044_030d3b11-a20a-4092-8fd3-f30da17ff7e8.sql"
+   "migration": "20261218250000_db32_crons_hardening_em_producao.sql"
   },
   {
    "nome": "auto-revoke-orphan-mcp-full-keys",
@@ -2111,6 +2118,11 @@
    "migration": "20260916120000_admin_audit_log_operations.sql"
   },
   {
+   "nome": "cleanup-notifications",
+   "agenda": "23 3 * * 0",
+   "migration": "20261218240000_var102_crons_watchers_e_filas.sql"
+  },
+  {
    "nome": "cleanup-old-notifications",
    "agenda": "30 3 * * *",
    "migration": "20260916120000_admin_audit_log_operations.sql"
@@ -2129,6 +2141,16 @@
    "nome": "cleanup-webhook-logs",
    "agenda": "50 3 * * *",
    "migration": "20260916120000_admin_audit_log_operations.sql"
+  },
+  {
+   "nome": "collections-watcher",
+   "agenda": "47 5 * * *",
+   "migration": "20261218240000_var102_crons_watchers_e_filas.sql"
+  },
+  {
+   "nome": "comparison-price-watcher",
+   "agenda": "17 4 * * *",
+   "migration": "20261218240000_var102_crons_watchers_e_filas.sql"
   },
   {
    "nome": "connections-auto-test",
@@ -2163,9 +2185,14 @@
    "chama_edge": "external-db-bridge"
   },
   {
+   "nome": "favorites-watcher",
+   "agenda": "37 5 * * *",
+   "migration": "20261218240000_var102_crons_watchers_e_filas.sql"
+  },
+  {
    "nome": "hardening-regression-check-daily",
-   "agenda": "0 4 * * *",
-   "migration": "20260419121414_3259f186-81ef-478e-80da-0d5950fc86fe.sql"
+   "agenda": "15 4 * * *",
+   "migration": "20261218250000_db32_crons_hardening_em_producao.sql"
   },
   {
    "nome": "inbound-webhook-processor",
@@ -2187,6 +2214,16 @@
    "agenda": "* * * * *",
    "migration": "20260503155739_dc1cd5cb-7912-499a-847e-9c792abb6777.sql",
    "chama_edge": "process-batch-export"
+  },
+  {
+   "nome": "process-queue",
+   "agenda": "*/5 * * * *",
+   "migration": "20261218240000_var102_crons_watchers_e_filas.sql"
+  },
+  {
+   "nome": "process-scheduled-reports",
+   "agenda": "*/15 * * * *",
+   "migration": "20261218240000_var102_crons_watchers_e_filas.sql"
   },
   {
    "nome": "prune-cron-job-run-details",
@@ -2301,7 +2338,7 @@
   {
    "nome": "snapshot-hardening-daily",
    "agenda": "5 4 * * *",
-   "migration": "20260419125044_030d3b11-a20a-4092-8fd3-f30da17ff7e8.sql"
+   "migration": "20261218250000_db32_crons_hardening_em_producao.sql"
   },
   {
    "nome": "trim-connection-test-history",
@@ -43143,10 +43180,12 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "webhook-dispatcher"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "webhook_logs": {
    "colunas": {

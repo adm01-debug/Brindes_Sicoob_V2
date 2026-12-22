@@ -1341,7 +1341,7 @@
     "McpTab"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 294,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnectionTester",
@@ -3864,7 +3864,7 @@
     "SystemFeatureToggles"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 191,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -10011,7 +10011,7 @@
     "MockupClientSelector"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 136,
    "dominio": "components/mockup",
    "hooks_locais": [
     "useClientFuzzySearch",
@@ -10536,7 +10536,7 @@
     "NoveltyProductGrid"
    ],
    "export_default": null,
-   "linhas": 587,
+   "linhas": 585,
    "dominio": "components/novelties",
    "hooks_locais": [
     "useComparisonStore",
@@ -10813,7 +10813,7 @@
     "OrderConsolidationPanel"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 140,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -19420,7 +19420,7 @@
     "QuoteViewPage"
    ],
    "export_default": "QuoteViewPage",
-   "linhas": 208,
+   "linhas": 223,
    "dominio": "pages",
    "hooks_locais": [
     "useCanRespondDiscountApproval",

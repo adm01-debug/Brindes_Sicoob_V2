@@ -1755,7 +1755,9 @@
     "system-healthcheck",
     "webhook-dispatcher"
    ],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "mcp_api_keys_admin"
+   ],
    "flags": [
     "FEATURE_GROUPS"
    ],
@@ -1984,7 +1986,9 @@
     "system-healthcheck",
     "webhook-dispatcher"
    ],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "mcp_api_keys_admin"
+   ],
    "flags": [
     "FEATURE_GROUPS"
    ],
@@ -10177,6 +10181,7 @@
     "useCommentItemState",
     "useContext",
     "useConvertQuoteToOrder",
+    "useCrmSyncRetryQueue",
     "useCursorHidden",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -10235,6 +10240,7 @@
     "useCanRespondDiscountApproval",
     "useCmsConfig",
     "useConvertQuoteToOrder",
+    "useCrmSyncRetryQueue",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDiscountApproval",
@@ -10347,7 +10353,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 177
   },
   {
    "protegida": true,
@@ -10534,7 +10540,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,
@@ -10563,6 +10569,7 @@
     "useCommentItemState",
     "useContext",
     "useConvertQuoteToOrder",
+    "useCrmSyncRetryQueue",
     "useCursorHidden",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -10621,6 +10628,7 @@
     "useCanRespondDiscountApproval",
     "useCmsConfig",
     "useConvertQuoteToOrder",
+    "useCrmSyncRetryQueue",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDiscountApproval",
@@ -10733,7 +10741,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 177
   },
   {
    "protegida": true,
@@ -11334,7 +11342,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,

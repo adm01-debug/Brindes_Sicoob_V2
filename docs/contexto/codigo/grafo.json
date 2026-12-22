@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2506,
- "arestas": 10361,
+ "nos": 2509,
+ "arestas": 10369,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -138,7 +138,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/request-id.ts",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/hooks/quotes/useQuotes.ts",
@@ -393,7 +393,7 @@
   {
    "modulo": "lib",
    "depende_de": 12,
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "modulo": "pages",
@@ -481,9 +481,9 @@
    "importado_por": 2
   },
   {
-   "modulo": "components/sicoob",
-   "depende_de": 17,
-   "importado_por": 3
+   "modulo": "hooks/quotes",
+   "depende_de": 9,
+   "importado_por": 12
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

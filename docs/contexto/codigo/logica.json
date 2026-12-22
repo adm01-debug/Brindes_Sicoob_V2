@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 287,
+ "total": 288,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 197,
+  "lib": 198,
   "python": 3,
   "services": 40,
   "stores": 6,
@@ -940,7 +940,7 @@
     "clearSensitiveBrowserData"
    ],
    "export_default": null,
-   "linhas": 84,
+   "linhas": 90,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1591,6 +1591,38 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/crmSyncQueue.ts",
+   "camada": "lib",
+   "exports": [
+    "CrmSyncQueueEntry",
+    "CrmSyncQueueStorage",
+    "MAX_CRM_SYNC_ATTEMPTS",
+    "clearCrmSyncQueue",
+    "crmSyncRetryDelay",
+    "dequeueCrmSync",
+    "dueCrmSyncEntries",
+    "enqueueCrmSyncFailure",
+    "isCrmSyncDue",
+    "readCrmSyncQueue"
+   ],
+   "export_default": null,
+   "linhas": 147,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks/quotes"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -4881,7 +4913,7 @@
     "hooks",
     "hooks/orders"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5373,7 +5405,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/sicoob",
     "hooks",
@@ -5552,7 +5584,7 @@
     "resolveFeatureState"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 137,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6829,7 +6861,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/orders"
    ],
@@ -6857,7 +6889,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "hooks/quotes"
    ],
@@ -7859,7 +7891,7 @@
     "pages",
     "pages/filters"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

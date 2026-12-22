@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1da880323` · branch `main` · 2026-12-22 07:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c24b9c47e1` · branch `main` · 2026-12-22 08:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -336,7 +336,7 @@
 | status | valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/kit-builder/VolumeIndicator.tsx` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mockup/GeneratingOverlay.tsx`<br>`compara:src/components/orders/MultiLevelTracker.tsx`<br>`compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
 | status | valor `duplicate` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/newsletter/NewsletterSignupSection.tsx` |
-| status | valor `consolidated` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/ConsolidationHistoryColumn.tsx`<br>`compara:src/services/quoteConsolidationService.ts`<br>`escreve:src/services/quoteConsolidationService.ts` |
+| status | valor `consolidated` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/ConsolidationHistoryColumn.tsx`<br>`compara:src/components/orders/OrderConsolidationPanel.tsx`<br>`compara:src/services/quoteConsolidationService.ts`<br>`escreve:src/services/quoteConsolidationService.ts` |
 | status | valor `saving` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `saved` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
