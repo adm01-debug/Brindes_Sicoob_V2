@@ -9,7 +9,8 @@ import {
   Terminal,
   FileCode,
 } from 'lucide-react';
-import snapshotUrl from '../../ci-health.json?url';
+// QA-33: snapshot servido da raiz, fora do bundle publico.
+const snapshotUrl = new URL('../../ci-health.json', import.meta.url).href;
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
