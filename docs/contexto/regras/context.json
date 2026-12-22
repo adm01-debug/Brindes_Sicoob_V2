@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1816f924a5a73a34b22a144f7b33bc755f285df2",
+  "sha": "ec12b230f0e9a7197795b9dfb48577e298074ede",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 04:34 UTC",
-  "files_total": 6149,
-  "code_files": 4604,
-  "code_lines": 671012
+  "generated_at": "2026-12-22 06:11 UTC",
+  "files_total": 6163,
+  "code_files": 4615,
+  "code_lines": 671159
  },
  "version": "1.3.2",
- "facts_hash": "1e972a256f5c05c6",
+ "facts_hash": "d3325106f48fe5a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -82,7 +82,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.66.0",
+    "version": "^1.66.1",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -424,7 +424,7 @@
   "languages": {
    ".ts": 1827,
    ".tsx": 1702,
-   ".sql": 840,
+   ".sql": 851,
    ".mjs": 190,
    ".py": 80,
    ".cjs": 10,
@@ -74892,8 +74892,8 @@
   },
   {
    "module": "docs",
-   "files": 59,
-   "lines": 9136,
+   "files": 70,
+   "lines": 9283,
    "tables": [
     "copilot_contacts",
     "copilot_conversations",
@@ -75024,7 +75024,18 @@
     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/edge/copilot-analyze.index.ts",
     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/edge/copilot-quote-context.index.ts",
     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/edge/copilot-suggest.index.ts",
-    "docs/plano-implementacao/plano-encerramento-100-etapas-20261001/validar-plano.py"
+    "docs/plano-implementacao/plano-encerramento-100-etapas-20261001/validar-plano.py",
+    "docs/resgate-bd-docker/025e51429d08.sql",
+    "docs/resgate-bd-docker/1b0af37ae6b4.sql",
+    "docs/resgate-bd-docker/4c79f431c6cf.sql",
+    "docs/resgate-bd-docker/5425ebb81fb4.sql",
+    "docs/resgate-bd-docker/60c06082b9eb.sql",
+    "docs/resgate-bd-docker/66be9a371a7c.sql",
+    "docs/resgate-bd-docker/a989659d2f1f.sql",
+    "docs/resgate-bd-docker/ca0b2bcbaece.sql",
+    "docs/resgate-bd-docker/d5af83bd9679.sql",
+    "docs/resgate-bd-docker/e3be7794a5c0.sql",
+    "docs/resgate-bd-docker/f356e2ca4878.sql"
    ]
   },
   {
@@ -214321,6 +214332,50 @@
    ],
    "doc": "Valida o planejamento e simula bloqueios; não executa SQL nem implantação."
   },
+  "docs/resgate-bd-docker/025e51429d08.sql": {
+   "path": "docs/resgate-bd-docker/025e51429d08.sql",
+   "lines": 6
+  },
+  "docs/resgate-bd-docker/1b0af37ae6b4.sql": {
+   "path": "docs/resgate-bd-docker/1b0af37ae6b4.sql",
+   "lines": 26
+  },
+  "docs/resgate-bd-docker/4c79f431c6cf.sql": {
+   "path": "docs/resgate-bd-docker/4c79f431c6cf.sql",
+   "lines": 6
+  },
+  "docs/resgate-bd-docker/5425ebb81fb4.sql": {
+   "path": "docs/resgate-bd-docker/5425ebb81fb4.sql",
+   "lines": 13
+  },
+  "docs/resgate-bd-docker/60c06082b9eb.sql": {
+   "path": "docs/resgate-bd-docker/60c06082b9eb.sql",
+   "lines": 16
+  },
+  "docs/resgate-bd-docker/66be9a371a7c.sql": {
+   "path": "docs/resgate-bd-docker/66be9a371a7c.sql",
+   "lines": 17
+  },
+  "docs/resgate-bd-docker/a989659d2f1f.sql": {
+   "path": "docs/resgate-bd-docker/a989659d2f1f.sql",
+   "lines": 13
+  },
+  "docs/resgate-bd-docker/ca0b2bcbaece.sql": {
+   "path": "docs/resgate-bd-docker/ca0b2bcbaece.sql",
+   "lines": 14
+  },
+  "docs/resgate-bd-docker/d5af83bd9679.sql": {
+   "path": "docs/resgate-bd-docker/d5af83bd9679.sql",
+   "lines": 13
+  },
+  "docs/resgate-bd-docker/e3be7794a5c0.sql": {
+   "path": "docs/resgate-bd-docker/e3be7794a5c0.sql",
+   "lines": 15
+  },
+  "docs/resgate-bd-docker/f356e2ca4878.sql": {
+   "path": "docs/resgate-bd-docker/f356e2ca4878.sql",
+   "lines": 8
+  },
   "e2e/admin-conexoes-credentials-active-products.spec.ts": {
    "path": "e2e/admin-conexoes-credentials-active-products.spec.ts",
    "lines": 192,
@@ -309211,10 +309266,53 @@
   }
  },
  "git": {
-  "sha": "1816f924a5a73a34b22a144f7b33bc755f285df2",
+  "sha": "ec12b230f0e9a7197795b9dfb48577e298074ede",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ec12b23",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "e23992f",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)",
+    "files": [
+     ".gitignore",
+     "AGENTS.md",
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json",
+     "scripts/graphify/README.md"
+    ]
+   },
+   {
+    "sha": "61f6049",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)",
+    "files": [
+     "docs/resgate-bd-docker/025e51429d08.sql",
+     "docs/resgate-bd-docker/1b0af37ae6b4.sql",
+     "docs/resgate-bd-docker/4c79f431c6cf.sql",
+     "docs/resgate-bd-docker/5425ebb81fb4.sql",
+     "docs/resgate-bd-docker/60c06082b9eb.sql",
+     "docs/resgate-bd-docker/66be9a371a7c.sql",
+     "docs/resgate-bd-docker/README.md",
+     "docs/resgate-bd-docker/a989659d2f1f.sql",
+     "docs/resgate-bd-docker/ca0b2bcbaece.sql",
+     "docs/resgate-bd-docker/d5af83bd9679.sql",
+     "docs/resgate-bd-docker/e3be7794a5c0.sql",
+     "docs/resgate-bd-docker/f356e2ca4878.sql"
+    ]
+   },
    {
     "sha": "1816f92",
     "date": "2026-12-21",
@@ -309659,41 +309757,6 @@
      "src/hooks/useQuoteHistory.ts",
      "tests/components/quotes/QuoteHistoryPanel.erro.test.tsx"
     ]
-   },
-   {
-    "sha": "0cfb4b7",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(quotes): rascunho do orcamento guarda os 22 campos e troca de orcamento reseta (#1117)",
-    "files": [
-     "docs/pendencias/FE-112-rascunho-do-orcamento-perdia-14-campos.md",
-     "src/hooks/quote/useQuoteInitialization.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
-     "tests/pages/quote-builder-rascunho-completo.test.ts"
-    ]
-   },
-   {
-    "sha": "098e6ec",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(favoritos): chave de cache carrega o dono e para de vazar entre contas (#1113)",
-    "files": [
-     "docs/pendencias/FE-112-favoritos-vazam-entre-contas-pelo-cache.md",
-     "src/hooks/useFavoriteLists.ts",
-     "tests/hooks/useFavoriteListsQueryKeys.test.ts"
-    ]
-   },
-   {
-    "sha": "a3f8da0",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(ci): redator do gate de ledger para de vazar segredo em log publico (#1115)",
-    "files": [
-     "docs/pendencias/SEC-187-redator-do-gate-de-ledger-vazava-segredo-em-log-publico.md",
-     "scripts/db/check-migration-ledger-drift.mjs",
-     "tests/scenarios/migration-ledger.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -309706,6 +309769,14 @@
     4
    ],
    [
+    "package-lock.json",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
     "src/pages/QuoteViewPage.tsx",
     3
    ],
@@ -309714,27 +309785,15 @@
     3
    ],
    [
-    "src/pages/QuoteBuilderPage.tsx",
-    3
+    "AGENTS.md",
+    2
    ],
    [
     "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md",
     2
    ],
    [
-    "src/hooks/quote/useQuoteInitialization.ts",
-    2
-   ],
-   [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
-    "tests/hooks/useQuoteInitialization.troca-de-orcamento.test.tsx",
+    "src/pages/QuoteBuilderPage.tsx",
     2
    ],
    [
@@ -309746,35 +309805,39 @@
     2
    ],
    [
-    "e2e/helpers/auth.ts",
+    ".gitignore",
     1
    ],
    [
-    "scripts/automation.config.json",
+    "graphify-out/GRAPH_REPORT.md",
     1
    ],
    [
-    "scripts/qa/simular-cotas-ia.py",
+    "graphify-out/manifest.json",
     1
    ],
    [
-    "src/components/inventory/risk/ProductRiskDetail.tsx",
+    "scripts/graphify/README.md",
     1
    ],
    [
-    "src/components/pricing/QuantityPriceCalculator.tsx",
+    "docs/resgate-bd-docker/025e51429d08.sql",
     1
    ],
    [
-    "src/pages/KitBuilderPage.tsx",
+    "docs/resgate-bd-docker/1b0af37ae6b4.sql",
     1
    ],
    [
-    "src/pages/kit-builder/useKitProductParam.ts",
+    "docs/resgate-bd-docker/4c79f431c6cf.sql",
     1
    ],
    [
-    "tests/components/inventory/ProductRiskDetail.loading.test.ts",
+    "docs/resgate-bd-docker/5425ebb81fb4.sql",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/60c06082b9eb.sql",
     1
    ]
   ]

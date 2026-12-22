@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)",
+   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)",
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)",
    "docs(recuperacao): registra as recuperacoes de dezembro e os vereditos fechados (#1146)",
-   "feat(recuperacao): finaliza os 10 PERDIDO_UTIL abertos do veredito, sem o workflow (#1139 separada) (#1145)",
-   "fix(deps): sobe jsdom para 31.3.0 e fecha CVE high do parse5 no security gate (#1150)",
-   "fix(db): contrato de idempotencia volta a esperar 16 indices cobertos (#1144)",
-   "feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#1142)"
+   "feat(recuperacao): finaliza os 10 PERDIDO_UTIL abertos do veredito, sem o workflow (#1139 separada) (#1145)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

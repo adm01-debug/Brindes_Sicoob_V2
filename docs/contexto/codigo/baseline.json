@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1816f924a5a73a34b22a144f7b33bc755f285df2",
+  "commit": "ec12b230f0e9a7197795b9dfb48577e298074ede",
   "branch": "main",
-  "data_commit": "2026-12-21T23:52:07-03:00",
+  "data_commit": "2026-12-22T05:30:50Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec12b23",
+    "data": "2026-12-22",
+    "assunto": "chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)"
+   },
+   {
+    "sha": "e23992f",
+    "data": "2026-12-22",
+    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)"
+   },
+   {
+    "sha": "61f6049",
+    "data": "2026-12-22",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)"
+   },
    {
     "sha": "1816f92",
     "data": "2026-12-21",
@@ -116,36 +131,21 @@
     "sha": "6f3b831",
     "data": "2026-12-18",
     "assunto": "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)"
-   },
-   {
-    "sha": "b9306f6",
-    "data": "2026-12-18",
-    "assunto": "fix(orcamento): tela do orcamento volta a mostrar o pedido vinculado e por que travou (#1120)"
-   },
-   {
-    "sha": "9d8c1be",
-    "data": "2026-12-18",
-    "assunto": "docs(recuperacao): veredito das 41 PRs fechadas sem merge sem registro no ledger (#1122)"
-   },
-   {
-    "sha": "3b171d6",
-    "data": "2026-12-18",
-    "assunto": "fix(catalogo): cadastro de produto declara catalogo somente leitura (#1118)"
    }
   ],
-  "arquivos_mudados_7d": 279,
+  "arquivos_mudados_7d": 295,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
     "mudancas": 366
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 113
-   },
-   {
     "pasta": "docs/execucao/evidencias",
     "mudancas": 110
+   },
+   {
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 109
    },
    {
     "pasta": "src/pages/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 103
+    "mudancas": 101
    },
    {
     "pasta": "src/components/products",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 56
+    "mudancas": 54
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -222,15 +222,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 13
    },
    {
     "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 11
    },
    {
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "docs/EDGE_FUNCTIONS.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 8
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 11
    },
    {
     "autor": "github-actions[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6148,
+  "arquivos_total": 6160,
   "arquivos_codigo": 3816,
   "linhas_codigo": 589476,
   "rotas": 171,
@@ -331,7 +331,7 @@
   "testes": 1311,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1022
+  "docs_md": 1023
  },
  "por_pasta": {
   "docs/execucao": {
