@@ -337,6 +337,16 @@ try:
     ).stdout.strip() == 't'
     sql(governance_fix)
     sql(TIMESTAMP_FIX.read_text())
+    # PLC-42/PLC-43 (21/12/2026): o roteiro acima reaplica migrations antigas
+    # que leem as colunas legadas do Bitrix24, motivo pelo qual a fixture
+    # mantem o schema historico. Fechada a cadeia, aplica-se o descarte igual
+    # ao de producao: a PLC-42 derruba as RPCs antigas e a PLC-43 remove as
+    # colunas e reescreve o guard de governanca.
+    sql(
+      "DROP FUNCTION IF EXISTS public.record_quote_bitrix_sync(uuid, text, text) CASCADE;"
+      "DROP FUNCTION IF EXISTS public.record_quote_bitrix_sync_failure(uuid, text) CASCADE;"
+    )
+    sql((ROOT/'supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql').read_text())
 
     forged_insert_quote = str(uuid.uuid4())
     forged_insert = actor(
@@ -628,23 +638,20 @@ try:
         f"SELECT row_version<>999 AND sent_at IS NULL AND deleted_at IS NULL AND is_active FROM public.quotes WHERE id='{fixed_quote}';"
       ).stdout.strip() == 't'
     )
-    sync_row_version = sql(
-      f"SELECT row_version FROM public.quotes WHERE id='{fixed_quote}';"
-    ).stdout.strip()
-    # CRM nativo (21/12/2026): o vinculo do orcamento deixou de ser coluna de
-    # quotes e passou a ser a linha em crm_deals, escrita so por sync_quote_to_crm.
-    forged_sync = actor(
-      f"UPDATE public.quotes SET synced_to_bitrix=true, synced_at=now(), "
-      f"bitrix_quote_id='FORJADO-Q', bitrix_deal_id='FORJADO-D' WHERE id='{fixed_quote}';",
-      check=False,
-    )
-    checks['metadados_crm_so_pelo_fluxo_autorizado'] = (
-      forged_sync.returncode != 0
-      and sql(
-        "SELECT synced_to_bitrix IS NOT TRUE "
-        "AND bitrix_quote_id IS NULL AND bitrix_deal_id IS NULL "
-        f"AND row_version={sync_row_version} FROM public.quotes WHERE id='{fixed_quote}';"
-      ).stdout.strip() == 't'
+    # PLC-43 (21/12/2026): as colunas legadas do Bitrix24 sairam de public.quotes.
+    # O vinculo hoje vive so em crm_deals (sync_quote_to_crm), entao aqui se prova
+    # que a coluna sumiu, que a RPC antiga nao existe mais e que o guard nao usa o legado.
+    checks['legado_bitrix_removido_de_quotes'] = (
+        sql(
+            "SELECT count(*)=0 FROM information_schema.columns WHERE table_schema='public' "
+            "AND table_name='quotes' AND column_name IN ('synced_to_bitrix','synced_at',"
+            "'bitrix_deal_id','bitrix_quote_id','bitrix_sync_status','bitrix_sync_attempts',"
+            "'bitrix_sync_last_error','bitrix_sync_next_retry_at');"
+        ).stdout.strip() == 't'
+        and sql(
+            "SELECT to_regprocedure('public.record_quote_bitrix_sync(uuid,text,text)') IS NULL "
+            "AND to_regprocedure('public.record_quote_bitrix_sync_failure(uuid,text)') IS NULL;"
+        ).stdout.strip() == 't'
     )
     forged_context = actor(
       "BEGIN; SELECT set_config('app.quote_governance_write','true',true); "

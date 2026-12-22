@@ -1088,6 +1088,10 @@ const TARGETS = [
     file: "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
     sha256: "693497731e454b3808fa0ab320d73e9fe16559577880b5a8f8c1d9bcc3521a8a",
   },
+  {
+    file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
+    sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
