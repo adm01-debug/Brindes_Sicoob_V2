@@ -3,13 +3,11 @@ import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+import { getCorsHeaders } from "../_shared/cors.ts";
 
 Deno.serve(withStructuredLogging("cleanup-notifications", async (req) => {
+  // EDG-39: CORS por requisicao pela allowlist compartilhada, sem curinga.
+  const corsHeaders = getCorsHeaders(req);
   if (req.method === 'OPTIONS') {
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
