@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85c96d61ae0263650ab6b4859986bac89ba753fe",
+  "commit": "fe71c9b5acdf48a88d60f8e1b81b520ff59f86d4",
   "branch": "main",
-  "data_commit": "2026-12-22T16:20:28-03:00",
+  "data_commit": "2026-12-22T17:20:12-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe71c9b",
+    "data": "2026-12-22",
+    "assunto": "docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)"
+   },
    {
     "sha": "85c96d6",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "b634bd1",
     "data": "2026-12-22",
     "assunto": "chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)"
-   },
-   {
-    "sha": "45faa40",
-    "data": "2026-12-22",
-    "assunto": "chore(ci): bump the codeql-action group with 3 updates (#1152)"
    }
   ],
-  "arquivos_mudados_7d": 396,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -180,12 +180,12 @@
     "mudancas": 45
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "pasta": "src/components/sicoob",
     "mudancas": 42
    },
    {
-    "pasta": "src/components/sicoob",
-    "mudancas": 42
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/sicoob",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -211,19 +211,15 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
     "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 11
    },
    {
     "arquivo": "src/pages/QuoteViewPage.tsx",
@@ -242,6 +238,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 9
    },
@@ -254,10 +254,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
@@ -266,7 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 8
    },
    {
@@ -274,7 +270,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/ROUTES.md",
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 7
    },
    {
@@ -284,6 +280,10 @@
    {
     "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "docs/ROUTES.md",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",

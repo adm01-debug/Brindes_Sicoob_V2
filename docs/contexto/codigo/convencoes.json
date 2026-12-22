@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)",
    "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)",
    "docs(pendencias): 8 fichas marcadas NAO_INICIADA já estão implementadas e integradas (#1178)",
    "fix(db): resgata PLC-43 (remove colunas bitrix de quotes) com o guard vigente no simulador (#1151)",
-   "feat(qa14): prova em banco a jornada orçamento → aprovação → pedido (#1176)",
-   "fix(qa33): snapshot de CI sai do bundle publico (#1175)"
+   "feat(qa14): prova em banco a jornada orçamento → aprovação → pedido (#1176)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
