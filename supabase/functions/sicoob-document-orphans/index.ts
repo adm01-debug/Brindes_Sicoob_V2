@@ -147,54 +147,59 @@ async function carregarReferencias(admin: Cliente): Promise<Referencias> {
   return { caminhos, pedidos };
 }
 
-Deno.serve(withStructuredLogging('sicoob-document-orphans', async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: getCorsHeaders(req) });
-  if (req.method !== 'POST') return json(req, { error: 'metodo_nao_permitido' }, 405);
+// Exportada só para o `deno test`; `Deno.serve` roda no entrypoint.
+export async function tratarRequisicao(req: Request): Promise<Response> {
+return await withStructuredLogging('sicoob-document-orphans', async (req: Request) => {
+if (req.method === 'OPTIONS') return new Response('ok', { headers: getCorsHeaders(req) });
+if (req.method !== 'POST') return json(req, { error: 'metodo_nao_permitido' }, 405);
 
-  const denied = await requireInternalService(req);
-  if (denied) return denied;
+const denied = await requireInternalService(req);
+if (denied) return denied;
 
-  // PLC-38: endpoint publico (verify_jwt=false) com teto por IP, igual aos
-  // demais workers internos. O cron nao bate no teto; um chamador anonimo sim.
-  const limitado = await guardPublicEndpoint(req, 'sicoob-document-orphans', publicEndpointBudgets.generic);
-  if (limitado) return limitado;
+// PLC-38: endpoint publico (verify_jwt=false) com teto por IP, igual aos
+// demais workers internos. O cron nao bate no teto; um chamador anonimo sim.
+const limitado = await guardPublicEndpoint(req, 'sicoob-document-orphans', publicEndpointBudgets.generic);
+if (limitado) return limitado;
 
-  const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!supabaseUrl || !serviceKey) return json(req, { error: 'servico_nao_configurado' }, 503);
-  const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+const supabaseUrl = Deno.env.get('SUPABASE_URL');
+const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+if (!supabaseUrl || !serviceKey) return json(req, { error: 'servico_nao_configurado' }, 503);
+const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
 
-  try {
-    const referencias = await carregarReferencias(admin);
-    const resumo: Record<string, unknown> = {};
-    let removidos = 0;
+try {
+  const referencias = await carregarReferencias(admin);
+  const resumo: Record<string, unknown> = {};
+  let removidos = 0;
 
-    for (const bucket of [QUARANTINE_BUCKET, FINAL_BUCKET]) {
-      const objetos = await listarObjetos(admin, bucket);
-      const resultado = await coletarOrfaos(
-        bucket,
-        objetos,
-        referencias,
-        (alvo, paths) => admin.storage.from(alvo).remove(paths),
-      );
-      removidos += resultado.removidos.length;
-      resumo[bucket] = {
-        objetos: objetos.length,
-        removidos: resultado.removidos.length,
-        preservados: resultado.preservados.length,
-        fora_do_layout: resultado.foraDoLayout.length,
-        falhas: resultado.falhas.length,
-        amostra_removidos: resultado.removidos.slice(0, 20),
-        amostra_fora_do_layout: resultado.foraDoLayout.slice(0, 20),
-        amostra_falhas: resultado.falhas.slice(0, 20),
-      };
-    }
-
-    return json(req, { sucesso: true, removidos, buckets: resumo, executado_em: new Date().toISOString() });
-  } catch {
-    // Nunca devolve detalhe ao chamador: o cron não precisa e o detalhe pode
-    // citar caminhos de documentos de pedidos de cooperativas.
-    console.error('[sicoob-document-orphans] falha na coleta');
-    return json(req, { error: 'erro_interno' }, 500);
+  for (const bucket of [QUARANTINE_BUCKET, FINAL_BUCKET]) {
+    const objetos = await listarObjetos(admin, bucket);
+    const resultado = await coletarOrfaos(
+      bucket,
+      objetos,
+      referencias,
+      (alvo, paths) => admin.storage.from(alvo).remove(paths),
+    );
+    removidos += resultado.removidos.length;
+    resumo[bucket] = {
+      objetos: objetos.length,
+      removidos: resultado.removidos.length,
+      preservados: resultado.preservados.length,
+      fora_do_layout: resultado.foraDoLayout.length,
+      falhas: resultado.falhas.length,
+      amostra_removidos: resultado.removidos.slice(0, 20),
+      amostra_fora_do_layout: resultado.foraDoLayout.slice(0, 20),
+      amostra_falhas: resultado.falhas.slice(0, 20),
+    };
   }
-}));
+
+  return json(req, { sucesso: true, removidos, buckets: resumo, executado_em: new Date().toISOString() });
+} catch {
+  // Nunca devolve detalhe ao chamador: o cron não precisa e o detalhe pode
+  // citar caminhos de documentos de pedidos de cooperativas.
+  console.error('[sicoob-document-orphans] falha na coleta');
+  return json(req, { error: 'erro_interno' }, 500);
+}
+  })(req);
+}
+
+if (import.meta.main) Deno.serve(tratarRequisicao);
