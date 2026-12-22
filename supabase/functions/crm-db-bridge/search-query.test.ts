@@ -22,6 +22,13 @@ Deno.test("buildCompanySearchOr: escapa caracteres do filtro em vez de aceitar c
   );
 });
 
+Deno.test("buildCompanySearchOr: aceita nome_crm (nome de exibicao no Singu V2)", () => {
+  assertEquals(
+    buildCompanySearchOr(["nome_crm", "razao_social", "cnpj"], "Sicoob Jacutinga"),
+    'nome_crm.ilike."%Sicoob Jacutinga%",razao_social.ilike."%Sicoob Jacutinga%",cnpj.ilike."%Sicoob Jacutinga%"',
+  );
+});
+
 Deno.test("buildCompanySearchOr: rejeita nomes de coluna fora da allow-list", () => {
   assertThrows(() => buildCompanySearchOr(["razao_social", "email"], "teste"), Error, "Unsupported CRM search");
 });

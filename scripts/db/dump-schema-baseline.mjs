@@ -54,6 +54,9 @@ const SERVER_MAJOR_FALLBACK = 17;
  * nao mantem o snapshot da sessao).
  */
 const POOLER_HOST = /^db\.([a-z0-9]+)\.supabase\.co$/;
+// O dashboard da Supabase mostra o pooler exato do projeto; quando o prefixo real
+// nao for `aws-1-`, ele entra por aqui (secret, nao codigo).
+const POOLER_PREFIX = process.env.SUPABASE_POOLER_PREFIX?.trim() || "";
 
 function poolerUrl(url) {
   let parsed;
@@ -67,7 +70,7 @@ function poolerUrl(url) {
   const [, ref] = match;
   const region = ref.slice(0, 4);
   const user = parsed.username ? decodeURIComponent(parsed.username) : "";
-  parsed.hostname = `aws-1-${region}.pooler.supabase.com`;
+  parsed.hostname = POOLER_PREFIX ? `${POOLER_PREFIX}.pooler.supabase.com` : `aws-1-${region}.pooler.supabase.com`;
   parsed.port = "5432";
   parsed.username = user.includes(".") ? user : `${user}.${ref}`;
   if (!parsed.searchParams.has("sslmode")) parsed.searchParams.set("sslmode", "require");
@@ -77,7 +80,7 @@ function poolerUrl(url) {
 function connectivityError(output) {
   // Falha de rede nao e deriva: o CI precisa quebrar (nao passar) e a mensagem tem
   // que apontar a causa, nao mandar regenerar o baseline.
-  if (!/(Network is unreachable|Connection refused|timeout expired|no such host|address family not supported)/i.test(output)) {
+  if (!/(Network is unreachable|Connection refused|timeout expired|could not translate host name|no such host|address family not supported)/i.test(output)) {
     return null;
   }
   return new Error(
