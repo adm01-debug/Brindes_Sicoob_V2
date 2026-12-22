@@ -3,25 +3,20 @@
  *
  * A ingestão (`sicoob-document-ingest`) apaga o objeto na própria tentativa.
  * Quando a remoção falha — ou quando o registro no banco ficou `unknown` e os
- * objetos foram preservados de propósito para reconciliação — o arquivo fica
- * no bucket sem ninguém para recolhê-lo. Esta é a rotina agendada que fecha
- * esse ciclo, e estas são as regras que ela não pode violar.
+ * objetos foram preservados de propósito para reconciliação — ou quando o
+ * processo cai no meio do upload, o arquivo fica no bucket sem ninguém para
+ * recolhê-lo. Esta é a rotina agendada que fecha esse ciclo.
+ *
+ * Regra de ouro: só sai do bucket o que ninguém referencia. Objeto citado por
+ * qualquer tabela é documento vivo — mesmo que tenha anos — e a retenção de
+ * documentos fiscais/de entrega é decisão de negócio (SIC-101), não desta rotina.
  */
 
 export const QUARANTINE_BUCKET = 'sicoob-document-quarantine';
 export const FINAL_BUCKET = 'sicoob-order-documents';
 
-/** Objeto mais novo que isto não é órfão: a tentativa de upload pode estar em voo. */
+/** Objeto mais novo que isto não é órfão: o upload pode estar em voo agora. */
 export const IDADE_MINIMA_MS = 6 * 60 * 60 * 1000;
-
-/**
- * Quarentena é curta por desenho: o fluxo bem-sucedido a apaga em segundos.
- * Documento final é registro fiscal/de entrega e fica guardado.
- */
-export const RETENCAO_POR_BUCKET: Record<string, number> = {
-  [QUARANTINE_BUCKET]: 2 * 24 * 60 * 60 * 1000,
-  [FINAL_BUCKET]: 365 * 24 * 60 * 60 * 1000,
-};
 
 export interface ObjetoStorage {
   name: string;
@@ -36,7 +31,7 @@ export interface Referencias {
   pedidos: Set<string>;
 }
 
-export type MotivoRemocao = 'referencia_ausente' | 'pedido_inexistente' | 'retencao_expirada';
+export type MotivoRemocao = 'referencia_ausente' | 'pedido_inexistente';
 
 export interface DecisaoObjeto {
   name: string;
@@ -54,21 +49,53 @@ export interface ResultadoVarredura {
   falhas: Array<{ lote: string; erro: string }>;
 }
 
+const PASTAS_FINAIS = new Set(['artwork', 'invoices', 'delivery']);
+const FINALIDADES_DE_QUARENTENA = new Set([
+  'artwork',
+  'artwork_pdf',
+  'invoice_pdf',
+  'invoice_xml',
+  'delivery_proof',
+]);
+const EXTENSOES = new Set(['pdf', 'png', 'jpg', 'jpeg', 'webp']);
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function extensaoValida(arquivo: string): boolean {
+  const ponto = arquivo.lastIndexOf('.');
+  if (ponto <= 0) return false;
+  return EXTENSOES.has(arquivo.slice(ponto + 1).toLowerCase());
+}
+
+/**
+ * Layout escrito por `sicoob-document-ingest` (index.ts:134-136):
+ *   quarentena: `<userId>/<orderId>/<finalidade>/<documentId>.<ext>` (4 segmentos)
+ *   final:      `<orderId>/<pasta>/<documentId>.<ext>`             (3 segmentos)
+ * Caminho fora deste molde não é apagado: pode ser de uma versão futura do
+ * upload e a coleta não pode adivinhar.
+ */
 export function interpretarCaminho(name: string):
   | { tipo: 'quarentena'; usuario: string; pedido: string; finalidade: string }
   | { tipo: 'final'; pedido: string; pasta: string }
   | null {
   const partes = name.split('/');
-  if (partes.length !== 4) return null;
-  if (partes.every((parte) => parte.length > 0) === false) return null;
-  if (partes[2] === 'artwork' || partes[2] === 'artwork_pdf'
-    || partes[2] === 'invoice_pdf' || partes[2] === 'invoice_xml'
-    || partes[2] === 'delivery_proof') {
-    const [usuario, pedido, finalidade] = partes;
+  if (partes.some((parte) => parte.length === 0)) return null;
+
+  if (partes.length === 4) {
+    const [usuario, pedido, finalidade, arquivo] = partes;
+    if (!UUID.test(usuario) || !UUID.test(pedido)) return null;
+    if (!FINALIDADES_DE_QUARENTENA.has(finalidade)) return null;
+    if (!extensaoValida(arquivo)) return null;
     return { tipo: 'quarentena', usuario, pedido, finalidade };
   }
-  const [pedido, pasta] = partes;
-  return { tipo: 'final', pedido, pasta };
+
+  if (partes.length === 3) {
+    const [pedido, pasta, arquivo] = partes;
+    if (!UUID.test(pedido) || !PASTAS_FINAIS.has(pasta)) return null;
+    if (!extensaoValida(arquivo)) return null;
+    return { tipo: 'final', pedido, pasta };
+  }
+
+  return null;
 }
 
 export function decidirColeta(
@@ -77,8 +104,7 @@ export function decidirColeta(
   referencias: Referencias,
   agora: Date,
 ): DecisaoObjeto[] {
-  const retencao = RETENCAO_POR_BUCKET[bucket];
-  if (retencao === undefined) return [];
+  if (bucket !== QUARANTINE_BUCKET && bucket !== FINAL_BUCKET) return [];
   return objetos.map((objeto) => {
     const carimbo = Date.parse(objeto.updated_at ?? objeto.created_at ?? '');
     // Sem data confiável não há como decidir idade: preserva.
@@ -94,9 +120,6 @@ export function decidirColeta(
     }
     if (!referencias.caminhos.has(objeto.name)) {
       return { name: objeto.name, remover: true, motivo: 'referencia_ausente', idadeHoras };
-    }
-    if (idadeMs >= retencao) {
-      return { name: objeto.name, remover: true, motivo: 'retencao_expirada', idadeHoras };
     }
     return { name: objeto.name, remover: false, idadeHoras };
   });
