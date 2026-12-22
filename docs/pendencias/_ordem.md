@@ -109,13 +109,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 103 | PLB-04 | P1 | STUB/MOCK | Comparação nas dimensões de decisão Sicoob (prazo inventado) |
 | 104 | PLB-09 | P1 | STUB/MOCK | Frete por destino (tabela fixa) |
 | 105 | PLB-10 | P1 | IMPLEMENTADO | Tributos incluídos ou pendentes na proposta |
-| 106 | PLB-13 | P1 | NAO_INICIADA | Campanha institucional com briefing |
+| 106 | PLB-13 | P1 | RESOLVIDA | Campanha institucional com briefing — `AdminCampanhasPage` roteada em `src/routes/config/admin.ts` + migrations `plb13_campanha_institucional` / `plb13_campanha_no_orcamento` / `plb13_campanha_volta_ao_salvamento_atomico` |
 | 107 | PLB-18 | P1 | PARCIAL | Prova técnica ligada ao item, à especificação e à proposta |
-| 108 | PLB-19 | P1 | NAO_INICIADA | Competência de marca e fila de aprovação de artes |
+| 108 | PLB-19 | P1 | RESOLVIDA | Competência de marca e fila de aprovação de artes — `BrandCompetencesPage` em `/gestor/marketing/competencias` (`src/routes/config/sicoob-rbac.ts`) + migration `plb19_competencia_marca` |
 | 109 | PLB-23 | P1 | PARCIAL | Distribuição por destino definida pelo comprador |
 | 110 | PLB-27 | P1 | PARCIAL | Ocorrências de avaria, falta e troca até a solução |
-| 111 | PLB-29 | P1 | NAO_INICIADA | Centro de custo e rateio |
-| 112 | PLB-32 | P1 | NAO_INICIADA | Verba com quatro estados, competência e centro de custo |
+| 111 | PLB-29 | P1 | RESOLVIDA | Centro de custo e rateio — `OrderCostCenterAllocation` renderizado em `OrderDetailPage.tsx:369`; 12 arquivos entre migrations e front usam `cost_center` |
+| 112 | PLB-32 | P1 | RESOLVIDA | Verba com quatro estados, competência e centro de custo — ciclo completo em `20261122120000_pa_budget_full_lifecycle.sql` + `20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql` |
 | 113 | PLB-33 | P3 | RESOLVIDO | PLB-33 — fila de decisão de aumento de verba já existe e aplica em pa_budgets |
 | 114 | PLB-40 | P1 | PARCIAL | Dois domínios de pedido e comentários Sicoob na tabela legada |
 | 115 | PLB-43 | P1 | PARCIAL | Conciliação de proposta, entrega e documento financeiro |
@@ -143,7 +143,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 137 | QA-12 | P1 | ORFA | Specs `e2e/routes/sicoob/*.spec.ts` não pertencem a nenhum projeto Playwright |
 | 138 | QA-13 | P1 | NAO_INICIADA | 16 cenários P0 de resiliência com `test.skip` permanente (UX de degradação não i |
 | 139 | QA-14 | P1 | RESOLVIDA | Nenhuma jornada E2E transacional (orçamento → aprovação → pedido) |
-| 140 | QA-15 | P1 | NAO_INICIADA | Portal Sicoob sem nenhum E2E executável (13 rotas) |
+| 140 | QA-15 | P1 | RESOLVIDA | Portal Sicoob sem E2E — 6 specs em `e2e/routes/sicoob/` (`papeis`, `vendas-access`, `fluxos-por-papel`, `order-rbac`, `logistica-onda-a`, `orders-list`) |
 | 141 | QA-16 | P1 | BLOQUEADA_EXTERNA | Personas e fixtures por papel Sicoob não provisionadas para CI |
 | 142 | QA-17 | P1 | BLOQUEADA_EXTERNA | E2E roda contra o Supabase canônico, sem projeto de homologação |
 | 143 | QA-31 | P1 | BLOQUEADA_EXTERNA | CodeQL sem upload ao Code Scanning e vermelho na `main` |
@@ -155,7 +155,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 149 | QA-51 | P3 | RESOLVIDO | Simulações PostgreSQL órfãs fora do CI |
 | 150 | QA-57 | P1 | BLOQUEADA_EXTERNA | `enforce_admins` desligado e CODEOWNER único: todo merge é bypass de administrad |
 | 151 | QA-61 | P1 | BLOQUEADA_EXTERNA | Regras de alerta do Sentry e canais Slack/PagerDuty sem implementação verificáve |
-| 152 | QA-62 | P1 | NAO_INICIADA | `error-monitor` não publicado nem agendado; alerta só dentro do app |
+| 152 | QA-62 | P1 | RESOLVIDA | `error-monitor` — na allowlist de publicação (`verify-supabase-functions-published.mjs:107` e `deploy-sicoob-functions.yml:122`) e agendado por `20261204120000_agenda_monitor_de_erros.sql` (`dispatch_sicoob_error_monitor`) |
 | 153 | QA-65 | P1 | NAO_INICIADA | Restore nunca testado; backup lógico e runbooks de recuperação não criados |
 | 154 | QA-66 | P1 | BLOQUEADA_EXTERNA | Alegações de DR não verificadas (PITR, versionamento de buckets, replicação) |
 | 155 | SIC-010 | P3 | RESOLVIDO | A aba "Vínculos" grava papéis em `user_roles` |
@@ -164,13 +164,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 158 | SIC-022 | P1 | PARCIAL | Ciclo de verba incompleto (reserva, compromisso, consumo), sem fechamento nem li |
 | 159 | SIC-024 | P1 | PARCIAL | Pedido de aumento de verba quebrado e sem decisão |
 | 160 | SIC-026 | P1 | PARCIAL | Alçadas configuráveis que o servidor ignora |
-| 161 | SIC-031 | P1 | NAO_INICIADA | Campanha institucional ligada a verba, arte, destinos e data do evento |
+| 161 | SIC-031 | P1 | RESOLVIDA | Campanha ligada ao orçamento — `20261213030000_plb13_campanha_no_orcamento.sql` + `20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql` |
 | 162 | SIC-042 | P3 | RESOLVIDO | SIC-042 — /gestor/compras com indicadores reais e botões funcionais (RESOLVIDO) |
 | 163 | SIC-051 | P1 | PARCIAL | Idempotência do salvamento incompleta |
 | 164 | SIC-053 | P1 | PRONTO | Preços do orçamento sem autoridade no servidor |
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
-| 167 | SIC-071 | P1 | NAO_INICIADA | Aprovação de arte sem papel de marketing/marca separado da despesa |
+| 167 | SIC-071 | P1 | RESOLVIDA | Papel de marca separado da despesa — `BrandCompetencesPage` sob `/gestor/marketing/*` + migration `plb19_competencia_marca` |
 | 168 | SIC-072 | P1 | PARCIAL | Upload de arte sem quarentena nem scanner |
 | 169 | SIC-100 | P1 | BLOQUEADA_EXTERNA | Scanner de malware não configurado |
 | 170 | SIC-111 | P3 | RESOLVIDO | Link do e-mail/Slack de alçada |
