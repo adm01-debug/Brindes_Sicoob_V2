@@ -148,7 +148,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 142 | QA-17 | P1 | BLOQUEADA_EXTERNA | E2E roda contra o Supabase canônico, sem projeto de homologação |
 | 143 | QA-31 | P1 | BLOQUEADA_EXTERNA | CodeQL sem upload ao Code Scanning e vermelho na `main` |
 | 144 | QA-32 | P1 | STUB/MOCK | Dossiê "Enterprise Compliance" com alegações fixas e resultados descartados |
-| 145 | QA-33 | P1 | NAO_INICIADA | Relatórios de auditoria com métricas fabricadas publicados na URL de produção |
+| 145 | QA-33 | P1 | IMPLEMENTADO | Relatórios de auditoria com métricas fabricadas publicados na URL de produção |
 | 146 | QA-39 | P1 | NAO_INICIADA | Otimização de custo e minutos de Actions não executada (runners voltaram a ser h |
 | 147 | QA-40 | P1 | NAO_INICIADA | Pipeline de entrega incompleto (migrations, funções, produção, gate do Vercel) |
 | 148 | QA-44 | P3 | RESOLVIDO | Inventário de runtime expira em 07/11/2026 sem rotina de atualização |
