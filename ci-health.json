@@ -1,6 +1,6 @@
 {
   "_comentario": "Gerado por scripts/ci-health-snapshot.mjs. Não edite à mão. null significa 'sem dado coletado'.",
-  "gerado_em": "2026-12-07T01:03:31.592Z",
+  "gerado_em": "2026-12-22T11:42:07.982Z",
   "cobertura": {
     "fonte": "scripts/coverage-baseline.json",
     "medido_em": "2026-12-05",
