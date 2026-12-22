@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2dc1c20554143df01b4dc8a927c62fad63ba26ac",
+  "sha": "85c96d61ae0263650ab6b4859986bac89ba753fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 18:50 UTC",
+  "generated_at": "2026-12-22 20:16 UTC",
   "files_total": 6208,
   "code_files": 4659,
   "code_lines": 676710
@@ -311082,10 +311082,28 @@
   }
  },
  "git": {
-  "sha": "2dc1c20554143df01b4dc8a927c62fad63ba26ac",
+  "sha": "85c96d61ae0263650ab6b4859986bac89ba753fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "85c96d6",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
+   {
+    "sha": "dbd0fad",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): 8 fichas marcadas NAO_INICIADA já estão implementadas e integradas (#1178)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "2dc1c20",
     "date": "2026-12-22",
@@ -311476,42 +311494,13 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "e23992f",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)",
-    "files": [
-     ".gitignore",
-     "AGENTS.md",
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json",
-     "scripts/graphify/README.md"
-    ]
-   },
-   {
-    "sha": "61f6049",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)",
-    "files": [
-     "docs/resgate-bd-docker/025e51429d08.sql",
-     "docs/resgate-bd-docker/1b0af37ae6b4.sql",
-     "docs/resgate-bd-docker/4c79f431c6cf.sql",
-     "docs/resgate-bd-docker/5425ebb81fb4.sql",
-     "docs/resgate-bd-docker/60c06082b9eb.sql",
-     "docs/resgate-bd-docker/66be9a371a7c.sql",
-     "docs/resgate-bd-docker/README.md",
-     "docs/resgate-bd-docker/a989659d2f1f.sql",
-     "docs/resgate-bd-docker/ca0b2bcbaece.sql",
-     "docs/resgate-bd-docker/d5af83bd9679.sql",
-     "docs/resgate-bd-docker/e3be7794a5c0.sql",
-     "docs/resgate-bd-docker/f356e2ca4878.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/_ordem.md",
+    5
+   ],
    [
     "scripts/automation.config.json",
     5
@@ -311526,10 +311515,6 @@
    ],
    [
     "src/pages/QuoteViewPage.tsx",
-    3
-   ],
-   [
-    "docs/pendencias/_ordem.md",
     3
    ],
    [

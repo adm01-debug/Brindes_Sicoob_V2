@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2dc1c20554143df01b4dc8a927c62fad63ba26ac",
+  "commit": "85c96d61ae0263650ab6b4859986bac89ba753fe",
   "branch": "main",
-  "data_commit": "2026-12-22T18:45:51Z",
+  "data_commit": "2026-12-22T16:20:28-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "85c96d6",
+    "data": "2026-12-22",
+    "assunto": "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)"
+   },
+   {
+    "sha": "dbd0fad",
+    "data": "2026-12-22",
+    "assunto": "docs(pendencias): 8 fichas marcadas NAO_INICIADA já estão implementadas e integradas (#1178)"
+   },
    {
     "sha": "2dc1c20",
     "data": "2026-12-22",
@@ -121,23 +131,13 @@
     "sha": "45faa40",
     "data": "2026-12-22",
     "assunto": "chore(ci): bump the codeql-action group with 3 updates (#1152)"
-   },
-   {
-    "sha": "f00dcbd",
-    "data": "2026-12-22",
-    "assunto": "chore(ci): roda o simulador de cotas de IA no job transacoes (#1139)"
-   },
-   {
-    "sha": "2471ab5",
-    "data": "2026-12-22",
-    "assunto": "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)"
    }
   ],
-  "arquivos_mudados_7d": 397,
+  "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 368
+    "mudancas": 367
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 102
+    "mudancas": 101
    },
    {
     "pasta": "src/components/products",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -242,10 +242,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 9
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 9
    },
    {
