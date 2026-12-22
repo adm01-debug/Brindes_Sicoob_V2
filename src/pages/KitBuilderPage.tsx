@@ -13,7 +13,7 @@ import { downloadKitPDF } from '@/utils/kitPdfGenerator';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { formatCurrency, calculateTotalKitPrice, type ExternalProductForKit } from '@/lib/kit-builder';
+import { formatCurrency, calculateTotalKitPrice } from '@/lib/kit-builder';
 import { decidirTrocaDeTemplate, textoDaSaida } from '@/lib/kit-builder/saida-da-tela';
 import { autorizarSaida } from '@/lib/navigation/dirty-registry';
 import { askConfirm } from '@/stores/useConfirmDialogStore';
@@ -28,7 +28,6 @@ import { useCustomKitPersistence } from '@/hooks/useCustomKitPersistence';
 import { useKitAutoSave } from '@/hooks/useKitAutoSave';
 import { useKitUndoRedo } from '@/hooks/useKitUndoRedo';
 import { supabase } from '@/integrations/supabase/client';
-import { invokeExternalDb } from '@/lib/external-db';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   WizardSteps, BoxSelector, ItemSelector, VolumeIndicator,
@@ -39,11 +38,10 @@ import { FreightEstimator } from '@/components/kit-builder/FreightEstimator';
 import { KitTemplates, type KitTemplate } from '@/components/kit-builder/KitTemplates';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { transformToKitItem } from '@/hooks/useKitBuilderTransformers';
 import { PageSEO } from "@/components/seo/PageSEO";
 // import { MainLayout } from "@/components/layout/MainLayout";
-import { logger } from '@/lib/logger';
 import { useKitBuilderQuote } from './kit-builder/useKitBuilderQuote';
+import { useKitProductParam } from './kit-builder/useKitProductParam';
 import { useKitWizardShortcuts } from '@/hooks/useKitWizardShortcuts';
 import { useTemplateSnapshot } from '@/hooks/useTemplateSnapshot';
 import { useCustomKitsRealtime } from '@/hooks/useCustomKitsRealtime';
@@ -177,7 +175,6 @@ export default function KitBuilderPage() {
   const [currentKitId, setCurrentKitId] = useState<string | undefined>(kitIdParam || undefined);
   const [occasion, setOccasion] = useState<Occasion | null>(null);
   const hasLoadedRef = useRef(false);
-  const hasLoadedProductRef = useRef(false);
   const hasBumpedRef = useRef(false);
   // Abrir por ?kit= enche a tela depois do primeiro render, com o conteúdo
   // lido de custom_kits. Até essa leitura chegar, mudança de estado é dado
@@ -300,21 +297,7 @@ export default function KitBuilderPage() {
       .finally(() => setLoadedTemplateId(templateIdParam));
   }, [templateIdParam, kitIdParam, loadedTemplateId, editandoTemplate, loadKit, desvincularKitPessoal]);
 
-  useEffect(() => {
-    if (!productIdParam || hasLoadedProductRef.current || kitIdParam) return;
-    hasLoadedProductRef.current = true;
-    (async () => {
-      try {
-        const result = await invokeExternalDb<ExternalProductForKit>({ table: 'products', operation: 'select', filters: { id: productIdParam }, select: 'id, name, sku, sale_price, primary_image_url, weight_g, width_mm, height_mm, length_mm, width_cm, height_cm, length_cm, materials, is_kit, category_id', limit: 1 });
-        const product = result.records?.[0];
-        if (product) {
-          addItem(transformToKitItem(product));
-          setKitName(product.name || '');
-          toast.success(`"${product.name}" adicionado ao kit!`, { description: 'Selecione uma caixa e continue montando.' });
-        } else toast.error('Produto não encontrado no catálogo');
-      } catch (err) { logger.warn('[kit-builder] Failed to load product:', err); toast.error('Erro ao carregar produto'); }
-    })();
-  }, [productIdParam, kitIdParam, addItem, setKitName]);
+  useKitProductParam({ productIdParam, kitIdParam, templateIdParam, addItem, setKitName });
 
   const { findDuplicate } = useDuplicateKitDetector();
 

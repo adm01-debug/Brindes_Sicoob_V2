@@ -33,7 +33,7 @@ interface QuantityPriceCalculatorProps {
 
 export function QuantityPriceCalculator({ className }: QuantityPriceCalculatorProps) {
   const navigate = useNavigate();
-  const { isLoading: pricingLoading } = useCustomizationPricing();
+  const { isLoading: pricingLoading, calculatePrice } = useCustomizationPricing();
 
   const [selectedProduct, setSelectedProduct] = useState<CalcProduct | null>(null);
   const [selectedConfigs, setSelectedConfigs] = useState<SelectedTechniqueConfig[]>([]);
@@ -74,6 +74,7 @@ export function QuantityPriceCalculator({ className }: QuantityPriceCalculatorPr
     // (`simulationData`), senão o cálculo se perdia na lista de orçamentos.
     // A tela compara várias quantidades; o orçamento abre com a menor (base
     // de negociação) e o usuário ajusta a quantidade no builder.
+    const quoteQuantity = customQuantities.length > 0 ? Math.min(...customQuantities) : 1;
     navigate('/orcamentos/novo', {
       state: {
         fromSimulator: true,
@@ -85,15 +86,38 @@ export function QuantityPriceCalculator({ className }: QuantityPriceCalculatorPr
             imageUrl: selectedProduct.images?.[0],
             price: selectedProduct.price,
           },
-          quantity: customQuantities.length > 0 ? Math.min(...customQuantities) : 1,
-          personalizations: selectedConfigs.map((config) => ({
-            technique: { id: config.technique.id, name: config.technique.techniqueName },
-            specs: { colors: config.colors },
-          })),
+          quantity: quoteQuantity,
+          // PR #112: a localização, o código composto e o preço da gravação
+          // eram descartados aqui, então o orçamento nascia sem nota
+          // "Local/Código" e sem setup/manuseio. Monta o mesmo contrato que
+          // `mapSimulatorPersonalization` consome do wizard.
+          personalizations: selectedConfigs.map((config) => {
+            const calculation = calculatePrice?.(config.technique.techniqueCode, quoteQuantity);
+            return {
+              technique: { id: config.technique.id, name: config.technique.techniqueName },
+              specs: {
+                colors: config.colors,
+                locationName: config.technique.locationName,
+                locationCode: config.technique.locationCode,
+                composedCode: config.technique.composedCode,
+                techniqueCode: config.technique.techniqueCode,
+              },
+              ...(calculation
+                ? {
+                    pricing: {
+                      setupPrice: calculation.setupPrice,
+                      handlingPrice: calculation.handlingPrice ?? 0,
+                      unitPrice: calculation.unitPrice,
+                      totalPrice: calculation.grandTotal,
+                    },
+                  }
+                : {}),
+            };
+          }),
         },
       },
     });
-  }, [navigate, selectedProduct, selectedConfigs, customQuantities]);
+  }, [navigate, selectedProduct, selectedConfigs, customQuantities, calculatePrice]);
 
   if (pricingLoading) return (
     <Card className={className}><CardHeader><Skeleton className="h-6 w-48" /><Skeleton className="h-4 w-64 mt-2" /></CardHeader><CardContent className="space-y-4"><Skeleton className="h-16 w-full" /><Skeleton className="h-64 w-full" /></CardContent></Card>

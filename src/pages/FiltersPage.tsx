@@ -30,6 +30,7 @@ import type { VoiceAgentAction } from "@/hooks/voice/types";
 import { useOracleVoiceBridge } from "@/stores/oracleVoiceBridge";
 import { toast } from "sonner";
 import { useFiltersPageState } from "./filters/useFiltersPageState";
+import { useSearchTelemetry } from "@/hooks/useSearchTelemetry";
 import { useFiltersSelectionMode } from "./filters/useFiltersSelectionMode";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -103,6 +104,14 @@ export default function FiltersPage() {
 
   const state = useFiltersPageState();
   const sel = useFiltersSelectionMode({ selectionMode: state.selectionMode, filteredProducts: state.filteredProducts });
+  // A busca do catalogo passa a alimentar `search_analytics`: era o unico caminho
+  // de busca real que nunca registrava, e por isso a tabela estava vazia.
+  useSearchTelemetry({
+    termo: state.filters.search,
+    totalResultados: state.filteredProducts.length,
+    contagemConfiavel: state.isFullyLoaded && !state.isFiltering && !state.isLoadingProducts,
+    filtrosUsados: Object.fromEntries(state.activeFiltersSummary.map((f) => [f.key, f.value])),
+  });
   const openOracle = useOracleVoiceBridge((s) => s.openOracle);
 
   // ========== SHARE STATE ==========

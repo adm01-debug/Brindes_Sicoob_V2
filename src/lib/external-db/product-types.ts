@@ -75,6 +75,7 @@ export interface PromobrindProduct {
   }> | null;
   is_featured?: boolean | null;
   is_bestseller?: boolean | null;
+  is_bestseller_expires_at?: string | null;
   is_new?: boolean | null;
   is_on_sale?: boolean | null;
   is_kit?: boolean | null;
@@ -143,7 +144,7 @@ const PRODUCT_COMMON_FIELDS =
   'category_id, main_category_id, supplier_id, supplier_reference, description, ' +
   'short_description, meta_description, brand, is_active, stock_quantity, colors, ' +
   'materials, min_quantity, created_at, updated_at, price_updated_at, ' +
-  'is_featured, is_bestseller, is_new, is_on_sale, is_kit, allows_personalization';
+  'is_featured, is_bestseller, is_bestseller_expires_at, is_new, is_on_sale, is_kit, allows_personalization';
 const PRODUCT_DIMENSION_FIELDS = 'height_cm, width_cm, length_cm, diameter_cm, weight_g, capacity_ml';
 const PRODUCT_PACKAGING_FIELDS =
   'packing_type, packing_classification, repacking_type, packaging_context, ' +
