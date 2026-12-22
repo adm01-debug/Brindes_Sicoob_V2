@@ -130,7 +130,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 124 | PLC-29 | P3 | RESOLVIDO | PLC-29 — RESOLVIDO: cron.schedule ativo para follow-up, relatórios e preço |
 | 125 | PLC-33 | P1 | BLOQUEADA_EXTERNA | Rotação de credenciais históricas não comprovada |
 | 126 | PLC-34 | P2 | PARCIAL | Sentry configurado em produção; falta regra de alerta (QA-61) |
-| 127 | PLC-35 | P1 | NAO_INICIADA | Alertas operacionais inexistentes |
+| 127 | PLC-35 | P1 | EM_REVISAO | Alertas operacionais inexistentes — implementado e com simulador verde na PR #1172 (aguarda liberação: migration) |
 | 128 | PLC-38 | P1 | PARCIAL | Rate limiting agora nas 34 funções públicas; falta só decidir as RPCs |
 | 129 | PLC-39 | P2 | PARCIAL | CSP e cabeçalhos de segurança confirmados em produção; falta decidir nonce |
 | 130 | PLC-41 | P1 | BLOQUEADA_EXTERNA | Entrega real de notificações (e-mail e Slack) e reconciliação não homologadas |
@@ -353,7 +353,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 347 | PLA-T071 | P2 | BLOQUEADA_EXTERNA | Marca e ativos institucionais |
 | 348 | PLA-T072 | P2 | PARCIAL | Vincular arte ao item e à versão |
 | 349 | PLA-T073 | P2 | PARCIAL | Prova técnica e decisão de arte |
-| 350 | PLA-T074 | P2 | PARCIAL | Ingestão e quarentena documental |
+| 350 | PLA-T074 | P2 | EM_REVISAO | Ingestão e quarentena documental — coleta agendada de órfãos na PR #1171 (allowlist com 101 funções) |
 | 351 | PLA-T076 | P2 | NAO_INICIADA | Retenção, revogação e recuperação de anexos |
 | 352 | PLA-T077 | P2 | PARCIAL | Arte, exportações e dossiê |
 | 353 | PLA-T079 | P2 | BLOQUEADA_EXTERNA | Webhooks, Bitrix e serviços externos (decisão D01) |
@@ -415,7 +415,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 409 | PLC-32 | P2 | BLOQUEADA_EXTERNA | Limite de 100 Edge Functions do plano Supabase esgotado |
 | 410 | PLC-36 | P2 | PARCIAL | Logging estruturado ausente em 77 Edge Functions legadas |
 | 411 | PLC-42 | P2 | BLOQUEADA_EXTERNA | Bitrix24: decisão de produto e homologação pendentes |
-| 412 | PLC-43 | P2 | NAO_INICIADA | Gateway de pagamento (Mercado Pago), webhooks e conciliação automática |
+| 412 | PLC-43 | P2 | NAO_INICIADA | Gateway de pagamento (Mercado Pago), webhooks e conciliação automática — atenção: a PR #1151 usa informalmente o rótulo "PLC-43" para a remoção das colunas `bitrix_*` de `quotes`, que é outro trabalho (ver `docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md`) |
 | 413 | PLC-44 | P2 | NAO_INICIADA | WhatsApp Business API (envio de link de aprovação, notificações de status, chat) |
 | 414 | PLC-46 | P2 | BLOQUEADA_EXTERNA | Catálogo externo: credencial somente leitura certificada e semântica de reserva  |
 | 415 | PLC-48 | P2 | STUB/MOCK | Login por passkey/WebAuthn exposto na UI, mas desativado |
