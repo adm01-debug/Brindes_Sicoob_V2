@@ -5,8 +5,7 @@ import json
 import subprocess
 import uuid
 
-from postgres_ready import wait_for_postgres
-from supabase_postgres_container import start_supabase_postgres
+from postgres_ready import start_supabase_postgres, wait_for_postgres
 
 
 ROOT = Path(__file__).resolve().parents[2]

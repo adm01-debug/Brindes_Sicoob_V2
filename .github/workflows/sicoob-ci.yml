@@ -111,6 +111,13 @@ jobs:
           python3 scripts/qa/simular-taxonomia-marketing.py
           python3 scripts/qa/simular-helper-vinculo-ativo.py
           python3 scripts/qa/simular-plc35-alertas-operacionais.py
+          # Recuperados da PR #119 (fechada sem merge em 31/10/2026) em 22/12/2026.
+          python3 scripts/qa/simular-access-log-marketing-acl.py
+          python3 scripts/qa/simular-kit-fixado-atomico.py
+          python3 scripts/qa/simular-realtime-negocio.py
+          python3 scripts/qa/simular-search-analytics-legado.py
+          python3 scripts/qa/simular-storage-acl-hardening.py
+          python3 scripts/qa/simular-views-notifications-hardening.py
 
   experiencia:
     needs: escopo

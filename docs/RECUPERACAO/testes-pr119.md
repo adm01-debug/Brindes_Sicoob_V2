@@ -150,3 +150,36 @@ cenário cobra — não depende de a falha estar acontecendo hoje para valer a p
 | `tests/pages/GestorCompras.metrics.test.ts` | import ausente | @/lib/orders/purchasing-sla |
 | `tests/pages/kit-builder/useKitProductParam.test.ts` | import ausente | @/pages/kit-builder/useKitProductParam |
 | `tests/stores/useNavigationGuardStore.test.ts` | import ausente | @/stores/useNavigationGuardStore |
+
+## 22/12/2026 — simuladores recuperados
+
+Os 7 simuladores `.py` que a triagem de 18/11 deixou de fora por exigirem Docker foram
+executados agora contra `supabase/postgres:17.12.0.012` descartável, com as migrations
+recuperadas da própria PR #119 (`20261118130000` a `20261118130400`):
+
+| simulador | resultado |
+|---|---|
+| `simular-access-log-marketing-acl.py` | **13/13** — só o carimbo da migration mudou |
+| `simular-kit-fixado-atomico.py` | **8/8** — só o carimbo da migration mudou |
+| `simular-realtime-negocio.py` | **7/7** — só o carimbo da migration mudou |
+| `simular-search-analytics-legado.py` | **17/17** — migrations já estavam na `main` com os carimbos originais |
+| `simular-views-notifications-hardening.py` | **4/4** — só o carimbo da migration mudou |
+| `simular-storage-acl-hardening.py` | **21/21** depois da adaptação abaixo |
+| `supabase_postgres_container.py` + `test_supabase_postgres_container.py` | **descartados**: duplicavam `scripts/qa/postgres_ready.py`, que a `main` já tem com backoff, espelho de registry e `SICOOB_QA_PG_IMAGES` |
+
+**Adaptação obrigatória no de storage:** a asserção `delete_proposals_equivale_select` e o
+caso `dono_exclui_proposta` descreviam o contrato antigo (DELETE igual ao SELECT, com o ramo
+`owner`). A `main` estreitou esse DELETE em `20261106200300_restrict_proposals_delete_scope.sql`
+— recuperar o predicado antigo devolveria a quem subiu o PDF o poder de apagá-lo depois de
+perder o escopo do orçamento. Os dois casos passaram a afirmar o contrato vigente: DELETE
+cobre `quotes/<uuid>` via `seller_id`/`can_manage_quote_scope` e **não** contém `owner`; o dono
+de um PDF fora de `quotes/<uuid>` não apaga.
+
+Os seis ligados ao CI entram no job `transacoes` de `.github/workflows/sicoob-ci.yml`, na
+mesma lista dos simuladores já cobertos (o job roda sem `--network`, então não custa imagem
+nova além da que já usa).
+
+**Veredito:** a suíte da PR #119 está encerrada. Nada mais dela precisa entrar na `main` —
+o que sobra são os 52 testes que dependem da implementação da própria PR (lacunas medidas em
+[`capacidades.md`](capacidades.md)), o helper de Postgres duplicado e dois cenários `.mjs`
+cujo contrato já é fiscalizado por `scripts/check-critical-test-skip-budget.mjs` e pela PR #329.
