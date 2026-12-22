@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qa33): snapshot de CI sai do bundle publico (#1175)",
    "docs: gate e2e obrigatorio na main + PLB-10 fechada (14 checks) (#1173)",
    "chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)",
    "fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)",
-   "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)",
-   "docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)"
+   "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

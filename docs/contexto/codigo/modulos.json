@@ -12934,7 +12934,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21640,
+   "linhas": 21642,
    "itens_menu": [
     "Análise de Tendências",
     "Aprovações Singular",
@@ -13769,7 +13769,6 @@
     "user:${user.id}:custom-kits"
    ],
    "env": [
-    "BASE_URL",
     "DEV",
     "MODE",
     "PROD",

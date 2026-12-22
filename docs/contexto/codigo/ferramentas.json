@@ -1561,7 +1561,6 @@
  "env": {
   "declaradas_no_env_example": [],
   "usadas_no_front": [
-   "BASE_URL",
    "DEV",
    "MODE",
    "PROD",
@@ -1651,7 +1650,6 @@
    "SUPABASE_SNAPSHOT_PUBLICACAO"
   ],
   "usadas_mas_nao_declaradas": [
-   "BASE_URL",
    "DEV",
    "MODE",
    "PROD",

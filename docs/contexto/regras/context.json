@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3e19af650f8a1219b32922eb5aa23c3ffc8538aa",
+  "sha": "f607b8af1ccb5e3ea39589153025c6861afa3c9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 16:15 UTC",
+  "generated_at": "2026-12-22 18:03 UTC",
   "files_total": 6205,
   "code_files": 4656,
-  "code_lines": 676121
+  "code_lines": 676129
  },
  "version": "1.3.2",
- "facts_hash": "aa5a9300a142122e",
+ "facts_hash": "f6b78b1995372185",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -75479,7 +75479,7 @@
   {
    "module": "scripts",
    "files": 204,
-   "lines": 47591,
+   "lines": 47597,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76544,7 +76544,7 @@
   {
    "module": "src/pages",
    "files": 221,
-   "lines": 59824,
+   "lines": 59826,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -82425,9 +82425,6 @@
    ],
    "BASE": [
     "scripts/ci/escopo-codigo.mjs"
-   ],
-   "BASE_URL": [
-    "src/pages/TestDashboard.tsx"
    ],
    "BI_SHARE_SECRET": [
     "supabase/functions/bi-share-dossier/index.ts"
@@ -218484,11 +218481,11 @@
   },
   "scripts/ci-health-snapshot.mjs": {
    "path": "scripts/ci-health-snapshot.mjs",
-   "lines": 96,
+   "lines": 102,
    "params": [
     {
      "name": "SAIDA",
-     "value": "\"public/ci-health.json\""
+     "value": "\"ci-health.json\""
     },
     {
      "name": "BASELINE",
@@ -265715,7 +265712,7 @@
   },
   "src/pages/TestDashboard.tsx": {
    "path": "src/pages/TestDashboard.tsx",
-   "lines": 303,
+   "lines": 305,
    "exports": [
     "function percentual",
     "function textoOuSemDados",
@@ -265724,9 +265721,6 @@
     "function resumoDoSnapshot",
     "function coberturaAcimaDoPiso",
     "function TestDashboard"
-   ],
-   "env": [
-    "BASE_URL"
    ],
    "errors": [
     "HTTP ${resposta.status}"
@@ -311032,10 +311026,25 @@
   }
  },
  "git": {
-  "sha": "3e19af650f8a1219b32922eb5aa23c3ffc8538aa",
+  "sha": "f607b8af1ccb5e3ea39589153025c6861afa3c9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f607b8a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(qa33): snapshot de CI sai do bundle publico (#1175)",
+    "files": [
+     "ci-health.json",
+     "docs/pendencias/QA-33-relat-rios-de-auditoria-com-m-tricas-fabricadas-.md",
+     "docs/pendencias/_ordem.md",
+     "scripts/automation.config.json",
+     "scripts/ci-health-snapshot.mjs",
+     "src/pages/TestDashboard.tsx",
+     "tests/pages/test-dashboard-sem-dados-fixos.test.ts"
+    ]
+   },
    {
     "sha": "3e19af6",
     "date": "2026-12-22",
@@ -311444,16 +311453,6 @@
      "tests/pages/quote-view/useQuoteViewData.loading.test.tsx",
      "tests/stores/useNavigationStore.history.test.ts"
     ]
-   },
-   {
-    "sha": "702069a",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(deps): sobe jsdom para 31.3.0 e fecha CVE high do parse5 no security gate (#1150)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -311463,7 +311462,7 @@
    ],
    [
     "scripts/automation.config.json",
-    4
+    5
    ],
    [
     "src/pages/QuoteViewPage.tsx",
@@ -311472,6 +311471,10 @@
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     3
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
    ],
    [
     "src/hooks/quote/useQuoteInitialization.ts",
@@ -311498,12 +311501,24 @@
     2
    ],
    [
-    "package-lock.json",
-    2
+    "ci-health.json",
+    1
    ],
    [
-    "package.json",
-    2
+    "docs/pendencias/QA-33-relat-rios-de-auditoria-com-m-tricas-fabricadas-.md",
+    1
+   ],
+   [
+    "scripts/ci-health-snapshot.mjs",
+    1
+   ],
+   [
+    "src/pages/TestDashboard.tsx",
+    1
+   ],
+   [
+    "tests/pages/test-dashboard-sem-dados-fixos.test.ts",
+    1
    ],
    [
     "docs/pendencias/PLA-T019-proteger-revis-o-merge-e-publica-o.md",
@@ -311514,27 +311529,11 @@
     1
    ],
    [
-    "docs/pendencias/_ordem.md",
-    1
-   ],
-   [
     "docs/pendencias/DOC-58-configura-o-global-de-locale-e-fuso-pt-br-americ.md",
     1
    ],
    [
     "src/lib/locale-config.ts",
-    1
-   ],
-   [
-    "src/main.tsx",
-    1
-   ],
-   [
-    "tests/lib/locale-config.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
     1
    ]
   ]

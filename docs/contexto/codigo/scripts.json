@@ -447,7 +447,7 @@
   {
    "arquivo": "scripts/ci-health-snapshot.mjs",
    "descricao": "* FE-191: snapshot de fatos reais de CI/testes para o painel",
-   "linhas": 96,
+   "linhas": 102,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
