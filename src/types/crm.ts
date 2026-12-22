@@ -54,10 +54,6 @@ export interface CrmCompany {
   employee_count: number | null;
   annual_revenue: number | null;
   financial_health: string | null;
-  // Bitrix legacy
-  bitrix_company_id: string | null;
-  bitrix_created_at: string | null;
-  bitrix_updated_at: string | null;
   // Deprecated fields (still in DB)
   _deprecated_email: string | null;
   _deprecated_phone: string | null;
@@ -115,8 +111,6 @@ export interface CrmContact {
   hobbies: string[];
   interests_array: string[];
   tags_array: string[];
-  // Bitrix legacy
-  bitrix_contact_id: number | null;
   // Soft delete
   deleted_at: string | null;
   deleted_by: string | null;
@@ -320,55 +314,4 @@ export interface CrmCompanyFilters {
   is_customer?: boolean;
   is_supplier?: boolean;
   is_carrier?: boolean;
-}
-
-// ============================================
-// ADAPTADOR DE COMPATIBILIDADE
-// Mapeia CrmCompany → formato antigo BitrixClient
-// para facilitar a migração gradual
-// ============================================
-
-export interface LegacyClientFormat {
-  id: string;
-  bitrix_id: string;
-  name: string;
-  email: string | null;
-  phone: string | null;
-  address: string | null;
-  ramo: string | null;
-  nicho: string | null;
-  primary_color_name: string | null;
-  primary_color_hex: string | null;
-  logo_url: string | null;
-  total_spent: number | null;
-  last_purchase_date: string | null;
-  synced_at: string;
-  created_at: string;
-  updated_at: string;
-}
-
-/** Converte CrmCompany para o formato legado BitrixClient */
-export function toLegacyClient(company: CrmCompany, customer?: CrmCustomer | null): LegacyClientFormat {
-  const address = [company.logradouro, company.numero, company.bairro, company.cidade, company.estado]
-    .filter(Boolean)
-    .join(", ");
-
-  return {
-    id: company.id,
-    bitrix_id: company.bitrix_company_id || "",
-    name: getCompanyDisplayName(company),
-    email: company._deprecated_email || null,
-    phone: company._deprecated_phone || null,
-    address: address || company.endereco || null,
-    ramo: company.ramo_atividade,
-    nicho: null,
-    primary_color_name: null,
-    primary_color_hex: null,
-    logo_url: company.logo_url,
-    total_spent: customer?.valor_total_compras ?? null,
-    last_purchase_date: customer?.data_ultima_compra ?? null,
-    synced_at: company.updated_at,
-    created_at: company.created_at,
-    updated_at: company.updated_at,
-  };
 }
