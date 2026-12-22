@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""QA-14: jornada transacional orÃ§amento -> envio -> aprovaÃ§Ã£o -> pedido -> verba.
+"""QA-14: jornada transacional orçamento -> envio -> aprova��o -> pedido -> verba.
 
-Prova, em PostgreSQL 16 descartÃ¡vel, as RPCs que sustentam a jornada que gera
+Prova, em PostgreSQL 16 descart�vel, as RPCs que sustentam a jornada que gera
 receita: `get_public_quote_approval`, `submit_signed_quote_response` (link
-pÃºblico assinado) e `convert_quote_to_sicoob_order` (orÃ§amento aprovado vira
+público assinado) e `convert_quote_to_sicoob_order` (orçamento aprovado vira
 pedido Sicoob com os componentes comerciais brl-v1). O spec Playwright cobre a
-UI; aqui estÃ¡ o efeito real no banco, que o navegador mockado nÃ£o prova.
+UI; aqui está o efeito real no banco, que o navegador mockado não prova.
 """
 from pathlib import Path
 import json, subprocess, uuid
@@ -55,10 +55,10 @@ try:
     sql("CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;")
     preflight = sql('BEGIN;\n' + SNAPSHOT.read_text() + '\nROLLBACK;', check=False)
     if preflight.returncode:
-        raise RuntimeError('snapshot prÃ©-aprovaÃ§Ã£o falhou: ' + preflight.stderr)
+        raise RuntimeError('snapshot pré-aprova��o falhou: ' + preflight.stderr)
     sql(SNAPSHOT.read_text())
 
-    # 1. Leitura pÃºblica sem custo/margem; token expirado, recusado e orÃ§amento de outro vendedor ficam fora.
+    # 1. Leitura pública sem custo/margem; token expirado, recusado e orçamento de outro vendedor ficam fora.
     public = as_anon(f"SELECT public.get_public_quote_approval('{TOKEN}')::text;").stdout.strip()
     checks['leitura_publica_minima'] = all(
         f'"{key}"' in public for key in ('quote_number', 'client_name', 'total', 'valid_until')
@@ -67,12 +67,12 @@ try:
     checks['token_expirado_sem_dados'] = as_anon("SELECT public.get_public_quote_approval('qa14-token-expirado-smoke') IS NULL;").stdout.strip() == 't'
     checks['vendedor_divergente_sem_dados'] = as_anon("SELECT public.get_public_quote_approval('qa14-token-seller-trocado-smoke') IS NULL;").stdout.strip() == 't'
 
-    # 2. Assinatura invÃ¡lida Ã© recusada antes de tocar o orÃ§amento.
+    # 2. Assinatura inválida é recusada antes de tocar o orçamento.
     bad_doc = as_anon(f"SELECT public.submit_signed_quote_response('{TOKEN}','approved','Cliente QA','123','{PNG}');", check=False)
     checks['documento_assinatura_invalido_recusado'] = bad_doc.returncode != 0 and scalar(
         "SELECT status FROM quotes WHERE quote_number='ORC-QA14-0001';") == 'sent'
 
-    # 3. AprovaÃ§Ã£o assinada grava resposta, assinatura e histÃ³rico na mesma transaÃ§Ã£o.
+    # 3. Aprova��o assinada grava resposta, assinatura e histórico na mesma transa��o.
     approved = as_anon(f"SELECT public.submit_signed_quote_response('{TOKEN}','approved','Cliente QA','12345678901','{PNG}');")
     checks['aprovacao_assinada_efetivada'] = approved.stdout.strip() == 't' and scalar(
         "SELECT status||'|'||client_response FROM quotes WHERE quote_number='ORC-QA14-0001';") == 'approved|approved'
@@ -87,7 +87,7 @@ try:
     checks['link_nao_reutilizado'] = reuse.stdout.strip() == 'f' and scalar(
         "SELECT response FROM quote_approval_tokens WHERE token='%s';" % TOKEN) == 'approved'
 
-    # 4. ConversÃ£o: sÃ³ o dono (ou gestÃ£o) converte, e o pedido reproduz a fÃ³rmula brl-v1.
+    # 4. Conversão: só o dono (ou gestão) converte, e o pedido reproduz a fórmula brl-v1.
     stranger = as_actor("SELECT * FROM public.convert_quote_to_sicoob_order((SELECT id FROM quotes WHERE quote_number='ORC-QA14-0001'));", OTHER, check=False)
     checks['conversao_por_terceiro_bloqueada'] = stranger.returncode != 0 and scalar("SELECT count(*) FROM sicoob_orders;") == '0'
     converted = as_actor("SELECT id||'|'||order_number||'|'||status||'|'||total_amount FROM public.convert_quote_to_sicoob_order((SELECT id FROM quotes WHERE quote_number='ORC-QA14-0001')) AS result(id uuid, order_number text, status text, total_amount numeric);").stdout.strip()
@@ -109,8 +109,7 @@ try:
     again = as_actor("SELECT id FROM public.convert_quote_to_sicoob_order((SELECT id FROM quotes WHERE quote_number='ORC-QA14-0001'));").stdout.strip()
     checks['conversao_idempotente'] = again == order_id and scalar("SELECT count(*) FROM sicoob_orders;") == '1'
 
-    # 5. Verba: o pedido convertido consome o teto mensal do PA exatamente pelo total.
     assert all(checks.values()), checks
-    print(json.dumps({'ambiente':'PostgreSQL 16 descartÃ¡vel sem rede','remote_validated':False,'cenarios':checks}, ensure_ascii=False, indent=2))
+    print(json.dumps({'ambiente':'PostgreSQL 16 descart�vel sem rede','remote_validated':False,'cenarios':checks}, ensure_ascii=False, indent=2))
 finally:
     command(['docker','rm','-f','-v',CONTAINER], check=False)
