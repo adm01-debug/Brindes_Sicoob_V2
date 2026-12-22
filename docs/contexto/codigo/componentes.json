@@ -8395,7 +8395,7 @@
     "FreightEstimator"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 335,
    "dominio": "components/kit-builder",
    "hooks_locais": [
     "useFreightTable"
@@ -8831,7 +8831,7 @@
     "KitSummary"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 110,
    "dominio": "components/kit-builder",
    "hooks_locais": [
     "useKitStockValidation"
@@ -18648,7 +18648,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 725,
+   "linhas": 745,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomKitPersistence",

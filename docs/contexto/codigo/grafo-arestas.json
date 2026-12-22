@@ -4753,6 +4753,7 @@
    "src/components/kit-builder/kit-summary/KitStatsCards.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useKitStockValidation.ts",
+   "src/lib/freight-estimate.ts",
    "src/lib/kit-builder/index.ts"
   ],
   "src/components/kit-builder/KitTemplates.tsx": [
@@ -10643,6 +10644,7 @@
    "src/index.css",
    "src/lib/diagnostics.ts",
    "src/lib/error-reporter.ts",
+   "src/lib/locale-config.ts",
    "src/lib/preview-auto-reload.ts",
    "src/lib/request-id-injection.ts",
    "src/lib/sentry.ts",
@@ -11082,6 +11084,7 @@
    "src/hooks/useTemplateSnapshot.ts",
    "src/hooks/useUnsavedChangesGuard.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/freight-estimate.ts",
    "src/lib/kit-builder/index.ts",
    "src/lib/kit-builder/saida-da-tela.ts",
    "src/lib/navigation/dirty-registry.ts",
@@ -12627,6 +12630,7 @@
    "src/contexts/AuthContext.tsx",
    "src/hooks/useKitBuilder.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/freight-estimate.ts",
    "src/pages/kit-builder/kitQuoteRequest.ts"
   ],
   "src/pages/kit-builder/useKitProductParam.ts": [
@@ -14078,7 +14082,8 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/supabase-client-adapter.ts"
+   "supabase/functions/_shared/supabase-client-adapter.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/materials-api/index.ts": [
    "supabase/functions/_shared/catalog-client.ts",

@@ -16,12 +16,12 @@
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (198)",
+   "src/lib (199)",
    "src/services (40)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1036)",
+   "tests/ (1040)",
    "e2e/ (159)",
    "outro (74)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)",
-   "fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)",
-   "fix(rls): policy deny-all nos backups _backup_bitrix_*_20261221 (#1157)",
-   "test(qa): resgata o simulador de search_analytics da PR #119 (#1160)",
-   "fix(ci): check de deriva do schema cai para o pooler quando o host direto so tem IPv6 (#1159)"
+   "chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)",
+   "fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)",
+   "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)",
+   "docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)",
+   "fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

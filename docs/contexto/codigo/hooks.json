@@ -3578,7 +3578,7 @@
    "hooks_exportados": [
     "useQuoteInitialization"
    ],
-   "linhas": 577,
+   "linhas": 617,
    "dominio": "hooks/quote",
    "tabelas": [],
    "rpcs": [],
@@ -3594,7 +3594,7 @@
    "usado_por_arquivos": [
     "src/hooks/useQuoteBuilderState.ts"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/quote/useQuoteProductSearch.ts",
@@ -10980,7 +10980,7 @@
    "hooks_exportados": [
     "useKitBuilderQuote"
    ],
-   "linhas": 93,
+   "linhas": 106,
    "dominio": "pages/kit-builder",
    "tabelas": [],
    "rpcs": [],

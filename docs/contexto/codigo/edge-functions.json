@@ -2157,7 +2157,7 @@
    "nome": "market-intelligence-insights",
    "entrada": "supabase/functions/market-intelligence-insights/index.ts",
    "arquivos": 1,
-   "linhas": 449,
+   "linhas": 454,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2185,7 +2185,8 @@
     "cors.ts",
     "prompt-safety.ts",
     "structured-logger.ts",
-    "supabase-client-adapter.ts"
+    "supabase-client-adapter.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/intelligence/MarketIntelligenceInsightsCard.tsx"

@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "197f0722202e2f62f4b396703d8f02c358bbc622",
+  "commit": "3b8a2c3e77e9d111309735bd9cfe018252326457",
   "branch": "main",
-  "data_commit": "2026-12-22T10:40:36Z",
+  "data_commit": "2026-12-22T11:06:48Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b8a2c3",
+    "data": "2026-12-22",
+    "assunto": "chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)"
+   },
+   {
+    "sha": "eca83fa",
+    "data": "2026-12-22",
+    "assunto": "fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)"
+   },
+   {
+    "sha": "d340b7a",
+    "data": "2026-12-22",
+    "assunto": "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)"
+   },
+   {
+    "sha": "22f0363",
+    "data": "2026-12-22",
+    "assunto": "docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)"
+   },
    {
     "sha": "197f072",
     "data": "2026-12-22",
@@ -111,29 +131,9 @@
     "sha": "e23992f",
     "data": "2026-12-22",
     "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)"
-   },
-   {
-    "sha": "61f6049",
-    "data": "2026-12-22",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)"
-   },
-   {
-    "sha": "1816f92",
-    "data": "2026-12-21",
-    "assunto": "docs(recuperacao): registra as recuperacoes de dezembro e os vereditos fechados (#1146)"
-   },
-   {
-    "sha": "ff06b73",
-    "data": "2026-12-21",
-    "assunto": "feat(recuperacao): finaliza os 10 PERDIDO_UTIL abertos do veredito, sem o workflow (#1139 separada) (#1145)"
-   },
-   {
-    "sha": "702069a",
-    "data": "2026-12-21",
-    "assunto": "fix(deps): sobe jsdom para 31.3.0 e fecha CVE high do parse5 no security gate (#1150)"
    }
   ],
-  "arquivos_mudados_7d": 384,
+  "arquivos_mudados_7d": 399,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 104
+    "mudancas": 103
    },
    {
     "pasta": "src/components/products",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 98
+    "mudancas": 96
    },
    {
     "pasta": "src/components/quotes",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 45
+    "mudancas": 47
    },
    {
     "pasta": "src/components/mockup",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/components/sicoob",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -218,19 +218,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 11
    },
    {
@@ -242,12 +238,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 9
+    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
@@ -270,12 +266,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 8
    },
    {
+    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/ROUTES.md",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6197,
-  "arquivos_codigo": 3841,
-  "linhas_codigo": 592567,
+  "arquivos_total": 6202,
+  "arquivos_codigo": 3846,
+  "linhas_codigo": 592915,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 320,
   "migrations": 750,
   "cron_jobs": 57,
-  "testes": 1333,
+  "testes": 1337,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1024
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182854
+   "linhas": 182939
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,23 +852,23 @@
   },
   "src/hooks": {
    "arquivos": 355,
-   "linhas": 54065
+   "linhas": 54105
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 14403
   },
   "src/lib": {
-   "arquivos": 198,
-   "linhas": 25806
+   "arquivos": 199,
+   "linhas": 25819
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 126
+   "linhas": 129
   },
   "src/pages": {
    "arquivos": 221,
-   "linhas": 59791
+   "linhas": 59824
   },
   "src/routes": {
    "arquivos": 9,
@@ -900,7 +900,7 @@
   },
   "supabase/functions": {
    "arquivos": 270,
-   "linhas": 45153
+   "linhas": 45158
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -971,8 +971,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 49,
-   "linhas": 4409
+   "arquivos": 50,
+   "linhas": 4435
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 214,
-   "linhas": 23460
+   "arquivos": 215,
+   "linhas": 23504
   },
   "tests/integration": {
    "arquivos": 3,
@@ -999,8 +999,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 131,
-   "linhas": 13233
+   "arquivos": 133,
+   "linhas": 13295
   },
   "tests/load": {
    "arquivos": 1,
@@ -1020,7 +1020,7 @@
   },
   "tests/pages": {
    "arquivos": 62,
-   "linhas": 6283
+   "linhas": 6320
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1233,12 +1233,12 @@
    "linhas": 758
   },
   {
-   "arquivo": "src/pages/Auth.tsx",
-   "linhas": 743
+   "arquivo": "src/pages/KitBuilderPage.tsx",
+   "linhas": 745
   },
   {
-   "arquivo": "src/components/security/SecurityDashboardSections.tsx",
-   "linhas": 737
+   "arquivo": "src/pages/Auth.tsx",
+   "linhas": 743
   }
  ],
  "qualidade": {

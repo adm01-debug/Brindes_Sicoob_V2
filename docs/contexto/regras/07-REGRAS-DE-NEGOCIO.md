@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `197f072220` · branch `main` · 2026-12-22 11:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3b8a2c3e77` · branch `main` · 2026-12-22 12:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2041,6 +2041,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   'action', [ CreateSchema, UpdateEmailSchema, UpdatePasswordSchema, DeleteSchema, PromoteRoleSchema, ]
   ```
+- **RequestBodySchema** (`supabase/functions/market-intelligence-insights/index.ts`, z.object):
+  ```ts
+  { days: z.number().int().min(1).max(3650).optional(), categoryId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), supplierId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), productId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), categoryName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), supplierName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), productName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), forceRefresh: z.boolean().optional(), }
+  ```
 - **MaterialsRequestSchema** (`supabase/functions/materials-api/index.ts`, z.object):
   ```ts
   { action: z.enum(['groups', 'types', 'types_by_group', 'product_materials', 'products_by_materials', 'stats', 'search', 'complete']), groupId: z.string().max(255).optional(), materialId: z.string().uuid().optional(), productId: z.string().uuid().optional(), materialTypeIds: z.array(z.string().uuid()).max(200).optional(), materialGroupSlugs: z.array(z.string().max(100)).max(50).optional(), limit: z.number().int().min(1).max(500).default(100), search: z.string().max(200).optional(), }
@@ -2718,6 +2722,10 @@ _nenhum item encontrado_
 - **shouldShowProductRiskLoading(sources: boolean[])** — `src/components/inventory/risk/ProductRiskDetail.tsx`
   ```
   return sources.some(Boolean);
+  ```
+- **aplicarNoOrcamento()** — `src/components/kit-builder/FreightEstimator.tsx`
+  ```
+  if (!onCotacao || !cotacaoAtual) return; onCotacao(cotacaoAtual); toast.success('Frete aplicado ao orçamento.', { description: `${formatCurrency(cotacaoAtual.total)} para ${cotacaoAtual.uf ?? FREIGHT_REFERENCE_UF}.`, });
   ```
 - **canSuggestIdentity(kitName: string, itemCount: number, current: KitIdentity | undefined, dismissed: boolean)** — `src/components/kit-builder/IdentitySuggestionButton.tsx`
   ```
@@ -6331,7 +6339,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9392 testes em 1095 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9411 testes em 1099 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6635,7 +6643,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
-| … +795 linhas — lista completa em `context.json` | | |
+| … +799 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7147,4 +7155,4 @@ _nenhum item encontrado_
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
-| … +608 linhas — lista completa em `context.json` | |
+| … +610 linhas — lista completa em `context.json` | |

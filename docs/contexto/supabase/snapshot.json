@@ -59895,9 +59895,13 @@
             {
               "file": "supabase/migrations/20261119140000_fix_compliance_rls_scan.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],

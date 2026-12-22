@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "197f0722202e2f62f4b396703d8f02c358bbc622",
+  "sha": "3b8a2c3e77e9d111309735bd9cfe018252326457",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 11:09 UTC",
-  "files_total": 6200,
-  "code_files": 4651,
-  "code_lines": 675773
+  "generated_at": "2026-12-22 12:05 UTC",
+  "files_total": 6205,
+  "code_files": 4656,
+  "code_lines": 676121
  },
  "version": "1.3.2",
- "facts_hash": "3fc5448e1ef3adda",
+ "facts_hash": "aa5a9300a142122e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1841,
+   ".ts": 1846,
    ".tsx": 1707,
    ".sql": 862,
    ".mjs": 190,
@@ -75678,7 +75678,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 432,
+   "lines": 435,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -75715,7 +75715,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182854,
+   "lines": 182939,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76069,7 +76069,7 @@
   {
    "module": "src/hooks",
    "files": 355,
-   "lines": 54065,
+   "lines": 54105,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76374,8 +76374,8 @@
   },
   {
    "module": "src/lib",
-   "files": 198,
-   "lines": 25806,
+   "files": 199,
+   "lines": 25819,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -76415,6 +76415,7 @@
     "image-converter.ts: needsConversion, convertToPng, ensureSupportedFormat",
     "kit-og-image.ts: generateKitOgImage",
     "lazyWithRetry.ts: lazyWithRetry",
+    "locale-config.ts: setupLocale",
     "logger.ts: logger",
     "loginLockout.ts: ServerLoginLockout, checkServerLoginLockout",
     "masked-suffix.ts: normalizeMaskedSuffix, formatMaskedSuffix, MaskedSuffixStatus, MaskedSuffixDiagnosis, diagnoseMaskedSuffix, resolveDisplaySuffix",
@@ -76422,8 +76423,7 @@
     "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal",
     "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
     "notification-webhooks.ts: MAX_DESTINOS, MAX_RETRIES_LIMITE, RETRY_DELAY_MIN_SEGUNDOS, RETRY_DELAY_MAX_SEGUNDOS, ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS, ORCAMENTO_DE_ESPERA_SEGUNDOS",
-    "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget",
-    "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel"
+    "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -76491,6 +76491,7 @@
     "src/lib/index.ts",
     "src/lib/kit-og-image.ts",
     "src/lib/lazyWithRetry.ts",
+    "src/lib/locale-config.ts",
     "src/lib/logger.ts",
     "src/lib/loginLockout.ts",
     "src/lib/masked-suffix.ts",
@@ -76537,14 +76538,13 @@
     "src/lib/access/dev-route-telemetry.ts",
     "src/lib/access/log-access-denied.ts",
     "src/lib/access/request-dev-access.ts",
-    "src/lib/access/role-policy.ts",
-    "src/lib/admin/ramos-slug.ts"
+    "src/lib/access/role-policy.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 221,
-   "lines": 59791,
+   "lines": 59824,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77234,7 +77234,7 @@
   {
    "module": "supabase/functions",
    "files": 270,
-   "lines": 45153,
+   "lines": 45158,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77622,8 +77622,8 @@
   },
   {
    "module": "tests",
-   "files": 1062,
-   "lines": 127007,
+   "files": 1066,
+   "lines": 127176,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -77675,6 +77675,7 @@
     "@testing-library/user-event",
     "braces",
     "cors",
+    "date-fns",
     "framer-motion",
     "https:",
     "jest-axe",
@@ -77689,8 +77690,7 @@
     "node:http",
     "node:module",
     "node:net",
-    "node:os",
-    "node:path"
+    "node:os"
    ],
    "imports_modules": [
     "e2e",
@@ -85721,6 +85721,14 @@
     "name": "PayloadSchema",
     "kind": "discriminatedUnion",
     "body": "'action', [ CreateSchema, UpdateEmailSchema, UpdatePasswordSchema, DeleteSchema, PromoteRoleSchema, ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/market-intelligence-insights/index.ts",
+    "name": "RequestBodySchema",
+    "kind": "object",
+    "body": "{ days: z.number().int().min(1).max(3650).optional(), categoryId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), supplierId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), productId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), categoryName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), supplierName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), productName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), forceRefresh: z.boolean().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -95551,6 +95559,10 @@
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
+    "text": "R$ 1 milhão, com no máximo 2 casas."
+   },
+   {
+    "file": "src/hooks/quote/useQuoteInitialization.ts",
     "text": "validação. O contato fica vazio até seleção real no formulário — inclusive"
    },
    {
@@ -95716,6 +95728,10 @@
    {
     "file": "src/lib/lazyWithRetry.ts",
     "text": "Se já estourou o limite de reloads na janela, propaga o erro para"
+   },
+   {
+    "file": "src/lib/locale-config.ts",
+    "text": "* Deve rodar uma vez, antes do primeiro render. */"
    },
    {
     "file": "src/lib/loginLockout.ts",
@@ -127165,6 +127181,12 @@
     "body": "return sources.some(Boolean);"
    },
    {
+    "file": "src/components/kit-builder/FreightEstimator.tsx",
+    "name": "aplicarNoOrcamento",
+    "params": "",
+    "body": "if (!onCotacao || !cotacaoAtual) return; onCotacao(cotacaoAtual); toast.success('Frete aplicado ao orçamento.', { description: `${formatCurrency(cotacaoAtual.total)} para ${cotacaoAtual.uf ?? FREIGHT_REFERENCE_UF}.`, });"
+   },
+   {
     "file": "src/components/kit-builder/IdentitySuggestionButton.tsx",
     "name": "canSuggestIdentity",
     "params": "kitName: string, itemCount: number, current: KitIdentity | undefined, dismissed: boolean",
@@ -147933,6 +147955,22 @@
     "name": "consulta o bloqueio durável em login_attempts"
    },
    {
+    "file": "tests/edge-functions/market-intelligence-insights-zod.test.ts",
+    "name": "market-intelligence-insights — validacao Zod da entrada (DOC-25)"
+   },
+   {
+    "file": "tests/edge-functions/market-intelligence-insights-zod.test.ts",
+    "name": "valida o corpo com parseBodyWithSchema e devolve o 400 pronto"
+   },
+   {
+    "file": "tests/edge-functions/market-intelligence-insights-zod.test.ts",
+    "name": "nao le o corpo com JSON.parse cru nem forca o tipo com as RequestBody"
+   },
+   {
+    "file": "tests/edge-functions/market-intelligence-insights-zod.test.ts",
+    "name": "cobre os campos aceitos pelo corpo com tipos e limites"
+   },
+   {
     "file": "tests/edge-functions/migration-health-check.test.ts",
     "name": "health-check de reconciliação"
    },
@@ -152913,6 +152951,26 @@
     "name": "logStatusChanged usa labels traduzidas e chama a RPC"
    },
    {
+    "file": "tests/hooks/useQuoteInitialization.freight.test.ts",
+    "name": "PLB-09: frete do montador de kit chega ao orçamento"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.freight.test.ts",
+    "name": "lê valor e UF válidos do link"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.freight.test.ts",
+    "name": "recusa valor ausente, zero, negativo, não numérico ou acima do teto"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.freight.test.ts",
+    "name": "descarta UF malformada sem perder o valor"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.freight.test.ts",
+    "name": "o efeito de inicialização aplica o frete e a modalidade FOB no orçamento novo"
+   },
+   {
     "file": "tests/hooks/useQuoteInitialization.loading.test.tsx",
     "name": "carregamento inicial do orçamento"
    },
@@ -157517,6 +157575,26 @@
     "name": "quantidade zero nao gera divisao infinita"
    },
    {
+    "file": "tests/lib/freight-quote-to-budget.test.ts",
+    "name": "PLB-09: cotação do estimador para o orçamento"
+   },
+   {
+    "file": "tests/lib/freight-quote-to-budget.test.ts",
+    "name": "usa a tarifa real do espelho quando existe, mesmo com destino pendente"
+   },
+   {
+    "file": "tests/lib/freight-quote-to-budget.test.ts",
+    "name": "não repassa a referência SP quando nenhum destino foi informado"
+   },
+   {
+    "file": "tests/lib/freight-quote-to-budget.test.ts",
+    "name": "repasa a estimativa por destino quando não há tarifa real"
+   },
+   {
+    "file": "tests/lib/freight-quote-to-budget.test.ts",
+    "name": "ignora tarifa real inválida ou zerada"
+   },
+   {
     "file": "tests/lib/gestor-self-service-routes.test.ts",
     "name": "autoatendimento do gestor da Singular (SIC-017)"
    },
@@ -157875,6 +157953,18 @@
    {
     "file": "tests/lib/kit-status-ciclo-vida.test.ts",
     "name": "a biblioteca separa arquivados dos ativos"
+   },
+   {
+    "file": "tests/lib/locale-config.test.ts",
+    "name": "locale global pt-BR (DOC-58)"
+   },
+   {
+    "file": "tests/lib/locale-config.test.ts",
+    "name": "forma mes por extenso em portugues mesmo sem locale explicito"
+   },
+   {
+    "file": "tests/lib/locale-config.test.ts",
+    "name": "e chamado no arranque da aplicacao"
    },
    {
     "file": "tests/lib/logger.test.ts",
@@ -163571,6 +163661,14 @@
    {
     "file": "tests/pages/kit-builder/useKitBuilderQuote.test.ts",
     "name": "reutiliza a chave após perda de resposta para impedir orçamento duplicado"
+   },
+   {
+    "file": "tests/pages/kit-builder/useKitBuilderQuote.test.ts",
+    "name": "PLB-09: leva a cotação de frete escolhida para o orçamento criado"
+   },
+   {
+    "file": "tests/pages/kit-builder/useKitBuilderQuote.test.ts",
+    "name": "PLB-09: não inventa frete no link quando a cotação é vazia ou zerada"
    },
    {
     "file": "tests/pages/kit-builder/useKitBuilderQuote.test.ts",
@@ -222468,7 +222566,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 126,
+   "lines": 129,
    "env": [
     "DEV",
     "PROD"
@@ -234834,8 +234932,9 @@
   },
   "src/components/kit-builder/FreightEstimator.tsx": {
    "path": "src/components/kit-builder/FreightEstimator.tsx",
-   "lines": 262,
+   "lines": 335,
    "exports": [
+    "function cotacaoParaOrcamento",
     "function FreightEstimator"
    ],
    "params": [
@@ -234847,7 +234946,14 @@
    "rule_comments": [
     "que o numero da tabela interna e apenas referencia."
    ],
-   "doc": "Freight Estimator Estimativa de frete por peso e por destino (UF). A tabela base usa SP Capital como referencia; cada UF aplica fator de distancia."
+   "doc": "Freight Estimator Estimativa de frete por peso e por destino (UF). A tabela base usa SP Capital como referencia; cada UF aplica fator de distancia.",
+   "calc_fns": [
+    {
+     "name": "aplicarNoOrcamento",
+     "params": "",
+     "body": "if (!onCotacao || !cotacaoAtual) return; onCotacao(cotacaoAtual); toast.success('Frete aplicado ao orçamento.', { description: `${formatCurrency(cotacaoAtual.total)} para ${cotacaoAtual.uf ?? FREIGHT_REFERENCE_UF}.`, });"
+    }
+   ]
   },
   "src/components/kit-builder/IdentitySuggestionButton.tsx": {
    "path": "src/components/kit-builder/IdentitySuggestionButton.tsx",
@@ -235174,7 +235280,7 @@
   },
   "src/components/kit-builder/KitSummary.tsx": {
    "path": "src/components/kit-builder/KitSummary.tsx",
-   "lines": 98,
+   "lines": 110,
    "exports": [
     "function KitSummary"
    ],
@@ -255922,12 +256028,14 @@
   },
   "src/hooks/quote/useQuoteInitialization.ts": {
    "path": "src/hooks/quote/useQuoteInitialization.ts",
-   "lines": 577,
+   "lines": 617,
    "exports": [
     "const QUOTE_LOAD_FAILED",
     "const QUOTE_LOAD_NOT_FOUND",
     "interface SimulatorPersonalization",
     "interface QuoteSuggestionParams",
+    "interface QuoteFreightParams",
+    "function parseQuoteFreightParams",
     "function parseQuoteSuggestionParams",
     "function mapSuggestedProduct",
     "function mapSimulatorPersonalization",
@@ -255950,6 +256058,7 @@
     }
    ],
    "rule_comments": [
+    "R$ 1 milhão, com no máximo 2 casas.",
     "validação. O contato fica vazio até seleção real no formulário — inclusive",
     "valor do anterior — empresa, contato, desconto, markup, pagamento, frete,",
     "colunas). Rehidrata do catálogo (SSOT) para o badge/validação de"
@@ -258491,6 +258600,17 @@
    "rule_comments": [
     "Se já estourou o limite de reloads na janela, propaga o erro para"
    ]
+  },
+  "src/lib/locale-config.ts": {
+   "path": "src/lib/locale-config.ts",
+   "lines": 13,
+   "exports": [
+    "function setupLocale"
+   ],
+   "rule_comments": [
+    "* Deve rodar uma vez, antes do primeiro render. */"
+   ],
+   "doc": "src/lib/locale-config.ts DOC-58: configura o locale padrao do date-fns para pt-BR. Chamado no arranque (src/main.tsx) para que qualquer `format`/`formatDistance` sem `locale` explicito continue saindo em portugues, como o resto da interface."
   },
   "src/lib/logger.ts": {
    "path": "src/lib/logger.ts",
@@ -264366,7 +264486,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 725,
+   "lines": 745,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -268721,8 +268841,9 @@
   },
   "src/pages/kit-builder/useKitBuilderQuote.ts": {
    "path": "src/pages/kit-builder/useKitBuilderQuote.ts",
-   "lines": 93,
+   "lines": 106,
    "exports": [
+    "function freightQuerySuffix",
     "function useKitBuilderQuote"
    ],
    "invokes": [
@@ -282078,7 +282199,7 @@
   },
   "supabase/functions/market-intelligence-insights/index.ts": {
    "path": "supabase/functions/market-intelligence-insights/index.ts",
-   "lines": 449,
+   "lines": 454,
    "tables": [
     {
      "table": "quotes",
@@ -282142,6 +282263,15 @@
    ],
    "env": [
     "LOVABLE_API_KEY"
+   ],
+   "zod": [
+    {
+     "name": "RequestBodySchema",
+     "kind": "object",
+     "body": "{ days: z.number().int().min(1).max(3650).optional(), categoryId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), supplierId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), productId: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), categoryName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), supplierName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), productName: z.string().trim().max(MAX_FILTER_NAME_CHARS).nullable().optional(), forceRefresh: z.boolean().optional(), }",
+     "refines": [],
+     "chain": []
+    }
    ],
    "params": [
     {
@@ -297737,6 +297867,17 @@
     "consulta o bloqueio durável em login_attempts"
    ]
   },
+  "tests/edge-functions/market-intelligence-insights-zod.test.ts": {
+   "path": "tests/edge-functions/market-intelligence-insights-zod.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "tests": [
+    "market-intelligence-insights — validacao Zod da entrada (DOC-25)",
+    "valida o corpo com parseBodyWithSchema e devolve o 400 pronto",
+    "nao le o corpo com JSON.parse cru nem forca o tipo com as RequestBody",
+    "cobre os campos aceitos pelo corpo com tipos e limites"
+   ]
+  },
   "tests/edge-functions/migration-health-check.test.ts": {
    "path": "tests/edge-functions/migration-health-check.test.ts",
    "lines": 15,
@@ -300399,6 +300540,18 @@
     "logStatusChanged usa labels traduzidas e chama a RPC"
    ]
   },
+  "tests/hooks/useQuoteInitialization.freight.test.ts": {
+   "path": "tests/hooks/useQuoteInitialization.freight.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "PLB-09: frete do montador de kit chega ao orçamento",
+    "lê valor e UF válidos do link",
+    "recusa valor ausente, zero, negativo, não numérico ou acima do teto",
+    "descarta UF malformada sem perder o valor",
+    "o efeito de inicialização aplica o frete e a modalidade FOB no orçamento novo"
+   ]
+  },
   "tests/hooks/useQuoteInitialization.loading.test.tsx": {
    "path": "tests/hooks/useQuoteInitialization.loading.test.tsx",
    "lines": 72,
@@ -302901,6 +303054,18 @@
     "quantidade zero nao gera divisao infinita"
    ]
   },
+  "tests/lib/freight-quote-to-budget.test.ts": {
+   "path": "tests/lib/freight-quote-to-budget.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "PLB-09: cotação do estimador para o orçamento",
+    "usa a tarifa real do espelho quando existe, mesmo com destino pendente",
+    "não repassa a referência SP quando nenhum destino foi informado",
+    "repasa a estimativa por destino quando não há tarifa real",
+    "ignora tarifa real inválida ou zerada"
+   ]
+  },
   "tests/lib/gestor-self-service-routes.test.ts": {
    "path": "tests/lib/gestor-self-service-routes.test.ts",
    "lines": 59,
@@ -303052,6 +303217,16 @@
     "kit valido e gravado como ready, nunca como complete",
     "archived e um estado aceito pelo gatilho do banco",
     "a biblioteca separa arquivados dos ativos"
+   ]
+  },
+  "tests/lib/locale-config.test.ts": {
+   "path": "tests/lib/locale-config.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "locale global pt-BR (DOC-58)",
+    "forma mes por extenso em portugues mesmo sem locale explicito",
+    "e chamado no arranque da aplicacao"
    ]
   },
   "tests/lib/logger.test.ts": {
@@ -306041,7 +306216,7 @@
   },
   "tests/pages/kit-builder/useKitBuilderQuote.test.ts": {
    "path": "tests/pages/kit-builder/useKitBuilderQuote.test.ts",
-   "lines": 155,
+   "lines": 192,
    "is_test": true,
    "tests": [
     "contrato de conversão do Kit Builder",
@@ -306050,6 +306225,8 @@
     "useKitBuilderQuote",
     "usa a Edge Function e não grava tabelas diretamente",
     "reutiliza a chave após perda de resposta para impedir orçamento duplicado",
+    "PLB-09: leva a cotação de frete escolhida para o orçamento criado",
+    "PLB-09: não inventa frete no link quando a cotação é vazia ou zerada",
     "não chama a Edge Function sem sessão"
    ]
   },
@@ -310855,10 +311032,60 @@
   }
  },
  "git": {
-  "sha": "197f0722202e2f62f4b396703d8f02c358bbc622",
+  "sha": "3b8a2c3e77e9d111309735bd9cfe018252326457",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3b8a2c3",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)",
+    "files": [
+     "docs/pendencias/DOC-58-configura-o-global-de-locale-e-fuso-pt-br-americ.md",
+     "src/lib/locale-config.ts",
+     "src/main.tsx",
+     "tests/lib/locale-config.test.ts"
+    ]
+   },
+   {
+    "sha": "eca83fa",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)",
+    "files": [
+     "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
+     "src/components/kit-builder/FreightEstimator.tsx",
+     "src/components/kit-builder/KitSummary.tsx",
+     "src/hooks/quote/useQuoteInitialization.ts",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/kit-builder/useKitBuilderQuote.ts",
+     "tests/hooks/useQuoteInitialization.freight.test.ts",
+     "tests/lib/freight-quote-to-budget.test.ts",
+     "tests/pages/kit-builder/useKitBuilderQuote.test.ts"
+    ]
+   },
+   {
+    "sha": "d340b7a",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)",
+    "files": [
+     "docs/pendencias/DOC-25-intelig-ncia-de-mercado-limpeza-di-ria-do-cache-.md",
+     "supabase/functions/market-intelligence-insights/index.ts",
+     "tests/edge-functions/market-intelligence-insights-zod.test.ts"
+    ]
+   },
+   {
+    "sha": "22f0363",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)",
+    "files": [
+     "docs/pendencias/DB-44-sincroniza-o-de-cadastros-externos-2-de-3-fontes.md",
+     "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md"
+    ]
+   },
    {
     "sha": "197f072",
     "date": "2026-12-22",
@@ -311225,198 +311452,15 @@
     "files": [
      "scripts/db/apply-sicoob-migrations.mjs"
     ]
-   },
-   {
-    "sha": "664d115",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#1142)",
-    "files": [
-     "docs/RECUPERACAO/README.md",
-     "docs/RECUPERACAO/veredito-11-prs-ci-docs-2026-12-18.md",
-     "docs/pendencias/FE-030-selos-de-intelig-ncia-de-mercado-com-dados-fict-.md",
-     "docs/pendencias/FE-140-tend-ncias-abre-com-dados-fict-cios-para-todos.md",
-     "docs/pendencias/PLA-T095-seguran-a-e-privacidade-integradas.md",
-     "docs/pendencias/PLB-04-compara-o-nas-dimens-es-de-decis-o-sicoob-prazo-.md",
-     "src/components/common/SocialProof.tsx",
-     "src/components/compare/CompareTableView.tsx",
-     "src/hooks/useSearchTelemetry.ts",
-     "src/lib/external-db/product-types.ts",
-     "src/pages/FiltersPage.tsx",
-     "src/pages/product-detail/ProductDetailHeroSections.tsx",
-     "src/types/product-catalog.ts",
-     "src/utils/product-mapper.ts",
-     "supabase/functions/_shared/catalog-client.ts",
-     "supabase/functions/_shared/rate-limiter.ts",
-     "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
-     "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
-     "tests/components/supplier-trust-badges.test.tsx",
-     "tests/hooks/useSearchTelemetry.test.ts",
-     "tests/security/catalogo-edges-com-rate-limit.test.ts"
-    ]
-   },
-   {
-    "sha": "c5f72f8",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(crm): CRM nativo substitui o Bitrix24 (PLC-42) (#1138)",
-    "files": [
-     ".github/ISSUE_TEMPLATE/bug_report.yml",
-     ".github/ISSUE_TEMPLATE/feature_request.yml",
-     ".github/workflows/deploy-sicoob-functions.yml",
-     ".github/workflows/schema-baseline-drift.yml",
-     "README.md",
-     "docs/EDGE_FUNCTIONS.md",
-     "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
-     "docs/RUNBOOK.md",
-     "docs/SCOPE_ALIGNMENT.md",
-     "docs/adr/0007-three-database-architecture.md",
-     "docs/adr/0011-crm-nativo-substitui-bitrix24.md",
-     "docs/agentes/servicos.md",
-     "docs/architecture/C4_CONTEXT.md",
-     "docs/audits/AUDITORIA_10_10_2026-11-28.md",
-     "docs/execucao/decisoes_pendentes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/README.md",
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-     "docs/pendencias/EDG-12-sync-quote-bitrix-fluxo-ativo-por-m-incompleto.md",
-     "docs/secrets.md",
-     "e2e/flows/p0/03-quote-blocked.spec.ts",
-     "e2e/flows/p0/README.md",
-     "e2e/flows/p0/_mocks.ts",
-     "scripts/check-critical-test-skip-budget.mjs",
-     "scripts/check-migration-immutability.mjs",
-     "scripts/check-secrets-inventory.mjs",
-     "scripts/check_tables.js",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/fix-edge-cors-allowlist.mjs",
-     "scripts/migrate-edge-cors-allowlist.mjs",
-     "scripts/qa/simular-aprovacao-publica.py",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py",
-     "src/components/admin/connections/Bitrix24Tab.tsx",
-     "src/components/admin/connections/BitrixDealDialog.tsx",
-     "src/components/admin/connections/BitrixSyncButton.tsx",
-     "src/components/admin/connections/BitrixSyncPanel.tsx",
-     "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
-     "src/components/admin/connections/ConnectionsOverviewFilters.tsx",
-     "src/components/admin/connections/ConnectionsOverviewTable.tsx",
-     "src/components/admin/connections/CrmDealDialog.tsx",
-     "src/components/admin/connections/CrmDealsPanel.tsx",
-     "src/components/admin/connections/CrmTab.tsx",
-     "src/components/admin/connections/KeysValidationTab.tsx",
-     "src/components/admin/connections/SecretField.tsx",
-     "src/components/admin/connections/SellerCrmMapPanel.tsx",
-     "src/components/admin/connections/ZoneCommandPalette.tsx",
-     "src/components/admin/connections/bitrixDealForm.ts",
-     "src/components/admin/connections/crmDealForm.ts",
-     "src/components/admin/connections/secretImpactMap.ts",
-     "src/components/admin/connections/secretNormalizers.ts",
-     "src/components/admin/connections/secretValidators.ts",
-     "src/components/admin/connections/secretWhitelist.ts",
-     "src/components/common/spotlight/SpotlightItems.ts",
-     "src/components/mockup/MockupCompareDialog.tsx",
-     "src/components/navigation/Breadcrumbs.tsx",
-     "src/components/quotes/QuoteCrmBadge.tsx",
-     "src/hooks/quotes/useQuoteCrmSync.ts",
-     "src/hooks/useConnectionTester.ts",
-     "src/hooks/useConnectionsOverview.ts",
-     "src/hooks/useCrmDeals.ts",
-     "src/hooks/useSellerCrmMap.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/ExternalDatabaseTest.tsx",
-     "src/pages/QuoteViewPage.tsx",
-     "src/pages/admin/AdminConexoesPage.tsx",
-     "src/pages/quote-view/useQuoteViewData.ts",
-     "src/services/bitrixSyncService.ts",
-     "src/services/crmDealsService.ts",
-     "src/services/quoteCrmSync.ts",
-     "src/types/domain/simulation.ts",
-     "src/types/quote.ts",
-     "src/utils/resilience.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/authorize.ts",
-     "supabase/functions/_shared/bitrix-webhook-base.test.ts",
-     "supabase/functions/_shared/connection-test-runner.ts",
-     "supabase/functions/_shared/connection-timeouts.ts",
-     "supabase/functions/_shared/credentials.test.ts",
-     "supabase/functions/_shared/credentials.ts",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/_shared/external-db-config.ts",
-     "supabase/functions/_shared/external-fetch.ts",
-     "supabase/functions/bitrix-sync/index.ts",
-     "supabase/functions/connection-tester/index.ts",
-     "supabase/functions/external-db-inspect/index.ts",
-     "supabase/functions/quote-sync/deno.json",
-     "supabase/functions/quote-sync/index.ts",
-     "supabase/functions/retry-quote-bitrix-sync/index.ts",
-     "supabase/functions/secrets-manager/index.ts",
-     "supabase/functions/sync-quote-bitrix/index.ts",
-     "supabase/functions/sync-quote-bitrix/sync-rules.ts",
-     "supabase/functions/webhook-inbound/router.test.ts",
-     "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
-     "tests/components/CredentialsChangedBanner.test.tsx",
-     "tests/components/admin/SecretField.test.tsx",
-     "tests/components/admin/connections/BitrixDealDialog.test.tsx",
-     "tests/components/admin/connections/BitrixSyncPanel.test.tsx",
-     "tests/components/admin/connections/CrmDealDialog.test.tsx",
-     "tests/components/admin/connections/CrmDealsPanel.test.tsx",
-     "tests/components/admin/connections/SellerCrmMapPanel.test.tsx",
-     "tests/components/quotes/QuoteCrmBadge.test.tsx",
-     "tests/edge-functions/bitrix-sync-deal.test.ts",
-     "tests/edge-functions/sync-quote-bitrix.test.ts",
-     "tests/hooks/quoteHelpers.priceConfirmed.test.ts",
-     "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
-     "tests/hooks/useQuotes-helpers.test.ts",
-     "tests/lib/error-kind-inference.test.ts",
-     "tests/lib/external-db-bridge-telemetry.test.ts",
-     "tests/lib/masked-suffix.test.ts",
-     "tests/lib/secret-validators.test.ts",
-     "tests/p0/README.md",
-     "tests/p0/_mocks.ts",
-     "tests/p0/webhooks-resilience.test.ts",
-     "tests/rls/crm-nativo.test.ts",
-     "tests/rls/seller-bitrix-map.test.ts",
-     "tests/rls/webhook-configs-logs.test.ts",
-     "tests/scenarios/edge-runtime-contract.scenario.mjs",
-     "tests/scripts/edge-runtime-contract.test.ts",
-     "tests/scripts/scheduled-edge-deploy-parity.test.ts",
-     "tests/scripts/verify-supabase-functions-published.test.ts",
-     "tests/services/crmDealsService.test.ts"
-    ]
-   },
-   {
-    "sha": "d0691e4",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "ci: executa os 139 testes Python que nenhum runner rodava (#1128)",
-    "files": [
-     ".github/workflows/sicoob-ci.yml"
-    ]
-   },
-   {
-    "sha": "80c1667",
-    "date": "2026-12-21",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/RECUPERACAO/README.md",
-    7
+    6
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    5
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
     4
    ],
    [
@@ -311424,23 +311468,23 @@
     4
    ],
    [
-    "src/pages/quote-view/useQuoteViewData.ts",
+    "src/pages/QuoteViewPage.tsx",
     3
    ],
    [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    ".github/workflows/ci.yml",
+    "src/hooks/quote/useQuoteInitialization.ts",
     2
    ],
    [
-    ".github/workflows/schema-baseline-drift.yml",
+    "src/pages/KitBuilderPage.tsx",
+    2
+   ],
+   [
+    "src/pages/quote-view/useQuoteViewData.ts",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -311452,39 +311496,43 @@
     2
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
+    "package-lock.json",
     2
    ],
    [
-    "e2e/flows/p0/03-quote-blocked.spec.ts",
+    "package.json",
     2
    ],
    [
-    "e2e/flows/p0/README.md",
-    2
-   ],
-   [
-    "e2e/flows/p0/_mocks.ts",
-    2
-   ],
-   [
-    "src/hooks/quotes/useQuoteCrmSync.ts",
-    2
-   ],
-   [
-    "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
-    2
-   ],
-   [
-    "docs/pendencias/FE-011-contadores-de-pend-ncia-da-sidebar-nunca-aparece.md",
+    "docs/pendencias/DOC-58-configura-o-global-de-locale-e-fuso-pt-br-americ.md",
     1
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
+    "src/lib/locale-config.ts",
     1
    ],
    [
-    "tests/components/layout/SidebarReorganized.behavior.test.ts",
+    "src/main.tsx",
+    1
+   ],
+   [
+    "tests/lib/locale-config.test.ts",
+    1
+   ],
+   [
+    "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
+    1
+   ],
+   [
+    "src/components/kit-builder/FreightEstimator.tsx",
+    1
+   ],
+   [
+    "src/components/kit-builder/KitSummary.tsx",
+    1
+   ],
+   [
+    "src/pages/kit-builder/useKitBuilderQuote.ts",
     1
    ]
   ]
