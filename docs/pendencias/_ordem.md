@@ -283,7 +283,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 277 | FE-008 | P2 | NAO_INICIADA | Central de Ajuda inexistente |
 | 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
-| 280 | FE-013 | P2 | NAO_INICIADA | "Minha conta" / perfil do usuário não existe (redirects temporários) |
+| 280 | FE-013 | P2 | RESOLVIDA | "Minha conta" / perfil: `src/pages/MeuPerfilPage.tsx` em `/perfil` e `/configuracoes` (App.tsx:124-125) e no menu do usuário (Header.tsx:131); avatar com policy `avatars_own_write` (20261130140000_fe013_avatar_proprio.sql), senha, 2FA e sessoes ativas |
 | 281 | FE-014 | P2 | RESOLVIDO | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
 | 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
 | 283 | FE-022 | P2 | PARCIAL | Deep links para o Super Filtro com parâmetros não reconhecidos |
@@ -504,7 +504,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
 | 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
 | 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
-| 501 | ADM-39 | P3 | NAO_INICIADA | Recomendações por ramo de atividade: curadoria fixa, editor não feito |
+| 501 | ADM-39 | P3 | RESOLVIDA | Recomendações por ramo: `AdminRecomendacoesRamoPage` roteada em `/admin/recomendacoes-ramo` (App.tsx:145), `EmpiricalRecommendations.tsx` no consumo, hooks de leitura e mutacao e 2 migrations |
 | 502 | ADM-40 | P3 | PARCIAL | Tendência setorial sempre "estável" e categoria adivinhada pelo nome |
 | 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
 | 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
