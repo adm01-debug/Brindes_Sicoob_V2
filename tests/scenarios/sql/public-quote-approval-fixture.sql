@@ -28,7 +28,18 @@ CREATE TABLE public.quotes (
   reorder_source_order_id uuid, reorder_source_quote_id uuid,
   catalog_revalidated_at timestamptz, catalog_valid_until timestamptz,
   catalog_stock_is_reserved boolean NOT NULL DEFAULT false,
-  reorder_price_changed_items integer NOT NULL DEFAULT 0
+  reorder_price_changed_items integer NOT NULL DEFAULT 0,
+  -- PLC-43: a fixture reproduz o schema historico (anterior ao descarte). A
+  -- cadeia do cenario reaplica migrations antigas que ainda leem estas
+  -- colunas; a PLC-43, aplicada no fim do roteiro, e que as remove.
+  synced_to_bitrix boolean NOT NULL DEFAULT false,
+  synced_at timestamptz,
+  bitrix_deal_id text,
+  bitrix_quote_id text,
+  bitrix_sync_status text NOT NULL DEFAULT 'pending',
+  bitrix_sync_attempts integer NOT NULL DEFAULT 0,
+  bitrix_sync_last_error text,
+  bitrix_sync_next_retry_at timestamptz
 );
 CREATE TABLE public.quote_items (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), quote_id uuid NOT NULL REFERENCES public.quotes(id) ON DELETE CASCADE,
