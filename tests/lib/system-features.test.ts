@@ -12,6 +12,7 @@ import {
 describe("catálogo de feature flags (ADM-19)", () => {
   it("só expõe flags que têm efeito real no app", () => {
     expect(SYSTEM_FEATURES.map((f) => f.key).sort()).toEqual([
+      "feature_budget_enforcement",
       "feature_cart_system",
       "feature_marketing_newsletter",
     ]);
@@ -19,6 +20,8 @@ describe("catálogo de feature flags (ADM-19)", () => {
 
   it("reconhece as chaves do catálogo e rejeita o resto", () => {
     expect(isSystemFeatureKey("feature_cart_system")).toBe(true);
+    // DOC-37: existia em system_settings e nenhum código a lia.
+    expect(isSystemFeatureKey("feature_budget_enforcement")).toBe(true);
     expect(isSystemFeatureKey("feature_inexistente")).toBe(false);
     expect(isSystemFeatureKey("")).toBe(false);
   });
@@ -27,6 +30,7 @@ describe("catálogo de feature flags (ADM-19)", () => {
 describe("resolveFeatureState", () => {
   it("sem linhas devolve exatamente o default do catálogo", () => {
     expect(defaultFeatureState()).toEqual({
+      feature_budget_enforcement: true,
       feature_cart_system: true,
       feature_marketing_newsletter: true,
     });
@@ -57,6 +61,7 @@ describe("resolveFeatureState", () => {
       { key: "feature_direct_chat", value: true },
     ]);
     expect(Object.keys(estado).sort()).toEqual([
+      "feature_budget_enforcement",
       "feature_cart_system",
       "feature_marketing_newsletter",
     ]);
