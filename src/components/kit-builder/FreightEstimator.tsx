@@ -31,6 +31,32 @@ interface FreightEstimatorProps {
   /** UF de destino. Vazio = calcula pela referencia SP Capital. */
   uf?: string | null;
   onUfChange?: (uf: string) => void;
+  /**
+   * PLB-09: devolve ao orçamento a cotação escolhida. `null` quando não há
+   * valor confiável (sem tarifa real e sem destino informado).
+   */
+  onCotacao?: (cotacao: FreightQuote | null) => void;
+}
+
+/**
+ * Só entrega ao orçamento um número que o documento pode sustentar: a tarifa
+ * real do espelho quando existe, ou a referência interna quando há destino
+ * informado. Sem destino, a referência SP não é repassada.
+ */
+export function cotacaoParaOrcamento(
+  cotacoes: CotacaoTransportadora[],
+  quote: FreightQuote,
+): FreightQuote | null {
+  const tarifaReal = cotacoes[0];
+  if (tarifaReal && Number.isFinite(tarifaReal.total) && tarifaReal.total > 0) {
+    return {
+      ...quote,
+      total: tarifaReal.total,
+      perUnit: quote.totalWeightKg >= 0 ? tarifaReal.total / Math.max(1, quote.perUnit > 0 ? Math.round(tarifaReal.total / quote.perUnit) : 1) : 0,
+      assumedReference: false,
+    };
+  }
+  return quote.assumedReference ? null : quote;
 }
 
 const NO_DESTINATION = '__referencia__';
