@@ -310,7 +310,19 @@ describe("barreiras estaticas para dados privilegiados de clientes", () => {
     expect(contacts).not.toBe("");
     expect(companies).toContain('.eq("is_customer", true)');
     expect(companies).toContain('.is("deleted_at", null)');
-    expect(companies).toContain('"cnpj", "ramo_atividade"');
+    expect(companies).toContain("buildCompanySearchOr(QUOTE_COMPANY_SEARCH_COLUMNS, body.term)");
+    // O DTO dedicado projeta so colunas cadastrais que existem no CRM (Singu V2):
+    // nome de exibicao em nome_crm, sem colunas legadas (title/cidade/estado).
+    expect(crmBridge).toMatch(
+      /const QUOTE_COMPANY_SELECT =\s*"id, nome_crm, razao_social, nome_fantasia, ramo_atividade, cnpj, logo_url, website";/,
+    );
+    const searchColumns = sliceBetween(crmBridge, "const QUOTE_COMPANY_SEARCH_COLUMNS = [", "];");
+    expect(searchColumns).toContain('"razao_social"');
+    expect(searchColumns).toContain('"ramo_atividade"');
+    expect(searchColumns).toContain('"cnpj"');
+    expect(searchColumns).toContain('"nome_fantasia"');
+    expect(searchColumns).toContain('"nome_crm"');
+    expect(searchColumns).not.toContain("contact_");
     expect(contacts).toContain('.eq("is_customer", true)');
     expect(contacts).toContain('.is("deleted_at", null)');
     expect(contacts).toContain('.in("contact_id", contactIds)');
