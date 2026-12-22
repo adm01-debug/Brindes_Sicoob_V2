@@ -14,10 +14,10 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO authenticated, 
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated, service_role;
 CREATE SCHEMA auth;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);
-CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE
   AS $$SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid$$;
+GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
 
 CREATE TABLE public.cooperativas (id uuid PRIMARY KEY, nome text, is_active boolean DEFAULT true);
 CREATE TABLE public.postos_atendimento (id uuid PRIMARY KEY, cooperativa_id uuid, is_active boolean DEFAULT true);
@@ -113,7 +113,7 @@ INSERT INTO public.quotes (id, quote_number, seller_id, status, client_name, cli
   negotiation_markup_percent, pa_id, singular_id)
 VALUES ('33333333-3333-4333-8333-333333333301', 'ORC-QA14-0001', '11111111-1111-4111-8111-111111111111', 'sent',
   'Cliente QA', 'cliente@qa.test', 1210.00, 1100.00, 5.00, 60.50, 1349.50, CURRENT_DATE + 7, 'fob', 200.00, 10.00,
-  '44444444-4444-4444-8444-444444444442', '22222222-2222-4222-8222-222222222222');
+  '44444444-4444-4444-8444-444444444442', '44444444-4444-4444-8444-444444444441');
 
 INSERT INTO public.quote_items (id, quote_id, product_name, product_sku, quantity, unit_price, sort_order)
 VALUES ('55555555-5555-4555-8555-555555555501', '33333333-3333-4333-8333-333333333301', 'Caneca QA', 'SKU-QA14', 10, 100.00, 1);
