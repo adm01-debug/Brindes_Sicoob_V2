@@ -910,14 +910,17 @@ async function handleSearch(corsHeaders: Record<string, string>, crm: SupabaseCl
  */
 const QUOTE_COMPANY_SELECT =
   "id, nome_crm, razao_social, nome_fantasia, ramo_atividade, cnpj, logo_url, website";
+// Ordem importa: colunas mais baratas primeiro (`ramo_atividade` e `razao_social`
+// sao indexadas/varchar curtos; `nome_crm`/`nome_fantasia` sao text longo e em
+// serie derrubavam a consulta no statement timeout do Singu).
 const QUOTE_COMPANY_SEARCH_COLUMNS = [
   "razao_social",
+  "ramo_atividade",
+  "cnpj",
   "nome_fantasia",
   "nome_crm",
-  "cnpj",
-  "ramo_atividade",
 ];
-const QUOTE_COMPANY_ORDER_COLUMN = "nome_crm";
+const QUOTE_COMPANY_ORDER_COLUMN = "razao_social";
 /**
  * Teto fixo no servidor para o universo de pares do mesmo ramo. O cliente nao
  * escolhe: a projecao e so o id, usado como chave nas RPCs get_industry_* do
@@ -1029,16 +1032,16 @@ async function handleQuoteCompanies(corsHeaders: Record<string, string>, crm: Su
     .from("companies")
     .select(QUOTE_COMPANY_SELECT)
     .eq("is_customer", true)
-    .is("deleted_at", null)
-    // Singu V2 guarda o nome de exibicao em `nome_crm`; ordenar por
-    // `razao_social` deixava ~900 empresas com razao vazia no topo da lista.
-    .order(QUOTE_COMPANY_ORDER_COLUMN, { ascending: true, nullsFirst: false });
+    .is("deleted_at", null);
 
   if (body.companyId) query = query.eq("id", body.companyId);
   if (body.term) {
-    query = query.or(
-      buildCompanySearchOr(QUOTE_COMPANY_SEARCH_COLUMNS, body.term),
-    );
+    // Com termo o filtro `.or` restringe as linhas antes de ordenar; sem ele a
+    // lista e ordenada pela razao social (55 mil linhas, leitura direta).
+    query = query.or(buildCompanySearchOr(QUOTE_COMPANY_SEARCH_COLUMNS, body.term));
+  }
+  if (!body.term) {
+    query = query.order(QUOTE_COMPANY_ORDER_COLUMN, { ascending: true, nullsFirst: false });
   }
   query = query.range(offset, offset + limit - 1);
 

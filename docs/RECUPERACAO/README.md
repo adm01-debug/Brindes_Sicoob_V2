@@ -287,14 +287,17 @@ Resultado: **23 branches (22 vereditos; a linha `db12` cobre 2 branches) não t�
 | `claude/fix-plb10-tributos-salvamento-18121800` | coberta | migration `20261218200000_plb10_tributos_no_salvamento_atomico.sql` idêntica; `docs/regras-orcamento.md` e cenário da main têm **mais** (parágrafo SIC-026 da alçada do PA; `EXCEPTION WHEN duplicate_object` no cenário); allowlist anterior |
 | `claude/fix-sic054-aprovacao-singular-servidor-261218-1700` | coberta | migration `20261218150000_sic054_aprovacao_singular_servidor.sql`, cenário e `QuoteSingularRequestButton.tsx` idênticos; `quoteTypes.ts` e `QuoteViewPage.tsx` da branch são anteriores ao CRM nativo (#1138: ainda usam `handleSyncBitrix`, `QuoteCrmBadge`, `quote.bitrix_quote_id` e não têm `campaign_id`); allowlist anterior |
 | `copilot/audit-db25-realtime-261215-1320` | obsoleta | só altera `run-sicoob-scenarios.mjs` (chamada dupla); a `main` tem `limparAnteriores()` + `garantirPapeisDoCluster()` |
+| `claude/fix-aval-da-singular-dado-pelo-proprio-pa-261218-1000` | coberta | conferido byte a byte em 22/12: migration `20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql`, `scripts/qa/simular-aval-singular-fora-do-pa.sql`, `tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts` e `docs/pendencias/SIC-054-…md` com blob idêntico ao da #1143 (`copilot/fix-recupera-ddl-aval-verba-261221-1930`, aberta por ser DDL). Tag `arquivo/20261222/claude/fix-aval-da-singular-dado-pelo-proprio-pa-261218-1000`; branch apagada |
+| `claude/fix-escopo-de-pedido-no-comentario-261218-0945` | coberta | migration `20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql` e `tests/rls/policies-auth-uid-initplan.test.ts` idênticos aos da #1149 (`copilot/fix-resgata-auth-uid-policies-261221-1812`, aberta por ser DDL). Tag `arquivo/20261222/claude/fix-escopo-de-pedido-no-comentario-261218-0945`; branch apagada |
+| `claude/fix-verba-mensal-do-pa-no-servidor-261218-1030` | coberta | migration `20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql`, `scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql`, `tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts` e `docs/pendencias/PLA-T056-…md` idênticos aos da #1143. Tag `arquivo/20261222/claude/fix-verba-mensal-do-pa-no-servidor-261218-1030`; branch apagada |
 | `copilot/fix-contrato-newsletter-adm03-261214-1630` | coberta | só altera `apply-sicoob-migrations.mjs`; a policy renomeada `sicoob_anon_newsletter_insert` (com o sha256 novo) já está na `main` |
 
 As branches que **continuam de pé** em 22/12/2026 são só as que têm PR aberta (#1139, #1143, #1148, #1149,
 #1151, #1105, #1152, #1153) e suas cabeças (`copilot/fix-recupera-parciais-…`, `copilot/fix-recupera-ddl-aval-verba-…`,
 `copilot/fix-resgata-qa51-var-…`, `copilot/fix-resgata-auth-uid-policies-…`, `copilot/fix-guard-bitrix-colunas-…`,
 `copilot/fix-qa51-verba-legada-no-ci-…`, `dependabot/github_actions/…`), as fontes de PR aberta que ainda não
-mergearam (`claude/fix-aval-da-singular-…` e `claude/fix-verba-mensal-…` → #1143; `claude/fix-escopo-de-pedido-…`
-→ #1149), `copilot/chore-remove-colunas-bitrix-etapa2-261221-1809` (conteúdo já na #1151; sai quando a #1151
+mergearam — as três `claude/fix-…-261218` foram tagueadas em `arquivo/20261222/` e apagadas em 22/12 depois da
+conferência byte a byte acima —, `copilot/chore-remove-colunas-bitrix-etapa2-261221-1809` (conteúdo já na #1151; sai quando a #1151
 mergear), `automation/inventario-estado` e `contexto` (que não se apaga). As branches das PRs mergeadas em
 22/12 (#1136, #1141, #1145, #1146, #1147, #1150) já foram apagadas pelo merge.
 ## Quando uma branch pode ser apagada
