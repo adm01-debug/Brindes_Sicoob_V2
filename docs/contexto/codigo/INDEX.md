@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b8a2c3e77e9d111309735bd9cfe018252326457` (2026-12-22T11:06:48Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3e19af650f8a1219b32922eb5aa23c3ffc8538aa` (2026-12-22T12:17:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -540,20 +540,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44593 nós · 75916 arestas · 3044 comunidades · grafo do commit `3b8a2c3e`
-- comunidades maiores: vitest (1000), schema-baseline.sql (478), ref_lib (410), ref_integrations (406), @tanstack/react-query (398), ref_components (350), react (334), ref_node_fs (327), lucide-react (325), react-router-dom (279), structured-logger.ts (276), ref_contexts (269)
+- 44593 nós · 75920 arestas · 3071 comunidades · grafo do commit `3e19af65`
+- comunidades maiores: ref_lib (870), ref_integrations (718), ref_components (668), schema-baseline.sql (478), ref_hooks (383), structured-logger.ts (276), react-router-dom (275), react (274), ref_node_fs (271), ref_pages (218), ref_node_assert (213), ref_stores (182)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
-- scripts/db/apply-sicoob-migrations.mjs (43)
+- scripts/db/apply-sicoob-migrations.mjs (42)
 - scripts/automation.config.json (21)
-- src/integrations/supabase/types.ts (17)
-- docs/pendencias/_ordem.md (14)
+- src/integrations/supabase/types.ts (16)
+- docs/pendencias/_ordem.md (15)
 - package.json (12)
-- supabase/functions/_shared/edge-authz-manifest.ts (12)
 - src/components/layout/SidebarReorganized.tsx (11)
+- supabase/functions/_shared/edge-authz-manifest.ts (11)
 - docs/RECUPERACAO/README.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (10)
 - src/lib/rbac/route-matrix.ts (10)
@@ -793,6 +793,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `3e19af6` docs: gate e2e obrigatorio na main + PLB-10 fechada (14 checks) (#1173)
 - 2026-12-22 `3b8a2c3` chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)
 - 2026-12-22 `eca83fa` fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)
 - 2026-12-22 `d340b7a` fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)
@@ -807,7 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `d344ea5` chore(crm): remove o adaptador legado do Bitrix do front (F0 da substituição) (#1161)
 - 2026-12-22 `cb311af` fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)
 - 2026-12-22 `927c6c8` docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)
-- 2026-12-22 `c24b9c4` fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

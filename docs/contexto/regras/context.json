@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3b8a2c3e77e9d111309735bd9cfe018252326457",
+  "sha": "3e19af650f8a1219b32922eb5aa23c3ffc8538aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 12:05 UTC",
+  "generated_at": "2026-12-22 16:15 UTC",
   "files_total": 6205,
   "code_files": 4656,
   "code_lines": 676121
@@ -311032,10 +311032,21 @@
   }
  },
  "git": {
-  "sha": "3b8a2c3e77e9d111309735bd9cfe018252326457",
+  "sha": "3e19af650f8a1219b32922eb5aa23c3ffc8538aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3e19af6",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs: gate e2e obrigatorio na main + PLB-10 fechada (14 checks) (#1173)",
+    "files": [
+     "docs/pendencias/PLA-T019-proteger-revis-o-merge-e-publica-o.md",
+     "docs/pendencias/PLB-10-tributos-inclu-dos-ou-pendentes-na-proposta.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "3b8a2c3",
     "date": "2026-12-22",
@@ -311443,15 +311454,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "43b1ee8",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(db): contrato de idempotencia volta a esperar 16 indices cobertos (#1144)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -311460,15 +311462,15 @@
     6
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    4
-   ],
-   [
     "scripts/automation.config.json",
     4
    ],
    [
     "src/pages/QuoteViewPage.tsx",
+    3
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
     3
    ],
    [
@@ -311504,6 +311506,18 @@
     2
    ],
    [
+    "docs/pendencias/PLA-T019-proteger-revis-o-merge-e-publica-o.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLB-10-tributos-inclu-dos-ou-pendentes-na-proposta.md",
+    1
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    1
+   ],
+   [
     "docs/pendencias/DOC-58-configura-o-global-de-locale-e-fuso-pt-br-americ.md",
     1
    ],
@@ -311521,18 +311535,6 @@
    ],
    [
     "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
-    1
-   ],
-   [
-    "src/components/kit-builder/FreightEstimator.tsx",
-    1
-   ],
-   [
-    "src/components/kit-builder/KitSummary.tsx",
-    1
-   ],
-   [
-    "src/pages/kit-builder/useKitBuilderQuote.ts",
     1
    ]
   ]
