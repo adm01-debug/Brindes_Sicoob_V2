@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (3553)",
    "Markdown (1024)",
-   "SQL (861)",
+   "SQL (862)",
    "JSON (301)",
    "JavaScript (205)",
    "Python (86)",
@@ -380,6 +380,7 @@
     "scripts/qa/simular-reacoes-favoritos-rls.py",
     "scripts/qa/simular-relatorios-agendados-cron.py",
     "scripts/qa/simular-rls-cruzada-sicoob.py",
+    "scripts/qa/simular-search-analytics-legado.py",
     "scripts/qa/simular-sla-pedido-sicoob.py",
     "scripts/qa/simular-verba-atomica.py",
     "scripts/qa/simular-webhook-internal-auth.py"
@@ -2717,6 +2718,14 @@
      "gerente_pa",
      "gestor_compras",
      "supervisor"
+    ]
+   },
+   {
+    "rotulo": "Aprovações Singular",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras"
     ]
    },
    {

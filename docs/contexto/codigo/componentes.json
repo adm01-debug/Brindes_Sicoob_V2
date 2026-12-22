@@ -9363,7 +9363,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 874,
+   "linhas": 881,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -11129,7 +11129,7 @@
     "ProposalFooter"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 57,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -11230,7 +11230,7 @@
     "ProposalTemplateData"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 148,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -13223,7 +13223,7 @@
     "PdfGenerationDialog"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 288,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useAuth",

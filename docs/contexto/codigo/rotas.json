@@ -5,7 +5,7 @@
   "urls": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 137,
+  "itens_menu": 138,
   "lazy": 86
  },
  "urls": [
@@ -14909,6 +14909,19 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/admin/AdminUsuariosPage.tsx"
+  },
+  {
+   "rotulo": "Aprovações Singular",
+   "destino": "/orcamentos?status=pending_singular_approval",
+   "grupo": null,
+   "papeis": [
+    "comprador_singular",
+    "dev",
+    "gestor_compras"
+   ],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/QuotesListPage.tsx"
   },
   {
    "rotulo": "Auditoria RBAC",

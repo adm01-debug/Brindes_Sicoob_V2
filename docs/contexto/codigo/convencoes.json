@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(edge): cleanup-notifications deixa de responder CORS com curinga (EDG-39) (#1164)",
-   "docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)",
-   "chore(crm): remove o adaptador legado do Bitrix do front (F0 da substituição) (#1161)",
-   "fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)",
-   "docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)"
+   "fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)",
+   "fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)",
+   "fix(rls): policy deny-all nos backups _backup_bitrix_*_20261221 (#1157)",
+   "test(qa): resgata o simulador de search_analytics da PR #119 (#1160)",
+   "fix(ci): check de deriva do schema cai para o pooler quando o host direto so tem IPv6 (#1159)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

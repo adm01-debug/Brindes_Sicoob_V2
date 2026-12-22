@@ -11046,7 +11046,7 @@
     "useLoadedQuote",
     "useQuoteViewData"
    ],
-   "linhas": 374,
+   "linhas": 376,
    "dominio": "pages/quote-view",
    "tabelas": [],
    "rpcs": [],

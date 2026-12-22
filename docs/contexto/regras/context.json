@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "70446853d379a77f6425321f3f9177b048588109",
+  "sha": "197f0722202e2f62f4b396703d8f02c358bbc622",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 10:31 UTC",
-  "files_total": 6199,
-  "code_files": 4650,
-  "code_lines": 675618
+  "generated_at": "2026-12-22 11:09 UTC",
+  "files_total": 6200,
+  "code_files": 4651,
+  "code_lines": 675773
  },
  "version": "1.3.2",
- "facts_hash": "1f5f845871a3cc24",
+ "facts_hash": "3fc5448e1ef3adda",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -424,7 +424,7 @@
   "languages": {
    ".ts": 1841,
    ".tsx": 1707,
-   ".sql": 861,
+   ".sql": 862,
    ".mjs": 190,
    ".py": 86,
    ".cjs": 10,
@@ -53310,6 +53310,7 @@
    "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
    "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
    "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+   "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -75478,7 +75479,7 @@
   {
    "module": "scripts",
    "files": 204,
-   "lines": 47527,
+   "lines": 47591,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75714,7 +75715,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182849,
+   "lines": 182854,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76543,7 +76544,7 @@
   {
    "module": "src/pages",
    "files": 221,
-   "lines": 59789,
+   "lines": 59791,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77503,8 +77504,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 749,
-   "lines": 74067,
+   "files": 750,
+   "lines": 74107,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77622,7 +77623,7 @@
   {
    "module": "tests",
    "files": 1062,
-   "lines": 126963,
+   "lines": 127007,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -83090,6 +83091,9 @@
     "tests/scripts/db-scripts-hardening.test.ts",
     "tests/scripts/gates-hardening.test.ts"
    ],
+   "SUPABASE_POOLER_PREFIX": [
+    "scripts/db/dump-schema-baseline.mjs"
+   ],
    "SUPABASE_POOLER_REGION": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
@@ -88047,7 +88051,7 @@
    },
    {
     "file": "scripts/db/dump-schema-baseline.mjs",
-    "msg": "${pgDump} saiu com ${result.status}: ${(result.stderr || "
+    "msg": "${pgDump} saiu com ${result.status}: ${output.trim()}"
    },
    {
     "file": "scripts/db/dump-schema-baseline.mjs",
@@ -143818,15 +143822,23 @@
    },
    {
     "file": "tests/components/layout/SidebarReorganized.behavior.test.ts",
-    "name": "navegação lateral por papel"
+    "name": "navegaÃ§Ã£o lateral por papel"
    },
    {
     "file": "tests/components/layout/SidebarReorganized.behavior.test.ts",
-    "name": "expõe os painéis de gestão aos papéis Sicoob autorizados"
+    "name": "expÃµe os painÃ©is de gestÃ£o aos papÃ©is Sicoob autorizados"
    },
    {
     "file": "tests/components/layout/SidebarReorganized.behavior.test.ts",
-    "name": "aplica contadores também a itens filhos"
+    "name": "aplica contadores tambÃ©m a itens filhos"
+   },
+   {
+    "file": "tests/components/layout/SidebarReorganized.behavior.test.ts",
+    "name": "FE-011: oferece a fila "
+   },
+   {
+    "file": "tests/components/layout/SidebarReorganized.behavior.test.ts",
+    "name": "FE-011: o contador de aprovações Singular aparece no item da fila, não em Gestão Singular"
    },
    {
     "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
@@ -163611,6 +163623,22 @@
    {
     "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
     "name": "o dialogo entrega a versao ao template"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "o dialogo imprime a versao real do orcamento, nao um 1 fixo"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "a proposta carrega id e versao do banco para o rodape"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "nao existe hash falso derivado do id"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "o rodape nao afirma autenticidade que nao pode comprovar"
    },
    {
     "file": "tests/pwa/manifest-instalavel.test.ts",
@@ -200394,6 +200422,7 @@
    "supabase/migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql",
    "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
    "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+   "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -219783,7 +219812,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2671,
+   "lines": 2675,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -220110,12 +220139,13 @@
   },
   "scripts/db/dump-schema-baseline.mjs": {
    "path": "scripts/db/dump-schema-baseline.mjs",
-   "lines": 169,
+   "lines": 229,
    "env": [
-    "SUPABASE_DB_URL"
+    "SUPABASE_DB_URL",
+    "SUPABASE_POOLER_PREFIX"
    ],
    "errors": [
-    "${pgDump} saiu com ${result.status}: ${(result.stderr || ",
+    "${pgDump} saiu com ${result.status}: ${output.trim()}",
     "${pgDump}: ${result.error.message}"
    ],
    "params": [
@@ -235502,7 +235532,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 874,
+   "lines": 881,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -237416,7 +237446,7 @@
   },
   "src/components/pdf/ProposalHtmlTemplate.tsx": {
    "path": "src/components/pdf/ProposalHtmlTemplate.tsx",
-   "lines": 149,
+   "lines": 148,
    "exports": [
     "interface ProposalItemPersonalization",
     "interface ProposalItem",
@@ -237601,7 +237631,7 @@
   },
   "src/components/pdf/proposal/ProposalFooter.tsx": {
    "path": "src/components/pdf/proposal/ProposalFooter.tsx",
-   "lines": 60,
+   "lines": 57,
    "exports": [
     "function ProposalFooter"
    ]
@@ -239804,7 +239834,7 @@
   },
   "src/components/quotes/PdfGenerationDialog.tsx": {
    "path": "src/components/quotes/PdfGenerationDialog.tsx",
-   "lines": 286,
+   "lines": 288,
    "exports": [
     "function PdfGenerationDialog"
    ],
@@ -268996,7 +269026,7 @@
   },
   "src/pages/quote-view/useQuoteViewData.ts": {
    "path": "src/pages/quote-view/useQuoteViewData.ts",
-   "lines": 374,
+   "lines": 376,
    "exports": [
     "function quoteTotalsFromDatabase",
     "function useLoadedQuote",
@@ -290856,6 +290886,11 @@
    "lines": 541,
    "uses_service_role": true
   },
+  "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql": {
+   "path": "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
+   "lines": 40,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -295427,12 +295462,14 @@
   },
   "tests/components/layout/SidebarReorganized.behavior.test.ts": {
    "path": "tests/components/layout/SidebarReorganized.behavior.test.ts",
-   "lines": 29,
+   "lines": 45,
    "is_test": true,
    "tests": [
-    "navegação lateral por papel",
-    "expõe os painéis de gestão aos papéis Sicoob autorizados",
-    "aplica contadores também a itens filhos"
+    "navegaÃ§Ã£o lateral por papel",
+    "expÃµe os painÃ©is de gestÃ£o aos papÃ©is Sicoob autorizados",
+    "aplica contadores tambÃ©m a itens filhos",
+    "FE-011: oferece a fila ",
+    "FE-011: o contador de aprovações Singular aparece no item da fila, não em Gestão Singular"
    ]
   },
   "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx": {
@@ -306039,7 +306076,7 @@
   },
   "tests/pdf/plb31-rodape-verificacao.test.ts": {
    "path": "tests/pdf/plb31-rodape-verificacao.test.ts",
-   "lines": 38,
+   "lines": 65,
    "is_test": true,
    "doc": "PLB-31 - o rodape do PDF dizia \"Versao {status}\" e apontava o QR para `/verificar/<id>`, rota que nao existe (a pagina esta em `/verificacao`). Documento comercial saia com selo \"Documento Autentico\" sem verificacao possivel.",
    "tests": [
@@ -306047,7 +306084,11 @@
     "a rota de verificacao aceita o id do documento",
     "o rodape aponta o QR para a rota que existe",
     "o rodape imprime o numero da versao, nao o status",
-    "o dialogo entrega a versao ao template"
+    "o dialogo entrega a versao ao template",
+    "o dialogo imprime a versao real do orcamento, nao um 1 fixo",
+    "a proposta carrega id e versao do banco para o rodape",
+    "nao existe hash falso derivado do id",
+    "o rodape nao afirma autenticidade que nao pode comprovar"
    ]
   },
   "tests/pwa/manifest-instalavel.test.ts": {
@@ -309103,7 +309144,7 @@
   },
   "tests/security/search-analytics-legacy-insert.spec.ts": {
    "path": "tests/security/search-analytics-legacy-insert.spec.ts",
-   "lines": 166,
+   "lines": 167,
    "is_test": true,
    "errors": [
     "Corpo de ${NORMALIZER}() não encontrado em ${normalizerDefinition.name}.",
@@ -309130,7 +309171,7 @@
    "rule_comments": [
     "* Regra travada (originalmente em `tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql`,",
     "apenas no formato aceito (objeto JSON dentro do limite de tamanho).",
-    "(`vitest.config.ts:39`). A regra, porém, está viva nas migrations — e o"
+    "regra estaticamente, sem depender de Docker. A regra está viva nas migrations — e o"
    ],
    "tests": [
     "search_analytics — compatibilidade de insert legado",
@@ -310814,10 +310855,67 @@
   }
  },
  "git": {
-  "sha": "70446853d379a77f6425321f3f9177b048588109",
+  "sha": "197f0722202e2f62f4b396703d8f02c358bbc622",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "197f072",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)",
+    "files": [
+     "docs/pendencias/FE-011-contadores-de-pend-ncia-da-sidebar-nunca-aparece.md",
+     "src/components/layout/SidebarReorganized.tsx",
+     "tests/components/layout/SidebarReorganized.behavior.test.ts"
+    ]
+   },
+   {
+    "sha": "916e38c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)",
+    "files": [
+     "docs/pendencias/PLB-31-pdf-da-proposta-vers-o-mostra-o-status-e-selo-de.md",
+     "src/components/pdf/ProposalHtmlTemplate.tsx",
+     "src/components/pdf/proposal/ProposalFooter.tsx",
+     "src/components/quotes/PdfGenerationDialog.tsx",
+     "src/pages/QuoteViewPage.tsx",
+     "src/pages/quote-view/useQuoteViewData.ts",
+     "tests/pdf/plb31-rodape-verificacao.test.ts"
+    ]
+   },
+   {
+    "sha": "2549e1c",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(rls): policy deny-all nos backups _backup_bitrix_*_20261221 (#1157)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql"
+    ]
+   },
+   {
+    "sha": "f129827",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "test(qa): resgata o simulador de search_analytics da PR #119 (#1160)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/automation.config.json",
+     "tests/security/search-analytics-legacy-insert.spec.ts"
+    ]
+   },
+   {
+    "sha": "2a62344",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ci): check de deriva do schema cai para o pooler quando o host direto so tem IPv6 (#1159)",
+    "files": [
+     ".github/workflows/schema-baseline-drift.yml",
+     "scripts/db/dump-schema-baseline.mjs"
+    ]
+   },
    {
     "sha": "7044685",
     "date": "2026-12-22",
@@ -311306,59 +311404,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "9044bda",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)",
-    "files": [
-     ".lighthouserc.cjs"
-    ]
-   },
-   {
-    "sha": "132e6dc",
-    "date": "2026-12-21",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): renova contrato da Data API [auto] (#1099)",
-    "files": [
-     "scripts/db/.inventory-cache.json"
-    ]
-   },
-   {
-    "sha": "ef6edbf",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(db): restaura escopo de pedido no INSERT de comentario Sicoob (#1112)",
-    "files": [
-     "docs/pendencias/DB-46-rls-de-comentario-do-pedido-sem-escopo-no-insert.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
-     "tests/migrations/plb40-escopo-insert-comentario.test.ts"
-    ]
-   },
-   {
-    "sha": "44a5c66",
-    "date": "2026-12-21",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): estado real do banco e do codigo [auto] (#1137)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
-   },
-   {
-    "sha": "a416f53",
-    "date": "2026-12-19",
-    "author": "adm01-debug",
-    "subject": "fix(db): devolve campaign_id ao save_quote_atomic e trava a regressao (#1133)",
-    "files": [
-     "docs/pendencias/PLB-13-campanha-institucional-com-briefing.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
-     "tests/migrations/save-quote-atomic-preserva-campanha.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -311368,14 +311413,18 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
-   ],
-   [
-    "scripts/automation.config.json",
-    3
+    5
    ],
    [
     "src/pages/QuoteViewPage.tsx",
+    4
+   ],
+   [
+    "scripts/automation.config.json",
+    4
+   ],
+   [
+    "src/pages/quote-view/useQuoteViewData.ts",
     3
    ],
    [
@@ -311385,6 +311434,14 @@
    [
     "package.json",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    ".github/workflows/schema-baseline-drift.yml",
+    2
    ],
    [
     "docs/RECUPERACAO/testes-pr119.md",
@@ -311419,27 +311476,15 @@
     2
    ],
    [
-    "src/pages/quote-view/useQuoteViewData.ts",
-    2
-   ],
-   [
-    "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
+    "docs/pendencias/FE-011-contadores-de-pend-ncia-da-sidebar-nunca-aparece.md",
     1
    ],
    [
-    "supabase/functions/cleanup-notifications/index.ts",
+    "src/components/layout/SidebarReorganized.tsx",
     1
    ],
    [
-    "tests/edge-functions/cors.test.ts",
-    1
-   ],
-   [
-    "docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md",
-    1
-   ],
-   [
-    "src/types/crm.ts",
+    "tests/components/layout/SidebarReorganized.behavior.test.ts",
     1
    ]
   ]

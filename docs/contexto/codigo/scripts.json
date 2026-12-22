@@ -592,7 +592,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2671,
+   "linhas": 2675,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -729,9 +729,10 @@
   {
    "arquivo": "scripts/db/dump-schema-baseline.mjs",
    "descricao": "* Baseline de schema do banco oficial, versionado no Git.",
-   "linhas": 169,
+   "linhas": 229,
    "env": [
-    "SUPABASE_DB_URL"
+    "SUPABASE_DB_URL",
+    "SUPABASE_POOLER_PREFIX"
    ],
    "npm_scripts": [],
    "workflows": [

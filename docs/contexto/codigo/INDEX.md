@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `70446853d379a77f6425321f3f9177b048588109` (2026-12-22T09:49:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `197f0722202e2f62f4b396703d8f02c358bbc622` (2026-12-22T10:40:36Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3553), Markdown (1024), SQL (861), JSON (301), JavaScript (205), Python (86), YAML (30), CSS (7)
+- linguagens: TypeScript (3553), Markdown (1024), SQL (862), JSON (301), JavaScript (205), Python (86), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,19 +34,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6196 |
+| arquivos_total | 6197 |
 | arquivos_codigo | 3841 |
-| linhas_codigo | 592452 |
+| linhas_codigo | 592567 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
-| itens_menu | 137 |
+| itens_menu | 138 |
 | modulos | 150 |
 | componentes | 1258 |
 | hooks | 445 |
 | edge_functions | 113 |
 | tabelas | 320 |
-| migrations | 749 |
+| migrations | 750 |
 | cron_jobs | 57 |
 | testes | 1333 |
 | workflows | 23 |
@@ -129,7 +129,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sicoob | 0 | 0 | 14 | 0 | 0 | 0 |
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 48 | 86 | 71 | 446 | 39 | 128 |
+| pages | 49 | 86 | 71 | 446 | 39 | 128 |
 | pages/admin | 52 | 55 | 82 | 212 | 35 | 116 |
 | pages/quotes | 0 | 1 | 1 | 6 | 5 | 9 |
 | pages/sicoob | 24 | 27 | 27 | 51 | 8 | 56 |
@@ -540,24 +540,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44587 nós · 75870 arestas · 3053 comunidades · grafo do commit `70446853`
-- comunidades maiores: ref_lib (800), ref_components (550), schema-baseline.sql (478), @tanstack/react-query (396), lucide-react (301), ref_node_fs (289), react (253), getCorsHeaders (246), react-router-dom (240), ref_integrations (230), sonner (228), ref_contexts (219)
+- 44585 nós · 75875 arestas · 3068 comunidades · grafo do commit `197f0722`
+- comunidades maiores: schema-baseline.sql (478), ref_lib (374), react (357), ref_hooks (329), @testing-library/react (325), ref_components (276), ref_node_fs (274), structured-logger.ts (249), react-router-dom (220), @tanstack/react-query (207), ref_pages (205), withStructuredLogging (202)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (54)
-- scripts/db/apply-sicoob-migrations.mjs (45)
-- scripts/automation.config.json (21)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
+- scripts/db/apply-sicoob-migrations.mjs (44)
+- scripts/automation.config.json (22)
 - src/integrations/supabase/types.ts (17)
 - docs/pendencias/_ordem.md (14)
 - supabase/functions/_shared/edge-authz-manifest.ts (14)
 - package.json (12)
-- src/lib/rbac/route-matrix.ts (12)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (11)
-- src/components/layout/SidebarReorganized.tsx (11)
+- src/components/layout/SidebarReorganized.tsx (12)
+- src/lib/rbac/route-matrix.ts (11)
 - docs/RECUPERACAO/README.md (10)
-- docs/ROUTES.md (9)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (10)
+- src/pages/QuoteViewPage.tsx (10)
 - docs/agentes/cobertura-tabelas.md (9)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (9)
 - package-lock.json (9)
@@ -793,6 +793,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `197f072` fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)
+- 2026-12-22 `916e38c` fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)
+- 2026-12-22 `2549e1c` fix(rls): policy deny-all nos backups _backup_bitrix_*_20261221 (#1157)
+- 2026-12-22 `f129827` test(qa): resgata o simulador de search_analytics da PR #119 (#1160)
+- 2026-12-22 `2a62344` fix(ci): check de deriva do schema cai para o pooler quando o host direto so tem IPv6 (#1159)
 - 2026-12-22 `7044685` fix(edge): cleanup-notifications deixa de responder CORS com curinga (EDG-39) (#1164)
 - 2026-12-22 `5fe58b5` docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)
 - 2026-12-22 `d344ea5` chore(crm): remove o adaptador legado do Bitrix do front (F0 da substituição) (#1161)
@@ -803,11 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `d1da880` fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)
 - 2026-12-22 `b634bd1` chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)
 - 2026-12-22 `45faa40` chore(ci): bump the codeql-action group with 3 updates (#1152)
-- 2026-12-22 `f00dcbd` chore(ci): roda o simulador de cotas de IA no job transacoes (#1139)
-- 2026-12-22 `2471ab5` test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)
-- 2026-12-22 `855d0d7` docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)
-- 2026-12-22 `1c7b841` docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)
-- 2026-12-22 `ec12b23` chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

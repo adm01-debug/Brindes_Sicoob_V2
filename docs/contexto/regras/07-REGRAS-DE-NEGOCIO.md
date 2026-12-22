@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70446853d3` · branch `main` · 2026-12-22 10:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `197f072220` · branch `main` · 2026-12-22 11:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6033,7 +6033,7 @@ _nenhum item encontrado_
 | Cobertura incompleta: ${result.scope.classified_files}/${result.scope.pending_versions}. | `scripts/db/classify-migration-backlog.mjs` |
 | Evidência do ledger sem local_versions_not_in_ledger. | `scripts/db/classify-migration-backlog.mjs` |
 | Flag desconhecida: ${unknown.join( | `scripts/db/classify-migration-backlog.mjs` |
-| ${pgDump} saiu com ${result.status}: ${(result.stderr \|\|  | `scripts/db/dump-schema-baseline.mjs` |
+| ${pgDump} saiu com ${result.status}: ${output.trim()} | `scripts/db/dump-schema-baseline.mjs` |
 | ${pgDump}: ${result.error.message} | `scripts/db/dump-schema-baseline.mjs` |
 | A data da coleta está no futuro. | `scripts/db/import-api-inventory.mjs` |
 | A data da coleta não existe no calendário. | `scripts/db/import-api-inventory.mjs` |
@@ -6331,7 +6331,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9386 testes em 1095 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9392 testes em 1095 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
