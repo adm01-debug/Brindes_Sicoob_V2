@@ -70,6 +70,21 @@ export function McpTab() {
 
   useEffect(() => { load(); }, []);
 
+  // VAR-162: a revogação automática roda no servidor (mcp_key_auto_revocations),
+  // então sem inscrição a única forma de ver a chave morta era recarregar a
+  // página. Realtime em mcp_api_keys atualiza a lista sem F5.
+  useEffect(() => {
+    const canal = supabase
+      .channel("mcp_api_keys_admin")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "mcp_api_keys" },
+        () => { load(); },
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(canal); };
+  }, []);
+
   const revoke = async (id: string) => {
     // Step-up obrigatório: senha + OTP recentes antes de revogar.
     const token = await challenge({

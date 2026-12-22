@@ -902,8 +902,25 @@ async function handleSearch(corsHeaders: Record<string, string>, crm: SupabaseCl
   return jsonResponse({ data: data || [], count: data?.length || 0 });
 }
 
+/**
+ * Projecao do contrato fechado `quote_directory` sobre o schema do Singu V2
+ * (dono do cadastro de empresas/contatos). `nome_crm` e o nome de exibicao
+ * (`title` era do CRM antigo); `cidade`/`estado` vivem em `company_addresses`
+ * e sao resolvidos em consulta separada no handler.
+ */
 const QUOTE_COMPANY_SELECT =
-  "id, title, razao_social, nome_fantasia, ramo_atividade, cnpj, logo_url, cidade, estado, website";
+  "id, nome_crm, razao_social, nome_fantasia, ramo_atividade, cnpj, logo_url, website";
+// Ordem importa: colunas mais baratas primeiro (`ramo_atividade` e `razao_social`
+// sao indexadas/varchar curtos; `nome_crm`/`nome_fantasia` sao text longo e em
+// serie derrubavam a consulta no statement timeout do Singu).
+const QUOTE_COMPANY_SEARCH_COLUMNS = [
+  "razao_social",
+  "ramo_atividade",
+  "cnpj",
+  "nome_fantasia",
+  "nome_crm",
+];
+const QUOTE_COMPANY_ORDER_COLUMN = "razao_social";
 /**
  * Teto fixo no servidor para o universo de pares do mesmo ramo. O cliente nao
  * escolhe: a projecao e so o id, usado como chave nas RPCs get_industry_* do
@@ -928,8 +945,69 @@ interface QuoteDirectoryChannelRow {
   numero?: string | null;
 }
 
+interface QuoteDirectoryAddressRow {
+  company_id: string;
+  cidade: string | null;
+  estado: string | null;
+}
+
 function displayCompanyName(company: Record<string, unknown>): string {
-  return String(company.title || company.nome_fantasia || company.razao_social || "");
+  return String(
+    company.title ||
+      company.nome_crm ||
+      company.nome_fantasia ||
+      company.razao_social ||
+      "",
+  );
+}
+
+/** Monta a linha do contrato fechado; exportada para teste unitario. */
+export function mapQuoteCompanyRow(
+  row: Record<string, unknown>,
+  address?: { cidade?: unknown; estado?: unknown } | null,
+) {
+  const cidade = address?.cidade ?? row.cidade;
+  const estado = address?.estado ?? row.estado;
+  return {
+    id: String(row.id),
+    name: displayCompanyName(row),
+    razao_social: String(row.razao_social ?? ""),
+    nome_fantasia: row.nome_fantasia == null ? null : String(row.nome_fantasia),
+    ramo_atividade: row.ramo_atividade == null ? null : String(row.ramo_atividade),
+    cnpj: row.cnpj == null ? null : String(row.cnpj),
+    logo_url: row.logo_url == null ? null : String(row.logo_url),
+    cidade: cidade == null ? null : String(cidade),
+    estado: estado == null ? null : String(estado),
+    website: row.website == null ? null : String(row.website),
+  };
+}
+
+/**
+ * Endereco e enriquecimento opcional: se a consulta falhar, a empresa continua
+ * aparecendo (so sem cidade/estado). Nunca derruba o diretorio por isso.
+ */
+async function fetchCompanyAddresses(
+  crm: SupabaseClient,
+  companyIds: string[],
+): Promise<Map<string, { cidade: string | null; estado: string | null }>> {
+  const result = new Map<string, { cidade: string | null; estado: string | null }>();
+  if (companyIds.length === 0) return result;
+  const { data, error } = await crm
+    .from("company_addresses")
+    .select("company_id, cidade, estado")
+    .in("company_id", companyIds)
+    .order("is_primary", { ascending: false, nullsFirst: false })
+    .order("updated_at", { ascending: false });
+  if (error) {
+    console.error(`[quote-directory] addresses query_failed code=${error.code ?? "unknown"}`);
+    return result;
+  }
+  for (const row of (data ?? []) as QuoteDirectoryAddressRow[]) {
+    if (!result.has(row.company_id)) {
+      result.set(row.company_id, { cidade: row.cidade, estado: row.estado });
+    }
+  }
+  return result;
 }
 
 function firstChannelByContact(
@@ -954,14 +1032,16 @@ async function handleQuoteCompanies(corsHeaders: Record<string, string>, crm: Su
     .from("companies")
     .select(QUOTE_COMPANY_SELECT)
     .eq("is_customer", true)
-    .is("deleted_at", null)
-    .order("razao_social", { ascending: true });
+    .is("deleted_at", null);
 
   if (body.companyId) query = query.eq("id", body.companyId);
   if (body.term) {
-    query = query.or(
-      buildCompanySearchOr(["razao_social", "nome_fantasia", "cnpj", "ramo_atividade"], body.term),
-    );
+    // Com termo o filtro `.or` restringe as linhas antes de ordenar; sem ele a
+    // lista e ordenada pela razao social (55 mil linhas, leitura direta).
+    query = query.or(buildCompanySearchOr(QUOTE_COMPANY_SEARCH_COLUMNS, body.term));
+  }
+  if (!body.term) {
+    query = query.order(QUOTE_COMPANY_ORDER_COLUMN, { ascending: true, nullsFirst: false });
   }
   query = query.range(offset, offset + limit - 1);
 
@@ -971,20 +1051,9 @@ async function handleQuoteCompanies(corsHeaders: Record<string, string>, crm: Su
     return jsonResponse({ error: "quote_directory_failed" }, 500);
   }
 
-  const companies = (data ?? []).map((row: Record<string, unknown>) => ({
-    id: String(row.id),
-    name: displayCompanyName(row),
-    razao_social: String(row.razao_social ?? ""),
-    nome_fantasia: row.nome_fantasia == null ? null : String(row.nome_fantasia),
-    ramo_atividade: row.ramo_atividade == null ? null : String(row.ramo_atividade),
-    cnpj: row.cnpj == null ? null : String(row.cnpj),
-    logo_url: row.logo_url == null ? null : String(row.logo_url),
-    cidade: row.cidade == null ? null : String(row.cidade),
-    estado: row.estado == null ? null : String(row.estado),
-    // A ficha do cliente oferece o link do site (ClientDetailHeader); sem este
-    // campo o link desaparecia para quem só alcança o contrato fechado.
-    website: row.website == null ? null : String(row.website),
-  }));
+  const rows = (data ?? []) as Record<string, unknown>[];
+  const addresses = await fetchCompanyAddresses(crm, rows.map((row) => String(row.id)));
+  const companies = rows.map((row) => mapQuoteCompanyRow(row, addresses.get(String(row.id))));
   return jsonResponse({ data: companies, count: companies.length });
 }
 

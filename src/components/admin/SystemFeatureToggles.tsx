@@ -9,6 +9,7 @@ import {
   Code2,
   RefreshCw,
   Mail,
+  Wallet,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,6 +24,7 @@ import { SYSTEM_FEATURES, resolveFeatureState, type SystemFeatureKey } from "@/l
 const APRESENTACAO: Record<SystemFeatureKey, { label: string; icon: ReactNode }> = {
   feature_cart_system: { label: "Sistema de Carrinho (B2C/Legado)", icon: <Package className="h-4 w-4" /> },
   feature_marketing_newsletter: { label: "Captura de Newsletter", icon: <Mail className="h-4 w-4" /> },
+  feature_budget_enforcement: { label: "Bloquear envio de orçamento sem verba", icon: <Wallet className="h-4 w-4" /> },
 };
 
 export function SystemFeatureToggles() {
