@@ -112,7 +112,11 @@ jobs:
           python3 scripts/qa/simular-verba-legada.py
           python3 scripts/qa/simular-helper-vinculo-ativo.py
           python3 scripts/qa/simular-plc35-alertas-operacionais.py
+<<<<<<< HEAD
           python3 scripts/qa/simular-jornada-receita.py
+=======
+          python3 scripts/qa/simular-plc35-consulta-negada.py
+>>>>>>> 16412ca8b (fix(plc35): alerta de consulta recusada sem log_rls_denial)
 
   experiencia:
     needs: escopo

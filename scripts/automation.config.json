@@ -1109,19 +1109,27 @@
     },
     {
       "id": "legacy-plc35-alertas-operacionais",
-      "kind": "legacy",
       "files": ["scripts/qa/simular-plc35-alertas-operacionais.py"],
       "manual": ["python3", "scripts/qa/simular-plc35-alertas-operacionais.py"],
       "triggers": ["manual"],
       "reason": "Simulador PLC-35: prova que check_rls_denials e check_cron_jobs_failing disparam aviso para admin, respeitam o piso de amostra e deduplicam por incident_key. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente em PostgreSQL 16 descartavel."
     },
     {
+<<<<<<< HEAD
       "id": "legacy-qa14-jornada-receita",
       "kind": "legacy",
       "files": ["scripts/qa/simular-jornada-receita.py"],
       "manual": ["python3", "scripts/qa/simular-jornada-receita.py"],
       "triggers": ["manual"],
       "reason": "Simulador QA-14: prova em PostgreSQL 16 descartavel a jornada orcamento -> link publico assinado -> aprovacao -> pedido Sicoob, com formula brl-v1, idempotencia e bloqueio de terceiros. Roda no job transacoes de .github/workflows/sicoob-ci.yml."
+=======
+      "id": "legacy-plc35-consulta-negada",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-plc35-consulta-negada.py"],
+      "manual": ["python3", "scripts/qa/simular-plc35-consulta-negada.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador PLC-35: prova que check_query_denials alerta o admin quando o PostgREST recusa a mesma tabela 10+ vezes em 15 min por RLS ou permissao, sem duplicar na janela e sem quebrar quando pg_stat_statements nao existe. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente em PostgreSQL 16 descartavel."
+>>>>>>> 16412ca8b (fix(plc35): alerta de consulta recusada sem log_rls_denial)
     },
     {
       "id": "legacy-03039184b3edd6b0",
