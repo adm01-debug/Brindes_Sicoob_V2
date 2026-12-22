@@ -4314,6 +4314,45 @@ export type Database = {
         }
         Relationships: []
       }
+      lgpd_acesso_dado_pessoal: {
+        Row: {
+          campos: string[]
+          created_at: string
+          finalidade: string
+          id: string
+          ip_address: string | null
+          recurso: string
+          registro_id: string | null
+          user_agent: string | null
+          user_email: string | null
+          user_id: string | null
+        }
+        Insert: {
+          campos?: string[]
+          created_at?: string
+          finalidade?: string
+          id?: string
+          ip_address?: string | null
+          recurso: string
+          registro_id?: string | null
+          user_agent?: string | null
+          user_email?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          campos?: string[]
+          created_at?: string
+          finalidade?: string
+          id?: string
+          ip_address?: string | null
+          recurso?: string
+          registro_id?: string | null
+          user_agent?: string | null
+          user_email?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       monthly_health_reports: {
         Row: {
           created_at: string
@@ -12786,6 +12825,10 @@ export type Database = {
       }
       current_user_cooperativa_id: { Args: never; Returns: string }
       current_user_pa_id: { Args: never; Returns: string }
+      consultar_dado_pessoal: {
+        Args: { _recurso: string; _registro_id?: string; _campos?: string[]; _finalidade?: string }
+        Returns: Json
+      }
       decide_sicoob_order_artwork: {
         Args: { p_artwork_id: string; p_feedback?: string; p_status: string }
         Returns: undefined
@@ -14034,6 +14077,15 @@ export type Database = {
         Returns: {
           expires_at: string
           token: string
+        }[]
+      }
+      lgpd_resumo_acesso: {
+        Args: { _dias?: number }
+        Returns: {
+          user_email: string
+          recurso: string
+          acessos: number
+          ultimo_acesso: string
         }[]
       }
     }
