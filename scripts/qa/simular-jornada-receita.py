@@ -8,7 +8,7 @@ pedido Sicoob com os componentes comerciais brl-v1). O spec Playwright cobre a
 UI; aqui está o efeito real no banco, que o navegador mockado não prova.
 """
 from pathlib import Path
-import json, subprocess, uuid
+import json, os, subprocess, uuid
 from postgres_ready import wait_for_postgres
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,8 +65,7 @@ try:
         sql(APPROVAL.read_text())
         sql(CONVERT.read_text())
     except RuntimeError as failure:
-        diag = scalar("SELECT q.seller_id||' pa='||COALESCE(q.pa_id::text,'null')||' co='||COALESCE(q.singular_id::text,'null')||' prof='||COALESCE((SELECT count(*) FROM public.profiles p WHERE p.user_id=q.seller_id AND p.is_active AND p.deleted_at IS NULL)::text,'?')||' posto='||COALESCE((SELECT count(*) FROM public.postos_atendimento)::text,'?') FROM public.quotes q WHERE q.quote_number='ORC-QA14-0001';") if True else ''
-        raise RuntimeError('DIAG:' + diag + ' / ' + str(failure)[:1500])
+        raise RuntimeError('migração/snapshot da jornada falhou: ' + str(failure)[:1500])
 
     # 1. Leitura pública sem custo/margem; token expirado, recusado e orçamento de outro vendedor ficam fora.
     public = as_anon(f"SELECT public.get_public_quote_approval('{TOKEN}')::text;").stdout.strip()
@@ -100,8 +99,6 @@ try:
     # 4. Conversão: só o dono (ou gestão) converte, e o pedido reproduz a fórmula brl-v1.
     stranger = as_actor("SELECT * FROM public.convert_quote_to_sicoob_order((SELECT id FROM quotes WHERE quote_number='ORC-QA14-0001'));", OTHER, check=False)
     checks['conversao_por_terceiro_bloqueada'] = stranger.returncode != 0 and scalar("SELECT count(*) FROM sicoob_orders;") == '0'
-    diag = scalar("SELECT string_agg(pa.id::text||':'||COALESCE(pa.is_active::text,'null')||':'||COALESCE(pa.cooperativa_id::text,'null'),',') FROM public.postos_atendimento pa;")
-    print('POSTO=' + repr(diag), flush=True)
     converted = as_actor("SELECT id||'|'||order_number||'|'||status||'|'||total_amount FROM public.convert_quote_to_sicoob_order((SELECT q.id FROM public.quotes q WHERE q.quote_number='ORC-QA14-0001'));").stdout.strip()
     order_id = converted.split('|')[0]
     checks['pedido_criado_do_orcamento'] = converted.endswith('|pending|1349.50') and scalar(
@@ -124,4 +121,7 @@ try:
     assert all(checks.values()), checks
     print(json.dumps({'ambiente':'PostgreSQL 16 descartável sem rede','remote_validated':False,'cenarios':checks}, ensure_ascii=False, indent=2))
 finally:
-    command(['docker','rm','-f','-v',CONTAINER], check=False)
+    if not os.environ.get('QA_KEEP'):
+        command(['docker','rm','-f','-v',CONTAINER], check=False)
+    else:
+        print('container=' + CONTAINER)
