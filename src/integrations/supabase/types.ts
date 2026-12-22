@@ -4314,45 +4314,6 @@ export type Database = {
         }
         Relationships: []
       }
-      lgpd_acesso_dado_pessoal: {
-        Row: {
-          campos: string[]
-          created_at: string
-          finalidade: string
-          id: string
-          ip_address: string | null
-          recurso: string
-          registro_id: string | null
-          user_agent: string | null
-          user_email: string | null
-          user_id: string | null
-        }
-        Insert: {
-          campos?: string[]
-          created_at?: string
-          finalidade?: string
-          id?: string
-          ip_address?: string | null
-          recurso: string
-          registro_id?: string | null
-          user_agent?: string | null
-          user_email?: string | null
-          user_id?: string | null
-        }
-        Update: {
-          campos?: string[]
-          created_at?: string
-          finalidade?: string
-          id?: string
-          ip_address?: string | null
-          recurso?: string
-          registro_id?: string | null
-          user_agent?: string | null
-          user_email?: string | null
-          user_id?: string | null
-        }
-        Relationships: []
-      }
       monthly_health_reports: {
         Row: {
           created_at: string
@@ -9638,8 +9599,11 @@ export type Database = {
           client_ip: string | null
           columns_accessed: string[] | null
           id: string
+          purpose: string
           record_id: string | null
           table_name: string
+          user_agent: string | null
+          user_email: string | null
           user_id: string | null
         }
         Insert: {
@@ -9647,8 +9611,11 @@ export type Database = {
           client_ip?: string | null
           columns_accessed?: string[] | null
           id?: string
+          purpose?: string
           record_id?: string | null
           table_name: string
+          user_agent?: string | null
+          user_email?: string | null
           user_id?: string | null
         }
         Update: {
@@ -9656,8 +9623,11 @@ export type Database = {
           client_ip?: string | null
           columns_accessed?: string[] | null
           id?: string
+          purpose?: string
           record_id?: string | null
           table_name?: string
+          user_agent?: string | null
+          user_email?: string | null
           user_id?: string | null
         }
         Relationships: []

@@ -27,10 +27,10 @@ interface PolicyRow {
   check_expr: string | null;
 }
 
-// `lgpd_acesso_dado_pessoal` (DB-26) entrou aqui porque guarda dado pessoal
+// `sensitive_access_logs` (DB-26) entrou aqui porque guarda dado pessoal
 // e o unico caminho de escrita e a RPC SECURITY DEFINER: sem RLS ativa ela
 // seria copia de CPF/telefone exposta a qualquer autenticado.
-const CRITICAL_TABLES = ['quotes', 'orders', 'profiles', 'user_roles', 'organizations', 'lgpd_acesso_dado_pessoal'];
+const CRITICAL_TABLES = ['quotes', 'orders', 'profiles', 'user_roles', 'organizations', 'sensitive_access_logs'];
 
 function temCredencial(): boolean {
   return Boolean(process.env.SUPABASE_ACCESS_TOKEN || process.env.SUPABASE_DB_URL);

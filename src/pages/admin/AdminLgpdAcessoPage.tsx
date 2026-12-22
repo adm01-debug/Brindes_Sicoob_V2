@@ -153,13 +153,21 @@ export default function AdminLgpdAcessoPage() {
     queryFn: async (): Promise<AcessoRow[]> => {
       const desde = new Date(Date.now() - dias * 86_400_000).toISOString();
       const { data, error } = await supabase
-        .from("lgpd_acesso_dado_pessoal")
-        .select("id,user_email,recurso,registro_id,campos,finalidade,created_at")
-        .gte("created_at", desde)
-        .order("created_at", { ascending: false })
+        .from("sensitive_access_logs")
+        .select("id,user_email,table_name,record_id,columns_accessed,purpose,access_time")
+        .gte("access_time", desde)
+        .order("access_time", { ascending: false })
         .limit(PAGE_SIZE);
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []).map((r) => ({
+        id: r.id,
+        user_email: r.user_email,
+        recurso: r.table_name,
+        registro_id: r.record_id,
+        campos: r.columns_accessed ?? [],
+        finalidade: r.purpose,
+        created_at: r.access_time ?? "",
+      }));
     },
   });
 

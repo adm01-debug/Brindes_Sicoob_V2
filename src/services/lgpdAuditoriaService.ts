@@ -31,7 +31,7 @@ export async function registrarAcessoDadoPessoal({
 }: RegistroAcessoParams): Promise<void> {
   const { error } = await supabase.rpc("consultar_dado_pessoal", {
     _recurso: recurso,
-    _registro_id: registroId,
+    _registro_id: registroId ?? undefined,
     _campos: campos,
     _finalidade: finalidade,
   });
