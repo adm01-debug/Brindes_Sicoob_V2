@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ec12b230f0e9a7197795b9dfb48577e298074ede` (2026-12-22T05:30:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `855d0d7ce9c549cacd3e1dace35eafb32ca98578` (2026-12-22T06:20:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -534,8 +534,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44386 nós · 75485 arestas · 3018 comunidades · grafo do commit `ec12b230`
-- comunidades maiores: ref_lib (712), ref_components (573), react (503), schema-baseline.sql (478), ref_integrations (433), @tanstack/react-query (381), ref_node_fs (304), structured-logger.ts (264), framer-motion (239), react-router-dom (233), ref_pages (226), sonner (209)
+- 44386 nós · 75486 arestas · 3050 comunidades · grafo do commit `855d0d7c`
+- comunidades maiores: ref_lib (789), ref_components (538), schema-baseline.sql (478), ref_integrations (430), @tanstack/react-query (374), lucide-react (316), ref_node_fs (279), react (266), structured-logger.ts (266), framer-motion (254), ref_pages (242), ref_node_assert (224)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -554,7 +554,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/agentes/cobertura-tabelas.md (9)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (9)
 - package-lock.json (9)
-- .github/workflows/ci.yml (8)
+- .github/workflows/deploy-sicoob-functions.yml (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -787,6 +787,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `855d0d7` docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)
+- 2026-12-22 `1c7b841` docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)
 - 2026-12-22 `ec12b23` chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)
 - 2026-12-22 `e23992f` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)
 - 2026-12-22 `61f6049` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)
@@ -800,8 +802,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `80c1667` chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)
 - 2026-12-21 `9044bda` fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)
 - 2026-12-21 `132e6dc` chore(inventario): renova contrato da Data API [auto] (#1099)
-- 2026-12-21 `ef6edbf` fix(db): restaura escopo de pedido no INSERT de comentario Sicoob (#1112)
-- 2026-12-21 `44a5c66` chore(inventario): estado real do banco e do codigo [auto] (#1137)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

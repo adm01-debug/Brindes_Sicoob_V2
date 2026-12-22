@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)",
+   "docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)",
    "chore(deps)(deps-dev): bump the development-all group with 2 updates (#1136)",
    "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#1147)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)",
-   "docs(recuperacao): registra as recuperacoes de dezembro e os vereditos fechados (#1146)",
-   "feat(recuperacao): finaliza os 10 PERDIDO_UTIL abertos do veredito, sem o workflow (#1139 separada) (#1145)"
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1141)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

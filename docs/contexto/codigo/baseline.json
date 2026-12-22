@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec12b230f0e9a7197795b9dfb48577e298074ede",
+  "commit": "855d0d7ce9c549cacd3e1dace35eafb32ca98578",
   "branch": "main",
-  "data_commit": "2026-12-22T05:30:50Z",
+  "data_commit": "2026-12-22T06:20:59Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "855d0d7",
+    "data": "2026-12-22",
+    "assunto": "docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)"
+   },
+   {
+    "sha": "1c7b841",
+    "data": "2026-12-22",
+    "assunto": "docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)"
+   },
    {
     "sha": "ec12b23",
     "data": "2026-12-22",
@@ -121,19 +131,9 @@
     "sha": "8fed5ac",
     "data": "2026-12-18",
     "assunto": "docs(recuperacao): veredito dos arquivos apagados e dos criados por PRs fechadas (#1124)"
-   },
-   {
-    "sha": "6f28d89",
-    "data": "2026-12-18",
-    "assunto": "fix(navegacao): fechar ou recarregar a aba volta a avisar sobre trabalho pendente (#1121)"
-   },
-   {
-    "sha": "6f3b831",
-    "data": "2026-12-18",
-    "assunto": "fix(orcamento): historico do orcamento volta a dizer quem fez a alteracao (#1123)"
    }
   ],
-  "arquivos_mudados_7d": 295,
+  "arquivos_mudados_7d": 296,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -254,15 +254,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 8
    },
    {
@@ -278,6 +270,18 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/RECUPERACAO/README.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/secrets.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 6
    }
   ],
