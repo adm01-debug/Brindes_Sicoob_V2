@@ -90,7 +90,9 @@ function buildProposalData(
 ): ProposalTemplateData {
   const totals = quoteTotalsFromDatabase(quote);
   return {
+    quoteId: asOptional(quote.id),
     quoteNumber: String(asOptional(quote.quote_number) ?? '').replace(/\s+/g, ''),
+    version: typeof quote.version === 'number' ? quote.version : undefined,
     date: formatProposalDate(quote.created_at, ''),
     validUntil: formatProposalDate(quote.valid_until, '30 dias'),
     client: {
