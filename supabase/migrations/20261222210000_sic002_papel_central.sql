@@ -116,8 +116,9 @@ AS $$
                AND o.status::text = 'approved'
            ), 0) AS valor
       FROM public.quotes o
-      JOIN public.pa_singularidades o_pa ON o_pa.id = o.pa_id
-      JOIN escopo e ON e.singular_id = o_pa.singular_id
+      JOIN public.postos_atendimento o_pa ON o_pa.id = o.pa_id
+      JOIN public.cooperativas o_coop ON o_coop.id = o_pa.cooperativa_id
+      JOIN escopo e ON e.singular_id = o_coop.singular_id
      WHERE o.deleted_at IS NULL
      GROUP BY e.singular_id
   ),
