@@ -70,8 +70,11 @@ audit_report.pdf
 bun.lock
 bun.lockb
 
-# Saída gerada pelo graphify (grafo local por máquina)
-graphify-out/
+# Graphify: só o relatório legível e o manifest vão para o Git (padrão do ecossistema).
+# graph.json/graph.html são regeneráveis: graphify update .
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/manifest.json
 # Hooks que `graphify hook install` grava com o caminho do python deste clone (scripts/graphify/setup.sh)
 .husky/post-commit
 .husky/post-checkout
