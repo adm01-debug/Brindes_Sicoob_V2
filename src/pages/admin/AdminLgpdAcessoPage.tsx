@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { PageSEO } from "@/components/seo/PageSEO";
@@ -15,6 +15,8 @@ import { ptBR } from "date-fns/locale";
 import { toast } from "sonner";
 
 const PAGE_SIZE = 100;
+const PLACEHOLDER_BUSCA = "E-mail, recurso ou registro";
+const FORMATO_DATA = "dd/MM/yyyy HH:mm";
 
 const FINALIDADES = [
   { value: "operacao", label: "Operação" },
@@ -29,7 +31,7 @@ function labelFinalidade(valor: string): string {
 
 function paraCsv(linhas: Array<Record<string, unknown>>, colunas: string[]): string {
   const escapa = (v: unknown) => {
-    const texto = v == null ? "" : String(v);
+    const texto = v === null || v === undefined ? "" : String(v);
     return /[";\n]/.test(texto) ? `"${texto.replace(/"/g, '""')}"` : texto;
   };
   const cabecalho = colunas.join(";");
@@ -65,6 +67,81 @@ interface ResumoRow {
   recurso: string;
   acessos: number;
   ultimo_acesso: string;
+}
+
+interface AcessosRecentesCardProps {
+  query: { isLoading: boolean; isError: boolean; refetch: () => unknown };
+  linhas: AcessoRow[];
+  busca: string;
+}
+
+function AcessosRecentesCard({ query, linhas, busca }: AcessosRecentesCardProps) {
+  let corpo: ReactNode;
+  if (query.isLoading) {
+    corpo = <Skeleton className="h-40 w-full" />;
+  } else if (query.isError) {
+    corpo = (
+      <p role="alert" className="text-sm text-muted-foreground">
+        Não foi possível carregar os acessos.{" "}
+        <Button variant="link" size="sm" className="h-auto p-0" onClick={() => void query.refetch()}>
+          Tentar novamente
+        </Button>
+      </p>
+    );
+  } else if (linhas.length === 0) {
+    corpo = (
+      <p className="text-sm text-muted-foreground">
+        {busca ? "Nenhum acesso corresponde à busca." : "Nenhum acesso registrado no período."}
+      </p>
+    );
+  } else {
+    corpo = (
+      <div className="overflow-x-auto">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Data</TableHead>
+              <TableHead>Usuário</TableHead>
+              <TableHead>Recurso</TableHead>
+              <TableHead>Registro</TableHead>
+              <TableHead>Campos</TableHead>
+              <TableHead>Finalidade</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {linhas.map((l) => (
+              <TableRow key={l.id}>
+                <TableCell className="whitespace-nowrap text-sm">
+                  {format(new Date(l.created_at), FORMATO_DATA, { locale: ptBR })}
+                </TableCell>
+                <TableCell className="text-sm">{l.user_email ?? "desconhecido"}</TableCell>
+                <TableCell><Badge variant="outline">{l.recurso}</Badge></TableCell>
+                <TableCell className="max-w-[160px] truncate text-xs text-muted-foreground">
+                  {l.registro_id ?? "—"}
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground">
+                  {(l.campos ?? []).join(", ") || "—"}
+                </TableCell>
+                <TableCell className="text-sm">{labelFinalidade(l.finalidade)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader className="gap-1">
+        <CardTitle className="text-base flex items-center gap-2">
+          <FileSearch className="h-4 w-4" /> Acessos recentes
+        </CardTitle>
+        <CardDescription>Últimos {PAGE_SIZE} registros do período, do mais novo para o mais antigo.</CardDescription>
+      </CardHeader>
+      <CardContent>{corpo}</CardContent>
+    </Card>
+  );
 }
 
 export default function AdminLgpdAcessoPage() {
@@ -111,7 +188,7 @@ export default function AdminLgpdAcessoPage() {
       return;
     }
     const linhas = filtrados.map((l) => ({
-      data: format(new Date(l.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR }),
+      data: format(new Date(l.created_at), FORMATO_DATA, { locale: ptBR }),
       usuario: l.user_email ?? "desconhecido",
       recurso: l.recurso,
       registro: l.registro_id ?? "",
@@ -174,7 +251,7 @@ export default function AdminLgpdAcessoPage() {
                 id="lgpd-busca"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="E-mail, recurso ou registro"
+                placeholder={PLACEHOLDER_BUSCA}
               />
             </div>
           </CardContent>
@@ -215,7 +292,7 @@ export default function AdminLgpdAcessoPage() {
                         <TableCell><Badge variant="outline">{r.recurso}</Badge></TableCell>
                         <TableCell className="text-right tabular-nums">{r.acessos}</TableCell>
                         <TableCell className="text-sm text-muted-foreground">
-                          {format(new Date(r.ultimo_acesso), "dd/MM/yyyy HH:mm", { locale: ptBR })}
+                          {format(new Date(r.ultimo_acesso), FORMATO_DATA, { locale: ptBR })}
                         </TableCell>
                       </TableRow>
                     ))}
@@ -226,63 +303,11 @@ export default function AdminLgpdAcessoPage() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="gap-1">
-            <CardTitle className="text-base flex items-center gap-2">
-              <FileSearch className="h-4 w-4" /> Acessos recentes
-            </CardTitle>
-            <CardDescription>Últimos {PAGE_SIZE} registros do período, do mais novo para o mais antigo.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {detalhe.isLoading ? (
-              <Skeleton className="h-40 w-full" />
-            ) : detalhe.isError ? (
-              <p role="alert" className="text-sm text-muted-foreground">
-                Não foi possível carregar os acessos.{" "}
-                <Button variant="link" size="sm" className="h-auto p-0" onClick={() => void detalhe.refetch()}>
-                  Tentar novamente
-                </Button>
-              </p>
-            ) : filtrados.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                {busca ? "Nenhum acesso corresponde à busca." : "Nenhum acesso registrado no período."}
-              </p>
-            ) : (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Data</TableHead>
-                      <TableHead>Usuário</TableHead>
-                      <TableHead>Recurso</TableHead>
-                      <TableHead>Registro</TableHead>
-                      <TableHead>Campos</TableHead>
-                      <TableHead>Finalidade</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filtrados.map((l) => (
-                      <TableRow key={l.id}>
-                        <TableCell className="whitespace-nowrap text-sm">
-                          {format(new Date(l.created_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}
-                        </TableCell>
-                        <TableCell className="text-sm">{l.user_email ?? "desconhecido"}</TableCell>
-                        <TableCell><Badge variant="outline">{l.recurso}</Badge></TableCell>
-                        <TableCell className="max-w-[160px] truncate text-xs text-muted-foreground">
-                          {l.registro_id ?? "—"}
-                        </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
-                          {(l.campos ?? []).join(", ") || "—"}
-                        </TableCell>
-                        <TableCell className="text-sm">{labelFinalidade(l.finalidade)}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <AcessosRecentesCard
+          query={detalhe}
+          linhas={filtrados}
+          busca={busca}
+        />
       </div>
     </>
   );
