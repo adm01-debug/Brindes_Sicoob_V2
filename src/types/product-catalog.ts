@@ -74,6 +74,8 @@ export interface Product {
 
   stockStatus: "in-stock" | "low-stock" | "out-of-stock";
   featured: boolean;
+  /** `is_bestseller` do catálogo, já descontada a validade (`is_bestseller_expires_at`). Não confundir com `featured`, que é posição de destaque e não venda. */
+  bestseller?: boolean;
   newArrival: boolean;
   onSale: boolean;
   isKit: boolean;
