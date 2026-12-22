@@ -99,7 +99,7 @@ try:
     # 4. Conversão: só o dono (ou gestão) converte, e o pedido reproduz a fórmula brl-v1.
     stranger = as_actor("SELECT * FROM public.convert_quote_to_sicoob_order((SELECT id FROM quotes WHERE quote_number='ORC-QA14-0001'));", OTHER, check=False)
     checks['conversao_por_terceiro_bloqueada'] = stranger.returncode != 0 and scalar("SELECT count(*) FROM sicoob_orders;") == '0'
-    converted = as_actor("SELECT id||'|'||order_number||'|'||status||'|'||total_amount FROM public.convert_quote_to_sicoob_order((SELECT id FROM quotes WHERE quote_number='ORC-QA14-0001')) AS result(id uuid, order_number text, status text, total_amount numeric);").stdout.strip()
+    converted = as_actor("SELECT id||'|'||order_number||'|'||status||'|'||total_amount FROM public.convert_quote_to_sicoob_order((SELECT q.id FROM public.quotes q WHERE q.quote_number='ORC-QA14-0001'));").stdout.strip()
     order_id = converted.split('|')[0]
     checks['pedido_criado_do_orcamento'] = converted.endswith('|pending|1349.50') and scalar(
         f"SELECT (source_quote_id IS NOT NULL)::text||'|'||(pricing_formula_version='brl-v1')::text||'|'||"
