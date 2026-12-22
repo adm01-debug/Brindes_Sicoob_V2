@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d344ea5ee648fc45899ca7a5be99ce278b1e638a",
+  "commit": "5fe58b5268a9bc3c08d42db80073c30003098a95",
   "branch": "main",
-  "data_commit": "2026-12-22T05:50:46-03:00",
+  "data_commit": "2026-12-22T06:11:47-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5fe58b5",
+    "data": "2026-12-22",
+    "assunto": "docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)"
+   },
    {
     "sha": "d344ea5",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "9044bda",
     "data": "2026-12-21",
     "assunto": "fix(ci): teto de LCP do lighthouse para de reprovar por ruido do runner (#1131)"
-   },
-   {
-    "sha": "132e6dc",
-    "data": "2026-12-21",
-    "assunto": "chore(inventario): renova contrato da Data API [auto] (#1099)"
    }
   ],
   "arquivos_mudados_7d": 371,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/kit-builder",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -239,7 +239,7 @@
    },
    {
     "arquivo": "docs/RECUPERACAO/README.md",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "docs/ROUTES.md",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)",
    "chore(crm): remove o adaptador legado do Bitrix do front (F0 da substituição) (#1161)",
    "fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)",
    "docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)",
-   "fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)",
-   "fix(qa51): resgata os trabalhos da PR #1105 adaptados ao CRM nativo (#1148)"
+   "fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

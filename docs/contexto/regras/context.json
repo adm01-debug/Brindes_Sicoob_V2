@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d344ea5ee648fc45899ca7a5be99ce278b1e638a",
+  "sha": "5fe58b5268a9bc3c08d42db80073c30003098a95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 09:13 UTC",
+  "generated_at": "2026-12-22 09:19 UTC",
   "files_total": 6199,
   "code_files": 4650,
   "code_lines": 675606
@@ -310804,10 +310804,20 @@
   }
  },
  "git": {
-  "sha": "d344ea5ee648fc45899ca7a5be99ce278b1e638a",
+  "sha": "5fe58b5268a9bc3c08d42db80073c30003098a95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "5fe58b5",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)",
+    "files": [
+     "docs/RECUPERACAO/README.md",
+     "docs/RECUPERACAO/testes-pr119.md"
+    ]
+   },
    {
     "sha": "d344ea5",
     "date": "2026-12-22",
@@ -311341,22 +311351,12 @@
      "src/pages/QuoteBuilderPage.tsx",
      "tests/components/QuoteBuilderSummaryColumn.frete.test.tsx"
     ]
-   },
-   {
-    "sha": "4197c15",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(clientes): corrige pagina fora de faixa quando a base encolhe (#1130)",
-    "files": [
-     "src/pages/ClientsPage.tsx",
-     "tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/RECUPERACAO/README.md",
-    6
+    7
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -311377,6 +311377,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "docs/RECUPERACAO/testes-pr119.md",
+    2
    ],
    [
     "src/hooks/useCrmCompanies.ts",
@@ -311428,10 +311432,6 @@
    ],
    [
     "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/crm-db-bridge/search-query.test.ts",
     1
    ]
   ]
