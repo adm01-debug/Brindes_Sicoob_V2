@@ -56,6 +56,7 @@ import {
   Store,
   Network,
   Cloud,
+  FileSearch,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -377,6 +378,7 @@ export const navGroups: NavGroup[] = [
       { icon: Activity, label: 'Telemetria', href: '/admin/telemetria', devOnly: true },
       { icon: ShieldCheck, label: 'Segurança', href: '/admin/seguranca', devOnly: true },
       { icon: ShieldCheck, label: 'Acesso & Bots', href: '/admin/seguranca-acesso', devOnly: true },
+      { icon: FileSearch, label: 'LGPD — Acessos', href: '/admin/lgpd-acesso', devOnly: true },
       { icon: Plug, label: 'Conexões', href: '/admin/conexoes', devOnly: true },
       { icon: Sparkles, label: 'Prompts IA', href: '/admin/prompts-ia', devOnly: true },
       { icon: Workflow, label: 'Workflows IA', href: '/admin/workflows', devOnly: true },
