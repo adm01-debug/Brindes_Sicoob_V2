@@ -18,6 +18,19 @@ OUTSIDER = '11111111-1111-4111-8111-111111111112'
 PA = '22222222-2222-4222-8222-222222222222'
 COOP = '33333333-3333-4333-8333-333333333333'
 
+PLC43 = ROOT / 'supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql'
+# A fixture histórica não criou as colunas legadas do Bitrix24; o snapshot de
+# auditoria da PLC-43 é o único passo que as lê, então ele é omitido aqui (em
+# producao as colunas existem e o snapshot roda inteiro).
+PLC43_TEXT = re.sub(
+    r'CREATE TABLE IF NOT EXISTS public\._backup_quotes_bitrix_legado_20261221.*?FROM public\.quotes;'
+    r'|ALTER TABLE public\._backup_quotes_bitrix_legado_20261221 .*?;'
+    r'|REVOKE ALL ON TABLE public\._backup_quotes_bitrix_legado_20261221 .*?;',
+    'SELECT 1;',
+    PLC43.read_text(),
+    flags=re.S,
+)
+
 def command(args, *, stdin=None, check=True):
     return subprocess.run(args, input=stdin, text=True, capture_output=True, check=check)
 
@@ -240,6 +253,16 @@ try:
     sql(mutation)
     sql(governance_contract)
     sql(governance_fix)
+    # PLC-43 (21/12/2026): o seed abaixo grava na tabela `quotes`, que nesta altura
+    # ainda carrega as colunas legadas do Bitrix24. A fixture reaplica só as migrations
+    # de conversão e governança; sem o descarte, o guard de governança leria
+    # `synced_to_bitrix` e o trigger abortaria o INSERT. Fecha a cadeia igual a
+    # producao: derruba as RPCs antigas e aplica a remoção das colunas.
+    sql(
+      "DROP FUNCTION IF EXISTS public.record_quote_bitrix_sync(uuid, text, text) CASCADE;"
+      "DROP FUNCTION IF EXISTS public.record_quote_bitrix_sync_failure(uuid, text) CASCADE;"
+    )
+    sql(PLC43_TEXT)
 
     quote = '44444444-4444-4444-8444-444444444441'
     seed_quote(quote, personalized=True)
