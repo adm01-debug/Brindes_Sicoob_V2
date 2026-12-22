@@ -21,12 +21,12 @@ CREATE TABLE public.user_roles (user_id uuid, role text);
 CREATE FUNCTION public.has_role(_user_id uuid, _role text) RETURNS boolean LANGUAGE sql STABLE
   AS $$SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role)$$;
 
-CREATE TYPE public.quote_status AS ENUM ('draft','pending','sent','approved','rejected','expired',
-  'pending_approval','pending_singular_approval','approved_singular','rejected_singular','revision','viewed','converted');
+-- `quotes.status` em produção é text (o enum histórico foi promovido);
+-- o simulador mantém o mesmo tipo para não divergir da RPC real.
 CREATE TABLE public.quotes (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   quote_number text NOT NULL UNIQUE, client_id uuid,
-  seller_id uuid REFERENCES auth.users(id), status public.quote_status NOT NULL DEFAULT 'draft',
+  seller_id uuid REFERENCES auth.users(id), status text NOT NULL DEFAULT 'draft',
   client_name text, client_email text, client_phone text, client_company text, client_cnpj text,
   subtotal numeric(12,2) DEFAULT 0, real_subtotal numeric(12,2),
   discount_percent numeric(5,2) DEFAULT 0, discount_amount numeric(12,2) DEFAULT 0,

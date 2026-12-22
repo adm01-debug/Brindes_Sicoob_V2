@@ -63,6 +63,7 @@ try:
     try:
         sql(SNAPSHOT.read_text())
         sql(APPROVAL.read_text())
+        sql(CONVERT.read_text())
     except RuntimeError as failure:
         raise RuntimeError('migração/snapshot da jornada falhou: ' + str(failure)[:1200])
 
