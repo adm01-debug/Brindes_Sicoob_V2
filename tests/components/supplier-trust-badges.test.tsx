@@ -16,7 +16,7 @@ function renderComTooltip(node: ReactNode) {
   return render(<TooltipProvider>{node}</TooltipProvider>);
 }
 
-const semSinal = { newArrival: false, onSale: false, featured: false, minQuantity: undefined };
+const semSinal = { newArrival: false, onSale: false, bestseller: false, minQuantity: undefined };
 
 describe('DynamicTrustBadges com dado do catálogo', () => {
   it('mostra o prazo real quando o produto tem lead time', () => {

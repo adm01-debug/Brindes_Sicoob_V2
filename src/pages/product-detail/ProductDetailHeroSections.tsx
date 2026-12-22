@@ -233,7 +233,7 @@ function TrustActions(props: { product: Product; selectedVariation: ProductVaria
   const { toast } = useToast();
   const isInCompare = useComparisonStore(state => state.compareIds.includes(props.product.id));
   return <div className="space-y-2.5 pt-1">
-    <DynamicTrustBadges trust={supplierTrustFromProduct(props.product)} productFlags={{ newArrival: props.product.newArrival, onSale: props.product.onSale, featured: props.product.featured, minQuantity: props.product.minQuantity }} className="text-[10px]" />
+    <DynamicTrustBadges trust={supplierTrustFromProduct(props.product)} productFlags={{ newArrival: props.product.newArrival, onSale: props.product.onSale, bestseller: props.product.bestseller, minQuantity: props.product.minQuantity }} className="text-[10px]" />
     <div className="flex items-center gap-3 pt-2 border-t border-border/30">
       <div className="flex items-center gap-1.5 text-xs text-muted-foreground"><Eye className="h-3.5 w-3.5" /><span className="font-semibold text-foreground">{props.viewCount}</span><span>visualizações</span></div>
       <div className="h-4 w-px bg-border/30" />

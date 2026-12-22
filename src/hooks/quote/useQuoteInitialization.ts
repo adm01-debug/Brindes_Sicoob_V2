@@ -60,14 +60,29 @@ interface InitParams {
   };
 }
 
-interface SimulatorPersonalization {
+export interface SimulatorPersonalization {
   technique?: { id?: string; name?: string };
   // O wizard envia a localização da gravação e o código de orçamento
   // (`StepComparison.tsx` passa a `Personalization` inteira). Sem eles o
   // orçamento importado não dizia ONDE grava nem com qual código de tabela.
   location?: { locationName?: string; locationCode?: string };
-  specs?: { colors?: number; width?: number; height?: number };
-  pricing?: { setupPrice?: number; unitPrice?: number; totalPrice?: number; budgetCode?: string };
+  specs?: {
+    colors?: number;
+    width?: number;
+    height?: number;
+    locationName?: string;
+    locationCode?: string;
+    composedCode?: string;
+    techniqueCode?: string;
+  };
+  pricing?: {
+    setupPrice?: number;
+    handlingPrice?: number;
+    unitPrice?: number;
+    totalPrice?: number;
+    budgetCode?: string;
+  };
+  notes?: string;
 }
 
 interface SimulatorImportData {
@@ -287,20 +302,56 @@ function applyExistingQuote(quote: Quote, setters: QuoteSetters): void {
  * manual já produz em `QuoteProductCustomization.tsx:36-37`, para as duas
  * origens lerem igual na tela e no PDF.
  */
+function firstNonEmpty(...values: Array<string | undefined>): string {
+  for (const value of values) {
+    const trimmed = value?.trim();
+    if (trimmed) return trimmed;
+  }
+  return "";
+}
+
+function formatSpecsHeader(local: string, codigoCurto: string, codigoComposto: string): string {
+  const localParte = local ? `Local: ${local}${codigoCurto ? ` (${codigoCurto})` : ""}` : "";
+  const codigoParte = codigoComposto ? `Código: ${codigoComposto}` : "";
+  return [localParte, codigoParte].filter(Boolean).join(" · ");
+}
+
+function usesSpecsHeader(item: SimulatorPersonalization): boolean {
+  const { specs } = item;
+  return Boolean(specs?.locationName || specs?.composedCode || specs?.techniqueCode);
+}
+
+function simulatorHeaderParts(item: SimulatorPersonalization) {
+  const { specs, location, pricing } = item;
+  return {
+    local: firstNonEmpty(specs?.locationName, location?.locationName),
+    codigoCurto: firstNonEmpty(specs?.locationCode, pricing?.budgetCode, location?.locationCode),
+    codigoComposto: firstNonEmpty(specs?.composedCode, specs?.techniqueCode),
+  };
+}
+
 function simulatorNotesHeader(item: SimulatorPersonalization): string {
-  const local = item.location?.locationName ?? "";
-  const codigo = item.pricing?.budgetCode ?? item.location?.locationCode ?? "";
-  return [local.trim(), codigo.trim()].filter(Boolean).join(" — ");
+  const { local, codigoCurto, codigoComposto } = simulatorHeaderParts(item);
+  // O simulador passou a mandar o par local/código dentro de `specs`
+  // (`locationName`/`locationCode`/`composedCode`/`techniqueCode`). Nesse
+  // formato a localização e o código composto ficam explícitos na nota.
+  if (usesSpecsHeader(item)) {
+    return formatSpecsHeader(local, codigoCurto, codigoComposto);
+  }
+  return [local, codigoCurto].filter(Boolean).join(" — ");
 }
 
 function simulatorPersonalizationNotes(item: SimulatorPersonalization): string | undefined {
   const cabecalho = simulatorNotesHeader(item);
-  if (!cabecalho) return undefined;
+  const notas = item.notes?.trim();
+  if (!cabecalho && !notas) return undefined;
   const { width, height } = item.specs ?? {};
-  return width && height ? `${cabecalho} | ${width}×${height}cm` : cabecalho;
+  const dimensoes = width && height ? `${width}×${height}cm` : "";
+  const detalhe = [cabecalho, dimensoes].filter(Boolean).join(" | ");
+  return [notas, detalhe].filter(Boolean).join(" · ");
 }
 
-function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemPersonalization {
+export function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemPersonalization {
   const { technique = {}, specs = {}, pricing = {} } = item;
   const width = fallback(specs.width, 0);
   const height = fallback(specs.height, 0);
@@ -313,7 +364,9 @@ function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemP
     width_cm: fallback(specs.width, undefined),
     height_cm: fallback(specs.height, undefined),
     area_cm2: width * height,
-    setup_cost: fallback(pricing.setupPrice, 0),
+    // O custo fixo da personalização é setup + manuseio: o orçamento soma
+    // `unit_cost × qtd + setup_cost` em `calculateItemPersonalizationCost`.
+    setup_cost: fallback(pricing.setupPrice, 0) + fallback(pricing.handlingPrice, 0),
     unit_cost: fallback(pricing.unitPrice, 0),
     total_cost: fallback(pricing.totalPrice, 0),
     ...(notes ? { notes } : {}),

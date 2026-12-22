@@ -1876,7 +1876,7 @@ async function validateContract(client, targets) {
     && Number(result.legacy_mcp_audit_trigger_count) === 0
     && result.canonical_mcp_audit_trigger_enabled
     && result.mcp_write_guard_enabled
-    && Number(result.covered_fk_index_count) === 17
+    && Number(result.covered_fk_index_count) === 16
     && Number(result.obsolete_duplicate_index_count) === 0
     && Number(result.rls_auth_initplan_candidate_count) === 0
     // Piso, não igualdade, e piso medido na realidade do banco.

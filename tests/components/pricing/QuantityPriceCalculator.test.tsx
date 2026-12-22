@@ -158,11 +158,69 @@ describe("FE-087 — pré-carga do orçamento a partir da simulação", () => {
           simulationData: {
             product: expect.objectContaining({ id: "produto-teste", sku: "SKU-1", name: "Caneca Personalizada" }),
             quantity: 250,
-            personalizations: [{ technique: { id: "tec-1", name: "Serigrafia" }, specs: { colors: expect.any(Number) } }],
+            personalizations: [{
+              technique: { id: "tec-1", name: "Serigrafia" },
+              specs: {
+                colors: expect.any(Number),
+                locationName: "Frontal",
+                locationCode: "FR",
+                composedCode: "SER-FR",
+                techniqueCode: "SER",
+              },
+            }],
           },
         },
       }),
     );
     expect(mocks.navigate).not.toHaveBeenCalledWith("/orcamentos", expect.anything());
+  });
+
+  it("envia setup, manuseio, unitário e total da técnica no pricing do simulationData", async () => {
+    mocks.useExternalProductSearch.mockReturnValue({ data: [produto(12.5)], isLoading: false });
+    mocks.useCustomizationPricing.mockReturnValue({
+      isLoading: false,
+      calculatePrice: () => ({
+        technique: "Serigrafia",
+        techniqueCode: "SER",
+        quantity: 250,
+        unitPrice: 0.5,
+        totalPrice: 125,
+        setupPrice: 12,
+        handlingPrice: 35,
+        grandTotal: 172,
+        slaDays: 5,
+        maxColors: 4,
+        maxArea: { width: 10, height: 10 },
+      }),
+      getTiers: () => [],
+      standardQuantities: [250, 500],
+      techniques: [],
+    });
+
+    const mod = await import("@/components/pricing/QuantityPriceCalculator");
+    const Component = mod.QuantityPriceCalculator || mod.default;
+    renderWithProviders(<Component />);
+
+    fireEvent.click(await screen.findByRole("button", { name: /Caneca Personalizada/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Escolher técnica de teste" }));
+    fireEvent.click(screen.getByRole("button", { name: /Criar Orçamento a partir desta Simulação/ }));
+
+    expect(mocks.navigate).toHaveBeenCalledWith(
+      "/orcamentos/novo",
+      expect.objectContaining({
+        state: expect.objectContaining({
+          simulationData: expect.objectContaining({
+            personalizations: [expect.objectContaining({
+              pricing: {
+                setupPrice: 12,
+                handlingPrice: 35,
+                unitPrice: 0.5,
+                totalPrice: 172,
+              },
+            })],
+          }),
+        }),
+      }),
+    );
   });
 });
