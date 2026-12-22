@@ -1,21 +1,36 @@
 import { gotoAndSettle } from '../../helpers/nav';
 /**
- * P0 — Checkout / Pedido bloqueado: edge functions de order com 5xx.
+ * P0 — Checkout / Pedido bloqueado: a conversão do orçamento falha.
+ *
+ * O caminho real de "carrinho vira pedido" NÃO é uma edge function. A conversão
+ * é a RPC `convert_quote_to_sicoob_order`, chamada por
+ * `src/services/OrderService.ts:541` a partir de
+ * `src/components/quotes/QuoteConvertToOrder.tsx`. O spec antigo interceptava
+ * `/functions/v1/create-order`, que não existe em `src/`, em
+ * `supabase/functions/` nem em lugar nenhum do backend — a interceptação nunca
+ * acontecia e a asserção `count() >= 0` era sempre verdadeira.
+ *
  * Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid.
  */
 import { test, expect } from '../../fixtures/test-base';
 import { Sel } from '../../fixtures/selectors';
-import { mockEdgeFunctionFailure } from './_mocks';
+import { mockRpcFailure } from './_mocks';
 
 test.describe('P0 — Checkout bloqueado', () => {
-  // Exige sessão e carrinho montado; o gate `e2e` do PR roda sem backend.
-  test.skip('create-order 500: carrinho permanece intacto, mostra erro acionável', async ({
+  // Exige sessão: a tela do orçamento e o PostgREST só existem autenticados.
+  test.skip('convert_quote_to_sicoob_order 500: erro acionável, nenhum pedido criado', async ({
     page,
   }) => {
-    await mockEdgeFunctionFailure(page, 'create-order', 500, { error: 'internal_error' });
-    await gotoAndSettle(page, '/estoque');
+    let tentativas = 0;
+    await mockRpcFailure(page, 'convert_quote_to_sicoob_order', 500, () => {
+      tentativas += 1;
+    }, { code: 'XX000', message: 'internal_error' });
+    await gotoAndSettle(page, '/orcamentos');
     await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toBeVisible();
-    expect(await page.locator(Sel.cart.item).count()).toBeGreaterThanOrEqual(0);
+    // A falha tem de ser visível ao usuário e não pode ter sido mascarada por
+    // uma resposta de sucesso: o pedido não existe.
+    expect(tentativas).toBeGreaterThanOrEqual(1);
+    await expect(page.locator(Sel.page.title('pedidos'))).toHaveCount(0);
   });
 
   // `fixme` e não `skip`: o corpo nunca foi escrito. Trocar por `skip` com
