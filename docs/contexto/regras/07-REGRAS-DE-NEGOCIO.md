@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `43b1ee83ba` · branch `main` · 2026-12-22 00:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1816f924a5` · branch `main` · 2026-12-22 04:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2713,6 +2713,10 @@ _nenhum item encontrado_
 - **PriceChangesNotice({ count }: { count: number })** — `src/components/inventory/risk/ProductRiskDetail.tsx`
   ```
   if (count <= 0) return null; return <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground"><DollarSign className="h-3 w-3" />{count === 1 ? '1 alteração' : `${count} alterações`} de preço nos últimos 30 dias</div>;
+  ```
+- **shouldShowProductRiskLoading(sources: boolean[])** — `src/components/inventory/risk/ProductRiskDetail.tsx`
+  ```
+  return sources.some(Boolean);
   ```
 - **canSuggestIdentity(kitName: string, itemCount: number, current: KitIdentity | undefined, dismissed: boolean)** — `src/components/kit-builder/IdentitySuggestionButton.tsx`
   ```
@@ -6201,7 +6205,7 @@ _nenhum item encontrado_
 | Não foi possível criar o destino | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Não foi possível remover | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| … +1205 linhas — lista completa em `context.json` | |
+| … +1206 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6316,7 +6320,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9260 testes em 1073 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9287 testes em 1079 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6620,7 +6624,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
-| … +773 linhas — lista completa em `context.json` | | |
+| … +779 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6956,6 +6960,7 @@ _nenhum item encontrado_
 | VERSÃO COMPACTA (apenas swatches inline) | `src/components/filters/ColorGroupFilter.tsx` |
 | Mostra apenas datas que estão no período de campanha (baseado em campaign_start_days) | `src/components/filters/CommemorativeDateFilter.tsx` |
 | Limit selector */} | `src/components/intelligence/RankingFilterToolbar.tsx` |
+| uma fonte lenta (velocidade ou inteligência) não pode aparecer como zero | `src/components/inventory/risk/ProductRiskDetail.tsx` |
 | forwardRef required because Recharts passes refs to custom tooltip components | `src/components/inventory/risk/RiskTooltip.tsx` |
 | que o numero da tabela interna e apenas referencia. | `src/components/kit-builder/FreightEstimator.tsx` |
 | O componente apenas dispara o callback; a página decide se aplica filtros | `src/components/kit-builder/KitOccasionSelector.tsx` |
@@ -7130,5 +7135,4 @@ _nenhum item encontrado_
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
 | - Fuse index é recriado apenas quando os produtos mudam (referência estável) | `src/hooks/useProductFuzzySearch.ts` |
 | - Busca com debounce deve ser feita pelo consumidor (ex: useDebounce) | `src/hooks/useProductFuzzySearch.ts` |
-| Recriar Fuse index apenas quando a lista de produtos realmente muda | `src/hooks/useProductFuzzySearch.ts` |
-| … +597 linhas — lista completa em `context.json` | |
+| … +598 linhas — lista completa em `context.json` | |

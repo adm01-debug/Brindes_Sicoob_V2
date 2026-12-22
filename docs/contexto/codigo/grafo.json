@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2505,
- "arestas": 10359,
+ "nos": 2506,
+ "arestas": 10361,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -105,12 +105,12 @@
    "importado_por": 56
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 55
+   "arquivo": "src/lib/kit-builder/index.ts",
+   "importado_por": 56
   },
   {
-   "arquivo": "src/lib/kit-builder/index.ts",
-   "importado_por": 54
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 55
   },
   {
    "arquivo": "src/lib/telemetry/structuredLogger.ts",
@@ -393,7 +393,7 @@
   {
    "modulo": "lib",
    "depende_de": 12,
-   "importado_por": 91
+   "importado_por": 92
   },
   {
    "modulo": "pages",
@@ -446,14 +446,14 @@
    "importado_por": 15
   },
   {
+   "modulo": "lib/external-db",
+   "depende_de": 4,
+   "importado_por": 22
+  },
+  {
    "modulo": "components/quotes",
    "depende_de": 20,
    "importado_por": 5
-  },
-  {
-   "modulo": "lib/external-db",
-   "depende_de": 4,
-   "importado_por": 21
   },
   {
    "modulo": "services",

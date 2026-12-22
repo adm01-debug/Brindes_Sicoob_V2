@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 443,
+ "total": 444,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -3578,7 +3578,7 @@
    "hooks_exportados": [
     "useQuoteInitialization"
    ],
-   "linhas": 524,
+   "linhas": 577,
    "dominio": "hooks/quote",
    "tabelas": [],
    "rpcs": [],
@@ -3594,7 +3594,7 @@
    "usado_por_arquivos": [
     "src/hooks/useQuoteBuilderState.ts"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/hooks/quote/useQuoteProductSearch.ts",
@@ -6941,7 +6941,7 @@
    "usado_por": 2,
    "usado_por_arquivos": [
     "src/hooks/useKitBuilderQueries.ts",
-    "src/pages/KitBuilderPage.tsx"
+    "src/pages/kit-builder/useKitProductParam.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -10979,6 +10979,26 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/pages/kit-builder/useKitProductParam.ts",
+   "hooks_exportados": [
+    "useKitProductParam"
+   ],
+   "linhas": 73,
+   "dominio": "pages/kit-builder",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/KitBuilderPage.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/pages/mockup-generator/MockupTechniqueHandlers.tsx",
    "hooks_exportados": [
     "useTechniqueHandlers"
@@ -11002,9 +11022,10 @@
   {
    "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
    "hooks_exportados": [
+    "useLoadedQuote",
     "useQuoteViewData"
    ],
-   "linhas": 347,
+   "linhas": 374,
    "dominio": "pages/quote-view",
    "tabelas": [],
    "rpcs": [],
@@ -11014,7 +11035,6 @@
     "useAuth",
     "useCallback",
     "useEffect",
-    "useLoadedQuote",
     "useMemo",
     "usePdfDownload",
     "useProposalData",
@@ -11029,7 +11049,7 @@
    "usado_por_arquivos": [
     "src/pages/QuoteViewPage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/pages/quotes-dashboard/useQuotesDashboard.ts",
@@ -11303,7 +11323,7 @@
     "src/hooks/useSmartNavigation.ts",
     "src/lib/auth/sensitive-browser-data.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/stores/useRecentlyViewedStore.ts",

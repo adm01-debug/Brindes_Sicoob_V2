@@ -58967,6 +58967,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-cotas-ia.py",
+              "hits": 8
+            },
+            {
               "file": "supabase/functions/_shared/ai-usage.ts",
               "hits": 1
             },
@@ -58979,7 +58983,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61190,6 +61194,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-cotas-ia.py",
+              "hits": 2
+            },
+            {
               "file": "src/hooks/useAiUsage.ts",
               "hits": 1
             },
@@ -61214,7 +61222,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],

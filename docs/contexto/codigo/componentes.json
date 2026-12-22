@@ -8158,7 +8158,7 @@
     "ProductRiskDetail"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 219,
    "dominio": "components/inventory",
    "hooks_locais": [
     "useProductIntelligenceData",
@@ -11414,7 +11414,7 @@
     "QuantityPriceCalculator"
    ],
    "export_default": "QuantityPriceCalculator",
-   "linhas": 158,
+   "linhas": 182,
    "dominio": "components/pricing",
    "hooks_locais": [
     "useCustomizationPricing"
@@ -18648,7 +18648,7 @@
     "KitBuilderPage"
    ],
    "export_default": "KitBuilderPage",
-   "linhas": 742,
+   "linhas": 725,
    "dominio": "pages",
    "hooks_locais": [
     "useCustomKitPersistence",
@@ -18657,6 +18657,7 @@
     "useKitAutoSave",
     "useKitBuilder",
     "useKitBuilderQuote",
+    "useKitProductParam",
     "useKitUndoRedo",
     "useKitWizardShortcuts",
     "useRBAC",
@@ -19419,7 +19420,7 @@
     "QuoteViewPage"
    ],
    "export_default": "QuoteViewPage",
-   "linhas": 203,
+   "linhas": 208,
    "dominio": "pages",
    "hooks_locais": [
     "useCanRespondDiscountApproval",

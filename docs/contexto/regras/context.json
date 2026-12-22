@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "43b1ee83baba2e9aafe0c59d1c6487185bc4e729",
+  "sha": "1816f924a5a73a34b22a144f7b33bc755f285df2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 00:24 UTC",
-  "files_total": 6141,
-  "code_files": 4596,
-  "code_lines": 670283
+  "generated_at": "2026-12-22 04:34 UTC",
+  "files_total": 6149,
+  "code_files": 4604,
+  "code_lines": 671012
  },
  "version": "1.3.2",
- "facts_hash": "886bd3c20a2e2bc0",
+ "facts_hash": "1e972a256f5c05c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,11 +422,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1821,
-   ".tsx": 1701,
+   ".ts": 1827,
+   ".tsx": 1702,
    ".sql": 840,
    ".mjs": 190,
-   ".py": 79,
+   ".py": 80,
    ".cjs": 10,
    ".js": 6
   },
@@ -65015,7 +65015,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 190
+    "deps_count": 188
    },
    {
     "path": "",
@@ -72228,7 +72228,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1468,
+  "components_count": 1469,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -74615,8 +74615,16 @@
     "file": "src/pages/kit-builder/useKitBuilderQuote.ts"
    },
    {
+    "name": "useKitProductParam",
+    "file": "src/pages/kit-builder/useKitProductParam.ts"
+   },
+   {
     "name": "useTechniqueHandlers",
     "file": "src/pages/mockup-generator/MockupTechniqueHandlers.tsx"
+   },
+   {
+    "name": "useLoadedQuote",
+    "file": "src/pages/quote-view/useQuoteViewData.ts"
    },
    {
     "name": "useQuoteViewData",
@@ -75022,7 +75030,7 @@
   {
    "module": "e2e",
    "files": 158,
-   "lines": 12736,
+   "lines": 12748,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -75033,7 +75041,7 @@
     "test-base.ts: E2eResources, test, requireAuth, requireAdmin",
     "test-user.ts: getTestUserEmail, getTestUserPassword, getTestPrefix, e2eScope, e2eName, isE2eName",
     "_mocks.ts: mockEdgeFunctionFailure, mockExternalDbOffline, mockCrmBridgeOffline, mockAllEdgeFunctions5xx, mockSessionExpired",
-    "auth.ts: LoginCreds, Role, loginViaUI, loginAs, logout, expectAuthenticated",
+    "auth.ts: LoginCreds, Role, storedSessionEmail, credentialsForRole, loginViaUI, loginAs",
     "cart-public-mock.ts: envProductionUrl, projectRefOf, fakeSession, installFakeSession, LONG_LIST_LENGTH, ACTIVE_CART_ITEMS",
     "catalog-fixture.ts: installCatalogFixture",
     "cleanup-client.ts: CleanupResponse, CleanupConfig, loadCleanupConfig, RetryPolicy, loadRetryPolicy, PurgeOpts",
@@ -75170,8 +75178,8 @@
   },
   {
    "module": "scripts",
-   "files": 195,
-   "lines": 46132,
+   "files": 196,
+   "lines": 46285,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75407,7 +75415,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182767,
+   "lines": 182800,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75761,7 +75769,7 @@
   {
    "module": "src/hooks",
    "files": 354,
-   "lines": 53879,
+   "lines": 53932,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76235,8 +76243,8 @@
   },
   {
    "module": "src/pages",
-   "files": 220,
-   "lines": 59686,
+   "files": 221,
+   "lines": 59774,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77312,8 +77320,8 @@
   },
   {
    "module": "tests",
-   "files": 1041,
-   "lines": 124896,
+   "files": 1047,
+   "lines": 125286,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -82188,7 +82196,6 @@
    "E2E_ADMIN_PASSWORD": [
     "e2e/fixtures/auth.setup.ts",
     "e2e/fixtures/test-base.ts",
-    "e2e/helpers/auth.ts",
     "playwright.config.ts"
    ],
    "E2E_ADMIN_TOTP_SECRET": [
@@ -82251,7 +82258,6 @@
    ],
    "E2E_DEV_PASSWORD": [
     "e2e/fixtures/auth.setup.ts",
-    "e2e/helpers/auth.ts",
     "playwright.config.ts",
     "scripts/seed-qa.mjs"
    ],
@@ -82265,14 +82271,12 @@
    ],
    "E2E_MANAGER_EMAIL": [
     "e2e/fixtures/auth.setup.ts",
-    "e2e/helpers/auth.ts",
     "e2e/helpers/cleanup-client.ts",
     "e2e/routes/_shared.ts",
     "playwright.config.ts"
    ],
    "E2E_MANAGER_PASSWORD": [
     "e2e/fixtures/auth.setup.ts",
-    "e2e/helpers/auth.ts",
     "playwright.config.ts"
    ],
    "E2E_PORT": [
@@ -91418,10 +91422,6 @@
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
-    "msg": "Erro ao carregar produto"
-   },
-   {
-    "file": "src/pages/KitBuilderPage.tsx",
     "msg": "Erro ao carregar template"
    },
    {
@@ -91431,10 +91431,6 @@
    {
     "file": "src/pages/KitBuilderPage.tsx",
     "msg": "Kit não encontrado"
-   },
-   {
-    "file": "src/pages/KitBuilderPage.tsx",
-    "msg": "Produto não encontrado no catálogo"
    },
    {
     "file": "src/pages/KitBuilderPage.tsx",
@@ -91543,6 +91539,10 @@
    {
     "file": "src/pages/QuoteBuilderPage.tsx",
     "msg": ">{state.quoteLoadError}</p>\n      <div className="
+   },
+   {
+    "file": "src/pages/QuoteViewPage.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/QuoteViewPage.tsx",
@@ -92023,6 +92023,14 @@
    {
     "file": "src/pages/kit-builder/useKitBuilderQuote.ts",
     "msg": "Você precisa estar logado para criar um orçamento."
+   },
+   {
+    "file": "src/pages/kit-builder/useKitProductParam.ts",
+    "msg": "Erro ao carregar produto"
+   },
+   {
+    "file": "src/pages/kit-builder/useKitProductParam.ts",
+    "msg": "Produto não encontrado no catálogo"
    },
    {
     "file": "src/pages/product-detail/ProductDetailHeroSections.tsx",
@@ -94187,6 +94195,10 @@
    {
     "file": "src/components/intelligence/RankingFilterToolbar.tsx",
     "text": "Limit selector */}"
+   },
+   {
+    "file": "src/components/inventory/risk/ProductRiskDetail.tsx",
+    "text": "uma fonte lenta (velocidade ou inteligência) não pode aparecer como zero"
    },
    {
     "file": "src/components/inventory/risk/RiskTooltip.tsx",
@@ -126712,6 +126724,12 @@
     "body": "if (count <= 0) return null; return <div className=\"flex items-center gap-1.5 text-[10px] text-muted-foreground\"><DollarSign className=\"h-3 w-3\" />{count === 1 ? '1 alteração' : `${count} alterações`} de preço nos últimos 30 dias</div>;"
    },
    {
+    "file": "src/components/inventory/risk/ProductRiskDetail.tsx",
+    "name": "shouldShowProductRiskLoading",
+    "params": "sources: boolean[]",
+    "body": "return sources.some(Boolean);"
+   },
+   {
     "file": "src/components/kit-builder/IdentitySuggestionButton.tsx",
     "name": "canSuggestIdentity",
     "params": "kitName: string, itemCount: number, current: KitIdentity | undefined, dismissed: boolean",
@@ -143034,6 +143052,22 @@
     "name": "interrompe se uma página cheia repetir o mesmo cursor"
    },
    {
+    "file": "tests/components/inventory/ProductRiskDetail.loading.test.ts",
+    "name": "estado de carregamento dos dados de risco"
+   },
+   {
+    "file": "tests/components/inventory/ProductRiskDetail.loading.test.ts",
+    "name": "mantém o skeleton enquanto alguma fonte ainda carrega e nenhuma retornou dados"
+   },
+   {
+    "file": "tests/components/inventory/ProductRiskDetail.loading.test.ts",
+    "name": "não apresenta métricas finais enquanto outra fonte ainda está pendente"
+   },
+   {
+    "file": "tests/components/inventory/ProductRiskDetail.loading.test.ts",
+    "name": "mostra estado vazio apenas após todas as fontes terminarem sem dados"
+   },
+   {
     "file": "tests/components/kit-builder/DashboardAndManagement.test.tsx",
     "name": "RecentKitsWidget"
    },
@@ -143848,6 +143882,10 @@
    {
     "file": "tests/components/pricing/QuantityPriceCalculator.test.tsx",
     "name": "navega para /orcamentos/novo no contrato simulationData, não para a lista"
+   },
+   {
+    "file": "tests/components/pricing/QuantityPriceCalculator.test.tsx",
+    "name": "envia setup, manuseio, unitário e total da técnica no pricing do simulationData"
    },
    {
     "file": "tests/components/pricing/simulator/ProductSearch.test.tsx",
@@ -145980,6 +146018,26 @@
    {
     "file": "tests/deploy/contrato-publicacao.test.ts",
     "name": "sonda reprova HTTP diferente de 200 e status diferente de ok"
+   },
+   {
+    "file": "tests/e2e/auth-role-contract.test.ts",
+    "name": "contrato de credenciais E2E por papel"
+   },
+   {
+    "file": "tests/e2e/auth-role-contract.test.ts",
+    "name": "mantém o papel user alinhado ao storageState canônico do setup"
+   },
+   {
+    "file": "tests/e2e/auth-role-contract.test.ts",
+    "name": "resolve %s sem cruzar contas"
+   },
+   {
+    "file": "tests/e2e/auth-role-contract.test.ts",
+    "name": "usa admin somente como fallback explícito do editor"
+   },
+   {
+    "file": "tests/e2e/auth-role-contract.test.ts",
+    "name": "identifica a conta contida no storage antes de restaurá-lo"
    },
    {
     "file": "tests/e2e/catalog-price-freshness-badge.test.tsx",
@@ -152224,6 +152282,22 @@
    {
     "file": "tests/hooks/useQuoteInitialization.loading.test.tsx",
     "name": "não usa o identificador da empresa como identificador do contato"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.mapping.test.ts",
+    "name": "mapSimulatorPersonalization"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.mapping.test.ts",
+    "name": "persiste local e código da gravação no campo de notas suportado pelo orçamento"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.mapping.test.ts",
+    "name": "inclui manuseio no custo total fixo consumido pelo cálculo do orçamento"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.mapping.test.ts",
+    "name": "preserva as notas fornecidas pelo simulador ao acrescentar os metadados"
    },
    {
     "file": "tests/hooks/useQuoteInitialization.suggestions.integration.test.tsx",
@@ -162690,6 +162764,34 @@
     "name": "não chama a Edge Function sem sessão"
    },
    {
+    "file": "tests/pages/kit-builder/useKitProductParam.test.ts",
+    "name": "useKitProductParam"
+   },
+   {
+    "file": "tests/pages/kit-builder/useKitProductParam.test.ts",
+    "name": "espera a caixa e não reaplica o produto quando addItem muda após a inclusão"
+   },
+   {
+    "file": "tests/pages/kit-builder/useKitProductParam.test.ts",
+    "name": "permite aplicar um produto diferente ao mudar o parâmetro da URL"
+   },
+   {
+    "file": "tests/pages/quote-view/useQuoteViewData.loading.test.tsx",
+    "name": "carregamento do detalhe completo do orçamento"
+   },
+   {
+    "file": "tests/pages/quote-view/useQuoteViewData.loading.test.tsx",
+    "name": "encerra o loading, mostra a falha e permite tentar novamente"
+   },
+   {
+    "file": "tests/pages/quote-view/useQuoteViewData.loading.test.tsx",
+    "name": "mantém o orçamento quando o CRM não possui dados complementares"
+   },
+   {
+    "file": "tests/pages/quote-view/useQuoteViewData.loading.test.tsx",
+    "name": "não permanece carregando quando a rota não possui identificador"
+   },
+   {
     "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
     "name": "PLB-31 - rastreabilidade da proposta em PDF"
    },
@@ -167284,6 +167386,30 @@
    {
     "file": "tests/stores/useFavoritesStoreHydration.test.ts",
     "name": "descarta somente os itens inválidos de uma lista mista"
+   },
+   {
+    "file": "tests/stores/useNavigationStore.history.test.ts",
+    "name": "histórico de navegação"
+   },
+   {
+    "file": "tests/stores/useNavigationStore.history.test.ts",
+    "name": "empilha a rota nova no topo e ignora duplicata consecutiva"
+   },
+   {
+    "file": "tests/stores/useNavigationStore.history.test.ts",
+    "name": "limita o histórico a 20 entradas descartando as mais antigas"
+   },
+   {
+    "file": "tests/stores/useNavigationStore.history.test.ts",
+    "name": "pop devolve o topo, remove a entrada e marca a direção para trás"
+   },
+   {
+    "file": "tests/stores/useNavigationStore.history.test.ts",
+    "name": "getPrevious aponta para a rota anterior ao topo"
+   },
+   {
+    "file": "tests/stores/useNavigationStore.history.test.ts",
+    "name": "clear zera o histórico e volta a direção para frente"
    },
    {
     "file": "tests/stores/useRecentlyViewedStore.test.ts",
@@ -198994,6 +199120,7 @@
    "scripts/qa/simular-controles-auditoria.py",
    "scripts/qa/simular-conversao-pedido-sicoob.py",
    "scripts/qa/simular-convites-sicoob.py",
+   "scripts/qa/simular-cotas-ia.py",
    "scripts/qa/simular-documentos-sicoob.py",
    "scripts/qa/simular-escopo-gerencial-sicoob.py",
    "scripts/qa/simular-escopo-orcamento-ativo.py",
@@ -215674,10 +215801,12 @@
   },
   "e2e/helpers/auth.ts": {
    "path": "e2e/helpers/auth.ts",
-   "lines": 346,
+   "lines": 358,
    "exports": [
     "interface LoginCreds",
     "type Role",
+    "function storedSessionEmail",
+    "function credentialsForRole",
     "function loginViaUI",
     "function loginAs",
     "function logout",
@@ -215686,13 +215815,9 @@
    ],
    "env": [
     "E2E_ADMIN_EMAIL",
-    "E2E_ADMIN_PASSWORD",
     "E2E_ADMIN_TOTP_SECRET",
     "E2E_DEV_EMAIL",
-    "E2E_DEV_PASSWORD",
-    "E2E_DEV_TOTP_SECRET",
-    "E2E_MANAGER_EMAIL",
-    "E2E_MANAGER_PASSWORD"
+    "E2E_DEV_TOTP_SECRET"
    ],
    "errors": [
     "A conta E2E administrativa não possui um fator TOTP verificado.",
@@ -219760,6 +219885,19 @@
    "temporal": [
     "decode(repeat('ab',32),'hex'),'direto@qa.sicoob.test','{COOP}','vendedor',now()+interval '1 day','{MANAGER}',gen_random_uuid()",
     "sql(f\"UPDATE public.sicoob_invitations SET created_at=now()-interval '2 hours', expires_at=now()-interval '1 hour' WHERE id='{expired_id}';\")"
+   ],
+   "uses_service_role": true
+  },
+  "scripts/qa/simular-cotas-ia.py": {
+   "path": "scripts/qa/simular-cotas-ia.py",
+   "lines": 153,
+   "exports": [
+    "def command",
+    "def sql"
+   ],
+   "doc": "Valida cota de IA, ACL e isolamento de ator em PostgreSQL descartável.",
+   "temporal": [
+    "SET created_at = statement_timestamp() - interval '16 minutes'"
    ],
    "uses_service_role": true
   },
@@ -233335,12 +233473,16 @@
   },
   "src/components/inventory/risk/ProductRiskDetail.tsx": {
    "path": "src/components/inventory/risk/ProductRiskDetail.tsx",
-   "lines": 210,
+   "lines": 219,
    "exports": [
+    "function shouldShowProductRiskLoading",
     "function ProductRiskDetail"
    ],
    "navigates": [
     "/produto/"
+   ],
+   "rule_comments": [
+    "uma fonte lenta (velocidade ou inteligência) não pode aparecer como zero"
    ],
    "doc": "Detail panel for a single product's supplier risk analysis. Extracted from SupplierRiskPanel for SRP compliance.",
    "calc_fns": [
@@ -233348,6 +233490,11 @@
      "name": "PriceChangesNotice",
      "params": "{ count }: { count: number }",
      "body": "if (count <= 0) return null; return <div className=\"flex items-center gap-1.5 text-[10px] text-muted-foreground\"><DollarSign className=\"h-3 w-3\" />{count === 1 ? '1 alteração' : `${count} alterações`} de preço nos últimos 30 dias</div>;"
+    },
+    {
+     "name": "shouldShowProductRiskLoading",
+     "params": "sources: boolean[]",
+     "body": "return sources.some(Boolean);"
     }
    ]
   },
@@ -236427,7 +236574,7 @@
   },
   "src/components/pricing/QuantityPriceCalculator.tsx": {
    "path": "src/components/pricing/QuantityPriceCalculator.tsx",
-   "lines": 158,
+   "lines": 182,
    "exports": [
     "function QuantityPriceCalculator"
    ],
@@ -254517,13 +254664,15 @@
   },
   "src/hooks/quote/useQuoteInitialization.ts": {
    "path": "src/hooks/quote/useQuoteInitialization.ts",
-   "lines": 524,
+   "lines": 577,
    "exports": [
     "const QUOTE_LOAD_FAILED",
     "const QUOTE_LOAD_NOT_FOUND",
+    "interface SimulatorPersonalization",
     "interface QuoteSuggestionParams",
     "function parseQuoteSuggestionParams",
     "function mapSuggestedProduct",
+    "function mapSimulatorPersonalization",
     "function useQuoteInitialization"
    ],
    "errors": [
@@ -262915,7 +263064,7 @@
   },
   "src/pages/KitBuilderPage.tsx": {
    "path": "src/pages/KitBuilderPage.tsx",
-   "lines": 742,
+   "lines": 725,
    "exports": [
     "function KitBuilderPage"
    ],
@@ -262944,11 +263093,9 @@
    ],
    "errors": [
     "Erro ao carregar kit",
-    "Erro ao carregar produto",
     "Erro ao carregar template",
     "Erro ao gerar PDF do kit",
     "Kit não encontrado",
-    "Produto não encontrado no catálogo",
     "Template não encontrado",
     "Você já tem um kit parecido (${Math.round(duplicate.ratio * 100)}% similar): "
    ],
@@ -263660,7 +263807,7 @@
   },
   "src/pages/QuoteViewPage.tsx": {
    "path": "src/pages/QuoteViewPage.tsx",
-   "lines": 203,
+   "lines": 208,
    "exports": [
     "function QuoteViewPage"
    ],
@@ -263669,6 +263816,7 @@
     "/orcamentos/"
    ],
    "errors": [
+    " className=",
     "Erro ao cancelar"
    ],
    "status_values": [
@@ -267286,6 +267434,20 @@
     "notifyQuoteCreated"
    ]
   },
+  "src/pages/kit-builder/useKitProductParam.ts": {
+   "path": "src/pages/kit-builder/useKitProductParam.ts",
+   "lines": 73,
+   "exports": [
+    "function useKitProductParam"
+   ],
+   "errors": [
+    "Erro ao carregar produto",
+    "Produto não encontrado no catálogo"
+   ],
+   "hooks": [
+    "useKitProductParam"
+   ]
+  },
   "src/pages/magic-up/MagicUpConfigPanel.tsx": {
    "path": "src/pages/magic-up/MagicUpConfigPanel.tsx",
    "lines": 723,
@@ -267550,9 +267712,10 @@
   },
   "src/pages/quote-view/useQuoteViewData.ts": {
    "path": "src/pages/quote-view/useQuoteViewData.ts",
-   "lines": 347,
+   "lines": 374,
    "exports": [
     "function quoteTotalsFromDatabase",
+    "function useLoadedQuote",
     "function useQuoteViewData"
    ],
    "errors": [
@@ -267568,6 +267731,7 @@
    ],
    "doc": "Hook to manage QuoteViewPage state and data fetching.",
    "hooks": [
+    "useLoadedQuote",
     "useQuoteViewData"
    ],
    "calc_fns": [
@@ -293744,6 +293908,17 @@
     "interrompe se uma página cheia repetir o mesmo cursor"
    ]
   },
+  "tests/components/inventory/ProductRiskDetail.loading.test.ts": {
+   "path": "tests/components/inventory/ProductRiskDetail.loading.test.ts",
+   "lines": 17,
+   "is_test": true,
+   "tests": [
+    "estado de carregamento dos dados de risco",
+    "mantém o skeleton enquanto alguma fonte ainda carrega e nenhuma retornou dados",
+    "não apresenta métricas finais enquanto outra fonte ainda está pendente",
+    "mostra estado vazio apenas após todas as fontes terminarem sem dados"
+   ]
+  },
   "tests/components/kit-builder/DashboardAndManagement.test.tsx": {
    "path": "tests/components/kit-builder/DashboardAndManagement.test.tsx",
    "lines": 158,
@@ -294266,7 +294441,7 @@
   },
   "tests/components/pricing/QuantityPriceCalculator.test.tsx": {
    "path": "tests/components/pricing/QuantityPriceCalculator.test.tsx",
-   "lines": 169,
+   "lines": 227,
    "is_test": true,
    "doc": "Render tests for QuantityPriceCalculator (863 lines)",
    "tests": [
@@ -294276,7 +294451,8 @@
     "bloqueia a simulação e explica quando o produto está sem preço de venda",
     "mantém a simulação quando o produto tem preço de venda válido",
     "FE-087 — pré-carga do orçamento a partir da simulação",
-    "navega para /orcamentos/novo no contrato simulationData, não para a lista"
+    "navega para /orcamentos/novo no contrato simulationData, não para a lista",
+    "envia setup, manuseio, unitário e total da técnica no pricing do simulationData"
    ]
   },
   "tests/components/pricing/simulator/ProductSearch.test.tsx": {
@@ -295398,6 +295574,21 @@
     "publicador e sonda",
     "continua publicando depois de uma falha e reporta qual falhou",
     "sonda reprova HTTP diferente de 200 e status diferente de ok"
+   ]
+  },
+  "tests/e2e/auth-role-contract.test.ts": {
+   "path": "tests/e2e/auth-role-contract.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "rule_comments": [
+    "(mesma regra de getUserCredentials, usada pelo auth.setup)."
+   ],
+   "tests": [
+    "contrato de credenciais E2E por papel",
+    "mantém o papel user alinhado ao storageState canônico do setup",
+    "resolve %s sem cruzar contas",
+    "usa admin somente como fallback explícito do editor",
+    "identifica a conta contida no storage antes de restaurá-lo"
    ]
   },
   "tests/e2e/catalog-price-freshness-badge.test.tsx": {
@@ -298717,6 +298908,17 @@
     "carregamento inicial do orçamento",
     "encerra o loading, apresenta erro e permite uma nova tentativa",
     "não usa o identificador da empresa como identificador do contato"
+   ]
+  },
+  "tests/hooks/useQuoteInitialization.mapping.test.ts": {
+   "path": "tests/hooks/useQuoteInitialization.mapping.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "mapSimulatorPersonalization",
+    "persiste local e código da gravação no campo de notas suportado pelo orçamento",
+    "inclui manuseio no custo total fixo consumido pelo cálculo do orçamento",
+    "preserva as notas fornecidas pelo simulador ao acrescentar os metadados"
    ]
   },
   "tests/hooks/useQuoteInitialization.suggestions.integration.test.tsx": {
@@ -304235,6 +304437,27 @@
     "não chama a Edge Function sem sessão"
    ]
   },
+  "tests/pages/kit-builder/useKitProductParam.test.ts": {
+   "path": "tests/pages/kit-builder/useKitProductParam.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "useKitProductParam",
+    "espera a caixa e não reaplica o produto quando addItem muda após a inclusão",
+    "permite aplicar um produto diferente ao mudar o parâmetro da URL"
+   ]
+  },
+  "tests/pages/quote-view/useQuoteViewData.loading.test.tsx": {
+   "path": "tests/pages/quote-view/useQuoteViewData.loading.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "carregamento do detalhe completo do orçamento",
+    "encerra o loading, mostra a falha e permite tentar novamente",
+    "mantém o orçamento quando o CRM não possui dados complementares",
+    "não permanece carregando quando a rota não possui identificador"
+   ]
+  },
   "tests/pdf/plb31-rodape-verificacao.test.ts": {
    "path": "tests/pdf/plb31-rodape-verificacao.test.ts",
    "lines": 38,
@@ -308026,6 +308249,19 @@
     "descarta somente os itens inválidos de uma lista mista"
    ]
   },
+  "tests/stores/useNavigationStore.history.test.ts": {
+   "path": "tests/stores/useNavigationStore.history.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "histórico de navegação",
+    "empilha a rota nova no topo e ignora duplicata consecutiva",
+    "limita o histórico a 20 entradas descartando as mais antigas",
+    "pop devolve o topo, remove a entrada e marca a direção para trás",
+    "getPrevious aponta para a rota anterior ao topo",
+    "clear zera o histórico e volta a direção para frente"
+   ]
+  },
   "tests/stores/useRecentlyViewedStore.test.ts": {
    "path": "tests/stores/useRecentlyViewedStore.test.ts",
    "lines": 44,
@@ -308975,10 +309211,55 @@
   }
  },
  "git": {
-  "sha": "43b1ee83baba2e9aafe0c59d1c6487185bc4e729",
+  "sha": "1816f924a5a73a34b22a144f7b33bc755f285df2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1816f92",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): registra as recuperacoes de dezembro e os vereditos fechados (#1146)",
+    "files": [
+     "docs/RECUPERACAO/README.md"
+    ]
+   },
+   {
+    "sha": "ff06b73",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(recuperacao): finaliza os 10 PERDIDO_UTIL abertos do veredito, sem o workflow (#1139 separada) (#1145)",
+    "files": [
+     "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md",
+     "e2e/helpers/auth.ts",
+     "scripts/automation.config.json",
+     "scripts/qa/simular-cotas-ia.py",
+     "src/components/inventory/risk/ProductRiskDetail.tsx",
+     "src/components/pricing/QuantityPriceCalculator.tsx",
+     "src/hooks/quote/useQuoteInitialization.ts",
+     "src/pages/KitBuilderPage.tsx",
+     "src/pages/QuoteViewPage.tsx",
+     "src/pages/kit-builder/useKitProductParam.ts",
+     "src/pages/quote-view/useQuoteViewData.ts",
+     "tests/components/inventory/ProductRiskDetail.loading.test.ts",
+     "tests/components/pricing/QuantityPriceCalculator.test.tsx",
+     "tests/e2e/auth-role-contract.test.ts",
+     "tests/hooks/useQuoteInitialization.mapping.test.ts",
+     "tests/pages/kit-builder/useKitProductParam.test.ts",
+     "tests/pages/quote-view/useQuoteViewData.loading.test.tsx",
+     "tests/stores/useNavigationStore.history.test.ts"
+    ]
+   },
+   {
+    "sha": "702069a",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(deps): sobe jsdom para 31.3.0 e fecha CVE high do parse5 no security gate (#1150)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "43b1ee8",
     "date": "2026-12-21",
@@ -309413,58 +309694,23 @@
      "scripts/db/check-migration-ledger-drift.mjs",
      "tests/scenarios/migration-ledger.mjs"
     ]
-   },
-   {
-    "sha": "f6e8fa0",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(sicoob): historico de verba do PA mostra o acrescimo e nao o teto (#1114)",
-    "files": [
-     "docs/pendencias/SIC-458-verba-do-cache-virava-teto-errado-no-aumento.md",
-     "src/pages/sicoob/PAWalletPage.tsx",
-     "tests/pages/pa-wallet-aumento-de-verba.test.tsx"
-    ]
-   },
-   {
-    "sha": "d65572b",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(ci): pre-commit deixa de reprovar por warning herdado (#1110)",
-    "files": [
-     "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "e7044a5",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(quotes): restaura aprovacao de desconto na tela do orcamento (#1111)",
-    "files": [
-     "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
-     "docs/pendencias/FE-499-aprovacao-de-desconto-sumiu-da-tela-do-orcamento.md",
-     "package.json",
-     "src/components/quotes/QuoteDiscountApprovalActions.tsx",
-     "src/pages/QuoteViewPage.tsx",
-     "tests/components/quotes/QuoteDiscountApprovalActions.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/RECUPERACAO/README.md",
     4
    ],
    [
-    "docs/RECUPERACAO/README.md",
-    3
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
    ],
    [
     "src/pages/QuoteViewPage.tsx",
     3
    ],
    [
-    "package.json",
+    "src/pages/quote-view/useQuoteViewData.ts",
     3
    ],
    [
@@ -309472,7 +309718,19 @@
     3
    ],
    [
-    "src/pages/quote-view/useQuoteViewData.ts",
+    "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md",
+    2
+   ],
+   [
+    "src/hooks/quote/useQuoteInitialization.ts",
+    2
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
     2
    ],
    [
@@ -309488,47 +309746,35 @@
     2
    ],
    [
-    "docs/pendencias/CI-01-pre-commit-reformata-src-e-bloqueia-qualquer-commit.md",
-    2
-   ],
-   [
-    "docs/RECUPERACAO/veredito-11-prs-ci-docs-2026-12-18.md",
+    "e2e/helpers/auth.ts",
     1
    ],
    [
-    "docs/pendencias/FE-030-selos-de-intelig-ncia-de-mercado-com-dados-fict-.md",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "docs/pendencias/FE-140-tend-ncias-abre-com-dados-fict-cios-para-todos.md",
+    "scripts/qa/simular-cotas-ia.py",
     1
    ],
    [
-    "docs/pendencias/PLA-T095-seguran-a-e-privacidade-integradas.md",
+    "src/components/inventory/risk/ProductRiskDetail.tsx",
     1
    ],
    [
-    "docs/pendencias/PLB-04-compara-o-nas-dimens-es-de-decis-o-sicoob-prazo-.md",
+    "src/components/pricing/QuantityPriceCalculator.tsx",
     1
    ],
    [
-    "src/components/common/SocialProof.tsx",
+    "src/pages/KitBuilderPage.tsx",
     1
    ],
    [
-    "src/components/compare/CompareTableView.tsx",
+    "src/pages/kit-builder/useKitProductParam.ts",
     1
    ],
    [
-    "src/hooks/useSearchTelemetry.ts",
-    1
-   ],
-   [
-    "src/lib/external-db/product-types.ts",
-    1
-   ],
-   [
-    "src/pages/FiltersPage.tsx",
+    "tests/components/inventory/ProductRiskDetail.loading.test.ts",
     1
    ]
   ]

@@ -2992,7 +2992,7 @@
    "modulo": "components/inventory",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2477,
+   "linhas": 2486,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3450,6 +3450,7 @@
     "useKitCollaborators",
     "useKitComments",
     "useKitIdentitySuggestion",
+    "useKitProductParam",
     "useKitShare",
     "useKitShareSummary",
     "useKitShareTokens",
@@ -4301,6 +4302,7 @@
     "useKitCollaborators",
     "useKitComments",
     "useKitIdentitySuggestion",
+    "useKitProductParam",
     "useKitShare",
     "useKitShareSummary",
     "useKitShareTokens",
@@ -5641,7 +5643,7 @@
    "modulo": "components/pricing",
    "arquivos": 23,
    "testes": 0,
-   "linhas": 3061,
+   "linhas": 3085,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10278,7 +10280,7 @@
    "modulo": "hooks/quote",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1110,
+   "linhas": 1163,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11372,6 +11374,7 @@
     "useKitCollaborators",
     "useKitComments",
     "useKitIdentitySuggestion",
+    "useKitProductParam",
     "useKitShare",
     "useKitShareSummary",
     "useKitShareTokens",
@@ -11879,6 +11882,7 @@
     "pages",
     "pages/admin",
     "pages/filters",
+    "pages/kit-builder",
     "pages/magic-up",
     "pages/product-detail",
     "pages/product-match",
@@ -12254,6 +12258,7 @@
     "pages",
     "pages/admin",
     "pages/advanced-price-search",
+    "pages/kit-builder",
     "utils"
    ],
    "depende_de_modulos": [
@@ -12939,7 +12944,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21617,
+   "linhas": 21605,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",
@@ -13272,6 +13277,7 @@
     "useKitCollaborators",
     "useKitComments",
     "useKitIdentitySuggestion",
+    "useKitProductParam",
     "useKitShare",
     "useKitShareSummary",
     "useKitShareTokens",
@@ -13284,6 +13290,7 @@
     "useLegacyFavoritesMigration",
     "useLinkedOrder",
     "useLivePricePreview",
+    "useLoadedQuote",
     "useLogisticsTracking",
     "useLogoColorAnalysis",
     "useLogoDrag",
@@ -15185,9 +15192,9 @@
   },
   {
    "modulo": "pages/kit-builder",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 173,
+   "linhas": 246,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15200,12 +15207,14 @@
     "useKitBuilder",
     "useKitBuilderQueries",
     "useKitBuilderQuote",
+    "useKitProductParam",
     "useProductPrintAreasV2",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_definidos": [
-    "useKitBuilderQuote"
+    "useKitBuilderQuote",
+    "useKitProductParam"
    ],
    "edges": [
     "crm-db-bridge",
@@ -15251,6 +15260,8 @@
     "contexts",
     "hooks",
     "integrations/supabase",
+    "lib",
+    "lib/external-db",
     "lib/kit-builder"
    ],
    "pacotes_externos": [
@@ -15597,7 +15608,7 @@
    "modulo": "pages/quote-view",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 407,
+   "linhas": 434,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15607,6 +15618,7 @@
     "useAuthAAL",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
+    "useLoadedQuote",
     "useOrganization",
     "useProductPrintAreasV2",
     "useQuoteAccessLog",
@@ -15622,6 +15634,7 @@
     "useUserRoles"
    ],
    "hooks_definidos": [
+    "useLoadedQuote",
     "useQuoteViewData"
    ],
    "edges": [
@@ -16640,6 +16653,7 @@
     "useKitCollaborators",
     "useKitComments",
     "useKitIdentitySuggestion",
+    "useKitProductParam",
     "useKitShare",
     "useKitShareSummary",
     "useKitShareTokens",
@@ -16652,6 +16666,7 @@
     "useLegacyFavoritesMigration",
     "useLinkedOrder",
     "useLivePricePreview",
+    "useLoadedQuote",
     "useLoginAttemptStats",
     "useLoginAttempts",
     "useLogoColorAnalysis",

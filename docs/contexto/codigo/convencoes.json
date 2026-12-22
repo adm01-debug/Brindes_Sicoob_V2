@@ -13,7 +13,7 @@
   "hooks": [
    "src/hooks (328)",
    "src/components (70)",
-   "src/pages (25)"
+   "src/pages (26)"
   ],
   "servicos_logica": [
    "src/lib (197)",
@@ -21,9 +21,9 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1017)",
+   "tests/ (1023)",
    "e2e/ (158)",
-   "outro (67)"
+   "outro (68)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(recuperacao): registra as recuperacoes de dezembro e os vereditos fechados (#1146)",
+   "feat(recuperacao): finaliza os 10 PERDIDO_UTIL abertos do veredito, sem o workflow (#1139 separada) (#1145)",
+   "fix(deps): sobe jsdom para 31.3.0 e fecha CVE high do parse5 no security gate (#1150)",
    "fix(db): contrato de idempotencia volta a esperar 16 indices cobertos (#1144)",
-   "feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#1142)",
-   "feat(crm): CRM nativo substitui o Bitrix24 (PLC-42) (#1138)",
-   "ci: executa os 139 testes Python que nenhum runner rodava (#1128)",
-   "chore(deps)(deps): bump the production-minor-patch group with 37 updates (#1135)"
+   "feat(recuperacao): recupera 5 parciais de front, edge e docs de branches sem merge (PLB-04, FE-030, PLA-T095, FE-140) (#1142)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

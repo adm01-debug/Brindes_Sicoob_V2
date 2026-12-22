@@ -9656,6 +9656,7 @@
     "useKitCollaborators",
     "useKitComments",
     "useKitIdentitySuggestion",
+    "useKitProductParam",
     "useKitShare",
     "useKitShareSummary",
     "useKitShareTokens",
@@ -9710,6 +9711,7 @@
     "useKitCollaborators",
     "useKitComments",
     "useKitIdentitySuggestion",
+    "useKitProductParam",
     "useKitShare",
     "useKitShareSummary",
     "useKitShareTokens",
@@ -9774,7 +9776,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 175
   },
   {
    "protegida": true,
@@ -10237,6 +10239,7 @@
     "useCustomizationPriceV2",
     "useDiscountApproval",
     "useLinkedOrder",
+    "useLoadedQuote",
     "useOrderActions",
     "useOrderDetail",
     "useOrders",
@@ -10622,6 +10625,7 @@
     "useCustomizationPriceV2",
     "useDiscountApproval",
     "useLinkedOrder",
+    "useLoadedQuote",
     "useOrderActions",
     "useOrderDetail",
     "useOrders",

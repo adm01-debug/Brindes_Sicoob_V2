@@ -11067,7 +11067,6 @@
    "src/hooks/useDuplicateKitDetector.ts",
    "src/hooks/useKitAutoSave.ts",
    "src/hooks/useKitBuilder.ts",
-   "src/hooks/useKitBuilderTransformers.ts",
    "src/hooks/useKitUndoRedo.ts",
    "src/hooks/useKitWizardShortcuts.ts",
    "src/hooks/useRBAC.tsx",
@@ -11075,13 +11074,12 @@
    "src/hooks/useTemplateSnapshot.ts",
    "src/hooks/useUnsavedChangesGuard.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/external-db/index.ts",
    "src/lib/kit-builder/index.ts",
    "src/lib/kit-builder/saida-da-tela.ts",
-   "src/lib/logger.ts",
    "src/lib/navigation/dirty-registry.ts",
    "src/lib/utils.ts",
    "src/pages/kit-builder/useKitBuilderQuote.ts",
+   "src/pages/kit-builder/useKitProductParam.ts",
    "src/stores/useConfirmDialogStore.ts",
    "src/utils/kitPdfGenerator.ts"
   ],
@@ -12622,6 +12620,12 @@
    "src/hooks/useKitBuilder.ts",
    "src/integrations/supabase/client.ts",
    "src/pages/kit-builder/kitQuoteRequest.ts"
+  ],
+  "src/pages/kit-builder/useKitProductParam.ts": [
+   "src/hooks/useKitBuilderTransformers.ts",
+   "src/lib/external-db/index.ts",
+   "src/lib/kit-builder/index.ts",
+   "src/lib/logger.ts"
   ],
   "src/pages/magic-up/MagicUpConfigPanel.tsx": [
    "src/components/magic-up/MagicUpBatchGenerationPanel.tsx",
