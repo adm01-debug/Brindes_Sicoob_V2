@@ -103,7 +103,7 @@ try:
     order_id = converted.split('|')[0]
     checks['pedido_criado_do_orcamento'] = converted.endswith('|pending|1349.50') and scalar(
         f"SELECT (source_quote_id IS NOT NULL)::text||'|'||(pricing_formula_version='brl-v1')::text||'|'||"
-        f"(merchandise_amount=1000.00 AND personalization_amount=100.00 AND negotiation_markup_amount=100.00)::text||'|'||"
+        f"(merchandise_amount=1000.00 AND personalization_amount=100.00 AND negotiation_markup_amount=110.00)::text||'|'||"
         f"(discount_amount=60.50 AND shipping_amount=200.00)::text FROM sicoob_orders WHERE id='{order_id}';") == 'true|true|true|true'
     checks['orcamento_marcado_convertido'] = scalar(
         "SELECT status FROM quotes WHERE quote_number='ORC-QA14-0001';") == 'converted'
