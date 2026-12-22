@@ -65,7 +65,8 @@ try:
         sql(APPROVAL.read_text())
         sql(CONVERT.read_text())
     except RuntimeError as failure:
-        raise RuntimeError('migração/snapshot da jornada falhou: ' + str(failure)[:1200])
+        diag = scalar("SELECT q.seller_id||' pa='||COALESCE(q.pa_id::text,'null')||' co='||COALESCE(q.singular_id::text,'null')||' prof='||COALESCE((SELECT count(*) FROM public.profiles p WHERE p.user_id=q.seller_id AND p.is_active AND p.deleted_at IS NULL)::text,'?')||' posto='||COALESCE((SELECT count(*) FROM public.postos_atendimento)::text,'?') FROM public.quotes q WHERE q.quote_number='ORC-QA14-0001';") if True else ''
+        raise RuntimeError('DIAG:' + diag + ' / ' + str(failure)[:1500])
 
     # 1. Leitura pública sem custo/margem; token expirado, recusado e orçamento de outro vendedor ficam fora.
     public = as_anon(f"SELECT public.get_public_quote_approval('{TOKEN}')::text;").stdout.strip()
