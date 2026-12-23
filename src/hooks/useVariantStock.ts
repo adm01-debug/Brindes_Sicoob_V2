@@ -78,7 +78,7 @@ function matchesStockSearch(product: ProductStockSummary, search: string) {
     ));
 }
 
-function filterStockProducts(
+export function filterStockProducts(
   products: ProductStockSummary[],
   filters: StockFilters,
   alertProductIds: Set<string>,
