@@ -79,14 +79,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 73 | FE-140 | P3 | RESOLVIDO | Tendências já abre com dado real por padrão; consultas reais validadas |
 | 74 | PLA-D11 | P1 | BLOQUEADA_EXTERNA | Regras de branch e rastreabilidade de commits |
 | 75 | PLA-D14 | P1 | BLOQUEADA_EXTERNA | Decisões transversais exigidas pela T004, ainda sem registro |
-| 76 | PLA-T001 | P1 | PARCIAL | Manifesto de referência e ambientes |
+| 76 | PLA-T001 | P1 | RESOLVIDO | Manifesto de referência e ambientes |
 | 77 | PLA-T004 | P1 | NAO_INICIADA | Atribuir responsáveis e resolver decisões |
 | 78 | PLA-T005 | P1 | PARCIAL | Homologação segregada e personas de duas cooperativas |
 | 79 | PLA-T006 | P1 | BLOQUEADA_EXTERNA | Acesso administrativo verificável ao banco canônico |
-| 80 | PLA-T007 | P1 | PARCIAL | Inventário de credenciais e configuração pública |
+| 80 | PLA-T007 | P1 | RESOLVIDO | Inventário de credenciais e configuração pública |
 | 81 | PLA-T008 | P1 | NAO_INICIADA | Ensaiar backup e recuperação |
 | 82 | PLA-T009 | P1 | RESOLVIDO | Proveniência das evidências: evidencia.py (PR #598) já implementa as 3 regras |
-| 83 | PLA-T012 | P1 | PARCIAL | Gates honestos e obrigatórios |
+| 83 | PLA-T012 | P1 | RESOLVIDO | Gates honestos e obrigatórios |
 | 84 | PLA-T018 | P1 | PARCIAL | Homologar E2E, visual e desempenho |
 | 85 | PLA-T019 | P1 | IMPLEMENTADO | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
@@ -100,7 +100,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 94 | PLA-T056 | P1 | PARCIAL | Verba na aprovação (servidor e exceção) |
 | 95 | PLA-T058 | P1 | PARCIAL | Catálogo mestre somente leitura (prova de ACL na origem) |
 | 96 | PLA-T080 | P1 | NAO_INICIADA | Homologar arte e documentos no canônico |
-| 97 | PLA-T087 | P1 | PARCIAL | Ciclo financeiro da verba |
+| 97 | PLA-T087 | P1 | RESOLVIDO | Ciclo financeiro da verba |
 | 98 | PLA-T088 | P1 | NAO_INICIADA | Fechamento de competência e conciliação financeira |
 | 99 | PLA-T095 | P1 | PARCIAL | Segurança e privacidade integradas |
 | 100 | PLA-T096 | P1 | NAO_INICIADA | Regressão e compra sintética integral |
@@ -149,7 +149,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 143 | QA-31 | P1 | BLOQUEADA_EXTERNA | CodeQL sem upload ao Code Scanning e vermelho na `main` |
 | 144 | QA-32 | P1 | STUB/MOCK | Dossiê "Enterprise Compliance" com alegações fixas e resultados descartados |
 | 145 | QA-33 | P1 | IMPLEMENTADO | Relatórios de auditoria com métricas fabricadas publicados na URL de produção |
-| 146 | QA-39 | P1 | NAO_INICIADA | Otimização de custo e minutos de Actions não executada (runners voltaram a ser h |
+| 146 | QA-39 | P1 | EM_REVISAO | Orçamento de minutos do Actions documentado e rodada E2E noturna na PR #1184 (runners voltaram a ser h |
 | 147 | QA-40 | P1 | NAO_INICIADA | Pipeline de entrega incompleto (migrations, funções, produção, gate do Vercel) |
 | 148 | QA-44 | P3 | RESOLVIDO | Inventário de runtime expira em 07/11/2026 sem rotina de atualização |
 | 149 | QA-51 | P3 | RESOLVIDO | Simulações PostgreSQL órfãs fora do CI |
@@ -213,7 +213,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 207 | DB-16 | P3 | PARCIAL | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
 | 208 | DB-23 | P2 | RESOLVIDA | edges `send-notification`, `dispatch-notification-queue` e `cleanup-notifications`; web push em `public/sw.js:162` |
 | 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
-| 210 | DB-26 | P2 | NAO_INICIADA | Log de acesso a dados sensíveis (LGPD) |
+| 210 | DB-26 | P2 | EM_REVISAO | Log de acesso a dados sensíveis (LGPD) — trilha de acesso e RPCs na PR #1180 (aguarda liberação: migration) |
 | 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | PARCIAL | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
@@ -649,7 +649,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 643 | PLC-59 | P3 | RESOLVIDO | Rascunho de orçamento: multi-aba e limpeza no logout já resolvidos |
 | 644 | PLC-65 | P3 | PARCIAL | Dados de catálogo incompletos no mapeamento (campos fiscais e materiais) |
 | 645 | QA-07 | P3 | RESOLVIDO | Gate strict ref-warning: setup registrado e job de CI ligado |
-| 646 | QA-19 | P3 | PARCIAL | Regressão E2E com `continue-on-error` e `--pass-with-no-tests` |
+| 646 | QA-19 | P3 | EM_REVISAO | Regressão E2E sem `continue-on-error` e sem `--pass-with-no-tests` — shard vazio falha (PR #1185) |
 | 647 | QA-21 | P3 | ORFA | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
@@ -679,7 +679,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 673 | SIC-048 | P3 | RESOLVIDO | SIC-048 — canal realtime do Kanban de pedidos deixou de ser fixo (RESOLVIDO) |
 | 674 | SIC-049 | P3 | PARCIAL | Documentação do workflow de pedidos desatualizada |
 | 675 | SIC-055 | P3 | PARCIAL | Rascunhos sem controle entre abas e sem escopo cooperativa/PA |
-| 676 | SIC-056 | P3 | NAO_INICIADA | Expiração automática de orçamento |
+| 676 | SIC-056 | P3 | IMPLEMENTADO | Expiração automática de orçamento — `expirar_orcamentos_vencidos()` + cron 05:10 e trava de aprovação vencida (PR #1182) |
 | 677 | SIC-091 | P3 | PARCIAL | Previsão de reposição com margem fixa e sem confiança |
 | 678 | SIC-115 | P3 | RESOLVIDO | Menções em comentários (pedido e orçamento) agora notificam de verdade o citado |
 | 679 | SIC-121 | P3 | PARCIAL | Painel do vendedor sem meta nem crescimento |

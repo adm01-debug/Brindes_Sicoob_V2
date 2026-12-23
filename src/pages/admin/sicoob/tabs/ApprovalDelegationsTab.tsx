@@ -139,7 +139,7 @@ const DelegationTableBody = ({
         <TableCell>
           <Badge variant={status.variant}>{status.label}</Badge>
         </TableCell>
-        <TableCell className="text-right">
+        <TableCell className="sticky right-0 bg-card px-2 text-right">
           {active ? (
             <Button
               variant="ghost"
@@ -365,7 +365,7 @@ export const ApprovalDelegationsTab = () => {
                   <TableHead>Competências</TableHead>
                   <TableHead>Vigência</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Ação</TableHead>
+                  <TableHead className="sticky right-0 bg-card bg-gradient-to-r from-primary/5 to-primary/5 px-2 text-right">Ação</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
