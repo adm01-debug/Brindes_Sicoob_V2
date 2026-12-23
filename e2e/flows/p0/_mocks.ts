@@ -62,6 +62,20 @@ export async function mockCrmBridgeOffline(page: Page) {
   });
 }
 
+/**
+ * Falha da sincronização do orçamento com o CRM nativo.
+ *
+ * O front chama a RPC `sync_quote_to_crm` (`src/services/quoteCrmSync.ts:50`),
+ * não a edge legada `sync-quote-bitrix` (Bitrix24), removida no pivô do CRM
+ * nativo — interceptar aquele nome não intercepta nada hoje.
+ */
+export async function mockCrmSyncFail(page: Page) {
+  return mockRpcFailure(page, "sync_quote_to_crm", 502, undefined, {
+    code: "BAD_GATEWAY",
+    message: "Não foi possível sincronizar este orçamento com o CRM.",
+  });
+}
+
 export async function mockAllEdgeFunctions5xx(page: Page) {
   await page.route(FN_BASE, async route => {
     await route.fulfill({
