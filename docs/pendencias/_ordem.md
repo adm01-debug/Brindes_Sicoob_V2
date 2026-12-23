@@ -39,7 +39,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
 | 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
-| 36 | DOC-02 | P1 | STUB/MOCK | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
+| 36 | DOC-02 | P1 | RESOLVIDA | `useQuoteApproval` gera token em `quote_approval_tokens`; rotas `/approve/:token` e `/proposta/:token` em routes/config/public.ts:45,49 e leitura em QuoteViewedBadge |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
@@ -222,7 +222,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 216 | DOC-03 | P2 | RESOLVIDO | Flow em "modo CRM" (análise do cliente) inalcançável |
 | 217 | DOC-04 | P2 | ORFA | Login social Google |
 | 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
-| 219 | DOC-08 | P2 | STUB/MOCK | Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa |
+| 219 | DOC-08 | P2 | RESOLVIDA | `FreightEstimator.tsx:263` popula `CotacaoTransportadora[]` por CEP, `RealTariffQuotes` lista as reais e sem tarifa a tela avisa |
 | 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
 | 221 | DOC-12 | P3 | RESOLVIDO | BI não mais mostra dados simulados como reais para cliente sem histórico |
 | 222 | DOC-15 | P2 | RESOLVIDA | `MeuPerfilPage.tsx` em `/perfil` e `/seguranca` (`MinhaSegurancaPage.tsx`), no menu do usuario |
@@ -557,7 +557,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 551 | DOC-62 | P3 | DOC_DIVERGENTE | Documentos e memórias referenciados que não existem no repositório |
 | 552 | DOC-63 | P3 | DOC_DIVERGENTE | Edge functions documentadas como ativas, mas desativadas (410/501) |
 | 553 | DOC-64 | P3 | DOC_DIVERGENTE | SECURITY_RUNBOOK: Security Center "somente admins", mas a rota exige `dev` |
-| 554 | EDG-02 | P3 | STUB/MOCK | Respostas determinísticas/fixas quando a IA falha |
+| 554 | EDG-02 | P3 | RESOLVIDA | `ai-recommendations:45` devolve `fallback:true`, `AIRecommendationsPanel.tsx:211` mostra FallbackBanner e :220 troca o titulo para "Notas da selecao" |
 | 555 | EDG-04 | P3 | RESOLVIDO | EDG-04 — generate-mockup-nanobanana já marcada runtime: source-only no manifesto |
 | 556 | EDG-08 | P3 | RESOLVIDO | EDG-08 — endpoints 410 despublicados em 01/12; página morta já removida |
 | 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
