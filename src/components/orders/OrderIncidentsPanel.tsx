@@ -73,6 +73,85 @@ interface OrderIncidentsPanelProps {
   disabled?: boolean;
 }
 
+interface IncidentFormProps {
+  items: Array<{ id: string; product_name?: string | null; quantity?: number | null }>;
+  categoria: IncidentCategory;
+  itemId: string;
+  descricao: string;
+  pendente: boolean;
+  onCategoria: (v: IncidentCategory) => void;
+  onItem: (v: string) => void;
+  onDescricao: (v: string) => void;
+  onCancelar: () => void;
+  onRegistrar: () => void;
+}
+
+function IncidentForm(p: IncidentFormProps) {
+  const descricaoValida = p.descricao.trim().length >= DESCRICAO_MIN;
+  return (
+    <div className="border rounded-lg p-3 space-y-3 bg-muted/30">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-1">
+            <Label className="text-xs">Categoria</Label>
+            <Select value={p.categoria} onValueChange={(v) => p.onCategoria(v as IncidentCategory)}>
+              <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {INCIDENT_CATEGORIES.map((c) => (
+                  <SelectItem key={c} value={c} className="text-xs">{CATEGORIA_LABEL[c]}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1">
+            <Label className="text-xs">Item (opcional)</Label>
+            <Select value={p.itemId || "todos"} onValueChange={(v) => p.onItem(v === "todos" ? "" : v)}>
+              <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="todos" className="text-xs">Pedido inteiro</SelectItem>
+                {p.items.map((it) => (
+                  <SelectItem key={it.id} value={it.id} className="text-xs">
+                    {it.product_name || "Produto"} ({(it.quantity ?? 0)} un)
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div className="space-y-1">
+          <Label className="text-xs">Descrição</Label>
+          <Textarea
+            value={p.descricao}
+            onChange={(e) => p.onDescricao(e.target.value)}
+            maxLength={DESCRICAO_MAX}
+            rows={3}
+            className="text-xs"
+            placeholder="O que chegou errado, faltando ou danificado?"
+          />
+          <p className="text-[10px] text-muted-foreground">
+            {p.descricao.trim().length}/{DESCRICAO_MIN} caracteres mínimos
+          </p>
+        </div>
+
+        <div className="flex justify-end gap-2">
+          <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={p.onCancelar}>
+            Cancelar
+          </Button>
+          <Button
+            size="sm"
+            className="h-7 text-xs"
+            disabled={!descricaoValida || p.pendente}
+            onClick={p.onRegistrar}
+          >
+            {p.pendente && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
+            Registrar
+          </Button>
+        </div>
+      </div>
+
+  );
+}
+
 export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderIncidentsPanelProps) {
   const qc = useQueryClient();
   const [formAberto, setFormAberto] = useState(false);
@@ -100,8 +179,6 @@ export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderInci
     onError: (e: Error) => toast.error("Não foi possível abrir a ocorrência", { description: e.message }),
   });
 
-  const descricaoValida = descricao.trim().length >= DESCRICAO_MIN;
-
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -126,65 +203,18 @@ export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderInci
       </div>
 
       {formAberto && (
-        <div className="border rounded-lg p-3 space-y-3 bg-muted/30">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <Label className="text-xs">Categoria</Label>
-              <Select value={categoria} onValueChange={(v) => setCategoria(v as IncidentCategory)}>
-                <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  {INCIDENT_CATEGORIES.map((c) => (
-                    <SelectItem key={c} value={c} className="text-xs">{CATEGORIA_LABEL[c]}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">Item (opcional)</Label>
-              <Select value={itemId || "todos"} onValueChange={(v) => setItemId(v === "todos" ? "" : v)}>
-                <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="todos" className="text-xs">Pedido inteiro</SelectItem>
-                  {items.map((it) => (
-                    <SelectItem key={it.id} value={it.id} className="text-xs">
-                      {it.product_name || "Produto"} ({(it.quantity ?? 0)} un)
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <Label className="text-xs">Descrição</Label>
-            <Textarea
-              value={descricao}
-              onChange={(e) => setDescricao(e.target.value)}
-              maxLength={DESCRICAO_MAX}
-              rows={3}
-              className="text-xs"
-              placeholder="O que chegou errado, faltando ou danificado?"
-            />
-            <p className="text-[10px] text-muted-foreground">
-              {descricao.trim().length}/{DESCRICAO_MIN} caracteres mínimos
-            </p>
-          </div>
-
-          <div className="flex justify-end gap-2">
-            <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setFormAberto(false)}>
-              Cancelar
-            </Button>
-            <Button
-              size="sm"
-              className="h-7 text-xs"
-              disabled={!descricaoValida || abrir.isPending}
-              onClick={() => abrir.mutate()}
-            >
-              {abrir.isPending && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
-              Registrar
-            </Button>
-          </div>
-        </div>
+        <IncidentForm
+          items={items}
+          categoria={categoria}
+          itemId={itemId}
+          descricao={descricao}
+          pendente={abrir.isPending}
+          onCategoria={setCategoria}
+          onItem={setItemId}
+          onDescricao={setDescricao}
+          onCancelar={() => setFormAberto(false)}
+          onRegistrar={() => abrir.mutate()}
+        />
       )}
 
       {isLoading && (
