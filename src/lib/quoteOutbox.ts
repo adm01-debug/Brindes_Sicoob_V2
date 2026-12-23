@@ -107,10 +107,11 @@ function writeQuoteOutbox(entries: readonly QuoteOutboxEntry[], storage: QuoteOu
  * aparecer na tela em vez de virar fila silenciosa.
  */
 export function isNetworkFailure(error: unknown): boolean {
+  if (error === null || error === undefined) return false;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
   if (error instanceof TypeError) return true;
-  const texto = (error instanceof Error ? error.message : String(error ?? '')).toLowerCase();
-  return /failed to fetch|networkerror|network request failed|load failed|fetch failed|err_internet|offline/.test(texto);
+  const texto = (error instanceof Error ? error.message : String(error)).toLowerCase();
+  return /failed to fetch|networkerror|network request failed|load failed|fetch failed|err_internet|offline|timed out|timeout/.test(texto);
 }
 
 export function enqueueQuoteOutbox(
