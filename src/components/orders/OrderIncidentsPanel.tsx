@@ -152,6 +152,46 @@ function IncidentForm(p: IncidentFormProps) {
   );
 }
 
+function IncidentesHeader({
+  total,
+
+  disabled,
+  onToggle,
+}: {
+  total: number;
+  aberto: boolean;
+  disabled?: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="flex items-center justify-between">
+      <h3 className="font-bold text-sm flex items-center gap-2">
+        <AlertTriangle className="h-4 w-4 text-destructive" />
+        Ocorrências
+        {total > 0 && <Badge variant="secondary" className="text-[10px]">{total}</Badge>}
+      </h3>
+      {!disabled && (
+        <Button size="sm" variant="outline" onClick={onToggle} className="h-7 text-xs">
+          <Plus className="h-3 w-3 mr-1" />
+          Abrir ocorrência
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function IncidentesPlaceholder({ carregando, vazio }: { carregando: boolean; vazio: boolean }) {
+  if (carregando) {
+    return (
+      <div className="py-4 text-center">
+        <Loader2 className="h-4 w-4 animate-spin mx-auto text-primary" />
+      </div>
+    );
+  }
+  if (!vazio) return null;
+  return <p className="text-xs text-muted-foreground">Nenhuma ocorrência registrada neste pedido.</p>;
+}
+
 export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderIncidentsPanelProps) {
   const qc = useQueryClient();
   const [formAberto, setFormAberto] = useState(false);
@@ -181,27 +221,6 @@ export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderInci
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <h3 className="font-bold text-sm flex items-center gap-2">
-          <AlertTriangle className="h-4 w-4 text-destructive" />
-          Ocorrências
-          {ocorrencias && ocorrencias.length > 0 && (
-            <Badge variant="secondary" className="text-[10px]">{ocorrencias.length}</Badge>
-          )}
-        </h3>
-        {!disabled && (
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => setFormAberto((v) => !v)}
-            className="h-7 text-xs"
-          >
-            <Plus className="h-3 w-3 mr-1" />
-            Abrir ocorrência
-          </Button>
-        )}
-      </div>
-
       {formAberto && (
         <IncidentForm
           items={items}
@@ -217,17 +236,17 @@ export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderInci
         />
       )}
 
-      {isLoading && (
-        <div className="py-4 text-center">
-          <Loader2 className="h-4 w-4 animate-spin mx-auto text-primary" />
-        </div>
-      )}
+      <IncidentesHeader
+        total={ocorrencias?.length ?? 0}
+        aberto={formAberto}
+        disabled={disabled}
+        onToggle={() => setFormAberto((v) => !v)}
+      />
 
-      {!isLoading && (ocorrencias?.length ?? 0) === 0 && !formAberto && (
-        <p className="text-xs text-muted-foreground">
-          Nenhuma ocorrência registrada neste pedido.
-        </p>
-      )}
+      <IncidentesPlaceholder
+        carregando={isLoading}
+        vazio={!isLoading && (ocorrencias?.length ?? 0) === 0 && !formAberto}
+      />
 
       <div className="space-y-2">
         {ocorrencias?.map((oc) => (
