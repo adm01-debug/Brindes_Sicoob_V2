@@ -316,7 +316,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: `rg -c "convert_to_order" src/pages/QuoteViewPage.tsx` dá 1 (hoje não acha nada) e, com orçamento aprovado, 1 clique no botão da faixa abre "Converter Orçamento em Pedido?" a 375x812 e a 1366x768; Cancelar fecha sem criar pedido.
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E020 — Destacar a etapa certa na linha do tempo do orçamento
 
