@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2033ff3e2e1665d40d5de71a030ae21fd14997a4",
+  "commit": "1fef76e1f476d43c1a8102b96003984417afd421",
   "branch": "main",
-  "data_commit": "2026-12-23T09:12:58Z",
+  "data_commit": "2026-12-23T06:45:44-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1fef76e",
+    "data": "2026-12-23",
+    "assunto": "chore(inventario): renova contrato da Data API [auto] (#1215)"
+   },
    {
     "sha": "2033ff3",
     "data": "2026-12-23",
@@ -126,11 +131,6 @@
     "sha": "733a4ab",
     "data": "2026-12-22",
     "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)"
-   },
-   {
-    "sha": "fe71c9b",
-    "data": "2026-12-22",
-    "assunto": "docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)"
    }
   ],
   "arquivos_mudados_7d": 437,
@@ -254,16 +254,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 5
    }
   ]
  },
