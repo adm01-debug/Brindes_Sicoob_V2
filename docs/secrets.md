@@ -155,16 +155,8 @@ assinaturas que as referenciem, pois são necessárias para verificar o históri
 ## Como usar isto
 
 1. As linhas marcadas ❌ são bloqueio confirmado — configurar antes de mesclar qualquer PR.
-<<<<<<< HEAD
-2. As linhas marcadas `⚠️ NÃO VERIFICADO` precisam que alguém com acesso ao Supabase
-   Dashboard e às integrações confirme se o secret já existe (nomes diferentes?) ou se está
-   faltando. A marca substituiu o antigo `**preencher**`, que não dizia **por que** estava em
-   aberto — agora cada uma diz o motivo e, quando o código resolve, o valor esperado está
-   descrito (ex.: `GITHUB_FIX_REPO` tem padrão em `github-fix-config/index.ts:13`).
-=======
 2. As linhas "preencher" precisam que alguém com acesso ao Supabase Dashboard e às
    integrações confirme se o secret já existe (nomes diferentes?) ou se está faltando.
->>>>>>> 704839719 (docs(seguranca): inventario de secrets marcado como implementado, com o limite declarado (QA-36))
 3. O `scripts/check-secrets-inventory.mjs` (implementado, rodando em `ci.yml`) compara
    o que as Edge Functions leem (`Deno.env.get`) com a tabela acima e falha o CI se
    aparecer variável nova sem documentação — fecha o ciclo para isso não precisar ser
