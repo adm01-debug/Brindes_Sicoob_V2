@@ -257,8 +257,15 @@ for (const fn of publicadas) {
 // `cleanup-notifications` marcada "source-only" e agendada em
 // 20261218240000_var102 (`23 3 * * 0`).
 const MIGRATIONS_DIR = 'supabase/migrations';
+// O gate também roda em árvores sintéticas de teste, que podem não ter migrations.
+let arquivosDeMigration = [];
+try {
+  arquivosDeMigration = readdirSync(MIGRATIONS_DIR);
+} catch {
+  arquivosDeMigration = [];
+}
 const chamadasPorCron = new Map(); // slug -> [arquivo:linha]
-for (const arquivo of readdirSync(MIGRATIONS_DIR)) {
+for (const arquivo of arquivosDeMigration) {
   if (!arquivo.endsWith('.sql')) continue;
   const caminho = join(MIGRATIONS_DIR, arquivo);
   const src = readFileSync(caminho, 'utf8');
