@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 1340,
+ "total": 1342,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 169,
+  "e2e": 170,
   "pytest": 2,
   "qa": 66,
-  "unit": 1088
+  "unit": 1089
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1040
+   "arquivos": 1041
   },
   {
    "padrao": "e2e/",
-   "arquivos": 159
+   "arquivos": 160
   },
   {
    "padrao": "outro",
@@ -117,6 +117,13 @@
    "linhas": 95,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "e2e/critical-flows/quote-to-order-journey.spec.ts",
+   "tipo": "e2e",
+   "linhas": 77,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "e2e/discount-approval.spec.ts",
@@ -508,7 +515,7 @@
   {
    "arquivo": "e2e/helpers/e2e-resources.ts",
    "tipo": "e2e",
-   "linhas": 177,
+   "linhas": 179,
    "testa": [],
    "casos": 0
   },
@@ -9058,6 +9065,13 @@
    "linhas": 83,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/migrations/plc35-alertas-operacionais.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [],
+   "casos": 9
   },
   {
    "arquivo": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",

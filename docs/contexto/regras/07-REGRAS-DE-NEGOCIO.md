@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56c1071941` · branch `main` · 2026-12-23 07:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `31bd666fe0` · branch `main` · 2026-12-23 07:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6348,7 +6348,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9409 testes em 1101 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9424 testes em 1103 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6618,6 +6618,7 @@ _nenhum item encontrado_
 | `tests/lib/sales/roteiro-de-objecao.test.ts` | 10 | roteiroDeObjecao · prioriza o desconto acima do teto e mostra o excedente · responde ao preço não confirmado com ancoragem de valor · usa a data de entrega como âncora de prazo … |
 | `tests/lib/sicoob/managerNotificationConfigService.test.ts` | 10 | normalizeSlackWebhookUrl · devolve null para vazio, só espaços e nulo · remove espaços em volta de um endereço válido · validateSlackWebhookUrl … |
 | `tests/lib/sicoob/sla-cycle.test.ts` | 10 | getSlaCycleStartedAt · usa o início da escalada atual, sem reaproveitar o ciclo anterior · usa a transição mais recente para aprovação pendente · com o status repetido, usa a transição mais recente — não a primeira da lista … |
+| `tests/migrations/plc35-alertas-operacionais.test.ts` | 10 | PLC-35 alertas operacionais · esta registrada na allowlist do aplicador oficial · expõe apenas service_role, nunca PUBLIC ou anon · fixa search_path nas duas funcoes SECURITY DEFINER … |
 | `tests/migrations/search-analytics-reconciliation.test.ts` | 10 | migration de reconciliação da telemetria de busca · preserva e converte as colunas legadas pelo padrão expand/contract · normaliza inserts legados sem confiar na autoria enviada pelo cliente · mantém RLS canônica e inclui asserts de pós-condição na migration transitória … |
 | `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: impede escrita quando o módulo opcional não está disponível … |
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
@@ -6651,8 +6652,7 @@ _nenhum item encontrado_
 | `tests/components/sicoob/BudgetAuditCard.test.tsx` | 9 | BudgetAuditCard · abre na competência mais recente com verba registrada · mostra a verba registrada e o calculado pelos pedidos · destaca o PA com divergência em vez de marcar como conciliado … |
 | `tests/e2e/infra-banners-prod.test.tsx` | 9 | E2E Infra Banners — Modo PROD (Usuário Não-Dev) · CloudStatusBanner · OCULTA mensagem técnica  · EXIBE mensagem crítica  … |
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
-| `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
-| … +801 linhas — lista completa em `context.json` | | |
+| … +803 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

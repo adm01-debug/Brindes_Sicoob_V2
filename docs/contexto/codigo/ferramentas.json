@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3564)",
-   "Markdown (1032)",
+   "TypeScript (3566)",
+   "Markdown (1035)",
    "SQL (867)",
    "JSON (301)",
    "JavaScript (205)",
@@ -1522,16 +1522,16 @@
    "arquivos_md": 7
   },
   {
+   "pasta": "docs/RUNBOOKS",
+   "arquivos_md": 6
+  },
+  {
    "pasta": "docs/qa",
    "arquivos_md": 6
   },
   {
    "pasta": "docs/auditoria-design",
    "arquivos_md": 4
-  },
-  {
-   "pasta": "docs/RUNBOOKS",
-   "arquivos_md": 3
   },
   {
    "pasta": "docs/architecture",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "56c107194192340007de3a911722e7dda375c968",
+  "sha": "31bd666fe0c6f644ade4a9d6a466fd15eae38a8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 07:18 UTC",
-  "files_total": 6225,
-  "code_files": 4668,
-  "code_lines": 677105
+  "generated_at": "2026-12-23 07:44 UTC",
+  "files_total": 6230,
+  "code_files": 4670,
+  "code_lines": 677284
  },
  "version": "1.3.2",
- "facts_hash": "476149511082a381",
+ "facts_hash": "22231cc2ef237288",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1852,
+   ".ts": 1854,
    ".tsx": 1707,
    ".sql": 867,
    ".mjs": 190,
@@ -75509,8 +75509,8 @@
   },
   {
    "module": "e2e",
-   "files": 159,
-   "lines": 13021,
+   "files": 160,
+   "lines": 13100,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -75587,6 +75587,7 @@
     "e2e/critical-flows/auth.spec.ts",
     "e2e/critical-flows/catalog-navigation.spec.ts",
     "e2e/critical-flows/order-lifecycle.spec.ts",
+    "e2e/critical-flows/quote-to-order-journey.spec.ts",
     "e2e/fixtures/auth.setup.ts",
     "e2e/fixtures/permissions-matrix.ts",
     "e2e/fixtures/selectors.ts",
@@ -75637,8 +75638,7 @@
     "e2e/helpers/cart-public-mock.ts",
     "e2e/helpers/catalog-fixture.ts",
     "e2e/helpers/cleanup-client.ts",
-    "e2e/helpers/crm-company-fixture.ts",
-    "e2e/helpers/e2e-resources.ts"
+    "e2e/helpers/crm-company-fixture.ts"
    ]
   },
   {
@@ -77802,8 +77802,8 @@
   },
   {
    "module": "tests",
-   "files": 1066,
-   "lines": 126691,
+   "files": 1067,
+   "lines": 126791,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -133731,6 +133731,26 @@
     "name": "lista vazia explica o que fazer em vez de ficar em branco"
    },
    {
+    "file": "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    "name": "Jornada: orçamento aprovado vira pedido"
+   },
+   {
+    "file": "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    "name": "1. cria o orçamento e ele aparece na lista"
+   },
+   {
+    "file": "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    "name": "2. abrir o orçamento leva para a página canônica de detalhe"
+   },
+   {
+    "file": "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    "name": "3. a página pública de aprovação não exige login e recusa token inválido"
+   },
+   {
+    "file": "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    "name": "4. a lista de pedidos abre e renderiza"
+   },
+   {
     "file": "e2e/flows/01-auth.spec.ts",
     "name": "Fluxo: Auth"
    },
@@ -161865,6 +161885,46 @@
    {
     "file": "tests/migrations/plb40-escopo-insert-comentario.test.ts",
     "name": "esta na allowlist de aplicacao com o sha256 do arquivo"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "PLC-35 alertas operacionais"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "esta registrada na allowlist do aplicador oficial"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "expõe apenas service_role, nunca PUBLIC ou anon"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "fixa search_path nas duas funcoes SECURITY DEFINER"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "só alerta acima do piso de amostra, para não virar ruído"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "deduplica por incident_key dentro da mesma janela"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "notifica administradores pelo canal canônico workspace_notifications"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "trunca a mensagem de erro do cron em vez de despejar o log inteiro"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "devolve o que encontrou para diagnóstico manual"
+   },
+   {
+    "file": "tests/migrations/plc35-alertas-operacionais.test.ts",
+    "name": "agenda os dois monitores por pg_cron e tolera projeto sem a extensão"
    },
    {
     "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
@@ -200839,6 +200899,7 @@
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
    "tests/migrations/db25-realtime-quote-items.test.ts",
+   "tests/migrations/plc35-alertas-operacionais.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/p0/webhooks-resilience.test.ts",
    "tests/rls/crm-nativo.test.ts",
@@ -216380,6 +216441,27 @@
     "lista vazia explica o que fazer em vez de ficar em branco"
    ]
   },
+  "e2e/critical-flows/quote-to-order-journey.spec.ts": {
+   "path": "e2e/critical-flows/quote-to-order-journey.spec.ts",
+   "lines": 77,
+   "is_test": true,
+   "doc": "QA-14 — jornada transacional: orçamento -> aprovação -> pedido. Os specs existentes param no meio: `quote-create.spec.ts` só confere redirecionamento de rota deslogada, `quote-approval.spec.ts` só testa token inválido e `critical-flows/order-lifecycle.spec.ts` só lê telas mockadas. Nenhum prova que …",
+   "temporal": [
+    ").toBeVisible({ timeout: 15_000 });",
+    "await expect(linha).toBeVisible({ timeout: 15_000 });",
+    "await expect(page).toHaveURL(/\\/orcamentos\\/[0-9a-f-]{36}/, { timeout: 15_000 });",
+    "await expect(page.getByTestId(\"page-title-orcamento-novo\")).toBeVisible({ timeout: 15_000 });",
+    "await expect(page.getByTestId(\"page-title-sicoob-pedidos\")).toBeVisible({ timeout: 15_000 });",
+    "timeout: 15_000,"
+   ],
+   "tests": [
+    "Jornada: orçamento aprovado vira pedido",
+    "1. cria o orçamento e ele aparece na lista",
+    "2. abrir o orçamento leva para a página canônica de detalhe",
+    "3. a página pública de aprovação não exige login e recusa token inválido",
+    "4. a lista de pedidos abre e renderiza"
+   ]
+  },
   "e2e/fixtures/auth.setup.ts": {
    "path": "e2e/fixtures/auth.setup.ts",
    "lines": 114,
@@ -217630,7 +217712,7 @@
   },
   "e2e/helpers/e2e-resources.ts": {
    "path": "e2e/helpers/e2e-resources.ts",
-   "lines": 177,
+   "lines": 179,
    "exports": [
     "function assertE2eName",
     "function fillResourceNameField",
@@ -305409,6 +305491,31 @@
     "esta na allowlist de aplicacao com o sha256 do arquivo"
    ]
   },
+  "tests/migrations/plc35-alertas-operacionais.test.ts": {
+   "path": "tests/migrations/plc35-alertas-operacionais.test.ts",
+   "lines": 100,
+   "is_test": true,
+   "rule_comments": [
+    "Reexecução da migration não pode falhar nem duplicar job."
+   ],
+   "temporal": [
+    "expect(cron).toContain(\"interval '1 hour'\");",
+    "expect(rls).toContain(\"interval '15 minutes'\");"
+   ],
+   "tests": [
+    "PLC-35 alertas operacionais",
+    "esta registrada na allowlist do aplicador oficial",
+    "expõe apenas service_role, nunca PUBLIC ou anon",
+    "fixa search_path nas duas funcoes SECURITY DEFINER",
+    "só alerta acima do piso de amostra, para não virar ruído",
+    "deduplica por incident_key dentro da mesma janela",
+    "notifica administradores pelo canal canônico workspace_notifications",
+    "trunca a mensagem de erro do cron em vez de despejar o log inteiro",
+    "devolve o que encontrou para diagnóstico manual",
+    "agenda os dois monitores por pg_cron e tolera projeto sem a extensão"
+   ],
+   "uses_service_role": true
+  },
   "tests/migrations/save-quote-atomic-preserva-campanha.test.ts": {
    "path": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
    "lines": 90,
@@ -311509,10 +311616,68 @@
   }
  },
  "git": {
-  "sha": "56c107194192340007de3a911722e7dda375c968",
+  "sha": "31bd666fe0c6f644ade4a9d6a466fd15eae38a8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "31bd666",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)",
+    "files": [
+     "e2e/critical-flows/quote-to-order-journey.spec.ts",
+     "e2e/helpers/e2e-resources.ts",
+     "src/components/quotes/ClientPicker.tsx"
+    ]
+   },
+   {
+    "sha": "dce63e0",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "cd95266",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)",
+    "files": [
+     "docs/RUNBOOKS/EDGE_FUNCTION_DEPLOY.md",
+     "docs/RUNBOOKS/MIGRATIONS.md",
+     "docs/RUNBOOKS/RLS_INCIDENT.md"
+    ]
+   },
+   {
+    "sha": "11e247d",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)",
+    "files": [
+     "tests/migrations/plc35-alertas-operacionais.test.ts"
+    ]
+   },
+   {
+    "sha": "31d13e4",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(fe-001): registra a conclusao conferida da ficha (#1206)",
+    "files": [
+     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md"
+    ]
+   },
+   {
+    "sha": "a4f8e34",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(qa02): indice reflete o estado real da frente de testes (#1205)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "56c1071",
     "date": "2026-12-23",
@@ -311788,88 +311953,16 @@
      "docs/pendencias/PLB-10-tributos-inclu-dos-ou-pendentes-na-proposta.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "3b8a2c3",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)",
-    "files": [
-     "docs/pendencias/DOC-58-configura-o-global-de-locale-e-fuso-pt-br-americ.md",
-     "src/lib/locale-config.ts",
-     "src/main.tsx",
-     "tests/lib/locale-config.test.ts"
-    ]
-   },
-   {
-    "sha": "eca83fa",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)",
-    "files": [
-     "docs/pendencias/PLB-09-frete-por-destino-tabela-fixa.md",
-     "src/components/kit-builder/FreightEstimator.tsx",
-     "src/components/kit-builder/KitSummary.tsx",
-     "src/hooks/quote/useQuoteInitialization.ts",
-     "src/pages/KitBuilderPage.tsx",
-     "src/pages/kit-builder/useKitBuilderQuote.ts",
-     "tests/hooks/useQuoteInitialization.freight.test.ts",
-     "tests/lib/freight-quote-to-budget.test.ts",
-     "tests/pages/kit-builder/useKitBuilderQuote.test.ts"
-    ]
-   },
-   {
-    "sha": "d340b7a",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)",
-    "files": [
-     "docs/pendencias/DOC-25-intelig-ncia-de-mercado-limpeza-di-ria-do-cache-.md",
-     "supabase/functions/market-intelligence-insights/index.ts",
-     "tests/edge-functions/market-intelligence-insights-zod.test.ts"
-    ]
-   },
-   {
-    "sha": "22f0363",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)",
-    "files": [
-     "docs/pendencias/DB-44-sincroniza-o-de-cadastros-externos-2-de-3-fontes.md",
-     "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md"
-    ]
-   },
-   {
-    "sha": "197f072",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)",
-    "files": [
-     "docs/pendencias/FE-011-contadores-de-pend-ncia-da-sidebar-nunca-aparece.md",
-     "src/components/layout/SidebarReorganized.tsx",
-     "tests/components/layout/SidebarReorganized.behavior.test.ts"
-    ]
-   },
-   {
-    "sha": "916e38c",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)",
-    "files": [
-     "docs/pendencias/PLB-31-pdf-da-proposta-vers-o-mostra-o-status-e-selo-de.md",
-     "src/components/pdf/ProposalHtmlTemplate.tsx",
-     "src/components/pdf/proposal/ProposalFooter.tsx",
-     "src/components/quotes/PdfGenerationDialog.tsx",
-     "src/pages/QuoteViewPage.tsx",
-     "src/pages/quote-view/useQuoteViewData.ts",
-     "tests/pdf/plb31-rodape-verificacao.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
     7
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    3
    ],
    [
     "tests/lib/telemetry-logic.test.ts",
@@ -311888,20 +311981,44 @@
     2
    ],
    [
-    "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    2
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
     2
    ],
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    1
+   ],
+   [
+    "e2e/helpers/e2e-resources.ts",
+    1
+   ],
+   [
+    "src/components/quotes/ClientPicker.tsx",
+    1
+   ],
+   [
+    "docs/RUNBOOKS/EDGE_FUNCTION_DEPLOY.md",
+    1
+   ],
+   [
+    "docs/RUNBOOKS/MIGRATIONS.md",
+    1
+   ],
+   [
+    "docs/RUNBOOKS/RLS_INCIDENT.md",
+    1
+   ],
+   [
+    "tests/migrations/plc35-alertas-operacionais.test.ts",
+    1
+   ],
+   [
+    "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
+    1
    ],
    [
     "docs/auditoria-design/AUDITORIA.md",
@@ -311917,34 +312034,6 @@
    ],
    [
     "docs/auditoria-design/PLANO-150.md",
-    1
-   ],
-   [
-    "docs/pendencias/QA-02-cerca-de-40-arquivos-e-1-150-casos-de-teste-taut.md",
-    1
-   ],
-   [
-    "src/hooks/useProductMatch.ts",
-    1
-   ],
-   [
-    "src/lib/product-match.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai-usage-pricing.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai-usage.ts",
-    1
-   ],
-   [
-    "tests/ai-usage.test.ts",
-    1
-   ],
-   [
-    "tests/edge-functions/parseAiResponse.test.ts",
     1
    ]
   ]

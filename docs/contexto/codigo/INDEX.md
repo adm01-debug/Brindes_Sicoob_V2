@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56c107194192340007de3a911722e7dda375c968` (2026-12-23T04:16:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `31bd666fe0c6f644ade4a9d6a466fd15eae38a8f` (2026-12-23T04:43:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3564), Markdown (1032), SQL (867), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
+- linguagens: TypeScript (3566), Markdown (1035), SQL (867), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6222 |
-| arquivos_codigo | 3853 |
-| linhas_codigo | 592977 |
+| arquivos_total | 6227 |
+| arquivos_codigo | 3855 |
+| linhas_codigo | 593156 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 321 |
 | migrations | 753 |
 | cron_jobs | 58 |
-| testes | 1340 |
+| testes | 1342 |
 | workflows | 23 |
 | scripts | 136 |
-| docs_md | 1032 |
+| docs_md | 1035 |
 
 ## Onde ficam as coisas
 - telas: src/pages (148)
 - componentes: src/components (1065), src/pages (180), src/contexts (10)
 - hooks: src/hooks (329), src/components (70), src/pages (26)
 - servicos_logica: src/lib (200), src/services (40), src/utils (34)
-- testes: tests/ (1040), e2e/ (159), outro (75)
+- testes: tests/ (1041), e2e/ (160), outro (75)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -541,20 +541,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44979 nós · 76406 arestas · 3117 comunidades · grafo do commit `56c10719`
-- comunidades maiores: ref_lib (670), react (500), schema-baseline.sql (478), ref_components (422), @tanstack/react-query (404), lucide-react (370), ref_node_fs (313), ref_integrations (285), ref_pages (245), ref_contexts (240), react-router-dom (236), ref_node_assert (211)
+- 45010 nós · 76448 arestas · 3103 comunidades · grafo do commit `31bd666f`
+- comunidades maiores: ref_lib (857), ref_integrations (602), ref_components (574), schema-baseline.sql (478), react (475), lucide-react (358), ref_node_fs (294), getCorsHeaders (267), ref_pages (256), framer-motion (240), react-router-dom (229), date-fns (217)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
-- scripts/db/apply-sicoob-migrations.mjs (33)
+- scripts/db/apply-sicoob-migrations.mjs (31)
 - scripts/automation.config.json (23)
 - docs/pendencias/_ordem.md (21)
+- docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (12)
 - package.json (12)
 - src/integrations/supabase/types.ts (11)
 - docs/RECUPERACAO/README.md (10)
-- docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (10)
 - src/pages/QuoteViewPage.tsx (10)
 - .github/workflows/sicoob-ci.yml (9)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (9)
@@ -790,10 +790,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (164 linhas)
-- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/adr (11), docs/pesquisa (11), docs/audits (10), docs/agentes (7), docs/qa (6), docs/auditoria-design (4), docs/RUNBOOKS (3), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/adr (11), docs/pesquisa (11), docs/audits (10), docs/agentes (7), docs/RUNBOOKS (6), docs/qa (6), docs/auditoria-design (4), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `31bd666` test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)
+- 2026-12-23 `dce63e0` docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)
+- 2026-12-23 `cd95266` docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)
+- 2026-12-23 `11e247d` test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)
+- 2026-12-23 `31d13e4` docs(fe-001): registra a conclusao conferida da ficha (#1206)
+- 2026-12-23 `a4f8e34` docs(qa02): indice reflete o estado real da frente de testes (#1205)
 - 2026-12-23 `56c1071` fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)
 - 2026-12-23 `8c1f87b` docs(design): auditoria de refinamento e plano de 150 etapas (#1207)
 - 2026-12-23 `44fcf60` fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)
@@ -803,12 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `f649cdd` docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)
 - 2026-12-23 `e6bed20` chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)
 - 2026-12-23 `cda411d` fix(fe061): semeia price_at_save para o alerta de queda de preco existir (#1189)
-- 2026-12-23 `9e014a8` docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)
-- 2026-12-23 `d614588` docs(fe061): ficha corrigida -- o alerta nunca disparava (#1190)
-- 2026-12-23 `234d545` chore(docs): fichas EDG-29 e EDG-27 refletem o estado real (#1195)
-- 2026-12-22 `ca36a58` chore(docs): fichas acompanham SIC-056, DB-26, PLC-35, QA-19 e QA-39 (#1186)
-- 2026-12-23 `ce917dc` feat(orcamento): SIC-056 expiracao automatica e trava de aprovacao vencida (#1182)
-- 2026-12-22 `d85f6a1` feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

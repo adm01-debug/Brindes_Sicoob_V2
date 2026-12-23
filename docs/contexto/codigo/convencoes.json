@@ -21,8 +21,8 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1040)",
-   "e2e/ (159)",
+   "tests/ (1041)",
+   "e2e/ (160)",
    "outro (75)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)",
-   "docs(design): auditoria de refinamento e plano de 150 etapas (#1207)",
-   "fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)",
-   "fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)",
-   "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)"
+   "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)",
+   "docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)",
+   "docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)",
+   "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)",
+   "docs(fe-001): registra a conclusao conferida da ficha (#1206)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

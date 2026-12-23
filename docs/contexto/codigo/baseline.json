@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56c107194192340007de3a911722e7dda375c968",
+  "commit": "31bd666fe0c6f644ade4a9d6a466fd15eae38a8f",
   "branch": "main",
-  "data_commit": "2026-12-23T04:16:18-03:00",
+  "data_commit": "2026-12-23T04:43:51-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "31bd666",
+    "data": "2026-12-23",
+    "assunto": "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)"
+   },
+   {
+    "sha": "dce63e0",
+    "data": "2026-12-23",
+    "assunto": "docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)"
+   },
+   {
+    "sha": "cd95266",
+    "data": "2026-12-23",
+    "assunto": "docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)"
+   },
+   {
+    "sha": "11e247d",
+    "data": "2026-12-23",
+    "assunto": "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)"
+   },
+   {
+    "sha": "31d13e4",
+    "data": "2026-12-23",
+    "assunto": "docs(fe-001): registra a conclusao conferida da ficha (#1206)"
+   },
+   {
+    "sha": "a4f8e34",
+    "data": "2026-12-23",
+    "assunto": "docs(qa02): indice reflete o estado real da frente de testes (#1205)"
+   },
    {
     "sha": "56c1071",
     "data": "2026-12-23",
@@ -101,39 +131,9 @@
     "sha": "85c96d6",
     "data": "2026-12-22",
     "assunto": "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)"
-   },
-   {
-    "sha": "dbd0fad",
-    "data": "2026-12-22",
-    "assunto": "docs(pendencias): 8 fichas marcadas NAO_INICIADA já estão implementadas e integradas (#1178)"
-   },
-   {
-    "sha": "2dc1c20",
-    "data": "2026-12-22",
-    "assunto": "fix(db): resgata PLC-43 (remove colunas bitrix de quotes) com o guard vigente no simulador (#1151)"
-   },
-   {
-    "sha": "5752897",
-    "data": "2026-12-22",
-    "assunto": "feat(qa14): prova em banco a jornada orçamento → aprovação → pedido (#1176)"
-   },
-   {
-    "sha": "f607b8a",
-    "data": "2026-12-22",
-    "assunto": "fix(qa33): snapshot de CI sai do bundle publico (#1175)"
-   },
-   {
-    "sha": "3e19af6",
-    "data": "2026-12-22",
-    "assunto": "docs: gate e2e obrigatorio na main + PLB-10 fechada (14 checks) (#1173)"
-   },
-   {
-    "sha": "3b8a2c3",
-    "data": "2026-12-22",
-    "assunto": "chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)"
    }
   ],
-  "arquivos_mudados_7d": 428,
+  "arquivos_mudados_7d": 435,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 91
+    "mudancas": 92
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -192,7 +192,7 @@
     "mudancas": 36
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "pasta": "src/components/common",
     "mudancas": 33
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 31
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -212,6 +212,10 @@
    {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 21
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -223,10 +227,6 @@
    },
    {
     "arquivo": "docs/RECUPERACAO/README.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     "mudancas": 10
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 4
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 6222,
-  "arquivos_codigo": 3853,
-  "linhas_codigo": 592977,
+  "arquivos_total": 6227,
+  "arquivos_codigo": 3855,
+  "linhas_codigo": 593156,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 321,
   "migrations": 753,
   "cron_jobs": 58,
-  "testes": 1340,
+  "testes": 1342,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1032
+  "docs_md": 1035
  },
  "por_pasta": {
   "docs/execucao": {
@@ -375,8 +375,8 @@
    "linhas": 161
   },
   "e2e/critical-flows": {
-   "arquivos": 3,
-   "linhas": 136
+   "arquivos": 4,
+   "linhas": 213
   },
   "e2e/discount-approval.spec.ts": {
    "arquivos": 1,
@@ -404,7 +404,7 @@
   },
   "e2e/helpers": {
    "arquivos": 12,
-   "linhas": 2446
+   "linhas": 2448
   },
   "e2e/login.spec.ts": {
    "arquivos": 1,
@@ -1007,8 +1007,8 @@
    "linhas": 41
   },
   "tests/migrations": {
-   "arquivos": 9,
-   "linhas": 774
+   "arquivos": 10,
+   "linhas": 874
   },
   "tests/observability": {
    "arquivos": 1,
