@@ -203,7 +203,7 @@ CREATE TABLE public.crm_deals (
   company_id text CHECK (company_id IS NULL OR length(btrim(company_id)) BETWEEN 1 AND 120),
   company_name text,
   value numeric NOT NULL DEFAULT 0 CHECK (value >= 0),
-  currency text NOT NULL DEFAULT 'BRL' CHECK (currency ~ '^[A-Z]{3}$'),
+  currency text NOT NULL DEFAULT 'BRL' CHECK (currency ~ '^[A-Z]{{3}}$'),
   stage text NOT NULL DEFAULT 'novo'
     CHECK (stage IN ('novo', 'em_negociacao', 'proposta_enviada', 'ganho', 'perdido')),
   close_date date,
@@ -276,7 +276,12 @@ try:
     checks["plc66_aplica"] = True
 
     # 2. as 5 primeiras chamadas passam e criam/atualizam o negocio
-    resultados = [sync_once() for _ in range(5)]
+    # Cada reenvio so entra na trilha quando a foto (snapshot) do orcamento muda;
+    # reenviar o mesmo estado nao conta. Por isso o valor muda a cada chamada.
+    resultados = []
+    for i in range(5):
+        sql(f"UPDATE public.quotes SET total = {1000 + i}, updated_at = now() WHERE id = '{QUOTE}'::uuid;")
+        resultados.append(sync_once())
     checks["cinco_primeiras_passam"] = all(ok for ok, _ in resultados)
     checks["negocio_criado"] = sql(
         f"SELECT count(*) FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;"
@@ -287,6 +292,37 @@ try:
               AND action = 'crm_sync_success'
               AND metadata ->> 'channel' = 'crm_nativo';"""
     ).stdout.strip() == "5"
+
+    print("DEBUG trilha:", sql(
+        f"""SELECT action || '|' || COALESCE(metadata ->> 'channel', '-') FROM public.quote_history
+            WHERE quote_id = '{QUOTE}'::uuid;"""
+    ).stdout.strip().splitlines())
+
+    n, msg = sync_once()
+    print("DEBUG sync6:", n, msg.splitlines()[:2])
+    print("DEBUG count:", sql(f"SELECT count(*) FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid;").stdout.strip())
+    print("DEBUG deal:", sql(
+        f"SELECT value::text || '|' || (products::text) FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;"
+    ).stdout.strip())
+    print("DEBUG produto:", sql(
+        f"""SELECT jsonb_typeof(v.products), count(*) FROM public.crm_deals v
+            WHERE quote_id = '{QUOTE}'::uuid GROUP BY 1;"""
+    ).stdout.strip())
+
+    print("DEBUG diff:", sql(f"""
+      SELECT string_agg(k, ',') FROM (
+        SELECT 'title' k FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.title IS DISTINCT FROM ('Orcamento ' || (SELECT quote_number FROM public.quotes WHERE id = '{QUOTE}'::uuid) || ' - Cliente Teste')
+        UNION ALL SELECT 'value' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.value IS DISTINCT FROM (SELECT total FROM public.quotes WHERE id = '{QUOTE}'::uuid)
+        UNION ALL SELECT 'company' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.company_name IS DISTINCT FROM NULL
+        UNION ALL SELECT 'products' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.products IS DISTINCT FROM '[]'::jsonb
+        UNION ALL SELECT 'freight' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.freight IS DISTINCT FROM NULL
+        UNION ALL SELECT 'email' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.seller_email IS DISTINCT FROM 'vendedor@teste.local'
+        UNION ALL SELECT 'color' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.seller_color IS DISTINCT FROM NULL
+      ) x;"""
+    ).stdout.strip())
+
+    for linha in sql(f"SELECT coalesce(description,'-'), created_at::text, metadata::text FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid ORDER BY created_at;").stdout.strip().splitlines():
+        print("DEBUG hist:", linha)
 
     # 3. a sexta e barrada
     sexta_ok, sexta_msg = sync_once()
@@ -305,6 +341,7 @@ try:
     sql(f"""UPDATE public.quote_history
               SET created_at = now() - interval '61 seconds'
             WHERE quote_id = '{QUOTE}'::uuid;""")
+    sql(f"UPDATE public.quotes SET total = 2000, updated_at = now() WHERE id = '{QUOTE}'::uuid;")
     setima_ok, setima_msg = sync_once()
     checks["reabre_depois_de_60s"] = setima_ok
 
