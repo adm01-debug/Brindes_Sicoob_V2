@@ -12,8 +12,8 @@ interface QuoteSummaryProps {
   discountType: 'percent' | 'amount';
   shippingCost: number;
   total: number;
-  profit?: number;
-  marginPercent?: number;
+  profit?: number | null;
+  marginPercent?: number | null;
   paymentTerms?: string;
   deliveryTime?: string;
   validUntil?: string;
@@ -29,7 +29,7 @@ function marginColor(margin: number, bar = false): string {
   return bar ? 'bg-destructive' : 'bg-destructive/10 text-destructive';
 }
 
-function Profitability({ margin, profit }: { margin: number; profit: number | undefined }) {
+function Profitability({ margin, profit }: { margin: number; profit: number | null | undefined }) {
   return <div className="mt-4 pt-3 border-t border-border/50"><div className="flex items-center justify-between mb-2">
     <div className="flex items-center gap-1.5"><span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">Rentabilidade Real</span>
       <TooltipProvider><Tooltip><TooltipTrigger asChild><Info className="h-3 w-3 text-muted-foreground cursor-help" /></TooltipTrigger>
@@ -43,7 +43,15 @@ function Profitability({ margin, profit }: { margin: number; profit: number | un
       style={{ width: `${Math.max(0, Math.min(margin, 100))}%` }} /><div className="absolute left-[20%] top-0 bottom-0 w-0.5 bg-foreground/20 z-10" /></div>
     <div className="flex justify-between text-[9px] text-muted-foreground font-medium"><span>Crítico</span><span className="text-foreground/40 font-bold">Meta 20%</span><span>Excelente</span></div>
     <div className="mt-2.5 flex items-center justify-between text-[11px]"><span className="text-muted-foreground">Lucro Bruto:</span>
-      <span className="font-bold text-foreground tabular-nums">{profit === undefined ? '' : formatCurrency(profit)}</span></div>
+      <span className="font-bold text-foreground tabular-nums">{profit == null ? '—' : formatCurrency(profit)}</span></div>
+  </div>;
+}
+
+/** Custo do item não cadastrado: a margem não é estimada, é exibida como desconhecida. */
+function CustoDesconhecido() {
+  return <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between">
+    <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">Rentabilidade Real</span>
+    <span className="text-[10px] font-bold text-muted-foreground" title="Custo do produto não cadastrado">— sem custo cadastrado</span>
   </div>;
 }
 
@@ -102,7 +110,9 @@ export function QuoteSummary(props: QuoteSummaryProps) {
             </span>
           </div>
 
-          {isInternal && typeof marginPercent === "number" && Number.isFinite(marginPercent) && <Profitability margin={marginPercent} profit={profit} />}
+          {isInternal && marginPercent !== undefined && (typeof marginPercent === "number" && Number.isFinite(marginPercent)
+            ? <Profitability margin={marginPercent} profit={profit} />
+            : <CustoDesconhecido />)}
         </div>
 
         {/* Condições Rápidas */}

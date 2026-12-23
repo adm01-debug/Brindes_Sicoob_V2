@@ -16,14 +16,22 @@ export const calculateItemPersonalizationCost = (item: QuoteItem) => {
   }, 0);
 };
 
+const itemQuantity = (item: QuoteItem) => Math.max(0, item.quantity || 0);
+const roundCents = (value: number) => Math.round(value * 100) / 100;
+
 export const calculateItemTotal = (item: QuoteItem) => {
-  return item.quantity * item.unit_price + calculateItemPersonalizationTotal(item);
+  return itemQuantity(item) * item.unit_price + calculateItemPersonalizationTotal(item);
 };
 
+/** Custo conhecido do item: sem `unit_cost` cadastrado o custo do produto é zero, nunca estimado. */
 export const calculateItemCost = (item: QuoteItem) => {
-  const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo
+  const productCost = (item.unit_cost || 0) * itemQuantity(item);
   return productCost + calculateItemPersonalizationCost(item);
 };
+
+/** Só há margem a exibir quando todo item tem custo real cadastrado. */
+export const quoteHasKnownCost = (items: QuoteItem[]) =>
+  items.length > 0 && items.every((item) => (item.unit_cost || 0) > 0);
 
 interface QuoteTotalsInput {
   items: QuoteItem[];
@@ -42,30 +50,35 @@ export const calculateQuoteTotals = ({
   shippingCost = 0,
   shippingType = "cif",
 }: QuoteTotalsInput) => {
-  const realSubtotal = items.reduce((sum, item) => sum + calculateItemTotal(item), 0);
-  const totalCost = items.reduce((sum, item) => sum + calculateItemCost(item), 0);
-  
+  const realSubtotal = roundCents(items.reduce((sum, item) => sum + calculateItemTotal(item), 0));
+  const totalCost = roundCents(items.reduce((sum, item) => sum + calculateItemCost(item), 0));
+  const hasCost = quoteHasKnownCost(items);
+
   const markup = Math.min(50, Math.max(0, negotiationMarkup || 0));
-  
-  const subtotal = markup > 0 
-    ? Math.round(realSubtotal * (1 + markup / 100) * 100) / 100 
-    : realSubtotal;
 
-  const discountAmount = discountType === "percent" 
-    ? subtotal * (discountValue / 100) 
-    : discountValue;
+  const subtotal = markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal;
 
-  const shippingValue = (shippingType === "fob" || shippingType === "fob_pre") ? shippingCost : 0;
-  const total = Math.max(0, subtotal - discountAmount + shippingValue);
+  // Mesmos limites de `save_quote_atomic`: desconto nunca negativo, percentual
+  // em 0..100 e desconto em reais nunca maior que o subtotal.
+  const requestedDiscount = Math.max(0, discountValue || 0);
+  const discountAmount = roundCents(
+    discountType === "percent"
+      ? subtotal * (Math.min(100, requestedDiscount) / 100)
+      : Math.min(requestedDiscount, subtotal),
+  );
+
+  const shippingValue = (shippingType === "fob" || shippingType === "fob_pre") ? Math.max(0, shippingCost) : 0;
+  const total = roundCents(Math.max(0, subtotal - discountAmount + shippingValue));
 
   // Desconto REAL (sobre subtotal real) — usado para alçada
   const realDiscountPercent = realSubtotal <= 0 
     ? 0 
     : Math.round(((realSubtotal - (subtotal - discountAmount)) / realSubtotal) * 10000) / 100;
 
-  // Margem (Lucro / Total)
-  const profit = total - totalCost;
-  const marginPercent = total > 0 ? (profit / total) * 100 : 0;
+  // Margem (Lucro / Total): sem custo cadastrado não há margem — devolve null
+  // em vez dos 30% que o antigo custo estimado de 70% do preço fabricava.
+  const profit = hasCost ? roundCents(total - totalCost) : null;
+  const marginPercent = profit !== null && total > 0 ? (profit / total) * 100 : null;
 
   return {
     realSubtotal,
@@ -75,6 +88,7 @@ export const calculateQuoteTotals = ({
     total,
     realDiscountPercent,
     totalCost,
+    hasCost,
     profit,
     marginPercent
   };
