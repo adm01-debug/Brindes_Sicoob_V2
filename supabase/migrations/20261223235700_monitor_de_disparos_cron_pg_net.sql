@@ -15,7 +15,8 @@
 --     (20260922225500) -- uma linha por disparo, resultado materializado de
 --     `net._http_response`;
 --   * correlacao a prova de request_id reciclado pelo pg_net
---     (20261015102000) -- `DISTINCT ON (r.id)` com `r.created >= d.requested_at`;
+--     (20261015102000, com a tolerancia de relogio de 20261127153000) --
+--     `DISTINCT ON (r.id)` com `r.created >= d.requested_at - interval '5 seconds'`;
 --   * alerta por `workspace_notifications` com dedupe por
 --     `metadata->>'incident_key'` (20261207260000, EDG-45).
 --
@@ -91,9 +92,15 @@ DECLARE
   v_alerta_criado integer := 0;
   v_total_alertas integer := 0;
 BEGIN
-  -- `r.created >= d.requested_at` + `DISTINCT ON (r.id)` evitam atribuir a
-  -- resposta ao disparo errado quando o pg_net recicla request_id
-  -- (20261015102000).
+  -- `DISTINCT ON (r.id)` + janela de tempo evitam atribuir a resposta ao
+  -- disparo errado quando o pg_net recicla request_id (20261015102000).
+  -- A janela aceita resposta ate 5 s ANTES do disparo porque o relogio de
+  -- `net._http_response.created` tem skew em relacao a `requested_at` e grava
+  -- a resposta alguns ms antes em ~0,5% dos casos: o `>=` cru descartava
+  -- resposta valida e virava timeout falso (medido em producao e corrigido em
+  -- 20261127153000 para `monitor_sicoob_approval_worker`). O despacho mais
+  -- proximo esta a 2 min (cron `*/2`), entao a janela de 5 s nao alcanca o
+  -- disparo anterior.
   WITH respostas AS (
     SELECT DISTINCT ON (r.id)
       d.id AS run_id,
@@ -106,8 +113,8 @@ BEGIN
     JOIN public.cron_dispatch_runs d
       ON d.request_id = r.id
      AND d.state = 'queued'
-     AND r.created >= d.requested_at
-    ORDER BY r.id, d.requested_at DESC, r.created ASC, d.id DESC
+     AND r.created >= d.requested_at - interval '5 seconds'
+    ORDER BY r.id, d.requested_at DESC, d.id DESC
   )
   UPDATE public.cron_dispatch_runs d
      SET state = CASE
@@ -127,8 +134,9 @@ BEGIN
     FROM respostas resp
    WHERE d.id = resp.run_id;
 
-  -- Sem resposta do pg_net depois de 5 minutos (o maior timeout em uso e de
-  -- 120s), a chamada nunca foi coletada: conta como falha, nunca como verde.
+  -- Sem resposta do pg_net depois de 5 minutos (o maior timeout dos dois
+  -- despachos registrados aqui e de 60s), a chamada nunca foi coletada: conta
+  -- como falha, nunca como verde.
   UPDATE public.cron_dispatch_runs
      SET state = 'timed_out',
          error_message = 'sem_resposta_do_pg_net',
@@ -291,8 +299,14 @@ BEGIN
 END;
 $function$;
 
--- A coleta roda nos minutos 3, 8, 13... para nao competir com os despachos
--- (*/2 e */10, todos no minuto cheio) e dar folga maior que o timeout de 120s.
+-- A coleta roda nos minutos 3, 9, 15... 57 (`3-57/6`): todos impares, entao
+-- nunca caem junto com `inbound-webhook-processor` (`*/2`, 20261212030000:229)
+-- nem com `sicoob-error-monitor` (`*/10`, 20261206233000:63), que so rodam em
+-- minuto par. O passo anterior (`3-59/5`) dizia o mesmo mas batia nos minutos
+-- 8, 18, 28, 38, 48 e 58. O intervalo de 6 min tambem da folga sobre o maior
+-- timeout em uso aqui (60s em dispatch_error_monitor) sem antecipar o corte de
+-- 5 min: a coleta roda antes da varredura de timeout na mesma chamada, entao
+-- disparo com resposta e fechado como resposta, nunca como timeout.
 DO $desagenda$
 BEGIN
   PERFORM cron.unschedule(jobid)
@@ -303,7 +317,7 @@ $desagenda$;
 
 SELECT cron.schedule(
   'sicoob-cron-dispatch-collect',
-  '3-59/5 * * * *',
+  '3-57/6 * * * *',
   $cron$SELECT public.collect_cron_dispatch_results();$cron$
 );
 

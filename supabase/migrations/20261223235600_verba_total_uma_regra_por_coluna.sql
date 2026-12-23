@@ -3,26 +3,61 @@
 -- `check_verba_total_positive CHECK (verba_total > 0)` (20260502145450) e
 -- `check_positive_verba_total CHECK (verba_total >= 0)` (20260502152103, sete
 -- minutos depois) -- mais os checks auto-nomeados `*_verba_total_check (>= 0)`.
--- A regra efetiva era a mais forte (`> 0`), entao:
---   * `verba_total numeric(14,2) DEFAULT 0 NOT NULL` tinha um default que a
---     propria tabela recusava;
---   * a tela de verbas chama `salvar_verba_pa` com
---     `p_verba_total: newBudget.verba_total ?? 0`
---     (`src/pages/admin/sicoob/tabs/BudgetsTab.tsx:428`) e o gestor recebia o
---     erro cru do Postgres ao definir uma competencia com verba zerada.
+-- A regra efetiva era a mais forte (`> 0`), entao `verba_total numeric(14,2)
+-- DEFAULT 0 NOT NULL` tinha um default que a propria tabela recusava.
+--
+-- ONDE O ERRO APARECE (medido no codigo, nao suposto)
+--   * `/admin/verbas` (`src/routes/config/admin.ts:87`): o formulario nasce com
+--     `verba_total: 0` (`src/pages/admin/AdminVerbasPage.tsx:54`), o campo e um
+--     `<input type="number">` solto (`:595`) e `handleSave` (`:169-193`) chama
+--     `salvar_verba_pa` com `formData.verba_total ?? 0` (`:179`) SEM nenhuma
+--     guarda contra zero. Salvar com o campo em branco/zerado bate no CHECK e o
+--     `catch` (`:190-192`) devolve so `toast.error("Erro ao salvar verba")` --
+--     o gestor ve uma falha sem motivo, nao o motivo cru.
+--   * CORRECAO DO QUE ESTA PR AFIRMAVA ANTES: `BudgetsTab.tsx:428` NAO produz
+--     esse erro. O submit da mesma tela recusa antes, no cliente, com mensagem
+--     propria -- `if (amount <= 0) setValidationError("O valor da verba deve
+--     ser maior que zero")` (`src/pages/admin/sicoob/tabs/BudgetsTab.tsx:
+--     501-504`). O `?? 0` da linha 428 e so fallback de tipo, inalcancavel ali.
 --
 -- Regra adotada: **verba_total >= 0**. Evidencia no repositorio:
---   1. o DEFAULT da coluna e 0 em ambas as tabelas (schema-baseline.sql:13679 e
---      :24499) -- um default que viola o proprio CHECK e erro, nao regra;
+--   1. o DEFAULT da coluna e 0 em ambas as tabelas (schema-baseline.sql:13682 e
+--      :24490) -- um default que viola o proprio CHECK e erro, nao regra;
 --   2. a migration de 20260502152103 (7 min depois da que criou o `> 0`) grava
 --      `>= 0` explicitamente para `pa_budgets`, isto e, a intencao mais recente;
 --   3. os checks auto-nomeados `pa_budgets_verba_total_check` e
---      `cooperativa_budgets_verba_total_check` tambem sao `>= 0`;
---   4. `salvar_verba_pa` (20261207390000:138-186) repassa o valor sem nenhuma
---      guarda contra zero, e a UI manda zero por default.
--- Competencia com verba zerada e estado legitimo do negocio (PA sem verba no
--- mes); quem bloqueia gasto e o saldo livre
--- `planejado - reservado - comprometido - consumido`, nao o CHECK.
+--      `cooperativa_budgets_verba_total_check` tambem sao `>= 0`.
+--
+-- QUEM DE FATO BLOQUEIA GASTO ACIMA DA VERBA (medido no schema-baseline)
+--   * `public.pa_budget_apply_state()` -- schema-baseline.sql:13821-13833:
+--     `v_pendente := verba_planejada - verba_reservada - verba_comprometida
+--      - verba_consumida + <posicao atual>` e, se o pedido nao cabe,
+--     `RAISE EXCEPTION 'Saldo insuficiente na competencia %/%'`. E este o
+--     bloqueio real, e ele le `verba_planejada`.
+--   * `verba_planejada` e `verba_total` sao a MESMA grandeza: o gatilho
+--     `trg_sync_pa_budget_planejada` (schema-baseline.sql:38639, funcao
+--     `tg_sync_pa_budget_planejada` :21926-21945) espelha uma na outra em todo
+--     INSERT/UPDATE, terminando em `NEW.verba_total := NEW.verba_planejada`.
+--     Verba zero => saldo livre zero => nenhum pedido entra no ciclo.
+--   * `check_order_constraints_trigger()` (schema-baseline.sql:3211-3240)
+--     compara `verba_consumida + total_amount > verba_total`, mas NAO esta
+--     ligado a nenhuma tabela (nenhum `CREATE TRIGGER` o referencia no
+--     baseline): e codigo morto e nao bloqueia nada hoje.
+--   * O CHECK `verba_total > 0` nunca participou dessas contas: ele so recusava
+--     a linha de verba, nao o gasto.
+--
+-- EFEITO DE NEGOCIO (o dono decide; nao e mudanca inocua)
+--   Antes: nao existia competencia com verba zero -- um PA sem verba no mes
+--   simplesmente nao tinha linha, e o pedido morria em "Pedido % nao possui
+--   verba configurada para a competencia" (schema-baseline.sql:13753).
+--   Depois: passa a ser possivel registrar explicitamente "este PA tem zero
+--   neste mes", e o pedido morre em "Saldo insuficiente ... disponivel 0".
+--   Os dois caminhos BLOQUEIAM; nenhum centavo novo e liberado. O que muda e
+--   que o estado "zero" vira registravel e auditavel (entra no historico por
+--   `pa_budget_adjustments`, schema-baseline.sql:16609-16619) em vez de ser so
+--   ausencia de linha. Se a regra do negocio for "verba zero nao se cadastra,
+--   apaga-se a linha", entao a correcao certa e a oposta: tirar o DEFAULT 0 e
+--   por a guarda em `/admin/verbas`. Esta PR fica aberta para essa decisao.
 --
 -- Nada e adicionado: a migration so remove restricoes redundantes ou
 -- contraditorias, deixando uma regra por coluna. Por isso nao ha linha para
@@ -41,7 +76,10 @@ ALTER TABLE public.pa_budgets
   DROP CONSTRAINT IF EXISTS check_verba_total_positive,
   -- duplicata exata de pa_budgets_verba_total_check
   DROP CONSTRAINT IF EXISTS check_positive_verba_total,
-  -- duplicatas exatas de pa_budgets_limite_alcada_check
+  -- Nao sao copia textual de pa_budgets_limite_alcada_check (que tem
+  -- `limite_alcada IS NULL OR ...`), mas tem efeito identico: em CHECK o
+  -- Postgres aceita a linha quando a expressao da NULL, e `limite_alcada` e
+  -- nullable (schema-baseline.sql:13684). As duas entre si sao copia textual.
   DROP CONSTRAINT IF EXISTS check_limite_alcada_non_negative,
   DROP CONSTRAINT IF EXISTS check_positive_limite_alcada,
   -- duplicata exata de pa_budgets_mes_check
@@ -56,7 +94,9 @@ ALTER TABLE public.pa_budgets
 ALTER TABLE public.cooperativa_budgets
   -- contraditorio com cooperativa_budgets_verba_total_check (>= 0)
   DROP CONSTRAINT IF EXISTS check_verba_total_positive,
-  -- duplicata exata de cooperativa_budgets_limite_alcada_check
+  -- mesmo efeito de cooperativa_budgets_limite_alcada_check: o texto difere
+  -- (`IS NULL OR`), mas CHECK aceita a linha quando a expressao da NULL e
+  -- `limite_alcada` e nullable (schema-baseline.sql:24491)
   DROP CONSTRAINT IF EXISTS check_limite_alcada_non_negative,
   -- duplicata exata de cooperativa_budgets_mes_check
   DROP CONSTRAINT IF EXISTS check_mes_range,
@@ -64,10 +104,10 @@ ALTER TABLE public.cooperativa_budgets
   DROP CONSTRAINT IF EXISTS check_ano_range;
 
 COMMENT ON COLUMN public.pa_budgets.verba_total IS
-'Verba do PA na competencia. Zero e valido (PA sem verba no mes); o bloqueio de gasto vem do saldo livre, nao de CHECK.';
+'Verba do PA na competencia. Zero e valido (PA sem verba no mes). O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto.';
 
 COMMENT ON COLUMN public.cooperativa_budgets.verba_total IS
-'Teto da cooperativa na competencia. Zero e valido; o bloqueio de gasto vem do saldo livre, nao de CHECK.';
+'Teto da cooperativa na competencia. Zero e valido. O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK.';
 
 DO $assert$
 DECLARE
