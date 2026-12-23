@@ -498,7 +498,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 492 | ADM-20 | P3 | STUB/MOCK | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
-| 495 | ADM-25 | P3 | PARCIAL | n8n: credenciais de API configuráveis, sem consumidor |
+| 495 | ADM-25 | P3 | RESOLVIDA | `connection-test-runner.ts:414,416` le N8N_BASE_URL/N8N_API_KEY do banco e `pingN8n()` chama /healthz com X-N8N-API-KEY; disparo por evento fica para quando houver demanda |
 | 496 | ADM-28 | P3 | STUB/MOCK | Painel "Omnichannel": métrica fixa e filas que nunca andam |
 | 497 | ADM-29 | P3 | STUB/MOCK | Fila de otimização "executa" sem otimizar nada |
 | 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
