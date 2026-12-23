@@ -67,7 +67,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 61 | FE-012 | P1 | PRONTO | Admin/supervisor cai em "acesso negado" logo após o login |
 | 62 | FE-015 | P1 | PRONTO | Link compartilhado de carrinho e `/carrinhos/novo` dão 404 |
 | 63 | FE-020 | P1 | PARCIAL | Filtros exibidos e contados, mas não aplicados |
-| 64 | FE-030 | P1 | STUB/MOCK | Selos de inteligência de mercado com dados fictícios na página do produto |
+| 64 | FE-030 | P1 | PARCIAL | Selos de inteligência de mercado com dados fictícios na página do produto |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
 | 67 | FE-086 | P2 | RESOLVIDO | E-mails transacionais (orçamento e pedido) |
@@ -106,8 +106,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 100 | PLA-T096 | P1 | NAO_INICIADA | Regressão e compra sintética integral |
 | 101 | PLA-T097 | P1 | PARCIAL | Reconciliar e publicar candidato de release |
 | 102 | PLA-T099 | P1 | BLOQUEADA_EXTERNA | Piloto e operação real (30 dias) |
-| 103 | PLB-04 | P1 | STUB/MOCK | Comparação nas dimensões de decisão Sicoob (prazo inventado) |
-| 104 | PLB-09 | P1 | STUB/MOCK | Frete por destino (tabela fixa) |
+| 103 | PLB-04 | P1 | PARCIAL | Comparação nas dimensões de decisão Sicoob (prazo inventado) |
+| 104 | PLB-09 | P1 | PARCIAL (era STUB/MOCK) | Frete por destino (tabela fixa) |
 | 105 | PLB-10 | P1 | IMPLEMENTADO | Tributos incluídos ou pendentes na proposta |
 | 106 | PLB-13 | P1 | RESOLVIDA | Campanha institucional com briefing — `AdminCampanhasPage` roteada em `src/routes/config/admin.ts` + migrations `plb13_campanha_institucional` / `plb13_campanha_no_orcamento` / `plb13_campanha_volta_ao_salvamento_atomico` |
 | 107 | PLB-18 | P1 | PARCIAL | Prova técnica ligada ao item, à especificação e à proposta |
@@ -134,7 +134,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 128 | PLC-38 | P1 | PARCIAL | Rate limiting agora nas 34 funções públicas; falta só decidir as RPCs |
 | 129 | PLC-39 | P2 | PARCIAL | CSP e cabeçalhos de segurança confirmados em produção; falta decidir nonce |
 | 130 | PLC-41 | P1 | BLOQUEADA_EXTERNA | Entrega real de notificações (e-mail e Slack) e reconciliação não homologadas |
-| 131 | PLC-47 | P1 | STUB/MOCK | Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitur |
+| 131 | PLC-47 | P1 | RESOLVIDO | Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitur |
 | 132 | PLC-64 | P1 | BLOQUEADA_EXTERNA | Homologação integral, gate de release e piloto |
 | 133 | QA-01 | P1 | PARCIAL | Gate de cobertura de 80% restrito a 9 arquivos |
 | 134 | QA-02 | P1 | RESOLVIDA | 9 arquivos com logica copiada convertidos para import real (PR #1200); o teste revelou que o painel de estoque abria vazio com status='all' |
@@ -279,7 +279,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 273 | EDG-55 | P2 | PARCIAL | Capacidade esgotada: 106 fontes para 100 vagas |
 | 274 | FE-004 | P3 | RESOLVIDO | Itens de Marketing/QA da sidebar já têm rota registrada (sem 404) |
 | 275 | FE-006 | P3 | RESOLVIDO | Abas de Estrutura SICOOB já têm página dedicada cada (não caem em Cooperativas) |
-| 276 | FE-007 | P2 | STUB/MOCK | Command palette (⌘K) com destinos e ações sem efeito |
+| 276 | FE-007 | P2 | PRONTO | Command palette (⌘K) com destinos e ações sem efeito |
 | 277 | FE-008 | P2 | RESOLVIDA | `HelpCenterPage` roteada em `/ajuda` (src/routes/config/tools.ts:10) |
 | 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
@@ -303,7 +303,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 297 | FE-120 | P3 | RESOLVIDO | FE-120 — Simulador por Tiragem usa preço real do produto selecionado |
 | 298 | FE-121 | P2 | ORFA | Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados |
 | 299 | FE-131 | P2 | PARCIAL | "Visualizar com Logo" não pré-seleciona o produto no gerador |
-| 300 | FE-132 | P2 | STUB/MOCK | Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos |
+| 300 | FE-132 | P2 | PRONTO | Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos |
 | 301 | FE-141 | P3 | RESOLVIDO | Cards Oportunidades e Receita no período já estão na tela |
 | 302 | FE-143 | P3 | RESOLVIDO | Card de meta mensal já está no dashboard do vendedor |
 | 303 | FE-150 | P2 | RESOLVIDA | `public/sw.js` (201 linhas) com fetch offline e push; registro em `src/lib/sw-register.ts` |
@@ -311,7 +311,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 305 | FE-160 | P2 | RESOLVIDO | Login social (Google/SSO) desligado |
 | 306 | FE-170 | P2 | PARCIAL | PWA não instalável e "Instalar App" leva a 404 |
 | 307 | FE-181 | P2 | BLOQUEADA_EXTERNA | Variáveis de ambiente usadas e não documentadas (Sentry desligado) |
-| 308 | FE-191 | P2 | STUB/MOCK | Painel "Saúde dos Testes & CI" com números fixos |
+| 308 | FE-191 | P2 | PRONTO | Painel "Saúde dos Testes & CI" com números fixos |
 | 309 | PLA-D01 | P2 | BLOQUEADA_EXTERNA | Sync Bitrix24 ativa ou abandonada |
 | 310 | PLA-D04 | P2 | BLOQUEADA_EXTERNA | Telemetria de erros: Sentry e entrega real |
 | 311 | PLA-D10 | P2 | BLOQUEADA_EXTERNA | Views de auditoria em tela |
@@ -383,7 +383,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 377 | PLB-26 | P2 | PARCIAL | Estado "parcialmente entregue" e itens em estágios diferentes |
 | 378 | PLB-28 | P2 | PARCIAL | Solicitação institucional distinta do construtor do vendedor |
 | 379 | PLB-30 | P2 | NAO_INICIADA | Cotações externas, fornecedor único e comparação exigida na decisão |
-| 380 | PLB-31 | P2 | STUB/MOCK | PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificaçã |
+| 380 | PLB-31 | P2 | PRONTO | PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificaçã |
 | 381 | PLB-34 | P3 | RESOLVIDO | PLB-34 — verba inventada e selo falso já foram removidos (confirmado) |
 | 382 | PLB-35 | P2 | PARCIAL | Fila de aprovações orientada à decisão e devolução para correção |
 | 383 | PLB-36 | P2 | NAO_INICIADA | Exceções governadas com validade e limites |
@@ -418,7 +418,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 412 | PLC-43 | P2 | NAO_INICIADA | Gateway de pagamento (Mercado Pago), webhooks e conciliação automática — atenção: a PR #1151 usa informalmente o rótulo "PLC-43" para a remoção das colunas `bitrix_*` de `quotes`, que é outro trabalho (ver `docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md`) |
 | 413 | PLC-44 | P2 | NAO_INICIADA | WhatsApp Business API (envio de link de aprovação, notificações de status, chat) |
 | 414 | PLC-46 | P2 | BLOQUEADA_EXTERNA | Catálogo externo: credencial somente leitura certificada e semântica de reserva  |
-| 415 | PLC-48 | P2 | STUB/MOCK | Login por passkey/WebAuthn exposto na UI, mas desativado |
+| 415 | PLC-48 | P2 | PARCIAL | Login por passkey/WebAuthn exposto na UI, mas desativado |
 | 416 | PLC-49 | P3 | RESOLVIDO | PLC-49 — RESOLVIDO: trilha de auditoria roteada com guarda admin+MFA |
 | 417 | PLC-50 | P2 | ORFA | RPCs e tabelas prontas sem nenhuma tela |
 | 418 | PLC-51 | P2 | ORFA | Views de auditoria sem painel (`sicoob_budget_audit`, `v_full_scope_grants`) |
@@ -495,12 +495,12 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 489 | ADM-12 | P3 | RESOLVIDO | Pagina de status de conexoes: remocao confirmada, hub cobre o assunto |
 | 490 | ADM-16 | P3 | RESOLVIDO | Metricas de templates de kit: rota e link no menu existem |
 | 491 | ADM-17 | P3 | ORFA | Página de exemplos de desafio MFA (dev) sem rota |
-| 492 | ADM-20 | P3 | STUB/MOCK | Passkeys/WebAuthn: UI exposta, função desligada |
+| 492 | ADM-20 | P3 | RESOLVIDO | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
 | 495 | ADM-25 | P3 | PARCIAL | n8n: credenciais de API configuráveis, sem consumidor |
-| 496 | ADM-28 | P3 | STUB/MOCK | Painel "Omnichannel": métrica fixa e filas que nunca andam |
-| 497 | ADM-29 | P3 | STUB/MOCK | Fila de otimização "executa" sem otimizar nada |
+| 496 | ADM-28 | P3 | RESOLVIDO | Painel "Omnichannel": métrica fixa e filas que nunca andam |
+| 497 | ADM-29 | P3 | RESOLVIDO | Fila de otimização "executa" sem otimizar nada |
 | 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
 | 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
 | 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
@@ -524,8 +524,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 518 | DB-21 | P3 | ORFA | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
 | 519 | DB-24 | P3 | RESOLVIDO | DB-24 — RPCs de notificação (contagem/marcar como lidas) agora em uso real |
 | 520 | DB-27 | P3 | RESOLVIDO | DB-27 — abas de histórico de Convites, Consolidação e Segurança entregues |
-| 521 | DB-28 | P3 | STUB/MOCK | Painel de saúde de segurança com status fixo |
-| 522 | DB-30 | P3 | STUB/MOCK | Login por passkey (WebAuthn) |
+| 521 | DB-28 | P3 | RESOLVIDO | Painel de saúde de segurança com status fixo |
+| 522 | DB-30 | P3 | PARCIAL | Login por passkey (WebAuthn) |
 | 523 | DB-33 | P3 | RESOLVIDO | Seed QA fictício desativado no banco; fluxo real usa a Edge sicoob-seed-qa |
 | 524 | DB-34 | P3 | RESOLVIDA | process_export_queue_v3 recusa execução (migration 20261207180000) e tem EXECUTE revogado; o processador real é a edge process-batch-export |
 | 525 | DB-36 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, reações, links públicos) |
@@ -535,7 +535,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 529 | DB-42 | P3 | BLOQUEADA_EXTERNA | Decisões de arquitetura pendentes sobre objetos de schema |
 | 530 | DOC-09 | P3 | PARCIAL | Deep linking do catálogo não inclui o modo de visualização |
 | 531 | DOC-10 | P3 | DOC_DIVERGENTE | Divergências descritivas do README |
-| 532 | DOC-13 | P3 | STUB/MOCK | Passkeys/WebAuthn: hook com retorno fixo |
+| 532 | DOC-13 | P3 | PARCIAL | Passkeys/WebAuthn: hook com retorno fixo |
 | 533 | DOC-14 | P3 | NAO_INICIADA | CAPTCHA, reautenticação e página `Security.tsx` |
 | 534 | DOC-17 | P3 | RESOLVIDO | Painel de recomendações de IA já está no orçamento |
 | 535 | DOC-19 | P3 | ORFA | Gráfico de histórico de preços do produto |
@@ -586,10 +586,10 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 580 | FE-112 | P3 | RESOLVIDO | FE-112 — Comparar kits ligado à biblioteca real do vendedor |
 | 581 | FE-122 | P3 | RESOLVIDO | Calculadora didática de personalização sem rota |
 | 582 | FE-123 | P3 | ORFA | Camada service/repository de personalização sem uso |
-| 583 | FE-142 | P3 | STUB/MOCK | BI com cliente de demonstração |
-| 584 | FE-161 | P3 | STUB/MOCK | Passkeys/biometria: hook stub |
+| 583 | FE-142 | P3 | PRONTO | BI com cliente de demonstração |
+| 584 | FE-161 | P3 | PARCIAL | Passkeys/biometria: hook stub |
 | 585 | FE-162 | P3 | RESOLVIDO | Login rápido de personas de teste: já restrito a DEV, sem senha padrão |
-| 586 | FE-171 | P3 | STUB/MOCK | Atalhos de teclado anunciados que não funcionam ou conflitam |
+| 586 | FE-171 | P3 | PRONTO | Atalhos de teclado anunciados que não funcionam ou conflitam |
 | 587 | FE-172 | P3 | PARCIAL | Tour de onboarding aponta para elementos inexistentes |
 | 588 | FE-173 | P3 | PARCIAL | Navegação mobile sem as áreas Sicoob |
 | 589 | FE-180 | P3 | RESOLVIDO | Decisão tomada: flags novas com fonte remota; legado documentado |
