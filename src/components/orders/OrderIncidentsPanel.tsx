@@ -1,0 +1,372 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { AlertTriangle, ChevronDown, ChevronRight, Loader2, Plus } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  INCIDENT_CATEGORIES,
+  INCIDENT_SOLUTIONS,
+  abrirOcorrencia,
+  listarEventosDaOcorrencia,
+  listarOcorrenciasDoPedido,
+  transicionarOcorrencia,
+  transicoesPermitidas,
+  type IncidentCategory,
+  type IncidentSolution,
+  type IncidentStatus,
+  type SicoobOrderIncident,
+} from "@/services/sicoob/incidentService";
+
+const CATEGORIA_LABEL: Record<IncidentCategory, string> = {
+  avaria: "Avaria",
+  falta: "Falta de item",
+  troca: "Item trocado",
+  atraso: "Atraso",
+  divergencia: "Divergência",
+};
+
+const STATUS_LABEL: Record<IncidentStatus, string> = {
+  aberta: "Aberta",
+  em_analise: "Em análise",
+  aguardando_cooperado: "Aguardando cooperado",
+  resolvida: "Resolvida",
+  recusada: "Recusada",
+  reaberta: "Reaberta",
+};
+
+const SOLUCAO_LABEL: Record<IncidentSolution, string> = {
+  reposicao: "Reposição",
+  coleta: "Coleta",
+  credito: "Crédito",
+  reembolso: "Reembolso",
+  sem_acao: "Sem ação",
+};
+
+const STATUS_VARIANT: Record<IncidentStatus, "default" | "secondary" | "destructive" | "outline"> = {
+  aberta: "destructive",
+  em_analise: "default",
+  aguardando_cooperado: "outline",
+  resolvida: "secondary",
+  recusada: "secondary",
+  reaberta: "destructive",
+};
+
+const DESCRICAO_MIN = 10;
+const DESCRICAO_MAX = 4000;
+
+interface OrderIncidentsPanelProps {
+  orderId: string;
+  items?: Array<{ id: string; product_name?: string | null; quantity?: number | null }>;
+  disabled?: boolean;
+}
+
+export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderIncidentsPanelProps) {
+  const qc = useQueryClient();
+  const [formAberto, setFormAberto] = useState(false);
+  const [categoria, setCategoria] = useState<IncidentCategory>("avaria");
+  const [itemId, setItemId] = useState<string>("");
+  const [descricao, setDescricao] = useState("");
+
+  const chaveLista = ["sicoob", "incidents", orderId];
+  const { data: ocorrencias, isLoading } = useQuery({
+    queryKey: chaveLista,
+    queryFn: () => listarOcorrenciasDoPedido(orderId),
+    enabled: !!orderId,
+  });
+
+  const abrir = useMutation({
+    mutationFn: () =>
+      abrirOcorrencia({ orderId, categoria, descricao, itemId: itemId || null }),
+    onSuccess: (inc) => {
+      toast.success(`Ocorrência registrada${inc.protocol ? ` — protocolo ${inc.protocol}` : ""}.`);
+      setDescricao("");
+      setItemId("");
+      setFormAberto(false);
+      qc.invalidateQueries({ queryKey: chaveLista });
+    },
+    onError: (e: Error) => toast.error("Não foi possível abrir a ocorrência", { description: e.message }),
+  });
+
+  const descricaoValida = descricao.trim().length >= DESCRICAO_MIN;
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <h3 className="font-bold text-sm flex items-center gap-2">
+          <AlertTriangle className="h-4 w-4 text-destructive" />
+          Ocorrências
+          {ocorrencias && ocorrencias.length > 0 && (
+            <Badge variant="secondary" className="text-[10px]">{ocorrencias.length}</Badge>
+          )}
+        </h3>
+        {!disabled && (
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setFormAberto((v) => !v)}
+            className="h-7 text-xs"
+          >
+            <Plus className="h-3 w-3 mr-1" />
+            Abrir ocorrência
+          </Button>
+        )}
+      </div>
+
+      {formAberto && (
+        <div className="border rounded-lg p-3 space-y-3 bg-muted/30">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <Label className="text-xs">Categoria</Label>
+              <Select value={categoria} onValueChange={(v) => setCategoria(v as IncidentCategory)}>
+                <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {INCIDENT_CATEGORIES.map((c) => (
+                    <SelectItem key={c} value={c} className="text-xs">{CATEGORIA_LABEL[c]}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Item (opcional)</Label>
+              <Select value={itemId || "todos"} onValueChange={(v) => setItemId(v === "todos" ? "" : v)}>
+                <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="todos" className="text-xs">Pedido inteiro</SelectItem>
+                  {items.map((it) => (
+                    <SelectItem key={it.id} value={it.id} className="text-xs">
+                      {it.product_name || "Produto"} ({(it.quantity ?? 0)} un)
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <Label className="text-xs">Descrição</Label>
+            <Textarea
+              value={descricao}
+              onChange={(e) => setDescricao(e.target.value)}
+              maxLength={DESCRICAO_MAX}
+              rows={3}
+              className="text-xs"
+              placeholder="O que chegou errado, faltando ou danificado?"
+            />
+            <p className="text-[10px] text-muted-foreground">
+              {descricao.trim().length}/{DESCRICAO_MIN} caracteres mínimos
+            </p>
+          </div>
+
+          <div className="flex justify-end gap-2">
+            <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setFormAberto(false)}>
+              Cancelar
+            </Button>
+            <Button
+              size="sm"
+              className="h-7 text-xs"
+              disabled={!descricaoValida || abrir.isPending}
+              onClick={() => abrir.mutate()}
+            >
+              {abrir.isPending && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
+              Registrar
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {isLoading && (
+        <div className="py-4 text-center">
+          <Loader2 className="h-4 w-4 animate-spin mx-auto text-primary" />
+        </div>
+      )}
+
+      {!isLoading && (ocorrencias?.length ?? 0) === 0 && !formAberto && (
+        <p className="text-xs text-muted-foreground">
+          Nenhuma ocorrência registrada neste pedido.
+        </p>
+      )}
+
+      <div className="space-y-2">
+        {ocorrencias?.map((oc) => (
+          <IncidentCard key={oc.id} incident={oc} orderId={orderId} disabled={disabled} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function IncidentCard({
+  incident,
+  orderId,
+  disabled,
+}: {
+  incident: SicoobOrderIncident;
+  orderId: string;
+  disabled?: boolean;
+}) {
+  const qc = useQueryClient();
+  const [aberto, setAberto] = useState(false);
+  const [alvo, setAlvo] = useState<IncidentStatus | "">("");
+  const [solucao, setSolucao] = useState<IncidentSolution | "">("");
+  const [nota, setNota] = useState("");
+
+  const chaveLista = ["sicoob", "incidents", orderId];
+  const { data: eventos } = useQuery({
+    queryKey: ["sicoob", "incident-events", incident.id],
+    queryFn: () => listarEventosDaOcorrencia(incident.id),
+    enabled: aberto,
+  });
+
+  const transicionar = useMutation({
+    mutationFn: () =>
+      transicionarOcorrencia({
+        incidentId: incident.id,
+        toStatus: alvo as IncidentStatus,
+        solucao: alvo === "resolvida" ? (solucao as IncidentSolution) : null,
+        note: nota || null,
+      }),
+    onSuccess: () => {
+      toast.success(`Ocorrência atualizada para ${STATUS_LABEL[alvo as IncidentStatus]}.`);
+      setAlvo("");
+      setSolucao("");
+      setNota("");
+      qc.invalidateQueries({ queryKey: chaveLista });
+      qc.invalidateQueries({ queryKey: ["sicoob", "incident-events", incident.id] });
+    },
+    onError: (e: Error) =>
+      toast.error("Transição recusada", { description: e.message }),
+  });
+
+  const opcoes = transicoesPermitidas(incident.status);
+  const exigeSolucao = alvo === "resolvida";
+  const exigeNota = alvo === "reaberta";
+  const podeConfirmar =
+    !!alvo &&
+    (!exigeSolucao || !!solucao) &&
+    (!exigeNota || nota.trim().length > 0) &&
+    !transicionar.isPending;
+
+  return (
+    <div className="border rounded-lg">
+      <button
+        type="button"
+        onClick={() => setAberto((v) => !v)}
+        className="w-full flex items-center gap-2 p-2 text-left hover:bg-muted/40"
+      >
+        {aberto ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
+        <Badge variant={STATUS_VARIANT[incident.status]} className="text-[10px]">
+          {STATUS_LABEL[incident.status]}
+        </Badge>
+        <span className="text-xs font-medium">{CATEGORIA_LABEL[incident.categoria]}</span>
+        {incident.protocol && (
+          <span className="text-[10px] text-muted-foreground">#{incident.protocol}</span>
+        )}
+        <span className="ml-auto text-[10px] text-muted-foreground">
+          {new Date(incident.created_at).toLocaleDateString("pt-BR")}
+        </span>
+      </button>
+
+      {aberto && (
+        <div className="border-t p-3 space-y-3">
+          <p className="text-xs whitespace-pre-wrap">{incident.descricao}</p>
+
+          {incident.solucao && (
+            <p className="text-xs">
+              <span className="text-muted-foreground">Solução: </span>
+              <span className="font-medium">{SOLUCAO_LABEL[incident.solucao]}</span>
+              {incident.solucao_detalhe ? ` — ${incident.solucao_detalhe}` : ""}
+            </p>
+          )}
+
+          {incident.discordancia_motivo && (
+            <p className="text-xs text-destructive">
+              Discordância: {incident.discordancia_motivo}
+            </p>
+          )}
+
+          {eventos && eventos.length > 0 && (
+            <div className="space-y-1">
+              <p className="text-[10px] uppercase text-muted-foreground">Histórico</p>
+              <ol className="space-y-1">
+                {eventos.map((ev) => (
+                  <li key={ev.id} className="text-[11px] flex gap-2">
+                    <span className="text-muted-foreground shrink-0">
+                      {new Date(ev.created_at).toLocaleString("pt-BR")}
+                    </span>
+                    <span>
+                      {ev.from_status ? `${STATUS_LABEL[ev.from_status as IncidentStatus]} → ` : ""}
+                      <strong>{STATUS_LABEL[ev.to_status as IncidentStatus]}</strong>
+                      {ev.note ? ` — ${ev.note}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {!disabled && opcoes.length > 0 && (
+            <>
+              <Separator />
+              <div className="space-y-2">
+                <Label className="text-xs">Próximo passo</Label>
+                <Select value={alvo} onValueChange={(v) => setAlvo(v as IncidentStatus)}>
+                  <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Escolha a transição" /></SelectTrigger>
+                  <SelectContent>
+                    {opcoes.map((s) => (
+                      <SelectItem key={s} value={s} className="text-xs">{STATUS_LABEL[s]}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                {exigeSolucao && (
+                  <Select value={solucao} onValueChange={(v) => setSolucao(v as IncidentSolution)}>
+                    <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Solução aplicada" /></SelectTrigger>
+                    <SelectContent>
+                      {INCIDENT_SOLUTIONS.map((s) => (
+                        <SelectItem key={s} value={s} className="text-xs">{SOLUCAO_LABEL[s]}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+
+                {(alvo === "resolvida" || exigeNota || alvo === "recusada" || alvo === "aguardando_cooperado") && (
+                  <Input
+                    value={nota}
+                    onChange={(e) => setNota(e.target.value)}
+                    className="h-8 text-xs"
+                    placeholder={exigeNota ? "Motivo da discordância (obrigatório)" : "Observação (opcional)"}
+                  />
+                )}
+
+                <div className="flex justify-end">
+                  <Button
+                    size="sm"
+                    className="h-7 text-xs"
+                    disabled={!podeConfirmar}
+                    onClick={() => transicionar.mutate()}
+                  >
+                    {transicionar.isPending && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
+                    Confirmar
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
