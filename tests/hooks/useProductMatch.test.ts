@@ -1,119 +1,21 @@
 /**
  * Exhaustive tests for useProductMatch — scoring, filtering, edge cases, complementary pairs.
+ *
+ * As funções puras agora vivem em `@/lib/product-match`, importadas aqui, para que
+ * os testes exercitem o código de produção em vez de uma cópia inline que poderia
+ * divergir silenciosamente.
  */
 import { describe, it, expect } from 'vitest';
 import type { Product } from '@/types/product-catalog';
-
-// We test the pure functions directly by importing the hook module
-// Since useProductMatch is a hook, we extract and test the logic via a wrapper
-// that calls the internal scoring. We'll re-implement the pure functions here
-// to validate behavior in isolation.
-
-// ---- Inline copies of pure functions for isolated testing ----
-
-function normalizeText(text: string): string {
-  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-
-const COMPLEMENTARY_PAIRS: [string[], string[]][] = [
-  [['tábua', 'tabua'], ['faca', 'garfo', 'espeto', 'pegador']],
-  [['caneta'], ['caderno', 'agenda', 'bloco', 'estojo']],
-  [['garrafa', 'squeeze', 'copo'], ['canudo', 'tampa', 'abridor']],
-  [['mochila', 'bolsa', 'mala'], ['necessaire', 'estojo', 'porta']],
-  [['camiseta', 'camisa'], ['boné', 'bone', 'chapéu']],
-  [['mouse', 'teclado'], ['mousepad', 'hub', 'suporte']],
-  [['carregador', 'powerbank'], ['cabo', 'adaptador']],
-  [['vinho', 'cerveja'], ['abridor', 'saca-rolha', 'taça', 'copo']],
-  [['churrasco'], ['avental', 'tábua', 'tabua', 'faca', 'espeto', 'pegador', 'grelha']],
-  [['café', 'cafe'], ['xícara', 'caneca', 'copo', 'coador']],
-  [['toalha'], ['roupão', 'chinelo', 'necessaire']],
-  [['cadeira'], ['almofada', 'encosto', 'apoio']],
-];
-
-function findComplementaryKeywords(name: string): string[] {
-  const normalized = normalizeText(name);
-  const complements: string[] = [];
-  for (const [groupA, groupB] of COMPLEMENTARY_PAIRS) {
-    if (groupA.some(kw => normalized.includes(normalizeText(kw)))) complements.push(...groupB);
-    if (groupB.some(kw => normalized.includes(normalizeText(kw)))) complements.push(...groupA);
-  }
-  return complements;
-}
-
-function calculateMatchScore(source: Partial<Product>, candidate: Partial<Product>): { score: number; reasons: string[] } {
-  let score = 0;
-  const reasons: string[] = [];
-
-  if (source.category_id && candidate.category_id && source.category_id === candidate.category_id) {
-    score += 30;
-    reasons.push('Mesma categoria');
-  }
-
-  const tagCategories = ['publicoAlvo', 'datasComemorativas', 'endomarketing'] as const;
-  const tagLabels: Record<string, string> = {
-    publicoAlvo: 'Público-alvo',
-    datasComemorativas: 'Data comemorativa',
-    endomarketing: 'Endomarketing',
-  };
-
-  for (const tagCat of tagCategories) {
-    const srcTags = (source as any).tags?.[tagCat] || [];
-    const candTags = (candidate as any).tags?.[tagCat] || [];
-    const shared = srcTags.filter((t: string) => candTags.includes(t));
-    if (shared.length > 0) {
-      score += 10 * shared.length;
-      reasons.push(`${tagLabels[tagCat]}: ${shared.join(', ')}`);
-    }
-  }
-
-  const srcNiches = [...((source as any).tags?.nicho || []), ...((source as any).tags?.ramo || [])];
-  const candNiches = [...((candidate as any).tags?.nicho || []), ...((candidate as any).tags?.ramo || [])];
-  const sharedNiches = srcNiches.filter((n: string) => candNiches.includes(n));
-  if (sharedNiches.length > 0) {
-    score += 15 * sharedNiches.length;
-    reasons.push(`Nicho: ${sharedNiches.join(', ')}`);
-  }
-
-  if ((source as any).supplier?.id && (candidate as any).supplier?.id && (source as any).supplier.id === (candidate as any).supplier.id) {
-    score += 5;
-    reasons.push('Mesmo fornecedor');
-  }
-
-  const complements = findComplementaryKeywords((source as any).name || '');
-  if (complements.length > 0) {
-    const candNormalized = normalizeText((candidate as any).name || '');
-    const matchedKeywords = complements.filter(kw => candNormalized.includes(normalizeText(kw)));
-    if (matchedKeywords.length > 0) {
-      score += 20 * matchedKeywords.length;
-      reasons.push(`Complementar: ${matchedKeywords.join(', ')}`);
-    }
-  }
-
-  return { score, reasons };
-}
-
-// ---- Helper to create mock products ----
-
-function makeProduct(overrides: Partial<Product> & { id: string; name: string }): Product {
-  return {
-    sku: 'SKU-' + overrides.id,
-    price: 10,
-    images: [],
-    stock: 100,
-    colors: [],
-    materials: [],
-    minQuantity: 1,
-    stockStatus: 'in-stock',
-    featured: false,
-    newArrival: false,
-    onSale: false,
-    isKit: false,
-    category: { id: '1', name: 'Geral' },
-    supplier: { id: 'sup-1', name: 'Fornecedor A' },
-    tags: { publicoAlvo: [], datasComemorativas: [], endomarketing: [], ramo: [], nicho: [] },
-    ...overrides,
-  } as Product;
-}
+import {
+  normalizeText,
+  findComplementaryKeywords,
+  calculateMatchScore,
+  getMatchType,
+  matchCandidate,
+  DEFAULT_FILTERS,
+  type MatchFilters,
+} from '@/lib/product-match';
 
 // ======================================================
 // normalizeText
