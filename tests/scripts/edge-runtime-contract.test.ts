@@ -74,8 +74,9 @@ describe('contrato de runtime — manifesto real', () => {
     // (substituída por SIC-072/quarentena em sicoob-document-ingest).
     // `quote-sync` saiu daqui em 21/12/2026 (PLC-42): era stub 410 do fluxo
     // Bitrix e foi apagada do repo junto com as demais edges do espelho.
+    // `cleanup-notifications` saiu em 24/12/2026 (EDG-26): o cron semanal
+    // `23 3 * * 0` batia em 404, então a função voltou a ser publicada.
     expect(somenteFonte).toEqual([
-      'cleanup-notifications',
       'cleanup-novelties',
       'e2e-auth-test',
       'generate-mockup-nanobanana',
