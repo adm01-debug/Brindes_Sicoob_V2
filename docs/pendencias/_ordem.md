@@ -649,7 +649,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 643 | PLC-59 | P3 | RESOLVIDO | Rascunho de orçamento: multi-aba e limpeza no logout já resolvidos |
 | 644 | PLC-65 | P3 | PARCIAL | Dados de catálogo incompletos no mapeamento (campos fiscais e materiais) |
 | 645 | QA-07 | P3 | RESOLVIDO | Gate strict ref-warning: setup registrado e job de CI ligado |
-| 646 | QA-19 | P3 | PARCIAL | Regressão E2E com `continue-on-error` e `--pass-with-no-tests` |
+| 646 | QA-19 | P3 | EM_REVISAO | Regressão E2E sem `continue-on-error` e sem `--pass-with-no-tests` — shard vazio falha |
 | 647 | QA-21 | P3 | ORFA | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
