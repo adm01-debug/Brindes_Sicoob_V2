@@ -39,6 +39,7 @@ DECLARE
   v_deal_id uuid;
   v_inserted boolean;
   v_snapshot jsonb;
+  v_rowcount integer;
   v_recent integer;
 BEGIN
   IF v_actor IS NULL THEN
@@ -178,7 +179,7 @@ BEGIN
 
   -- Sem mudanca real nao entra linha na trilha: o botao pode ser reenviado
   -- quantas vezes o vendedor quiser sem encher o historico do orcamento.
-  RAISE WARNING 'DBG ins=% created=% dealv=% snapv=% dealf=% snapf=%', v_inserted, v_created, v_deal.value, v_snapshot ->> 'value', v_deal.freight, v_snapshot -> 'freight';
+  RAISE WARNING 'DBG rol=% uid=% ins=% created=% dealv=% snapv=% dealf=% snapf=%', current_user, v_actor, v_inserted, v_created, v_deal.value, v_snapshot ->> 'value', v_deal.freight, v_snapshot -> 'freight';
   IF v_created
      OR v_deal.title IS DISTINCT FROM v_snapshot ->> 'title'
      OR v_deal.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
@@ -204,7 +205,12 @@ BEGIN
         'products_count', jsonb_array_length(v_products)
       )
     );
+    RAISE WARNING 'DBG trilha_total=% dentro=%', (SELECT count(*) FROM public.quote_history), (SELECT count(*) FROM public.quote_history WHERE quote_id = p_quote_id);
+    BEGIN
+      RAISE WARNING 'DBG antes=% depois=%', v_recent, v_recent;
+    END;
   END IF;
+  RAISE WARNING 'DBG final=%', (SELECT count(*) FROM public.quote_history);
 
   RETURN jsonb_build_object('deal_id', v_deal.id, 'created', v_created);
 END
