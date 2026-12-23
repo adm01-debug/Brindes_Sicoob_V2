@@ -39,7 +39,6 @@ DECLARE
   v_deal_id uuid;
   v_inserted boolean;
   v_snapshot jsonb;
-  v_rowcount integer;
   v_recent integer;
 BEGIN
   IF v_actor IS NULL THEN
@@ -179,16 +178,20 @@ BEGIN
 
   -- Sem mudanca real nao entra linha na trilha: o botao pode ser reenviado
   -- quantas vezes o vendedor quiser sem encher o historico do orcamento.
-  RAISE WARNING 'DBG rol=% uid=% ins=% created=% dealv=% snapv=% dealf=% snapf=%', current_user, v_actor, v_inserted, v_created, v_deal.value, v_snapshot ->> 'value', v_deal.freight, v_snapshot -> 'freight';
+  -- PLC-66 corrige a comparacao: `v_snapshot` guarda os valores NOVOS (o que foi
+  -- para o CRM) e por isso tem de ser comparado com o negocio ANTERIOR
+  -- (`v_existing`). Comparar com `v_deal` (linha recem-escrita) dava sempre
+  -- igual, exceto quando um COALESCE do upsert trocava o valor.
   IF v_created
-     OR v_deal.title IS DISTINCT FROM v_snapshot ->> 'title'
-     OR v_deal.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
-     OR v_deal.value IS DISTINCT FROM (v_snapshot ->> 'value')::numeric
-     OR v_deal.seller_email IS DISTINCT FROM v_snapshot ->> 'seller_email'
-     OR v_deal.seller_user_id IS DISTINCT FROM (v_snapshot ->> 'seller_user_id')::uuid
-     OR v_deal.seller_color IS DISTINCT FROM v_snapshot ->> 'seller_color'
-     OR v_deal.products IS DISTINCT FROM v_snapshot -> 'products'
-     OR v_deal.freight IS DISTINCT FROM v_snapshot -> 'freight'
+     OR v_existing.id IS NULL
+     OR v_existing.title IS DISTINCT FROM v_snapshot ->> 'title'
+     OR v_existing.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
+     OR v_existing.value IS DISTINCT FROM (v_snapshot ->> 'value')::numeric
+     OR v_existing.seller_email IS DISTINCT FROM v_snapshot ->> 'seller_email'
+     OR v_existing.seller_user_id IS DISTINCT FROM (v_snapshot ->> 'seller_user_id')::uuid
+     OR v_existing.seller_color IS DISTINCT FROM v_snapshot ->> 'seller_color'
+     OR v_existing.products IS DISTINCT FROM v_snapshot -> 'products'
+     OR v_existing.freight IS DISTINCT FROM v_snapshot -> 'freight'
   THEN
     -- PLC-66: a trilha nasce do que foi para o CRM (metadata.channel = crm_nativo),
     -- porque e ela que o teto conta. Escrita direta em quote_history e negada ao
@@ -205,12 +208,7 @@ BEGIN
         'products_count', jsonb_array_length(v_products)
       )
     );
-    RAISE WARNING 'DBG trilha_total=% dentro=%', (SELECT count(*) FROM public.quote_history), (SELECT count(*) FROM public.quote_history WHERE quote_id = p_quote_id);
-    BEGIN
-      RAISE WARNING 'DBG antes=% depois=%', v_recent, v_recent;
-    END;
   END IF;
-  RAISE WARNING 'DBG final=%', (SELECT count(*) FROM public.quote_history);
 
   RETURN jsonb_build_object('deal_id', v_deal.id, 'created', v_created);
 END
