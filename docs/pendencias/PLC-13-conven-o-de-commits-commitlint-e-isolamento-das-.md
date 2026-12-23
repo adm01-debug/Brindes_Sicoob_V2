@@ -1,7 +1,7 @@
 # PLC-13 — Convenção de commits (commitlint) e isolamento das edições do Lovable
 
 - Origem: A. CI/CD, GitHub e governança de entrega (Planos de melhorias e correções)
-- Status auditoria: NAO_INICIADA | Prioridade: P3 | Esforco: P
+- Status auditoria: PRONTO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: o histórico fica sem padrão e a ferramenta de IA pode alterar a main sem revisão.
 
 ## Estado real conferido
