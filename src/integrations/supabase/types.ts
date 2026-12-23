@@ -13157,6 +13157,24 @@ export type Database = {
         Returns: Database["public"]["Enums"]["app_role"]
       }
       get_user_singular_id: { Args: never; Returns: string }
+      get_user_central_id: { Args: never; Returns: string }
+      vincular_usuario_central: {
+        Args: { _user_id: string; _central_id: string | null }
+        Returns: undefined
+      }
+      central_visao_consolidada: {
+        Args: { _dias?: number }
+        Returns: {
+          central_id: string
+          central_name: string
+          singular_id: string
+          singular_name: string
+          orcamentos: number
+          orcamentos_aprovados: number
+          valor_aprovado: number
+          pedidos: number
+        }[]
+      }
       get_webhook_delivery_summary: {
         Args: { _minutes?: number }
         Returns: {
