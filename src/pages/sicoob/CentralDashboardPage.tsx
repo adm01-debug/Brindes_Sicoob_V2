@@ -25,6 +25,8 @@ import {
   CENTRAL_PERIODOS,
   getCentralConsolidado,
   somarConsolidado,
+  type CentralConsolidadoRow,
+  type CentralConsolidadoTotais,
   type CentralPeriodo,
 } from '@/services/sicoob/centralService';
 
@@ -40,19 +42,7 @@ export default function CentralDashboardPage() {
   const totais = somarConsolidado(rows);
 
   if (isError) {
-    return (
-      <Alert variant="destructive" role="alert">
-        <AlertCircle className="h-4 w-4" />
-        <AlertTitle>Não foi possível carregar a visão da Central</AlertTitle>
-        <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
-          Os números não foram substituídos por estimativas.
-          {error instanceof Error ? ` ${error.message}` : ''}
-          <Button type="button" variant="outline" size="sm" onClick={() => refetch()}>
-            Tentar novamente
-          </Button>
-        </AlertDescription>
-      </Alert>
-    );
+    return <CentralLoadError message={error instanceof Error ? error.message : null} onRetry={() => refetch()} />;
   }
 
   return (
@@ -81,6 +71,21 @@ export default function CentralDashboardPage() {
       <MetricGrid totais={totais} isLoading={isLoading} />
       <ConsolidadoTable rows={rows} isLoading={isLoading} />
     </div>
+  );
+}
+
+function CentralLoadError({ message, onRetry }: { message: string | null; onRetry: () => void }) {
+  return (
+    <Alert variant="destructive" role="alert">
+      <AlertCircle className="h-4 w-4" />
+      <AlertTitle>Não foi possível carregar a visão da Central</AlertTitle>
+      <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+        Os números não foram substituídos por estimativas.{message ? ` ${message}` : ''}
+        <Button type="button" variant="outline" size="sm" onClick={onRetry}>
+          Tentar novamente
+        </Button>
+      </AlertDescription>
+    </Alert>
   );
 }
 
