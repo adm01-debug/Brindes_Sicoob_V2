@@ -655,7 +655,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
 | 650 | QA-27 | P3 | ORFA | Teste de carga não operacional |
 | 651 | QA-28 | P3 | NAO_INICIADA | Notificações push da PWA |
-| 652 | QA-29 | P3 | STUB/MOCK | Sincronização em segundo plano de orçamentos offline |
+| 652 | QA-29 | P3 | PRONTO | Sincronização em segundo plano de orçamentos offline |
 | 653 | QA-30 | P3 | PARCIAL | Manifest PWA incompleto |
 | 654 | QA-37 | P3 | PARCIAL | Gitleaks: checklist de rotação e evidência em aberto |
 | 655 | QA-42 | P3 | PARCIAL | Higiene do `deploy-sicoob-functions.yml` |
