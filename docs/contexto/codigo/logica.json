@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 290,
+ "total": 291,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
   "lib": 200,
   "python": 3,
-  "services": 40,
+  "services": 41,
   "stores": 6,
   "utils": 34
  },
@@ -414,7 +414,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 474,
+   "usado_por": 475,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -7462,6 +7462,47 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "hooks/sicoob"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/sicoob/incidentService.ts",
+   "camada": "services",
+   "exports": [
+    "INCIDENT_CATEGORIES",
+    "INCIDENT_SOLUTIONS",
+    "INCIDENT_STATUSES",
+    "IncidentCategory",
+    "IncidentSolution",
+    "IncidentStatus",
+    "SicoobOrderIncident",
+    "SicoobOrderIncidentEvent",
+    "abrirOcorrencia",
+    "listarEventosDaOcorrencia",
+    "listarOcorrenciasDoPedido",
+    "transicionarOcorrencia",
+    "transicoesPermitidas"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "tabelas": [
+    "sicoob_order_incident_events",
+    "sicoob_order_incidents"
+   ],
+   "rpcs": [
+    "sicoob_open_order_incident",
+    "sicoob_transition_order_incident"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/orders"
    ],
    "coberto_por_testes": 1,
    "orfao": false

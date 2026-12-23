@@ -5731,6 +5731,7 @@
    "src/components/orders/LogisticsPanel.tsx",
    "src/components/orders/OrderAuditTimeline.tsx",
    "src/components/orders/OrderComments.tsx",
+   "src/components/orders/OrderIncidentsPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/scroll-area.tsx",
@@ -5761,6 +5762,16 @@
   "src/components/orders/OrderHistoryTimeline.tsx": [
    "src/components/ui/card.tsx",
    "src/hooks/useSicoobOrderHistory.ts"
+  ],
+  "src/components/orders/OrderIncidentsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/separator.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/services/sicoob/incidentService.ts"
   ],
   "src/components/orders/OrderInvoicesManager.tsx": [
    "src/components/ui/badge.tsx",
@@ -13467,6 +13478,9 @@
   "src/services/sicoob/fulfillmentService.ts": [
    "src/integrations/supabase/client.ts",
    "src/types/sicoob/orders.ts"
+  ],
+  "src/services/sicoob/incidentService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/sicoob/invitationEventsService.ts": [
    "src/integrations/supabase/client.ts",

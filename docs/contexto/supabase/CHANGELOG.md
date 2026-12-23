@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 14:40 UTC
+
+- **functions** alterado (2): `public.sicoob_open_order_incident(p_order_id uuid, p_categoria text, p_descricao text, p_item_id uuid, p_evidencias jsonb)`, `public.sicoob_transition_order_incident(p_incident_id uuid, p_to_status text, p_solucao text, p_note text)`
+
 ## 2026-12-23 08:19 UTC
 
 - **colunas** adicionado (10): `public._backup_quotes_bitrix_legado_20261221.backup_at`, `public._backup_quotes_bitrix_legado_20261221.bitrix_deal_id`, `public._backup_quotes_bitrix_legado_20261221.bitrix_quote_id`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_attempts`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_last_error`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_next_retry_at`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_status`, `public._backup_quotes_bitrix_legado_20261221.id`, `public._backup_quotes_bitrix_legado_20261221.synced_at`, `public._backup_quotes_bitrix_legado_20261221.synced_to_bitrix`

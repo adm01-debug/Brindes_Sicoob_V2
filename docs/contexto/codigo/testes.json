@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1343,
+ "total": 1344,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 66,
-  "unit": 1090
+  "unit": 1091
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1042
+   "arquivos": 1043
   },
   {
    "padrao": "e2e/",
@@ -11079,6 +11079,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/services/sicoob/incidentService.transicoes.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/services/sicoob/incidentService.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/services/sicoob/userService.syncUserRole.test.ts",
    "tipo": "unit",
    "linhas": 356,
@@ -12563,6 +12572,7 @@
   "src/services/sicoob/cooperativaBudgetService.ts": 1,
   "src/services/sicoob/documentIngestService.ts": 1,
   "src/services/sicoob/fulfillmentService.ts": 1,
+  "src/services/sicoob/incidentService.ts": 1,
   "src/services/sicoob/invitationEventsService.ts": 1,
   "src/services/sicoob/logisticsReportService.ts": 1,
   "src/services/sicoob/managerNotificationConfigService.ts": 1,

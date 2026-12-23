@@ -36993,7 +36993,7 @@
     "incident_id->sicoob_order_incidents"
    ],
    "criada_em": "20261210120000_plb27_ocorrencias_de_pedido.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -37149,7 +37149,7 @@
     "resolvido_por->auth"
    ],
    "criada_em": "20261210120000_plb27_ocorrencias_de_pedido.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "sicoob_order_incidents_before_write"
@@ -44457,7 +44457,7 @@
   {
    "nome": "sicoob_open_order_incident",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "sicoob_pa_notification_settings_set",
@@ -44482,7 +44482,7 @@
   {
    "nome": "sicoob_transition_order_incident",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "submit_signed_quote_response",

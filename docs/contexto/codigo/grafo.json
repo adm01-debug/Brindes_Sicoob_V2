@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2514,
- "arestas": 10380,
+ "nos": 2516,
+ "arestas": 10390,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 707
+   "importado_por": 708
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 561
+   "importado_por": 562
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 500
+   "importado_por": 501
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 302
+   "importado_por": 303
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 177
+   "importado_por": 178
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 159
+   "importado_por": 160
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 78
+   "importado_por": 79
   },
   {
    "arquivo": "src/lib/external-db/index.ts",
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",

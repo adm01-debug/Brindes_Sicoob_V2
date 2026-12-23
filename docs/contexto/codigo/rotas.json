@@ -7795,6 +7795,8 @@
     "sicoob_order_artwork_versions",
     "sicoob_order_comments",
     "sicoob_order_history",
+    "sicoob_order_incident_events",
+    "sicoob_order_incidents",
     "sicoob_order_invoices",
     "sicoob_order_item_logs",
     "sicoob_order_items",
@@ -7831,6 +7833,8 @@
     "retry_own_sicoob_export_job",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
+    "sicoob_open_order_incident",
+    "sicoob_transition_order_incident",
     "transition_sicoob_order_status",
     "update_quote_atomic_idempotent_attested"
    ],
@@ -7862,7 +7866,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 169
+   "arquivos_puxados": 171
   },
   {
    "protegida": true,

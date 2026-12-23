@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "03d178eda7f666c2024a9d2e91975ba1ff31ff76",
+  "sha": "a885afd8afc52def2f5307d9836bdc33380bd014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 13:45 UTC",
-  "files_total": 6231,
-  "code_files": 4671,
-  "code_lines": 677394
+  "generated_at": "2026-12-23 14:38 UTC",
+  "files_total": 6234,
+  "code_files": 4674,
+  "code_lines": 678075
  },
  "version": "1.3.2",
- "facts_hash": "509c7eda0b93b630",
+ "facts_hash": "47635203557c0d44",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1854,
-   ".tsx": 1708,
+   ".ts": 1856,
+   ".tsx": 1709,
    ".sql": 867,
    ".mjs": 190,
    ".py": 87,
@@ -65269,10 +65269,12 @@
      "retry_own_sicoob_export_job",
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested",
+     "sicoob_open_order_incident",
+     "sicoob_transition_order_incident",
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 156
+    "deps_count": 158
    },
    {
     "path": "",
@@ -66891,7 +66893,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 140
+    "deps_count": 141
    },
    {
     "path": "",
@@ -72782,7 +72784,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1472,
+  "components_count": 1473,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -75976,8 +75978,8 @@
   },
   {
    "module": "src/components",
-   "files": 1205,
-   "lines": 182911,
+   "files": 1206,
+   "lines": 183433,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77076,8 +77078,8 @@
   },
   {
    "module": "src/services",
-   "files": 40,
-   "lines": 6077,
+   "files": 41,
+   "lines": 6201,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -77151,6 +77153,7 @@
     "costCenterService.ts: CostCenter, OrderAllocation, costCenterService",
     "documentIngestService.ts: SicoobDocumentPurpose, sicoobDocumentIngestService",
     "fulfillmentService.ts: UpdateSicoobShipmentInput, sicoobFulfillmentService",
+    "incidentService.ts: INCIDENT_CATEGORIES, IncidentCategory, INCIDENT_STATUSES, IncidentStatus, INCIDENT_SOLUTIONS, IncidentSolution",
     "invitationEventsService.ts: InvitationEventRow, INVITATION_EVENTS_KEY, listInvitationEvents",
     "logisticsReportService.ts: SicoobLogisticsStatus, SicoobLogisticsTracking, listSicoobLogisticsTracking",
     "managerNotificationConfigService.ts: SLACK_WEBHOOK_PREFIX, ManagerNotificationConfig, DEFAULT_MANAGER_NOTIFICATION_CONFIG, normalizeSlackWebhookUrl, validateSlackWebhookUrl, readConfig",
@@ -77210,6 +77213,7 @@
     "src/services/sicoob/costCenterService.ts",
     "src/services/sicoob/documentIngestService.ts",
     "src/services/sicoob/fulfillmentService.ts",
+    "src/services/sicoob/incidentService.ts",
     "src/services/sicoob/invitationEventsService.ts",
     "src/services/sicoob/logisticsReportService.ts",
     "src/services/sicoob/managerNotificationConfigService.ts",
@@ -77884,8 +77888,8 @@
   },
   {
    "module": "tests",
-   "files": 1068,
-   "lines": 126895,
+   "files": 1069,
+   "lines": 126930,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84317,7 +84321,8 @@
     "supabase/functions/process-batch-export/index.ts"
    ],
    "sicoob_open_order_incident": [
-    "src/hooks/sicoob/useOrderIncidents.ts"
+    "src/hooks/sicoob/useOrderIncidents.ts",
+    "src/services/sicoob/incidentService.ts"
    ],
    "sicoob_pa_notification_settings_set": [
     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx"
@@ -84332,7 +84337,8 @@
     "src/hooks/sicoob/useOrderIncidents.ts"
    ],
    "sicoob_transition_order_incident": [
-    "src/hooks/sicoob/useOrderIncidents.ts"
+    "src/hooks/sicoob/useOrderIncidents.ts",
+    "src/services/sicoob/incidentService.ts"
    ],
    "submit_signed_quote_response": [
     "supabase/functions/quote-approval/index.ts"
@@ -87563,6 +87569,21 @@
     "values": "invoice_pdf | invoice_xml | delivery_proof"
    },
    {
+    "file": "src/services/sicoob/incidentService.ts",
+    "name": "INCIDENT_CATEGORIES",
+    "values": "\"avaria\", \"falta\", \"troca\", \"atraso\", \"divergencia\""
+   },
+   {
+    "file": "src/services/sicoob/incidentService.ts",
+    "name": "INCIDENT_STATUSES",
+    "values": "\"aberta\", \"em_analise\", \"aguardando_cooperado\", \"resolvida\", \"recusada\", \"reaberta\","
+   },
+   {
+    "file": "src/services/sicoob/incidentService.ts",
+    "name": "INCIDENT_SOLUTIONS",
+    "values": "\"reposicao\", \"coleta\", \"credito\", \"reembolso\", \"sem_acao\""
+   },
+   {
     "file": "src/services/sicoob/logisticsReportService.ts",
     "name": "SicoobLogisticsStatus",
     "values": "pending | in_transit | delivered"
@@ -90297,6 +90318,14 @@
    {
     "file": "src/components/orders/OrderConsolidationPanel.tsx",
     "msg": "Selecione ao menos 2 orçamentos para consolidar"
+   },
+   {
+    "file": "src/components/orders/OrderIncidentsPanel.tsx",
+    "msg": "Não foi possível abrir a ocorrência"
+   },
+   {
+    "file": "src/components/orders/OrderIncidentsPanel.tsx",
+    "msg": "Transição recusada"
    },
    {
     "file": "src/components/orders/OrderStatsBar.tsx",
@@ -110655,6 +110684,16 @@
     "file": "src/components/onboarding/OnboardingTour.tsx",
     "name": "TOOLTIP_PADDING",
     "value": "16"
+   },
+   {
+    "file": "src/components/orders/OrderIncidentsPanel.tsx",
+    "name": "DESCRICAO_MIN",
+    "value": "10"
+   },
+   {
+    "file": "src/components/orders/OrderIncidentsPanel.tsx",
+    "name": "DESCRICAO_MAX",
+    "value": "4000"
    },
    {
     "file": "src/components/orders/PilotApprovalPanel.tsx",
@@ -168251,6 +168290,22 @@
    {
     "file": "tests/services/sicoob/cooperativaBudgetService.test.ts",
     "name": "delimita a família de cache usada por quem aloca verba"
+   },
+   {
+    "file": "tests/services/sicoob/incidentService.transicoes.test.ts",
+    "name": "transicoesPermitidas"
+   },
+   {
+    "file": "tests/services/sicoob/incidentService.transicoes.test.ts",
+    "name": "cobre todos os status do dominio"
+   },
+   {
+    "file": "tests/services/sicoob/incidentService.transicoes.test.ts",
+    "name": "espelha o servidor para %s"
+   },
+   {
+    "file": "tests/services/sicoob/incidentService.transicoes.test.ts",
+    "name": "resolvida e recusada so saem por reabertura"
    },
    {
     "file": "tests/services/sicoob/userService.syncUserRole.test.ts",
@@ -237854,7 +237909,7 @@
   },
   "src/components/orders/OrderDetailSheet.tsx": {
    "path": "src/components/orders/OrderDetailSheet.tsx",
-   "lines": 99,
+   "lines": 101,
    "exports": [
     "function OrderDetailSheet"
    ],
@@ -237904,6 +237959,27 @@
    "lines": 56,
    "exports": [
     "function OrderHistoryTimeline"
+   ]
+  },
+  "src/components/orders/OrderIncidentsPanel.tsx": {
+   "path": "src/components/orders/OrderIncidentsPanel.tsx",
+   "lines": 520,
+   "exports": [
+    "function OrderIncidentsPanel"
+   ],
+   "errors": [
+    "Não foi possível abrir a ocorrência",
+    "Transição recusada"
+   ],
+   "params": [
+    {
+     "name": "DESCRICAO_MIN",
+     "value": "10"
+    },
+    {
+     "name": "DESCRICAO_MAX",
+     "value": "4000"
+    }
    ]
   },
   "src/components/orders/OrderInvoicesManager.tsx": {
@@ -273625,6 +273701,43 @@
    ],
    "errors": [
     "A logística não retornou um registro válido."
+   ]
+  },
+  "src/services/sicoob/incidentService.ts": {
+   "path": "src/services/sicoob/incidentService.ts",
+   "lines": 124,
+   "exports": [
+    "const INCIDENT_CATEGORIES",
+    "type IncidentCategory",
+    "const INCIDENT_STATUSES",
+    "type IncidentStatus",
+    "const INCIDENT_SOLUTIONS",
+    "type IncidentSolution",
+    "interface SicoobOrderIncident",
+    "interface SicoobOrderIncidentEvent",
+    "function transicoesPermitidas",
+    "function listarOcorrenciasDoPedido",
+    "function listarEventosDaOcorrencia",
+    "function abrirOcorrencia",
+    "function transicionarOcorrencia"
+   ],
+   "rpc": [
+    "sicoob_open_order_incident",
+    "sicoob_transition_order_incident"
+   ],
+   "enums": [
+    {
+     "name": "INCIDENT_CATEGORIES",
+     "values": "\"avaria\", \"falta\", \"troca\", \"atraso\", \"divergencia\""
+    },
+    {
+     "name": "INCIDENT_STATUSES",
+     "values": "\"aberta\", \"em_analise\", \"aguardando_cooperado\", \"resolvida\", \"recusada\", \"reaberta\","
+    },
+    {
+     "name": "INCIDENT_SOLUTIONS",
+     "values": "\"reposicao\", \"coleta\", \"credito\", \"reembolso\", \"sem_acao\""
+    }
    ]
   },
   "src/services/sicoob/invitationEventsService.ts": {
@@ -310485,6 +310598,17 @@
     "delimita a família de cache usada por quem aloca verba"
    ]
   },
+  "tests/services/sicoob/incidentService.transicoes.test.ts": {
+   "path": "tests/services/sicoob/incidentService.transicoes.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "transicoesPermitidas",
+    "cobre todos os status do dominio",
+    "espelha o servidor para %s",
+    "resolvida e recusada so saem por reabertura"
+   ]
+  },
   "tests/services/sicoob/userService.syncUserRole.test.ts": {
    "path": "tests/services/sicoob/userService.syncUserRole.test.ts",
    "lines": 356,
@@ -311734,10 +311858,23 @@
   }
  },
  "git": {
-  "sha": "03d178eda7f666c2024a9d2e91975ba1ff31ff76",
+  "sha": "a885afd8afc52def2f5307d9836bdc33380bd014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a885afd",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)",
+    "files": [
+     "docs/pendencias/PLB-27-ocorr-ncias-de-avaria-falta-e-troca-at-a-solu-o.md",
+     "src/components/orders/OrderDetailSheet.tsx",
+     "src/components/orders/OrderIncidentsPanel.tsx",
+     "src/services/sicoob/incidentService.ts",
+     "tests/services/sicoob/incidentService.transicoes.test.ts"
+    ]
+   },
    {
     "sha": "03d178e",
     "date": "2026-12-23",
@@ -312049,22 +312186,9 @@
     "files": [
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "dbd0fad",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): 8 fichas marcadas NAO_INICIADA já estão implementadas e integradas (#1178)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/pendencias/_ordem.md",
-    4
-   ],
    [
     "docs/auditoria-design/PLANO-150.md",
     3
@@ -312075,6 +312199,10 @@
    ],
    [
     "tests/lib/telemetry-logic.test.ts",
+    3
+   ],
+   [
+    "docs/pendencias/_ordem.md",
     3
    ],
    [
@@ -312092,6 +312220,26 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
+   ],
+   [
+    "docs/pendencias/PLB-27-ocorr-ncias-de-avaria-falta-e-troca-at-a-solu-o.md",
+    1
+   ],
+   [
+    "src/components/orders/OrderDetailSheet.tsx",
+    1
+   ],
+   [
+    "src/components/orders/OrderIncidentsPanel.tsx",
+    1
+   ],
+   [
+    "src/services/sicoob/incidentService.ts",
+    1
+   ],
+   [
+    "tests/services/sicoob/incidentService.transicoes.test.ts",
+    1
    ],
    [
     "src/components/quotes/QuoteSingularApprovalActions.tsx",
@@ -312119,26 +312267,6 @@
    ],
    [
     "src/pages/sicoob/admin/CostCentersPage.tsx",
-    1
-   ],
-   [
-    "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
-    1
-   ],
-   [
-    "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    1
-   ],
-   [
-    "docs/execucao/o-que-falta-2026-12-14/itens.csv",
-    1
-   ],
-   [
-    "scripts/db/.inventory-cache.json",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteConvertToOrder.tsx",
     1
    ]
   ]

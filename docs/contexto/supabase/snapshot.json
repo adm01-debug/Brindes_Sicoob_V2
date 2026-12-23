@@ -76531,9 +76531,13 @@
             {
               "file": "src/hooks/sicoob/useOrderIncidents.ts",
               "hits": 1
+            },
+            {
+              "file": "src/services/sicoob/incidentService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76869,9 +76873,13 @@
             {
               "file": "src/hooks/sicoob/useOrderIncidents.ts",
               "hits": 1
+            },
+            {
+              "file": "src/services/sicoob/incidentService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

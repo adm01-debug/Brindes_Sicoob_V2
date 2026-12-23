@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03d178eda7f666c2024a9d2e91975ba1ff31ff76",
+  "commit": "a885afd8afc52def2f5307d9836bdc33380bd014",
   "branch": "main",
-  "data_commit": "2026-12-23T13:10:50Z",
+  "data_commit": "2026-12-23T10:15:46-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a885afd",
+    "data": "2026-12-23",
+    "assunto": "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)"
+   },
    {
     "sha": "03d178e",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "ce917dc",
     "data": "2026-12-23",
     "assunto": "feat(orcamento): SIC-056 expiracao automatica e trava de aprovacao vencida (#1182)"
-   },
-   {
-    "sha": "d85f6a1",
-    "data": "2026-12-22",
-    "assunto": "feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)"
    }
   ],
-  "arquivos_mudados_7d": 446,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -192,8 +192,8 @@
     "mudancas": 36
    },
    {
-    "pasta": "src/components/common",
-    "mudancas": 33
+    "pasta": "src/components/orders",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/ROUTES.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6228,
-  "arquivos_codigo": 3856,
-  "linhas_codigo": 593266,
+  "arquivos_total": 6231,
+  "arquivos_codigo": 3859,
+  "linhas_codigo": 593947,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 138,
   "modulos": 150,
-  "componentes": 1258,
+  "componentes": 1259,
   "hooks": 445,
   "edge_functions": 113,
   "tabelas": 321,
   "migrations": 753,
   "cron_jobs": 58,
-  "testes": 1343,
+  "testes": 1344,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1035
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1205,
-   "linhas": 182911
+   "arquivos": 1206,
+   "linhas": 183433
   },
   "src/constants": {
    "arquivos": 3,
@@ -875,8 +875,8 @@
    "linhas": 625
   },
   "src/services": {
-   "arquivos": 40,
-   "linhas": 6077
+   "arquivos": 41,
+   "linhas": 6201
   },
   "src/stores": {
    "arquivos": 6,
@@ -1059,8 +1059,8 @@
    "linhas": 1759
   },
   "tests/services": {
-   "arquivos": 26,
-   "linhas": 3054
+   "arquivos": 27,
+   "linhas": 3089
   },
   "tests/settings": {
    "arquivos": 1,
@@ -1247,7 +1247,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 86
+  "arquivos_acima_500_linhas": 87
  },
  "todos": [
   {

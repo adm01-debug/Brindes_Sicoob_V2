@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03d178eda7` · branch `main` · 2026-12-23 13:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a885afd8af` · branch `main` · 2026-12-23 14:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1705,6 +1705,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MAGIC_UP_PUBLIC_REACTIONS | "👍", "❤️", "🔥", "💡" | `src/services/magic-up/magicUpPublicShareService.ts` |
 | CampaignStatus | rascunho \| ativa \| encerrada \| cancelada | `src/services/sicoob/campaignService.ts` |
 | SicoobDocumentPurpose | invoice_pdf \| invoice_xml \| delivery_proof | `src/services/sicoob/documentIngestService.ts` |
+| INCIDENT_CATEGORIES | "avaria", "falta", "troca", "atraso", "divergencia" | `src/services/sicoob/incidentService.ts` |
+| INCIDENT_STATUSES | "aberta", "em_analise", "aguardando_cooperado", "resolvida", "recusada", "reaberta", | `src/services/sicoob/incidentService.ts` |
+| INCIDENT_SOLUTIONS | "reposicao", "coleta", "credito", "reembolso", "sem_acao" | `src/services/sicoob/incidentService.ts` |
 | SicoobLogisticsStatus | pending \| in_transit \| delivered | `src/services/sicoob/logisticsReportService.ts` |
 | SICOOB_UI_ROLE_CHOICES | { role: "gestor_singular", label: "Gestor Singular" }, { role: "gestor_pa", label: "Gestor PA" }, { role: "vendedor", label: "Vendedor" }, { role: "supervisor", label: "Supervisor" }, | `src/services/sicoob/userService.ts` |
 | SocialPlatform | instagram \| linkedin \| facebook \| twitter \| youtube \| tiktok \| whatsapp \| telegram \| outro | `src/types/crm.ts` |
@@ -5287,6 +5290,8 @@ _nenhum item encontrado_
 | `TOOLTIP_WIDTH` | `320` | `src/components/onboarding/OnboardingTour.tsx` |
 | `TOOLTIP_HEIGHT` | `200` | `src/components/onboarding/OnboardingTour.tsx` |
 | `TOOLTIP_PADDING` | `16` | `src/components/onboarding/OnboardingTour.tsx` |
+| `DESCRICAO_MIN` | `10` | `src/components/orders/OrderIncidentsPanel.tsx` |
+| `DESCRICAO_MAX` | `4000` | `src/components/orders/OrderIncidentsPanel.tsx` |
 | `ERRO_DESCONHECIDO` | `"erro desconhecido"` | `src/components/orders/PilotApprovalPanel.tsx` |
 | `LIGHT_BORDER` | `"1px solid #eee"` | `src/components/pdf/ProposalSections.tsx` |
 | `GREEN` | `"#00c853"` | `src/components/pdf/ProposalStyles.ts` |
@@ -5463,9 +5468,7 @@ _nenhum item encontrado_
 | `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
-| `STEP_UP_VERIFY_FUNCTION` | `"step-up-verify"` | `src/hooks/useStepUpAuth.ts` |
-| `UNPOPULATED_VIEW_MESSAGE` | `'not been populated'` | `src/hooks/useStockHistory.ts` |
-| … +385 linhas — lista completa em `context.json` | | |
+| … +387 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6227,7 +6230,7 @@ _nenhum item encontrado_
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
 | >         <p className= | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Falha ao disparar o teste | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| … +1214 linhas — lista completa em `context.json` | |
+| … +1216 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6348,7 +6351,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9428 testes em 1104 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9432 testes em 1105 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6652,7 +6655,7 @@ _nenhum item encontrado_
 | `tests/components/sicoob/BudgetAuditCard.test.tsx` | 9 | BudgetAuditCard · abre na competência mais recente com verba registrada · mostra a verba registrada e o calculado pelos pedidos · destaca o PA com divergência em vez de marcar como conciliado … |
 | `tests/e2e/infra-banners-prod.test.tsx` | 9 | E2E Infra Banners — Modo PROD (Usuário Não-Dev) · CloudStatusBanner · OCULTA mensagem técnica  · EXIBE mensagem crítica  … |
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
-| … +804 linhas — lista completa em `context.json` | | |
+| … +805 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

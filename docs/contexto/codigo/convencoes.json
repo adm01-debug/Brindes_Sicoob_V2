@@ -6,7 +6,7 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1065)",
+   "src/components (1066)",
    "src/pages (180)",
    "src/contexts (10)"
   ],
@@ -17,11 +17,11 @@
   ],
   "servicos_logica": [
    "src/lib (200)",
-   "src/services (40)",
+   "src/services (41)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1042)",
+   "tests/ (1043)",
    "e2e/ (160)",
    "outro (75)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1258)"
+  ".tsx (1259)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)",
    "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)",
    "docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)",
    "chore(inventario): renova contrato da Data API [auto] (#1215)",
-   "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)",
-   "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)"
+   "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
