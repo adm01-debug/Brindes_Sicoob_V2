@@ -57,6 +57,21 @@ jobs:
         with:
           fetch-depth: 0
 
+      # PLA-T007: o Gitleaks acha segredo que entrou; este passo acha segredo
+      # novo no codigo que ficou sem prazo de rotacao registrado, ou variavel
+      # que virou consumidor sem o inventario ser regenerado.
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Inventario de credenciais em dia
+        run: npm run security:credenciais:conferir
+
       - name: Run Gitleaks
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
         env:
