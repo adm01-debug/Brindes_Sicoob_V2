@@ -1,0 +1,1223 @@
+{
+  "versao_do_inventario": 1,
+  "aviso": "GERADO AUTOMATICAMENTE por scripts/security/inventario-credenciais.mjs — nao editar a mao.",
+  "fonte": "Apenas fonte versionada (workflows, supabase/functions, src, .env*.example). Nenhum valor lido.",
+  "resumo": {
+    "total": 79,
+    "segredos": 31,
+    "publicas": 16,
+    "configuracoes": 32
+  },
+  "pendencias": {
+    "segredo_sem_prazo_de_rotacao": [
+      "GITHUB_PAT"
+    ],
+    "publica_do_bundle_sem_exemplo": [
+      "VITE_ENABLE_DEMO_PAGES",
+      "VITE_LOVABLE_PREVIEW",
+      "VITE_SHOW_DEV_INFRA_MESSAGES",
+      "VITE_SSO_PROVIDER"
+    ]
+  },
+  "variaveis": [
+    {
+      "nome": "APP_ORIGIN",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/webauthn"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "BI_SHARE_SECRET",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/bi-share-dossier"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "CNPJA_API_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/cnpj-lookup"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "CRM_SUPABASE_ANON_KEY",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/crm-db-bridge"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "CRM_SUPABASE_SERVICE_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/crm-db-bridge"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "CRM_SUPABASE_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/crm-db-bridge"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "DEV",
+      "classe": "configuracao",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/App.tsx",
+        "src/components/common/ErrorBoundary.tsx",
+        "src/components/notifications/NotificationsBadgeStatsPanel.tsx",
+        "src/lib/diagnostics.ts",
+        "src/lib/feature-flags.ts",
+        "src/lib/logger.ts",
+        "src/lib/personalization/rpc-validator.ts",
+        "src/lib/telemetry/structuredLogger.ts",
+        "src/main.tsx",
+        "src/pages/Auth.tsx",
+        "src/pages/sicoob/DemoPortalPage.tsx",
+        "src/pages/sicoob/StorefrontDemoPage.tsx"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "DROPBOX_ACCESS_TOKEN",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dropbox-list"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "E2E_ADMIN_EMAIL",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_ADMIN_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "E2E_ADMIN_TOTP_SECRET",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "E2E_CLEANUP_ALLOWED_EMAILS",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/e2e-cleanup"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_CLEANUP_RATE_LIMIT_MAX",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/e2e-cleanup"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_CLEANUP_RATE_LIMIT_WINDOW_SECONDS",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/e2e-cleanup"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_CLEANUP_TOKEN",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions",
+        "supabase_edge"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml",
+        "supabase/functions/e2e-cleanup"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "E2E_DEV_EMAIL",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_DEV_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "E2E_DEV_TOTP_SECRET",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "E2E_MANAGER_EMAIL",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_MANAGER_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "E2E_SUPABASE_PROJECT_ID",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml",
+        ".github/workflows/security-compliance.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_SUPABASE_PUBLISHABLE_KEY",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml",
+        ".github/workflows/security-compliance.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_SUPABASE_SERVICE_ROLE_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml",
+        ".github/workflows/security-compliance.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "E2E_SUPABASE_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml",
+        ".github/workflows/security-compliance.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_USER_EMAIL",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_USER_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "E2E_VIEWER_EMAIL",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "E2E_VIEWER_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/e2e.yml"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "ELEVENLABS_API_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/elevenlabs-scribe-token",
+        "supabase/functions/elevenlabs-tts"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "GITHUB_FIX_REPO",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/github-fix-config"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "GITHUB_PAT",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/github-fix-config"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "GITHUB_TOKEN",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions",
+        "supabase_edge"
+      ],
+      "consumidores": [
+        ".github/workflows/security.yml",
+        "supabase/functions/github-fix-config"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "INTERNAL_FUNCTION_SECRET",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/inbound-webhook-processor"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "LOG_CRM_BRIDGE_VERBOSE",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/crm-db-bridge"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "LOVABLE_API_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/ai-recommendations",
+        "supabase/functions/ai-workflow-step",
+        "supabase/functions/analyze-logo-colors",
+        "supabase/functions/bi-copilot",
+        "supabase/functions/comparison-ai-advisor",
+        "supabase/functions/expert-chat",
+        "supabase/functions/generate-ad-image",
+        "supabase/functions/generate-ad-prompt",
+        "supabase/functions/generate-mockup",
+        "supabase/functions/generate-product-seo",
+        "supabase/functions/kit-ai-builder",
+        "supabase/functions/kit-identity-suggest",
+        "supabase/functions/magic-up-score",
+        "supabase/functions/market-intelligence-insights",
+        "supabase/functions/semantic-search",
+        "supabase/functions/trends-insights",
+        "supabase/functions/visual-search",
+        "supabase/functions/voice-agent"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "MODE",
+      "classe": "configuracao",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/lib/sentry.ts",
+        "src/pages/SystemStatusPage.tsx"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "NOTIFICATION_FROM_EMAIL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/send-transactional-email"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "PROD",
+      "classe": "configuracao",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/components/dev/BridgeMetricsOverlay.tsx",
+        "src/lib/diagnostics.ts",
+        "src/lib/sentry.ts",
+        "src/main.tsx"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "PUBLIC_APP_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/detect-new-device",
+        "supabase/functions/send-transactional-email"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "RESEND_API_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dispatch-notification-queue",
+        "supabase/functions/monthly-health-report",
+        "supabase/functions/process-scheduled-reports",
+        "supabase/functions/send-scheduled-reports",
+        "supabase/functions/send-transactional-email"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "RP_ID",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/webauthn"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "RP_ORIGINS",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/webauthn"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SICOOB_APPROVAL_WORKER_SECRET",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-approval-notifications"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "SICOOB_MALWARE_SCANNER_TOKEN",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-document-ingest"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "SICOOB_MALWARE_SCANNER_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-document-ingest"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SICOOB_MONTHLY_REPORT_RECIPIENTS",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/monthly-health-report"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SICOOB_QA_USER_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-seed-qa"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "SICOOB_TEST_EMAIL_CENTRAL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-seed"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SICOOB_TEST_EMAIL_GESTOR",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-seed"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SICOOB_TEST_EMAIL_PA",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-seed"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SICOOB_TEST_EMAIL_SINGULAR",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-seed"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SICOOB_TEST_USER_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/sicoob-seed"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "SUPABASE_ACCESS_TOKEN",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/apply-sicoob-migrations.yml",
+        ".github/workflows/deploy-sicoob-functions.yml",
+        ".github/workflows/despublicar-funcoes-inertes.yml",
+        ".github/workflows/edge-published-drift.yml",
+        ".github/workflows/inventario-estado-semanal.yml",
+        ".github/workflows/migration-ledger-drift.yml",
+        ".github/workflows/pipeline-entrega.yml"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "SUPABASE_ANON_KEY",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/bi-share-dossier",
+        "supabase/functions/block-ip-temporarily",
+        "supabase/functions/cnpj-lookup",
+        "supabase/functions/connection-tester",
+        "supabase/functions/crm-db-bridge",
+        "supabase/functions/force-global-logout",
+        "supabase/functions/full-op-diagnostics",
+        "supabase/functions/github-credentials-test",
+        "supabase/functions/manage-users",
+        "supabase/functions/mcp-keys-issue",
+        "supabase/functions/mcp-keys-revoke",
+        "supabase/functions/mcp-keys-rotate",
+        "supabase/functions/mcp-keys-update",
+        "supabase/functions/quote-price-attestation",
+        "supabase/functions/rls-audit",
+        "supabase/functions/rls-integration-tests",
+        "supabase/functions/rls-matrix-export",
+        "supabase/functions/secrets-manager",
+        "supabase/functions/sicoob-artwork-register",
+        "supabase/functions/sicoob-document-ingest",
+        "supabase/functions/sicoob-kit-quote",
+        "supabase/functions/sicoob-reorder",
+        "supabase/functions/step-up-verify",
+        "supabase/functions/system-healthcheck",
+        "supabase/functions/trends-insights",
+        "supabase/functions/validate-access"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SUPABASE_DB_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/contexto.yml",
+        ".github/workflows/prova-de-restore.yml",
+        ".github/workflows/schema-baseline-drift.yml"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "SUPABASE_SERVICE_ROLE_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "github_actions",
+        "supabase_edge"
+      ],
+      "consumidores": [
+        ".github/workflows/db-performance-audit.yml",
+        ".github/workflows/inventario-runtime-semanal.yml",
+        ".github/workflows/security-compliance.yml",
+        "supabase/functions/admin-audit-hook",
+        "supabase/functions/auth-integrity-check",
+        "supabase/functions/bi-share-dossier",
+        "supabase/functions/block-ip-temporarily",
+        "supabase/functions/cleanup-notifications",
+        "supabase/functions/collections-public-react",
+        "supabase/functions/collections-watcher",
+        "supabase/functions/comparison-price-watcher",
+        "supabase/functions/comparisons-public-react",
+        "supabase/functions/connection-tester",
+        "supabase/functions/connections-auto-test",
+        "supabase/functions/connections-health-check",
+        "supabase/functions/connections-hub-audit",
+        "supabase/functions/crm-db-bridge",
+        "supabase/functions/detect-new-device",
+        "supabase/functions/dispatch-notification-queue",
+        "supabase/functions/e2e-cleanup",
+        "supabase/functions/error-monitor",
+        "supabase/functions/favorites-public-react",
+        "supabase/functions/favorites-watcher",
+        "supabase/functions/force-global-logout",
+        "supabase/functions/full-op-diagnostics",
+        "supabase/functions/generate-mockup",
+        "supabase/functions/github-credentials-test",
+        "supabase/functions/inbound-webhook-processor",
+        "supabase/functions/kit-public-view",
+        "supabase/functions/log-login-attempt",
+        "supabase/functions/magic-up-public-share",
+        "supabase/functions/manage-users",
+        "supabase/functions/mcp-keys-issue",
+        "supabase/functions/mcp-keys-revoke",
+        "supabase/functions/mcp-keys-rotate",
+        "supabase/functions/mcp-keys-update",
+        "supabase/functions/mcp-server",
+        "supabase/functions/monthly-health-report",
+        "supabase/functions/ownership-audit",
+        "supabase/functions/pre-login-ip-check",
+        "supabase/functions/process-batch-export",
+        "supabase/functions/process-queue",
+        "supabase/functions/process-scheduled-reports",
+        "supabase/functions/qa-block-monitor",
+        "supabase/functions/quote-approval",
+        "supabase/functions/quote-followup-reminders",
+        "supabase/functions/quote-price-attestation",
+        "supabase/functions/rate-limit-check",
+        "supabase/functions/rls-audit",
+        "supabase/functions/rls-integration-tests",
+        "supabase/functions/rls-matrix-export",
+        "supabase/functions/seasonal-peak-reminders",
+        "supabase/functions/secrets-manager",
+        "supabase/functions/semantic-search",
+        "supabase/functions/send-digest",
+        "supabase/functions/send-notification",
+        "supabase/functions/send-scheduled-reports",
+        "supabase/functions/sicoob-approval-notifications",
+        "supabase/functions/sicoob-artwork-register",
+        "supabase/functions/sicoob-document-ingest",
+        "supabase/functions/sicoob-kit-quote",
+        "supabase/functions/sicoob-reorder",
+        "supabase/functions/sicoob-seed",
+        "supabase/functions/sicoob-seed-qa",
+        "supabase/functions/sincronizar-cadastros-externos",
+        "supabase/functions/step-up-verify",
+        "supabase/functions/system-healthcheck",
+        "supabase/functions/validate-access",
+        "supabase/functions/webhook-dispatcher",
+        "supabase/functions/webhook-inbound"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "SUPABASE_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/admin-audit-hook",
+        "supabase/functions/auth-integrity-check",
+        "supabase/functions/bi-share-dossier",
+        "supabase/functions/block-ip-temporarily",
+        "supabase/functions/cleanup-notifications",
+        "supabase/functions/cnpj-lookup",
+        "supabase/functions/collections-public-react",
+        "supabase/functions/collections-watcher",
+        "supabase/functions/comparison-price-watcher",
+        "supabase/functions/comparisons-public-react",
+        "supabase/functions/connection-tester",
+        "supabase/functions/connections-auto-test",
+        "supabase/functions/connections-health-check",
+        "supabase/functions/connections-hub-audit",
+        "supabase/functions/crm-db-bridge",
+        "supabase/functions/detect-new-device",
+        "supabase/functions/dispatch-notification-queue",
+        "supabase/functions/e2e-cleanup",
+        "supabase/functions/error-monitor",
+        "supabase/functions/favorites-public-react",
+        "supabase/functions/favorites-watcher",
+        "supabase/functions/force-global-logout",
+        "supabase/functions/full-op-diagnostics",
+        "supabase/functions/generate-mockup",
+        "supabase/functions/github-credentials-test",
+        "supabase/functions/inbound-webhook-processor",
+        "supabase/functions/kit-public-view",
+        "supabase/functions/log-login-attempt",
+        "supabase/functions/magic-up-public-share",
+        "supabase/functions/manage-users",
+        "supabase/functions/mcp-keys-issue",
+        "supabase/functions/mcp-keys-revoke",
+        "supabase/functions/mcp-keys-rotate",
+        "supabase/functions/mcp-keys-update",
+        "supabase/functions/mcp-server",
+        "supabase/functions/monthly-health-report",
+        "supabase/functions/ownership-audit",
+        "supabase/functions/pre-login-ip-check",
+        "supabase/functions/process-batch-export",
+        "supabase/functions/process-queue",
+        "supabase/functions/process-scheduled-reports",
+        "supabase/functions/qa-block-monitor",
+        "supabase/functions/quote-approval",
+        "supabase/functions/quote-followup-reminders",
+        "supabase/functions/quote-price-attestation",
+        "supabase/functions/rate-limit-check",
+        "supabase/functions/rls-audit",
+        "supabase/functions/rls-integration-tests",
+        "supabase/functions/rls-matrix-export",
+        "supabase/functions/seasonal-peak-reminders",
+        "supabase/functions/secrets-manager",
+        "supabase/functions/semantic-search",
+        "supabase/functions/send-digest",
+        "supabase/functions/send-notification",
+        "supabase/functions/send-scheduled-reports",
+        "supabase/functions/sicoob-approval-notifications",
+        "supabase/functions/sicoob-artwork-register",
+        "supabase/functions/sicoob-document-ingest",
+        "supabase/functions/sicoob-kit-quote",
+        "supabase/functions/sicoob-reorder",
+        "supabase/functions/sicoob-seed",
+        "supabase/functions/sicoob-seed-qa",
+        "supabase/functions/sincronizar-cadastros-externos",
+        "supabase/functions/step-up-verify",
+        "supabase/functions/system-healthcheck",
+        "supabase/functions/trends-insights",
+        "supabase/functions/validate-access",
+        "supabase/functions/webhook-dispatcher",
+        "supabase/functions/webhook-inbound"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "TEST_ADMIN_JWT",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/secrets-manager"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "TEST_USER_EMAIL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/mcp-keys-issue"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "TEST_USER_JWT",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/external-db-bridge"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "TEST_USER_PASSWORD",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/mcp-keys-issue"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 30
+    },
+    {
+      "nome": "VAPID_PRIVATE_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/process-queue",
+        "supabase/functions/send-notification"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "VAPID_PUBLIC_KEY",
+      "classe": "publico",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/process-queue",
+        "supabase/functions/send-notification"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VAPID_SUBJECT",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/process-queue",
+        "supabase/functions/send-notification"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VIRUSTOTAL_API_KEY",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/secure-upload"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "VITE_CRM_BRIDGE_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/system-healthcheck"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_ENABLE_DEMO_PAGES",
+      "classe": "publico",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/pages/sicoob/DemoPortalPage.tsx",
+        "src/pages/sicoob/StorefrontDemoPage.tsx"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_EXTERNAL_DB_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/system-healthcheck"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_LOVABLE_PREVIEW",
+      "classe": "publico",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/lib/diagnostics.ts"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_SENTRY_DSN",
+      "classe": "publico",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/lib/sentry.ts"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_SHOW_DEV_INFRA_MESSAGES",
+      "classe": "publico",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/lib/system/dev-gate/providers.ts"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_SSO_PROVIDER",
+      "classe": "publico",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/components/auth/GoogleLoginButton.tsx"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_SUPABASE_ANON_KEY",
+      "classe": "publico",
+      "ambientes": [
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/edge-published-drift.yml"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_SUPABASE_PROJECT_ID",
+      "classe": "configuracao",
+      "ambientes": [
+        "bundle_cliente",
+        "github_actions"
+      ],
+      "consumidores": [
+        ".github/workflows/deploy-sicoob-functions.yml",
+        ".github/workflows/despublicar-funcoes-inertes.yml",
+        ".github/workflows/pipeline-entrega.yml",
+        "src/hooks/bi/useClientSeasonality.ts",
+        "src/pages/PublicCollectionPage.tsx",
+        "src/pages/PublicComparisonPage.tsx",
+        "src/pages/PublicDossierPage.tsx",
+        "src/utils/imageProxy.ts"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_SUPABASE_PUBLISHABLE_KEY",
+      "classe": "configuracao",
+      "ambientes": [
+        "bundle_cliente",
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "src/components/bi/ShareDossierButton.tsx",
+        "src/integrations/supabase/client.ts",
+        "supabase/functions/crm-db-bridge",
+        "supabase/functions/external-db-bridge",
+        "supabase/functions/mcp-keys-issue",
+        "supabase/functions/secrets-manager"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_SUPABASE_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "bundle_cliente",
+        "github_actions",
+        "supabase_edge"
+      ],
+      "consumidores": [
+        ".github/workflows/db-performance-audit.yml",
+        ".github/workflows/edge-published-drift.yml",
+        ".github/workflows/inventario-runtime-semanal.yml",
+        ".github/workflows/pipeline-entrega.yml",
+        ".github/workflows/security-compliance.yml",
+        "src/integrations/supabase/client.ts",
+        "supabase/functions/crm-db-bridge",
+        "supabase/functions/external-db-bridge",
+        "supabase/functions/mcp-keys-issue",
+        "supabase/functions/secrets-manager"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "VITE_VAPID_PUBLIC_KEY",
+      "classe": "publico",
+      "ambientes": [
+        "bundle_cliente"
+      ],
+      "consumidores": [
+        "src/lib/push-subscription.ts"
+      ],
+      "declarada_em_exemplo": true,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "ZAPP_MENSAGENS_SECRET",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dispatch-notification-queue"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "ZAPP_MENSAGENS_URL",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dispatch-notification-queue"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    }
+  ],
+  "regra": [
+    "`classe: segredo` exige prazo de rotacao; `npm run security:credenciais:conferir` sai com 1 se faltar.",
+    "`classe: publico` vai para o bundle (VITE_*, URL, anon key publica). Nao e segredo e nao precisa de rotacao.",
+    "`classe: configuracao` e endereco, e-mail ou flag — sem valor sensivel."
+  ]
+}
