@@ -1092,6 +1092,18 @@ const TARGETS = [
     file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
     sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
   },
+  {
+    file: "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+    sha256: "7e918bfdc3e4e07854fb6be2959fdb171b48da12e4dd9c9a7ab18a167eca17e1",
+  },
+  {
+    file: "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+    sha256: "613dc0031fd778cbe300b675602ce34261a447ff7665efcb2e5ef1bd0a6f0599",
+  },
+  {
+    file: "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
+    sha256: "73b24c97354b8a160b45d19a60a3aa11389778929182f8212304d9eb099cf4d0",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
