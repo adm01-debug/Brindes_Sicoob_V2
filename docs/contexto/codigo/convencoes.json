@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1043)",
+   "tests/ (1044)",
    "e2e/ (160)",
    "outro (76)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): paginas publicas voltam a falar com o servidor (#1242)",
    "feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)",
    "fix(sicoob): recompra herda arte aprovada so se a especificacao nao mudou (#1196)",
    "fix(test): telemetria deixa de falhar na virada do bucket (#1217)",
-   "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)",
-   "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)"
+   "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

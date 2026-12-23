@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed8bc4f19dd1f4c504c7c3c835a878cc481f4328",
+  "commit": "b9414f884df92cc6b6a54bcc984084c588f4e71c",
   "branch": "main",
-  "data_commit": "2026-12-23T18:39:48Z",
+  "data_commit": "2026-12-23T22:08:58Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b9414f8",
+    "data": "2026-12-23",
+    "assunto": "fix(edge): paginas publicas voltam a falar com o servidor (#1242)"
+   },
    {
     "sha": "ed8bc4f",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "d389a5f",
     "data": "2026-12-23",
     "assunto": "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)"
-   },
-   {
-    "sha": "f649cdd",
-    "data": "2026-12-23",
-    "assunto": "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)"
    }
   ],
-  "arquivos_mudados_7d": 459,
+  "arquivos_mudados_7d": 475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6234,
-  "arquivos_codigo": 3861,
-  "linhas_codigo": 594318,
+  "arquivos_total": 6235,
+  "arquivos_codigo": 3862,
+  "linhas_codigo": 594355,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 754,
   "cron_jobs": 58,
-  "testes": 1346,
+  "testes": 1347,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1035
@@ -971,8 +971,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 50,
-   "linhas": 4392
+   "arquivos": 51,
+   "linhas": 4429
   },
   "tests/fixtures": {
    "arquivos": 1,
