@@ -1,20 +1,30 @@
 # DOC-02 — "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação
 
 - Origem: Tema A — README.md (raiz) e visão geral (Documentação funcional)
-- Status auditoria: STUB/MOCK | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: o cliente recebe um link que pede login e não consegue ver nem aprovar a proposta.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** O link de aprovação existe, é gerado a partir de token real e abre página pública.
+
+| Peça | Onde |
+| --- | --- |
+| Token | `useQuoteApproval` gera e consulta `quote_approval_tokens` |
+| Compartilhar | `QuoteShareDialog.tsx:43` — `generateApprovalLink`, `getApprovalStatus`, `copyToClipboard`; `isGenerating` cobre o estado de carregamento |
+| Páginas públicas | `routes/config/public.ts:45` `/approve/:token` e `:49` `/proposta/:token` |
+| Controle | `QuoteApprovalCard` consome `useQuoteApprovalToken` com o tipo público `PublicQuoteApproval` |
+| Prova de leitura | `QuoteViewedBadge` mostra `quote_approval_tokens.viewed_at` no tooltip — o vendedor sabe se o cliente abriu |
+
+O `<Link>` inválido da ficha virou link rastreável: token no banco, página dedicada e leitura contabilizada.
 
 ## O que falta (auditoria)
 
-gerar ou reutilizar o token de `quote_approval_tokens` (`useQuoteApproval`) e enviar `/approve/:token` ou `/proposta/:token`.
+Nada. Link gerado, copiado, aberto e com leitura registrada.
 
 ## Camadas afetadas
 
-- 
+- src/hooks/useQuoteApproval.ts, src/components/quotes/{QuoteShareDialog,QuoteApprovalLinkCard,QuoteApprovalCard,QuoteViewedBadge}.tsx, src/routes/config/public.ts:45,49
 
 ## Regras de negocio
 
