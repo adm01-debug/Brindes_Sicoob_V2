@@ -28,6 +28,7 @@ import {
   type IncidentSolution,
   type IncidentStatus,
   type SicoobOrderIncident,
+  type SicoobOrderIncidentEvent,
 } from "@/services/sicoob/incidentService";
 
 const CATEGORIA_LABEL: Record<IncidentCategory, string> = {
@@ -192,6 +193,125 @@ function IncidentesPlaceholder({ carregando, vazio }: { carregando: boolean; vaz
   return <p className="text-xs text-muted-foreground">Nenhuma ocorrência registrada neste pedido.</p>;
 }
 
+function IncidentHistory({ eventos }: { eventos?: SicoobOrderIncidentEvent[] }) {
+  if (!eventos || eventos.length === 0) return null;
+  return (
+    <div className="space-y-1">
+        <p className="text-[10px] uppercase text-muted-foreground">Histórico</p>
+        <ol className="space-y-1">
+          {eventos.map((ev) => (
+            <li key={ev.id} className="text-[11px] flex gap-2">
+              <span className="text-muted-foreground shrink-0">
+                {new Date(ev.created_at).toLocaleString("pt-BR")}
+              </span>
+              <span>
+                {ev.from_status ? `${STATUS_LABEL[ev.from_status as IncidentStatus]} → ` : ""}
+                <strong>{STATUS_LABEL[ev.to_status as IncidentStatus]}</strong>
+                {ev.note ? ` — ${ev.note}` : ""}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+  );
+}
+
+function IncidentActions({
+  incidentId,
+  status,
+  disabled,
+  onDone,
+}: {
+  incidentId: string;
+  status: IncidentStatus;
+  disabled?: boolean;
+  onDone: () => void;
+}) {
+  const [alvo, setAlvo] = useState<IncidentStatus | "">("");
+  const [solucao, setSolucao] = useState<IncidentSolution | "">("");
+  const [nota, setNota] = useState("");
+
+  const transicionar = useMutation({
+    mutationFn: () =>
+      transicionarOcorrencia({
+        incidentId,
+        toStatus: alvo as IncidentStatus,
+        solucao: alvo === "resolvida" ? (solucao as IncidentSolution) : null,
+        note: nota || null,
+      }),
+    onSuccess: () => {
+      toast.success(`Ocorrência atualizada para ${STATUS_LABEL[alvo as IncidentStatus]}.`);
+      setAlvo("");
+      setSolucao("");
+      setNota("");
+      onDone();
+    },
+    onError: (e: Error) => toast.error("Transição recusada", { description: e.message }),
+  });
+
+  const opcoes = transicoesPermitidas(status);
+  if (disabled || opcoes.length === 0) return null;
+
+  const exigeSolucao = alvo === "resolvida";
+  const exigeNota = alvo === "reaberta";
+  const podeConfirmar =
+    !!alvo &&
+    (!exigeSolucao || !!solucao) &&
+    (!exigeNota || nota.trim().length > 0) &&
+    !transicionar.isPending;
+
+  return (
+    <>
+              <Separator />
+        <div className="space-y-2">
+          <Label className="text-xs">Próximo passo</Label>
+          <Select value={alvo} onValueChange={(v) => setAlvo(v as IncidentStatus)}>
+            <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Escolha a transição" /></SelectTrigger>
+            <SelectContent>
+              {opcoes.map((s) => (
+                <SelectItem key={s} value={s} className="text-xs">{STATUS_LABEL[s]}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          {exigeSolucao && (
+            <Select value={solucao} onValueChange={(v) => setSolucao(v as IncidentSolution)}>
+              <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Solução aplicada" /></SelectTrigger>
+              <SelectContent>
+                {INCIDENT_SOLUTIONS.map((s) => (
+                  <SelectItem key={s} value={s} className="text-xs">{SOLUCAO_LABEL[s]}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+
+          {(alvo === "resolvida" || exigeNota || alvo === "recusada" || alvo === "aguardando_cooperado") && (
+            <Input
+              value={nota}
+              onChange={(e) => setNota(e.target.value)}
+              className="h-8 text-xs"
+              placeholder={exigeNota ? "Motivo da discordância (obrigatório)" : "Observação (opcional)"}
+            />
+          )}
+
+          <div className="flex justify-end">
+            <Button
+              size="sm"
+              className="h-7 text-xs"
+              disabled={!podeConfirmar}
+              onClick={() => transicionar.mutate()}
+            >
+              {transicionar.isPending && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
+              Confirmar
+            </Button>
+          </div>
+        </div>
+
+    </>
+  );
+}
+
 export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderIncidentsPanelProps) {
   const qc = useQueryClient();
   const [formAberto, setFormAberto] = useState(false);
@@ -238,7 +358,6 @@ export function OrderIncidentsPanel({ orderId, items = [], disabled }: OrderInci
 
       <IncidentesHeader
         total={ocorrencias?.length ?? 0}
-        aberto={formAberto}
         disabled={disabled}
         onToggle={() => setFormAberto((v) => !v)}
       />
@@ -268,45 +387,12 @@ function IncidentCard({
 }) {
   const qc = useQueryClient();
   const [aberto, setAberto] = useState(false);
-  const [alvo, setAlvo] = useState<IncidentStatus | "">("");
-  const [solucao, setSolucao] = useState<IncidentSolution | "">("");
-  const [nota, setNota] = useState("");
-
   const chaveLista = ["sicoob", "incidents", orderId];
   const { data: eventos } = useQuery({
     queryKey: ["sicoob", "incident-events", incident.id],
     queryFn: () => listarEventosDaOcorrencia(incident.id),
     enabled: aberto,
   });
-
-  const transicionar = useMutation({
-    mutationFn: () =>
-      transicionarOcorrencia({
-        incidentId: incident.id,
-        toStatus: alvo as IncidentStatus,
-        solucao: alvo === "resolvida" ? (solucao as IncidentSolution) : null,
-        note: nota || null,
-      }),
-    onSuccess: () => {
-      toast.success(`Ocorrência atualizada para ${STATUS_LABEL[alvo as IncidentStatus]}.`);
-      setAlvo("");
-      setSolucao("");
-      setNota("");
-      qc.invalidateQueries({ queryKey: chaveLista });
-      qc.invalidateQueries({ queryKey: ["sicoob", "incident-events", incident.id] });
-    },
-    onError: (e: Error) =>
-      toast.error("Transição recusada", { description: e.message }),
-  });
-
-  const opcoes = transicoesPermitidas(incident.status);
-  const exigeSolucao = alvo === "resolvida";
-  const exigeNota = alvo === "reaberta";
-  const podeConfirmar =
-    !!alvo &&
-    (!exigeSolucao || !!solucao) &&
-    (!exigeNota || nota.trim().length > 0) &&
-    !transicionar.isPending;
 
   return (
     <div className="border rounded-lg">
@@ -346,74 +432,17 @@ function IncidentCard({
             </p>
           )}
 
-          {eventos && eventos.length > 0 && (
-            <div className="space-y-1">
-              <p className="text-[10px] uppercase text-muted-foreground">Histórico</p>
-              <ol className="space-y-1">
-                {eventos.map((ev) => (
-                  <li key={ev.id} className="text-[11px] flex gap-2">
-                    <span className="text-muted-foreground shrink-0">
-                      {new Date(ev.created_at).toLocaleString("pt-BR")}
-                    </span>
-                    <span>
-                      {ev.from_status ? `${STATUS_LABEL[ev.from_status as IncidentStatus]} → ` : ""}
-                      <strong>{STATUS_LABEL[ev.to_status as IncidentStatus]}</strong>
-                      {ev.note ? ` — ${ev.note}` : ""}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
+          <IncidentHistory eventos={eventos} />
 
-          {!disabled && opcoes.length > 0 && (
-            <>
-              <Separator />
-              <div className="space-y-2">
-                <Label className="text-xs">Próximo passo</Label>
-                <Select value={alvo} onValueChange={(v) => setAlvo(v as IncidentStatus)}>
-                  <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Escolha a transição" /></SelectTrigger>
-                  <SelectContent>
-                    {opcoes.map((s) => (
-                      <SelectItem key={s} value={s} className="text-xs">{STATUS_LABEL[s]}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-
-                {exigeSolucao && (
-                  <Select value={solucao} onValueChange={(v) => setSolucao(v as IncidentSolution)}>
-                    <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Solução aplicada" /></SelectTrigger>
-                    <SelectContent>
-                      {INCIDENT_SOLUTIONS.map((s) => (
-                        <SelectItem key={s} value={s} className="text-xs">{SOLUCAO_LABEL[s]}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-
-                {(alvo === "resolvida" || exigeNota || alvo === "recusada" || alvo === "aguardando_cooperado") && (
-                  <Input
-                    value={nota}
-                    onChange={(e) => setNota(e.target.value)}
-                    className="h-8 text-xs"
-                    placeholder={exigeNota ? "Motivo da discordância (obrigatório)" : "Observação (opcional)"}
-                  />
-                )}
-
-                <div className="flex justify-end">
-                  <Button
-                    size="sm"
-                    className="h-7 text-xs"
-                    disabled={!podeConfirmar}
-                    onClick={() => transicionar.mutate()}
-                  >
-                    {transicionar.isPending && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
-                    Confirmar
-                  </Button>
-                </div>
-              </div>
-            </>
-          )}
+          <IncidentActions
+            incidentId={incident.id}
+            status={incident.status}
+            disabled={disabled}
+            onDone={() => {
+              qc.invalidateQueries({ queryKey: chaveLista });
+              qc.invalidateQueries({ queryKey: ["sicoob", "incident-events", incident.id] });
+            }}
+          />
         </div>
       )}
     </div>
