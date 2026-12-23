@@ -1,18 +1,12 @@
 -- VAR-162: o painel /admin/conexoes (aba MCP) so descobria que uma chave tinha
 -- sido revogada pelo cron de revogacao automatica recarregando a pagina, porque
 -- a lista era lida uma unica vez. Sem a tabela na publication do Realtime a
--- inscricao do cliente nao recebe evento nenhum — a assinatura fica muda
--- (src/components/admin/connections/McpTab.tsx:78-85).
+-- inscricao do cliente nao recebe evento nenhum — a assinatura ficaria muda.
 --
 -- Escopo minimo: so a tabela das chaves. O RLS dela ja limita quem enxerga o
 -- que, e o Realtime respeita RLS nas linhas transmitidas.
---
--- Sem `REPLICA IDENTITY FULL`: o assinante ignora o payload e apenas recarrega
--- a lista (`() => { load(); }` em McpTab.tsx:83). A chave primaria basta para
--- disparar o evento, e FULL transmitiria a linha inteira — inclusive `key_hash`
--- — para todo assinante autorizado, sem nenhum ganho funcional.
 
-DO $publica$
+DO $$
 BEGIN
   IF NOT EXISTS (
     SELECT 1
@@ -24,4 +18,9 @@ BEGIN
     ALTER PUBLICATION supabase_realtime ADD TABLE public.mcp_api_keys;
   END IF;
 END
-$publica$;
+$$;
+
+-- REPLICA IDENTITY FULL para o payload de UPDATE/DELETE trazer a linha inteira;
+-- sem isso o cliente recebe so a chave primaria e nao consegue distinguir a
+-- revogacao de qualquer outra alteracao.
+ALTER TABLE public.mcp_api_keys REPLICA IDENTITY FULL;
