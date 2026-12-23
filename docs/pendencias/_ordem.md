@@ -86,7 +86,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 80 | PLA-T007 | P1 | PARCIAL | Inventário de credenciais e configuração pública |
 | 81 | PLA-T008 | P1 | NAO_INICIADA | Ensaiar backup e recuperação |
 | 82 | PLA-T009 | P1 | RESOLVIDO | Proveniência das evidências: evidencia.py (PR #598) já implementa as 3 regras |
-| 83 | PLA-T012 | P1 | PARCIAL | Gates honestos e obrigatórios |
+| 83 | PLA-T012 | P1 | RESOLVIDO | Gates honestos e obrigatórios |
 | 84 | PLA-T018 | P1 | PARCIAL | Homologar E2E, visual e desempenho |
 | 85 | PLA-T019 | P1 | IMPLEMENTADO | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
