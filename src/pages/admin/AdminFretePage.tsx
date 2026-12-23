@@ -1,14 +1,17 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Truck } from 'lucide-react';
+import { ArrowLeft, ShieldAlert, Truck } from 'lucide-react';
 import { FreightTableEditor } from '@/components/admin/FreightTableEditor';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { Button } from '@/components/ui/button';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useAuth } from '@/contexts/AuthContext';
 
 /**
  * PLB-09: a tabela de frete deixou de morar numa aba de "Usuarios". Quem ajusta
  * preco de frete e compras/administracao, nao gestao de acesso.
  */
 export default function AdminFretePage() {
+  const { isAdmin } = useAuth();
   return (
     <div className="container mx-auto space-y-6 p-4 sm:p-6">
       <PageSEO
@@ -31,7 +34,18 @@ export default function AdminFretePage() {
           </Link>
         </Button>
       </div>
-      <FreightTableEditor />
+      {/* Mesmo gate de antes: o editor so aparecia para isAdmin dentro da aba. */}
+      {isAdmin ? (
+        <FreightTableEditor />
+      ) : (
+        <Alert variant="destructive" className="border-destructive/20 bg-destructive/5">
+          <ShieldAlert className="h-4 w-4" />
+          <AlertTitle>Acesso restrito</AlertTitle>
+          <AlertDescription>
+            A tabela de frete e mantida pela administracao. Peca a um administrador para ajustar.
+          </AlertDescription>
+        </Alert>
+      )}
     </div>
   );
 }
