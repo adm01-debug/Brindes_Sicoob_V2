@@ -19,7 +19,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { sicoobBudgetService } from '@/services/sicoob/budgetService';
 import { sicoobApprovalService } from '@/services/sicoob/approvalService';
 import { formatCurrency } from '@/lib/format';
-import { readPaBudgetAmounts, type PaBudgetAmounts } from '@/lib/sicoob/paBudgetState';
+import {
+  readPaBudgetAmounts,
+  resolvePaBudgetState,
+  type PaBudgetAmounts,
+} from '@/lib/sicoob/paBudgetState';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { Button } from '@/components/ui/button';
@@ -151,9 +155,17 @@ function RequestHistory({ requests }: { requests?: LimitIncreaseRequest[] }) {
   );
 }
 
-function BudgetKpis({ amounts }: { amounts: PaBudgetAmounts }) {
+export function BudgetKpis({ amounts, unconfigured }: { amounts: PaBudgetAmounts; unconfigured?: boolean }) {
   const { planejada, reservada, comprometida, consumida, disponivel, percentualConsumido } =
     amounts;
+  // SIC-028: verba da competencia nao configurada nao e saldo zero. Mostrar
+  // R$ 0,00 aqui fazia o gestor ler "sem verba" quando o mes so nao foi aberto.
+  const valor = (n: number) =>
+    unconfigured ? (
+      <span className="text-base font-semibold text-muted-foreground">Nao configurada</span>
+    ) : (
+      <>{formatCurrency(n)}</>
+    );
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
       <Card className="border-[1.5px] shadow-sm">
@@ -162,8 +174,12 @@ function BudgetKpis({ amounts }: { amounts: PaBudgetAmounts }) {
           <Wallet className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">{formatCurrency(planejada)}</div>
-          <p className="mt-1 text-xs text-muted-foreground">Limite total aprovado pela Singular</p>
+          <div className="text-2xl font-bold">{valor(planejada)}</div>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {unconfigured
+              ? 'A Singular ainda nao abriu a verba desta competencia'
+              : 'Limite total aprovado pela Singular'}
+          </p>
         </CardContent>
       </Card>
       <Card className="border-[1.5px] shadow-sm">
@@ -172,9 +188,11 @@ function BudgetKpis({ amounts }: { amounts: PaBudgetAmounts }) {
           <TrendingUp className="h-4 w-4 text-destructive" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-destructive">{formatCurrency(consumida)}</div>
+          <div className="text-2xl font-bold text-destructive">{valor(consumida)}</div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {percentualConsumido.toFixed(1)}% do limite consumido
+            {unconfigured
+              ? 'Nada consumido nesta competencia'
+              : `${percentualConsumido.toFixed(1)}% do limite consumido`}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {formatCurrency(reservada)} reservado · {formatCurrency(comprometida)} empenhado
@@ -187,11 +205,11 @@ function BudgetKpis({ amounts }: { amounts: PaBudgetAmounts }) {
           <Wallet className="h-4 w-4 text-sicoob-green" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-sicoob-green-dark">
-            {formatCurrency(disponivel)}
-          </div>
+          <div className="text-2xl font-bold text-sicoob-green-dark">{valor(disponivel)}</div>
           <p className="mt-1 text-xs font-medium text-muted-foreground text-sicoob-green-dark/80">
-            Disponível para novos pedidos
+            {unconfigured
+              ? 'Solicite o aumento de limite para liberar pedidos'
+              : 'Disponível para novos pedidos'}
           </p>
         </CardContent>
       </Card>
@@ -323,7 +341,7 @@ export default function PAWalletPage() {
   const [requestedAmount, setRequestedAmount] = React.useState('');
   const [requestReason, setRequestReason] = React.useState('');
 
-  const { data: budget } = useQuery({
+  const budgetQuery = useQuery({
     // A chave carrega o usuario: em troca de conta na mesma aba o cache do
     // posto anterior nao pode ser servido para a conta nova.
     queryKey: ['pa-budget', paId, user?.id],
@@ -351,6 +369,14 @@ export default function PAWalletPage() {
     enabled: Boolean(paId),
   });
 
+  const budget = budgetQuery.data;
+  const budgetState = resolvePaBudgetState({
+    isLoading: budgetQuery.isLoading,
+    hasError: budgetQuery.isError,
+    hasPaId: Boolean(paId),
+    hasBudget: Boolean(budget),
+  });
+  const unconfigured = budgetState === 'unconfigured';
   const amounts = readPaBudgetAmounts(budget);
 
   const createRequest = useMutation({
@@ -400,7 +426,30 @@ export default function PAWalletPage() {
           </div>
         </div>
 
-        <BudgetKpis amounts={amounts} />
+        <BudgetKpis amounts={amounts} unconfigured={unconfigured} />
+
+        {unconfigured && (
+          <Alert className="border-amber-500/30 bg-amber-500/5">
+            <AlertCircle className="h-4 w-4 text-amber-600" />
+            <AlertTitle>Verba desta competencia nao configurada</AlertTitle>
+            <AlertDescription>
+              A Singular ainda nao abriu o limite de {currentPeriod}. Os numeros acima nao sao
+              saldo zero: use "Aumento de Limite" para solicitar a abertura.
+            </AlertDescription>
+          </Alert>
+        )}
+
+        {budgetState === 'unavailable' && (
+          <Alert variant="destructive" className="border-destructive/20 bg-destructive/5">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Nao foi possivel ler a verba</AlertTitle>
+            <AlertDescription>
+              {paId
+                ? 'Falha ao consultar a verba do posto. Recarregue a pagina antes de pedir aumento.'
+                : 'Seu usuario nao esta vinculado a um posto de atendimento.'}
+            </AlertDescription>
+          </Alert>
+        )}
 
         <Tabs defaultValue="status" className="w-full">
           <TabsList className="mb-4 grid w-full grid-cols-2">
