@@ -231,6 +231,42 @@ CREATE TABLE IF NOT EXISTS public.bitrix_sync_logs (id bigint);
 CREATE TABLE IF NOT EXISTS public.external_connections (id uuid PRIMARY KEY DEFAULT gen_random_uuid());
 CREATE TABLE IF NOT EXISTS public.quote_history_seq (id bigint);
 
+-- Via autorizada de escrita na trilha (SECURITY DEFINER, igual ao banco real):
+-- a tabela quote_history nao tem policy de INSERT para o papel authenticated.
+CREATE OR REPLACE FUNCTION public.append_quote_history_note(
+  p_quote_id uuid, p_action text, p_description text,
+  p_field_changed text DEFAULT NULL, p_old_value text DEFAULT NULL,
+  p_new_value text DEFAULT NULL, p_metadata jsonb DEFAULT '{{}}'::jsonb
+) RETURNS uuid
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path TO 'pg_catalog', 'public'
+AS $fn$
+DECLARE
+  v_actor_id uuid := auth.uid();
+  v_history_id uuid;
+BEGIN
+  IF v_actor_id IS NULL THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Autenticacao necessaria.';
+  END IF;
+  IF p_action NOT IN (
+    'created', 'updated', 'item_added', 'item_removed', 'item_updated',
+    'pdf_generated', 'pdf_exported_bulk', 'sync_started', 'sync_error',
+    'sync_success', 'note'
+  ) THEN
+    RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Tipo de anotacao nao permitido.';
+  END IF;
+  INSERT INTO public.quote_history (
+    quote_id, user_id, action, description, field_changed, old_value, new_value, metadata
+  ) VALUES (
+    p_quote_id, v_actor_id, p_action, left(p_description, 2000),
+    p_field_changed, p_old_value, p_new_value, COALESCE(p_metadata, '{{}}'::jsonb)
+  ) RETURNING id INTO v_history_id;
+  RETURN v_history_id;
+END;
+$fn$;
+
+GRANT EXECUTE ON FUNCTION public.append_quote_history_note(uuid, text, text, text, text, text, jsonb) TO authenticated;
+
 -- PLC-42 renomeia seller_bitrix_map -> seller_crm_map; o harness cria o estado anterior.
 CREATE TABLE public.seller_bitrix_map (
   email text PRIMARY KEY,
@@ -287,15 +323,10 @@ try:
     checks["trilha_com_cinco_eventos"] = sql(
         f"""SELECT count(*) FROM public.quote_history
             WHERE quote_id = '{QUOTE}'::uuid
-              AND action = 'crm_sync_success'
+              AND action = 'sync_success'
               AND metadata ->> 'channel' = 'crm_nativo';"""
     ).stdout.strip() == "5"
 
-    print("INSP teto:", sql("SELECT (prosrc LIKE '%v_recent >= 5%')::text || '|' || (prosrc LIKE '%COALESCE(EXCLUDED.freight%')::text FROM pg_proc WHERE proname = 'sync_quote_to_crm';").stdout.strip())
-    print("INSP: value=", sql(f"SELECT value::text FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;").stdout.strip(),
-          " quote=", sql(f"SELECT total::text FROM public.quotes WHERE id = '{QUOTE}'::uuid;").stdout.strip(),
-          " hist=", sql(f"SELECT count(*)::text FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid;").stdout.strip(),
-          " hist60=", sql(f"SELECT count(*)::text FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid AND created_at > now() - interval '60 seconds';").stdout.strip())
 
     # 3. a sexta e barrada
     sexta_ok, sexta_msg = sync_once()
@@ -304,7 +335,7 @@ try:
     # 4. tentativa barrada nao infla a contagem (senao a janela nunca abriria)
     checks["barrada_nao_conta"] = sql(
         f"""SELECT count(*) FROM public.quote_history
-            WHERE quote_id = '{QUOTE}'::uuid AND action = 'crm_sync_success';"""
+            WHERE quote_id = '{QUOTE}'::uuid AND action = 'sync_success';"""
     ).stdout.strip() == "5"
     checks["negocio_nao_duplicou"] = sql(
         f"SELECT count(*) FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;"
@@ -322,9 +353,8 @@ try:
     outro = "44444444-4444-4444-8444-444444444444"
     sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
             VALUES ('{outro}', 'ORC-002', 'Outro Cliente', 'approved', '{SELLER}', 500);
-            INSERT INTO public.quote_history (quote_id, user_id, action, metadata)
-            SELECT '{outro}'::uuid, '{SELLER}'::uuid, 'crm_sync_success',
-                   jsonb_build_object('channel', 'crm_nativo')
+            SELECT public.append_quote_history_note('{outro}'::uuid, 'sync_success', 'Sincronizado com o CRM', NULL, NULL, NULL,
+                   jsonb_build_object('channel', 'crm_nativo'))
               FROM generate_series(1, 5);""")
     response = sql(f"""
       BEGIN;
@@ -339,9 +369,8 @@ try:
     terceiro = "55555555-5555-4555-8555-555555555555"
     sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
             VALUES ('{terceiro}', 'ORC-003', 'Terceiro', 'sent', '{SELLER}', 300);
-            INSERT INTO public.quote_history (quote_id, user_id, action, metadata)
-            SELECT '{terceiro}'::uuid, '{SELLER}'::uuid, 'crm_sync_success',
-                   jsonb_build_object('channel', 'bitrix_legado')
+            SELECT public.append_quote_history_note('{terceiro}'::uuid, 'sync_success', 'Sincronizado pelo canal legado', NULL, NULL, NULL,
+                   jsonb_build_object('channel', 'bitrix_legado'))
               FROM generate_series(1, 9);""")
     response = sql(f"""
       BEGIN;

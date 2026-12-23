@@ -11,7 +11,7 @@
 -- upsert em crm_deals e grava trilha em quote_history.
 --
 -- Regra: no maximo 5 chamadas efetivadas por orcamento numa janela de 60
--- segundos, contadas em quote_history (action = 'crm_sync_success',
+-- segundos, contadas em quote_history (action = 'sync_success',
 -- metadata.channel = 'crm_nativo'). A trilha e o melhor relogio disponivel:
 -- ja e escrita pela RPC em toda chamada que mexeu no negocio, entao tentativa
 -- barrada nao entra na contagem.
@@ -68,7 +68,7 @@ BEGIN
   SELECT count(*) INTO v_recent
   FROM public.quote_history h
   WHERE h.quote_id = p_quote_id
-    AND h.action = 'crm_sync_success'
+    AND h.action = 'sync_success'
     AND h.metadata ->> 'channel' = 'crm_nativo'
     AND h.created_at > now() - interval '60 seconds';
 
@@ -188,12 +188,15 @@ BEGIN
      OR v_deal.products IS DISTINCT FROM v_snapshot -> 'products'
      OR v_deal.freight IS DISTINCT FROM v_snapshot -> 'freight'
   THEN
-    INSERT INTO public.quote_history (quote_id, user_id, action, description, metadata)
-    VALUES (
+    -- PLC-66: a trilha nasce do que foi para o CRM (metadata.channel = crm_nativo),
+    -- porque e ela que o teto conta. Escrita direta em quote_history e negada ao
+    -- papel authenticated (a tabela so tem policy de SELECT); a via autorizada do
+    -- sistema e append_quote_history_note, que roda como definer.
+    PERFORM public.append_quote_history_note(
       p_quote_id,
-      v_actor,
-      'crm_sync_success',
+      'sync_success',
       CASE WHEN v_created THEN 'Orcamento sincronizado com o CRM' ELSE 'Orcamento atualizado no CRM' END,
+      NULL, NULL, NULL,
       jsonb_build_object(
         'channel', 'crm_nativo',
         'deal_id', v_deal.id,
