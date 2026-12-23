@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a885afd8afc52def2f5307d9836bdc33380bd014` (2026-12-23T10:15:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95436d486decde09ec2c4a119d4fb619c5110a88` (2026-12-23T11:43:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -541,26 +541,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45048 nós · 76508 arestas · 3081 comunidades · grafo do commit `a885afd8`
-- comunidades maiores: ref_integrations (596), ref_components (581), ref_lib (556), schema-baseline.sql (478), react (409), ref_hooks (395), lucide-react (378), ref_node_fs (273), react-router-dom (265), getCorsHeaders (254), framer-motion (243), structured-logger.ts (214)
+- 45050 nós · 76514 arestas · 3105 comunidades · grafo do commit `95436d48`
+- comunidades maiores: ref_components (577), ref_integrations (560), ref_lib (540), schema-baseline.sql (478), ref_hooks (360), lucide-react (352), react (301), ref_node_fs (289), framer-motion (233), getCorsHeaders (231), ref_node_assert (231), react-router-dom (230)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (52)
 - scripts/db/apply-sicoob-migrations.mjs (31)
+- docs/pendencias/_ordem.md (23)
 - scripts/automation.config.json (23)
-- docs/pendencias/_ordem.md (21)
 - package.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/QuoteViewPage.tsx (11)
 - docs/RECUPERACAO/README.md (10)
 - .github/workflows/sicoob-ci.yml (9)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (9)
 - package-lock.json (9)
 - src/components/layout/SidebarReorganized.tsx (9)
 - .github/workflows/ci.yml (8)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (8)
 - src/lib/rbac/route-matrix.ts (7)
 
 ## Workflows
@@ -794,6 +794,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `95436d4` docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)
+- 2026-12-23 `d258f98` docs(pla-t012): gates honestos ja estao implementados (#1223)
+- 2026-12-23 `68eac0b` docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)
 - 2026-12-23 `a885afd` feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)
 - 2026-12-23 `03d178e` fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)
 - 2026-12-23 `f32809f` docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)
@@ -806,9 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `31d13e4` docs(fe-001): registra a conclusao conferida da ficha (#1206)
 - 2026-12-23 `a4f8e34` docs(qa02): indice reflete o estado real da frente de testes (#1205)
 - 2026-12-23 `56c1071` fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)
-- 2026-12-23 `8c1f87b` docs(design): auditoria de refinamento e plano de 150 etapas (#1207)
-- 2026-12-23 `44fcf60` fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)
-- 2026-12-23 `d433d08` fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

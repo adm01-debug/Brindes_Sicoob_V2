@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)",
+   "docs(pla-t012): gates honestos ja estao implementados (#1223)",
+   "docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)",
    "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)",
-   "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)",
-   "docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)",
-   "chore(inventario): renova contrato da Data API [auto] (#1215)",
-   "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)"
+   "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

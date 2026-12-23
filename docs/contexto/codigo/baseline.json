@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a885afd8afc52def2f5307d9836bdc33380bd014",
+  "commit": "95436d486decde09ec2c4a119d4fb619c5110a88",
   "branch": "main",
-  "data_commit": "2026-12-23T10:15:46-03:00",
+  "data_commit": "2026-12-23T11:43:13-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "95436d4",
+    "data": "2026-12-23",
+    "assunto": "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)"
+   },
+   {
+    "sha": "d258f98",
+    "data": "2026-12-23",
+    "assunto": "docs(pla-t012): gates honestos ja estao implementados (#1223)"
+   },
+   {
+    "sha": "68eac0b",
+    "data": "2026-12-23",
+    "assunto": "docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)"
+   },
    {
     "sha": "a885afd",
     "data": "2026-12-23",
@@ -116,24 +131,9 @@
     "sha": "d614588",
     "data": "2026-12-23",
     "assunto": "docs(fe061): ficha corrigida -- o alerta nunca disparava (#1190)"
-   },
-   {
-    "sha": "234d545",
-    "data": "2026-12-23",
-    "assunto": "chore(docs): fichas EDG-29 e EDG-27 refletem o estado real (#1195)"
-   },
-   {
-    "sha": "ca36a58",
-    "data": "2026-12-22",
-    "assunto": "chore(docs): fichas acompanham SIC-056, DB-26, PLC-35, QA-19 e QA-39 (#1186)"
-   },
-   {
-    "sha": "ce917dc",
-    "data": "2026-12-23",
-    "assunto": "feat(orcamento): SIC-056 expiracao automatica e trava de aprovacao vencida (#1182)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -144,24 +144,24 @@
     "mudancas": 112
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 106
-   },
-   {
     "pasta": "src/pages/admin",
     "mudancas": 105
+   },
+   {
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 103
    },
    {
     "pasta": "src/components/products",
     "mudancas": 98
    },
    {
-    "pasta": "src/components/quotes",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 94
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 94
+    "pasta": "src/components/quotes",
+    "mudancas": 93
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 31
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 23
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 21
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 23
    },
    {
     "arquivo": "package.json",
@@ -238,10 +238,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 9
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 8
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 5
    }
   ],

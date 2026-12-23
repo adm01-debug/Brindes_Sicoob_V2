@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a885afd8afc52def2f5307d9836bdc33380bd014",
+  "sha": "95436d486decde09ec2c4a119d4fb619c5110a88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 14:38 UTC",
+  "generated_at": "2026-12-23 17:18 UTC",
   "files_total": 6234,
   "code_files": 4674,
   "code_lines": 678075
@@ -311858,10 +311858,40 @@
   }
  },
  "git": {
-  "sha": "a885afd8afc52def2f5307d9836bdc33380bd014",
+  "sha": "95436d486decde09ec2c4a119d4fb619c5110a88",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "95436d4",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)",
+    "files": [
+     "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
+   {
+    "sha": "d258f98",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(pla-t012): gates honestos ja estao implementados (#1223)",
+    "files": [
+     "docs/pendencias/PLA-T012-gates-honestos-e-obrigat-rios.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
+   {
+    "sha": "68eac0b",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)",
+    "files": [
+     "docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "a885afd",
     "date": "2026-12-23",
@@ -312158,37 +312188,13 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "733a4ab",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)",
-    "files": [
-     "docs/resgate-bd-docker/README.md",
-     "docs/resgate-bd-docker/b9428d155e41.sql"
-    ]
-   },
-   {
-    "sha": "fe71c9b",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "85c96d6",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/_ordem.md",
+    4
+   ],
    [
     "docs/auditoria-design/PLANO-150.md",
     3
@@ -312199,10 +312205,6 @@
    ],
    [
     "tests/lib/telemetry-logic.test.ts",
-    3
-   ],
-   [
-    "docs/pendencias/_ordem.md",
     3
    ],
    [
@@ -312220,6 +312222,18 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
+   ],
+   [
+    "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLA-T012-gates-honestos-e-obrigat-rios.md",
+    1
+   ],
+   [
+    "docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md",
+    1
    ],
    [
     "docs/pendencias/PLB-27-ocorr-ncias-de-avaria-falta-e-troca-at-a-solu-o.md",
@@ -312255,18 +312269,6 @@
    ],
    [
     "src/pages/sicoob/GestorApprovalsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
-    1
-   ],
-   [
-    "src/pages/sicoob/admin/CampaignsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/sicoob/admin/CostCentersPage.tsx",
     1
    ]
   ]
