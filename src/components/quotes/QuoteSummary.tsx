@@ -47,12 +47,22 @@ function Profitability({ margin, profit }: { margin: number; profit: number | nu
   </div>;
 }
 
-/** Custo do item não cadastrado: a margem não é estimada, é exibida como desconhecida. */
-function CustoDesconhecido() {
+/** Margem não exibível: nem estimada, nem inventada — o motivo é dito. */
+function SemRentabilidade({ rotulo, titulo }: { rotulo: string; titulo: string }) {
   return <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between">
     <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">Rentabilidade Real</span>
-    <span className="text-[10px] font-bold text-muted-foreground" title="Custo do produto não cadastrado">— sem custo cadastrado</span>
+    <span className="text-[10px] font-bold text-muted-foreground" title={titulo}>{rotulo}</span>
   </div>;
+}
+
+/**
+ * `null` é custo ausente; NaN/Infinity é erro de cálculo. São estados
+ * diferentes e o vendedor precisa saber qual dos dois está vendo.
+ */
+function RentabilidadeBloco({ margin, profit }: { margin: number | null; profit?: number | null }) {
+  if (margin === null) return <SemRentabilidade rotulo="— sem custo cadastrado" titulo="Custo do produto não cadastrado" />;
+  if (!Number.isFinite(margin)) return <SemRentabilidade rotulo="— margem indisponível" titulo="Erro no cálculo da margem" />;
+  return <Profitability margin={margin} profit={profit} />;
 }
 
 function CommercialTerms({ paymentTerms, deliveryTime, validUntil }: Pick<QuoteSummaryProps, 'paymentTerms' | 'deliveryTime' | 'validUntil'>) {
@@ -110,9 +120,9 @@ export function QuoteSummary(props: QuoteSummaryProps) {
             </span>
           </div>
 
-          {isInternal && marginPercent !== undefined && (typeof marginPercent === "number" && Number.isFinite(marginPercent)
-            ? <Profitability margin={marginPercent} profit={profit} />
-            : <CustoDesconhecido />)}
+          {isInternal && marginPercent !== undefined && (
+            <RentabilidadeBloco margin={marginPercent} profit={profit} />
+          )}
         </div>
 
         {/* Condições Rápidas */}

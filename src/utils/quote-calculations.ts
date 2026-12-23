@@ -1,5 +1,13 @@
+// Tipo vindo do módulo de tipos puro: `quoteHelpers` passou a importar estes
+// clamps e `useQuotes` fecharia um ciclo de módulos.
+import type { QuoteItem } from "@/hooks/quotes/quoteTypes";
 
-import { type QuoteItem } from "@/hooks/quotes/useQuotes";
+export const roundCents = (value: number) => Math.round(value * 100) / 100;
+
+/** Quantidade nunca negativa — mesmo piso que a RPC `save_quote_atomic` impõe. */
+export const clampQuantity = (quantity: number | null | undefined) => Math.max(0, quantity || 0);
+
+const itemQuantity = (item: QuoteItem) => clampQuantity(item.quantity);
 
 export const calculateItemPersonalizationTotal = (item: QuoteItem) => {
   return (item.personalizations || []).reduce((sum, p) => sum + (p.total_cost || 0), 0);
@@ -11,13 +19,12 @@ export const calculateItemPersonalizationCost = (item: QuoteItem) => {
   return (item.personalizations || []).reduce((sum, p) => {
     const unitCost = p.unit_cost || 0;
     const setupCost = p.setup_cost || 0;
-    const qty = p.personalized_quantity || item.quantity;
+    // Mesma quantidade clampada de `calculateItemTotal`: receita e custo do
+    // item não podem partir de quantidades diferentes.
+    const qty = clampQuantity(p.personalized_quantity || item.quantity);
     return sum + (unitCost * qty) + setupCost;
   }, 0);
 };
-
-const itemQuantity = (item: QuoteItem) => Math.max(0, item.quantity || 0);
-const roundCents = (value: number) => Math.round(value * 100) / 100;
 
 export const calculateItemTotal = (item: QuoteItem) => {
   return itemQuantity(item) * item.unit_price + calculateItemPersonalizationTotal(item);
@@ -29,9 +36,53 @@ export const calculateItemCost = (item: QuoteItem) => {
   return productCost + calculateItemPersonalizationCost(item);
 };
 
-/** Só há margem a exibir quando todo item tem custo real cadastrado. */
+/**
+ * Só há margem a exibir quando TODO item tem custo real cadastrado. Com um item
+ * sem custo a margem do orçamento inteiro sairia superestimada — aquele item
+ * entraria como se não custasse nada —, que é exatamente o número inventado que
+ * esta correção remove. Margem parcial engana mais do que margem ausente.
+ */
 export const quoteHasKnownCost = (items: QuoteItem[]) =>
   items.length > 0 && items.every((item) => (item.unit_cost || 0) > 0);
+
+/** Markup de negociação em 0..50, como `save_quote_atomic` exige. */
+export const clampMarkup = (markup: number | null | undefined) =>
+  Math.min(50, Math.max(0, markup || 0));
+
+/** Percentual de desconto em 0..100, como `save_quote_atomic` exige. */
+export const clampDiscountPercent = (percent: number | null | undefined) =>
+  Math.min(100, Math.max(0, percent || 0));
+
+/**
+ * Desconto em reais efetivamente aplicado: nunca negativo e nunca maior que o
+ * subtotal — os mesmos limites que `save_quote_atomic` impõe no servidor.
+ */
+export const clampDiscountAmount = (
+  subtotal: number,
+  discountType: "percent" | "amount" | string,
+  discountValue: number | null | undefined,
+) =>
+  roundCents(
+    discountType === "percent"
+      ? subtotal * (clampDiscountPercent(discountValue) / 100)
+      : Math.min(Math.max(0, discountValue || 0), subtotal),
+  );
+
+/** Frete que entra no total: só FOB e FOB pré-pago, e nunca negativo. */
+export const clampShippingCost = (
+  shippingType: string | null | undefined,
+  shippingCost: number | null | undefined,
+) => (shippingType === "fob" || shippingType === "fob_pre" ? Math.max(0, shippingCost || 0) : 0);
+
+/**
+ * Lucro e margem sobre o total. Sem custo cadastrado não há margem — devolve
+ * null em vez dos 30% que o antigo custo estimado de 70% do preço fabricava.
+ */
+const profitAndMargin = (total: number, totalCost: number, hasCost: boolean) => {
+  if (!hasCost) return { profit: null, marginPercent: null };
+  const profit = roundCents(total - totalCost);
+  return { profit, marginPercent: total > 0 ? (profit / total) * 100 : null };
+};
 
 interface QuoteTotalsInput {
   items: QuoteItem[];
@@ -54,31 +105,22 @@ export const calculateQuoteTotals = ({
   const totalCost = roundCents(items.reduce((sum, item) => sum + calculateItemCost(item), 0));
   const hasCost = quoteHasKnownCost(items);
 
-  const markup = Math.min(50, Math.max(0, negotiationMarkup || 0));
+  const markup = clampMarkup(negotiationMarkup);
 
   const subtotal = markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal;
 
-  // Mesmos limites de `save_quote_atomic`: desconto nunca negativo, percentual
-  // em 0..100 e desconto em reais nunca maior que o subtotal.
-  const requestedDiscount = Math.max(0, discountValue || 0);
-  const discountAmount = roundCents(
-    discountType === "percent"
-      ? subtotal * (Math.min(100, requestedDiscount) / 100)
-      : Math.min(requestedDiscount, subtotal),
-  );
+  const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue);
 
-  const shippingValue = (shippingType === "fob" || shippingType === "fob_pre") ? Math.max(0, shippingCost) : 0;
-  const total = roundCents(Math.max(0, subtotal - discountAmount + shippingValue));
+  const total = roundCents(
+    Math.max(0, subtotal - discountAmount + clampShippingCost(shippingType, shippingCost)),
+  );
 
   // Desconto REAL (sobre subtotal real) — usado para alçada
   const realDiscountPercent = realSubtotal <= 0 
     ? 0 
     : Math.round(((realSubtotal - (subtotal - discountAmount)) / realSubtotal) * 10000) / 100;
 
-  // Margem (Lucro / Total): sem custo cadastrado não há margem — devolve null
-  // em vez dos 30% que o antigo custo estimado de 70% do preço fabricava.
-  const profit = hasCost ? roundCents(total - totalCost) : null;
-  const marginPercent = profit !== null && total > 0 ? (profit / total) * 100 : null;
+  const { profit, marginPercent } = profitAndMargin(total, totalCost, hasCost);
 
   return {
     realSubtotal,
