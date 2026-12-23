@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1fef76e1f476d43c1a8102b96003984417afd421",
+  "sha": "03d178eda7f666c2024a9d2e91975ba1ff31ff76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 10:15 UTC",
+  "generated_at": "2026-12-23 13:45 UTC",
   "files_total": 6231,
   "code_files": 4671,
   "code_lines": 677394
@@ -311734,10 +311734,37 @@
   }
  },
  "git": {
-  "sha": "1fef76e1f476d43c1a8102b96003984417afd421",
+  "sha": "03d178eda7f666c2024a9d2e91975ba1ff31ff76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "03d178e",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/quotes/QuoteSingularApprovalActions.tsx",
+     "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
+     "src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx",
+     "src/pages/sicoob/GestorApprovalsPage.tsx",
+     "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
+     "src/pages/sicoob/admin/CampaignsPage.tsx",
+     "src/pages/sicoob/admin/CostCentersPage.tsx",
+     "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
+     "src/pages/sicoob/orders/OrderDetailPage.tsx"
+    ]
+   },
+   {
+    "sha": "f32809f",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)",
+    "files": [
+     "docs/execucao/o-que-falta-2026-12-14/itens.csv"
+    ]
+   },
    {
     "sha": "1fef76e",
     "date": "2026-12-23",
@@ -312031,47 +312058,16 @@
     "files": [
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "2dc1c20",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(db): resgata PLC-43 (remove colunas bitrix de quotes) com o guard vigente no simulador (#1151)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/qa/simular-aprovacao-publica.py",
-     "scripts/qa/simular-conversao-pedido-sicoob.py",
-     "scripts/qa/simular-salvamento-orcamento-atomico.py",
-     "src/components/quotes/QuoteCrmBadge.tsx",
-     "src/hooks/quotes/quoteTypes.ts",
-     "src/pages/QuoteViewPage.tsx",
-     "src/types/quote.ts",
-     "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
-     "tests/components/quotes/QuoteCrmBadge.test.tsx",
-     "tests/scenarios/sql/public-quote-approval-fixture.sql",
-     "tests/scenarios/sql/quote-atomic-save-fixture.sql",
-     "tests/scenarios/sql/quote-versionamento-atomico-fixture.sql"
-    ]
-   },
-   {
-    "sha": "5752897",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(qa14): prova em banco a jornada orçamento → aprovação → pedido (#1176)",
-    "files": [
-     ".github/workflows/sicoob-ci.yml",
-     "docs/pendencias/QA-14-nenhuma-jornada-e2e-transacional-or-amento-aprov.md",
-     "docs/pendencias/_ordem.md",
-     "scripts/automation.config.json",
-     "scripts/qa/simular-jornada-receita.py",
-     "scripts/qa/sql/qa14_pre_approval_snapshot.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    5
+    4
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    3
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
@@ -312080,14 +312076,6 @@
    [
     "tests/lib/telemetry-logic.test.ts",
     3
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
-    2
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
-    2
    ],
    [
     "src/components/admin/telemetry/TelemetryCharts.tsx",
@@ -312106,47 +312094,51 @@
     2
    ],
    [
+    "src/components/quotes/QuoteSingularApprovalActions.tsx",
+    1
+   ],
+   [
+    "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx",
+    1
+   ],
+   [
+    "src/pages/sicoob/GestorApprovalsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
+    1
+   ],
+   [
+    "src/pages/sicoob/admin/CampaignsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/sicoob/admin/CostCentersPage.tsx",
+    1
+   ],
+   [
+    "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
+    1
+   ],
+   [
+    "src/pages/sicoob/orders/OrderDetailPage.tsx",
+    1
+   ],
+   [
+    "docs/execucao/o-que-falta-2026-12-14/itens.csv",
+    1
+   ],
+   [
     "scripts/db/.inventory-cache.json",
     1
    ],
    [
     "src/components/quotes/QuoteConvertToOrder.tsx",
-    1
-   ],
-   [
-    "tests/pages/quote-view-converter-na-faixa.test.tsx",
-    1
-   ],
-   [
-    "e2e/critical-flows/quote-to-order-journey.spec.ts",
-    1
-   ],
-   [
-    "e2e/helpers/e2e-resources.ts",
-    1
-   ],
-   [
-    "src/components/quotes/ClientPicker.tsx",
-    1
-   ],
-   [
-    "docs/RUNBOOKS/EDGE_FUNCTION_DEPLOY.md",
-    1
-   ],
-   [
-    "docs/RUNBOOKS/MIGRATIONS.md",
-    1
-   ],
-   [
-    "docs/RUNBOOKS/RLS_INCIDENT.md",
-    1
-   ],
-   [
-    "tests/migrations/plc35-alertas-operacionais.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
     1
    ]
   ]

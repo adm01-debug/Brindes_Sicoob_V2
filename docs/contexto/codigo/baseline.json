@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1fef76e1f476d43c1a8102b96003984417afd421",
+  "commit": "03d178eda7f666c2024a9d2e91975ba1ff31ff76",
   "branch": "main",
-  "data_commit": "2026-12-23T06:45:44-03:00",
+  "data_commit": "2026-12-23T13:10:50Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "03d178e",
+    "data": "2026-12-23",
+    "assunto": "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)"
+   },
+   {
+    "sha": "f32809f",
+    "data": "2026-12-23",
+    "assunto": "docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)"
+   },
    {
     "sha": "1fef76e",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "d85f6a1",
     "data": "2026-12-22",
     "assunto": "feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)"
-   },
-   {
-    "sha": "b5f5bd3",
-    "data": "2026-12-22",
-    "assunto": "chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)"
-   },
-   {
-    "sha": "733a4ab",
-    "data": "2026-12-22",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 104
+    "mudancas": 105
    },
    {
     "pasta": "src/components/products",
     "mudancas": 98
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/components/quotes",
     "mudancas": 94
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 93
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 94
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 36
+    "mudancas": 42
    },
    {
     "pasta": "tests/components/admin",
@@ -214,12 +214,12 @@
     "mudancas": 21
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 12
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 11
    },
    {
     "autor": "github-actions[bot]",
