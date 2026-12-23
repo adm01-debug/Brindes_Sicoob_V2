@@ -1,3 +1,4 @@
+import { getTimeThreshold as getTimeThresholdHelper } from './timeHelpers';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -35,19 +36,7 @@ export function useTelemetryData() {
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>();
   const [customDateTo, setCustomDateTo] = useState<Date | undefined>();
 
-  const getTimeThreshold = (): { from: string; to: string } => {
-    const now = new Date();
-    if (timeFilter === 'custom' && customDateFrom) {
-      const from = new Date(customDateFrom);
-      from.setHours(0, 0, 0, 0);
-      const to = customDateTo ? new Date(customDateTo) : new Date();
-      to.setHours(23, 59, 59, 999);
-      return { from: from.toISOString(), to: to.toISOString() };
-    }
-    const msMap: Record<string, number> = { '1h': 3600000, '6h': 21600000, '24h': 86400000, '7d': 604800000 };
-    const ms = msMap[timeFilter] || 86400000;
-    return { from: new Date(now.getTime() - ms).toISOString(), to: now.toISOString() };
-  };
+  const getTimeThreshold = () => getTimeThresholdHelper(timeFilter, customDateFrom, customDateTo);
 
   const { data: rows = [], isLoading, refetch, isRefetching } = useQuery<TelemetryRow[]>({
     queryKey: ['query-telemetry', severityFilter, timeFilter, customDateFrom?.toISOString(), customDateTo?.toISOString()],

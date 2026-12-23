@@ -4,35 +4,14 @@
  * format helpers, CSV/PDF data preparation, bucket aggregation
  */
 import { describe, it, expect } from 'vitest';
+// Janela de tempo e rótulo de bucket: importados do código real.
+import { getTimeThreshold, formatBucketTime } from '@/pages/admin/telemetry/timeHelpers';
 import { formatDuration } from '@/pages/admin/telemetry/useTelemetryData';
-
 // ============================================
 // REPLICATE PURE LOGIC FROM PAGE
 // ============================================
 
 // Time threshold calculation
-function getTimeThreshold(
-  timeFilter: string,
-  customDateFrom?: Date,
-  customDateTo?: Date
-): { from: string; to: string } {
-  const now = new Date();
-  if (timeFilter === 'custom' && customDateFrom) {
-    const from = new Date(customDateFrom);
-    from.setHours(0, 0, 0, 0);
-    const to = customDateTo ? new Date(customDateTo) : new Date();
-    to.setHours(23, 59, 59, 999);
-    return { from: from.toISOString(), to: to.toISOString() };
-  }
-  let ms = 24 * 60 * 60 * 1000;
-  switch (timeFilter) {
-    case '1h': ms = 60 * 60 * 1000; break;
-    case '6h': ms = 6 * 60 * 60 * 1000; break;
-    case '24h': ms = 24 * 60 * 60 * 1000; break;
-    case '7d': ms = 7 * 24 * 60 * 60 * 1000; break;
-  }
-  return { from: new Date(now.getTime() - ms).toISOString(), to: now.toISOString() };
-}
 
 // Format duration
 
@@ -85,13 +64,6 @@ function prepareCSVRow(r: any): string[] {
 }
 
 // Bucket time format
-function formatBucketTime(ts: number, timeFilter: string): string {
-  const d = new Date(ts);
-  if (timeFilter === '7d') {
-    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-  }
-  return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-}
 
 // Timeline bucket calculation
 function calculateBuckets(rows: TelemetryRow[], timeFilter: string) {
