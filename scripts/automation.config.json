@@ -1124,6 +1124,14 @@
       "reason": "Simulador QA-14: prova em PostgreSQL 16 descartavel a jornada orcamento -> link publico assinado -> aprovacao -> pedido Sicoob, com formula brl-v1, idempotencia e bloqueio de terceiros. Roda no job transacoes de .github/workflows/sicoob-ci.yml."
     },
     {
+      "id": "legacy-plc35-consulta-negada",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-plc35-consulta-negada.py"],
+      "manual": ["python3", "scripts/qa/simular-plc35-consulta-negada.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador PLC-35: prova que check_query_denials alerta o admin quando o PostgREST recusa a mesma tabela 10+ vezes em 15 min por RLS ou permissao, sem duplicar na janela e sem quebrar quando pg_stat_statements nao existe. Roda no job transacoes de .github/workflows/sicoob-ci.yml e manualmente em PostgreSQL 16 descartavel."
+    },
+    {
       "id": "legacy-03039184b3edd6b0",
       "kind": "legacy",
       "files": ["scripts/qa/simular-verba-e-sla-sicoob.py"],
