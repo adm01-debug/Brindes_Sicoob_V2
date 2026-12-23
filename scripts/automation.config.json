@@ -836,6 +836,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-7c4a91e0b3d85a26",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-teto-reenvio-crm.py"],
+      "manual": ["python3", "scripts/qa/simular-teto-reenvio-crm.py"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-49bd977e6426f154",
       "kind": "legacy",
       "files": ["scripts/qa/simular-aprovacao-publica.py"],
