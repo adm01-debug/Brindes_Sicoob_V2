@@ -67,22 +67,22 @@ export function transicoesPermitidas(status: IncidentStatus): IncidentStatus[] {
 
 export async function listarOcorrenciasDoPedido(orderId: string): Promise<SicoobOrderIncident[]> {
   const { data, error } = await supabase
-    .from("sicoob_order_incidents")
+    .from("sicoob_order_incidents" as never)
     .select("*")
     .eq("order_id", orderId)
     .order("created_at", { ascending: false });
   if (error) throw error;
-  return (data ?? []) as SicoobOrderIncident[];
+  return (data ?? []) as unknown as SicoobOrderIncident[];
 }
 
 export async function listarEventosDaOcorrencia(incidentId: string): Promise<SicoobOrderIncidentEvent[]> {
   const { data, error } = await supabase
-    .from("sicoob_order_incident_events")
+    .from("sicoob_order_incident_events" as never)
     .select("*")
     .eq("incident_id", incidentId)
     .order("created_at", { ascending: true });
   if (error) throw error;
-  return (data ?? []) as SicoobOrderIncidentEvent[];
+  return (data ?? []) as unknown as SicoobOrderIncidentEvent[];
 }
 
 export async function abrirOcorrencia(input: {
@@ -91,14 +91,14 @@ export async function abrirOcorrencia(input: {
   descricao: string;
   itemId?: string | null;
 }): Promise<SicoobOrderIncident> {
-  const { data, error } = await supabase.rpc("sicoob_open_order_incident", {
+  const { data, error } = await (supabase.rpc as never)("sicoob_open_order_incident", {
     p_order_id: input.orderId,
     p_categoria: input.categoria,
     p_descricao: input.descricao,
     p_item_id: input.itemId ?? null,
   });
   if (error) throw error;
-  return data as SicoobOrderIncident;
+  return data as unknown as SicoobOrderIncident;
 }
 
 export async function transicionarOcorrencia(input: {
@@ -107,12 +107,12 @@ export async function transicionarOcorrencia(input: {
   solucao?: IncidentSolution | null;
   note?: string | null;
 }): Promise<SicoobOrderIncident> {
-  const { data, error } = await supabase.rpc("sicoob_transition_order_incident", {
+  const { data, error } = await (supabase.rpc as never)("sicoob_transition_order_incident", {
     p_incident_id: input.incidentId,
     p_to_status: input.toStatus,
     p_solucao: input.solucao ?? null,
     p_note: input.note ?? null,
   });
   if (error) throw error;
-  return data as SicoobOrderIncident;
+  return data as unknown as SicoobOrderIncident;
 }
