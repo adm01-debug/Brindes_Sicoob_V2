@@ -59,7 +59,7 @@ export interface SupportTicketInput {
 /** Chamados abertos pela Central de Ajuda (PLB-49). RLS mostra os próprios ou todos para supervisão. */
 export async function listSupportTickets(): Promise<SupportTicket[]> {
   const { data, error } = await supabase
-    .from('support_tickets')
+    .from('support_tickets' as never)
     .select('*')
     .order('created_at', { ascending: false })
     .limit(100);
@@ -69,9 +69,9 @@ export async function listSupportTickets(): Promise<SupportTicket[]> {
 
 export async function listSupportTicketEvents(ticketId: string): Promise<SupportTicketEvent[]> {
   const { data, error } = await supabase
-    .from('support_ticket_events')
+    .from('support_ticket_events' as never)
     .select('*')
-    .eq('ticket_id', ticketId)
+    .eq('ticket_id' as never, ticketId as never)
     .order('created_at', { ascending: true });
   if (error) throw new Error(error.message);
   return (data ?? []) as SupportTicketEvent[];
@@ -79,7 +79,7 @@ export async function listSupportTicketEvents(ticketId: string): Promise<Support
 
 /** Abre o chamado pelo servidor: o autor é a sessão, nunca o corpo da chamada. */
 export async function openSupportTicket(input: SupportTicketInput): Promise<SupportTicket> {
-  const { data, error } = await supabase.rpc('support_open_ticket', {
+  const { data, error } = await supabase.rpc('support_open_ticket' as never, {
     p_assunto: input.assunto,
     p_categoria: input.categoria,
     p_descricao: input.descricao,
@@ -92,7 +92,7 @@ export async function openSupportTicket(input: SupportTicketInput): Promise<Supp
 }
 
 export async function replySupportTicket(ticketId: string, note: string) {
-  const { error } = await supabase.rpc('support_reply_ticket', {
+  const { error } = await supabase.rpc('support_reply_ticket' as never, {
     p_ticket_id: ticketId,
     p_note: note,
   });
