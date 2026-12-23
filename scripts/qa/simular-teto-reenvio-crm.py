@@ -317,6 +317,19 @@ try:
         sql(f"UPDATE public.quotes SET total = {1000 + i}, updated_at = now() WHERE id = '{QUOTE}'::uuid;")
         resultados.append(sync_once())
     checks["cinco_primeiras_passam"] = all(ok for ok, _ in resultados)
+    sql(f"""
+    CREATE OR REPLACE FUNCTION public.zz_probe() RETURNS text LANGUAGE plpgsql AS $p$
+    DECLARE v_deal public.crm_deals%ROWTYPE; v_snap jsonb;
+    BEGIN
+      SELECT * INTO v_deal FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;
+      v_snap := jsonb_build_object('value', v_deal.value, 'freight', v_deal.freight);
+      RETURN 'value_diff=' || (v_deal.value IS DISTINCT FROM (v_snap ->> 'value')::numeric)::text
+          || ' nvl=' || (v_deal.value IS DISTINCT FROM ((v_snap ->> 'value')::numeric))::text
+          || ' raw=' || (v_snap ->> 'value');
+    END $p$;""")
+    print("INSP6:", sql("SELECT public.zz_probe();").stdout.strip())
+    print("INSP5:", sql(f"SELECT total::text FROM public.quotes WHERE id = '{QUOTE}'::uuid;").stdout.strip())
+    print("INSP4:", [msg.splitlines()[-1] for _, msg in resultados])
     checks["negocio_criado"] = sql(
         f"SELECT count(*) FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;"
     ).stdout.strip() == "1"
@@ -327,6 +340,20 @@ try:
               AND metadata ->> 'channel' = 'crm_nativo';"""
     ).stdout.strip() == "5"
 
+
+    print("INSP3:", sql(f"""
+      SELECT 'title=' || (d.title IS DISTINCT FROM ('Orcamento ' || (SELECT quote_number FROM public.quotes WHERE id = '{QUOTE}'::uuid) || ' - Cliente Teste'))::text
+          || ' value=' || (d.value IS DISTINCT FROM (SELECT total FROM public.quotes WHERE id = '{QUOTE}'::uuid))::text
+          || ' company=' || (d.company_name IS DISTINCT FROM NULL)::text
+          || ' prods=' || (d.products IS DISTINCT FROM '[]'::jsonb)::text
+          || ' frete=' || (d.freight IS DISTINCT FROM '{{"type": null, "value": 0}}'::jsonb)::text
+          || ' email=' || (d.seller_email IS DISTINCT FROM 'vendedor@teste.local')::text
+          || ' color=' || (d.seller_color IS DISTINCT FROM NULL)::text
+          || ' seller=' || (d.seller_user_id IS DISTINCT FROM '{SELLER}'::uuid)::text
+      FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid;""").stdout.strip())
+    print("INSP2:", sql(f"SELECT d.value::text, (SELECT total::text FROM public.quotes WHERE id = '{QUOTE}'::uuid), d.freight::text FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid;").stdout.strip(),
+          sql(f"SELECT count(*)::text FROM public.crm_deals;").stdout.strip())
+    print("INSP:", sql(f"SELECT action || '|' || COALESCE(metadata::text,'-') FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid ORDER BY created_at;").stdout.strip().splitlines()[:6])
 
     # 3. a sexta e barrada
     sexta_ok, sexta_msg = sync_once()
@@ -351,7 +378,10 @@ try:
 
     # 6. o teto e por orcamento: outro orcamento nao herda a contagem
     outro = "44444444-4444-4444-8444-444444444444"
-    sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
+    # set_config de terceiro argumento true so vale dentro da transacao: cada
+    # statement roda isolado aqui, entao a sessao inteira recebe o vendedor.
+    sql(f"""SET request.jwt.claim.sub = '{SELLER}';
+            INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
             VALUES ('{outro}', 'ORC-002', 'Outro Cliente', 'approved', '{SELLER}', 500);
             SELECT public.append_quote_history_note('{outro}'::uuid, 'sync_success', 'Sincronizado com o CRM', NULL, NULL, NULL,
                    jsonb_build_object('channel', 'crm_nativo'))
@@ -367,7 +397,8 @@ try:
 
     # 7. sincronizacao de canal antigo nao consome o teto
     terceiro = "55555555-5555-4555-8555-555555555555"
-    sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
+    sql(f"""SET request.jwt.claim.sub = '{SELLER}';
+            INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
             VALUES ('{terceiro}', 'ORC-003', 'Terceiro', 'sent', '{SELLER}', 300);
             SELECT public.append_quote_history_note('{terceiro}'::uuid, 'sync_success', 'Sincronizado pelo canal legado', NULL, NULL, NULL,
                    jsonb_build_object('channel', 'bitrix_legado'))

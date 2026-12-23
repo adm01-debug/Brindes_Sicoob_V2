@@ -178,6 +178,7 @@ BEGIN
 
   -- Sem mudanca real nao entra linha na trilha: o botao pode ser reenviado
   -- quantas vezes o vendedor quiser sem encher o historico do orcamento.
+  RAISE WARNING 'DBG ins=% created=% dealv=% snapv=% dealf=% snapf=%', v_inserted, v_created, v_deal.value, v_snapshot ->> 'value', v_deal.freight, v_snapshot -> 'freight';
   IF v_created
      OR v_deal.title IS DISTINCT FROM v_snapshot ->> 'title'
      OR v_deal.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
