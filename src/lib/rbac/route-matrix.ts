@@ -177,6 +177,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/pa/verba", label: "Verba do PA", guard: "SicoobRoute", role: "gerente_pa", mfaAal2: false, category: "admin", notes: "Carteira de verba do PA (SICOOB_ROUTE_ACCESS)." },
   { path: "/dashboard-pa", label: "Dashboard do PA", guard: "SicoobRoute", role: "gerente_pa", mfaAal2: false, category: "admin", notes: "Painel do posto de atendimento." },
   { path: "/gestor", label: "Dashboard do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Gestor Singular." },
+  { path: "/central", label: "Visão consolidada da Central", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "SIC-002: papel e escopo da Central — agrega cooperativas singulares sob a Central." },
   { path: "/gestor/orcamentos", label: "Orçamentos do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
   { path: "/gestor/centros-custo", label: "Centros de custo", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Rateio da verba." },
   { path: "/gestor/campanhas", label: "Campanhas institucionais", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Campanha sazonal com verba e cronograma." },

@@ -1093,8 +1093,16 @@ const TARGETS = [
     sha256: "281daff84e10230e6381358364aacfe711404f1de41f62b0b45613849dad1fee",
   },
   {
+    file: "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
+    sha256: "281daff84e10230e6381358364aacfe711404f1de41f62b0b45613849dad1fee",
+  },
+  {
     file: "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    sha256: "12128d2eac79984cd152755159675a1ea8276a7600f62419512004e26e84ac2a",
+    sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
+  },
+  {
+    file: "supabase/migrations/20261223130000_sic002_central_escopo_singular.sql",
+    sha256: "fdc07210c636fbb2f2a775a9d658e32b7bcbcd33598e13fcf30612486e0c268e",
   },
   {
     file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
