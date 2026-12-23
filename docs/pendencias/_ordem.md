@@ -43,7 +43,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
-| 40 | DOC-27 | P1 | STUB/MOCK | Sistema de notificações multicanal (e-mail, SMS, WhatsApp, push, "Não perturbe", |
+| 40 | DOC-27 | P1 | RESOLVIDA | dispatch-notification-queue com canais app/email/whatsapp, cron notification-queue-dispatch e fuso America/Sao_Paulo (notification-channels.ts:33) |
 | 41 | DOC-28 | P2 | RESOLVIDO | E-mail transacional (status de pedido, orçamento enviado/aprovado) |
 | 42 | DOC-29 | P2 | PARCIAL | Funções de rotina declaradas como "pg_cron" sem agendamento |
 | 43 | DOC-32 | P1 | BLOQUEADA_EXTERNA | Sentry: DSN em produção e regras de alerta |
@@ -234,7 +234,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 228 | DOC-30 | P3 | RESOLVIDO | Botão de auditoria de propriedade já funciona, com cron equivalente |
 | 229 | DOC-31 | P2 | DOC_DIVERGENTE | Métricas de entrega de webhooks e painel `/admin/observabilidade` |
 | 230 | DOC-33 | P2 | NAO_INICIADA | SLO/SLI sem medição |
-| 231 | DOC-34 | P2 | STUB/MOCK | Relatório mensal de performance por e-mail e alertas por SMS |
+| 231 | DOC-34 | P2 | RESOLVIDA | scheduled-reports-worker no cron (migration 20261122180000:41) envia por Resend (monthly-health-report:151); process-scheduled-reports consolidado |
 | 232 | DOC-35 | P2 | NAO_INICIADA | Plano de recuperação de desastres (modo leitura, página de manutenção, teste de  |
 | 233 | DOC-37 | P3 | RESOLVIDO | Feature flags: catálogo novo já liga as flags a pontos reais |
 | 234 | DOC-39 | P2 | BLOQUEADA_EXTERNA | Secret scanning e push protection |
