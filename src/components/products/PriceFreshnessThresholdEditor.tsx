@@ -169,7 +169,7 @@ function AllOverridesLink({ onNavigate }: { onNavigate: () => void }) {
 }
 
 export function PriceFreshnessThresholdEditor({ productId, currentEffectiveDays }: Props) {
-  const { isAdmin, isDev } = useAuth();
+  const { isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const { data: override, isLoading } = useProductFreshnessOverride(productId);
   const upsert = useUpsertFreshnessOverride();
@@ -205,7 +205,7 @@ export function PriceFreshnessThresholdEditor({ productId, currentEffectiveDays 
           onReset: () => remove.mutate(productId, { onSuccess: close }),
           onSave: () => upsert.mutate({ productId, thresholdDays: selected }, { onSuccess: close }),
         }}
-        footer={isDev ? <AllOverridesLink onNavigate={close} /> : null}
+        footer={<AllOverridesLink onNavigate={close} />}
       />
     </Popover>
   );
