@@ -155,7 +155,7 @@ function RequestHistory({ requests }: { requests?: LimitIncreaseRequest[] }) {
   );
 }
 
-function BudgetKpis({ amounts, unconfigured }: { amounts: PaBudgetAmounts; unconfigured?: boolean }) {
+export function BudgetKpis({ amounts, unconfigured }: { amounts: PaBudgetAmounts; unconfigured?: boolean }) {
   const { planejada, reservada, comprometida, consumida, disponivel, percentualConsumido } =
     amounts;
   // SIC-028: verba da competencia nao configurada nao e saldo zero. Mostrar
