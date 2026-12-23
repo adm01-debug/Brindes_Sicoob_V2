@@ -91,12 +91,15 @@ export async function abrirOcorrencia(input: {
   descricao: string;
   itemId?: string | null;
 }): Promise<SicoobOrderIncident> {
-  const { data, error } = await (supabase.rpc as never)("sicoob_open_order_incident", {
-    p_order_id: input.orderId,
-    p_categoria: input.categoria,
-    p_descricao: input.descricao,
-    p_item_id: input.itemId ?? null,
-  });
+  const { data, error } = await supabase.rpc(
+    "sicoob_open_order_incident" as never,
+    {
+      p_order_id: input.orderId,
+      p_categoria: input.categoria,
+      p_descricao: input.descricao,
+      p_item_id: input.itemId ?? null,
+    } as never,
+  );
   if (error) throw error;
   return data as unknown as SicoobOrderIncident;
 }
@@ -107,12 +110,15 @@ export async function transicionarOcorrencia(input: {
   solucao?: IncidentSolution | null;
   note?: string | null;
 }): Promise<SicoobOrderIncident> {
-  const { data, error } = await (supabase.rpc as never)("sicoob_transition_order_incident", {
-    p_incident_id: input.incidentId,
-    p_to_status: input.toStatus,
-    p_solucao: input.solucao ?? null,
-    p_note: input.note ?? null,
-  });
+  const { data, error } = await supabase.rpc(
+    "sicoob_transition_order_incident" as never,
+    {
+      p_incident_id: input.incidentId,
+      p_to_status: input.toStatus,
+      p_solucao: input.solucao ?? null,
+      p_note: input.note ?? null,
+    } as never,
+  );
   if (error) throw error;
   return data as unknown as SicoobOrderIncident;
 }
