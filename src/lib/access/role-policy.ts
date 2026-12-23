@@ -55,6 +55,7 @@ export const SICOOB_ROUTE_ACCESS: Record<string, readonly AppRole[]> = {
   '/sicoob/pedidos/:id': ORDER_ROLES,
   '/sicoob/logistica': MANAGERS,
   '/sicoob/vendas': ['dev', 'supervisor', 'vendedor'],
+  '/central': MANAGERS,
 };
 
 function matchesRoutePattern(pattern: string, pathname: string): boolean {
