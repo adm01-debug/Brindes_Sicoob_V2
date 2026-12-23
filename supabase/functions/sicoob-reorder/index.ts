@@ -5,11 +5,14 @@ import {
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from "../_shared/cors.ts";
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import {
+  artSpecDivergence,
   buildVerifiedReorderItems,
   personalizationRequestsFromSnapshot,
   ReorderValidationError,
+  selectApprovedSourceArt,
   type CatalogProduct,
   type CatalogVariant,
+  type SourceArtVersion,
   type SourceItem,
 } from "./catalog.ts";
 import {
@@ -28,6 +31,8 @@ interface ReorderSource {
   id: string;
   kind: ReorderSourceKind;
   items: SourceItem[];
+  /** SIC-080 — arte aprovada por `quote_item_id`; vazio para recompra de pedido. */
+  approvedArtByItemId: Map<string, SourceArtVersion>;
 }
 
 interface ReorderRequestBody {
@@ -93,7 +98,7 @@ async function loadOrderSource(userClient: SupabaseClient, orderId: string): Pro
   if (!data?.length) throw new ReorderValidationError("O pedido original não possui itens para recompra.");
   const items = data as SourceItem[];
   sourceProductIds(items);
-  return { id: orderId, kind: "order", items };
+  return { id: orderId, kind: "order", items, approvedArtByItemId: new Map() };
 }
 
 async function loadQuoteSource(userClient: SupabaseClient, quoteId: string): Promise<ReorderSource> {
@@ -144,7 +149,41 @@ async function loadQuoteSource(userClient: SupabaseClient, quoteId: string): Pro
       })),
   }));
   sourceProductIds(items);
-  return { id: quoteId, kind: "quote", items };
+  const approvedArtByItemId = await loadApprovedSourceArt(userClient, quoteItems);
+  return { id: quoteId, kind: "quote", items, approvedArtByItemId };
+}
+
+/**
+ * SIC-080 — arte aprovada por item da origem da recompra.
+ *
+ * Lê a versão mais recente com `status = approved` de cada item. A consulta
+ * não inventa aprovação: item sem arte aprovada simplesmente não aparece no
+ * mapa e a recompra é criada sem herdar arte.
+ */
+async function loadApprovedSourceArt(
+  userClient: SupabaseClient,
+  quoteItems: Array<{ id: string }>,
+): Promise<Map<string, SourceArtVersion>> {
+  const approved = new Map<string, SourceArtVersion>();
+  if (!quoteItems.length) return approved;
+  const { data, error } = await userClient
+    .from("art_file_attachments")
+    .select("quote_item_id, file_path, file_sha256, version_number, spec_snapshot, status")
+    .in("quote_item_id", quoteItems.map((item) => item.id))
+    .eq("status", "approved")
+    .order("version_number", { ascending: false });
+  if (error) throw error;
+  for (const row of data ?? []) {
+    const itemId = typeof row.quote_item_id === "string" ? row.quote_item_id : null;
+    if (!itemId || approved.has(itemId)) continue;
+    approved.set(itemId, {
+      file_path: row.file_path,
+      file_sha256: typeof row.file_sha256 === "string" ? row.file_sha256 : null,
+      version_number: Number(row.version_number ?? 0),
+      spec_snapshot: (row.spec_snapshot ?? null) as Record<string, unknown> | null,
+    });
+  }
+  return approved;
 }
 
 async function loadRevalidationSource(userClient: SupabaseClient, quoteId: string): Promise<ReorderSource> {
@@ -238,10 +277,50 @@ async function queryCurrentCatalog(userClient: SupabaseClient, source: ReorderSo
         throw new ReorderValidationError("A personalização do item precisa ser revisada antes da recompra.");
       }
     }
-    currentItems.push({ ...verifiedItem, personalizations: verifiedPersonalizations });
+    currentItems.push({
+      ...verifiedItem,
+      personalizations: verifiedPersonalizations,
+      source_art: resolveInheritedArt(source, sourceItem.id, verifiedPersonalizations),
+    });
   }
   return currentItems;
 }
+
+/**
+ * SIC-080 — a arte aprovada só é herdada se a especificação aprovada continuar
+ * idêntica à especificação reconsultada agora. Divergência de técnica, cores ou
+ * dimensões significa que a arte aprovada deixou de representar o item: em vez
+ * de reutilizá-la em silêncio, a recompra nasce sem arte e o item volta para
+ * revisão antes de produzir.
+ */
+function resolveInheritedArt(
+  source: ReorderSource,
+  sourceItemId: string,
+  verifiedPersonalizations: VerifiedKitPersonalization[],
+): Record<string, unknown> | null {
+  const approved = selectApprovedSourceArt(
+    source.approvedArtByItemId.has(sourceItemId)
+      ? [source.approvedArtByItemId.get(sourceItemId) as SourceArtVersion]
+      : [],
+    sourceItemId,
+  );
+  if (!approved) return null;
+  const currentSpec = verifiedPersonalizations[0]
+    ? {
+        technique_id: verifiedPersonalizations[0].technique_id,
+        colors_count: verifiedPersonalizations[0].colors_count,
+        width_cm: verifiedPersonalizations[0].width_cm,
+        height_cm: verifiedPersonalizations[0].height_cm,
+      }
+    : null;
+  const divergence = artSpecDivergence(approved, currentSpec);
+  if (divergence.length > 0) return null;
+  return {
+    source_file_path: approved.file_path,
+    source_file_sha256: approved.file_sha256,
+    source_version_number: approved.version_number,
+    spec_unchanged: true,
+  };
 
 async function findIdempotentReplay(
   adminClient: SupabaseClient,
