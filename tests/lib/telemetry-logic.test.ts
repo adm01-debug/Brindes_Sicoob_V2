@@ -4,6 +4,7 @@
  * format helpers, CSV/PDF data preparation, bucket aggregation
  */
 import { describe, it, expect } from 'vitest';
+import { formatDuration } from '@/pages/admin/telemetry/useTelemetryData';
 
 // ============================================
 // REPLICATE PURE LOGIC FROM PAGE
@@ -34,10 +35,6 @@ function getTimeThreshold(
 }
 
 // Format duration
-function formatDuration(ms: number): string {
-  if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
-  return `${ms}ms`;
-}
 
 // Severity badge classification
 function classifySeverity(durationMs: number, hasError: boolean): string {
