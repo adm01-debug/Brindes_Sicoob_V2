@@ -6,10 +6,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 |---|---|---|---|---|---|---|
 | [private._backup_workspace_notifications_20261202](tables/private/backup_workspace_notifications_20261202.md) | table | sim | 0 | 11 | não |  |
 | [private.quote_price_attestations](tables/private/quote_price_attestations.md) | table | sim | 0 | 14 | não | Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo. |
-| [public._backup_bitrix_clients_20261221](tables/public/backup_bitrix_clients_20261221.md) | table | sim | 0 | 16 | não |  |
-| [public._backup_bitrix_deals_20261221](tables/public/backup_bitrix_deals_20261221.md) | table | sim | 0 | 11 | não |  |
-| [public._backup_bitrix_sync_logs_20261221](tables/public/backup_bitrix_sync_logs_20261221.md) | table | sim | 0 | 8 | não |  |
+| [public._backup_bitrix_clients_20261221](tables/public/backup_bitrix_clients_20261221.md) | table | sim | 1 | 16 | não |  |
+| [public._backup_bitrix_deals_20261221](tables/public/backup_bitrix_deals_20261221.md) | table | sim | 1 | 11 | não |  |
+| [public._backup_bitrix_sync_logs_20261221](tables/public/backup_bitrix_sync_logs_20261221.md) | table | sim | 1 | 8 | não |  |
 | [public._backup_custom_kits_pinned_20261118](tables/public/backup_custom_kits_pinned_20261118.md) | table | sim | 1 | 6 | não | Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem. |
+| [public._backup_quotes_bitrix_legado_20261221](tables/public/backup_quotes_bitrix_legado_20261221.md) | table | sim | 0 | 10 | não |  |
 | [public.access_blocked_log](tables/public/access_blocked_log.md) | table | sim | 2 | 10 | não |  |
 | [public.access_security_settings](tables/public/access_security_settings.md) | table | sim | 1 | 8 | não |  |
 | [public.admin_audit_log](tables/public/admin_audit_log.md) | partitioned | sim | 2 | 18 | não |  |
@@ -198,7 +199,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quote_items](tables/public/quote_items.md) | table | sim | 4 | 31 | sim | Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe. |
 | [public.quote_save_idempotency](tables/public/quote_save_idempotency.md) | table | sim | 2 | 5 | não |  |
 | [public.quote_templates](tables/public/quote_templates.md) | table | sim | 4 | 19 | não |  |
-| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 65 | sim |  |
+| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 57 | sim |  |
 | [public.request_rate_limits](tables/public/request_rate_limits.md) | table | sim | 2 | 8 | não |  |
 | [public.rls_denial_log](tables/public/rls_denial_log.md) | table | sim | 4 | 16 | não |  |
 | [public.role_migration_batches](tables/public/role_migration_batches.md) | table | sim | 4 | 14 | não |  |

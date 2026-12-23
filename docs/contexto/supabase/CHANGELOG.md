@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 08:19 UTC
+
+- **colunas** adicionado (10): `public._backup_quotes_bitrix_legado_20261221.backup_at`, `public._backup_quotes_bitrix_legado_20261221.bitrix_deal_id`, `public._backup_quotes_bitrix_legado_20261221.bitrix_quote_id`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_attempts`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_last_error`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_next_retry_at`, `public._backup_quotes_bitrix_legado_20261221.bitrix_sync_status`, `public._backup_quotes_bitrix_legado_20261221.id`, `public._backup_quotes_bitrix_legado_20261221.synced_at`, `public._backup_quotes_bitrix_legado_20261221.synced_to_bitrix`
+- **colunas** removido (8): `public.quotes.bitrix_deal_id`, `public.quotes.bitrix_quote_id`, `public.quotes.bitrix_sync_attempts`, `public.quotes.bitrix_sync_last_error`, `public.quotes.bitrix_sync_next_retry_at`, `public.quotes.bitrix_sync_status`, `public.quotes.synced_at`, `public.quotes.synced_to_bitrix`
+- **constraints** removido (2): `public.quotes.quotes_bitrix_sync_attempts_check`, `public.quotes.quotes_bitrix_sync_status_check`
+- **functions** adicionado (1): `public.pa_verba_estado_para_orcamento(p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid)`
+- **functions** alterado (3): `public.assert_quote_transition(p_actor_id uuid, p_quote quotes, p_new_status text)`, `public.guard_quote_governance_write()`, `public.quote_respects_pa_alcada()`
+- **lints** adicionado (2): `no_primary_key:public._backup_quotes_bitrix_legado_20261221`, `rls_no_policies:public._backup_quotes_bitrix_legado_20261221`
+- **lints** removido (3): `rls_no_policies:public._backup_bitrix_clients_20261221`, `rls_no_policies:public._backup_bitrix_deals_20261221`, `rls_no_policies:public._backup_bitrix_sync_logs_20261221`
+- **migrations** adicionado (5): `20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies`, `20261219030000_sic054_aval_da_singular_fora_do_proprio_pa`, `20261219040000_pla_t056_verba_mensal_do_pa_no_servidor`, `20261221150000_plc43_remove_colunas_bitrix_de_quotes`, `20261222040000_rls_backup_bitrix_deny_all`
+- **policies (RLS)** adicionado (3): `public._backup_bitrix_clients_20261221.deny_non_service_role`, `public._backup_bitrix_deals_20261221.deny_non_service_role`, `public._backup_bitrix_sync_logs_20261221.deny_non_service_role`
+- **tabelas** adicionado (1): `public._backup_quotes_bitrix_legado_20261221`
+
 ## 2026-12-23 00:36 UTC
 
 - **functions** alterado (2): `public.get_user_org_ids(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`

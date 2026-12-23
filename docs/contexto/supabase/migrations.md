@@ -299,5 +299,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261218220000 | [plb27_baixa_ocorrencia_reenvio](migrations/20261218220000_plb27_baixa_ocorrencia_reenvio.sql) | 1 |
 | 20261218230000 | [whatsapp_provedor_zapp_web_v2](migrations/20261218230000_whatsapp_provedor_zapp_web_v2.sql) | 1 |
 | 20261219000000 | [plb40_restaura_escopo_do_insert_de_comentario](migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql) | 1 |
+| 20261219010000 | [plb18_plb40_auth_uid_por_linha_nas_policies](migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql) | 1 |
 | 20261219020000 | [plb13_campanha_volta_ao_salvamento_atomico](migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql) | 1 |
+| 20261219030000 | [sic054_aval_da_singular_fora_do_proprio_pa](migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql) | 1 |
+| 20261219040000 | [pla_t056_verba_mensal_do_pa_no_servidor](migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql) | 1 |
 | 20261221120000 | [plc42_crm_nativo_substitui_bitrix24](migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql) | 1 |
+| 20261221150000 | [plc43_remove_colunas_bitrix_de_quotes](migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql) | 1 |
+| 20261222040000 | [rls_backup_bitrix_deny_all](migrations/20261222040000_rls_backup_bitrix_deny_all.sql) | 1 |

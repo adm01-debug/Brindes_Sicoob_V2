@@ -5,6 +5,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 
 | tabela | policy | cmd | tipo | roles | USING | WITH CHECK |
 |---|---|---|---|---|---|---|
+| public._backup_bitrix_clients_20261221 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
+| public._backup_bitrix_deals_20261221 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
+| public._backup_bitrix_sync_logs_20261221 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public._backup_custom_kits_pinned_20261118 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public.access_blocked_log | Admins read blocked access logs | SELECT | PERMISSIVE | authenticated | `can_manage(( SELECT auth.uid() AS uid))` |  |
 | public.access_blocked_log | Service role inserts blocked access logs | INSERT | PERMISSIVE | service_role |  | `true` |

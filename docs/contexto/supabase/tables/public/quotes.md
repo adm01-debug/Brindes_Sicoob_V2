@@ -37,10 +37,6 @@
 | 19 | `shipping_cost` | `numeric` | sim | `0` |  |  |
 | 20 | `internal_notes` | `text` | sim |  |  |  |
 | 21 | `valid_until` | `timestamp with time zone` | sim |  |  |  |
-| 22 | `bitrix_deal_id` | `text` | sim |  |  |  |
-| 23 | `bitrix_quote_id` | `text` | sim |  |  |  |
-| 24 | `synced_to_bitrix` | `boolean` | sim | `false` |  |  |
-| 25 | `synced_at` | `timestamp with time zone` | sim |  |  |  |
 | 26 | `client_response` | `text` | sim |  |  |  |
 | 27 | `client_response_at` | `timestamp with time zone` | sim |  |  |  |
 | 28 | `client_response_notes` | `text` | sim |  |  |  |
@@ -76,10 +72,6 @@
 | 58 | `taxes_included` | `text[]` | não | `'{}'::text[]` |  | PLB-10: tributos já embutidos no total. Vazio = situação não declarada. |
 | 59 | `taxes_pending` | `text[]` | não | `'{}'::text[]` |  | PLB-10: tributos que só são calculados na emissão da nota fiscal. |
 | 60 | `tax_note` | `text` | sim |  |  | PLB-10: ressalva livre do vendedor sobre a tributação da proposta. |
-| 61 | `bitrix_sync_status` | `text` | não | `'pending'::text` |  | EDG-12: pending = nunca sincronizado ou sincronizacao manual em andamento; synced = ultima tentativa teve sucesso; failed = n8n recusou ou circuito aberto, aguardando reenvio automatico (ver bitrix_sync_next_retry_at). |
-| 62 | `bitrix_sync_attempts` | `integer` | não | `0` |  |  |
-| 63 | `bitrix_sync_last_error` | `text` | sim |  |  |  |
-| 64 | `bitrix_sync_next_retry_at` | `timestamp with time zone` | sim |  |  | EDG-12: proxima tentativa automatica (backoff 2^tentativas min, teto 180min). NULL com status failed = esgotou as 8 tentativas, exige reenvio manual pelo vendedor. |
 | 65 | `campaign_id` | `uuid` | sim |  |  | PLB-13/SIC-031: campanha institucional a que o orçamento pertence (opcional). Propaga ao pedido na conversão. |
 
 
@@ -88,8 +80,6 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | quotes_approved_by_fkey | FOREIGN KEY | `FOREIGN KEY (approved_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| quotes_bitrix_sync_attempts_check | CHECK | `CHECK (bitrix_sync_attempts >= 0)` |  |  | sim |
-| quotes_bitrix_sync_status_check | CHECK | `CHECK (bitrix_sync_status = ANY (ARRAY['pending'::text, 'synced'::text, 'failed'::text]))` |  |  | sim |
 | quotes_campaign_id_fkey | FOREIGN KEY | `FOREIGN KEY (campaign_id) REFERENCES sicoob_campaigns(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | quotes_catalog_not_reservation_check | CHECK | `CHECK (catalog_stock_is_reserved IS FALSE)` |  |  | sim |
 | quotes_catalog_validity_check | CHECK | `CHECK (catalog_valid_until IS NULL OR catalog_revalidated_at IS NOT NULL AND catalog_valid_until > catalog_revalidated_at)` |  |  | sim |

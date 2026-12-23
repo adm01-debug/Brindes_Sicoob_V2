@@ -7,9 +7,8 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | MÉDIA | no_primary_key | public._backup_bitrix_clients_20261221 | Sem chave primária: Realtime/replicação e updates por linha ficam frágeis. |
 | MÉDIA | no_primary_key | public._backup_bitrix_deals_20261221 | Sem chave primária: Realtime/replicação e updates por linha ficam frágeis. |
 | MÉDIA | no_primary_key | public._backup_bitrix_sync_logs_20261221 | Sem chave primária: Realtime/replicação e updates por linha ficam frágeis. |
-| MÉDIA | rls_no_policies | public._backup_bitrix_clients_20261221 | RLS ligado sem policies: inacessível via API (só service_role). |
-| MÉDIA | rls_no_policies | public._backup_bitrix_deals_20261221 | RLS ligado sem policies: inacessível via API (só service_role). |
-| MÉDIA | rls_no_policies | public._backup_bitrix_sync_logs_20261221 | RLS ligado sem policies: inacessível via API (só service_role). |
+| MÉDIA | no_primary_key | public._backup_quotes_bitrix_legado_20261221 | Sem chave primária: Realtime/replicação e updates por linha ficam frágeis. |
+| MÉDIA | rls_no_policies | public._backup_quotes_bitrix_legado_20261221 | RLS ligado sem policies: inacessível via API (só service_role). |
 | BAIXA | fk_without_index | public.art_file_attachments.art_file_attachments_reviewed_by_fkey | FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.audit_evidence.audit_evidence_reviewed_by_fkey | FK sem índice nas colunas ['reviewed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.coupon_redemptions.coupon_redemptions_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |

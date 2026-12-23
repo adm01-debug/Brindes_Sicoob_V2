@@ -10,6 +10,7 @@ DECLARE
   v_is_manager boolean := public.can_manage_quote_scope(p_actor_id, p_quote.id);
   v_is_singular_buyer boolean;
   v_is_pa_quote boolean := false;
+  v_quote_pa_id uuid := p_quote.pa_id;
 BEGIN
   SELECT EXISTS (
     SELECT 1
@@ -38,6 +39,16 @@ BEGIN
     )
     OR public.has_role(p_quote.seller_id, 'gerente_pa'::public.app_role)
     OR public.has_role(p_quote.seller_id, 'comprador_pac'::public.app_role);
+
+  -- Orcamento antigo pode ter nascido sem o vinculo gravado (o gatilho
+  -- trg_quote_inherit_seller_scope so passou a herda-lo em 18/12/2026).
+  IF v_quote_pa_id IS NULL THEN
+    SELECT seller.pa_id INTO v_quote_pa_id
+    FROM public.profiles AS seller
+    WHERE seller.user_id = p_quote.seller_id
+      AND seller.is_active IS TRUE
+      AND seller.deleted_at IS NULL;
+  END IF;
 
   IF p_quote.deleted_at IS NOT NULL
      OR COALESCE(p_quote.is_latest_version, true) IS NOT TRUE THEN
@@ -90,6 +101,24 @@ BEGIN
   IF (v_is_singular_buyer OR v_is_manager)
      AND p_quote.status::text = 'pending_singular_approval'
      AND p_new_status IN ('approved_singular', 'rejected_singular') THEN
+    -- SIC-054 (residuo): can_manage_quote_scope tambem autoriza manager e
+    -- supervisor lotados no proprio PA do orcamento (ramo q.pa_id). Sem a
+    -- recusa abaixo a gerencia do PA assina o aval da Singular e o PA volta
+    -- a comprar sozinho, que e o dano descrito na ficha. dev continua sendo
+    -- break-glass operacional; admin e supervisor, nao.
+    IF v_is_pa_quote
+       AND v_quote_pa_id IS NOT NULL
+       AND NOT public.has_role(p_actor_id, 'dev'::public.app_role)
+       AND EXISTS (
+         SELECT 1
+         FROM public.profiles AS decisor
+         WHERE decisor.user_id = p_actor_id
+           AND decisor.pa_id = v_quote_pa_id
+       ) THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '42501',
+        MESSAGE = 'A decisão da Singular não pode partir de quem está lotado no próprio Ponto de Atendimento do orçamento.';
+    END IF;
     RETURN;
   END IF;
 

@@ -81,10 +81,6 @@ BEGIN
        OR NEW.client_response_notes IS NOT NULL
        OR NEW.sent_at IS NOT NULL
        OR NEW.deleted_at IS NOT NULL
-       OR COALESCE(NEW.synced_to_bitrix, false) IS TRUE
-       OR NEW.synced_at IS NOT NULL
-       OR NEW.bitrix_deal_id IS NOT NULL
-       OR NEW.bitrix_quote_id IS NOT NULL
        OR NEW.parent_quote_id IS NOT NULL
        OR NEW.consolidation_id IS NOT NULL
        OR (
@@ -216,10 +212,7 @@ BEGIN
      OR NEW.catalog_valid_until IS DISTINCT FROM OLD.catalog_valid_until
      OR NEW.catalog_stock_is_reserved IS DISTINCT FROM OLD.catalog_stock_is_reserved
      OR NEW.reorder_price_changed_items IS DISTINCT FROM OLD.reorder_price_changed_items
-     OR NEW.synced_to_bitrix IS DISTINCT FROM OLD.synced_to_bitrix
-     OR NEW.synced_at IS DISTINCT FROM OLD.synced_at
-     OR NEW.bitrix_deal_id IS DISTINCT FROM OLD.bitrix_deal_id
-     OR NEW.bitrix_quote_id IS DISTINCT FROM OLD.bitrix_quote_id THEN
+     OR NEW.is_active IS DISTINCT FROM OLD.is_active THEN
     RAISE EXCEPTION USING
       ERRCODE = '42501',
       MESSAGE = 'Campos de governança do orçamento só podem ser alterados por fluxo autorizado.';

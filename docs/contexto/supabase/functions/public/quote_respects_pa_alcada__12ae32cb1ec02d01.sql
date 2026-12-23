@@ -10,8 +10,9 @@ DECLARE
   v_entering boolean := false;
   v_seller uuid;
   v_pa_id uuid;
-  v_limit numeric;
   v_competence timestamptz;
+  v_verba record;
+  v_total numeric;
 BEGIN
   IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN
     RETURN NEW;
@@ -32,32 +33,56 @@ BEGIN
   END IF;
 
   v_seller := COALESCE(NEW.seller_id, auth.uid());
-  IF v_seller IS NULL THEN
-    RETURN NEW;
+
+  -- PLA-T056: `seller_id` é o usuário autenticado, que casa com
+  -- `profiles.user_id`. A versão anterior procurava por `profiles.id` e nunca
+  -- achava o PA. `NEW.pa_id` vem na frente por ser o vínculo gravado no próprio
+  -- orçamento.
+  v_pa_id := NEW.pa_id;
+  IF v_pa_id IS NULL AND v_seller IS NOT NULL THEN
+    SELECT p.pa_id INTO v_pa_id FROM public.profiles p WHERE p.user_id = v_seller;
   END IF;
 
-  SELECT p.pa_id INTO v_pa_id FROM public.profiles p WHERE p.id = v_seller;
   IF v_pa_id IS NULL THEN
     RETURN NEW;
   END IF;
 
+  v_total := COALESCE(NEW.total, 0);
   v_competence := COALESCE(NEW.created_at, now());
-  SELECT b.limite_alcada INTO v_limit
-    FROM public.pa_budgets b
-   WHERE b.pa_id = v_pa_id
-     AND b.ano = EXTRACT(YEAR FROM v_competence)::integer
-     AND b.mes = EXTRACT(MONTH FROM v_competence)::integer;
 
-  IF v_limit IS NULL OR v_limit <= 0 OR COALESCE(NEW.total, 0) <= v_limit THEN
-    RETURN NEW;
+  SELECT * INTO v_verba
+    FROM public.pa_verba_estado_para_orcamento(v_pa_id, v_competence, NEW.id);
+
+  IF NOT v_verba.configurada THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '23514',
+      MESSAGE = 'A verba desta competência ainda não foi configurada para o seu PA.';
   END IF;
 
-  RAISE EXCEPTION USING
-    ERRCODE = '23514',
-    MESSAGE = format(
-      'O orçamento (%s) supera a alçada de %s do PA nesta competência. Reduza o valor ou peça aumento de limite antes de enviar.',
-      to_char(COALESCE(NEW.total, 0), 'FM9999999990D00'),
-      to_char(v_limit, 'FM9999999990D00')
-    );
+  IF COALESCE(v_verba.limite_alcada, 0) > 0 AND v_total > v_verba.limite_alcada THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '23514',
+      MESSAGE = format(
+        'O orçamento (%s) supera a alçada de %s do PA nesta competência. Reduza o valor ou peça aumento de limite antes de enviar.',
+        to_char(v_total, 'FM9999999990D00'),
+        to_char(v_verba.limite_alcada, 'FM9999999990D00')
+      );
+  END IF;
+
+  -- Verba planejada <= 0 significa competência sem teto definido: o navegador
+  -- também libera nesse caso (`budget.verba_total <= 0`).
+  IF COALESCE(v_verba.planejada, 0) > 0
+     AND v_total + COALESCE(v_verba.em_voo, 0) > COALESCE(v_verba.disponivel, 0) THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '23514',
+      MESSAGE = format(
+        'A verba do PA nesta competência não cobre este orçamento: saldo livre de %s, %s já comprometido em orçamentos em aberto e %s solicitado.',
+        to_char(v_verba.disponivel, 'FM9999999990D00'),
+        to_char(COALESCE(v_verba.em_voo, 0), 'FM9999999990D00'),
+        to_char(v_total, 'FM9999999990D00')
+      );
+  END IF;
+
+  RETURN NEW;
 END;
 $function$
