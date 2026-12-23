@@ -1,3 +1,4 @@
+import { formatBucketTime } from '@/pages/admin/telemetry/timeHelpers';
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Download, Filter } from "lucide-react";
@@ -276,10 +277,3 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
   );
 }
 
-function formatBucketTime(ts: number, timeFilter: string): string {
-  const d = new Date(ts);
-  if (timeFilter === "7d") {
-    return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-  }
-  return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-}
