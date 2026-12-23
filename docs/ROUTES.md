@@ -143,6 +143,7 @@
 | `/dashboard-pa` | `@/pages/sicoob/PADashboardPage` |
 | `/gestor/compras` | `@/pages/GestorCompras` |
 | `/gestor` | `@/pages/sicoob/GestorDashboardPage` |
+| `/central` | `@/pages/sicoob/CentralDashboardPage` |
 | `/gestor/agregados` | `@/pages/sicoob/GestorConsolidatedOrdersPage` |
 | `/gestor/convites` | `@/pages/sicoob/SicoobInvitationsPage` |
 | `/gestor/aprovacoes` | `@/pages/sicoob/GestorApprovalsPage` |
