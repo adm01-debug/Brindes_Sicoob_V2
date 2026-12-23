@@ -44,3 +44,7 @@ gerar ou reutilizar o token de `quote_approval_tokens` (`useQuoteApproval`) e en
   passa por `normalizePhoneForWhatsApp`.
 - `src/components/quotes/QuoteApprovalLinkCard.tsx:100` faz a mesma copia na tela de detalhe.
   Nenhum ponto de compartilhamento usa mais rota interna que pede login.
+
+- **PRONTO (conferido em codigo).** O estado descrito acima continua valido: o unico link
+  compartilhavel sai de `QuoteShareDialog`, que le `quote_approval_tokens` via `useQuoteApproval` e monta
+  `/proposta/<token>` (`QuoteShareDialog.tsx:25`). Nenhum ponto de compartilhamento usa rota interna.
