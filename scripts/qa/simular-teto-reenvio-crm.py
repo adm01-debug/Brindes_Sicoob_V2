@@ -255,8 +255,6 @@ def sync_once():
       SELECT public.sync_quote_to_crm('{QUOTE}'::uuid)::text;
       COMMIT;
     """, check=False)
-    if response.returncode != 0:
-        print("DEBUG sync_once:", (response.stdout + response.stderr).splitlines()[:3])
     return response.returncode == 0, (response.stdout + response.stderr).strip()
 
 
@@ -293,36 +291,11 @@ try:
               AND metadata ->> 'channel' = 'crm_nativo';"""
     ).stdout.strip() == "5"
 
-    print("DEBUG trilha:", sql(
-        f"""SELECT action || '|' || COALESCE(metadata ->> 'channel', '-') FROM public.quote_history
-            WHERE quote_id = '{QUOTE}'::uuid;"""
-    ).stdout.strip().splitlines())
-
-    n, msg = sync_once()
-    print("DEBUG sync6:", n, msg.splitlines()[:2])
-    print("DEBUG count:", sql(f"SELECT count(*) FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid;").stdout.strip())
-    print("DEBUG deal:", sql(
-        f"SELECT value::text || '|' || (products::text) FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;"
-    ).stdout.strip())
-    print("DEBUG produto:", sql(
-        f"""SELECT jsonb_typeof(v.products), count(*) FROM public.crm_deals v
-            WHERE quote_id = '{QUOTE}'::uuid GROUP BY 1;"""
-    ).stdout.strip())
-
-    print("DEBUG diff:", sql(f"""
-      SELECT string_agg(k, ',') FROM (
-        SELECT 'title' k FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.title IS DISTINCT FROM ('Orcamento ' || (SELECT quote_number FROM public.quotes WHERE id = '{QUOTE}'::uuid) || ' - Cliente Teste')
-        UNION ALL SELECT 'value' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.value IS DISTINCT FROM (SELECT total FROM public.quotes WHERE id = '{QUOTE}'::uuid)
-        UNION ALL SELECT 'company' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.company_name IS DISTINCT FROM NULL
-        UNION ALL SELECT 'products' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.products IS DISTINCT FROM '[]'::jsonb
-        UNION ALL SELECT 'freight' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.freight IS DISTINCT FROM NULL
-        UNION ALL SELECT 'email' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.seller_email IS DISTINCT FROM 'vendedor@teste.local'
-        UNION ALL SELECT 'color' FROM public.crm_deals d WHERE d.quote_id = '{QUOTE}'::uuid AND d.seller_color IS DISTINCT FROM NULL
-      ) x;"""
-    ).stdout.strip())
-
-    for linha in sql(f"SELECT coalesce(description,'-'), created_at::text, metadata::text FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid ORDER BY created_at;").stdout.strip().splitlines():
-        print("DEBUG hist:", linha)
+    print("INSP teto:", sql("SELECT (prosrc LIKE '%v_recent >= 5%')::text || '|' || (prosrc LIKE '%COALESCE(EXCLUDED.freight%')::text FROM pg_proc WHERE proname = 'sync_quote_to_crm';").stdout.strip())
+    print("INSP: value=", sql(f"SELECT value::text FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;").stdout.strip(),
+          " quote=", sql(f"SELECT total::text FROM public.quotes WHERE id = '{QUOTE}'::uuid;").stdout.strip(),
+          " hist=", sql(f"SELECT count(*)::text FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid;").stdout.strip(),
+          " hist60=", sql(f"SELECT count(*)::text FROM public.quote_history WHERE quote_id = '{QUOTE}'::uuid AND created_at > now() - interval '60 seconds';").stdout.strip())
 
     # 3. a sexta e barrada
     sexta_ok, sexta_msg = sync_once()

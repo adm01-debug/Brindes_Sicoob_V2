@@ -166,7 +166,10 @@ BEGIN
     seller_user_id = COALESCE(EXCLUDED.seller_user_id, d.seller_user_id),
     seller_color = COALESCE(EXCLUDED.seller_color, d.seller_color),
     products = EXCLUDED.products,
-    freight = EXCLUDED.freight,
+    -- PLC-66: a foto gravada e o snapshot, nao a coluna crua. Sem o COALESCE,
+    -- um freight nulo sobrescrevia o valor anterior e o reenvio do MESMO estado
+    -- virava 'mudanca', gravando trilha a cada clique (e estourando o teto).
+    freight = COALESCE(EXCLUDED.freight, d.freight),
     discount_percent = EXCLUDED.discount_percent
   RETURNING d.id, (xmax = 0) INTO v_deal_id, v_inserted;
 
