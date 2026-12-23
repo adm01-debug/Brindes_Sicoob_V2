@@ -79,7 +79,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 73 | FE-140 | P3 | RESOLVIDO | Tendências já abre com dado real por padrão; consultas reais validadas |
 | 74 | PLA-D11 | P1 | BLOQUEADA_EXTERNA | Regras de branch e rastreabilidade de commits |
 | 75 | PLA-D14 | P1 | BLOQUEADA_EXTERNA | Decisões transversais exigidas pela T004, ainda sem registro |
-| 76 | PLA-T001 | P1 | PARCIAL | Manifesto de referência e ambientes |
+| 76 | PLA-T001 | P1 | RESOLVIDO | Manifesto de referência e ambientes |
 | 77 | PLA-T004 | P1 | NAO_INICIADA | Atribuir responsáveis e resolver decisões |
 | 78 | PLA-T005 | P1 | PARCIAL | Homologação segregada e personas de duas cooperativas |
 | 79 | PLA-T006 | P1 | BLOQUEADA_EXTERNA | Acesso administrativo verificável ao banco canônico |
