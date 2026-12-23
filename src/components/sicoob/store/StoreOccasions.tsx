@@ -9,7 +9,7 @@ type Occasion = {
   id: OccasionId;
   title: string;
   detail: string;
-  icon: typeof Gift;
+  Icon: typeof Gift;
   tone: string;
   /** Como o produto inteiro é casado com a ocasião. */
   match: (tags: Record<string, string[]>) => boolean;
@@ -25,7 +25,7 @@ export const OCCASIONS: readonly Occasion[] = [
     id: "boas-vindas",
     title: "Boas-vindas",
     detail: "Kits para novos colaboradores e cooperados",
-    icon: Gift,
+    Icon: Gift,
     tone: "bg-[#E3F5F2] text-[#005E55]",
     match: (tags) => includes(tags, "endomarketing", "onboarding") || includes(tags, "datasComemorativas", "boas-vindas"),
     categoryHint: /kit|caneca|mochila/i,
@@ -34,7 +34,7 @@ export const OCCASIONS: readonly Occasion[] = [
     id: "eventos",
     title: "Eventos",
     detail: "Itens úteis para encontros e assembleias",
-    icon: Sparkles,
+    Icon: Sparkles,
     tone: "bg-[#FFF0D6] text-[#774600]",
     match: (tags) => includes(tags, "datasComemorativas", "evento") || includes(tags, "nicho", "evento"),
     categoryHint: /caneca|garrafa|agenda/i,
@@ -43,7 +43,7 @@ export const OCCASIONS: readonly Occasion[] = [
     id: "relacionamento",
     title: "Relacionamento",
     detail: "Presentes para fortalecer vínculos",
-    icon: Heart,
+    Icon: Heart,
     tone: "bg-[#F4EAF4] text-[#67345F]",
     match: (tags) => includes(tags, "datasComemorativas", "relacionamento") || includes(tags, "publicoAlvo", "cooperado"),
     categoryHint: /presente|gift|caixa/i,
@@ -52,7 +52,7 @@ export const OCCASIONS: readonly Occasion[] = [
     id: "sustentaveis",
     title: "Sustentáveis",
     detail: "Escolhas de menor impacto",
-    icon: Leaf,
+    Icon: Leaf,
     tone: "bg-[#EAF3DC] text-[#365314]",
     match: (tags) => includes(tags, "nicho", "sustent") || includes(tags, "temas", "sustent"),
     categoryHint: /eco|bambu|kraft|recicl/i,
@@ -88,7 +88,7 @@ export function StoreOccasions({ counts, active, onSelect }: Props) {
         </h2>
       </div>
       <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
-        {OCCASIONS.map(({ id, title, detail, icon: occasionIcon, tone }) => {
+        {OCCASIONS.map(({ id, title, detail, Icon: OccasionIcon, tone }) => {
           const isActive = active === id;
           return (
             <button
@@ -102,7 +102,7 @@ export function StoreOccasions({ counts, active, onSelect }: Props) {
               )}
             >
               <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-2xl", tone)}>
-                <occasionIcon className="h-5 w-5" />
+                <OccasionIcon className="h-5 w-5" />
               </span>
               <span className="min-w-0">
                 <span className="block font-semibold text-[#003641]">{title}</span>
