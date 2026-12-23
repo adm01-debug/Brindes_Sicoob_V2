@@ -1,7 +1,7 @@
 # PLB-31 — PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificação
 
 - Origem: Proposta e solicitação (Plano original, benchmark e backlog)
-- Status auditoria: STUB/MOCK | Prioridade: P2 | Esforco: P
+- Status auditoria: PRONTO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: o documento afirmava autenticidade que nao podia ser comprovada (selo "Documento Autentico", hash tirado dos 8 primeiros caracteres do UUID e "Verificado em"), risco em auditoria.
 
 ## Estado real conferido
@@ -37,3 +37,13 @@ imprimir o numero da versao; usar hash real do conteudo com verificacao, ou reti
 ## Estado final
 
 IMPLEMENTADO e testado (`tests/pdf/plb31-rodape-verificacao.test.ts`).
+
+- **PRONTO (conferido em codigo e teste).** O rodape nao atesta mais o que nao pode provar:
+  - selo "Documento Autentico", linha "Hash:" e "Verificado em" removidos de `ProposalFooter.tsx`;
+  - `PdfGenerationDialog.tsx` nao deriva mais `idHash` de `quoteId.slice(0, 8)` — recebe `quoteVersion` real
+    de `quotes.version` e incrementa por download;
+  - `QuoteViewPage.tsx` repassa `quoteVersion={quote.version}`; `useQuoteViewData.ts` preenche `quoteId` e
+    `version` do orcamento carregado;
+  - o QR continua apontando para `/verificacao/:id`, que declara apenas existencia e versao vigente.
+- **Teste:** `tests/pdf/plb31-rodape-verificacao.test.ts` — **8/8 verdes** em 18/12/2026.
+
