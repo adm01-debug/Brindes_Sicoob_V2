@@ -31,12 +31,6 @@ export const requiredFunctions = [
   // EDG-17: cron `inbound-webhook-processor` (2 em 2 min) consome
   // `inbound_webhook_events` e entrega ao `webhook-dispatcher`.
   'inbound-webhook-processor',
-  // EDG-26: a migration 20261218240000_var102 agendou `process-queue` (*/5 min)
-  // e `cleanup-notifications` (dom 03:23) via `dispatch_internal_edge`, mas
-  // `cleanup-notifications` ficou fora da allowlist e marcada "source-only" no
-  // manifesto: o cron batia em 404 toda semana. As duas agora tem cron real.
-  'process-queue',
-  'cleanup-notifications',
   // Emissores de notificacao: `send-notification` respeita
   // `notification_preferences` (DND/digest) e entrega Web Push; `trends-insights`
   // alimenta o card de tendencias. Sem allowlist, um redeploy nao os cobriria.
