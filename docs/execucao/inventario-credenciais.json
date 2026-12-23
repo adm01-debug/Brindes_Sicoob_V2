@@ -9,15 +9,8 @@
     "configuracoes": 32
   },
   "pendencias": {
-    "segredo_sem_prazo_de_rotacao": [
-      "GITHUB_PAT"
-    ],
-    "publica_do_bundle_sem_exemplo": [
-      "VITE_ENABLE_DEMO_PAGES",
-      "VITE_LOVABLE_PREVIEW",
-      "VITE_SHOW_DEV_INFRA_MESSAGES",
-      "VITE_SSO_PROVIDER"
-    ]
+    "segredo_sem_prazo_de_rotacao": [],
+    "publica_do_bundle_sem_exemplo": []
   },
   "variaveis": [
     {
@@ -408,7 +401,7 @@
         "supabase/functions/github-fix-config"
       ],
       "declarada_em_exemplo": false,
-      "rotacao_dias": null
+      "rotacao_dias": 90
     },
     {
       "nome": "GITHUB_TOKEN",
@@ -1042,7 +1035,7 @@
         "src/pages/sicoob/DemoPortalPage.tsx",
         "src/pages/sicoob/StorefrontDemoPage.tsx"
       ],
-      "declarada_em_exemplo": false,
+      "declarada_em_exemplo": true,
       "rotacao_dias": null
     },
     {
@@ -1066,7 +1059,7 @@
       "consumidores": [
         "src/lib/diagnostics.ts"
       ],
-      "declarada_em_exemplo": false,
+      "declarada_em_exemplo": true,
       "rotacao_dias": null
     },
     {
@@ -1090,7 +1083,7 @@
       "consumidores": [
         "src/lib/system/dev-gate/providers.ts"
       ],
-      "declarada_em_exemplo": false,
+      "declarada_em_exemplo": true,
       "rotacao_dias": null
     },
     {
@@ -1102,7 +1095,7 @@
       "consumidores": [
         "src/components/auth/GoogleLoginButton.tsx"
       ],
-      "declarada_em_exemplo": false,
+      "declarada_em_exemplo": true,
       "rotacao_dias": null
     },
     {

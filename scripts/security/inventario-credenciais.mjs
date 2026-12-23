@@ -61,6 +61,7 @@ const ROTACAO_DIAS = [
   [/PASSWORD$/, 30],
   [/_TOKEN$/, 90],
   [/PRIVATE_KEY$/, 180],
+  [/_PAT$/, 90],
 ];
 
 function diasDeRotacao(nome) {
