@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5f5bd3c46` · branch `main` · 2026-12-23 00:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d85f6a1e0e` · branch `main` · 2026-12-23 00:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -203,7 +203,7 @@
 | `product_sync_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `product_views` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `public_token_failures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `push_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `qa_block_monitor_runs` | QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry(). | 6 colunas | migration |

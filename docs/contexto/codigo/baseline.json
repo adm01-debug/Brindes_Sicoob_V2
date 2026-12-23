@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b5f5bd3c467ba4ca51db028c77cf1955c5a4e10f",
+  "commit": "d85f6a1e0e595700fed6ac000f6b0ae62636864d",
   "branch": "main",
-  "data_commit": "2026-12-22T23:51:39Z",
+  "data_commit": "2026-12-22T23:51:53Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d85f6a1",
+    "data": "2026-12-22",
+    "assunto": "feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)"
+   },
    {
     "sha": "b5f5bd3",
     "data": "2026-12-22",
@@ -126,18 +131,13 @@
     "sha": "c24b9c4",
     "data": "2026-12-22",
     "assunto": "fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)"
-   },
-   {
-    "sha": "4cf09df",
-    "data": "2026-12-22",
-    "assunto": "fix(qa51): resgata os trabalhos da PR #1105 adaptados ao CRM nativo (#1148)"
    }
   ],
-  "arquivos_mudados_7d": 391,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 366
+    "mudancas": 365
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "src/components/products",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 93
+    "mudancas": 92
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -238,10 +238,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 9
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 9
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/secrets.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 6
    },
    {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6206,
+  "arquivos_total": 6207,
   "arquivos_codigo": 3847,
   "linhas_codigo": 593074,
   "rotas": 171,
@@ -326,7 +326,7 @@
   "hooks": 445,
   "edge_functions": 113,
   "tabelas": 321,
-  "migrations": 751,
+  "migrations": 752,
   "cron_jobs": 57,
   "testes": 1338,
   "workflows": 23,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5f5bd3c46` · branch `main` · 2026-12-23 00:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d85f6a1e0e` · branch `main` · 2026-12-23 00:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -394,6 +394,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `profiles` | `pa_id` | FK → postos_atendimento.id ON DELETE SET NULL |
 | `profiles` | `approval_threshold` | default 5000 |
 | `profiles` | `quote_preferences` | default '{"showPrices": |
+| `profiles` | `central_id` | FK → sicoob_centrais.id ON DELETE SET NULL |
 | `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `user_roles` | `role` | default 'vendedor' |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `orders` | `fulfillment_status` | default 'unfulfilled'::text |
 | `orders` | `subtotal` | default 0 |
 | `orders` | `discount_amount` | default 0 |
-| `orders` | `shipping_cost` | default 0 |
-| … +2107 linhas — lista completa em `context.json` | | |
+| … +2108 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -950,6 +950,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rotate_quote_approval_evidence_key` | Esta versão de chave já foi registrada. | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
 | `verificar_evidencia_aprovacao` | acesso negado | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
 | `dispatch_internal_edge` | VAR-102: nome de funcao invalido: % | `supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql` |
+| `vincular_usuario_central` | operacao exige usuario autenticado | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
+| `vincular_usuario_central` | somente administrador pode vincular Central | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
+| `vincular_usuario_central` | central inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
+| `vincular_usuario_central` | perfil inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/schema-baseline.sql` |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5f5bd3c467ba4ca51db028c77cf1955c5a4e10f",
+  "sha": "d85f6a1e0e595700fed6ac000f6b0ae62636864d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 00:05 UTC",
-  "files_total": 6209,
-  "code_files": 4660,
-  "code_lines": 676705
+  "generated_at": "2026-12-23 00:25 UTC",
+  "files_total": 6210,
+  "code_files": 4661,
+  "code_lines": 676858
  },
  "version": "1.3.2",
- "facts_hash": "9e4487a6624ca9e2",
+ "facts_hash": "9df41cb9fc444b1f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -424,7 +424,7 @@
   "languages": {
    ".ts": 1846,
    ".tsx": 1707,
-   ".sql": 865,
+   ".sql": 866,
    ".mjs": 190,
    ".py": 87,
    ".cjs": 10,
@@ -1166,6 +1166,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260513180300_7ea44237-e298-4d4e-972e-ade9f69a3df0.sql"
+     },
+     {
+      "name": "central_id",
+      "type": "uuid REFERENCES public.sicoob_centrais(id) ON DELETE SET NULL",
+      "fk": "sicoob_centrais.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
      }
     ],
     "constraints": [],
@@ -46667,6 +46674,58 @@
      "v_snapshot"
     ]
    },
+   "get_user_central_id": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT central_id FROM public.profiles WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "profiles"
+    ]
+   },
+   "vincular_usuario_central": {
+    "args": "_user_id uuid, _central_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'operacao exige usuario autenticado' USING ERRCODE = '28000'; END IF; IF NOT (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role)) THEN RAISE EXCEPTION 'somente administrador pode vincular Central' USING ERRCODE = '42501'; END IF; IF _central_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.sicoob_centrais WHERE id = _central_id ) THEN RAISE EXCEPTION 'central inexistente' USING ERRCODE = '23503'; END IF; UPDATE public.profiles SET central_id = _central_id, updated_at = now() WHERE user_id = _user_id OR id = _user_id; IF NOT FOUND THEN RAISE EXCEPTION 'perfil inexistente' USING ERRCODE = 'P0002'; END IF; END;",
+    "raises": [
+     "operacao exige usuario autenticado",
+     "somente administrador pode vincular Central",
+     "central inexistente",
+     "perfil inexistente"
+    ],
+    "tables": [
+     "profiles",
+     "sicoob_centrais"
+    ]
+   },
+   "central_visao_consolidada": {
+    "args": "_dias integer DEFAULT 90",
+    "returns": "TABLE (\n  central_id uuid,\n  central_name text,\n  singular_id uuid,\n  singular_name text,\n  orcamentos bigint,\n  orcamentos_aprovados bigint,\n  valor_aprovado numeric,\n  pedidos bigint\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH escopo AS ( SELECT s.id AS singular_id, s.nome AS singular_name, s.central_id FROM public.cooperativas s WHERE s.central_id IS NOT NULL AND (s.singular_id IS NULL OR s.singular_id = s.id) AND ( s.central_id = public.get_user_central_id() OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role) ) ), q AS ( SELECT e.singular_id, count(*) FILTER (WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1))) AS orcamentos, count(*) FILTER ( WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1)) AND o.status::text = 'approved' ) AS aprovados, COALESCE(sum(o.total) FILTER ( WHERE o.created_at >= now() - make_in …",
+    "raises": [],
+    "tables": [
+     "cooperativas",
+     "escopo",
+     "p",
+     "postos_atendimento",
+     "q",
+     "quotes",
+     "sicoob_centrais",
+     "sicoob_orders"
+    ]
+   },
    "apply_local_quote_approval_response_core_20261013": {
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
@@ -52385,6 +52444,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
+   },
+   {
+    "name": "idx_profiles_central_id",
+    "table": "profiles",
+    "columns": "central_id",
+    "unique": false,
+    "where": "WHERE central_id IS NOT NULL",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
    }
   ],
   "cron_jobs": [
@@ -53312,6 +53379,7 @@
    "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
    "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
    "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
+   "supabase/migrations/20261222210000_sic002_papel_central.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -63333,6 +63401,54 @@
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
    }
   ],
   "raises": [
@@ -63835,6 +63951,26 @@
     "function": "dispatch_internal_edge",
     "msg": "VAR-102: nome de funcao invalido: %",
     "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "operacao exige usuario autenticado",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "somente administrador pode vincular Central",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "central inexistente",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "perfil inexistente",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -77515,8 +77651,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 751,
-   "lines": 74398,
+   "files": 752,
+   "lines": 74551,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -98118,6 +98254,11 @@
     "table": "profiles",
     "column": "quote_preferences",
     "rule": "default '{\"showPrices\":"
+   },
+   {
+    "table": "profiles",
+    "column": "central_id",
+    "rule": "FK → sicoob_centrais.id ON DELETE SET NULL"
    },
    {
     "table": "user_roles",
@@ -190087,6 +190228,58 @@
      "v_snapshot"
     ]
    },
+   "get_user_central_id": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT central_id FROM public.profiles WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "profiles"
+    ]
+   },
+   "vincular_usuario_central": {
+    "args": "_user_id uuid, _central_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'operacao exige usuario autenticado' USING ERRCODE = '28000'; END IF; IF NOT (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role)) THEN RAISE EXCEPTION 'somente administrador pode vincular Central' USING ERRCODE = '42501'; END IF; IF _central_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.sicoob_centrais WHERE id = _central_id ) THEN RAISE EXCEPTION 'central inexistente' USING ERRCODE = '23503'; END IF; UPDATE public.profiles SET central_id = _central_id, updated_at = now() WHERE user_id = _user_id OR id = _user_id; IF NOT FOUND THEN RAISE EXCEPTION 'perfil inexistente' USING ERRCODE = 'P0002'; END IF; END;",
+    "raises": [
+     "operacao exige usuario autenticado",
+     "somente administrador pode vincular Central",
+     "central inexistente",
+     "perfil inexistente"
+    ],
+    "tables": [
+     "profiles",
+     "sicoob_centrais"
+    ]
+   },
+   "central_visao_consolidada": {
+    "args": "_dias integer DEFAULT 90",
+    "returns": "TABLE (\n  central_id uuid,\n  central_name text,\n  singular_id uuid,\n  singular_name text,\n  orcamentos bigint,\n  orcamentos_aprovados bigint,\n  valor_aprovado numeric,\n  pedidos bigint\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH escopo AS ( SELECT s.id AS singular_id, s.nome AS singular_name, s.central_id FROM public.cooperativas s WHERE s.central_id IS NOT NULL AND (s.singular_id IS NULL OR s.singular_id = s.id) AND ( s.central_id = public.get_user_central_id() OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role) ) ), q AS ( SELECT e.singular_id, count(*) FILTER (WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1))) AS orcamentos, count(*) FILTER ( WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1)) AND o.status::text = 'approved' ) AS aprovados, COALESCE(sum(o.total) FILTER ( WHERE o.created_at >= now() - make_in …",
+    "raises": [],
+    "tables": [
+     "cooperativas",
+     "escopo",
+     "p",
+     "postos_atendimento",
+     "q",
+     "quotes",
+     "sicoob_centrais",
+     "sicoob_orders"
+    ]
+   },
    "apply_local_quote_approval_response_core_20261013": {
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
@@ -190881,6 +191074,26 @@
     "function": "dispatch_internal_edge",
     "msg": "VAR-102: nome de funcao invalido: %",
     "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "operacao exige usuario autenticado",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "somente administrador pode vincular Central",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "central inexistente",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "vincular_usuario_central",
+    "msg": "perfil inexistente",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -200657,6 +200870,7 @@
    "can_view_connections",
    "can_view_telemetry",
    "capture_sicoob_order_approval_policy",
+   "central_visao_consolidada",
    "checar_rotacao_chave_evidencia",
    "check_ai_quota",
    "check_budget_availability",
@@ -200801,6 +201015,7 @@
    "get_top_compared_products",
    "get_top_favorited_products",
    "get_unread_count",
+   "get_user_central_id",
    "get_user_cooperative_id",
    "get_user_org_ids",
    "get_user_pa_id",
@@ -201039,7 +201254,8 @@
    "verificar_acesso_por_ip",
    "verificar_evidencia_aprovacao",
    "verify_quote_approval_signature",
-   "verify_step_up_otp"
+   "verify_step_up_otp",
+   "vincular_usuario_central"
   ],
   "public_functions": [
    "expert-chat",
@@ -210795,6 +211011,54 @@
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
    }
   ],
   "guards": [
@@ -291077,6 +291341,10 @@
    "lines": 40,
    "uses_service_role": true
   },
+  "supabase/migrations/20261222210000_sic002_papel_central.sql": {
+   "path": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+   "lines": 153
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -311087,10 +311355,19 @@
   }
  },
  "git": {
-  "sha": "b5f5bd3c467ba4ca51db028c77cf1955c5a4e10f",
+  "sha": "d85f6a1e0e595700fed6ac000f6b0ae62636864d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d85f6a1",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)",
+    "files": [
+     "supabase/migrations/20261222210000_sic002_papel_central.sql"
+    ]
+   },
    {
     "sha": "b5f5bd3",
     "date": "2026-12-22",
@@ -311480,24 +311757,6 @@
     "files": [
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "2471ab5",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "test(qa): recupera seis simuladores PostgreSQL da PR #119 adaptados à main (#1155)",
-    "files": [
-     "docs/RECUPERACAO/testes-pr119.md",
-     "scripts/automation.config.json",
-     "scripts/qa/simular-access-log-marketing-acl.py",
-     "scripts/qa/simular-kit-fixado-atomico.py",
-     "scripts/qa/simular-realtime-negocio.py",
-     "scripts/qa/simular-search-analytics-legado.py",
-     "scripts/qa/simular-storage-acl-hardening.py",
-     "scripts/qa/simular-views-notifications-hardening.py",
-     "tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql",
-     "tests/scenarios/sql/storage-acl-hardening-fixture.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -311506,11 +311765,11 @@
     6
    ],
    [
-    "scripts/automation.config.json",
-    5
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "scripts/automation.config.json",
     4
    ],
    [
@@ -311530,12 +311789,12 @@
     2
    ],
    [
-    "docs/RECUPERACAO/testes-pr119.md",
+    "src/hooks/useCrmCompanies.ts",
     2
    ],
    [
-    "src/hooks/useCrmCompanies.ts",
-    2
+    "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    1
    ],
    [
     "src/integrations/supabase/types.ts",

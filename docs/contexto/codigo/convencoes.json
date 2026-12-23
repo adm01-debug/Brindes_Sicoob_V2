@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)",
    "chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)",
    "docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)",
-   "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)",
-   "docs(pendencias): 8 fichas marcadas NAO_INICIADA já estão implementadas e integradas (#1178)"
+   "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

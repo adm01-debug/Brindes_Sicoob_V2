@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 751,
+ "migrations": 752,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -164,6 +164,7 @@
   "can_view_connections",
   "can_view_telemetry",
   "capture_sicoob_order_approval_policy",
+  "central_visao_consolidada",
   "checar_rotacao_chave_evidencia",
   "check_ai_quota",
   "check_budget_availability",
@@ -312,6 +313,7 @@
   "get_top_compared_products",
   "get_top_favorited_products",
   "get_unread_count",
+  "get_user_central_id",
   "get_user_cooperative_id",
   "get_user_org_ids",
   "get_user_pa_id",
@@ -597,6 +599,7 @@
   "verificar_evidencia_aprovacao",
   "verify_quote_approval_signature",
   "verify_step_up_otp",
+  "vincular_usuario_central",
   "webhook_configs_limite_de_destinos"
  ],
  "triggers": [
@@ -27215,6 +27218,13 @@
      "default": null,
      "ref": null
     },
+    "central_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_centrais"
+    },
     "cooperativa_id": {
      "tipo": "uuid",
      "nn": false,
@@ -27426,6 +27436,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_profiles_central_id",
+     "colunas": "central_id",
+     "unico": false
+    },
+    {
      "nome": "idx_profiles_cooperativa_id",
      "colunas": "cooperativa_id",
      "unico": false
@@ -27442,6 +27457,7 @@
     }
    ],
    "fks": [
+    "central_id->sicoob_centrais",
     "cooperativa_id->cooperativas",
     "pa_id->postos_atendimento",
     "role_id->roles",
@@ -27473,7 +27489,8 @@
    "drift": {
     "so_na_migration": [
      "role_id",
-     "signature_url"
+     "signature_url",
+     "central_id"
     ],
     "so_no_types": []
    },
