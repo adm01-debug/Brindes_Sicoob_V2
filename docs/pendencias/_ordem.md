@@ -228,7 +228,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 222 | DOC-15 | P2 | RESOLVIDA | `MeuPerfilPage.tsx` em `/perfil` e `/seguranca` (`MinhaSegurancaPage.tsx`), no menu do usuario |
 | 223 | DOC-16 | P2 | ORFA | Integração Bitrix24 (sincronização de empresas/negócios) sem interface nem agend |
 | 224 | DOC-18 | P2 | ORFA | Gerador de mockups: templates de posicionamento e upload de arquivo de arte |
-| 225 | DOC-20 | P2 | STUB/MOCK | Cadastros administrativos (produtos, fornecedores, preços de gravação) não grava |
+| 225 | DOC-20 | P2 | RESOLVIDO | Cadastros administrativos (produtos, fornecedores, preços de gravação) não grava |
 | 226 | DOC-21 | P2 | RESOLVIDO | Metas de vendas |
 | 227 | DOC-23 | P2 | PARCIAL | Notificações push (Web Push) |
 | 228 | DOC-30 | P3 | RESOLVIDO | Botão de auditoria de propriedade já funciona, com cron equivalente |
@@ -501,12 +501,12 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 495 | ADM-25 | P3 | PARCIAL | n8n: credenciais de API configuráveis, sem consumidor |
 | 496 | ADM-28 | P3 | RESOLVIDO | Painel "Omnichannel": métrica fixa e filas que nunca andam |
 | 497 | ADM-29 | P3 | RESOLVIDO | Fila de otimização "executa" sem otimizar nada |
-| 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
+| 498 | ADM-31 | P3 | RESOLVIDO | "Workflows IA": canvas só em memória |
 | 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
 | 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
 | 501 | ADM-39 | P3 | RESOLVIDA | Recomendações por ramo: `AdminRecomendacoesRamoPage` roteada em `/admin/recomendacoes-ramo` (App.tsx:145), `EmpiricalRecommendations.tsx` no consumo, hooks de leitura e mutacao e 2 migrations |
 | 502 | ADM-40 | P3 | PARCIAL | Tendência setorial sempre "estável" e categoria adivinhada pelo nome |
-| 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
+| 503 | ADM-41 | P3 | RESOLVIDO | "Alertas inteligentes" com lista fixa (e órfão) |
 | 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
 | 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
@@ -655,7 +655,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
 | 650 | QA-27 | P3 | ORFA | Teste de carga não operacional |
 | 651 | QA-28 | P3 | NAO_INICIADA | Notificações push da PWA |
-| 652 | QA-29 | P3 | STUB/MOCK | Sincronização em segundo plano de orçamentos offline |
+| 652 | QA-29 | P3 | PRONTO | Sincronização em segundo plano de orçamentos offline |
 | 653 | QA-30 | P3 | PARCIAL | Manifest PWA incompleto |
 | 654 | QA-37 | P3 | PARCIAL | Gitleaks: checklist de rotação e evidência em aberto |
 | 655 | QA-42 | P3 | PARCIAL | Higiene do `deploy-sicoob-functions.yml` |

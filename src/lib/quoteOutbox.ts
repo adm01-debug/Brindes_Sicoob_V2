@@ -110,7 +110,14 @@ export function isNetworkFailure(error: unknown): boolean {
   if (error === null || error === undefined) return false;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
   if (error instanceof TypeError) return true;
-  const texto = (error instanceof Error ? error.message : String(error)).toLowerCase();
+  // Erros do Supabase chegam como objeto simples com `message`, não como Error.
+  const detalhe =
+    error instanceof Error
+      ? error.message
+      : typeof error === 'object' && 'message' in error
+        ? String((error as { message: unknown }).message ?? '')
+        : String(error);
+  const texto = detalhe.toLowerCase();
   return /failed to fetch|networkerror|network request failed|load failed|fetch failed|err_internet|offline|timed out|timeout/.test(texto);
 }
 
