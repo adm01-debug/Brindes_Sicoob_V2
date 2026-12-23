@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d85f6a1e0e595700fed6ac000f6b0ae62636864d",
+  "commit": "ce917dccba24d706e043216c5ba7391038157630",
   "branch": "main",
-  "data_commit": "2026-12-22T23:51:53Z",
+  "data_commit": "2026-12-23T00:14:33Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce917dc",
+    "data": "2026-12-23",
+    "assunto": "feat(orcamento): SIC-056 expiracao automatica e trava de aprovacao vencida (#1182)"
+   },
    {
     "sha": "d85f6a1",
     "data": "2026-12-22",
@@ -126,18 +131,13 @@
     "sha": "927c6c8",
     "data": "2026-12-22",
     "assunto": "docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)"
-   },
-   {
-    "sha": "c24b9c4",
-    "data": "2026-12-22",
-    "assunto": "fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 393,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 365
+    "mudancas": 363
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "src/pages/sicoob",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "package.json",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6207,
+  "arquivos_total": 6208,
   "arquivos_codigo": 3847,
   "linhas_codigo": 593074,
   "rotas": 171,
@@ -326,8 +326,8 @@
   "hooks": 445,
   "edge_functions": 113,
   "tabelas": 321,
-  "migrations": 752,
-  "cron_jobs": 57,
+  "migrations": 753,
+  "cron_jobs": 58,
   "testes": 1338,
   "workflows": 23,
   "scripts": 136,

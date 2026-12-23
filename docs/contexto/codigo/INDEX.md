@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d85f6a1e0e595700fed6ac000f6b0ae62636864d` (2026-12-22T23:51:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce917dccba24d706e043216c5ba7391038157630` (2026-12-23T00:14:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3558), Markdown (1024), SQL (866), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
+- linguagens: TypeScript (3558), Markdown (1024), SQL (867), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6207 |
+| arquivos_total | 6208 |
 | arquivos_codigo | 3847 |
 | linhas_codigo | 593074 |
 | rotas | 171 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 445 |
 | edge_functions | 113 |
 | tabelas | 321 |
-| migrations | 752 |
-| cron_jobs | 57 |
+| migrations | 753 |
+| cron_jobs | 58 |
 | testes | 1338 |
 | workflows | 23 |
 | scripts | 136 |
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `connections-health-check` 7,22,37,52 * * * * (20261118130000_harden_storage_and_public_favorites_acl.sql)
 - `digest-notifications` 0 8 * * * (20261207170000_digest_notificacoes_produtor.sql)
 - `ensure-admin-audit-log-partitions` 0 3 1 * * (20260916120000_admin_audit_log_operations.sql)
+- `expirar-orcamentos` 10 5 * * * (20261222203000_sic056_expiracao_automatica_orcamento.sql)
 - `expurgo-cache-insights-ia` 41 3 * * * (20261209260000_expurgo_cache_insights_ia.sql)
 - `external-db-bridge-keepalive` */4 * * * * → edge external-db-bridge (20260424154125_0988f1e1-658b-423c-ae58-d4166a59fc10.sql)
 - `favorites-watcher` 37 5 * * * (20261218240000_var102_crons_watchers_e_filas.sql)
@@ -540,17 +541,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44631 nós · 75975 arestas · 3041 comunidades · grafo do commit `d85f6a1e`
-- comunidades maiores: ref_lib (577), ref_components (520), schema-baseline.sql (478), ref_integrations (466), @tanstack/react-query (365), lucide-react (326), ref_hooks (320), ref_node_fs (302), structured-logger.ts (271), react-router-dom (251), react (244), ref_contexts (234)
+- 44635 nós · 75978 arestas · 3071 comunidades · grafo do commit `ce917dcc`
+- comunidades maiores: ref_lib (1080), ref_integrations (604), ref_components (599), schema-baseline.sql (478), ref_node_fs (270), react (248), react-router-dom (244), ref_pages (238), ref_contexts (234), getCorsHeaders (233), framer-motion (228), date-fns (202)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (51)
-- scripts/db/apply-sicoob-migrations.mjs (40)
+- scripts/db/apply-sicoob-migrations.mjs (39)
 - scripts/automation.config.json (23)
 - docs/pendencias/_ordem.md (20)
-- src/integrations/supabase/types.ts (15)
+- src/integrations/supabase/types.ts (14)
 - package.json (12)
 - src/pages/QuoteViewPage.tsx (11)
 - docs/RECUPERACAO/README.md (10)
@@ -793,6 +794,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `ce917dc` feat(orcamento): SIC-056 expiracao automatica e trava de aprovacao vencida (#1182)
 - 2026-12-22 `d85f6a1` feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)
 - 2026-12-22 `b5f5bd3` chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)
 - 2026-12-22 `733a4ab` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)
@@ -807,7 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `eca83fa` fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)
 - 2026-12-22 `d340b7a` fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)
 - 2026-12-22 `22f0363` docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)
-- 2026-12-22 `197f072` fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
