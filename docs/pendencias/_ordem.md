@@ -527,7 +527,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 521 | DB-28 | P3 | STUB/MOCK | Painel de saúde de segurança com status fixo |
 | 522 | DB-30 | P3 | STUB/MOCK | Login por passkey (WebAuthn) |
 | 523 | DB-33 | P3 | RESOLVIDO | Seed QA fictício desativado no banco; fluxo real usa a Edge sicoob-seed-qa |
-| 524 | DB-34 | P3 | STUB/MOCK | Processador de exportação v3 marca job concluído sem gerar arquivo |
+| 524 | DB-34 | P3 | RESOLVIDA | process_export_queue_v3 recusa execução (migration 20261207180000) e tem EXECUTE revogado; o processador real é a edge process-batch-export |
 | 525 | DB-36 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, reações, links públicos) |
 | 526 | DB-37 | P3 | RESOLVIDO | Expurgo do cache de insights de IA |
 | 527 | DB-38 | P3 | PARCIAL | Monitoramento de entrega de webhooks com alerta |
@@ -571,7 +571,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 565 | EDG-51 | P3 | BLOQUEADA_EXTERNA | Voz depende de ElevenLabs e do gateway de IA |
 | 566 | EDG-52 | P3 | PARCIAL | `docs/EDGE_FUNCTIONS.md` desatualizado |
 | 567 | EDG-53 | P3 | PARCIAL | Relatório de divergência obsoleto e scripts fora do CI |
-| 568 | EDG-56 | P3 | STUB/MOCK | Testes e scripts de integração placeholder |
+| 568 | EDG-56 | P3 | RESOLVIDA | 31 casos reais de webhook-inbound (HMAC sobre corpo cru) e webhook-dispatcher (orçamento de 45s, truncamento) rodando verdes |
 | 569 | FE-016 | P3 | RESOLVIDO | QAPage já está roteada e não duplica mais a aprovação pública |
 | 570 | FE-032 | P3 | ORFA | Componentes de produto planejados e não ligados |
 | 571 | FE-043 | P3 | RESOLVIDO | Componentes de busca deixaram de ser orfaos: ganharam a pagina /busca-avancada |
