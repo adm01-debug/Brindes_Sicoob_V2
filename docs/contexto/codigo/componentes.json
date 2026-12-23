@@ -13492,7 +13492,7 @@
     "QuoteConvertToOrder"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 83,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useConvertQuoteToOrder",
@@ -19420,7 +19420,7 @@
     "QuoteViewPage"
    ],
    "export_default": "QuoteViewPage",
-   "linhas": 223,
+   "linhas": 225,
    "dominio": "pages",
    "hooks_locais": [
     "useCanRespondDiscountApproval",

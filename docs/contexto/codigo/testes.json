@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1342,
+ "total": 1343,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 66,
-  "unit": 1089
+  "unit": 1090
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1041
+   "arquivos": 1042
   },
   {
    "padrao": "e2e/",
@@ -9629,6 +9629,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/pages/quote-view-converter-na-faixa.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/pages/QuoteViewPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/pages/quote-view-total-do-banco.test.ts",
    "tipo": "unit",
    "linhas": 39,
@@ -12480,6 +12489,7 @@
   "src/pages/PublicFavoriteListPage.tsx": 1,
   "src/pages/QuoteApprovalPage.tsx": 1,
   "src/pages/QuoteBuilderPage.tsx": 3,
+  "src/pages/QuoteViewPage.tsx": 1,
   "src/pages/QuotesListPage.tsx": 1,
   "src/pages/TestDashboard.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
@@ -12712,7 +12722,6 @@
    "src/pages/PublicKitViewPage.tsx",
    "src/pages/QAPage.tsx",
    "src/pages/QuoteTemplatesPage.tsx",
-   "src/pages/QuoteViewPage.tsx",
    "src/pages/QuotesDashboardPage.tsx",
    "src/pages/QuotesKanbanPage.tsx",
    "src/pages/RateLimitDashboardPage.tsx",

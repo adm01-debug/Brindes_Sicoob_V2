@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "31bd666fe0c6f644ade4a9d6a466fd15eae38a8f",
+  "sha": "2033ff3e2e1665d40d5de71a030ae21fd14997a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 07:44 UTC",
-  "files_total": 6230,
-  "code_files": 4670,
-  "code_lines": 677284
+  "generated_at": "2026-12-23 09:14 UTC",
+  "files_total": 6231,
+  "code_files": 4671,
+  "code_lines": 677394
  },
  "version": "1.3.2",
- "facts_hash": "22231cc2ef237288",
+ "facts_hash": "509c7eda0b93b630",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1854,
-   ".tsx": 1707,
+   ".tsx": 1708,
    ".sql": 867,
    ".mjs": 190,
    ".py": 87,
@@ -66227,86 +66227,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/QuoteViewPage.tsx",
-    "component": "QuoteViewPage",
-    "tables_transitive": [
-     "admin_audit_log",
-     "art_file_attachments",
-     "cms_config",
-     "crm_deals",
-     "discount_approval_requests",
-     "notifications",
-     "order_approval_history",
-     "order_audit_events",
-     "order_comments",
-     "order_invoices",
-     "order_items",
-     "order_logistics",
-     "order_pilot_approvals",
-     "order_templates",
-     "orders",
-     "organization_members",
-     "organizations",
-     "profiles",
-     "quote_approval_tokens",
-     "quote_audit_logs",
-     "quote_comments",
-     "quote_history",
-     "quote_item_personalizations",
-     "quote_items",
-     "quotes",
-     "role_permissions",
-     "seller_cart_items",
-     "seller_carts",
-     "sicoob_order_comments",
-     "sicoob_order_item_logs",
-     "sicoob_order_items",
-     "sicoob_orders",
-     "system_settings",
-     "telemetry_logs",
-     "user_onboarding",
-     "user_roles",
-     "workspace_notifications"
-    ],
-    "invokes_transitive": [
-     "crm-db-bridge",
-     "external-db-bridge",
-     "log-login-attempt",
-     "secure-upload",
-     "send-transactional-email",
-     "sicoob-reorder",
-     "system-healthcheck"
-    ],
-    "rpc_transitive": [
-     "append_quote_history_note",
-     "approve_quote_with_pdf_atomic",
-     "bulk_update_quote_status_atomic",
-     "confirm_sicoob_order",
-     "consolidate_sicoob_quotes",
-     "convert_quote_to_sicoob_order",
-     "create_organization_with_owner",
-     "duplicate_order_atomic",
-     "escalate_sicoob_order_above_board_ceiling",
-     "get_quote_save_idempotent_replay",
-     "get_sicoob_access_state",
-     "log_order_audit_event",
-     "log_quote_action",
-     "log_rls_denial",
-     "prepare_sicoob_order_confirmation",
-     "request_discount_approval_atomic",
-     "request_sicoob_order_approval",
-     "respond_discount_approval_atomic",
-     "review_art_attachment",
-     "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested",
-     "sync_quote_to_crm",
-     "transition_sicoob_order_status",
-     "update_quote_atomic_idempotent_attested"
-    ],
-    "deps_count": 190
-   },
-   {
-    "path": "",
     "file": "src/pages/QuotesDashboardPage.tsx",
     "component": "QuotesDashboardPage",
     "tables_transitive": [
@@ -67632,6 +67552,81 @@
    },
    {
     "path": "",
+    "file": "tests/pages/quote-view-converter-na-faixa.test.tsx",
+    "component": "quote-view-converter-na-faixa.test",
+    "tables_transitive": [
+     "admin_audit_log",
+     "cms_config",
+     "crm_deals",
+     "discount_approval_requests",
+     "notifications",
+     "order_approval_history",
+     "order_audit_events",
+     "order_comments",
+     "order_invoices",
+     "order_items",
+     "order_logistics",
+     "order_pilot_approvals",
+     "order_templates",
+     "orders",
+     "organization_members",
+     "organizations",
+     "profiles",
+     "quote_approval_tokens",
+     "quote_audit_logs",
+     "quote_comments",
+     "quote_history",
+     "quote_item_personalizations",
+     "quote_items",
+     "quotes",
+     "role_permissions",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_order_comments",
+     "sicoob_order_item_logs",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "system_settings",
+     "telemetry_logs",
+     "user_onboarding",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt",
+     "send-transactional-email",
+     "sicoob-reorder"
+    ],
+    "rpc_transitive": [
+     "append_quote_history_note",
+     "approve_quote_with_pdf_atomic",
+     "bulk_update_quote_status_atomic",
+     "confirm_sicoob_order",
+     "consolidate_sicoob_quotes",
+     "convert_quote_to_sicoob_order",
+     "create_organization_with_owner",
+     "duplicate_order_atomic",
+     "escalate_sicoob_order_above_board_ceiling",
+     "get_quote_save_idempotent_replay",
+     "get_sicoob_access_state",
+     "log_order_audit_event",
+     "log_quote_action",
+     "log_rls_denial",
+     "prepare_sicoob_order_confirmation",
+     "request_discount_approval_atomic",
+     "request_sicoob_order_approval",
+     "respond_discount_approval_atomic",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested",
+     "sync_quote_to_crm",
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
+    ],
+    "deps_count": 173
+   },
+   {
+    "path": "",
     "file": "tests/pages/quotes-list-filtros-na-url.test.tsx",
     "component": "quotes-list-filtros-na-url.test",
     "tables_transitive": [
@@ -67804,6 +67799,86 @@
      "get_sicoob_access_state"
     ],
     "deps_count": 43
+   },
+   {
+    "path": "/orcamentos/:id",
+    "file": "src/pages/QuoteViewPage.tsx",
+    "component": "QuoteViewPage",
+    "tables_transitive": [
+     "admin_audit_log",
+     "art_file_attachments",
+     "cms_config",
+     "crm_deals",
+     "discount_approval_requests",
+     "notifications",
+     "order_approval_history",
+     "order_audit_events",
+     "order_comments",
+     "order_invoices",
+     "order_items",
+     "order_logistics",
+     "order_pilot_approvals",
+     "order_templates",
+     "orders",
+     "organization_members",
+     "organizations",
+     "profiles",
+     "quote_approval_tokens",
+     "quote_audit_logs",
+     "quote_comments",
+     "quote_history",
+     "quote_item_personalizations",
+     "quote_items",
+     "quotes",
+     "role_permissions",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_order_comments",
+     "sicoob_order_item_logs",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "system_settings",
+     "telemetry_logs",
+     "user_onboarding",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "external-db-bridge",
+     "log-login-attempt",
+     "secure-upload",
+     "send-transactional-email",
+     "sicoob-reorder",
+     "system-healthcheck"
+    ],
+    "rpc_transitive": [
+     "append_quote_history_note",
+     "approve_quote_with_pdf_atomic",
+     "bulk_update_quote_status_atomic",
+     "confirm_sicoob_order",
+     "consolidate_sicoob_quotes",
+     "convert_quote_to_sicoob_order",
+     "create_organization_with_owner",
+     "duplicate_order_atomic",
+     "escalate_sicoob_order_above_board_ceiling",
+     "get_quote_save_idempotent_replay",
+     "get_sicoob_access_state",
+     "log_order_audit_event",
+     "log_quote_action",
+     "log_rls_denial",
+     "prepare_sicoob_order_confirmation",
+     "request_discount_approval_atomic",
+     "request_sicoob_order_approval",
+     "respond_discount_approval_atomic",
+     "review_art_attachment",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested",
+     "sync_quote_to_crm",
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
+    ],
+    "deps_count": 190
    },
    {
     "path": "/reset-password",
@@ -72151,6 +72226,13 @@
     "file": "src/routes/config/quotes.ts"
    },
    {
+    "path": "/orcamentos/:id",
+    "component": "QuoteViewPage",
+    "guard": "",
+    "roles": [],
+    "file": "tests/pages/quote-view-converter-na-faixa.test.tsx"
+   },
+   {
     "path": "/orcamentos/:id/editar",
     "component": "lazyWithRetry",
     "guard": "",
@@ -75895,7 +75977,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182907,
+   "lines": 182911,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76724,7 +76806,7 @@
   {
    "module": "src/pages",
    "files": 222,
-   "lines": 59932,
+   "lines": 59934,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77802,8 +77884,8 @@
   },
   {
    "module": "tests",
-   "files": 1067,
-   "lines": 126791,
+   "files": 1068,
+   "lines": 126895,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -163719,6 +163801,22 @@
     "name": "nao cria caixa propria: o layout das colunas fica igual"
    },
    {
+    "file": "tests/pages/quote-view-converter-na-faixa.test.tsx",
+    "name": "QuoteViewPage — converter pela faixa de orçamento aprovado (E019)"
+   },
+   {
+    "file": "tests/pages/quote-view-converter-na-faixa.test.tsx",
+    "name": "status %s: o clique abre a confirmação"
+   },
+   {
+    "file": "tests/pages/quote-view-converter-na-faixa.test.tsx",
+    "name": "Cancelar fecha sem criar pedido"
+   },
+   {
+    "file": "tests/pages/quote-view-converter-na-faixa.test.tsx",
+    "name": "Confirmar converte uma única vez, com o orçamento aberto"
+   },
+   {
     "file": "tests/pages/quote-view-total-do-banco.test.ts",
     "name": "PDF do orçamento (EXT-AUD10-02)"
    },
@@ -240823,7 +240921,7 @@
   },
   "src/components/quotes/QuoteConvertToOrder.tsx": {
    "path": "src/components/quotes/QuoteConvertToOrder.tsx",
-   "lines": 79,
+   "lines": 83,
    "exports": [
     "function QuoteConvertToOrder"
    ],
@@ -265758,7 +265856,7 @@
   },
   "src/pages/QuoteViewPage.tsx": {
    "path": "src/pages/QuoteViewPage.tsx",
-   "lines": 223,
+   "lines": 225,
    "exports": [
     "function QuoteViewPage"
    ],
@@ -306682,6 +306780,26 @@
     "nao cria caixa propria: o layout das colunas fica igual"
    ]
   },
+  "tests/pages/quote-view-converter-na-faixa.test.tsx": {
+   "path": "tests/pages/quote-view-converter-na-faixa.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/orcamentos/:id",
+     "component": "QuoteViewPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "doc": "E019: \"Converter em Pedido\" na faixa de orçamento aprovado disparava a ação `convert_to_order`, que a página não tratava. No celular é o único caminho, porque o botão do topo fica oculto abaixo de `md`.",
+   "tests": [
+    "QuoteViewPage — converter pela faixa de orçamento aprovado (E019)",
+    "status %s: o clique abre a confirmação",
+    "Cancelar fecha sem criar pedido",
+    "Confirmar converte uma única vez, com o orçamento aberto"
+   ]
+  },
   "tests/pages/quote-view-total-do-banco.test.ts": {
    "path": "tests/pages/quote-view-total-do-banco.test.ts",
    "lines": 39,
@@ -311616,10 +311734,22 @@
   }
  },
  "git": {
-  "sha": "31bd666fe0c6f644ade4a9d6a466fd15eae38a8f",
+  "sha": "2033ff3e2e1665d40d5de71a030ae21fd14997a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "2033ff3",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/components/quotes/QuoteConvertToOrder.tsx",
+     "src/pages/QuoteViewPage.tsx",
+     "tests/pages/quote-view-converter-na-faixa.test.tsx"
+    ]
+   },
    {
     "sha": "31bd666",
     "date": "2026-12-23",
@@ -311942,23 +312072,12 @@
      "src/pages/TestDashboard.tsx",
      "tests/pages/test-dashboard-sem-dados-fixos.test.ts"
     ]
-   },
-   {
-    "sha": "3e19af6",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs: gate e2e obrigatorio na main + PLB-10 fechada (14 checks) (#1173)",
-    "files": [
-     "docs/pendencias/PLA-T019-proteger-revis-o-merge-e-publica-o.md",
-     "docs/pendencias/PLB-10-tributos-inclu-dos-ou-pendentes-na-proposta.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    7
+    6
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
@@ -311967,6 +312086,14 @@
    [
     "tests/lib/telemetry-logic.test.ts",
     3
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    2
+   ],
+   [
+    "src/pages/QuoteViewPage.tsx",
+    2
    ],
    [
     "src/components/admin/telemetry/TelemetryCharts.tsx",
@@ -311987,6 +312114,14 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "src/components/quotes/QuoteConvertToOrder.tsx",
+    1
+   ],
+   [
+    "tests/pages/quote-view-converter-na-faixa.test.tsx",
+    1
    ],
    [
     "e2e/critical-flows/quote-to-order-journey.spec.ts",
@@ -312018,22 +312153,6 @@
    ],
    [
     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/AUDITORIA.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/BRIEFING.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PADRAO-ALVO.md",
-    1
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
     1
    ]
   ]

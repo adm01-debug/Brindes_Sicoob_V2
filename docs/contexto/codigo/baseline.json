@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "31bd666fe0c6f644ade4a9d6a466fd15eae38a8f",
+  "commit": "2033ff3e2e1665d40d5de71a030ae21fd14997a4",
   "branch": "main",
-  "data_commit": "2026-12-23T04:43:51-03:00",
+  "data_commit": "2026-12-23T09:12:58Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2033ff3",
+    "data": "2026-12-23",
+    "assunto": "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)"
+   },
    {
     "sha": "31bd666",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "fe71c9b",
     "data": "2026-12-22",
     "assunto": "docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)"
-   },
-   {
-    "sha": "85c96d6",
-    "data": "2026-12-22",
-    "assunto": "docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)"
    }
   ],
-  "arquivos_mudados_7d": 435,
+  "arquivos_mudados_7d": 437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 92
+    "mudancas": 93
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -226,11 +226,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/RECUPERACAO/README.md",
-    "mudancas": 10
+    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/pages/QuoteViewPage.tsx",
+    "arquivo": "docs/RECUPERACAO/README.md",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6227,
-  "arquivos_codigo": 3855,
-  "linhas_codigo": 593156,
+  "arquivos_total": 6228,
+  "arquivos_codigo": 3856,
+  "linhas_codigo": 593266,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 753,
   "cron_jobs": 58,
-  "testes": 1342,
+  "testes": 1343,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1035
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182907
+   "linhas": 182911
   },
   "src/constants": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 222,
-   "linhas": 59932
+   "linhas": 59934
   },
   "src/routes": {
    "arquivos": 9,
@@ -1019,8 +1019,8 @@
    "linhas": 1028
   },
   "tests/pages": {
-   "arquivos": 62,
-   "linhas": 6225
+   "arquivos": 63,
+   "linhas": 6329
   },
   "tests/pdf": {
    "arquivos": 1,

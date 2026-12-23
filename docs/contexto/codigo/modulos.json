@@ -6206,7 +6206,7 @@
    "modulo": "components/quotes",
    "arquivos": 79,
    "testes": 0,
-   "linhas": 10312,
+   "linhas": 10316,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12935,7 +12935,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21642,
+   "linhas": 21644,
    "itens_menu": [
     "Análise de Tendências",
     "Aprovações Singular",

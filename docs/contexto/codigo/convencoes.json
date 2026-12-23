@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (1041)",
+   "tests/ (1042)",
    "e2e/ (160)",
    "outro (75)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)",
    "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)",
    "docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)",
    "docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)",
-   "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)",
-   "docs(fe-001): registra a conclusao conferida da ficha (#1206)"
+   "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
