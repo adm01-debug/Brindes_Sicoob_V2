@@ -256,7 +256,7 @@ def sync_once():
       COMMIT;
     """, check=False)
     if response.returncode != 0:
-        print("DEBUG sync_once:", (response.stdout + response.stderr)[-800:])
+        print("DEBUG sync_once:", (response.stdout + response.stderr).splitlines()[:3])
     return response.returncode == 0, (response.stdout + response.stderr).strip()
 
 
