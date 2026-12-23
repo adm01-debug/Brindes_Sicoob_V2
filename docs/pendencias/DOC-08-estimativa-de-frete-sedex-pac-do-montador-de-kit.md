@@ -1,7 +1,7 @@
 # DOC-08 — Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa
 
 - Origem: Tema A — README.md (raiz) e visão geral (Documentação funcional)
-- Status auditoria: STUB/MOCK | Prioridade: P2 | Esforco: M
+- Status auditoria: PRONTO | Prioridade: P2 | Esforco: M
 - Impacto no negocio: o cliente recebe valor de frete inventado; risco de margem negativa ou de perder a venda.
 
 ## Estado real conferido
