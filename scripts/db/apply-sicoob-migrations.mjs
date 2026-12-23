@@ -1096,6 +1096,10 @@ const TARGETS = [
     file: "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
     sha256: "1d00057e6de8b9aa32be71038f26ceb1497c9f5dfe4c58094087b27c203c984d",
   },
+  {
+    file: "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    sha256: "6d65bb781f0fb7b6dff43593f6a7882ef4196132af125964b2dc0df604546da2",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
