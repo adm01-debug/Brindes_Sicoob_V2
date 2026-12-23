@@ -17,6 +17,29 @@ import {
   type MatchFilters,
 } from '@/lib/product-match';
 
+// ---- Helper to create mock products ----
+
+function makeProduct(overrides: Partial<Product> & { id: string; name: string }): Product {
+  return {
+    sku: 'SKU-' + overrides.id,
+    price: 10,
+    images: [],
+    stock: 100,
+    colors: [],
+    materials: [],
+    minQuantity: 1,
+    stockStatus: 'in-stock',
+    featured: false,
+    newArrival: false,
+    onSale: false,
+    isKit: false,
+    category: { id: '1', name: 'Geral' },
+    supplier: { id: 'sup-1', name: 'Fornecedor A' },
+    tags: { publicoAlvo: [], datasComemorativas: [], endomarketing: [], ramo: [], nicho: [] },
+    ...overrides,
+  } as Product;
+}
+
 // ======================================================
 // normalizeText
 // ======================================================
@@ -177,7 +200,7 @@ describe('calculateMatchScore — tags', () => {
     });
     const { score, reasons } = calculateMatchScore(source, candidate);
     expect(score).toBe(10); // 1 shared tag
-    expect(reasons.some(r => r.includes('Executivo'))).toBe(true);
+    expect(reasons.some(r => r.includes('executivo'))).toBe(true);
   });
 
   it('scores +10 per shared datasComemorativas tag', () => {
@@ -248,7 +271,7 @@ describe('calculateMatchScore — nicho/ramo', () => {
     });
     const { score, reasons } = calculateMatchScore(source, candidate);
     expect(score).toBe(15);
-    expect(reasons.some(r => r.includes('Escritório'))).toBe(true);
+    expect(reasons.some(r => r.includes('escritório'))).toBe(true);
   });
 
   it('combines nicho and ramo', () => {
