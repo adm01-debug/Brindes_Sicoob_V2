@@ -78,14 +78,19 @@ function matchesStockSearch(product: ProductStockSummary, search: string) {
     ));
 }
 
-export function filterStockProducts(
+export /** `'all'` é o valor de "sem filtro" em defaultStockFilters — nunca deve filtrar. */
+function hasStatusFilter(status: StockFilters['status'] | undefined): status is StockFilters['status'] {
+  return Boolean(status) && status !== 'all';
+}
+
+function filterStockProducts(
   products: ProductStockSummary[],
   filters: StockFilters,
   alertProductIds: Set<string>,
   restrictToAlerts: boolean,
 ) {
   let items = restrictToAlerts ? products.filter((p) => alertProductIds.has(p.productId)) : [...products];
-  if (filters.status) items = items.filter((product) => matchesStockStatus(product, filters.status));
+  if (hasStatusFilter(filters.status)) items = items.filter((product) => matchesStockStatus(product, filters.status));
   if (filters.search) items = items.filter((product) => matchesStockSearch(product, filters.search));
   if (filters.categoryId) items = items.filter((product) => product.categoryName === filters.categoryId);
   if (filters.supplierId) items = items.filter((product) => product.supplierName === filters.supplierId);

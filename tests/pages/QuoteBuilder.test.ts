@@ -46,7 +46,6 @@ describe('QuoteBuilder — Subtotal', () => {
 
 describe('QuoteBuilder — consolidação real de itens', () => {
   it('agrupa o mesmo SKU somando quantidade e valor', () => {
-    const quote = { id: 'q1', quote_number: 'ORC-1' } as Quote;
     const consolidado = consolidateQuoteItems([
       { id: 'q1', quote_number: 'ORC-1', items: [{ product_sku: 'CAN-001', product_name: 'Caneta', quantity: 100, unit_price: 2 }] },
       { id: 'q2', quote_number: 'ORC-2', items: [{ product_sku: 'CAN-001', product_name: 'Caneta', quantity: 50, unit_price: 2 }] },

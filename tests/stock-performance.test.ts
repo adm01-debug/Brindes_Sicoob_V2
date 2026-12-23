@@ -11,7 +11,6 @@ import {
   defaultStockFilters,
   type VariantStock,
   type ProductStockSummary,
-  type StockFilters,
 } from '@/types/stock';
 import { generateStockAlerts } from '@/hooks/stock/stockAlerts';
 import { toNumber } from '@/hooks/stock/stockFetcher';
