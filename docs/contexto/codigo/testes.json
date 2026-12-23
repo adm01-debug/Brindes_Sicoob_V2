@@ -2493,8 +2493,10 @@
   {
    "arquivo": "tests/ai-usage.test.ts",
    "tipo": "unit",
-   "linhas": 191,
-   "testa": [],
+   "linhas": 177,
+   "testa": [
+    "supabase/functions/_shared/ai-usage-pricing.ts"
+   ],
    "casos": 26
   },
   {
@@ -5475,8 +5477,10 @@
   {
    "arquivo": "tests/edge-functions/parseAiResponse.test.ts",
    "tipo": "unit",
-   "linhas": 176,
-   "testa": [],
+   "linhas": 133,
+   "testa": [
+    "supabase/functions/voice-agent/parseAiResponse.ts"
+   ],
    "casos": 8
   },
   {
@@ -7121,8 +7125,9 @@
   {
    "arquivo": "tests/hooks/useProductMatch.test.ts",
    "tipo": "unit",
-   "linhas": 710,
+   "linhas": 631,
    "testa": [
+    "src/lib/product-match.ts",
     "src/types/product-catalog.ts"
    ],
    "casos": 53
@@ -8700,9 +8705,11 @@
   {
    "arquivo": "tests/lib/rbac-permissions.test.ts",
    "tipo": "unit",
-   "linhas": 137,
-   "testa": [],
-   "casos": 14
+   "linhas": 90,
+   "testa": [
+    "src/lib/access/role-policy.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "tests/lib/rbac/route-matrix-consistency.test.ts",
@@ -8882,8 +8889,9 @@
   {
    "arquivo": "tests/lib/telemetry-logic.test.ts",
    "tipo": "unit",
-   "linhas": 705,
+   "linhas": 677,
    "testa": [
+    "src/pages/admin/telemetry/timeHelpers.ts",
     "src/pages/admin/telemetry/useTelemetryData.ts"
    ],
    "casos": 77
@@ -8968,8 +8976,10 @@
   {
    "arquivo": "tests/lib/validate.test.ts",
    "tipo": "unit",
-   "linhas": 66,
-   "testa": [],
+   "linhas": 50,
+   "testa": [
+    "supabase/functions/_shared/validate.ts"
+   ],
    "casos": 12
   },
   {
@@ -12312,7 +12322,7 @@
   "src/integrations/supabase/client.ts": 26,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/access/dev-route-telemetry.ts": 1,
-  "src/lib/access/role-policy.ts": 7,
+  "src/lib/access/role-policy.ts": 8,
   "src/lib/admin/ramos-slug.ts": 1,
   "src/lib/ai-error-copy.ts": 1,
   "src/lib/assistant-message-window.ts": 1,
@@ -12389,6 +12399,7 @@
   "src/lib/personalization/services/pricing.service.ts": 1,
   "src/lib/preLoginIpCheck.ts": 1,
   "src/lib/private-storage.ts": 1,
+  "src/lib/product-match.ts": 1,
   "src/lib/push-subscription.ts": 1,
   "src/lib/qa-seed.ts": 4,
   "src/lib/query-config.ts": 3,
@@ -12475,6 +12486,7 @@
   "src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx": 1,
   "src/pages/admin/sicoob/tabs/ApprovalPolicyTab.tsx": 1,
   "src/pages/admin/sicoob/tabs/BudgetsTab.tsx": 1,
+  "src/pages/admin/telemetry/timeHelpers.ts": 1,
   "src/pages/admin/telemetry/useOptimizationRuns.ts": 1,
   "src/pages/admin/telemetry/useTelemetryData.ts": 1,
   "src/pages/admin/telemetry/useUsageEvents.ts": 1,
@@ -12566,6 +12578,7 @@
   "src/utils/quote-calculations.ts": 1,
   "src/utils/sicoob/orderFinancials.ts": 1,
   "src/utils/viacep.ts": 1,
+  "supabase/functions/_shared/ai-usage-pricing.ts": 1,
   "supabase/functions/_shared/ai-usage.ts": 1,
   "supabase/functions/_shared/assistant-context.ts": 1,
   "supabase/functions/_shared/background-task.ts": 1,
@@ -12600,6 +12613,7 @@
   "supabase/functions/_shared/retry-backoff.ts": 1,
   "supabase/functions/_shared/scheduled-report-data.ts": 2,
   "supabase/functions/_shared/scheduled-report-email.ts": 2,
+  "supabase/functions/_shared/validate.ts": 1,
   "supabase/functions/_shared/web-push.ts": 1,
   "supabase/functions/_shared/webhook-dispatcher-contract.ts": 2,
   "supabase/functions/bi-share-dossier/contract.ts": 1,
@@ -12644,6 +12658,7 @@
   "supabase/functions/trends-insights/pagination.ts": 1,
   "supabase/functions/verify-email/index.ts": 1,
   "supabase/functions/visual-search/rerank.ts": 1,
+  "supabase/functions/voice-agent/parseAiResponse.ts": 1,
   "supabase/functions/webhook-dispatcher/delivery-metrics.ts": 1,
   "supabase/functions/webhook-dispatcher/dispatch-policy.ts": 2,
   "supabase/functions/webhook-dispatcher/notification-configs.ts": 1,

@@ -16,7 +16,7 @@
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (199)",
+   "src/lib (200)",
    "src/services (40)",
    "src/utils (34)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)",
    "fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)",
    "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)",
    "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)",
-   "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)",
-   "chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)"
+   "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

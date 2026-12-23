@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d433d0806b89acf4ae516c16baee583dfa44ab11",
+  "commit": "44fcf60784e73099926349054081feb5bce68892",
   "branch": "main",
-  "data_commit": "2026-12-23T03:12:00-03:00",
+  "data_commit": "2026-12-23T03:23:25-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "44fcf60",
+    "data": "2026-12-23",
+    "assunto": "fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)"
+   },
    {
     "sha": "d433d08",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "d340b7a",
     "data": "2026-12-22",
     "assunto": "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)"
-   },
-   {
-    "sha": "22f0363",
-    "data": "2026-12-22",
-    "assunto": "docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)"
    }
   ],
-  "arquivos_mudados_7d": 411,
+  "arquivos_mudados_7d": 424,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 362
+    "mudancas": 363
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 100
+    "mudancas": 102
    },
    {
     "pasta": "src/components/products",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 92
+    "mudancas": 94
    },
    {
     "pasta": "src/components/quotes",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6215,
-  "arquivos_codigo": 3850,
-  "linhas_codigo": 593123,
+  "arquivos_total": 6218,
+  "arquivos_codigo": 3853,
+  "linhas_codigo": 592943,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182936
+   "linhas": 182930
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,23 +852,23 @@
   },
   "src/hooks": {
    "arquivos": 355,
-   "linhas": 54106
+   "linhas": 53958
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 14391
   },
   "src/lib": {
-   "arquivos": 199,
-   "linhas": 25819
+   "arquivos": 200,
+   "linhas": 25988
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 129
   },
   "src/pages": {
-   "arquivos": 221,
-   "linhas": 59826
+   "arquivos": 222,
+   "linhas": 59848
   },
   "src/routes": {
    "arquivos": 9,
@@ -899,8 +899,8 @@
    "linhas": 4842
   },
   "supabase/functions": {
-   "arquivos": 273,
-   "linhas": 45414
+   "arquivos": 274,
+   "linhas": 45424
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -928,7 +928,7 @@
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,
-   "linhas": 191
+   "linhas": 177
   },
   "tests/bi": {
    "arquivos": 3,
@@ -972,7 +972,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 50,
-   "linhas": 4435
+   "linhas": 4392
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -988,7 +988,7 @@
   },
   "tests/hooks": {
    "arquivos": 215,
-   "linhas": 23452
+   "linhas": 23373
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1000,7 +1000,7 @@
   },
   "tests/lib": {
    "arquivos": 133,
-   "linhas": 13292
+   "linhas": 13201
   },
   "tests/load": {
    "arquivos": 1,
@@ -1242,7 +1242,7 @@
   }
  ],
  "qualidade": {
-  "any": 491,
+  "any": 479,
   "console_log": 539,
   "ts_ignore": 6,
   "eslint_disable": 4,

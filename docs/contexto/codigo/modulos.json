@@ -172,7 +172,7 @@
    "modulo": "components/admin",
    "arquivos": 330,
    "testes": 1,
-   "linhas": 57818,
+   "linhas": 57812,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7922,7 +7922,7 @@
    "modulo": "hooks",
    "arquivos": 234,
    "testes": 0,
-   "linhas": 39013,
+   "linhas": 38865,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11197,9 +11197,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 76,
+   "arquivos": 77,
    "testes": 0,
-   "linhas": 9827,
+   "linhas": 9996,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11901,7 +11901,8 @@
     "lib/system",
     "lib/telemetry",
     "lib/validations",
-    "pages"
+    "pages",
+    "types"
    ],
    "pacotes_externos": [
     "@sentry/react",
@@ -13970,9 +13971,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 82,
+   "arquivos": 83,
    "testes": 4,
-   "linhas": 20758,
+   "linhas": 20780,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -18214,6 +18215,7 @@
     "hooks/simulator",
     "hooks/stock",
     "hooks/tecnicas",
+    "lib",
     "lib/access",
     "lib/crm",
     "lib/pdf",

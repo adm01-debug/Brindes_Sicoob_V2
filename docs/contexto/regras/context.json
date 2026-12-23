@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d433d0806b89acf4ae516c16baee583dfa44ab11",
+  "sha": "44fcf60784e73099926349054081feb5bce68892",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 06:12 UTC",
-  "files_total": 6218,
-  "code_files": 4665,
-  "code_lines": 677251
+  "generated_at": "2026-12-23 06:26 UTC",
+  "files_total": 6221,
+  "code_files": 4668,
+  "code_lines": 677071
  },
  "version": "1.3.2",
- "facts_hash": "fc631ff3b5f833ab",
+ "facts_hash": "4a0de13839aafdc2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1849,
+   ".ts": 1852,
    ".tsx": 1707,
    ".sql": 867,
    ".mjs": 190,
@@ -66015,7 +66015,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -67388,7 +67388,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -67407,7 +67407,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 76
+    "deps_count": 77
    },
    {
     "path": "",
@@ -75895,7 +75895,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182936,
+   "lines": 182930,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76249,7 +76249,7 @@
   {
    "module": "src/hooks",
    "files": 355,
-   "lines": 54106,
+   "lines": 53958,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76554,8 +76554,8 @@
   },
   {
    "module": "src/lib",
-   "files": 199,
-   "lines": 25819,
+   "files": 200,
+   "lines": 25988,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -76686,6 +76686,7 @@
     "src/lib/preview-auto-reload.ts",
     "src/lib/private-storage.ts",
     "src/lib/product-bounds-detector.ts",
+    "src/lib/product-match.ts",
     "src/lib/push-subscription.ts",
     "src/lib/qa-seed.ts",
     "src/lib/query-config.ts",
@@ -76717,14 +76718,13 @@
     "src/lib/webhook-events-payload-samples.ts",
     "src/lib/access/dev-route-telemetry.ts",
     "src/lib/access/log-access-denied.ts",
-    "src/lib/access/request-dev-access.ts",
-    "src/lib/access/role-policy.ts"
+    "src/lib/access/request-dev-access.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 221,
-   "lines": 59826,
+   "files": 222,
+   "lines": 59848,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77413,8 +77413,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 273,
-   "lines": 45414,
+   "files": 274,
+   "lines": 45424,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77537,6 +77537,7 @@
     "workspace_notifications"
    ],
    "exports": [
+    "ai-usage-pricing.ts: MODEL_PRICING, estimateCost",
     "ai-usage.ts: checkAiQuota, acquireAiQuota, logAiUsage, extractTokensFromResponse, extractUsageFromSseLine, trackStreamingResponse",
     "approval-delivery.ts: ApprovalDelivery, APPROVER_QUEUE_PATH, deliverApprovalNotification",
     "assistant-context.ts: normalizeAssistantContext",
@@ -77575,16 +77576,15 @@
     "pgrest-filter.ts: sanitizeIlikeValue",
     "pii-redaction.ts: redactPotentialPii",
     "portal-access-policy.ts: CrmAccessRequest, PortalMembershipProfile, canReadCrm, canWriteCrm, isQuoteDirectoryRequest, canAccessCrmRequest",
-    "prompt-safety.ts: escapePromptDataBlock, escapePromptField",
-    "public-endpoint-guard.ts: PublicEndpointBudget, callerIdentifier, guardPublicEndpoint, publicEndpointBudgets"
+    "prompt-safety.ts: escapePromptDataBlock, escapePromptField"
    ],
    "docs": [
+    "ai-usage-pricing.ts: ai-usage-pricing — tabela de preços e cálculo de custo por uso de IA. Extraído de ai-usage.ts (edge function, Deno) para um módulo puro importável pelo Vitest. Nenhuma mudança de comportamento.",
     "ai-usage.ts: AI Usage Tracking Helper Tracks AI consumption per user with quota checking and cost estimation.",
     "assistant-context.ts: Sanitiza e limita somente o contexto auxiliar enviado ao assistente.",
     "audit-log.ts: Helpers para registrar entradas em `admin_audit_log` com os campos enriquecidos (request_id, started_at/finished_at, duration_ms, status, payload_summary, source). - `redactPayload` remove segredos antes de salvar. - `summarizePayload` produz uma versão estruturada e curta. - `writeAuditEntry` inser …",
     "auth.ts: supabase/functions/_shared/auth.ts Centralized authentication for Edge Functions",
-    "authorize.ts: supabase/functions/_shared/authorize.ts -------------------------------------------------------------- SSOT para autorização de edges: extrai o usuário do JWT do Authorization header e valida role via tabela `user_roles` (RLS-safe — usa service_role só para a leitura de role). Por que SSOT? Antes de …",
-    "background-task.ts: Mantém tarefas secundárias em execução depois que a resposta da Edge Function é devolvida. No runtime do Supabase, `waitUntil` prolonga a vida do worker; em testes e em runtimes sem essa API, a Promise continua protegida contra rejeições não tratadas."
+    "authorize.ts: supabase/functions/_shared/authorize.ts -------------------------------------------------------------- SSOT para autorização de edges: extrai o usuário do JWT do Authorization header e valida role via tabela `user_roles` (RLS-safe — usa service_role só para a leitura de role). Por que SSOT? Antes de …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -77600,6 +77600,7 @@
    ],
    "imports_modules": [],
    "file_list": [
+    "supabase/functions/_shared/ai-usage-pricing.ts",
     "supabase/functions/_shared/ai-usage-stream.test.ts",
     "supabase/functions/_shared/ai-usage.ts",
     "supabase/functions/_shared/approval-delivery.ts",
@@ -77678,8 +77679,7 @@
     "supabase/functions/analyze-logo-colors/index.ts",
     "supabase/functions/auth-integrity-check/index.ts",
     "supabase/functions/bi-copilot/index.ts",
-    "supabase/functions/bi-share-dossier/contract.ts",
-    "supabase/functions/bi-share-dossier/index.ts"
+    "supabase/functions/bi-share-dossier/contract.ts"
    ]
   },
   {
@@ -77803,7 +77803,7 @@
   {
    "module": "tests",
    "files": 1066,
-   "lines": 126945,
+   "lines": 126718,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -87149,6 +87149,11 @@
     "file": "src/lib/private-storage.ts",
     "name": "PrivateStorageBucket",
     "values": "personalization-images | mockup-art-files | supplier-logos | product-videos | component-media"
+   },
+   {
+    "file": "src/lib/product-match.ts",
+    "name": "MatchType",
+    "values": "identical | similar | complementary"
    },
    {
     "file": "src/lib/qa-seed.ts",
@@ -128482,42 +128487,6 @@
     "body": "const quantities = [ ...quoteItems.map((item) => item.quantity ?? 0), ...orderItems.map((item) => item.quantity ?? 0), ]; if (quantities.length === 0) return 0; return quantities.reduce((sum, quantity) => sum + quantity, 0) / quantities.length;"
    },
    {
-    "file": "src/hooks/useProductMatch.ts",
-    "name": "categoryScore",
-    "params": "source: Product, candidate: Product",
-    "body": "const matches = source.category_id && candidate.category_id && source.category_id === candidate.category_id; return matches ? { score: 30, reasons: ['Mesma categoria'] } : { score: 0, reasons: [] };"
-   },
-   {
-    "file": "src/hooks/useProductMatch.ts",
-    "name": "tagScore",
-    "params": "source: Product, candidate: Product",
-    "body": "const labels: Record<string, string> = { publicoAlvo: 'Público-alvo', datasComemorativas: 'Data comemorativa', endomarketing: 'Endomarketing', }; const categories: (keyof Product['tags'])[] = ['publicoAlvo', 'datasComemorativas', 'endomarketing']; const matches = categories.flatMap((category) => { const shared = sharedValues(normalizedTags(source, category), normalizedTags(candidate, category)); return shared.length ? [{ category, shared }] : []; }); return { score: matches.reduce((total, match) …"
-   },
-   {
-    "file": "src/hooks/useProductMatch.ts",
-    "name": "nicheScore",
-    "params": "source: Product, candidate: Product",
-    "body": "const shared = sharedValues(nicheValues(source), nicheValues(candidate)); return shared.length ? { score: 15 * shared.length, reasons: [`Nicho: ${shared.join(', ')}`] } : { score: 0, reasons: [] };"
-   },
-   {
-    "file": "src/hooks/useProductMatch.ts",
-    "name": "supplierScore",
-    "params": "source: Product, candidate: Product",
-    "body": "const matches = source.supplier?.id && candidate.supplier?.id && source.supplier.id === candidate.supplier.id; return matches ? { score: 5, reasons: ['Mesmo fornecedor'] } : { score: 0, reasons: [] };"
-   },
-   {
-    "file": "src/hooks/useProductMatch.ts",
-    "name": "complementaryScore",
-    "params": "source: Product, candidate: Product",
-    "body": "const candidateName = normalizeText(candidate.name); const sourceName = normalizeText(source.name); const matches = findComplementaryKeywords(source.name).filter((keyword) => { const normalized = normalizeText(keyword); return candidateName.includes(normalized) && !sourceName.includes(normalized); }); return matches.length ? { score: 20 * matches.length, reasons: [`Complementar: ${matches.join(', ')}`] } : { score: 0, reasons: [] };"
-   },
-   {
-    "file": "src/hooks/useProductMatch.ts",
-    "name": "calculateMatchScore",
-    "params": "source: Product, candidate: Product",
-    "body": "score: number; reasons: string[]"
-   },
-   {
     "file": "src/hooks/useProductPriceHistory.ts",
     "name": "toPricePoints",
     "params": "rows: ReadonlyArray<{ recorded_at: string; price: number | string | null }> | null",
@@ -129110,6 +129079,42 @@
     "name": "calculateDetectedBounds",
     "params": "{ pixels, width, height, margin, imageAspectRatio }: { pixels: PixelBounds; width: number; height: number; margin: numbe",
     "body": "const productRatio = pixels.productPixels / (width * height); if (pixels.productPixels < 100 || productRatio < 0.01) { return { ...DEFAULT_BOUNDS, imageAspectRatio }; } if (productRatio > 0.95) { return { fractionX: 0.95, fractionY: 0.95, centerX: 0.5, centerY: 0.5, detected: true, imageAspectRatio }; } const boundsWidth = pixels.maxX - pixels.minX; const boundsHeight = pixels.maxY - pixels.minY; return { fractionX: Math.min(1, (boundsWidth / width) + margin * 2), fractionY: Math.min(1, (boundsH …"
+   },
+   {
+    "file": "src/lib/product-match.ts",
+    "name": "categoryScore",
+    "params": "source: Product, candidate: Product",
+    "body": "const matches = source.category_id && candidate.category_id && source.category_id === candidate.category_id; return matches ? { score: 30, reasons: ['Mesma categoria'] } : { score: 0, reasons: [] };"
+   },
+   {
+    "file": "src/lib/product-match.ts",
+    "name": "tagScore",
+    "params": "source: Product, candidate: Product",
+    "body": "const labels: Record<string, string> = { publicoAlvo: 'Público-alvo', datasComemorativas: 'Data comemorativa', endomarketing: 'Endomarketing', }; const categories: (keyof Product['tags'])[] = ['publicoAlvo', 'datasComemorativas', 'endomarketing']; const matches = categories.flatMap((category) => { const shared = sharedValues(normalizedTags(source, category), normalizedTags(candidate, category)); return shared.length ? [{ category, shared }] : []; }); return { score: matches.reduce((total, match) …"
+   },
+   {
+    "file": "src/lib/product-match.ts",
+    "name": "nicheScore",
+    "params": "source: Product, candidate: Product",
+    "body": "const shared = sharedValues(nicheValues(source), nicheValues(candidate)); return shared.length ? { score: 15 * shared.length, reasons: [`Nicho: ${shared.join(', ')}`] } : { score: 0, reasons: [] };"
+   },
+   {
+    "file": "src/lib/product-match.ts",
+    "name": "supplierScore",
+    "params": "source: Product, candidate: Product",
+    "body": "const matches = source.supplier?.id && candidate.supplier?.id && source.supplier.id === candidate.supplier.id; return matches ? { score: 5, reasons: ['Mesmo fornecedor'] } : { score: 0, reasons: [] };"
+   },
+   {
+    "file": "src/lib/product-match.ts",
+    "name": "complementaryScore",
+    "params": "source: Product, candidate: Product",
+    "body": "const candidateName = normalizeText(candidate.name); const sourceName = normalizeText(source.name); const matches = findComplementaryKeywords(source.name).filter((keyword) => { const normalized = normalizeText(keyword); return candidateName.includes(normalized) && !sourceName.includes(normalized); }); return matches.length ? { score: 20 * matches.length, reasons: [`Complementar: ${matches.join(', ')}`] } : { score: 0, reasons: [] };"
+   },
+   {
+    "file": "src/lib/product-match.ts",
+    "name": "calculateMatchScore",
+    "params": "source: Product, candidate: Product",
+    "body": "score: number; reasons: string[]"
    },
    {
     "file": "src/lib/qa-seed.ts",
@@ -159365,83 +159370,67 @@
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "RBAC Permission Matrix"
+    "name": "normalizeAssignedRoles"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "admin"
+    "name": "mapeia admin e manager para supervisor"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "has access to everything"
+    "name": "preserva papéis que já pertencem à hierarquia"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "manager"
+    "name": "descarta papéis desconhecidos"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "can read all resources"
+    "name": "remove duplicatas"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "can CRUD quotes"
+    "name": "trata nulo e indefinido como lista vazia"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "can manage products"
+    "name": "hasRequiredRole"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "cannot delete users"
+    "name": "dev acessa qualquer nível"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "seller"
+    "name": "supervisor acessa nível de agente e de vendedor, não de dev"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "can read products and create quotes"
+    "name": "vendedor não acessa supervisor nem dev"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "cannot delete quotes"
+    "name": "admin legado é tratado como supervisor"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "cannot approve quotes"
+    "name": "sem papel não acessa nada acima do básico"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "cannot manage products"
+    "name": "o nível padrão é agente"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "viewer"
+    "name": "SICOOB_ROUTE_ACCESS"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "can only read"
+    "name": "a verba do PA é restrita e não inclui vendedor"
    },
    {
     "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "cannot create anything"
-   },
-   {
-    "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "Role name mapping"
-   },
-   {
-    "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "maps "
-   },
-   {
-    "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "passes through valid role names"
-   },
-   {
-    "file": "tests/lib/rbac-permissions.test.ts",
-    "name": "defaults unknown roles to "
+    "name": "toda rota mapeada libera dev"
    },
    {
     "file": "tests/lib/saida-da-tela.test.ts",
@@ -230422,7 +230411,7 @@
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
    "path": "src/components/admin/telemetry/TelemetryCharts.tsx",
-   "lines": 286,
+   "lines": 280,
    "exports": [
     "function TelemetryCharts"
    ],
@@ -251055,47 +251044,13 @@
   },
   "src/hooks/useProductMatch.ts": {
    "path": "src/hooks/useProductMatch.ts",
-   "lines": 203,
+   "lines": 55,
    "exports": [
-    "interface MatchResult",
-    "interface MatchFilters",
     "function useProductMatch"
    ],
-   "doc": "useProductMatch — Finds matching products based on category, tags, nicho, and complementary relationships. Scoring: - Same category: +30 - Shared tags (público, datas, endomarketing): +10 each - Shared nicho/ramo: +15 each - Same supplier: +5 - Complementary name keywords: +20",
+   "doc": "useProductMatch — Finds matching products based on category, tags, nicho, and complementary relationships. Scoring: - Same category: +30 - Shared tags (público, datas, endomarketing): +10 each - Shared nicho/ramo: +15 each - Same supplier: +5 - Complementary name keywords: +20 A lógica pura vive em …",
    "hooks": [
     "useProductMatch"
-   ],
-   "calc_fns": [
-    {
-     "name": "categoryScore",
-     "params": "source: Product, candidate: Product",
-     "body": "const matches = source.category_id && candidate.category_id && source.category_id === candidate.category_id; return matches ? { score: 30, reasons: ['Mesma categoria'] } : { score: 0, reasons: [] };"
-    },
-    {
-     "name": "tagScore",
-     "params": "source: Product, candidate: Product",
-     "body": "const labels: Record<string, string> = { publicoAlvo: 'Público-alvo', datasComemorativas: 'Data comemorativa', endomarketing: 'Endomarketing', }; const categories: (keyof Product['tags'])[] = ['publicoAlvo', 'datasComemorativas', 'endomarketing']; const matches = categories.flatMap((category) => { const shared = sharedValues(normalizedTags(source, category), normalizedTags(candidate, category)); return shared.length ? [{ category, shared }] : []; }); return { score: matches.reduce((total, match) …"
-    },
-    {
-     "name": "nicheScore",
-     "params": "source: Product, candidate: Product",
-     "body": "const shared = sharedValues(nicheValues(source), nicheValues(candidate)); return shared.length ? { score: 15 * shared.length, reasons: [`Nicho: ${shared.join(', ')}`] } : { score: 0, reasons: [] };"
-    },
-    {
-     "name": "supplierScore",
-     "params": "source: Product, candidate: Product",
-     "body": "const matches = source.supplier?.id && candidate.supplier?.id && source.supplier.id === candidate.supplier.id; return matches ? { score: 5, reasons: ['Mesmo fornecedor'] } : { score: 0, reasons: [] };"
-    },
-    {
-     "name": "complementaryScore",
-     "params": "source: Product, candidate: Product",
-     "body": "const candidateName = normalizeText(candidate.name); const sourceName = normalizeText(source.name); const matches = findComplementaryKeywords(source.name).filter((keyword) => { const normalized = normalizeText(keyword); return candidateName.includes(normalized) && !sourceName.includes(normalized); }); return matches.length ? { score: 20 * matches.length, reasons: [`Complementar: ${matches.join(', ')}`] } : { score: 0, reasons: [] };"
-    },
-    {
-     "name": "calculateMatchScore",
-     "params": "source: Product, candidate: Product",
-     "body": "score: number; reasons: string[]"
-    }
    ]
   },
   "src/hooks/useProductPriceHistory.ts": {
@@ -259459,6 +259414,70 @@
      "name": "calculateDetectedBounds",
      "params": "{ pixels, width, height, margin, imageAspectRatio }: { pixels: PixelBounds; width: number; height: number; margin: numbe",
      "body": "const productRatio = pixels.productPixels / (width * height); if (pixels.productPixels < 100 || productRatio < 0.01) { return { ...DEFAULT_BOUNDS, imageAspectRatio }; } if (productRatio > 0.95) { return { fractionX: 0.95, fractionY: 0.95, centerX: 0.5, centerY: 0.5, detected: true, imageAspectRatio }; } const boundsWidth = pixels.maxX - pixels.minX; const boundsHeight = pixels.maxY - pixels.minY; return { fractionX: Math.min(1, (boundsWidth / width) + margin * 2), fractionY: Math.min(1, (boundsH …"
+    }
+   ]
+  },
+  "src/lib/product-match.ts": {
+   "path": "src/lib/product-match.ts",
+   "lines": 169,
+   "exports": [
+    "type MatchType",
+    "interface MatchResult",
+    "function normalizeText",
+    "function findComplementaryKeywords",
+    "interface ScorePart",
+    "function categoryScore",
+    "function normalizedTags",
+    "function sharedValues",
+    "function tagScore",
+    "function nicheValues",
+    "function nicheScore",
+    "function supplierScore",
+    "function complementaryScore",
+    "function calculateMatchScore",
+    "function getMatchType",
+    "interface MatchFilters",
+    "const DEFAULT_FILTERS",
+    "function passesMatchFilters",
+    "function matchCandidate"
+   ],
+   "enums": [
+    {
+     "name": "MatchType",
+     "values": "identical | similar | complementary"
+    }
+   ],
+   "doc": "product-match — lógica pura de correspondência entre produtos de catálogo. Extraído de useProductMatch.ts sem alteração de comportamento para que os testes possam exercitar o código real em vez de uma cópia inline.",
+   "calc_fns": [
+    {
+     "name": "categoryScore",
+     "params": "source: Product, candidate: Product",
+     "body": "const matches = source.category_id && candidate.category_id && source.category_id === candidate.category_id; return matches ? { score: 30, reasons: ['Mesma categoria'] } : { score: 0, reasons: [] };"
+    },
+    {
+     "name": "tagScore",
+     "params": "source: Product, candidate: Product",
+     "body": "const labels: Record<string, string> = { publicoAlvo: 'Público-alvo', datasComemorativas: 'Data comemorativa', endomarketing: 'Endomarketing', }; const categories: (keyof Product['tags'])[] = ['publicoAlvo', 'datasComemorativas', 'endomarketing']; const matches = categories.flatMap((category) => { const shared = sharedValues(normalizedTags(source, category), normalizedTags(candidate, category)); return shared.length ? [{ category, shared }] : []; }); return { score: matches.reduce((total, match) …"
+    },
+    {
+     "name": "nicheScore",
+     "params": "source: Product, candidate: Product",
+     "body": "const shared = sharedValues(nicheValues(source), nicheValues(candidate)); return shared.length ? { score: 15 * shared.length, reasons: [`Nicho: ${shared.join(', ')}`] } : { score: 0, reasons: [] };"
+    },
+    {
+     "name": "supplierScore",
+     "params": "source: Product, candidate: Product",
+     "body": "const matches = source.supplier?.id && candidate.supplier?.id && source.supplier.id === candidate.supplier.id; return matches ? { score: 5, reasons: ['Mesmo fornecedor'] } : { score: 0, reasons: [] };"
+    },
+    {
+     "name": "complementaryScore",
+     "params": "source: Product, candidate: Product",
+     "body": "const candidateName = normalizeText(candidate.name); const sourceName = normalizeText(source.name); const matches = findComplementaryKeywords(source.name).filter((keyword) => { const normalized = normalizeText(keyword); return candidateName.includes(normalized) && !sourceName.includes(normalized); }); return matches.length ? { score: 20 * matches.length, reasons: [`Complementar: ${matches.join(', ')}`] } : { score: 0, reasons: [] };"
+    },
+    {
+     "name": "calculateMatchScore",
+     "params": "source: Product, candidate: Product",
+     "body": "score: number; reasons: string[]"
     }
    ]
   },
@@ -268437,6 +268456,15 @@
     "Sem dados para exportar"
    ]
   },
+  "src/pages/admin/telemetry/timeHelpers.ts": {
+   "path": "src/pages/admin/telemetry/timeHelpers.ts",
+   "lines": 33,
+   "exports": [
+    "function getTimeThreshold",
+    "function formatBucketTime"
+   ],
+   "doc": "timeHelpers — janela de tempo e formatação de rótulos da telemetria. Extraído de useTelemetryData.ts e TelemetryCharts.tsx para ser testável sem React. Nenhuma mudança de comportamento."
+  },
   "src/pages/admin/telemetry/useAppHealth.ts": {
    "path": "src/pages/admin/telemetry/useAppHealth.ts",
    "lines": 136,
@@ -268986,7 +269014,7 @@
   },
   "src/pages/admin/telemetry/useTelemetryData.ts": {
    "path": "src/pages/admin/telemetry/useTelemetryData.ts",
-   "lines": 110,
+   "lines": 99,
    "exports": [
     "interface TelemetryRow",
     "type SeverityFilter",
@@ -275735,6 +275763,15 @@
    "lines": 77,
    "uses_service_role": true
   },
+  "supabase/functions/_shared/ai-usage-pricing.ts": {
+   "path": "supabase/functions/_shared/ai-usage-pricing.ts",
+   "lines": 29,
+   "exports": [
+    "const MODEL_PRICING",
+    "function estimateCost"
+   ],
+   "doc": "ai-usage-pricing — tabela de preços e cálculo de custo por uso de IA. Extraído de ai-usage.ts (edge function, Deno) para um módulo puro importável pelo Vitest. Nenhuma mudança de comportamento."
+  },
   "supabase/functions/_shared/ai-usage-stream.test.ts": {
    "path": "supabase/functions/_shared/ai-usage-stream.test.ts",
    "lines": 186,
@@ -275761,7 +275798,7 @@
   },
   "supabase/functions/_shared/ai-usage.ts": {
    "path": "supabase/functions/_shared/ai-usage.ts",
-   "lines": 456,
+   "lines": 437,
    "exports": [
     "function checkAiQuota",
     "function acquireAiQuota",
@@ -291583,7 +291620,7 @@
   },
   "tests/ai-usage.test.ts": {
    "path": "tests/ai-usage.test.ts",
-   "lines": 191,
+   "lines": 177,
    "is_test": true,
    "temporal": [
     "const diff = (now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24);"
@@ -298434,7 +298471,7 @@
   },
   "tests/edge-functions/parseAiResponse.test.ts": {
    "path": "tests/edge-functions/parseAiResponse.test.ts",
-   "lines": 176,
+   "lines": 133,
    "is_test": true,
    "doc": "Tests for parseAiResponse module extracted from voice-agent edge function.",
    "tests": [
@@ -300749,19 +300786,12 @@
   },
   "tests/hooks/useProductMatch.test.ts": {
    "path": "tests/hooks/useProductMatch.test.ts",
-   "lines": 710,
+   "lines": 631,
    "is_test": true,
    "rule_comments": [
     "Score ordering validation"
    ],
-   "doc": "Exhaustive tests for useProductMatch — scoring, filtering, edge cases, complementary pairs.",
-   "calc_fns": [
-    {
-     "name": "calculateMatchScore",
-     "params": "source: Partial<Product>, candidate: Partial<Product>",
-     "body": "score: number; reasons: string[]"
-    }
-   ],
+   "doc": "Exhaustive tests for useProductMatch — scoring, filtering, edge cases, complementary pairs. As funções puras agora vivem em `@/lib/product-match`, importadas aqui, para que os testes exercitem o código de produção em vez de uma cópia inline que poderia divergir silenciosamente.",
    "tests": [
     "normalizeText",
     "lowercases text",
@@ -304218,43 +304248,26 @@
   },
   "tests/lib/rbac-permissions.test.ts": {
    "path": "tests/lib/rbac-permissions.test.ts",
-   "lines": 137,
+   "lines": 90,
    "is_test": true,
-   "role_checks": [
-    "anything",
-    "approve",
-    "create",
-    "delete",
-    "import",
-    "read",
-    "update"
-   ],
-   "rule_comments": [
-    "* Tests for the RBAC permission matrix logic.",
-    "We test the pure permission checking logic without the hook's React context dependency."
-   ],
-   "doc": "Tests for the RBAC permission matrix logic. We test the pure permission checking logic without the hook's React context dependency.",
+   "doc": "Testes da matriz de permissões e da hierarquia de papéis. O arquivo anterior replicava inline uma tabela de permissões (`admin`/`manager`/ `seller`/`viewer`) que não existe mais no código: o papel `viewer` nunca foi usado em `src/`, e a matriz real vive na tabela `role_permissions` do banco, não num …",
    "tests": [
-    "RBAC Permission Matrix",
-    "admin",
-    "has access to everything",
-    "manager",
-    "can read all resources",
-    "can CRUD quotes",
-    "can manage products",
-    "cannot delete users",
-    "seller",
-    "can read products and create quotes",
-    "cannot delete quotes",
-    "cannot approve quotes",
-    "cannot manage products",
-    "viewer",
-    "can only read",
-    "cannot create anything",
-    "Role name mapping",
-    "maps ",
-    "passes through valid role names",
-    "defaults unknown roles to "
+    "normalizeAssignedRoles",
+    "mapeia admin e manager para supervisor",
+    "preserva papéis que já pertencem à hierarquia",
+    "descarta papéis desconhecidos",
+    "remove duplicatas",
+    "trata nulo e indefinido como lista vazia",
+    "hasRequiredRole",
+    "dev acessa qualquer nível",
+    "supervisor acessa nível de agente e de vendedor, não de dev",
+    "vendedor não acessa supervisor nem dev",
+    "admin legado é tratado como supervisor",
+    "sem papel não acessa nada acima do básico",
+    "o nível padrão é agente",
+    "SICOOB_ROUTE_ACCESS",
+    "a verba do PA é restrita e não inclui vendedor",
+    "toda rota mapeada libera dev"
    ]
   },
   "tests/lib/saida-da-tela.test.ts": {
@@ -304413,7 +304426,7 @@
   },
   "tests/lib/telemetry-logic.test.ts": {
    "path": "tests/lib/telemetry-logic.test.ts",
-   "lines": 705,
+   "lines": 677,
    "is_test": true,
    "doc": "Pure logic tests for telemetry calculations Tests: time thresholds, severity classification, offender ranking, format helpers, CSV/PDF data preparation, bucket aggregation",
    "calc_fns": [
@@ -304437,16 +304450,11 @@
     ": 6 * 60 * 60 * 1000;",
     ": timeFilter === '24h' ? 60 * 60 * 1000",
     ": timeFilter === '6h' ? 30 * 60 * 1000",
-    "case '1h': ms = 60 * 60 * 1000; break;",
-    "case '24h': ms = 24 * 60 * 60 * 1000; break;",
-    "case '6h': ms = 6 * 60 * 60 * 1000; break;",
-    "case '7d': ms = 7 * 24 * 60 * 60 * 1000; break;",
     "const bucketMs = timeFilter === '1h' ? 5 * 60 * 1000",
     "expect(diff).toBeCloseTo(24 * 60 * 60 * 1000, -3);",
     "expect(diff).toBeCloseTo(6 * 60 * 60 * 1000, -3);",
     "expect(diff).toBeCloseTo(60 * 60 * 1000, -3);",
-    "expect(diff).toBeCloseTo(7 * 24 * 60 * 60 * 1000, -3);",
-    "let ms = 24 * 60 * 60 * 1000;"
+    "expect(diff).toBeCloseTo(7 * 24 * 60 * 60 * 1000, -3);"
    ],
    "tests": [
     "formatDuration",
@@ -304749,18 +304757,8 @@
   },
   "tests/lib/validate.test.ts": {
    "path": "tests/lib/validate.test.ts",
-   "lines": 66,
+   "lines": 50,
    "is_test": true,
-   "rule_comments": [
-    "Inline copies of the validation functions for testing (edge function code not importable in vitest)"
-   ],
-   "calc_fns": [
-    {
-     "name": "validateRequired",
-     "params": "body: Record<string, unknown> | null, fields: string[]",
-     "body": "if (!body) return 'Request body is required'; const missing = fields.filter(f => { const v = body[f]; return v === undefined || v === null || v === ''; }); return missing.length > 0 ? `Missing required fields: ${missing.join(', ')}` : null;"
-    }
-   ],
    "tests": [
     "safeParseBody",
     "parses valid JSON",
@@ -311500,10 +311498,32 @@
   }
  },
  "git": {
-  "sha": "d433d0806b89acf4ae516c16baee583dfa44ab11",
+  "sha": "44fcf60784e73099926349054081feb5bce68892",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "44fcf60",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)",
+    "files": [
+     "docs/pendencias/QA-02-cerca-de-40-arquivos-e-1-150-casos-de-teste-taut.md",
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/hooks/useProductMatch.ts",
+     "src/lib/product-match.ts",
+     "src/pages/admin/telemetry/timeHelpers.ts",
+     "src/pages/admin/telemetry/useTelemetryData.ts",
+     "supabase/functions/_shared/ai-usage-pricing.ts",
+     "supabase/functions/_shared/ai-usage.ts",
+     "tests/ai-usage.test.ts",
+     "tests/edge-functions/parseAiResponse.test.ts",
+     "tests/hooks/useProductMatch.test.ts",
+     "tests/lib/rbac-permissions.test.ts",
+     "tests/lib/telemetry-logic.test.ts",
+     "tests/lib/validate.test.ts"
+    ]
+   },
    {
     "sha": "d433d08",
     "date": "2026-12-23",
@@ -311830,16 +311850,6 @@
      "scripts/automation.config.json",
      "tests/security/search-analytics-legacy-insert.spec.ts"
     ]
-   },
-   {
-    "sha": "2a62344",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(ci): check de deriva do schema cai para o pooler quando o host direto so tem IPv6 (#1159)",
-    "files": [
-     ".github/workflows/schema-baseline-drift.yml",
-     "scripts/db/dump-schema-baseline.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -311850,6 +311860,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "tests/lib/telemetry-logic.test.ts",
+    2
    ],
    [
     "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md",
@@ -311868,59 +311882,55 @@
     2
    ],
    [
-    "supabase/functions/_shared/connection-timeouts.test.ts",
+    "docs/pendencias/QA-02-cerca-de-40-arquivos-e-1-150-casos-de-teste-taut.md",
     1
    ],
    [
-    "supabase/functions/_shared/connection-timeouts.ts",
+    "src/components/admin/telemetry/TelemetryCharts.tsx",
     1
    ],
    [
-    "e2e/flows/p0/_mocks.ts",
+    "src/hooks/useProductMatch.ts",
     1
    ],
    [
-    "src/hooks/useVariantStock.ts",
+    "src/lib/product-match.ts",
     1
    ],
    [
-    "tests/components/intelligence/commercial-intelligence.test.ts",
+    "src/pages/admin/telemetry/timeHelpers.ts",
     1
    ],
    [
-    "tests/components/pages/PageUtilities.test.ts",
+    "src/pages/admin/telemetry/useTelemetryData.ts",
     1
    ],
    [
-    "tests/hooks/useDiscountApproval.test.ts",
+    "supabase/functions/_shared/ai-usage-pricing.ts",
     1
    ],
    [
-    "tests/hooks/useProducts.test.ts",
+    "supabase/functions/_shared/ai-usage.ts",
     1
    ],
    [
-    "tests/lib/telemetry-logic.test.ts",
+    "tests/ai-usage.test.ts",
     1
    ],
    [
-    "tests/pages/QuoteBuilder.test.ts",
+    "tests/edge-functions/parseAiResponse.test.ts",
     1
    ],
    [
-    "tests/stock-module.test.tsx",
+    "tests/hooks/useProductMatch.test.ts",
     1
    ],
    [
-    "tests/stock-performance.test.ts",
+    "tests/lib/rbac-permissions.test.ts",
     1
    ],
    [
-    "docs/RECUPERACAO/veredito-branches-sem-pr-2026-12-23.md",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/SINCRONIZACAO-2026-12-23.md",
+    "tests/lib/validate.test.ts",
     1
    ]
   ]

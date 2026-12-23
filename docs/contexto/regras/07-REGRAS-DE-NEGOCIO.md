@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d433d0806b` · branch `main` · 2026-12-23 06:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `44fcf60784` · branch `main` · 2026-12-23 06:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1639,6 +1639,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BadgeRenderSource | cache \| network | `src/lib/notifications-metrics.ts` |
 | OrderStatus | rascunho \| enviado_gestor \| aprovado_gestor \| enviado_vendedor \| em_producao \| em_separacao \| em_transporte \| entregue \| concluido \| cancelado | `src/lib/order-status-config.ts` |
 | PrivateStorageBucket | personalization-images \| mockup-art-files \| supplier-logos \| product-videos \| component-media | `src/lib/private-storage.ts` |
+| MatchType | identical \| similar \| complementary | `src/lib/product-match.ts` |
 | QA_SEED_EMAILS | "qa+gerente@sicoob.test", "qa+gestor@sicoob.test", "qa+vendedor@sicoob.test", "qa+admin@sicoob.test", | `src/lib/qa-seed.ts` |
 | RateLimitCheckEndpoint | login \| approval | `src/lib/rateLimitCheck.ts` |
 | AppRole | dev \| gestor_compras \| comprador_singular \| gerente_pa \| comprador_pac \| agente \| vendedor \| supervisor | `src/lib/roles.ts` |
@@ -3455,30 +3456,6 @@ _nenhum item encontrado_
   ```
   const quantities = [ ...quoteItems.map((item) => item.quantity ?? 0), ...orderItems.map((item) => item.quantity ?? 0), ]; if (quantities.length === 0) return 0; return quantities.reduce((sum, quantity) => sum + quantity, 0) / quantities.length;
   ```
-- **categoryScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
-  ```
-  const matches = source.category_id && candidate.category_id && source.category_id === candidate.category_id; return matches ? { score: 30, reasons: ['Mesma categoria'] } : { score: 0, reasons: [] };
-  ```
-- **tagScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
-  ```
-  const labels: Record<string, string> = { publicoAlvo: 'Público-alvo', datasComemorativas: 'Data comemorativa', endomarketing: 'Endomarketing', }; const categories: (keyof Product['tags'])[] = ['publicoAlvo', 'datasComemorativas', 'endomarketing']; const matches = categories.flatMap((category) => { const shared = sharedValues(normalizedTags(source, category), normalizedTags(candidate, category)); return shared.length ? [{ category, shared }] : []; }); return { score: matches.reduce((total, match) …
-  ```
-- **nicheScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
-  ```
-  const shared = sharedValues(nicheValues(source), nicheValues(candidate)); return shared.length ? { score: 15 * shared.length, reasons: [`Nicho: ${shared.join(', ')}`] } : { score: 0, reasons: [] };
-  ```
-- **supplierScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
-  ```
-  const matches = source.supplier?.id && candidate.supplier?.id && source.supplier.id === candidate.supplier.id; return matches ? { score: 5, reasons: ['Mesmo fornecedor'] } : { score: 0, reasons: [] };
-  ```
-- **complementaryScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
-  ```
-  const candidateName = normalizeText(candidate.name); const sourceName = normalizeText(source.name); const matches = findComplementaryKeywords(source.name).filter((keyword) => { const normalized = normalizeText(keyword); return candidateName.includes(normalized) && !sourceName.includes(normalized); }); return matches.length ? { score: 20 * matches.length, reasons: [`Complementar: ${matches.join(', ')}`] } : { score: 0, reasons: [] };
-  ```
-- **calculateMatchScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
-  ```
-  score: number; reasons: string[]
-  ```
 - **toPricePoints(rows: ReadonlyArray<{ recorded_at: string; price: number | string | null }> | null)** — `src/hooks/useProductPriceHistory.ts`
   ```
   return (rows ?? []).map((row) => ({ date: new Date(row.recorded_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }), price: Number(row.price ?? 0), }));
@@ -3874,6 +3851,30 @@ _nenhum item encontrado_
 - **calculateDetectedBounds({ pixels, width, height, margin, imageAspectRatio }: { pixels: PixelBounds; width: number; height: number; margin: numbe)** — `src/lib/product-bounds-detector.ts`
   ```
   const productRatio = pixels.productPixels / (width * height); if (pixels.productPixels < 100 || productRatio < 0.01) { return { ...DEFAULT_BOUNDS, imageAspectRatio }; } if (productRatio > 0.95) { return { fractionX: 0.95, fractionY: 0.95, centerX: 0.5, centerY: 0.5, detected: true, imageAspectRatio }; } const boundsWidth = pixels.maxX - pixels.minX; const boundsHeight = pixels.maxY - pixels.minY; return { fractionX: Math.min(1, (boundsWidth / width) + margin * 2), fractionY: Math.min(1, (boundsH …
+  ```
+- **categoryScore(source: Product, candidate: Product)** — `src/lib/product-match.ts`
+  ```
+  const matches = source.category_id && candidate.category_id && source.category_id === candidate.category_id; return matches ? { score: 30, reasons: ['Mesma categoria'] } : { score: 0, reasons: [] };
+  ```
+- **tagScore(source: Product, candidate: Product)** — `src/lib/product-match.ts`
+  ```
+  const labels: Record<string, string> = { publicoAlvo: 'Público-alvo', datasComemorativas: 'Data comemorativa', endomarketing: 'Endomarketing', }; const categories: (keyof Product['tags'])[] = ['publicoAlvo', 'datasComemorativas', 'endomarketing']; const matches = categories.flatMap((category) => { const shared = sharedValues(normalizedTags(source, category), normalizedTags(candidate, category)); return shared.length ? [{ category, shared }] : []; }); return { score: matches.reduce((total, match) …
+  ```
+- **nicheScore(source: Product, candidate: Product)** — `src/lib/product-match.ts`
+  ```
+  const shared = sharedValues(nicheValues(source), nicheValues(candidate)); return shared.length ? { score: 15 * shared.length, reasons: [`Nicho: ${shared.join(', ')}`] } : { score: 0, reasons: [] };
+  ```
+- **supplierScore(source: Product, candidate: Product)** — `src/lib/product-match.ts`
+  ```
+  const matches = source.supplier?.id && candidate.supplier?.id && source.supplier.id === candidate.supplier.id; return matches ? { score: 5, reasons: ['Mesmo fornecedor'] } : { score: 0, reasons: [] };
+  ```
+- **complementaryScore(source: Product, candidate: Product)** — `src/lib/product-match.ts`
+  ```
+  const candidateName = normalizeText(candidate.name); const sourceName = normalizeText(source.name); const matches = findComplementaryKeywords(source.name).filter((keyword) => { const normalized = normalizeText(keyword); return candidateName.includes(normalized) && !sourceName.includes(normalized); }); return matches.length ? { score: 20 * matches.length, reasons: [`Complementar: ${matches.join(', ')}`] } : { score: 0, reasons: [] };
+  ```
+- **calculateMatchScore(source: Product, candidate: Product)** — `src/lib/product-match.ts`
+  ```
+  score: number; reasons: string[]
   ```
 - **validarRelatorio(data: unknown, cenario: string)** — `src/lib/qa-seed.ts`
   ```
@@ -6343,7 +6344,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9413 testes em 1101 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9409 testes em 1101 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6423,7 +6424,6 @@ _nenhum item encontrado_
 | `tests/lib/external-db-invoke.test.ts` | 20 | extractFunctionErrorMessage · returns message from Error instance · returns generic message for non-Error · extracts detailed message from Response context … |
 | `tests/lib/navigation-dirty-registry.test.ts` | 20 | registro de trabalho não salvo por rota · rota que nao declarou nada continua sem estado — a regra antiga vale · tela limpa declara que nao ha o que perder · tela com trabalho pendente declara sujo … |
 | `tests/lib/private-storage.test.ts` | 20 | resolvePrivateStorageUrlSafe e cache de assinaturas · devolve null em vez de rejeitar quando o objeto nao pode ser assinado · nao derruba as imagens validas do mesmo lote · compartilha a mesma requisicao entre resolucoes simultaneas do mesmo objeto … |
-| `tests/lib/rbac-permissions.test.ts` | 20 | RBAC Permission Matrix · admin · has access to everything · manager … |
 | `tests/scripts/db-scripts-hardening.test.ts` | 20 | drift do ledger — nomes de arquivo · .sql fora do padrão vira pendência em vez de sumir · arquivo no padrão e alinhado ao ledger continua sem pendência · classificador do backlog de migrations — operações destrutivas … |
 | `tests/services/sicoob/userService.syncUserRole.test.ts` | 20 | syncUserRole — o papel da tela chega em user_roles · traduz  · traduz  · não regrava o papel técnico dev, que é preservado na limpeza … |
 | `tests/types/quote-types.test.ts` | 20 | QuoteHistoryEntry shape · has all required fields · allows nullable fields · metadata defaults to empty object … |
@@ -6467,6 +6467,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/injecao-prompt-escape-de-linha.test.ts` | 16 | o mecanismo: por que a função de bloco não serve para prompt de linha · escapePromptDataBlock DEIXA o dado externo forjar linhas · escapePromptField NÃO deixa: o valor continua uma linha só · as duas escapam os delimitadores de cerca, que é o outro vetor … |
 | `tests/hooks/useAIRecommendations.test.ts` | 16 | useAIRecommendations · returns recommendations on success · exposes isFallback when the backend returned the deterministic selection · keeps isFallback false when the provider answered normally … |
 | `tests/hooks/useProducts.test.ts` | 16 | findKnownHex · finds exact match · is case insensitive · handles accents (NFD normalization) … |
+| `tests/lib/rbac-permissions.test.ts` | 16 | normalizeAssignedRoles · mapeia admin e manager para supervisor · preserva papéis que já pertencem à hierarquia · descarta papéis desconhecidos … |
 | `tests/lib/validate.test.ts` | 16 | safeParseBody · parses valid JSON · returns null for empty body · returns null for invalid JSON … |
 | `tests/migrations/db12-rotacao-chave-evidencia.test.ts` | 16 | DB-12 — histórico de rotação · cria a tabela com FK para as chaves e origem auditável · nega tudo para anon/authenticated e concede SELECT só a service_role · DB-12 — rotação … |
 | `tests/unit/fuzzing.test.ts` | 16 | Fuzz Testing — productFormSchema · Campos de texto · rejeita string gigante no nome · preserva unicode e emojis no nome … |

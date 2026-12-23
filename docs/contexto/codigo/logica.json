@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 289,
+ "total": 290,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 199,
+  "lib": 200,
   "python": 3,
   "services": 40,
   "stores": 6,
@@ -657,7 +657,7 @@
     "lib/navigation",
     "pages/sicoob"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -4426,6 +4426,47 @@
     "hooks"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/product-match.ts",
+   "camada": "lib",
+   "exports": [
+    "DEFAULT_FILTERS",
+    "MatchFilters",
+    "MatchResult",
+    "MatchType",
+    "ScorePart",
+    "calculateMatchScore",
+    "categoryScore",
+    "complementaryScore",
+    "findComplementaryKeywords",
+    "getMatchType",
+    "matchCandidate",
+    "nicheScore",
+    "nicheValues",
+    "normalizeText",
+    "normalizedTags",
+    "passesMatchFilters",
+    "sharedValues",
+    "supplierScore",
+    "tagScore"
+   ],
+   "export_default": null,
+   "linhas": 169,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

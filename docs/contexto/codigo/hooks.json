@@ -8158,7 +8158,7 @@
    "hooks_exportados": [
     "useProductMatch"
    ],
-   "linhas": 203,
+   "linhas": 55,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -10819,7 +10819,7 @@
    "hooks_exportados": [
     "useTelemetryData"
    ],
-   "linhas": 110,
+   "linhas": 99,
    "dominio": "pages/admin",
    "tabelas": [
     "query_telemetry"

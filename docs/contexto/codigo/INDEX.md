@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d433d0806b89acf4ae516c16baee583dfa44ab11` (2026-12-23T03:12:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `44fcf60784e73099926349054081feb5bce68892` (2026-12-23T03:23:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3561), Markdown (1028), SQL (867), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
+- linguagens: TypeScript (3564), Markdown (1028), SQL (867), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6215 |
-| arquivos_codigo | 3850 |
-| linhas_codigo | 593123 |
+| arquivos_total | 6218 |
+| arquivos_codigo | 3853 |
+| linhas_codigo | 592943 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -57,7 +57,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (148)
 - componentes: src/components (1065), src/pages (180), src/contexts (10)
 - hooks: src/hooks (329), src/components (70), src/pages (26)
-- servicos_logica: src/lib (199), src/services (40), src/utils (34)
+- servicos_logica: src/lib (200), src/services (40), src/utils (34)
 - testes: tests/ (1040), e2e/ (159), outro (75)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
@@ -119,7 +119,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/simulator | 0 | 0 | 9 | 10 | 2 | 1 |
 | hooks/tecnicas | 0 | 0 | 6 | 20 | 2 | 0 |
 | hooks/voice | 0 | 0 | 10 | 1 | 1 | 1 |
-| lib | 0 | 0 | 76 | 348 | 28 | 95 |
+| lib | 0 | 0 | 77 | 348 | 28 | 95 |
 | lib/auth | 0 | 0 | 10 | 7 | 3 | 2 |
 | lib/bi | 0 | 0 | 7 | 9 | 1 | 2 |
 | lib/external-db | 0 | 0 | 19 | 3 | 2 | 0 |
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
 | pages | 49 | 86 | 71 | 446 | 39 | 128 |
-| pages/admin | 52 | 55 | 82 | 212 | 35 | 116 |
+| pages/admin | 52 | 55 | 83 | 212 | 35 | 116 |
 | pages/quotes | 0 | 1 | 1 | 6 | 5 | 9 |
 | pages/sicoob | 24 | 27 | 27 | 51 | 8 | 56 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
@@ -541,8 +541,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44659 nós · 76041 arestas · 3097 comunidades · grafo do commit `d433d080`
-- comunidades maiores: ref_lib (624), ref_integrations (605), ref_components (560), schema-baseline.sql (478), ref_hooks (373), lucide-react (355), ref_node_fs (312), react (308), react-router-dom (251), getCorsHeaders (238), ref_stores (205), date-fns (189)
+- 44647 nós · 76050 arestas · 3089 comunidades · grafo do commit `44fcf607`
+- comunidades maiores: ref_lib (771), ref_components (645), schema-baseline.sql (478), ref_integrations (397), react (333), ref_node_fs (328), lucide-react (320), react-router-dom (290), structured-logger.ts (263), framer-motion (229), ref_services (227), ref_pages (222)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -794,6 +794,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `44fcf60` fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)
 - 2026-12-23 `d433d08` fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)
 - 2026-12-23 `7ca22e3` chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)
 - 2026-12-23 `d389a5f` fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)
@@ -808,7 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `d85f6a1` feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)
 - 2026-12-22 `b5f5bd3` chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)
 - 2026-12-22 `733a4ab` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)
-- 2026-12-22 `fe71c9b` docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

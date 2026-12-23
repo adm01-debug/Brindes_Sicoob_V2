@@ -43,6 +43,7 @@
   "webhook-inbound"
  ],
  "shared": [
+  "supabase/functions/_shared/ai-usage-pricing.ts",
   "supabase/functions/_shared/ai-usage-stream.test.ts",
   "supabase/functions/_shared/ai-usage.ts",
   "supabase/functions/_shared/approval-delivery.ts",

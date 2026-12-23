@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2511,
- "arestas": 10375,
+ "nos": 2514,
+ "arestas": 10380,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -158,7 +158,7 @@
   },
   {
    "arquivo": "src/types/product-catalog.ts",
-   "importado_por": 30
+   "importado_por": 31
   },
   {
    "arquivo": "supabase/functions/_shared/public-endpoint-guard.ts",
@@ -392,7 +392,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 12,
+   "depende_de": 13,
    "importado_por": 93
   },
   {
@@ -418,7 +418,7 @@
   {
    "modulo": "types",
    "depende_de": 6,
-   "importado_por": 46
+   "importado_por": 47
   },
   {
    "modulo": "pages/admin",
