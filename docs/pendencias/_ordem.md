@@ -405,7 +405,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 399 | PLC-06 | P3 | RESOLVIDO | Drift Edge Functions publicado x repositório: job agendado ligado — resolvido |
 | 400 | PLC-07 | P2 | PARCIAL | Custo e eficiência da esteira em runners hospedados |
 | 401 | PLC-08 | P2 | PARCIAL | Defeitos residuais nos workflows e cobertura de performance só em `/login` |
-| 402 | PLC-10 | P2 | NAO_INICIADA | Alertas de falha de CI e de "commit sem PR" |
+| 402 | PLC-10 | P2 | EM_REVISAO | Alerta de falha de CI em main: issue automática por workflow, fecha sozinha no verde (aguarda liberação: workflow) |
 | 403 | PLC-15 | P2 | PARCIAL | Cobertura de testes medida só em 9 arquivos |
 | 404 | PLC-19 | P2 | PARCIAL | Drift de `types.ts` e inventário vivo do banco fora do CI |
 | 405 | PLC-25 | P2 | NAO_INICIADA | Schema baseline versionado, tag e documento de baseline |
