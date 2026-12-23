@@ -557,7 +557,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 551 | DOC-62 | P3 | DOC_DIVERGENTE | Documentos e memórias referenciados que não existem no repositório |
 | 552 | DOC-63 | P3 | DOC_DIVERGENTE | Edge functions documentadas como ativas, mas desativadas (410/501) |
 | 553 | DOC-64 | P3 | DOC_DIVERGENTE | SECURITY_RUNBOOK: Security Center "somente admins", mas a rota exige `dev` |
-| 554 | EDG-02 | P3 | STUB/MOCK | Respostas determinísticas/fixas quando a IA falha |
+| 554 | EDG-02 | P3 | PRONTO | Respostas determinísticas/fixas quando a IA falha |
 | 555 | EDG-04 | P3 | RESOLVIDO | EDG-04 — generate-mockup-nanobanana já marcada runtime: source-only no manifesto |
 | 556 | EDG-08 | P3 | RESOLVIDO | EDG-08 — endpoints 410 despublicados em 01/12; página morta já removida |
 | 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
