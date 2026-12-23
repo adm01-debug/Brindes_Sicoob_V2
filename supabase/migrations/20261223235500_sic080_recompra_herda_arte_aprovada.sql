@@ -75,13 +75,13 @@ BEGIN
   -- aprovada. Qualquer campo divergente invalida a herança da arte.
   v_current_spec := COALESCE(p_current_spec, v_approved.spec_snapshot, '{}'::jsonb);
   v_previous_spec := COALESCE(v_approved.spec_snapshot, '{}'::jsonb);
-  SELECT array_agg(key ORDER BY key) INTO v_changed
+  SELECT array_agg(k ORDER BY k) INTO v_changed
     FROM (
-      SELECT key FROM jsonb_object_keys(v_previous_spec) key
+      SELECT jsonb_object_keys(v_previous_spec) AS k
       UNION
-      SELECT key FROM jsonb_object_keys(v_current_spec) key
+      SELECT jsonb_object_keys(v_current_spec) AS k
     ) all_keys
-   WHERE (v_previous_spec -> key) IS DISTINCT FROM (v_current_spec -> key);
+   WHERE (v_previous_spec -> all_keys.k) IS DISTINCT FROM (v_current_spec -> all_keys.k);
 
   IF v_changed IS NOT NULL AND array_length(v_changed, 1) > 0 THEN
     RETURN NULL;

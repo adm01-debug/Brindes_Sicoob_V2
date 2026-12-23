@@ -111,11 +111,13 @@ try:
         f"SELECT (spec_snapshot = '{SPEC}'::jsonb)::text FROM art_file_attachments WHERE quote_id = '{q1}';") == 'true'
 
     # Especificação divergente: o item novo tem outra técnica -> não herda.
-    sql(f"""
+    # O item precisa casar com o sort_order da origem (1) para o teste chegar
+    # na comparação de especificação em vez de sair por "origem não encontrada".
+    sql(f"DELETE FROM quote_items WHERE quote_id='{q1}';" + f"""
     INSERT INTO quote_items(id, quote_id, sort_order, product_id, quantity)
-      VALUES (gen_random_uuid(), '{q1}', 99, '{PRODUCT}', 1);
+      VALUES (gen_random_uuid(), '{q1}', 1, '{PRODUCT}', 100);
     """)
-    new_item = scalar(f"SELECT id FROM quote_items WHERE quote_id='{q1}' AND sort_order=99;")
+    new_item = scalar(f"SELECT id FROM quote_items WHERE quote_id='{q1}' AND sort_order=1;")
     changed_spec = json.dumps({"technique_id": TECH, "colors_count": 4, "width_cm": 8, "height_cm": 5})
     result = scalar(
         "SELECT coalesce(public.carry_reorder_approved_art("
