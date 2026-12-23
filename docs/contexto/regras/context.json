@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cda411dc44084eac1f90e18b0c492258c537073b",
+  "sha": "d389a5f04b464b7b6f6f389083d20c0e0e0ca667",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 04:42 UTC",
-  "files_total": 6215,
+  "generated_at": "2026-12-23 06:09 UTC",
+  "files_total": 6217,
   "code_files": 4664,
-  "code_lines": 677405
+  "code_lines": 677184
  },
  "version": "1.3.2",
- "facts_hash": "9f65086be17de315",
+ "facts_hash": "c2ba9db076fc1bc1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76249,7 +76249,7 @@
   {
    "module": "src/hooks",
    "files": 355,
-   "lines": 54101,
+   "lines": 54106,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77803,7 +77803,7 @@
   {
    "module": "tests",
    "files": 1066,
-   "lines": 127171,
+   "lines": 126945,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -95618,6 +95618,10 @@
    {
     "file": "src/hooks/useUrlState.ts",
     "text": "Substitui useState quando o estado deve persistir no histórico/URL."
+   },
+   {
+    "file": "src/hooks/useVariantStock.ts",
+    "text": "* `'all'` é o valor de \"sem filtro\" em defaultStockFilters — nunca deve filtrar. */"
    },
    {
     "file": "src/hooks/useVoiceAgent.ts",
@@ -119260,6 +119264,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useVariantStock.ts",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useVoiceAgent.ts",
     "field": "status",
     "value": "connecting",
@@ -137195,7 +137205,7 @@
    },
    {
     "file": "tests/stock-module.test.tsx",
-    "name": "toNumber helper logic"
+    "name": "toNumber helper"
    },
    {
     "file": "tests/stock-module.test.tsx",
@@ -152879,26 +152889,6 @@
    },
    {
     "file": "tests/hooks/useProducts.test.ts",
-    "name": "getStockStatus"
-   },
-   {
-    "file": "tests/hooks/useProducts.test.ts",
-    "name": "returns out-of-stock for zero"
-   },
-   {
-    "file": "tests/hooks/useProducts.test.ts",
-    "name": "returns out-of-stock for negative"
-   },
-   {
-    "file": "tests/hooks/useProducts.test.ts",
-    "name": "returns low-stock for small quantities"
-   },
-   {
-    "file": "tests/hooks/useProducts.test.ts",
-    "name": "returns in-stock for 10+"
-   },
-   {
-    "file": "tests/hooks/useProducts.test.ts",
     "name": "parseMaterials"
    },
    {
@@ -163259,39 +163249,39 @@
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "QuoteBuilder — Item Calculations"
+    "name": "QuoteBuilder — Subtotal"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "calculates single item total"
+    "name": "soma quantidade x preço unitário de todos os itens"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "calculates quote subtotal"
+    "name": "lista vazia soma zero"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "handles empty items list"
+    "name": "quantidade zero zera o item"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "handles zero quantity"
+    "name": "QuoteBuilder — consolidação real de itens"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "QuoteBuilder — Price Formatting"
+    "name": "agrupa o mesmo SKU somando quantidade e valor"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "formats with 4 decimal places"
+    "name": "QuoteBuilder — formatação de preço real"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "QuoteBuilder — Item ID Generation"
+    "name": "formatUnitPrice usa o formato pt-BR com sufixo /un"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "generates unique IDs"
+    "name": "formatCurrency formata em reais"
    },
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
@@ -163308,34 +163298,6 @@
    {
     "file": "tests/pages/QuoteBuilder.test.ts",
     "name": "returns default for unknown colors"
-   },
-   {
-    "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "QuoteBuilder — Validation"
-   },
-   {
-    "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "validates valid items"
-   },
-   {
-    "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "rejects empty items list"
-   },
-   {
-    "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "rejects zero quantity"
-   },
-   {
-    "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "rejects negative price"
-   },
-   {
-    "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "rejects missing product name"
-   },
-   {
-    "file": "tests/pages/QuoteBuilder.test.ts",
-    "name": "reports multiple errors"
    },
    {
     "file": "tests/pages/RLSAuditPage.summary.test.ts",
@@ -194664,6 +194626,7 @@
       "compara:src/components/inventory/StockFilterToolbar.tsx",
       "compara:src/components/orders/OrderFilters.tsx",
       "compara:src/hooks/useConnectionsOverviewFilters.ts",
+      "compara:src/hooks/useVariantStock.ts",
       "compara:src/pages/OrdersPage.tsx",
       "compara:src/pages/admin/AdminCampanhasPage.tsx",
       "compara:src/services/OrderService.ts",
@@ -254072,8 +254035,9 @@
   },
   "src/hooks/useVariantStock.ts": {
    "path": "src/hooks/useVariantStock.ts",
-   "lines": 278,
+   "lines": 283,
    "exports": [
+    "function filterStockProducts",
     "function useVariantStock",
     "function useProductVariantStock"
    ],
@@ -254092,7 +254056,15 @@
      "field": "status",
      "value": "incoming",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "* `'all'` é o valor de \"sem filtro\" em defaultStockFilters — nunca deve filtrar. */"
    ],
    "doc": "useVariantStock — Hook de estoque por variante (refatorado) Fetcher em stock/stockFetcher.ts, alertas em stock/stockAlerts.ts",
    "hooks": [
@@ -291842,7 +291814,7 @@
   },
   "tests/stock-module.test.tsx": {
    "path": "tests/stock-module.test.tsx",
-   "lines": 605,
+   "lines": 600,
    "is_test": true,
    "doc": "Bateria exaustiva de testes para o módulo de Estoque. Cobre: tipos, helpers, lógica de alertas, componentes UI, edge cases.",
    "calc_fns": [
@@ -291914,7 +291886,7 @@
     "Pagination safety",
     "anti-loop: stops when first ID repeats",
     "stops when records.length < pageSize",
-    "toNumber helper logic",
+    "toNumber helper",
     "handles normal numbers",
     "handles string numbers",
     "handles NaN",
@@ -291937,7 +291909,7 @@
   },
   "tests/stock-performance.test.ts": {
    "path": "tests/stock-performance.test.ts",
-   "lines": 738,
+   "lines": 702,
    "is_test": true,
    "doc": "Stock Module — Comprehensive Performance & Stress Test Suite Tests: data processing, filtering, alerts, aggregation, memory, edge cases",
    "calc_fns": [
@@ -291945,11 +291917,6 @@
      "name": "generateLargeDataset",
      "params": "productCount: number, variantsPerProduct: number",
      "body": "return Array.from({ length: productCount }, (_, i) => makeProduct({ productId: `prod-${i}`, productName: `Produto ${i}`, productSku: `SKU-${i}` }, variantsPerProduct) );"
-    },
-    {
-     "name": "applyFilters",
-     "params": "products: ProductStockSummary[], filters: StockFilters, alerts: { productId: string }[] = []",
-     "body": "let items = [...products]; if (filters.status !== 'all') { items = items.filter(p => { if (p.overallStatus === filters.status) return true; if (filters.status === 'low_stock' && p.overallStatus === 'critical') return true; if (filters.status === 'incoming') { return p.totalInTransitStock > 0 || p.variants.some(v => v.status === 'incoming' || v.inTransitStock > 0); } return p.variants.some(v => v.status === filters.status); }); } if (filters.search) { const s = filters.search.toLowerCase(); items …"
     }
    ],
    "tests": [
@@ -295825,7 +295792,7 @@
   },
   "tests/components/intelligence/commercial-intelligence.test.ts": {
    "path": "tests/components/intelligence/commercial-intelligence.test.ts",
-   "lines": 1006,
+   "lines": 977,
    "is_test": true,
    "rule_comments": [
     "1. Lógica de negócio dos hooks (getSinceDate, filterByProductIds, aggregation)",
@@ -295842,11 +295809,6 @@
      "name": "generateDateMap",
      "params": "days: number",
      "body": "date: string; revenue: number; orders: number; quotes: number"
-    },
-    {
-     "name": "formatCurrency",
-     "params": "v: number",
-     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);"
     }
    ],
    "temporal": [
@@ -296454,7 +296416,7 @@
   },
   "tests/components/pages/PageUtilities.test.ts": {
    "path": "tests/components/pages/PageUtilities.test.ts",
-   "lines": 124,
+   "lines": 118,
    "is_test": true,
    "rule_comments": [
     "Quote builder validation logic"
@@ -299904,7 +299866,7 @@
   },
   "tests/hooks/useDiscountApproval.test.ts": {
    "path": "tests/hooks/useDiscountApproval.test.ts",
-   "lines": 531,
+   "lines": 529,
    "is_test": true,
    "rule_comments": [
     "1. Interface & Type Validation",
@@ -299912,13 +299874,6 @@
     "13. DB Trigger validation (status whitelist)"
    ],
    "doc": "Comprehensive tests for the Discount Approval Workflow Covers: useDiscountApproval, useSellerDiscountLimits, DiscountApprovalHeaderBadge",
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "v: number",
-     "body": ""
-    }
-   ],
    "tests": [
     "DiscountApprovalRequest interface",
     "defines all required fields",
@@ -300871,9 +300826,9 @@
   },
   "tests/hooks/useProducts.test.ts": {
    "path": "tests/hooks/useProducts.test.ts",
-   "lines": 128,
+   "lines": 78,
    "is_test": true,
-   "doc": "Tests for useProducts pure helper functions (exported and internal logic). We test the exported findKnownHex + replicate internal pure functions for coverage.",
+   "doc": "Tests for produto helpers usados por useProducts. QA-02: antes este arquivo republicava detectColorGroup/parseMaterials e testava as cópias. Agora importa os módulos reais de `src/`.",
    "tests": [
     "findKnownHex",
     "finds exact match",
@@ -300885,11 +300840,6 @@
     "detects standard color groups",
     "detects English keywords",
     "falls back to capitalized first word for unknown",
-    "getStockStatus",
-    "returns out-of-stock for zero",
-    "returns out-of-stock for negative",
-    "returns low-stock for small quantities",
-    "returns in-stock for 10+",
     "parseMaterials",
     "parses array",
     "filters empty values from array",
@@ -304421,7 +304371,7 @@
   },
   "tests/lib/telemetry-logic.test.ts": {
    "path": "tests/lib/telemetry-logic.test.ts",
-   "lines": 708,
+   "lines": 705,
    "is_test": true,
    "doc": "Pure logic tests for telemetry calculations Tests: time thresholds, severity classification, offender ranking, format helpers, CSV/PDF data preparation, bucket aggregation",
    "calc_fns": [
@@ -306291,52 +306241,33 @@
   },
   "tests/pages/QuoteBuilder.test.ts": {
    "path": "tests/pages/QuoteBuilder.test.ts",
-   "lines": 182,
+   "lines": 87,
    "is_test": true,
-   "doc": "Integration tests for QuoteBuilderPage — validates quote item logic, pricing calculations, and data transformations.",
+   "rule_comments": [
+    "Espelho da regra real usada por QuoteTotalsSummary.tsx:76 e quoteConsolidationHelpers.ts:44"
+   ],
+   "doc": "Integration tests for QuoteBuilderPage — pricing, consolidação e resolução de cor. QA-02: este arquivo antes reimplementava a lógica de produção (calculateItemTotal, formatUnitPrice, resolveColorHex, validateQuoteItems) e testava as próprias cópias. Agora importa os módulos reais de `src/`.",
    "calc_fns": [
     {
-     "name": "calculateItemTotal",
-     "params": "item: QuoteItem",
-     "body": "return item.quantity * item.unit_price;"
-    },
-    {
-     "name": "calculateQuoteSubtotal",
+     "name": "subtotalDe",
      "params": "items: QuoteItem[]",
-     "body": "return items.reduce((sum, item) => sum + calculateItemTotal(item), 0);"
-    },
-    {
-     "name": "generateItemId",
-     "params": "",
-     "body": "return `item-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;"
-    },
-    {
-     "name": "validateQuoteItems",
-     "params": "items: QuoteItem[]",
-     "body": "valid: boolean; errors: string[]"
+     "body": "items.reduce((acc, item) => acc + item.quantity * item.unit_price, 0);"
     }
    ],
    "tests": [
-    "QuoteBuilder — Item Calculations",
-    "calculates single item total",
-    "calculates quote subtotal",
-    "handles empty items list",
-    "handles zero quantity",
-    "QuoteBuilder — Price Formatting",
-    "formats with 4 decimal places",
-    "QuoteBuilder — Item ID Generation",
-    "generates unique IDs",
+    "QuoteBuilder — Subtotal",
+    "soma quantidade x preço unitário de todos os itens",
+    "lista vazia soma zero",
+    "quantidade zero zera o item",
+    "QuoteBuilder — consolidação real de itens",
+    "agrupa o mesmo SKU somando quantidade e valor",
+    "QuoteBuilder — formatação de preço real",
+    "formatUnitPrice usa o formato pt-BR com sufixo /un",
+    "formatCurrency formata em reais",
     "QuoteBuilder — Color Resolution",
     "resolves known color names",
     "returns default for null/undefined",
-    "returns default for unknown colors",
-    "QuoteBuilder — Validation",
-    "validates valid items",
-    "rejects empty items list",
-    "rejects zero quantity",
-    "rejects negative price",
-    "rejects missing product name",
-    "reports multiple errors"
+    "returns default for unknown colors"
    ]
   },
   "tests/pages/RLSAuditPage.summary.test.ts": {
@@ -311527,10 +311458,46 @@
   }
  },
  "git": {
-  "sha": "cda411dc44084eac1f90e18b0c492258c537073b",
+  "sha": "d389a5f04b464b7b6f6f389083d20c0e0e0ca667",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d389a5f",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)",
+    "files": [
+     "src/hooks/useVariantStock.ts",
+     "tests/components/intelligence/commercial-intelligence.test.ts",
+     "tests/components/pages/PageUtilities.test.ts",
+     "tests/hooks/useDiscountApproval.test.ts",
+     "tests/hooks/useProducts.test.ts",
+     "tests/lib/telemetry-logic.test.ts",
+     "tests/pages/QuoteBuilder.test.ts",
+     "tests/stock-module.test.tsx",
+     "tests/stock-performance.test.ts"
+    ]
+   },
+   {
+    "sha": "f649cdd",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)",
+    "files": [
+     "docs/RECUPERACAO/veredito-branches-sem-pr-2026-12-23.md"
+    ]
+   },
+   {
+    "sha": "e6bed20",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/SINCRONIZACAO-2026-12-23.md",
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "cda411d",
     "date": "2026-12-23",
@@ -311833,41 +311800,6 @@
      "docs/RECUPERACAO/README.md",
      "docs/RECUPERACAO/testes-pr119.md"
     ]
-   },
-   {
-    "sha": "d344ea5",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(crm): remove o adaptador legado do Bitrix do front (F0 da substituição) (#1161)",
-    "files": [
-     "docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md",
-     "src/hooks/useCrmCompanies.ts",
-     "src/types/crm.ts",
-     "tests/lib/client-export.test.ts"
-    ]
-   },
-   {
-    "sha": "cb311af",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)",
-    "files": [
-     "docs/RECUPERACAO/README.md",
-     "supabase/functions/crm-db-bridge/index.ts",
-     "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
-     "supabase/functions/crm-db-bridge/search-query.test.ts",
-     "supabase/functions/crm-db-bridge/search-query.ts",
-     "tests/security/privileged-client-data-guards.test.ts"
-    ]
-   },
-   {
-    "sha": "927c6c8",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)",
-    "files": [
-     "docs/RECUPERACAO/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -311877,10 +311809,6 @@
    ],
    [
     "scripts/automation.config.json",
-    3
-   ],
-   [
-    "docs/RECUPERACAO/README.md",
     3
    ],
    [
@@ -311900,55 +311828,59 @@
     2
    ],
    [
+    "src/hooks/useVariantStock.ts",
+    1
+   ],
+   [
+    "tests/components/intelligence/commercial-intelligence.test.ts",
+    1
+   ],
+   [
+    "tests/components/pages/PageUtilities.test.ts",
+    1
+   ],
+   [
+    "tests/hooks/useDiscountApproval.test.ts",
+    1
+   ],
+   [
+    "tests/hooks/useProducts.test.ts",
+    1
+   ],
+   [
+    "tests/lib/telemetry-logic.test.ts",
+    1
+   ],
+   [
+    "tests/pages/QuoteBuilder.test.ts",
+    1
+   ],
+   [
+    "tests/stock-module.test.tsx",
+    1
+   ],
+   [
+    "tests/stock-performance.test.ts",
+    1
+   ],
+   [
+    "docs/RECUPERACAO/veredito-branches-sem-pr-2026-12-23.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/SINCRONIZACAO-2026-12-23.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    1
+   ],
+   [
     "supabase/functions/collections-watcher/index.ts",
     1
    ],
    [
     "supabase/functions/favorites-watcher/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/favorites-watcher/price-drop-core.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/favorites-watcher/price-drop-core.ts",
-    1
-   ],
-   [
-    "docs/pendencias/FE-151-relatorios-agendados-bloqueio-de-envio.md",
-    1
-   ],
-   [
-    "docs/pendencias/EDG-29-aprovacao-publica-descarta-a-observacao-do-cli.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/README.md",
-    1
-   ],
-   [
-    "docs/resgate-bd-docker/b9428d155e41.sql",
-    1
-   ],
-   [
-    "scripts/qa/simular-aprovacao-publica.py",
-    1
-   ],
-   [
-    "scripts/qa/simular-conversao-pedido-sicoob.py",
     1
    ]
   ]

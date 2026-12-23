@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cda411dc44` · branch `main` · 2026-12-23 04:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d389a5f04b` · branch `main` · 2026-12-23 06:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1426,7 +1426,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `aging` | compara | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/utils/price-freshness.ts` |
 | `status` | `alert_sent` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
-| `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +11 |
+| `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +12 |
 | `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +25 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuoteViewPage.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
@@ -6343,7 +6343,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9420 testes em 1100 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9408 testes em 1100 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6415,7 +6415,6 @@ _nenhum item encontrado_
 | `tests/components/admin/connections/NotificationWebhooksPanel.test.tsx` | 21 | NotificationWebhooksPanel: estados · carregando: mostra esqueleto, sem lista nem aviso de vazio · erro: mostra a mensagem e deixa tentar de novo · vazio: convida a cadastrar o primeiro destino … |
 | `tests/edge-functions/quote-price-attestation.test.ts` | 21 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita somente o preço vigente do produto e deriva custo conforme a regra do editor … |
 | `tests/hooks/useNotificationWebhooks.test.tsx` | 21 | colunas lidas · nunca pede a coluna legada  · useNotificationWebhooks · lê webhook_configs sem select * e do mais novo para o mais antigo … |
-| `tests/hooks/useProducts.test.ts` | 21 | findKnownHex · finds exact match · is case insensitive · handles accents (NFD normalization) … |
 | `tests/hooks/useTechniquePricing.test.ts` | 21 | filterMatchingTables · filters by table_code match · filters by fullcode match · filters case-insensitively … |
 | `tests/scripts/check-smoke-tags.test.ts` | 21 | check-smoke-tags — teste FORA de describe @smoke precisa ser acusado · solto · geral · @smoke ok … |
 | `supabase/functions/_shared/credentials.test.ts` | 20 | resolveCredential: integration_credentials preenchida → has_value=true, source= · resolveCredential: linha ausente + env canônica presente → source= · resolveCredential: alias legado (EXTERNAL_SUPABASE_URL) → resolve com source= · resolveCredential: nada configurado → source= … |
@@ -6425,7 +6424,6 @@ _nenhum item encontrado_
 | `tests/lib/navigation-dirty-registry.test.ts` | 20 | registro de trabalho não salvo por rota · rota que nao declarou nada continua sem estado — a regra antiga vale · tela limpa declara que nao ha o que perder · tela com trabalho pendente declara sujo … |
 | `tests/lib/private-storage.test.ts` | 20 | resolvePrivateStorageUrlSafe e cache de assinaturas · devolve null em vez de rejeitar quando o objeto nao pode ser assinado · nao derruba as imagens validas do mesmo lote · compartilha a mesma requisicao entre resolucoes simultaneas do mesmo objeto … |
 | `tests/lib/rbac-permissions.test.ts` | 20 | RBAC Permission Matrix · admin · has access to everything · manager … |
-| `tests/pages/QuoteBuilder.test.ts` | 20 | QuoteBuilder — Item Calculations · calculates single item total · calculates quote subtotal · handles empty items list … |
 | `tests/scripts/db-scripts-hardening.test.ts` | 20 | drift do ledger — nomes de arquivo · .sql fora do padrão vira pendência em vez de sumir · arquivo no padrão e alinhado ao ledger continua sem pendência · classificador do backlog de migrations — operações destrutivas … |
 | `tests/services/sicoob/userService.syncUserRole.test.ts` | 20 | syncUserRole — o papel da tela chega em user_roles · traduz  · traduz  · não regrava o papel técnico dev, que é preservado na limpeza … |
 | `tests/types/quote-types.test.ts` | 20 | QuoteHistoryEntry shape · has all required fields · allows nullable fields · metadata defaults to empty object … |
@@ -6468,6 +6466,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/injecao-prompt-cerca-e-template.test.ts` | 16 | o mecanismo: cadeia de .replace reexpande e interpreta $ · a cadeia deixa o nome de produto virar MARCADOR do template · uma passada não: o marcador injetado continua texto · a cadeia interpreta $ … |
 | `tests/edge-functions/injecao-prompt-escape-de-linha.test.ts` | 16 | o mecanismo: por que a função de bloco não serve para prompt de linha · escapePromptDataBlock DEIXA o dado externo forjar linhas · escapePromptField NÃO deixa: o valor continua uma linha só · as duas escapam os delimitadores de cerca, que é o outro vetor … |
 | `tests/hooks/useAIRecommendations.test.ts` | 16 | useAIRecommendations · returns recommendations on success · exposes isFallback when the backend returned the deterministic selection · keeps isFallback false when the provider answered normally … |
+| `tests/hooks/useProducts.test.ts` | 16 | findKnownHex · finds exact match · is case insensitive · handles accents (NFD normalization) … |
 | `tests/lib/validate.test.ts` | 16 | safeParseBody · parses valid JSON · returns null for empty body · returns null for invalid JSON … |
 | `tests/migrations/db12-rotacao-chave-evidencia.test.ts` | 16 | DB-12 — histórico de rotação · cria a tabela com FK para as chaves e origem auditável · nega tudo para anon/authenticated e concede SELECT só a service_role · DB-12 — rotação … |
 | `tests/unit/fuzzing.test.ts` | 16 | Fuzz Testing — productFormSchema · Campos de texto · rejeita string gigante no nome · preserva unicode e emojis no nome … |
@@ -6518,6 +6517,7 @@ _nenhum item encontrado_
 | `tests/lib/push-subscription.test.ts` | 13 | pushSubscriptions · reporta navegador sem suporte quando PushManager não existe · não inscreve quando a permissão foi negada · cria a inscrição e persiste com a chave natural (user_id, endpoint) … |
 | `tests/lib/tax-situation.test.ts` | 13 | parseTaxList · quebra por virgula, ponto e virgula e quebra de linha · descarta item vazio para a proposta nao ganhar virgula solta · remove repeticao sem diferenciar maiuscula de minuscula … |
 | `tests/pages/Auth.test.ts` | 13 | Auth - Login Schema Validation · rejects empty email · rejects invalid email · rejects short password … |
+| `tests/pages/QuoteBuilder.test.ts` | 13 | QuoteBuilder — Subtotal · soma quantidade x preço unitário de todos os itens · lista vazia soma zero · quantidade zero zera o item … |
 | `tests/rls/test_suites_runs.test.ts` | 13 | policies de test_suites_runs · RLS segue ligada · remove a policy antiga ALL/public sem WITH CHECK · cria uma única policy, de SELECT, para authenticated, com helper semântico … |
 | `tests/scripts/rules-checkers-detalhe.test.ts` | 13 | rules/checkers — detalhe por ocorrência · mantém as linhas com arquivo e tabela, não só o cabeçalho · corrigir uma violação e introduzir outra aparece como 1 novo + 1 resolvido · remove cor ANSI e limita o volume … |
 | `tests/security/catalogo-edges-com-rate-limit.test.ts` | 13 | rate-limiter compartilhado · tem um limitador nomeado para o catálogo externo · o teto do catálogo é por minuto e finito · a resposta 429 aceita cabeçalhos extras, para o CORS chegar ao navegador … |
@@ -7159,4 +7159,4 @@ _nenhum item encontrado_
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
-| … +612 linhas — lista completa em `context.json` | |
+| … +613 linhas — lista completa em `context.json` | |

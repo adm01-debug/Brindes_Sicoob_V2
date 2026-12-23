@@ -10285,7 +10285,7 @@
     "useProductVariantStock",
     "useVariantStock"
    ],
-   "linhas": 278,
+   "linhas": 283,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -10301,7 +10301,7 @@
    "usado_por_arquivos": [
     "src/components/inventory/StockDashboard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useVariantSupplierSources.ts",
@@ -10833,7 +10833,7 @@
     "src/pages/admin/AdminTelemetriaPage.tsx",
     "src/pages/admin/telemetry/exportHelpers.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/pages/admin/telemetry/useUsageEvents.ts",

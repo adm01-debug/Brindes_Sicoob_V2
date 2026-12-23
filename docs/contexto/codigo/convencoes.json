@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)",
+   "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)",
+   "chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)",
    "fix(fe061): semeia price_at_save para o alerta de queda de preco existir (#1189)",
-   "docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)",
-   "docs(fe061): ficha corrigida -- o alerta nunca disparava (#1190)",
-   "chore(docs): fichas EDG-29 e EDG-27 refletem o estado real (#1195)",
-   "chore(docs): fichas acompanham SIC-056, DB-26, PLC-35, QA-19 e QA-39 (#1186)"
+   "docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2619,7 +2619,7 @@
     "pages/quotes",
     "pages/sicoob"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -8563,7 +8563,7 @@
     "hooks",
     "utils"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -8590,7 +8590,7 @@
     "hooks",
     "hooks/quote"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {

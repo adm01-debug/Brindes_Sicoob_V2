@@ -3505,9 +3505,12 @@
   {
    "arquivo": "tests/components/intelligence/commercial-intelligence.test.ts",
    "tipo": "unit",
-   "linhas": 1006,
-   "testa": [],
-   "casos": 105
+   "linhas": 977,
+   "testa": [
+    "src/hooks/intelligence/intelligenceHelpers.ts",
+    "src/lib/format.ts"
+   ],
+   "casos": 106
   },
   {
    "arquivo": "tests/components/intelligence/market-intelligence-truth.test.tsx",
@@ -4067,8 +4070,10 @@
   {
    "arquivo": "tests/components/pages/PageUtilities.test.ts",
    "tipo": "unit",
-   "linhas": 124,
-   "testa": [],
+   "linhas": 118,
+   "testa": [
+    "src/lib/format.ts"
+   ],
    "casos": 12
   },
   {
@@ -6643,8 +6648,10 @@
   {
    "arquivo": "tests/hooks/useDiscountApproval.test.ts",
    "tipo": "unit",
-   "linhas": 531,
-   "testa": [],
+   "linhas": 529,
+   "testa": [
+    "src/lib/format.ts"
+   ],
    "casos": 55
   },
   {
@@ -7142,11 +7149,13 @@
   {
    "arquivo": "tests/hooks/useProducts.test.ts",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 78,
    "testa": [
-    "src/hooks/useProducts.ts"
+    "src/hooks/useProducts.ts",
+    "src/utils/product-colors.ts",
+    "src/utils/product-mapper.ts"
    ],
-   "casos": 17
+   "casos": 13
   },
   {
    "arquivo": "tests/hooks/useProductsByCategory.test.tsx",
@@ -8864,8 +8873,10 @@
   {
    "arquivo": "tests/lib/telemetry-logic.test.ts",
    "tipo": "unit",
-   "linhas": 708,
-   "testa": [],
+   "linhas": 705,
+   "testa": [
+    "src/pages/admin/telemetry/useTelemetryData.ts"
+   ],
    "casos": 77
   },
   {
@@ -9615,11 +9626,14 @@
   {
    "arquivo": "tests/pages/QuoteBuilder.test.ts",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 87,
    "testa": [
-    "src/hooks/useProducts.ts"
+    "src/components/quotes/quoteConsolidationHelpers.ts",
+    "src/hooks/useProducts.ts",
+    "src/lib/format.ts",
+    "src/types/quote.ts"
    ],
-   "casos": 15
+   "casos": 9
   },
   {
    "arquivo": "tests/pages/quotes-list-filtros-na-url.test.tsx",
@@ -11287,8 +11301,9 @@
   {
    "arquivo": "tests/stock-module.test.tsx",
    "tipo": "unit",
-   "linhas": 605,
+   "linhas": 600,
    "testa": [
+    "src/hooks/stock/stockFetcher.ts",
     "src/types/stock.ts"
    ],
    "casos": 69
@@ -11296,10 +11311,11 @@
   {
    "arquivo": "tests/stock-performance.test.ts",
    "tipo": "unit",
-   "linhas": 738,
+   "linhas": 702,
    "testa": [
     "src/hooks/stock/stockAlerts.ts",
     "src/hooks/stock/stockFetcher.ts",
+    "src/hooks/useVariantStock.ts",
     "src/types/stock.ts"
    ],
    "casos": 71
@@ -12030,7 +12046,7 @@
   "src/components/quotes/QuotesViewSwitcher.tsx": 1,
   "src/components/quotes/ReopenExpiredQuoteButton.tsx": 1,
   "src/components/quotes/ReorderCatalogValidityBanner.tsx": 1,
-  "src/components/quotes/quoteConsolidationHelpers.ts": 2,
+  "src/components/quotes/quoteConsolidationHelpers.ts": 3,
   "src/components/replenishments/ReplenishmentCards.tsx": 1,
   "src/components/replenishments/ReplenishmentToolbar.tsx": 1,
   "src/components/reports/ScheduledReportsManager.tsx": 1,
@@ -12116,6 +12132,7 @@
   "src/hooks/index.ts": 2,
   "src/hooks/infrastructure/useSecurityLevels.ts": 1,
   "src/hooks/infrastructure/useServiceLevels.ts": 1,
+  "src/hooks/intelligence/intelligenceHelpers.ts": 1,
   "src/hooks/orders/extensions/index.ts": 1,
   "src/hooks/orders/extensions/useOrderInvoices.ts": 1,
   "src/hooks/orders/extensions/useOrderLogisticsTracking.ts": 1,
@@ -12146,7 +12163,7 @@
   "src/hooks/simulator/useUndoRedo.ts": 1,
   "src/hooks/simulator/useWizardPricing.ts": 1,
   "src/hooks/stock/stockAlerts.ts": 1,
-  "src/hooks/stock/stockFetcher.ts": 1,
+  "src/hooks/stock/stockFetcher.ts": 2,
   "src/hooks/tecnicas/useTecnicasList.ts": 2,
   "src/hooks/use2FA.ts": 1,
   "src/hooks/useAIRecommendations.ts": 3,
@@ -12274,6 +12291,7 @@
   "src/hooks/useTransactionalEmail.ts": 1,
   "src/hooks/useUnsavedChangesGuard.ts": 1,
   "src/hooks/useUrlState.ts": 1,
+  "src/hooks/useVariantStock.ts": 1,
   "src/hooks/useVideoVariantLinks.ts": 1,
   "src/hooks/useVoiceAgent.ts": 2,
   "src/hooks/useWebAuthn.ts": 1,
@@ -12328,7 +12346,7 @@
   "src/lib/external-db/tables.ts": 1,
   "src/lib/external-rpc.ts": 5,
   "src/lib/feature-flags.ts": 1,
-  "src/lib/format.ts": 3,
+  "src/lib/format.ts": 7,
   "src/lib/freight-estimate.ts": 4,
   "src/lib/image-converter.ts": 2,
   "src/lib/kit-builder/custom-kit-payload.ts": 2,
@@ -12449,6 +12467,7 @@
   "src/pages/admin/sicoob/tabs/ApprovalPolicyTab.tsx": 1,
   "src/pages/admin/sicoob/tabs/BudgetsTab.tsx": 1,
   "src/pages/admin/telemetry/useOptimizationRuns.ts": 1,
+  "src/pages/admin/telemetry/useTelemetryData.ts": 1,
   "src/pages/admin/telemetry/useUsageEvents.ts": 1,
   "src/pages/filters/filters-page-helpers.ts": 1,
   "src/pages/kit-builder/kitQuoteRequest.ts": 1,
@@ -12517,6 +12536,7 @@
   "src/types/domain/simulator-wizard.ts": 1,
   "src/types/orders.ts": 4,
   "src/types/product-catalog.ts": 7,
+  "src/types/quote.ts": 1,
   "src/types/sicoob/orders.ts": 4,
   "src/types/stock.ts": 4,
   "src/types/tecnica-unificada.ts": 1,
@@ -12531,8 +12551,8 @@
   "src/utils/masks.ts": 2,
   "src/utils/orderExportUtils.ts": 1,
   "src/utils/price-freshness.ts": 7,
-  "src/utils/product-colors.ts": 1,
-  "src/utils/product-mapper.ts": 5,
+  "src/utils/product-colors.ts": 2,
+  "src/utils/product-mapper.ts": 6,
   "src/utils/product-sorting.ts": 1,
   "src/utils/quote-calculations.ts": 1,
   "src/utils/sicoob/orderFinancials.ts": 1,
@@ -12944,7 +12964,6 @@
    "src/hooks/useTechniqueRecommendations.ts",
    "src/hooks/useTecnicasUnificadas.ts",
    "src/hooks/useUndoStack.ts",
-   "src/hooks/useVariantStock.ts",
    "src/hooks/useVariantSupplierSources.ts",
    "src/hooks/useVoiceCommandHistory.ts",
    "src/hooks/useWorkflowPersistence.ts",
@@ -12961,7 +12980,6 @@
    "src/pages/admin/telemetry/useQaBlockMonitor.ts",
    "src/pages/admin/telemetry/useRegressionGuardrail.ts",
    "src/pages/admin/telemetry/useResolveProductsSelectComparison.ts",
-   "src/pages/admin/telemetry/useTelemetryData.ts",
    "src/pages/advanced-price-search/useAdvancedPriceSearch.ts",
    "src/pages/collections/useCollectionsPageState.ts",
    "src/pages/filters/useFiltersPageState.ts",

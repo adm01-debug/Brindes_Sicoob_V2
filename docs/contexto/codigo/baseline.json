@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cda411dc44084eac1f90e18b0c492258c537073b",
+  "commit": "d389a5f04b464b7b6f6f389083d20c0e0e0ca667",
   "branch": "main",
-  "data_commit": "2026-12-23T01:41:15-03:00",
+  "data_commit": "2026-12-23T03:09:03-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d389a5f",
+    "data": "2026-12-23",
+    "assunto": "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)"
+   },
+   {
+    "sha": "f649cdd",
+    "data": "2026-12-23",
+    "assunto": "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)"
+   },
+   {
+    "sha": "e6bed20",
+    "data": "2026-12-23",
+    "assunto": "chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)"
+   },
    {
     "sha": "cda411d",
     "data": "2026-12-23",
@@ -116,24 +131,9 @@
     "sha": "916e38c",
     "data": "2026-12-22",
     "assunto": "fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)"
-   },
-   {
-    "sha": "2549e1c",
-    "data": "2026-12-22",
-    "assunto": "fix(rls): policy deny-all nos backups _backup_bitrix_*_20261221 (#1157)"
-   },
-   {
-    "sha": "f129827",
-    "data": "2026-12-22",
-    "assunto": "test(qa): resgata o simulador de search_analytics da PR #119 (#1160)"
-   },
-   {
-    "sha": "2a62344",
-    "data": "2026-12-22",
-    "assunto": "fix(ci): check de deriva do schema cai para o pooler quando o host direto so tem IPv6 (#1159)"
    }
   ],
-  "arquivos_mudados_7d": 400,
+  "arquivos_mudados_7d": 410,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 92
+    "mudancas": 91
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 35
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 35
+    "mudancas": 33
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/RECUPERACAO/README.md",
@@ -230,15 +230,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/QuoteViewPage.tsx",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6212,
+  "arquivos_total": 6214,
   "arquivos_codigo": 3849,
-  "linhas_codigo": 593277,
+  "linhas_codigo": 593056,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 1339,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1026
+  "docs_md": 1028
  },
  "por_pasta": {
   "docs/execucao": {
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 355,
-   "linhas": 54101
+   "linhas": 54106
   },
   "src/integrations": {
    "arquivos": 3,
@@ -940,7 +940,7 @@
   },
   "tests/components": {
    "arquivos": 266,
-   "linhas": 39615
+   "linhas": 39580
   },
   "tests/constants": {
    "arquivos": 1,
@@ -988,7 +988,7 @@
   },
   "tests/hooks": {
    "arquivos": 215,
-   "linhas": 23504
+   "linhas": 23452
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1000,7 +1000,7 @@
   },
   "tests/lib": {
    "arquivos": 133,
-   "linhas": 13295
+   "linhas": 13292
   },
   "tests/load": {
    "arquivos": 1,
@@ -1020,7 +1020,7 @@
   },
   "tests/pages": {
    "arquivos": 62,
-   "linhas": 6320
+   "linhas": 6225
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1096,11 +1096,11 @@
   },
   "tests/stock-module.test.tsx": {
    "arquivos": 1,
-   "linhas": 605
+   "linhas": 600
   },
   "tests/stock-performance.test.ts": {
    "arquivos": 1,
-   "linhas": 738
+   "linhas": 702
   },
   "tests/stock-types.test.ts": {
    "arquivos": 1,
@@ -1242,7 +1242,7 @@
   }
  ],
  "qualidade": {
-  "any": 492,
+  "any": 491,
   "console_log": 539,
   "ts_ignore": 6,
   "eslint_disable": 4,
