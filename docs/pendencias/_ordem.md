@@ -509,7 +509,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
 | 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
-| 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
+| 506 | ADM-53 | P3 | RESOLVIDA | `magic_up_comments`/`magic_up_reactions`/`magic_up_public_shares` com RLS, `MagicUpFeedbackPanel`+`MagicUpShareButton` montados em MagicUpResultPanel.tsx:234,237, 434 testes passando |
 | 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
 | 508 | ADM-56 | P3 | PARCIAL | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | STUB/MOCK | Migrations-esqueleto de dez/2025 (10 tabelas placeholder) |
