@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2516,
- "arestas": 10390,
+ "arestas": 10391,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -336,10 +336,10 @@
   "src/components/effects/index.ts",
   "src/components/filters/FilterSection.tsx",
   "src/components/filters/index.ts",
-  "src/components/layout/PageHeader.tsx",
   "src/components/layout/index.ts",
   "src/components/loading/index.ts",
   "src/components/mobile/index.ts",
+  "src/components/navigation/Breadcrumbs.tsx",
   "src/components/navigation/DynamicBreadcrumbs.tsx",
   "src/components/navigation/FlowProgressBar.tsx",
   "src/components/novelties/NoveltiesSection.tsx",
@@ -422,8 +422,13 @@
   },
   {
    "modulo": "pages/admin",
-   "depende_de": 31,
+   "depende_de": 32,
    "importado_por": 3
+  },
+  {
+   "modulo": "components/layout",
+   "depende_de": 31,
+   "importado_por": 2
   },
   {
    "modulo": "utils",
@@ -434,11 +439,6 @@
    "modulo": "components/admin",
    "depende_de": 26,
    "importado_por": 6
-  },
-  {
-   "modulo": "components/layout",
-   "depende_de": 31,
-   "importado_por": 1
   },
   {
    "modulo": "components/products",

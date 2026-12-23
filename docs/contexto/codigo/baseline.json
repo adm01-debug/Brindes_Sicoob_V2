@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95436d486decde09ec2c4a119d4fb619c5110a88",
+  "commit": "ed8bc4f19dd1f4c504c7c3c835a878cc481f4328",
   "branch": "main",
-  "data_commit": "2026-12-23T11:43:13-03:00",
+  "data_commit": "2026-12-23T18:39:48Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ed8bc4f",
+    "data": "2026-12-23",
+    "assunto": "feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)"
+   },
+   {
+    "sha": "03f29a2",
+    "data": "2026-12-23",
+    "assunto": "fix(sicoob): recompra herda arte aprovada so se a especificacao nao mudou (#1196)"
+   },
+   {
+    "sha": "2a57d32",
+    "data": "2026-12-23",
+    "assunto": "fix(test): telemetria deixa de falhar na virada do bucket (#1217)"
+   },
+   {
+    "sha": "3254c27",
+    "data": "2026-12-23",
+    "assunto": "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)"
+   },
    {
     "sha": "95436d4",
     "data": "2026-12-23",
@@ -111,33 +131,13 @@
     "sha": "f649cdd",
     "data": "2026-12-23",
     "assunto": "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)"
-   },
-   {
-    "sha": "e6bed20",
-    "data": "2026-12-23",
-    "assunto": "chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)"
-   },
-   {
-    "sha": "cda411d",
-    "data": "2026-12-23",
-    "assunto": "fix(fe061): semeia price_at_save para o alerta de queda de preco existir (#1189)"
-   },
-   {
-    "sha": "9e014a8",
-    "data": "2026-12-23",
-    "assunto": "docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)"
-   },
-   {
-    "sha": "d614588",
-    "data": "2026-12-23",
-    "assunto": "docs(fe061): ficha corrigida -- o alerta nunca disparava (#1190)"
    }
   ],
-  "arquivos_mudados_7d": 451,
+  "arquivos_mudados_7d": 459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 362
+    "mudancas": 361
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 105
+    "mudancas": 106
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 103
+    "mudancas": 104
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/sicoob",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 31
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 23
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 24
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 23
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 22
    },
    {
     "arquivo": "package.json",
@@ -222,20 +222,20 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/pages/QuoteViewPage.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/QuoteViewPage.tsx",
-    "mudancas": 11
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/RECUPERACAO/README.md",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 9
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "package-lock.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6231,
-  "arquivos_codigo": 3859,
-  "linhas_codigo": 593947,
+  "arquivos_total": 6234,
+  "arquivos_codigo": 3861,
+  "linhas_codigo": 594318,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 445,
   "edge_functions": 113,
   "tabelas": 321,
-  "migrations": 753,
+  "migrations": 754,
   "cron_jobs": 58,
-  "testes": 1344,
+  "testes": 1346,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1035
@@ -739,8 +739,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 59,
-   "linhas": 13355
+   "arquivos": 60,
+   "linhas": 13535
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1206,
-   "linhas": 183433
+   "linhas": 183425
   },
   "src/constants": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 222,
-   "linhas": 59934
+   "linhas": 59933
   },
   "src/routes": {
    "arquivos": 9,
@@ -899,8 +899,8 @@
    "linhas": 4842
   },
   "supabase/functions": {
-   "arquivos": 274,
-   "linhas": 45424
+   "arquivos": 275,
+   "linhas": 45612
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1000,7 +1000,7 @@
   },
   "tests/lib": {
    "arquivos": 133,
-   "linhas": 13174
+   "linhas": 13186
   },
   "tests/load": {
    "arquivos": 1,
@@ -1505,7 +1505,7 @@
    "src/components/common/StatusTimeline.tsx",
    "src/components/effects/SkeletonTransition.tsx",
    "src/components/filters/FilterSection.tsx",
-   "src/components/layout/PageHeader.tsx",
+   "src/components/navigation/Breadcrumbs.tsx",
    "src/components/navigation/DynamicBreadcrumbs.tsx",
    "src/components/navigation/FlowProgressBar.tsx",
    "src/components/novelties/NoveltiesSection.tsx",

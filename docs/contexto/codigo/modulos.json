@@ -3267,7 +3267,7 @@
    "modulo": "components/layout",
    "arquivos": 20,
    "testes": 0,
-   "linhas": 3653,
+   "linhas": 3643,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3288,7 +3288,6 @@
     "useAuthAAL",
     "useAutoSave",
     "useAvailableCatalogSizes",
-    "useBreadcrumbs",
     "useBridgeMetrics",
     "useBridgeStatusBanner",
     "useBulkSelection",
@@ -3908,6 +3907,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "pages/admin",
     "pages/sicoob"
    ],
    "depende_de_modulos": [
@@ -5844,7 +5844,7 @@
    "modulo": "components/products",
    "arquivos": 91,
    "testes": 2,
-   "linhas": 11363,
+   "linhas": 11365,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13981,7 +13981,7 @@
    "modulo": "pages/admin",
    "arquivos": 83,
    "testes": 4,
-   "linhas": 20864,
+   "linhas": 20863,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -14667,6 +14667,7 @@
     "components/common",
     "components/goals",
     "components/intelligence",
+    "components/layout",
     "components/quotes",
     "components/security",
     "components/seo",

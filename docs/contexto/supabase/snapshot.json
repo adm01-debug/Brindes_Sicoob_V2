@@ -73488,11 +73488,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-recompra-arte-aprovada.py",
+              "hits": 1
+            },
+            {
               "file": "scripts/qa/simular-recompra-sicoob.py",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],

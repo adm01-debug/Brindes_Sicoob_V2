@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95436d486d` · branch `main` · 2026-12-23 17:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed8bc4f19d` · branch `main` · 2026-12-23 21:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -411,6 +411,7 @@
 | coluna | coluna `seller_name` usada no código não existe no schema de `orders` |  |
 | coluna | coluna `category_id` usada no código não existe no schema de `product_categories` |  |
 | coluna | coluna `product_id` usada no código não existe no schema de `product_categories` |  |
+| coluna | coluna `file_sha256` usada no código não existe no schema de `art_file_attachments` |  |
 | coluna | coluna `id` usada no código não existe no schema de `categories` |  |
 | coluna | coluna `level` usada no código não existe no schema de `categories` |  |
 | coluna | coluna `name` usada no código não existe no schema de `categories` |  |

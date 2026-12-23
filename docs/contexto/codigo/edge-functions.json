@@ -3638,12 +3638,13 @@
    "nome": "sicoob-reorder",
    "entrada": "supabase/functions/sicoob-reorder/index.ts",
    "arquivos": 3,
-   "linhas": 646,
+   "linhas": 781,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
    "tabelas": [
+    "art_file_attachments",
     "quote_item_personalizations",
     "quote_items",
     "quotes",
@@ -3675,7 +3676,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "sicoob-seed",

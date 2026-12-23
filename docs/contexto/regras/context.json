@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95436d486decde09ec2c4a119d4fb619c5110a88",
+  "sha": "ed8bc4f19dd1f4c504c7c3c835a878cc481f4328",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 17:18 UTC",
-  "files_total": 6234,
-  "code_files": 4674,
-  "code_lines": 678075
+  "generated_at": "2026-12-23 21:56 UTC",
+  "files_total": 6237,
+  "code_files": 4677,
+  "code_lines": 678621
  },
  "version": "1.3.2",
- "facts_hash": "47635203557c0d44",
+ "facts_hash": "1f5b0e12569c98c2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,11 +422,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1856,
+   ".ts": 1857,
    ".tsx": 1709,
-   ".sql": 867,
+   ".sql": 868,
    ".mjs": 190,
-   ".py": 87,
+   ".py": 88,
    ".cjs": 10,
    ".js": 6
   },
@@ -46742,6 +46742,40 @@
      "sicoob_orders"
     ]
    },
+   "carry_reorder_approved_art": {
+    "args": "p_quote_id uuid, p_quote_item_id uuid, p_current_spec jsonb DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_source_item_id uuid; v_approved public.art_file_attachments%ROWTYPE; v_current_spec jsonb; v_previous_spec jsonb; v_changed text[]; v_new_id uuid; BEGIN SELECT q.reorder_source_quote_id INTO v_source_item_id FROM public.quotes q WHERE q.id = p_quote_id; IF v_source_item_id IS NULL THEN RETURN NULL; END IF; SELECT qi2.id INTO v_source_item_id FROM public.quote_items qi2 WHERE qi2.quote_id = v_source_item_id AND qi2.sort_order = (SELECT qi.sort_order FROM public.quote_items qi WHERE qi.id = p_quote_item_id); IF v_source_item_id IS NULL THEN RETURN NULL; END IF; SELECT * INTO v_approved FROM public.art_file_attachments a WHERE a.quote_item_id = v_source_item_id AND a.status = 'approve …",
+    "raises": [],
+    "tables": [
+     "art_file_attachments",
+     "quote_item_personalizations",
+     "quote_items",
+     "quotes",
+     "v_approved",
+     "v_changed",
+     "v_new_id",
+     "v_source_item_id"
+    ]
+   },
+   "reorder_sicoob_quote_as_quote_with_art": {
+    "args": "p_quote_id uuid, p_items jsonb, p_idempotency_key text, p_actor_id uuid, p_request_hash text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_quote_id uuid; v_new_item record; BEGIN v_quote_id := public.reorder_sicoob_quote_as_quote( p_quote_id, p_items, p_idempotency_key, p_actor_id, p_request_hash ); IF EXISTS ( SELECT 1 FROM public.quote_history h WHERE h.quote_id = v_quote_id AND h.action = 'created' AND h.description = 'Recompra criada com nova consulta ao catálogo.' ) THEN FOR v_new_item IN SELECT qi.id, qi.sort_order FROM public.quote_items qi WHERE qi.quote_id = v_quote_id LOOP PERFORM public.carry_reorder_approved_art(v_quote_id, v_new_item.id, NULL); END LOOP; END IF; RETURN v_quote_id; END;",
+    "raises": [],
+    "tables": [
+     "quote_history",
+     "quote_items"
+    ]
+   },
    "apply_local_quote_approval_response_core_20261013": {
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
@@ -53397,6 +53431,7 @@
    "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
    "supabase/migrations/20261222210000_sic002_papel_central.sql",
+   "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -63482,6 +63517,38 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carry_reorder_approved_art",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carry_reorder_approved_art",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reorder_sicoob_quote_as_quote_with_art",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reorder_sicoob_quote_as_quote_with_art",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
    }
   ],
   "raises": [
@@ -64879,7 +64946,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 134
+    "deps_count": 135
    },
    {
     "path": "",
@@ -65103,7 +65170,7 @@
      "get_sicoob_access_state",
      "get_top_favorited_products"
     ],
-    "deps_count": 188
+    "deps_count": 189
    },
    {
     "path": "",
@@ -65150,7 +65217,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 266
+    "deps_count": 267
    },
    {
     "path": "",
@@ -65389,7 +65456,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 241
+    "deps_count": 242
    },
    {
     "path": "",
@@ -66656,7 +66723,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -70352,6 +70419,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "art_file_attachments",
      "quote_item_personalizations",
      "quote_items",
      "quotes",
@@ -75742,8 +75810,8 @@
   },
   {
    "module": "scripts",
-   "files": 206,
-   "lines": 47903,
+   "files": 207,
+   "lines": 48083,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75979,7 +76047,7 @@
   {
    "module": "src/components",
    "files": 1206,
-   "lines": 183433,
+   "lines": 183425,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76808,7 +76876,7 @@
   {
    "module": "src/pages",
    "files": 222,
-   "lines": 59934,
+   "lines": 59933,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77499,8 +77567,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 274,
-   "lines": 45424,
+   "files": 275,
+   "lines": 45612,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77508,6 +77576,7 @@
     "ai_insights_cache",
     "ai_usage_events",
     "ai_usage_logs",
+    "art_file_attachments",
     "bot_detection_log",
     "categories",
     "categories_tree_visual",
@@ -77770,8 +77839,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 753,
-   "lines": 74895,
+   "files": 754,
+   "lines": 75070,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77889,7 +77958,7 @@
   {
    "module": "tests",
    "files": 1069,
-   "lines": 126930,
+   "lines": 126942,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78196,7 +78265,8 @@
     "select": [
      "src/components/mockup/ArtFileUpload.tsx",
      "src/components/search/useGlobalSearch.ts",
-     "src/services/quoteItemArtVersionService.ts"
+     "src/services/quoteItemArtVersionService.ts",
+     "supabase/functions/sicoob-reorder/index.ts"
     ],
     "delete": [
      "src/components/mockup/ArtFileUpload.tsx"
@@ -81046,11 +81116,15 @@
     "updated_at"
    ],
    "art_file_attachments": [
+    "file_path",
+    "file_sha256",
     "id",
     "original_name",
     "quote_id",
     "quote_item_id",
-    "status"
+    "spec_snapshot",
+    "status",
+    "version_number"
    ],
    "audit_evidence": [
     "acceptance_criterion",
@@ -85277,6 +85351,10 @@
    {
     "table": "product_categories",
     "column": "product_id"
+   },
+   {
+    "table": "art_file_attachments",
+    "column": "file_sha256"
    },
    {
     "table": "categories",
@@ -93757,6 +93835,10 @@
    },
    {
     "file": "supabase/functions/sicoob-reorder/catalog.ts",
+    "msg": "O item ${quoteItemId} tem mais de uma arte aprovada e precisa ser revisado antes da recompra."
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.ts",
     "msg": "O preço de “${product.name}” venceu e precisa ser confirmado com o fornecedor."
    },
    {
@@ -97749,7 +97831,19 @@
    },
    {
     "file": "supabase/functions/sicoob-reorder/catalog.ts",
+    "text": "* A recompra já reconsulta preço, mínimo e estoque. Faltava a arte: sem isto a"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.ts",
     "text": "* Erro de regra comercial seguro para apresentar a quem iniciou a recompra. */"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.ts",
+    "text": "* SIC-080 — escolhe a arte que a recompra deve herdar."
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.ts",
+    "text": "em revisão no pedido original não pode ser apresentada como aprovada no novo"
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
@@ -126200,6 +126294,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/sicoob-reorder/index.ts",
+    "field": "status",
+    "value": "approved",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/sicoob-seed/index.ts",
     "field": "role",
     "value": "gerente_pa",
@@ -136166,6 +136266,38 @@
    {
     "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
     "name": "arquivo limpo devolve o parecer e envia hash, propósito e bearer"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: item sem arte aprovada nao herda nada"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: uma unica arte aprovada e herdada"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: duas artes aprovadas bloqueiam a recompra"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: especificacao identica nao aponta divergencia"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: tecnica diferente aponta divergencia"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: cor diferente aponta divergencia"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: especificacao ausente na reconsulta aponta todas as chaves"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/catalog.test.ts",
+    "name": "SIC-080: arte sem snapshot congelado compara contra vazio"
    },
    {
     "file": "supabase/functions/tests/external-fetch_test.ts",
@@ -190569,6 +190701,40 @@
      "sicoob_orders"
     ]
    },
+   "carry_reorder_approved_art": {
+    "args": "p_quote_id uuid, p_quote_item_id uuid, p_current_spec jsonb DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_source_item_id uuid; v_approved public.art_file_attachments%ROWTYPE; v_current_spec jsonb; v_previous_spec jsonb; v_changed text[]; v_new_id uuid; BEGIN SELECT q.reorder_source_quote_id INTO v_source_item_id FROM public.quotes q WHERE q.id = p_quote_id; IF v_source_item_id IS NULL THEN RETURN NULL; END IF; SELECT qi2.id INTO v_source_item_id FROM public.quote_items qi2 WHERE qi2.quote_id = v_source_item_id AND qi2.sort_order = (SELECT qi.sort_order FROM public.quote_items qi WHERE qi.id = p_quote_item_id); IF v_source_item_id IS NULL THEN RETURN NULL; END IF; SELECT * INTO v_approved FROM public.art_file_attachments a WHERE a.quote_item_id = v_source_item_id AND a.status = 'approve …",
+    "raises": [],
+    "tables": [
+     "art_file_attachments",
+     "quote_item_personalizations",
+     "quote_items",
+     "quotes",
+     "v_approved",
+     "v_changed",
+     "v_new_id",
+     "v_source_item_id"
+    ]
+   },
+   "reorder_sicoob_quote_as_quote_with_art": {
+    "args": "p_quote_id uuid, p_items jsonb, p_idempotency_key text, p_actor_id uuid, p_request_hash text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_quote_id uuid; v_new_item record; BEGIN v_quote_id := public.reorder_sicoob_quote_as_quote( p_quote_id, p_items, p_idempotency_key, p_actor_id, p_request_hash ); IF EXISTS ( SELECT 1 FROM public.quote_history h WHERE h.quote_id = v_quote_id AND h.action = 'created' AND h.description = 'Recompra criada com nova consulta ao catálogo.' ) THEN FOR v_new_item IN SELECT qi.id, qi.sort_order FROM public.quote_items qi WHERE qi.quote_id = v_quote_id LOOP PERFORM public.carry_reorder_approved_art(v_quote_id, v_new_item.id, NULL); END LOOP; END IF; RETURN v_quote_id; END;",
+    "raises": [],
+    "tables": [
+     "quote_history",
+     "quote_items"
+    ]
+   },
    "apply_local_quote_approval_response_core_20261013": {
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
@@ -194774,7 +194940,8 @@
       "escreve:src/hooks/usePasswordResetRequests.ts",
       "escreve:src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
       "escreve:tests/helpers/supabase-mock.ts",
-      "escreve:tests/scenarios/edge-aprovacao-publica.mjs"
+      "escreve:tests/scenarios/edge-aprovacao-publica.mjs",
+      "filtra:supabase/functions/sicoob-reorder/index.ts"
      ],
      "rejected": [
       "compara:src/components/admin/DiscountManagementPanel.tsx",
@@ -200713,6 +200880,7 @@
    "scripts/qa/simular-outbox-aprovacao.py",
    "scripts/qa/simular-plc35-alertas-operacionais.py",
    "scripts/qa/simular-reacoes-favoritos-rls.py",
+   "scripts/qa/simular-recompra-arte-aprovada.py",
    "scripts/qa/simular-recompra-sicoob.py",
    "scripts/qa/simular-relatorios-agendados-cron.py",
    "scripts/qa/simular-salvamento-orcamento-atomico.py",
@@ -201038,6 +201206,7 @@
    "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
    "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
+   "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -201162,6 +201331,7 @@
    "can_view_connections",
    "can_view_telemetry",
    "capture_sicoob_order_approval_policy",
+   "carry_reorder_approved_art",
    "central_visao_consolidada",
    "checar_rotacao_chave_evidencia",
    "check_ai_quota",
@@ -201439,6 +201609,7 @@
    "reorder_sicoob_order_as_quote",
    "reorder_sicoob_order_as_quote_legacy_20260927",
    "reorder_sicoob_quote_as_quote",
+   "reorder_sicoob_quote_as_quote_with_art",
    "repair_ownership_orphans",
    "request_discount_approval_atomic",
    "request_sicoob_order_approval",
@@ -211368,6 +211539,38 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "carry_reorder_approved_art",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "carry_reorder_approved_art",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reorder_sicoob_quote_as_quote_with_art",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reorder_sicoob_quote_as_quote_with_art",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
    }
   ],
   "guards": [
@@ -214212,6 +214415,11 @@
    {
     "kind": "coluna",
     "msg": "coluna `product_id` usada no código não existe no schema de `product_categories`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `file_sha256` usada no código não existe no schema de `art_file_attachments`",
     "where": []
    },
    {
@@ -222161,6 +222369,17 @@
    "side_effects": [
     "notify_hardening_regression"
    ]
+  },
+  "scripts/qa/simular-recompra-arte-aprovada.py": {
+   "path": "scripts/qa/simular-recompra-arte-aprovada.py",
+   "lines": 180,
+   "exports": [
+    "def command",
+    "def sql",
+    "def scalar"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "uses_service_role": true
   },
   "scripts/qa/simular-recompra-sicoob.py": {
    "path": "scripts/qa/simular-recompra-sicoob.py",
@@ -236229,7 +236448,7 @@
   },
   "src/components/layout/PageHeader.tsx": {
    "path": "src/components/layout/PageHeader.tsx",
-   "lines": 78,
+   "lines": 68,
    "exports": [
     "function PageHeader",
     "function PageHeaderCompact"
@@ -239346,7 +239565,7 @@
   },
   "src/components/products/ProductCard.tsx": {
    "path": "src/components/products/ProductCard.tsx",
-   "lines": 354,
+   "lines": 356,
    "exports": [
     "interface ProductCardProps",
     "const ProductCard"
@@ -267308,7 +267527,7 @@
   },
   "src/pages/admin/AdminTestSuitesPage.tsx": {
    "path": "src/pages/admin/AdminTestSuitesPage.tsx",
-   "lines": 331,
+   "lines": 330,
    "exports": [
     "function AdminTestSuitesPage"
    ],
@@ -286697,18 +286916,36 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/sicoob-reorder/catalog.test.ts": {
+   "path": "supabase/functions/sicoob-reorder/catalog.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "SIC-080: item sem arte aprovada nao herda nada",
+    "SIC-080: uma unica arte aprovada e herdada",
+    "SIC-080: duas artes aprovadas bloqueiam a recompra",
+    "SIC-080: especificacao identica nao aponta divergencia",
+    "SIC-080: tecnica diferente aponta divergencia",
+    "SIC-080: cor diferente aponta divergencia",
+    "SIC-080: especificacao ausente na reconsulta aponta todas as chaves",
+    "SIC-080: arte sem snapshot congelado compara contra vazio"
+   ]
+  },
   "supabase/functions/sicoob-reorder/catalog.ts": {
    "path": "supabase/functions/sicoob-reorder/catalog.ts",
-   "lines": 250,
+   "lines": 305,
    "exports": [
     "interface SourceItem",
+    "interface SourceArtVersion",
     "interface ReorderPersonalizationRequest",
     "class ReorderValidationError",
     "interface VerifiedReorderItem",
     "function personalizationRequestsFromSnapshot",
     "interface CatalogProduct",
     "interface CatalogVariant",
-    "function buildVerifiedReorderItems"
+    "function buildVerifiedReorderItems",
+    "function selectApprovedSourceArt",
+    "function artSpecDivergence"
    ],
    "errors": [
     "A ${field} da personalização histórica é inválida.",
@@ -286723,6 +286960,7 @@
     "A variante de “${product.name}” não está mais disponível.",
     "Estoque insuficiente para “${demand.name}”.",
     "O estoque de “${product.name}” está inválido.",
+    "O item ${quoteItemId} tem mais de uma arte aprovada e precisa ser revisado antes da recompra.",
     "O preço de “${product.name}” venceu e precisa ser confirmado com o fornecedor.",
     "O preço histórico de “${product.name}” está inválido.",
     "O produto “${product.name}” está indisponível no catálogo.",
@@ -286730,7 +286968,10 @@
     "O produto “${source.product_name}” não está mais disponível no catálogo."
    ],
    "rule_comments": [
-    "* Erro de regra comercial seguro para apresentar a quem iniciou a recompra. */"
+    "* A recompra já reconsulta preço, mínimo e estoque. Faltava a arte: sem isto a",
+    "* Erro de regra comercial seguro para apresentar a quem iniciou a recompra. */",
+    "* SIC-080 — escolhe a arte que a recompra deve herdar.",
+    "em revisão no pedido original não pode ser apresentada como aprovada no novo"
    ],
    "calc_fns": [
     {
@@ -286760,7 +287001,7 @@
   },
   "supabase/functions/sicoob-reorder/index.ts": {
    "path": "supabase/functions/sicoob-reorder/index.ts",
-   "lines": 385,
+   "lines": 465,
    "tables": [
     {
      "table": "sicoob_orders",
@@ -286780,6 +287021,10 @@
     },
     {
      "table": "quote_item_personalizations",
+     "op": "select"
+    },
+    {
+     "table": "art_file_attachments",
      "op": "select"
     },
     {
@@ -286829,6 +287074,14 @@
      "quote_item_id",
      "technique_id",
      "width_cm"
+    ],
+    "art_file_attachments": [
+     "file_path",
+     "file_sha256",
+     "quote_item_id",
+     "spec_snapshot",
+     "status",
+     "version_number"
     ]
    },
    "rpc": [
@@ -286862,6 +287115,11 @@
      "field": "status",
      "value": "completed",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "filtra"
     }
    ],
    "side_effects": [
@@ -291880,6 +292138,11 @@
   "supabase/migrations/20261222210000_sic002_papel_central.sql": {
    "path": "supabase/migrations/20261222210000_sic002_papel_central.sql",
    "lines": 153
+  },
+  "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql": {
+   "path": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+   "lines": 175,
+   "uses_service_role": true
   },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -304739,7 +305002,7 @@
   },
   "tests/lib/telemetry-logic.test.ts": {
    "path": "tests/lib/telemetry-logic.test.ts",
-   "lines": 650,
+   "lines": 662,
    "is_test": true,
    "doc": "Pure logic tests for telemetry calculations Tests: time thresholds, severity classification, offender ranking, format helpers, CSV/PDF data preparation, bucket aggregation",
    "calc_fns": [
@@ -304750,6 +305013,8 @@
     }
    ],
    "temporal": [
+    "const now = instanteNoMeioDoBucket(5 * 60 * 1000);",
+    "const now = instanteNoMeioDoBucket(60 * 60 * 1000);",
     "expect(diff).toBeCloseTo(24 * 60 * 60 * 1000, -3);",
     "expect(diff).toBeCloseTo(6 * 60 * 60 * 1000, -3);",
     "expect(diff).toBeCloseTo(60 * 60 * 1000, -3);",
@@ -311858,10 +312123,57 @@
   }
  },
  "git": {
-  "sha": "95436d486decde09ec2c4a119d4fb619c5110a88",
+  "sha": "ed8bc4f19dd1f4c504c7c3c835a878cc481f4328",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ed8bc4f",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)",
+    "files": [
+     "src/components/layout/PageHeader.tsx",
+     "src/components/products/ProductCard.tsx",
+     "src/pages/admin/AdminTestSuitesPage.tsx"
+    ]
+   },
+   {
+    "sha": "03f29a2",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(sicoob): recompra herda arte aprovada so se a especificacao nao mudou (#1196)",
+    "files": [
+     ".github/workflows/sicoob-ci.yml",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/SIC-080-inten-o-de-recompra-persistida-com-res-duos-de-v.md",
+     "scripts/automation.config.json",
+     "scripts/qa/simular-recompra-arte-aprovada.py",
+     "supabase/functions/sicoob-reorder/catalog.test.ts",
+     "supabase/functions/sicoob-reorder/catalog.ts",
+     "supabase/functions/sicoob-reorder/index.ts",
+     "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+     "supabase/schema-baseline.sql"
+    ]
+   },
+   {
+    "sha": "2a57d32",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(test): telemetria deixa de falhar na virada do bucket (#1217)",
+    "files": [
+     "tests/lib/telemetry-logic.test.ts"
+    ]
+   },
+   {
+    "sha": "3254c27",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "95436d4",
     "date": "2026-12-23",
@@ -312151,46 +312463,13 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
      "docs/pendencias/EDG-29-aprovacao-publica-descarta-a-observacao-do-cli.md"
     ]
-   },
-   {
-    "sha": "ca36a58",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fichas acompanham SIC-056, DB-26, PLC-35, QA-19 e QA-39 (#1186)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "ce917dc",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(orcamento): SIC-056 expiracao automatica e trava de aprovacao vencida (#1182)",
-    "files": [
-     "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql"
-    ]
-   },
-   {
-    "sha": "d85f6a1",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)",
-    "files": [
-     "supabase/migrations/20261222210000_sic002_papel_central.sql"
-    ]
-   },
-   {
-    "sha": "b5f5bd3",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "tests/lib/telemetry-logic.test.ts",
+    4
+   ],
    [
     "docs/pendencias/_ordem.md",
     4
@@ -312204,8 +312483,8 @@
     3
    ],
    [
-    "tests/lib/telemetry-logic.test.ts",
-    3
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    2
    ],
    [
     "src/components/admin/telemetry/TelemetryCharts.tsx",
@@ -312220,55 +312499,51 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    2
-   ],
-   [
-    "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
+    "src/components/layout/PageHeader.tsx",
     1
    ],
    [
-    "docs/pendencias/PLA-T012-gates-honestos-e-obrigat-rios.md",
+    "src/components/products/ProductCard.tsx",
     1
    ],
    [
-    "docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md",
+    "src/pages/admin/AdminTestSuitesPage.tsx",
     1
    ],
    [
-    "docs/pendencias/PLB-27-ocorr-ncias-de-avaria-falta-e-troca-at-a-solu-o.md",
+    ".github/workflows/sicoob-ci.yml",
     1
    ],
    [
-    "src/components/orders/OrderDetailSheet.tsx",
+    "docs/pendencias/SIC-080-inten-o-de-recompra-persistida-com-res-duos-de-v.md",
     1
    ],
    [
-    "src/components/orders/OrderIncidentsPanel.tsx",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "src/services/sicoob/incidentService.ts",
+    "scripts/qa/simular-recompra-arte-aprovada.py",
     1
    ],
    [
-    "tests/services/sicoob/incidentService.transicoes.test.ts",
+    "supabase/functions/sicoob-reorder/catalog.test.ts",
     1
    ],
    [
-    "src/components/quotes/QuoteSingularApprovalActions.tsx",
+    "supabase/functions/sicoob-reorder/catalog.ts",
     1
    ],
    [
-    "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
+    "supabase/functions/sicoob-reorder/index.ts",
     1
    ],
    [
-    "src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx",
+    "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
     1
    ],
    [
-    "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "supabase/schema-baseline.sql",
     1
    ]
   ]

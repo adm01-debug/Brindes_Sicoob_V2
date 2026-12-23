@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3570)",
+   "TypeScript (3571)",
    "Markdown (1035)",
-   "SQL (867)",
+   "SQL (868)",
    "JSON (301)",
    "JavaScript (205)",
-   "Python (87)",
+   "Python (88)",
    "YAML (30)",
    "CSS (7)"
   ],
@@ -1040,6 +1040,7 @@
     "scripts/qa/simular-notification-preferences-auth.py",
     "scripts/qa/simular-plc35-alertas-operacionais.py",
     "scripts/qa/simular-politica-aprovacao-sicoob.py",
+    "scripts/qa/simular-recompra-arte-aprovada.py",
     "scripts/qa/simular-recompra-sicoob.py",
     "scripts/qa/simular-rls-cruzada-sicoob.py",
     "scripts/qa/simular-salvamento-orcamento-atomico.py",

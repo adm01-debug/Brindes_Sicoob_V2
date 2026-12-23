@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 21:57 UTC
+
+- **functions** alterado (1): `public.reorder_sicoob_quote_as_quote(p_quote_id uuid, p_items jsonb, p_idempotency_key text, p_actor_id uuid, p_request_hash text)`
+
 ## 2026-12-23 14:40 UTC
 
 - **functions** alterado (2): `public.sicoob_open_order_incident(p_order_id uuid, p_categoria text, p_descricao text, p_item_id uuid, p_evidencias jsonb)`, `public.sicoob_transition_order_incident(p_incident_id uuid, p_to_status text, p_solucao text, p_note text)`

@@ -4990,7 +4990,6 @@
    "src/contexts/AuthContext.tsx"
   ],
   "src/components/layout/PageHeader.tsx": [
-   "src/components/navigation/Breadcrumbs.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/layout/PanelComponents.tsx": [
@@ -6289,6 +6288,7 @@
    "src/components/products/QuickAddToQuote.tsx",
    "src/components/products/VariantPickerDialog.tsx",
    "src/components/products/share/SharePreviewDialog.tsx",
+   "src/components/ui/UrgencyBadge.tsx",
    "src/hooks/useExternalVariantStock.ts",
    "src/hooks/useProductBounds.ts",
    "src/hooks/useProducts.ts",
@@ -12177,6 +12177,7 @@
    "src/lib/theme-presets.ts"
   ],
   "src/pages/admin/AdminTestSuitesPage.tsx": [
+   "src/components/layout/PageHeader.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",

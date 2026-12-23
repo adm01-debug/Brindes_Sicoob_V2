@@ -23,7 +23,7 @@
   "testes": [
    "tests/ (1043)",
    "e2e/ (160)",
-   "outro (75)"
+   "outro (76)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)",
-   "docs(pla-t012): gates honestos ja estao implementados (#1223)",
-   "docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)",
-   "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)",
-   "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)"
+   "feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)",
+   "fix(sicoob): recompra herda arte aprovada so se a especificacao nao mudou (#1196)",
+   "fix(test): telemetria deixa de falhar na virada do bucket (#1217)",
+   "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)",
+   "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

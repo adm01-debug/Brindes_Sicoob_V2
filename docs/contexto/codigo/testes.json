@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1344,
+ "total": 1346,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
-  "qa": 66,
-  "unit": 1091
+  "qa": 67,
+  "unit": 1092
  },
  "onde_ficam": [
   {
@@ -24,11 +24,11 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 75
+   "arquivos": 76
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 63
+   "arquivos": 64
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1537,6 +1537,13 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/qa/simular-recompra-arte-aprovada.py",
+   "tipo": "qa",
+   "linhas": 180,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/qa/simular-recompra-sicoob.py",
    "tipo": "qa",
    "linhas": 302,
@@ -2278,6 +2285,15 @@
     "supabase/functions/sicoob-document-ingest/scanner.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/sicoob-reorder/catalog.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "supabase/functions/sicoob-reorder/catalog.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/tests/external-fetch_test.ts",
@@ -8896,7 +8912,7 @@
   {
    "arquivo": "tests/lib/telemetry-logic.test.ts",
    "tipo": "unit",
-   "linhas": 650,
+   "linhas": 662,
    "testa": [
     "src/pages/admin/telemetry/timeHelpers.ts",
     "src/pages/admin/telemetry/useTelemetryData.ts"
@@ -12687,7 +12703,7 @@
   "supabase/functions/sicoob-document-ingest/scanner.ts": 2,
   "supabase/functions/sicoob-kit-quote/catalog.ts": 1,
   "supabase/functions/sicoob-kit-quote/idempotency.ts": 1,
-  "supabase/functions/sicoob-reorder/catalog.ts": 1,
+  "supabase/functions/sicoob-reorder/catalog.ts": 2,
   "supabase/functions/sicoob-reorder/idempotency.ts": 1,
   "supabase/functions/trends-insights/pagination.ts": 1,
   "supabase/functions/verify-email/index.ts": 1,
@@ -13120,7 +13136,6 @@
    "sicoob-approval-notifications",
    "sicoob-approval-reconciliation",
    "sicoob-kit-quote",
-   "sicoob-reorder",
    "sicoob-seed",
    "sicoob-seed-debug",
    "sicoob-seed-qa",

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 753,
+ "migrations": 754,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -164,6 +164,7 @@
   "can_view_connections",
   "can_view_telemetry",
   "capture_sicoob_order_approval_policy",
+  "carry_reorder_approved_art",
   "central_visao_consolidada",
   "checar_rotacao_chave_evidencia",
   "check_ai_quota",
@@ -465,6 +466,7 @@
   "reject_sicoob_order_without_approval",
   "reorder_sicoob_order_as_quote",
   "reorder_sicoob_quote_as_quote",
+  "reorder_sicoob_quote_as_quote_with_art",
   "repair_ownership_orphans",
   "request_discount_approval_atomic",
   "request_sicoob_order_approval",
@@ -4845,7 +4847,9 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "sicoob-reorder"
+   ],
    "triggers": [
     "trg_art_attachment_version",
     "update_art_files_updated_at"
