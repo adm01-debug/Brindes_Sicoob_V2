@@ -12,36 +12,36 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 03:00:00 | succeeded | 0.15 | 1 row |
+| 2026-12-23 02:00:01 | succeeded | 1.37 | 1 row |
 | 2026-12-23 01:00:00 | succeeded | 0.13 | 1 row |
-| 2026-12-23 00:00:00 | succeeded | 0.05 | 1 row |
-| 2026-12-22 23:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 3 · cleanup-expired-step-up
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:15:00 | succeeded | 0.03 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.05 | 1 row |
-| 2026-12-23 00:45:00 | succeeded | 0.05 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.07 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.14 | 1 row |
+| 2026-12-23 02:45:00 | succeeded | 0.03 | 1 row |
 
 
 ## 5 · cleanup-expired-collection-trash
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 03:00:00 | succeeded | 0.06 | 1 row |
 | 2026-12-22 03:00:00 | succeeded | 0.06 | 1 row |
 | 2026-12-21 03:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-20 03:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 6 · cleanup-expired-favorite-trash
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 03:10:00 | succeeded | 0.05 | 1 row |
 | 2026-12-22 03:10:00 | succeeded | 0.07 | 1 row |
 | 2026-12-21 03:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-20 03:10:00 | succeeded | 0.21 | 1 row |
 
 
 ## 7 · cleanup-expired-public-comparisons
@@ -93,18 +93,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.09 | 1 row |
-| 2026-12-23 01:19:00 | succeeded | 0.04 | 1 row |
-| 2026-12-23 01:18:00 | succeeded | 0.04 | 1 row |
+| 2026-12-23 03:17:00 | succeeded | 0.05 | 1 row |
+| 2026-12-23 03:16:00 | succeeded | 0.02 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.12 | 1 row |
 
 
 ## 18 · sicoob-materialize-overdue-payments
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 03:17:00 | succeeded | 0.03 | 1 row |
+| 2026-12-23 02:17:00 | succeeded | 0.04 | 1 row |
 | 2026-12-23 01:17:00 | succeeded | 0.04 | 1 row |
-| 2026-12-23 00:17:00 | succeeded | 0.03 | 1 row |
-| 2026-12-22 23:17:00 | succeeded | 0.03 | 1 row |
 
 
 ## 19 · sicoob-approval-outbox-retention
@@ -120,81 +120,81 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 1.55 | 1 row |
-| 2026-12-23 01:18:00 | succeeded | 1.11 | 1 row |
-| 2026-12-23 01:16:00 | succeeded | 1.03 | 1 row |
+| 2026-12-23 03:16:00 | succeeded | 2.07 | 1 row |
+| 2026-12-23 03:14:00 | succeeded | 0.42 | 1 row |
+| 2026-12-23 03:12:00 | succeeded | 1.99 | 1 row |
 
 
 ## 23 · process-export-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.08 | 1 row |
-| 2026-12-23 01:19:00 | succeeded | 0.03 | 1 row |
-| 2026-12-23 01:18:00 | succeeded | 0.03 | 1 row |
+| 2026-12-23 03:17:00 | succeeded | 0.05 | 1 row |
+| 2026-12-23 03:16:00 | succeeded | 0.02 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.10 | 1 row |
 
 
 ## 26 · external-db-bridge-keepalive
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.09 | 1 row |
-| 2026-12-23 01:16:00 | succeeded | 0.04 | 1 row |
-| 2026-12-23 01:12:00 | succeeded | 0.08 | 1 row |
+| 2026-12-23 03:16:00 | succeeded | 0.02 | 1 row |
+| 2026-12-23 03:12:00 | succeeded | 0.13 | 1 row |
+| 2026-12-23 03:08:00 | succeeded | 0.04 | 1 row |
 
 
 ## 27 · connections-auto-test
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:15:00 | succeeded | 0.04 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.08 | 1 row |
-| 2026-12-23 00:45:00 | succeeded | 0.08 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.11 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.12 | 1 row |
+| 2026-12-23 02:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 37 · prune-cron-job-run-details
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 03:17:00 | succeeded | 1.12 | DELETE 6689 |
 | 2026-12-22 03:17:00 | succeeded | 1.12 | DELETE 6686 |
 | 2026-12-21 03:17:00 | succeeded | 1.29 | DELETE 6693 |
-| 2026-12-20 03:17:00 | succeeded | 0.86 | DELETE 6054 |
 
 
 ## 38 · sicoob-refresh-order-sla
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:15:00 | succeeded | 0.05 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.06 | 1 row |
-| 2026-12-23 00:45:00 | succeeded | 0.06 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.08 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.08 | 1 row |
+| 2026-12-23 02:45:00 | succeeded | 0.02 | 1 row |
 
 
 ## 39 · connections-health-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:07:00 | succeeded | 0.04 | 1 row |
-| 2026-12-23 00:52:00 | succeeded | 0.08 | 1 row |
-| 2026-12-23 00:37:00 | succeeded | 0.03 | 1 row |
+| 2026-12-23 03:07:00 | succeeded | 0.04 | 1 row |
+| 2026-12-23 02:52:00 | succeeded | 0.04 | 1 row |
+| 2026-12-23 02:37:00 | succeeded | 0.05 | 1 row |
 
 
 ## 41 · scheduled-reports-worker
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.09 | 1 row |
-| 2026-12-23 01:10:00 | succeeded | 0.11 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.06 | 1 row |
+| 2026-12-23 03:10:00 | succeeded | 0.05 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.09 | 1 row |
+| 2026-12-23 02:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 42 · notification-queue-dispatch
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.08 | 1 row |
-| 2026-12-23 01:15:00 | succeeded | 0.05 | 1 row |
-| 2026-12-23 01:10:00 | succeeded | 0.12 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.10 | 1 row |
+| 2026-12-23 03:10:00 | succeeded | 0.07 | 1 row |
+| 2026-12-23 03:05:00 | succeeded | 0.07 | 1 row |
 
 
 ## 43 · sicoob-price-watchers
@@ -228,9 +228,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.12 | 1 row |
-| 2026-12-23 01:10:00 | succeeded | 0.16 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.11 | 1 row |
+| 2026-12-23 03:10:00 | succeeded | 0.12 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.18 | 1 row |
+| 2026-12-23 02:50:00 | succeeded | 0.10 | 1 row |
 
 
 ## 62 · workspace-notification-alert-retention
@@ -269,9 +269,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.10 | 1 row |
-| 2026-12-23 01:10:00 | succeeded | 0.08 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.07 | 1 row |
+| 2026-12-23 03:10:00 | succeeded | 0.05 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.07 | 1 row |
+| 2026-12-23 02:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 68 · digest-notifications
@@ -287,27 +287,27 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.08 | 1 row |
-| 2026-12-23 01:15:00 | succeeded | 0.05 | 1 row |
-| 2026-12-23 01:10:00 | succeeded | 0.13 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.12 | 1 row |
+| 2026-12-23 03:10:00 | succeeded | 0.09 | 1 row |
+| 2026-12-23 03:05:00 | succeeded | 0.11 | 1 row |
 
 
 ## 71 · sicoob-portal-health-collect
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:17:00 | succeeded | 0.08 | 1 row |
-| 2026-12-23 01:12:00 | succeeded | 0.20 | 1 row |
-| 2026-12-23 01:07:00 | succeeded | 0.07 | 1 row |
+| 2026-12-23 03:17:00 | succeeded | 0.09 | 1 row |
+| 2026-12-23 03:12:00 | succeeded | 0.17 | 1 row |
+| 2026-12-23 03:07:00 | succeeded | 0.07 | 1 row |
 
 
 ## 72 · sicoob-webhook-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:15:00 | succeeded | 0.05 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.09 | 1 row |
-| 2026-12-23 00:45:00 | succeeded | 0.11 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.10 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.14 | 1 row |
+| 2026-12-23 02:45:00 | succeeded | 0.05 | 1 row |
 
 
 ## 79 · expurgo-cache-insights-ia
@@ -323,18 +323,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 03:17:00 | succeeded | 0.01 | 1 row |
+| 2026-12-23 02:17:00 | succeeded | 0.02 | 1 row |
 | 2026-12-23 01:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-23 00:17:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 23:17:00 | succeeded | 0.01 | 1 row |
 
 
 ## 82 · inbound-webhook-processor
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:20:00 | succeeded | 0.07 | 1 row |
-| 2026-12-23 01:18:00 | succeeded | 0.04 | 1 row |
-| 2026-12-23 01:16:00 | succeeded | 0.04 | 1 row |
+| 2026-12-23 03:16:00 | succeeded | 0.02 | 1 row |
+| 2026-12-23 03:14:00 | succeeded | 0.03 | 1 row |
+| 2026-12-23 03:12:00 | succeeded | 0.13 | 1 row |
 
 
 ## 85 · quote-approval-evidence-key-rotation
@@ -350,15 +350,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-23 01:15:00 | succeeded | 0.05 | 1 row |
-| 2026-12-23 01:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-23 00:45:00 | succeeded | 0.07 | 1 row |
+| 2026-12-23 03:15:00 | succeeded | 0.07 | 1 row |
+| 2026-12-23 03:00:00 | succeeded | 0.08 | 1 row |
+| 2026-12-23 02:45:00 | succeeded | 0.02 | 1 row |
 
 
 ## 87 · sicoob-cron-job-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-23 03:07:00 | failed | 0.02 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
+| 2026-12-23 02:07:00 | failed | 0.01 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
 | 2026-12-23 01:07:00 | failed | 0.01 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
-| 2026-12-23 00:07:00 | failed | 0.02 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
-| 2026-12-22 23:07:00 | failed | 0.01 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
