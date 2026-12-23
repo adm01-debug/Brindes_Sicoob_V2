@@ -28,47 +28,52 @@ interface UseQuoteOutboxRetryParams {
   onCreated: () => void;
 }
 
+/** Reenvia as entradas vencidas e devolve quantas foram confirmadas. */
+async function enviarVencidos(userId: string, orgId: string | null): Promise<number> {
+  let enviados = 0;
+  for (const entry of dueQuoteOutboxEntries(userId)) {
+    try {
+      await QuoteService.create({
+        quote: entry.quote,
+        items: entry.items,
+        userId: entry.userId,
+        orgId: entry.orgId ?? orgId,
+        idempotencyKey: entry.idempotencyKey,
+      });
+      removeFromQuoteOutbox(entry.idempotencyKey);
+      enviados += 1;
+    } catch (error) {
+      registerQuoteOutboxFailure(entry.idempotencyKey, error);
+      log.warn('reenvio da caixa de saida falhou', {
+        idempotencyKey: entry.idempotencyKey,
+        tentativa: entry.attempts + 1,
+        erro: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+  return enviados;
+}
+
 export function useQuoteOutboxRetry({ enabled, userId, orgId, onCreated }: UseQuoteOutboxRetryParams) {
   const runningRef = useRef(false);
 
   const retryDue = useCallback(async () => {
     if (runningRef.current || !userId) return;
-    const due = dueQuoteOutboxEntries(userId);
-    if (due.length === 0) return;
+    if (dueQuoteOutboxEntries(userId).length === 0) return;
     runningRef.current = true;
     let enviados = 0;
     try {
-      for (const entry of due) {
-        try {
-          await QuoteService.create({
-            quote: entry.quote,
-            items: entry.items,
-            userId: entry.userId,
-            orgId: entry.orgId ?? orgId,
-            idempotencyKey: entry.idempotencyKey,
-          });
-          removeFromQuoteOutbox(entry.idempotencyKey);
-          enviados += 1;
-        } catch (error) {
-          registerQuoteOutboxFailure(entry.idempotencyKey, error);
-          log.warn('reenvio da caixa de saida falhou', {
-            idempotencyKey: entry.idempotencyKey,
-            tentativa: entry.attempts + 1,
-            erro: error instanceof Error ? error.message : String(error),
-          });
-        }
-      }
+      enviados = await enviarVencidos(userId, orgId);
     } finally {
       runningRef.current = false;
     }
-    if (enviados > 0) {
-      toast.success(
-        enviados === 1
-          ? 'Orçamento feito sem conexão foi enviado'
-          : `${enviados} orçamentos feitos sem conexão foram enviados`,
-      );
-      onCreated();
-    }
+    if (enviados === 0) return;
+    toast.success(
+      enviados === 1
+        ? 'Orçamento feito sem conexão foi enviado'
+        : `${enviados} orçamentos feitos sem conexão foram enviados`,
+    );
+    onCreated();
   }, [onCreated, orgId, userId]);
 
   useEffect(() => {

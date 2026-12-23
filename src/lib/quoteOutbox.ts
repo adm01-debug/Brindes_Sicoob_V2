@@ -13,7 +13,7 @@
  * Retenção: depois de `MAX_QUOTE_OUTBOX_ATTEMPTS` falhas a entrada fica marcada
  * como `falhou` e continua visível, em vez de sumir em silêncio.
  */
-import type { Quote, QuoteItem } from '@/types/quote';
+import type { Quote, QuoteItem } from '@/hooks/quotes/quoteTypes';
 
 const STORAGE_KEY = 'sicoob:quote-outbox';
 const MAX_QUOTE_OUTBOX_ATTEMPTS = 5;
