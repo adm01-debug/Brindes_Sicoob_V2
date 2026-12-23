@@ -1,4 +1,4 @@
-import { getTimeThreshold as getTimeThresholdHelper } from './timeHelpers';
+import { getTimeThreshold as getTimeThresholdHelper, rankTopOffenders } from './timeHelpers';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -72,16 +72,7 @@ export function useTelemetryData() {
   const avgDuration = rows.length > 0 ? Math.round(rows.reduce((s, r) => s + r.duration_ms, 0) / rows.length) : 0;
 
   // Top offenders
-  const tableStats = new Map<string, { count: number; totalMs: number; maxMs: number }>();
-  for (const r of rows) {
-    const key = r.rpc_name || r.table_name || 'unknown';
-    const prev = tableStats.get(key) || { count: 0, totalMs: 0, maxMs: 0 };
-    tableStats.set(key, { count: prev.count + 1, totalMs: prev.totalMs + r.duration_ms, maxMs: Math.max(prev.maxMs, r.duration_ms) });
-  }
-  const topOffenders: TableStat[] = [...tableStats.entries()]
-    .sort((a, b) => b[1].count - a[1].count)
-    .slice(0, 8)
-    .map(([name, stats]) => ({ name, ...stats }));
+  const topOffenders: TableStat[] = rankTopOffenders(rows);
 
   return {
     rows, isLoading, isRefetching, refetch, handleCleanup,

@@ -4,9 +4,23 @@
  * format helpers, CSV/PDF data preparation, bucket aggregation
  */
 import { describe, it, expect } from 'vitest';
-// Janela de tempo e rótulo de bucket: importados do código real.
-import { getTimeThreshold, formatBucketTime } from '@/pages/admin/telemetry/timeHelpers';
+// Tudo importado do código real de produção.
+import {
+  getTimeThreshold,
+  formatBucketTime,
+  rankTopOffenders,
+  aggregateTimeline,
+  getBucketMs,
+} from '@/pages/admin/telemetry/timeHelpers';
 import { formatDuration } from '@/pages/admin/telemetry/useTelemetryData';
+
+type TelemetryRow = {
+  table_name: string | null;
+  rpc_name: string | null;
+  duration_ms: number;
+  severity: string;
+  created_at?: string;
+};
 // ============================================
 // REPLICATE PURE LOGIC FROM PAGE
 // ============================================
@@ -21,30 +35,6 @@ function classifySeverity(durationMs: number, hasError: boolean): string {
   if (durationMs >= 8000) return 'very_slow';
   if (durationMs >= 3000) return 'slow';
   return 'ok';
-}
-
-// Top offenders calculation
-interface TelemetryRow {
-  table_name: string | null;
-  rpc_name: string | null;
-  duration_ms: number;
-  severity: string;
-}
-
-function calculateTopOffenders(rows: TelemetryRow[]): Array<[string, { count: number; totalMs: number; maxMs: number }]> {
-  const tableStats = new Map<string, { count: number; totalMs: number; maxMs: number }>();
-  for (const r of rows) {
-    const key = r.rpc_name || r.table_name || 'unknown';
-    const prev = tableStats.get(key) || { count: 0, totalMs: 0, maxMs: 0 };
-    tableStats.set(key, {
-      count: prev.count + 1,
-      totalMs: prev.totalMs + r.duration_ms,
-      maxMs: Math.max(prev.maxMs, r.duration_ms),
-    });
-  }
-  return [...tableStats.entries()]
-    .sort((a, b) => b[1].count - a[1].count)
-    .slice(0, 8);
 }
 
 // CSV row preparation
@@ -64,31 +54,6 @@ function prepareCSVRow(r: any): string[] {
 }
 
 // Bucket time format
-
-// Timeline bucket calculation
-function calculateBuckets(rows: TelemetryRow[], timeFilter: string) {
-  const bucketMs = timeFilter === '1h' ? 5 * 60 * 1000
-    : timeFilter === '6h' ? 30 * 60 * 1000
-    : timeFilter === '24h' ? 60 * 60 * 1000
-    : 6 * 60 * 60 * 1000;
-
-  const buckets = new Map<number, { slow: number; very_slow: number; error: number; count: number; totalMs: number; maxMs: number }>();
-
-  for (const r of rows) {
-    const ts = new Date(r.created_at as any).getTime();
-    const bucketKey = Math.floor(ts / bucketMs) * bucketMs;
-    const prev = buckets.get(bucketKey) || { slow: 0, very_slow: 0, error: 0, count: 0, totalMs: 0, maxMs: 0 };
-    prev.count++;
-    prev.totalMs += r.duration_ms;
-    prev.maxMs = Math.max(prev.maxMs, r.duration_ms);
-    if (r.severity === 'slow') prev.slow++;
-    if (r.severity === 'very_slow') prev.very_slow++;
-    if (r.severity === 'error') prev.error++;
-    buckets.set(bucketKey, prev);
-  }
-
-  return [...buckets.entries()].sort((a, b) => a[0] - b[0]);
-}
 
 // ============================================
 // FORMAT DURATION TESTS
@@ -230,7 +195,7 @@ describe('getTimeThreshold', () => {
 
 describe('calculateTopOffenders', () => {
   it('returns empty for empty rows', () => {
-    expect(calculateTopOffenders([])).toEqual([]);
+    expect(rankTopOffenders([])).toEqual([]);
   });
 
   it('groups by table_name', () => {
@@ -239,28 +204,28 @@ describe('calculateTopOffenders', () => {
       { table_name: 'products', rpc_name: null, duration_ms: 5000, severity: 'slow' },
       { table_name: 'categories', rpc_name: null, duration_ms: 3000, severity: 'slow' },
     ];
-    const result = calculateTopOffenders(rows);
+    const result = rankTopOffenders(rows);
     expect(result.length).toBe(2);
-    expect(result[0][0]).toBe('products');
-    expect(result[0][1].count).toBe(2);
-    expect(result[1][0]).toBe('categories');
-    expect(result[1][1].count).toBe(1);
+    expect(result[0].name).toBe('products');
+    expect(result[0].count).toBe(2);
+    expect(result[1].name).toBe('categories');
+    expect(result[1].count).toBe(1);
   });
 
   it('prefers rpc_name over table_name', () => {
     const rows: TelemetryRow[] = [
       { table_name: 'products', rpc_name: 'get_price', duration_ms: 4000, severity: 'slow' },
     ];
-    const result = calculateTopOffenders(rows);
-    expect(result[0][0]).toBe('get_price');
+    const result = rankTopOffenders(rows);
+    expect(result[0].name).toBe('get_price');
   });
 
   it('uses "unknown" when both are null', () => {
     const rows: TelemetryRow[] = [
       { table_name: null, rpc_name: null, duration_ms: 4000, severity: 'slow' },
     ];
-    const result = calculateTopOffenders(rows);
-    expect(result[0][0]).toBe('unknown');
+    const result = rankTopOffenders(rows);
+    expect(result[0].name).toBe('unknown');
   });
 
   it('calculates max duration correctly', () => {
@@ -269,8 +234,8 @@ describe('calculateTopOffenders', () => {
       { table_name: 'products', rpc_name: null, duration_ms: 12000, severity: 'very_slow' },
       { table_name: 'products', rpc_name: null, duration_ms: 5000, severity: 'slow' },
     ];
-    const result = calculateTopOffenders(rows);
-    expect(result[0][1].maxMs).toBe(12000);
+    const result = rankTopOffenders(rows);
+    expect(result[0].maxMs).toBe(12000);
   });
 
   it('calculates total duration correctly', () => {
@@ -278,8 +243,8 @@ describe('calculateTopOffenders', () => {
       { table_name: 'products', rpc_name: null, duration_ms: 3000, severity: 'slow' },
       { table_name: 'products', rpc_name: null, duration_ms: 5000, severity: 'slow' },
     ];
-    const result = calculateTopOffenders(rows);
-    expect(result[0][1].totalMs).toBe(8000);
+    const result = rankTopOffenders(rows);
+    expect(result[0].totalMs).toBe(8000);
   });
 
   it('sorts by count descending', () => {
@@ -288,17 +253,17 @@ describe('calculateTopOffenders', () => {
       ...Array(5).fill(null).map(() => ({ table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow' })),
       ...Array(1).fill(null).map(() => ({ table_name: 'c', rpc_name: null, duration_ms: 4000, severity: 'slow' })),
     ];
-    const result = calculateTopOffenders(rows);
-    expect(result[0][0]).toBe('b');
-    expect(result[1][0]).toBe('a');
-    expect(result[2][0]).toBe('c');
+    const result = rankTopOffenders(rows);
+    expect(result[0].name).toBe('b');
+    expect(result[1].name).toBe('a');
+    expect(result[2].name).toBe('c');
   });
 
   it('limits to 8 offenders', () => {
     const rows: TelemetryRow[] = Array.from({ length: 12 }, (_, i) => ({
       table_name: `table_${i}`, rpc_name: null, duration_ms: 4000, severity: 'slow',
     }));
-    const result = calculateTopOffenders(rows);
+    const result = rankTopOffenders(rows);
     expect(result.length).toBe(8);
   });
 
@@ -306,21 +271,21 @@ describe('calculateTopOffenders', () => {
     const rows: TelemetryRow[] = [
       { table_name: 'products', rpc_name: null, duration_ms: 4000, severity: 'slow' },
     ];
-    const result = calculateTopOffenders(rows);
+    const result = rankTopOffenders(rows);
     expect(result.length).toBe(1);
-    expect(result[0][1].count).toBe(1);
-    expect(result[0][1].maxMs).toBe(4000);
-    expect(result[0][1].totalMs).toBe(4000);
+    expect(result[0].count).toBe(1);
+    expect(result[0].maxMs).toBe(4000);
+    expect(result[0].totalMs).toBe(4000);
   });
 
   it('handles 100 rows for same table', () => {
     const rows: TelemetryRow[] = Array.from({ length: 100 }, () => ({
       table_name: 'products', rpc_name: null, duration_ms: 4000, severity: 'slow',
     }));
-    const result = calculateTopOffenders(rows);
+    const result = rankTopOffenders(rows);
     expect(result.length).toBe(1);
-    expect(result[0][1].count).toBe(100);
-    expect(result[0][1].totalMs).toBe(400000);
+    expect(result[0].count).toBe(100);
+    expect(result[0].totalMs).toBe(400000);
   });
 });
 
@@ -498,9 +463,17 @@ describe('formatBucketTime', () => {
 // BUCKET CALCULATION TESTS
 // ============================================
 
+describe('getBucketMs', () => {
+  it('usa 5 minutos no filtro 1h', () => expect(getBucketMs('1h')).toBe(5 * 60 * 1000));
+  it('usa 30 minutos no filtro 6h', () => expect(getBucketMs('6h')).toBe(30 * 60 * 1000));
+  it('usa 1 hora no filtro 24h', () => expect(getBucketMs('24h')).toBe(60 * 60 * 1000));
+  it('usa 6 horas no filtro 7d', () => expect(getBucketMs('7d')).toBe(6 * 60 * 60 * 1000));
+  it('cai em 6 horas para filtro desconhecido', () => expect(getBucketMs('custom')).toBe(6 * 60 * 60 * 1000));
+});
+
 describe('calculateBuckets', () => {
   it('returns empty for empty rows', () => {
-    expect(calculateBuckets([], '24h')).toEqual([]);
+    expect(aggregateTimeline([], '24h')).toEqual([]);
   });
 
   it('groups same-hour entries for 24h filter', () => {
@@ -509,7 +482,7 @@ describe('calculateBuckets', () => {
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 1000).toISOString() },
     ] as any[];
-    const result = calculateBuckets(rows, '24h');
+    const result = aggregateTimeline(rows, '24h');
     expect(result.length).toBe(1);
     expect(result[0][1].count).toBe(2);
   });
@@ -520,7 +493,7 @@ describe('calculateBuckets', () => {
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 2 * 3600000).toISOString() },
     ] as any[];
-    const result = calculateBuckets(rows, '24h');
+    const result = aggregateTimeline(rows, '24h');
     expect(result.length).toBe(2);
   });
 
@@ -530,7 +503,7 @@ describe('calculateBuckets', () => {
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 6 * 60000).toISOString() },
     ] as any[];
-    const result = calculateBuckets(rows, '1h');
+    const result = aggregateTimeline(rows, '1h');
     expect(result.length).toBe(2); // Different 5-min buckets
   });
 
@@ -541,7 +514,7 @@ describe('calculateBuckets', () => {
       { table_name: 'b', rpc_name: null, duration_ms: 10000, severity: 'very_slow', created_at: new Date(now - 100).toISOString() },
       { table_name: 'c', rpc_name: null, duration_ms: 15000, severity: 'error', created_at: new Date(now - 200).toISOString() },
     ] as any[];
-    const result = calculateBuckets(rows, '24h');
+    const result = aggregateTimeline(rows, '24h');
     expect(result[0][1].slow).toBe(1);
     expect(result[0][1].very_slow).toBe(1);
     expect(result[0][1].error).toBe(1);
@@ -553,7 +526,7 @@ describe('calculateBuckets', () => {
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 15000, severity: 'very_slow', created_at: new Date(now - 100).toISOString() },
     ] as any[];
-    const result = calculateBuckets(rows, '24h');
+    const result = aggregateTimeline(rows, '24h');
     expect(result[0][1].maxMs).toBe(15000);
   });
 
@@ -563,7 +536,7 @@ describe('calculateBuckets', () => {
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 5000, severity: 'slow', created_at: new Date(now - 100).toISOString() },
     ] as any[];
-    const result = calculateBuckets(rows, '24h');
+    const result = aggregateTimeline(rows, '24h');
     expect(result[0][1].totalMs).toBe(8000);
   });
 
@@ -573,7 +546,7 @@ describe('calculateBuckets', () => {
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 3 * 3600000).toISOString() },
     ] as any[];
-    const result = calculateBuckets(rows, '24h');
+    const result = aggregateTimeline(rows, '24h');
     expect(result[0][0]).toBeLessThan(result[1][0]);
   });
 
@@ -584,7 +557,7 @@ describe('calculateBuckets', () => {
       severity: i % 3 === 0 ? 'slow' : i % 3 === 1 ? 'very_slow' : 'error',
       created_at: new Date(now - i * 60000).toISOString(),
     })) as any[];
-    const result = calculateBuckets(rows, '24h');
+    const result = aggregateTimeline(rows, '24h');
     expect(result.length).toBeGreaterThan(0);
     const totalCount = result.reduce((sum, [, data]) => sum + data.count, 0);
     expect(totalCount).toBe(500);
