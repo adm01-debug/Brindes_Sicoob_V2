@@ -86,7 +86,7 @@ export async function openSupportTicket(input: SupportTicketInput): Promise<Supp
     p_pagina: input.pagina ?? null,
     p_referencia: input.referencia ?? null,
     p_prioridade: input.prioridade ?? 'normal',
-  });
+  } as never);
   if (error) throw new Error(error.message);
   return data as unknown as SupportTicket;
 }
@@ -95,6 +95,6 @@ export async function replySupportTicket(ticketId: string, note: string) {
   const { error } = await supabase.rpc('support_reply_ticket' as never, {
     p_ticket_id: ticketId,
     p_note: note,
-  });
+  } as never);
   if (error) throw new Error(error.message);
 }
