@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(design): auditoria de refinamento e plano de 150 etapas (#1207)",
    "fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)",
    "fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)",
    "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)",
-   "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)",
-   "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)"
+   "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

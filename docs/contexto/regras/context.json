@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "44fcf60784e73099926349054081feb5bce68892",
+  "sha": "8c1f87bc6c81cdaa8b31307b4c5d1fca6628b8ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 06:26 UTC",
-  "files_total": 6221,
+  "generated_at": "2026-12-23 07:15 UTC",
+  "files_total": 6225,
   "code_files": 4668,
   "code_lines": 677071
  },
@@ -311498,10 +311498,22 @@
   }
  },
  "git": {
-  "sha": "44fcf60784e73099926349054081feb5bce68892",
+  "sha": "8c1f87bc6c81cdaa8b31307b4c5d1fca6628b8ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8c1f87b",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(design): auditoria de refinamento e plano de 150 etapas (#1207)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "44fcf60",
     "date": "2026-12-23",
@@ -311839,27 +311851,12 @@
      "scripts/db/apply-sicoob-migrations.mjs",
      "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql"
     ]
-   },
-   {
-    "sha": "f129827",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "test(qa): resgata o simulador de search_analytics da PR #119 (#1160)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/automation.config.json",
-     "tests/security/search-analytics-legacy-insert.spec.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
     7
-   ],
-   [
-    "scripts/automation.config.json",
-    3
    ],
    [
     "tests/lib/telemetry-logic.test.ts",
@@ -311880,6 +311877,26 @@
    [
     "src/pages/QuoteViewPage.tsx",
     2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    "docs/auditoria-design/AUDITORIA.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/BRIEFING.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PADRAO-ALVO.md",
+    1
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    1
    ],
    [
     "docs/pendencias/QA-02-cerca-de-40-arquivos-e-1-150-casos-de-teste-taut.md",
@@ -311915,22 +311932,6 @@
    ],
    [
     "tests/ai-usage.test.ts",
-    1
-   ],
-   [
-    "tests/edge-functions/parseAiResponse.test.ts",
-    1
-   ],
-   [
-    "tests/hooks/useProductMatch.test.ts",
-    1
-   ],
-   [
-    "tests/lib/rbac-permissions.test.ts",
-    1
-   ],
-   [
-    "tests/lib/validate.test.ts",
     1
    ]
   ]

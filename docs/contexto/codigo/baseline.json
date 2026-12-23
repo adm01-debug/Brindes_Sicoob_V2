@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "44fcf60784e73099926349054081feb5bce68892",
+  "commit": "8c1f87bc6c81cdaa8b31307b4c5d1fca6628b8ff",
   "branch": "main",
-  "data_commit": "2026-12-23T03:23:25-03:00",
+  "data_commit": "2026-12-23T07:01:20Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8c1f87b",
+    "data": "2026-12-23",
+    "assunto": "docs(design): auditoria de refinamento e plano de 150 etapas (#1207)"
+   },
    {
     "sha": "44fcf60",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "eca83fa",
     "data": "2026-12-22",
     "assunto": "fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)"
-   },
-   {
-    "sha": "d340b7a",
-    "data": "2026-12-22",
-    "assunto": "fix(edge): market-intelligence-insights valida o corpo com Zod (DOC-25) (#1168)"
    }
   ],
-  "arquivos_mudados_7d": 424,
+  "arquivos_mudados_7d": 428,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 363
+    "mudancas": 361
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6218,
+  "arquivos_total": 6222,
   "arquivos_codigo": 3853,
   "linhas_codigo": 592943,
   "rotas": 171,
@@ -331,7 +331,7 @@
   "testes": 1340,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1028
+  "docs_md": 1032
  },
  "por_pasta": {
   "docs/execucao": {
