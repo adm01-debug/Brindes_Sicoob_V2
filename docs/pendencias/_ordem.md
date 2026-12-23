@@ -137,8 +137,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 131 | PLC-47 | P1 | STUB/MOCK | Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitur |
 | 132 | PLC-64 | P1 | BLOQUEADA_EXTERNA | Homologação integral, gate de release e piloto |
 | 133 | QA-01 | P1 | PARCIAL | Gate de cobertura de 80% restrito a 9 arquivos |
-| 134 | QA-02 | P1 | STUB/MOCK | Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para de |
-| 135 | QA-03 | P1 | STUB/MOCK | Testes de RLS "estáticos" que dizem detectar drift do banco, mas comparam a fixt |
+| 134 | QA-02 | P1 | RESOLVIDA | 9 arquivos com logica copiada convertidos para import real (PR #1200); o teste revelou que o painel de estoque abria vazio com status='all' |
+| 135 | QA-03 | P1 | RESOLVIDA | critical-tables-rls le pg_policies de verdade; sem credencial faz skip com motivo e o gate check-critical-test-skip-budget contabiliza cada skip |
 | 136 | QA-09 | P3 | RESOLVIDO | 25 de 26 testes Deno das Edge Functions nunca executam |
 | 137 | QA-12 | P1 | ORFA | Specs `e2e/routes/sicoob/*.spec.ts` não pertencem a nenhum projeto Playwright |
 | 138 | QA-13 | P1 | NAO_INICIADA | 16 cenários P0 de resiliência com `test.skip` permanente (UX de degradação não i |
@@ -147,7 +147,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 141 | QA-16 | P1 | BLOQUEADA_EXTERNA | Personas e fixtures por papel Sicoob não provisionadas para CI |
 | 142 | QA-17 | P1 | BLOQUEADA_EXTERNA | E2E roda contra o Supabase canônico, sem projeto de homologação |
 | 143 | QA-31 | P1 | BLOQUEADA_EXTERNA | CodeQL sem upload ao Code Scanning e vermelho na `main` |
-| 144 | QA-32 | P1 | STUB/MOCK | Dossiê "Enterprise Compliance" com alegações fixas e resultados descartados |
+| 144 | QA-32 | P1 | RESOLVIDA | security-compliance.yml roda os scans antes de gerar o dossie e publica o artefato enterprise-compliance-v10 |
 | 145 | QA-33 | P1 | IMPLEMENTADO | Relatórios de auditoria com métricas fabricadas publicados na URL de produção |
 | 146 | QA-39 | P1 | EM_REVISAO | Orçamento de minutos do Actions documentado e rodada E2E noturna na PR #1184 (runners voltaram a ser h |
 | 147 | QA-40 | P1 | NAO_INICIADA | Pipeline de entrega incompleto (migrations, funções, produção, gate do Vercel) |
@@ -435,7 +435,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 429 | QA-06 | P2 | RESOLVIDO | Gate de skips críticos por arquivo confirmado — já cobre e2e/flows/p0 |
 | 430 | QA-08 | P2 | NAO_INICIADA | Markup padrão para resposta de preço sem markup (teste desligado aguardando impl |
 | 431 | QA-10 | P2 | PARCIAL | Matriz de cobertura funcional por módulo: lacunas |
-| 432 | QA-18 | P2 | STUB/MOCK | Testes E2E que sempre passam ou se pulam por falta de dados |
+| 432 | QA-18 | P2 | RESOLVIDA | zero expect(true) e zero .catch mascarando; spec de PWA em playwright.pwa.config.ts; cenarios P0 congelados no gate de skip |
 | 433 | QA-20 | P3 | RESOLVIDO | Gate E2E e Dependabot: separacao de secrets confirmada, sem incompatibilidade real |
 | 434 | QA-23 | P2 | NAO_INICIADA | Testes de contrato Pact (frontend ↔ n8n/webhooks) |
 | 435 | QA-24 | P2 | PARCIAL | WCAG 2.1 AA sem gate nas páginas autenticadas |
@@ -562,7 +562,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 556 | EDG-08 | P3 | RESOLVIDO | EDG-08 — endpoints 410 despublicados em 01/12; página morta já removida |
 | 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
 | 558 | EDG-14 | P3 | ORFA | Segredos cadastráveis na UI que nenhuma função usa |
-| 559 | EDG-26 | P3 | STUB/MOCK | `cleanup-notifications` e `process-queue` redundantes/vazias |
+| 559 | EDG-26 | P3 | RESOLVIDA | var102 deu cron real as duas; cleanup-notifications estava fora da allowlist e em source-only, entao o cron batia em 404 toda semana. Publicadas + guarda 4c no gate |
 | 560 | EDG-31 | P3 | ORFA | Seeds e diagnóstico de QA sem caminho de uso |
 | 561 | EDG-37 | P3 | ORFA | Utilitários órfãos publicados |
 | 562 | EDG-46 | P3 | STUB/MOCK | `system-healthcheck` com resultado fixo |
