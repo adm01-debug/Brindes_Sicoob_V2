@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ca36a586a101664939025ea0ca4a16199d93dcc0",
+  "commit": "cda411dc44084eac1f90e18b0c492258c537073b",
   "branch": "main",
-  "data_commit": "2026-12-22T21:57:04-03:00",
+  "data_commit": "2026-12-23T01:41:15-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "cda411d",
+    "data": "2026-12-23",
+    "assunto": "fix(fe061): semeia price_at_save para o alerta de queda de preco existir (#1189)"
+   },
+   {
+    "sha": "9e014a8",
+    "data": "2026-12-23",
+    "assunto": "docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)"
+   },
+   {
+    "sha": "d614588",
+    "data": "2026-12-23",
+    "assunto": "docs(fe061): ficha corrigida -- o alerta nunca disparava (#1190)"
+   },
+   {
+    "sha": "234d545",
+    "data": "2026-12-23",
+    "assunto": "chore(docs): fichas EDG-29 e EDG-27 refletem o estado real (#1195)"
+   },
    {
     "sha": "ca36a58",
     "data": "2026-12-22",
@@ -111,33 +131,13 @@
     "sha": "2a62344",
     "data": "2026-12-22",
     "assunto": "fix(ci): check de deriva do schema cai para o pooler quando o host direto so tem IPv6 (#1159)"
-   },
-   {
-    "sha": "7044685",
-    "data": "2026-12-22",
-    "assunto": "fix(edge): cleanup-notifications deixa de responder CORS com curinga (EDG-39) (#1164)"
-   },
-   {
-    "sha": "5fe58b5",
-    "data": "2026-12-22",
-    "assunto": "docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)"
-   },
-   {
-    "sha": "d344ea5",
-    "data": "2026-12-22",
-    "assunto": "chore(crm): remove o adaptador legado do Bitrix do front (F0 da substituição) (#1161)"
-   },
-   {
-    "sha": "cb311af",
-    "data": "2026-12-22",
-    "assunto": "fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)"
    }
   ],
-  "arquivos_mudados_7d": 394,
+  "arquivos_mudados_7d": 400,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 363
+    "mudancas": 362
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 106
+    "mudancas": 107
    },
    {
     "pasta": "src/pages/admin",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 94
+    "mudancas": 92
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 91
+    "mudancas": 90
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -184,26 +184,26 @@
     "mudancas": 42
    },
    {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 39
-   },
-   {
     "pasta": "src/pages/sicoob",
     "mudancas": 36
    },
    {
     "pasta": "tests/components/admin",
     "mudancas": 36
+   },
+   {
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 39
+    "mudancas": 35
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -214,16 +214,12 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/QuoteViewPage.tsx",
-    "mudancas": 11
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/RECUPERACAO/README.md",
@@ -234,7 +230,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "arquivo": "src/pages/QuoteViewPage.tsx",
     "mudancas": 10
    },
    {
@@ -250,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
@@ -259,23 +259,11 @@
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/ROUTES.md",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
@@ -294,8 +282,20 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/ROUTES.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6208,
-  "arquivos_codigo": 3847,
-  "linhas_codigo": 593074,
+  "arquivos_total": 6212,
+  "arquivos_codigo": 3849,
+  "linhas_codigo": 593277,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 321,
   "migrations": 753,
   "cron_jobs": 58,
-  "testes": 1338,
+  "testes": 1339,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1024
+  "docs_md": 1026
  },
  "por_pasta": {
   "docs/execucao": {
@@ -899,8 +899,8 @@
    "linhas": 4842
   },
   "supabase/functions": {
-   "arquivos": 270,
-   "linhas": 45158
+   "arquivos": 272,
+   "linhas": 45361
   },
   "tailwind.config.ts": {
    "arquivos": 1,

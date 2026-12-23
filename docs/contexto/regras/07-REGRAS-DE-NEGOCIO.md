@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ca36a586a1` · branch `main` · 2026-12-23 01:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cda411dc44` · branch `main` · 2026-12-23 04:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6343,7 +6343,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9410 testes em 1099 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9420 testes em 1100 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6583,6 +6583,7 @@ _nenhum item encontrado_
 | `tests/services/sicoob/cooperativaBudgetService.test.ts` | 11 | saveCeiling · atualiza a competência existente sem tentar inserir · insere quando a competência ainda não tem teto · refaz o update quando outra sessão cria a linha antes do insert … |
 | `tests/stores/useComparisonStore.test.ts` | 11 | useComparisonStore — variant selection · stores variant when adding to compare · persists variant to localStorage · retrieves variant via getCompareVariant … |
 | `e2e/editor-permissions.spec.ts` | 10 | Gestor de Compras — permissões e navegação · acessa catálogo, orçamentos e painéis próprios da Singular · carrega os módulos de governança e gestão de compras · bloqueia painéis administrativos reservados ao supervisor … |
+| `supabase/functions/favorites-watcher/price-drop-core.test.ts` | 10 | FE-061: favorito sem snapshot entra na semeadura · FE-061: produto fora do catálogo não é semeado (não há preço de referência) · queda de 10% passa do limiar de 5% · queda exatamente no limiar conta … |
 | `tests/a11y/onda5-a11y.test.tsx` | 10 | Onda 5 — auditoria automatizada axe-core (WCAG 2.1 AA) · MagicUpVariationComparator · não viola regras WCAG com 3 variações (button-name, aria-*, nested-interactive) · não viola WCAG quando uma variação está ativa e outra é vencedora (aria-pressed/aria-current) … |
 | `tests/admin/admin-route-contract.test.ts` | 10 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/components/AdminConexoesAccess.test.tsx` | 10 | Acesso a /admin/conexoes · redireciona para /login quando não há sessão · exibe bloqueio técnico para vendedor · exibe bloqueio técnico para supervisor … |
@@ -6646,8 +6647,7 @@ _nenhum item encontrado_
 | `tests/e2e/infra-banners-prod.test.tsx` | 9 | E2E Infra Banners — Modo PROD (Usuário Não-Dev) · CloudStatusBanner · OCULTA mensagem técnica  · EXIBE mensagem crítica  … |
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
-| `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
-| … +799 linhas — lista completa em `context.json` | | |
+| … +800 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7159,4 +7159,4 @@ _nenhum item encontrado_
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
-| … +610 linhas — lista completa em `context.json` | |
+| … +612 linhas — lista completa em `context.json` | |

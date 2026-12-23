@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ca36a586a101664939025ea0ca4a16199d93dcc0",
+  "sha": "cda411dc44084eac1f90e18b0c492258c537073b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 01:23 UTC",
-  "files_total": 6211,
-  "code_files": 4662,
-  "code_lines": 677202
+  "generated_at": "2026-12-23 04:42 UTC",
+  "files_total": 6215,
+  "code_files": 4664,
+  "code_lines": 677405
  },
  "version": "1.3.2",
- "facts_hash": "3eac29e0c94e3cd1",
+ "facts_hash": "9f65086be17de315",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1846,
+   ".ts": 1848,
    ".tsx": 1707,
    ".sql": 867,
    ".mjs": 190,
@@ -77413,8 +77413,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 270,
-   "lines": 45158,
+   "files": 272,
+   "lines": 45361,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78320,7 +78320,8 @@
      "src/hooks/useCollections.ts"
     ],
     "update": [
-     "src/hooks/useCollections.ts"
+     "src/hooks/useCollections.ts",
+     "supabase/functions/collections-watcher/index.ts"
     ]
    },
    "collections": {
@@ -78754,7 +78755,8 @@
      "src/hooks/useFavoriteQuickAdd.ts"
     ],
     "update": [
-     "src/hooks/useFavoriteLists.ts"
+     "src/hooks/useFavoriteLists.ts",
+     "supabase/functions/favorites-watcher/index.ts"
     ],
     "delete": [
      "src/hooks/useFavoriteLists.ts",
@@ -97344,6 +97346,14 @@
    {
     "file": "supabase/functions/favorites-public-react/index.ts",
     "text": "==== Rate limit: 5 req/min/IP ===="
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/index.ts",
+    "text": "Agrupa drops por usuário (regra pura em price-drop-core.ts, testada)"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.ts",
+    "text": "* FE-061: regra de comparação de preço dos watchers de favoritos."
    },
    {
     "file": "supabase/functions/force-global-logout/index.ts",
@@ -135586,6 +135596,46 @@
    {
     "file": "supabase/functions/external-db-bridge/wideSelectThreshold.test.ts",
     "name": "wide-threshold: log estruturado registra columnThreshold + exceededColumnThreshold"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "FE-061: favorito sem snapshot entra na semeadura"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "FE-061: produto fora do catálogo não é semeado (não há preço de referência)"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "queda de 10% passa do limiar de 5%"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "queda exatamente no limiar conta"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "queda de 4% não conta"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "alta de preço não gera alerta"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "preço salvo inválido não quebra a comparação"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "favorito sem snapshot NÃO gera alerta no ciclo em que é semeado"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "agrupa por usuário e calcula o percentual de queda"
+   },
+   {
+    "file": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    "name": "usuário sem queda não aparece no agrupamento"
    },
    {
     "file": "supabase/functions/generate-ad-image/index.test.ts",
@@ -278271,7 +278321,7 @@
   },
   "supabase/functions/collections-watcher/index.ts": {
    "path": "supabase/functions/collections-watcher/index.ts",
-   "lines": 167,
+   "lines": 191,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -278288,6 +278338,10 @@
     {
      "table": "products",
      "op": "select"
+    },
+    {
+     "table": "collection_items",
+     "op": "update"
     },
     {
      "table": "workspace_notifications",
@@ -280980,7 +281034,7 @@
   },
   "supabase/functions/favorites-watcher/index.ts": {
    "path": "supabase/functions/favorites-watcher/index.ts",
-   "lines": 164,
+   "lines": 178,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -280993,6 +281047,10 @@
     {
      "table": "products",
      "op": "select"
+    },
+    {
+     "table": "favorite_items",
+     "op": "update"
     },
     {
      "table": "workspace_notifications",
@@ -281041,11 +281099,53 @@
      "kind": "escreve"
     }
    ],
+   "rule_comments": [
+    "Agrupa drops por usuário (regra pura em price-drop-core.ts, testada)"
+   ],
    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "pagination": [
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/favorites-watcher/price-drop-core.test.ts": {
+   "path": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LIMIAR",
+     "value": "5"
+    }
+   ],
+   "doc": "deno-lint-ignore-file no-import-prefix",
+   "tests": [
+    "FE-061: favorito sem snapshot entra na semeadura",
+    "FE-061: produto fora do catálogo não é semeado (não há preço de referência)",
+    "queda de 10% passa do limiar de 5%",
+    "queda exatamente no limiar conta",
+    "queda de 4% não conta",
+    "alta de preço não gera alerta",
+    "preço salvo inválido não quebra a comparação",
+    "favorito sem snapshot NÃO gera alerta no ciclo em que é semeado",
+    "agrupa por usuário e calcula o percentual de queda",
+    "usuário sem queda não aparece no agrupamento"
+   ]
+  },
+  "supabase/functions/favorites-watcher/price-drop-core.ts": {
+   "path": "supabase/functions/favorites-watcher/price-drop-core.ts",
+   "lines": 71,
+   "exports": [
+    "interface PrecoAtual",
+    "interface QuedaDetectada",
+    "function quedaSignificativa",
+    "function selecionarSemSnapshot",
+    "function agruparQuedasPorUsuario"
+   ],
+   "rule_comments": [
+    "* FE-061: regra de comparação de preço dos watchers de favoritos."
+   ],
+   "doc": "FE-061: regra de comparação de preço dos watchers de favoritos. Extraída do handler para ser testável sem banco. A causa do defeito estava aqui: o filtro por `price_at_save IS NOT NULL` acontecia na consulta, então favorito sem snapshot nunca era lido, nunca recebia ponto base e nunca gerava alerta …"
   },
   "supabase/functions/force-global-logout/index.ts": {
    "path": "supabase/functions/force-global-logout/index.ts",
@@ -311427,10 +311527,50 @@
   }
  },
  "git": {
-  "sha": "ca36a586a101664939025ea0ca4a16199d93dcc0",
+  "sha": "cda411dc44084eac1f90e18b0c492258c537073b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "cda411d",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(fe061): semeia price_at_save para o alerta de queda de preco existir (#1189)",
+    "files": [
+     "supabase/functions/collections-watcher/index.ts",
+     "supabase/functions/favorites-watcher/index.ts",
+     "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+     "supabase/functions/favorites-watcher/price-drop-core.ts"
+    ]
+   },
+   {
+    "sha": "9e014a8",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)",
+    "files": [
+     "docs/pendencias/FE-151-relatorios-agendados-bloqueio-de-envio.md"
+    ]
+   },
+   {
+    "sha": "d614588",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(fe061): ficha corrigida -- o alerta nunca disparava (#1190)",
+    "files": [
+     "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md"
+    ]
+   },
+   {
+    "sha": "234d545",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fichas EDG-29 e EDG-27 refletem o estado real (#1195)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/EDG-29-aprovacao-publica-descarta-a-observacao-do-cli.md"
+    ]
+   },
    {
     "sha": "ca36a58",
     "date": "2026-12-22",
@@ -311728,108 +311868,6 @@
     "files": [
      "docs/RECUPERACAO/README.md"
     ]
-   },
-   {
-    "sha": "c24b9c4",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(rls): resgata a PR #1132 - auth.uid() por linha nas policies (#1149)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
-     "tests/rls/policies-auth-uid-initplan.test.ts"
-    ]
-   },
-   {
-    "sha": "4cf09df",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(qa51): resgata os trabalhos da PR #1105 adaptados ao CRM nativo (#1148)",
-    "files": [
-     ".github/workflows/sicoob-ci.yml",
-     "SICOOB_TESTING.md",
-     "docs/CASOS_TESTE_E2E_POR_PAPEL.md",
-     "docs/agentes/github-ci.md",
-     "docs/execucao/evidencias/verba-atomica.json",
-     "docs/execucao/evidencias/verba-legada.json",
-     "e2e/critical-flows/order-lifecycle.spec.ts",
-     "e2e/discount-approval.spec.ts",
-     "e2e/flows/p0/01-auth-recovery.spec.ts",
-     "e2e/flows/p0/03-quote-blocked.spec.ts",
-     "e2e/flows/p0/04-checkout-blocked.spec.ts",
-     "e2e/flows/p0/README.md",
-     "e2e/flows/p0/_mocks.ts",
-     "e2e/routes/public/quote-approval-journey.spec.ts",
-     "scripts/automation.config.json",
-     "scripts/qa/realtime-publication.json",
-     "src/components/admin/DiscountManagementPanel.tsx",
-     "src/components/admin/SystemFeatureToggles.tsx",
-     "src/components/admin/connections/McpTab.tsx",
-     "src/components/mockup/MockupClientSelector.tsx",
-     "src/components/novelties/NoveltyProductGrid.tsx",
-     "src/components/orders/OrderConsolidationPanel.tsx",
-     "src/hooks/quotes/useCrmSyncRetryQueue.ts",
-     "src/hooks/quotes/useQuoteCrmSync.ts",
-     "src/hooks/useCrmCompanies.ts",
-     "src/hooks/useDiscountApproval.ts",
-     "src/hooks/useProductRegistration.ts",
-     "src/hooks/useQuoteBuilderState.ts",
-     "src/lib/auth/sensitive-browser-data.ts",
-     "src/lib/crmSyncQueue.ts",
-     "src/lib/system-features.ts",
-     "src/lib/vendor/trim-canvas.ts",
-     "src/pages/QuoteViewPage.tsx",
-     "supabase/functions/webhook-dispatcher/delivery-metrics.test.ts",
-     "supabase/functions/webhook-dispatcher/delivery-metrics.ts",
-     "supabase/functions/webhook-dispatcher/index.ts",
-     "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-     "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
-     "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql",
-     "tests/components/DiscountManagementPanel.var172.test.tsx",
-     "tests/components/admin/security/ForceGlobalLogoutDialog.test.tsx",
-     "tests/components/orders/OrderConsolidationPanel.desdobrar.test.tsx",
-     "tests/components/products/StatsPopover.test.tsx",
-     "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
-     "tests/hooks/useCrmCompanies.test.ts",
-     "tests/hooks/useCrmCompanySelector.offline.test.tsx",
-     "tests/hooks/useDiscountApproval.var185.test.ts",
-     "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
-     "tests/lib/cadastro-catalogo-readonly.test.ts",
-     "tests/lib/crm-sync-queue.test.ts",
-     "tests/lib/novidades-progresso-indeterminado.test.ts",
-     "tests/lib/system-features.test.ts",
-     "tests/lib/trim-canvas.vendor.test.ts",
-     "tests/pages/OrdersContent.jornada.test.tsx",
-     "tests/stock-performance.test.ts",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "d1da880",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)",
-    "files": [
-     "docs/pendencias/PLA-T056-verba-na-aprova-o-servidor-e-exce-o.md",
-     "docs/pendencias/SIC-054-aprova-o-da-singular-imposta-s-pelo-navegador.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/qa/simular-aval-singular-fora-do-pa.sql",
-     "scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql",
-     "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
-     "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
-     "tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts",
-     "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts"
-    ]
-   },
-   {
-    "sha": "b634bd1",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)",
-    "files": [
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/inventario-runtime-semanal.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -311838,15 +311876,7 @@
     7
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    4
-   ],
-   [
     "scripts/automation.config.json",
-    4
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
     3
    ],
    [
@@ -311854,15 +311884,43 @@
     3
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
-    2
-   ],
-   [
-    "src/hooks/useCrmCompanies.ts",
+    "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md",
     2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    2
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
+   ],
+   [
+    "src/pages/QuoteViewPage.tsx",
+    2
+   ],
+   [
+    "supabase/functions/collections-watcher/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/favorites-watcher/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/favorites-watcher/price-drop-core.ts",
+    1
+   ],
+   [
+    "docs/pendencias/FE-151-relatorios-agendados-bloqueio-de-envio.md",
+    1
+   ],
+   [
+    "docs/pendencias/EDG-29-aprovacao-publica-descarta-a-observacao-do-cli.md",
     1
    ],
    [
@@ -311891,26 +311949,6 @@
    ],
    [
     "scripts/qa/simular-conversao-pedido-sicoob.py",
-    1
-   ],
-   [
-    "scripts/qa/simular-salvamento-orcamento-atomico.py",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteCrmBadge.tsx",
-    1
-   ],
-   [
-    "src/hooks/quotes/quoteTypes.ts",
-    1
-   ],
-   [
-    "src/types/quote.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
     1
    ]
   ]

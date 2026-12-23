@@ -13931,7 +13931,8 @@
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/supabase-client-adapter.ts"
+   "supabase/functions/_shared/supabase-client-adapter.ts",
+   "supabase/functions/favorites-watcher/price-drop-core.ts"
   ],
   "supabase/functions/force-global-logout/index.ts": [
    "supabase/functions/_shared/cors.ts",

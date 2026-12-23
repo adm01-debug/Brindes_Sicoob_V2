@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3558)",
-   "Markdown (1024)",
+   "TypeScript (3560)",
+   "Markdown (1026)",
    "SQL (867)",
    "JSON (301)",
    "JavaScript (205)",
@@ -1491,7 +1491,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 695
+   "arquivos_md": 697
   },
   {
    "pasta": "docs/execucao",

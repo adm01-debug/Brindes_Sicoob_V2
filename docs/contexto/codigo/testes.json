@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1338,
+ "total": 1339,
  "por_tipo": {
   "contrato": 14,
   "e2e": 169,
   "pytest": 2,
   "qa": 66,
-  "unit": 1086
+  "unit": 1087
  },
  "onde_ficam": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 61
+   "arquivos": 62
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -2149,6 +2149,15 @@
     "supabase/functions/external-db-bridge/index.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/favorites-watcher/price-drop-core.test.ts",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "supabase/functions/favorites-watcher/price-drop-core.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/generate-ad-image/index.test.ts",
@@ -12573,6 +12582,7 @@
   "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts": 1,
   "supabase/functions/dispatch-notification-queue/queue-runner.ts": 2,
   "supabase/functions/external-db-bridge/index.ts": 4,
+  "supabase/functions/favorites-watcher/price-drop-core.ts": 1,
   "supabase/functions/github-fix-config/fluxo.ts": 1,
   "supabase/functions/github-fix-config/verificacoes.ts": 1,
   "supabase/functions/health-check/contract.ts": 1,
@@ -12990,7 +13000,6 @@
    "external-connections-sync",
    "external-db-inspect",
    "favorites-public-react",
-   "favorites-watcher",
    "force-global-logout",
    "full-op-diagnostics",
    "generate-ad-prompt",

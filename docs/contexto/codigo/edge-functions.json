@@ -555,7 +555,7 @@
    "nome": "collections-watcher",
    "entrada": "supabase/functions/collections-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 167,
+   "linhas": 191,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1416,8 +1416,8 @@
   {
    "nome": "favorites-watcher",
    "entrada": "supabase/functions/favorites-watcher/index.ts",
-   "arquivos": 1,
-   "linhas": 164,
+   "arquivos": 2,
+   "linhas": 249,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1448,7 +1448,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "force-global-logout",
