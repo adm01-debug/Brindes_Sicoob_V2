@@ -88,7 +88,7 @@ export function StoreOccasions({ counts, active, onSelect }: Props) {
         </h2>
       </div>
       <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
-        {OCCASIONS.map(({ id, title, detail, Icon: OccasionIcon, tone }) => {
+        {OCCASIONS.map(({ id, title, detail, Icon, tone }) => {
           const isActive = active === id;
           return (
             <button
@@ -102,7 +102,7 @@ export function StoreOccasions({ counts, active, onSelect }: Props) {
               )}
             >
               <span className={cn("grid h-12 w-12 shrink-0 place-items-center rounded-2xl", tone)}>
-                <OccasionIcon className="h-5 w-5" />
+                <Icon className="h-5 w-5" />
               </span>
               <span className="min-w-0">
                 <span className="block font-semibold text-[#003641]">{title}</span>

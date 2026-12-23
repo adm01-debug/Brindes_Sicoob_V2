@@ -21,11 +21,11 @@ export function StorePurchaseSteps() {
             </p>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {PURCHASE_STEPS.map(({ number, title, detail, Icon: StepIcon }) => (
+            {PURCHASE_STEPS.map(({ number, title, detail, Icon }) => (
               <li key={number} className="rounded-2xl border border-white/10 bg-white/[0.07] p-4">
                 <div className="flex items-center justify-between">
                   <span className="grid h-7 w-7 place-items-center rounded-full bg-[#7AD7CE] text-xs font-bold text-[#003641]">{number}</span>
-                  <StepIcon className="h-5 w-5 text-[#7AD7CE]" aria-hidden="true" />
+                  <Icon className="h-5 w-5 text-[#7AD7CE]" aria-hidden="true" />
                 </div>
                 <p className="mt-5 text-sm font-bold">{title}</p>
                 <p className="mt-1 text-xs leading-relaxed text-white/70">{detail}</p>
