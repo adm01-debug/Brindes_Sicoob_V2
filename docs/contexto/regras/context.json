@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d389a5f04b464b7b6f6f389083d20c0e0e0ca667",
+  "sha": "d433d0806b89acf4ae516c16baee583dfa44ab11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 06:09 UTC",
-  "files_total": 6217,
-  "code_files": 4664,
-  "code_lines": 677184
+  "generated_at": "2026-12-23 06:12 UTC",
+  "files_total": 6218,
+  "code_files": 4665,
+  "code_lines": 677251
  },
  "version": "1.3.2",
- "facts_hash": "c2ba9db076fc1bc1",
+ "facts_hash": "fc631ff3b5f833ab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1848,
+   ".ts": 1849,
    ".tsx": 1707,
    ".sql": 867,
    ".mjs": 190,
@@ -75510,7 +75510,7 @@
   {
    "module": "e2e",
    "files": 159,
-   "lines": 13007,
+   "lines": 13021,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -75520,7 +75520,7 @@
     "selectors.ts: TID, TID_PREFIX, PageSlug, Sel",
     "test-base.ts: E2eResources, test, requireAuth, requireAdmin",
     "test-user.ts: getTestUserEmail, getTestUserPassword, getTestPrefix, e2eScope, e2eName, isE2eName",
-    "_mocks.ts: mockEdgeFunctionFailure, mockExternalDbOffline, mockRpcFailure, mockCrmBridgeOffline, mockAllEdgeFunctions5xx, mockSessionExpired",
+    "_mocks.ts: mockEdgeFunctionFailure, mockExternalDbOffline, mockRpcFailure, mockCrmBridgeOffline, mockCrmSyncFail, mockAllEdgeFunctions5xx",
     "auth.ts: LoginCreds, Role, storedSessionEmail, credentialsForRole, loginViaUI, loginAs",
     "cart-public-mock.ts: envProductionUrl, projectRefOf, fakeSession, installFakeSession, LONG_LIST_LENGTH, ACTIVE_CART_ITEMS",
     "catalog-fixture.ts: installCatalogFixture",
@@ -77413,8 +77413,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 272,
-   "lines": 45361,
+   "files": 273,
+   "lines": 45414,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77619,6 +77619,7 @@
     "supabase/functions/_shared/connection-test-runner.mcp-ping.test.ts",
     "supabase/functions/_shared/connection-test-runner.test.ts",
     "supabase/functions/_shared/connection-test-runner.ts",
+    "supabase/functions/_shared/connection-timeouts.test.ts",
     "supabase/functions/_shared/connection-timeouts.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/credential-placeholder.ts",
@@ -77678,8 +77679,7 @@
     "supabase/functions/auth-integrity-check/index.ts",
     "supabase/functions/bi-copilot/index.ts",
     "supabase/functions/bi-share-dossier/contract.ts",
-    "supabase/functions/bi-share-dossier/index.ts",
-    "supabase/functions/block-ip-temporarily/index.ts"
+    "supabase/functions/bi-share-dossier/index.ts"
    ]
   },
   {
@@ -96941,7 +96941,7 @@
    },
    {
     "file": "supabase/functions/_shared/connection-timeouts.ts",
-    "text": "PostgREST direto, deve responder rápido"
+    "text": "~2x o p99 e continua abaixo do limite do provedor."
    },
    {
     "file": "supabase/functions/_shared/cors.ts",
@@ -134794,6 +134794,26 @@
    {
     "file": "supabase/functions/_shared/connection-test-runner.test.ts",
     "name": "persistência bem-sucedida preserva o resultado do probe"
+   },
+   {
+    "file": "supabase/functions/_shared/connection-timeouts.test.ts",
+    "name": "timeout de supabase tem margem sobre o p99 real"
+   },
+   {
+    "file": "supabase/functions/_shared/connection-timeouts.test.ts",
+    "name": "nenhum tipo de conexão tem teto abaixo do p99 medido"
+   },
+   {
+    "file": "supabase/functions/_shared/connection-timeouts.test.ts",
+    "name": "override continua preso ao intervalo permitido"
+   },
+   {
+    "file": "supabase/functions/_shared/connection-timeouts.test.ts",
+    "name": "sem override usa o default do tipo"
+   },
+   {
+    "file": "supabase/functions/_shared/connection-timeouts.test.ts",
+    "name": "override válido é respeitado sem clamp"
    },
    {
     "file": "supabase/functions/_shared/credentials.test.ts",
@@ -217372,12 +217392,13 @@
   },
   "e2e/flows/p0/_mocks.ts": {
    "path": "e2e/flows/p0/_mocks.ts",
-   "lines": 84,
+   "lines": 98,
    "exports": [
     "function mockEdgeFunctionFailure",
     "function mockExternalDbOffline",
     "function mockRpcFailure",
     "function mockCrmBridgeOffline",
+    "function mockCrmSyncFail",
     "function mockAllEdgeFunctions5xx",
     "function mockSessionExpired"
    ],
@@ -276344,9 +276365,30 @@
    "doc": "Shared core logic for connection ping + persistence. Used by `connection-tester` (manual, JWT-protected) and `connections-auto-test` (cron, service-role).",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/connection-timeouts.test.ts": {
+   "path": "supabase/functions/_shared/connection-timeouts.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LATENCIA_P99_MEDIDA_MS",
+     "value": "5940"
+    }
+   ],
+   "rule_comments": [
+    "(todos bem-sucedidos): p50 3039ms, p90 5169ms, p99 5940ms, máximo 6004ms."
+   ],
+   "tests": [
+    "timeout de supabase tem margem sobre o p99 real",
+    "nenhum tipo de conexão tem teto abaixo do p99 medido",
+    "override continua preso ao intervalo permitido",
+    "sem override usa o default do tipo",
+    "override válido é respeitado sem clamp"
+   ]
+  },
   "supabase/functions/_shared/connection-timeouts.ts": {
    "path": "supabase/functions/_shared/connection-timeouts.ts",
-   "lines": 27,
+   "lines": 37,
    "exports": [
     "type ConnectionType",
     "const DEFAULT_TIMEOUTS_MS",
@@ -276371,7 +276413,7 @@
     }
    ],
    "rule_comments": [
-    "PostgREST direto, deve responder rápido"
+    "~2x o p99 e continua abaixo do limite do provedor."
    ],
    "doc": "SSOT for per-connection-type timeouts. Shared between `connection-tester` (manual) and `connections-auto-test` (cron). Keeps defaults realistic per destination latency profile and clamps user-provided overrides."
   },
@@ -311458,10 +311500,29 @@
   }
  },
  "git": {
-  "sha": "d389a5f04b464b7b6f6f389083d20c0e0e0ca667",
+  "sha": "d433d0806b89acf4ae516c16baee583dfa44ab11",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d433d08",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)",
+    "files": [
+     "supabase/functions/_shared/connection-timeouts.test.ts",
+     "supabase/functions/_shared/connection-timeouts.ts"
+    ]
+   },
+   {
+    "sha": "7ca22e3",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)",
+    "files": [
+     "e2e/flows/p0/_mocks.ts"
+    ]
+   },
    {
     "sha": "d389a5f",
     "date": "2026-12-23",
@@ -311779,27 +311840,6 @@
      ".github/workflows/schema-baseline-drift.yml",
      "scripts/db/dump-schema-baseline.mjs"
     ]
-   },
-   {
-    "sha": "7044685",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(edge): cleanup-notifications deixa de responder CORS com curinga (EDG-39) (#1164)",
-    "files": [
-     "docs/pendencias/EDG-39-padr-o-de-cors-n-o-aplicado.md",
-     "supabase/functions/cleanup-notifications/index.ts",
-     "tests/edge-functions/cors.test.ts"
-    ]
-   },
-   {
-    "sha": "5fe58b5",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(recuperacao): ledger pos-merges #1158/#1161 e texto do #119 atualizado (#1163)",
-    "files": [
-     "docs/RECUPERACAO/README.md",
-     "docs/RECUPERACAO/testes-pr119.md"
-    ]
    }
   ],
   "hot_files": [
@@ -311826,6 +311866,18 @@
    [
     "src/pages/QuoteViewPage.tsx",
     2
+   ],
+   [
+    "supabase/functions/_shared/connection-timeouts.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/connection-timeouts.ts",
+    1
+   ],
+   [
+    "e2e/flows/p0/_mocks.ts",
+    1
    ],
    [
     "src/hooks/useVariantStock.ts",
@@ -311869,18 +311921,6 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/SINCRONIZACAO-2026-12-23.md",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    1
-   ],
-   [
-    "supabase/functions/collections-watcher/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/favorites-watcher/index.ts",
     1
    ]
   ]

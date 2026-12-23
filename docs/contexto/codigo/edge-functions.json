@@ -62,6 +62,7 @@
   "supabase/functions/_shared/connection-test-runner.mcp-ping.test.ts",
   "supabase/functions/_shared/connection-test-runner.test.ts",
   "supabase/functions/_shared/connection-test-runner.ts",
+  "supabase/functions/_shared/connection-timeouts.test.ts",
   "supabase/functions/_shared/connection-timeouts.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/credential-placeholder.ts",

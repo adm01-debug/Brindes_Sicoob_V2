@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1339,
+ "total": 1340,
  "por_tipo": {
   "contrato": 14,
   "e2e": 169,
   "pytest": 2,
   "qa": 66,
-  "unit": 1087
+  "unit": 1088
  },
  "onde_ficam": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 62
+   "arquivos": 63
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -387,7 +387,7 @@
   {
    "arquivo": "e2e/flows/p0/_mocks.ts",
    "tipo": "e2e",
-   "linhas": 84,
+   "linhas": 98,
    "testa": [],
    "casos": 0
   },
@@ -1838,6 +1838,15 @@
     "supabase/functions/_shared/connection-test-runner.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/connection-timeouts.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "supabase/functions/_shared/connection-timeouts.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/credentials.test.ts",
@@ -12563,6 +12572,7 @@
   "supabase/functions/_shared/catalog-redaction.ts": 2,
   "supabase/functions/_shared/comparison-price-watcher-contract.ts": 1,
   "supabase/functions/_shared/connection-test-runner.ts": 3,
+  "supabase/functions/_shared/connection-timeouts.ts": 1,
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/credential-placeholder.ts": 1,
   "supabase/functions/_shared/credentials.ts": 1,

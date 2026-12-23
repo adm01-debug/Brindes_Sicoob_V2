@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)",
+   "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)",
    "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)",
    "docs(recuperacao): resgata veredito das 1.314 branches sem PR (#1202)",
-   "chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)",
-   "fix(fe061): semeia price_at_save para o alerta de queda de preco existir (#1189)",
-   "docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)"
+   "chore(docs): sincroniza indice de lacunas com as fichas resolvidas (#1199)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

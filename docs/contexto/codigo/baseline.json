@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d389a5f04b464b7b6f6f389083d20c0e0e0ca667",
+  "commit": "d433d0806b89acf4ae516c16baee583dfa44ab11",
   "branch": "main",
-  "data_commit": "2026-12-23T03:09:03-03:00",
+  "data_commit": "2026-12-23T03:12:00-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d433d08",
+    "data": "2026-12-23",
+    "assunto": "fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)"
+   },
+   {
+    "sha": "7ca22e3",
+    "data": "2026-12-23",
+    "assunto": "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)"
+   },
    {
     "sha": "d389a5f",
     "data": "2026-12-23",
@@ -121,19 +131,9 @@
     "sha": "22f0363",
     "data": "2026-12-22",
     "assunto": "docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)"
-   },
-   {
-    "sha": "197f072",
-    "data": "2026-12-22",
-    "assunto": "fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)"
-   },
-   {
-    "sha": "916e38c",
-    "data": "2026-12-22",
-    "assunto": "fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)"
    }
   ],
-  "arquivos_mudados_7d": 410,
+  "arquivos_mudados_7d": 411,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 107
+    "mudancas": 106
    },
    {
     "pasta": "src/pages/admin",
@@ -156,12 +156,12 @@
     "mudancas": 98
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 91
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 92
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 90
+    "pasta": "src/components/quotes",
+    "mudancas": 91
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -226,10 +226,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     "mudancas": 10
    },
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6214,
-  "arquivos_codigo": 3849,
-  "linhas_codigo": 593056,
+  "arquivos_total": 6215,
+  "arquivos_codigo": 3850,
+  "linhas_codigo": 593123,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 753,
   "cron_jobs": 58,
-  "testes": 1339,
+  "testes": 1340,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1028
@@ -392,7 +392,7 @@
   },
   "e2e/flows": {
    "arquivos": 41,
-   "linhas": 5468
+   "linhas": 5482
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -899,8 +899,8 @@
    "linhas": 4842
   },
   "supabase/functions": {
-   "arquivos": 272,
-   "linhas": 45361
+   "arquivos": 273,
+   "linhas": 45414
   },
   "tailwind.config.ts": {
    "arquivos": 1,
