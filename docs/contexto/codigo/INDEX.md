@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe71c9b5acdf48a88d60f8e1b81b520ff59f86d4` (2026-12-22T17:20:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5f5bd3c467ba4ca51db028c77cf1955c5a4e10f` (2026-12-22T23:51:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3558), Markdown (1024), SQL (864), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
+- linguagens: TypeScript (3558), Markdown (1024), SQL (865), JSON (301), JavaScript (205), Python (87), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6205 |
+| arquivos_total | 6206 |
 | arquivos_codigo | 3847 |
-| linhas_codigo | 593086 |
+| linhas_codigo | 593074 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -540,23 +540,23 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44619 nós · 75963 arestas · 3123 comunidades · grafo do commit `fe71c9b5`
+- 44620 nós · 75963 arestas · 3124 comunidades · grafo do commit `b5f5bd3c`
 - comunidades maiores: ref_components (588), ref_integrations (587), ref_lib (517), schema-baseline.sql (478), ref_hooks (417), lucide-react (382), react (300), ref_node_fs (293), structured-logger.ts (277), ref_pages (223), react-router-dom (220), withStructuredLogging (219)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (51)
-- scripts/db/apply-sicoob-migrations.mjs (41)
+- scripts/db/apply-sicoob-migrations.mjs (40)
 - scripts/automation.config.json (23)
 - docs/pendencias/_ordem.md (20)
 - src/integrations/supabase/types.ts (15)
 - package.json (12)
 - src/pages/QuoteViewPage.tsx (11)
-- supabase/functions/_shared/edge-authz-manifest.ts (11)
 - docs/RECUPERACAO/README.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (10)
 - src/components/layout/SidebarReorganized.tsx (10)
+- supabase/functions/_shared/edge-authz-manifest.ts (10)
 - .github/workflows/sicoob-ci.yml (9)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (9)
 - package-lock.json (9)
@@ -793,6 +793,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-22 `b5f5bd3` chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)
+- 2026-12-22 `733a4ab` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)
 - 2026-12-22 `fe71c9b` docs(pendencias): fecha 6 fichas que ja estavam implementadas (#1179)
 - 2026-12-22 `85c96d6` docs(pendencias): reflete o estado real de PLC-35, PLA-T074 e a ambiguidade do rotulo PLC-43 (#1177)
 - 2026-12-22 `dbd0fad` docs(pendencias): 8 fichas marcadas NAO_INICIADA já estão implementadas e integradas (#1178)
@@ -806,8 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `22f0363` docs(pendencias): FE-061 e DB-44 conferidas e marcadas como resolvidas (#1170)
 - 2026-12-22 `197f072` fix(navegacao): fila Aprovações Singular com contador na sidebar (FE-011) (#1167)
 - 2026-12-22 `916e38c` fix(proposta): rodape do PDF sem selo falso e com versao real do orcamento (#1166)
-- 2026-12-22 `2549e1c` fix(rls): policy deny-all nos backups _backup_bitrix_*_20261221 (#1157)
-- 2026-12-22 `f129827` test(qa): resgata o simulador de search_analytics da PR #119 (#1160)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -31219,8 +31219,6 @@
     "approved_at": "string | null",
     "approved_by": "string | null",
     "approved_pdf_url": "string | null",
-    "bitrix_deal_id": "string | null",
-    "bitrix_quote_id": "string | null",
     "catalog_revalidated_at": "string | null",
     "catalog_stock_is_reserved": "boolean",
     "catalog_valid_until": "string | null",
@@ -31265,8 +31263,6 @@
     "status": "string",
     "subtotal": "number",
     "suggested_modifications": "Json | null",
-    "synced_at": "string | null",
-    "synced_to_bitrix": "boolean | null",
     "tags": "string[] | null",
     "tax_note": "string | null",
     "taxes_included": "string[]",
@@ -31281,12 +31277,7 @@
     "so_na_migration": [
      "campaign_id"
     ],
-    "so_no_types": [
-     "bitrix_deal_id",
-     "bitrix_quote_id",
-     "synced_at",
-     "synced_to_bitrix"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 21,
    "usada_em_edges": [

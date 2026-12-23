@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fe71c9b5acdf48a88d60f8e1b81b520ff59f86d4",
+  "sha": "b5f5bd3c467ba4ca51db028c77cf1955c5a4e10f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-22 21:12 UTC",
-  "files_total": 6208,
-  "code_files": 4659,
-  "code_lines": 676710
+  "generated_at": "2026-12-23 00:05 UTC",
+  "files_total": 6209,
+  "code_files": 4660,
+  "code_lines": 676705
  },
  "version": "1.3.2",
- "facts_hash": "f85700c50441c7e2",
+ "facts_hash": "9e4487a6624ca9e2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -424,7 +424,7 @@
   "languages": {
    ".ts": 1846,
    ".tsx": 1707,
-   ".sql": 864,
+   ".sql": 865,
    ".mjs": 190,
    ".py": 87,
    ".cjs": 10,
@@ -75191,8 +75191,8 @@
   },
   {
    "module": "docs",
-   "files": 70,
-   "lines": 9283,
+   "files": 71,
+   "lines": 9290,
    "tables": [
     "copilot_contacts",
     "copilot_conversations",
@@ -75331,6 +75331,7 @@
     "docs/resgate-bd-docker/60c06082b9eb.sql",
     "docs/resgate-bd-docker/66be9a371a7c.sql",
     "docs/resgate-bd-docker/a989659d2f1f.sql",
+    "docs/resgate-bd-docker/b9428d155e41.sql",
     "docs/resgate-bd-docker/ca0b2bcbaece.sql",
     "docs/resgate-bd-docker/d5af83bd9679.sql",
     "docs/resgate-bd-docker/e3be7794a5c0.sql",
@@ -76360,7 +76361,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14403,
+   "lines": 14391,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -215532,6 +215533,10 @@
    "path": "docs/resgate-bd-docker/a989659d2f1f.sql",
    "lines": 13
   },
+  "docs/resgate-bd-docker/b9428d155e41.sql": {
+   "path": "docs/resgate-bd-docker/b9428d155e41.sql",
+   "lines": 7
+  },
   "docs/resgate-bd-docker/ca0b2bcbaece.sql": {
    "path": "docs/resgate-bd-docker/ca0b2bcbaece.sql",
    "lines": 14
@@ -257779,7 +257784,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14292,
+   "lines": 14280,
    "exports": [
     "type Json",
     "type Database",
@@ -311082,10 +311087,29 @@
   }
  },
  "git": {
-  "sha": "fe71c9b5acdf48a88d60f8e1b81b520ff59f86d4",
+  "sha": "b5f5bd3c467ba4ca51db028c77cf1955c5a4e10f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b5f5bd3",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "733a4ab",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)",
+    "files": [
+     "docs/resgate-bd-docker/README.md",
+     "docs/resgate-bd-docker/b9428d155e41.sql"
+    ]
+   },
    {
     "sha": "fe71c9b",
     "date": "2026-12-22",
@@ -311474,25 +311498,6 @@
      "tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql",
      "tests/scenarios/sql/storage-acl-hardening-fixture.sql"
     ]
-   },
-   {
-    "sha": "855d0d7",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(recuperacao): fecha a suite da PR #119 e a ref de producao cors (#1156)",
-    "files": [
-     "docs/RECUPERACAO/README.md",
-     "docs/RECUPERACAO/cobertura-refs.md"
-    ]
-   },
-   {
-    "sha": "1c7b841",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(recuperacao): atualiza o ledger com os merges de 22/12 e o estado da PLC-43 (#1154)",
-    "files": [
-     "docs/RECUPERACAO/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -311505,15 +311510,15 @@
     5
    ],
    [
-    "docs/RECUPERACAO/README.md",
-    5
-   ],
-   [
     "scripts/db/apply-sicoob-migrations.mjs",
     4
    ],
    [
     "src/pages/QuoteViewPage.tsx",
+    3
+   ],
+   [
+    "docs/RECUPERACAO/README.md",
     3
    ],
    [
@@ -311531,6 +311536,18 @@
    [
     "src/hooks/useCrmCompanies.ts",
     2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/README.md",
+    1
+   ],
+   [
+    "docs/resgate-bd-docker/b9428d155e41.sql",
+    1
    ],
    [
     "scripts/qa/simular-aprovacao-publica.py",
@@ -311562,18 +311579,6 @@
    ],
    [
     "tests/components/quotes/QuoteCrmBadge.test.tsx",
-    1
-   ],
-   [
-    "tests/scenarios/sql/public-quote-approval-fixture.sql",
-    1
-   ],
-   [
-    "tests/scenarios/sql/quote-atomic-save-fixture.sql",
-    1
-   ],
-   [
-    "tests/scenarios/sql/quote-versionamento-atomico-fixture.sql",
     1
    ]
   ]

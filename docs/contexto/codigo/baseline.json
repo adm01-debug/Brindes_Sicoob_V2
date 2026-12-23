@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe71c9b5acdf48a88d60f8e1b81b520ff59f86d4",
+  "commit": "b5f5bd3c467ba4ca51db028c77cf1955c5a4e10f",
   "branch": "main",
-  "data_commit": "2026-12-22T17:20:12-03:00",
+  "data_commit": "2026-12-22T23:51:39Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b5f5bd3",
+    "data": "2026-12-22",
+    "assunto": "chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)"
+   },
+   {
+    "sha": "733a4ab",
+    "data": "2026-12-22",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1174)"
+   },
    {
     "sha": "fe71c9b",
     "data": "2026-12-22",
@@ -121,23 +131,13 @@
     "sha": "4cf09df",
     "data": "2026-12-22",
     "assunto": "fix(qa51): resgata os trabalhos da PR #1105 adaptados ao CRM nativo (#1148)"
-   },
-   {
-    "sha": "d1da880",
-    "data": "2026-12-22",
-    "assunto": "fix(db): recupera SIC-054 (aval da Singular fora do proprio PA) e PLA-T056 (verba mensal do PA no servidor) (#1143)"
-   },
-   {
-    "sha": "b634bd1",
-    "data": "2026-12-22",
-    "assunto": "chore(ci): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (#1153)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 391,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 367
+    "mudancas": 366
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -156,12 +156,12 @@
     "mudancas": 98
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 95
-   },
-   {
     "pasta": "src/components/quotes",
     "mudancas": 94
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 93
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/sicoob",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -226,10 +226,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/RECUPERACAO/README.md",
     "mudancas": 10
    },
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 10
    },
    {
@@ -266,14 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 7
    },
@@ -286,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6205,
+  "arquivos_total": 6206,
   "arquivos_codigo": 3847,
-  "linhas_codigo": 593086,
+  "linhas_codigo": 593074,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -856,7 +856,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14403
+   "linhas": 14391
   },
   "src/lib": {
    "arquivos": 199,
@@ -1142,7 +1142,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14292
+   "linhas": 14280
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
