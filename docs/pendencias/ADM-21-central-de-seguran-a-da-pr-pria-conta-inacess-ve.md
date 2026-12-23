@@ -6,17 +6,25 @@
 
 ## Estado real conferido
 
-RESOLVIDO: Aba "Chaves MCP" com `<McpKeysList />` publicada em `src/pages/admin/AdminSegurancaPage.tsx`; a rota `/admin/seguranca/chaves` deixou de estar orfa. PR #503.
+**RESOLVIDO.** A Central de Segurança da própria conta deixou de ser órfã: `SecuritySettings` está montado em
+`src/pages/MinhaSegurancaPage.tsx`, que tem rota própria em `src/App.tsx:126` — `/seguranca`, **dentro** de
+`<ProtectedRoute>`. Qualquer usuário autenticado (vendedor, gerente, não só admin) alcança:
 
-NAO IMPLEMENTADO
+- troca de senha com MFA,
+- verificação em duas etapas (`TwoFactorSetup`, `MfaEnrollmentDialog`),
+- IPs permitidos e bloqueio geográfico,
+- sessões e dispositivos ativos (`ActiveSessionsCard`, `KnownDevicesManager`),
+- passkeys (`PasskeyManager`).
+
+Entrega original na PR #503. O `NAO IMPLEMENTADO` que sobrava era resíduo de geração.
 
 ## O que falta (auditoria)
 
-rota `/minha-conta` ou `/seguranca` sob `ProtectedRoute`.
+Nada. Nada pendente. Vendedor e gerente ativam 2FA e veem os próprios dispositivos e histórico sem depender do admin.
 
 ## Camadas afetadas
 
-- 
+- src/pages/MinhaSegurancaPage.tsx, src/App.tsx:126
 
 ## Regras de negocio
 
@@ -36,4 +44,4 @@ rota `/minha-conta` ou `/seguranca` sob `ProtectedRoute`.
 
 ## Estado final
 
-- NAO INICIADO
+- RESOLVIDO

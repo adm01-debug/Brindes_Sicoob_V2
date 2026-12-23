@@ -6,15 +6,24 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** As três rotas pedidas existem e o detalhe está linkado a partir do Pré-flight:
+
+| Rota | Onde | Quem abre |
+| --- | --- | --- |
+| `/admin/qa/run/:id` | `src/routes/config/admin.ts:142` | `PreflightPage.tsx` via `navigate(`/admin/qa/run/${run.id}`)` |
+| `/admin/qa/release-evidences` | `src/routes/config/dev.ts:64` | menu de QA, sob `DevRoute` |
+| `/admin/seguranca/rls` | `src/routes/config/dev.ts:68` | matriz RBAC e menu de segurança |
+
+`FixedUsersSeedCard` está montado em `PreflightPage.tsx`. O `NAO IMPLEMENTADO` que sobrava era resíduo de
+geração, não estado do código: a reme­dição de 2026-12-17 no fim desta ficha já registrava a entrega.
 
 ## O que falta (auditoria)
 
-registrar as 3 rotas sob `DevRoute`, por exemplo `/admin/qa/runs/:id`, e linkar o detalhe a partir do Pré-flight.
+Nada. Nada pendente. As três rotas existem e o detalhe é alcançável pela tela, não só por URL.
 
 ## Camadas afetadas
 
-- 
+- src/routes/config/admin.ts:142 (`/admin/qa/run/:id`), src/routes/config/dev.ts:64 (`/admin/qa/release-evidences`) e :68 (`/admin/seguranca/rls`)
 
 ## Regras de negocio
 
@@ -34,7 +43,7 @@ registrar as 3 rotas sob `DevRoute`, por exemplo `/admin/qa/runs/:id`, e linkar 
 
 ## Estado final
 
-- NAO INICIADO
+- RESOLVIDO
 
 ## Remedição 2026-12-17 (verificação própria)
 
