@@ -429,8 +429,8 @@ export default function PAWalletPage() {
         <BudgetKpis amounts={amounts} unconfigured={unconfigured} />
 
         {unconfigured && (
-          <Alert className="border-amber-500/30 bg-amber-500/5">
-            <AlertCircle className="h-4 w-4 text-amber-600" />
+          <Alert className="border-warning/30 bg-warning/5">
+            <AlertCircle className="h-4 w-4 text-warning" />
             <AlertTitle>Verba desta competencia nao configurada</AlertTitle>
             <AlertDescription>
               A Singular ainda nao abriu o limite de {currentPeriod}. Os numeros acima nao sao

@@ -7,7 +7,11 @@ vi.mock('@/components/onboarding/RestartTourButton', () => ({
   RestartTourButton: () => <button type="button">Reiniciar tour</button>,
 }));
 vi.mock('@/contexts/AuthContext', () => ({
-  useAuth: () => ({ isDev: false, isAdmin: false, roles: ['agente'] }),
+  useAuth: () => ({ isDev: false, isAdmin: false, roles: ['agente'], user: null }),
+}));
+// O canal de suporte usa react-query e busca dados do servidor; aqui só a Central de Ajuda é testada.
+vi.mock('@/components/support/SupportTicketPanel', () => ({
+  SupportTicketPanel: () => null,
 }));
 
 import HelpCenterPage from '@/pages/HelpCenterPage';
