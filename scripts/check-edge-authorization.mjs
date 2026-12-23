@@ -250,6 +250,37 @@ for (const fn of publicadas) {
   }
 }
 
+// 4c) Contract de cron: toda edge citada por `dispatch_internal_edge('<slug>')`
+// em migration precisa estar PUBLICADA. Sem isto, um cron novo aponta para uma
+// edge que a allowlist não sobe — `net.http_post` recebe 404 e o job fica
+// verde no `cron.job` enquanto não faz nada. Foi assim que o EDG-26 passou:
+// `cleanup-notifications` marcada "source-only" e agendada em
+// 20261218240000_var102 (`23 3 * * 0`).
+const MIGRATIONS_DIR = 'supabase/migrations';
+const chamadasPorCron = new Map(); // slug -> [arquivo:linha]
+for (const arquivo of readdirSync(MIGRATIONS_DIR)) {
+  if (!arquivo.endsWith('.sql')) continue;
+  const caminho = join(MIGRATIONS_DIR, arquivo);
+  const src = readFileSync(caminho, 'utf8');
+  const re = /dispatch_internal_edge\(\s*'([a-z0-9-]+)'/g;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    const linha = src.slice(0, m.index).split('\n').length;
+    if (!chamadasPorCron.has(m[1])) chamadasPorCron.set(m[1], []);
+    chamadasPorCron.get(m[1]).push(`${caminho}:${linha}`);
+  }
+}
+for (const [slug, origens] of chamadasPorCron) {
+  if (publicadas.has(slug)) continue;
+  const entry = entries.get(slug);
+  if (!entry) continue; // cobertura já falha acima
+  errors.push(
+    `[runtime] ${slug}: agendada por cron (${origens[0]}) via dispatch_internal_edge, ` +
+      `mas não está na allowlist de publicação (runtime "${entry.runtime ?? 'deployed'}"). ` +
+      `O job dispara HTTP e recebe 404 sem falhar. Ou publica, ou remove o cron.`,
+  );
+}
+
 // 5) Output
 console.log(`\n🔐 Edge Authorization Gate`);
 console.log(`   Edges no FS: ${fns.length}`);
