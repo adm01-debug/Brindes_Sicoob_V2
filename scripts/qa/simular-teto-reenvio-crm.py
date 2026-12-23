@@ -56,42 +56,134 @@ CREATE FUNCTION public.can_manage_connections(p_user uuid) RETURNS boolean
 
 CREATE TYPE public.quote_status AS ENUM ('draft', 'sent', 'viewed', 'approved', 'approved_singular', 'rejected');
 
+-- quotes espelha a tabela real (supabase/schema-baseline.sql); o teste do teto
+-- nao pode rodar sobre uma coluna inventada.
 CREATE TABLE public.quotes (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  quote_number text,
-  client_name text,
-  company_name text,
-  status public.quote_status NOT NULL DEFAULT 'draft',
-  seller_id uuid,
-  value numeric,
-  shipping_type text,
-  shipping_cost numeric,
-  deleted_at timestamptz,
-  created_at timestamptz NOT NULL DEFAULT now()
+    id uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,
+    quote_number text DEFAULT ''::text NOT NULL,
+    client_id text,
+    client_name text,
+    client_email text,
+    client_phone text,
+    client_company text,
+    client_cnpj text,
+    seller_id uuid NOT NULL,
+    status text DEFAULT 'draft'::text NOT NULL,
+    subtotal numeric DEFAULT 0 NOT NULL,
+    discount_percent numeric DEFAULT 0 NOT NULL,
+    discount_amount numeric DEFAULT 0 NOT NULL,
+    total numeric DEFAULT 0 NOT NULL,
+    notes text,
+    payment_terms text,
+    delivery_time text,
+    shipping_type text,
+    shipping_cost numeric DEFAULT 0,
+    internal_notes text,
+    valid_until timestamp with time zone,
+    bitrix_deal_id text,
+    bitrix_quote_id text,
+    synced_to_bitrix boolean DEFAULT false,
+    synced_at timestamp with time zone,
+    client_response text,
+    client_response_at timestamp with time zone,
+    client_response_notes text,
+    sent_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    version integer DEFAULT 1 NOT NULL,
+    parent_quote_id uuid,
+    is_latest_version boolean DEFAULT true NOT NULL,
+    organization_id uuid,
+    negotiation_markup_percent numeric(5,2) DEFAULT 0 NOT NULL,
+    real_subtotal numeric(12,2),
+    real_discount_percent numeric(5,2),
+    approved_by uuid,
+    approved_at timestamp with time zone,
+    rejection_notes text,
+    pa_id uuid,
+    singular_id uuid,
+    consolidation_id uuid,
+    suggested_modifications jsonb,
+    approved_pdf_url text,
+    tags text[] DEFAULT '{{}}'::text[],
+    total_cost numeric DEFAULT 0,
+    row_version integer DEFAULT 1 NOT NULL,
+    deleted_at timestamp with time zone,
+    is_active boolean DEFAULT true,
+    reorder_source_order_id uuid,
+    reorder_source_quote_id uuid,
+    catalog_revalidated_at timestamp with time zone,
+    catalog_valid_until timestamp with time zone,
+    catalog_stock_is_reserved boolean DEFAULT false NOT NULL,
+    reorder_price_changed_items integer DEFAULT 0 NOT NULL,
+    taxes_included text[] DEFAULT '{{}}'::text[] NOT NULL,
+    taxes_pending text[] DEFAULT '{{}}'::text[] NOT NULL,
+    tax_note text,
+    bitrix_sync_status text DEFAULT 'pending'::text NOT NULL,
+    bitrix_sync_attempts integer DEFAULT 0 NOT NULL,
+    bitrix_sync_last_error text,
+    bitrix_sync_next_retry_at timestamp with time zone
 );
+
+
 CREATE TABLE public.quote_items (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  quote_id uuid NOT NULL REFERENCES public.quotes(id) ON DELETE CASCADE,
-  product_name text,
-  product_sku text,
-  quantity integer,
-  unit_price numeric,
-  color_name text,
-  sort_order integer,
-  created_at timestamptz NOT NULL DEFAULT now()
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    quote_id uuid NOT NULL,
+    product_id text,
+    product_name text NOT NULL,
+    product_sku text,
+    product_image_url text,
+    quantity integer DEFAULT 1 NOT NULL,
+    unit_price numeric DEFAULT 0 NOT NULL,
+    subtotal numeric,
+    color_name text,
+    color_hex text,
+    notes text,
+    sort_order integer DEFAULT 0,
+    display_order integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    kit_group_id text,
+    kit_name text,
+    size_code text,
+    gender text,
+    price_confirmed_at timestamp with time zone,
+    unit_cost numeric DEFAULT 0,
+    source_variant_id text,
+    source_variant_sku text,
+    catalog_checked_at timestamp with time zone,
+    catalog_available_stock integer,
+    catalog_minimum_quantity integer,
+    catalog_valid_until timestamp with time zone,
+    historical_unit_price numeric(14,4),
+    price_changed boolean DEFAULT false NOT NULL,
+    catalog_stock_is_reserved boolean DEFAULT false NOT NULL,
+    CONSTRAINT quote_items_catalog_minimum_check CHECK (((catalog_minimum_quantity IS NULL) OR (catalog_minimum_quantity > 0))),
+    CONSTRAINT quote_items_catalog_not_reservation_check CHECK ((catalog_stock_is_reserved IS FALSE)),
+    CONSTRAINT quote_items_catalog_stock_check CHECK (((catalog_available_stock IS NULL) OR (catalog_available_stock >= 0))),
+    CONSTRAINT quote_items_historical_price_check CHECK (((historical_unit_price IS NULL) OR (historical_unit_price >= (0)::numeric)))
 );
+
 CREATE TABLE public.quote_item_personalizations (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  quote_item_id uuid NOT NULL REFERENCES public.quote_items(id) ON DELETE CASCADE,
-  technique_name text,
-  total_cost numeric,
-  setup_cost numeric,
-  width_cm numeric,
-  height_cm numeric,
-  area_cm2 numeric,
-  notes text,
-  created_at timestamptz NOT NULL DEFAULT now()
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    quote_item_id uuid NOT NULL,
+    technique_id text,
+    technique_name text,
+    colors_count integer DEFAULT 1,
+    positions_count integer DEFAULT 1,
+    area_cm2 numeric,
+    width_cm numeric,
+    height_cm numeric,
+    personalized_quantity integer,
+    setup_cost numeric DEFAULT 0,
+    unit_cost numeric DEFAULT 0,
+    total_cost numeric DEFAULT 0,
+    notes text,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    catalog_checked_at timestamp with time zone
 );
+
 CREATE TABLE public.quote_history (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   quote_id uuid NOT NULL,
@@ -149,7 +241,7 @@ CREATE TABLE public.seller_bitrix_map (
 );
 
 INSERT INTO auth.users (id, email) VALUES ('{SELLER}', 'vendedor@teste.local');
-INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, value)
+INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
   VALUES ('{QUOTE}', 'ORC-001', 'Cliente Teste', 'sent', '{SELLER}', 1000);
 """
 
@@ -218,7 +310,7 @@ try:
 
     # 6. o teto e por orcamento: outro orcamento nao herda a contagem
     outro = "44444444-4444-4444-8444-444444444444"
-    sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, value)
+    sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
             VALUES ('{outro}', 'ORC-002', 'Outro Cliente', 'approved', '{SELLER}', 500);
             INSERT INTO public.quote_history (quote_id, user_id, action, metadata)
             SELECT '{outro}'::uuid, '{SELLER}'::uuid, 'crm_sync_success',
@@ -235,7 +327,7 @@ try:
 
     # 7. sincronizacao de canal antigo nao consome o teto
     terceiro = "55555555-5555-4555-8555-555555555555"
-    sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, value)
+    sql(f"""INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
             VALUES ('{terceiro}', 'ORC-003', 'Terceiro', 'sent', '{SELLER}', 300);
             INSERT INTO public.quote_history (quote_id, user_id, action, metadata)
             SELECT '{terceiro}'::uuid, '{SELLER}'::uuid, 'crm_sync_success',
