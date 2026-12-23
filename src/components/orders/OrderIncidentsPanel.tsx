@@ -66,6 +66,11 @@ const STATUS_VARIANT: Record<IncidentStatus, "default" | "secondary" | "destruct
 };
 
 const DESCRICAO_MIN = 10;
+
+/** Transicoes em que a observacao tem valor para quem le depois. */
+function precisaDeNota(alvo: IncidentStatus | ""): boolean {
+  return alvo === "resolvida" || alvo === "reaberta" || alvo === "recusada" || alvo === "aguardando_cooperado";
+}
 const DESCRICAO_MAX = 4000;
 
 interface OrderIncidentsPanelProps {
@@ -160,7 +165,6 @@ function IncidentesHeader({
   onToggle,
 }: {
   total: number;
-  aberto: boolean;
   disabled?: boolean;
   onToggle: () => void;
 }) {
@@ -255,6 +259,7 @@ function IncidentActions({
 
   const exigeSolucao = alvo === "resolvida";
   const exigeNota = alvo === "reaberta";
+  const mostraNota = precisaDeNota(alvo);
   const podeConfirmar =
     !!alvo &&
     (!exigeSolucao || !!solucao) &&
@@ -286,7 +291,7 @@ function IncidentActions({
             </Select>
           )}
 
-          {(alvo === "resolvida" || exigeNota || alvo === "recusada" || alvo === "aguardando_cooperado") && (
+          {mostraNota && (
             <Input
               value={nota}
               onChange={(e) => setNota(e.target.value)}
