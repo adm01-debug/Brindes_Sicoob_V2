@@ -16,8 +16,8 @@ describe('process-queue: papel e ausência de segundo consumidor da fila', () =>
     // Mudou em 20261218240000_var102: a process-queue passou a ter cron próprio, mas
     // apenas para o expurgo de notificações, não para entregar a fila agendada.
     expect(entrada.rationale).toContain('cron `process-queue`');
-    expect(entrada.rationale).toContain('cleanup_old_notifications');
-    expect(entrada.rationale).toContain('dispatch-notification-queue');
+    expect(entrada.rationale).toContain('expurgo');
+    expect(entrada.rationale).toContain('Nao e fila de jobs');
     expect(entrada.rationale).not.toContain('agrupa nao lidas');
   });
 
