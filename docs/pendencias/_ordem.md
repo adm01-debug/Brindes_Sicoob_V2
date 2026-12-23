@@ -149,7 +149,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 143 | QA-31 | P1 | BLOQUEADA_EXTERNA | CodeQL sem upload ao Code Scanning e vermelho na `main` |
 | 144 | QA-32 | P1 | STUB/MOCK | Dossiê "Enterprise Compliance" com alegações fixas e resultados descartados |
 | 145 | QA-33 | P1 | IMPLEMENTADO | Relatórios de auditoria com métricas fabricadas publicados na URL de produção |
-| 146 | QA-39 | P1 | EM_REVISAO | Orçamento de minutos do Actions documentado e rodada E2E noturna na PR #1184 (runners voltaram a ser h |
+| 146 | QA-39 | P1 | NAO_INICIADA | Otimização de custo e minutos de Actions não executada (runners voltaram a ser h |
 | 147 | QA-40 | P1 | NAO_INICIADA | Pipeline de entrega incompleto (migrations, funções, produção, gate do Vercel) |
 | 148 | QA-44 | P3 | RESOLVIDO | Inventário de runtime expira em 07/11/2026 sem rotina de atualização |
 | 149 | QA-51 | P3 | RESOLVIDO | Simulações PostgreSQL órfãs fora do CI |
@@ -213,7 +213,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 207 | DB-16 | P3 | PARCIAL | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
 | 208 | DB-23 | P2 | RESOLVIDA | edges `send-notification`, `dispatch-notification-queue` e `cleanup-notifications`; web push em `public/sw.js:162` |
 | 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
-| 210 | DB-26 | P2 | EM_REVISAO | Log de acesso a dados sensíveis (LGPD) — trilha de acesso e RPCs na PR #1180 (aguarda liberação: migration) |
+| 210 | DB-26 | P2 | NAO_INICIADA | Log de acesso a dados sensíveis (LGPD) |
 | 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | PARCIAL | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
@@ -649,7 +649,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 643 | PLC-59 | P3 | RESOLVIDO | Rascunho de orçamento: multi-aba e limpeza no logout já resolvidos |
 | 644 | PLC-65 | P3 | PARCIAL | Dados de catálogo incompletos no mapeamento (campos fiscais e materiais) |
 | 645 | QA-07 | P3 | RESOLVIDO | Gate strict ref-warning: setup registrado e job de CI ligado |
-| 646 | QA-19 | P3 | EM_REVISAO | Regressão E2E sem `continue-on-error` e sem `--pass-with-no-tests` — shard vazio falha (PR #1185) |
+| 646 | QA-19 | P3 | EM_REVISAO | Regressão E2E sem `continue-on-error` e sem `--pass-with-no-tests` — shard vazio falha |
 | 647 | QA-21 | P3 | ORFA | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
@@ -679,7 +679,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 673 | SIC-048 | P3 | RESOLVIDO | SIC-048 — canal realtime do Kanban de pedidos deixou de ser fixo (RESOLVIDO) |
 | 674 | SIC-049 | P3 | PARCIAL | Documentação do workflow de pedidos desatualizada |
 | 675 | SIC-055 | P3 | PARCIAL | Rascunhos sem controle entre abas e sem escopo cooperativa/PA |
-| 676 | SIC-056 | P3 | IMPLEMENTADO | Expiração automática de orçamento — `expirar_orcamentos_vencidos()` + cron 05:10 e trava de aprovação vencida (PR #1182) |
+| 676 | SIC-056 | P3 | NAO_INICIADA | Expiração automática de orçamento |
 | 677 | SIC-091 | P3 | PARCIAL | Previsão de reposição com margem fixa e sem confiança |
 | 678 | SIC-115 | P3 | RESOLVIDO | Menções em comentários (pedido e orçamento) agora notificam de verdade o citado |
 | 679 | SIC-121 | P3 | PARCIAL | Painel do vendedor sem meta nem crescimento |
