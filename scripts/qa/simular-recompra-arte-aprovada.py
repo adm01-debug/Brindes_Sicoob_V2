@@ -42,7 +42,8 @@ try:
       product_id uuid, quantity integer);
     CREATE TABLE quote_item_personalizations(
       id uuid PRIMARY KEY DEFAULT gen_random_uuid(), quote_item_id uuid,
-      technique_id uuid, colors_count integer, width_cm numeric, height_cm numeric);
+      technique_id uuid, colors_count integer, width_cm numeric, height_cm numeric,
+      created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now());
     -- Espelho das colunas que a migration toca em art_file_attachments
     -- (20261212230000_plb18_art_item_version_approval.sql).
     CREATE TABLE art_file_attachments(
@@ -66,10 +67,21 @@ try:
     BEGIN
       INSERT INTO quotes(id, reorder_source_quote_id, status)
       VALUES (gen_random_uuid(), p_quote_id, 'draft') RETURNING id INTO v_quote_id;
-      INSERT INTO quote_items(quote_id, sort_order, product_id, quantity)
-      SELECT v_quote_id, (item ->> 'sort_order')::integer,
+      INSERT INTO quote_items(id, quote_id, sort_order, product_id, quantity)
+      SELECT gen_random_uuid(), v_quote_id, (item ->> 'sort_order')::integer,
              (item ->> 'product_id')::uuid, (item ->> 'quantity')::integer
         FROM jsonb_array_elements(p_items) item;
+      -- A recompra real grava a personalizacao reconsultada no item novo; o
+      -- stub faz o mesmo para que a comparacao de especificacao tenha dado real.
+      INSERT INTO quote_item_personalizations(quote_item_id, technique_id, colors_count, width_cm, height_cm)
+      SELECT qi.id, (item -> 'personalization' ->> 'technique_id')::uuid,
+             (item -> 'personalization' ->> 'colors_count')::integer,
+             (item -> 'personalization' ->> 'width_cm')::numeric,
+             (item -> 'personalization' ->> 'height_cm')::numeric
+        FROM jsonb_array_elements(p_items) item
+        JOIN quote_items qi ON qi.quote_id = v_quote_id
+                           AND qi.sort_order = (item ->> 'sort_order')::integer
+       WHERE item -> 'personalization' IS NOT NULL;
       INSERT INTO quote_history(quote_id, user_id, action, description)
       VALUES (v_quote_id, p_actor_id, 'created', 'Recompra criada com nova consulta ao catálogo.');
       RETURN v_quote_id;
@@ -91,7 +103,18 @@ try:
     VALUES ('{ACTOR}', '{SRC}', '{SRC_ITEM}', 'https://x/a.pdf', 'u/a.pdf', 'a.pdf',
       1, '{SPEC}', 'approved', '{ACTOR}', now());
     """)
-    items = json.dumps([{"sort_order": 1, "product_id": PRODUCT, "quantity": 100}])
+    SPEC_OBJ = json.loads(SPEC)
+    PERSONALIZATION = {k: SPEC_OBJ[k] for k in ("technique_id", "colors_count", "width_cm", "height_cm")}
+    items = json.dumps([{"sort_order": 1, "product_id": PRODUCT, "quantity": 100,
+                         "personalization": PERSONALIZATION}])
+
+    def reorder_with(personalization):
+        payload = json.dumps([{"sort_order": 1, "product_id": PRODUCT, "quantity": 100,
+                               "personalization": personalization}])
+        return scalar(
+            "SELECT public.reorder_sicoob_quote_as_quote_with_art("
+            f"'{SRC}', '{payload}'::jsonb, '{uuid.uuid4()}', '{ACTOR}', 'hash');"
+        ).strip()
 
     def reorder():
         return scalar(
@@ -125,6 +148,12 @@ try:
     checks['especificacao_divergente_nao_herda'] = result == 'NULL'
     checks['sem_arte_para_item_divergente'] = scalar(
         f"SELECT count(*) FROM art_file_attachments WHERE quote_item_id = '{new_item}';") == '0'
+
+    # Recompra ponta a ponta com cor diferente da aprovada -> o orçamento novo
+    # nasce sem arte (guard alcançado pela especificação gravada no item).
+    divergent = dict(PERSONALIZATION, colors_count=4)
+    q3 = reorder_with(divergent)
+    checks['recompra_divergente_nao_herda_arte'] = q3 != '' and art_of(q3) == ''
 
     # Origem sem arte aprovada (só pendente) -> não herda nada.
     sql(f"UPDATE art_file_attachments SET status='pending_review' WHERE quote_id='{SRC}';")

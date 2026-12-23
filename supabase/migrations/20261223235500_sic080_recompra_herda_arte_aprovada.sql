@@ -71,9 +71,19 @@ BEGIN
     RETURN NULL;
   END IF;
 
-  -- Especificação vigente: a informada pelo chamador ou a congelada na versão
-  -- aprovada. Qualquer campo divergente invalida a herança da arte.
-  v_current_spec := COALESCE(p_current_spec, v_approved.spec_snapshot, '{}'::jsonb);
+  -- Especificação vigente: a informada pelo chamador ou, quando ele não tem a
+  -- versão reconsultada, a personalização realmente gravada no item novo.
+  -- Qualquer campo divergente invalida a herança da arte.
+  v_current_spec := COALESCE(
+    p_current_spec,
+    (SELECT to_jsonb(qip) - ARRAY['id', 'quote_item_id', 'created_at', 'updated_at']
+       FROM public.quote_item_personalizations qip
+      WHERE qip.quote_item_id = p_quote_item_id
+      ORDER BY qip.created_at DESC NULLS LAST
+      LIMIT 1),
+    v_approved.spec_snapshot,
+    '{}'::jsonb
+  );
   v_previous_spec := COALESCE(v_approved.spec_snapshot, '{}'::jsonb);
   SELECT array_agg(k ORDER BY k) INTO v_changed
     FROM (
@@ -131,8 +141,7 @@ SET search_path = public
 AS $$
 DECLARE
   v_quote_id uuid;
-  v_item jsonb;
-  v_new_item_id uuid;
+  v_new_item record;
 BEGIN
   v_quote_id := public.reorder_sicoob_quote_as_quote(
     p_quote_id, p_items, p_idempotency_key, p_actor_id, p_request_hash
@@ -144,18 +153,16 @@ BEGIN
      WHERE h.quote_id = v_quote_id AND h.action = 'created'
        AND h.description = 'Recompra criada com nova consulta ao catálogo.'
   ) THEN
-    FOR v_item IN SELECT value FROM jsonb_array_elements(p_items)
-    LOOP
-      SELECT qi.id INTO v_new_item_id
+    -- Casa por sort_order: é a identidade estável entre a origem e o novo
+    -- orçamento. Produto + quantidade não servem (dois itens iguais no mesmo
+    -- pedido) e a especificação fica NULL para que a função compare a
+    -- personalização realmente gravada em cada item.
+    FOR v_new_item IN
+      SELECT qi.id, qi.sort_order
         FROM public.quote_items qi
        WHERE qi.quote_id = v_quote_id
-         AND qi.product_id = (v_item ->> 'product_id')::uuid
-         AND qi.quantity = (v_item ->> 'quantity')::integer
-       ORDER BY qi.sort_order
-       LIMIT 1;
-      IF v_new_item_id IS NOT NULL THEN
-        PERFORM public.carry_reorder_approved_art(v_quote_id, v_new_item_id, NULL);
-      END IF;
+    LOOP
+      PERFORM public.carry_reorder_approved_art(v_quote_id, v_new_item.id, NULL);
     END LOOP;
   END IF;
   RETURN v_quote_id;

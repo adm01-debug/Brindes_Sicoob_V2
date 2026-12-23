@@ -321,6 +321,7 @@ function resolveInheritedArt(
     source_version_number: approved.version_number,
     spec_unchanged: true,
   };
+}
 
 async function findIdempotentReplay(
   adminClient: SupabaseClient,
@@ -355,7 +356,7 @@ async function persistReorder(
 ): Promise<string> {
   const rpcName = source.kind === "order"
     ? "reorder_sicoob_order_as_quote"
-    : "reorder_sicoob_quote_as_quote";
+    : "reorder_sicoob_quote_as_quote_with_art";
   const sourceArgument = source.kind === "order"
     ? { p_order_id: source.id }
     : { p_quote_id: source.id };
