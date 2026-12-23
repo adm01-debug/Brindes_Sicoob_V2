@@ -8660,8 +8660,6 @@ export type Database = {
           approved_at: string | null
           approved_by: string | null
           approved_pdf_url: string | null
-          bitrix_deal_id: string | null
-          bitrix_quote_id: string | null
           catalog_revalidated_at: string | null
           catalog_stock_is_reserved: boolean
           catalog_valid_until: string | null
@@ -8706,8 +8704,6 @@ export type Database = {
           status: string
           subtotal: number
           suggested_modifications: Json | null
-          synced_at: string | null
-          synced_to_bitrix: boolean | null
           tags: string[] | null
           tax_note: string | null
           taxes_included: string[]
@@ -8722,8 +8718,6 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           approved_pdf_url?: string | null
-          bitrix_deal_id?: string | null
-          bitrix_quote_id?: string | null
           catalog_revalidated_at?: string | null
           catalog_stock_is_reserved?: boolean
           catalog_valid_until?: string | null
@@ -8771,8 +8765,6 @@ export type Database = {
           status?: string
           subtotal?: number
           suggested_modifications?: Json | null
-          synced_at?: string | null
-          synced_to_bitrix?: boolean | null
           tags?: string[] | null
           total?: number
           total_cost?: number | null
@@ -8784,8 +8776,6 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           approved_pdf_url?: string | null
-          bitrix_deal_id?: string | null
-          bitrix_quote_id?: string | null
           catalog_revalidated_at?: string | null
           catalog_stock_is_reserved?: boolean
           catalog_valid_until?: string | null
@@ -8833,8 +8823,6 @@ export type Database = {
           status?: string
           subtotal?: number
           suggested_modifications?: Json | null
-          synced_at?: string | null
-          synced_to_bitrix?: boolean | null
           tags?: string[] | null
           total?: number
           total_cost?: number | null
