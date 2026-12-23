@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce917dccba24d706e043216c5ba7391038157630",
+  "commit": "ca36a586a101664939025ea0ca4a16199d93dcc0",
   "branch": "main",
-  "data_commit": "2026-12-23T00:14:33Z",
+  "data_commit": "2026-12-22T21:57:04-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ca36a58",
+    "data": "2026-12-22",
+    "assunto": "chore(docs): fichas acompanham SIC-056, DB-26, PLC-35, QA-19 e QA-39 (#1186)"
+   },
    {
     "sha": "ce917dc",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "cb311af",
     "data": "2026-12-22",
     "assunto": "fix(crm): diretorio do orcamento fala o schema real do Singu V2 (#493) (#1158)"
-   },
-   {
-    "sha": "927c6c8",
-    "data": "2026-12-22",
-    "assunto": "docs(recuperacao): ledger de 22/12 apos os merges e o diagnostico do guard de hash (#1162)"
    }
   ],
-  "arquivos_mudados_7d": 393,
+  "arquivos_mudados_7d": 394,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 105
+    "mudancas": 106
    },
    {
     "pasta": "src/pages/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 92
+    "mudancas": 91
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -250,10 +250,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 8
    },
    {

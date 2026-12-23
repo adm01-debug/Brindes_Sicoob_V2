@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ce917dccba24d706e043216c5ba7391038157630",
+  "sha": "ca36a586a101664939025ea0ca4a16199d93dcc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 00:29 UTC",
+  "generated_at": "2026-12-23 01:23 UTC",
   "files_total": 6211,
   "code_files": 4662,
   "code_lines": 677202
@@ -311427,10 +311427,20 @@
   }
  },
  "git": {
-  "sha": "ce917dccba24d706e043216c5ba7391038157630",
+  "sha": "ca36a586a101664939025ea0ca4a16199d93dcc0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ca36a58",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fichas acompanham SIC-056, DB-26, PLC-35, QA-19 e QA-39 (#1186)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "ce917dc",
     "date": "2026-12-22",
@@ -311820,21 +311830,12 @@
      ".github/workflows/inventario-estado-semanal.yml",
      ".github/workflows/inventario-runtime-semanal.yml"
     ]
-   },
-   {
-    "sha": "45faa40",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(ci): bump the codeql-action group with 3 updates (#1152)",
-    "files": [
-     ".github/workflows/codeql.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    6
+    7
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -311859,6 +311860,10 @@
    [
     "src/hooks/useCrmCompanies.ts",
     2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    1
    ],
    [
     "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
@@ -311906,10 +311911,6 @@
    ],
    [
     "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
-    1
-   ],
-   [
-    "tests/components/quotes/QuoteCrmBadge.test.tsx",
     1
    ]
   ]
