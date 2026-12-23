@@ -395,7 +395,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 389 | PLB-45 | P2 | PARCIAL | Recompra sem revalidar arte e sem diferenças por item |
 | 390 | PLB-46 | P2 | PARCIAL | Início orientado às pendências |
 | 391 | PLB-48 | P2 | PARCIAL | Navegação por papel: comprador vê ferramentas de vendedor e markup |
-| 392 | PLB-49 | P2 | STUB/MOCK | Central de ajuda e suporte com links mortos e botões sem ação |
+| 392 | PLB-49 | P2 | PRONTO | Central de ajuda e suporte com links mortos e botões sem ação |
 | 393 | PLB-50 | P2 | PARCIAL | Avisos por evento: só aprovação sai do portal |
 | 394 | PLB-51 | P2 | PARCIAL | Indicadores de ciclo, retrabalho, entrega e funil |
 | 395 | PLB-53 | P2 | PARCIAL | Jornada completa por teclado, zoom e leitor de tela |
@@ -454,14 +454,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 448 | SIC-002 | P2 | NAO_INICIADA | Papel e escopo da Central (visão consolidada das Singulares) |
 | 449 | SIC-005 | P2 | ORFA | Tema e identidade por Central/Singular cadastrados mas nunca aplicados |
 | 450 | SIC-011 | P2 | RESOLVIDO | Vocabulário legado de papéis em código e RLS vivos |
-| 451 | SIC-012 | P2 | STUB/MOCK | Seed e login de teste com papéis inexistentes |
+| 451 | SIC-012 | P2 | PRONTO | Seed e login de teste com papéis inexistentes |
 | 452 | SIC-013 | P2 | PARCIAL | Duas fontes de verdade para papel e vínculo |
 | 453 | SIC-015 | P2 | NAO_INICIADA | Múltiplos vínculos e contexto ativo (cooperativa/PA) visível |
 | 454 | SIC-016 | P2 | PARCIAL | Convite institucional sem e-mail e dependente de conta criada pelo admin |
 | 455 | SIC-023 | P3 | RESOLVIDO | SIC-023 — budgetService sem updateBudget; consumo só por RPC (RESOLVIDO) |
 | 456 | SIC-025 | P3 | RESOLVIDO | SIC-025 — teto da cooperativa vale no banco e tem tela (RESOLVIDO) |
 | 457 | SIC-027 | P2 | NAO_INICIADA | Remanejamento de verba entre PAs |
-| 458 | SIC-028 | P2 | STUB/MOCK | Indicadores de verba com competência errada e valor fixo |
+| 458 | SIC-028 | P2 | PRONTO | Indicadores de verba com competência errada e valor fixo |
 | 459 | SIC-029 | P3 | RESOLVIDO | SIC-029 — auditoria de verba ganhou tela ligada à rota (RESOLVIDO) |
 | 460 | SIC-030 | P2 | NAO_INICIADA | Catálogo, curadoria e preço contratado por cooperativa |
 | 461 | SIC-033 | P2 | BLOQUEADA_EXTERNA | Certificação do catálogo mestre somente leitura na origem |
