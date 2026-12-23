@@ -67297,7 +67297,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 36,
+          "code_total_files": 37,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -68248,7 +68248,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 180,
+          "code_total_files": 181,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",

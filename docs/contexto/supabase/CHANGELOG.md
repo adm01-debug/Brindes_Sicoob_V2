@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 00:36 UTC
+
+- **functions** alterado (2): `public.get_user_org_ids(_user_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-22 19:15 UTC
 
 - **functions** alterado (2): `public.get_user_org_ids(_user_id uuid)`, `public.guard_quote_governance_write()`
