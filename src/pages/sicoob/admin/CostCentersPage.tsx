@@ -266,7 +266,7 @@ export default function CostCentersPage() {
                     <TableHead>Nome</TableHead>
                     <TableHead>Cooperativa</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Ações</TableHead>
+                    <TableHead className="sticky right-0 bg-card bg-gradient-to-r from-primary/5 to-primary/5 px-2 text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -280,7 +280,7 @@ export default function CostCentersPage() {
                       <TableCell>
                         <Badge variant={varianteStatus(row.ativo)}>{rotuloStatus(row.ativo)}</Badge>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="sticky right-0 bg-card px-2 text-right">
                         <Button
                           variant="ghost"
                           size="icon"
