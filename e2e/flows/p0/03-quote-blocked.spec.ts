@@ -1,12 +1,12 @@
 import { gotoAndSettle } from '../../helpers/nav';
 /**
- * P0 — Orçamento bloqueado: CRM/Bitrix offline durante o envio.
+ * P0 — Orçamento bloqueado: CRM catálogo/banco offline durante a criação.
  *
  * Correções aplicadas sobre o esqueleto original:
- *  - A edge do CRM é `sync-quote-bitrix` (`src/services/quoteCrmSync.ts:46,52`),
- *    NÃO `bitrix-sync`. Nenhum código do app invoca `bitrix-sync` para
- *    orçamento, então `mockBitrixWebhookFail` antes não interceptava nada.
- *  - A tela é a visualização do orçamento (`/orcamentos/:id`), não
+ *  - O sync do orçamento com o CRM é a RPC `sync_quote_to_crm`
+ *    (`src/services/quoteCrmSync.ts:50`), que substituiu a edge Bitrix24
+ *    `sync-quote-bitrix`; a interceptação acompanha o contrato atual.
+ *  - A tela é a listagem de orçamentos (`/orcamentos`), não
  *    `/orcamentos/novo`: o sync só é oferecido depois que o orçamento existe.
  *  - O seletor de empresa usa `crm-db-bridge` (op `diag`/busca), que é o
  *    bridge realmente chamado por `ColdVsWarmCrmCard`/`BridgeAlertsCard`.
@@ -15,15 +15,15 @@ import { gotoAndSettle } from '../../helpers/nav';
  */
 import { test, expect } from '../../fixtures/test-base';
 import { Sel } from '../../fixtures/selectors';
-import { mockBitrixWebhookFail, mockCrmBridgeOffline } from './_mocks';
+import { mockCrmSyncFail, mockCrmBridgeOffline } from './_mocks';
 
 test.describe('P0 — Orçamento bloqueado', () => {
   // Exige sessão: `/orcamentos/:id` só abre autenticado, e o gate `e2e` do PR
   // roda sem backend. Coberto por `flows/p0` autenticado quando houver credenciais.
-  test.skip('sync-quote-bitrix 502: orçamento continua salvo e o erro é acionável', async ({
+  test.skip('sync_quote_to_crm 502: orçamento continua salvo e o erro é acionável', async ({
     page,
   }) => {
-    await mockBitrixWebhookFail(page);
+    await mockCrmSyncFail(page);
     await gotoAndSettle(page, '/orcamentos');
     await expect(page.locator(Sel.app.toast).or(page.locator(Sel.app.errorBanner))).toBeVisible();
     // A falha do CRM não pode descartar o orçamento: a lista continua montada.
