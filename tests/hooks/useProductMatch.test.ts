@@ -11,10 +11,6 @@ import {
   normalizeText,
   findComplementaryKeywords,
   calculateMatchScore,
-  getMatchType,
-  matchCandidate,
-  DEFAULT_FILTERS,
-  type MatchFilters,
 } from '@/lib/product-match';
 
 // ---- Helper to create mock products ----

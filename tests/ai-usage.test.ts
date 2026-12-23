@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 // Importa o módulo puro real da edge function, em vez de uma cópia inline do cálculo.
-import { estimateCost, MODEL_PRICING } from '../supabase/functions/_shared/ai-usage-pricing';
+import { estimateCost } from '../supabase/functions/_shared/ai-usage-pricing';
 
 describe('AI Usage - Cost Estimation', () => {
   it('calculates Gemini 2.5 Flash cost correctly', () => {

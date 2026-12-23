@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from "vitest";
 // Importa o parser real da edge function em vez de replicar a lógica inline.
-import { parseAiResponse, type VoiceCommandResult } from "../../supabase/functions/voice-agent/parseAiResponse";
+import { parseAiResponse } from "../../supabase/functions/voice-agent/parseAiResponse";
 
 describe("parseAiResponse", () => {
   it("parses tool call arguments correctly", () => {
