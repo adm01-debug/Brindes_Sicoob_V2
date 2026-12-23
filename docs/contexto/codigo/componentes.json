@@ -4278,7 +4278,7 @@
     "TelemetryCharts"
    ],
    "export_default": null,
-   "linhas": 280,
+   "linhas": 257,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],

@@ -10819,7 +10819,7 @@
    "hooks_exportados": [
     "useTelemetryData"
    ],
-   "linhas": 99,
+   "linhas": 90,
    "dominio": "pages/admin",
    "tabelas": [
     "query_telemetry"

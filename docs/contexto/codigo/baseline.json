@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c1f87bc6c81cdaa8b31307b4c5d1fca6628b8ff",
+  "commit": "56c107194192340007de3a911722e7dda375c968",
   "branch": "main",
-  "data_commit": "2026-12-23T07:01:20Z",
+  "data_commit": "2026-12-23T04:16:18-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "56c1071",
+    "data": "2026-12-23",
+    "assunto": "fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)"
+   },
    {
     "sha": "8c1f87b",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "3b8a2c3",
     "data": "2026-12-22",
     "assunto": "chore(locale): configura pt-BR global do date-fns no arranque (DOC-58) (#1169)"
-   },
-   {
-    "sha": "eca83fa",
-    "data": "2026-12-22",
-    "assunto": "fix(kit): leva frete estimado do montador para o orçamento (PLB-09) (#1165)"
    }
   ],
   "arquivos_mudados_7d": 428,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 361
+    "mudancas": 362
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 102
+    "mudancas": 104
    },
    {
     "pasta": "src/components/products",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6222,
   "arquivos_codigo": 3853,
-  "linhas_codigo": 592943,
+  "linhas_codigo": 592977,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1205,
-   "linhas": 182930
+   "linhas": 182907
   },
   "src/constants": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 222,
-   "linhas": 59848
+   "linhas": 59932
   },
   "src/routes": {
    "arquivos": 9,
@@ -1000,7 +1000,7 @@
   },
   "tests/lib": {
    "arquivos": 133,
-   "linhas": 13201
+   "linhas": 13174
   },
   "tests/load": {
    "arquivos": 1,
@@ -1242,7 +1242,7 @@
   }
  ],
  "qualidade": {
-  "any": 479,
+  "any": 478,
   "console_log": 539,
   "ts_ignore": 6,
   "eslint_disable": 4,

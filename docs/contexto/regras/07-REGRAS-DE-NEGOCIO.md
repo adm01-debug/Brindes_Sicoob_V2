@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c1f87bc6c` · branch `main` · 2026-12-23 07:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56c1071941` · branch `main` · 2026-12-23 07:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4464,6 +4464,10 @@ _nenhum item encontrado_
   ```
   const isSelf = !!actorUser?.id && actorUser.id === profileUserId; return isSelf ? gates.canEditOwnProfile : gates.canEditOtherProfile;
   ```
+- **rankTopOffenders(rows: TelemetryRowLike[], limit = 8)** — `src/pages/admin/telemetry/timeHelpers.ts`
+  ```
+  const tableStats = new Map<string, { count: number; totalMs: number; maxMs: number }>(); for (const r of rows) { const key = r.rpc_name || r.table_name || 'unknown'; const prev = tableStats.get(key) || { count: 0, totalMs: 0, maxMs: 0 }; tableStats.set(key, { count: prev.count + 1, totalMs: prev.totalMs + r.duration_ms, maxMs: Math.max(prev.maxMs, r.duration_ms), }); } return [...tableStats.entries()] .sort((a, b) => b[1].count - a[1].count) .slice(0, limit) .map(([name, stats]) => ({ name, ...s …
+  ```
 - **applyItemAction(action: ActionPayload | undefined)** — `src/pages/admin/telemetry/useOptimizationQueue.ts`
   ```
   if (!action) { return { applied: false, notes: 'Sem acao declarada: item e checklist manual. Nada foi alterado.', resultPayload: { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() }, errorMsg: null, }; } const { data: appliedData, error: applyErr } = await supabase.rpc('apply_optimization_action' as never, { _action: action, _dry_run: false, } as never); if (applyErr) { return { applied: false, notes: `Executor falhou: ${applyErr.message}`, resultPayload: { action, fai …
@@ -5529,10 +5533,6 @@ _nenhum item encontrado_
 | `const maxMs = FULL_SCOPE_MAX_TTL_DAYS * 24 * 60 * 60 * 1000;` | `src/components/admin/security/keys/UpdateMcpKeyDialog.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/admin/techniques-manager/TechniquePriceTiersDialog.tsx` |
 | `setTimeout(() => setCopied(null), 1500);` | `src/components/admin/telemetry/BridgeCallDetailDrawer.tsx` |
-| `: 6 * 60 * 60 * 1000; // 7d` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
-| `: timeFilter === "24h" ? 60 * 60 * 1000` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
-| `: timeFilter === "6h" ? 30 * 60 * 1000` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
-| `const bucketMs = timeFilter === "1h" ? 5 * 60 * 1000` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/bi/BundleSuggestions.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/bi/ClientLookalikes.tsx` |
 | `setTimeout(() => setCopiado(false), 2500);` | `src/components/bi/ShareDossierButton.tsx` |
@@ -5751,6 +5751,10 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/pages/admin/KitTemplatesMetricsPage.tsx` |
 | `const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/ai-usage/MarketIntelInsightsUsagePanel.tsx` |
 | `const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1_000);` | `src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx` |
+| `: 6 * 60 * 60 * 1000;` | `src/pages/admin/telemetry/timeHelpers.ts` |
+| `: timeFilter === '24h' ? 60 * 60 * 1000` | `src/pages/admin/telemetry/timeHelpers.ts` |
+| `: timeFilter === '6h' ? 30 * 60 * 1000` | `src/pages/admin/telemetry/timeHelpers.ts` |
+| `return timeFilter === '1h' ? 5 * 60 * 1000` | `src/pages/admin/telemetry/timeHelpers.ts` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/telemetry/useOptimizationMetrics.ts` |
 | `await new Promise(r => setTimeout(r, 1500));` | `src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `return new Date(Date.now() - DIAS * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/telemetry/useUsageEvents.ts` |

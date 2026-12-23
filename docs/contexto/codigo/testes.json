@@ -8889,12 +8889,12 @@
   {
    "arquivo": "tests/lib/telemetry-logic.test.ts",
    "tipo": "unit",
-   "linhas": 677,
+   "linhas": 650,
    "testa": [
     "src/pages/admin/telemetry/timeHelpers.ts",
     "src/pages/admin/telemetry/useTelemetryData.ts"
    ],
-   "casos": 77
+   "casos": 82
   },
   {
    "arquivo": "tests/lib/textUtils-extended.test.ts",

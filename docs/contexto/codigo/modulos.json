@@ -172,7 +172,7 @@
    "modulo": "components/admin",
    "arquivos": 330,
    "testes": 1,
-   "linhas": 57812,
+   "linhas": 57789,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13973,7 +13973,7 @@
    "modulo": "pages/admin",
    "arquivos": 83,
    "testes": 4,
-   "linhas": 20780,
+   "linhas": 20864,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8c1f87bc6c81cdaa8b31307b4c5d1fca6628b8ff",
+  "sha": "56c107194192340007de3a911722e7dda375c968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-23 07:15 UTC",
+  "generated_at": "2026-12-23 07:18 UTC",
   "files_total": 6225,
   "code_files": 4668,
-  "code_lines": 677071
+  "code_lines": 677105
  },
  "version": "1.3.2",
- "facts_hash": "4a0de13839aafdc2",
+ "facts_hash": "476149511082a381",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -75895,7 +75895,7 @@
   {
    "module": "src/components",
    "files": 1205,
-   "lines": 182930,
+   "lines": 182907,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76724,7 +76724,7 @@
   {
    "module": "src/pages",
    "files": 222,
-   "lines": 59848,
+   "lines": 59932,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77803,7 +77803,7 @@
   {
    "module": "tests",
    "files": 1066,
-   "lines": 126718,
+   "lines": 126691,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -129999,6 +129999,12 @@
     "body": "const isSelf = !!actorUser?.id && actorUser.id === profileUserId; return isSelf ? gates.canEditOwnProfile : gates.canEditOtherProfile;"
    },
    {
+    "file": "src/pages/admin/telemetry/timeHelpers.ts",
+    "name": "rankTopOffenders",
+    "params": "rows: TelemetryRowLike[], limit = 8",
+    "body": "const tableStats = new Map<string, { count: number; totalMs: number; maxMs: number }>(); for (const r of rows) { const key = r.rpc_name || r.table_name || 'unknown'; const prev = tableStats.get(key) || { count: 0, totalMs: 0, maxMs: 0 }; tableStats.set(key, { count: prev.count + 1, totalMs: prev.totalMs + r.duration_ms, maxMs: Math.max(prev.maxMs, r.duration_ms), }); } return [...tableStats.entries()] .sort((a, b) => b[1].count - a[1].count) .slice(0, limit) .map(([name, stats]) => ({ name, ...s …"
+   },
+   {
     "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
     "name": "applyItemAction",
     "params": "action: ActionPayload | undefined",
@@ -131041,22 +131047,6 @@
     "line": "setTimeout(() => setCopied(null), 1500);"
    },
    {
-    "file": "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "line": ": 6 * 60 * 60 * 1000; // 7d"
-   },
-   {
-    "file": "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "line": ": timeFilter === \"24h\" ? 60 * 60 * 1000"
-   },
-   {
-    "file": "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "line": ": timeFilter === \"6h\" ? 30 * 60 * 1000"
-   },
-   {
-    "file": "src/components/admin/telemetry/TelemetryCharts.tsx",
-    "line": "const bucketMs = timeFilter === \"1h\" ? 5 * 60 * 1000"
-   },
-   {
     "file": "src/components/bi/BundleSuggestions.tsx",
     "line": "staleTime: 10 * 60 * 1000,"
    },
@@ -131927,6 +131917,22 @@
    {
     "file": "src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx",
     "line": "const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1_000);"
+   },
+   {
+    "file": "src/pages/admin/telemetry/timeHelpers.ts",
+    "line": ": 6 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/pages/admin/telemetry/timeHelpers.ts",
+    "line": ": timeFilter === '24h' ? 60 * 60 * 1000"
+   },
+   {
+    "file": "src/pages/admin/telemetry/timeHelpers.ts",
+    "line": ": timeFilter === '6h' ? 30 * 60 * 1000"
+   },
+   {
+    "file": "src/pages/admin/telemetry/timeHelpers.ts",
+    "line": "return timeFilter === '1h' ? 5 * 60 * 1000"
    },
    {
     "file": "src/pages/admin/telemetry/useOptimizationMetrics.ts",
@@ -160054,6 +160060,30 @@
    },
    {
     "file": "tests/lib/telemetry-logic.test.ts",
+    "name": "getBucketMs"
+   },
+   {
+    "file": "tests/lib/telemetry-logic.test.ts",
+    "name": "usa 5 minutos no filtro 1h"
+   },
+   {
+    "file": "tests/lib/telemetry-logic.test.ts",
+    "name": "usa 30 minutos no filtro 6h"
+   },
+   {
+    "file": "tests/lib/telemetry-logic.test.ts",
+    "name": "usa 1 hora no filtro 24h"
+   },
+   {
+    "file": "tests/lib/telemetry-logic.test.ts",
+    "name": "usa 6 horas no filtro 7d"
+   },
+   {
+    "file": "tests/lib/telemetry-logic.test.ts",
+    "name": "cai em 6 horas para filtro desconhecido"
+   },
+   {
+    "file": "tests/lib/telemetry-logic.test.ts",
     "name": "calculateBuckets"
    },
    {
@@ -160079,30 +160109,6 @@
    {
     "file": "tests/lib/telemetry-logic.test.ts",
     "name": "calculates maxMs correctly per bucket"
-   },
-   {
-    "file": "tests/lib/telemetry-logic.test.ts",
-    "name": "calculates totalMs correctly per bucket"
-   },
-   {
-    "file": "tests/lib/telemetry-logic.test.ts",
-    "name": "sorts buckets by time ascending"
-   },
-   {
-    "file": "tests/lib/telemetry-logic.test.ts",
-    "name": "handles 500 rows"
-   },
-   {
-    "file": "tests/lib/telemetry-logic.test.ts",
-    "name": "Stats Aggregation"
-   },
-   {
-    "file": "tests/lib/telemetry-logic.test.ts",
-    "name": "counts zero for empty rows"
-   },
-   {
-    "file": "tests/lib/telemetry-logic.test.ts",
-    "name": "counts only slow entries"
    },
    {
     "file": "tests/lib/textUtils-extended.test.ts",
@@ -230411,15 +230417,9 @@
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
    "path": "src/components/admin/telemetry/TelemetryCharts.tsx",
-   "lines": 280,
+   "lines": 257,
    "exports": [
     "function TelemetryCharts"
-   ],
-   "temporal": [
-    ": 6 * 60 * 60 * 1000; // 7d",
-    ": timeFilter === \"24h\" ? 60 * 60 * 1000",
-    ": timeFilter === \"6h\" ? 30 * 60 * 1000",
-    "const bucketMs = timeFilter === \"1h\" ? 5 * 60 * 1000"
    ]
   },
   "src/components/admin/telemetry/UsageEventsPanel.tsx": {
@@ -268458,12 +268458,32 @@
   },
   "src/pages/admin/telemetry/timeHelpers.ts": {
    "path": "src/pages/admin/telemetry/timeHelpers.ts",
-   "lines": 33,
+   "lines": 126,
    "exports": [
     "function getTimeThreshold",
-    "function formatBucketTime"
+    "function formatBucketTime",
+    "interface TelemetryRowLike",
+    "interface TableStatLike",
+    "function rankTopOffenders",
+    "interface TimelineBucket",
+    "function getBucketMs",
+    "function aggregateTimeline",
+    "function toCsvRow"
    ],
-   "doc": "timeHelpers — janela de tempo e formatação de rótulos da telemetria. Extraído de useTelemetryData.ts e TelemetryCharts.tsx para ser testável sem React. Nenhuma mudança de comportamento."
+   "doc": "timeHelpers — janela de tempo e formatação de rótulos da telemetria. Extraído de useTelemetryData.ts e TelemetryCharts.tsx para ser testável sem React. Nenhuma mudança de comportamento.",
+   "calc_fns": [
+    {
+     "name": "rankTopOffenders",
+     "params": "rows: TelemetryRowLike[], limit = 8",
+     "body": "const tableStats = new Map<string, { count: number; totalMs: number; maxMs: number }>(); for (const r of rows) { const key = r.rpc_name || r.table_name || 'unknown'; const prev = tableStats.get(key) || { count: 0, totalMs: 0, maxMs: 0 }; tableStats.set(key, { count: prev.count + 1, totalMs: prev.totalMs + r.duration_ms, maxMs: Math.max(prev.maxMs, r.duration_ms), }); } return [...tableStats.entries()] .sort((a, b) => b[1].count - a[1].count) .slice(0, limit) .map(([name, stats]) => ({ name, ...s …"
+    }
+   ],
+   "temporal": [
+    ": 6 * 60 * 60 * 1000;",
+    ": timeFilter === '24h' ? 60 * 60 * 1000",
+    ": timeFilter === '6h' ? 30 * 60 * 1000",
+    "return timeFilter === '1h' ? 5 * 60 * 1000"
+   ]
   },
   "src/pages/admin/telemetry/useAppHealth.ts": {
    "path": "src/pages/admin/telemetry/useAppHealth.ts",
@@ -269014,7 +269034,7 @@
   },
   "src/pages/admin/telemetry/useTelemetryData.ts": {
    "path": "src/pages/admin/telemetry/useTelemetryData.ts",
-   "lines": 99,
+   "lines": 90,
    "exports": [
     "interface TelemetryRow",
     "type SeverityFilter",
@@ -304426,20 +304446,10 @@
   },
   "tests/lib/telemetry-logic.test.ts": {
    "path": "tests/lib/telemetry-logic.test.ts",
-   "lines": 677,
+   "lines": 650,
    "is_test": true,
    "doc": "Pure logic tests for telemetry calculations Tests: time thresholds, severity classification, offender ranking, format helpers, CSV/PDF data preparation, bucket aggregation",
    "calc_fns": [
-    {
-     "name": "calculateTopOffenders",
-     "params": "rows: TelemetryRow[]",
-     "body": "count: number; totalMs: number; maxMs: number"
-    },
-    {
-     "name": "calculateBuckets",
-     "params": "rows: TelemetryRow[], timeFilter: string",
-     "body": "const bucketMs = timeFilter === '1h' ? 5 * 60 * 1000 : timeFilter === '6h' ? 30 * 60 * 1000 : timeFilter === '24h' ? 60 * 60 * 1000 : 6 * 60 * 60 * 1000; const buckets = new Map<number, { slow: number; very_slow: number; error: number; count: number; totalMs: number; maxMs: number }>(); for (const r of rows) { const ts = new Date(r.created_at as any).getTime(); const bucketKey = Math.floor(ts / bucketMs) * bucketMs; const prev = buckets.get(bucketKey) || { slow: 0, very_slow: 0, error: 0, count: …"
-    },
     {
      "name": "calcStats",
      "params": "rows: TelemetryRow[]",
@@ -304447,14 +304457,15 @@
     }
    ],
    "temporal": [
-    ": 6 * 60 * 60 * 1000;",
-    ": timeFilter === '24h' ? 60 * 60 * 1000",
-    ": timeFilter === '6h' ? 30 * 60 * 1000",
-    "const bucketMs = timeFilter === '1h' ? 5 * 60 * 1000",
     "expect(diff).toBeCloseTo(24 * 60 * 60 * 1000, -3);",
     "expect(diff).toBeCloseTo(6 * 60 * 60 * 1000, -3);",
     "expect(diff).toBeCloseTo(60 * 60 * 1000, -3);",
-    "expect(diff).toBeCloseTo(7 * 24 * 60 * 60 * 1000, -3);"
+    "expect(diff).toBeCloseTo(7 * 24 * 60 * 60 * 1000, -3);",
+    "it('cai em 6 horas para filtro desconhecido', () => expect(getBucketMs('custom')).toBe(6 * 60 * 60 * 1000));",
+    "it('usa 1 hora no filtro 24h', () => expect(getBucketMs('24h')).toBe(60 * 60 * 1000));",
+    "it('usa 30 minutos no filtro 6h', () => expect(getBucketMs('6h')).toBe(30 * 60 * 1000));",
+    "it('usa 5 minutos no filtro 1h', () => expect(getBucketMs('1h')).toBe(5 * 60 * 1000));",
+    "it('usa 6 horas no filtro 7d', () => expect(getBucketMs('7d')).toBe(6 * 60 * 60 * 1000));"
    ],
    "tests": [
     "formatDuration",
@@ -304524,19 +304535,19 @@
     "formats as time for 24h filter",
     "formats as time for 1h filter",
     "formats as time for 6h filter",
+    "getBucketMs",
+    "usa 5 minutos no filtro 1h",
+    "usa 30 minutos no filtro 6h",
+    "usa 1 hora no filtro 24h",
+    "usa 6 horas no filtro 7d",
+    "cai em 6 horas para filtro desconhecido",
     "calculateBuckets",
     "returns empty for empty rows",
     "groups same-hour entries for 24h filter",
     "separates different-hour entries for 24h filter",
     "uses 5-minute buckets for 1h filter",
     "counts severity types correctly",
-    "calculates maxMs correctly per bucket",
-    "calculates totalMs correctly per bucket",
-    "sorts buckets by time ascending",
-    "handles 500 rows",
-    "Stats Aggregation",
-    "counts zero for empty rows",
-    "counts only slow entries"
+    "calculates maxMs correctly per bucket"
    ]
   },
   "tests/lib/textUtils-extended.test.ts": {
@@ -311498,10 +311509,22 @@
   }
  },
  "git": {
-  "sha": "8c1f87bc6c81cdaa8b31307b4c5d1fca6628b8ff",
+  "sha": "56c107194192340007de3a911722e7dda375c968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "56c1071",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)",
+    "files": [
+     "src/components/admin/telemetry/TelemetryCharts.tsx",
+     "src/pages/admin/telemetry/timeHelpers.ts",
+     "src/pages/admin/telemetry/useTelemetryData.ts",
+     "tests/lib/telemetry-logic.test.ts"
+    ]
+   },
    {
     "sha": "8c1f87b",
     "date": "2026-12-23",
@@ -311841,16 +311864,6 @@
      "src/pages/quote-view/useQuoteViewData.ts",
      "tests/pdf/plb31-rodape-verificacao.test.ts"
     ]
-   },
-   {
-    "sha": "2549e1c",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(rls): policy deny-all nos backups _backup_bitrix_*_20261221 (#1157)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -311860,6 +311873,18 @@
    ],
    [
     "tests/lib/telemetry-logic.test.ts",
+    3
+   ],
+   [
+    "src/components/admin/telemetry/TelemetryCharts.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/telemetry/timeHelpers.ts",
+    2
+   ],
+   [
+    "src/pages/admin/telemetry/useTelemetryData.ts",
     2
    ],
    [
@@ -311868,10 +311893,6 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    2
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
     2
    ],
    [
@@ -311903,23 +311924,11 @@
     1
    ],
    [
-    "src/components/admin/telemetry/TelemetryCharts.tsx",
-    1
-   ],
-   [
     "src/hooks/useProductMatch.ts",
     1
    ],
    [
     "src/lib/product-match.ts",
-    1
-   ],
-   [
-    "src/pages/admin/telemetry/timeHelpers.ts",
-    1
-   ],
-   [
-    "src/pages/admin/telemetry/useTelemetryData.ts",
     1
    ],
    [
@@ -311932,6 +311941,10 @@
    ],
    [
     "tests/ai-usage.test.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/parseAiResponse.test.ts",
     1
    ]
   ]

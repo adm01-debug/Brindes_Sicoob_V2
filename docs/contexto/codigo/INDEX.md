@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c1f87bc6c81cdaa8b31307b4c5d1fca6628b8ff` (2026-12-23T07:01:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56c107194192340007de3a911722e7dda375c968` (2026-12-23T04:16:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6222 |
 | arquivos_codigo | 3853 |
-| linhas_codigo | 592943 |
+| linhas_codigo | 592977 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -541,8 +541,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44974 nós · 76398 arestas · 3049 comunidades · grafo do commit `8c1f87bc`
-- comunidades maiores: ref_lib (652), ref_components (595), schema-baseline.sql (478), ref_integrations (446), lucide-react (291), structured-logger.ts (283), ref_node_fs (278), react (270), react-router-dom (226), sonner (222), ref_services (219), framer-motion (211)
+- 44979 nós · 76406 arestas · 3117 comunidades · grafo do commit `56c10719`
+- comunidades maiores: ref_lib (670), react (500), schema-baseline.sql (478), ref_components (422), @tanstack/react-query (404), lucide-react (370), ref_node_fs (313), ref_integrations (285), ref_pages (245), ref_contexts (240), react-router-dom (236), ref_node_assert (211)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -561,7 +561,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (9)
 - src/components/layout/SidebarReorganized.tsx (9)
 - .github/workflows/ci.yml (8)
-- .github/workflows/deploy-sicoob-functions.yml (8)
+- .github/workflows/deploy-sicoob-functions.yml (7)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -794,6 +794,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-23 `56c1071` fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)
 - 2026-12-23 `8c1f87b` docs(design): auditoria de refinamento e plano de 150 etapas (#1207)
 - 2026-12-23 `44fcf60` fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)
 - 2026-12-23 `d433d08` fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)
@@ -808,7 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `ca36a58` chore(docs): fichas acompanham SIC-056, DB-26, PLC-35, QA-19 e QA-39 (#1186)
 - 2026-12-23 `ce917dc` feat(orcamento): SIC-056 expiracao automatica e trava de aprovacao vencida (#1182)
 - 2026-12-22 `d85f6a1` feat(central): SIC-002 da a Central o papel de acompanhar as suas Singulares (#1183)
-- 2026-12-22 `b5f5bd3` chore(bitrix): F2 remove colunas bitrix mortas de quotes nos tipos (#1181)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
