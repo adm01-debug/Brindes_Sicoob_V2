@@ -88,11 +88,13 @@ export function sugerirCorrecao(
   if (normalizado.length < 2) return null;
 
   const candidatos = vocabulario.map((valor) => ({ valor, chave: normalizeProductSearch(valor) }));
-  const existe = (termo: string) => candidatos.some((c) => c.chave === normalizeProductSearch(termo));
 
   const sinonimo = sinonimos[normalizado];
-  if (sinonimo && existe(sinonimo) && normalizeProductSearch(sinonimo) !== normalizado) {
-    return { original, sugerido: sinonimo, motivo: "sinonimo" };
+  const doCatalogo = sinonimo
+    ? candidatos.find((c) => c.chave === normalizeProductSearch(sinonimo))
+    : undefined;
+  if (sinonimo && doCatalogo && doCatalogo.chave !== normalizado) {
+    return { original, sugerido: doCatalogo.valor, motivo: "sinonimo" };
   }
 
   const limite = normalizado.length <= 5 ? 1 : 2;
