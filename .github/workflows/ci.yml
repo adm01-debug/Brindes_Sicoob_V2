@@ -294,3 +294,16 @@ jobs:
           path: coverage/console-snapshot.json
           retention-days: 14
           if-no-files-found: warn
+
+  # QA-43: falha nao fica so no painel. Em PR o autor ve o vermelho na hora;
+  # este job cobre o push na main e as runs que ninguem estava olhando.
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - escopo
+      - qualidade
+    if: failure() || cancelled()
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: qualidade-continua
+    secrets: inherit
