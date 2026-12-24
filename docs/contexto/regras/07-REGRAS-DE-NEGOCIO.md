@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bffd543135` · branch `main` · 2026-12-24 20:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f6ec92f93` · branch `main` · 2026-12-24 22:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3719,13 +3719,17 @@ _nenhum item encontrado_
   ```
   return arrayOrEmpty(item.personalizations).reduce( (sum, personalization) => sum + numberOr(personalization.total_cost, 0), 0, );
   ```
+- **discountAmountFor(subtotal: number, discountType: 'percent' | 'amount', discountValue: number,)** — `src/hooks/quotes/quoteHelpers.ts`
+  ```
+  return discountType === 'percent' ? subtotal * (discountValue / 100) : discountValue;
+  ```
 - **quoteShippingCost(quote: Partial<Quote>)** — `src/hooks/quotes/quoteHelpers.ts`
   ```
-  return clampShippingCost(quote.shipping_type, quote.shipping_cost);
+  return quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre' ? numberOr(quote.shipping_cost, 0) : 0;
   ```
 - **calculateQuoteTotals(quote: Partial<Quote>, ...options: [ items: QuoteItem[], negotiationMarkup?: number, discountType?: 'percent' | 'amount')** — `src/hooks/quotes/quoteHelpers.ts`
   ```
-  const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = roundCents( items.reduce((sum, item) => { const baseTotal = clampQuantity(item.quantity) * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0), ); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = roundCents( items.reduce((sum, item) => { const productCo …
+  const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …
   ```
 - **invalidate()** — `src/hooks/quotes/useQuoteItemArtVersions.ts`
   ```
@@ -4771,41 +4775,25 @@ _nenhum item encontrado_
   ```
   const [jsPDF, html2canvas] = await Promise.all([getJsPDF(), getHtml2Canvas()]); // ① Pre-process logo BEFORE React renders — guarantees cache is warm const container = document.createElement("div"); container.style.position = "fixed"; container.style.top = "-10000px"; container.style.left = "-10000px"; container.style.zIndex = "-9999"; container.style.pointerEvents = "none"; document.body.appendChild(container); try { const root = ReactDOM.createRoot(container); const templateRef = React.createR …
   ```
-- **roundCents(value: number)** — `src/utils/quote-calculations.ts`
-  ```
-  Math.round(value * 100) / 100;
-  ```
 - **calculateItemPersonalizationTotal(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
   return (item.personalizations || []).reduce((sum, p) => sum + (p.total_cost || 0), 0);
   ```
 - **calculateItemPersonalizationCost(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
-  // Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; // Mesma quantidade clampada de `calculateItemTotal`: receita e custo do // item não podem partir de quantidades diferentes. const qty = clampQuantity(p.personalized_quantity || item.quantity); return su …
+  // Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; const qty = p.personalized_quantity || item.quantity; return sum + (unitCost * qty) + setupCost; }, 0);
   ```
 - **calculateItemTotal(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
-  return itemQuantity(item) * item.unit_price + calculateItemPersonalizationTotal(item);
+  return item.quantity * item.unit_price + calculateItemPersonalizationTotal(item);
   ```
 - **calculateItemCost(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
-  const productCost = (item.unit_cost || 0) * itemQuantity(item); return productCost + calculateItemPersonalizationCost(item);
-  ```
-- **clampDiscountPercent(percent: number | null | undefined)** — `src/utils/quote-calculations.ts`
-  ```
-  
-  ```
-- **clampDiscountAmount(subtotal: number, discountType: "percent" | "amount" | string, discountValue: number | null | undefined,)** — `src/utils/quote-calculations.ts`
-  ```
-  
-  ```
-- **clampShippingCost(shippingType: string | null | undefined, shippingCost: number | null | undefined,)** — `src/utils/quote-calculations.ts`
-  ```
-  (shippingType === "fob" || shippingType === "fob_pre" ? Math.max(0, shippingCost || 0) : 0);
+  const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo return productCost + calculateItemPersonalizationCost(item);
   ```
 - **calculateQuoteTotals({ items, negotiationMarkup, discountType, discountValue, shippingCost = 0, shippingType = "cif", }: QuoteTotalsInput)** — `src/utils/quote-calculations.ts`
   ```
-  const realSubtotal = roundCents(items.reduce((sum, item) => sum + calculateItemTotal(item), 0)); const totalCost = roundCents(items.reduce((sum, item) => sum + calculateItemCost(item), 0)); const hasCost = quoteHasKnownCost(items); const markup = clampMarkup(negotiationMarkup); const subtotal = markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal; const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue); const total = roundCents( Math.max(0, subtotal …
+  const realSubtotal = items.reduce((sum, item) => sum + calculateItemTotal(item), 0); const totalCost = items.reduce((sum, item) => sum + calculateItemCost(item), 0); const markup = Math.min(50, Math.max(0, negotiationMarkup || 0)); const subtotal = markup > 0 ? Math.round(realSubtotal * (1 + markup / 100) * 100) / 100 : realSubtotal; const discountAmount = discountType === "percent" ? subtotal * (discountValue / 100) : discountValue; const shippingValue = (shippingType === "fob" || shippingType …
   ```
 - **formatCurrency(value: number)** — `src/utils/quote-calculations.ts`
   ```
@@ -5115,7 +5103,6 @@ _nenhum item encontrado_
 | `* - Ticket vs setor 20%` | `src/hooks/bi/useClientHealthScore.ts` |
 | `const THRESHOLD = 15; // ±15% = "na média"` | `src/hooks/bi/useClientVsIndustry.ts` |
 | `* A faixa morta de 10% evita chamar de tendência o ruído de poucas unidades.` | `src/hooks/bi/useIndustryTrends.ts` |
-| `* Nunca 70% do preço — esse custo inventado produzia margem de exatos 30% e ia` | `src/hooks/quotes/quoteHelpers.ts` |
 | `/** Margem de negociação interna 0–50% (default 0). Infla o subtotal apresentado para criar margem psicológica de desconto. NUNCA exposto ao cliente. */` | `src/hooks/quotes/quoteTypes.ts` |
 | `* Projeta `forecastDays` à frente. Usa intervalo de confiança ~95% (1.96 * residualStd).` | `src/lib/forecast.ts` |
 | `avg_daily_depletion_90d: Math.round(depletion30d * 0.9 * 10) / 10,` | `src/lib/stock-chart-utils.ts` |
@@ -5165,7 +5152,7 @@ _nenhum item encontrado_
 | `if (current <= min * 0.25) return 'critical';` | `src/types/stock.ts` |
 | `\| 'critical' // Crítico (< 25% do mínimo)` | `src/types/stock.ts` |
 | `* CDN: Cloudflare Images (100% funcional, HTTP 200 confirmado)` | `src/utils/image-utils.ts` |
-| `* null em vez dos 30% que o antigo custo estimado de 70% do preço fabricava.` | `src/utils/quote-calculations.ts` |
+| `const productCost = (item.unit_cost \|\| item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo` | `src/utils/quote-calculations.ts` |
 | `// "Consultar prazo" cravado no código para 100% dos produtos. Em listagem o` | `supabase/functions/_shared/external-product-contract.ts` |
 | `* Aceita qualquer Database / SchemaName, com default "public" — cobre 100%` | `supabase/functions/_shared/supabase-client-adapter.ts` |
 | `score: Math.max(0.5, 0.8 - index * 0.05),` | `supabase/functions/ai-recommendations/index.ts` |
@@ -6364,7 +6351,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9466 testes em 1110 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9448 testes em 1108 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6668,7 +6655,7 @@ _nenhum item encontrado_
 | `tests/components/sicoob/BudgetAuditCard.test.tsx` | 9 | BudgetAuditCard · abre na competência mais recente com verba registrada · mostra a verba registrada e o calculado pelos pedidos · destaca o PA com divergência em vez de marcar como conciliado … |
 | `tests/e2e/infra-banners-prod.test.tsx` | 9 | E2E Infra Banners — Modo PROD (Usuário Não-Dev) · CloudStatusBanner · OCULTA mensagem técnica  · EXIBE mensagem crítica  … |
 | `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
-| … +810 linhas — lista completa em `context.json` | | |
+| … +808 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7180,4 +7167,4 @@ _nenhum item encontrado_
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
-| … +620 linhas — lista completa em `context.json` | |
+| … +617 linhas — lista completa em `context.json` | |

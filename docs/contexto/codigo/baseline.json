@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bffd543135efa402d053e443e6ab5ff095994d69",
+  "commit": "8f6ec92f935a65a17c4cd329b22890eef9a08eb6",
   "branch": "main",
-  "data_commit": "2026-12-24T19:06:33Z",
+  "data_commit": "2026-12-24T21:24:28Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f6ec92",
+    "data": "2026-12-24",
+    "assunto": "fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)"
+   },
    {
     "sha": "bffd543",
     "data": "2026-12-24",
@@ -126,11 +131,6 @@
     "sha": "56c1071",
     "data": "2026-12-23",
     "assunto": "fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)"
-   },
-   {
-    "sha": "8c1f87b",
-    "data": "2026-12-23",
-    "assunto": "docs(design): auditoria de refinamento e plano de 150 etapas (#1207)"
    }
   ],
   "arquivos_mudados_7d": 482,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 95
+    "mudancas": 97
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "package.json",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6239,
-  "arquivos_codigo": 3866,
-  "linhas_codigo": 594691,
+  "arquivos_total": 6237,
+  "arquivos_codigo": 3864,
+  "linhas_codigo": 594433,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 754,
   "cron_jobs": 58,
-  "testes": 1350,
+  "testes": 1348,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1035
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1206,
-   "linhas": 183445
+   "linhas": 183425
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 355,
-   "linhas": 53966
+   "linhas": 53958
   },
   "src/integrations": {
    "arquivos": 3,
@@ -896,7 +896,7 @@
   },
   "src/utils": {
    "arquivos": 34,
-   "linhas": 4898
+   "linhas": 4842
   },
   "supabase/functions": {
    "arquivos": 276,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 216,
-   "linhas": 23468
+   "arquivos": 215,
+   "linhas": 23373
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1123,8 +1123,8 @@
    "linhas": 1780
   },
   "tests/utils": {
-   "arquivos": 21,
-   "linhas": 2698
+   "arquivos": 20,
+   "linhas": 2619
   },
   "tests/workflows": {
    "arquivos": 1,
@@ -1246,7 +1246,7 @@
   "console_log": 539,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 19,
+  "todos": 18,
   "arquivos_acima_500_linhas": 87
  },
  "todos": [
@@ -1285,12 +1285,6 @@
    "linha": 36,
    "tipo": "TODO",
    "texto": "ou PARTE do bloqueio. */"
-  },
-  {
-   "arquivo": "src/utils/quote-calculations.ts",
-   "linha": 40,
-   "tipo": "TODO",
-   "texto": "item tem custo real cadastrado. Com um item"
   },
   {
    "arquivo": "supabase/functions/_shared/credential-placeholder.ts",
