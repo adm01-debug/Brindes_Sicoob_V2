@@ -61,8 +61,13 @@ allowlist. `supabase db push` é proibido.
 ### Verificação de Saúde
 
 1. **Frontend:** Acessar a URL publicada e verificar carregamento
-2. **Backend:** `node scripts/check-edge-functions-health.mjs` (todas devem responder) e, se
-   precisar de log por função, o painel de Edge Functions do projeto Supabase `cfmzkthhgliqelozlmwu`
+2. **Backend:** `node scripts/check-edge-functions-health.mjs` — é uma amostra, não um
+   varredor: ele só testa `ai-recommendations`, `sicoob-approval-notifications`,
+   `process-queue` e `health-check`
+   ([`scripts/check-edge-functions-health.mjs:48-53`](../scripts/check-edge-functions-health.mjs)),
+   e exige `VITE_SUPABASE_URL` e `SUPABASE_ANON_KEY` no ambiente — sem elas ele sai com
+   código 2 sem testar nada. Para log por função, o painel de Edge Functions do projeto
+   Supabase `cfmzkthhgliqelozlmwu`
 3. **Banco:** Executar query de healthcheck:
    ```sql
    SELECT count(*) FROM profiles WHERE is_active = true;

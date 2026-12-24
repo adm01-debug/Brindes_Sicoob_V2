@@ -60,11 +60,20 @@ test('todos os cabeçalhos declarados para Cloudflare também são servidos pela
   }
 });
 
-test('cache dos artefatos chega à Vercel: assets imutáveis, sw.js e HTML sempre frescos', () => {
+// `immutable` nos assets impediria o navegador de revalidar até num reload forçado:
+// num rollback o index.html antigo pediria chunks antigos e o par ficaria inconsistente.
+// O nome do arquivo já leva hash (vite.config.ts não sobrescreve assetFileNames), então
+// max-age longo sem `immutable` basta. No HTML, `no-store` tira a página do cache de
+// voltar/avançar; `no-cache` já obriga revalidação a cada navegação. Em /sw.js e
+// /manifest.json o `no-store` é proposital.
+test('cache dos artefatos chega à Vercel: assets com hash, HTML revalidado, sw.js sem cache', () => {
   const vercel = lerBlocosDaVercel(vercelConfig);
-  assert.equal(vercel.get('/assets/:path*')?.get('Cache-Control'), 'public, max-age=31536000, immutable');
-  for (const rota of ['/sw.js', '/manifest.json', '/', '/index.html']) {
+  assert.equal(vercel.get('/assets/:path*')?.get('Cache-Control'), 'public, max-age=31536000');
+  for (const rota of ['/sw.js', '/manifest.json']) {
     assert.equal(vercel.get(rota)?.get('Cache-Control'), 'no-cache, no-store, must-revalidate', rota);
+  }
+  for (const rota of ['/', '/index.html']) {
+    assert.equal(vercel.get(rota)?.get('Cache-Control'), 'no-cache, must-revalidate', rota);
   }
 });
 
