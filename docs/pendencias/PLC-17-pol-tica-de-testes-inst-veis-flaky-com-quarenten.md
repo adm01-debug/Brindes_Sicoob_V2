@@ -50,6 +50,21 @@ entao `it.skip('x')` aparece dentro de string — inclusive template literal de 
 - [x] Registro orfao (linha sem arquivo) falha o CI.
 - [x] Mutation proof: plantado skip -> exit 1; removido -> exit 0.
 
+### Flake de causa conhecida corrigido (não só quarentenado)
+
+`tests/scripts/check-edge-allowlist-coverage.test.ts` chamava `medirFuro()` — varredura
+do repo inteiro, ~3 s — dentro de **cada** `it` do bloco de estado medido. Sob a carga da
+suíte completa passava do `testTimeout` de 5 s e derrubava a rodada:
+
+```
+× o baseline versionado bate com o furo de hoje 5578ms
+```
+
+O repositório não muda durante a execução, então a medição foi para um `beforeAll`
+com 60 s de folga. Antes: `1 failed | 708 passed`. Depois: `709 passed (63 files)`
+em 10,2 s (antes 16,5 s). O baseline em si não mudou — o teste reprovava por tempo,
+não por divergência.
+
 ## Verificado
 
 - `node scripts/check-test-quarantine.mjs` -> 0 quarentena(s) vigiada(s), exit 0.

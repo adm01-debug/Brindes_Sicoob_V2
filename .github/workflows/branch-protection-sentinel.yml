@@ -3,6 +3,11 @@ name: Branch Protection Sentinel
 on:
   push:
     branches: [main]
+  # PLC-10: o gatilho de push inspeciona so o ultimo commit. Um push direto que
+  # caia num commit antigo (ou numa janela sem execucao) passava despercebido.
+  # A varredura semanal relê a janela inteira.
+  schedule:
+    - cron: '30 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -70,3 +75,52 @@ jobs:
           echo "Verificar se branch protection esta ativa em:" >> $GITHUB_STEP_SUMMARY
           echo "https://github.com/${{ github.repository }}/settings/branches" >> $GITHUB_STEP_SUMMARY
           exit 1
+
+  # PLC-10: auditoria semanal de "commit sem PR".
+  audit-historico:
+    name: Auditoria semanal de commit sem PR
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Varrer os ultimos 50 commits de main
+        run: |
+          LIMITE=50
+          FORA=$(git log origin/main -$LIMITE --pretty='%h|%an|%s' \
+            | grep -vE '\(#[0-9]+\)$|^[0-9a-f]+\|Merge pull request|^[0-9a-f]+\|chore\(release\):|^[0-9a-f]+\|github-actions\[bot\]|^[0-9a-f]+\|dependabot\[bot\]' \
+            || true)
+
+          echo "### Últimos $LIMITE commits de main" >> $GITHUB_STEP_SUMMARY
+          if [ -z "$FORA" ]; then
+            echo "Todos vieram de PR, bot oficial ou release." >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+
+          echo "### Commits sem PR detectados" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "$FORA" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Pode ser squash de uma branch publicada com mensagem reescrita. Confira se" >> $GITHUB_STEP_SUMMARY
+          echo "existe PR correspondente antes de tratar como push direto." >> $GITHUB_STEP_SUMMARY
+          echo "::warning::$(echo "$FORA" | wc -l) commit(s) de main sem padrao de PR na janela auditada."
+
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - verify-merge-pattern
+      - audit-historico
+    if: failure() || cancelled()
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: branch-protection-sentinel
+      workflow_nome: branch-protection-sentinel
+    secrets: inherit
