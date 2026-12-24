@@ -8951,7 +8951,8 @@
   ],
   "src/hooks/quotes/quoteHelpers.ts": [
    "src/hooks/quotes/quoteTypes.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/utils/quote-calculations.ts"
   ],
   "src/hooks/quotes/quoteVariantIdentity.ts": [
    "src/hooks/quotes/quoteTypes.ts",
@@ -13620,7 +13621,7 @@
    "src/components/pdf/PropostaComercialTailwind.tsx"
   ],
   "src/utils/quote-calculations.ts": [
-   "src/hooks/quotes/useQuotes.ts"
+   "src/hooks/quotes/quoteTypes.ts"
   ],
   "src/utils/quoteExportUtils.ts": [
    "src/integrations/supabase/client.ts",

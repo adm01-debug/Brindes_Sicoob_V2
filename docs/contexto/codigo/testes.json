@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1348,
+ "total": 1350,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1094
+  "unit": 1096
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1045
+   "arquivos": 1047
   },
   {
    "padrao": "e2e/",
@@ -6041,11 +6041,11 @@
   {
    "arquivo": "tests/hooks/quoteHelpers-atomic.test.ts",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 107,
    "testa": [
     "src/hooks/quotes/quoteHelpers.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "tests/hooks/quoteHelpers.campaign.test.ts",
@@ -6065,6 +6065,17 @@
     "src/hooks/quotes/quoteTypes.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/hooks/quoteHelpers.totais.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "src/hooks/quotes/quoteHelpers.ts",
+    "src/hooks/quotes/quoteTypes.ts",
+    "src/utils/quote-calculations.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "tests/hooks/quotes-smoke.test.ts",
@@ -11853,6 +11864,16 @@
    "casos": 32
   },
   {
+   "arquivo": "tests/utils/quote-calculations.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "src/hooks/quotes/useQuotes.ts",
+    "src/utils/quote-calculations.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/utils/viacep.test.ts",
    "tipo": "unit",
    "linhas": 66,
@@ -12226,14 +12247,14 @@
   "src/hooks/quote/useQuoteInitialization.ts": 9,
   "src/hooks/quote/useQuoteProductSearch.ts": 1,
   "src/hooks/quote/useQuotesStockStatus.ts": 1,
-  "src/hooks/quotes/quoteHelpers.ts": 4,
+  "src/hooks/quotes/quoteHelpers.ts": 5,
   "src/hooks/quotes/quoteStatusMutationGuards.ts": 1,
-  "src/hooks/quotes/quoteTypes.ts": 4,
+  "src/hooks/quotes/quoteTypes.ts": 5,
   "src/hooks/quotes/quoteVariantIdentity.ts": 1,
   "src/hooks/quotes/useQuoteConsolidations.ts": 1,
   "src/hooks/quotes/useQuoteCrmSync.ts": 1,
   "src/hooks/quotes/useQuoteItemArtVersions.ts": 1,
-  "src/hooks/quotes/useQuotes.ts": 4,
+  "src/hooks/quotes/useQuotes.ts": 5,
   "src/hooks/search/usePopularSearchItems.ts": 1,
   "src/hooks/search/useVoiceSearchAction.ts": 1,
   "src/hooks/sicoob/useCooperativeIdentity.ts": 1,
@@ -12641,7 +12662,7 @@
   "src/utils/product-colors.ts": 2,
   "src/utils/product-mapper.ts": 6,
   "src/utils/product-sorting.ts": 1,
-  "src/utils/quote-calculations.ts": 1,
+  "src/utils/quote-calculations.ts": 3,
   "src/utils/sicoob/orderFinancials.ts": 1,
   "src/utils/viacep.ts": 1,
   "supabase/functions/_shared/ai-usage-pricing.ts": 1,

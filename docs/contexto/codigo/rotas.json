@@ -846,7 +846,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -5928,7 +5928,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -9356,7 +9356,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -10140,7 +10140,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -10341,7 +10341,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 178
   },
   {
    "protegida": true,
@@ -10729,7 +10729,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 178
   },
   {
    "protegida": true,
@@ -10836,7 +10836,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -11143,7 +11143,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -11352,19 +11352,11 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useEffect",
-    "useId",
     "useMemo",
-    "useOrganization",
     "useProductPrintAreasV2",
     "useQuery",
-    "useQueryClient",
     "useQuoteTemplates",
-    "useQuotes",
-    "useRBAC",
-    "useRealtimeSync",
     "useRef",
-    "useSalesScope",
-    "useSellerScopeFilter",
     "useState",
     "useSyncExternalStore",
     "useTemplateActions",
@@ -11380,47 +11372,24 @@
     "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
-    "useOrganization",
     "useProductPrintAreasV2",
     "useQuoteTemplates",
-    "useQuotes",
-    "useRBAC",
-    "useRealtimeSync",
-    "useSalesScope",
-    "useSellerScopeFilter",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
     "cms_config",
-    "organization_members",
-    "organizations",
     "profiles",
-    "quote_item_personalizations",
-    "quote_items",
     "quote_templates",
-    "quotes",
-    "role_permissions",
-    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
-    "append_quote_history_note",
-    "bulk_update_quote_status_atomic",
-    "consolidate_sicoob_quotes",
-    "create_organization_with_owner",
-    "get_quote_save_idempotent_replay",
-    "get_sicoob_access_state",
-    "save_quote_atomic_attested",
-    "save_quote_atomic_idempotent_attested",
-    "update_quote_atomic_idempotent_attested"
+    "get_sicoob_access_state"
    ],
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "send-transactional-email",
-    "sicoob-reorder",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -11428,13 +11397,10 @@
    "papeis": [
     "admin",
     "alert",
-    "dev",
     "dialog",
-    "manager",
-    "owner",
-    "supervisor"
+    "manager"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -11708,7 +11674,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 136
   },
   {
    "protegida": true,
@@ -11932,7 +11898,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 152
+   "arquivos_puxados": 153
   },
   {
    "protegida": true,

@@ -3802,7 +3802,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/components/dashboard/QuickActionsPanel.tsx",
     "src/components/quotes/OneClickReorderQuote.tsx",
@@ -3830,10 +3830,9 @@
     "src/pages/quote-view/QuoteBitrixSync.ts",
     "src/pages/quote-view/useQuoteViewData.ts",
     "src/pages/quotes-dashboard/useQuotesDashboard.ts",
-    "src/types/quote-builder.ts",
-    "src/utils/quote-calculations.ts"
+    "src/types/quote-builder.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/search/usePopularSearchItems.ts",

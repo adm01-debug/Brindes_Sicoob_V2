@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b1ce8ba6b85b9e1abaac0e340eb7d67b558638ac",
+  "commit": "bffd543135efa402d053e443e6ab5ff095994d69",
   "branch": "main",
-  "data_commit": "2026-12-24T07:56:57Z",
+  "data_commit": "2026-12-24T19:06:33Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "bffd543",
+    "data": "2026-12-24",
+    "assunto": "fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)"
+   },
    {
     "sha": "b1ce8ba",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "8c1f87b",
     "data": "2026-12-23",
     "assunto": "docs(design): auditoria de refinamento e plano de 150 etapas (#1207)"
-   },
-   {
-    "sha": "44fcf60",
-    "data": "2026-12-23",
-    "assunto": "fix(qa02): segundo lote importa o codigo real em vez de copias inline (#1203)"
    }
   ],
-  "arquivos_mudados_7d": 480,
+  "arquivos_mudados_7d": 482,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 93
+    "mudancas": 95
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "package.json",
@@ -278,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/ROUTES.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6237,
-  "arquivos_codigo": 3864,
-  "linhas_codigo": 594433,
+  "arquivos_total": 6239,
+  "arquivos_codigo": 3866,
+  "linhas_codigo": 594691,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 321,
   "migrations": 754,
   "cron_jobs": 58,
-  "testes": 1348,
+  "testes": 1350,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1035
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1206,
-   "linhas": 183425
+   "linhas": 183445
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 355,
-   "linhas": 53958
+   "linhas": 53966
   },
   "src/integrations": {
    "arquivos": 3,
@@ -896,7 +896,7 @@
   },
   "src/utils": {
    "arquivos": 34,
-   "linhas": 4842
+   "linhas": 4898
   },
   "supabase/functions": {
    "arquivos": 276,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 215,
-   "linhas": 23373
+   "arquivos": 216,
+   "linhas": 23468
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1123,8 +1123,8 @@
    "linhas": 1780
   },
   "tests/utils": {
-   "arquivos": 20,
-   "linhas": 2619
+   "arquivos": 21,
+   "linhas": 2698
   },
   "tests/workflows": {
    "arquivos": 1,
@@ -1246,7 +1246,7 @@
   "console_log": 539,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 18,
+  "todos": 19,
   "arquivos_acima_500_linhas": 87
  },
  "todos": [
@@ -1285,6 +1285,12 @@
    "linha": 36,
    "tipo": "TODO",
    "texto": "ou PARTE do bloqueio. */"
+  },
+  {
+   "arquivo": "src/utils/quote-calculations.ts",
+   "linha": 40,
+   "tipo": "TODO",
+   "texto": "item tem custo real cadastrado. Com um item"
   },
   {
    "arquivo": "supabase/functions/_shared/credential-placeholder.ts",

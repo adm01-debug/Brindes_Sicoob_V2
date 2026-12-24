@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1ce8ba6b85b9e1abaac0e340eb7d67b558638ac` (2026-12-24T07:56:57Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bffd543135efa402d053e443e6ab5ff095994d69` (2026-12-24T19:06:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3574), Markdown (1035), SQL (868), JSON (301), JavaScript (205), Python (88), YAML (30), CSS (7)
+- linguagens: TypeScript (3576), Markdown (1035), SQL (868), JSON (301), JavaScript (205), Python (88), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6237 |
-| arquivos_codigo | 3864 |
-| linhas_codigo | 594433 |
+| arquivos_total | 6239 |
+| arquivos_codigo | 3866 |
+| linhas_codigo | 594691 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 321 |
 | migrations | 754 |
 | cron_jobs | 58 |
-| testes | 1348 |
+| testes | 1350 |
 | workflows | 23 |
 | scripts | 136 |
 | docs_md | 1035 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1066), src/pages (180), src/contexts (10)
 - hooks: src/hooks (329), src/components (70), src/pages (26)
 - servicos_logica: src/lib (200), src/services (41), src/utils (34)
-- testes: tests/ (1045), e2e/ (160), outro (76)
+- testes: tests/ (1047), e2e/ (160), outro (76)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -139,7 +139,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | services/sicoob | 0 | 0 | 23 | 0 | 2 | 28 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
 | types | 0 | 0 | 19 | 13 | 6 | 9 |
-| utils | 0 | 0 | 32 | 18 | 9 | 12 |
+| utils | 0 | 0 | 32 | 14 | 8 | 9 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -541,8 +541,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45084 nós · 76709 arestas · 3125 comunidades · grafo do commit `b1ce8ba6`
-- comunidades maiores: ref_components (770), ref_integrations (602), schema-baseline.sql (496), ref_lib (493), ref_hooks (432), lucide-react (413), react (384), structured-logger.ts (293), react-router-dom (284), ref_node_fs (278), ref_pages (243), ref_node_assert (194)
+- 45099 nós · 76741 arestas · 3108 comunidades · grafo do commit `bffd5431`
+- comunidades maiores: ref_lib (729), ref_components (602), schema-baseline.sql (496), react (476), ref_integrations (451), @tanstack/react-query (329), ref_node_fs (312), lucide-react (307), react-router-dom (302), structured-logger.ts (274), ref_pages (233), date-fns (222)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -550,7 +550,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
 - scripts/db/apply-sicoob-migrations.mjs (31)
 - scripts/automation.config.json (24)
-- docs/pendencias/_ordem.md (18)
+- docs/pendencias/_ordem.md (17)
 - package.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/pages/QuoteViewPage.tsx (11)
@@ -794,6 +794,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `bffd543` fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)
 - 2026-12-24 `b1ce8ba` fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)
 - 2026-12-24 `6f7acfa` fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)
 - 2026-12-24 `9047b72` chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)
@@ -808,7 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `a885afd` feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)
 - 2026-12-23 `03d178e` fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)
 - 2026-12-23 `f32809f` docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)
-- 2026-12-23 `1fef76e` chore(inventario): renova contrato da Data API [auto] (#1215)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
