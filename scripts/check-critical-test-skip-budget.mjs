@@ -58,8 +58,7 @@ export const BASELINE_BY_FILE = {
   //     de 3 para 4 (revogação de MCP key refletida sem F5). Nada regrediu: a
   //     dívida já existia e só agora é contada. Escrever esses corpos é outra PR.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
-  "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
-  "e2e/flows/p0/05-admin-down.spec.ts": 4,
+  "e2e/flows/p0/04-checkout-blocked.spec.ts": 2,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
 };
