@@ -18,6 +18,9 @@ import type { ViewMode } from "@/hooks/useCatalogState";
 import type { ColumnCount } from "@/components/products/ColumnSelector";
 import { SparklineSalesProvider } from "@/hooks/useSparklineSales";
 import { ProductGrid } from "@/components/products/ProductGrid";
+import { SugestaoDeBusca } from "@/components/search/SugestaoDeBusca";
+import { looksLikeProductCode } from "@/hooks/useProductFuzzySearch";
+import { sugerirCorrecao } from "@/utils/search-suggestion";
 
 interface CatalogContentProps {
   viewMode: ViewMode;
@@ -48,6 +51,10 @@ interface CatalogContentProps {
   selectionMode?: boolean;
   onSelectedCountChange?: (count: number) => void;
   activeColorFilter?: ActiveColorFilter | null;
+  /** Termo em busca no catálogo, para o "Você quis dizer…" (PLB-03). */
+  searchQuery?: string;
+  /** Aplica o termo sugerido e refaz a busca. */
+  onApplySearch?: (termo: string) => void;
 }
 
 // ─── Shared scroll-to-top button ────────────────────────────────────
@@ -168,9 +175,26 @@ function CatalogErrorState({ error, onRetry }: { error: Error; onRetry?: () => v
   return <div className={`${CONTAINER_CLASS} p-4`} role="alert"><EmptyState variant="products" title={configurationMissing ? "Catálogo temporariamente indisponível" : "Não foi possível carregar o catálogo"} description={configurationMissing ? "A consulta aos produtos ainda precisa ser configurada. Tente novamente mais tarde ou fale com a equipe responsável." : "Houve uma falha na consulta aos produtos. Tente novamente em instantes."} action={action} className="min-h-[420px]" /></div>;
 }
 
-function CatalogEmptyState({ constrained, onReset }: { constrained: boolean; onReset?: () => void }) {
+function CatalogEmptyState({
+  constrained,
+  onReset,
+  searchQuery,
+  onApplySearch,
+  vocabulario,
+}: {
+  constrained: boolean;
+  onReset?: () => void;
+  searchQuery?: string;
+  onApplySearch?: (termo: string) => void;
+  vocabulario: readonly string[];
+}) {
+  const sugestao = useMemo(() => {
+    const termo = (searchQuery ?? "").trim();
+    if (!termo || !onApplySearch || looksLikeProductCode(termo)) return null;
+    return sugerirCorrecao(termo, vocabulario);
+  }, [searchQuery, onApplySearch, vocabulario]);
   const action = constrained && onReset ? { label: "Limpar tudo e ver catálogo completo", onClick: onReset } : undefined;
-  return <div className={`${CONTAINER_CLASS} p-4`}><EmptyState variant={constrained ? "search" : "products"} title={constrained ? "Nenhum resultado para sua busca" : "Catálogo indisponível no momento"} description={constrained ? "Tente ajustar os filtros ou remover termos da busca para ampliar os resultados técnicos." : "O catálogo ainda não retornou itens para exibição."} action={action} className="min-h-[420px]" /></div>;
+  return <div className={`${CONTAINER_CLASS} p-4`}><EmptyState variant={constrained ? "search" : "products"} title={constrained ? "Nenhum resultado para sua busca" : "Catálogo indisponível no momento"} description={constrained ? "Tente ajustar os filtros ou remover termos da busca para ampliar os resultados técnicos." : "O catálogo ainda não retornou itens para exibição."} action={action} className="min-h-[420px]" />{sugestao && onApplySearch ? <div className="mt-2"><SugestaoDeBusca sugestao={sugestao} onAplicar={onApplySearch} /></div> : null}</div>;
 }
 
 function buildSharedProps(props: CatalogContentProps, selection: CatalogSelection) {
@@ -256,7 +280,17 @@ export function CatalogContent(props: CatalogContentProps) {
   const productIds = useMemo(() => props.paginatedProducts.map(product => product.id), [props.paginatedProducts]);
   const selection = useCatalogSelection(props.paginatedProducts, props.selectionMode, props.onSelectedCountChange);
   if (props.catalogError && props.paginatedProducts.length === 0) return <CatalogErrorState error={props.catalogError} onRetry={props.onRetryCatalog} />;
-  if (props.shouldShowEmptyState) return <CatalogEmptyState constrained={props.hasActiveCatalogConstraints} onReset={props.onResetFilters} />;
+  if (props.shouldShowEmptyState) {
+    return (
+      <CatalogEmptyState
+        constrained={props.hasActiveCatalogConstraints}
+        onReset={props.onResetFilters}
+        searchQuery={props.searchQuery}
+        onApplySearch={props.onApplySearch}
+        vocabulario={props.paginatedProducts.length > 0 ? props.paginatedProducts.map(product => product.name) : []}
+      />
+    );
+  }
 
   return (
     <>
