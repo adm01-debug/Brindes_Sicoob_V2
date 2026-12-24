@@ -152,6 +152,7 @@ export function analisarDialeto(nome, sql) {
   // 1. tags de bloco: $tag$ ... $tag$
   // O Postgres nao conta ocorrencias, ele aninha: dentro de um bloco aberto, um `$tag$` igual ao do topo
   // FECHA o bloco, e um diferente ABRE outro (`DO $$ ... $cron$ ... $cron$ ... $$;`). So isso.
+  const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
   const pilha = [];
   {
     const re = new RegExp(RE_TAG.source, 'gm');
