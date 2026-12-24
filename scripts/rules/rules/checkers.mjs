@@ -16,7 +16,10 @@ const CHECKERS = [
   { id: 'migration-segura', script: 'check-migration-safety.mjs', severity: 'alta', kind: 'falha' },
   { id: 'sql-dialect', script: 'check-sql-dialect.mjs', severity: 'alta', kind: 'falha' },
   { id: 'test-quarantine', script: 'check-test-quarantine.mjs', severity: 'media', kind: 'falha' },
+<<<<<<< HEAD
   { id: 'test-layout', script: 'check-test-layout.mjs', severity: 'media', kind: 'falha' },
+=======
+>>>>>>> 6cedb5240 (feat(ci): gate de quarentena de testes instaveis (PLC-17))
   { id: 'workflow-supply-chain', script: 'check-workflow-supply-chain.mjs', severity: 'alta', kind: 'falha' },
   { id: 'workflow-alertas', script: 'check-workflow-alertas.mjs', severity: 'media', kind: 'falha' },
   { id: 'vercel-deployment-gate', script: 'check-vercel-deployment-gate.mjs', severity: 'alta', kind: 'falha' },
