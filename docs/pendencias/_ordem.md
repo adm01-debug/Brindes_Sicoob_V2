@@ -478,7 +478,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 472 | SIC-073 | P2 | PARCIAL | Biblioteca institucional de marca por cooperativa |
 | 473 | SIC-074 | P2 | BLOQUEADA_EXTERNA | Aceite formal de marca e ativos Sicoob |
 | 474 | SIC-080 | P2 | PARCIAL | Intenção de recompra persistida, com resíduos de validação |
-| 475 | SIC-090 | P2 | NAO_INICIADA | Capacidade física da embalagem do kit |
+| 475 | SIC-090 | P2 | PRONTO | Capacidade física da embalagem do kit |
 | 476 | SIC-101 | P2 | PRONTO | Retenção, revogação, descarte e órfãos no Storage |
 | 477 | SIC-102 | P2 | PARCIAL | Finalidades de documento restritas |
 | 478 | SIC-110 | P2 | RESOLVIDO | SIC-110 — Decisão da Singular notifica o PA; destinatários filtrados por ativos |
