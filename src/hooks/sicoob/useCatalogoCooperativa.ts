@@ -82,7 +82,7 @@ export function useSalvarCuradoria() {
       const { error } = await supabase
         .from('sicoob_catalogo_cooperativa' as never)
         .upsert(
-          {
+          [{
             cooperativa_id: entrada.cooperativaId,
             produto_id: entrada.produtoId,
             produto_nome: entrada.produtoNome ?? null,
@@ -90,7 +90,7 @@ export function useSalvarCuradoria() {
             habilitado: entrada.habilitado,
             quantidade_minima: entrada.quantidadeMinima,
             observacao: entrada.observacao ?? null,
-          },
+          }] as never[],
           { onConflict: 'cooperativa_id,produto_id' } as never,
         );
       if (error) throw new Error(error.message);
