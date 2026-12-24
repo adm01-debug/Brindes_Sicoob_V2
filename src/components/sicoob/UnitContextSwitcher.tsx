@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { useState } from "react";
+=======
+>>>>>>> f6208a79a (feat(sic-015): multiplos vinculos e contexto ativo de unidade)
 import { Loader2, Building2, ChevronsUpDown, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,8 +13,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useUnitContext } from "@/hooks/sicoob/useUnitContext";
+<<<<<<< HEAD
 import { UnsavedChangesDialog } from "@/components/common/UnsavedChangesDialog";
 import { haTrabalhoPendenteNoContexto } from "@/lib/navigation/dirty-registry";
+=======
+>>>>>>> f6208a79a (feat(sic-015): multiplos vinculos e contexto ativo de unidade)
 import type { agruparPorCooperativa, ContextoAtivo, UnidadeVinculo } from "@/services/unitContextService";
 
 /**
@@ -68,6 +74,7 @@ function acharUnidadeAtual(
     );
 }
 
+<<<<<<< HEAD
 interface MenuProps {
   grupos: ReturnType<typeof agruparPorCooperativa>;
   unidadeAtual: UnidadeVinculo | undefined;
@@ -116,6 +123,18 @@ interface SeletorProps {
 }
 
 function SeletorDeUnidades({ grupos, unidadeAtual, trocando, onEscolher }: SeletorProps) {
+=======
+export function UnitContextSwitcher() {
+  const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
+    useUnitContext();
+
+  if (isLoading) return <CarregandoUnidades />;
+
+  if (error || !temMultiplasUnidades) return null;
+
+  const unidadeAtual = acharUnidadeAtual(grupos, ativo ?? padrao);
+
+>>>>>>> f6208a79a (feat(sic-015): multiplos vinculos e contexto ativo de unidade)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -131,6 +150,7 @@ function SeletorDeUnidades({ grupos, unidadeAtual, trocando, onEscolher }: Selet
           <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden />
         </Button>
       </DropdownMenuTrigger>
+<<<<<<< HEAD
       <MenuDeUnidades
         grupos={grupos}
         unidadeAtual={unidadeAtual}
@@ -178,3 +198,27 @@ export function UnitContextSwitcher() {
     </>
   );
 }
+=======
+      <DropdownMenuContent align="end" className="w-64">
+        {grupos.map((grupo, indice) => (
+          <div key={grupo.cooperativaId}>
+            {indice > 0 ? <DropdownMenuSeparator /> : null}
+            <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
+              {grupo.cooperativaNome}
+            </DropdownMenuLabel>
+            {grupo.unidades.map((unidade) => (
+              <UnidadeItem
+                key={unidade.id}
+                unidade={unidade}
+                selecionado={unidadeAtual?.id === unidade.id}
+                trocando={trocando}
+                onSelect={() => trocar(unidade.cooperativaId, unidade.paId)}
+              />
+            ))}
+          </div>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+>>>>>>> f6208a79a (feat(sic-015): multiplos vinculos e contexto ativo de unidade)
