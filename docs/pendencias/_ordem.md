@@ -630,7 +630,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 624 | PLB-52 | P3 | PARCIAL | Core Web Vitals das jornadas autenticadas no domínio de homologação |
 | 625 | PLB-61 | P3 | BLOQUEADA_EXTERNA | Exportação ou integração ERP/SISBR |
 | 626 | PLC-09 | P3 | PRONTO | Endurecimento da cadeia de suprimentos dos workflows |
-| 627 | PLC-11 | P3 | NAO_INICIADA | Higiene e documentação da esteira |
+| 627 | PLC-11 | P3 | PRONTO | Higiene e documentação da esteira |
 | 628 | PLC-12 | P3 | RESOLVIDO | PLC-12 — RESOLVIDO: PRs #94 e #97 já fechados e branches apagadas |
 | 629 | PLC-13 | P3 | PRONTO | Convenção de commits (commitlint) e isolamento das edições do Lovable |
 | 630 | PLC-14 | P3 | PRONTO | Versionamento semântico e CHANGELOG automático |
