@@ -1094,7 +1094,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
-    sha256: "f90094bb3018096bb7b996a1dc6d07be682155ad45e0896634e2247f9af66100",
+    sha256: "c399f9bfe5fb8338bbbc05b73e07102be2edc2a6cfe9ebcc21ce4d06a50c8aff",
   },
   {
     file: "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",

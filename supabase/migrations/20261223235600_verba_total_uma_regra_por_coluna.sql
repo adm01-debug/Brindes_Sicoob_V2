@@ -59,6 +59,34 @@
 --   apaga-se a linha", entao a correcao certa e a oposta: tirar o DEFAULT 0 e
 --   por a guarda em `/admin/verbas`. Esta PR fica aberta para essa decisao.
 --
+-- ATE ONDE A VERBA ZERO DESTRAVA (decidido lendo o codigo, nao por gosto)
+--   Continua de pe `check_limite_alcada_within_budget CHECK (limite_alcada <=
+--   verba_total)` -- schema-baseline.sql:13696 (`pa_budgets`) e :24497
+--   (`cooperativa_budgets`). Portanto, depois desta migration, **verba zero so
+--   e gravavel quando `limite_alcada` for 0 ou NULL** (CHECK aceita a linha
+--   quando a expressao da NULL, e a coluna e nullable). Esse e o estado natural
+--   de um PA sem verba no mes e e o estado em que o formulario de
+--   `/admin/verbas` nasce (`limite_alcada: 0`, AdminVerbasPage.tsx:55). Com
+--   alcada > 0 a linha continua recusada -- de proposito, e nao por descuido.
+--   Esta migration NAO promete verba zero com alcada positiva.
+--
+--   Por que NAO dropar esse CHECK junto (as duas rotas foram lidas):
+--   1. `limite_alcada` nao autoriza gasto: e o teto ABAIXO do qual o pedido se
+--      confirma SEM aprovacao formal -- schema-baseline.sql:4495-4501
+--      (`confirm_sicoob_order_within_alcada`), :14365-14372 (preparo),
+--      :17866-17874 (solicitacao de aprovacao) e, no orcamento, :15043-15050 e
+--      :21764-21780. Sem o CHECK daria para configurar alcada 5.000 num PA de
+--      verba 0: o pedido de 5.000 passaria pelo crivo da alcada (o gasto ainda
+--      morreria em `pa_budget_apply_state()`, schema-baseline.sql:13821-13833,
+--      mas o controle de aprovacao teria sido afrouxado de graca).
+--   2. Nenhum caminho do codigo cria alcada acima da verba: a unica criacao
+--      automatica grava `limite_alcada := verba_total` (schema-baseline.sql:
+--      6189) e a outra tela de verbas ja recusa no cliente com "O limite de
+--      alcada nao pode ser maior que a verba total"
+--      (src/pages/admin/sicoob/tabs/BudgetsTab.tsx:510-513).
+--   Dropar o CHECK deixaria o banco mais frouxo que a propria UI que escreve
+--   nele. O assert no fim desta migration exige que ele continue existindo.
+--
 -- Nada e adicionado: a migration so remove restricoes redundantes ou
 -- contraditorias, deixando uma regra por coluna. Por isso nao ha linha para
 -- corrigir antes de aplicar.
@@ -104,10 +132,10 @@ ALTER TABLE public.cooperativa_budgets
   DROP CONSTRAINT IF EXISTS check_ano_range;
 
 COMMENT ON COLUMN public.pa_budgets.verba_total IS
-'Verba do PA na competencia. Zero e valido (PA sem verba no mes). O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto.';
+'Verba do PA na competencia. Zero e valido (PA sem verba no mes), desde que limite_alcada seja 0 ou NULL: check_limite_alcada_within_budget (limite_alcada <= verba_total) continua valendo e e proposital. O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto.';
 
 COMMENT ON COLUMN public.cooperativa_budgets.verba_total IS
-'Teto da cooperativa na competencia. Zero e valido. O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK.';
+'Teto da cooperativa na competencia. Zero e valido, desde que limite_alcada seja 0 ou NULL (check_limite_alcada_within_budget segue em vigor). O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK.';
 
 DO $assert$
 DECLARE
@@ -133,6 +161,20 @@ BEGIN
       AND conname = 'cooperativa_budgets_verba_total_check'
   ) THEN
     RAISE EXCEPTION 'a regra verba_total >= 0 precisa continuar existindo nas duas tabelas';
+  END IF;
+
+  -- O limite da alcada pela verba e mantido de proposito (ver cabecalho):
+  -- verba zero convive com alcada 0/NULL, nunca com alcada positiva.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.pa_budgets'::regclass
+      AND conname = 'check_limite_alcada_within_budget'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.cooperativa_budgets'::regclass
+      AND conname = 'check_limite_alcada_within_budget'
+  ) THEN
+    RAISE EXCEPTION 'check_limite_alcada_within_budget precisa continuar existindo nas duas tabelas';
   END IF;
 END
 $assert$;
