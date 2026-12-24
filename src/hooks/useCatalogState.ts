@@ -405,6 +405,8 @@ export function useCatalogState() {
 
     filteredProducts,
     paginatedProducts,
+    /** Catálogo completo, sem filtros — base do vocabulário do "Você quis dizer…" (PLB-03). */
+    realProducts,
     shouldShowCatalogSkeleton,
     shouldShowEmptyState,
     catalogError,

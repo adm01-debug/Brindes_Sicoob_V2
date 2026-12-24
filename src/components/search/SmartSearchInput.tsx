@@ -10,6 +10,7 @@ import {
   useCallback,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -24,9 +25,13 @@ import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useSearch, type SearchResult } from '@/hooks/useSearch';
+import { useExternalCategoriesQuery } from '@/hooks/useExternalCategoriesQuery';
 import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
 import { cn } from '@/lib/utils';
 import { GroupedSearchResults } from './SearchResultGroups';
+import { SugestaoDeBusca } from './SugestaoDeBusca';
+import { sugerirCorrecao } from '@/utils/search-suggestion';
+import { looksLikeProductCode } from '@/hooks/useProductFuzzySearch';
 
 interface SmartSearchInputProps {
   placeholder?: string;
@@ -52,6 +57,8 @@ interface SearchDropdownProps {
   onAddHistory: (term: string) => void;
   onRemoveHistory: (term: string) => void;
   onClearHistory: () => void;
+  /** Vocabulário real do catálogo, para a sugestão "Você quis dizer…" (PLB-03). */
+  vocabulario: readonly string[];
 }
 
 function useSearchingIndicator(query: string): boolean {
@@ -333,7 +340,21 @@ function PopularSuggestions({
   );
 }
 
-function EmptySearch({ query, onSubmit }: { query: string; onSubmit: (query: string) => void }) {
+function EmptySearch({
+  query,
+  onSubmit,
+  vocabulario,
+}: {
+  query: string;
+  onSubmit: (query: string) => void;
+  vocabulario: readonly string[];
+}) {
+  // PLB-03: só sugere quando o termo não é código de produto (código errado não
+  // tem "grafia parecida", tem número trocado — sugerir levaria ao produto errado).
+  const sugestao = useMemo(
+    () => (looksLikeProductCode(query) ? null : sugerirCorrecao(query, vocabulario)),
+    [query, vocabulario],
+  );
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -344,9 +365,16 @@ function EmptySearch({ query, onSubmit }: { query: string; onSubmit: (query: str
       <p className="font-medium">
         Nenhum resultado para "<span className="text-foreground">{query}</span>"
       </p>
-      <p className="mt-1.5 text-xs text-muted-foreground/70">
-        Tente buscar por nome, SKU ou categoria
-      </p>
+      {sugestao ? null : (
+        <p className="mt-1.5 text-xs text-muted-foreground/70">
+          Tente buscar por nome, SKU ou categoria
+        </p>
+      )}
+      {sugestao ? (
+        <div className="mt-2">
+          <SugestaoDeBusca sugestao={sugestao} onAplicar={onSubmit} />
+        </div>
+      ) : null}
       <Button variant="outline" size="sm" className="mt-3 text-xs" onClick={() => onSubmit(query)}>
         <Search className="mr-1.5 h-3 w-3" />
         Buscar "{query}" no catálogo completo
@@ -382,7 +410,9 @@ function SearchDropdownContent(props: SearchDropdownProps) {
       </>
     );
   }
-  return props.isSearching ? null : <EmptySearch query={props.query} onSubmit={props.onSubmit} />;
+  return props.isSearching ? null : (
+    <EmptySearch query={props.query} onSubmit={props.onSubmit} vocabulario={props.vocabulario} />
+  );
 }
 
 function KeyboardHints() {
@@ -503,6 +533,7 @@ function useSmartSearchController(props: SmartSearchInputProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const search = useSearch([], props.historyScope);
+  const vocabulario = useVocabularioDeBusca(search);
   const debouncedQuery = useDebounce(search.query, 150);
   const isSearching = useSearchingIndicator(debouncedQuery);
   const actions = useSmartSearchActions(search, navigate, props, inputRef);
@@ -521,6 +552,7 @@ function useSmartSearchController(props: SmartSearchInputProps) {
       search.history.length > 0);
   return {
     search,
+    vocabulario,
     inputRef,
     containerRef,
     selectedIndex,
@@ -535,6 +567,19 @@ function useSmartSearchController(props: SmartSearchInputProps) {
 
 type SmartSearchController = ReturnType<typeof useSmartSearchController>;
 
+/**
+ * PLB-03 — termos que existem de fato no catálogo: categorias e nomes de produto.
+ * A sugestão só aponta para algo daqui, então nunca troca uma busca vazia por outra.
+ */
+function useVocabularioDeBusca(search: SearchState): readonly string[] {
+  const { data: categorias } = useExternalCategoriesQuery();
+  return useMemo(() => {
+    const nomes = search.quickSuggestions.map((sugestao) => sugestao.label);
+    const categoriasNomes = (categorias ?? []).map((categoria) => categoria.name);
+    return Array.from(new Set([...categoriasNomes, ...nomes])).filter(Boolean);
+  }, [categorias, search.quickSuggestions]);
+}
+
 function buildDropdownProps(controller: SmartSearchController): SearchDropdownProps {
   const { search, actions } = controller;
   return {
@@ -547,6 +592,7 @@ function buildDropdownProps(controller: SmartSearchController): SearchDropdownPr
     onAddHistory: search.addToHistory,
     onRemoveHistory: search.removeFromHistory,
     onClearHistory: search.clearHistory,
+    vocabulario: controller.vocabulario,
   };
 }
 
