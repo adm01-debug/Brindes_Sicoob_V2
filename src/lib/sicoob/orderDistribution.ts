@@ -269,11 +269,14 @@ export function rowsToDestinationPayload<T extends { order_item_id: string; pa_i
     .filter(row => row.pa_id.length > 0 && row.order_item_id.length > 0 && row.quantity > 0)
     .map(row => {
       const pa = pasById.get(row.pa_id);
+      const address_snapshot: Record<string, string | null> = pa
+        ? { codigo: pa.codigo, endereco: pa.endereco ?? null, cidade: pa.cidade ?? null, uf: pa.uf ?? null }
+        : {};
       return {
         order_item_id: row.order_item_id,
         pa_id: row.pa_id,
         destination_name: pa?.nome || 'Destino sem nome',
-        address_snapshot: pa ? { codigo: pa.codigo, endereco: pa.endereco ?? null, cidade: pa.cidade ?? null, uf: pa.uf ?? null } : {},
+        address_snapshot,
         quantity: row.quantity,
         required_date: row.required_date || null,
         restrictions: row.restrictions.trim() || null,
