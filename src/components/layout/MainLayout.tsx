@@ -213,6 +213,7 @@ function MainLayoutColumn({ state, children }: { state: MainLayoutState; childre
   return (
     <div className="isolate flex min-h-screen min-w-0 flex-1 flex-col print:min-h-0">
       <GlobalHeader state={state} />
+      <ReadonlyModeBanner />
       <BreadcrumbBar state={state} />
       <MainPageContent mainRef={state.mainRef}>{children}</MainPageContent>
       <div className="print:hidden">
