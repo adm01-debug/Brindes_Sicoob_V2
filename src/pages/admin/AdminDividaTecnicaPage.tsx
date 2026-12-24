@@ -79,10 +79,10 @@ function RegistroDaSemana({ semana }: { semana: string }) {
 
   const salvar = useMutation({
     mutationFn: async () => {
-      const preenchidas = METRICAS_DE_DIVIDA.filter(({ chave }) => valores[chave]?.trim());
+      const preenchidas = METRICAS_DE_DIVIDA.filter(({ chave }) => (valores[chave] ?? "").trim() !== "");
       if (preenchidas.length === 0) throw new Error("Preencha ao menos uma métrica.");
       for (const { chave } of preenchidas) {
-        const numero = Number(valores[chave].replace(",", "."));
+        const numero = Number((valores[chave] ?? "").replace(",", "."));
         if (!Number.isFinite(numero) || numero < 0) throw new Error(`Valor inválido em "${chave}".`);
         await technicalDebtService.registrar({ semana, metrica: chave, valor: numero, meta: null });
       }
