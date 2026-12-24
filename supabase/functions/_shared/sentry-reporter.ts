@@ -34,6 +34,19 @@ export interface EventoSentry {
   ts?: string;
 }
 
+/** Ambiente do processo; injetado para que `montarEnvelope` continue pura. */
+export interface AmbienteSentry {
+  release?: string;
+  environment?: string;
+}
+
+export function ambienteDoProcesso(): AmbienteSentry {
+  return {
+    release: ambiente.release,
+    environment: ambiente.environment ?? "production",
+  };
+}
+
 const TIMEOUT_MS = 3_000;
 
 /** `null` quando o DSN está ausente ou malformado — nunca lança. */
@@ -66,7 +79,7 @@ function eventoId(evento: EventoSentry): string {
   return (hash >>> 0).toString(16).padStart(8, "0").repeat(4);
 }
 
-function eventoDoSentry(evento: EventoSentry): Record<string, unknown> {
+function eventoDoSentry(evento: EventoSentry, ambiente: AmbienteSentry): Record<string, unknown> {
   const campos = evento.fields ?? {};
   const erro = (campos.err ?? campos.error) as Record<string, unknown> | undefined;
   const mensagem = typeof erro?.message === "string"
@@ -86,8 +99,8 @@ function eventoDoSentry(evento: EventoSentry): Record<string, unknown> {
     platform: "javascript",
     level: "error",
     logger: "edge-function",
-    release: Deno.env.get("SENTRY_RELEASE") ?? undefined,
-    environment: Deno.env.get("SENTRY_ENVIRONMENT") ?? "production",
+    release: ambiente.release,
+    environment: ambiente.environment ?? "production",
     tags: {
       function: evento.fn,
       evento: evento.event,
@@ -98,13 +111,16 @@ function eventoDoSentry(evento: EventoSentry): Record<string, unknown> {
 }
 
 /** Envelope do Sentry: cabeçalho JSON, item de evento e corpo do evento. */
-export function montarEnvelope(evento: EventoSentry): string {
+export function montarEnvelope(
+  evento: EventoSentry,
+  ambiente: AmbienteSentry = {},
+): string {
   const cabecalho = JSON.stringify({
     event_id: eventoId(evento),
     sent_at: new Date().toISOString(),
   });
   const item = JSON.stringify({ type: "event", content_type: "application/json" });
-  return `${cabecalho}\n${item}\n${JSON.stringify(eventoDoSentry(evento))}`;
+  return `${cabecalho}\n${item}\n${JSON.stringify(eventoDoSentry(evento, ambiente))}`;
 }
 
 export type Fetcher = typeof fetch;
@@ -127,7 +143,7 @@ export async function reportarErro(
         "Content-Type": "application/x-sentry-envelope",
         "X-Sentry-Auth": `Sentry sentry_version=7, sentry_client=promo-edge/1.0, sentry_key=${dsn.publicKey}`,
       },
-      body: montarEnvelope(evento),
+      body: montarEnvelope(evento, ambienteDoProcesso()),
       signal: AbortSignal.timeout(timeoutMs),
     });
     return resposta.ok;
