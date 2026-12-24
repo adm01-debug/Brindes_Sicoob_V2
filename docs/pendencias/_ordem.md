@@ -101,7 +101,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 95 | PLA-T058 | P1 | PARCIAL | Catálogo mestre somente leitura (prova de ACL na origem) |
 | 96 | PLA-T080 | P1 | NAO_INICIADA | Homologar arte e documentos no canônico |
 | 97 | PLA-T087 | P1 | RESOLVIDO | Ciclo financeiro da verba |
-| 98 | PLA-T088 | P1 | NAO_INICIADA | Fechamento de competência e conciliação financeira |
+| 98 | PLA-T088 | P1 | PRONTO | Fechamento de competência e conciliação financeira |
 | 99 | PLA-T095 | P1 | PARCIAL | Segurança e privacidade integradas |
 | 100 | PLA-T096 | P1 | NAO_INICIADA | Regressão e compra sintética integral |
 | 101 | PLA-T097 | P1 | PARCIAL | Reconciliar e publicar candidato de release |
