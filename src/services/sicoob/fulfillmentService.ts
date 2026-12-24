@@ -1,5 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { OrderStatus, SicoobOrderShipment } from '@/types/sicoob/orders';
+import { shipmentStatusChanged } from '@/lib/sicoob/notification-events';
+import { notifySicoobEvents } from '@/services/sicoob/notificationService';
 
 type ShipmentResponse = { data: unknown; error: Error | null };
 type ShipmentRpc = (name: string, args: Record<string, unknown>) => Promise<ShipmentResponse>;
@@ -59,6 +61,15 @@ export const sicoobFulfillmentService = {
     if (error) throw error;
     const shipment = parseShipment(data);
     if (!shipment) throw new Error('A logística não retornou um registro válido.');
+    // SIC-114: saída para entrega e entrega confirmada avisam o time. O aviso
+    // nunca derruba a logística — falha fica no log do emissor.
+    await notifySicoobEvents([
+      shipmentStatusChanged({
+        orderId: input.orderId,
+        status: String((shipment as unknown as Record<string, unknown>).status),
+        carrier: shipment.carrier_name ?? null,
+      }),
+    ]);
     return shipment;
   },
 };

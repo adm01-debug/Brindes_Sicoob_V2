@@ -1,6 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { incidentOpened, incidentTransitionDraft } from '@/lib/sicoob/notification-events';
+import { notifySicoobEvent, notifySicoobEvents } from '@/services/sicoob/notificationService';
+
 import { supabase } from '@/integrations/supabase/client';
 import {
   incidentStatusLabel,
@@ -120,7 +123,11 @@ export function useOpenOrderIncident(orderId?: string) {
         p_evidencias: input.evidencias ?? [],
       });
       if (error) throw new Error(error.message);
-      return data as SicoobOrderIncident;
+      const row = data as SicoobOrderIncident;
+      if (orderId) {
+        await notifySicoobEvent(incidentOpened({ orderId, category: row.categoria, protocol: row.protocol }));
+      }
+      return row;
     },
     onSuccess: (row) => {
       queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.byOrder(orderId) });
@@ -151,7 +158,19 @@ export function useTransitionOrderIncident(orderId?: string) {
         p_note: input.note ?? null,
       });
       if (error) throw new Error(error.message);
-      return data as SicoobOrderIncident;
+      const row = data as SicoobOrderIncident;
+      if (orderId) {
+        await notifySicoobEvents([
+          incidentTransitionDraft({
+            orderId,
+            toStatus: row.status,
+            categoria: row.categoria,
+            protocol: row.protocol,
+            solucao: row.solucao,
+          }),
+        ]);
+      }
+      return row;
     },
     onSuccess: (row) => {
       queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.byOrder(orderId) });
