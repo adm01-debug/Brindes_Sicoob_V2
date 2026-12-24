@@ -4122,7 +4122,7 @@
   {
    "arquivo": "tests/components/PriceFreshnessAdminEntry.test.tsx",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 71,
    "testa": [
     "src/components/products/PriceFreshnessThresholdEditor.tsx",
     "src/pages/admin/PriceFreshnessSettings.tsx"

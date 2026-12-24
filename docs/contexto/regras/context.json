@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9047b72a68d71da468abc5d01b317ddccd9cda16",
+  "sha": "6f7acfa31d7709a5461aa34b8a21bfd2bdf41ff7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-24 05:04 UTC",
+  "generated_at": "2026-12-24 05:44 UTC",
   "files_total": 6238,
   "code_files": 4678,
-  "code_lines": 678658
+  "code_lines": 678660
  },
  "version": "1.3.2",
- "facts_hash": "b443d23ec3eea21a",
+ "facts_hash": "0ca347be5ef08421",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77958,7 +77958,7 @@
   {
    "module": "tests",
    "files": 1070,
-   "lines": 126979,
+   "lines": 126981,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -127985,7 +127985,7 @@
     "file": "src/components/products/PriceFreshnessThresholdEditor.tsx",
     "name": "PriceFreshnessThresholdEditor",
     "params": "{ productId, currentEffectiveDays }: Props",
-    "body": "const { isAdmin, isDev } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOver …"
+    "body": "const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …"
    },
    {
     "file": "src/components/products/PriceHistoryChart.tsx",
@@ -139533,11 +139533,11 @@
    },
    {
     "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
-    "name": "dev vê o link para a lista de produtos customizados"
+    "name": "admin vê o link para a lista de produtos customizados"
    },
    {
     "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
-    "name": "admin sem papel dev não vê o link"
+    "name": "admin sem papel dev também vê o link (a rota é AdminRoute)"
    },
    {
     "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
@@ -239551,7 +239551,7 @@
     {
      "name": "PriceFreshnessThresholdEditor",
      "params": "{ productId, currentEffectiveDays }: Props",
-     "body": "const { isAdmin, isDev } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOver …"
+     "body": "const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …"
     }
    ]
   },
@@ -294013,13 +294013,13 @@
   },
   "tests/components/PriceFreshnessAdminEntry.test.tsx": {
    "path": "tests/components/PriceFreshnessAdminEntry.test.tsx",
-   "lines": 69,
+   "lines": 71,
    "is_test": true,
-   "doc": "Entrada e estados da tela /admin/validade-precos: - o editor de validade do produto leva o dev à tela de todos os overrides; - admin sem papel dev não vê o link (a rota é DevRoute); - a tela mostra erro com \"Tentar novamente\" quando a consulta falha.",
+   "doc": "Entrada e estados da tela /admin/validade-precos: - o editor de validade do produto leva o admin (supervisor ou acima, como a AdminRoute) à tela de todos os overrides, com ou sem papel dev; - a tela mostra erro com \"Tentar novamente\" quando a consulta falha.",
    "tests": [
     "entrada para /admin/validade-precos",
-    "dev vê o link para a lista de produtos customizados",
-    "admin sem papel dev não vê o link",
+    "admin vê o link para a lista de produtos customizados",
+    "admin sem papel dev também vê o link (a rota é AdminRoute)",
     "tela mostra erro e permite tentar de novo"
    ]
   },
@@ -312140,10 +312140,20 @@
   }
  },
  "git": {
-  "sha": "9047b72a68d71da468abc5d01b317ddccd9cda16",
+  "sha": "6f7acfa31d7709a5461aa34b8a21bfd2bdf41ff7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6f7acfa",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)",
+    "files": [
+     "src/components/products/PriceFreshnessThresholdEditor.tsx",
+     "tests/components/PriceFreshnessAdminEntry.test.tsx"
+    ]
+   },
    {
     "sha": "9047b72",
     "date": "2026-12-23",
@@ -312487,15 +312497,6 @@
      "supabase/functions/favorites-watcher/price-drop-core.test.ts",
      "supabase/functions/favorites-watcher/price-drop-core.ts"
     ]
-   },
-   {
-    "sha": "9e014a8",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(fe151): relatorios agendados -- codigo pronto, bloqueio e o segredo Resend (#1191)",
-    "files": [
-     "docs/pendencias/FE-151-relatorios-agendados-bloqueio-de-envio.md"
-    ]
    }
   ],
   "hot_files": [
@@ -312526,6 +312527,14 @@
    [
     "src/pages/admin/telemetry/useTelemetryData.ts",
     2
+   ],
+   [
+    "src/components/products/PriceFreshnessThresholdEditor.tsx",
+    1
+   ],
+   [
+    "tests/components/PriceFreshnessAdminEntry.test.tsx",
+    1
    ],
    [
     "docs/pendencias/PLB-10-tributos-inclu-dos-ou-pendentes-na-proposta.md",
@@ -312569,14 +312578,6 @@
    ],
    [
     "supabase/functions/monthly-health-report/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/process-batch-export/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/process-queue/index.ts",
     1
    ]
   ]

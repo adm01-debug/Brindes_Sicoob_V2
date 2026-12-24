@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9047b72a68d71da468abc5d01b317ddccd9cda16",
+  "commit": "6f7acfa31d7709a5461aa34b8a21bfd2bdf41ff7",
   "branch": "main",
-  "data_commit": "2026-12-24T02:37:14Z",
+  "data_commit": "2026-12-24T05:04:00Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f7acfa",
+    "data": "2026-12-24",
+    "assunto": "fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)"
+   },
    {
     "sha": "9047b72",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "d433d08",
     "data": "2026-12-23",
     "assunto": "fix(conexoes): timeout do teste de conexao passa a cobrir a latencia real (#1193)"
-   },
-   {
-    "sha": "7ca22e3",
-    "data": "2026-12-23",
-    "assunto": "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)"
    }
   ],
-  "arquivos_mudados_7d": 472,
+  "arquivos_mudados_7d": 474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "package.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6235,
   "arquivos_codigo": 3862,
-  "linhas_codigo": 594355,
+  "linhas_codigo": 594357,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -940,7 +940,7 @@
   },
   "tests/components": {
    "arquivos": 266,
-   "linhas": 39580
+   "linhas": 39582
   },
   "tests/constants": {
    "arquivos": 1,
