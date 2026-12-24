@@ -4,7 +4,7 @@
  * Lista só as exceções (produto bloqueado ou com preço negociado). Produto sem
  * linha aqui continua na vitrine com o preço de tabela do catálogo.
  */
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PageSEO } from '@/components/seo/PageSEO';
@@ -176,13 +176,48 @@ function LinhaCuradoria({ linha }: { linha: CuradoriaProduto }) {
   );
 }
 
+function ListaCuradoria({
+  curadoria,
+  carregando,
+  erro,
+}: {
+  curadoria: CuradoriaProduto[];
+  carregando: boolean;
+  erro: Error | null;
+}) {
+  if (erro) {
+    return (
+      <p role="alert" className="text-sm text-destructive">
+        Não foi possível carregar a curadoria: {erro.message}
+      </p>
+    );
+  }
+  if (carregando) return <p className="text-sm text-muted-foreground">Carregando curadoria…</p>;
+  if (curadoria.length === 0) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        Nenhuma exceção cadastrada — esta cooperativa vê o catálogo com os preços de tabela.
+      </p>
+    );
+  }
+  const bloqueados = curadoria.filter((linha) => !linha.habilitado).length;
+  return (
+    <div>
+      <p className="mb-2 text-xs text-muted-foreground">
+        {curadoria.length} item(ns) com exceção · {bloqueados} bloqueado(s)
+      </p>
+      {curadoria.map((linha) => (
+        <LinhaCuradoria key={linha.id} linha={linha} />
+      ))}
+    </div>
+  );
+}
+
 export default function AdminCatalogoCooperativaPage() {
   const [cooperativaId, setCooperativaId] = useState<string>('');
   const { data: cooperativas = [], isLoading: carregandoCooperativas } = useCooperativas();
   const selecionada = cooperativaId || cooperativas[0]?.id || null;
   const { data: curadoria = [], isLoading, error } = useCuradoriaCooperativa(selecionada);
-
-  const bloqueados = useMemo(() => curadoria.filter((linha) => !linha.habilitado).length, [curadoria]);
 
   return (
     <div className="container mx-auto max-w-5xl space-y-6 py-6">
@@ -221,28 +256,7 @@ export default function AdminCatalogoCooperativaPage() {
 
           {selecionada ? <FormularioCuradoria cooperativaId={selecionada} /> : null}
 
-          {error ? (
-            <p role="alert" className="text-sm text-destructive">
-              Não foi possível carregar a curadoria: {error.message}
-            </p>
-          ) : null}
-
-          {isLoading ? (
-            <p className="text-sm text-muted-foreground">Carregando curadoria…</p>
-          ) : curadoria.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Nenhuma exceção cadastrada — esta cooperativa vê o catálogo com os preços de tabela.
-            </p>
-          ) : (
-            <div>
-              <p className="mb-2 text-xs text-muted-foreground">
-                {curadoria.length} item(ns) com exceção · {bloqueados} bloqueado(s)
-              </p>
-              {curadoria.map((linha) => (
-                <LinhaCuradoria key={linha.id} linha={linha} />
-              ))}
-            </div>
-          )}
+          <ListaCuradoria curadoria={curadoria} carregando={isLoading} erro={error} />
         </CardContent>
       </Card>
     </div>
