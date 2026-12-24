@@ -228,7 +228,7 @@ export function analisarDialeto(nome, sql) {
     }
   }
 
-  const limpo = mascarar(sql);
+  const { limpo, aspaAbertaEm } = mascarar(sql);
 
   // 3. parenteses
   let nivel = 0;
@@ -243,20 +243,16 @@ export function analisarDialeto(nome, sql) {
     achados.push({ rule: 'parenteses-desbalanceados', line: linhas.length, snippet: `${nivel} parentese(s) aberto(s) sem fechar` });
   }
 
-  // 4. aspas abertas no fim (o mascarador nao encontra o fechamento)
-  const linhasLimpo = limpo.split('\n');
-  for (let i = 0; i < linhas.length; i++) {
-    const orig = linhas[i];
-    const nu = linhasLimpo[i] ?? '';
-    const aspasOrig = (orig.match(/'/g) ?? []).length;
-    const aspasNu = (nu.match(/'/g) ?? []).length;
-    if (aspasOrig % 2 === 1 && aspasNu === aspasOrig && !permitido(i)) {
-      achados.push({ rule: 'aspas-nao-fechadas', line: i + 1, snippet: orig.trim().slice(0, 120) });
-      break;
+  // 4. aspa simples / identificador entre aspas duplas que consome o arquivo inteiro
+  if (aspaAbertaEm !== null) {
+    const linha = sql.slice(0, aspaAbertaEm).split('\n').length;
+    if (!permitido(linha - 1)) {
+      achados.push({ rule: 'aspas-nao-fechadas', line: linha, snippet: linhas[linha - 1]?.trim().slice(0, 120) ?? '' });
     }
   }
 
   // 5. dialeto
+  const linhasLimpo = limpo.split('\n');
   for (let i = 0; i < linhas.length; i++) {
     const l = linhas[i];
     if (!l.trim() || l.trim().startsWith('--') || permitido(i)) continue;
