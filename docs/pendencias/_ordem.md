@@ -542,7 +542,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 536 | DOC-22 | P3 | DOC_DIVERGENTE | Gamificação e loja de recompensas |
 | 537 | DOC-25 | P3 | PARCIAL | Inteligência de mercado: limpeza diária do cache e validação Zod |
 | 538 | DOC-26 | P3 | DOC_DIVERGENTE | Inventário de funcionalidades desatualizado (arquivos inexistentes e órfãos) |
-| 539 | DOC-40 | P3 | NAO_INICIADA | Inventário de segredos: script de conferência e coluna "Configurado em" |
+| 539 | DOC-40 | P3 | PRONTO | Inventário de segredos: script de conferência e coluna "Configurado em" |
 | 540 | DOC-44 | P3 | RESOLVIDO | ADR 0008: soft-delete unificado |
 | 541 | DOC-45 | P3 | NAO_INICIADA | ADR 0009: migrations "expand & contract" |
 | 542 | DOC-46 | P3 | DOC_DIVERGENTE | Regra dos helpers RBAC não cumprida nas policies novas |
