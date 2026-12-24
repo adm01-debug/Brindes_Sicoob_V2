@@ -48,7 +48,8 @@ const MIGRATIONS_DIR = 'supabase/migrations';
 const BASE_REF = process.env.MIGRATION_BASE_REF || 'origin/main';
 const RE_ALLOW = /--\s*sql-dialect-allow\s*:\s*\S+/;
 // `lastIndex` sempre zerado antes de varrer; `matchAll`/`exec` nao podem herdar posicao de outro bloco.
-const RE_TAG = new RegExp(String.raw`(?<![A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$`, 'gm');
+const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$|([A-Za-z0-9_])\$(?=\$|;)/gm;
+// Nao use lookbehind de classe: o V8 do Node 24 troca de estrategia e erra quando a classe tem 2+ chars.
 
 /** Palavras que o Postgres nao tem. Caixa solta: `top` so vale em `SELECT TOP`. */
 const DIALETO = [
