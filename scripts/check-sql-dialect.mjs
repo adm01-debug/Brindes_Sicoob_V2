@@ -74,7 +74,7 @@ function mascarar(sql) {
     const prox = sql[i + 1];
     // dollar-quote: `'` e `--` la dentro nao sao string nem comentario, sao conteudo do bloco
     if (c === '$') {
-      const abre = /^\$([A-Za-z_][A-Za-z0-9_]*)?\$(?![A-Za-z0-9_$])/.exec(sql.slice(i));
+      const abre = /^\$([A-Za-z_][A-Za-z0-9_]*)?\$(?!\$*[A-Za-z0-9_])/.exec(sql.slice(i));
       if (abre) {
         const delim = abre[0];
         const fim = sql.indexOf(delim, i + delim.length);
@@ -124,7 +124,7 @@ function mascarar(sql) {
  * Devolve '' se o bloco nunca fecha — a regra 1 ja reporta esse caso.
  */
 function blocoEm(sql, pos) {
-  const re = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$(?![A-Za-z0-9_$])/gm;
+  const re = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$(?!\$*[A-Za-z0-9_])/gm;
   re.lastIndex = pos;
   const abre = re.exec(sql);
   if (!abre || abre.index + abre[1].length !== pos) return '';
@@ -153,7 +153,7 @@ export function analisarDialeto(nome, sql) {
   // O Postgres nao conta ocorrencias, ele aninha: a tag lida dentro de um bloco aberto FECHA o bloco se for a
   // mesma, e ABRE outro se for diferente. SQL real usa as duas coisas (`DO $$ ... $cron$ ... $cron$ ... $$;`).
   // Por isso a pilha: um fechamento que nao casa com o topo e tag trocada de verdade.
-  const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$(?![A-Za-z0-9_$])/gm;
+  const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$(?!\$*[A-Za-z0-9_])/gm;
   const pilha = [];
   for (const m of sql.matchAll(RE_TAG)) {
     const tag = m[2] ?? '';
