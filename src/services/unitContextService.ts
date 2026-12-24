@@ -41,7 +41,7 @@ const PAPEIS = ["membro", "gestor", "coordenador"] as const;
 
 export async function listarVinculosDoUsuario(): Promise<UnidadeVinculo[]> {
   const { data, error } = await supabase
-    .from("user_unit_links")
+    .from("user_unit_links" as never)
     .select(
       "id, cooperativa_id, pa_id, papel, cooperativas(nome), postos_atendimento(nome)",
     )
@@ -64,7 +64,7 @@ export async function listarVinculosDoUsuario(): Promise<UnidadeVinculo[]> {
 
 export async function lerContextoAtivo(): Promise<ContextoAtivo | null> {
   const { data, error } = await supabase
-    .from("user_active_unit")
+    .from("user_active_unit" as never)
     .select("cooperativa_id, pa_id")
     .maybeSingle();
 
@@ -82,7 +82,7 @@ export async function trocarContextoAtivo(
   cooperativaId: string,
   paId: string | null,
 ): Promise<void> {
-  const { error } = await supabase.rpc("switch_active_unit", {
+  const { error } = await supabase.rpc("switch_active_unit" as never, {
     p_cooperativa_id: cooperativaId,
     p_pa_id: paId,
   });
