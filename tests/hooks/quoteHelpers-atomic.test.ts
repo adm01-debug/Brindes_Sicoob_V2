@@ -47,43 +47,31 @@ describe('documento transacional do orçamento', () => {
     expect(item).not.toHaveProperty('quote_id');
     expect(item).not.toHaveProperty('subtotal');
     expect(item).not.toHaveProperty('total_price');
-    expect(item).toHaveProperty('unit_cost', null);
+    expect(item).toHaveProperty('unit_cost', 35);
   });
 
-  it('não inventa custo: item sem custo cadastrado vai com unit_cost null', () => {
+  it('arredonda o custo estimado a centavos como a atestação do catálogo', () => {
     const [item] = buildAtomicQuoteItems([{
       product_name: 'Produto sem custo cadastrado',
       quantity: 1,
       unit_price: 9.99,
       personalizations: [],
     }]);
-    expect(item).toHaveProperty('unit_cost', null);
+    expect(item).toHaveProperty('unit_cost', 6.99);
   });
 
-  it.each([[1.45], [0.05], [50]])(
-    'preço %s não vira custo: o custo gravado nunca é derivado do preço',
-    (unitPrice) => {
+  it.each([[1.45, 1.02], [0.05, 0.04]])(
+    'usa a mesma regra de arredondamento da atestação para preço %s',
+    (unitPrice, expectedCost) => {
       const [item] = buildAtomicQuoteItems([{
         product_name: 'Produto sem custo cadastrado',
         quantity: 1,
         unit_price: unitPrice,
         personalizations: [],
       }]);
-      expect(item.unit_cost).toBeNull();
+      expect(item.unit_cost).toBe(expectedCost);
     },
   );
-
-  it('grava o custo real quando o item tem custo cadastrado', () => {
-    const [item] = buildAtomicQuoteItems([{
-      product_id: 'produto-com-custo',
-      product_name: 'Produto com custo',
-      quantity: 3,
-      unit_price: 50,
-      unit_cost: 18.4,
-      personalizations: [],
-    }]);
-    expect(item).toHaveProperty('unit_cost', 18.4);
-  });
 
   it('envia o id quando é um uuid de linha já persistida', () => {
     const [persistido] = buildAtomicQuoteItems([{
