@@ -79,6 +79,7 @@ function emit(
 ): void {
   const line: Record<string, unknown> = {
     ts: new Date().toISOString(),
+    level,
     fn,
     request_id: requestId,
     event,
@@ -109,7 +110,7 @@ function emit(
       request_id: requestId,
       event,
       fields,
-      ts: new Date().toISOString(),
+      ts: line.ts as string,
     });
   }
 }
