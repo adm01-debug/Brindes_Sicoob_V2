@@ -45,7 +45,7 @@ export async function listarVinculosDoUsuario(): Promise<UnidadeVinculo[]> {
     .select(
       "id, cooperativa_id, pa_id, papel, cooperativas(nome), postos_atendimento(nome)",
     )
-    .eq("ativo", true)
+    .eq("ativo" as never, true as never)
     .order("created_at", { ascending: true });
 
   if (error) throw error;
@@ -71,7 +71,8 @@ export async function lerContextoAtivo(): Promise<ContextoAtivo | null> {
   if (error) throw error;
   if (!data) return null;
 
-  return { cooperativaId: data.cooperativa_id, paId: data.pa_id };
+  const row = data as unknown as { cooperativa_id: string; pa_id: string | null };
+  return { cooperativaId: row.cooperativa_id, paId: row.pa_id };
 }
 
 /**
@@ -85,7 +86,7 @@ export async function trocarContextoAtivo(
   const { error } = await supabase.rpc("switch_active_unit" as never, {
     p_cooperativa_id: cooperativaId,
     p_pa_id: paId,
-  });
+  } as never);
 
   if (error) throw error;
 }
