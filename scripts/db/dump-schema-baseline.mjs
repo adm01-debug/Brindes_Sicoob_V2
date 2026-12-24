@@ -26,6 +26,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -57,6 +58,28 @@ const POOLER_HOST = /^db\.([a-z0-9]+)\.supabase\.co$/;
 // O dashboard da Supabase mostra o pooler exato do projeto; quando o prefixo real
 // nao for `aws-1-`, ele entra por aqui (secret, nao codigo).
 const POOLER_PREFIX = process.env.SUPABASE_POOLER_PREFIX?.trim() || "";
+
+/**
+ * PLC-25: tabelas de referencia e o arquivo com os dados delas.
+ *
+ * O `--check` vigia o schema, mas nao as LINHAS das tabelas sem as quais o produto
+ * nao funciona: sem `permissions` a matriz de acesso nega tudo, sem `sicoob_temas`
+ * a cooperativa abre sem identidade visual. O dump de baseline e schema-only de
+ * proposito (nenhum dado pessoal), entao essas seis tabelas ganham um arquivo
+ * separado, restrito e revisavel.
+ *
+ * A lista e fechada aqui, e nao descoberta do banco: crescer o arquivo versionado
+ * com dados novos exige decisao explicita, nao o proximo `pg_dump`.
+ */
+const REFERENCE_TABLES = [
+  "sicoob_centrais",
+  "sicoob_temas",
+  "permissions",
+  "role_permissions",
+  "notification_templates",
+  "category_icons",
+];
+const REFERENCE_FILE = "supabase/reference_data.sql";
 
 function poolerUrl(url) {
   let parsed;
