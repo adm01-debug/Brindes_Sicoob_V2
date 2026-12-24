@@ -1,5 +1,13 @@
+// Tipo vindo do módulo de tipos puro: `quoteHelpers` passou a importar estes
+// clamps e `useQuotes` fecharia um ciclo de módulos.
+import type { QuoteItem } from "@/hooks/quotes/quoteTypes";
 
-import { type QuoteItem } from "@/hooks/quotes/useQuotes";
+export const roundCents = (value: number) => Math.round(value * 100) / 100;
+
+/** Quantidade nunca negativa — mesmo piso que a RPC `save_quote_atomic` impõe. */
+export const clampQuantity = (quantity: number | null | undefined) => Math.max(0, quantity || 0);
+
+const itemQuantity = (item: QuoteItem) => clampQuantity(item.quantity);
 
 export const calculateItemPersonalizationTotal = (item: QuoteItem) => {
   return (item.personalizations || []).reduce((sum, p) => sum + (p.total_cost || 0), 0);
@@ -11,18 +19,69 @@ export const calculateItemPersonalizationCost = (item: QuoteItem) => {
   return (item.personalizations || []).reduce((sum, p) => {
     const unitCost = p.unit_cost || 0;
     const setupCost = p.setup_cost || 0;
-    const qty = p.personalized_quantity || item.quantity;
+    // Mesma quantidade clampada de `calculateItemTotal`: receita e custo do
+    // item não podem partir de quantidades diferentes.
+    const qty = clampQuantity(p.personalized_quantity || item.quantity);
     return sum + (unitCost * qty) + setupCost;
   }, 0);
 };
 
 export const calculateItemTotal = (item: QuoteItem) => {
-  return item.quantity * item.unit_price + calculateItemPersonalizationTotal(item);
+  return itemQuantity(item) * item.unit_price + calculateItemPersonalizationTotal(item);
 };
 
+/** Custo conhecido do item: sem `unit_cost` cadastrado o custo do produto é zero, nunca estimado. */
 export const calculateItemCost = (item: QuoteItem) => {
-  const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo
+  const productCost = (item.unit_cost || 0) * itemQuantity(item);
   return productCost + calculateItemPersonalizationCost(item);
+};
+
+/**
+ * Só há margem a exibir quando TODO item tem custo real cadastrado. Com um item
+ * sem custo a margem do orçamento inteiro sairia superestimada — aquele item
+ * entraria como se não custasse nada —, que é exatamente o número inventado que
+ * esta correção remove. Margem parcial engana mais do que margem ausente.
+ */
+export const quoteHasKnownCost = (items: QuoteItem[]) =>
+  items.length > 0 && items.every((item) => (item.unit_cost || 0) > 0);
+
+/** Markup de negociação em 0..50, como `save_quote_atomic` exige. */
+export const clampMarkup = (markup: number | null | undefined) =>
+  Math.min(50, Math.max(0, markup || 0));
+
+/** Percentual de desconto em 0..100, como `save_quote_atomic` exige. */
+export const clampDiscountPercent = (percent: number | null | undefined) =>
+  Math.min(100, Math.max(0, percent || 0));
+
+/**
+ * Desconto em reais efetivamente aplicado: nunca negativo e nunca maior que o
+ * subtotal — os mesmos limites que `save_quote_atomic` impõe no servidor.
+ */
+export const clampDiscountAmount = (
+  subtotal: number,
+  discountType: "percent" | "amount" | string,
+  discountValue: number | null | undefined,
+) =>
+  roundCents(
+    discountType === "percent"
+      ? subtotal * (clampDiscountPercent(discountValue) / 100)
+      : Math.min(Math.max(0, discountValue || 0), subtotal),
+  );
+
+/** Frete que entra no total: só FOB e FOB pré-pago, e nunca negativo. */
+export const clampShippingCost = (
+  shippingType: string | null | undefined,
+  shippingCost: number | null | undefined,
+) => (shippingType === "fob" || shippingType === "fob_pre" ? Math.max(0, shippingCost || 0) : 0);
+
+/**
+ * Lucro e margem sobre o total. Sem custo cadastrado não há margem — devolve
+ * null em vez dos 30% que o antigo custo estimado de 70% do preço fabricava.
+ */
+const profitAndMargin = (total: number, totalCost: number, hasCost: boolean) => {
+  if (!hasCost) return { profit: null, marginPercent: null };
+  const profit = roundCents(total - totalCost);
+  return { profit, marginPercent: total > 0 ? (profit / total) * 100 : null };
 };
 
 interface QuoteTotalsInput {
@@ -42,30 +101,26 @@ export const calculateQuoteTotals = ({
   shippingCost = 0,
   shippingType = "cif",
 }: QuoteTotalsInput) => {
-  const realSubtotal = items.reduce((sum, item) => sum + calculateItemTotal(item), 0);
-  const totalCost = items.reduce((sum, item) => sum + calculateItemCost(item), 0);
-  
-  const markup = Math.min(50, Math.max(0, negotiationMarkup || 0));
-  
-  const subtotal = markup > 0 
-    ? Math.round(realSubtotal * (1 + markup / 100) * 100) / 100 
-    : realSubtotal;
+  const realSubtotal = roundCents(items.reduce((sum, item) => sum + calculateItemTotal(item), 0));
+  const totalCost = roundCents(items.reduce((sum, item) => sum + calculateItemCost(item), 0));
+  const hasCost = quoteHasKnownCost(items);
 
-  const discountAmount = discountType === "percent" 
-    ? subtotal * (discountValue / 100) 
-    : discountValue;
+  const markup = clampMarkup(negotiationMarkup);
 
-  const shippingValue = (shippingType === "fob" || shippingType === "fob_pre") ? shippingCost : 0;
-  const total = Math.max(0, subtotal - discountAmount + shippingValue);
+  const subtotal = markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal;
+
+  const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue);
+
+  const total = roundCents(
+    Math.max(0, subtotal - discountAmount + clampShippingCost(shippingType, shippingCost)),
+  );
 
   // Desconto REAL (sobre subtotal real) — usado para alçada
   const realDiscountPercent = realSubtotal <= 0 
     ? 0 
     : Math.round(((realSubtotal - (subtotal - discountAmount)) / realSubtotal) * 10000) / 100;
 
-  // Margem (Lucro / Total)
-  const profit = total - totalCost;
-  const marginPercent = total > 0 ? (profit / total) * 100 : 0;
+  const { profit, marginPercent } = profitAndMargin(total, totalCost, hasCost);
 
   return {
     realSubtotal,
@@ -75,6 +130,7 @@ export const calculateQuoteTotals = ({
     total,
     realDiscountPercent,
     totalCost,
+    hasCost,
     profit,
     marginPercent
   };
