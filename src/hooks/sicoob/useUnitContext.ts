@@ -46,6 +46,15 @@ function useTrocaDeUnidade(userId: string | undefined) {
   });
 }
 
+/** Vinculo principal de profiles, usado quando o usuario ainda nao escolheu. */
+function vinculoPrincipal(
+  cooperativaId: string | null,
+  paId: string | null | undefined,
+): ContextoAtivo | null {
+  if (cooperativaId === null) return null;
+  return { cooperativaId, paId: paId ?? null };
+}
+
 export function useUnitContext(): UnitContextState {
   const { user, cooperativaId, paId } = useAuth();
   const habilitado = Boolean(user);
@@ -67,8 +76,7 @@ export function useUnitContext(): UnitContextState {
 
   const vinculos = vinculosQuery.data ?? [];
   const grupos = agruparPorCooperativa(vinculos);
-  const padrao =
-    cooperativaId !== null ? { cooperativaId, paId: paId ?? null } : null;
+  const padrao = vinculoPrincipal(cooperativaId, paId);
 
   return {
     vinculos,

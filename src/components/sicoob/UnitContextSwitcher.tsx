@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useUnitContext } from "@/hooks/sicoob/useUnitContext";
-import type { UnidadeVinculo } from "@/services/unitContextService";
+import { agruparPorCooperativa, type ContextoAtivo, type UnidadeVinculo } from "@/services/unitContextService";
 
 /**
  * SIC-015: em nome de qual unidade o usuario esta comprando.
@@ -51,6 +51,20 @@ function CarregandoUnidades() {
   );
 }
 
+/** O contexto efetivo pode vir do vinculo principal, nao so da escolha gravada. */
+function acharUnidadeAtual(
+  grupos: ReturnType<typeof agruparPorCooperativa>,
+  efetivo: ContextoAtivo | null,
+): UnidadeVinculo | undefined {
+  return grupos
+    .flatMap((grupo) => grupo.unidades)
+    .find(
+      (unidade) =>
+        unidade.cooperativaId === efetivo?.cooperativaId &&
+        (unidade.paId ?? null) === (efetivo?.paId ?? null),
+    );
+}
+
 export function UnitContextSwitcher() {
   const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
     useUnitContext();
@@ -59,14 +73,7 @@ export function UnitContextSwitcher() {
 
   if (error || !temMultiplasUnidades) return null;
 
-  const efetivo = ativo ?? padrao;
-  const unidadeAtual = grupos
-    .flatMap((grupo) => grupo.unidades)
-    .find(
-      (unidade) =>
-        unidade.cooperativaId === efetivo?.cooperativaId &&
-        (unidade.paId ?? null) === (efetivo?.paId ?? null),
-    );
+  const unidadeAtual = acharUnidadeAtual(grupos, ativo ?? padrao);
 
   return (
     <DropdownMenu>
