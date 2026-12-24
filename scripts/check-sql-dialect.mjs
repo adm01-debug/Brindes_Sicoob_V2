@@ -201,8 +201,9 @@ export function analisarDialeto(nome, sql) {
     bloco.index = (bloco.index ?? 0) + bloco[1].length;
     const corpo = mascarar(bloco[3]);
     if (!/\bplpgsql\b/i.test(sql.slice(Math.max(0, (bloco.index ?? 0) - 400), bloco.index ?? 0))) continue;
-    const ifs = (corpo.match(/\bIF\b/g) ?? []).length;
+    // `IF` de `END IF` nao conta como abertura; sem tirar esses primeiro a conta nunca fecha.
     const endIfs = (corpo.match(/\bEND\s+IF\b/gi) ?? []).length;
+    const ifs = (corpo.replace(/\bEND\s+IF\b/gi, ' ').match(/\bIF\b/g) ?? []).length;
     if (ifs !== endIfs) {
       const i = linhaDe(bloco.index ?? 0) - 1;
       if (!permitido(i)) {
