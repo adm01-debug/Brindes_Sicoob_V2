@@ -1,13 +1,22 @@
 {
   "ambiente": "PostgreSQL 17 descartável, --network none; somente dados sintéticos",
-  "migracoes": [
-    "supabase/migrations/20260927193000_sicoob_cross_cooperative_rls.sql",
-    "supabase/migrations/20261013115605_harden_sicoob_budget_authority.sql"
-  ],
-  "producao_verificada": false,
-  "cenario_s20": "gestores e comprador PA viram apenas o próprio escopo; UUID alheio, itens, histórico, logs, aprovação cruzada e verba de outra cooperativa retornaram zero; perfil inativo perdeu acesso; supervisor manteve escopo global explícito; visitante e usuário sem persona não leem pedidos nem verbas",
+  "migracao": "supabase/migrations/20260927193000_sicoob_cross_cooperative_rls.sql",
+  "cenario_s20": "gestores e comprador PA viram apenas o próprio escopo; UUID alheio, itens, histórico, logs e aprovação cruzada retornaram zero; perfil inativo perdeu acesso; supervisor manteve escopo global explícito",
   "resultado": "aprovado",
-  "sha": "f1f41cf01c9b5526f3cce2cc3e2d8ff83225361f",
-  "data": "2026-12-04T15:41:38+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-rls-1555211d92)"
+  "verificacao_anterior": {
+    "producao_verificada": true,
+    "projeto_canonico": "cfmzkthhgliqelozlmwu",
+    "postgres_remoto": "17.6",
+    "aplicacao_remota": {
+      "ledger": true,
+      "politicas_select_escopadas": 5,
+      "helper_parametrizado_privado": true,
+      "wrapper_do_ator_autenticado": true,
+      "comparacao_de_cooperativa_presente": true
+    },
+    "gravada_em": "desconhecida",
+    "sha": "desconhecido",
+    "por_que_aqui": "Afirmação de uma execução anterior, preservada para não perder a informação. NÃO foi reverificada por esta execução."
+  },
+  "origem": "postgres descartavel em conteiner (execucao anterior; procedencia reconstruida em 02/12/2026)"
 }
