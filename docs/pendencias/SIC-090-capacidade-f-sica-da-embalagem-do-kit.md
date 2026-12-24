@@ -53,11 +53,18 @@ Vale nos dois lados (SQL e TS), fixado por teste.
 
 ## Camadas afetadas
 
-- 
+- Banco (`quotes`, função de conferência, RPC)
+- Edge function `sicoob-kit-quote`
+- App (`src/lib/sicoob`, `QuoteViewPage`)
 
 ## Regras de negocio
 
 - ver `docs/agentes/regras-dominio.md`
+- Ocupação = volume dos itens ÷ (volume da caixa × 0,75). Acima de 100% o kit
+  não cabe; entre 85% e 100% cabe sem folga.
+- Kit que não cabe não gera orçamento: a edge function recusa antes de cotar.
+- Sem dado físico, o orçamento nasce `revisao_tecnica` e mostra aviso na tela —
+  não se presume que cabe.
 
 ## Raio de impacto
 
@@ -65,12 +72,32 @@ Vale nos dois lados (SQL e TS), fixado por teste.
 
 ## Dependencias
 
-- 
+- Colunas físicas do catálogo `products`: `internal_*_cm`, `box_*_cm`,
+  `box_volume_cm3`, `weight_g`.
 
 ## Criterio de aceite
 
-- 
+- Kit que não cabe é recusado no servidor, com mensagem que diz o que fazer.
+- Ocupação e peso ficam gravados no orçamento quando o dado existe.
+- Falta de dado leva a revisão técnica, visível na tela do orçamento.
+
+## Raio de impacto
+
+- `sicoob_create_kit_quote` não foi alterada: a conferência roda antes e grava
+  depois, na mesma transação da edge function.
+- `guard_quote_governance_write` não bloqueia as colunas novas (a lista de
+  campos de governança em `20261222203000_sic056_expiracao_automatica_orcamento.sql`
+  não as inclui), então a RPC consegue gravar enquanto o orçamento é rascunho.
+- Orçamentos de kit já existentes ficam com `kit_conferencia_fisica` nulo — não
+  aparecem como pendentes e não mudam de comportamento.
 
 ## Estado final
 
-- NAO INICIADO
+- PRONTO (código). Migration NÃO aplicada em produção — sem credencial nesta
+  sessão; entra pelo workflow aprovado como todas as outras.
+- Verificado: `check-typecheck-baseline` 0/0, `check-eslint-baseline` sem
+  regressão em 43 arquivos, `check-single-write-path` verde, 33 testes
+  (`kit-physical-fit.test.ts` 21 + `kit-quote-capacidade-fisica.test.ts` 12) e a
+  suíte de edge functions do kit 26/26.
+- NÃO verificado: execução real da edge function contra o catálogo e a RPC no
+  banco (depende da migration aplicada).
