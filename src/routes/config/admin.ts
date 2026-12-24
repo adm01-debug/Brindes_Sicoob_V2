@@ -75,6 +75,10 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/AdminCooperativasPage')),
   }),
   defineRoute({
+    path: '/admin/parametros-cooperativa',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminParametrosCooperativaPage')),
+  }),
+  defineRoute({
     path: '/admin/cms',
     component: lazyWithRetry(() => import('@/pages/admin/AdminCMSPage')),
   }),
