@@ -101,6 +101,12 @@ jobs:
         # search_path, ALTER COLUMN TYPE sem USING.
         run: node scripts/check-migration-safety.mjs
 
+      - name: Auditar o dialeto do SQL das migrations novas (PLC-22)
+        # Valida a SINTAXE antes de rodar em producao: dollar-quote desbalanceado,
+        # comentario de bloco aberto, parentese, aspa e comando MySQL/Oracle/SQL-Server
+        # dentro de um arquivo Postgres. Audita so as migrations novas desta PR.
+        run: node scripts/check-sql-dialect.mjs
+
       - name: Guarda de cadeia de suprimentos dos workflows (QA-35)
         # Action presa a tag movel, workflow sem permissions, write-all,
         # pull_request_target e checkout que deixa o token do job com segredo no disco.

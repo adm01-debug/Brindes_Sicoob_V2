@@ -123,7 +123,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 117 | PLB-55 | P1 | BLOQUEADA_EXTERNA | Responsáveis nominais, revisores e aceite das 100 etapas |
 | 118 | PLB-57 | P1 | BLOQUEADA_EXTERNA | Aceite da marca Sicoob (guia vigente, logo, tipografia, contraste) |
 | 119 | PLB-62 | P1 | BLOQUEADA_EXTERNA | Operação: suporte, treinamento e incidente controlado |
-| 120 | PLC-03 | P1 | NAO_INICIADA | Publicação em produção sem gate de CI e "quem é produção" indefinido |
+| 120 | PLC-03 | P1 | PRONTO | Publicação em produção sem gate de CI e "quem é produção" indefinido |
 | 121 | PLC-24 | P1 | PARCIAL | Paridade GitHub × banco: 491 divergências históricas de migrations |
 | 122 | PLC-26 | P1 | NAO_INICIADA | Ambiente de homologação (staging), preview de banco por PR e E2E fora do banco c |
 | 123 | PLC-27 | P1 | PRONTO | Backup lógico e teste de restauração nunca executados |
@@ -411,7 +411,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 405 | PLC-25 | P2 | NAO_INICIADA | Schema baseline versionado, tag e documento de baseline |
 | 406 | PLC-28 | P2 | NAO_INICIADA | Congelamento e caminho único de escrita no banco |
 | 407 | PLC-30 | P2 | BLOQUEADA_EXTERNA | Seed determinístico de homologação bloqueado |
-| 408 | PLC-31 | P2 | NAO_INICIADA | Runbooks operacionais previstos não escritos |
+| 408 | PLC-31 | P2 | PRONTO | Runbooks operacionais previstos não escritos |
 | 409 | PLC-32 | P2 | BLOQUEADA_EXTERNA | Limite de 100 Edge Functions do plano Supabase esgotado |
 | 410 | PLC-36 | P2 | PARCIAL | Logging estruturado ausente em 77 Edge Functions legadas |
 | 411 | PLC-42 | P2 | BLOQUEADA_EXTERNA | Bitrix24: decisão de produto e homologação pendentes |
@@ -639,7 +639,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 633 | PLC-18 | P3 | PARCIAL | `eslint-disable` sem justificativa e arquivos acima de 700 linhas |
 | 634 | PLC-20 | P3 | NAO_INICIADA | Painel de dívida técnica com tendência semanal |
 | 635 | PLC-21 | P3 | PARCIAL | Varredura de segredos no pre-commit |
-| 636 | PLC-22 | P3 | NAO_INICIADA | Lint de SQL das migrations no CI |
+| 636 | PLC-22 | P3 | PRONTO | Lint de SQL das migrations no CI |
 | 637 | PLC-23 | P3 | PARCIAL | Orçamento de bundle só por chunk |
 | 638 | PLC-37 | P3 | NAO_INICIADA | Analytics de produto (PostHog) |
 | 639 | PLC-45 | P3 | PARCIAL | Workflows n8n (aprovado → e-mail, pedido → notificação, pagamento → Bitrix) |
