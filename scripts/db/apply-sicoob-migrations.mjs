@@ -1094,7 +1094,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
-    sha256: "313cadcb29abc8d302a1916d132370188c30543cb73154cba030b74e65561784",
+    sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

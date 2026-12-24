@@ -23,7 +23,12 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { formatCurrency } from '@/lib/format';
-import { deleteLocalProduct, listLocalProducts, type LocalProduct } from '@/lib/local-products';
+import {
+  LOCAL_PRODUCTS_LIST_LIMIT,
+  deleteLocalProduct,
+  listLocalProducts,
+  type LocalProduct,
+} from '@/lib/local-products';
 
 export const LOCAL_PRODUCTS_QUERY_KEY = ['local-products'] as const;
 const IMPORT_PATH = '/admin/cadastros/produtos/novo?tab=bulk';
@@ -71,7 +76,9 @@ function LocalProductsTable({ products }: { products: LocalProduct[] }) {
           <TableHead className="text-right">Preço</TableHead>
           <TableHead className="text-right">Estoque</TableHead>
           <TableHead>Situação</TableHead>
-          <TableHead className="w-12" />
+          <TableHead className="w-12">
+            <span className="sr-only">Ações</span>
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -126,11 +133,26 @@ function LocalProductsBody({ query }: { query: ReturnType<typeof useLocalProduct
       </p>
     );
   }
-  return <LocalProductsTable products={query.data} />;
+  return (
+    <>
+      {query.data.length >= LOCAL_PRODUCTS_LIST_LIMIT && (
+        <p className="text-xs text-muted-foreground" role="status">
+          Mostrando os {LOCAL_PRODUCTS_LIST_LIMIT} produtos mais recentes da base local.
+        </p>
+      )}
+      <LocalProductsTable products={query.data} />
+    </>
+  );
 }
 
 function useLocalProducts() {
-  return useQuery({ queryKey: LOCAL_PRODUCTS_QUERY_KEY, queryFn: listLocalProducts });
+  // Sem cache longo: a importação grava em outra tela e a aba precisa refletir na hora.
+  return useQuery({
+    queryKey: LOCAL_PRODUCTS_QUERY_KEY,
+    queryFn: listLocalProducts,
+    staleTime: 0,
+    refetchOnMount: 'always',
+  });
 }
 
 export function LocalProductsManager() {

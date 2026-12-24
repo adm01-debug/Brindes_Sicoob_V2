@@ -43,6 +43,8 @@ describe('local_products: tabela', () => {
   it('updated_at e price_updated_at mantidos por trigger com search_path fixo', () => {
     expect(SQL).toMatch(/SET search_path = pg_catalog, public/);
     expect(SQL).toMatch(/IF NEW\.sale_price IS DISTINCT FROM OLD\.sale_price THEN/);
+    // A policy de UPDATE não amarra created_by: o trigger preserva a autoria.
+    expect(SQL).toMatch(/NEW\.created_by := OLD\.created_by;/);
     expect(SQL).toMatch(/BEFORE UPDATE ON public\.local_products/);
     expect(SQL).toMatch(/REVOKE ALL ON FUNCTION public\.set_local_products_updated_at\(\) FROM PUBLIC, anon, authenticated/);
   });

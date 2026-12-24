@@ -32,9 +32,16 @@ function imagesOf(data: ProductFormData): { images: string[]; primary: string | 
   return { images, primary: orNull(primary) };
 }
 
-export function toLocalProductRow(data: ProductFormData): LocalProductInsert {
+export interface LocalProductNames {
+  supplier_name?: string;
+  category_name?: string;
+}
+
+export function toLocalProductRow(data: ProductFormData, names: LocalProductNames = {}): LocalProductInsert {
   const { images, primary } = imagesOf(data);
   return {
+    supplier_name: textOrNull(names.supplier_name),
+    category_name: textOrNull(names.category_name),
     sku: data.sku.trim(),
     name: data.name.trim(),
     sale_price: data.price,
@@ -61,34 +68,62 @@ function dedupeBySku(rows: LocalProductInsert[]): LocalProductInsert[] {
   return [...bySku.values()];
 }
 
-export async function upsertLocalProducts(rows: LocalProductInsert[]): Promise<LocalUpsertResult> {
+/** Mensagem do Postgres em português, para o relatório da importação. */
+export function traduzirErroLocal(message: string): string {
+  if (/row-level security/i.test(message)) return 'Sem permissão para gravar na base local (exige supervisor ou acima)';
+  if (/violates check constraint/i.test(message)) return 'Valor fora do permitido (preço, estoque, quantidade mínima ou tamanho de SKU/nome)';
+  if (/null value in column/i.test(message)) return 'Campo obrigatório vazio ou inválido';
+  if (/PGRST205|Could not find the table/i.test(message)) return 'A base local ainda não foi criada no banco';
+  return message;
+}
+
+async function upsertChunk(chunk: LocalProductInsert[]): Promise<{ skus: Set<string> } | { error: string }> {
+  const { data, error } = await supabase.from('local_products').upsert(chunk, { onConflict: 'sku' }).select('sku');
+  if (error) return { error: traduzirErroLocal(error.message) };
+  return { skus: new Set((data ?? []).map((item) => item.sku)) };
+}
+
+/** Lote recusado: tenta linha a linha para apontar só as linhas com problema. */
+async function upsertRowByRow(chunk: LocalProductInsert[], result: LocalUpsertResult): Promise<void> {
+  for (const row of chunk) {
+    const single = await upsertChunk([row]);
+    if ('error' in single) result.failed.set(row.sku, single.error);
+    else if (single.skus.has(row.sku)) result.saved.add(row.sku);
+    else result.failed.set(row.sku, 'O banco não confirmou a gravação');
+  }
+}
+
+export async function upsertLocalProducts(
+  rows: LocalProductInsert[],
+  onChunk?: (done: number, total: number) => void,
+): Promise<LocalUpsertResult> {
   const result: LocalUpsertResult = { saved: new Set(), failed: new Map() };
   const unique = dedupeBySku(rows);
   for (let start = 0; start < unique.length; start += LOCAL_PRODUCTS_CHUNK) {
     const chunk = unique.slice(start, start + LOCAL_PRODUCTS_CHUNK);
-    const { data, error } = await supabase
-      .from('local_products')
-      .upsert(chunk, { onConflict: 'sku' })
-      .select('sku');
-    if (error) {
-      for (const row of chunk) result.failed.set(row.sku, error.message);
-      continue;
+    const response = await upsertChunk(chunk);
+    if ('error' in response) {
+      await upsertRowByRow(chunk, result);
+    } else {
+      for (const row of chunk) {
+        if (response.skus.has(row.sku)) result.saved.add(row.sku);
+        else result.failed.set(row.sku, 'O banco não confirmou a gravação');
+      }
     }
-    const returned = new Set((data ?? []).map((item) => item.sku));
-    for (const row of chunk) {
-      if (returned.has(row.sku)) result.saved.add(row.sku);
-      else result.failed.set(row.sku, 'O banco não confirmou a gravação');
-    }
+    onChunk?.(Math.min(start + chunk.length, unique.length), unique.length);
   }
   return result;
 }
+
+/** Quantos registros a aba mostra; acima disso, ela avisa que a lista foi cortada. */
+export const LOCAL_PRODUCTS_LIST_LIMIT = 500;
 
 export async function listLocalProducts(): Promise<LocalProduct[]> {
   const { data, error } = await supabase
     .from('local_products')
     .select('*')
     .order('created_at', { ascending: false })
-    .limit(500);
+    .limit(LOCAL_PRODUCTS_LIST_LIMIT);
   if (error) throw new Error(error.message);
   return data ?? [];
 }

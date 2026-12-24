@@ -21,7 +21,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-import { LOCAL_PRODUCTS_CHUNK, toLocalProductRow, upsertLocalProducts } from '@/lib/local-products';
+import { LOCAL_PRODUCTS_CHUNK, toLocalProductRow, traduzirErroLocal, upsertLocalProducts } from '@/lib/local-products';
 import type { ProductFormData } from '@/hooks/useProductRegistration';
 
 const base: ProductFormData = {
@@ -51,6 +51,11 @@ describe('toLocalProductRow', () => {
     expect(row.primary_image_url).toBe('https://x/2.jpg');
   });
 
+  it('grava os nomes de fornecedor e categoria quando informados', () => {
+    const row = toLocalProductRow(base, { supplier_name: 'Fornecedor ABC', category_name: 'Canecas' });
+    expect(row).toMatchObject({ supplier_name: 'Fornecedor ABC', category_name: 'Canecas' });
+  });
+
   it('aplica os padrões de estoque e quantidade mínima', () => {
     const row = toLocalProductRow(base);
     expect(row.stock_quantity).toBe(0);
@@ -78,14 +83,32 @@ describe('upsertLocalProducts', () => {
     expect(enviado[0]?.name).toBe('Nova');
   });
 
-  it('divide em lotes e marca o lote inteiro como falho quando o banco recusa', async () => {
+  it('lote recusado tenta linha a linha e aponta só a linha com problema', async () => {
+    db.responses.push({ data: null, error: { message: 'new row violates check constraint "local_products_sale_price_check"' } });
+    db.responses.push({ data: [{ sku: 'A' }], error: null });
+    db.responses.push({ data: null, error: { message: 'new row violates check constraint "local_products_sale_price_check"' } });
+    const result = await upsertLocalProducts([linha('A'), linha('B')]);
+    expect(db.upsert).toHaveBeenCalledTimes(3);
+    expect([...result.saved]).toEqual(['A']);
+    expect(result.failed.get('B')).toContain('Valor fora do permitido');
+  });
+
+  it('divide em lotes de LOCAL_PRODUCTS_CHUNK e informa o progresso', async () => {
     const linhas = Array.from({ length: LOCAL_PRODUCTS_CHUNK + 1 }, (_, i) => linha(`S${i}`));
-    db.responses.push({ data: null, error: { message: 'new row violates row-level security policy' } });
+    db.responses.push({ data: linhas.slice(0, LOCAL_PRODUCTS_CHUNK).map((l) => ({ sku: l.sku })), error: null });
     db.responses.push({ data: [{ sku: `S${LOCAL_PRODUCTS_CHUNK}` }], error: null });
-    const result = await upsertLocalProducts(linhas);
+    const progresso = vi.fn();
+    const result = await upsertLocalProducts(linhas, progresso);
     expect(db.upsert).toHaveBeenCalledTimes(2);
-    expect(result.saved.size).toBe(1);
-    expect(result.failed.size).toBe(LOCAL_PRODUCTS_CHUNK);
-    expect(result.failed.get('S0')).toContain('row-level security');
+    expect(result.saved.size).toBe(LOCAL_PRODUCTS_CHUNK + 1);
+    expect(progresso).toHaveBeenLastCalledWith(LOCAL_PRODUCTS_CHUNK + 1, LOCAL_PRODUCTS_CHUNK + 1);
+  });
+});
+
+describe('traduzirErroLocal', () => {
+  it('traduz as recusas do Postgres para o relatório', () => {
+    expect(traduzirErroLocal('new row violates row-level security policy for table "local_products"')).toContain('Sem permissão');
+    expect(traduzirErroLocal('null value in column "stock_quantity"')).toContain('Campo obrigatório');
+    expect(traduzirErroLocal("Could not find the table 'public.local_products'")).toContain('ainda não foi criada');
   });
 });

@@ -11,6 +11,7 @@ const lib = vi.hoisted(() => ({ list: vi.fn(), remove: vi.fn() }));
 vi.mock('@/lib/local-products', () => ({
   listLocalProducts: lib.list,
   deleteLocalProduct: lib.remove,
+  LOCAL_PRODUCTS_LIST_LIMIT: 2,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
@@ -57,5 +58,14 @@ describe('LocalProductsManager', () => {
     expect((await screen.findByRole('alert')).textContent).toContain('permission denied');
     fireEvent.click(screen.getByRole('button', { name: /tentar novamente/i }));
     await waitFor(() => expect(lib.list).toHaveBeenCalledTimes(2));
+  });
+
+  it('avisa quando a lista chega ao limite e foi cortada', async () => {
+    lib.list.mockResolvedValue([
+      { id: '1', sku: 'A', name: 'Um', sale_price: 1, stock_quantity: 0, is_active: true },
+      { id: '2', sku: 'B', name: 'Dois', sale_price: 1, stock_quantity: 0, is_active: false },
+    ]);
+    renderManager();
+    expect((await screen.findByRole('status')).textContent).toContain('Mostrando os 2 produtos mais recentes');
   });
 });

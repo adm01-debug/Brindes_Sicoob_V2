@@ -59,4 +59,45 @@ describe('importação em massa → base local', () => {
     expect(saida?.errors[0]?.errors).toEqual(['row-level security']);
     expect(toast.success).not.toHaveBeenCalled();
   });
+
+  it('recusa na própria linha o que a tabela recusaria (estoque inválido, mínimo 0, SKU longo)', async () => {
+    lib.upsert.mockResolvedValue({ saved: new Set(), failed: new Map() });
+    const { result } = renderHook(() => useProductImport(referencia));
+    let saida: Awaited<ReturnType<typeof result.current.importProducts>> | undefined;
+    await act(async () => {
+      saida = await result.current.importProducts([
+        { ...linhaValida('A'), stock: 'abc' },
+        { ...linhaValida('B'), min_quantity: '0' },
+        linhaValida('X'.repeat(51)),
+      ]);
+    });
+    expect(lib.upsert.mock.calls[0]?.[0]).toHaveLength(0);
+    expect(saida?.failed).toBe(3);
+    expect(saida?.errors.map((e) => e.errors[0])).toEqual([
+      'Estoque deve ser um número maior ou igual a 0',
+      'Quantidade mínima deve ser um número maior ou igual a 1',
+      'SKU com mais de 50 caracteres',
+    ]);
+  });
+
+  it('SKU repetido grava só a última linha e aponta as anteriores', async () => {
+    lib.upsert.mockResolvedValue({ saved: new Set(['CAN-1']), failed: new Map() });
+    const { result } = renderHook(() => useProductImport(referencia));
+    let saida: Awaited<ReturnType<typeof result.current.importProducts>> | undefined;
+    await act(async () => {
+      saida = await result.current.importProducts([linhaValida('CAN-1'), linhaValida('CAN-1')]);
+    });
+    expect(lib.upsert.mock.calls[0]?.[0]).toHaveLength(1);
+    expect(saida).toMatchObject({ succeeded: 1, failed: 1 });
+    expect(saida?.errors).toEqual([{ row: 1, errors: ['SKU repetido na planilha: vale a linha 2'] }]);
+  });
+
+  it('grava o nome do fornecedor e da categoria resolvidos pela planilha', async () => {
+    lib.upsert.mockResolvedValue({ saved: new Set(['CAN-1']), failed: new Map() });
+    const { result } = renderHook(() => useProductImport(referencia));
+    await act(async () => {
+      await result.current.importProducts([linhaValida('CAN-1')]);
+    });
+    expect(lib.upsert.mock.calls[0]?.[0]?.[0]).toMatchObject({ supplier_name: 'Fornecedor ABC', category_name: 'Canetas' });
+  });
 });

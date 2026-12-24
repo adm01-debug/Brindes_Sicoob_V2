@@ -10,7 +10,7 @@ import type {
   ImportValidationResult 
 } from './useProductRegistration';
 import type { ExternalSupplier, ExternalCategory } from './useExternalDatabase';
-import { toLocalProductRow, upsertLocalProducts } from '@/lib/local-products';
+import { toLocalProductRow, upsertLocalProducts, type LocalProductNames } from '@/lib/local-products';
 
 function resolveSupplierId(
   row: BulkImportRow,
@@ -56,9 +56,30 @@ function optionalInteger(value: string | number | undefined, fallback?: number):
   return value ? parseInt(String(value)) : fallback;
 }
 
+function validateText(value: string | undefined, label: string, max: number, errors: string[]): void {
+  const text = value?.trim() ?? '';
+  if (!text) errors.push(`${label} é obrigatório`);
+  else if (text.length > max) errors.push(`${label} com mais de ${max} caracteres`);
+}
+
 function validateIdentity(row: BulkImportRow, errors: string[]): void {
-  if (!row.name?.trim()) errors.push('Nome é obrigatório');
-  if (!row.sku?.trim()) errors.push('SKU é obrigatório');
+  validateText(row.name, 'Nome', 300, errors);
+  validateText(row.sku, 'SKU', 50, errors);
+}
+
+/** Mesmos limites da tabela local_products: número válido e não negativo; mínimo 1 na quantidade. */
+function validateQuantities(row: BulkImportRow, errors: string[]): void {
+  const checks: Array<[string, number | undefined, number]> = [
+    ['Estoque', optionalInteger(row.stock), 0],
+    ['Quantidade mínima', optionalInteger(row.min_quantity), 1],
+    ['Preço de custo', optionalFloat(row.cost_price), 0],
+    ['Peso', optionalInteger(row.weight_grams), 0],
+  ];
+  for (const [label, value, min] of checks) {
+    if (value !== undefined && (Number.isNaN(value) || value < min)) {
+      errors.push(`${label} deve ser um número maior ou igual a ${min}`);
+    }
+  }
 }
 
 function parsePrice(value: string | number, errors: string[]): number {
@@ -86,7 +107,19 @@ function partitionRows(
     if (validation.valid && validation.data) valid.push({ row: i + 1, data: validation.data });
     else errors.push({ row: i + 1, errors: validation.errors });
   });
-  return { valid, errors };
+  return { valid: dropRepeatedSkus(valid, errors), errors };
+}
+
+/** SKU repetido na planilha: grava a última linha e aponta as anteriores, sem contá-las como gravadas. */
+function dropRepeatedSkus(valid: ValidRow[], errors: RowErrors): ValidRow[] {
+  const last = new Map<string, number>();
+  for (const { row, data } of valid) last.set(data.sku.trim(), row);
+  return valid.filter(({ row, data }) => {
+    const keep = last.get(data.sku.trim());
+    if (keep === row) return true;
+    errors.push({ row, errors: [`SKU repetido na planilha: vale a linha ${keep}`] });
+    return false;
+  });
 }
 
 /**
@@ -94,9 +127,15 @@ function partitionRows(
  * mestre externo segue somente leitura; createProduct continua barrado para ele.
  * Devolve quantas linhas foram gravadas e acrescenta em `errors` as que não foram.
  */
-async function saveToLocalBase(valid: ValidRow[], errors: RowErrors): Promise<number> {
+async function saveToLocalBase(
+  valid: ValidRow[],
+  errors: RowErrors,
+  namesOf: (data: ProductFormData) => LocalProductNames,
+  onChunk: (done: number) => void,
+): Promise<number> {
   try {
-    const { saved, failed } = await upsertLocalProducts(valid.map(({ data }) => toLocalProductRow(data)));
+    const rows = valid.map(({ data }) => toLocalProductRow(data, namesOf(data)));
+    const { saved, failed } = await upsertLocalProducts(rows, onChunk);
     let count = 0;
     for (const { row, data } of valid) {
       const sku = data.sku.trim();
@@ -126,6 +165,7 @@ export function useProductImport(
     const warnings: string[] = [];
 
     validateIdentity(row, errors);
+    validateQuantities(row, errors);
     const price = parsePrice(row.price, errors);
 
     const supplierId = resolveSupplierId(row, suppliers, errors);
@@ -175,7 +215,16 @@ export function useProductImport(
 
     const { valid, errors } = partitionRows(rows, (row, n) => validateImportRow(row, n, suppliers, categories));
     progress.failed = errors.length;
-    const saved = await saveToLocalBase(valid, errors);
+    const namesOf = (data: ProductFormData): LocalProductNames => ({
+      supplier_name: suppliers.find((item) => item.id === data.supplier_id)?.name,
+      category_name: categories.find((item) => item.id === data.category_id)?.name,
+    });
+    const reportChunk = (done: number) => {
+      const update = { ...progress, processed: errors.length + done };
+      setImportProgress(update);
+      onProgress?.(update);
+    };
+    const saved = await saveToLocalBase(valid, errors, namesOf, reportChunk);
     progress.succeeded = saved;
     progress.failed += valid.length - saved;
     progress.processed = rows.length;
