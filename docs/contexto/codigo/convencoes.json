@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)",
    "fix(edge): paginas publicas voltam a falar com o servidor (#1242)",
    "feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)",
    "fix(sicoob): recompra herda arte aprovada so se a especificacao nao mudou (#1196)",
-   "fix(test): telemetria deixa de falhar na virada do bucket (#1217)",
-   "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)"
+   "fix(test): telemetria deixa de falhar na virada do bucket (#1217)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

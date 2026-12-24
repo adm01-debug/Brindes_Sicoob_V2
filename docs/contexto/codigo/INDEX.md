@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b9414f884df92cc6b6a54bcc984084c588f4e71c` (2026-12-23T22:08:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9047b72a68d71da468abc5d01b317ddccd9cda16` (2026-12-24T02:37:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -541,7 +541,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45079 nós · 76578 arestas · 3078 comunidades · grafo do commit `b9414f88`
+- 45079 nós · 76578 arestas · 3078 comunidades · grafo do commit `9047b72a`
 - comunidades maiores: ref_lib (858), ref_components (676), ref_integrations (577), schema-baseline.sql (496), react (308), ref_node_fs (305), getCorsHeaders (262), react-router-dom (250), ref_pages (242), ref_node_assert (232), ref_contexts (209), structured-logger.ts (200)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -550,7 +550,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
 - scripts/db/apply-sicoob-migrations.mjs (31)
 - scripts/automation.config.json (24)
-- docs/pendencias/_ordem.md (21)
+- docs/pendencias/_ordem.md (20)
 - package.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/pages/QuoteViewPage.tsx (11)
@@ -558,9 +558,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/RECUPERACAO/README.md (10)
 - src/integrations/supabase/types.ts (10)
 - package-lock.json (9)
-- src/components/layout/SidebarReorganized.tsx (9)
 - .github/workflows/ci.yml (8)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (8)
+- src/components/layout/SidebarReorganized.tsx (8)
 - src/lib/rbac/route-matrix.ts (7)
 
 ## Workflows
@@ -794,6 +794,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `9047b72` chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)
 - 2026-12-23 `b9414f8` fix(edge): paginas publicas voltam a falar com o servidor (#1242)
 - 2026-12-23 `ed8bc4f` feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)
 - 2026-12-23 `03f29a2` fix(sicoob): recompra herda arte aprovada so se a especificacao nao mudou (#1196)
@@ -808,7 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `1fef76e` chore(inventario): renova contrato da Data API [auto] (#1215)
 - 2026-12-23 `2033ff3` fix(orcamentos): "Converter em Pedido" da faixa volta a abrir a confirmação (#1214)
 - 2026-12-23 `31bd666` test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)
-- 2026-12-23 `dce63e0` docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

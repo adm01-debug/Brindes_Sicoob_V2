@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9414f884df92cc6b6a54bcc984084c588f4e71c",
+  "commit": "9047b72a68d71da468abc5d01b317ddccd9cda16",
   "branch": "main",
-  "data_commit": "2026-12-23T22:08:58Z",
+  "data_commit": "2026-12-24T02:37:14Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9047b72",
+    "data": "2026-12-24",
+    "assunto": "chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)"
+   },
    {
     "sha": "b9414f8",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "7ca22e3",
     "data": "2026-12-23",
     "assunto": "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)"
-   },
-   {
-    "sha": "d389a5f",
-    "data": "2026-12-23",
-    "assunto": "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)"
    }
   ],
-  "arquivos_mudados_7d": 475,
+  "arquivos_mudados_7d": 472,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "package.json",
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 8
    },
    {
