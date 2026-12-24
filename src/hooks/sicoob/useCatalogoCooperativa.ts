@@ -45,15 +45,17 @@ export function useCuradoriaCooperativa(cooperativaId: string | null) {
     enabled: Boolean(cooperativaId),
     queryFn: async (): Promise<CuradoriaProduto[]> => {
       const { data, error } = await supabase
-        .from('sicoob_catalogo_cooperativa')
+        // Tabela criada pela migration de SIC-030; os tipos gerados só a conhecem
+        // depois de aplicada em produção.
+        .from('sicoob_catalogo_cooperativa' as never)
         .select('id, cooperativa_id, produto_id, produto_nome, preco_contratado, habilitado, quantidade_minima, observacao, created_at, updated_at')
         .eq('cooperativa_id', cooperativaId as string)
         .order('produto_nome');
       if (error) throw new Error(error.message);
-      return (data ?? []).map((linha) => ({
+      return (data ?? []).map((linha: Record<string, unknown>) => ({
         ...linha,
         preco_contratado: normalizar(linha.preco_contratado),
-      })) as CuradoriaProduto[];
+      })) as unknown as CuradoriaProduto[];
     },
   });
 }
@@ -78,7 +80,7 @@ export function useSalvarCuradoria() {
   return useMutation({
     mutationFn: async (entrada: CuradoriaSalvar) => {
       const { error } = await supabase
-        .from('sicoob_catalogo_cooperativa')
+        .from('sicoob_catalogo_cooperativa' as never)
         .upsert(
           {
             cooperativa_id: entrada.cooperativaId,
@@ -89,7 +91,7 @@ export function useSalvarCuradoria() {
             quantidade_minima: entrada.quantidadeMinima,
             observacao: entrada.observacao ?? null,
           },
-          { onConflict: 'cooperativa_id,produto_id' },
+          { onConflict: 'cooperativa_id,produto_id' } as never,
         );
       if (error) throw new Error(error.message);
     },
@@ -103,7 +105,10 @@ export function useRemoverCuradoria() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, cooperativaId }: { id: string; cooperativaId: string }) => {
-      const { error } = await supabase.from('sicoob_catalogo_cooperativa').delete().eq('id', id);
+      const { error } = await supabase
+        .from('sicoob_catalogo_cooperativa' as never)
+        .delete()
+        .eq('id', id);
       if (error) throw new Error(error.message);
       return cooperativaId;
     },
