@@ -661,7 +661,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 655 | QA-42 | P3 | PARCIAL | Higiene do `deploy-sicoob-functions.yml` |
 | 656 | QA-45 | P3 | ORFA | Templates e CODEOWNERS com referências quebradas |
 | 657 | QA-46 | P3 | PARCIAL | PRs substituídos ainda abertos (#94, #97) |
-| 658 | QA-47 | P3 | NAO_INICIADA | Documentação de CI e runbook "CI vermelha" desatualizados ou inexistentes |
+| 658 | QA-47 | P3 | PRONTO | Documentação de CI e runbook "CI vermelha" desatualizados ou inexistentes |
 | 659 | QA-48 | P3 | ORFA | Scripts npm quebrados ou ilusórios |
 | 660 | QA-50 | P3 | PARCIAL | Hooks Husky contraditos pela regra `--no-verify` |
 | 661 | QA-52 | P3 | ORFA | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
