@@ -144,6 +144,10 @@ function SearchContent({ catalog }: { catalog: CatalogState }) {
       selectionMode={catalog.selectionMode}
       onSelectedCountChange={catalog.setSelectedCount}
       activeColorFilter={activeColorFilter(catalog)}
+      searchQuery={catalog.searchQuery}
+      onApplySearch={catalog.handleSearch}
+      catalogNames={catalog.realProducts.map(product => product.name)}
+      catalogCategories={catalog.realProducts.map(product => product.category_name ?? "")}
     />
   );
 }

@@ -55,6 +55,9 @@ interface CatalogContentProps {
   searchQuery?: string;
   /** Aplica o termo sugerido e refaz a busca. */
   onApplySearch?: (termo: string) => void;
+  /** Nomes e categorias do catálogo completo, usados como vocabulário da sugestão. */
+  catalogNames?: readonly string[];
+  catalogCategories?: readonly string[];
 }
 
 // ─── Shared scroll-to-top button ────────────────────────────────────
@@ -287,7 +290,7 @@ export function CatalogContent(props: CatalogContentProps) {
         onReset={props.onResetFilters}
         searchQuery={props.searchQuery}
         onApplySearch={props.onApplySearch}
-        vocabulario={props.paginatedProducts.length > 0 ? props.paginatedProducts.map(product => product.name) : []}
+        vocabulario={[...(props.catalogCategories ?? []), ...(props.catalogNames ?? [])].filter(Boolean)}
       />
     );
   }

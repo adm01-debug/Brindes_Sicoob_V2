@@ -56,20 +56,20 @@ export const SINONIMOS_DE_BUSCA: Readonly<Record<string, string>> = {
 /** Distância de edição (Levenshtein), com corte em `limite` para não ser custosa. */
 function distancia(a: string, b: string, limite: number): number {
   if (Math.abs(a.length - b.length) > limite) return limite + 1;
-  let anterior = Array.from({ length: b.length + 1 }, (_, i) => i);
+  let anterior: number[] = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
-    const linha = [i];
+    const linha: number[] = [i];
     let melhor = i;
     for (let j = 1; j <= b.length; j++) {
       const custo = a[i - 1] === b[j - 1] ? 0 : 1;
-      const valor = Math.min(anterior[j] + 1, linha[j - 1] + 1, anterior[j - 1] + custo);
+      const valor = Math.min((anterior[j] ?? 0) + 1, (linha[j - 1] ?? 0) + 1, (anterior[j - 1] ?? 0) + custo);
       linha.push(valor);
       if (valor < melhor) melhor = valor;
     }
     if (melhor > limite) return limite + 1;
     anterior = linha;
   }
-  return anterior[b.length];
+  return anterior[b.length] ?? limite + 1;
 }
 
 /**
