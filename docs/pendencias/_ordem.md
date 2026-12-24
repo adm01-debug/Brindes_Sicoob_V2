@@ -156,7 +156,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 150 | QA-57 | P1 | BLOQUEADA_EXTERNA | `enforce_admins` desligado e CODEOWNER único: todo merge é bypass de administrad |
 | 151 | QA-61 | P1 | BLOQUEADA_EXTERNA | Regras de alerta do Sentry e canais Slack/PagerDuty sem implementação verificáve |
 | 152 | QA-62 | P1 | RESOLVIDA | `error-monitor` — na allowlist de publicação (`verify-supabase-functions-published.mjs:107` e `deploy-sicoob-functions.yml:122`) e agendado por `20261204120000_agenda_monitor_de_erros.sql` (`dispatch_sicoob_error_monitor`) |
-| 153 | QA-65 | P1 | NAO_INICIADA | Restore nunca testado; backup lógico e runbooks de recuperação não criados |
+| 153 | QA-65 | P1 | PRONTO | Restore nunca testado; backup lógico e runbooks de recuperação não criados |
 | 154 | QA-66 | P1 | BLOQUEADA_EXTERNA | Alegações de DR não verificadas (PITR, versionamento de buckets, replicação) |
 | 155 | SIC-010 | P3 | RESOLVIDO | A aba "Vínculos" grava papéis em `user_roles` |
 | 156 | SIC-017 | P1 | PARCIAL | Gestor da Singular sem acesso às configurações do próprio escopo |
