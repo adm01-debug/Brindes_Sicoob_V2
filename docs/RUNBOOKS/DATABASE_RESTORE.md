@@ -93,3 +93,5 @@ O PITR **não** foi confirmado. A Management API respondeu 403
 retorna 404. Não há evidência de que o plano contratado inclua PITR nem de que os snapshots existam.
 Enquanto isso não for confirmado no painel, a recuperação comprovada é **dump lógico + restore**,
 com RPO igual ao intervalo entre dumps (não 24 h garantidas).
+
+> Runbook relacionado: `RESTORE_PITR.md`.

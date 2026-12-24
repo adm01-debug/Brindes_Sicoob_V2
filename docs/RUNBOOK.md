@@ -208,3 +208,17 @@ AND tablename NOT IN (
 **Mantido por:** Equipe de Desenvolvimento  
 **Revisão:** Trimestral  
 **Próxima revisão:** Julho 2026
+
+## Runbooks de `docs/RUNBOOKS/`
+
+- [`CI_VERMELHA.md`](CI_VERMELHA.md)
+- [`CREDENTIAL_ROTATION.md`](CREDENTIAL_ROTATION.md)
+- [`CRON_FALHANDO.md`](CRON_FALHANDO.md)
+- [`DATABASE_RESTORE.md`](DATABASE_RESTORE.md)
+- [`EDGE_FUNCTION_DEPLOY.md`](EDGE_FUNCTION_DEPLOY.md)
+- [`ENTREGA.md`](ENTREGA.md)
+- [`MCP_DDL_APPLICATION.md`](MCP_DDL_APPLICATION.md)
+- [`MIGRATIONS.md`](MIGRATIONS.md)
+- [`PARTITION_MAINTENANCE.md`](PARTITION_MAINTENANCE.md)
+- [`RESTORE_PITR.md`](RESTORE_PITR.md)
+- [`RLS_INCIDENT.md`](RLS_INCIDENT.md)
