@@ -528,10 +528,10 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 522 | DB-30 | P3 | PARCIAL | Login por passkey (WebAuthn) |
 | 523 | DB-33 | P3 | RESOLVIDO | Seed QA fictício desativado no banco; fluxo real usa a Edge sicoob-seed-qa |
 | 524 | DB-34 | P3 | RESOLVIDA | process_export_queue_v3 recusa execução (migration 20261207180000) e tem EXECUTE revogado; o processador real é a edge process-batch-export |
-| 525 | DB-36 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, reações, links públicos) |
+| 525 | DB-36 | P3 | PRONTO | Colaboração no Magic Up (comentários, reações, links públicos) |
 | 526 | DB-37 | P3 | RESOLVIDO | Expurgo do cache de insights de IA |
 | 527 | DB-38 | P3 | PARCIAL | Monitoramento de entrega de webhooks com alerta |
-| 528 | DB-39 | P3 | NAO_INICIADA | Blog e portfólio (CMS) sem tela |
+| 528 | DB-39 | P3 | PRONTO | Blog e portfólio (CMS) sem tela |
 | 529 | DB-42 | P3 | BLOQUEADA_EXTERNA | Decisões de arquitetura pendentes sobre objetos de schema |
 | 530 | DOC-09 | P3 | PARCIAL | Deep linking do catálogo não inclui o modo de visualização |
 | 531 | DOC-10 | P3 | DOC_DIVERGENTE | Divergências descritivas do README |
@@ -611,7 +611,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 605 | PLA-T028 | P3 | PARCIAL | Ensaiar evolução e compatibilidade |
 | 606 | PLA-T061 | P3 | PARCIAL | Templates, favoritos e coleções |
 | 607 | PLA-T067 | P3 | PARCIAL | Persistência e compartilhamento de kits |
-| 608 | PLA-T078 | P3 | NAO_INICIADA | Colaboração Magic Up (decisão D09) |
+| 608 | PLA-T078 | P3 | PRONTO | Colaboração Magic Up (decisão D09) |
 | 609 | PLA-T084 | P3 | RESOLVIDO | Rastreio manual explícito e comprovante de entrega implementados (#753/#754) |
 | 610 | PLA-X02 | P3 | RESOLVIDO | AuditEvidenceDashboard roteado e lendo tabela real audit_evidence (migration 20261207250000) |
 | 611 | PLA-X03 | P3 | RESOLVIDO | sicoobBudgetService.updateBudget removido do código (PR #106) |
