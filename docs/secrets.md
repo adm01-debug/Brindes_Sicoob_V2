@@ -78,11 +78,11 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `INTERNAL_FUNCTION_SECRET` | `send-notification`, `process-batch-export`, `monthly-health-report` e `connections-auto-test`; autentica chamadas de cron/Edge antes de criar cliente service role | **configurar nas Edge Functions antes de publicar** |
 | `WEBHOOK_DISPATCHER_SECRET` | `webhook-dispatcher`; segredo interno dedicado para disparos operacionais e retries | **configurar na Edge Function e no Vault antes de publicar a migration** |
 | `VIRUSTOTAL_API_KEY` | scan de upload | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
-| `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — fine-grained PAT com Contents e Pull requests (read & write); `github-fix-config` prefere o `GITHUB_TOKEN` de `/admin/conexoes`** |
+| `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | ⚠️ **NÃO VERIFICADO** — fine-grained PAT com Contents e Pull requests (read & write); `github-fix-config` prefere o `GITHUB_TOKEN` de `/admin/conexoes`** |
 | `LOVABLE_API_KEY` | integração Lovable | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `N8N_PRODUCT_WEBHOOK_SECRET` | integração n8n | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `BI_SHARE_SECRET` | `bi-share-dossier` | **⛔ preencher ANTES do deploy** — sem este secret a função retorna 503 para todas as requisições. Deve ser gerado com pelo menos 32 bytes aleatórios (`openssl rand -base64 32`). Não reutilizar `SUPABASE_SERVICE_ROLE_KEY`: a separação é intencional (evita que tokens HMAC públicos compartilhem a chave administrativa). Links assinados antes do provisionamento (enquanto o fallback estava ativo) deixam de ser válidos — reemitir se necessário. |
-| `WEBHOOK_HMAC_SECRET` | validação de assinatura de webhook | **preencher** (usado também em `ci.yml`) |
+| `WEBHOOK_HMAC_SECRET` | validação de assinatura de webhook | ⚠️ **NÃO VERIFICADO** — exige leitura no dashboard. Usado também em `ci.yml`. |
 | `E2E_CLEANUP_TOKEN` | `e2e-cleanup` | **GitHub secret — pendente (etapa 03)** |
 | `E2E_CLEANUP_ALLOWED_EMAILS` / `E2E_CLEANUP_RATE_LIMIT_MAX` / `E2E_CLEANUP_RATE_LIMIT_WINDOW_SECONDS` | `e2e-cleanup` (guarda-corpo) | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `TEST_USER_EMAIL` / `TEST_USER_PASSWORD` / `TEST_ADMIN_JWT` | testes internos | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
@@ -90,7 +90,7 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `PUBLIC_APP_URL` | `send-transactional-email` (link do e-mail), `detect-new-device` (`/seguranca`), `_shared/approval-delivery.ts` (link da fila do aprovador). **Sem fallback**: `new URL(path, '')` lança e a entrega sai `retry` com `app_url_not_configured` | **Edge Functions — obrigatório em produção**; deve ser a URL pública HTTPS do front, sem usuário/senha embutidos |
 | `VITE_CRM_BRIDGE_URL` / `VITE_EXTERNAL_DB_URL` | build (aponta para bridges) | **build — vem do `.env.production` / secret de CI**, não da Edge Function |
 | `SICOOB_TEST_EMAIL_GESTOR` / `SICOOB_TEST_EMAIL_PA` / `SICOOB_TEST_EMAIL_SINGULAR` | `sicoob-seed`; e-mails das personas de simulação Sicoob (mesmo papel de `SICOOB_TEST_EMAIL_*` acima) | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
-| `SICOOB_QA_USER_PASSWORD` | `sicoob-seed-qa`; senha das personas criadas no ambiente de QA | **preencher — só no ambiente de QA** |
+| `SICOOB_QA_USER_PASSWORD` | `sicoob-seed-qa`; senha das personas criadas no ambiente de QA | ⚠️ **NÃO VERIFICADO** — só no ambiente de QA; exige leitura no dashboard. |
 | `SICOOB_MONTHLY_REPORT_RECIPIENTS` | `monthly-health-report`; lista de destinatários separada por vírgula | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest`; scanner de anexos do portal Sicoob (endpoint e credencial) | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `GITHUB_FIX_REPO` | `github-fix-config`; repositório alvo do conserto automático (`owner/repo`). **Tem padrão no código**: `supabase/functions/github-fix-config/index.ts:13` — `REPO_PADRAO = 'adm01-debug/Brindes_Sicoob_V2'`, usado quando o secret e a credencial do Vault estão ausentes | Variável de ambiente — opcional, casa com o padrão em produção |
@@ -155,8 +155,11 @@ assinaturas que as referenciem, pois são necessárias para verificar o históri
 ## Como usar isto
 
 1. As linhas marcadas ❌ são bloqueio confirmado — configurar antes de mesclar qualquer PR.
-2. As linhas "preencher" precisam que alguém com acesso ao Supabase Dashboard e às
-   integrações confirme se o secret já existe (nomes diferentes?) ou se está faltando.
+2. As linhas marcadas `⚠️ NÃO VERIFICADO` precisam que alguém com acesso ao Supabase
+   Dashboard e às integrações confirme se o secret já existe (nomes diferentes?) ou se está
+   faltando. A marca substituiu o antigo `**preencher**`, que não dizia **por que** estava em
+   aberto — agora cada uma diz o motivo e, quando o código resolve, o valor esperado está
+   descrito (ex.: `GITHUB_FIX_REPO` tem padrão em `github-fix-config/index.ts:13`).
 3. O `scripts/check-secrets-inventory.mjs` (implementado, rodando em `ci.yml`) compara
    o que as Edge Functions leem (`Deno.env.get`) com a tabela acima e falha o CI se
    aparecer variável nova sem documentação — fecha o ciclo para isso não precisar ser
