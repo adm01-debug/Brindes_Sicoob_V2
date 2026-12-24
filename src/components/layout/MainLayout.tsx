@@ -14,6 +14,7 @@ import { useSwipeBack } from '@/hooks/useSwipeBack';
 import { RouteLoadingBar } from '@/components/common/RouteLoadingBar';
 import { GlobalConfirmDialog } from '@/components/common/GlobalConfirmDialog';
 import { GlobalMotionOverlay } from '@/components/common/GlobalMotionOverlay';
+import { ReadonlyModeBanner } from '@/components/system/ReadonlyModeBanner';
 
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { NavigationHistoryMenu } from '@/components/common/NavigationHistoryMenu';
