@@ -10,19 +10,14 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { avaliarFichaDoProduto, rotularPecas } from "@/lib/sicoob/productTechnicalAnalysis";
+import { avaliarFichaDoProduto, rotularPecas, type AvaliacaoFicha } from "@/lib/sicoob/productTechnicalAnalysis";
 import { requestProductTechnicalAnalysis } from "@/services/supportTicketsService";
 import type { Product } from "@/types/product-catalog";
 
-interface Props {
-  product: Product;
-}
-
-export function TechnicalAnalysisRequest({ product }: Props) {
+function useAnaliseTecnica(product: Product, avaliacao: AvaliacaoFicha) {
   const { toast } = useToast();
   const [observacao, setObservacao] = useState("");
   const [protocolo, setProtocolo] = useState<string | null>(null);
-  const avaliacao = avaliarFichaDoProduto(product);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -33,11 +28,12 @@ export function TechnicalAnalysisRequest({ product }: Props) {
         observacao,
       }),
     onSuccess: ticket => {
-      setProtocolo(ticket.protocol ?? ticket.id);
+      const numero = ticket.protocol ?? ticket.id;
+      setProtocolo(numero);
       setObservacao("");
       toast({
         title: "Análise técnica solicitada",
-        description: `Protocolo ${ticket.protocol ?? ticket.id}. Você acompanha a resposta pela Central de Ajuda.`,
+        description: `Protocolo ${numero}. Você acompanha a resposta pela Central de Ajuda.`,
       });
     },
     onError: error =>
@@ -48,9 +44,64 @@ export function TechnicalAnalysisRequest({ product }: Props) {
       }),
   });
 
-  if (avaliacao.completa) return null;
+  return { observacao, setObservacao, protocolo, enviar: () => mutation.mutate(), enviando: mutation.isPending };
+}
 
-  const faltantes = rotularPecas(avaliacao.faltantes);
+function ProtocoloRegistrado({ protocolo }: { protocolo: string }) {
+  return (
+    <p className="mt-3 rounded-lg bg-white/70 p-3 text-sm">
+      Pedido registrado sob o protocolo <span className="font-semibold tabular-nums">{protocolo}</span>.
+      Acompanhe a resposta na Central de Ajuda.
+    </p>
+  );
+}
+
+function FormularioAnalise({
+  observacao,
+  onObservacao,
+  enviar,
+  enviando,
+}: {
+  observacao: string;
+  onObservacao: (valor: string) => void;
+  enviar: () => void;
+  enviando: boolean;
+}) {
+  return (
+    <form
+      className="mt-3 space-y-2"
+      onSubmit={event => {
+        event.preventDefault();
+        enviar();
+      }}
+    >
+      <Label htmlFor="analise-tecnica-observacao" className="text-xs">
+        O que você precisa saber? (opcional)
+      </Label>
+      <Textarea
+        id="analise-tecnica-observacao"
+        rows={2}
+        value={observacao}
+        onChange={event => onObservacao(event.target.value)}
+        placeholder="Ex.: preciso da altura para caber na prateleira da agência"
+      />
+      <Button type="submit" size="sm" className="rounded-full bg-[#003641] text-white hover:bg-[#002B34]" disabled={enviando}>
+        {enviando ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="mr-2 h-4 w-4" aria-hidden="true" />}
+        Solicitar análise técnica
+      </Button>
+    </form>
+  );
+}
+
+interface Props {
+  product: Product;
+}
+
+export function TechnicalAnalysisRequest({ product }: Props) {
+  const avaliacao = avaliarFichaDoProduto(product);
+  const { observacao, setObservacao, protocolo, enviar, enviando } = useAnaliseTecnica(product, avaliacao);
+
+  if (avaliacao.completa) return null;
 
   return (
     <div className="rounded-2xl border border-dashed border-[#007A70]/40 bg-[#E3F5F2]/40 p-5 xl:p-6">
@@ -59,43 +110,13 @@ export function TechnicalAnalysisRequest({ product }: Props) {
         Ficha incompleta
       </h4>
       <p className="mt-2 text-sm text-muted-foreground">
-        Este produto ainda não informa {faltantes}. Pedimos a avaliação técnica e o
-        protocolo fica ligado ao produto, sem precisar abrir chamado por fora.
+        Este produto ainda não informa {rotularPecas(avaliacao.faltantes)}. Pedimos a avaliação
+        técnica e o protocolo fica ligado ao produto, sem precisar abrir chamado por fora.
       </p>
-
       {protocolo ? (
-        <p className="mt-3 rounded-lg bg-white/70 p-3 text-sm">
-          Pedido registrado sob o protocolo{" "}
-          <span className="font-semibold tabular-nums">{protocolo}</span>. Acompanhe a resposta
-          na Central de Ajuda.
-        </p>
+        <ProtocoloRegistrado protocolo={protocolo} />
       ) : (
-        <div className="mt-3 space-y-2">
-          <Label htmlFor="analise-tecnica-observacao" className="text-xs">
-            O que você precisa saber? (opcional)
-          </Label>
-          <Textarea
-            id="analise-tecnica-observacao"
-            rows={2}
-            value={observacao}
-            onChange={event => setObservacao(event.target.value)}
-            placeholder="Ex.: preciso da altura para caber na prateleira da agência"
-          />
-          <Button
-            type="button"
-            size="sm"
-            className="rounded-full bg-[#003641] text-white hover:bg-[#002B34]"
-            disabled={mutation.isPending}
-            onClick={() => mutation.mutate()}
-          >
-            {mutation.isPending ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <Send className="mr-2 h-4 w-4" aria-hidden="true" />
-            )}
-            Solicitar análise técnica
-          </Button>
-        </div>
+        <FormularioAnalise observacao={observacao} onObservacao={setObservacao} enviar={enviar} enviando={enviando} />
       )}
     </div>
   );
