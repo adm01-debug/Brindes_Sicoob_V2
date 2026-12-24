@@ -27,6 +27,14 @@ export interface DimensoesCaixa {
   largura_cm: number | null;
   altura_cm: number | null;
   profundidade_cm: number | null;
+  /**
+   * Vao interno da caixa. Quando presente tem prioridade sobre a dimensao
+   * externa: e o que os itens realmente ocupam. Mesma precedencia do SQL em
+   * `sicoob_conferir_caixa_do_kit`.
+   */
+  largura_interna_cm?: number | null;
+  altura_interna_cm?: number | null;
+  profundidade_interna_cm?: number | null;
   /** Peso maximo suportado pela caixa, em gramas. */
   peso_maximo_g: number | null;
 }
@@ -50,9 +58,12 @@ const positivo = (v: unknown): number | null => {
 
 /** Volume da caixa em cm3, ou null se alguma dimensao faltar. */
 export function volumeCaixa(caixa: DimensoesCaixa): number | null {
-  const l = positivo(caixa.largura_cm);
-  const a = positivo(caixa.altura_cm);
-  const p = positivo(caixa.profundidade_cm);
+  const interna = [caixa.largura_interna_cm, caixa.altura_interna_cm, caixa.profundidade_interna_cm].map(positivo);
+  const [li, ai, pi] = interna;
+  const usaInterna = li !== null && ai !== null && pi !== null;
+  const l = usaInterna ? li : positivo(caixa.largura_cm);
+  const a = usaInterna ? ai : positivo(caixa.altura_cm);
+  const p = usaInterna ? pi : positivo(caixa.profundidade_cm);
   if (l === null || a === null || p === null) return null;
   return l * a * p;
 }
