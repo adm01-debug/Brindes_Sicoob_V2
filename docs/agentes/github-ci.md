@@ -31,7 +31,7 @@ workflow falhar de forma estranha.
 
 | Campo | Estado canônico (ao vivo) |
 |---|---|
-| Branch protection — required checks | **10**: `Gitleaks — Secret Scan` · `npm audit — CVE Scan` · `Analyze (javascript-typescript)` · `Segurança, contratos e build` · `e2e` · `bundle-stats` · `lighthouse` · `Verba e aprovação transacionais` · `Entrada e demonstração responsivas` · `Validar origem confiável` |
+| Branch protection — required checks | **14**: `Gitleaks — Secret Scan` · `npm audit — CVE Scan` · `Analyze (javascript-typescript)` · `Segurança, contratos e build` · `sicoob-gate` · `Gate de ref warnings do React` · `Contratos das Edge Functions (Deno)` · `Contratos da automação local` · `e2e` · `bundle-stats` · `lighthouse` · `Verba e aprovação transacionais` · `Entrada e demonstração responsivas` · `Validar origem confiável` (medido ao vivo em 24/12/2026 — eram 10 em 29/11) |
 | Branch protection — `strict` | **`true`** (branch tem de estar atualizada) |
 | Branch protection — `enforce_admins` | `true` |
 | Branch protection — histórico linear | `true` |
