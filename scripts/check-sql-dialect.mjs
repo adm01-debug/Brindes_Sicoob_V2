@@ -48,8 +48,40 @@ const MIGRATIONS_DIR = 'supabase/migrations';
 const BASE_REF = process.env.MIGRATION_BASE_REF || 'origin/main';
 const RE_ALLOW = /--\s*sql-dialect-allow\s*:\s*\S+/;
 // `lastIndex` sempre zerado antes de varrer; `matchAll`/`exec` nao podem herdar posicao de outro bloco.
-const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$|([A-Za-z0-9_])\$(?=\$|;)/gm;
-// Nao use lookbehind de classe: o V8 do Node 24 troca de estrategia e erra quando a classe tem 2+ chars.
+/**
+ * Posicoes e tags de todo `$tag$` do texto, na ordem em que aparecem.
+ * Feito a mao, sem regex: `$` e caractere normal de identificador no Postgres (`foo$bar`), o fecha-tag
+ * encosta no bloco seguinte (`;$cron$$`) e o V8 erra lookbehind de classe com dois ou mais caracteres
+ * (verificado neste Node). Um laco de 20 linhas e mais confiavel que qualquer uma dessas tres armadilhas.
+ */
+function tagsDoSql(sql) {
+  const out = [];
+  const n = sql.length;
+  const ehIdent = (c) => /[A-Za-z0-9_]/.test(c);
+  for (let i = 0; i < n; i++) {
+    if (sql[i] !== '$') continue;
+    if (i > 0 && ehIdent(sql[i - 1])) {
+      // `END$$;` fecha sem espaco; `foo$bar` e um unico identificador. O que distingue e o que vem
+      // depois: `$$` ou `;` fecha bloco, identificador continua com letra/digito/underscore.
+      let k = i + 1;
+      while (k < n && ehIdent(sql[k])) k++;
+      const fechaAnonimo = sql[i + 1] === '$';
+      const fechaNomeado = k < n && sql[k] === '$';
+      if (!fechaAnonimo && !fechaNomeado) continue;
+    }
+    let j = i + 1;
+    if (j < n && sql[j] === '$') { out.push({ tag: '', pos: i }); i = j; continue; }
+    if (j < n && /[A-Za-z_]/.test(sql[j])) {
+      let k = j;
+      while (k < n && ehIdent(sql[k])) k++;
+      if (k < n && sql[k] === '$') {
+        out.push({ tag: sql.slice(j, k), pos: i });
+        i = k;
+      }
+    }
+  }
+  return out;
+}
 
 /** Palavras que o Postgres nao tem. Caixa solta: `top` so vale em `SELECT TOP`. */
 const DIALETO = [
@@ -128,25 +160,23 @@ function mascarar(sql) {
  * Devolve '' se o bloco nunca fecha — a regra 1 ja reporta esse caso.
  */
 function blocoEm(sql, pos) {
-
-  const re = new RegExp(RE_TAG.source, 'gm');
-  re.lastIndex = pos;
-  const abre = re.exec(sql);
-  if (!abre || abre.index !== pos) return '';
-  const tag = abre[1] ?? '';
-  const fila = [tag];
-  let inicio = pos + (tag ? tag.length + 2 : 2);
-  for (let m = re.exec(sql); m; m = re.exec(sql)) {
-    const t = m[1] ?? '';
-    if (fila.length && fila[fila.length - 1] === t) {
+  const tags = tagsDoSql(sql);
+  const inicioIdx = tags.findIndex((t) => t.pos === pos);
+  if (inicioIdx === -1) return '';
+  const fila = [tags[inicioIdx].tag];
+  const inicio = pos + fila[0].length + 2;
+  for (let i = inicioIdx + 1; i < tags.length; i++) {
+    const t = tags[i].tag;
+    if (fila[fila.length - 1] === t) {
       fila.pop();
-      if (!fila.length) return sql.slice(inicio, m.index);
-      continue;
+      if (!fila.length) return sql.slice(inicio, tags[i].pos);
+    } else {
+      fila.push(t);
     }
-    fila.push(t);
   }
   return '';
 }
+
 
 export function analisarDialeto(nome, sql) {
   const achados = [];
@@ -160,14 +190,9 @@ export function analisarDialeto(nome, sql) {
   // O fecha pode vir colado no `$` do bloco seguinte (`;$cron$$\n);`) ou na palavra (`END$$;`), entao a
   // fronteira esquerda precisa olhar o caractere anterior sem consumi-lo: lookbehind negativo de `[\w$]`.
   const pilha = [];
-  {
-    const re = new RegExp(RE_TAG.source, 'gm');
-    for (let m = re.exec(sql); m; m = re.exec(sql)) {
-      const tag = m[1] ?? '';
-      const pos = m.index;
-      if (pilha.length && pilha[pilha.length - 1].tag === tag) pilha.pop();
-      else pilha.push({ tag, pos });
-    }
+  for (const { tag, pos } of tagsDoSql(sql)) {
+    if (pilha.length && pilha[pilha.length - 1].tag === tag) pilha.pop();
+    else pilha.push({ tag, pos });
   }
   const aberturas = pilha.map((x) => x.pos);
   for (const aberto of pilha) {
