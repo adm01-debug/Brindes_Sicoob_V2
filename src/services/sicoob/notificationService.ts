@@ -1,4 +1,3 @@
-import { invokeEdgeFunction } from '@/lib/edge-function-client';
 import { supabase } from '@/integrations/supabase/client';
 import type { NotificationDraft } from '@/lib/sicoob/notification-events';
 
@@ -30,16 +29,6 @@ export async function notifySicoobEvent(draft: NotificationDraft): Promise<void>
       p_source_entity_id: draft.source_entity_id,
     });
     if (error) throw new Error(error.message);
-
-    if (draft.channels.includes('email')) {
-      await invokeEdgeFunction('send-transactional-email', {
-        body: {
-          event_type: 'sicoob_order_incident_opened',
-          order_id: draft.source_entity_id,
-          incident_id: draft.source_entity_id,
-        },
-      });
-    }
   } catch (e) {
     console.error('[SIC-114] aviso nao entregue:', draft.category, e);
   }

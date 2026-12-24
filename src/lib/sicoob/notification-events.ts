@@ -62,7 +62,10 @@ export const EVENT_DEFINITIONS: Record<SicoobNotificationEvent, EventDefinition>
   document_available: { event: 'document_available', type: 'info', category: 'documento', priority: 4, channels: ['in_app'] },
   shipment_in_transit: { event: 'shipment_in_transit', type: 'info', category: 'remessa', priority: 2, channels: ['in_app'] },
   shipment_delivered: { event: 'shipment_delivered', type: 'success', category: 'remessa', priority: 3, channels: ['in_app'] },
-  incident_opened: { event: 'incident_opened', type: 'error', category: 'ocorrencia', priority: 10, channels: ['in_app', 'email'] },
+  // So in-app: o e-mail transacional resolve o destinatario a partir do
+  // pedido, ou seja, avisaria o cooperado de uma ocorrencia aberta
+  // internamente — e o texto pode conter avaliacao interna.
+  incident_opened: { event: 'incident_opened', type: 'error', category: 'ocorrencia', priority: 10, channels: ['in_app'] },
   incident_resolved: { event: 'incident_resolved', type: 'success', category: 'ocorrencia', priority: 5, channels: ['in_app'] },
 };
 
