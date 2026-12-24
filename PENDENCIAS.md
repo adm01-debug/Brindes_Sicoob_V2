@@ -807,6 +807,15 @@ catálogo externo, mudando o perímetro de um banco hoje somente-leitura por có
 6 telas. Regra que impede o agente de decidir: AGENTS.md, "DDL/migration em produção … arquitetura
 ou custo" e "NÃO escrever no catálogo externo `doufsxqlfjyuvxuezpln`".
 
+**Decidido em 24/12/2026: opção A, só para o admin.** A tabela se chama `public.local_products`
+(não `products`, para não colidir com o catálogo mestre): migration
+`20261224190000_cria_tabela_local_products.sql`, RLS por `is_supervisor_or_above`. A importação
+em massa viva (`BulkImportPanel`, aba de `/admin/cadastros/produtos/novo`) passa a gravar nela
+(`src/lib/local-products.ts`) e a aba "Base local" de `/admin/cadastros` lista e remove os
+produtos. Falta aplicar a migration (`apply-sicoob-migrations.yml`, `APLICAR`). Produto local
+ainda não aparece na vitrine nem entra em orçamento (`quote-price-attestation` só aceita o
+catálogo externo): essa é uma segunda etapa, que depende de decisão do dono.
+
 ### 2. Reordenar colunas da comparação — exige trocar a tabela por grid
 
 `src/components/compare/SortableColumnWrapper.tsx` monta lista de `div` em `DndContext`

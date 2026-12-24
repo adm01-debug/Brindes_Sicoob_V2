@@ -10,6 +10,7 @@ import type {
   ImportValidationResult 
 } from './useProductRegistration';
 import type { ExternalSupplier, ExternalCategory } from './useExternalDatabase';
+import { toLocalProductRow, upsertLocalProducts } from '@/lib/local-products';
 
 function resolveSupplierId(
   row: BulkImportRow,
@@ -70,9 +71,48 @@ function requireValues(values: string[], message: string, errors: string[]): voi
   if (values.length === 0) errors.push(message);
 }
 
+type RowErrors = Array<{ row: number; errors: string[] }>;
+type ValidRow = { row: number; data: ProductFormData };
+
+function partitionRows(
+  rows: BulkImportRow[],
+  validate: (row: BulkImportRow, rowNumber: number) => ImportValidationResult,
+): { valid: ValidRow[]; errors: RowErrors } {
+  const valid: ValidRow[] = [];
+  const errors: RowErrors = [];
+  rows.forEach((row, i) => {
+    if (!row) return;
+    const validation = validate(row, i + 1);
+    if (validation.valid && validation.data) valid.push({ row: i + 1, data: validation.data });
+    else errors.push({ row: i + 1, errors: validation.errors });
+  });
+  return { valid, errors };
+}
+
+/**
+ * Destino da planilha: base local do banco oficial (decisão do dono, 24/12/2026). O catálogo
+ * mestre externo segue somente leitura; createProduct continua barrado para ele.
+ * Devolve quantas linhas foram gravadas e acrescenta em `errors` as que não foram.
+ */
+async function saveToLocalBase(valid: ValidRow[], errors: RowErrors): Promise<number> {
+  try {
+    const { saved, failed } = await upsertLocalProducts(valid.map(({ data }) => toLocalProductRow(data)));
+    let count = 0;
+    for (const { row, data } of valid) {
+      const sku = data.sku.trim();
+      if (saved.has(sku)) count++;
+      else errors.push({ row, errors: [failed.get(sku) ?? 'Erro ao salvar na base local'] });
+    }
+    return count;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Erro ao salvar na base local';
+    for (const { row } of valid) errors.push({ row, errors: [message] });
+    return 0;
+  }
+}
+
 export function useProductImport(
   referenceData: { suppliers: ExternalSupplier[]; categories: ExternalCategory[] },
-  createProduct: (data: ProductFormData) => Promise<unknown>
 ) {
   const [importProgress, setImportProgress] = useState<{
     total: number; processed: number; succeeded: number; failed: number;
@@ -133,29 +173,21 @@ export function useProductImport(
     setImportProgress(progress);
     onProgress?.(progress);
 
-    const errors: Array<{ row: number; errors: string[] }> = [];
+    const { valid, errors } = partitionRows(rows, (row, n) => validateImportRow(row, n, suppliers, categories));
+    progress.failed = errors.length;
+    const saved = await saveToLocalBase(valid, errors);
+    progress.succeeded = saved;
+    progress.failed += valid.length - saved;
+    progress.processed = rows.length;
+    setImportProgress({ ...progress });
+    onProgress?.({ ...progress });
 
-    for (let i = 0; i < rows.length; i++) {
-      const row = rows[i];
-      if (!row) continue;
-      const validation = validateImportRow(row, i + 1, suppliers, categories);
-      if (!validation.valid) {
-        progress.failed++;
-        errors.push({ row: i + 1, errors: validation.errors });
-      } else if (validation.data) {
-        try { await createProduct(validation.data); progress.succeeded++; }
-        catch { progress.failed++; errors.push({ row: i + 1, errors: ['Erro ao salvar no banco de dados'] }); }
-      }
-      progress.processed++;
-      setImportProgress({ ...progress });
-      onProgress?.({ ...progress });
-    }
-
-    if (progress.succeeded > 0) toast.success(`${progress.succeeded} produto(s) importado(s) com sucesso!`);
+    if (progress.succeeded > 0) toast.success(`${progress.succeeded} produto(s) gravado(s) na base local`);
     if (progress.failed > 0) toast.error(`${progress.failed} produto(s) falharam na importação`);
     setImportProgress(null);
+    errors.sort((a, b) => a.row - b.row);
     return { succeeded: progress.succeeded, failed: progress.failed, errors };
-  }, [referenceData, validateImportRow, createProduct]);
+  }, [referenceData, validateImportRow]);
 
   const generateTemplate = useCallback(() => {
     const headers = ['name','sku','price','supplier_name','category_name','description','cost_price','brand','model','weight_grams','colors','materials','images','stock','min_quantity'];
