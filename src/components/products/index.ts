@@ -18,7 +18,6 @@ export { KitComposition } from "./KitComposition";
 export { ShareActions } from "./ShareActions";
 export { ProductCustomizationOptions } from "./ProductCustomizationOptions";
 export { ProductPersonalizationRules } from "./ProductPersonalizationRules";
-export { ProductIntelligence } from "./ProductIntelligence";
 export { PackagingBadge } from "./PackagingBadge";
 export { PackagingModal } from "./PackagingModal";
 
