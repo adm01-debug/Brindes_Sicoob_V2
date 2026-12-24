@@ -1,139 +1,65 @@
-# 📊 Guia de Integração - Botão Export Excel
+# Guia de exportação Excel
 
-## ✅ Arquivos Já Criados
+> Reescreito em 24/12/2026 (FE-192). A versão anterior abria com uma seção
+> "Próximos Passos (Manual)" que mandava colar código em `src/pages/OrdersListPage.tsx`
+> e `src/pages/ClientList.tsx` — **nenhum dos dois existe** — e citava
+> `src/components/export/ExportExcelButton.tsx`, que **também não existe**. Seguindo o
+> guia, o leitor colava código incompatível ou refazia trabalho pronto. O que
+> valia (as funções de formatação e a assinatura de `exportToExcel`) continua
+> abaixo.
 
-1. ✅ `/src/utils/excelExport.ts` - Utilitário genérico
-2. ✅ `/src/components/export/ExportExcelButton.tsx` - Componente reutilizável
+## O que existe de fato
 
-## 🎯 Próximos Passos (Manual)
+`sx/utils/excelExport.ts`:
 
-### 1. QuotesListPage
+| Export | Para que serve |
+| --- | --- |
+| `exportToExcel<T>(config)` | Gera e baixa um arquivo a partir de `columns` + `data` |
+| `exportMultipleSheets<T>(…)` | Um arquivo com várias abas |
+| `formatCurrency(n)` | `R$ 1.234,56` |
+| `formatPercentage(n)` | Percentual em pt-BR |
+| `formatStatus(s)` | Rótulo legível de status |
 
-**Arquivo:** `src/pages/QuotesListPage.tsx`
+Tipo de configuração:
 
-**Adicionar imports (após linha 10):**
-```typescript
-import { ExportExcelButton } from "@/components/export/ExportExcelButton";
-import { formatCurrency, formatStatus } from "@/utils/excelExport";
+```ts
+exportToExcel({
+  filename: 'clientes',            // sem extensão
+  columns: [{ key: 'Nome', header: 'Nome', width: 30 }],
+  data: [{ Nome: 'ACME' }],
+});
 ```
 
-**Adicionar botão (após botão "Templates", antes de "Novo Orçamento"):**
-```tsx
-<ExportExcelButton
-  config={{
-    filename: 'orcamentos',
-    sheetName: 'Lista de Orçamentos',
-    columns: [
-      { key: 'quote_number', header: 'Número', width: 15 },
-      { key: 'client.name', header: 'Cliente', width: 30 },
-      { key: 'total', header: 'Valor Total', width: 15, format: (v) => formatCurrency(v || 0) },
-      { key: 'status', header: 'Status', width: 20, format: (v) => formatStatus(v) },
-      { key: 'valid_until', header: 'Válido Até', width: 15, format: (v) => v ? new Date(v).toLocaleDateString('pt-BR') : '' },
-      { key: 'created_at', header: 'Criado Em', width: 18, format: (v) => new Date(v).toLocaleDateString('pt-BR') },
-      { key: 'sales_rep.full_name', header: 'Vendedor', width: 25 }
-    ],
-    data: filteredQuotes
-  }}
-  variant="outline"
-/>
-```
+`key` é a propriedade da linha; `header` é o título na planilha. Se a linha já vier
+com chaves legíveis, `header` repete a chave (é o que `src/lib/crm/client-export.ts`
+faz).
 
-### 2. OrdersListPage
+## Telas que já exportam
 
-**Arquivo:** `src/pages/OrdersListPage.tsx`
+Não precisa mexer nestas — a exportação existe e passa no teste:
 
-**Adicionar imports:**
-```typescript
-import { ExportExcelButton } from "@/components/export/ExportExcelButton";
-import { formatCurrency, formatStatus } from "@/utils/excelExport";
-```
+| Tela | Botão | Observação |
+| --- | --- | --- |
+| `src/pages/ClientsPage.tsx:395` | "Exportar Excel" | Base filtrada **inteira**, não só a página; respeita busca e ordenação; recusa acima de 10.000 |
+| `src/pages/OrdersPage.tsx` | Excel e PDF | Usa `@/utils/orderExportUtils` |
+| `src/pages/QuotesListPage.tsx` | — | Importa o utilitário; confira no arquivo antes de duplicar |
 
-**Adicionar botão:**
-```tsx
-<ExportExcelButton
-  config={{
-    filename: 'pedidos',
-    sheetName: 'Lista de Pedidos',
-    columns: [
-      { key: 'order_number', header: 'Número', width: 15 },
-      { key: 'client.name', header: 'Cliente', width: 30 },
-      { key: 'total', header: 'Valor Total', width: 15, format: (v) => formatCurrency(v || 0) },
-      { key: 'status', header: 'Status', width: 20, format: (v) => formatStatus(v) },
-      { key: 'created_at', header: 'Criado Em', width: 18, format: (v) => new Date(v).toLocaleDateString('pt-BR') }
-    ],
-    data: filteredOrders
-  }}
-  variant="outline"
-/>
-```
+## Como adicionar numa tela nova
 
-### 3. ClientList
+1. A regra de negócio da exportação **não** mora na página. Como em
+   `src/lib/crm/client-export.ts`: as colunas e o mapeamento linha a linha ficam num
+   módulo testável, e a página só chama `exportToExcel` com o resultado.
+2. Se a planilha deve conter tudo o que o filtro alcança (e não só a página), busque
+   a lista completa **antes** de exportar — e recuse explicitamente acima de um
+   teto em vez de entregar arquivo parcial. Planilha que parece completa e não é
+   custa caro numa decisão comercial.
+3. Exportação que falha avisa o usuário (`toast.error`), não silencia.
+4. Escreva o teste do módulo de colunas, não da página: `tests/lib/client-export.test.ts`
+   é o modelo.
 
-**Arquivo:** `src/pages/ClientList.tsx`
+## O que este guia não faz
 
-**Adicionar imports:**
-```typescript
-import { ExportExcelButton } from "@/components/export/ExportExcelButton";
-```
-
-**Adicionar botão:**
-```tsx
-<ExportExcelButton
-  config={{
-    filename: 'clientes',
-    sheetName: 'Lista de Clientes',
-    columns: [
-      { key: 'name', header: 'Nome', width: 30 },
-      { key: 'email', header: 'Email', width: 30 },
-      { key: 'phone', header: 'Telefone', width: 15 },
-      { key: 'company', header: 'Empresa', width: 25 },
-      { key: 'segment', header: 'Segmento', width: 20 },
-      { key: 'rfm_segment', header: 'RFM', width: 15 }
-    ],
-    data: filteredClients
-  }}
-  variant="outline"
-/>
-```
-
-## 🎯 Benefícios
-
-- ✅ Exportação rápida em 1 clique
-- ✅ Formatação automática de moedas e datas
-- ✅ Componente reutilizável
-- ✅ Nomes de arquivo com timestamp
-- ✅ Feedback visual (toast)
-
-## 🔧 Uso Avançado
-
-### Múltiplas Abas
-
-```typescript
-import { exportMultipleSheets } from "@/utils/excelExport";
-
-exportMultipleSheets('relatorio-completo', [
-  {
-    sheetName: 'Orçamentos',
-    columns: quotesColumns,
-    data: quotes
-  },
-  {
-    sheetName: 'Pedidos',
-    columns: ordersColumns,
-    data: orders
-  }
-]);
-```
-
-### Formatação Customizada
-
-```typescript
-{
-  key: 'profit_margin',
-  header: 'Margem (%)',
-  format: (value, row) => {
-    const margin = (row.profit / row.revenue) * 100;
-    return `${margin.toFixed(1)}%`;
-  }
-}
-```
+Não lista "próximos passos" com código pronto para colar. Documento que diz o que
+**falta** envelhece no dia seguinte e, pior, esconde o que já **foi feito** — foi
+exatamente assim que a auditoria marcou a exportação de clientes como não
+implementada quando ela já estava pronta e testada.
