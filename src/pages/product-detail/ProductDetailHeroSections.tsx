@@ -8,6 +8,7 @@ import { GenderBadge } from "@/components/products/GenderBadge";
 import { ProductInfoBar } from "@/components/products/ProductInfoBar";
 import { PackagingBadge } from "@/components/products/PackagingBadge";
 import { ProductDimensions } from "@/components/products/ProductDimensions";
+import { TechnicalAnalysisRequest } from "@/components/products/TechnicalAnalysisRequest";
 import { QuickAddToQuote } from "@/components/products/QuickAddToQuote";
 import { BulkVariantWizard, type BulkVariantSelection } from "@/components/catalog/BulkVariantWizard";
 import { DynamicTrustBadges } from "@/components/common/SocialProof";
@@ -286,5 +287,6 @@ export function ProductSpecsCard({ product }: { product: Product }) {
       {product.materials.length > 0 && <div className="flex flex-wrap gap-1.5">{product.materials.map(material => <Badge key={material} variant="secondary" className="px-2.5 py-0.5 text-[11px] rounded-full">{material}</Badge>)}</div>}
       <ProductDimensions dimensions={product.dimensions} compact />
     </div>
+    <TechnicalAnalysisRequest product={product} />
   </div>;
 }
