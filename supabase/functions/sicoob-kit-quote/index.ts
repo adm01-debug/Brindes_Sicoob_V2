@@ -18,6 +18,32 @@ import {
   EXTERNAL_ACTIVE_PRODUCT_FILTER,
   EXTERNAL_PRODUCT_CORE_SELECT,
 } from '../_shared/external-product-contract.ts';
+import {
+  MENSAGEM_NAO_CABE,
+  conferirComposicao,
+  lerDimensoesCaixa,
+  lerItemFisico,
+  payloadConferencia,
+} from './physical.ts';
+
+/**
+ * SIC-090: colunas fisicas lidas junto do preco. Vao separadas do select base
+ * para nao mexer no contrato compartilhado; sao opcionais no catalogo e a
+ * ausencia apenas leva o orcamento para revisao tecnica.
+ */
+const COLUNAS_FISICAS = [
+  'width_cm',
+  'height_cm',
+  'length_cm',
+  'internal_width_cm',
+  'internal_height_cm',
+  'internal_length_cm',
+  'box_width_cm',
+  'box_height_cm',
+  'box_length_cm',
+  'box_volume_cm3',
+  'weight_g',
+].join(',');
 
 interface KitQuoteBody {
   kitName?: unknown;
@@ -204,7 +230,7 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
         body: {
           table: 'products',
           operation: 'select',
-          select: EXTERNAL_PRODUCT_CORE_SELECT,
+          select: `${EXTERNAL_PRODUCT_CORE_SELECT},${COLUNAS_FISICAS}`,
           filters: { id: productIds, ...EXTERNAL_ACTIVE_PRODUCT_FILTER },
           limit: productIds.length,
         },
@@ -227,6 +253,23 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
     const variantRecords = bridgeRecords<CatalogVariant>(variantBridge.data);
     const variantCount = bridgeCount(variantBridge.data);
     assertCompleteVariantCatalog(variantCount, variantRecords);
+
+    // SIC-090: a conferencia fisica acontece antes de gastar consulta de
+    // personalizacao. Kit que nao cabe na caixa nao gera orcamento — o preco
+    // seria aprovado para algo que a separacao nao consegue montar.
+    const produtosFisicos = new Map(productRecords.map((produto) => [produto.id, produto as unknown as Record<string, unknown>]));
+    const caixaFisica = lerDimensoesCaixa(produtosFisicos.get(lines.find((line) => line.kind === 'box')!.productId));
+    const itensFisicos = lines
+      .filter((line) => line.kind === 'item')
+      .map((line) => ({
+        quantidade: line.unitsPerKit * kitQuantity,
+        fisico: lerItemFisico(produtosFisicos.get(line.productId)),
+      }));
+    const conferencia = conferirComposicao(caixaFisica, itensFisicos);
+    if (conferencia.calculavel && !conferencia.cabe) {
+      return json(req, { error: MENSAGEM_NAO_CABE, ocupacaoPercent: conferencia.ocupacao_percent }, 400);
+    }
+    const payloadFisico = payloadConferencia(caixaFisica, itensFisicos);
 
     const checkedAt = new Date().toISOString();
     const verifiedLines = buildVerifiedKitLines(
@@ -281,7 +324,24 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
     const result = data && typeof data === 'object' ? data as Record<string, unknown> : {};
     if (typeof result.quote_id !== 'string') throw new Error('O banco não confirmou a criação do orçamento.');
 
+    // SIC-090: grava a conferencia já feita acima. Falhar aqui nao cancela o
+    // orcamento (ele existe e foi cobrado no catalogo); o registro fica em
+    // log e o orcamento nasce sem o carimbo, que e o sinal de pendencia.
+    const { error: erroFisico } = await adminClient.rpc('sicoob_registrar_conferencia_fisica_do_kit', {
+      p_quote_id: result.quote_id,
+      p_box: payloadFisico.box,
+      p_items: payloadFisico.items,
+    });
+    if (erroFisico) {
+      console.error('SIC-090: falha ao gravar conferência física', {
+        quoteId: result.quote_id,
+        mensagem: erroFisico.message,
+      });
+    }
+
     return json(req, {
+      ocupacaoPercent: conferencia.ocupacao_percent,
+      conferenciaFisica: conferencia.calculavel ? 'completo' : 'revisao_tecnica',
       quoteId: result.quote_id,
       quoteNumber: result.quote_number,
       total: result.total,
