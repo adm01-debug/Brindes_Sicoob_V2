@@ -1,0 +1,49 @@
+# QA-43 — job reutilizavel: falha de CI ou de rotina agendada vira issue.
+# Chamar sempre no fim, com `if: failure() || cancelled()`:
+#   notificar:
+#     needs: <jobs>
+#     if: failure() || cancelled()
+#     uses: ./.github/workflows/notificar-falha.yml
+#     with:
+#       motivo: <slug curto do que quebrou>
+#     secrets: inherit
+name: Notificar falha da rotina
+
+on:
+  workflow_call:
+    inputs:
+      motivo:
+        description: Slug curto do que quebrou (agrupa as falhas na mesma issue).
+        required: false
+        type: string
+        default: falha
+      workflow_nome:
+        description: Nome exibido na issue. Vazio usa o nome deste workflow chamador.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@49933ea528a0a0ae7d0dccb6c9d1f9d61b2f2c4b # v4.1.0
+        with:
+          node-version: '20'
+      - name: Abrir ou comentar a issue de rotina vermelha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_NAME: ${{ inputs.workflow_nome || github.workflow }}
+          MOTIVO: ${{ inputs.motivo }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: node scripts/ci/falha-rotina.mjs
