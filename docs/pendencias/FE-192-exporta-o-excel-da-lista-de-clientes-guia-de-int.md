@@ -47,6 +47,21 @@ grep -n 'ExportExcelButton' src/pages/QuotesListPage.tsx -> nenhum (a receita do
 (o limite de recusa existe no código, mas o caminho de erro não foi exercitado
 contra dados reais).
 
+## Guia reescrito — cada referência conferida
+
+`docs/EXCEL_INTEGRATION_GUIDE.md` citava, como se existissem:
+
+| Referência do guia antigo | Realidade |
+| --- | --- |
+| `src/components/export/ExportExcelButton.tsx` | **Não existe** — a pasta `src/components/export/` não existe |
+| `src/pages/OrdersListPage.tsx` | **Não existe** |
+| `src/pages/ClientList.tsx` | **Não existe** |
+
+Conferência feita arquivo por arquivo do guia novo (7 caminhos + 5 exportações +
+o `:395` do botão): **todos batem**. O guia agora documenta o estado real e a
+convenção (regra de exportação em módulo testável, não na página), sem receita
+de colagem.
+
 ## Estado final
 
 - PRONTO

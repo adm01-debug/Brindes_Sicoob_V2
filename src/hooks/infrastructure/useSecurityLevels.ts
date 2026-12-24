@@ -56,27 +56,42 @@ export interface LoginRow {
 
 interface DetectionSummary {
   mitigated: number;
+  /** Detecções que não viraram mitigação — exclui as requisições legítimas (`ok`). */
+  unmitigated: number;
   detectedIps: number;
   blockedIps: Set<string>;
   lastDetectionAt: string | null;
+}
+
+/**
+ * Requisições legítimas também são logadas (`blocked: false`, `detection_reason: 'ok'`)
+ * para o rate-limit saber quantas o IP fez. Elas não são detecção: contá-las como
+ * "não mitigada" fazia todo tráfego normal aparecer como incidente em aberto.
+ */
+export function ehDeteccao(row: BotRow): boolean {
+  return row.blocked === true || row.detection_reason !== 'ok';
 }
 
 function summarizeDetections(rows: BotRow[]): DetectionSummary {
   const detectedIps = new Set<string>();
   const blockedIps = new Set<string>();
   let mitigated = 0;
+  let unmitigated = 0;
   let lastDetectionAt: string | null = null;
 
   for (const row of rows) {
+    if (!ehDeteccao(row)) continue;
     if (row.ip_address) detectedIps.add(row.ip_address);
     if (row.blocked === true) {
       mitigated += 1;
       if (row.ip_address) blockedIps.add(row.ip_address);
+    } else {
+      unmitigated += 1;
     }
     if (!lastDetectionAt || row.created_at > lastDetectionAt) lastDetectionAt = row.created_at;
   }
 
-  return { mitigated, detectedIps: detectedIps.size, blockedIps, lastDetectionAt };
+  return { mitigated, unmitigated, detectedIps: detectedIps.size, blockedIps, lastDetectionAt };
 }
 
 function summarizeFailures(rows: LoginRow[]): { failures: number; byIp: Map<string, number> } {

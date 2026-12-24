@@ -595,7 +595,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 589 | FE-180 | P3 | RESOLVIDO | Decisão tomada: flags novas com fonte remota; legado documentado |
 | 590 | FE-182 | P3 | ORFA | Criptografia de PII no cliente órfã (e com segredo público) |
 | 591 | FE-190 | P3 | BLOQUEADA_EXTERNA | Navegador Dropbox depende de token, só lista e não está no menu |
-| 592 | FE-192 | P3 | NAO_INICIADA | Exportação Excel da lista de clientes (guia de integração não executado) |
+| 592 | FE-192 | P3 | PRONTO | Exportação Excel da lista de clientes (guia de integração não executado) |
 | 593 | FE-193 | P3 | ORFA | Utilitários de infraestrutura planejados sem uso |
 | 594 | FE-194 | P3 | ORFA | Cadastro de ramos e segmentos de atividade sem tela |
 | 595 | FE-195 | P3 | PARCIAL | Bloqueio geográfico por país gravado como cidade ("provisório") |

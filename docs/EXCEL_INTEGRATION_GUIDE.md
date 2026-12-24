@@ -10,7 +10,7 @@
 
 ## O que existe de fato
 
-`sx/utils/excelExport.ts`:
+`src/utils/excelExport.ts`:
 
 | Export | Para que serve |
 | --- | --- |
