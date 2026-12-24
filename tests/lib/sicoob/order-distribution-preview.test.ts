@@ -3,6 +3,8 @@ import {
   distributionTemplateRows,
   parseDistributionCsv,
   previewDistributionImport,
+  previewToDestinations,
+  rowsToDestinationPayload,
   type DistributionPreviewBalance,
   type DistributionPreviewPa,
 } from "@/lib/sicoob/orderDistribution";
@@ -119,5 +121,58 @@ describe("SIC-132 - previsão da importação de distribuição", () => {
   it("modelo de pedido vazio não inventa produto", () => {
     const [, exemplo] = distributionTemplateRows([]);
     expect(exemplo?.[1]).toContain("Nome exato");
+  });
+});
+
+function preverCSV(csv: string) {
+  return previewDistributionImport({
+    parsed: parseDistributionCsv(csv, ITENS),
+    pas: PAS,
+    balance: SALDO,
+    agora: new Date("2026-12-24T12:00:00Z"),
+  });
+}
+
+describe("previewToDestinations", () => {
+  it("linha com PA inexistente não vira destino", () => {
+    const resultado = preverCSV(["PA001;Caneta Sicoob;10;2027-01-10;", "PA999;Caneta Sicoob;10;2027-01-10;"].join("\n"));
+    const destinos = previewToDestinations(resultado);
+    expect(destinos).toHaveLength(1);
+    expect(destinos[0]).toMatchObject({ pa_id: "pa-1", quantity: 10 });
+  });
+
+  it("campos opcionais ausentes viram string vazia", () => {
+    const [destino] = previewToDestinations(preverCSV("PA001;Caneta Sicoob;10;;"));
+    expect(destino.required_date).toBe("");
+    expect(destino.restrictions).toBe("");
+  });
+});
+
+describe("rowsToDestinationPayload", () => {
+  const base = { key: "k1", order_item_id: "item-1", pa_id: "pa-1", quantity: 10, required_date: "2027-01-10", restrictions: "  manhã  " };
+
+  it("não envia rascunho abandonado", () => {
+    const linhas = [
+      base,
+      { ...base, key: "k2", pa_id: "" },
+      { ...base, key: "k3", order_item_id: "" },
+      { ...base, key: "k4", pa_id: "pa-2", quantity: 0 },
+    ];
+    expect(rowsToDestinationPayload(linhas, PAS)).toHaveLength(1);
+  });
+
+  it("congela o endereço do PA e limpa espaços da restrição", () => {
+    const [destino] = rowsToDestinationPayload([base], [
+      { id: "pa-1", codigo: "PA001", nome: "Agência Centro", endereco: "Rua 1", cidade: "Fortaleza", uf: "CE" },
+    ]);
+    expect(destino.destination_name).toBe("Agência Centro");
+    expect(destino.address_snapshot).toEqual({ codigo: "PA001", endereco: "Rua 1", cidade: "Fortaleza", uf: "CE" });
+    expect(destino.restrictions).toBe("manhã");
+  });
+
+  it("PA fora da lista mantém a linha com nome de fallback", () => {
+    const [destino] = rowsToDestinationPayload([base], []);
+    expect(destino.destination_name).toBe("Destino sem nome");
+    expect(destino.address_snapshot).toEqual({});
   });
 });
