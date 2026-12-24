@@ -29,6 +29,7 @@
  */
 
 import { getOrCreateRequestId, REQUEST_ID_HEADER } from "./request-id.ts";
+import { deveReportar, dsnDoAmbiente, reportarErro } from "./sentry-reporter.ts";
 
 export type LogLevel = "debug" | "info" | "warn" | "error";
 
@@ -78,7 +79,6 @@ function emit(
 ): void {
   const line: Record<string, unknown> = {
     ts: new Date().toISOString(),
-    level,
     fn,
     request_id: requestId,
     event,
@@ -100,6 +100,17 @@ function emit(
       break;
     default:
       console.log(out);
+  }
+  // EDG-44: a mesma linha de erro vai para o Sentry, quando configurado.
+  // Sem espera (`void`): observabilidade nunca atrasa nem derruba a resposta.
+  if (deveReportar(level)) {
+    void reportarErro(dsnDoAmbiente(), {
+      fn,
+      request_id: requestId,
+      event,
+      fields,
+      ts: new Date().toISOString(),
+    });
   }
 }
 

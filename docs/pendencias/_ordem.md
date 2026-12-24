@@ -531,7 +531,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 525 | DB-36 | P3 | PRONTO | Colaboração no Magic Up (comentários, reações, links públicos) |
 | 526 | DB-37 | P3 | RESOLVIDO | Expurgo do cache de insights de IA |
 | 527 | DB-38 | P3 | PARCIAL | Monitoramento de entrega de webhooks com alerta |
-| 528 | DB-39 | P3 | NAO_INICIADA | Blog e portfólio (CMS) sem tela |
+| 528 | DB-39 | P3 | PRONTO | Blog e portfólio (CMS) sem tela |
 | 529 | DB-42 | P3 | BLOQUEADA_EXTERNA | Decisões de arquitetura pendentes sobre objetos de schema |
 | 530 | DOC-09 | P3 | PARCIAL | Deep linking do catálogo não inclui o modo de visualização |
 | 531 | DOC-10 | P3 | DOC_DIVERGENTE | Divergências descritivas do README |
