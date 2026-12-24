@@ -1,7 +1,7 @@
 /**
  * Entrada e estados da tela /admin/validade-precos:
- * - o editor de validade do produto leva o dev à tela de todos os overrides;
- * - admin sem papel dev não vê o link (a rota é DevRoute);
+ * - o editor de validade do produto leva o admin (supervisor ou acima, como a
+ *   AdminRoute) à tela de todos os overrides, com ou sem papel dev;
  * - a tela mostra erro com "Tentar novamente" quando a consulta falha.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -42,16 +42,18 @@ describe('entrada para /admin/validade-precos', () => {
     refetch.mockReset();
   });
 
-  it('dev vê o link para a lista de produtos customizados', () => {
+  it('admin vê o link para a lista de produtos customizados', () => {
     openEditor();
     const link = screen.getByRole('link', { name: /ver todos os produtos com validade customizada/i });
     expect(link.getAttribute('href')).toBe('/admin/validade-precos');
   });
 
-  it('admin sem papel dev não vê o link', () => {
+  it('admin sem papel dev também vê o link (a rota é AdminRoute)', () => {
     auth.isDev = false;
     openEditor();
-    expect(screen.queryByRole('link', { name: /ver todos os produtos/i })).toBeNull();
+    expect(screen.getByRole('link', { name: /ver todos os produtos/i }).getAttribute('href')).toBe(
+      '/admin/validade-precos',
+    );
   });
 
   it('tela mostra erro e permite tentar de novo', () => {
