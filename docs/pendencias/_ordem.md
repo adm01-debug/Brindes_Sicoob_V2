@@ -339,13 +339,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 333 | PLA-T051 | P2 | PARCIAL | Convites institucionais (homologação) |
 | 334 | PLA-T052 | P2 | PARCIAL | Alçada de verba de PA já tem tela com trilha e aprovação; falta unificar com as demais alçadas |
 | 335 | PLA-T053 | P3 | PARCIAL | Exclusão de delegado expirado e delegações sobrepostas já implementadas; falta o ensaio formal |
-| 336 | PLA-T054 | P2 | NAO_INICIADA | Propostas institucionais comparáveis |
-| 337 | PLA-T055 | P2 | NAO_INICIADA | Escolha e fornecedor único |
+| 336 | PLA-T054 | P2 | PRONTO | Propostas institucionais comparáveis |
+| 337 | PLA-T055 | P2 | PRONTO | Escolha e fornecedor único |
 | 338 | PLA-T057 | P2 | NAO_INICIADA | Homologar governança entre cooperativas |
 | 339 | PLA-T059 | P2 | PARCIAL | Normalizar produto, preço, estoque e validade |
 | 340 | PLA-T060 | P2 | PARCIAL | Homologar descoberta e seleção na loja |
-| 341 | PLA-T063 | P2 | NAO_INICIADA | Modelar embalagem e capacidade física |
-| 342 | PLA-T064 | P2 | NAO_INICIADA | Validar embalagem no servidor |
+| 341 | PLA-T063 | P2 | PRONTO | Modelar embalagem e capacidade física |
+| 342 | PLA-T064 | P2 | PRONTO | Validar embalagem no servidor |
 | 343 | PLA-T065 | P2 | PARCIAL | Previsão e prazo de reposição |
 | 344 | PLA-T066 | P2 | PARCIAL | Cotação e publicação de kit |
 | 345 | PLA-T069 | P2 | PARCIAL | Diferenças comerciais da recompra (homologação) |
@@ -382,7 +382,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 376 | PLB-25 | P2 | PARCIAL | Rastreio com eventos e previsão por destino |
 | 377 | PLB-26 | P2 | PARCIAL | Estado "parcialmente entregue" e itens em estágios diferentes |
 | 378 | PLB-28 | P2 | PARCIAL | Solicitação institucional distinta do construtor do vendedor |
-| 379 | PLB-30 | P2 | NAO_INICIADA | Cotações externas, fornecedor único e comparação exigida na decisão |
+| 379 | PLB-30 | P2 | PRONTO | Cotações externas, fornecedor único e comparação exigida na decisão |
 | 380 | PLB-31 | P2 | PRONTO | PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificaçã |
 | 381 | PLB-34 | P3 | RESOLVIDO | PLB-34 — verba inventada e selo falso já foram removidos (confirmado) |
 | 382 | PLB-35 | P2 | PARCIAL | Fila de aprovações orientada à decisão e devolução para correção |
@@ -424,7 +424,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 418 | PLC-51 | P2 | ORFA | Views de auditoria sem painel (`sicoob_budget_audit`, `v_full_scope_grants`) |
 | 419 | PLC-55 | P2 | PRONTO | Decisões pendentes e backlog sem dono, prazo ou rastreio |
 | 420 | PLC-56 | P2 | PARCIAL | Documentação legada contradiz o estado real |
-| 421 | PLC-57 | P2 | NAO_INICIADA | Capacidade física da embalagem do kit não validada |
+| 421 | PLC-57 | P2 | PRONTO | Capacidade física da embalagem do kit não validada |
 | 422 | PLC-58 | P2 | PARCIAL | Previsão de estoque do kit sem níveis de confiança (buffer fixo de 3 dias) |
 | 423 | PLC-60 | P2 | PRONTO | Cotações institucionais (2–3 propostas de fornecedores) e exceção de fornecedor  |
 | 424 | PLC-61 | P2 | PRONTO | Importação assistida da distribuição (destinos e quantidades por planilha) |
@@ -473,7 +473,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 467 | SIC-052 | P2 | PARCIAL | Preservação de IDs de itens: resolvida para itens, com resíduos |
 | 468 | SIC-062 | P2 | PARCIAL | Alçada superior ("Diretoria") sem papel próprio e com regra divergente |
 | 469 | SIC-063 | P2 | RESOLVIDO | SIC-063 — Delegação de aprovação acessível ao gestor/comprador da Singular pela UI |
-| 470 | SIC-064 | P2 | NAO_INICIADA | Propostas institucionais comparáveis e escolha de fornecedor |
+| 470 | SIC-064 | P2 | PRONTO | Propostas institucionais comparáveis e escolha de fornecedor |
 | 471 | SIC-070 | P2 | PARCIAL | Arte ligada ao pedido, não ao item, sem invalidação por mudança comercial |
 | 472 | SIC-073 | P2 | PARCIAL | Biblioteca institucional de marca por cooperativa |
 | 473 | SIC-074 | P2 | BLOQUEADA_EXTERNA | Aceite formal de marca e ativos Sicoob |
