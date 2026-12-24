@@ -35,7 +35,7 @@ export function ClientPicker({ value, onChange }: ClientPickerProps) {
       <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="space-y-1">
           <Label>Nome</Label>
-          <Input value={value.client_name ?? ""} onChange={set("client_name")} />
+          <Input data-testid="quote-client-name" value={value.client_name ?? ""} onChange={set("client_name")} />
         </div>
         <div className="space-y-1">
           <Label>Empresa</Label>

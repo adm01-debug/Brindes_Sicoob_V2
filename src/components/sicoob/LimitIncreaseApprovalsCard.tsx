@@ -74,7 +74,7 @@ function LimitIncreaseRow({
       <TableCell className="max-w-[220px] truncate text-sm" title={request.reason ?? undefined}>
         {request.reason}
       </TableCell>
-      <TableCell className="text-right">
+      <TableCell className="sticky right-0 bg-card px-2 text-right">
         <div className="flex justify-end gap-2">
           <Button
             variant="outline"
@@ -157,7 +157,7 @@ function LimitIncreaseList({
             <TableHead>Limite atual</TableHead>
             <TableHead>Limite pedido</TableHead>
             <TableHead>Motivo</TableHead>
-            <TableHead className="text-right">Ações</TableHead>
+            <TableHead className="sticky right-0 bg-card bg-gradient-to-r from-muted/50 to-muted/50 px-2 text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

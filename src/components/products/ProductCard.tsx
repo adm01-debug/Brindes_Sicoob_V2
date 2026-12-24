@@ -29,6 +29,7 @@ import { SharePreviewDialog } from "./share/SharePreviewDialog";
 import { ProductCardImage } from "./ProductCardImage";
 import { ProductCardActions } from "./ProductCardActions";
 import { PriceFreshnessBadge } from "./PriceFreshnessBadge";
+import { LimitedStockBadge } from "@/components/ui/UrgencyBadge";
 import { QuickAddToQuote } from "./QuickAddToQuote";
 
 export interface ProductCardProps {
@@ -226,7 +227,8 @@ function ProductPriceStock({ product, filter }: { product: Product; filter?: Act
   return <div className="flex items-end justify-between pt-0.5 sm:pt-1"><div><p className="text-[10px] sm:text-xs text-muted-foreground mb-0.5">A partir de</p>
     <span className="text-base sm:text-xl font-display font-bold text-foreground inline-flex items-center gap-1.5">{formatPrice(product.price)}<PriceFreshnessBadge priceUpdatedAt={product.priceUpdatedAt} thresholdDays={product.priceFreshnessThresholdDays} variant="icon-only" /></span></div>
     <div className="flex flex-col items-end gap-0.5 sm:gap-1"><span className={cn("stock-indicator text-[10px] sm:text-xs", stockStatusColor(status))}><Package className="h-2.5 w-2.5 sm:h-3 sm:w-3" /><span className="hidden sm:inline">{stockStatusLabel(status)}</span><span className="sm:hidden">{mobileStockLabel(status)}</span></span>
-      <span className="text-[10px] sm:text-xs text-muted-foreground">{stock.toLocaleString('pt-BR')} un.</span></div></div>;
+      <span className="text-[10px] sm:text-xs text-muted-foreground">{stock.toLocaleString('pt-BR')} un.</span>
+      <LimitedStockBadge stock={stock} className="mt-0.5" /></div></div>;
 }
 
 function ProductMaterials({ materials }: { materials: Product["materials"] }) {
