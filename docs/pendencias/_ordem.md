@@ -518,7 +518,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 512 | DB-11 | P3 | PRONTO | Assinatura digitalizada do vendedor nos PDFs |
 | 513 | DB-12 | P3 | PARCIAL | Evidência de aprovação pública: verificação e rotação de chave sem uso |
 | 514 | DB-14 | P3 | ORFA | Enums de status de pedido sem coluna |
-| 515 | DB-17 | P3 | NAO_INICIADA | Alertas de gestor por Slack/e-mail |
+| 515 | DB-17 | P3 | PRONTO | Alertas de gestor por Slack/e-mail |
 | 516 | DB-18 | P3 | ORFA | Templates de mockup, mídia de componente e buckets de arte planejados |
 | 517 | DB-20 | P3 | RESOLVIDO | DB-20 — relatório de performance Sicoob agora roda EXPLAIN real por papel |
 | 518 | DB-21 | P3 | ORFA | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
