@@ -31,6 +31,7 @@ import { QuoteAccessLogCard } from "@/components/quotes/QuoteAccessLogCard";
 import { QuoteApprovalLinkCard } from "@/components/quotes/QuoteApprovalLinkCard";
 import { QuoteVersionHistory } from "@/components/quotes/QuoteVersionHistory";
 import { QuoteApprovalNotes } from "@/components/quotes/QuoteApprovalNotes";
+import { KitPhysicalReviewBanner } from "@/components/quotes/KitPhysicalReviewBanner";
 import { QuoteDiscountApprovalActions, useCanRespondDiscountApproval } from "@/components/quotes/QuoteDiscountApprovalActions";
 import { QuoteNextActionBanner } from "@/components/quotes/QuoteNextActionBanner";
 import { TagManager } from "@/components/quotes/TagManager";
@@ -150,7 +151,7 @@ function DiscountApprovalBanner({ quote, approval, onResponded, readFailed }: { 
 
 function QuoteApprovalSection({ state, quote, quoteId, approval, approvalReadFailed }: { state: QuoteViewState; quote: Quote; quoteId: string; approval: DiscountApprovalRequest | null; approvalReadFailed?: boolean }) {
   const [convertOpen, setConvertOpen] = useState(false);
-  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action, () => setConvertOpen(true))} /><QuoteConvertToOrder quoteId={quoteId} status={quote.status} hideTrigger open={convertOpen} onOpenChange={setConvertOpen} onConverted={() => refreshQuote(state, quoteId)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><QuoteSingularRequestButton quoteId={quoteId} status={quote.status} paId={quote.pa_id} onRequested={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} onResponded={() => refreshQuote(state, quoteId)} readFailed={approvalReadFailed} /></>;
+  return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action, () => setConvertOpen(true))} /><QuoteConvertToOrder quoteId={quoteId} status={quote.status} hideTrigger open={convertOpen} onOpenChange={setConvertOpen} onConverted={() => refreshQuote(state, quoteId)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><QuoteSingularRequestButton quoteId={quoteId} status={quote.status} paId={quote.pa_id} onRequested={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} onResponded={() => refreshQuote(state, quoteId)} readFailed={approvalReadFailed} /><KitPhysicalReviewBanner quote={quote} /></>;
 }
 
 function CommercialTerm({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
