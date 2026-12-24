@@ -62,11 +62,11 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `SUPABASE_SERVICE_ROLE_KEY` | várias (client admin) | Supabase (automático) |
 | `SUPABASE_ANON_KEY` | várias | Supabase (automático) |
 | `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` | build do frontend | GitHub secret + `.env.production` |
-| `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_KEY` | `categories-api`, `external-db-inspect` (catálogo externo) | **preencher** |
-| `EXTERNAL_CRM_URL` / `EXTERNAL_CRM_ANON_KEY` / `EXTERNAL_CRM_SERVICE_ROLE_KEY` (aliases aceitos: `CRM_SUPABASE_URL` / `CRM_SUPABASE_ANON_KEY` / `CRM_SUPABASE_SERVICE_KEY`) | `crm-db-bridge`, `expert-chat` | **preencher** |
-| `CNPJA_API_KEY` | `cnpj-lookup` | **preencher** |
-| `DROPBOX_ACCESS_TOKEN` | `dropbox-list` | **preencher** |
-| `ELEVENLABS_API_KEY` | `elevenlabs-scribe-token`, `elevenlabs-tts` | **preencher** |
+| `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_KEY` | `categories-api`, `external-db-inspect` (catálogo externo) | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `EXTERNAL_CRM_URL` / `EXTERNAL_CRM_ANON_KEY` / `EXTERNAL_CRM_SERVICE_ROLE_KEY` (aliases aceitos: `CRM_SUPABASE_URL` / `CRM_SUPABASE_ANON_KEY` / `CRM_SUPABASE_SERVICE_KEY`) | `crm-db-bridge`, `expert-chat` | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `CNPJA_API_KEY` | `cnpj-lookup` | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `DROPBOX_ACCESS_TOKEN` | `dropbox-list` | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `ELEVENLABS_API_KEY` | `elevenlabs-scribe-token`, `elevenlabs-tts` | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `SCHEDULED_REPORT_FROM` | `send-scheduled-reports`, `process-scheduled-reports`; remetente dos relatórios no formato `Nome <email>` com domínio verificado no Resend. Quando ausente o código usa `Promo Gifts <noreply@promogifts.com.br>` | **configurar nas Edge Functions antes de publicar** |
 | `RESEND_API_KEY` | e-mail da fila de aprovações Sicoob e relatórios | **configuração remota ainda não verificada** |
 | `NOTIFICATION_FROM_EMAIL` | endereço remetente do Resend na fila de aprovações; somente email, sem nome de exibição | **configuração remota ainda não verificada** |
@@ -77,23 +77,23 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `VAPID_SUBJECT` | `send-notification`, `process-queue`; contato exigido pelo RFC 8292 (`mailto:` ou URL). Quando ausente o codigo envia `mailto:suporte@sicoob.com.br` | **configurar nas Edge Functions antes de publicar** |
 | `INTERNAL_FUNCTION_SECRET` | `send-notification`, `process-batch-export`, `monthly-health-report` e `connections-auto-test`; autentica chamadas de cron/Edge antes de criar cliente service role | **configurar nas Edge Functions antes de publicar** |
 | `WEBHOOK_DISPATCHER_SECRET` | `webhook-dispatcher`; segredo interno dedicado para disparos operacionais e retries | **configurar na Edge Function e no Vault antes de publicar a migration** |
-| `VIRUSTOTAL_API_KEY` | scan de upload | **preencher** |
+| `VIRUSTOTAL_API_KEY` | scan de upload | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — fine-grained PAT com Contents e Pull requests (read & write); `github-fix-config` prefere o `GITHUB_TOKEN` de `/admin/conexoes`** |
-| `LOVABLE_API_KEY` | integração Lovable | **preencher** |
-| `N8N_PRODUCT_WEBHOOK_SECRET` | integração n8n | **preencher** |
+| `LOVABLE_API_KEY` | integração Lovable | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `N8N_PRODUCT_WEBHOOK_SECRET` | integração n8n | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `BI_SHARE_SECRET` | `bi-share-dossier` | **⛔ preencher ANTES do deploy** — sem este secret a função retorna 503 para todas as requisições. Deve ser gerado com pelo menos 32 bytes aleatórios (`openssl rand -base64 32`). Não reutilizar `SUPABASE_SERVICE_ROLE_KEY`: a separação é intencional (evita que tokens HMAC públicos compartilhem a chave administrativa). Links assinados antes do provisionamento (enquanto o fallback estava ativo) deixam de ser válidos — reemitir se necessário. |
 | `WEBHOOK_HMAC_SECRET` | validação de assinatura de webhook | **preencher** (usado também em `ci.yml`) |
 | `E2E_CLEANUP_TOKEN` | `e2e-cleanup` | **GitHub secret — pendente (etapa 03)** |
-| `E2E_CLEANUP_ALLOWED_EMAILS` / `E2E_CLEANUP_RATE_LIMIT_MAX` / `E2E_CLEANUP_RATE_LIMIT_WINDOW_SECONDS` | `e2e-cleanup` (guarda-corpo) | **preencher** |
-| `TEST_USER_EMAIL` / `TEST_USER_PASSWORD` / `TEST_ADMIN_JWT` | testes internos | **preencher** |
-| `SICOOB_TEST_EMAIL_CENTRAL` / `_GESTOR` / `_PA` / `_SINGULAR` / `SICOOB_TEST_USER_PASSWORD` | simulação de papéis Sicoob em CI | **preencher** |
-| `PUBLIC_APP_URL` | geração de links públicos | **preencher** |
-| `VITE_CRM_BRIDGE_URL` / `VITE_EXTERNAL_DB_URL` | build (aponta para bridges) | **preencher** |
-| `SICOOB_TEST_EMAIL_GESTOR` / `SICOOB_TEST_EMAIL_PA` / `SICOOB_TEST_EMAIL_SINGULAR` | `sicoob-seed`; e-mails das personas de simulação Sicoob (mesmo papel de `SICOOB_TEST_EMAIL_*` acima) | **preencher** |
+| `E2E_CLEANUP_ALLOWED_EMAILS` / `E2E_CLEANUP_RATE_LIMIT_MAX` / `E2E_CLEANUP_RATE_LIMIT_WINDOW_SECONDS` | `e2e-cleanup` (guarda-corpo) | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `TEST_USER_EMAIL` / `TEST_USER_PASSWORD` / `TEST_ADMIN_JWT` | testes internos | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `SICOOB_TEST_EMAIL_CENTRAL` / `_GESTOR` / `_PA` / `_SINGULAR` / `SICOOB_TEST_USER_PASSWORD` | simulação de papéis Sicoob em CI | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `PUBLIC_APP_URL` | `send-transactional-email` (link do e-mail), `detect-new-device` (`/seguranca`), `_shared/approval-delivery.ts` (link da fila do aprovador). **Sem fallback**: `new URL(path, '')` lança e a entrega sai `retry` com `app_url_not_configured` | **Edge Functions — obrigatório em produção**; deve ser a URL pública HTTPS do front, sem usuário/senha embutidos |
+| `VITE_CRM_BRIDGE_URL` / `VITE_EXTERNAL_DB_URL` | build (aponta para bridges) | **build — vem do `.env.production` / secret de CI**, não da Edge Function |
+| `SICOOB_TEST_EMAIL_GESTOR` / `SICOOB_TEST_EMAIL_PA` / `SICOOB_TEST_EMAIL_SINGULAR` | `sicoob-seed`; e-mails das personas de simulação Sicoob (mesmo papel de `SICOOB_TEST_EMAIL_*` acima) | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
 | `SICOOB_QA_USER_PASSWORD` | `sicoob-seed-qa`; senha das personas criadas no ambiente de QA | **preencher — só no ambiente de QA** |
-| `SICOOB_MONTHLY_REPORT_RECIPIENTS` | `monthly-health-report`; lista de destinatários separada por vírgula | **preencher** |
-| `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest`; scanner de anexos do portal Sicoob (endpoint e credencial) | **preencher** |
-| `GITHUB_FIX_REPO` | `github-fix-config`; repositório alvo do conserto automático (`owner/repo`), não é segredo, mas precisa existir por ambiente | **preencher** |
+| `SICOOB_MONTHLY_REPORT_RECIPIENTS` | `monthly-health-report`; lista de destinatários separada por vírgula | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest`; scanner de anexos do portal Sicoob (endpoint e credencial) | ⚠️ **NÃO VERIFICADO** — exige valor/leitura no dashboard; nenhuma credencial de Supabase nesta máquina. Ver a nota do fim da tabela. |
+| `GITHUB_FIX_REPO` | `github-fix-config`; repositório alvo do conserto automático (`owner/repo`). **Tem padrão no código**: `supabase/functions/github-fix-config/index.ts:13` — `REPO_PADRAO = 'adm01-debug/Brindes_Sicoob_V2'`, usado quando o secret e a credencial do Vault estão ausentes | Variável de ambiente — opcional, casa com o padrão em produção |
 | `TEST_USER_JWT` | testes de `external-db-bridge` (`lightweightSelect.e2e.test.ts`, `performance.test.ts`); JWT de usuário comum para medir latência por papel | **GitHub secret — só em teste** |
 | `ALLOW_HTTP_FETCH` | flag de dev (permite fetch não-HTTPS) | **confirmar que é `false`/ausente em produção** |
 | `LOG_CREDENTIAL_RESOLUTION` / `LOG_CRM_BRIDGE_VERBOSE` | flags de debug | **confirmar desligadas em produção** |
