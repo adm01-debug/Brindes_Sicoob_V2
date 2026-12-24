@@ -32,6 +32,7 @@ import { useCatalogDisplay, type ViewMode, type SortOption } from "./catalog/use
 import { useCatalogFilters } from "./catalog/useCatalogFilters";
 import { useCatalogPagination, ITEMS_PER_PAGE } from "./catalog/useCatalogPagination";
 import { useCatalogSearchState } from "./catalog/useCatalogSearchState";
+import { aplicarCuradoria, useCuradoriaCooperativa } from "@/hooks/sicoob/useCatalogoCooperativa";
 import { useCatalogSelectionState } from "./catalog/useCatalogSelectionState";
 import { useCatalogStats } from "./catalog/useCatalogStats";
 import { defaultFilters } from "@/components/filters/FilterPanel";
@@ -177,10 +178,18 @@ export function useCatalogState() {
     refetch: refetchCatalog,
   } = useProductsCatalog(catalogSearchOptions(debouncedServerSearch));
 
-  const realProducts = useMemo(() => {
+  const produtosDoCatalogo = useMemo(() => {
     if (!catalogData?.pages) return [] as Product[];
     return catalogData.pages.flatMap(page => page.products);
   }, [catalogData]);
+
+  // SIC-030: curadoria e preço contratado da cooperativa do usuário. Sem linha
+  // cadastrada, o catálogo fica exatamente como antes (preço de tabela).
+  const { data: curadoriaDaCooperativa } = useCuradoriaCooperativa(cooperativaId);
+  const realProducts = useMemo(
+    () => aplicarCuradoria(produtosDoCatalogo, curadoriaDaCooperativa ?? []),
+    [produtosDoCatalogo, curadoriaDaCooperativa],
+  );
 
   const totalEstimate = nullableNumber(catalogData?.pages?.[0]?.totalEstimate);
 
