@@ -1,7 +1,20 @@
 # ADR 009: Padrão "Expand & Contract" para Migrações de Banco de Dados
 
 ## Status
-Proposta
+Aceita (24/12/2026 — DOC-45)
+
+**Como a regra é imposta:** `scripts/check-migration-safety.mjs`, regra
+`rename-sem-expand`. Toda migration nova com `RENAME COLUMN` ou `RENAME TO` em
+tabela que já existe reprova o build, a menos que traga
+`-- migration-safety-allow: <razão>`. A allowlist existe para o caso de contrato
+legítimo (fase 3 de uma migração expand & contract em andamento), e o revisor
+confere se a fase 1 e a 2 já estão em `main` antes de aceitar.
+
+O que **não** é automatizado e continua sendo disciplina de revisão: a fase 1
+(coluna nova + trigger de sincronismo) é voluntária — nenhum gate sabe se o
+deploy da aplicação está lendo a coluna nova quando a antiga sai. Use o
+comentário `-- ADR: docs/adr/0009-expand-contract-migrations.md` na migration de
+contrato para deixar o rastro.
 
 ## Contexto
 Mudanças destrutivas no banco de dados (renomear colunas, remover tabelas, mudar tipos) frequentemente causam downtime ou quebra de código se o deploy da aplicação não estiver perfeitamente sincronizado com a migração do banco. Em ambientes de deploy contínuo (CD), precisamos garantir que a aplicação possa rodar simultaneamente com a versão antiga e a nova do schema.
