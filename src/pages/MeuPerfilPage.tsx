@@ -39,6 +39,31 @@ function validateAvatarFile(file: File): string | null {
   return null;
 }
 
+/**
+ * DB-11: remove a URL da coluna indicada em `profiles`. Fica num hook para
+ * nao duplicar a mesma mutacao entre foto e assinatura.
+ */
+function useClearProfileField(
+  userId: string | undefined,
+  column: "avatar_url" | "signature_url",
+  messages: { success: string; failure: string },
+  onCleared: (url: null) => void,
+) {
+  return useMutation({
+    mutationFn: async () => {
+      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
+      const payload = { [column]: null } as never;
+      const { error } = await supabase.from("profiles").update(payload).eq("user_id", userId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      onCleared(null);
+      toast.success(messages.success);
+    },
+    onError: (error: Error) => toast.error(error.message || messages.failure),
+  });
+}
+
 interface AvatarSectionProps {
   userId: string | undefined;
   avatarUrl: string | null;
@@ -75,18 +100,12 @@ function AvatarSection({ userId, avatarUrl, displayName, onSaved }: AvatarSectio
     onError: (error: Error) => toast.error(error.message || "Falha ao enviar a foto."),
   });
 
-  const remove = useMutation({
-    mutationFn: async () => {
-      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
-      const { error } = await supabase.from("profiles").update({ avatar_url: null }).eq("user_id", userId);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      onSaved(null);
-      toast.success("Foto removida.");
-    },
-    onError: (error: Error) => toast.error(error.message || "Falha ao remover a foto."),
-  });
+  const remove = useClearProfileField(
+    userId,
+    "avatar_url",
+    { success: "Foto removida.", failure: "Falha ao remover a foto." },
+    onSaved,
+  );
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -176,21 +195,12 @@ function SignatureSection({ userId, signatureUrl, displayName, onSaved }: Signat
     onError: (error: Error) => toast.error(error.message || "Falha ao enviar a assinatura."),
   });
 
-  const remove = useMutation({
-    mutationFn: async () => {
-      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
-      const { error } = await supabase
-        .from("profiles")
-        .update({ signature_url: null } as never)
-        .eq("user_id", userId);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      onSaved(null);
-      toast.success("Assinatura removida.");
-    },
-    onError: (error: Error) => toast.error(error.message || "Falha ao remover a assinatura."),
-  });
+  const remove = useClearProfileField(
+    userId,
+    "signature_url",
+    { success: "Assinatura removida.", failure: "Falha ao remover a assinatura." },
+    onSaved,
+  );
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -531,11 +541,12 @@ export function deriveInitialState(
   metadataName: unknown,
 ): InitialProfileState {
   const metadata = typeof metadataName === "string" ? metadataName : "";
+  const orNull = (value: string | null | undefined) => (value ? value : null);
   return {
     name: profile?.full_name || metadata || "",
     phone: profile?.phone || "",
-    avatar: profile?.avatar_url || null,
-    signature: profile?.signature_url || null,
+    avatar: orNull(profile?.avatar_url),
+    signature: orNull(profile?.signature_url),
   };
 }
 
@@ -547,7 +558,7 @@ export default function MeuPerfilPage() {
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
 
   const initial = deriveInitialState(profile, user?.user_metadata?.full_name);
-  const initialKey = `${initial.name}\u0000${initial.phone}\u0000${initial.avatar ?? ""}\u0000${initial.signature ?? ""}`;
+  const initialKey = [initial.name, initial.phone, initial.avatar, initial.signature].join("\u0000");
 
   useEffect(() => {
     setForm({ full_name: initial.name, phone: initial.phone });
