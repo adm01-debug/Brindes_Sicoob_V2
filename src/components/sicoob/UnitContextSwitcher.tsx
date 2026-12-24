@@ -1,0 +1,105 @@
+import { Loader2, Building2, ChevronsUpDown, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useUnitContext } from "@/hooks/sicoob/useUnitContext";
+import type { UnidadeVinculo } from "@/services/unitContextService";
+
+/**
+ * SIC-015: em nome de qual unidade o usuario esta comprando.
+ *
+ * Antes o app nem mostrava isso -- quem tinha um vinculo so nunca precisava
+ * saber, mas quem tem dois nao tinha como escolher. O seletor so aparece quando
+ * existe mais de uma unidade; com uma so, fica fora do caminho.
+ */
+function rotuloUnidade(unidade: UnidadeVinculo): string {
+  return unidade.paNome ?? unidade.cooperativaNome;
+}
+
+interface ItemProps {
+  unidade: UnidadeVinculo;
+  selecionado: boolean;
+  trocando: boolean;
+  onSelect: () => void;
+}
+
+function UnidadeItem({ unidade, selecionado, trocando, onSelect }: ItemProps) {
+  return (
+    <DropdownMenuItem
+      disabled={trocando || selecionado}
+      onSelect={onSelect}
+      className="flex items-center justify-between gap-2"
+    >
+      <span className="truncate">{rotuloUnidade(unidade)}</span>
+      {selecionado ? <Check className="h-4 w-4 shrink-0" aria-hidden /> : null}
+    </DropdownMenuItem>
+  );
+}
+
+export function UnitContextSwitcher() {
+  const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
+    useUnitContext();
+
+  if (isLoading) {
+    return (
+      <Button variant="ghost" size="sm" disabled aria-busy="true">
+        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+        <span className="sr-only">Carregando unidades</span>
+      </Button>
+    );
+  }
+
+  if (error || !temMultiplasUnidades) return null;
+
+  const efetivo = ativo ?? padrao;
+  const unidadeAtual = grupos
+    .flatMap((grupo) => grupo.unidades)
+    .find(
+      (unidade) =>
+        unidade.cooperativaId === efetivo?.cooperativaId &&
+        (unidade.paId ?? null) === (efetivo?.paId ?? null),
+    );
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="sm" className="max-w-[15rem] gap-2" disabled={trocando}>
+          {trocando ? (
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden />
+          ) : (
+            <Building2 className="h-4 w-4 shrink-0" aria-hidden />
+          )}
+          <span className="truncate">
+            {unidadeAtual ? rotuloUnidade(unidadeAtual) : "Selecionar unidade"}
+          </span>
+          <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-64">
+        {grupos.map((grupo, indice) => (
+          <div key={grupo.cooperativaId}>
+            {indice > 0 ? <DropdownMenuSeparator /> : null}
+            <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
+              {grupo.cooperativaNome}
+            </DropdownMenuLabel>
+            {grupo.unidades.map((unidade) => (
+              <UnidadeItem
+                key={unidade.id}
+                unidade={unidade}
+                selecionado={unidadeAtual?.id === unidade.id}
+                trocando={trocando}
+                onSelect={() => trocar(unidade.cooperativaId, unidade.paId)}
+              />
+            ))}
+          </div>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
