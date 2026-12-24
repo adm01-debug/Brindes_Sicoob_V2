@@ -240,3 +240,37 @@ export function previewToDestinations(
       restrictions: row.restrictions ?? '',
     }));
 }
+
+/**
+ * Monta o payload de gravacao a partir das linhas da tela. Linha sem PA, sem
+ * item ou com quantidade zero e rascunho abandonado e nao deve ser enviada.
+ */
+export interface DistributionDestinationPa {
+  id: string;
+  codigo: string;
+  nome: string;
+  endereco?: string | null;
+  cidade?: string | null;
+  uf?: string | null;
+}
+
+export function rowsToDestinationPayload<T extends { order_item_id: string; pa_id: string; quantity: number; required_date: string; restrictions: string }>(
+  rows: T[],
+  pas: DistributionDestinationPa[],
+): Array<{ order_item_id: string; pa_id: string; destination_name: string; address_snapshot: Record<string, string | null>; quantity: number; required_date: string | null; restrictions: string | null }> {
+  const pasById = new Map(pas.map(pa => [pa.id, pa]));
+  return rows
+    .filter(row => row.pa_id.length > 0 && row.order_item_id.length > 0 && row.quantity > 0)
+    .map(row => {
+      const pa = pasById.get(row.pa_id);
+      return {
+        order_item_id: row.order_item_id,
+        pa_id: row.pa_id,
+        destination_name: pa?.nome || 'Destino sem nome',
+        address_snapshot: pa ? { codigo: pa.codigo, endereco: pa.endereco ?? null, cidade: pa.cidade ?? null, uf: pa.uf ?? null } : {},
+        quantity: row.quantity,
+        required_date: row.required_date || null,
+        restrictions: row.restrictions.trim() || null,
+      };
+    });
+}

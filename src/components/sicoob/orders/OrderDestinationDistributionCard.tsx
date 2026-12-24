@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { OrderStatus } from '@/types/sicoob/orders';
-import { canEditOrderDistribution, previewToDestinations, type DistributionPreview } from '@/lib/sicoob/orderDistribution';
+import { canEditOrderDistribution, previewToDestinations, rowsToDestinationPayload, type DistributionPreview } from '@/lib/sicoob/orderDistribution';
 import { orderDistributionService, type OrderItemDestinationInput } from '@/services/sicoob/orderDistributionService';
 import { DistributionImportPanel } from './DistributionImportPanel';
 import { useCooperativaActivePas, useOrderItemDistributionBalance } from '@/hooks/sicoob/useOrderItemDistribution';
@@ -147,21 +147,7 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      const pasById = new Map((pasQuery.data ?? []).map(pa => [pa.id, pa]));
-      const payload: OrderItemDestinationInput[] = rows
-        .filter(row => row.pa_id && row.order_item_id && row.quantity > 0)
-        .map(row => {
-          const pa = pasById.get(row.pa_id);
-          return {
-            order_item_id: row.order_item_id,
-            pa_id: row.pa_id,
-            destination_name: pa?.nome ?? 'Destino sem nome',
-            address_snapshot: pa ? { codigo: pa.codigo, endereco: pa.endereco, cidade: pa.cidade, uf: pa.uf } : {},
-            quantity: row.quantity,
-            required_date: row.required_date || null,
-            restrictions: row.restrictions.trim() || null,
-          };
-        });
+      const payload: OrderItemDestinationInput[] = rowsToDestinationPayload(rows, pasQuery.data ?? []);
       await orderDistributionService.distribute(orderId, payload);
     },
     onSuccess: () => {
