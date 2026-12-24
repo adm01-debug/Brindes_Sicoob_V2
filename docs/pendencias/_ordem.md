@@ -411,7 +411,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 405 | PLC-25 | P2 | NAO_INICIADA | Schema baseline versionado, tag e documento de baseline |
 | 406 | PLC-28 | P2 | NAO_INICIADA | Congelamento e caminho único de escrita no banco |
 | 407 | PLC-30 | P2 | BLOQUEADA_EXTERNA | Seed determinístico de homologação bloqueado |
-| 408 | PLC-31 | P2 | NAO_INICIADA | Runbooks operacionais previstos não escritos |
+| 408 | PLC-31 | P2 | PRONTO | Runbooks operacionais previstos não escritos |
 | 409 | PLC-32 | P2 | BLOQUEADA_EXTERNA | Limite de 100 Edge Functions do plano Supabase esgotado |
 | 410 | PLC-36 | P2 | PARCIAL | Logging estruturado ausente em 77 Edge Functions legadas |
 | 411 | PLC-42 | P2 | BLOQUEADA_EXTERNA | Bitrix24: decisão de produto e homologação pendentes |
