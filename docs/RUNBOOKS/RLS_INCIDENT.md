@@ -16,6 +16,9 @@ mudança de navegação — não é invasão. Confirme antes de abrir incidente 
 
 ## 2. Ler o que o monitor já coletou
 
+> O outro alerta do PLC-35, `cron_job_failing:<job>` (rotina agendada falhando),
+> tem runbook proprio em `CRON_FALHANDO.md`. Rotina parada e receita parada.
+
 O `PLC-35` roda `public.check_rls_denials()` a cada 15 minutos e grava em
 `workspace_notifications` com `metadata->>'incident_key' = 'rls_denial_burst:<tabela>'`
 para todo usuário com `user_roles.role = 'admin'`.
