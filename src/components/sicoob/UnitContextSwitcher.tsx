@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Loader2, Building2, ChevronsUpDown, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,6 +10,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useUnitContext } from "@/hooks/sicoob/useUnitContext";
+import { UnsavedChangesDialog } from "@/components/common/UnsavedChangesDialog";
+import { haTrabalhoPendenteNoContexto } from "@/lib/navigation/dirty-registry";
 import type { agruparPorCooperativa, ContextoAtivo, UnidadeVinculo } from "@/services/unitContextService";
 
 /**
@@ -65,16 +68,54 @@ function acharUnidadeAtual(
     );
 }
 
-export function UnitContextSwitcher() {
-  const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
-    useUnitContext();
+interface MenuProps {
+  grupos: ReturnType<typeof agruparPorCooperativa>;
+  unidadeAtual: UnidadeVinculo | undefined;
+  trocando: boolean;
+  onEscolher: (unidade: UnidadeVinculo) => void;
+}
 
-  if (isLoading) return <CarregandoUnidades />;
+function MenuDeUnidades({ grupos, unidadeAtual, trocando, onEscolher }: MenuProps) {
+  return (
+    <DropdownMenuContent align="end" className="w-64">
+      {grupos.map((grupo, indice) => (
+        <div key={grupo.cooperativaId}>
+          {indice > 0 ? <DropdownMenuSeparator /> : null}
+          <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
+            {grupo.cooperativaNome}
+          </DropdownMenuLabel>
+          {grupo.unidades.map((unidade) => (
+            <UnidadeItem
+              key={unidade.id}
+              unidade={unidade}
+              selecionado={unidadeAtual?.id === unidade.id}
+              trocando={trocando}
+              onSelect={() => onEscolher(unidade)}
+            />
+          ))}
+        </div>
+      ))}
+    </DropdownMenuContent>
+  );
+}
 
-  if (error || !temMultiplasUnidades) return null;
+/**
+ * PLB-47: a troca recarrega a tela inteira e o banco ja responde pelo contexto
+ * novo; gravar depois dela salvaria o rascunho na unidade errada.
+ */
+function mensagemDeTroca(pendente: UnidadeVinculo | null): string | undefined {
+  if (!pendente) return undefined;
+  return `Voce tem trabalho nao salvo. Trocar para ${rotuloUnidade(pendente)} recarrega a tela e descarta o que nao foi gravado.`;
+}
 
-  const unidadeAtual = acharUnidadeAtual(grupos, ativo ?? padrao);
+interface SeletorProps {
+  grupos: ReturnType<typeof agruparPorCooperativa>;
+  unidadeAtual: UnidadeVinculo | undefined;
+  trocando: boolean;
+  onEscolher: (unidade: UnidadeVinculo) => void;
+}
 
+function SeletorDeUnidades({ grupos, unidadeAtual, trocando, onEscolher }: SeletorProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -90,25 +131,50 @@ export function UnitContextSwitcher() {
           <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
-        {grupos.map((grupo, indice) => (
-          <div key={grupo.cooperativaId}>
-            {indice > 0 ? <DropdownMenuSeparator /> : null}
-            <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
-              {grupo.cooperativaNome}
-            </DropdownMenuLabel>
-            {grupo.unidades.map((unidade) => (
-              <UnidadeItem
-                key={unidade.id}
-                unidade={unidade}
-                selecionado={unidadeAtual?.id === unidade.id}
-                trocando={trocando}
-                onSelect={() => trocar(unidade.cooperativaId, unidade.paId)}
-              />
-            ))}
-          </div>
-        ))}
-      </DropdownMenuContent>
+      <MenuDeUnidades
+        grupos={grupos}
+        unidadeAtual={unidadeAtual}
+        trocando={trocando}
+        onEscolher={onEscolher}
+      />
     </DropdownMenu>
+  );
+}
+
+export function UnitContextSwitcher() {
+  const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
+    useUnitContext();
+  const [pendente, setPendente] = useState<UnidadeVinculo | null>(null);
+
+  if (isLoading) return <CarregandoUnidades />;
+  if (error || !temMultiplasUnidades) return null;
+
+  const escolher = (unidade: UnidadeVinculo) => {
+    if (haTrabalhoPendenteNoContexto()) { setPendente(unidade); return; }
+    trocar(unidade.cooperativaId, unidade.paId);
+  };
+
+  const confirmarTroca = () => {
+    if (pendente) trocar(pendente.cooperativaId, pendente.paId);
+    setPendente(null);
+  };
+
+  return (
+    <>
+      <SeletorDeUnidades
+        grupos={grupos}
+        unidadeAtual={acharUnidadeAtual(grupos, ativo ?? padrao)}
+        trocando={trocando}
+        onEscolher={escolher}
+      />
+      <UnsavedChangesDialog
+        open={pendente !== null}
+        title="Trabalho não salvo"
+        message={mensagemDeTroca(pendente)}
+        confirmLabel="Trocar e descartar"
+        onConfirm={confirmarTroca}
+        onCancel={() => setPendente(null)}
+      />
+    </>
   );
 }
