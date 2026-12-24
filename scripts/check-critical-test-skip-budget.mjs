@@ -61,8 +61,15 @@ export const BASELINE_BY_FILE = {
   //     apontados para `/admin/seguranca/chaves`, `/admin/conexoes` e
   //     `/admin/sicoob`, e a asserção passou a usar `errorSurface`, que cobre
   //     banner, toast e `role="alert"`. Zero skips no arquivo.
+  // 04 (24/12/2026, QA-13): o cenário de dupla submissão deixou de ser `fixme`
+  //     (corpo nunca escrito) e virou teste real — intercepta a RPC e exige uma
+  //     única chamada. Ele precisa de sessão porque a tela de orçamentos e o
+  //     PostgREST só existem autenticados, então entra no orçamento. A guarda
+  //     que ele cobre (`useConversaoUnica` em `QuoteConvertToOrder.tsx`) tem
+  //     teste unitário próprio, `tests/components/quotes/
+  //     QuoteConvertToOrder.doubleclick.test.tsx`, que roda sem backend.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
-  "e2e/flows/p0/04-checkout-blocked.spec.ts": 1,
+  "e2e/flows/p0/04-checkout-blocked.spec.ts": 2,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
 };
