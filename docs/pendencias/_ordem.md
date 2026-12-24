@@ -444,7 +444,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 438 | QA-35 | P2 | NAO_INICIADA | Endurecimento da cadeia de suprimentos dos workflows não iniciado |
 | 439 | QA-36 | P2 | NAO_INICIADA | Verificação automática do inventário de secrets ("a criar") e documento desatual |
 | 440 | QA-41 | P2 | NAO_INICIADA | Lint SQL de migrations e runbook de migrations |
-| 441 | QA-43 | P2 | NAO_INICIADA | Falhas de CI e rotinas agendadas sem notificação nem issue |
+| 441 | QA-43 | P2 | PRONTO | Falhas de CI e rotinas agendadas sem notificação nem issue |
 | 442 | QA-49 | P2 | ORFA | Gates de qualidade prontos que nunca rodam contra o código real |
 | 443 | QA-54 | P2 | ORFA | Runner self-hosted abandonado, mas ainda registrado no repositório |
 | 444 | QA-58 | P2 | NAO_INICIADA | Ruleset com bypass do Lovable e configurações do repositório pendentes |
@@ -661,7 +661,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 655 | QA-42 | P3 | PARCIAL | Higiene do `deploy-sicoob-functions.yml` |
 | 656 | QA-45 | P3 | ORFA | Templates e CODEOWNERS com referências quebradas |
 | 657 | QA-46 | P3 | PARCIAL | PRs substituídos ainda abertos (#94, #97) |
-| 658 | QA-47 | P3 | NAO_INICIADA | Documentação de CI e runbook "CI vermelha" desatualizados ou inexistentes |
+| 658 | QA-47 | P3 | PRONTO | Documentação de CI e runbook "CI vermelha" desatualizados ou inexistentes |
 | 659 | QA-48 | P3 | ORFA | Scripts npm quebrados ou ilusórios |
 | 660 | QA-50 | P3 | PARCIAL | Hooks Husky contraditos pela regra `--no-verify` |
 | 661 | QA-52 | P3 | ORFA | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
