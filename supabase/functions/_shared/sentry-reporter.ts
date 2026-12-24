@@ -58,6 +58,14 @@ export function deveReportar(nivel: string): boolean {
   return nivel === "error" || nivel === "fatal";
 }
 
+/** O Sentry exige o mesmo `event_id` no cabeçalho do envelope e no corpo. */
+function eventoId(evento: EventoSentry): string {
+  const semente = `${evento.fn}|${evento.request_id}|${evento.event}|${evento.ts ?? ""}`;
+  let hash = 0;
+  for (let i = 0; i < semente.length; i++) hash = (hash * 31 + semente.charCodeAt(i)) | 0;
+  return (hash >>> 0).toString(16).padStart(8, "0").repeat(4);
+}
+
 function eventoDoSentry(evento: EventoSentry): Record<string, unknown> {
   const campos = evento.fields ?? {};
   const erro = (campos.err ?? campos.error) as Record<string, unknown> | undefined;
@@ -73,7 +81,7 @@ function eventoDoSentry(evento: EventoSentry): Record<string, unknown> {
   if (erro) extra.erro_original = erro;
 
   return {
-    event_id: crypto.randomUUID().replace(/-/g, ""),
+    event_id: eventoId(evento),
     timestamp: evento.ts ?? new Date().toISOString(),
     platform: "javascript",
     level: "error",
@@ -92,7 +100,7 @@ function eventoDoSentry(evento: EventoSentry): Record<string, unknown> {
 /** Envelope do Sentry: cabeçalho JSON, item de evento e corpo do evento. */
 export function montarEnvelope(evento: EventoSentry): string {
   const cabecalho = JSON.stringify({
-    event_id: crypto.randomUUID().replace(/-/g, ""),
+    event_id: eventoId(evento),
     sent_at: new Date().toISOString(),
   });
   const item = JSON.stringify({ type: "event", content_type: "application/json" });
