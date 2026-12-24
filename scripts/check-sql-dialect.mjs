@@ -36,9 +36,10 @@
  *
  * Uso:
  *   node scripts/check-sql-dialect.mjs
- *   MIGRATION_BASE_REF=origin/main node scripts/check-sql-dialect.mjs --json
+ *   MIGRATION_BASE_REF=origin/main node scripts/check-sql-dialect.mjs
+ *   node scripts/check-sql-dialect.mjs --todos   (audita as 755 migrations, prova anti-falso-positivo) --json
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
@@ -124,18 +125,18 @@ function mascarar(sql) {
  * Devolve '' se o bloco nunca fecha — a regra 1 ja reporta esse caso.
  */
 function blocoEm(sql, pos) {
-  const re = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
+  const re = /(?<![A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
   re.lastIndex = pos;
   const abre = re.exec(sql);
-  if (!abre || abre.index + abre[1].length !== pos) return '';
-  const tag = abre[2] ?? '';
+  if (!abre || abre.index !== pos) return '';
+  const tag = abre[1] ?? '';
   const fila = [tag];
   let inicio = pos + (tag ? tag.length + 2 : 2);
   for (let m = re.exec(sql); m; m = re.exec(sql)) {
-    const t = m[2] ?? '';
+    const t = m[1] ?? '';
     if (fila.length && fila[fila.length - 1] === t) {
       fila.pop();
-      if (!fila.length) return sql.slice(inicio, m.index + m[1].length);
+      if (!fila.length) return sql.slice(inicio, m.index);
       continue;
     }
     fila.push(t);
@@ -152,13 +153,16 @@ export function analisarDialeto(nome, sql) {
   // 1. tags de bloco: $tag$ ... $tag$
   // O Postgres nao conta ocorrencias, ele aninha: dentro de um bloco aberto, um `$tag$` igual ao do topo
   // FECHA o bloco, e um diferente ABRE outro (`DO $$ ... $cron$ ... $cron$ ... $$;`). So isso.
-  const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
+  // O fecha pode vir colado no `$` que abre o bloco seguinte (`;$cron$$\n);`) ou na palavra (`END$$;`).
+  // `$` por si so nao e identificador, entao a fronteira esquerda so precisa impedir `$` no meio de um token
+  // maior — o lookbehind cuida disso sem engolir o `$` vizinho.
+  const RE_TAG = /(?<![A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
   const pilha = [];
   {
     const re = new RegExp(RE_TAG.source, 'gm');
     for (let m = re.exec(sql); m; m = re.exec(sql)) {
       const tag = m[2] ?? '';
-      const pos = m.index + m[1].length;
+      const pos = m.index;
       if (pilha.length && pilha[pilha.length - 1].tag === tag) pilha.pop();
       else pilha.push({ tag, pos });
     }
@@ -253,7 +257,11 @@ function migrationsNovas() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const asJson = process.argv.includes('--json');
-  const arquivos = migrationsNovas();
+  // --todos audita o repositorio inteiro, nao so o diff. E a prova anti-falso-positivo: se as 755 migrations
+  // que ja rodaram em producao acusam alguma coisa, a regra esta errada, nao o SQL.
+  const arquivos = process.argv.includes('--todos')
+    ? readdirSync(join(ROOT, MIGRATIONS_DIR)).filter((f) => f.endsWith('.sql')).map((f) => `${MIGRATIONS_DIR}/${f}`).sort()
+    : migrationsNovas();
 
   if (arquivos === null) {
     console.log('check-sql-dialect: base indisponivel, nada a auditar.');
