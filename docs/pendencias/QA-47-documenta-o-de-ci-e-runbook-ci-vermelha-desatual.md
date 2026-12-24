@@ -6,7 +6,7 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+Resolvido — ver o fechamento no fim desta ficha e `docs/CI_CD.md`.
 
 ## O que falta (auditoria)
 
@@ -34,7 +34,7 @@ atualizar os documentos e criar o runbook (quem reexecuta, quando reverter).
 
 ## Estado final
 
-- NAO INICIADO
+- PRONTO
 
 ---
 
