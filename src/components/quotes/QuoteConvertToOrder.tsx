@@ -43,6 +43,16 @@ function useOrderConversion(quoteId: string, onConverted?: () => void) {
 
 export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpenChange, hideTrigger = false }: QuoteConvertToOrderProps) {
   const { convertQuote: handleConvert, isPending: isConverting } = useOrderConversion(quoteId, onConverted);
+  // Guarda síncrona contra duplo clique: `isConverting` só vira `true` depois do
+  // próximo render, então dois cliques no mesmo tick passavam os dois e a RPC
+  // era chamada duas vezes (a segunda devolvia o pedido existente, mas o toast
+  // de sucesso aparecia duplicado). `useRef` barra antes de sair do handler.
+  const convertendoRef = useRef(false);
+  const converterUmaVez = useCallback(() => {
+    if (convertendoRef.current) return;
+    convertendoRef.current = true;
+    handleConvert();
+  }, [handleConvert]);
 
   if (status !== "approved" && status !== "approved_singular") return null;
 

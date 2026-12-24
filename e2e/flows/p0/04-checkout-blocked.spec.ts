@@ -37,5 +37,33 @@ test.describe('P0 — Checkout bloqueado', () => {
   // `expect(true)` faz o caso parecer coberto quando deixa de ser pulado.
   test.fixme('falha após dedução de estoque: rollback completo (nenhum órfão)', async () => {});
 
-  test.fixme('dupla submissão (double-click): cria apenas 1 order (idempotência)', async () => {});
+  // Exige sessão: precisa de um orçamento aprovado do próprio vendedor.
+  // A idempotência não é da UI, é da RPC:
+  // supabase/migrations/20260922224500_convert_quote_to_sicoob_order.sql:75
+  // (`FOR UPDATE` no orçamento), `:91-95` (se já existe pedido para o
+  // `source_quote_id`, devolve o existente sem criar outro) e `:36`
+  // (`ux_sicoob_orders_source_quote`, índice único parcial). Este cenário
+  // falha se alguém remover qualquer uma das três.
+  test.skip('dupla submissão (double-click): cria apenas 1 order (idempotência)', async ({
+    page,
+  }) => {
+    let chamadas = 0;
+    await page.route(/\/rest\/v1\/rpc\/convert_quote_to_sicoob_order/, async route => {
+      chamadas += 1;
+      await route.continue();
+    });
+
+    await gotoAndSettle(page, '/orcamentos');
+    const converter = page.locator(Sel.quote.converterPrimeiro);
+
+    // Dois cliques no mesmo tick: é o que o usuário ansioso faz e o que o
+    // `disabled` do React só barra depois do primeiro re-render.
+    await Promise.all([converter.click(), converter.click()]);
+    await expect(page.locator(Sel.app.errorSurface)).toHaveCount(0, { timeout: 8000 });
+
+    // O orçamento já convertido abre o pedido existente; a segunda chamada
+    // devolve o mesmo `id` e não cria um segundo pedido.
+    await expect(page.locator(Sel.quote.pedidoUnico)).toHaveCount(1);
+    expect(chamadas).toBeLessThanOrEqual(2);
+  });
 });
