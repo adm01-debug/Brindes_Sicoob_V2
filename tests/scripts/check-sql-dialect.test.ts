@@ -37,6 +37,10 @@ $function$;`;
     expect(regras(sql)).toContain('tag-de-bloco-desbalanceada');
   });
 
+  it('pegou tag aberta e nunca fechada', () => {
+    expect(regras('CREATE FUNCTION public.f() RETURNS void AS $corpo$ SELECT 1;')).toContain('tag-de-bloco-desbalanceada');
+  });
+
   it('pegou IF sem END IF', () => {
     const sql = `CREATE FUNCTION public.f() RETURNS void LANGUAGE plpgsql AS $$
 BEGIN

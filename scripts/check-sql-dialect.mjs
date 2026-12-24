@@ -114,10 +114,13 @@ export function analisarDialeto(nome, sql) {
   const linhaDe = (pos) => sql.slice(0, pos).split('\n').length;
 
   // 1. tags de bloco: $tag$ ... $tag$
-  const tags = [...sql.matchAll(/\$([A-Za-z_][A-Za-z0-9_]*)?\$/g)];
+  // So a ABERTURA e uma tag de bloco. O fechamento costuma vir colado em `END;` e em `$$$`, por isso a mesma
+  // regex nao separa os dois: usa a precedencia (caractere que nao seja identificador nem `$` antes).
+  const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
+  const tags = [...sql.matchAll(RE_TAG)].map((m) => ({ tag: m[2] ?? '', index: (m.index ?? 0) + m[1].length }));
   const abertas = new Map();
   for (const m of tags) {
-    const tag = m[1] ?? '';
+    const tag = m.tag;
     const pos = m.index ?? 0;
     if (abertas.has(tag)) {
       abertas.delete(tag);
@@ -152,7 +155,7 @@ export function analisarDialeto(nome, sql) {
     achados.push({ rule: 'comentario-nao-fechado', line: linhaDe(pos > -1 ? pos : 0), snippet: `/* ${abreBloco}x e */ ${fechaBloco}x` });
   }
 
-  const limpo = mascarar(sql.replace(/\$([A-Za-z_][A-Za-z0-9_]*)?\$[\s\S]*?\$\1\$/g, (s) => s.replace(/[^\n]/g, ' ')));
+  const limpo = mascarar(sql.replace(/(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$[\s\S]*?\$\2\$/gm, (s) => s.replace(/[^\n]/g, ' ')));
 
   // 3. parenteses
   let nivel = 0;
@@ -194,8 +197,9 @@ export function analisarDialeto(nome, sql) {
   }
 
   // 6. IF sem END IF — so em blocos plpgsql
-  for (const bloco of sql.matchAll(/\$([A-Za-z_][A-Za-z0-9_]*)?\$([\s\S]*?)\$\1\$/g)) {
-    const corpo = mascarar(bloco[2]);
+  for (const bloco of sql.matchAll(/(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$([\s\S]*?)\$\2\$/gm)) {
+    bloco.index = (bloco.index ?? 0) + bloco[1].length;
+    const corpo = mascarar(bloco[3]);
     if (!/\bplpgsql\b/i.test(sql.slice(Math.max(0, (bloco.index ?? 0) - 400), bloco.index ?? 0))) continue;
     const ifs = (corpo.match(/\bIF\b/g) ?? []).length;
     const endIfs = (corpo.match(/\bEND\s+IF\b/gi) ?? []).length;
