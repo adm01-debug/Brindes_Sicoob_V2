@@ -233,9 +233,9 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 227 | DOC-23 | P2 | PARCIAL | Notificações push (Web Push) |
 | 228 | DOC-30 | P3 | RESOLVIDO | Botão de auditoria de propriedade já funciona, com cron equivalente |
 | 229 | DOC-31 | P2 | DOC_DIVERGENTE | Métricas de entrega de webhooks e painel `/admin/observabilidade` |
-| 230 | DOC-33 | P2 | NAO_INICIADA | SLO/SLI sem medição |
+| 230 | DOC-33 | P2 | PRONTO | SLO/SLI sem medição |
 | 231 | DOC-34 | P2 | RESOLVIDA | scheduled-reports-worker no cron (migration 20261122180000:41) envia por Resend (monthly-health-report:151); process-scheduled-reports consolidado |
-| 232 | DOC-35 | P2 | NAO_INICIADA | Plano de recuperação de desastres (modo leitura, página de manutenção, teste de  |
+| 232 | DOC-35 | P2 | PRONTO | Plano de recuperação de desastres (modo leitura, página de manutenção, teste de  |
 | 233 | DOC-37 | P3 | RESOLVIDO | Feature flags: catálogo novo já liga as flags a pontos reais |
 | 234 | DOC-39 | P2 | BLOQUEADA_EXTERNA | Secret scanning e push protection |
 | 235 | DOC-41 | P2 | BLOQUEADA_EXTERNA | Pentests trimestrais e monitoramento externo de disponibilidade |

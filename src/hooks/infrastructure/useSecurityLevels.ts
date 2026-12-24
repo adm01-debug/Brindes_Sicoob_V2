@@ -5,10 +5,17 @@ import { supabase } from "@/integrations/supabase/client";
  * SLO 4 — tempo de resposta a incidente (docs/SLO.md).
  *
  * `bot_detection_log` guarda a detecção automática e o booleano `blocked` diz se
- * ela virou mitigação. Não existe timestamp da mitigação, então o intervalo
- * detecção→mitigação não tem como ser medido; o que dá para medir sem inventar
- * número é a cobertura: quantas detecções foram bloqueadas e quantos IPs
- * reincidentes em falha de login ficaram sem bloqueio.
+ * ela virou mitigação. `blocked: true` é gravado **no ato do bloqueio**
+ * (`_shared/bot-protection.ts`, `collections|comparisons|favorites-public-react`),
+ * então `created_at` de uma linha bloqueada é o instante da mitigação. O que não
+ * existe é o instante da **primeira** detecção daquele IP: um ataque barrado na
+ * requisição nº 1 e outro barrado na nº 200 têm a mesma latência aparente (zero).
+ * Medir o intervalo exigiria correlacionar a sequência por IP; o que dá para
+ * medir sem inventar número é a cobertura: quantas detecções foram bloqueadas e
+ * quantos IPs reincidentes em falha de login ficaram sem bloqueio.
+ *
+ * Requisições legítimas também são logadas (`detection_reason: 'ok'`) para o
+ * rate-limit contar — `ehDeteccao` as exclui da conta.
  */
 export const SECURITY_WINDOW_DAYS = 30;
 /** Mínimo de detecções para o veredito valer (não classificar com 3 linhas). */
@@ -45,6 +52,7 @@ export interface SecurityLevelsResult {
 export interface BotRow {
   ip_address: string | null;
   blocked: boolean | null;
+  detection_reason?: string | null;
   created_at: string;
 }
 
@@ -56,27 +64,42 @@ export interface LoginRow {
 
 interface DetectionSummary {
   mitigated: number;
+  /** Detecções que não viraram mitigação — exclui as requisições legítimas (`ok`). */
+  unmitigated: number;
   detectedIps: number;
   blockedIps: Set<string>;
   lastDetectionAt: string | null;
+}
+
+/**
+ * Requisições legítimas também são logadas (`blocked: false`, `detection_reason: 'ok'`)
+ * para o rate-limit saber quantas o IP fez. Elas não são detecção: contá-las como
+ * "não mitigada" fazia todo tráfego normal aparecer como incidente em aberto.
+ */
+export function ehDeteccao(row: BotRow): boolean {
+  return row.blocked === true || row.detection_reason !== 'ok';
 }
 
 function summarizeDetections(rows: BotRow[]): DetectionSummary {
   const detectedIps = new Set<string>();
   const blockedIps = new Set<string>();
   let mitigated = 0;
+  let unmitigated = 0;
   let lastDetectionAt: string | null = null;
 
   for (const row of rows) {
+    if (!ehDeteccao(row)) continue;
     if (row.ip_address) detectedIps.add(row.ip_address);
     if (row.blocked === true) {
       mitigated += 1;
       if (row.ip_address) blockedIps.add(row.ip_address);
+    } else {
+      unmitigated += 1;
     }
     if (!lastDetectionAt || row.created_at > lastDetectionAt) lastDetectionAt = row.created_at;
   }
 
-  return { mitigated, detectedIps: detectedIps.size, blockedIps, lastDetectionAt };
+  return { mitigated, unmitigated, detectedIps: detectedIps.size, blockedIps, lastDetectionAt };
 }
 
 function summarizeFailures(rows: LoginRow[]): { failures: number; byIp: Map<string, number> } {
@@ -126,13 +149,12 @@ export function buildSecurityLevels(
   const detections = summarizeDetections(botRows);
   const failures = summarizeFailures(loginRows);
   const reincidence = countReincidence(failures.byIp, detections.blockedIps);
-  const unmitigated = botRows.length - detections.mitigated;
 
   return {
     windowDays,
-    detections: botRows.length,
+    detections: detections.mitigated + detections.unmitigated,
     mitigated: detections.mitigated,
-    unmitigated,
+    unmitigated: detections.unmitigated,
     detectedIps: detections.detectedIps,
     reincidentIps: reincidence.reincidentIps,
     reincidentWithoutBlock: reincidence.reincidentWithoutBlock,
@@ -140,8 +162,8 @@ export function buildSecurityLevels(
     loginFailures: failures.failures,
     failureRate: loginRows.length === 0 ? null : Number((failures.failures / loginRows.length).toFixed(4)),
     status: resolveStatus({
-      detections: botRows.length,
-      unmitigated,
+      detections: detections.mitigated + detections.unmitigated,
+      unmitigated: detections.unmitigated,
       reincidentIps: reincidence.reincidentIps,
       reincidentWithoutBlock: reincidence.reincidentWithoutBlock,
       blindSource: sources.some((s) => s.error !== null),
@@ -182,7 +204,7 @@ export async function fetchSecurityLevels(): Promise<SecurityLevelsResult> {
   const since = new Date(Date.now() - SECURITY_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();
 
   const [bot, login] = await Promise.all([
-    readSource<BotRow>('bot_detection_log', 'ip_address, blocked, created_at', since),
+    readSource<BotRow>('bot_detection_log', 'ip_address, blocked, detection_reason, created_at', since),
     readSource<LoginRow>('login_attempts', 'ip_address, success, created_at', since),
   ]);
 
