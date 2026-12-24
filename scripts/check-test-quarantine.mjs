@@ -41,18 +41,20 @@ function arquivosTeste(dir) {
   return saida;
 }
 
-/** Apaga o conteudo de strings/templates (preservando o comprimento) para nao confundir
- *  `"it.skip('x')"` escrito como DADO de teste com um skip de verdade. */
-function semStrings(linha) {
+/** Apaga o conteudo de strings/templates (preservando comprimento e quebras de linha) para nao
+ *  confundir `"it.skip('x')"` escrito como DADO de teste com um skip de verdade.
+ *  Roda no arquivo inteiro: template literal de varias linhas so fecha em outra linha. */
+function semStrings(sql) {
   let out = '';
   let i = 0;
   let aspa = null;
-  while (i < linha.length) {
-    const c = linha[i];
+  while (i < sql.length) {
+    const c = sql[i];
+    const nl = c === '\n';
     if (aspa) {
-      if (c === '\\') { out += '  '; i += 2; continue; }
+      if (c === '\\' && i + 1 < sql.length) { out += (nl ? '\n' : ' ') + (sql[i + 1] === '\n' ? '\n' : ' '); i += 2; continue; }
       if (c === aspa) { out += c; i++; aspa = null; continue; }
-      out += ' ';
+      out += nl ? '\n' : ' ';
       i++;
       continue;
     }
@@ -67,12 +69,15 @@ function semStrings(linha) {
 function skipsNoCodigo() {
   const achados = [];
   for (const caminho of arquivosTeste(RAIZ_TESTES)) {
-    const linhas = readFileSync(caminho, 'utf8').split('\n');
+    const bruto = readFileSync(caminho, 'utf8');
+    // So conta skip que aparece em CODIGO. Um `it.skip` dentro de string ou template
+    // literal e DADO de teste (varios gates deste repo testam o proprio padrao de skip),
+    // nao um desligamento. Mascarar o arquivo inteiro e o que cobre template multi-linha.
+    const linhas = bruto.split('\n');
+    const codigo = semStrings(bruto).split('\n');
     const rel = relative(RAIZ, caminho).split(sep).join('/');
     for (let i = 0; i < linhas.length; i++) {
-      // So conta skip que aparece em CODIGO. Um `it.skip` dentro de string e dado
-      // de teste (varios gates deste repo testam o proprio padrao de skip), nao um desligamento.
-      if (!RE_SKIP.test(semStrings(linhas[i]))) continue;
+      if (!RE_SKIP.test(codigo[i] ?? '')) continue;
       // o marcador vale nas 3 linhas acima (comentario imediatamente antes do skip)
       let marcador = null;
       for (let k = Math.max(0, i - 3); k < i; k++) {
