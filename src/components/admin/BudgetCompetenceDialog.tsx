@@ -18,6 +18,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { askConfirm } from "@/stores/useConfirmDialogStore";
 import {
   blockerLabel,
@@ -197,8 +199,10 @@ function useCompetenceAction(
 
   return {
     busy,
+    motivo,
+    setMotivo,
     reabrir,
-    encerrar: (ignorarDivergencias: boolean) => aplicar(true, ignorarDivergencias),
+    encerrar: (ignorarDivergencias: boolean) => aplicar(true, ignorarDivergencias, motivo),
   };
 }
 
@@ -206,17 +210,39 @@ function CompetenceDialogBody({
   budget,
   result,
   loadError,
+  motivo,
+  onMotivo,
 }: {
   budget: CompetenceBudget;
   result: CloseBlockersResult | null;
   loadError: string | null;
+  motivo: string;
+  onMotivo: (valor: string) => void;
 }) {
+  const sobrepondo =
+    !budget.fechada_em && result?.conciliacaoAtiva === true && (result?.blockers.length ?? 0) > 0;
   return (
     <div className="space-y-3 text-sm">
       <p className="text-muted-foreground">
         {budget.postos_atendimento?.nome ?? "PA"} · verba de R$ {budget.verba_total.toLocaleString()}
       </p>
       {budget.fechada_em ? <FechadaNotice /> : <AbertaNotice result={result} loadError={loadError} />}
+      {sobrepondo && (
+        <div className="space-y-1.5">
+          <Label htmlFor="motivo-sobreposicao">Justificativa da sobreposição *</Label>
+          <Textarea
+            id="motivo-sobreposicao"
+            value={motivo}
+            onChange={(event) => onMotivo(event.target.value)}
+            placeholder="Por que o mês pode ser encerrado mesmo com a conciliação pendente?"
+            rows={3}
+            maxLength={500}
+          />
+          <p className="text-xs text-muted-foreground">
+            Fica registrada na auditoria junto com os bloqueios ignorados.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -235,6 +261,7 @@ function CompetenceDialogFooter({
   fechada,
   busy,
   podeEncerrarLimpo,
+  motivoValido,
   onCancel,
   onReopen,
   onClose,
@@ -242,6 +269,7 @@ function CompetenceDialogFooter({
   fechada: boolean;
   busy: boolean;
   podeEncerrarLimpo: boolean;
+  motivoValido: boolean;
   onCancel: () => void;
   onReopen: () => void;
   onClose: (ignorarDivergencias: boolean) => void;
@@ -255,7 +283,7 @@ function CompetenceDialogFooter({
         <Button
           variant={podeEncerrarLimpo ? "default" : "destructive"}
           onClick={() => onClose(!podeEncerrarLimpo)}
-          disabled={busy}
+          disabled={busy || (!podeEncerrarLimpo && !motivoValido)}
         >
           {busy ? "Encerrando…" : podeEncerrarLimpo ? "Encerrar competência" : "Encerrar com divergência"}
         </Button>
@@ -266,7 +294,7 @@ function CompetenceDialogFooter({
 
 export function BudgetCompetenceDialog({ budget, onClose, onChanged }: BudgetCompetenceDialogProps) {
   const { result, loadError } = useCompetenceBlockers(budget);
-  const { busy, reabrir, encerrar } = useCompetenceAction(budget, onClose, onChanged);
+  const { busy, motivo, setMotivo, reabrir, encerrar } = useCompetenceAction(budget, onClose, onChanged);
   if (!budget) return null;
 
   const podeEncerrarLimpo = Boolean(result?.conciliacaoAtiva) && result?.blockers.length === 0;
@@ -277,11 +305,18 @@ export function BudgetCompetenceDialog({ budget, onClose, onChanged }: BudgetCom
         <DialogHeader>
           <DialogTitle>Competência {competencePeriod(budget)}</DialogTitle>
         </DialogHeader>
-        <CompetenceDialogBody budget={budget} result={result} loadError={loadError} />
+        <CompetenceDialogBody
+          budget={budget}
+          result={result}
+          loadError={loadError}
+          motivo={motivo}
+          onMotivo={setMotivo}
+        />
         <CompetenceDialogFooter
           fechada={Boolean(budget.fechada_em)}
           busy={busy}
           podeEncerrarLimpo={podeEncerrarLimpo}
+          motivoValido={motivo.trim().length > 0}
           onCancel={onClose}
           onReopen={reabrir}
           onClose={encerrar}
