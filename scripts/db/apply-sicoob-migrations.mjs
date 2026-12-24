@@ -501,6 +501,10 @@ const TARGETS = [
     sha256: "32677ef5b482f32c9bec94f959406b058348bd37a5546f3bde7737ccc33df745",
   },
   {
+    file: "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    sha256: "564dde410df8c3283c420a8de64859819a2dcd85ca00aa3f641e85495fb8ea10",
+  },
+  {
     file: "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
     sha256: "3da21a7d512978e6965d0a3ab0b6a63ba63bb5cb00e13ee9a752d83508181215",
   },
@@ -599,6 +603,14 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
     sha256: "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
+  },
+  {
+    file: "supabase/migrations/20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql",
+    sha256: "30c6bfb1063d87feb9a28409647a14b491d096499d5200d943f4bfdc040e5080",
+  },
+  {
+    file: "supabase/migrations/20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql",
+    sha256: "ac8974f2cd0fc4ae19dc482840f2dc873d4921f3c64c49c588d025d2e653f336",
   },
   {
     file: "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
@@ -1049,8 +1061,36 @@ const TARGETS = [
     sha256: "981a89855744cabf9d465c80a95eb67a4d3462e5272b4aae3830c95ba7d494f1",
   },
   {
+    file: "supabase/migrations/20261219000000_plb40_restaura_escopo_do_insert_de_comentario.sql",
+    sha256: "caedeace52486bbda75ae11bbba290a05f5004df0547ad6efda92b4d199c14a4",
+  },
+  {
+    file: "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
+    sha256: "32f775704c6e095bfcd2f9764299425d4d159b9b7b9341a4e850229a46efc84e",
+  },
+  {
     file: "supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql",
     sha256: "4b3caa5cf11785afcdc02cca108699fcaae0bfe215213458b66db187d4a8d5b8",
+  },
+  {
+    file: "supabase/migrations/20261215190000_var020_vinculo_ativo_nos_gates.sql",
+    sha256: "c5638d715ab1fa1426039e55790119aa37f6b94c5f810c19357967babcff2a0e",
+  },
+  {
+    file: "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
+    sha256: "1381c4d510c139ca96240debb9abb73f4860f4c422702ee970078fd89f087733",
+  },
+  {
+    file: "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+    sha256: "6a17d23b8b72296fdd9bcd9ea71b03a61345fc5809d977c947e8385401e763f1",
+  },
+  {
+    file: "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
+    sha256: "693497731e454b3808fa0ab320d73e9fe16559577880b5a8f8c1d9bcc3521a8a",
+  },
+  {
+    file: "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
+    sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
@@ -1525,8 +1565,7 @@ async function validateContract(client, targets) {
         FROM pg_policies
         WHERE schemaname = 'public'
           AND tablename = ANY(ARRAY[
-            'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
-            'order_duplicate_requests', 'quote_approval_evidence_keys',
+                        'order_duplicate_requests', 'quote_approval_evidence_keys',
             'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
             'sicoob_approval_worker_dispatches'
           ])
@@ -1581,8 +1620,7 @@ async function validateContract(client, targets) {
       ) AS mcp_write_guard_enabled,
       (SELECT count(*)
         FROM unnest(ARRAY[
-          'public.idx_bitrix_sync_logs_synced_by',
-          'public.idx_password_reset_requests_reviewed_by',
+           'public.idx_password_reset_requests_reviewed_by',
           'public.idx_password_reset_requests_user_id',
           'public.idx_quote_approval_tokens_signature_key_id',
           'public.idx_quote_save_idempotency_quote_id',
@@ -1850,7 +1888,7 @@ async function validateContract(client, targets) {
     && result.save_atomic_security_safe && result.save_atomic_authenticated_execute
     && !result.save_atomic_anon_execute && !result.save_atomic_public_execute
     && !result.foreign_execute_granted
-    && Number(result.internal_deny_policy_count) === 8
+    && Number(result.internal_deny_policy_count) === 5
     && Number(result.obsolete_cron_count) === 0
     && result.archive_function_removed
     && result.trim_trigger_safe
@@ -1858,7 +1896,7 @@ async function validateContract(client, targets) {
     && Number(result.legacy_mcp_audit_trigger_count) === 0
     && result.canonical_mcp_audit_trigger_enabled
     && result.mcp_write_guard_enabled
-    && Number(result.covered_fk_index_count) === 17
+    && Number(result.covered_fk_index_count) === 16
     && Number(result.obsolete_duplicate_index_count) === 0
     && Number(result.rls_auth_initplan_candidate_count) === 0
     // Piso, não igualdade, e piso medido na realidade do banco.
@@ -2111,8 +2149,7 @@ ${renderContractGuard(`
      OR (SELECT count(*) FROM pg_policies
          WHERE schemaname = 'public'
            AND tablename = ANY(ARRAY[
-             'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
-             'order_duplicate_requests', 'quote_approval_evidence_keys',
+                          'order_duplicate_requests', 'quote_approval_evidence_keys',
              'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
              'sicoob_approval_worker_dispatches'
            ])
@@ -2120,7 +2157,7 @@ ${renderContractGuard(`
            AND permissive = 'RESTRICTIVE'
            AND roles = ARRAY['public']::name[]
            AND cmd = 'ALL'
-           AND qual = 'false') <> 8
+           AND qual = 'false') <> 5
      OR EXISTS (
        SELECT 1 FROM cron.job
        WHERE jobname IN ('archive-old-admin-audit-logs', 'trim-connection-test-history')
@@ -2159,7 +2196,6 @@ ${renderContractGuard(`
      )
      OR (SELECT count(*)
        FROM unnest(ARRAY[
-         'public.idx_bitrix_sync_logs_synced_by',
          'public.idx_password_reset_requests_reviewed_by',
          'public.idx_password_reset_requests_user_id',
          'public.idx_quote_approval_tokens_signature_key_id',
@@ -2177,7 +2213,7 @@ ${renderContractGuard(`
          'public.idx_sicoob_shipments_photo_uploaded_by',
          'public.idx_sicoob_reorder_requests_quote_id'
        ]::text[]) AS expected(index_name)
-       WHERE to_regclass(expected.index_name) IS NOT NULL) <> 17
+       WHERE to_regclass(expected.index_name) IS NOT NULL) <> 16
      OR EXISTS (
        SELECT 1
        FROM unnest(ARRAY[

@@ -42,6 +42,10 @@ execução separa os dois casos.
 traz não entra agora apenas pela regra de fila do `AGENTS.md` (no máximo 5 PRs minhas
 abertas).
 
+> **Atualização 22/12/2026:** os 8 arquivos já estão na `main` (conferido um a um), assim como
+> os 3 cenários `.mjs` aprovados e o `business-realtime-contract`. A condição de exclusão da
+> ref está satisfeita (ver o veredito no fim do documento).
+
 ### Os 52 que falham
 
 Cada linha abaixo é uma afirmação sobre o sistema que a `main` **não** cumpre hoje. Não são
@@ -84,7 +88,10 @@ reprodução não registro como defeito confirmado.
 **Decisão:** o nome único entra assim mesmo (PR #342). É uma linha, não muda comportamento
 observável, elimina por construção toda a classe de colisão de tópico e é exatamente o que o
 cenário cobra — não depende de a falha estar acontecendo hoje para valer a pena.
-**Pendente — o cenário entra junto da PR dos 8 arquivos.**
+**Atualização 22/12/2026:** o nome único está na `main` (`src/services/sicoob/commonService.ts`
+usa `sicoob-orders-realtime:${crypto.randomUUID()}`) e o cenário
+`tests/scenarios/business-realtime-contract.scenario.mjs` também. O cenário **não está ligado a
+nenhum workflow do CI** (conferido em 22/12/2026): é uma linha em workflow (regra 8).
 
 ## Tabela completa
 
@@ -150,3 +157,42 @@ cenário cobra — não depende de a falha estar acontecendo hoje para valer a p
 | `tests/pages/GestorCompras.metrics.test.ts` | import ausente | @/lib/orders/purchasing-sla |
 | `tests/pages/kit-builder/useKitProductParam.test.ts` | import ausente | @/pages/kit-builder/useKitProductParam |
 | `tests/stores/useNavigationGuardStore.test.ts` | import ausente | @/stores/useNavigationGuardStore |
+
+## 22/12/2026 — simuladores recuperados
+
+Os 7 simuladores `.py` que a tabela acima marcou como "não executáveis neste ambiente" foram
+executados agora contra `supabase/postgres:17.12.0.012` descartável, com as migrations
+recuperadas da própria PR #119 (`20261118130000` a `20261118130400`):
+
+| simulador | resultado | o que mudou para rodar na `main` |
+|---|---|---|
+| `simular-access-log-marketing-acl.py` | 13/13 | carimbo da migration (`20261018131850` → `20261118130300`) |
+| `simular-kit-fixado-atomico.py` | 8/8 | carimbo (`20261016193000` → `20261118130400`) |
+| `simular-realtime-negocio.py` | 7/7 | carimbo (`20261016190000` → `20261118130100`) |
+| `simular-views-notifications-hardening.py` | 4/4 | carimbo (`20261016201500` → `20261118130200`) |
+| `simular-storage-acl-hardening.py` | 21/21 | carimbo (`20261016180000` → `20261118130000`) + 2 casos adaptados (abaixo) |
+| `simular-search-analytics-legado.py` | 17/17 | nada: as migrations que ele usa já estão na `main` com os carimbos originais |
+| `supabase_postgres_container.py` e `test_supabase_postgres_container.py` | descartados | duplicavam `scripts/qa/postgres_ready.py`, que a `main` já tem com backoff, espelho de registry e `SICOOB_QA_PG_IMAGES` |
+
+**O que adaptar no de storage.** Os casos `delete_proposals_equivale_select` e
+`dono_exclui_proposta` descreviam o contrato antigo — DELETE de `proposals` igual ao SELECT,
+com ramo `owner`. A `main` estreitou esse DELETE em
+`20261106200300_restrict_proposals_delete_scope.sql`: o DELETE cobre `quotes/<uuid>` via
+`seller_id`/`can_manage_quote_scope` e **não** tem `owner`. Recuperar o predicado antigo
+devolveria a quem subiu o PDF o poder de apagá-lo depois de perder o escopo do orçamento —
+regressão. Os dois casos passaram a afirmar o contrato vigente
+(`delete_proposals_restrito_ao_escopo_do_orcamento` e `dono_nao_exclui_proposta_fora_do_orcamento`).
+
+Ficaram **fora do CI na #1155**: ligar os seis exige uma linha em `.github/workflows/sicoob-ci.yml`
+(lista do job `transacoes`), sujeito à regra 8 (workflow é do dono). Conferido na `main` em
+22/12/2026: nenhum dos seis (`simular-access-log-marketing-acl`, `simular-kit-fixado-atomico`,
+`simular-realtime-negocio`, `simular-search-analytics-legado`, `simular-storage-acl-hardening`,
+`simular-views-notifications-hardening`) está na lista do job `transacoes`. A #1160 (aberta,
+regra 8) leva o `simular-search-analytics-legado` ao `ci.yml`, em passo próprio. O job
+`transacoes` sobe Postgres descartável com `postgres_ready`, então incluir os seis na mesma
+lista não exige passo novo nem imagem nova.
+
+**Veredito:** a suíte da PR #119 está encerrada. Não sobra nada dela para a `main` — os testes
+que ainda falhariam dependem da implementação da própria PR (lacunas medidas em
+[`capacidades.md`](capacidades.md)), e os cenários `.mjs` que sobraram têm o contrato coberto
+por `scripts/check-critical-test-skip-budget.mjs` e pelos cenários da `main`.

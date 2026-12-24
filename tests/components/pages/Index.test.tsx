@@ -1,16 +1,18 @@
 /**
  * Render tests for Index page (667 lines)
  */
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { screen } from "@testing-library/react";
-import { renderWithProviders } from "../render-helpers";
-import React from "react";
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { screen, fireEvent } from '@testing-library/react';
+import { renderWithProviders } from '../render-helpers';
+import React from 'react';
 
-vi.mock("@/components/layout/MainLayout", () => ({
-  MainLayout: ({ children }: { children: React.ReactNode }) => <div data-testid="main-layout">{children}</div>,
+vi.mock('@/components/layout/MainLayout', () => ({
+  MainLayout: ({ children }: { children: React.ReactNode }) => (
+    <div data-testid="main-layout">{children}</div>
+  ),
 }));
 
-vi.mock("@/hooks/useProducts", () => ({
+vi.mock('@/hooks/useProducts', () => ({
   useProducts: vi.fn().mockReturnValue({
     products: [],
     loading: false,
@@ -19,124 +21,150 @@ vi.mock("@/hooks/useProducts", () => ({
   }),
 }));
 
-vi.mock("@/contexts/ProductsContext", () => ({
+vi.mock('@/contexts/ProductsContext', () => ({
   useProductsContext: vi.fn().mockReturnValue({ products: [], loading: false }),
 }));
 
-vi.mock("@/stores/useFavoritesStore", () => ({
+vi.mock('@/stores/useFavoritesStore', () => ({
   useFavoritesStore: vi.fn().mockReturnValue({
-    favorites: [], isFavorite: vi.fn().mockReturnValue(false), toggleFavorite: vi.fn(), favoriteCount: 0,
+    favorites: [],
+    isFavorite: vi.fn().mockReturnValue(false),
+    toggleFavorite: vi.fn(),
+    favoriteCount: 0,
   }),
 }));
 
-vi.mock("@/stores/useComparisonStore", () => ({
+vi.mock('@/stores/useComparisonStore', () => ({
   useComparisonStore: vi.fn().mockReturnValue({
-    compareIds: [], addToCompare: vi.fn(), removeFromCompare: vi.fn(), isInCompare: vi.fn().mockReturnValue(false),
-    toggleCompare: vi.fn(), canAddMore: true, compareCount: 0,
+    compareIds: [],
+    addToCompare: vi.fn(),
+    removeFromCompare: vi.fn(),
+    isInCompare: vi.fn().mockReturnValue(false),
+    toggleCompare: vi.fn(),
+    canAddMore: true,
+    compareCount: 0,
   }),
 }));
 
-vi.mock("@/hooks/useSearch", () => ({
+vi.mock('@/hooks/useSearch', () => ({
   useSearch: vi.fn().mockReturnValue({ results: [], loading: false, search: vi.fn() }),
 }));
 
-vi.mock("@/hooks/useProductsByMaterial", () => ({
+vi.mock('@/hooks/useProductsByMaterial', () => ({
   useProductsByMaterial: vi.fn().mockReturnValue({ products: [], loading: false }),
 }));
 
-vi.mock("@/hooks/useProductFuzzySearch", () => ({
+vi.mock('@/hooks/useProductFuzzySearch', () => ({
   useProductFuzzySearch: vi.fn().mockReturnValue({ search: vi.fn(), results: [] }),
 }));
 
-vi.mock("@/components/filters/FilterPanel", () => ({
+vi.mock('@/components/filters/FilterPanel', () => ({
   FilterPanel: () => <div data-testid="filter-panel" />,
   defaultFilters: {
-    search: "", colorGroups: [], colorVariations: [], colorNuances: [],
-    colors: [], categories: [], suppliers: [], publicoAlvo: [],
-    datasComemorativas: [], endomarketing: [], ramosAtividade: [],
-    segmentosAtividade: [], materialGroups: [], materialTypes: [],
-    materiais: [], techniques: [], tags: [],
-    priceRange: [0, 9999], minStock: 0, inStock: false,
-    isKit: false, featured: false, isNew: false,
-    hasPersonalization: false, hasCommercialPackaging: false, sortBy: "name",
+    search: '',
+    colorGroups: [],
+    colorVariations: [],
+    colorNuances: [],
+    colors: [],
+    categories: [],
+    suppliers: [],
+    publicoAlvo: [],
+    datasComemorativas: [],
+    endomarketing: [],
+    ramosAtividade: [],
+    segmentosAtividade: [],
+    materialGroups: [],
+    materialTypes: [],
+    materiais: [],
+    techniques: [],
+    tags: [],
+    priceRange: [0, 9999],
+    minStock: 0,
+    inStock: false,
+    isKit: false,
+    featured: false,
+    isNew: false,
+    hasPersonalization: false,
+    hasCommercialPackaging: false,
+    sortBy: 'name',
   },
 }));
 
-vi.mock("@/components/products/ProductGrid", () => ({
+vi.mock('@/components/products/ProductGrid', () => ({
   ProductGrid: () => <div data-testid="product-grid" />,
 }));
 
-vi.mock("@/components/products/ProductList", () => ({
+vi.mock('@/components/products/ProductList', () => ({
   ProductList: () => <div data-testid="product-list" />,
 }));
 
-vi.mock("@/components/products/ColumnSelector", () => ({
+vi.mock('@/components/products/ColumnSelector', () => ({
   getDefaultColumns: vi.fn().mockReturnValue(4),
 }));
 
-vi.mock("@/components/products/LayoutPopover", () => ({
+vi.mock('@/components/products/LayoutPopover', () => ({
   LayoutPopover: () => <div />,
 }));
 
-vi.mock("@/components/products/StatsPopover", () => ({
+vi.mock('@/components/products/StatsPopover', () => ({
   StatsPopover: () => <div />,
 }));
 
-vi.mock("@/components/products/ProductCardSkeleton", () => ({
+vi.mock('@/components/products/ProductCardSkeleton', () => ({
   ProductGridSkeleton: () => <div />,
 }));
 
-vi.mock("@/components/products/ProductListItemSkeleton", () => ({
+vi.mock('@/components/products/ProductListItemSkeleton', () => ({
   ProductListSkeleton: () => <div />,
 }));
 
-vi.mock("@/components/search", () => ({
+vi.mock('@/components/search', () => ({
   SmartSearchInput: () => <input data-testid="search-input" />,
 }));
 
-vi.mock("@/components/common/EmptyState", () => ({
+vi.mock('@/components/common/EmptyState', () => ({
   EmptyState: () => <div data-testid="empty-state" />,
 }));
 
-vi.mock("@/components/catalog/CatalogActiveFilters", () => ({
+vi.mock('@/components/catalog/CatalogActiveFilters', () => ({
   CatalogActiveFilters: () => <div data-testid="catalog-active-filters" />,
 }));
 
-vi.mock("@/components/catalog/CatalogContent", () => ({
+vi.mock('@/components/catalog/CatalogContent', () => ({
   CatalogContent: () => <div data-testid="catalog-content" />,
 }));
 
-vi.mock("@/components/compare/FloatingCompareBar", () => ({
+vi.mock('@/components/compare/FloatingCompareBar', () => ({
   FloatingCompareBar: () => null,
 }));
 
-vi.mock("@/components/products/RecentlyViewedPopover", () => ({
+vi.mock('@/components/products/RecentlyViewedPopover', () => ({
   RecentlyViewedPopover: () => null,
 }));
 
-vi.mock("@/components/common/ContextualTooltips", () => ({
+vi.mock('@/components/common/ContextualTooltips', () => ({
   InfoTooltip: () => null,
 }));
 
-vi.mock("@/data/mockData", () => ({
+vi.mock('@/data/mockData', () => ({
   CATEGORIES: [],
   SUPPLIERS: [],
 }));
 
-vi.mock("@/hooks/useCatalogState", () => ({
+vi.mock('@/hooks/useCatalogState', () => ({
   useCatalogState: vi.fn().mockReturnValue({
     products: [],
     filteredProducts: [],
     loading: false,
     error: null,
-    filters: {},
+    filters: { categories: [] },
     setFilters: vi.fn(),
     resetFilters: vi.fn(),
-    sortBy: "name",
+    sortBy: 'name',
     setSortBy: vi.fn(),
-    searchTerm: "",
+    searchTerm: '',
     setSearchTerm: vi.fn(),
-    layout: "grid",
+    layout: 'grid',
     setLayout: vi.fn(),
     columns: 4,
     setColumns: vi.fn(),
@@ -158,15 +186,53 @@ vi.mock("@/hooks/useCatalogState", () => ({
   }),
 }));
 
-describe("Index Page", () => {
+const categoriasFake = [
+  { id: 'cat-raiz', name: 'BOLSAS', level: 1, parent_id: null },
+  { id: 'cat-filha', name: 'MOCHILAS', level: 2, parent_id: 'cat-raiz' },
+];
+
+vi.mock('@/hooks/useCategoriesTree', () => ({
+  useCategoriesTree: () => ({
+    categories: categoriasFake,
+    tree: [{ ...categoriasFake[0], children: [{ ...categoriasFake[1], children: [] }] }],
+    isLoading: false,
+    error: null,
+    stats: { total: 2, levels: 2, roots: 1 },
+    getPath: (id: string) => (id === 'cat-filha' ? categoriasFake : [categoriasFake[0]]),
+    searchCategories: () => [],
+    refetch: vi.fn(),
+  }),
+}));
+
+describe('Index Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("renders without crashing", async () => {
-    const { default: Index } = await import("@/pages/Index");
+  it('renders without crashing', async () => {
+    const { default: Index } = await import('@/pages/Index');
     renderWithProviders(<Index />);
-    expect(screen.getByRole("heading", { name: /brindes que aproximam pessoas/i })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /encontre o brinde certo/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /brindes que aproximam pessoas/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /encontre o brinde certo/i })).toBeInTheDocument();
+  });
+
+  it('monta a trilha de categorias no catalogo', async () => {
+    const { default: Index } = await import('@/pages/Index');
+    renderWithProviders(<Index />);
+    expect(await screen.findByText('Categorias')).toBeInTheDocument();
+    expect(screen.getByText('Bolsas')).toBeInTheDocument();
+    expect(screen.getByText('2 níveis')).toBeInTheDocument();
+    expect(screen.getByText('1 raízes')).toBeInTheDocument();
+  });
+
+  it('selecionar categoria na trilha alimenta o filtro do catalogo', async () => {
+    const { default: Index } = await import('@/pages/Index');
+    const { useCatalogState } = await import('@/hooks/useCatalogState');
+    renderWithProviders(<Index />);
+    fireEvent.click(await screen.findByText('Bolsas'));
+    const { setFilters } = vi.mocked(useCatalogState)();
+    expect(setFilters).toHaveBeenCalledWith(expect.objectContaining({ categories: ['cat-raiz'] }));
   });
 });

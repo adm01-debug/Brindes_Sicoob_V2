@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -60,32 +60,24 @@ function getGridGapClass(cols: ColumnCount): string {
   return "gap-x-8 gap-y-8";
 }
 
+// NOV-041: isto devolvia um percentual inventado (Math.random a cada 300 ms)
+// e a UI mostrava "Carregando 47% dos produtos..." como se fosse medido. A
+// grade nao sabe quantas paginas faltam, entao o indicador era apenas
+// decorativo — e mentia. O estado agora e binario: `true` enquanto carrega e
+// `false` por uma janela curta depois, so para a animacao de saida.
 function useLoadingProgress(isLoading: boolean) {
-  const [loadingProgress, setLoadingProgress] = useState(0);
-  const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
-    if (!isLoading) {
-      if (progressRef.current) clearInterval(progressRef.current);
-      setLoadingProgress(100);
-      const timeout = setTimeout(() => setLoadingProgress(0), 800);
-      return () => clearTimeout(timeout);
+    if (isLoading) {
+      setVisivel(true);
+      return;
     }
-
-    setLoadingProgress(0);
-    progressRef.current = setInterval(() => {
-      setLoadingProgress(previous => {
-        if (previous < 90) return previous + Math.random() * 12 + 3;
-        if (progressRef.current) clearInterval(progressRef.current);
-        return previous;
-      });
-    }, 300);
-    return () => {
-      if (progressRef.current) clearInterval(progressRef.current);
-    };
+    const timeout = setTimeout(() => setVisivel(false), 800);
+    return () => clearTimeout(timeout);
   }, [isLoading]);
 
-  return loadingProgress;
+  return visivel;
 }
 
 function matchesSearch(product: Novelty, query: string) {
@@ -183,19 +175,22 @@ function NoveltySearch({ query, onChange, mobile = false }: NoveltySearchProps) 
 
 interface LoadingIndicatorProps {
   readonly isLoading: boolean;
-  readonly progress: number;
+  readonly progress: boolean;
 }
 
-function LoadingIndicator({ isLoading, progress }: LoadingIndicatorProps) {
-  const visible = isLoading && progress > 0 && progress < 100;
+function LoadingIndicator({ progress }: LoadingIndicatorProps) {
   return (
     <AnimatePresence>
-      {visible && (
-        <motion.span initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: 48 }} exit={{ opacity: 0, width: 0 }} className="inline-flex items-center gap-1 ml-1">
+      {progress && (
+        <motion.span initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: 48 }} exit={{ opacity: 0, width: 0 }} className="inline-flex items-center gap-1 ml-1" aria-hidden="true">
           <span className="h-1 w-12 bg-muted/50 rounded-full overflow-hidden inline-block align-middle">
-            <motion.span className="block h-full bg-primary/60 rounded-full" initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ duration: 0.4, ease: "easeOut" }} />
+            {/* Indeterminada de proposito: nao ha progresso medivel aqui. */}
+            <motion.span
+              className="block h-full w-1/2 bg-primary/60 rounded-full"
+              animate={{ x: ["-100%", "200%"] }}
+              transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
+            />
           </span>
-          <span className="text-[10px] tabular-nums text-muted-foreground/60">{Math.round(progress)}%</span>
         </motion.span>
       )}
     </AnimatePresence>
@@ -278,7 +273,7 @@ interface NoveltyToolbarProps extends ActiveFilterBadgesProps {
   readonly filteredCount: number;
   readonly productCount: number;
   readonly isLoading: boolean;
-  readonly loadingProgress: number;
+  readonly loadingProgress: boolean;
   readonly selectionMode: boolean;
   readonly viewMode: ViewMode;
   readonly gridColumns: ColumnCount;
@@ -334,11 +329,14 @@ function NoveltyToolbar(props: NoveltyToolbarProps) {
   );
 }
 
-function LoadingProducts({ progress }: { readonly progress: number }) {
+function LoadingProducts({ progress }: { readonly progress: boolean }) {
+  // Sem denominador nao existe percentual: a barra e indeterminada e o texto
+  // nao promete numero nenhum.
+  if (!progress) return null;
   return (
-    <div className="flex flex-col items-center justify-center py-16 gap-4">
-      <div className="flex items-center gap-3"><div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" /><span className="text-sm text-muted-foreground">Carregando {Math.round(progress)}% dos produtos...</span></div>
-      <div className="w-64 h-1.5 bg-muted/50 rounded-full overflow-hidden"><motion.div className="h-full bg-gradient-to-r from-primary/60 to-primary rounded-full" initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ duration: 0.4, ease: "easeOut" }} /></div>
+    <div className="flex flex-col items-center justify-center py-16 gap-4" role="status" aria-live="polite">
+      <div className="flex items-center gap-3"><div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" /><span className="text-sm text-muted-foreground">Carregando produtos...</span></div>
+      <div className="w-64 h-1.5 bg-muted/50 rounded-full overflow-hidden"><motion.div className="h-full w-1/3 bg-gradient-to-r from-primary/60 to-primary rounded-full" animate={{ x: ["-100%", "300%"] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }} /></div>
     </div>
   );
 }
@@ -419,7 +417,7 @@ function NoveltyGrid(props: NoveltyGridProps) {
 
 interface NoveltyResultsProps extends NoveltyListProps {
   readonly isLoading: boolean;
-  readonly loadingProgress: number;
+  readonly loadingProgress: boolean;
   readonly hasActiveFilters: boolean;
   readonly viewMode: ViewMode;
   readonly gridColumns: ColumnCount;

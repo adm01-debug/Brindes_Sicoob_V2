@@ -7,7 +7,7 @@ export type ClientResponse = 'approved' | 'rejected' | 'changes_requested';
 export interface Quote {
   id: string;
   quote_number: string;                    // "ORC-2026-0001"
-  client_id: string | null;                // FK bitrix_clients
+  client_id: string | null;                // FK organizations
   client_name: string | null;
   client_email: string | null;
   client_phone: string | null;
@@ -29,10 +29,6 @@ export interface Quote {
   tax_note: string | null;
   notes: string | null;                    // Notas para cliente
   internal_notes: string | null;           // Notas internas
-  bitrix_deal_id: string | null;
-  bitrix_quote_id: string | null;
-  synced_to_bitrix: boolean | null;
-  synced_at: string | null;
   client_response: ClientResponse | null;
   client_response_at: string | null;
   client_response_notes: string | null;

@@ -4,7 +4,13 @@ Executado e medido em 2026-12-13 contra o projeto `cfmzkthhgliqelozlmwu` (produ�
 Este runbook é a prova documentada do item PLC-27/QA-65: o backup lógico foi feito, restaurado
 num Postgres descartável e as contagens conferidas.
 
-## Comando único
+## Como disparar
+
+Automacao: workflow `Prova de restauração (PLC-27)` em Actions > Run workflow.
+O job roda `scripts/db/test-restore.mjs` no environment `construction`, que e o unico dono do
+secret `SUPABASE_DB_URL`, e usa o Docker do proprio runner. Nada e escrito na origem.
+
+Localmente, com uma string de conexao em maos:
 
 ```sh
 SUPABASE_DB_URL='postgresql://postgres.<ref>:<senha>@aws-0-us-east-1.pooler.supabase.com:5432/postgres' \

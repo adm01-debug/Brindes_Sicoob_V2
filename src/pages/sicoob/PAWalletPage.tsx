@@ -76,6 +76,14 @@ function RequestStatusIcon({ status }: { status: string }) {
   return <Clock className="h-5 w-5" />;
 }
 
+// SIC-458: `requested_limit` e o teto TOTAL pedido (approvalService.ts:295 grava
+// current_limit + adicional), nao o acrescimo. A fila do gestor sempre mostrou a
+// diferenca (LimitIncreaseApprovalsCard.tsx:31-32); o historico do PA mostrava o
+// total com o rotulo "Aumento de", entao PA e gestor exibiam numeros diferentes
+// para o mesmo pedido.
+const acrescimoDoPedido = (request: LimitIncreaseRequest) =>
+  (request.requested_limit ?? 0) - (request.current_limit ?? 0);
+
 function RequestHistoryRow({ request }: { request: LimitIncreaseRequest }) {
   const requestStatus = request.status ?? 'pending';
   const presentation = REQUEST_PRESENTATION[requestStatus] ?? PENDING_REQUEST_PRESENTATION;
@@ -97,7 +105,11 @@ function RequestHistoryRow({ request }: { request: LimitIncreaseRequest }) {
         </div>
         <div>
           <div className="text-sm font-bold">
-            Aumento de {formatCurrency(request.requested_limit || 0)}
+            Aumento de {formatCurrency(acrescimoDoPedido(request))}
+          </div>
+          <div className="text-xs text-muted-foreground">
+            {formatCurrency(request.current_limit ?? 0)} →{' '}
+            {formatCurrency(request.requested_limit ?? 0)}
           </div>
           <div className="max-w-[300px] truncate text-xs text-muted-foreground">
             {request.reason}
@@ -320,6 +332,14 @@ export default function PAWalletPage() {
       return sicoobBudgetService.getBudgetByPa(paId);
     },
     enabled: Boolean(paId),
+    // SIC-458: a verba e a BASE do pedido de aumento (amounts.planejada vira
+    // current_limit em createLimitIncreaseRequest). Com o padrao global
+    // (refetchOnMount: false, refetchOnWindowFocus: false, staleTime 5min) uma
+    // decisao da Singular tomada enquanto a aba estava aberta nao chegava aqui, e
+    // o pedido seguinte gravava teto errado em limit_increase_requests. Buscar
+    // sempre no mount e ao voltar o foco custa uma leitura e evita numero errado.
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   });
 
   const { data: requests } = useQuery({
@@ -345,6 +365,9 @@ export default function PAWalletPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['budget-requests'] });
+      // A verba e a base do proximo pedido: se ficar obsoleta aqui, o pedido
+      // seguinte nasce com teto errado.
+      queryClient.invalidateQueries({ queryKey: ['pa-budget'] });
       setIsRequestDialogOpen(false);
       setRequestedAmount('');
       setRequestReason('');

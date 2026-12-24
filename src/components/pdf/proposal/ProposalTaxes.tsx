@@ -16,6 +16,20 @@ export function taxSituationLines(data: Pick<ProposalTemplateData, "taxesInclude
   return lines;
 }
 
+/**
+ * PLB-10: le as tres colunas fiscais do orcamento e devolve as linhas do PDF,
+ * mais o sinal de "ha algo a declarar". Usado pela tela e pelo WhatsApp para
+ * nao divergirem do PDF.
+ */
+export function quoteTaxState(quote: { taxes_included?: string[] | null; taxes_pending?: string[] | null; tax_note?: string | null }) {
+  const taxesIncluded = quote.taxes_included ?? [];
+  const taxesPending = quote.taxes_pending ?? [];
+  const taxNote = quote.tax_note ?? undefined;
+  const lines = taxSituationLines({ taxesIncluded, taxesPending, taxNote });
+  const hasTaxes = taxesIncluded.length > 0 || taxesPending.length > 0 || !!taxNote;
+  return { lines, hasTaxes };
+}
+
 export function ProposalTaxes({ data }: { data: Pick<ProposalTemplateData, "taxesIncluded" | "taxesPending" | "taxNote"> }) {
   const lines = taxSituationLines(data);
   const pending = (data.taxesPending ?? []).filter(t => t.trim());

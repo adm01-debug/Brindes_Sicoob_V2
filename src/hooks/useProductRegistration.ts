@@ -17,6 +17,7 @@ import {
   type ExternalSupplierColor,
   type ExternalSupplierMaterial,
 } from './useExternalDatabase';
+import { CATALOG_MASTER_READ_ONLY, CATALOG_READ_ONLY_MESSAGE } from '@/lib/external-db/bridge';
 import { useAuditLog } from './admin/useAuditLog';
 import { useProductImport } from './useProductRegistrationImport';
 
@@ -121,6 +122,20 @@ function buildProductPayload(
   };
 }
 
+/**
+ * DOC-20: o catalogo mestre e mantido no Promo Gifts V4 e o external-db-bridge
+ * recusa qualquer escrita com 403 CATALOG_READ_ONLY (index.ts:505). O usuario
+ * nao pode ler "Erro ao acessar banco externo | CATALOG_READ_ONLY | ..." e
+ * sair sem saber onde cadastrar — esta funcao devolve a orientacao de negocio.
+ */
+export async function traduzirErroDeCadastro(error: unknown): Promise<string> {
+  const bruto = error instanceof Error ? error.message : String(error ?? '');
+  if (bruto.includes('CATALOG_READ_ONLY')) {
+    return 'O catálogo de produtos é somente leitura aqui: ele é mantido no Promo Gifts V4 e chega por sincronização. Fale com o time de catálogo para incluir ou alterar um produto.';
+  }
+  return bruto || 'Erro ao cadastrar produto';
+}
+
 export function useProductRegistration() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -183,6 +198,16 @@ export function useProductRegistration() {
     // Campos extras do formulario completo (catalogo mestre) repassados ao banco externo.
     extra?: Record<string, unknown>,
   ): Promise<ExternalProduct | null> => {
+    // PLC-47 / ADM-01: as tres entradas de cadastro (formulario rapido, catalogo
+    // completo e importacao em massa) passam por aqui, e o catalogo mestre e
+    // somente leitura por contrato (`PERMISSIONS.products = ['select']` em
+    // `_shared/external-db-config.ts`, aplicado em `external-db-bridge`). Barrar
+    // aqui evita gravar imagem e log de auditoria de um produto que o 403 do
+    // bridge ia recusar, e vale tambem para a planilha, que tentava linha a linha.
+    if (CATALOG_MASTER_READ_ONLY) {
+      toast.error(CATALOG_READ_ONLY_MESSAGE);
+      return null;
+    }
     setIsSubmitting(true);
     try {
       const productData = buildProductPayload(data, extra);
@@ -208,7 +233,7 @@ export function useProductRegistration() {
       toast.success(`Produto "${data.name}" cadastrado com sucesso!`);
       return createdProduct;
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Erro ao cadastrar produto');
+      toast.error(await traduzirErroDeCadastro(error));
       return null;
     } finally {
       setIsSubmitting(false);

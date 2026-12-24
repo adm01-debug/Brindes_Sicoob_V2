@@ -205,7 +205,8 @@ export interface SupplierTrustData {
 export interface ProductBadgeFlags {
   newArrival?: boolean;
   onSale?: boolean;
-  featured?: boolean;
+  /** `is_bestseller` do catálogo, já descontada a validade. NÃO use `is_featured` aqui: destaque é posição no catálogo, não venda. */
+  bestseller?: boolean;
   freeShipping?: boolean;
   minQuantity?: number;
 }
@@ -224,7 +225,7 @@ function appendProductFlagBadges(badges: React.ReactNode[], productFlags?: Produ
   if (productFlags?.onSale) {
     badges.push(<TrustBadge key="sale" type="sale" tooltip="Este produto está com preço promocional" />);
   }
-  if (productFlags?.featured) {
+  if (productFlags?.bestseller) {
     badges.push(<TrustBadge key="bestseller" type="bestseller" tooltip="Um dos produtos mais vendidos do catálogo" />);
   }
   appendShippingBadge(badges, productFlags);

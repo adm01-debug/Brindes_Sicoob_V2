@@ -9,7 +9,7 @@ import {
 /**
  * FE-191: a tela /admin/saude-testes exibia numeros fixos (754 testes, 78% de
  * cobertura, "Pipeline: Sucesso") que nao vinham de lugar nenhum. Agora ela le
- * public/ci-health.json; ausencia de dado precisa virar "sem dados", nunca um
+ * ci-health.json; ausencia de dado precisa virar "sem dados", nunca um
  * numero inventado.
  */
 describe('TestDashboard sem dados fixos', () => {

@@ -1,5 +1,6 @@
 const SEARCHABLE_COMPANY_COLUMNS = new Set([
   "title",
+  "nome_crm",
   "nome_fantasia",
   "razao_social",
   "cnpj",

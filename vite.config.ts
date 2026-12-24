@@ -69,6 +69,13 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      // trim-canvas@0.1.2 nao declara `module`/`exports`: o Vite resolvia o
+      // build UMD e o interop de import default devolvia `undefined`, entao
+      // `getTrimmedCanvas()` do react-signature-canvas estourava
+      // "(0, import_trim_canvas.default) is not a function" e NENHUMA
+      // aprovacao/recusa de orcamento era registrada. O arquivo `index.es6`
+      // e do proprio pacote e tem `export default` real.
+      'trim-canvas': path.resolve(__dirname, './src/lib/vendor/trim-canvas.ts'),
     },
     // O layout híbrido npm/Deno cria links físicos distintos para os peers de
     // algumas dependências. Sem deduplicação, o bundle de produção pode conter

@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatCurrency } from '@/lib/kit-builder';
+import { toast } from 'sonner';
 import { useFreightTable } from '@/hooks/useFreightTable';
 import {
   FREIGHT_METHODS,
@@ -31,6 +32,58 @@ interface FreightEstimatorProps {
   /** UF de destino. Vazio = calcula pela referencia SP Capital. */
   uf?: string | null;
   onUfChange?: (uf: string) => void;
+  /**
+   * PLB-09: devolve ao orçamento a cotação escolhida. `null` quando não há
+   * valor confiável (sem tarifa real e sem destino informado).
+   */
+  onCotacao?: (cotacao: FreightQuote | null) => void;
+}
+
+/**
+ * Só entrega ao orçamento um número que o documento pode sustentar: a tarifa
+ * real do espelho quando existe, ou a referência interna quando há destino
+ * informado. Sem destino, a referência SP não é repassada.
+ */
+function destinoParaOrcamento(
+  temDestino: boolean,
+  cotacoes: CotacaoTransportadora[],
+  quote: FreightQuote,
+  kitQuantity: number,
+): FreightQuote | null {
+  return temDestino ? cotacaoParaOrcamento(cotacoes, quote, kitQuantity) : null;
+}
+
+/** Botão/aviso que leva a cotação do montador ao orçamento (PLB-09). */
+function FreightBudgetAction({ cotacao, onAplicar }: { cotacao: FreightQuote | null; onAplicar: () => void }) {
+  if (!cotacao) {
+    return (
+      <p className="text-[11px] text-muted-foreground text-center">
+        Informe o destino para levar o frete ao orçamento.
+      </p>
+    );
+  }
+  return (
+    <Button type="button" className="w-full" size="sm" onClick={onAplicar}>
+      Usar {formatCurrency(cotacao.total)} no orçamento
+    </Button>
+  );
+}
+
+export function cotacaoParaOrcamento(
+  cotacoes: CotacaoTransportadora[],
+  quote: FreightQuote,
+  kitQuantity: number,
+): FreightQuote | null {
+  const tarifaReal = cotacoes[0];
+  if (tarifaReal && Number.isFinite(tarifaReal.total) && tarifaReal.total > 0) {
+    return {
+      ...quote,
+      total: tarifaReal.total,
+      perUnit: tarifaReal.total / Math.max(1, kitQuantity),
+      assumedReference: false,
+    };
+  }
+  return quote.assumedReference ? null : quote;
 }
 
 const NO_DESTINATION = '__referencia__';
@@ -172,7 +225,7 @@ function DestinationCarriers({ uf }: { uf: string }) {
   );
 }
 
-export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange }: FreightEstimatorProps) {
+export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange, onCotacao }: FreightEstimatorProps) {
   const [method, setMethod] = useState<FreightMethod>('transportadora');
   const [internalUf, setInternalUf] = useState<string>('');
   const destinationUf = uf !== undefined ? (uf ?? '') : internalUf;
@@ -218,6 +271,23 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
     };
   }, [destinationUf, totalWeightKg]);
 
+  // PLB-09: sem callback, o orçamento não tem como saber que existe estimativa
+  // para este kit.
+  const temDestino = Boolean(destinationUf);
+  const cotacaoAtual = destinoParaOrcamento(temDestino, cotacoes, quote, kitQuantity);
+  useEffect(() => {
+    if (!onCotacao) return;
+    onCotacao(destinoParaOrcamento(temDestino, cotacoes, quote, kitQuantity));
+  }, [onCotacao, temDestino, cotacoes, quote, kitQuantity]);
+
+  const aplicarNoOrcamento = () => {
+    if (!onCotacao || !cotacaoAtual) return;
+    onCotacao(cotacaoAtual);
+    toast.success('Frete aplicado ao orçamento.', {
+      description: `${formatCurrency(cotacaoAtual.total)} para ${cotacaoAtual.uf ?? FREIGHT_REFERENCE_UF}.`,
+    });
+  };
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -255,6 +325,9 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
           </p>
         ) : null}
         <DestinationCarriers uf={destinationUf} />
+        {onCotacao ? (
+          <FreightBudgetAction cotacao={cotacaoAtual} onAplicar={aplicarNoOrcamento} />
+        ) : null}
       </CardContent>
     </Card>
   );

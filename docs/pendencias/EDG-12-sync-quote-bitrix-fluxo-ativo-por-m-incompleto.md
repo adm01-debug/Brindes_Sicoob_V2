@@ -1,3 +1,10 @@
+> **ENCERRADA em 21/12/2026 (PLC-42).** A integração com o Bitrix24 foi substituída pelo CRM nativo:
+> a edge `sync-quote-bitrix` e o cron `sicoob-quote-bitrix-retry` deixaram de existir, `seller_bitrix_map`
+> virou `seller_crm_map` (7 vínculos preservados) e o fluxo orçamento → CRM passou a ser a RPC
+> `sync_quote_to_crm`. Os 4 bloqueios listados abaixo (fila durável, assinatura, vínculo, persistência)
+> deixaram de ter objeto. Ver `docs/adr/0011-crm-nativo-substitui-bitrix24.md`.
+> Texto original preservado como registro histórico.
+
 # EDG-12 — `sync-quote-bitrix`: fluxo ativo, porém incompleto
 
 - Origem: CRM / Bitrix (Edge Functions e integrações)

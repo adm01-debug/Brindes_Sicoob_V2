@@ -50,7 +50,12 @@ function discountAmountFor(
   return discountType === 'percent' ? subtotal * (discountValue / 100) : discountValue;
 }
 
-function quoteShippingCost(quote: Partial<Quote>): number {
+/**
+ * Frete que de fato entra no total: só FOB e FOB pré-pago são cobrados à parte.
+ * Exportado para a tela poder exibir exatamente o valor que `calculateQuoteTotals`
+ * somou — mostrar outro número é o defeito de PLB-09.
+ */
+export function quoteShippingCost(quote: Partial<Quote>): number {
   return quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre'
     ? numberOr(quote.shipping_cost, 0)
     : 0;

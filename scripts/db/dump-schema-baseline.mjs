@@ -31,6 +31,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
+import { URL } from "node:url";
 
 const BASELINE_FILE = "supabase/schema-baseline.sql";
 const SCHEMAS = ["public"];
@@ -43,6 +44,49 @@ const RESTRICT_LINE = /^\\(?:un)?restrict\b/;
 const VERSION_HEADER_LINE = /^-- Dumped (?:from database|by pg_dump) version /;
 
 const SERVER_MAJOR_FALLBACK = 17;
+
+/**
+ * O host `db.<ref>.supabase.co` so publica registro AAAA (IPv6). Runner sem rota
+ * IPv6 falha em `Network is unreachable` antes de autenticar -- foi o que derrubou
+ * o cron de 15/12 e de 22/12/2026. O pooler `aws-1-<regiao>.pooler.supabase.com`
+ * tem A e AAAA e encerra o TLS antes do Postgres (sem `sslmode=require` o libpq
+ * aborta). Porta 5432 = session mode, que aceita `pg_dump` (transaction mode, 6543,
+ * nao mantem o snapshot da sessao).
+ */
+const POOLER_HOST = /^db\.([a-z0-9]+)\.supabase\.co$/;
+// O dashboard da Supabase mostra o pooler exato do projeto; quando o prefixo real
+// nao for `aws-1-`, ele entra por aqui (secret, nao codigo).
+const POOLER_PREFIX = process.env.SUPABASE_POOLER_PREFIX?.trim() || "";
+
+function poolerUrl(url) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return url;
+  }
+  const match = POOLER_HOST.exec(parsed.hostname);
+  if (!match) return url;
+  const [, ref] = match;
+  const region = ref.slice(0, 4);
+  const user = parsed.username ? decodeURIComponent(parsed.username) : "";
+  parsed.hostname = POOLER_PREFIX ? `${POOLER_PREFIX}.pooler.supabase.com` : `aws-1-${region}.pooler.supabase.com`;
+  parsed.port = "5432";
+  parsed.username = user.includes(".") ? user : `${user}.${ref}`;
+  if (!parsed.searchParams.has("sslmode")) parsed.searchParams.set("sslmode", "require");
+  return parsed.toString();
+}
+
+function connectivityError(output) {
+  // Falha de rede nao e deriva: o CI precisa quebrar (nao passar) e a mensagem tem
+  // que apontar a causa, nao mandar regenerar o baseline.
+  if (!/(Network is unreachable|Connection refused|timeout expired|could not translate host name|no such host|address family not supported)/i.test(output)) {
+    return null;
+  }
+  return new Error(
+    `producao inalcancavel pela rede deste runner -- nao e deriva de schema: ${output.trim()}`,
+  );
+}
 
 function serverMajor(url) {
   // pg_dump de major anterior ao servidor aborta com "server version mismatch", e o
@@ -71,19 +115,35 @@ function findPgDump(url) {
   return (newer ?? versioned[versioned.length - 1])?.candidate ?? "pg_dump";
 }
 
-function dumpSchema(url) {
+function runDump(pgDump, args, url, out) {
+  const attempt = [...args, "-f", out, url];
+  const result = spawnSync(pgDump, attempt, { encoding: "utf8" });
+  if (result.error) throw new Error(`${pgDump}: ${result.error.message}`);
+  return result;
+}
+
+function dumpSchema(rawUrl) {
   const dir = mkdtempSync(join(tmpdir(), "schema-baseline-"));
   const out = join(dir, "schema.sql");
-  const pgDump = findPgDump(url);
+  const pgDump = findPgDump(rawUrl);
   const args = ["--schema-only", "--no-owner", "--no-privileges"];
   for (const schema of SCHEMAS) args.push(`--schema=${schema}`);
-  args.push("-f", out, url);
 
-  const result = spawnSync(pgDump, args, { encoding: "utf8" });
   try {
-    if (result.error) throw new Error(`${pgDump}: ${result.error.message}`);
+    let result = runDump(pgDump, args, rawUrl, out);
+    const pooled = poolerUrl(rawUrl);
+    if (result.status !== 0 && pooled !== rawUrl) {
+      // Segunda tentativa pelo pooler: o host direto so tem IPv6.
+      process.stderr.write(
+        `aviso: falha ao conectar em ${new URL(rawUrl).hostname}; tentando o pooler ${new URL(pooled).hostname}\n`,
+      );
+      result = runDump(pgDump, args, pooled, out);
+    }
     if (result.status !== 0) {
-      throw new Error(`${pgDump} saiu com ${result.status}: ${(result.stderr || "").trim()}`);
+      const output = result.stderr || "";
+      const network = connectivityError(output);
+      if (network) throw network;
+      throw new Error(`${pgDump} saiu com ${result.status}: ${output.trim()}`);
     }
     const raw = readFileSync(out, "utf8");
     return raw

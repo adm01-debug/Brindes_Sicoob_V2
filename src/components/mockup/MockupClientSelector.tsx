@@ -5,7 +5,7 @@
 
 import { useState, useRef, useEffect, type RefObject } from "react";
 import { useClientFuzzySearch } from "@/hooks/useGenericFuzzySearch";
-import { X, Building2, Search, Loader2 } from "lucide-react";
+import { X, Building2, Search, Loader2, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -91,13 +91,27 @@ function DropdownBackdrop({ visible, dismiss }: { visible: boolean; dismiss: () 
   return <AnimatePresence>{visible && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="fixed inset-0 z-30 bg-black/20 backdrop-blur-[2px]" onClick={dismiss} />}</AnimatePresence>;
 }
 
+/**
+ * Avisa que a lista veio do ultimo diretorio lido: o vendedor precisa saber que
+ * pode nao achar uma empresa cadastrada recentemente.
+ */
+function OfflineNotice({ visible }: { visible: boolean }) {
+  if (!visible) return null;
+  return (
+    <p role="status" data-testid="crm-selector-offline" className="mt-1.5 flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
+      <AlertTriangle className="h-3.5 w-3.5 flex-shrink-0 mt-px" />
+      <span>CRM indisponível — buscando na última lista carregada. Empresas cadastradas agora podem não aparecer.</span>
+    </p>
+  );
+}
+
 export function MockupClientSelector({ selectedClient, onClientSelect }: MockupClientSelectorProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { data: companies = [], isLoading } = useCrmCompanySelector();
+  const { data: companies = [], isLoading, isOfflineFallback } = useCrmCompanySelector();
   const { results: filteredCompanies } = useClientFuzzySearch(companies, searchQuery);
   const dismiss = () => setIsFocused(false);
   useDismissOnOutside(containerRef, dismiss);
@@ -111,6 +125,7 @@ export function MockupClientSelector({ selectedClient, onClientSelect }: MockupC
   return (
     <div ref={containerRef} className="relative w-full z-40">
       <SearchField inputRef={inputRef} query={searchQuery} setQuery={setSearchQuery} onFocus={() => setIsFocused(true)} isLoading={isLoading} />
+      <OfflineNotice visible={isOfflineFallback && !selectedClient} />
       <DropdownBackdrop visible={showDropdown} dismiss={dismiss} />
       <AnimatePresence>
         <CompanyDropdown visible={showDropdown} companies={filteredCompanies} isLoading={isLoading} query={searchQuery} onSelect={select} />

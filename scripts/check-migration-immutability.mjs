@@ -113,6 +113,10 @@ for (const line of allLines) {
     const score = Number(status.slice(1));
     const archivedIntact = score === 100 && newPath.startsWith(ARCHIVE_DIR);
     if (archivedIntact) continue;
+    // -M1% pode parear um arquivo removido fora de supabase/migrations/ com uma
+    // migration NOVA parecida (ex.: edge function antiga com SQL vs migration).
+    // A origem nao era migration: é arquivo novo, sempre permitido.
+    if (!oldPath.startsWith(MIGRATIONS_DIR) && newPath.startsWith(MIGRATIONS_DIR) && !newPath.startsWith(ARCHIVE_DIR)) continue;
     violations.push({ verb: "renomeado", path: `${oldPath} -> ${newPath}` });
     continue;
   }

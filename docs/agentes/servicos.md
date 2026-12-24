@@ -79,11 +79,11 @@ dela (previews antigos, por exemplo).
 | **Lovable AI Gateway** (Gemini/GPT — 17 funções: `semantic-search`, `generate-mockup`, `ai-recommendations`, `magic-up-score`, `expert-chat`, `bi-copilot`, `kit-ai-builder`, `comparison-ai-advisor`, `visual-search`…) | `supabase/functions/*` | `LOVABLE_API_KEY` |
 | **Sentry** | `src/lib/sentry.ts`, `src/lib/telemetry/structuredLogger.ts` | `VITE_SENTRY_DSN` (público) |
 | **ElevenLabs** (TTS + Scribe + voz) | `supabase/functions/elevenlabs-tts/`, `elevenlabs-scribe-token/`, `voice-agent/`; front `src/stores/oracleVoiceBridge.ts` | `ELEVENLABS_API_KEY` |
-| **Bitrix24 (CRM)** | `supabase/functions/bitrix-sync/`, `sync-quote-bitrix/` | `BITRIX24_WEBHOOK_URL`. Regra: `crm.item.get` com `entityTypeId=4` para Smart Companies; OAuth2 obrigatório (`CONTRIBUTING.md:95-96`) |
-| **CRM Supabase externo** | `supabase/functions/crm-db-bridge/`, `src/lib/crm-db.ts` | `CRM_SUPABASE_URL`, `CRM_SUPABASE_SERVICE_KEY`, `CRM_SUPABASE_ANON_KEY` |
-| **Catálogo externo (Promobrind)** | `supabase/functions/external-db-bridge/`, `external-db-inspect/`, `_shared/external-product-contract.ts`, `src/lib/external-db/` | `VITE_EXTERNAL_DB_URL` + credenciais via `_shared/credentials.ts`. **Somente leitura imposta em código** |
+| **CRM nativo** | `src/services/crmDealsService.ts`, RPC `sync_quote_to_crm` (migration `20261221120000`) | Sem segredo externo: o CRM é o próprio Supabase (`crm_companies`, `crm_deals`, `seller_crm_map`). Vínculo vendedor↔CRM em `/admin/conexoes` > aba CRM |
+| **CRM Supabase externo** (Singu V2, espelho de cliente/fornecedor) | `supabase/functions/crm-db-bridge/`, `src/lib/crm-db.ts` | Nomes canônicos `EXTERNAL_CRM_URL`, `EXTERNAL_CRM_SERVICE_ROLE_KEY`, `EXTERNAL_CRM_ANON_KEY`; aceita os aliases `CRM_SUPABASE_URL`/`CRM_SUPABASE_SERVICE_KEY`/`CRM_SUPABASE_ANON_KEY` (`_shared/credentials.ts:40-42`) |
+| **Catálogo externo (Promobrind)** | `supabase/functions/external-db-bridge/`, `external-db-inspect/`, `_shared/external-product-contract.ts`, `src/lib/external-db/` | Nomes canônicos `EXTERNAL_PROMOBRIND_URL`, `EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY`, `EXTERNAL_PROMOBRIND_ANON_KEY`; aliases `EXTERNAL_SUPABASE_URL`/`_SERVICE_ROLE_KEY`/`_SERVICE_KEY`/`_ANON_KEY` (`_shared/credentials.ts:34-39`). No front, só a URL pública `VITE_EXTERNAL_DB_URL`. **Somente leitura imposta em código** |
 | **Resend** (e-mail) | `send-transactional-email/`, `process-scheduled-reports/`, `_shared/approval-delivery.ts` | `RESEND_API_KEY`, `NOTIFICATION_FROM_EMAIL`, `PUBLIC_APP_URL` |
-| **n8n / SalesPro** | `quote-sync/`, `sync-quote-bitrix/` | `N8N_QUOTE_WEBHOOK_URL` e `N8N_QUOTE_WEBHOOK_SECRET` (HMAC do POST de `sync-quote-bitrix`, lidos por `resolveCredential`), `SALESPRO_WEBHOOK_URL`, `QUOTE_SYNC_API_KEY` |
+| **n8n** | `n8n-product-sync/` | `N8N_PRODUCT_WEBHOOK_SECRET`; `N8N_API_KEY` e `N8N_BASE_URL` só para o autoteste de conexão (`secrets-manager/`) |
 | **CNPJa** (consulta de CNPJ) | `supabase/functions/cnpj-lookup/` | `CNPJA_API_KEY`; host `api.cnpja.com` liberado na CSP |
 | **VirusTotal** | `supabase/functions/secure-upload/` | `VIRUSTOTAL_API_KEY` |
 | **Scanner de malware Sicoob** | `sicoob-document-ingest/` (`inspection.ts`, `scanner.ts`) | `SICOOB_MALWARE_SCANNER_URL`, `SICOOB_MALWARE_SCANNER_TOKEN` |
@@ -99,8 +99,7 @@ dela (previews antigos, por exemplo).
   ADR `docs/adr/0005-resilience-circuit-breaker.md`) — `CONTRIBUTING.md:101-102`.
 - Não há `OPENAI_API_KEY` no código: `api.openai.com` e `generativelanguage.googleapis.com` só aparecem na
   CSP; as chamadas de IA passam pelo `LOVABLE_API_KEY`.
-- Secrets declarados e **sem nenhum leitor** (código morto): `BITRIX24_DOMAIN`, `BITRIX24_USER_ID`,
-  `BITRIX24_TOKEN`, `MCP_SHARED_SECRET`.
+- Secrets declarados e **sem nenhum leitor** (código morto): `MCP_SHARED_SECRET`.
 - Tabela completa de secrets, com o que está "preencher": `docs/secrets.md:34-62`. Rotação:
   `docs/RUNBOOKS/CREDENTIAL_ROTATION.md`.
 

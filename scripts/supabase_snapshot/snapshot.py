@@ -383,7 +383,7 @@ SCRUB_RULES: list[tuple[re.Pattern, str]] = [
     # password=abc123 (curto, com dígito) — só com "=": em TS/SQL "password: string" é tipo e
     # "password = crypto.randomUUID()" é código, não valor
     (re.compile(r"""(?i)\b((?:password|passwd|pwd)\s*=\s*["']?)(?=[^"'\s,;)}&]*\d)[^"'\s,;)}&]{3,}"""), r"\1[REDACTED]"),
-    # webhook do Bitrix24: o token fica no caminho (/rest/<usuario>/<token>/)
+    # webhook com token no caminho (/rest/<usuario>/<token>/) — formato generico de APIs REST
     (re.compile(r"(?i)(/rest/\d+/)[A-Za-z0-9]{8,}"), r"\1[REDACTED]"),
     # PASSWORD 'x' em DDL de role
     (re.compile(r"(?i)(password\s+)'[^']*'"), r"\1'[REDACTED]'"),

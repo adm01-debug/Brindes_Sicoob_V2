@@ -20,6 +20,7 @@ import { fetchQuoteDirectoryCompanies, selectCrmById } from '@/lib/crm-db';
 import { toast } from 'sonner';
 import { generateProposalPDFv2, downloadPDF } from '@/utils/proposalPdfReactGenerator';
 import { type ProposalTemplateData } from '@/components/pdf/ProposalHtmlTemplate';
+import { quoteTaxState } from '@/components/pdf/proposal/ProposalTaxes';
 import { formatCurrency as formatCurrencyHelper, formatCNPJ } from './QuoteActionHandlers';
 import type { CrmCompany } from '@/types/crm';
 
@@ -89,7 +90,9 @@ function buildProposalData(
 ): ProposalTemplateData {
   const totals = quoteTotalsFromDatabase(quote);
   return {
+    quoteId: asOptional(quote.id),
     quoteNumber: String(asOptional(quote.quote_number) ?? '').replace(/\s+/g, ''),
+    version: typeof quote.version === 'number' ? quote.version : undefined,
     date: formatProposalDate(quote.created_at, ''),
     validUntil: formatProposalDate(quote.valid_until, '30 dias'),
     client: {
@@ -121,6 +124,10 @@ function buildWhatsAppMessage(quote: Quote | null, approvalLink: string | null) 
     '',
     `💰 Valor Total: *${formatCurrencyHelper(quote?.total || 0)}*`,
   ];
+  // PLB-10: o texto enviado ao cliente tem que declarar a mesma situacao
+  // fiscal do PDF; antes so o total ia, escondendo tributo nao incluido.
+  const taxes = quoteTaxState(quote ?? {});
+  if (taxes.hasTaxes) lines.push('', '🏷️ *Tributos*', ...taxes.lines);
   if (quote?.valid_until) {
     lines.push(
       `📅 Válida até: ${format(new Date(quote.valid_until), 'dd/MM/yyyy', { locale: ptBR })}`,
@@ -139,41 +146,94 @@ function getWhatsAppUrl(phone: string | undefined, message: string) {
 type QuoteFetcher = ReturnType<typeof useQuotes>['fetchQuote'];
 type HistoryLogger = ReturnType<typeof useQuotes>['logQuoteHistory'];
 
-function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
+/**
+ * `fetchQuote` é `QuoteService.getById` cru, sem try/catch próprio
+ * (`src/hooks/quotes/useQuotes.ts:79`): sem este envelope a falha subia como
+ * rejeição não tratada e o `setIsLoadingQuote(false)` nunca rodava, deixando a
+ * tela em esqueleto para sempre.
+ */
+
+function quoteLoadErrorMessage(err: unknown): string {
+  return err instanceof Error && err.message
+    ? err.message
+    : 'Não foi possível carregar o orçamento. Tente novamente.';
+}
+
+async function fillClientCnpj(
+  clientId: string,
+  setClientCnpj: (value: string | undefined) => void,
+): Promise<void> {
+  try {
+    // Vendedor e agente abrem /orcamentos/:id sem guarda de papel, e o select
+    // genérico do crm-db-bridge é negado para eles. O contrato fechado projeta
+    // o cnpj, que é o único campo que esta tela usa daqui: `bitrix_company_id`
+    // era estado morto, sem nenhum leitor em src, tests ou e2e.
+    const [company] = await fetchQuoteDirectoryCompanies({ companyId: clientId, limit: 1 });
+    if (company?.cnpj) {
+      setClientCnpj(formatCNPJ(company.cnpj));
+      return;
+    }
+    // O Edge impõe `is_customer = true` no contrato fechado. Empresa de
+    // orçamento que não esteja marcada como cliente só aparece pelo select por
+    // id, que supervisão ainda pode — sem isto o CNPJ desapareceria do card e
+    // do PDF até para dev nesses orçamentos.
+    const full = await selectCrmById<Pick<CrmCompany, 'cnpj'>>('companies', clientId);
+    if (full?.cnpj) setClientCnpj(formatCNPJ(full.cnpj));
+  } catch {
+    // Empresa não encontrada no CRM ou leitura negada para este papel.
+  }
+}
+
+export function useLoadedQuote(id: string | undefined, fetchQuote: QuoteFetcher) {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [isLoadingQuote, setIsLoadingQuote] = useState(true);
+  const [quoteLoadError, setQuoteLoadError] = useState<string | null>(null);
   const [clientCnpj, setClientCnpj] = useState<string | undefined>(undefined);
   const loadQuote = useCallback(async () => {
-    if (!id) return;
+    // `isLoadingQuote` nasce ligado, e `QuoteViewPage.tsx:194` devolve o
+    // esqueleto enquanto ele estiver ligado. Sair daqui sem desligar deixava a
+    // tela em esqueleto para sempre, e a tela "Orçamento não encontrado"
+    // (`:195`) nunca era alcançada: rota sem identificador travava a aba.
+    if (!id) {
+      setQuote(null);
+      setQuoteLoadError(null);
+      setIsLoadingQuote(false);
+      return;
+    }
     setIsLoadingQuote(true);
-    const data = await fetchQuote(id);
+    setQuoteLoadError(null);
+    let data: Quote | null;
+    try {
+      data = await fetchQuote(id);
+    } catch (err) {
+      // `fetchQuote` é `QuoteService.getById` cru, sem try/catch próprio
+      // (`src/hooks/quotes/useQuotes.ts:79`): sem este envelope a falha subia como
+      // rejeição não tratada e o `setIsLoadingQuote(false)` nunca rodava, deixando a
+      // tela em esqueleto para sempre.
+      console.error("Error loading quote:", err);
+      setQuote(null);
+      setQuoteLoadError(quoteLoadErrorMessage(err));
+      setIsLoadingQuote(false);
+      return;
+    }
     setQuote(data);
     setIsLoadingQuote(false);
-    if (!data?.client_id) return;
-    try {
-      // Vendedor e agente abrem /orcamentos/:id sem guarda de papel, e o select
-      // genérico do crm-db-bridge é negado para eles. O contrato fechado projeta
-      // o cnpj, que é o único campo que esta tela usa daqui: `bitrix_company_id`
-      // era estado morto, sem nenhum leitor em src, tests ou e2e.
-      const [company] = await fetchQuoteDirectoryCompanies({ companyId: data.client_id, limit: 1 });
-      if (company?.cnpj) {
-        setClientCnpj(formatCNPJ(company.cnpj));
-        return;
-      }
-      // O Edge impõe `is_customer = true` no contrato fechado. Empresa de
-      // orçamento que não esteja marcada como cliente só aparece pelo select por
-      // id, que supervisão ainda pode — sem isto o CNPJ desapareceria do card e
-      // do PDF até para dev nesses orçamentos.
-      const full = await selectCrmById<Pick<CrmCompany, 'cnpj'>>('companies', data.client_id);
-      if (full?.cnpj) setClientCnpj(formatCNPJ(full.cnpj));
-    } catch {
-      // Empresa não encontrada no CRM ou leitura negada para este papel.
-    }
+    if (data?.client_id) await fillClientCnpj(data.client_id, setClientCnpj);
   }, [fetchQuote, id]);
   useEffect(() => {
-    if (id) void loadQuote();
-  }, [id, loadQuote]);
-  return { quote, setQuote, isLoadingQuote, clientCnpj };
+    // Sem a chamada incondicional, rota sem identificador nem entrava em
+    // `loadQuote`, então `isLoadingQuote` continuava ligado desde o estado
+    // inicial. O próprio `loadQuote` já trata o caso de não haver `id`.
+    void loadQuote();
+  }, [loadQuote]);
+  return {
+    quote,
+    setQuote,
+    isLoadingQuote,
+    quoteLoadError,
+    retryQuoteLoad: loadQuote,
+    clientCnpj,
+  };
 }
 
 function useProposalData(quote: Quote | null, clientCnpj: string | undefined) {
@@ -243,15 +303,15 @@ function useApprovalShare(input: ApprovalShareInput) {
   return { approvalLink, handleGenerateApprovalLink, handleWhatsAppShare, handleShareLink };
 }
 
-interface BitrixSyncInput {
+interface SendQuoteToClientInput {
   quote: Quote | null;
   setQuote: Dispatch<SetStateAction<Quote | null>>;
   logQuoteHistory: HistoryLogger;
 }
 
-function useBitrixSync(input: BitrixSyncInput) {
+function useSendQuoteToClient(input: SendQuoteToClientInput) {
   const [isSyncing, setIsSyncing] = useState(false);
-  const handleSyncBitrix = async () => {
+  const handleSendToClient = async () => {
     if (!input.quote) return;
     setIsSyncing(true);
     try {
@@ -270,7 +330,7 @@ function useBitrixSync(input: BitrixSyncInput) {
       setIsSyncing(false);
     }
   };
-  return { isSyncing, handleSyncBitrix };
+  return { isSyncing, handleSendToClient };
 }
 
 export function useQuoteViewData(id: string | undefined) {
@@ -285,7 +345,7 @@ export function useQuoteViewData(id: string | undefined) {
     generateApprovalLink: approval.generateApprovalLink,
     copyToClipboard: approval.copyToClipboard,
   });
-  const bitrix = useBitrixSync({
+  const clientDelivery = useSendQuoteToClient({
     quote: loaded.quote,
     setQuote: loaded.setQuote,
     logQuoteHistory,
@@ -302,7 +362,7 @@ export function useQuoteViewData(id: string | undefined) {
     ...loaded,
     ...pdf,
     ...sharing,
-    ...bitrix,
+    ...clientDelivery,
     ...crmSync,
     showPresentation,
     setShowPresentation,

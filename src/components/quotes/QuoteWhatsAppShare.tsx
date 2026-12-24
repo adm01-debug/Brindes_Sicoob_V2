@@ -4,10 +4,16 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { taxSituationLines } from "@/components/pdf/proposal/ProposalTaxes";
 
 interface QuoteWhatsAppShareProps {
   quoteNumber: string;
   total: number;
+  /** PLB-10: tributos ja dentro do valor total. */
+  taxesIncluded?: string[] | null;
+  /** PLB-10: tributos calculados depois, na emissao da nota. */
+  taxesPending?: string[] | null;
+  taxNote?: string | null;
   clientPhone?: string | null;
   validUntil?: string | null;
   approvalLink?: string | null;
@@ -16,12 +22,28 @@ interface QuoteWhatsAppShareProps {
   size?: "default" | "sm" | "lg" | "icon";
 }
 
-function buildWhatsAppMessage({ quoteNumber, total, validUntil, approvalLink }: QuoteWhatsAppShareProps): string {
+function buildWhatsAppMessage({
+  quoteNumber,
+  total,
+  taxesIncluded,
+  taxesPending,
+  taxNote,
+  validUntil,
+  approvalLink,
+}: QuoteWhatsAppShareProps): string {
   const lines = [
     `📋 *Proposta Comercial ${quoteNumber}*`,
     "",
     `💰 Valor Total: *${total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}*`,
   ];
+  // PLB-10: quem recebe a proposta pelo WhatsApp precisa da mesma situacao
+  // fiscal que o PDF declara; so o total escondia o que ainda sera cobrado.
+  const taxes = taxSituationLines({
+    taxesIncluded: taxesIncluded ?? [],
+    taxesPending: taxesPending ?? [],
+    taxNote: taxNote ?? undefined,
+  });
+  if (taxes.length > 0) lines.push("", "🏷️ *Tributos*", ...taxes);
   if (validUntil) lines.push(`📅 Válida até: ${format(new Date(validUntil), "dd/MM/yyyy", { locale: ptBR })}`);
   if (approvalLink) lines.push("", "✅ Visualizar e aprovar proposta:", approvalLink);
   lines.push("", "Qualquer dúvida, estou à disposição! 😊");
@@ -31,6 +53,9 @@ function buildWhatsAppMessage({ quoteNumber, total, validUntil, approvalLink }: 
 export function QuoteWhatsAppShare({
   quoteNumber,
   total,
+  taxesIncluded,
+  taxesPending,
+  taxNote,
   clientPhone,
   validUntil,
   approvalLink,
@@ -39,7 +64,7 @@ export function QuoteWhatsAppShare({
   size = "default",
 }: QuoteWhatsAppShareProps) {
   const handleShare = () => {
-    const message = buildWhatsAppMessage({ quoteNumber, total, validUntil, approvalLink });
+    const message = buildWhatsAppMessage({ quoteNumber, total, taxesIncluded, taxesPending, taxNote, validUntil, approvalLink });
     const phone = clientPhone?.replace(/\D/g, "") || "";
     
     // Se tiver telefone, envia direto, senão abre a lista de contatos

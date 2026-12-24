@@ -43,3 +43,24 @@ decidir uma página canônica. Ou `/orcamentos/:id` passa a montar `QuoteViewPag
   `git show origin/main:src/pages/QuoteDetailPage.tsx` não resolve. A rota canônica
   `/orcamentos/:id` → `QuoteViewPage` segue registrada em `src/routes/config/quotes.ts`.
 - RESUMIDO em 2026-12-17: `src/pages/QuoteDetailPage.tsx` nao existe mais no working tree e `grep -rn QuoteDetailPage src` retorna zero referencias. Rotas canonicas confirmadas em `src/routes/config/quotes.ts:44` (`/orcamentos/:id` -> QuoteViewPage) e `:52` (`/orcamentos/:id/visualizar` -> QuoteViewPage). Nenhuma acao pendente.
+- **CORRIGIDO em 2026-12-18.** A frase de "Estado real conferido" — "todos os componentes dela
+  (Comments/ConvertToOrder/SingularApproval/History/Versions) existem na canonica" — estava
+  **factualmente errada em dois pontos**, achados na auditoria das remocoes da `main`:
+  - `QuoteDetailPage` renderizava `<QuoteOrderBadge quoteId={quote.id} />` no cabecalho; na
+    `QuoteViewPage` esse badge **nao existia** — `QuoteOrderBadge` so sobrevivia na lista
+    (`src/components/quotes/QuotesConfigurableList.tsx:239`). Resultado: da tela do orcamento nao
+    havia caminho nenhum para o pedido vinculado.
+  - `QuoteDetailPage` tinha um aviso de somente leitura ("Orcamento convertido em pedido"); a string
+    `convertido em pedido` havia **sumido de `src/`** por inteiro. A trava em si continuava
+    (`EDITABLE_QUOTE_STATUSES` em `src/lib/quote-status-config.ts` nao inclui `converted`, entao
+    "Editar" fica desabilitado), mas o usuario via o botao morto sem explicacao.
+  Nenhum dos dois foi causado pela #499 — a pagina ja estava orfa desde `942de1b1b` —, mas a remocao
+  consolidou a lacuna. As duas pecas foram portadas para a tela roteada em 18/12/2026:
+  `src/components/quotes/ConvertedQuoteNotice.tsx` (novo, com atalho "Abrir pedido") e
+  `QuoteOrderBadge` no cabecalho de `src/pages/QuoteViewPage.tsx:112,117`, com teste em
+  `tests/components/quotes/ConvertedQuoteNotice.test.tsx`.
+
+- RESUMIDO em 2026-12-23: `src/pages/QuoteDetailPage.tsx` nao existe mais e `grep -rn QuoteDetailPage src`
+  retorna so um comentario historico em `ConvertedQuoteNotice.tsx:5`, que cita a pagina apagada. Rotas
+  canonicas confirmadas em `src/routes/config/quotes.ts:44` (`/orcamentos/:id` -> QuoteViewPage) e `:52`
+  (`/orcamentos/:id/visualizar` -> QuoteViewPage). Nenhuma acao pendente.

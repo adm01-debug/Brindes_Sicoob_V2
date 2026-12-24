@@ -1,5 +1,7 @@
 // supabase/functions/_shared/rate-limiter.ts
 
+import { findClientIp } from "./client-ip.ts";
+
 interface RateLimitConfig {
   maxRequests: number;
   windowMs: number;
@@ -75,6 +77,15 @@ export const rateLimiters = {
     maxRequests: 5,
     windowMs: 60 * 1000,
     keyPrefix: 'approval'
+  }),
+
+  // Catálogo externo: 60 req/min por usuário. O catálogo é banco de terceiro
+  // (`doufsxqlfjyuvxuezpln`), consultado com service_role nosso: sem teto, um
+  // usuário autenticado martelava a origem em nome do portal inteiro.
+  catalogo: new RateLimiter({
+    maxRequests: 60,
+    windowMs: 60 * 1000,
+    keyPrefix: 'catalogo'
   })
 };
 
@@ -82,7 +93,10 @@ export const rateLimiters = {
 export async function applyRateLimit(
   req: Request,
   limiter: RateLimiter,
-  getIdentifier: (req: Request) => string = (r) => r.headers.get('x-forwarded-for') || 'anonymous'
+  getIdentifier: (req: Request) => string = (r) => findClientIp(r) ?? 'anonymous',
+  // Cabeçalhos a juntar na resposta 429 — use para o CORS em endpoint chamado
+  // pelo navegador; sem ele o browser não consegue ler o corpo do 429.
+  extraHeaders: Record<string, string> = {}
 ): Promise<Response | null> {
   const identifier = getIdentifier(req);
   const result = await limiter.check(identifier);
@@ -98,6 +112,7 @@ export async function applyRateLimit(
       {
         status: 429,
         headers: {
+          ...extraHeaders,
           'Content-Type': 'application/json',
           'X-RateLimit-Limit': limiter['config'].maxRequests.toString(),
           'X-RateLimit-Remaining': result.remaining.toString(),

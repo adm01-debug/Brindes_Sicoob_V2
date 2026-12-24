@@ -909,7 +909,7 @@ class SnapshotScrubTests(unittest.TestCase):
         "password= curto": ("host=h password=abc123 dbname=d", "abc123"),
         "opção de foreign server composta": ("aws_secret_access_key=wJalrXUtnFEMIK7MDENGbPxRfiCYEXEMPLO", "wJalrXUtnFEMIK7MDENGbPxRfiCYEXEMPLO"),
         "JSON de header com secret": ('{"x-webhook-secret": "minhasenhasecretasemdigito"}', "minhasenhasecretasemdigito"),
-        "webhook do Bitrix24 com token no caminho": ("https://x.bitrix24.com.br/rest/1/q8w7e6r5t4y3u2i1/crm.lead.add.json", "q8w7e6r5t4y3u2i1"),
+        "webhook com token no caminho (/rest/<id>/<token>/)": ("https://webhook.exemplo.com.br/rest/1/q8w7e6r5t4y3u2i1/crm.lead.add.json", "q8w7e6r5t4y3u2i1"),
         "JWT": ("apikey: eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSJ9.c2lnbmF0dXJlMTIz", "eyJhbGciOiJIUzI1NiJ9"),
         "DSN com senha": ("postgresql://postgres:Senha123abc@db.example.co:5432/postgres", "Senha123abc"),
     }

@@ -2,6 +2,9 @@
 
 - Origem: Segurança / auth (Edge Functions e integrações)
 - Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Atualização 22/12/2026: o `corsHeaders` local de `cleanup-notifications` foi trocado por
+  `getCorsHeaders(req)` (a #1011/PLC-36 já está na `main`); `tests/edge-functions/cors.test.ts`
+  ganhou catraca contra o curinga. Resta só a decisão do dono sobre desativar o host Lovable.
 - Impacto no negocio: qualquer site hospedado na Lovable pode chamar as APIs pelo navegador de um usuário logado.
 
 ## Estado real conferido
@@ -56,5 +59,5 @@ merge dela.
 
 ## Estado final
 
-- PARCIAL — curingas de terceiro fechados; wildcard do `cleanup-notifications` e a
-  desativação da Lovable seguem pendentes.
+- PARCIAL — curingas de terceiro fechados e wildcard do `cleanup-notifications` removido
+  (22/12/2026). Resta a desativação do host Lovable, que é decisão do dono.

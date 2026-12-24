@@ -1,37 +1,93 @@
 # FE-061 — Alertas de queda de preço sem agendamento
 
 - Origem: 6. Favoritos e coleções (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
-- Impacto no negocio: o vendedor nunca é avisado de que um produto favoritado ficou mais barato.
+- Status auditoria: EM_REVISAO | Prioridade: P2 | Esforco: P
+- Impacto no negocio: o vendedor nao era avisado de que um produto favoritado ficou mais barato.
 
-## Estado real conferido
+## Correcao de 23/12/2026: a ficha anterior estava errada
 
-NAO IMPLEMENTADO
+A versao anterior deste arquivo dizia "IMPLEMENTADO — geracao de notificacao funcionando".
+Medicao em producao (`cfmzkthhgliqelozlmwu`) provou o contrario: **nenhum alerta jamais foi gerado.**
 
-## O que falta (auditoria)
+| Tabela | Linhas | Relevante |
+|---|---|---|
+| `favorite_items` | 6 | **0** com `price_at_save` |
+| `collection_items` | 0 | — |
+| `collections` | 0 | — |
+| `user_comparisons` | 0 | — |
+| `price_history` | 0 | — |
+| `workspace_notifications` | 26 | **0** de `favorites`, `collections` ou `price_drop` |
 
-agendar no `pg_cron` ou em outro scheduler e exibir as notificações geradas.
+### Causa raiz
+
+`favorites-watcher` e `collections-watcher` filtravam a origem na consulta:
+
+```ts
+.not("price_at_save", "is", null)   // todo favorito sem snapshot era descartado
+```
+
+Favorito/coleção sem snapshot — criado antes do quick-add gravar o preço, ou migrado do
+localStorage sem esse campo — **nunca era lido**, nunca ganhava ponto base e nunca entrava
+na comparação. O `if (!current || !item.price_at_save) continue;` logo abaixo fechava o
+círculo: não era atraso de primeira execução, era **permanente**. Os 3 favoritos reais da
+base estavam exatamente nesse estado.
+
+### Correcao (PR #1189)
+
+- Removido o filtro; todos os itens entram na leitura.
+- Quem não tem snapshot recebe o preço de hoje como referência, gravado com
+  `.is("price_at_save", null)` — nunca sobrescreve referência existente.
+- O ciclo da semeadura ainda não alerta; do seguinte em diante, sim.
+- A regra de comparação saiu do handler para `price-drop-core.ts`, com 10 testes.
+- `collections-watcher` recebeu o mesmo tratamento (mesmo defeito).
+
+## Estado real conferido (22-23/12/2026)
+
+### O que JA funciona
+
+- `supabase/migrations/20261201220000_agenda_watchers_de_preco.sql` (EDG-41) cria
+  `dispatch_sicoob_price_watchers()`, cron `sicoob-price-watchers` as `40 5 * * *`, despachando
+  as tres edges via `net.http_post` com `x-sicoob-internal-secret`. **Esta e a migration
+  vigente em producao** — a chamada RPC devolve `3` (tres chamadas enfileiradas).
+- `requireInternalService(req)` aceita exatamente esse header.
+- Deteccao de queda >= 5% e insercao em `workspace_notifications` com `category: "favorites"`,
+  `action_url: "/favoritos?filter=drops"` e dedupe de 24 h.
+- Exibicao: `useWorkspaceNotifications.tsx` le `workspace_notifications` por `user_id`;
+  o `user_id` gravado por cada edge e o do dono do favorito. Caminho de leitura sadio.
+
+### O que NAO esta aplicado
+
+`20261218240000_var102_crons_watchers_e_filas.sql` (VAR-102) **nao esta em producao** —
+`run_process_queue` responde `PGRST202` (funcao inexistente). Consequencia: se e quando for
+aplicada sobre a EDG-41, as mesmas tres edges passarao a ser agendadas **duas vezes**
+(despachante EDG-41 + jobs individuais VAR-102). O dedupe de 24 h evita notificacao
+duplicada, mas e carga dobrada. Ver pendencia separada.
+
+### Ainda pendente
+
+`src/hooks/useFavoriteLists.ts:498` — a migracao do localStorage continua gravando
+`price_at_save` ausente. E uma segunda fonte de favoritos sem snapshot, que a semeadura
+agora cobre no ciclo seguinte, mas o correto e gravar o snapshot na criacao.
 
 ## Camadas afetadas
 
-- 
-
-## Regras de negocio
-
-- ver `docs/agentes/regras-dominio.md`
-
-## Raio de impacto
-
-- 
-
-## Dependencias
-
-- 
+- `supabase/functions/favorites-watcher/{index.ts,price-drop-core.ts,price-drop-core.test.ts}`
+- `supabase/functions/collections-watcher/index.ts`
+- `supabase/migrations/20261201220000_agenda_watchers_de_preco.sql` (EDG-41, vigente)
+- `supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql` (VAR-102, nao aplicada)
+- `src/hooks/useWorkspaceNotifications.tsx` (leitura, sadia)
+- `src/hooks/useFavoriteLists.ts:498` (migracao legada, pendente)
 
 ## Criterio de aceite
 
-- 
+- os tres watchers rodam por cron diario. **OK** (EDG-41 em producao, RPC devolve 3).
+- favorito sem snapshot passa a gerar alerta a partir do segundo ciclo. **OK no codigo** (#1189).
+- a queda de preco gera notificacao no sino do usuario, com link para `/favoritos?filter=drops`.
+  **PENDENTE de deploy + ciclo diario** — so verificavel apos publicar a edge.
 
-## Estado final
+## Prova de que a correcao funciona
 
-- NAO INICIADO
+- `deno check` limpo nas duas edges.
+- `deno test --allow-all --no-check` (comando do CI) → **374 passed, 0 failed**.
+- Reintroduzindo o filtro antigo, o teste de semeadura **falha** (9/10). Restaurado, 10/10.
+  O teste pega a regressao.
