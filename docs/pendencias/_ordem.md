@@ -205,7 +205,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 199 | DB-03 | P2 | PRONTO | 35 migrations ativas sem ledger cujo efeito não existe no banco |
 | 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
 | 201 | DB-06 | P2 | ORFA | Busca visual por imagem chama RPC com assinatura inexistente |
-| 202 | DB-07 | P2 | NAO_INICIADA | Previsão de estoque futuro (reposição) |
+| 202 | DB-07 | P2 | PRONTO | Previsão de estoque futuro (reposição) |
 | 203 | DB-09 | P2 | ORFA | Trilha de auditoria de ações do orçamento não ligada |
 | 204 | DB-10 | P2 | PARCIAL | Numeração anual de orçamento à prova de concorrência |
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
