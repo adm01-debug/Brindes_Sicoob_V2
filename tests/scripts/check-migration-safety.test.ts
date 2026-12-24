@@ -55,4 +55,29 @@ describe('QA-41 — lint de segurança de migrations', () => {
   it('ignora o que está dentro de comentário', () => {
     expect(ids('-- DROP TABLE public.coisas; (registro histórico)')).toHaveLength(0);
   });
+
+  describe('DOC-45 — ADR 0009, expand & contract', () => {
+    it('pega RENAME COLUMN em tabela que já existe', () => {
+      expect(ids('ALTER TABLE public.quotes RENAME COLUMN total TO total_final;')).toContain('rename-sem-expand');
+    });
+
+    it('pega RENAME TO (renomear a própria tabela)', () => {
+      expect(ids('ALTER TABLE public.quotes RENAME TO quotes_old;')).toContain('rename-sem-expand');
+    });
+
+    it('não acusa RENAME em tabela criada no mesmo arquivo', () => {
+      const sql = 'CREATE TABLE public.nova (a int);\nALTER TABLE public.nova RENAME COLUMN a TO b;';
+      expect(ids(sql)).not.toContain('rename-sem-expand');
+    });
+
+    it('não confunde a coluna "rename" de outro comando com RENAME', () => {
+      // `select rename from ...` e um comentário com a palavra não são DDL
+      expect(ids('-- vamos fazer RENAME depois\nSELECT rename FROM public.nova;')).not.toContain('rename-sem-expand');
+    });
+
+    it('respeita a allowlist por linha', () => {
+      const sql = 'ALTER TABLE public.quotes -- migration-safety-allow: tabela sem leitor\n  RENAME COLUMN total TO total_final;';
+      expect(ids(sql)).not.toContain('rename-sem-expand');
+    });
+  });
 });
