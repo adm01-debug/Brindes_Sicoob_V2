@@ -7,6 +7,11 @@ num Postgres descartável e as contagens conferidas.
 ## Como disparar
 
 Automacao: workflow `Prova de restauração (PLC-27)` em Actions > Run workflow.
+
+**Calendario:** roda sozinho no dia 1o de janeiro e 1o de julho, 04:00 UTC (`cron: '0 4 1 1,7 *'`).
+Ensaio que so acontece quando alguem lembra nao e plano de recuperacao. Falha no ensaio agendado
+abre issue automatica pelo `notificar-falha` (QA-43), entao restore quebrado vira notificacao e nao
+silencio.
 O job roda `scripts/db/test-restore.mjs` no environment `construction`, que e o unico dono do
 secret `SUPABASE_DB_URL`, e usa o Docker do proprio runner. Nada e escrito na origem.
 
