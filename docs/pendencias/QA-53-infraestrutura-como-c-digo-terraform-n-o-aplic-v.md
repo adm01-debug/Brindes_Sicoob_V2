@@ -44,10 +44,16 @@ decidir se o IaC vale a pena. Se sim, criar módulos, variáveis, provider e est
 A ficha pede uma decisão: "se o IaC vale a pena; se sim, criar módulos; se não, apagar o diretório".
 A decisão é **não** — e por um motivo concreto, não por preguiça.
 
-### O que existe hoje
+### O que existe hoje (lido, não suposto)
 
-`infra/` e `infrastructure/` existem. Terraform não tem provider configurado nem estado remoto. O DNS
-e o WAF rodam na Cloudflare, configurados pelo painel; o deploy do front é a integração Git da Vercel
+`infra/` tem `README.md` (que descreve módulos `cloudflare`, `supabase` e `environments/prod` como se
+existissem) e **um único arquivo de Terraform**: `infra/modules/cloudflare/main.tf`, 13 linhas.
+
+Esse arquivo **não funciona**: referencia `cloudflare_worker_script.cors_proxy` sem declarar o
+recurso, não há `provider`, não há `variables.tf`, não há `environments/prod`, não há estado
+remoto. É esboço. `infrastructure/github-runner/` é um `docker-compose.yml` — não é Terraform.
+
+O DNS e o WAF rodam na Cloudflare pelo painel; o deploy do front é a integração Git da Vercel
 (`vercel.json`); o banco é Supabase gerenciado.
 
 ### Por que Terraform não entra
