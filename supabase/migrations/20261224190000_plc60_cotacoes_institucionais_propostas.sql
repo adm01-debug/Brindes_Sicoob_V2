@@ -217,7 +217,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  INSERT INTO public.quote_audit_logs (quote_id, action, payload, user_id)
+  INSERT INTO public.quote_audit_logs (quote_id, action, metadata, user_id)
   VALUES (
     COALESCE(NEW.quote_id, OLD.quote_id),
     CASE TG_OP WHEN 'INSERT' THEN 'supplier_proposal_created'
