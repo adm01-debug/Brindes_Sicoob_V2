@@ -179,3 +179,13 @@ jobs:
           name: inventario-estado-${{ github.run_id }}
           path: inventario/estado/
           retention-days: 14
+
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - gerar
+    if: failure() || cancelled()
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: inventario-estado-semanal
+    secrets: inherit

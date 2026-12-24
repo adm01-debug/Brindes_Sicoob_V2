@@ -86,3 +86,13 @@ jobs:
           echo "::error::O check de deriva nao concluiu — veja se foi deriva de schema ou rede no passo anterior."
           echo "Deriva de schema: regenere com SUPABASE_DB_URL=... node scripts/db/dump-schema-baseline.mjs, revise o diff (migration aplicada sem reextrair o baseline?) e commite."
           echo "Falha de rede: o host db.<ref>.supabase.co so tem IPv6; o script tenta o pooler aws-1-<ref:4>.pooler.supabase.com com sslmode=require. Se o prefixo real do projeto nao for aws-1-, configure SUPABASE_POOLER_PREFIX (host mostrado no dashboard da Supabase, sem .pooler.supabase.com)."
+
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - drift-check
+    if: failure() || cancelled()
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: schema-baseline-drift
+    secrets: inherit

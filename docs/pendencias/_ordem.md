@@ -444,7 +444,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 438 | QA-35 | P2 | NAO_INICIADA | Endurecimento da cadeia de suprimentos dos workflows não iniciado |
 | 439 | QA-36 | P2 | NAO_INICIADA | Verificação automática do inventário de secrets ("a criar") e documento desatual |
 | 440 | QA-41 | P2 | NAO_INICIADA | Lint SQL de migrations e runbook de migrations |
-| 441 | QA-43 | P2 | NAO_INICIADA | Falhas de CI e rotinas agendadas sem notificação nem issue |
+| 441 | QA-43 | P2 | PRONTO | Falhas de CI e rotinas agendadas sem notificação nem issue |
 | 442 | QA-49 | P2 | ORFA | Gates de qualidade prontos que nunca rodam contra o código real |
 | 443 | QA-54 | P2 | ORFA | Runner self-hosted abandonado, mas ainda registrado no repositório |
 | 444 | QA-58 | P2 | NAO_INICIADA | Ruleset com bypass do Lovable e configurações do repositório pendentes |
