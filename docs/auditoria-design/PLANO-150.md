@@ -316,7 +316,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: `rg -c "convert_to_order" src/pages/QuoteViewPage.tsx` dá 1 (hoje não acha nada) e, com orçamento aprovado, 1 clique no botão da faixa abre "Converter Orçamento em Pedido?" a 375x812 e a 1366x768; Cancelar fecha sem criar pedido.
 * Impacto: A · Esforço: P · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E020 — Destacar a etapa certa na linha do tempo do orçamento
 
@@ -344,7 +344,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: `rg -n "flex items-center gap-2 shrink-0" src/components/quotes/QuoteSingularApprovalActions.tsx` sem resultado (hoje 1) e, a 375 px, a borda direita de "Aprovar" fica em x ≤ 351 (hoje 377) com o texto acima dos botões e nenhum botão com conteúdo maior que ele (scrollWidth = clientWidth).
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E022 — Dar largura mínima de 220 px aos cartões da grade do Catálogo
 
@@ -666,7 +666,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: Em /sicoob/pedidos/:id com decisão pendente: a 1366 px o número do pedido ocupa 1 linha e nenhum botão passa de x=1342; a 375 px os botões terminam em x ≤ 363 (hoje 1092). `rg --no-ignore -n 'ml-auto flex gap-2' src/pages/sicoob/orders/OrderDetailPage.tsx` não retorna linha (hoje 1).
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E045 — Mostrar inteiro o valor digitado no rateio por centro de custo
 
@@ -708,7 +708,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: A 375 px em /gestor/aprovacoes, sem arrastar a tabela, os botões ver, rejeitar e aprovar da 1ª linha terminam em x ≤ 313 (hoje começam em 765), e o cabeçalho "Ações" tem a mesma cor do resto do cabeçalho no claro e no escuro. `rg --no-ignore -o 'sticky right-0' src/pages/sicoob/GestorApprovalsPage.tsx src/components/sicoob/LimitIncreaseApprovalsCard.tsx src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx src/pages/sicoob/admin/CostCentersPage.tsx src/pages/sicoob/admin/BrandCompetencesPage.tsx src/pages/sicoob/admin/CampaignsPage.tsx src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx | wc -l` dá 14 (hoje 0).
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E048 — Encaixar a tabela de verbas dos PAs a 1366 px
 
