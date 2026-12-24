@@ -549,7 +549,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 543 | DOC-47 | P3 | BLOQUEADA_EXTERNA | Lacunas conhecidas na matriz RLS (admin não enxerga coleções e campanhas alheias |
 | 544 | DOC-52 | P3 | RESOLVIDO | DOC-52 — /ajuda → HelpCenterPage já existe (commit a2456fb6f); doc nunca atualizado |
 | 545 | DOC-53 | P3 | DOC_DIVERGENTE | INVENTARIO v2: rotas e perfis inexistentes |
-| 546 | DOC-57 | P3 | NAO_INICIADA | Testes de contrato (Pact) com o n8n |
+| 546 | DOC-57 | P3 | PRONTO | Testes de contrato (Pact) com o n8n |
 | 547 | DOC-58 | P3 | PARCIAL | Configuração global de locale e fuso (pt-BR / America/Sao_Paulo) |
 | 548 | DOC-59 | P3 | PARCIAL | Exportação Excel: componente reutilizável e lista de clientes |
 | 549 | DOC-60 | P3 | DOC_DIVERGENTE | HOOKS_USAGE_GUIDE: `useCRUD` inexistente |
