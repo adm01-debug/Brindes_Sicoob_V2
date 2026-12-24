@@ -103,7 +103,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 97 | PLA-T087 | P1 | RESOLVIDO | Ciclo financeiro da verba |
 | 98 | PLA-T088 | P1 | PRONTO | Fechamento de competência e conciliação financeira |
 | 99 | PLA-T095 | P1 | PARCIAL | Segurança e privacidade integradas |
-| 100 | PLA-T096 | P1 | NAO_INICIADA | Regressão e compra sintética integral |
+| 100 | PLA-T096 | P1 | PARCIAL | Regressão e compra sintética integral |
 | 101 | PLA-T097 | P1 | PARCIAL | Reconciliar e publicar candidato de release |
 | 102 | PLA-T099 | P1 | BLOQUEADA_EXTERNA | Piloto e operação real (30 dias) |
 | 103 | PLB-04 | P1 | PARCIAL | Comparação nas dimensões de decisão Sicoob (prazo inventado) |
