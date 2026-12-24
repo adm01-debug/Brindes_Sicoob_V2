@@ -68,15 +68,19 @@ export interface ChangeCompetenceInput {
   mes: number;
   fechar: boolean;
   ignorarDivergencias?: boolean;
+  /** PLA-T088 - obrigatorio ao sobrepor divergencia; vai para admin_audit_log. */
+  motivo?: string;
 }
 
 export async function changeBudgetCompetence(input: ChangeCompetenceInput): Promise<void> {
+  const motivo = input.motivo?.trim();
   const args: {
     p_pa_id: string;
     p_ano: number;
     p_mes: number;
     p_fechar: boolean;
     p_ignorar_divergencias?: boolean;
+    p_motivo?: string;
   } = {
     p_pa_id: input.paId,
     p_ano: input.ano,
@@ -85,6 +89,7 @@ export async function changeBudgetCompetence(input: ChangeCompetenceInput): Prom
   };
   // O overload de 4 argumentos nao conhece a sobreposicao: so envie se usada.
   if (input.ignorarDivergencias) args.p_ignorar_divergencias = true;
+  if (motivo) args.p_motivo = motivo;
 
   const { error } = await supabase.rpc("pa_budget_close_competence", args);
   if (error) throw error;
