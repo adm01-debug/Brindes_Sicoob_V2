@@ -318,7 +318,7 @@ export function BudgetCompetenceDialog({ budget, onClose, onChanged }: BudgetCom
           motivoValido={motivo.trim().length > 0}
           onCancel={onClose}
           onReopen={reabrir}
-          onClose={encerrar}
+          onClose={(ignorar) => encerrar(ignorar, motivo)}
         />
       </DialogContent>
     </Dialog>
