@@ -48,7 +48,7 @@ const MIGRATIONS_DIR = 'supabase/migrations';
 const BASE_REF = process.env.MIGRATION_BASE_REF || 'origin/main';
 const RE_ALLOW = /--\s*sql-dialect-allow\s*:\s*\S+/;
 // `lastIndex` sempre zerado antes de varrer; `matchAll`/`exec` nao podem herdar posicao de outro bloco.
-const RE_TAG = new RegExp(String.raw`(?<![\w$])\$([A-Za-z_][A-Za-z0-9_]*)?\$`, 'gm');
+const RE_TAG = new RegExp(String.raw`(?<![A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$`, 'gm');
 
 /** Palavras que o Postgres nao tem. Caixa solta: `top` so vale em `SELECT TOP`. */
 const DIALETO = [
