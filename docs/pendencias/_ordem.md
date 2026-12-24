@@ -622,7 +622,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 616 | PLB-06 | P3 | PARCIAL | Recomendações explicáveis por regra |
 | 617 | PLB-07 | P3 | PARCIAL | Estoque futuro com nível de confiança |
 | 618 | PLB-08 | P3 | PARCIAL | Catálogo personalizado por cooperativa sem bifurcar código |
-| 619 | PLB-12 | P3 | NAO_INICIADA | Análise manual quando o catálogo não tem dado suficiente |
+| 619 | PLB-12 | P3 | PRONTO | Análise manual quando o catálogo não tem dado suficiente |
 | 620 | PLB-17 | P3 | PARCIAL | Assistente de briefing estruturado para kits e campanhas |
 | 621 | PLB-22 | P3 | PARCIAL | Reordenar itens do kit por botões |
 | 622 | PLB-37 | P3 | RESOLVIDO | Delegação restrita (sem arte e só no painel admin) |
