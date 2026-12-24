@@ -141,7 +141,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 135 | QA-03 | P1 | RESOLVIDA | critical-tables-rls le pg_policies de verdade; sem credencial faz skip com motivo e o gate check-critical-test-skip-budget contabiliza cada skip |
 | 136 | QA-09 | P3 | RESOLVIDO | 25 de 26 testes Deno das Edge Functions nunca executam |
 | 137 | QA-12 | P1 | ORFA | Specs `e2e/routes/sicoob/*.spec.ts` não pertencem a nenhum projeto Playwright |
-| 138 | QA-13 | P1 | NAO_INICIADA | 16 cenários P0 de resiliência com `test.skip` permanente (UX de degradação não i |
+| 138 | QA-13 | P1 | PRONTO | 16 cenários P0 de resiliência com `test.skip` permanente (UX de degradação não i |
 | 139 | QA-14 | P1 | RESOLVIDA | Nenhuma jornada E2E transacional (orçamento → aprovação → pedido) |
 | 140 | QA-15 | P1 | RESOLVIDA | Portal Sicoob sem E2E — 6 specs em `e2e/routes/sicoob/` (`papeis`, `vendas-access`, `fluxos-por-papel`, `order-rbac`, `logistica-onda-a`, `orders-list`) |
 | 141 | QA-16 | P1 | BLOQUEADA_EXTERNA | Personas e fixtures por papel Sicoob não provisionadas para CI |
@@ -433,7 +433,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 427 | QA-04 | P2 | BLOQUEADA_EXTERNA | Suítes remotas que dependem de credenciais nunca criadas |
 | 428 | QA-05 | P2 | RESOLVIDO | no-empty-rls-policies já está ligado ao CI (security-compliance.yml) |
 | 429 | QA-06 | P2 | RESOLVIDO | Gate de skips críticos por arquivo confirmado — já cobre e2e/flows/p0 |
-| 430 | QA-08 | P2 | NAO_INICIADA | Markup padrão para resposta de preço sem markup (teste desligado aguardando impl |
+| 430 | QA-08 | P2 | PRONTO | Markup padrão para resposta de preço sem markup (teste desligado aguardando impl |
 | 431 | QA-10 | P2 | PARCIAL | Matriz de cobertura funcional por módulo: lacunas |
 | 432 | QA-18 | P2 | RESOLVIDA | zero expect(true) e zero .catch mascarando; spec de PWA em playwright.pwa.config.ts; cenarios P0 congelados no gate de skip |
 | 433 | QA-20 | P3 | RESOLVIDO | Gate E2E e Dependabot: separacao de secrets confirmada, sem incompatibilidade real |
