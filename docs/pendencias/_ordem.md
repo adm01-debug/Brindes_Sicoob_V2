@@ -15,7 +15,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 9 | PLB-59 | P0 | BLOQUEADA_EXTERNA | Privilégio somente leitura da identidade no catálogo mestre |
 | 10 | PLB-60 | P0 | BLOQUEADA_EXTERNA | Homologação real, piloto, primeira compra e segunda cooperativa |
 | 11 | PLC-01 | P0 | BLOQUEADA_EXTERNA | CI hospedada não executa na `main` (startup_failure) |
-| 12 | PLC-02 | P0 | NAO_INICIADA | Proteção da `main` sem checks obrigatórios, com bypass de admin e ajustes de rep |
+| 12 | PLC-02 | P0 | PRONTO | Proteção da `main` sem checks obrigatórios, com bypass de admin e ajustes de rep |
 | 13 | PLC-40 | P0 | BLOQUEADA_EXTERNA | Scanner antimalware de documentos não configurado: ingestão de NF e comprovante  |
 | 14 | QA-11 | P0 | PARCIAL | Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções |
 | 15 | QA-38 | P0 | PARCIAL | HEAD `dc08200` entrou na `main` sem CI concluído (PR #98 mesclado com gates verm |
@@ -126,7 +126,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 120 | PLC-03 | P1 | NAO_INICIADA | Publicação em produção sem gate de CI e "quem é produção" indefinido |
 | 121 | PLC-24 | P1 | PARCIAL | Paridade GitHub × banco: 491 divergências históricas de migrations |
 | 122 | PLC-26 | P1 | NAO_INICIADA | Ambiente de homologação (staging), preview de banco por PR e E2E fora do banco c |
-| 123 | PLC-27 | P1 | NAO_INICIADA | Backup lógico e teste de restauração nunca executados |
+| 123 | PLC-27 | P1 | PRONTO | Backup lógico e teste de restauração nunca executados |
 | 124 | PLC-29 | P3 | RESOLVIDO | PLC-29 — RESOLVIDO: cron.schedule ativo para follow-up, relatórios e preço |
 | 125 | PLC-33 | P1 | BLOQUEADA_EXTERNA | Rotação de credenciais históricas não comprovada |
 | 126 | PLC-34 | P2 | PARCIAL | Sentry configurado em produção; falta regra de alerta (QA-61) |
