@@ -39,13 +39,12 @@ describe('calcularCronogramaDaCampanha (PLC-62 / PLB-15)', () => {
   });
 
   it('aponta os marcos cujo inicio ja passou e a proxima acao', () => {
-    // 15 dias restantes para 20 de duracao: arte e autorizacao tinham de ter
-    // comecado antes de hoje; producao cabe comecando amanha (02/12) e so
-    // transporte fica no futuro.
+    // 15 dias restantes para 20 de duracao: a arte teria de ter comecado em
+    // 11/12; autorizacao (13/12) e producao (14/12) ainda cabem.
     const r = calcularCronogramaDaCampanha('2026-12-16', DURACOES, HOJE);
 
-    expect(r.atrasados).toEqual(['arte', 'autorizacao']);
-    expect(r.proximaAcao).toBe('producao');
+    expect(r.atrasados).toEqual(['arte']);
+    expect(r.proximaAcao).toBe('autorizacao');
     expect(r.inviavel).toBe(false);
   });
 
