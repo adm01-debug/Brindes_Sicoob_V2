@@ -74,7 +74,7 @@ function mascarar(sql) {
     const prox = sql[i + 1];
     // dollar-quote: `'` e `--` la dentro nao sao string nem comentario, sao conteudo do bloco
     if (c === '$') {
-      const abre = /^\$([A-Za-z_][A-Za-z0-9_]*)?\$(?!\$*[A-Za-z0-9_])/.exec(sql.slice(i));
+      const abre = /^\$([A-Za-z_][A-Za-z0-9_]*)?\$/.exec(sql.slice(i));
       if (abre) {
         const delim = abre[0];
         const fim = sql.indexOf(delim, i + delim.length);
@@ -124,7 +124,7 @@ function mascarar(sql) {
  * Devolve '' se o bloco nunca fecha — a regra 1 ja reporta esse caso.
  */
 function blocoEm(sql, pos) {
-  const re = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$(?!\$*[A-Za-z0-9_])/gm;
+  const re = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
   re.lastIndex = pos;
   const abre = re.exec(sql);
   if (!abre || abre.index + abre[1].length !== pos) return '';
@@ -150,19 +150,17 @@ export function analisarDialeto(nome, sql) {
   const linhaDe = (pos) => sql.slice(0, pos).split('\n').length;
 
   // 1. tags de bloco: $tag$ ... $tag$
-  // O Postgres nao conta ocorrencias, ele aninha: a tag lida dentro de um bloco aberto FECHA o bloco se for a
-  // mesma, e ABRE outro se for diferente. SQL real usa as duas coisas (`DO $$ ... $cron$ ... $cron$ ... $$;`).
-  // Por isso a pilha: um fechamento que nao casa com o topo e tag trocada de verdade.
-  const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$(?!\$*[A-Za-z0-9_])/gm;
+  // O Postgres nao conta ocorrencias, ele aninha: dentro de um bloco aberto, um `$tag$` igual ao do topo
+  // FECHA o bloco, e um diferente ABRE outro (`DO $$ ... $cron$ ... $cron$ ... $$;`). So isso.
   const pilha = [];
-  for (const m of sql.matchAll(RE_TAG)) {
-    const tag = m[2] ?? '';
-    const pos = (m.index ?? 0) + m[1].length;
-    if (pilha.length && pilha[pilha.length - 1].tag === tag) {
-      pilha.pop();
-      continue;
+  {
+    const re = new RegExp(RE_TAG.source, 'gm');
+    for (let m = re.exec(sql); m; m = re.exec(sql)) {
+      const tag = m[2] ?? '';
+      const pos = m.index + m[1].length;
+      if (pilha.length && pilha[pilha.length - 1].tag === tag) pilha.pop();
+      else pilha.push({ tag, pos });
     }
-    pilha.push({ tag, pos });
   }
   const aberturas = pilha.map((x) => x.pos);
   for (const aberto of pilha) {
