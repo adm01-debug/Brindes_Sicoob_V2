@@ -159,8 +159,6 @@ function useCompetenceAction(
   onChanged: () => void | Promise<void>,
 ) {
   const [busy, setBusy] = useState(false);
-  // PLA-T088: a sobreposicao de divergencia so acontece com justificativa escrita.
-  const [motivo, setMotivo] = useState("");
 
   const aplicar = async (fechar: boolean, ignorarDivergencias: boolean, justificativa?: string) => {
     if (!budget) return;
@@ -199,10 +197,9 @@ function useCompetenceAction(
 
   return {
     busy,
-    motivo,
-    setMotivo,
     reabrir,
-    encerrar: (ignorarDivergencias: boolean) => aplicar(true, ignorarDivergencias, motivo),
+    encerrar: (ignorarDivergencias: boolean, justificativa: string) =>
+      aplicar(true, ignorarDivergencias, justificativa),
   };
 }
 
@@ -294,7 +291,9 @@ function CompetenceDialogFooter({
 
 export function BudgetCompetenceDialog({ budget, onClose, onChanged }: BudgetCompetenceDialogProps) {
   const { result, loadError } = useCompetenceBlockers(budget);
-  const { busy, motivo, setMotivo, reabrir, encerrar } = useCompetenceAction(budget, onClose, onChanged);
+  const { busy, reabrir, encerrar } = useCompetenceAction(budget, onClose, onChanged);
+  // PLA-T088: a sobreposicao de divergencia so acontece com justificativa escrita.
+  const [motivo, setMotivo] = useState("");
   if (!budget) return null;
 
   const podeEncerrarLimpo = Boolean(result?.conciliacaoAtiva) && result?.blockers.length === 0;
