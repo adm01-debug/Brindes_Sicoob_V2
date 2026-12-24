@@ -142,3 +142,31 @@ describe('paridade com o kit builder', () => {
     expect(EFICIENCIA_EMPACOTAMENTO).toBe(0.75);
   });
 });
+
+describe('dimensão interna da caixa (SIC-090)', () => {
+  it('prefere o vão interno à dimensão externa', () => {
+    const externa = volumeCaixa({ largura_cm: 30, altura_cm: 20, profundidade_cm: 15, peso_maximo_g: null });
+    const interna = volumeCaixa({
+      largura_cm: 30,
+      altura_cm: 20,
+      profundidade_cm: 15,
+      largura_interna_cm: 27,
+      altura_interna_cm: 18,
+      profundidade_interna_cm: 13,
+      peso_maximo_g: null,
+    });
+    expect(externa).toBe(9000);
+    expect(interna).toBe(27 * 18 * 13);
+  });
+
+  it('usa a externa quando só parte do vão interno foi informada', () => {
+    const volume = volumeCaixa({
+      largura_cm: 30,
+      altura_cm: 20,
+      profundidade_cm: 15,
+      largura_interna_cm: 27,
+      peso_maximo_g: null,
+    });
+    expect(volume).toBe(9000);
+  });
+});
