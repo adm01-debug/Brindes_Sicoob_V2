@@ -626,7 +626,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 620 | PLB-17 | P3 | PARCIAL | Assistente de briefing estruturado para kits e campanhas |
 | 621 | PLB-22 | P3 | PARCIAL | Reordenar itens do kit por botões |
 | 622 | PLB-37 | P3 | RESOLVIDO | Delegação restrita (sem arte e só no painel admin) |
-| 623 | PLB-47 | P3 | NAO_INICIADA | Troca de cooperativa sem aviso de trabalho não salvo |
+| 623 | PLB-47 | P3 | PRONTO | Troca de cooperativa sem aviso de trabalho não salvo |
 | 624 | PLB-52 | P3 | PARCIAL | Core Web Vitals das jornadas autenticadas no domínio de homologação |
 | 625 | PLB-61 | P3 | BLOQUEADA_EXTERNA | Exportação ou integração ERP/SISBR |
 | 626 | PLC-09 | P3 | PRONTO | Endurecimento da cadeia de suprimentos dos workflows |
