@@ -96,15 +96,19 @@ export interface MarcoCalculado {
   inicio: string;
   /** Quando a etapa tem de terminar (YYYY-MM-DD). */
   fim: string;
-  /** Dias uteis nao contam: feriado muda por cooperativa e nao esta cadastrado. */
+  /**
+   * A etapa ja devia ter comecado. O atraso e do INICIO, nao do fim: producao
+   * comecar hoje para terminar depois da data limite continua inviavel mesmo
+   * que o fim esteja no futuro -- e o que o prazo total ja dizia (acima).
+   */
   atrasado: boolean;
 }
 
 export interface CronogramaDaCampanha {
   marcos: MarcoCalculado[];
-  /** A primeira etapa ja venceu: comecar hoje nao entrega na data. */
+  /** Nenhuma etapa tem inicio futuro: comecar hoje nao entrega na data. */
   inviavel: boolean;
-  /** Etapas cujo fim ja passou. */
+  /** Etapas cujo inicio ja passou. */
   atrasados: MarcoCampanha[];
   /** Primeira etapa ainda nao vencida -- a proxima acao. */
   proximaAcao: MarcoCampanha | null;
@@ -147,7 +151,7 @@ export function calcularCronogramaDaCampanha(
       marco,
       inicio: formatarData(inicio),
       fim: formatarData(fim),
-      atrasado: fim.getTime() < inicioHoje.getTime(),
+      atrasado: inicio.getTime() < inicioHoje.getTime(),
     });
     // A etapa anterior termina quando esta comeca.
     fim = inicio;
