@@ -42,7 +42,9 @@ abrir vaga em produção (EDG-55 — decisão do dono) e então publicar `webaut
 
 ## Estado final
 
-- NAO INICIADO (bloqueado por EDG-55)
+- PARCIAL — codigo completo e testado, bloqueado por vaga de funcao em producao (EDG-55).
+  Nao e stub: a edge `webauthn` responde 404 em producao porque o `PUBLICAR` falha com
+  `402 entitlement_required / function.max_count`. Nao remova a aba nem o botao sem decisao do dono.
 
 ## Remedição 2026-12-17 (verificação própria)
 

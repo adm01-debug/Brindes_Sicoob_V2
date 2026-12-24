@@ -75,6 +75,10 @@ sustenta exclusão. Agora cada item tem a justificativa inteira no anexo corresp
 | [`cobertura-refs.md`](cobertura-refs.md) | as 89 branches remotas, uma por uma: onde está o veredito de cada e o que ainda falta nelas |
 | [`handoff-sessao-261202.md`](handoff-sessao-261202.md) | a passagem de bastão de 01–02/12: o que entrou na `main`, o que ficou aberto, as medições que não precisam ser refeitas, as decisões com motivo e as armadilhas de fila |
 | [`evidencias.md`](evidencias.md) | a medição bruta e as refutações, sem corte |
+| [`veredito-41-prs-sem-registro-2026-12-18.md`](veredito-41-prs-sem-registro-2026-12-18.md) | as 41 PRs fechadas sem merge **depois** de 02/12 que não tinham veredito nenhum aqui: 41 de 41 já cobertas na `main`, zero refutada pelo cético — e a armadilha de medir diff contra a `main` de hoje em vez do merge-base |
+| [`veredito-arquivos-apagados-2026-12-18.md`](veredito-arquivos-apagados-2026-12-18.md) | os 42 arquivos de código apagados da `main` por 14 commits mergeados e nunca devolvidos: 1 `PERDA_REAL`, 1 lacuna, 8 que dependem do dono |
+| [`veredito-arquivos-de-prs-fechadas-2026-12-18.md`](veredito-arquivos-de-prs-fechadas-2026-12-18.md) | os 135 arquivos de maior peso entre os 301 criados por 33 PRs fechadas sem merge: 13 `PERDIDO_UTIL`, 6 deles P1 |
+| [`veredito-11-prs-ci-docs-2026-12-18.md`](veredito-11-prs-ci-docs-2026-12-18.md) | as 11 PRs que cairam **entre** os recortes de data das duas varreduras anteriores (#137–#188, #911, #912): 9 `JA_COBERTO`, 2 `OBSOLETO`, zero perda — e por que reaplicar o pin do CodeQL de 3 delas seria downgrade |
 
 ## O que a segunda rodada mudou
 
@@ -174,8 +178,15 @@ que abriam em vez de fechar (`external-db-bridge`, `mcp-server`), corrigidos na 
    `edge-runtime-contract.test.mjs` fica **descartado como obsoleto** — o contrato foi
    reimplementado por outro caminho na PR #335 — e `critical-test-skips.scenario.mjs` também,
    porque a `main` já fiscaliza a mesma regra por `scripts/check-critical-test-skip-budget.mjs`.
-   Os 7 simuladores `.py` exigem Docker, não rodam neste ambiente e seguem pendentes de
-   medição, sem bloquear a ref.
+   Os **7 simuladores `.py`** exigiam Docker e ficaram "pendentes de medição" em 18/11.
+   Medidos em 22/12/2026 contra `supabase/postgres:17.12.0.012` descartável: **6 entraram**
+   pela PR #1155 (`simular-access-log-marketing-acl`, `simular-kit-fixado-atomico`,
+   `simular-realtime-negocio`, `simular-search-analytics-legado`,
+   `simular-storage-acl-hardening`, `simular-views-notifications-hardening`; 13+8+7+17+21+4
+   checks, todos exit 0) com as 2 fixtures; o sétimo, `supabase_postgres_container.py` e seu
+   unittest, **descartado** porque duplicava `scripts/qa/postgres_ready.py`. Detalhe por
+   arquivo em [`testes-pr119.md`](testes-pr119.md#22122026--simuladores-recuperados).
+   **Com isso a lista fechada está completa e a condição de exclusão da ref, satisfeita.**
 3. ~~**`crm-db-bridge` na allowlist de publicação**~~ — **RESOLVIDO em 26/11/2026**:
    `.github/workflows/deploy-sicoob-functions.yml` lista `crm-db-bridge` no laço de
    `supabase functions deploy` (com `connections-auto-test` e `send-transactional-email`).
@@ -203,6 +214,114 @@ que abriam em vez de fechar (`external-db-bridge`, `mcp-server`), corrigidos na 
 Saíram desta lista por terem PR aberta ou mergeada: métricas do Gestor de Compras (#332
 mergeada, #333), trava otimista e fila única do Kit Builder (#327, #334, #341), auditoria da
 PR #105 (#336) e contrato de runtime das edge functions (#335).
+
+## Recuperações de dezembro/2026 (registro)
+
+| PR | estado | o que recupera |
+|---|---|---|
+| #1121 | mergeada | aviso ao fechar/recarregar a aba com trabalho pendente (`NavigationBlockerBridge`, item P1 do veredito de arquivos) |
+| #1124 | mergeada | veredito dos arquivos apagados e criados por PRs fechadas |
+| #1125 | mergeada | tela do orçamento sem esqueleto eterno (`isLoadingQuote`/erro/retry) |
+| #1127 | mergeada | somente leitura do orçamento passa a barrar o teclado (`<fieldset disabled>`) |
+| #1130 | mergeada | lista de clientes corrige página fora de faixa |
+| #1138 | mergeada | CRM nativo substitui o Bitrix24 (PLC-42) |
+| #1142 | mergeada | 5 parciais de front, edge e docs (`PLB-04` custo total do comparador, `FE-030` selo "Mais vendido" por `is_bestseller`, `PLA-T095` rate limit das edges do catálogo, `FE-140` telemetria de busca) + o veredito das 11 PRs fechadas sem registro (`veredito-11-prs-ci-docs-2026-12-18.md`) |
+| #1136 | mergeada | `dependabot`: bump do grupo `development-all` (2 pacotes de desenvolvimento) |
+| #1139 | mergeada em 22/12 | registro do simulador `scripts/qa/simular-cotas-ia.py` no job `transacoes`; a dependência da #1145 caiu com o merge dela em 22/12 |
+| #1140 | fechada (resgatada pela #1151) | PLC-43: remove colunas legadas do Bitrix24 de `quotes`. A branch `copilot/chore-remove-colunas-bitrix-etapa2-261221-1809` tem os mesmos 12 arquivos da #1151 (`git diff 033d95875 bc3275b8d` só mostra as 4 correções da #1151: `apply-sicoob-migrations.mjs`, `simular-aprovacao-publica.py`, `QuoteViewPage.tsx`, fixture) e só é apagada depois que a #1151 mergear |
+| #1141 | mergeada | resgate de DDL de bancos Docker órfãos (só preservação, `docs/resgate-bd-docker/`) |
+| #1143 | mergeada em 22/12 | SIC-054 (aval da Singular fora do próprio PA) e PLA-T056 (verba mensal do PA no servidor). Antes do merge foi provado, byte a byte, que o corpo de `assert_quote_transition` dela é o que o guard `source_hashes_valid` do apply espera: migration aplicada em Postgres 17 descartável com as 6 dependências mockadas, `prosrc` vs `extractFunctionBody` com SHA-256 idêntico (`73376e8a…7658`, 4 487 chars); contraprova com função forjada devolveu `IGUAL: false` |
+| #1144 | mergeada | corrige o contrato de idempotência do apply (volta a esperar 16 índices cobertos) |
+| #1145 | mergeada | finaliza os 10 `PERDIDO_UTIL` ainda em aberto no veredito de arquivos |
+| #1146 | mergeada | registra as recuperações de dezembro e os vereditos fechados neste ledger |
+| #1147 | mergeada | versiona o grafo do Graphify (`graphify-out/`, `scripts/graphify/README.md`) |
+| #1148 | mergeada em 22/12 | resgata a PR #1105: 35 commits (QA-51, VAR-102, VAR-159, VAR-162, VAR-185, FE-499, trim-canvas da assinatura, métricas do webhook-dispatcher) adaptados ao CRM nativo — a fila de reenvio agora usa `sync_quote_to_crm`, a edge `sync-quote-bitrix` não volta; revisada em 21/12: `mcp_api_keys` declarada no manifesto Realtime (VAR-162) e o spec `03-quote-blocked` volta a `fixme` (o gate público não monta o seletor) |
+| #1149 | mergeada em 22/12 | resgata a PR #1132: `auth.uid()` por linha nas policies de `sicoob_order_comments` e `art_file_attachments` (migration + teste estático, 7 casos passando) |
+| #1150 | mergeada | atualiza `jsdom` de 20.0.3 para 31.3.0 e fecha o CVE high do `parse5` (GHSA-wp8c-jm64-5g84) que derrubava o security gate herdado da `main` (`npm run check:npm-audit`); 276 arquivos / 2512 testes passando |
+| #1151 | aberta (DDL) | resgata a PLC-43 da #1140 com a correção que faltava no simulador: `guard_quote_governance_write` passa a ler a reescrita vigente (sem as colunas `bitrix_*`) em vez da migration antiga — `simular-salvamento-orcamento-atomico.py` aprovado e os 5 simuladores seguintes exit=0. Corrigida em 22/12 (`bc3275b8d`): o fixture `tests/scenarios/sql/public-quote-approval-fixture.sql` repõe as 8 colunas legadas que os guards antigos reaplicados pelo roteiro leem, e `scripts/qa/simular-aprovacao-publica.py` derruba `record_quote_bitrix_sync`/`record_quote_bitrix_sync_failure` e aplica a PLC-43 verbatim — validado localmente em Postgres 16 descartável (todos os checks `true`, exit 0). O auto-merge que estava ligado foi desligado: DDL em produção é regra 8. Rebased em 22/12 (`6e7dd5c32`): conflito da allowlist resolvido mantendo `sic054` e `pla_t056` e acrescentando `plc43`; `node scripts/db/apply-sicoob-migrations.mjs --verify-files` rc=0 (sha256 `51df96fd…` confere) |
+| #1152 | mergeada em 22/12 | `dependabot`: bump do grupo `codeql-action` (workflow) |
+| #1153 | mergeada em 22/12 | `dependabot`: bump de `peter-evans/create-pull-request` 8.1.3 → 8.1.4 nos 2 workflows de inventário (workflow) |
+| #1154 | mergeada | ledger de 22/12 até a rodada da #1151 (mergeada em 22/12 06:02 UTC) |
+| #1157 | aberta (DDL) | põe `deny_non_service_role` (RESTRICTIVE `USING (false)`) nas 3 tabelas `_backup_bitrix_*` que o gate "Enterprise Compliance & Audit Reporting" acusou sem policy na `main` (run 51004359732). Tolerante a tabela ausente (`to_regclass`); testada 2× seguidas em Postgres 17 descartável (`qa_rls57`), rc=0 nas duas. Rebased em 22/12 (`c19de59e9`), conflito da allowlist resolvido mantendo `sic054`, `pla_t056` e `rls_backup_bitrix` |
+| #1155 | mergeada | recupera os 6 simuladores PostgreSQL da PR #119 (o 7º, helper de container, duplicava `postgres_ready.py`) com as 2 fixtures, adaptados às migrations renumeradas e ao DELETE de `proposals` restrito ao escopo do orçamento |
+
+| #1158 | mergeada em 22/12 | diretório do orçamento fala o schema real do Singu V2 (#493) — fecha a issue #493: `QUOTE_COMPANY_SELECT` projeta `nome_crm`, `razao_social`, `nome_fantasia`, `ramo_atividade`, `cnpj`, `logo_url`, `website`; `cidade`/`estado` vêm de `company_addresses`; busca por razão social→ramo→CNPJ→nome fantasia→nome_crm; 32/32 testes Deno |
+| #1159 | aberta (CI) | check de deriva do schema cai para o pooler `aws-1-cfmz` quando o host direto só tem IPv6 (workflow, regra 8) |
+| #1160 | aberta (CI) | resgate do `scripts/qa/simular-search-analytics-legado.py` e da fixture `search-analytics-legacy-compatibility-fixture.sql` da PR #119 (verbatim, só o import trocado para `postgres_ready`), passo novo no `ci.yml` e comentário do teste de catraca atualizado — o teste afirmava que nenhum script consumia a fixture |
+| #1161 | mergeada em 22/12 | **F0 do plano de substituição do Bitrix24**: remove `useCrmCompaniesLegacy`, `useCrmCompanyLegacy`, `LegacyClientFormat`, `toLegacyClient` e os 4 campos `bitrix_*` de `CrmCompany`/`CrmContact` — medido, sem nenhum consumidor em `src`/`tests`/`e2e`. Vem com `docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md` (mapa completo e fases F0→F4). Mergeada em 22/12; corrigida antes (`d6fa6d97e`): `tests/lib/client-export.test.ts:42` ainda tinha `bitrix_created_at: null` (o cast `as CrmCompany` escondia do tsc) — linha removida, 12/12 vitest e `tsc --noEmit` 0 erros, CI 22 SUCCESS |
+
+> **Estado operacional em 22/12/2026.** Os merges de #1143, #1148 e #1149 puseram na `main`
+> migrations novas (SIC-054, PLA-T056, crons VAR-102/DB-32/VAR-162). O workflow
+> `Aplicar migrations Sicoob` é `workflow_dispatch` com `confirmar=APLICAR`, exige `ref == main` e
+> tem `environment: construction` (aprovação): não roda sozinho no merge. Até o dispatch, essas
+> migrations estão **na `main` e não aplicadas em produção**.
+
+Vereditos sem trabalho pendente na `main`:
+
+- `edg41` — incorporada em `supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql` (#576).
+- `tests/pages/QuoteBuilderPage.behavior.test.tsx` — coberto na `main` por `tests/pages/quote-builder-rascunho-completo.test.ts` e `tests/pages/quote-builder-somente-leitura.test.tsx`.
+- `tests/pages/ClientsPage.pagination.test.tsx` — coberto na `main` por `tests/pages/ClientsPage.pagina-fora-de-faixa.test.tsx` (clamp de `pageIndex` em `src/pages/ClientsPage.tsx:434-444`).
+### Branches pendentes reauditadas em 21/12/2026
+
+Reauditoria de tudo que restava fora da `main` (24 refs além de `main`/`contexto`). Método:
+`merge-base` de cada branch com a `main`, lista de arquivos alterados nesse intervalo e comparação
+**blob a blob** (`git rev-parse <ref>:<arquivo>` dos dois lados). Onde os arquivos próprios da branch
+(migration, teste, cenário, doc, tela) existem na `main` com o **mesmo blob**, a branch está coberta:
+o `DIFERE` que sobra vem só de arquivos compartilhados em que a `main` está **à frente**
+(`apply-sicoob-migrations.mjs` com mais entradas na allowlist, `types.ts`, `package.json`,
+`automation.config.json`, `run-sicoob-scenarios.mjs`, `simular-aprovacao-publica.py`,
+`docs/regras-orcamento.md`, `verba-lifecycle.json`, `quoteTypes.ts`, `QuoteViewPage.tsx`).
+
+Resultado: **23 branches (22 vereditos; a linha `db12` cobre 2 branches) não têm nada a recuperar** e foram apagadas em 21/12/2026, cada uma com tag
+`arquivo/20261221/<branch-com-hifens>` já enviada ao GitHub apontando para o commit da branch
+(conferido: commit da tag = `git rev-parse origin/<branch>` antes do delete).
+
+| Branch (apagada) | veredito | prova por conteúdo |
+|---|---|---|
+| `computador_local` | coberta | 0 arquivos vs `merge-base`; a ref só apontava para commit já contido na `main` |
+| `claude_pink/funny-fermat-yt5lnx` | coberta | 0 commits próprios (`merge-base` = ponta da branch) |
+| `claude/docs-veredito-11-prs-ci-docs-261218-0826` | coberta | 0 arquivos vs `merge-base`; entregue pela #1142 (`docs/RECUPERACAO/veredito-11-prs-ci-docs-2026-12-18.md`) |
+| `claude/feat-telemetria-de-busca-no-catalogo-261218-0915` | coberta | 0 arquivos vs `merge-base`; FE-140 recuperado pela #1142 |
+| `claude/fix-custo-total-do-comparador-261218-0900` | coberta | 0 arquivos vs `merge-base`; PLB-04 recuperado pela #1142 |
+| `claude/fix-rate-limit-nas-edges-do-catalogo-261218-1130` | coberta | 0 arquivos vs `merge-base`; PLA-T095 recuperado pela #1142 |
+| `claude/fix-selo-mais-vendido-fabricado-261218-0850` | coberta | 0 arquivos vs `merge-base`; FE-030 recuperado pela #1142 |
+| `claude/fix-mojibake-comparison-price-watcher-261210-1055` | coberta | `diff` vs `merge-base` = 0 arquivos (o fix + o revert da branch se anulam); correção final veio pela #860 |
+| `claude/arquivo-edg41-cron-auditorias-ja-incorporado-261218-0001` | coberta | migration idêntica (`git diff` vazio) a `supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql` da `main`, renomeada para não colidir de versão com `20261201230000_pin_search_path_helpers_notificacao.sql`; cenário, teste, `verify-supabase-functions-published.mjs` e workflow da branch são versões **anteriores** dos da `main` (main com +11/+61/+113/+129 linhas) |
+| `claude/feat-db12-rotacao-evidencia-consolidada-18122400` e `claude/feat-db12-sic006-rotacao-evidencia-261215-1000` | cobertas | 11 de 15 arquivos com blob idêntico na `main` (migration `20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql`, teste, `useQuoteEvidence.ts`, `AdminEvidenciaAprovacaoPage.tsx`, `route-matrix.ts`, `admin.ts`, `SidebarReorganized.tsx`, docs); os 4 restantes (`types.ts`, allowlist, `apply-sicoob-migrations.mjs`, `indice-lacunas.csv`) são a versão anterior da `main` (ex.: `types.ts` da branch ainda tem `bitrix_clients`, removido pela #1138) |
+| `claude/fix-a05-delegacao-leitura-pedido-261219-0010` | coberta | migration `20261218160000_a05_delegacao_leitura_pedido.sql` e cenário com blob idêntico; só `apply-sicoob-migrations.mjs` difere (main à frente) |
+| `claude/fix-a07-reset-senha-insert-anon-261219-1045` | coberta | migration `20261218190000_a07_reset_senha_insert_anon.sql` e cenário idênticos; allowlist main à frente |
+| `claude/fix-aud10-06-storage-personalization-261219-0120` | coberta | migration `20261218180000_aud10_06_storage_personalization_upload.sql` e cenário idênticos; allowlist main à frente |
+| `claude/fix-aud10-09-competencia-fuso-261218-1600` | coberta | migration `20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql` e `simular-verba-lifecycle.py` idênticos; `verba-lifecycle.json` da branch é o resultado anterior (sha `0ffd8e2a8`, 12:41) — main está à frente |
+| `claude/fix-db25-realtime-consolidada-18122200` | coberta | 8 de 12 arquivos com blob idêntico (2 migrations `20261213050000/20261213060000`, `check-realtime-coverage.mjs`, `realtime-publication.json`, `HardeningHealthCard.tsx`, 3 testes, doc); `package.json`, `automation.config.json`, `run-sicoob-scenarios.mjs` e allowlist são versões anteriores da `main` (ex.: branch sem `qa-transacoes-var020-vinculo-ativo` e com `@elevenlabs/react ^1.26.1`) |
+| `claude/fix-db25-realtime-quote-items-261215-1330` | coberta | 9 de 11 arquivos idênticos; `automation.config.json` e allowlist são versões anteriores da `main` |
+| `claude/fix-f01-verba-move-order-261219-0040` | coberta | migration `20261218170000_f01_verba_move_order_sem_cliente.sql` e cenário idênticos; allowlist main à frente |
+| `claude/fix-novo12-generate-secure-token-261218-1500` | coberta | migration `20261218130000_fix_generate_secure_token_extensions.sql` e fixture SQL idênticos; `simular-aprovacao-publica.py` da branch é a versão anterior ao CRM nativo (espera `record_quote_bitrix_sync`) e allowlist anterior |
+| `claude/fix-plb10-tributos-salvamento-18121800` | coberta | migration `20261218200000_plb10_tributos_no_salvamento_atomico.sql` idêntica; `docs/regras-orcamento.md` e cenário da main têm **mais** (parágrafo SIC-026 da alçada do PA; `EXCEPTION WHEN duplicate_object` no cenário); allowlist anterior |
+| `claude/fix-sic054-aprovacao-singular-servidor-261218-1700` | coberta | migration `20261218150000_sic054_aprovacao_singular_servidor.sql`, cenário e `QuoteSingularRequestButton.tsx` idênticos; `quoteTypes.ts` e `QuoteViewPage.tsx` da branch são anteriores ao CRM nativo (#1138: ainda usam `handleSyncBitrix`, `QuoteCrmBadge`, `quote.bitrix_quote_id` e não têm `campaign_id`); allowlist anterior |
+| `copilot/audit-db25-realtime-261215-1320` | obsoleta | só altera `run-sicoob-scenarios.mjs` (chamada dupla); a `main` tem `limparAnteriores()` + `garantirPapeisDoCluster()` |
+| `claude/fix-aval-da-singular-dado-pelo-proprio-pa-261218-1000` | coberta | conferido byte a byte em 22/12: migration `20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql`, `scripts/qa/simular-aval-singular-fora-do-pa.sql`, `tests/migrations/assert-quote-transition-aval-fora-do-pa.test.ts` e `docs/pendencias/SIC-054-…md` com blob idêntico ao da #1143 (`copilot/fix-recupera-ddl-aval-verba-261221-1930`, aberta por ser DDL). Tag `arquivo/20261222/claude/fix-aval-da-singular-dado-pelo-proprio-pa-261218-1000`; branch apagada |
+| `claude/fix-escopo-de-pedido-no-comentario-261218-0945` | coberta | migration `20261219010000_plb18_plb40_auth_uid_por_linha_nas_policies.sql` e `tests/rls/policies-auth-uid-initplan.test.ts` idênticos aos da #1149 (`copilot/fix-resgata-auth-uid-policies-261221-1812`, aberta por ser DDL). Tag `arquivo/20261222/claude/fix-escopo-de-pedido-no-comentario-261218-0945`; branch apagada |
+| `claude/fix-verba-mensal-do-pa-no-servidor-261218-1030` | coberta | migration `20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql`, `scripts/qa/simular-verba-mensal-do-pa-no-orcamento.sql`, `tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts` e `docs/pendencias/PLA-T056-…md` idênticos aos da #1143. Tag `arquivo/20261222/claude/fix-verba-mensal-do-pa-no-servidor-261218-1030`; branch apagada |
+| `copilot/fix-contrato-newsletter-adm03-261214-1630` | coberta | só altera `apply-sicoob-migrations.mjs`; a policy renomeada `sicoob_anon_newsletter_insert` (com o sha256 novo) já está na `main` |
+
+As branches que **continuam de pé** em 22/12/2026, medidas com `git ls-remote --heads origin` (7 no total),
+são só as que têm PR aberta e as duas permanentes:
+
+| branch | o que é |
+|---|---|
+| `main` | — |
+| `contexto` | contexto gerado a cada 10 min (`contexto.yml`); não se apaga |
+| `automation/inventario-estado` | inventário semanal de estado, criado e reescrito pelo próprio workflow; nunca mergeia |
+| `copilot/fix-guard-bitrix-colunas-261221-1900` | #1151 (PLC-43) |
+| `copilot/fix-rls-backup-bitrix-261222-0354` | #1157 |
+| `copilot/infra-schema-drift-pooler-261222-0810` | #1159 |
+| `copilot/test-resgata-search-analytics-119-261222-0830` | #1160 |
+
+As branches das PRs mergeadas em 22/12 (#1139, #1143, #1148, #1149, #1152, #1153, #1154, #1158, #1161, #1162 e, antes, #1136/#1141/#1145/#1146/#1147/#1150)
+já foram apagadas no merge. A `copilot/chore-remove-colunas-bitrix-etapa2-261221-1809` (#1140) **também foi
+apagada** em 22/12, com tag `arquivo/20261221/chore-remove-colunas-bitrix-etapa2-261221-1809` enviada antes: o conteúdo dela são os 12 arquivos da #1151 e a
+diferença é só a correção que a #1151 fez (`git diff 033d95875 bc3275b8d`). Nenhuma branch sem PR aberta ficou
+para trás.
 
 ## Quando uma branch pode ser apagada
 

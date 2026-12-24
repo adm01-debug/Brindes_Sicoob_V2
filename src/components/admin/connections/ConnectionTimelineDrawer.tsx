@@ -59,7 +59,7 @@ interface TestRow {
 }
 
 interface Props {
-  /** Tipo da conexão em external_connections (supabase, bitrix24, n8n, mcp, webhook_outbound) */
+  /** Tipo da conexão em external_connections (supabase, n8n, mcp, webhook_outbound) */
   type: string;
   /** Rótulo exibido no botão / cabeçalho */
   label: string;

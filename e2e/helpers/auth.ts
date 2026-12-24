@@ -114,20 +114,47 @@ async function ensurePrivilegedAal2(page: Page, role: 'admin' | 'dev'): Promise<
   await expect(page.locator('main h1, main h2').first()).toBeVisible({ timeout: 10_000 });
 }
 
-async function getStoredSessionEmail(page: Page): Promise<string | null> {
-  return page.evaluate(() => {
-    for (const key of Object.keys(localStorage)) {
-      if (!/sb-.*-auth-token/.test(key)) continue;
-      try {
-        const session = JSON.parse(localStorage.getItem(key) ?? '{}');
-        const email = session?.user?.email ?? session?.currentSession?.user?.email;
-        if (typeof email === 'string') return email;
-      } catch {
-        // Ignora entradas de storage que não representam uma sessão Supabase.
-      }
+/** Extrai o e-mail da sessão Supabase de entradas de localStorage (puro, testável). */
+export function storedSessionEmail(entries: ReadonlyArray<{ name: string; value: string }>): string | null {
+  for (const { name, value } of entries) {
+    if (!/sb-.*-auth-token/.test(name)) continue;
+    try {
+      const session = JSON.parse(value);
+      const email = session?.user?.email ?? session?.currentSession?.user?.email;
+      if (typeof email === 'string') return email;
+    } catch {
+      // Ignora entradas de storage que não representam uma sessão Supabase.
     }
-    return null;
-  });
+  }
+  return null;
+}
+
+async function getStoredSessionEmail(page: Page): Promise<string | null> {
+  const entries = await page.evaluate(() =>
+    Object.keys(localStorage).map((key) => ({ name: key, value: localStorage.getItem(key) ?? '{}' })),
+  );
+  return storedSessionEmail(entries);
+}
+
+/**
+ * Credencial de cada papel E2E, sem cruzar contas. `editor` só cai para a
+ * conta admin quando o par E2E_MANAGER_* não está configurado (fallback
+ * explícito); `user` segue o storageState canônico de getUserCredentials.
+ */
+export function credentialsForRole(
+  role: Role,
+  env: Record<string, string | undefined>,
+): { email: string | undefined; password: string | undefined } {
+  if (role === 'dev') return { email: env.E2E_DEV_EMAIL, password: env.E2E_DEV_PASSWORD };
+  if (role === 'admin') return { email: env.E2E_ADMIN_EMAIL, password: env.E2E_ADMIN_PASSWORD };
+  if (role === 'editor') {
+    return {
+      email: env.E2E_MANAGER_EMAIL || env.E2E_ADMIN_EMAIL,
+      password: env.E2E_MANAGER_PASSWORD || env.E2E_ADMIN_PASSWORD,
+    };
+  }
+  const creds = getUserCredentials(env);
+  return { email: creds.email, password: creds.password };
 }
 
 interface StoredBrowserState {
@@ -254,22 +281,7 @@ export async function loginViaUI(page: Page, creds: LoginCreds): Promise<boolean
  * variáveis de ambiente não estiverem configuradas.
  */
 export async function loginAs(page: Page, role: Role = 'user'): Promise<void> {
-  const email =
-    role === 'dev'
-      ? process.env.E2E_DEV_EMAIL
-      : role === 'admin'
-        ? process.env.E2E_ADMIN_EMAIL
-        : role === 'editor'
-          ? process.env.E2E_MANAGER_EMAIL || process.env.E2E_ADMIN_EMAIL
-          : getUserCredentials(process.env).email;
-  const password =
-    role === 'dev'
-      ? process.env.E2E_DEV_PASSWORD
-      : role === 'admin'
-        ? process.env.E2E_ADMIN_PASSWORD
-        : role === 'editor'
-          ? process.env.E2E_MANAGER_PASSWORD || process.env.E2E_ADMIN_PASSWORD
-          : getUserCredentials(process.env).password;
+  const { email, password } = credentialsForRole(role, process.env);
 
   if (!email || !password) {
     test.skip(true, `Credenciais E2E_${role.toUpperCase()}_EMAIL/PASSWORD ausentes`);

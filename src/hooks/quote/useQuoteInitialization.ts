@@ -60,10 +60,29 @@ interface InitParams {
   };
 }
 
-interface SimulatorPersonalization {
+export interface SimulatorPersonalization {
   technique?: { id?: string; name?: string };
-  specs?: { colors?: number; width?: number; height?: number };
-  pricing?: { setupPrice?: number; unitPrice?: number; totalPrice?: number };
+  // O wizard envia a localização da gravação e o código de orçamento
+  // (`StepComparison.tsx` passa a `Personalization` inteira). Sem eles o
+  // orçamento importado não dizia ONDE grava nem com qual código de tabela.
+  location?: { locationName?: string; locationCode?: string };
+  specs?: {
+    colors?: number;
+    width?: number;
+    height?: number;
+    locationName?: string;
+    locationCode?: string;
+    composedCode?: string;
+    techniqueCode?: string;
+  };
+  pricing?: {
+    setupPrice?: number;
+    handlingPrice?: number;
+    unitPrice?: number;
+    totalPrice?: number;
+    budgetCode?: string;
+  };
+  notes?: string;
 }
 
 interface SimulatorImportData {
@@ -141,6 +160,28 @@ function safeIdentifier(value: string | null): string | null {
   return normalized;
 }
 
+/**
+ * PLB-09: frete estimado no montador de kit chega ao orçamento por parâmetro,
+ * para o vendedor não ter de redigitar o número. Só valores plausíveis: até
+ * R$ 1 milhão, com no máximo 2 casas.
+ */
+export interface QuoteFreightParams {
+  shippingCost: number;
+  uf: string | null;
+}
+
+export function parseQuoteFreightParams(searchParams: URLSearchParams): QuoteFreightParams | null {
+  const raw = searchParams.get("frete");
+  if (raw === null) return null;
+  const valor = Number(raw.replace(",", "."));
+  if (!Number.isFinite(valor) || valor <= 0 || valor > 1_000_000) return null;
+  const uf = (searchParams.get("freteUf") ?? "").trim().toUpperCase();
+  return {
+    shippingCost: Math.round(valor * 100) / 100,
+    uf: /^[A-Z]{2}$/.test(uf) ? uf : null,
+  };
+}
+
 export function parseQuoteSuggestionParams(searchParams: URLSearchParams): QuoteSuggestionParams | null {
   const fromSuggestions = searchParams.get("source") === "bi-suggestions";
   const singleProductId = safeIdentifier(searchParams.get("produto"));
@@ -194,23 +235,32 @@ function applyQuoteIdentity(quote: Quote, setters: QuoteSetters): void {
   setters.setExpectedRowVersion(validRowVersion(quote.row_version));
 }
 
+// PR #112: os applyQuote* abaixo só atribuíam quando o campo vinha preenchido
+// (`if (quote.campo)`), então abrir outro orçamento na mesma montagem herdava o
+// valor do anterior — empresa, contato, desconto, markup, pagamento, frete,
+// itens, etiquetas, campanha e entrega. `applyQuoteIdentity` já atribuía sempre,
+// com default explícito; o resto agora segue o mesmo padrão.
 function applyQuoteClient(quote: Quote, setters: QuoteSetters): void {
-  if (quote.client_name) {
-    setters.setContactInfo({
-      id: "",
-      name: quote.client_name,
-      email: quote.client_email || undefined,
-      phone: quote.client_phone || undefined,
-    });
-  }
-  if (quote.client_company) {
-    setters.setCompanyInfo({
-      id: quote.client_id || "",
-      name: quote.client_company,
-      cnpj: quote.client_cnpj || undefined,
-      ramo_atividade: undefined,
-    });
-  }
+  setters.setContactInfo(
+    quote.client_name
+      ? {
+          id: "",
+          name: quote.client_name,
+          email: quote.client_email || undefined,
+          phone: quote.client_phone || undefined,
+        }
+      : null,
+  );
+  setters.setCompanyInfo(
+    quote.client_company
+      ? {
+          id: quote.client_id || "",
+          name: quote.client_company,
+          cnpj: quote.client_cnpj || undefined,
+          ramo_atividade: undefined,
+        }
+      : null,
+  );
 }
 
 function applyQuoteDiscount(quote: Quote, setters: QuoteSetters): void {
@@ -222,28 +272,39 @@ function applyQuoteDiscount(quote: Quote, setters: QuoteSetters): void {
   if (quote.discount_amount && quote.discount_amount > 0) {
     setters.setDiscountType("amount");
     setters.setDiscountValue(quote.discount_amount);
+    return;
   }
+  setters.setDiscountType("percent");
+  setters.setDiscountValue(0);
 }
 
 function applyQuoteConditions(quote: Quote, setters: QuoteSetters): void {
-  if (typeof quote.negotiation_markup_percent === "number") setters.setNegotiationMarkup(quote.negotiation_markup_percent);
-  if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms);
-  if (quote.shipping_type) setters.setShippingType(quote.shipping_type);
-  if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost);
+  setters.setNegotiationMarkup(
+    typeof quote.negotiation_markup_percent === "number" ? quote.negotiation_markup_percent : 0,
+  );
+  setters.setPaymentTerms(fallback(quote.payment_terms, ""));
+  setters.setShippingType(fallback(quote.shipping_type, ""));
+  setters.setShippingCost(fallback(quote.shipping_cost, 0));
   setters.setTaxesIncluded(formatTaxList(quote.taxes_included));
   setters.setTaxesPending(formatTaxList(quote.taxes_pending));
-  if (quote.items) setters.setItems(quote.items);
-  if (quote.tags) setters.setTags(quote.tags);
-  if (quote.campaign_id) setters.setCampaignId(quote.campaign_id);
+  setters.setItems(quote.items ?? []);
+  setters.setTags(quote.tags ?? []);
+  setters.setCampaignId(fallback(quote.campaign_id, ""));
 }
 
 function applyQuoteDelivery(quote: Quote, setters: QuoteSetters): void {
-  if (!quote.delivery_time) return;
+  if (!quote.delivery_time) {
+    setters.setDeliveryMode("prazo");
+    setters.setDeliveryDate(undefined);
+    setters.setDeliveryTime("");
+    return;
+  }
   if (quote.delivery_time.startsWith("date:")) {
     setters.setDeliveryMode("data");
     setters.setDeliveryDate(new Date(`${quote.delivery_time.slice(5)}T12:00:00`));
   } else {
     setters.setDeliveryMode("prazo");
+    setters.setDeliveryDate(undefined);
   }
   setters.setDeliveryTime(quote.delivery_time);
 }
@@ -256,10 +317,67 @@ function applyExistingQuote(quote: Quote, setters: QuoteSetters): void {
   applyQuoteDelivery(quote, setters);
 }
 
-function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemPersonalization {
+/**
+ * PR #112: a localização e o código de orçamento vinham do wizard e eram
+ * descartados aqui, e `notes` nunca era escrito — o orçamento gerado pelo
+ * simulador não dizia onde a gravação entra. Monta a mesma nota que o caminho
+ * manual já produz em `QuoteProductCustomization.tsx:36-37`, para as duas
+ * origens lerem igual na tela e no PDF.
+ */
+function firstNonEmpty(...values: Array<string | undefined>): string {
+  for (const value of values) {
+    const trimmed = value?.trim();
+    if (trimmed) return trimmed;
+  }
+  return "";
+}
+
+function formatSpecsHeader(local: string, codigoCurto: string, codigoComposto: string): string {
+  const localParte = local ? `Local: ${local}${codigoCurto ? ` (${codigoCurto})` : ""}` : "";
+  const codigoParte = codigoComposto ? `Código: ${codigoComposto}` : "";
+  return [localParte, codigoParte].filter(Boolean).join(" · ");
+}
+
+function usesSpecsHeader(item: SimulatorPersonalization): boolean {
+  const { specs } = item;
+  return Boolean(specs?.locationName || specs?.composedCode || specs?.techniqueCode);
+}
+
+function simulatorHeaderParts(item: SimulatorPersonalization) {
+  const { specs, location, pricing } = item;
+  return {
+    local: firstNonEmpty(specs?.locationName, location?.locationName),
+    codigoCurto: firstNonEmpty(specs?.locationCode, pricing?.budgetCode, location?.locationCode),
+    codigoComposto: firstNonEmpty(specs?.composedCode, specs?.techniqueCode),
+  };
+}
+
+function simulatorNotesHeader(item: SimulatorPersonalization): string {
+  const { local, codigoCurto, codigoComposto } = simulatorHeaderParts(item);
+  // O simulador passou a mandar o par local/código dentro de `specs`
+  // (`locationName`/`locationCode`/`composedCode`/`techniqueCode`). Nesse
+  // formato a localização e o código composto ficam explícitos na nota.
+  if (usesSpecsHeader(item)) {
+    return formatSpecsHeader(local, codigoCurto, codigoComposto);
+  }
+  return [local, codigoCurto].filter(Boolean).join(" — ");
+}
+
+function simulatorPersonalizationNotes(item: SimulatorPersonalization): string | undefined {
+  const cabecalho = simulatorNotesHeader(item);
+  const notas = item.notes?.trim();
+  if (!cabecalho && !notas) return undefined;
+  const { width, height } = item.specs ?? {};
+  const dimensoes = width && height ? `${width}×${height}cm` : "";
+  const detalhe = [cabecalho, dimensoes].filter(Boolean).join(" | ");
+  return [notas, detalhe].filter(Boolean).join(" · ");
+}
+
+export function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemPersonalization {
   const { technique = {}, specs = {}, pricing = {} } = item;
   const width = fallback(specs.width, 0);
   const height = fallback(specs.height, 0);
+  const notes = simulatorPersonalizationNotes(item);
   return {
     technique_id: fallback(technique.id, ""),
     technique_name: fallback(technique.name, ""),
@@ -268,9 +386,12 @@ function mapSimulatorPersonalization(item: SimulatorPersonalization): QuoteItemP
     width_cm: fallback(specs.width, undefined),
     height_cm: fallback(specs.height, undefined),
     area_cm2: width * height,
-    setup_cost: fallback(pricing.setupPrice, 0),
+    // O custo fixo da personalização é setup + manuseio: o orçamento soma
+    // `unit_cost × qtd + setup_cost` em `calculateItemPersonalizationCost`.
+    setup_cost: fallback(pricing.setupPrice, 0) + fallback(pricing.handlingPrice, 0),
     unit_cost: fallback(pricing.unitPrice, 0),
     total_cost: fallback(pricing.totalPrice, 0),
+    ...(notes ? { notes } : {}),
   };
 }
 
@@ -444,6 +565,24 @@ export function useQuoteInitialization({ isEditMode, quoteId, reloadKey = 0, fet
     return () => {
       cancelled = true;
     };
+  }, [isEditMode, searchParams, setters]);
+
+  // 5b. PLB-09: frete estimado no montador de kit, sem redigitar.
+  useEffect(() => {
+    if (isEditMode) return;
+    const frete = parseQuoteFreightParams(searchParams);
+    if (!frete) return;
+    setters.setShippingType("fob");
+    setters.setShippingCost(frete.shippingCost);
+    toast.success(
+      `Frete de ${frete.uf ?? "destino"} aplicado ao orçamento: ${frete.shippingCost.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}.`,
+      { description: "Confira a modalidade FOB e o valor antes de enviar ao cliente." },
+    );
+    // Limpa só os parâmetros do frete, sem apagar os das sugestões do BI.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("frete");
+    url.searchParams.delete("freteUf");
+    window.history.replaceState({}, document.title, `${url.pathname}${url.search}`);
   }, [isEditMode, searchParams, setters]);
 
   // 6. Pre-fill from template (passed via state)

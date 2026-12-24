@@ -110,7 +110,6 @@ export const PRODUCT_VIEWS = [
 
 // Tabelas relacionadas a EMPRESAS/CLIENTES (somente leitura)
 export const COMPANY_TABLES = [
-  'bitrix_clients',
   'client_contacts',
   'client_notes',
   'organizations',

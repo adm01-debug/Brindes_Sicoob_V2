@@ -39,6 +39,8 @@ interface Props {
   setDiscountValue: (v: number) => void;
   discountAmount: number;
   total: number;
+  /** Frete já somado em `total` (PLB-09). Zero quando o tipo de frete não cobra à parte. */
+  shippingCost?: number;
   isFormValid: boolean;
   isDraftValid: boolean;
   validationErrors: string[];
@@ -269,11 +271,17 @@ function primaryAction(props: Props, manager: boolean, requestApproval: () => vo
   return { click: () => props.onSave("pending"), label: props.isEditMode ? "Salvar" : "Criar" };
 }
 
+/** Frete que o `total` já contém (PLB-09). Fora do componente para não somar complexidade. */
+function freteDoResumo(props: Props) {
+  return props.shippingCost ?? 0;
+}
+
 function SummaryActions({ model, manager }: { model: SummaryModel; manager: boolean }) {
   const p = model.props;
   const primary = primaryAction(p, manager, () => model.setApprovalOpen(true));
-  return <div className="p-4 mt-3 border-t space-y-3"><QuoteSummary subtotal={(p.realSubtotal || 0) || p.total + p.discountAmount}
-    discountValue={p.discountValue} discountType={p.discountType} shippingCost={0} total={p.total}
+  const frete = freteDoResumo(p);
+  return <div className="p-4 mt-3 border-t space-y-3"><QuoteSummary subtotal={(p.realSubtotal || 0) || p.total + p.discountAmount - frete}
+    discountValue={p.discountValue} discountType={p.discountType} shippingCost={frete} total={p.total}
     profit={p.profit} marginPercent={p.marginPercent} isInternal className="border-none bg-transparent shadow-none p-0" />
     {!p.isFormValid && <p className="text-xs text-destructive">Campos pendentes: {p.validationErrors.join(", ")}</p>}
     <Button size="lg" className="w-full" onClick={primary.click} disabled={p.readOnly || p.quotesLoading || !p.isFormValid}>

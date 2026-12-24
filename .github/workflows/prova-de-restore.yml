@@ -1,0 +1,45 @@
+name: Prova de restauração (PLC-27)
+
+# PLC-27/QA-65: prova de que o backup logico restaura com as mesmas contagens.
+# Roda a mao e nunca escreve no banco de origem: o dump e restaurado num Postgres
+# descartavel do proprio runner, comparando as linhas de `public`.
+on:
+  workflow_dispatch:
+    inputs:
+      tamanho_runners:
+        description: 'Tamanho do runner (o dump da producao nao cabe em disco pequeno)'
+        required: false
+        type: choice
+        options: [large]
+        default: large
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sicoob-prova-de-restore
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main'
+    name: Dump com hash e restore com contagens conferidas
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: construction
+    steps:
+      - name: Baixar fonte versionada da main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Conferir espaço em disco antes do dump
+        run: df -h /
+
+      - name: Dump com hash e restore em Postgres descartavel
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: node scripts/db/test-restore.mjs

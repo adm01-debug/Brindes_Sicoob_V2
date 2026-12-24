@@ -190,7 +190,7 @@ a ponta da árvore de produção anterior à re-raiz.
 | `tests/lib/sicoob/orderBudgetProjection.test.ts` | passa contra a `main` | #363 |
 | `tests/hooks/usePaBudget.test.tsx` | passa contra a `main` | #363 |
 | `tests/edge-functions/trends-insights-pagination.test.ts` | passa contra a `main` | #363 |
-| `tests/stores/useNavigationGuardStore.test.ts` | depende de store que a `main` não tem | [#357](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/357), mesmo assunto |
+| `tests/stores/useNavigationGuardStore.test.ts` | depende de store que a `main` não tem | [#357](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/357), mesmo assunto — **obsoleto** desde a #357 (`dirty-registry` + `useSmartNavigation`), ver nota em "6 relatórios" |
 
 Os cinco primeiros passavam contra a `main` como estavam: a regra já existia no código e
 estava **sem catraca**. São trava de regressão, não mapa de lacuna — e é por isso que a
@@ -291,8 +291,17 @@ relatórios abaixo tiverem entrado.
 `docs/execucao/validacao-integrada-2026-10-18.md`,
 `docs/execucao/validacao-lote-seguranca-concorrencia-2026-10-18.md`.
 
-São evidência de execução de outro agente, sem dependência de código: entram por PR de
-docs quando a fila abrir. Mesma ref de origem.
+São evidência de execução de outro agente, sem dependência de código. **Conferidos em
+22/12/2026 contra a `main`:** os seis já estão lá — cinco com blob idêntico ao da tag
+(`achados-consolidados.json`, `matriz-100-etapas.json`, `validacao-ci-observabilidade-2026-10-16.md`,
+`validacao-integrada-2026-10-18.md`, `validacao-lote-seguranca-concorrencia-2026-10-18.md`) e
+`execucao-integrada-plano-2026-10-16.md` com dois links relativos corrigidos (`../` → `./`, 2
+linhas). Os dois arquivos que a tag ainda tem e a `main` não: `src/stores/useNavigationGuardStore.ts`
+e seu teste são **obsoletos** — a #357 (mergeada em 19/11) resolveu o mesmo problema por
+`src/lib/navigation/dirty-registry.ts` + `src/hooks/useSmartNavigation.ts` +
+`src/components/routing/GlobalExitGuard.tsx`, com `tests/lib/navigation/dirty-registry.test.ts` e
+`tests/hooks/useSmartNavigation.registro-sujo.test.tsx`; `navigation-dirty-registry.test.ts` da
+#357 cobre o mesmo registro. **Nada mais da tag está pendente.**
 
 ## Refs liberadas por verificação byte a byte
 

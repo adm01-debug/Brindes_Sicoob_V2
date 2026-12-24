@@ -1,4 +1,4 @@
-import { Database, Briefcase, Workflow, Plug, Webhook, Filter as FilterIcon, X, AlertTriangle } from "lucide-react";
+import { Database, Workflow, Plug, Webhook, Filter as FilterIcon, X, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -14,7 +14,6 @@ import type {
 
 const TYPE_OPTIONS: { value: string; label: string; Icon: typeof Database }[] = [
   { value: "supabase", label: "Supabase", Icon: Database },
-  { value: "bitrix24", label: "Bitrix24", Icon: Briefcase },
   { value: "n8n", label: "n8n", Icon: Workflow },
   { value: "mcp", label: "MCP", Icon: Plug },
   { value: "webhook_outbound", label: "Webhook Outbound", Icon: Webhook },

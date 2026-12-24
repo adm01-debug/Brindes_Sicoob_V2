@@ -6,6 +6,7 @@ import { FloatingCompareBar } from '@/components/compare/FloatingCompareBar';
 import { SharePreviewDialog } from '@/components/products/share/SharePreviewDialog';
 import { VariantPickerDialog } from '@/components/products/VariantPickerDialog';
 import { CatalogHeader } from '@/components/catalog/CatalogHeader';
+import { CategorySidebarPanel } from '@/components/categories';
 import { CatalogToolbar } from '@/components/catalog/CatalogToolbar';
 import { CatalogActiveFilters } from '@/components/catalog/CatalogActiveFilters';
 import { CatalogContent } from '@/components/catalog/CatalogContent';
@@ -113,7 +114,8 @@ function activeColorFilter(catalog: CatalogState) {
 function SearchContent({ catalog }: { catalog: CatalogState }) {
   return (
     <CatalogContent
-      viewMode={catalog.viewMode}      shouldShowCatalogSkeleton={catalog.shouldShowCatalogSkeleton}
+      viewMode={catalog.viewMode}
+      shouldShowCatalogSkeleton={catalog.shouldShowCatalogSkeleton}
       shouldShowEmptyState={catalog.shouldShowEmptyState}
       catalogError={catalog.catalogError}
       onRetryCatalog={() => {
@@ -146,6 +148,23 @@ function SearchContent({ catalog }: { catalog: CatalogState }) {
   );
 }
 
+function CategoryTreeRail({ catalog }: { catalog: CatalogState }) {
+  const [collapsed, setCollapsed] = useState(false);
+  return (
+    <div className="sticky top-28 hidden max-h-[calc(100vh-9rem)] shrink-0 overflow-hidden rounded-xl border border-border/40 xl:block">
+      <CategorySidebarPanel
+        selectedCategoryId={catalog.filters.categories[0] ?? null}
+        onSelectCategory={(categoryId) =>
+          catalog.setFilters({ ...catalog.filters, categories: categoryId ? [categoryId] : [] })
+        }
+        isCollapsed={collapsed}
+        onToggleCollapse={() => setCollapsed((previous) => !previous)}
+        className="max-h-[calc(100vh-9rem)] border-r-0"
+      />
+    </div>
+  );
+}
+
 function CatalogSection({ catalog }: { catalog: CatalogState }) {
   return (
     <section
@@ -160,7 +179,12 @@ function CatalogSection({ catalog }: { catalog: CatalogState }) {
         setFilters={catalog.setFilters}
         activeFiltersCount={catalog.activeFiltersCount}
       />
-      <SearchContent catalog={catalog} />
+      <div className="flex gap-6">
+        <CategoryTreeRail catalog={catalog} />
+        <div className="min-w-0 flex-1">
+          <SearchContent catalog={catalog} />
+        </div>
+      </div>
       <FavoritePickerFlow
         product={catalog.favoritePickerProduct}
         onClose={() => catalog.setFavoritePickerProduct(null)}

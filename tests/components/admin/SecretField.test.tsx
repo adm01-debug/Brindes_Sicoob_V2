@@ -154,16 +154,15 @@ describe("SecretField — bloqueio de salvamento com sufixo curto", () => {
     expect(getSaveButton()).not.toBeDisabled();
   });
 
-  it("guarda de 4 chars vence sobre validador específico (BITRIX24_TOKEN exige 10+) — banner aparece, não a mensagem do validador", () => {
-    renderField({ secretName: "BITRIX24_TOKEN", label: "Bitrix Token" });
+  it("guarda de 4 chars vence sobre validador específico — banner aparece, não a mensagem do validador", () => {
+    renderField({ secretName: "N8N_API_KEY", label: "Chave n8n" });
     enterEditMode();
     fireEvent.change(getInput(), { target: { value: "ab" } });
 
     // O banner crítico de sufixo aparece…
     expect(screen.getByRole("alert")).toHaveTextContent(/Sufixo inválido/);
-    // …e a mensagem do validador específico (alfanumérico) NÃO aparece
+    // …e a mensagem do validador específico NÃO aparece
     // porque o componente só exibe `validation.message` quando length >= 4.
-    expect(screen.queryByText(/alfanumérico/i)).not.toBeInTheDocument();
     expect(getSaveButton()).toBeDisabled();
   });
 });

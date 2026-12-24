@@ -77,7 +77,7 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   na `main`: `fix docs chore infra feat ci`. **Não há hook `commit-msg` nem commitlint** — siga o padrão
   mesmo assim. Nunca `--no-verify` para fugir de `pre-commit`/`pre-push`: eles replicam o CI.
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência. Use
-  `.github/pull_request_template.md` (o de 26 linhas, com "Evidência verificada"). **Um assunto por
+  `.github/pull_request_template.md` (o de 21 linhas, com "Evidência verificada"). **Um assunto por
   PR** — PR misturando CI + feature + docs em >30 arquivos é rejeitado na triagem.
 - **Fechar o ciclo é obrigatório — abrir PR não é entregar.** Depois de criar a PR: ative
   `gh pr merge <n> --auto --squash` (auto-merge está ligado; a PR entra sozinha quando os 10 checks
@@ -164,7 +164,7 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
 - Automação em `scripts/<nome>/` com README (leia antes de alterar); nunca em `supabase/` nem `src/`.
 
 ## Grafo de código (graphify)
-Grafo em `graphify-out/` (`npm run graph:setup`; ver `mapa-repo.md`), fora do Git — cada clone gera o seu.
+Grafo em `graphify-out/` (`npm run graph:setup`; ver `mapa-repo.md`), só `GRAPH_REPORT.md` e `manifest.json` vão para o Git (`graph.json` é local: `graphify update .`).
 Quando `graphify-out/graph.json` existir: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`,
 `graphify explain "<conceito>"` antes de buscar por texto; `GRAPH_REPORT.md` só para revisão ampla.
 Alterou código ou o report não é do HEAD atual → `npm run graph:update` (só AST). Em nuvem o grafo é gerado

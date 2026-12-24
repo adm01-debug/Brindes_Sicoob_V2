@@ -195,6 +195,13 @@ export const navGroups: NavGroup[] = [
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
       {
+        // FE-011: fila de orcamentos aguardando aprovacao da Singular, com contador.
+        icon: ClipboardCheck,
+        label: 'Aprovações Singular',
+        href: '/orcamentos?status=pending_singular_approval',
+        allowedRoles: ['dev', 'gestor_compras', 'comprador_singular'],
+      },
+      {
         icon: Building,
         label: 'Centros de Custo',
         href: '/gestor/centros-custo',
@@ -783,7 +790,7 @@ function enrichNavigationGroups(
     }
     const canApprovePac = auth.isGestorCompras || auth.isCompradorSingular || auth.isDev;
     if (group.id === 'quotes' && canApprovePac) {
-      return withItemBadge(group, '/gestor/orcamentos', pacRequests);
+      return withItemBadge(group, '/orcamentos?status=pending_singular_approval', pacRequests);
     }
     return group;
   });

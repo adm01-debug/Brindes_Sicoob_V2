@@ -36,7 +36,6 @@ body:
       label: Sistema(s) envolvido(s)
       multiple: true
       options:
-        - Bitrix24
         - Supabase
         - n8n
         - Evolution API / WhatsApp

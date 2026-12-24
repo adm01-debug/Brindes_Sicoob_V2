@@ -9,6 +9,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { authenticateUser } from "./auth.ts";
 import { getCorsHeaders } from "./cors.ts";
 import { resolveCredential } from "./credentials.ts";
+import { applyRateLimit, rateLimiters } from "./rate-limiter.ts";
 import { castSupabaseClient, type ServiceClient } from "./supabase-client-adapter.ts";
 import { createReadOnlyCatalogFetch } from "./external-read-only.ts";
 
@@ -82,6 +83,20 @@ export async function prepareAuthenticatedCatalogRequest(req: Request): Promise<
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       }),
     };
+  }
+
+  // PLA-T095: teto por usuário autenticado. O catálogo é banco de terceiro e
+  // estas APIs o consultam com service_role nosso — sem limite, um usuário
+  // martelava a origem em nome do portal. Vai aqui, e não em cada função, para
+  // que toda API do catálogo (hoje três) herde o teto.
+  const limitado = await applyRateLimit(
+    req,
+    rateLimiters.catalogo,
+    () => authentication.userId,
+    corsHeaders,
+  );
+  if (limitado) {
+    return { ok: false, corsHeaders, userId: null, response: limitado };
   }
 
   return { ok: true, corsHeaders, userId: authentication.userId, response: null };

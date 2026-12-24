@@ -21,6 +21,43 @@ test('diagnóstico do ledger preserva causa e remove credenciais', () => {
   assert.match(detail, /redigido/);
 });
 
+// PR #187: o log deste gate vai para o Actions de um repositório PÚBLICO
+// (.github/workflows/migration-ledger-drift.yml). Cada vetor abaixo passava sem
+// redação antes de 18/12/2026 — 7 dos 9 vazavam.
+const VETORES_DE_SEGREDO = [
+  ['URL de Postgres com senha', 'connect failed postgresql://user:senha@db.example/db', /senha|user:/],
+  ['chave Supabase em service_role_key', 'payload service_role_key=sb_secret_teste', /sb_secret_teste/],
+  ['JWT', 'jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc-def_123', /eyJhbGciOiJIUzI1NiJ9/],
+  ['credencial em Basic', 'header Basic dXNlcjpwYXNz= ao conectar', /dXNlcjpwYXNz/],
+  ['token pessoal sbp_', 'token pessoal sbp_0123456789abcdef0123', /sbp_0123456789abcdef0123/],
+  ['password e apikey em JSON', '{"password": "minha-senha", "apikey":"abc123"}', /minha-senha|abc123/],
+  [
+    'chave na query string',
+    'fetch https://exemplo.supabase.co/rest/v1/x?apikey=sb_secret_vazado',
+    /sb_secret_vazado/,
+  ],
+  ['segredo depois de quebra de linha', 'erro em\nduas linhas com secret=xyz', /xyz/],
+];
+
+for (const [nome, entrada, proibido] of VETORES_DE_SEGREDO) {
+  test(`diagnóstico do ledger redige ${nome}`, () => {
+    const detail = formatLedgerError(new Error(entrada));
+    assert.doesNotMatch(detail, proibido);
+    assert.match(detail, /redigid[ao]/);
+  });
+}
+
+test('diagnóstico do ledger nunca devolve mais de uma linha', () => {
+  const detail = formatLedgerError(new Error('linha um\nlinha dois\tcom tab'));
+  assert.doesNotMatch(detail, /[\r\n\t]/);
+  assert.match(detail, /linha um linha dois com tab/);
+});
+
+test('diagnóstico do ledger aceita erro que não é Error', () => {
+  assert.equal(formatLedgerError(null), '');
+  assert.equal(formatLedgerError('falha simples'), 'falha simples');
+});
+
 test('compara oito dígitos, conteúdo e ausência nas duas direções', () => {
   const root = mkdtempSync(join(tmpdir(), 'sicoob-ledger-'));
   try {

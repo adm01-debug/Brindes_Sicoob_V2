@@ -51,7 +51,6 @@ const routeLabels: Record<string, string> = {
   "roles": "Papéis",
   "role-permissoes": "Permissões de Papéis",
   "rate-limit": "Rate Limit",
-  "bitrix-sync": "Sincronização Bitrix",
   "status": "Status do Sistema",
   "novo": "Novo",
   "editar": "Editar",

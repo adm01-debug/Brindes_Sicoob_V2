@@ -1,19 +1,19 @@
 {
- "gerado_em_commit": "0ffd8e2a8",
+ "gerado_em_commit": "aa1a181",
  "entradas": [
   "src/main.tsx"
  ],
  "alcance_por_tipo": {
-  "codigo": 1922,
-  "barrel": 15,
+  "codigo": 1931,
+  "barrel": 16,
   "so_tipo": 28
  },
  "totais": {
-  "arquivos_src": 2110,
-  "testes_e_stories": 1140,
-  "alcancaveis_producao": 1922,
-  "orfaos": 139,
-  "orfaos_com_export": 136
+  "arquivos_src": 2117,
+  "testes_e_stories": 1158,
+  "alcancaveis_producao": 1931,
+  "orfaos": 136,
+  "orfaos_com_export": 133
  },
  "por_pasta": {
   "src/components/products": 17,
@@ -22,7 +22,6 @@
   "src/components/quotes": 9,
   "src/lib/personalization": 8,
   "src/hooks/gravacao": 5,
-  "src/components/categories": 4,
   "src/components/effects": 4,
   "src/components/layout": 4,
   "src/components/pricing": 4,
@@ -31,6 +30,7 @@
   "src/components/filters": 3,
   "src/components/loading": 3,
   "src/components/navigation": 3,
+  "src/components/categories": 2,
   "src/components/personalization": 2,
   "src/components/sicoob": 2,
   "src/lib/validations": 2,
@@ -47,7 +47,6 @@
   "src/hooks/quotes": 1,
   "src/hooks/simulator": 1,
   "src/hooks/useAccessSecurity.ts": 1,
-  "src/hooks/useCategoriesTree.ts": 1,
   "src/hooks/useColors.ts": 1,
   "src/hooks/useComparison.ts": 1,
   "src/hooks/useFavorites.ts": 1,
@@ -289,22 +288,6 @@
    "so_tipos": false
   },
   {
-   "arquivo": "src/components/categories/CategorySidebarPanel.tsx",
-   "tem_export": true,
-   "exports": [
-    "CategorySidebarPanel",
-    "default"
-   ],
-   "importado_por": [
-    "src/components/categories/index.ts"
-   ],
-   "importado_por_producao": [],
-   "so_reexportado_em_barrel": true,
-   "barrel_vivo_reexporta": false,
-   "usado_por_teste": false,
-   "so_tipos": false
-  },
-  {
    "arquivo": "src/components/categories/CategoryTreeNavigation.tsx",
    "tem_export": true,
    "exports": [
@@ -317,23 +300,12 @@
    ],
    "importado_por_producao": [],
    "so_reexportado_em_barrel": true,
-   "barrel_vivo_reexporta": false,
+   "barrel_vivo_reexporta": true,
    "usado_por_teste": false,
    "so_tipos": false
   },
   {
    "arquivo": "src/components/categories/CategoryTreeNavigator.tsx",
-   "tem_export": true,
-   "exports": [],
-   "importado_por": [],
-   "importado_por_producao": [],
-   "so_reexportado_em_barrel": false,
-   "barrel_vivo_reexporta": false,
-   "usado_por_teste": false,
-   "so_tipos": false
-  },
-  {
-   "arquivo": "src/components/categories/index.ts",
    "tem_export": true,
    "exports": [],
    "importado_por": [],
@@ -1637,26 +1609,6 @@
    "tem_export": true,
    "exports": [],
    "importado_por": [],
-   "importado_por_producao": [],
-   "so_reexportado_em_barrel": false,
-   "barrel_vivo_reexporta": false,
-   "usado_por_teste": false,
-   "so_tipos": false
-  },
-  {
-   "arquivo": "src/hooks/useCategoriesTree.ts",
-   "tem_export": true,
-   "exports": [
-    "CategoryTreeItem",
-    "CategoryNode",
-    "CategoryOption",
-    "useCategoriesTree",
-    "useCategorySelection"
-   ],
-   "importado_por": [
-    "src/components/categories/CategorySidebarPanel.tsx",
-    "src/components/categories/CategoryTreeNavigation.tsx"
-   ],
    "importado_por_producao": [],
    "so_reexportado_em_barrel": false,
    "barrel_vivo_reexporta": false,

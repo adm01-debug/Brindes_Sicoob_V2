@@ -47,7 +47,7 @@ const PRODUCT_VIEWS = [
 ] as const;
 
 const COMPANY_TABLES = [
-  "bitrix_clients", "client_contacts", "client_notes",
+  "client_contacts", "client_notes",
   "organizations", "user_organizations", "business_sectors",
 ] as const;
 
@@ -211,7 +211,7 @@ describe("external-db-bridge — getResourceGroup", () => {
   });
 
   it("classifies company tables correctly", () => {
-    expect(getResourceGroup("bitrix_clients")).toBe("companies");
+    expect(getResourceGroup("suppliers")).toBe("products");
     expect(getResourceGroup("client_contacts")).toBe("companies");
   });
 

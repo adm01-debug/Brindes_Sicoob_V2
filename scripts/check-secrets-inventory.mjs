@@ -27,7 +27,6 @@ const SEM_LEITOR_LITERAL = new Set([
   "ELEVENLABS_API_KEY",
   "EXTERNAL_SUPABASE_URL",
   "EXTERNAL_SUPABASE_SERVICE_KEY",
-  "BITRIX24_WEBHOOK_URL",
   "VAPID_PUBLIC_KEY",
   "VAPID_PRIVATE_KEY",
   "VAPID_SUBJECT",
@@ -41,6 +40,14 @@ const SEM_LEITOR_LITERAL = new Set([
   // lido por `envValue("SCHEDULED_REPORT_FROM")` em _shared/scheduled-report-email.ts:
   // o helper indireta `Deno.env.get`/`process.env` para o mesmo codigo rodar no vitest.
   "SCHEDULED_REPORT_FROM",
+  // nomes canônicos resolvidos por `_shared/credentials.ts` (linha 471: nome
+  // canônico; linha 494: aliases como CRM_SUPABASE_*). Chegam por variável.
+  "EXTERNAL_CRM_URL",
+  "EXTERNAL_CRM_SERVICE_ROLE_KEY",
+  "EXTERNAL_CRM_ANON_KEY",
+  "EXTERNAL_PROMOBRIND_URL",
+  "EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY",
+  "EXTERNAL_PROMOBRIND_ANON_KEY",
 ]);
 
 /** Consumidos por scripts de CI, E2E ou RLS — nunca por uma Edge Function. */

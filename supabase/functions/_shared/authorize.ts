@@ -8,7 +8,7 @@
 //   const { data: { user } } = await supabase.auth.getUser(token);
 //   const { data: role } = await admin.from("user_roles")...
 // Resultado: 12+ implementações divergentes e gaps reais
-// (ex: bitrix-sync e github-fix-config sem nenhum role check).
+// (ex: github-fix-config sem nenhum role check).
 //
 // Uso típico:
 //   const auth = await authorize(req, { requireRole: "dev" });

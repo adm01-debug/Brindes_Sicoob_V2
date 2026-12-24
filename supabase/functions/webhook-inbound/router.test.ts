@@ -2,7 +2,7 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { normalizeIdentifier, routeInboundEvent } from "./router.ts";
 
 Deno.test("normalizeIdentifier reduz para o formato de evento", () => {
-  assertEquals(normalizeIdentifier("  Bitrix24 API  "), "bitrix24_api");
+  assertEquals(normalizeIdentifier("  Zapp Web  "), "zapp_web");
   assertEquals(normalizeIdentifier("Pedido Criado"), "pedido_criado");
   assertEquals(normalizeIdentifier("pedido.criado--v2"), "pedido.criado_v2");
   assertEquals(normalizeIdentifier("__x__"), "x");
