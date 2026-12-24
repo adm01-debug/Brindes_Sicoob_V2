@@ -68,6 +68,37 @@ function acharUnidadeAtual(
     );
 }
 
+interface MenuProps {
+  grupos: ReturnType<typeof agruparPorCooperativa>;
+  unidadeAtual: UnidadeVinculo | undefined;
+  trocando: boolean;
+  onEscolher: (unidade: UnidadeVinculo) => void;
+}
+
+function MenuDeUnidades({ grupos, unidadeAtual, trocando, onEscolher }: MenuProps) {
+  return (
+    <DropdownMenuContent align="end" className="w-64">
+      {grupos.map((grupo, indice) => (
+        <div key={grupo.cooperativaId}>
+          {indice > 0 ? <DropdownMenuSeparator /> : null}
+          <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
+            {grupo.cooperativaNome}
+          </DropdownMenuLabel>
+          {grupo.unidades.map((unidade) => (
+            <UnidadeItem
+              key={unidade.id}
+              unidade={unidade}
+              selecionado={unidadeAtual?.id === unidade.id}
+              trocando={trocando}
+              onSelect={() => onEscolher(unidade)}
+            />
+          ))}
+        </div>
+      ))}
+    </DropdownMenuContent>
+  );
+}
+
 export function UnitContextSwitcher() {
   const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
     useUnitContext();
@@ -107,25 +138,12 @@ export function UnitContextSwitcher() {
           <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
-        {grupos.map((grupo, indice) => (
-          <div key={grupo.cooperativaId}>
-            {indice > 0 ? <DropdownMenuSeparator /> : null}
-            <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">
-              {grupo.cooperativaNome}
-            </DropdownMenuLabel>
-            {grupo.unidades.map((unidade) => (
-              <UnidadeItem
-                key={unidade.id}
-                unidade={unidade}
-                selecionado={unidadeAtual?.id === unidade.id}
-                trocando={trocando}
-                onSelect={() => escolher(unidade)}
-              />
-            ))}
-          </div>
-        ))}
-      </DropdownMenuContent>
+      <MenuDeUnidades
+        grupos={grupos}
+        unidadeAtual={unidadeAtual}
+        trocando={trocando}
+        onEscolher={escolher}
+      />
     </DropdownMenu>
     <UnsavedChangesDialog
       open={pendente !== null}
