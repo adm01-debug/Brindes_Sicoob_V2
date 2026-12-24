@@ -2,7 +2,6 @@ import { getCorsHeaders } from '../_shared/cors.ts';
 import { authenticateRequest } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 // ============================================================
 // EDGE FUNCTION: kit-ai-builder
 // Recebe um prompt natural e devolve uma sugestão estruturada de kit
@@ -16,10 +15,6 @@ interface RequestBody {
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "kit-ai-builder", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
     return new Response(null, { headers: getCorsHeaders(req) });
   }
 

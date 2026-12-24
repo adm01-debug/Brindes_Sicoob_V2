@@ -6,6 +6,7 @@
     "supabase/migrations/20260912150000_quote_versioning_cycle_lock.sql",
     "supabase/migrations/20260913120001_quote_versioning_atomic_followup.sql"
   ],
+  "producao_verificada": false,
   "cadeia_historica": "cadeia multinível normalizada para a raiz; nova versão e inserção administrativa preservam o pai canônico",
   "concorrencia_de_ciclo": "duas transações inversas resultaram em um único commit e nenhuma cadeia cíclica",
   "copia_e_autorizacao": {
@@ -26,8 +27,5 @@
     ],
     "familia_resultante": "2 versões, 1 vigente"
   },
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:46:04+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-versionamento-orcamento-fce67b24f6)"
+  "resultado": "aprovado"
 }

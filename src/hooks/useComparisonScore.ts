@@ -7,7 +7,7 @@
  *  - minQuantity (15) — quanto menor melhor
  *  - colorVariety (10) — quanto mais cores melhor
  *  - verifiedSupplier (10) — bônus se verificado
- *  - leadTime (10) - quanto menor melhor (leadTimeDays real do catalogo)
+ *  - leadTime (10) — quanto menor melhor (proxy: stockStatus)
  *
  * Pesos podem ser sobrescritos pelo consumidor (popover de ajuste).
  */
@@ -44,13 +44,14 @@ export interface ProductScore {
   rank: number;
 }
 
-// PLB-04: prazo real do catalogo (`leadTimeDays`), nao o status de estoque.
-// Produto sem prazo cadastrado cai no valor alto para perder a comparacao.
-const SEM_PRAZO_DIAS = 999;
-
-function prazoDias(product: Product): number {
-  const dias = Number(product.leadTimeDays ?? 0);
-  return Number.isFinite(dias) && dias > 0 ? dias : SEM_PRAZO_DIAS;
+function leadTimeProxy(stockStatus: string | undefined): number {
+  // Lower is better → in-stock=1, low-stock=2, out-of-stock=4
+  switch (stockStatus) {
+    case "in-stock": return 1;
+    case "low-stock": return 2;
+    case "out-of-stock": return 4;
+    default: return 2;
+  }
 }
 
 function normalizeLowerBetter(value: number, min: number, max: number): number {
@@ -78,7 +79,7 @@ export function useComparisonScore(
     const stocks = products.map(p => Number(p.stock ?? 0));
     const mins = products.map(p => Number(p.minQuantity ?? 1));
     const colorCounts = products.map(p => (p.colors?.length ?? 0));
-    const leadTimes = products.map(p => prazoDias(p));
+    const leadTimes = products.map(p => leadTimeProxy(p.stockStatus));
 
     const minPrice = Math.min(...prices);
     const maxPrice = Math.max(...prices);
@@ -101,7 +102,7 @@ export function useComparisonScore(
         minQuantity: normalizeLowerBetter(metricAt(mins, i, 1), minMin, maxMin) * weights.minQuantity,
         colorVariety: normalizeHigherBetter(colorCounts[i] ?? 0, minColors, maxColors) * weights.colorVariety,
         verifiedSupplier: (verified ? 1 : 0.4) * weights.verifiedSupplier,
-        leadTime: normalizeLowerBetter(metricAt(leadTimes, i, SEM_PRAZO_DIAS), minLead, maxLead) * weights.leadTime,
+        leadTime: normalizeLowerBetter(metricAt(leadTimes, i, 2), minLead, maxLead) * weights.leadTime,
       };
       const total = Object.values(breakdown).reduce((a, b) => a + b, 0);
       return {

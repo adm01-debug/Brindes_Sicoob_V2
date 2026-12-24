@@ -3,7 +3,6 @@ import * as XLSX from 'npm:xlsx@0.18.5'
 import { createStructuredLogger } from '../_shared/structured-logger.ts'
 import { getOrCreateRequestId } from '../_shared/request-id.ts'
 import { requireInternalService } from '../_shared/internal-service-auth.ts'
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 type ExportType = 'csv' | 'excel' | 'pdf'
 type ExportJob = {
@@ -86,10 +85,6 @@ async function exportRows(client: any, job: ExportJob) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "process-batch-export", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
   if (req.method !== 'POST') return new Response(JSON.stringify({ error: 'metodo_nao_permitido' }), { status: 405, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
   const denied = await requireInternalService(req)
   if (denied) return denied
