@@ -14,8 +14,13 @@
  * interna.
  */
 
-import { incidentCategoryLabel, incidentSolutionLabel } from './orderIncidents';
-import type { IncidentCategory, IncidentSolution, IncidentStatus } from './orderIncidents';
+import {
+  incidentCategoryLabel,
+  incidentSolutionLabel,
+  type IncidentCategory,
+  type IncidentSolution,
+  type IncidentStatus,
+} from './orderIncidents';
 
 /** Canais que a tabela `notifications` entrega (coluna `channels`). */
 export type EventChannel = 'in_app' | 'email';
