@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { AlertCircle, CheckCircle2, Wallet, BarChart3, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { resolvePaBudgetState } from "@/lib/sicoob/paBudgetState";
@@ -19,6 +20,12 @@ interface OrderBudgetIntelligenceProps {
   hasPaId?: boolean;
   onRetry?: () => void;
   orderStatus?: OrderStatus | null;
+  /**
+   * SIC-027: quando o pedido estoura o saldo, o texto prometia "remanejamento"
+   * e nao havia acao. Este link leva o gerente do PA direto para a tela que
+   * transfere o saldo livre de outro PA da mesma cooperativa.
+   */
+  remanejamentoHref?: string | null;
 }
 
 type BudgetState = "unconfigured" | "zero" | "over" | "available" | "consumed" | "inactive";
@@ -147,12 +154,13 @@ function availabilityMessage(state: "loading" | "unavailable", hasPaId?: boolean
     : "Aguarde enquanto consultamos a verba desta competência.";
 }
 
-function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, orderStatus }: {
+function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, orderStatus, remanejamentoHref }: {
   allocatedBudget: number | null;
   remainingBudget: number;
   orderTotal: number;
   state: BudgetState;
   orderStatus?: OrderStatus | null;
+  remanejamentoHref?: string | null;
 }) {
   const status = BUDGET_STATUS[state];
   const configuredBudget = state === "unconfigured" ? null : allocatedBudget;
@@ -198,6 +206,11 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
             </p>
           )}
           <p className="text-[10px] text-muted-foreground">{status.message}</p>
+          {state === "over" && remanejamentoHref ? (
+            <Button asChild variant="link" size="sm" className="h-auto px-0 text-[10px] font-bold">
+              <Link to={remanejamentoHref}>Remanejar verba de outro PA</Link>
+            </Button>
+          ) : null}
         </div>
       </div>
     </>
@@ -215,6 +228,7 @@ export function OrderBudgetIntelligence({
   hasPaId = true,
   onRetry,
   orderStatus,
+  remanejamentoHref = null,
 }: OrderBudgetIntelligenceProps) {
   const availability = resolvePaBudgetState({ isLoading, hasError, hasPaId, hasBudget: allocatedBudget !== null });
   const projection = projectOrderAgainstBudget({ allocatedBudget, remainingBudget, orderTotal, orderStatus });
@@ -244,7 +258,7 @@ export function OrderBudgetIntelligence({
         </div>
       </CardHeader>
       <CardContent className="pt-4 space-y-4">
-        <BudgetNumbers allocatedBudget={allocatedBudget} remainingBudget={remainingBudget} orderTotal={orderTotal} state={state} orderStatus={orderStatus} />
+        <BudgetNumbers allocatedBudget={allocatedBudget} remainingBudget={remainingBudget} orderTotal={orderTotal} state={state} orderStatus={orderStatus} remanejamentoHref={remanejamentoHref} />
       </CardContent>
     </Card>
   );
