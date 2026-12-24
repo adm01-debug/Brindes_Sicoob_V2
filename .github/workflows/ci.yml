@@ -119,6 +119,11 @@ jobs:
         # lugar e suíte esquecida em `src/` não aparecia em lugar nenhum.
         run: node scripts/check-test-layout.mjs
 
+      - name: Rotina agendada que falha em silêncio (PLC-10)
+        # `notificar-falha.yml` (QA-43) só avisa quem o chama. Dos 25 workflows,
+        # 5 rodavam por schedule sem chamar nada: falha semanal ficava invisível.
+        run: node scripts/check-workflow-alertas.mjs
+
       - name: Guarda de cadeia de suprimentos dos workflows (QA-35)
         # Action presa a tag movel, workflow sem permissions, write-all,
         # pull_request_target e checkout que deixa o token do job com segredo no disco.
