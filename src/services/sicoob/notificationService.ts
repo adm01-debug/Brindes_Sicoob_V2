@@ -14,9 +14,18 @@ import type { NotificationDraft } from '@/lib/sicoob/notification-events';
  *    `notify_internal_event` (migration SIC-114) escolhe os usuários a partir
  *    dos papéis, não do navegador. O cliente manda só o evento e a referência.
  */
+type NotifyRpc = (
+  name: 'notify_internal_event',
+  args: Record<string, unknown>,
+) => Promise<{ data: unknown; error: { message: string } | null }>;
+
+// A RPC nasce na migration SIC-114; os tipos gerados do Supabase só passam a
+// listá-la depois de aplicada em produção. Cast local, no padrão do repo.
+const notifyRpc = supabase.rpc as unknown as NotifyRpc;
+
 export async function notifySicoobEvent(draft: NotificationDraft): Promise<void> {
   try {
-    const { error } = await supabase.rpc('notify_internal_event', {
+    const { error } = await notifyRpc('notify_internal_event', {
       p_title: draft.title,
       p_message: draft.message,
       p_type: draft.type,
