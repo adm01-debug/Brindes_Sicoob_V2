@@ -635,7 +635,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 629 | PLC-13 | P3 | PRONTO | Convenção de commits (commitlint) e isolamento das edições do Lovable |
 | 630 | PLC-14 | P3 | PRONTO | Versionamento semântico e CHANGELOG automático |
 | 631 | PLC-16 | P3 | NAO_INICIADA | Três diretórios de teste em paralelo |
-| 632 | PLC-17 | P3 | NAO_INICIADA | Política de testes instáveis (flaky) com quarentena e prazo |
+| 632 | PLC-17 | P3 | PRONTO | Política de testes instáveis (flaky) com quarentena e prazo |
 | 633 | PLC-18 | P3 | PARCIAL | `eslint-disable` sem justificativa e arquivos acima de 700 linhas |
 | 634 | PLC-20 | P3 | NAO_INICIADA | Painel de dívida técnica com tendência semanal |
 | 635 | PLC-21 | P3 | PARCIAL | Varredura de segredos no pre-commit |
