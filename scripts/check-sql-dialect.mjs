@@ -190,11 +190,17 @@ export function analisarDialeto(nome, sql) {
   // O fecha pode vir colado no `$` do bloco seguinte (`;$cron$$\n);`) ou na palavra (`END$$;`), entao a
   // fronteira esquerda precisa olhar o caractere anterior sem consumi-lo: lookbehind negativo de `[\w$]`.
   const pilha = [];
+  const aberturas = [];
   for (const { tag, pos } of tagsDoSql(sql)) {
-    if (pilha.length && pilha[pilha.length - 1].tag === tag) pilha.pop();
-    else pilha.push({ tag, pos });
+    if (pilha.length && pilha[pilha.length - 1].tag === tag) {
+      pilha.pop();
+      aberturas.push(pos);
+      continue;
+    }
+    pilha.push({ tag, pos });
   }
-  const aberturas = pilha.map((x) => x.pos);
+  // blocos que nunca fecharam tambem entram: a regra 6 precisa do corpo deles para contar o IF
+  aberturas.push(...pilha.map((x) => x.pos));
   for (const aberto of pilha) {
     const i = linhaDe(aberto.pos) - 1;
     if (!permitido(i)) {
@@ -203,6 +209,15 @@ export function analisarDialeto(nome, sql) {
         line: i + 1,
         snippet: aberto.tag ? `$${aberto.tag}$ aberto e nunca fechado` : '$$ aberto e nunca fechado',
       });
+    }
+  }
+
+  // 2. comentario de bloco que nunca fecha: o mascarador consome ate o fim do arquivo e a regra 4 nao ve nada
+  const abreComent = sql.indexOf('/*');
+  if (abreComent !== -1 && sql.indexOf('*/', abreComent + 2) === -1) {
+    const i = linhaDe(abreComent) - 1;
+    if (!permitido(i)) {
+      achados.push({ rule: 'comentario-nao-fechado', line: i + 1, snippet: 'comentario de bloco aberto e nunca fechado' });
     }
   }
 
@@ -253,7 +268,9 @@ export function analisarDialeto(nome, sql) {
   for (const abertura of aberturas) {
     const corpo = mascarar(blocoEm(sql, abertura));
     if (!corpo) continue;
-    if (!/\bplpgsql\b/i.test(sql.slice(Math.max(0, abertura - 400), abertura))) continue;
+    // `plpgsql` antes do bloco nao basta: string literal `AS $$ ... $$` tambem tem 400 chars de SQL antes.
+    // Um corpo plpgsql tem `BEGIN` ou `DECLARE` no nivel dele; string literal nao.
+    if (!/(^|\n)\s*(BEGIN|DECLARE)\b/i.test(corpo)) continue;
     // `IF` de `END IF` nao conta como abertura; sem tirar esses primeiro a conta nunca fecha.
     const endIfs = (corpo.match(/\bEND\s+IF\b/gi) ?? []).length;
     const ifs = (corpo.replace(/\bEND\s+IF\b/gi, ' ').match(/\bIF\b/g) ?? []).length;
