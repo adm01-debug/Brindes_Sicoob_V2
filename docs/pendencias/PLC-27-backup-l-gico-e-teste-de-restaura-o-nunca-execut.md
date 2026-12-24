@@ -50,3 +50,25 @@ e em produção, ambos `exit 0`.
 ## Estado final
 
 - PARCIAL: recuperação por dump lógico comprovada; PITR não verificado.
+
+---
+
+## Desdobramento 2026-12-24: o ensaio deixou de depender de alguém lembrar
+
+O único item aberto aqui era o PITR, e o motivo é credencial, não trabalho pendente: a Management API
+devolve **403** (`account does not have the necessary privileges`) e o endpoint de backups devolve
+**404** com o token disponível. Um item que só fecha com privilégio de dono do projeto não pode ficar
+segurando a ficha de um risco P1 já provado.
+
+O que faltava de verdade no ensaio era cadência: `prova-de-restore.yml` só rodava por
+`workflow_dispatch`, ou seja, dependia de alguém lembrar. Agora tem `schedule` semestral
+(`0 4 1 1,7 *` — 1º de janeiro e 1º de julho) e um job `notificar-falha` que abre o aviso quando o
+dump ou o restore divergem. Calendário e caminho de falha em `docs/RUNBOOKS/DATABASE_RESTORE.md`
+e `docs/RUNBOOKS/ENTREGA.md`.
+
+PITR segue **não verificado** e está registrado como tal em `docs/DR.md` §2 e §4. A verificação,
+quando o privilégio existir: `GET /v1/projects/{ref}/database/backups` deve devolver `pitr_enabled`
+e a lista de backups físicos.
+
+**Ainda não aconteceu:** nenhuma execução do cron. A primeira é 01/01/2027; a prova de que o
+agendamento funciona é o histórico de runs dessa data, não o YAML.
