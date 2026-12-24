@@ -157,8 +157,10 @@ function useCompetenceAction(
   onChanged: () => void | Promise<void>,
 ) {
   const [busy, setBusy] = useState(false);
+  // PLA-T088: a sobreposicao de divergencia so acontece com justificativa escrita.
+  const [motivo, setMotivo] = useState("");
 
-  const aplicar = async (fechar: boolean, ignorarDivergencias: boolean) => {
+  const aplicar = async (fechar: boolean, ignorarDivergencias: boolean, justificativa?: string) => {
     if (!budget) return;
     try {
       setBusy(true);
@@ -168,6 +170,7 @@ function useCompetenceAction(
         mes: budget.mes,
         fechar,
         ignorarDivergencias,
+        motivo: justificativa,
       });
       toast.success(fechar ? "Competência encerrada" : "Competência reaberta");
       await onChanged();
