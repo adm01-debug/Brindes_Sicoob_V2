@@ -639,7 +639,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 633 | PLC-18 | P3 | PARCIAL | `eslint-disable` sem justificativa e arquivos acima de 700 linhas |
 | 634 | PLC-20 | P3 | NAO_INICIADA | Painel de dívida técnica com tendência semanal |
 | 635 | PLC-21 | P3 | PARCIAL | Varredura de segredos no pre-commit |
-| 636 | PLC-22 | P3 | NAO_INICIADA | Lint de SQL das migrations no CI |
+| 636 | PLC-22 | P3 | PRONTO | Lint de SQL das migrations no CI |
 | 637 | PLC-23 | P3 | PARCIAL | Orçamento de bundle só por chunk |
 | 638 | PLC-37 | P3 | NAO_INICIADA | Analytics de produto (PostHog) |
 | 639 | PLC-45 | P3 | PARCIAL | Workflows n8n (aprovado → e-mail, pedido → notificação, pagamento → Bitrix) |
