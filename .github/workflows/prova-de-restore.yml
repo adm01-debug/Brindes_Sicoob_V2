@@ -44,3 +44,17 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: node scripts/db/test-restore.mjs
+
+  # Ensaio agendado que falha em silencio nao e ensaio. Reaproveita o emissor
+  # de issues do QA-43 (agrupa por workflow + motivo, para nao inundar).
+  notificar-falha:
+    if: failure() || cancelled()
+    needs: [restore]
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      workflow_nome: Prova de restauração (PLC-27)
+      motivo: dump-ou-restore-divergente
+    secrets: inherit
