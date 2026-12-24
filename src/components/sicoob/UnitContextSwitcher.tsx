@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useUnitContext } from "@/hooks/sicoob/useUnitContext";
-import { agruparPorCooperativa, type ContextoAtivo, type UnidadeVinculo } from "@/services/unitContextService";
+import type { agruparPorCooperativa, ContextoAtivo, UnidadeVinculo } from "@/services/unitContextService";
 
 /**
  * SIC-015: em nome de qual unidade o usuario esta comprando.
