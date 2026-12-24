@@ -14,6 +14,7 @@ const CHECKERS = [
   { id: 'rota-ref', script: 'check-route-ref-usage.mjs', severity: 'media', kind: 'falha' },
   { id: 'migration-imutavel', script: 'check-migration-immutability.mjs', severity: 'alta', kind: 'falha', staleSensitive: true },
   { id: 'migration-segura', script: 'check-migration-safety.mjs', severity: 'alta', kind: 'falha' },
+  { id: 'workflow-supply-chain', script: 'check-workflow-supply-chain.mjs', severity: 'alta', kind: 'falha' },
 ];
 
 export default CHECKERS.map((c) => ({
