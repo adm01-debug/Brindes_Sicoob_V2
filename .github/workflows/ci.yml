@@ -124,6 +124,12 @@ jobs:
         # 5 rodavam por schedule sem chamar nada: falha semanal ficava invisível.
         run: node scripts/check-workflow-alertas.mjs
 
+      - name: Modo leitura nao pode ser decorativo (DOC-35)
+        # A flag de modo leitura precisa ter um leitor real (senao desligar no
+        # painel nao muda nada, ADM-19 de novo) e public/maintenance.json nao
+        # pode estar commitado: ele trava escrita de todos em producao.
+        run: node scripts/check-readonly-mode.mjs
+
       - name: Guarda de cadeia de suprimentos dos workflows (QA-35)
         # Action presa a tag movel, workflow sem permissions, write-all,
         # pull_request_target e checkout que deixa o token do job com segredo no disco.
