@@ -544,7 +544,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 538 | DOC-26 | P3 | DOC_DIVERGENTE | Inventário de funcionalidades desatualizado (arquivos inexistentes e órfãos) |
 | 539 | DOC-40 | P3 | PRONTO | Inventário de segredos: script de conferência e coluna "Configurado em" |
 | 540 | DOC-44 | P3 | RESOLVIDO | ADR 0008: soft-delete unificado |
-| 541 | DOC-45 | P3 | NAO_INICIADA | ADR 0009: migrations "expand & contract" |
+| 541 | DOC-45 | P3 | PRONTO | ADR 0009: migrations "expand & contract" |
 | 542 | DOC-46 | P3 | DOC_DIVERGENTE | Regra dos helpers RBAC não cumprida nas policies novas |
 | 543 | DOC-47 | P3 | BLOQUEADA_EXTERNA | Lacunas conhecidas na matriz RLS (admin não enxerga coleções e campanhas alheias |
 | 544 | DOC-52 | P3 | RESOLVIDO | DOC-52 — /ajuda → HelpCenterPage já existe (commit a2456fb6f); doc nunca atualizado |
