@@ -483,7 +483,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 477 | SIC-102 | P2 | PARCIAL | Finalidades de documento restritas |
 | 478 | SIC-110 | P2 | RESOLVIDO | SIC-110 — Decisão da Singular notifica o PA; destinatários filtrados por ativos |
 | 479 | SIC-113 | P2 | PARCIAL | Notificações de desconto e comentários gravadas pelo navegador |
-| 480 | SIC-114 | P2 | NAO_INICIADA | Eventos de arte, documento, remessa e avaria sem notificação |
+| 480 | SIC-114 | P2 | PRONTO | Eventos de arte, documento, remessa e avaria sem notificação |
 | 481 | SIC-120 | P2 | PARCIAL | Relatório Sicoob sem paginação e sem os recortes planejados |
 | 482 | SIC-130 | P2 | PARCIAL | Expedição parcial por item e destino |
 | 483 | SIC-131 | P2 | PARCIAL | Recebimento e conferência de pedido avulso |
