@@ -31,8 +31,13 @@ jobs:
 
           # Padroes aceitos:
           # 1. Squash merge: termina em "(#NNN)"
-          # 2. Merge commit: comeca com "Merge pull request #NNN"
-          # 3. Bot oficial: github-actions[bot], dependabot[bot], lovable-dev[bot]
+          # 2. Merge commit: comeca com "Merge pull request #NNN" (historico antigo; o repo
+          #    e squash-only desde 18/12/2026, nenhum merge novo cai aqui)
+          # 3. Bot oficial: github-actions[bot] e dependabot[bot] apenas.
+          # lovable-dev[bot], gpt-engineer-app[bot] e renovate[bot] sairam da lista (QA-58):
+          # `enforce_admins: true` e historico linear ja bloqueiam push direto, e o Lovable
+          # deixou de ser publicador (docs/DEPLOYMENT.md). Se algum deles precisar entrar
+          # em `main`, e por PR, como qualquer autor.
           # 4. Tag de release: comeca com "chore(release):"
 
           if echo "$MSG" | head -1 | grep -qE '\(#[0-9]+\)$'; then
@@ -46,7 +51,7 @@ jobs:
           fi
 
           case "$AUTHOR" in
-            "github-actions[bot]"|"dependabot[bot]"|"lovable-dev[bot]"|"gpt-engineer-app[bot]"|"renovate[bot]")
+            "github-actions[bot]"|"dependabot[bot]")
               echo "OK: bot oficial ($AUTHOR)" >> $GITHUB_STEP_SUMMARY
               exit 0
               ;;
