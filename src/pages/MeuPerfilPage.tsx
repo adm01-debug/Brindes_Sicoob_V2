@@ -39,6 +39,14 @@ function validateAvatarFile(file: File): string | null {
   return null;
 }
 
+function usePickFile(onFile: (file: File) => void) {
+  return (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (file) onFile(file);
+  };
+}
+
 /**
  * DB-11: remove a URL da coluna indicada em `profiles`. Fica num hook para
  * nao duplicar a mesma mutacao entre foto e assinatura.
@@ -107,11 +115,7 @@ function AvatarSection({ userId, avatarUrl, displayName, onSaved }: AvatarSectio
     onSaved,
   );
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (file) upload.mutate(file);
-  };
+  const handleFileChange = usePickFile((file) => upload.mutate(file));
 
   return (
     <Card>
@@ -202,11 +206,7 @@ function SignatureSection({ userId, signatureUrl, displayName, onSaved }: Signat
     onSaved,
   );
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (file) upload.mutate(file);
-  };
+  const handleFileChange = usePickFile((file) => upload.mutate(file));
 
   return (
     <Card>
