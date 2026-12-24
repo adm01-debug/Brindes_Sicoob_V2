@@ -43,6 +43,16 @@ function dimensaoAusente(product: Product): boolean {
   return !medida;
 }
 
+function capacidadeAusente(product: Product): boolean {
+  const capacidade = product.dimensions?.capacity_ml;
+  return capacidade === null || capacidade === undefined;
+}
+
+function pesoAusente(product: Product): boolean {
+  const capacidade = product.dimensions?.capacity_ml ?? 0;
+  return capacidade > 0 && !product.dimensions?.weight_g;
+}
+
 /**
  * Avalia a ficha do produto. `capacidade` e obrigatoria quando o catalogo nao
  * declara o volume (null); peso so e cobrado depois que o volume existe, porque
@@ -52,24 +62,26 @@ export function avaliarFichaDoProduto(product: Product): AvaliacaoFicha {
   const faltantes: PecasFicha[] = [];
   if (dimensaoAusente(product)) faltantes.push('dimensoes');
   if (!product.materials || product.materials.length === 0) faltantes.push('material');
-  if (product.allowsPersonalization == null) faltantes.push('personalizacao');
-
-  const capacidadeBruta = product.dimensions?.capacity_ml;
-  if (capacidadeBruta === null || capacidadeBruta === undefined) faltantes.push('capacidade');
-  const capacidade = capacidadeBruta ?? 0;
-  if (capacidade > 0 && !product.dimensions?.weight_g) faltantes.push('peso');
+  if (product.allowsPersonalization === null || product.allowsPersonalization === undefined) {
+    faltantes.push('personalizacao');
+  }
+  if (capacidadeAusente(product)) faltantes.push('capacidade');
+  if (pesoAusente(product)) faltantes.push('peso');
   if (!product.packingType) faltantes.push('embalagem');
 
-  const completa = faltantes.length === 0;
-  const apenasComplementar = faltantes.every(
-    peca => !ESSENCIAIS.includes(peca) && peca !== 'capacidade',
-  );
-  return { faltantes, completa, apenasComplementar };
+  return {
+    faltantes,
+    completa: faltantes.length === 0,
+    apenasComplementar: faltantes.every(
+      peca => !ESSENCIAIS.includes(peca) && peca !== 'capacidade',
+    ),
+  };
 }
 
 export function rotularPecas(pecas: PecasFicha[]): string {
   if (pecas.length === 0) return 'ficha completa';
   const nomes = pecas.map(peca => ROTULOS[peca]);
-  if (nomes.length === 1) return nomes[0];
+  const primeiro = nomes[0];
+  if (nomes.length === 1) return primeiro as string;
   return `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
 }
