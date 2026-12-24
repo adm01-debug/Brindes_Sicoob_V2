@@ -54,6 +54,8 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/comparar-publica/:token", label: "Comparação pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/dossie/:token", label: "Dossiê público", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/magic-up-publico/:token", label: "Imagem Magic Up pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
+  { path: "/blog", label: "Blog público", guard: "public", role: "public", mfaAal2: false, category: "public" },
+  { path: "/blog/:slug", label: "Post do blog público", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/sso/callback", label: "Callback SSO", guard: "public", role: "public", mfaAal2: false, category: "public" },
 
   // ADM-13: rotas que existiam no roteador e ficavam fora da matriz.
