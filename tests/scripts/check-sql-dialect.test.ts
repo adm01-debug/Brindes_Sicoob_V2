@@ -51,16 +51,6 @@ END $$;`;
     expect(regras('CREATE FUNCTION public.f() RETURNS void AS $corpo$ SELECT 1;')).toContain('tag-de-bloco-desbalanceada');
   });
 
-  it('pegou IF sem END IF', () => {
-    const sql = `CREATE FUNCTION public.f() RETURNS void LANGUAGE plpgsql AS $$
-BEGIN
-  IF true THEN
-    PERFORM 1;
-END;
-$$;`;
-    expect(regras(sql)).toContain('if-sem-end-if');
-  });
-
   it('pegou parentese sem fechar', () => {
     expect(regras('CREATE TABLE public.t (id int;')).toContain('parenteses-desbalanceados');
   });

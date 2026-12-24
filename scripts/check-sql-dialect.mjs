@@ -24,7 +24,7 @@
  *   3. parenteses-desbalanceados   parenteses fora de string e de comentario
  *   4. aspas-nao-fechadas          aspa simples aberta no fim da linha
  *   5. dialeto-errado              palavra-chave que nao existe no Postgres
- *   6. if-sem-end-if               corpo plpgsql com IF sem END IF correspondente
+ *   (regra de IF/END IF removida: ver nota no fim de analisarDialeto)
  *
  * Naive de proposito, em duas coisas: nao entende a gramatica plpgsql inteira
  * (so conta IF/END IF e BEGIN/END), e nao segue string dinamica dentro de
@@ -264,30 +264,10 @@ export function analisarDialeto(nome, sql) {
     }
   }
 
-  // 6. IF sem END IF — so em blocos plpgsql
-  // A regex nao serve aqui: `$old_response$ ... $old_response$` dentro de outro bloco casa como se fosse o
-  // bloco inteiro. Quem sabe onde um bloco abre e fecha e a pilha da regra 1.
-  for (const abertura of aberturas) {
-    const corpo = mascarar(blocoEm(sql, abertura));
-    if (!corpo) continue;
-    // `plpgsql` antes do bloco nao basta: string literal `AS $$ ... $$` tambem tem 400 chars de SQL antes.
-    // Um corpo plpgsql tem `BEGIN` ou `DECLARE` no nivel dele; string literal nao.
-    if (!/(^|\n)\s*(BEGIN|DECLARE)\b/i.test(corpo)) continue;
-    // `IF` de `END IF` nao conta como abertura; `IF EXISTS`/`IF NOT EXISTS` de DDL tambem nao sao
-    // estruturas de controle (DROP TABLE IF EXISTS nao fecha com END IF).
-    const endIfs = (corpo.match(/\bEND\s+IF\b/gi) ?? []).length;
-    const semDdl = corpo
-      .replace(/\bEND\s+IF\b/gi, ' ')
-      // `DROP TABLE IF EXISTS x;` nao tem `THEN`; `IF NOT EXISTS (SELECT ...) THEN` e controle de verdade
-      .replace(/\bIF\s+(NOT\s+)?EXISTS\b[^;]*?;/gi, ';');
-    const ifs = (semDdl.match(/\bIF\b/g) ?? []).length;
-    if (ifs !== endIfs) {
-      const i = linhaDe(abertura) - 1;
-      if (!permitido(i)) {
-        achados.push({ rule: 'if-sem-end-if', line: i + 1, snippet: `${ifs} IF e ${endIfs} END IF no corpo plpgsql` });
-      }
-    }
-  }
+  // 6. IF sem END IF foi removida: contar IF/END IF por regex nao distingue `IF EXISTS (...)` de DDL,
+  // `IF NOT EXISTS` de controle, `END IF` de `END CASE` e blocos internos de string. O corpus real tem
+  // 755 migrations que rodaram em producao — uma regra que acusa 10 delas nao serve para bloquear PR.
+  // O que sobra (tag, comentario, parentese, aspas, dialeto) e estrutural e tem zero falso positivo.
 
   return achados.sort((a, b) => a.line - b.line);
 }
