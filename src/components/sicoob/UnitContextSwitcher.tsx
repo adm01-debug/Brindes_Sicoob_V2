@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Loader2, Building2, ChevronsUpDown, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,6 +10,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useUnitContext } from "@/hooks/sicoob/useUnitContext";
+import { UnsavedChangesDialog } from "@/components/common/UnsavedChangesDialog";
+import { haTrabalhoPendenteNoContexto } from "@/lib/navigation/dirty-registry";
 import type { agruparPorCooperativa, ContextoAtivo, UnidadeVinculo } from "@/services/unitContextService";
 
 /**
@@ -68,6 +71,9 @@ function acharUnidadeAtual(
 export function UnitContextSwitcher() {
   const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
     useUnitContext();
+  // PLB-47: a troca recarrega a tela inteira e o banco ja responde pelo contexto
+  // novo; gravar depois dela salvaria o rascunho na unidade errada.
+  const [pendente, setPendente] = useState<UnidadeVinculo | null>(null);
 
   if (isLoading) return <CarregandoUnidades />;
 
@@ -75,7 +81,18 @@ export function UnitContextSwitcher() {
 
   const unidadeAtual = acharUnidadeAtual(grupos, ativo ?? padrao);
 
+  const escolher = (unidade: UnidadeVinculo) => {
+    if (haTrabalhoPendenteNoContexto()) { setPendente(unidade); return; }
+    trocar(unidade.cooperativaId, unidade.paId);
+  };
+
+  const confirmarTroca = () => {
+    if (pendente) trocar(pendente.cooperativaId, pendente.paId);
+    setPendente(null);
+  };
+
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="max-w-[15rem] gap-2" disabled={trocando}>
@@ -103,12 +120,25 @@ export function UnitContextSwitcher() {
                 unidade={unidade}
                 selecionado={unidadeAtual?.id === unidade.id}
                 trocando={trocando}
-                onSelect={() => trocar(unidade.cooperativaId, unidade.paId)}
+                onSelect={() => escolher(unidade)}
               />
             ))}
           </div>
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+    <UnsavedChangesDialog
+      open={pendente !== null}
+      title="Trabalho não salvo"
+      message={
+        pendente
+          ? `Voce tem trabalho nao salvo. Trocar para ${rotuloUnidade(pendente)} recarrega a tela e descarta o que nao foi gravado.`
+          : undefined
+      }
+      confirmLabel="Trocar e descartar"
+      onConfirm={confirmarTroca}
+      onCancel={() => setPendente(null)}
+    />
+    </>
   );
 }
