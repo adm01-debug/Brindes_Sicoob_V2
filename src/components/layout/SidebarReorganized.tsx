@@ -333,6 +333,7 @@ export const navGroups: NavGroup[] = [
             label: 'Qualidade do catálogo',
             href: '/admin/qualidade-catalogo',
           },
+          { icon: Activity, label: 'Dívida técnica', href: '/admin/divida-tecnica' },
           { icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
           { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
