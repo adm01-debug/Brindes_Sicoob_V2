@@ -35,10 +35,16 @@ CREATE INDEX IF NOT EXISTS quotes_kit_revisao_tecnica_idx
 -- ---------------------------------------------------------------------------
 -- Conferencia fisica. Espelha `src/lib/sicoob/kit-physical-fit.ts`; o teste
 -- garante que a eficiencia de empacotamento (0.75) e a mesma dos dois lados.
+--
+-- O volume da caixa usa a dimensao INTERNA quando existe (`internal_*_cm`) e
+-- so cai para a externa quando nao ha interna: o que os itens ocupam e o vao
+-- de dentro. A tela do kit builder hoje usa a externa (`width_mm` convertido
+-- em `transformToKitBox`), o que superestima a ocupacao — numero errado para
+-- o lado seguro, mas errado. Aqui a conta e a certa.
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.sicoob_conferir_caixa_do_kit(
   p_box jsonb,
-  p_items jsonb
+  p_items jsonb DEFAULT '[]'::jsonb
 )
 RETURNS TABLE (
   situacao text,
@@ -53,9 +59,13 @@ SET search_path = public
 AS $$
 DECLARE
   v_eficiencia constant numeric := 0.75;
-  v_largura numeric := NULLIF(p_box ->> 'width_cm', '')::numeric;
-  v_altura numeric := NULLIF(p_box ->> 'height_cm', '')::numeric;
-  v_profundidade numeric := NULLIF(p_box ->> 'depth_cm', '')::numeric;
+  v_interno constant boolean :=
+    COALESCE(NULLIF(p_box ->> 'internal_width_cm', '')::numeric, 0) > 0
+    AND COALESCE(NULLIF(p_box ->> 'internal_height_cm', '')::numeric, 0) > 0
+    AND COALESCE(NULLIF(p_box ->> 'internal_depth_cm', '')::numeric, 0) > 0;
+  v_largura numeric;
+  v_altura numeric;
+  v_profundidade numeric;
   v_peso_max numeric := NULLIF(p_box ->> 'max_weight_g', '')::numeric;
   v_volume numeric;
   v_volume_itens numeric := 0;
@@ -63,6 +73,17 @@ DECLARE
   v_sem_dimensao integer := 0;
   v_total_linhas integer := 0;
 BEGIN
+  p_items := COALESCE(p_items, '[]'::jsonb);
+  IF v_interno THEN
+    v_largura := NULLIF(p_box ->> 'internal_width_cm', '')::numeric;
+    v_altura := NULLIF(p_box ->> 'internal_height_cm', '')::numeric;
+    v_profundidade := NULLIF(p_box ->> 'internal_depth_cm', '')::numeric;
+  ELSE
+    v_largura := NULLIF(p_box ->> 'width_cm', '')::numeric;
+    v_altura := NULLIF(p_box ->> 'height_cm', '')::numeric;
+    v_profundidade := NULLIF(p_box ->> 'depth_cm', '')::numeric;
+  END IF;
+
   IF v_largura IS NULL OR v_altura IS NULL OR v_profundidade IS NULL
      OR v_largura <= 0 OR v_altura <= 0 OR v_profundidade <= 0 THEN
     situacao := 'revisao_tecnica';
