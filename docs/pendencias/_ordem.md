@@ -409,7 +409,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 403 | PLC-15 | P2 | PARCIAL | Cobertura de testes medida só em 9 arquivos |
 | 404 | PLC-19 | P2 | PARCIAL | Drift de `types.ts` e inventário vivo do banco fora do CI |
 | 405 | PLC-25 | P2 | PRONTO | Schema baseline versionado, tag e documento de baseline |
-| 406 | PLC-28 | P2 | NAO_INICIADA | Congelamento e caminho único de escrita no banco |
+| 406 | PLC-28 | P2 | PRONTO | Congelamento e caminho único de escrita no banco |
 | 407 | PLC-30 | P2 | BLOQUEADA_EXTERNA | Seed determinístico de homologação bloqueado |
 | 408 | PLC-31 | P2 | PRONTO | Runbooks operacionais previstos não escritos |
 | 409 | PLC-32 | P2 | BLOQUEADA_EXTERNA | Limite de 100 Edge Functions do plano Supabase esgotado |

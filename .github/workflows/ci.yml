@@ -130,6 +130,11 @@ jobs:
         # pode estar commitado: ele trava escrita de todos em producao.
         run: node scripts/check-readonly-mode.mjs
 
+      - name: Escrita no banco tem caminho unico (PLC-28)
+        # Atalho de schema (`db push`, psql -c DDL, .sql solto) muda producao
+        # fora do controle de versao. Fixtures de QA sao reconhecidas e liberadas.
+        run: node scripts/check-single-write-path.mjs
+
       - name: Guarda de cadeia de suprimentos dos workflows (QA-35)
         # Action presa a tag movel, workflow sem permissions, write-all,
         # pull_request_target e checkout que deixa o token do job com segredo no disco.
