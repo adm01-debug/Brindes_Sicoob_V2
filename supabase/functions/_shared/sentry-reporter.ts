@@ -42,9 +42,18 @@ export interface AmbienteSentry {
 
 export function ambienteDoProcesso(): AmbienteSentry {
   return {
-    release: ambiente.release,
-    environment: ambiente.environment ?? "production",
+    release: lerEnv("SENTRY_RELEASE") ?? undefined,
+    environment: lerEnv("SENTRY_ENVIRONMENT") ?? "production",
   };
+}
+
+/** `Deno.env` exige `--allow-env`; um runtime sem permissão não pode calar o reporte. */
+function lerEnv(chave: string): string | null {
+  try {
+    return Deno.env.get(chave) ?? null;
+  } catch {
+    return null;
+  }
 }
 
 const TIMEOUT_MS = 3_000;
@@ -157,6 +166,6 @@ let dsnEmCache: DsnSentry | null | undefined;
 
 /** DSN do ambiente, lido uma vez por instância. */
 export function dsnDoAmbiente(): DsnSentry | null {
-  if (dsnEmCache === undefined) dsnEmCache = parseDsn(Deno.env.get("SENTRY_DSN"));
+  if (dsnEmCache === undefined) dsnEmCache = parseDsn(lerEnv("SENTRY_DSN"));
   return dsnEmCache;
 }
