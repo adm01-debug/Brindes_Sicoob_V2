@@ -205,7 +205,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 199 | DB-03 | P2 | PRONTO | 35 migrations ativas sem ledger cujo efeito não existe no banco |
 | 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
 | 201 | DB-06 | P2 | ORFA | Busca visual por imagem chama RPC com assinatura inexistente |
-| 202 | DB-07 | P2 | NAO_INICIADA | Previsão de estoque futuro (reposição) |
+| 202 | DB-07 | P2 | PRONTO | Previsão de estoque futuro (reposição) |
 | 203 | DB-09 | P2 | ORFA | Trilha de auditoria de ações do orçamento não ligada |
 | 204 | DB-10 | P2 | PARCIAL | Numeração anual de orçamento à prova de concorrência |
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
@@ -528,7 +528,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 522 | DB-30 | P3 | PARCIAL | Login por passkey (WebAuthn) |
 | 523 | DB-33 | P3 | RESOLVIDO | Seed QA fictício desativado no banco; fluxo real usa a Edge sicoob-seed-qa |
 | 524 | DB-34 | P3 | RESOLVIDA | process_export_queue_v3 recusa execução (migration 20261207180000) e tem EXECUTE revogado; o processador real é a edge process-batch-export |
-| 525 | DB-36 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, reações, links públicos) |
+| 525 | DB-36 | P3 | PRONTO | Colaboração no Magic Up (comentários, reações, links públicos) |
 | 526 | DB-37 | P3 | RESOLVIDO | Expurgo do cache de insights de IA |
 | 527 | DB-38 | P3 | PARCIAL | Monitoramento de entrega de webhooks com alerta |
 | 528 | DB-39 | P3 | NAO_INICIADA | Blog e portfólio (CMS) sem tela |
@@ -611,7 +611,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 605 | PLA-T028 | P3 | PARCIAL | Ensaiar evolução e compatibilidade |
 | 606 | PLA-T061 | P3 | PARCIAL | Templates, favoritos e coleções |
 | 607 | PLA-T067 | P3 | PARCIAL | Persistência e compartilhamento de kits |
-| 608 | PLA-T078 | P3 | NAO_INICIADA | Colaboração Magic Up (decisão D09) |
+| 608 | PLA-T078 | P3 | PRONTO | Colaboração Magic Up (decisão D09) |
 | 609 | PLA-T084 | P3 | RESOLVIDO | Rastreio manual explícito e comprovante de entrega implementados (#753/#754) |
 | 610 | PLA-X02 | P3 | RESOLVIDO | AuditEvidenceDashboard roteado e lendo tabela real audit_evidence (migration 20261207250000) |
 | 611 | PLA-X03 | P3 | RESOLVIDO | sicoobBudgetService.updateBudget removido do código (PR #106) |
