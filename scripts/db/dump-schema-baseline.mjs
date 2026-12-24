@@ -178,6 +178,81 @@ function dumpSchema(rawUrl) {
   }
 }
 
+/**
+ * PLC-25: dump `data-only` das tabelas de referencia.
+ *
+ * Diferente do schema, o arquivo de dados muda quando alguem edita uma permissao
+ * ou um tema — entao a normalizacao aqui e o oposto: as linhas saem ordenadas por
+ * chave primaria, para que reordenacao no banco (sem mudanca de conteudo) nao
+ * acuse divergencia e a revisao do diff seja por linha alterada.
+ */
+function dumpReferenceData(rawUrl) {
+  const dir = mkdtempSync(join(tmpdir(), "reference-data-"));
+  const out = join(dir, "data.sql");
+  const pgDump = findPgDump(rawUrl);
+  const args = ["--data-only", "--no-owner", "--no-privileges", "--column-inserts", "--rows-per-insert=1"];
+  for (const schema of SCHEMAS) args.push(`--schema=${schema}`);
+  for (const table of REFERENCE_TABLES) args.push(`--table=public.${table}`);
+
+  try {
+    let result = runDump(pgDump, args, rawUrl, out);
+    const pooled = poolerUrl(rawUrl);
+    if (result.status !== 0 && pooled !== rawUrl) {
+      result = runDump(pgDump, args, pooled, out);
+    }
+    if (result.status !== 0) {
+      const output = result.stderr || "";
+      const network = connectivityError(output);
+      if (network) throw network;
+      throw new Error(`${pgDump} saiu com ${result.status}: ${output.trim()}`);
+    }
+    const raw = readFileSync(out, "utf8");
+    return normalizarDadosDeReferencia(raw);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+/**
+ * Ordena os `INSERT` de cada tabela e tira o `\restrict`/versao, como no schema.
+ * O cabecalho passa a nomear o que o arquivo e e o que ele nao e.
+ */
+function normalizarDadosDeReferencia(sql) {
+  const insercoes = new Map();
+  for (const line of sql.split("\n")) {
+    if (RESTRICT_LINE.test(line) || VERSION_HEADER_LINE.test(line)) continue;
+    const m = line.match(/^INSERT INTO public\.([a-z0-9_]+) /);
+    if (!m) continue;
+    const lista = insercoes.get(m[1]) ?? [];
+    lista.push(line);
+    insercoes.set(m[1], lista);
+  }
+
+  const cabecalho = [
+    "-- PLC-25: dados de referencia do schema public.",
+    "-- Gerado por scripts/db/dump-schema-baseline.mjs. NAO edite a mao.",
+    "--",
+    "-- Tabelas: " + REFERENCE_TABLES.join(", ") + ".",
+    "-- Restrito de proposito: nenhuma tabela com dado pessoal entra aqui.",
+    "-- Referencia e conferencia, nao migration aplicavel: `--check` compara este",
+    "-- arquivo com a producao e falha se divergir.",
+    "",
+  ];
+
+  const corpo = [];
+  for (const tabela of REFERENCE_TABLES) {
+    const linhas = (insercoes.get(tabela) ?? []).sort();
+    if (linhas.length === 0) {
+      corpo.push(`-- ${tabela}: 0 linha`);
+      continue;
+    }
+    corpo.push(`-- ${tabela}: ${linhas.length} linha(s)`);
+    corpo.push(...linhas, "");
+  }
+
+  return cabecalho.concat(corpo).join("\n");
+}
+
 function summarize(sql) {
   const count = (needle) => sql.split("\n").filter((line) => line.startsWith(needle)).length;
   return {
@@ -228,17 +303,41 @@ function main() {
         `Baseline em sincronia: ${counts.tabelas} tabelas, ${counts.funcoes} funcoes, ` +
           `${counts.policies} policies, ${counts.triggers} triggers, ${counts.indices} indices.`,
       );
-      return;
+      // Saiu o `return`: o schema estar em dia nao dispensa conferir as linhas.
+    } else {
+      const diff = firstDifference(committed, sql);
+      console.error("Producao divergiu de supabase/schema-baseline.sql.");
+      if (diff) {
+        console.error(`  primeira divergencia na linha ${diff.linha}`);
+        console.error(`  baseline: ${diff.baseline}`);
+        console.error(`  producao: ${diff.producao}`);
+      }
+      console.error("Regenere com o script e revise o diff antes de commitar.");
+      process.exit(1);
     }
-    const diff = firstDifference(committed, sql);
-    console.error("Producao divergiu de supabase/schema-baseline.sql.");
-    if (diff) {
-      console.error(`  primeira divergencia na linha ${diff.linha}`);
-      console.error(`  baseline: ${diff.baseline}`);
-      console.error(`  producao: ${diff.producao}`);
+
+    // PLC-25: schema em sincronia nao basta. Uma permissao removida ou um tema
+    // alterado quebra o produto sem tocar em nenhuma coluna, e o `--check` do
+    // schema respondia "em sincronia" nesse caso.
+    const dados = dumpReferenceData(url);
+    if (!existsSync(REFERENCE_FILE)) {
+      console.error(`${REFERENCE_FILE} nao existe — rode sem --check para gerar.`);
+      process.exit(1);
     }
-    console.error("Regenere com o script e revise o diff antes de commitar.");
-    process.exit(1);
+    const dadosVersionados = readFileSync(REFERENCE_FILE, "utf8");
+    if (dadosVersionados !== dados) {
+      const diff = firstDifference(dadosVersionados, dados);
+      console.error(`Producao divergiu de ${REFERENCE_FILE}.`);
+      if (diff) {
+        console.error(`  primeira divergencia na linha ${diff.linha}`);
+        console.error(`  versionado: ${diff.baseline}`);
+        console.error(`  producao:   ${diff.producao}`);
+      }
+      console.error("Regenere com o script e revise o diff antes de commitar.");
+      process.exit(1);
+    }
+    console.log(`Dados de referencia em sincronia: ${REFERENCE_TABLES.length} tabelas.`);
+    return;
   }
 
   writeFileSync(BASELINE_FILE, sql, "utf8");
@@ -247,6 +346,9 @@ function main() {
       `${counts.policies} policies, ${counts.triggers} triggers, ${counts.indices} indices, ` +
       `${counts.views} views (${counts.linhas} linhas).`,
   );
+  const dados = dumpReferenceData(url);
+  writeFileSync(REFERENCE_FILE, dados, "utf8");
+  console.log(`Dados de referencia gravados em ${REFERENCE_FILE} (${REFERENCE_TABLES.length} tabelas).`);
 }
 
 main();
