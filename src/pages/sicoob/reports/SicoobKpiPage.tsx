@@ -455,6 +455,7 @@ function IncidentBody({
 }: {
   isLoading: boolean;
   resumo: ReturnType<typeof useIncidentFinancialSummary>['data'];
+  percentual: number | null;
 }) {
   if (isLoading) {
     return <p className="text-sm text-muted-foreground">Carregando reconciliação…</p>;
