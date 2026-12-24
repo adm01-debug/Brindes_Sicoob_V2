@@ -47,6 +47,7 @@ const ROOT = process.cwd();
 const MIGRATIONS_DIR = 'supabase/migrations';
 const BASE_REF = process.env.MIGRATION_BASE_REF || 'origin/main';
 const RE_ALLOW = /--\s*sql-dialect-allow\s*:\s*\S+/;
+const RE_TAG = new RegExp(String.raw`(?<![\w$])\$([A-Za-z_][A-Za-z0-9_]*)?\$`, 'gm');
 
 /** Palavras que o Postgres nao tem. Caixa solta: `top` so vale em `SELECT TOP`. */
 const DIALETO = [
@@ -126,7 +127,7 @@ function mascarar(sql) {
  */
 function blocoEm(sql, pos) {
 
-  const re = new RegExp(RE_TAG_G.source, 'gm');
+  const re = new RegExp(RE_TAG.source, 'gm');
   re.lastIndex = pos;
   const abre = re.exec(sql);
   if (!abre || abre.index !== pos) return '';
@@ -156,7 +157,7 @@ export function analisarDialeto(nome, sql) {
   // FECHA o bloco, e um diferente ABRE outro (`DO $$ ... $cron$ ... $cron$ ... $$;`). So isso.
   // O fecha pode vir colado no `$` do bloco seguinte (`;$cron$$\n);`) ou na palavra (`END$$;`), entao a
   // fronteira esquerda precisa olhar o caractere anterior sem consumi-lo: lookbehind negativo de `[\w$]`.
-  const RE_TAG = new RegExp(String.raw`(?<![\w$])\$([A-Za-z_][A-Za-z0-9_]*)?\$`, 'gm');
+  
   const pilha = [];
   {
     const re = new RegExp(RE_TAG.source, 'gm');
