@@ -3,6 +3,7 @@
  * Cobre: tipos, helpers, lógica de alertas, componentes UI, edge cases.
  */
 import { describe, it, expect } from 'vitest';
+import { toNumber } from '@/hooks/stock/stockFetcher';
 import {
   calculateStockStatus,
   calculateDaysUntilStockout,
@@ -479,13 +480,7 @@ describe('Pagination safety', () => {
 // 9. toNumber helper robustness
 // ============================================
 
-describe('toNumber helper logic', () => {
-  // Mirrors the inline toNumber function from useVariantStock
-  function toNumber(value: unknown, fallback = 0): number {
-    const n = typeof value === 'number' ? value : Number(value);
-    return Number.isFinite(n) ? n : fallback;
-  }
-
+describe('toNumber helper', () => {
   it('handles normal numbers', () => {
     expect(toNumber(42)).toBe(42);
     expect(toNumber(0)).toBe(0);

@@ -11,10 +11,10 @@ import {
   defaultStockFilters,
   type VariantStock,
   type ProductStockSummary,
-  type StockFilters,
 } from '@/types/stock';
 import { generateStockAlerts } from '@/hooks/stock/stockAlerts';
 import { toNumber } from '@/hooks/stock/stockFetcher';
+import { filterStockProducts } from '@/hooks/useVariantStock';
 
 // ============================================
 // HELPERS — Generate fake data at scale
@@ -329,61 +329,25 @@ describe('generateStockAlerts', () => {
 });
 
 // ============================================
-// 7. FILTERING LOGIC (simulated from useVariantStock)
+// 7. FILTERING LOGIC (função real de useVariantStock)
 // ============================================
 
-function applyFilters(products: ProductStockSummary[], filters: StockFilters, alerts: { productId: string }[] = []) {
-  let items = [...products];
-
-  if (filters.status !== 'all') {
-    items = items.filter(p => {
-      if (p.overallStatus === filters.status) return true;
-      if (filters.status === 'low_stock' && p.overallStatus === 'critical') return true;
-      if (filters.status === 'incoming') {
-        return p.totalInTransitStock > 0 || p.variants.some(v => v.status === 'incoming' || v.inTransitStock > 0);
-      }
-      return p.variants.some(v => v.status === filters.status);
-    });
-  }
-
-  if (filters.search) {
-    const s = filters.search.toLowerCase();
-    items = items.filter(p =>
-      p.productName.toLowerCase().includes(s) ||
-      p.productSku.toLowerCase().includes(s) ||
-      p.variants.some(v => v.colorName?.toLowerCase().includes(s) || v.variantSku.toLowerCase().includes(s))
-    );
-  }
-
-  if (filters.categoryId) items = items.filter(p => p.categoryName === filters.categoryId);
-  if (filters.supplierId) items = items.filter(p => p.supplierName === filters.supplierId);
-  if (filters.colorName) items = items.filter(p => p.variants.some(v => v.colorName === filters.colorName));
-  if (filters.minQuantityNeeded && filters.minQuantityNeeded > 0) {
-    items = items.filter(p => p.totalAvailableStock >= filters.minQuantityNeeded!);
-  }
-  if (filters.showOnlyWithAlerts) {
-    const ids = new Set(alerts.map(a => a.productId));
-    items = items.filter(p => ids.has(p.productId));
-  }
-
-  return items;
-}
 
 describe('Filter Logic', () => {
   const dataset = generateLargeDataset(100, 5);
 
   it('default filters return all products', () => {
-    expect(applyFilters(dataset, defaultStockFilters)).toHaveLength(100);
+    expect(filterStockProducts(dataset, defaultStockFilters)).toHaveLength(100);
   });
 
   it('search filters by name', () => {
-    const result = applyFilters(dataset, { ...defaultStockFilters, search: 'Produto 5' });
+    const result = filterStockProducts(dataset, { ...defaultStockFilters, search: 'Produto 5' });
     expect(result.length).toBeGreaterThan(0);
     expect(result.every(p => p.productName.toLowerCase().includes('produto 5'))).toBe(true);
   });
 
   it('search filters by SKU', () => {
-    const result = applyFilters(dataset, { ...defaultStockFilters, search: 'SKU-42' });
+    const result = filterStockProducts(dataset, { ...defaultStockFilters, search: 'SKU-42' });
     expect(result.length).toBeGreaterThan(0);
   });
 
@@ -392,7 +356,7 @@ describe('Filter Logic', () => {
       makeProduct({ productId: 'p1', variants: [makeVariant({ status: 'out_of_stock', currentStock: 0, availableStock: 0 })] }),
       makeProduct({ productId: 'p2', variants: [makeVariant({ status: 'in_stock', currentStock: 100 })] }),
     ];
-    const result = applyFilters(products, { ...defaultStockFilters, status: 'out_of_stock' });
+    const result = filterStockProducts(products, { ...defaultStockFilters, status: 'out_of_stock' });
     expect(result).toHaveLength(1);
     expect(result[0].productId).toBe('p1');
   });
@@ -403,29 +367,29 @@ describe('Filter Logic', () => {
       makeProduct({ productId: 'p2', overallStatus: 'critical' }),
       makeProduct({ productId: 'p3', overallStatus: 'in_stock' }),
     ];
-    const result = applyFilters(products, { ...defaultStockFilters, status: 'low_stock' });
+    const result = filterStockProducts(products, { ...defaultStockFilters, status: 'low_stock' });
     expect(result).toHaveLength(2);
   });
 
   it('colorName filter works', () => {
-    const result = applyFilters(dataset, { ...defaultStockFilters, colorName: 'Azul' });
+    const result = filterStockProducts(dataset, { ...defaultStockFilters, colorName: 'Azul' });
     expect(result.length).toBeGreaterThan(0);
     expect(result.every(p => p.variants.some(v => v.colorName === 'Azul'))).toBe(true);
   });
 
   it('minQuantityNeeded filter works', () => {
-    const result = applyFilters(dataset, { ...defaultStockFilters, minQuantityNeeded: 500 });
+    const result = filterStockProducts(dataset, { ...defaultStockFilters, minQuantityNeeded: 500 });
     expect(result.every(p => p.totalAvailableStock >= 500)).toBe(true);
   });
 
   it('showOnlyWithAlerts filter works', () => {
     const alerts = [{ productId: 'prod-0' }, { productId: 'prod-5' }];
-    const result = applyFilters(dataset, { ...defaultStockFilters, showOnlyWithAlerts: true }, alerts);
+    const result = filterStockProducts(dataset, { ...defaultStockFilters, showOnlyWithAlerts: true }, new Set(alerts.map(a => a.productId)), true);
     expect(result).toHaveLength(2);
   });
 
   it('combined filters narrow results', () => {
-    const result = applyFilters(dataset, {
+    const result = filterStockProducts(dataset, {
       ...defaultStockFilters,
       search: 'Produto',
       colorName: 'Azul',
@@ -468,7 +432,7 @@ describe('Performance — Large Dataset Stress', () => {
   it('filters 5,000 products by status in <100ms', () => {
     const products = generateLargeDataset(5000, 5);
     const start = performance.now();
-    applyFilters(products, { ...defaultStockFilters, status: 'out_of_stock' });
+    filterStockProducts(products, { ...defaultStockFilters, status: 'out_of_stock' });
     const elapsed = performance.now() - start;
     expect(elapsed).toBeLessThan(100);
   });
@@ -476,7 +440,7 @@ describe('Performance — Large Dataset Stress', () => {
   it('filters 5,000 products by search in <200ms', () => {
     const products = generateLargeDataset(5000, 5);
     const start = performance.now();
-    applyFilters(products, { ...defaultStockFilters, search: 'Produto 123' });
+    filterStockProducts(products, { ...defaultStockFilters, search: 'Produto 123' });
     const elapsed = performance.now() - start;
     expect(elapsed).toBeLessThan(200);
   });
@@ -484,7 +448,7 @@ describe('Performance — Large Dataset Stress', () => {
   it('combined filters on 5,000 products in <200ms', () => {
     const products = generateLargeDataset(5000, 5);
     const start = performance.now();
-    applyFilters(products, {
+    filterStockProducts(products, {
       ...defaultStockFilters,
       status: 'low_stock',
       search: 'Produto',
@@ -534,19 +498,19 @@ describe('Edge Cases', () => {
 
   it('handles search with special characters', () => {
     const products = [makeProduct({ productName: 'Caneta (azul) - 500ml' })];
-    const result = applyFilters(products, { ...defaultStockFilters, search: '(azul)' });
+    const result = filterStockProducts(products, { ...defaultStockFilters, search: '(azul)' });
     expect(result).toHaveLength(1);
   });
 
   it('handles empty search string', () => {
     const products = generateLargeDataset(10, 3);
-    const result = applyFilters(products, { ...defaultStockFilters, search: '' });
+    const result = filterStockProducts(products, { ...defaultStockFilters, search: '' });
     expect(result).toHaveLength(10);
   });
 
   it('handles case-insensitive search', () => {
     const products = [makeProduct({ productName: 'CANETA PREMIUM' })];
-    const result = applyFilters(products, { ...defaultStockFilters, search: 'caneta premium' });
+    const result = filterStockProducts(products, { ...defaultStockFilters, search: 'caneta premium' });
     expect(result).toHaveLength(1);
   });
 
@@ -728,7 +692,7 @@ describe('Memory Pressure', () => {
     for (let batch = 0; batch < 5; batch++) {
       const products = generateLargeDataset(2000, 5);
       const alerts = generateStockAlerts(products);
-      const filtered = applyFilters(products, { ...defaultStockFilters, status: 'out_of_stock' });
+      const filtered = filterStockProducts(products, { ...defaultStockFilters, status: 'out_of_stock' });
       expect(products.length).toBe(2000);
       expect(Array.isArray(alerts)).toBe(true);
       expect(Array.isArray(filtered)).toBe(true);
