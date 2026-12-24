@@ -1,17 +1,16 @@
 name: Prova de restauração (PLC-27)
 
 # PLC-27/QA-65: prova de que o backup logico restaura com as mesmas contagens.
-# Roda a mao e nunca escreve no banco de origem: o dump e restaurado num Postgres
-# descartavel do proprio runner, comparando as linhas de `public`.
+# Roda no ensaio semestral (1o de janeiro e de julho) e sob demanda. Nunca escreve
+# no banco de origem: o dump e restaurado num Postgres descartavel do proprio
+# runner, comparando as linhas de `public`.
 on:
+  # QA-65: ensaio semestral. Restore que so roda quando alguem lembra nao e
+  # plano de recuperacao - e o dia do desastre e justamente o dia em que
+  # ninguem lembrou de ensaiar. 1o dia de janeiro e de julho, 04:00 UTC.
+  schedule:
+    - cron: '0 4 1 1,7 *'
   workflow_dispatch:
-    inputs:
-      tamanho_runners:
-        description: 'Tamanho do runner (o dump da producao nao cabe em disco pequeno)'
-        required: false
-        type: choice
-        options: [large]
-        default: large
 
 permissions:
   contents: read

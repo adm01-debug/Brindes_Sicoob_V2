@@ -144,7 +144,7 @@ assinaturas que as referenciem, pois são necessárias para verificar o históri
 | `E2E_USER_EMAIL` / `E2E_USER_PASSWORD` | `e2e-qa` | ✅ nomes observados em secrets do repositório; confirmar uso exclusivo de contas QA no environment protegido |
 | `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD` | `e2e-qa` | ✅ nomes observados em secrets do repositório; confirmar uso exclusivo de contas QA no environment protegido |
 | `SUPABASE_SERVICE_ROLE_KEY` | jobs de leitura | ✅ nome observado no repositório; não usar em jobs com escrita/cleanup |
-| `SUPABASE_DB_URL` | `migration-ledger-drift.yml`, `apply-sicoob-migrations.yml` | ✅ configurado no repositório; uso de escrita restrito ao environment `construction` e à `main` protegida. O workflow de escrita exige banco `postgres`, porta `5432`, `sslmode=require` ou `verify-full` e host direto `db.cfmzkthhgliqelozlmwu.supabase.co` ou session pooler oficial com usuário `postgres.cfmzkthhgliqelozlmwu` |
+| `SUPABASE_DB_URL` | `migration-ledger-drift.yml`, `apply-sicoob-migrations.yml`, `prova-de-restore.yml` (só leitura — dump) | ✅ configurado no repositório; uso de escrita restrito ao environment `construction` e à `main` protegida. O workflow de escrita exige banco `postgres`, porta `5432`, `sslmode=require` ou `verify-full` e host direto `db.cfmzkthhgliqelozlmwu.supabase.co` ou session pooler oficial com usuário `postgres.cfmzkthhgliqelozlmwu` |
 | `RLS_TEST_USER_A_EMAIL` / `_PASSWORD` | fluxo legado | histórico; não requerido pelo job RLS isolado atual |
 | `RLS_TEST_USER_B_EMAIL` / `_PASSWORD` | fluxo legado | histórico; não requerido pelo job RLS isolado atual |
 | `RLS_TEST_PRIVATE_QUOTE_B_ID` | fluxo legado | histórico; não requerido pelo job RLS isolado atual |
