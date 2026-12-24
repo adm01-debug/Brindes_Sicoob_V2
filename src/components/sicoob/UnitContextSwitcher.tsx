@@ -99,23 +99,32 @@ function MenuDeUnidades({ grupos, unidadeAtual, trocando, onEscolher }: MenuProp
   );
 }
 
+/**
+ * PLB-47: a troca recarrega a tela inteira e o banco ja responde pelo contexto
+ * novo; gravar depois dela salvaria o rascunho na unidade errada.
+ */
+function escolherUnidade(
+  unidade: UnidadeVinculo,
+  setPendente: (unidade: UnidadeVinculo) => void,
+  trocar: (cooperativaId: string, paId: string | null) => void,
+) {
+  if (haTrabalhoPendenteNoContexto()) { setPendente(unidade); return; }
+  trocar(unidade.cooperativaId, unidade.paId);
+}
+
 export function UnitContextSwitcher() {
   const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
     useUnitContext();
   // PLB-47: a troca recarrega a tela inteira e o banco ja responde pelo contexto
   // novo; gravar depois dela salvaria o rascunho na unidade errada.
   const [pendente, setPendente] = useState<UnidadeVinculo | null>(null);
+  const escolher = (unidade: UnidadeVinculo) => escolherUnidade(unidade, setPendente, trocar);
 
   if (isLoading) return <CarregandoUnidades />;
 
   if (error || !temMultiplasUnidades) return null;
 
   const unidadeAtual = acharUnidadeAtual(grupos, ativo ?? padrao);
-
-  const escolher = (unidade: UnidadeVinculo) => {
-    if (haTrabalhoPendenteNoContexto()) { setPendente(unidade); return; }
-    trocar(unidade.cooperativaId, unidade.paId);
-  };
 
   const confirmarTroca = () => {
     if (pendente) trocar(pendente.cooperativaId, pendente.paId);
@@ -142,7 +151,7 @@ export function UnitContextSwitcher() {
         grupos={grupos}
         unidadeAtual={unidadeAtual}
         trocando={trocando}
-        onEscolher={escolher}
+        onEscolher={escolherUnidade}
       />
     </DropdownMenu>
     <UnsavedChangesDialog
