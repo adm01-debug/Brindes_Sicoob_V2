@@ -137,10 +137,12 @@ export async function reviewQuoteItemArtVersion(
   });
   if (error) throw error;
   const row = data as ArtFileAttachment;
-  if (row.quote_id) {
+  // `ArtFileAttachment` nao carrega `quote_id`; a referencia que temos e o
+  // proprio item da proposta, que basta para o link do aviso.
+  if (row.quote_item_id) {
     await notifySicoobEvent(
       artDecided({
-        orderId: row.quote_id,
+        orderId: row.quote_item_id,
         artName: row.original_name,
         approved: status === "approved",
         reason: notes ?? null,
