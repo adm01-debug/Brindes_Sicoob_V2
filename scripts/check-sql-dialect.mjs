@@ -47,6 +47,7 @@ const ROOT = process.cwd();
 const MIGRATIONS_DIR = 'supabase/migrations';
 const BASE_REF = process.env.MIGRATION_BASE_REF || 'origin/main';
 const RE_ALLOW = /--\s*sql-dialect-allow\s*:\s*\S+/;
+// `lastIndex` sempre zerado antes de varrer; `matchAll`/`exec` nao podem herdar posicao de outro bloco.
 const RE_TAG = new RegExp(String.raw`(?<![\w$])\$([A-Za-z_][A-Za-z0-9_]*)?\$`, 'gm');
 
 /** Palavras que o Postgres nao tem. Caixa solta: `top` so vale em `SELECT TOP`. */
@@ -157,12 +158,11 @@ export function analisarDialeto(nome, sql) {
   // FECHA o bloco, e um diferente ABRE outro (`DO $$ ... $cron$ ... $cron$ ... $$;`). So isso.
   // O fecha pode vir colado no `$` do bloco seguinte (`;$cron$$\n);`) ou na palavra (`END$$;`), entao a
   // fronteira esquerda precisa olhar o caractere anterior sem consumi-lo: lookbehind negativo de `[\w$]`.
-  
   const pilha = [];
   {
     const re = new RegExp(RE_TAG.source, 'gm');
     for (let m = re.exec(sql); m; m = re.exec(sql)) {
-      const tag = m[2] ?? '';
+      const tag = m[1] ?? '';
       const pos = m.index;
       if (pilha.length && pilha[pilha.length - 1].tag === tag) pilha.pop();
       else pilha.push({ tag, pos });
