@@ -123,3 +123,14 @@ jobs:
           E2E_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_SUPABASE_PUBLISHABLE_KEY }}
           E2E_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/test-rls-compliance.mjs
+
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - compliance-audit
+      - seller-quote-rls-test
+    if: failure() || cancelled()
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: security-compliance
+    secrets: inherit
