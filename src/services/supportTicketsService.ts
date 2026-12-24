@@ -9,6 +9,7 @@ export type SupportCategoria =
   | 'entrega'
   | 'acesso'
   | 'orcamento'
+  | 'analise_tecnica'
   | 'outro';
 
 export type SupportStatus =
@@ -97,4 +98,24 @@ export async function replySupportTicket(ticketId: string, note: string) {
     p_note: note,
   } as never);
   if (error) throw new Error(error.message);
+}
+/**
+ * PLB-12: pedido de avaliação de produto com ficha incompleta. Vira chamado
+ * `analise_tecnica` com protocolo, referenciando o produto, para que a
+ * supervisão responda e a resposta fique ligada ao catálogo.
+ */
+export async function requestProductTechnicalAnalysis(input: {
+  productId: string;
+  productName: string;
+  pecasFaltantes: string[];
+  observacao?: string | null;
+}): Promise<SupportTicket> {
+  const { data, error } = await supabase.rpc('support_request_technical_analysis' as never, {
+    p_product_id: input.productId,
+    p_product_name: input.productName,
+    p_pecas_faltantes: input.pecasFaltantes,
+    p_observacao: input.observacao?.trim() || null,
+  } as never);
+  if (error) throw new Error(error.message);
+  return data as unknown as SupportTicket;
 }
