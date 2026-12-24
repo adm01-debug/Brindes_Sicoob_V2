@@ -164,7 +164,7 @@ export default function AdminParametrosCooperativaPage() {
   const [selecionada, setSelecionada] = useState<string>('');
 
   useEffect(() => {
-    if (!selecionada && cooperativas && cooperativas.length > 0) setSelecionada(cooperativas[0].id);
+    if (!selecionada && cooperativas && cooperativas.length > 0) setSelecionada(cooperativas[0]!.id);
   }, [cooperativas, selecionada]);
 
   return (
