@@ -34,7 +34,7 @@ tudo o que o documento planeja (dependência, broker, testes de consumer e provi
 
 ## Estado final
 
-- NAO INICIADO
+- PRONTO
 
 
 ---
