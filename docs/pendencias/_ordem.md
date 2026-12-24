@@ -463,7 +463,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 457 | SIC-027 | P2 | NAO_INICIADA | Remanejamento de verba entre PAs |
 | 458 | SIC-028 | P2 | PRONTO | Indicadores de verba com competência errada e valor fixo |
 | 459 | SIC-029 | P3 | RESOLVIDO | SIC-029 — auditoria de verba ganhou tela ligada à rota (RESOLVIDO) |
-| 460 | SIC-030 | P2 | NAO_INICIADA | Catálogo, curadoria e preço contratado por cooperativa |
+| 460 | SIC-030 | P2 | PRONTO | Catálogo, curadoria e preço contratado por cooperativa |
 | 461 | SIC-033 | P2 | BLOQUEADA_EXTERNA | Certificação do catálogo mestre somente leitura na origem |
 | 462 | SIC-043 | P2 | ORFA | SLA de pedido inerte |
 | 463 | SIC-044 | P2 | PARCIAL | Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo inc |
