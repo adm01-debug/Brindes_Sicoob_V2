@@ -113,6 +113,12 @@ jobs:
         # falha quando o prazo vence.
         run: node scripts/check-test-quarantine.mjs
 
+      - name: Um diretório só para teste (PLC-16)
+        # `src/tests/` e `src/**/__tests__/` conviviam com `tests/` e o Vitest
+        # coletava os três — nada quebrava, então teste novo entrava em qualquer
+        # lugar e suíte esquecida em `src/` não aparecia em lugar nenhum.
+        run: node scripts/check-test-layout.mjs
+
       - name: Guarda de cadeia de suprimentos dos workflows (QA-35)
         # Action presa a tag movel, workflow sem permissions, write-all,
         # pull_request_target e checkout que deixa o token do job com segredo no disco.
