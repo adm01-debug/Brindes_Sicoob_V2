@@ -17,11 +17,11 @@ async function abrirCatalogoEEscolherProduto(page: import("@playwright/test").Pa
   await expect(page.getByTestId("page-title-orcamento-novo")).toHaveText(/Novo Orçamento/);
 
   await page.getByRole("button", { name: /^Produto$/ }).click();
-  const busca = page.getByPlaceholder(/Buscar por nome ou SKU/i);
-  await expect(busca).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByPlaceholder(/Buscar por nome ou SKU/i)).toBeVisible();
 
-  // Sem termo de busca a lista vem do catalogo; o primeiro produto real serve.
-  const primeiroProduto = page.getByTestId("product-search-item").first();
+  // Sem fluxo de cor o clique adiciona direto ao orçamento.
+  const primeiroProduto = page.getByRole("dialog").locator("button.group").first();
   await expect(primeiroProduto).toBeVisible();
   await primeiroProduto.click();
 }
@@ -38,7 +38,7 @@ test.describe("PLA-T096 — compra sintética integral", () => {
     await expect(page.getByRole("heading", { name: "Itens do Orçamento" })).toBeVisible();
     await expect(page.getByText(/1 item\(ns\) adicionado\(s\)/)).toBeVisible();
 
-    await page.getByLabel(/Cliente/i).fill(NOME_CLIENTE);
+    await page.getByTestId("quote-client-name").fill(NOME_CLIENTE);
 
     // Rascunho: o passo que prova que a escrita no banco funciona de ponta a ponta.
     const salvarRascunho = page.getByRole("button", { name: /Salvar Rascunho|Salvar Alterações/ });
