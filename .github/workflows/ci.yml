@@ -95,6 +95,12 @@ jobs:
           node scripts/check-migration-immutability.mjs
           node scripts/db/apply-sicoob-migrations.mjs --verify-files
 
+      - name: Auditar o conteudo das migrations novas (QA-41)
+        # Imutabilidade diz que a antiga nao muda; este diz que a NOVA nao e perigosa:
+        # DROP sem ADR, CREATE INDEX travando tabela cheia, SECURITY DEFINER sem
+        # search_path, ALTER COLUMN TYPE sem USING.
+        run: node scripts/check-migration-safety.mjs
+
       - name: Bloquear referências de runtime sem objeto correspondente no banco
         run: node scripts/db/check-runtime-refs.mjs
 
