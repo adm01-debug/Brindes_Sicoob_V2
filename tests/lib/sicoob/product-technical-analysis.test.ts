@@ -12,7 +12,7 @@ const BASE = {
   colors: [],
   materials: ["Cerâmica"],
   minQuantity: 1,
-  dimensions: { height_cm: 9, diameter_cm: 8, weight_g: 300 },
+  dimensions: { height_cm: 9, diameter_cm: 8, weight_g: 300, capacity_ml: 0 },
   packingType: "Caixa individual",
   allowsPersonalization: true,
   stockStatus: "in-stock" as const,

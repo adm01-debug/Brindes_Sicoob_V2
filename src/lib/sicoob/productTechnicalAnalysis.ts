@@ -54,8 +54,9 @@ export function avaliarFichaDoProduto(product: Product): AvaliacaoFicha {
   if (!product.materials || product.materials.length === 0) faltantes.push('material');
   if (product.allowsPersonalization == null) faltantes.push('personalizacao');
 
-  const capacidade = product.dimensions?.capacity_ml ?? 0;
-  if (capacidade === null || capacidade === undefined) faltantes.push('capacidade');
+  const capacidadeBruta = product.dimensions?.capacity_ml;
+  if (capacidadeBruta === null || capacidadeBruta === undefined) faltantes.push('capacidade');
+  const capacidade = capacidadeBruta ?? 0;
   if (capacidade > 0 && !product.dimensions?.weight_g) faltantes.push('peso');
   if (!product.packingType) faltantes.push('embalagem');
 
