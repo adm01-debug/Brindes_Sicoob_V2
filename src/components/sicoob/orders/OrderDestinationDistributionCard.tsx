@@ -231,19 +231,12 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
           </div>
         )}
         {editable && (
-          <div className="space-y-2 rounded-lg border border-dashed p-3">
-            <Label className="text-xs flex items-center gap-2"><FileUp className="h-4 w-4" />Importar planilha (CSV com `;`): codigo_pa;produto;quantidade;data_necessaria;restricoes</Label>
-            <Textarea rows={3} value={csvText} onChange={event => setCsvText(event.target.value)} placeholder={'PA001;Caneta Sicoob;50;2027-03-01;Entregar pela manhã'} />
-            <div className="flex items-center gap-2">
-              <input ref={fileInputRef} type="file" accept=".csv,.txt" className="hidden" onChange={async event => {
-                const file = event.target.files?.[0];
-                if (file) setCsvText(await file.text());
-                event.target.value = '';
-              }} />
-              <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>Carregar arquivo</Button>
-              <Button variant="outline" size="sm" onClick={handleImportCsv} disabled={!csvText.trim()}>Importar linhas</Button>
-            </div>
-          </div>
+          <DistributionImportPanel
+            items={(balanceQuery.data ?? []).map(item => ({ order_item_id: item.order_item_id, product_name: item.product_name }))}
+            pas={pasQuery.data ?? []}
+            balance={balanceQuery.data ?? []}
+            onApply={applyPreview}
+          />
         )}
         {!editable && <p className="text-xs text-muted-foreground">Pedido em separação ou além: distribuição não pode mais ser alterada.</p>}
       </CardContent>

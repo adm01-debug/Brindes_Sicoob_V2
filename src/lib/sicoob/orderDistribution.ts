@@ -94,3 +94,130 @@ export function parseDistributionCsv(text: string, items: DistributionItem[]): D
   });
   return { rows, errors };
 }
+// ---------------------------------------------------------------------------
+// SIC-132 - previsao da importacao antes de gravar.
+//
+// O parser sozinho diz se a linha e legivel; nao diz se ela cabe no pedido.
+// Uma planilha de 600 kits costuma trazer tres erros de negocio que o texto
+// puro nao pega: PA inexistente na cooperativa, quantidade acima do saldo do
+// item e data necessaria no passado. Aqui cada linha recebe um veredito e o
+// total por item e conferido contra o saldo antes de qualquer escrita.
+// ---------------------------------------------------------------------------
+
+export interface DistributionPreviewPa {
+  id: string;
+  codigo: string;
+  nome?: string | null;
+}
+
+export interface DistributionPreviewBalance {
+  order_item_id: string;
+  product_name: string;
+  quantity: number;
+  /** Ja distribuido antes desta importacao. */
+  distributed?: number;
+}
+
+export type DistributionPreviewStatus = 'ok' | 'erro';
+
+export interface DistributionPreviewRow extends DistributionCsvRow {
+  line: number;
+  pa_id: string | null;
+  pa_nome: string | null;
+  status: DistributionPreviewStatus;
+  problemas: string[];
+}
+
+export interface DistributionPreview {
+  rows: DistributionPreviewRow[];
+  /** Linhas que nao entraram nem como candidatas (texto ilegivel). */
+  descartadas: string[];
+  okCount: number;
+  erroCount: number;
+  /** Saldo que sobra por item depois de aplicar as linhas validas. */
+  saldoPorItem: Array<{ order_item_id: string; product_name: string; saldo: number; excedido: boolean }>;
+  /** Algum item ficou acima do total do pedido: bloquear a gravacao. */
+  temExcesso: boolean;
+}
+
+function normalizarCodigo(valor: string): string {
+  return valor.trim().toUpperCase();
+}
+
+function hojeIso(agora: Date): string {
+  return agora.toISOString().slice(0, 10);
+}
+
+/**
+ * Casa as linhas do CSV com os PAs reais e o saldo de cada item. Nada e
+ * descartado em silencio: toda linha sai com status e motivo.
+ */
+export function previewDistributionImport(input: {
+  parsed: DistributionCsvResult;
+  pas: DistributionPreviewPa[];
+  balance: DistributionPreviewBalance[];
+  agora?: Date;
+}): DistributionPreview {
+  const hoje = hojeIso(input.agora ?? new Date());
+  const paPorCodigo = new Map(input.pas.map(pa => [normalizarCodigo(pa.codigo), pa]));
+  const itemPorId = new Map(input.balance.map(item => [item.order_item_id, item]));
+
+  const rows: DistributionPreviewRow[] = input.parsed.rows.map((row, index) => {
+    const problemas: string[] = [];
+    const pa = paPorCodigo.get(normalizarCodigo(row.pa_codigo));
+    if (!pa) {
+      problemas.push(`PA "${row.pa_codigo}" não existe ou está inativo nesta cooperativa.`);
+    }
+    if (row.required_date && row.required_date < hoje) {
+      problemas.push(`Data necessária ${row.required_date} já passou.`);
+    }
+    if (!itemPorId.has(row.order_item_id)) {
+      problemas.push('Item não pertence a este pedido.');
+    }
+
+    return {
+      ...row,
+      line: index + 2, // +1 do cabeçalho, +1 porque planilha começa em 1
+      pa_id: pa?.id ?? null,
+      pa_nome: pa?.nome ?? null,
+      status: problemas.length === 0 ? 'ok' : 'erro',
+      problemas,
+    };
+  });
+
+  // A soma so vale para linhas que passaram; uma linha ruim nao pode consumir saldo.
+  const consumido = new Map<string, number>();
+  rows.filter(row => row.status === 'ok').forEach(row => {
+    consumido.set(row.order_item_id, (consumido.get(row.order_item_id) ?? 0) + row.quantity);
+  });
+
+  const saldoPorItem = input.balance.map(item => {
+    const usado = (item.distributed ?? 0) + (consumido.get(item.order_item_id) ?? 0);
+    const saldo = item.quantity - usado;
+    return {
+      order_item_id: item.order_item_id,
+      product_name: item.product_name,
+      saldo,
+      excedido: saldo < 0,
+    };
+  });
+
+  return {
+    rows,
+    descartadas: input.parsed.errors,
+    okCount: rows.filter(row => row.status === 'ok').length,
+    erroCount: rows.filter(row => row.status === 'erro').length,
+    saldoPorItem,
+    temExcesso: saldoPorItem.some(item => item.excedido),
+  };
+}
+
+/** Modelo da planilha de distribuicao, com uma linha de exemplo. */
+export function distributionTemplateRows(items: DistributionItem[]): string[][] {
+  const cabecalho = ['codigo_pa', 'produto', 'quantidade', 'data_necessaria', 'restricoes'];
+  const exemplo = items[0];
+  const corpo = exemplo
+    ? [['PA001', exemplo.product_name, '50', '', 'Entregar pela manhã']]
+    : [['PA001', 'Nome exato do produto do pedido', '50', '2027-03-01', '']];
+  return [cabecalho, ...corpo];
+}
