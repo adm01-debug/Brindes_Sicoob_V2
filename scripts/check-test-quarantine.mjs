@@ -41,6 +41,28 @@ function arquivosTeste(dir) {
   return saida;
 }
 
+/** Apaga o conteudo de strings/templates (preservando o comprimento) para nao confundir
+ *  `"it.skip('x')"` escrito como DADO de teste com um skip de verdade. */
+function semStrings(linha) {
+  let out = '';
+  let i = 0;
+  let aspa = null;
+  while (i < linha.length) {
+    const c = linha[i];
+    if (aspa) {
+      if (c === '\\') { out += '  '; i += 2; continue; }
+      if (c === aspa) { out += c; i++; aspa = null; continue; }
+      out += ' ';
+      i++;
+      continue;
+    }
+    if (c === "'" || c === '"' || c === '`') { aspa = c; out += c; i++; continue; }
+    out += c;
+    i++;
+  }
+  return out;
+}
+
 /** Skips de quarentena achados no codigo: `{arquivo, linha, motivo, dono, prazo}`. */
 function skipsNoCodigo() {
   const achados = [];
@@ -48,7 +70,9 @@ function skipsNoCodigo() {
     const linhas = readFileSync(caminho, 'utf8').split('\n');
     const rel = relative(RAIZ, caminho).split(sep).join('/');
     for (let i = 0; i < linhas.length; i++) {
-      if (!RE_SKIP.test(linhas[i])) continue;
+      // So conta skip que aparece em CODIGO. Um `it.skip` dentro de string e dado
+      // de teste (varios gates deste repo testam o proprio padrao de skip), nao um desligamento.
+      if (!RE_SKIP.test(semStrings(linhas[i]))) continue;
       // o marcador vale nas 3 linhas acima (comentario imediatamente antes do skip)
       let marcador = null;
       for (let k = Math.max(0, i - 3); k < i; k++) {

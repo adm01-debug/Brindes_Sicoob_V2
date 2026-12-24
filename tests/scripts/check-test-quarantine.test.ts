@@ -60,7 +60,7 @@ describe('check-test-quarantine (PLC-17)', () => {
 
   it('marcador sem linha no registro é achado', () => {
     const d = bancadaRegistrada('');
-    escreveTeste(d, `// quarantena: rede oscila | dono: time | prazo: 2099-01-01\nit.skip('x', () => {});\n`);
+    escreveTeste(d, `// quarentena: rede oscila | dono: time | prazo: 2099-01-01\nit.skip('x', () => {});\n`);
     const r = roda(d);
     expect(r.code).toBe(1);
     expect(r.json.achados.map((a: any) => a.kind)).toContain('quarentena-fora-do-registro');
@@ -68,7 +68,7 @@ describe('check-test-quarantine (PLC-17)', () => {
 
   it('marcador + linha no registro + prazo no futuro passa', () => {
     const d = bancadaRegistrada('| tests/exemplo.test.ts | time | 2099-01-01 | rede oscila |\n');
-    escreveTeste(d, `// quarantena: rede oscila | dono: time | prazo: 2099-01-01\nit.skip('x', () => {});\n`);
+    escreveTeste(d, `// quarentena: rede oscila | dono: time | prazo: 2099-01-01\nit.skip('x', () => {});\n`);
     const r = roda(d);
     expect(r.code).toBe(0);
     expect(r.json.achados).toEqual([]);
@@ -76,7 +76,7 @@ describe('check-test-quarantine (PLC-17)', () => {
 
   it('prazo vencido é achado mesmo com tudo registrado', () => {
     const d = bancadaRegistrada('| tests/exemplo.test.ts | time | 2026-12-01 | rede oscila |\n');
-    escreveTeste(d, `// quarantena: rede oscila | dono: time | prazo: 2026-12-01\nit.skip('x', () => {});\n`);
+    escreveTeste(d, `// quarentena: rede oscila | dono: time | prazo: 2026-12-01\nit.skip('x', () => {});\n`);
     const r = roda(d, '2026-12-24');
     expect(r.code).toBe(1);
     expect(r.json.achados.map((a: any) => a.kind)).toContain('quarentena-vencida');
