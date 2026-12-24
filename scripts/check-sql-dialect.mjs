@@ -125,7 +125,8 @@ function mascarar(sql) {
  * Devolve '' se o bloco nunca fecha — a regra 1 ja reporta esse caso.
  */
 function blocoEm(sql, pos) {
-  const re = /(?<![A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
+
+  const re = new RegExp(RE_TAG_G.source, 'gm');
   re.lastIndex = pos;
   const abre = re.exec(sql);
   if (!abre || abre.index !== pos) return '';
@@ -153,10 +154,9 @@ export function analisarDialeto(nome, sql) {
   // 1. tags de bloco: $tag$ ... $tag$
   // O Postgres nao conta ocorrencias, ele aninha: dentro de um bloco aberto, um `$tag$` igual ao do topo
   // FECHA o bloco, e um diferente ABRE outro (`DO $$ ... $cron$ ... $cron$ ... $$;`). So isso.
-  // O fecha pode vir colado no `$` que abre o bloco seguinte (`;$cron$$\n);`) ou na palavra (`END$$;`).
-  // `$` por si so nao e identificador, entao a fronteira esquerda so precisa impedir `$` no meio de um token
-  // maior — o lookbehind cuida disso sem engolir o `$` vizinho.
-  const RE_TAG = /(?<![A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
+  // O fecha pode vir colado no `$` do bloco seguinte (`;$cron$$\n);`) ou na palavra (`END$$;`), entao a
+  // fronteira esquerda precisa olhar o caractere anterior sem consumi-lo: lookbehind negativo de `[\w$]`.
+  const RE_TAG = new RegExp(String.raw`(?<![\w$])\$([A-Za-z_][A-Za-z0-9_]*)?\$`, 'gm');
   const pilha = [];
   {
     const re = new RegExp(RE_TAG.source, 'gm');
