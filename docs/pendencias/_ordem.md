@@ -427,7 +427,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 421 | PLC-57 | P2 | NAO_INICIADA | Capacidade física da embalagem do kit não validada |
 | 422 | PLC-58 | P2 | PARCIAL | Previsão de estoque do kit sem níveis de confiança (buffer fixo de 3 dias) |
 | 423 | PLC-60 | P2 | NAO_INICIADA | Cotações institucionais (2–3 propostas de fornecedores) e exceção de fornecedor  |
-| 424 | PLC-61 | P2 | NAO_INICIADA | Importação assistida da distribuição (destinos e quantidades por planilha) |
+| 424 | PLC-61 | P2 | PRONTO | Importação assistida da distribuição (destinos e quantidades por planilha) |
 | 425 | PLC-62 | P2 | NAO_INICIADA | Campanhas: marcos regressivos e modelos salvos por cooperativa |
 | 426 | PLC-63 | P2 | PARCIAL | Ciclo pós-venda incompleto (cancelamento por item/destino, avaria, crédito, conc |
 | 427 | QA-04 | P2 | BLOQUEADA_EXTERNA | Suítes remotas que dependem de credenciais nunca criadas |
@@ -626,7 +626,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 620 | PLB-17 | P3 | PARCIAL | Assistente de briefing estruturado para kits e campanhas |
 | 621 | PLB-22 | P3 | PARCIAL | Reordenar itens do kit por botões |
 | 622 | PLB-37 | P3 | RESOLVIDO | Delegação restrita (sem arte e só no painel admin) |
-| 623 | PLB-47 | P3 | NAO_INICIADA | Troca de cooperativa sem aviso de trabalho não salvo |
+| 623 | PLB-47 | P3 | PRONTO | Troca de cooperativa sem aviso de trabalho não salvo |
 | 624 | PLB-52 | P3 | PARCIAL | Core Web Vitals das jornadas autenticadas no domínio de homologação |
 | 625 | PLB-61 | P3 | BLOQUEADA_EXTERNA | Exportação ou integração ERP/SISBR |
 | 626 | PLC-09 | P3 | PRONTO | Endurecimento da cadeia de suprimentos dos workflows |

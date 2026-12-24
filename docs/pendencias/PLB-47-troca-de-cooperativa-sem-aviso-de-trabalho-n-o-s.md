@@ -61,7 +61,7 @@ formulário ainda tem os dados da unidade anterior.
 
 ## NÃO VERIFICADO
 
-- Nenhuma tela se inscreveu no registro ainda: `registrarTrabalhoPendente` está pronto e testado, mas nenhum formulário (orçamento, simulação) chama a função. Até lá, o seletor não vê trabalho aberto e troca direto.
+- `useScreenDirtyState` passou a alimentar o registro de contexto, então toda tela que já declara estado à rota (o montador de orçamento entre elas) protege também a troca de unidade, sem precisar de código próprio. Telas que ainda não declaram estado à rota continuam sem aviso — mesma política do portão de navegação.
 - Sem sessão autenticada, o diálogo não foi visto em tela.
 
 ## Estado final
