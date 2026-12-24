@@ -3,6 +3,7 @@
 // Combines: (1) User-Agent blacklist, (2) DB-backed rate limit, (3) bot logging.
 
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { getClientIp } from "./client-ip.ts";
 
 // Known scraper / automation User-Agents (case-insensitive substring match)
 const BOT_UA_PATTERNS = [
@@ -60,14 +61,8 @@ export function detectBot(userAgent: string | null): BotCheckResult {
   return { isBot: false, isAllowedBot: false };
 }
 
-/** Extract the best-effort client IP from a request. */
-export function getClientIp(req: Request): string {
-  const xff = req.headers.get('x-forwarded-for');
-  if (xff) return xff.split(',')[0].trim();
-  return req.headers.get('cf-connecting-ip')
-    || req.headers.get('x-real-ip')
-    || 'unknown';
-}
+/** Extract the best-effort client IP from a request (ordem segura em `client-ip.ts`). */
+export { getClientIp };
 
 interface BotProtectionOptions {
   endpoint: string;
