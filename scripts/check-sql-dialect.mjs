@@ -273,9 +273,14 @@ export function analisarDialeto(nome, sql) {
     // `plpgsql` antes do bloco nao basta: string literal `AS $$ ... $$` tambem tem 400 chars de SQL antes.
     // Um corpo plpgsql tem `BEGIN` ou `DECLARE` no nivel dele; string literal nao.
     if (!/(^|\n)\s*(BEGIN|DECLARE)\b/i.test(corpo)) continue;
-    // `IF` de `END IF` nao conta como abertura; sem tirar esses primeiro a conta nunca fecha.
+    // `IF` de `END IF` nao conta como abertura; `IF EXISTS`/`IF NOT EXISTS` de DDL tambem nao sao
+    // estruturas de controle (DROP TABLE IF EXISTS nao fecha com END IF).
     const endIfs = (corpo.match(/\bEND\s+IF\b/gi) ?? []).length;
-    const ifs = (corpo.replace(/\bEND\s+IF\b/gi, ' ').match(/\bIF\b/g) ?? []).length;
+    const semDdl = corpo
+      .replace(/\bEND\s+IF\b/gi, ' ')
+      // `DROP TABLE IF EXISTS x;` nao tem `THEN`; `IF NOT EXISTS (SELECT ...) THEN` e controle de verdade
+      .replace(/\bIF\s+(NOT\s+)?EXISTS\b[^;]*?;/gi, ';');
+    const ifs = (semDdl.match(/\bIF\b/g) ?? []).length;
     if (ifs !== endIfs) {
       const i = linhaDe(abertura) - 1;
       if (!permitido(i)) {
