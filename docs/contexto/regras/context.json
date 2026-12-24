@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f7acfa31d7709a5461aa34b8a21bfd2bdf41ff7",
+  "sha": "b1ce8ba6b85b9e1abaac0e340eb7d67b558638ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-24 05:44 UTC",
-  "files_total": 6238,
-  "code_files": 4678,
-  "code_lines": 678660
+  "generated_at": "2026-12-24 08:35 UTC",
+  "files_total": 6240,
+  "code_files": 4680,
+  "code_lines": 678736
  },
  "version": "1.3.2",
- "facts_hash": "0ca347be5ef08421",
+ "facts_hash": "fefe64b8dc376457",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1858,
+   ".ts": 1860,
    ".tsx": 1709,
    ".sql": 868,
    ".mjs": 190,
@@ -77567,8 +77567,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 275,
-   "lines": 45612,
+   "files": 276,
+   "lines": 45633,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77700,10 +77700,11 @@
     "auth.ts: AuthResult, UserAuthenticationResult, authenticateUser, authenticateRequest, requireRole, requireDev",
     "authorize.ts: AppRole, AuthorizeOptions, AuthorizeResult, authorize",
     "background-task.ts: deferBackgroundTask",
-    "bot-protection.ts: BotCheckResult, detectBot, getClientIp, BotProtectionResult, runBotProtection",
+    "bot-protection.ts: BotCheckResult, detectBot, BotProtectionResult, runBotProtection",
     "catalog-client.ts: resetCatalogClientCache, getReadOnlyCatalogClient, precoDoCatalogo, prepareAuthenticatedCatalogRequest, createExternalCatalogClient, catalogFunctionErrorResponse",
     "catalog-redaction.ts: INTERNAL_CATALOG_FIELDS, redactInternalCatalogFields",
     "circuit-breaker.ts: getAllBreakerStatuses, getBreaker, circuitOpenResponse",
+    "client-ip.ts: findClientIp, getClientIp",
     "comparison-price-watcher-contract.ts: DEDUPE_WINDOW_HOURS, CATEGORIA, QuedaDeProduto, incidentKeyDoDia, agregarQuedasPorUsuario, NotificacaoDeQueda",
     "connection-test-runner.ts: TriggeredBy, ErrorKind, RunOptions, TRANSIENT_ERROR_KINDS, isTransientFailure, RunResult",
     "connection-timeouts.ts: ConnectionType, DEFAULT_TIMEOUTS_MS, MIN_TIMEOUT_MS, MAX_TIMEOUT_MS, resolveTimeout",
@@ -77730,8 +77731,7 @@
     "notification-template.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
     "pgrest-filter.ts: sanitizeIlikeValue",
     "pii-redaction.ts: redactPotentialPii",
-    "portal-access-policy.ts: CrmAccessRequest, PortalMembershipProfile, canReadCrm, canWriteCrm, isQuoteDirectoryRequest, canAccessCrmRequest",
-    "prompt-safety.ts: escapePromptDataBlock, escapePromptField"
+    "portal-access-policy.ts: CrmAccessRequest, PortalMembershipProfile, canReadCrm, canWriteCrm, isQuoteDirectoryRequest, canAccessCrmRequest"
    ],
    "docs": [
     "ai-usage-pricing.ts: ai-usage-pricing — tabela de preços e cálculo de custo por uso de IA. Extraído de ai-usage.ts (edge function, Deno) para um módulo puro importável pelo Vitest. Nenhuma mudança de comportamento.",
@@ -77770,6 +77770,7 @@
     "supabase/functions/_shared/catalog-client.ts",
     "supabase/functions/_shared/catalog-redaction.ts",
     "supabase/functions/_shared/circuit-breaker.ts",
+    "supabase/functions/_shared/client-ip.ts",
     "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
     "supabase/functions/_shared/comparison-price-watcher-contract.ts",
     "supabase/functions/_shared/connection-test-runner.mcp-ping.test.ts",
@@ -77833,8 +77834,7 @@
     "supabase/functions/ai-workflow-step/index.ts",
     "supabase/functions/analyze-logo-colors/index.ts",
     "supabase/functions/auth-integrity-check/index.ts",
-    "supabase/functions/bi-copilot/index.ts",
-    "supabase/functions/bi-share-dossier/contract.ts"
+    "supabase/functions/bi-copilot/index.ts"
    ]
   },
   {
@@ -77957,8 +77957,8 @@
   },
   {
    "module": "tests",
-   "files": 1070,
-   "lines": 126981,
+   "files": 1071,
+   "lines": 127036,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -97124,6 +97124,10 @@
    {
     "file": "supabase/functions/_shared/catalog-client.ts",
     "text": "estas APIs o consultam com service_role nosso — sem limite, um usuário"
+   },
+   {
+    "file": "supabase/functions/_shared/client-ip.ts",
+    "text": "(rate limit, bloqueio, allowlist de login, trilha de auditoria)."
    },
    {
     "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
@@ -130811,7 +130815,7 @@
     "file": "supabase/functions/_shared/rate-limiter.ts",
     "name": "applyRateLimit",
     "params": "req: Request, limiter: RateLimiter, getIdentifier: (req: Request",
-    "body": "string = (r) => r.headers.get('x-forwarded-for') || 'anonymous',"
+    "body": "string = (r) => findClientIp(r) ?? 'anonymous',"
    },
    {
     "file": "supabase/functions/_shared/validate.ts",
@@ -147718,6 +147722,30 @@
    {
     "file": "tests/edge-functions/cleanup-notifications-honesto.test.ts",
     "name": "process-queue se declara despachante, nao fila"
+   },
+   {
+    "file": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+    "name": "client-ip (ordem segura)"
+   },
+   {
+    "file": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+    "name": "ignora o x-forwarded-for forjado quando a borda mandou cf-connecting-ip"
+   },
+   {
+    "file": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+    "name": "sem cf-connecting-ip, x-real-ip vence o x-forwarded-for"
+   },
+   {
+    "file": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+    "name": "só com x-forwarded-for, usa o primeiro valor com trim"
+   },
+   {
+    "file": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+    "name": "sem cabeçalho nenhum: findClientIp é nulo e getClientIp é "
+   },
+   {
+    "file": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+    "name": "os pontos de decisão derivam o IP deste helper, não do header cru"
    },
    {
     "file": "tests/edge-functions/connection-test-mcp-real.test.ts",
@@ -276487,7 +276515,7 @@
   },
   "supabase/functions/_shared/audit-log.ts": {
    "path": "supabase/functions/_shared/audit-log.ts",
-   "lines": 154,
+   "lines": 153,
    "exports": [
     "function redactPayload",
     "function summarizePayload",
@@ -276626,11 +276654,10 @@
   },
   "supabase/functions/_shared/bot-protection.ts": {
    "path": "supabase/functions/_shared/bot-protection.ts",
-   "lines": 195,
+   "lines": 190,
    "exports": [
     "interface BotCheckResult",
     "function detectBot",
-    "function getClientIp",
     "interface BotProtectionResult",
     "function runBotProtection"
    ],
@@ -276724,6 +276751,18 @@
      "body": "const now = Date.now(); if (this.state === \"OPEN\") { if (now - this.openedAt >= this.cfg.openDurationMs) { this.state = \"HALF_OPEN\"; return true; } return false; } return true;"
     }
    ]
+  },
+  "supabase/functions/_shared/client-ip.ts": {
+   "path": "supabase/functions/_shared/client-ip.ts",
+   "lines": 25,
+   "exports": [
+    "function findClientIp",
+    "function getClientIp"
+   ],
+   "rule_comments": [
+    "(rate limit, bloqueio, allowlist de login, trilha de auditoria)."
+   ],
+   "doc": "supabase/functions/_shared/client-ip.ts Ordem única de leitura do IP do chamador para TODA decisão de segurança (rate limit, bloqueio, allowlist de login, trilha de auditoria). `cf-connecting-ip` -> `x-real-ip` -> primeiro valor de `x-forwarded-for`: os dois primeiros são escritos pela borda (Cloudf …"
   },
   "supabase/functions/_shared/comparison-price-watcher-contract.test.ts": {
    "path": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
@@ -277851,7 +277890,7 @@
   },
   "supabase/functions/_shared/public-endpoint-guard.ts": {
    "path": "supabase/functions/_shared/public-endpoint-guard.ts",
-   "lines": 94,
+   "lines": 93,
    "exports": [
     "interface PublicEndpointBudget",
     "function callerIdentifier",
@@ -277870,7 +277909,7 @@
   },
   "supabase/functions/_shared/rate-limiter.ts": {
    "path": "supabase/functions/_shared/rate-limiter.ts",
-   "lines": 127,
+   "lines": 129,
    "exports": [
     "class RateLimiter",
     "const rateLimiters",
@@ -277884,7 +277923,7 @@
     {
      "name": "applyRateLimit",
      "params": "req: Request, limiter: RateLimiter, getIdentifier: (req: Request",
-     "body": "string = (r) => r.headers.get('x-forwarded-for') || 'anonymous',"
+     "body": "string = (r) => findClientIp(r) ?? 'anonymous',"
     }
    ],
    "uses_service_role": true
@@ -284356,7 +284395,7 @@
   },
   "supabase/functions/pre-login-ip-check/index.ts": {
    "path": "supabase/functions/pre-login-ip-check/index.ts",
-   "lines": 120,
+   "lines": 121,
    "tables": [
     {
      "table": "access_security_settings",
@@ -298573,6 +298612,23 @@
     "process-queue se declara despachante, nao fila"
    ]
   },
+  "tests/edge-functions/client-ip-ordem-segura.test.ts": {
+   "path": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "rule_comments": [
+    "* SEC: o IP usado em decisão de segurança (rate limit, bloqueio, allowlist de"
+   ],
+   "doc": "SEC: o IP usado em decisão de segurança (rate limit, bloqueio, allowlist de login, auditoria) tem de vir do cabeçalho que a borda escreve. Antes, `x-forwarded-for` — que o cliente inicia — era lido primeiro, então o atacante escolhia a identidade contada e registrada.",
+   "tests": [
+    "client-ip (ordem segura)",
+    "ignora o x-forwarded-for forjado quando a borda mandou cf-connecting-ip",
+    "sem cf-connecting-ip, x-real-ip vence o x-forwarded-for",
+    "só com x-forwarded-for, usa o primeiro valor com trim",
+    "sem cabeçalho nenhum: findClientIp é nulo e getClientIp é ",
+    "os pontos de decisão derivam o IP deste helper, não do header cru"
+   ]
+  },
   "tests/edge-functions/connection-test-mcp-real.test.ts": {
    "path": "tests/edge-functions/connection-test-mcp-real.test.ts",
    "lines": 38,
@@ -312140,10 +312196,25 @@
   }
  },
  "git": {
-  "sha": "6f7acfa31d7709a5461aa34b8a21bfd2bdf41ff7",
+  "sha": "b1ce8ba6b85b9e1abaac0e340eb7d67b558638ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b1ce8ba",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)",
+    "files": [
+     "supabase/functions/_shared/audit-log.ts",
+     "supabase/functions/_shared/bot-protection.ts",
+     "supabase/functions/_shared/client-ip.ts",
+     "supabase/functions/_shared/public-endpoint-guard.ts",
+     "supabase/functions/_shared/rate-limiter.ts",
+     "supabase/functions/pre-login-ip-check/index.ts",
+     "tests/edge-functions/client-ip-ordem-segura.test.ts"
+    ]
+   },
    {
     "sha": "6f7acfa",
     "date": "2026-12-24",
@@ -312485,18 +312556,6 @@
      "docs/execucao/lacunas-funcionalidades-2026-11-29/SINCRONIZACAO-2026-12-23.md",
      "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "cda411d",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(fe061): semeia price_at_save para o alerta de queda de preco existir (#1189)",
-    "files": [
-     "supabase/functions/collections-watcher/index.ts",
-     "supabase/functions/favorites-watcher/index.ts",
-     "supabase/functions/favorites-watcher/price-drop-core.test.ts",
-     "supabase/functions/favorites-watcher/price-drop-core.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -312529,6 +312588,34 @@
     2
    ],
    [
+    "supabase/functions/_shared/audit-log.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/bot-protection.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/client-ip.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/public-endpoint-guard.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/rate-limiter.ts",
+    1
+   ],
+   [
+    "supabase/functions/pre-login-ip-check/index.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/client-ip-ordem-segura.test.ts",
+    1
+   ],
+   [
     "src/components/products/PriceFreshnessThresholdEditor.tsx",
     1
    ],
@@ -312550,34 +312637,6 @@
    ],
    [
     "supabase/functions/collections-public-react/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/comparisons-public-react/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/dispatch-notification-queue/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/error-monitor/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/favorites-public-react/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/kit-public-view/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/magic-up-public-share/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/monthly-health-report/index.ts",
     1
    ]
   ]

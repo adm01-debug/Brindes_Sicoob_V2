@@ -58,6 +58,7 @@
   "supabase/functions/_shared/catalog-client.ts",
   "supabase/functions/_shared/catalog-redaction.ts",
   "supabase/functions/_shared/circuit-breaker.ts",
+  "supabase/functions/_shared/client-ip.ts",
   "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
   "supabase/functions/_shared/comparison-price-watcher-contract.ts",
   "supabase/functions/_shared/connection-test-runner.mcp-ping.test.ts",
@@ -2612,7 +2613,7 @@
    "nome": "pre-login-ip-check",
    "entrada": "supabase/functions/pre-login-ip-check/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 121,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2634,6 +2635,7 @@
     "ipwho.is"
    ],
    "usa_shared": [
+    "client-ip.ts",
     "cors.ts",
     "public-endpoint-guard.ts",
     "structured-logger.ts"

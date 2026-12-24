@@ -13645,6 +13645,9 @@
   "supabase/functions/_shared/ai-usage.ts": [
    "supabase/functions/_shared/ai-usage-pricing.ts"
   ],
+  "supabase/functions/_shared/audit-log.ts": [
+   "supabase/functions/_shared/client-ip.ts"
+  ],
   "supabase/functions/_shared/authorize.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/jwt-structure.ts",
@@ -13652,6 +13655,9 @@
   ],
   "supabase/functions/_shared/authorize_test.ts": [
    "supabase/functions/_shared/authorize.ts"
+  ],
+  "supabase/functions/_shared/bot-protection.ts": [
+   "supabase/functions/_shared/client-ip.ts"
   ],
   "supabase/functions/_shared/catalog-client.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -13675,7 +13681,11 @@
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/_shared/public-endpoint-guard.ts": [
+   "supabase/functions/_shared/client-ip.ts",
    "supabase/functions/_shared/cors.ts"
+  ],
+  "supabase/functions/_shared/rate-limiter.ts": [
+   "supabase/functions/_shared/client-ip.ts"
   ],
   "supabase/functions/_shared/scheduled-report-data.ts": [
    "supabase/functions/send-scheduled-reports/report-types.ts"
@@ -14195,6 +14205,7 @@
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/pre-login-ip-check/index.ts": [
+   "supabase/functions/_shared/client-ip.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/structured-logger.ts"

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3572)",
+   "TypeScript (3574)",
    "Markdown (1035)",
    "SQL (868)",
    "JSON (301)",
@@ -1844,6 +1844,10 @@
     "arquivos": 2
    },
    {
+    "host": "edge.test",
+    "arquivos": 2
+   },
+   {
     "host": "fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04.lovableproject.com",
     "arquivos": 2
    },
@@ -2021,10 +2025,6 @@
    },
    {
     "host": "edge.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "edge.test",
     "arquivos": 1
    },
    {

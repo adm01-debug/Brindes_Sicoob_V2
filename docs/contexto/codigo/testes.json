@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1347,
+ "total": 1348,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1093
+  "unit": 1094
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1044
+   "arquivos": 1045
   },
   {
    "padrao": "e2e/",
@@ -5302,6 +5302,15 @@
    "linhas": 27,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/edge-functions/client-ip-ordem-segura.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/client-ip.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/edge-functions/connection-test-mcp-real.test.ts",
@@ -12640,6 +12649,7 @@
   "supabase/functions/_shared/assistant-context.ts": 1,
   "supabase/functions/_shared/background-task.ts": 1,
   "supabase/functions/_shared/catalog-redaction.ts": 2,
+  "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/comparison-price-watcher-contract.ts": 1,
   "supabase/functions/_shared/connection-test-runner.ts": 3,
   "supabase/functions/_shared/connection-timeouts.ts": 1,
