@@ -26,6 +26,8 @@ export interface Profile {
   cooperativa_id: string | null;
   pa_id: string | null;
   avatar_url: string | null;
+  /** DB-11: assinatura digitalizada do vendedor, usada no PDF da proposta. */
+  signature_url?: string | null;
   phone: string | null;
   department: string | null;
   is_active: boolean | null;
