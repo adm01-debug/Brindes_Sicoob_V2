@@ -58,10 +58,13 @@ const positivo = (v: unknown): number | null => {
 
 /** Volume da caixa em cm3, ou null se alguma dimensao faltar. */
 export function volumeCaixa(caixa: DimensoesCaixa): number | null {
-  const externas = [positivo(caixa.largura_cm), positivo(caixa.altura_cm), positivo(caixa.profundidade_cm)];
-  const internas = [positivo(caixa.largura_interna_cm), positivo(caixa.altura_interna_cm), positivo(caixa.profundidade_interna_cm)];
-  const lados = internas.every((d) => d !== null) ? internas : externas;
-  const [l, a, p] = lados;
+  const li = positivo(caixa.largura_interna_cm);
+  const ai = positivo(caixa.altura_interna_cm);
+  const pi = positivo(caixa.profundidade_interna_cm);
+  if (li !== null && ai !== null && pi !== null) return li * ai * pi;
+  const l = positivo(caixa.largura_cm);
+  const a = positivo(caixa.altura_cm);
+  const p = positivo(caixa.profundidade_cm);
   if (l === null || a === null || p === null) return null;
   return l * a * p;
 }
