@@ -38,17 +38,30 @@ describe('calcularCronogramaDaCampanha (PLC-62 / PLB-15)', () => {
     expect(r.marcos[0].inicio).toBe('2026-12-11');
   });
 
-  it('aponta os marcos ja vencidos e a proxima acao', () => {
-    // 20 dias restantes contra 20 dias de duracao total: a arte ja comecou
-    const r = calcularCronogramaDaCampanha('2026-12-21', DURACOES, HOJE);
+  it('aponta os marcos cujo inicio ja passou e a proxima acao', () => {
+    // 15 dias restantes para 20 de duracao: arte e autorizacao tinham de ter
+    // comecado antes de hoje; producao cabe comecando amanha (02/12) e so
+    // transporte fica no futuro.
+    const r = calcularCronogramaDaCampanha('2026-12-16', DURACOES, HOJE);
 
-    expect(r.atrasados).toEqual(['arte']);
-    expect(r.proximaAcao).toBe('autorizacao');
+    expect(r.atrasados).toEqual(['arte', 'autorizacao']);
+    expect(r.proximaAcao).toBe('producao');
     expect(r.inviavel).toBe(false);
   });
 
-  it('marca inviavel quando nenhum marco cabe no prazo', () => {
+  it('o atraso e do inicio, nao do fim: producao que comeca hoje nao cabe', () => {
+    // Arte e autorizacao venceram; producao teria de ter comecado em 22/11 para
+    // terminar em 02/12. O fim dela ainda esta no futuro, mas ja atrasou.
     const r = calcularCronogramaDaCampanha('2026-12-05', DURACOES, HOJE);
+
+    expect(r.atrasados).toEqual(['arte', 'autorizacao', 'producao']);
+    expect(r.proximaAcao).toBe('transporte');
+    expect(r.inviavel).toBe(false);
+  });
+
+  it('marca inviavel quando nem o transporte cabe', () => {
+    // 1 dia restante: transporte teria de comecar em 30/11.
+    const r = calcularCronogramaDaCampanha('2026-12-02', DURACOES, HOJE);
 
     expect(r.inviavel).toBe(true);
     expect(r.atrasados).toHaveLength(4);
