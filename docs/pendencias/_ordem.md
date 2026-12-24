@@ -549,7 +549,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 543 | DOC-47 | P3 | BLOQUEADA_EXTERNA | Lacunas conhecidas na matriz RLS (admin não enxerga coleções e campanhas alheias |
 | 544 | DOC-52 | P3 | RESOLVIDO | DOC-52 — /ajuda → HelpCenterPage já existe (commit a2456fb6f); doc nunca atualizado |
 | 545 | DOC-53 | P3 | DOC_DIVERGENTE | INVENTARIO v2: rotas e perfis inexistentes |
-| 546 | DOC-57 | P3 | NAO_INICIADA | Testes de contrato (Pact) com o n8n |
+| 546 | DOC-57 | P3 | PRONTO | Testes de contrato (Pact) com o n8n |
 | 547 | DOC-58 | P3 | PARCIAL | Configuração global de locale e fuso (pt-BR / America/Sao_Paulo) |
 | 548 | DOC-59 | P3 | PARCIAL | Exportação Excel: componente reutilizável e lista de clientes |
 | 549 | DOC-60 | P3 | DOC_DIVERGENTE | HOOKS_USAGE_GUIDE: `useCRUD` inexistente |
@@ -635,7 +635,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 629 | PLC-13 | P3 | PRONTO | Convenção de commits (commitlint) e isolamento das edições do Lovable |
 | 630 | PLC-14 | P3 | PRONTO | Versionamento semântico e CHANGELOG automático |
 | 631 | PLC-16 | P3 | NAO_INICIADA | Três diretórios de teste em paralelo |
-| 632 | PLC-17 | P3 | NAO_INICIADA | Política de testes instáveis (flaky) com quarentena e prazo |
+| 632 | PLC-17 | P3 | PRONTO | Política de testes instáveis (flaky) com quarentena e prazo |
 | 633 | PLC-18 | P3 | PARCIAL | `eslint-disable` sem justificativa e arquivos acima de 700 linhas |
 | 634 | PLC-20 | P3 | NAO_INICIADA | Painel de dívida técnica com tendência semanal |
 | 635 | PLC-21 | P3 | PARCIAL | Varredura de segredos no pre-commit |
