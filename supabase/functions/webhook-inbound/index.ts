@@ -18,7 +18,7 @@ import {
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-signature-256, x-event",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-signature-256, x-event, x-request-id, traceparent",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
