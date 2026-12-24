@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, FileUp, Loader2, MapPinned, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Loader2, MapPinned, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,10 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import type { OrderStatus } from '@/types/sicoob/orders';
-import { canEditOrderDistribution, parseDistributionCsv } from '@/lib/sicoob/orderDistribution';
+import { canEditOrderDistribution, type DistributionPreview } from '@/lib/sicoob/orderDistribution';
 import { orderDistributionService, type OrderItemDestinationInput } from '@/services/sicoob/orderDistributionService';
+import { DistributionImportPanel } from './DistributionImportPanel';
 import { useCooperativaActivePas, useOrderItemDistributionBalance } from '@/hooks/sicoob/useOrderItemDistribution';
 
 interface OrderDestinationDistributionCardProps {
@@ -143,8 +143,6 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
   const pasQuery = useCooperativaActivePas(cooperativeId);
   const itemIds = useMemo(() => (balanceQuery.data ?? []).map(item => item.order_item_id), [balanceQuery.data]);
   const { rows, setRows, loaded } = useDistributionRows(orderId, itemIds);
-  const [csvText, setCsvText] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const editable = canManage && canEditOrderDistribution(orderStatus);
 
   const saveMutation = useMutation({
@@ -173,22 +171,20 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
     onError: error => toast.error('Não foi possível salvar a distribuição.', { description: error instanceof Error ? error.message : undefined }),
   });
 
-  const handleImportCsv = () => {
-    const items = (balanceQuery.data ?? []).map(item => ({ order_item_id: item.order_item_id, product_name: item.product_name }));
-    const { rows: imported, errors } = parseDistributionCsv(csvText, items);
-    if (errors.length > 0) toast.warning(`${errors.length} linha(s) com problema na importação.`, { description: errors.slice(0, 3).join(' | ') });
-    if (imported.length === 0) return;
-    const pasByCodigo = new Map((pasQuery.data ?? []).map(pa => [pa.codigo, pa.id]));
+  const applyPreview = (preview: DistributionPreview) => {
+    const importaveis = preview.rows.filter(row => row.status === 'ok' && row.pa_id);
     setRows(current => [
       ...current,
-      ...imported.flatMap(row => {
-        const paId = pasByCodigo.get(row.pa_codigo);
-        if (!paId) { toast.error(`PA "${row.pa_codigo}" não encontrado ou inativo nesta cooperativa.`); return []; }
-        return [{ key: emptyRow(row.order_item_id).key, order_item_id: row.order_item_id, pa_id: paId, quantity: row.quantity, required_date: row.required_date ?? '', restrictions: row.restrictions ?? '' }];
-      }),
+      ...importaveis.map(row => ({
+        key: emptyRow(row.order_item_id).key,
+        order_item_id: row.order_item_id,
+        pa_id: row.pa_id as string,
+        quantity: row.quantity,
+        required_date: row.required_date ?? '',
+        restrictions: row.restrictions ?? '',
+      })),
     ]);
-    setCsvText('');
-    toast.success(`${imported.length} linha(s) importada(s). Revise e salve.`);
+    toast.success(`${importaveis.length} linha(s) importada(s). Revise e salve a distribuição.`);
   };
 
   if (balanceQuery.isLoading) {
