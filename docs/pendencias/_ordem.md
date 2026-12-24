@@ -426,7 +426,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 420 | PLC-56 | P2 | PARCIAL | Documentação legada contradiz o estado real |
 | 421 | PLC-57 | P2 | NAO_INICIADA | Capacidade física da embalagem do kit não validada |
 | 422 | PLC-58 | P2 | PARCIAL | Previsão de estoque do kit sem níveis de confiança (buffer fixo de 3 dias) |
-| 423 | PLC-60 | P2 | NAO_INICIADA | Cotações institucionais (2–3 propostas de fornecedores) e exceção de fornecedor  |
+| 423 | PLC-60 | P2 | PRONTO | Cotações institucionais (2–3 propostas de fornecedores) e exceção de fornecedor  |
 | 424 | PLC-61 | P2 | PRONTO | Importação assistida da distribuição (destinos e quantidades por planilha) |
 | 425 | PLC-62 | P2 | PRONTO | Campanhas: marcos regressivos e modelos salvos por cooperativa |
 | 426 | PLC-63 | P2 | PARCIAL | Ciclo pós-venda incompleto (cancelamento por item/destino, avaria, crédito, conc |
