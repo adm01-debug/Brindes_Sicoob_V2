@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { SystemFeaturesProvider } from "@/contexts/SystemFeaturesContext";
+import { ReadonlyModeProvider } from "@/contexts/ReadonlyModeContext";
 import { createQueryClient } from "@/lib/query-config";
 import {
   createBrowserRouter,
@@ -84,14 +85,17 @@ const MainLayout = lazyWithRetry(() => import("@/components/layout/MainLayout").
  */
 const RootLayout = () => (
   <AuthProvider>
-    <Toaster />
-    <Sonner />
-    <RouteScrollReset />
-    <RouteAnnouncer />
-    <GlobalExitGuard />
-    <ErrorBoundary name="Rota">
-      <Outlet />
-    </ErrorBoundary>
+    {/* ReadonlyModeProvider lê a flag (SystemFeaturesContext, acima) e o papel (AuthContext). */}
+    <ReadonlyModeProvider>
+      <Toaster />
+      <Sonner />
+      <RouteScrollReset />
+      <RouteAnnouncer />
+      <GlobalExitGuard />
+      <ErrorBoundary name="Rota">
+        <Outlet />
+      </ErrorBoundary>
+    </ReadonlyModeProvider>
   </AuthProvider>
 );
 

@@ -14,6 +14,7 @@ import { useSwipeBack } from '@/hooks/useSwipeBack';
 import { RouteLoadingBar } from '@/components/common/RouteLoadingBar';
 import { GlobalConfirmDialog } from '@/components/common/GlobalConfirmDialog';
 import { GlobalMotionOverlay } from '@/components/common/GlobalMotionOverlay';
+import { ReadonlyModeBanner } from '@/components/system/ReadonlyModeBanner';
 
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { NavigationHistoryMenu } from '@/components/common/NavigationHistoryMenu';
@@ -213,6 +214,7 @@ function MainLayoutColumn({ state, children }: { state: MainLayoutState; childre
   return (
     <div className="isolate flex min-h-screen min-w-0 flex-1 flex-col print:min-h-0">
       <GlobalHeader state={state} />
+      <ReadonlyModeBanner />
       <BreadcrumbBar state={state} />
       <MainPageContent mainRef={state.mainRef}>{children}</MainPageContent>
       <div className="print:hidden">
