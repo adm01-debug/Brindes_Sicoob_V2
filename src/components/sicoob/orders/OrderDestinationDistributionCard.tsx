@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { OrderStatus } from '@/types/sicoob/orders';
-import { canEditOrderDistribution, type DistributionPreview } from '@/lib/sicoob/orderDistribution';
+import { canEditOrderDistribution, previewToDestinations, type DistributionPreview } from '@/lib/sicoob/orderDistribution';
 import { orderDistributionService, type OrderItemDestinationInput } from '@/services/sicoob/orderDistributionService';
 import { DistributionImportPanel } from './DistributionImportPanel';
 import { useCooperativaActivePas, useOrderItemDistributionBalance } from '@/hooks/sicoob/useOrderItemDistribution';
@@ -172,17 +172,10 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
   });
 
   const applyPreview = (preview: DistributionPreview) => {
-    const importaveis = preview.rows.filter(row => row.status === 'ok' && row.pa_id);
+    const importaveis = previewToDestinations(preview);
     setRows(current => [
       ...current,
-      ...importaveis.map(row => ({
-        key: emptyRow(row.order_item_id).key,
-        order_item_id: row.order_item_id,
-        pa_id: row.pa_id as string,
-        quantity: row.quantity,
-        required_date: row.required_date ?? '',
-        restrictions: row.restrictions ?? '',
-      })),
+      ...importaveis.map(row => ({ ...row, key: emptyRow(row.order_item_id).key })),
     ]);
     toast.success(`${importaveis.length} linha(s) importada(s). Revise e salve a distribuição.`);
   };

@@ -221,3 +221,22 @@ export function distributionTemplateRows(items: DistributionItem[]): string[][] 
     : [['PA001', 'Nome exato do produto do pedido', '50', '2027-03-01', '']];
   return [cabecalho, ...corpo];
 }
+
+/**
+ * Converte as linhas aprovadas da previsao no formato editavel da tela. So
+ * entram as linhas com status ok e PA resolvido: linha com erro nunca vira
+ * destino, para nao gravar PA vazio ou quantidade inventada.
+ */
+export function previewToDestinations(
+  preview: DistributionPreview,
+): Array<{ order_item_id: string; pa_id: string; quantity: number; required_date: string; restrictions: string }> {
+  return preview.rows
+    .filter(row => row.status === 'ok' && row.pa_id !== null)
+    .map(row => ({
+      order_item_id: row.order_item_id,
+      pa_id: row.pa_id as string,
+      quantity: row.quantity,
+      required_date: row.required_date ?? '',
+      restrictions: row.restrictions ?? '',
+    }));
+}
