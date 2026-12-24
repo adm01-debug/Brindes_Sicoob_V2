@@ -8,11 +8,10 @@ import { maintenanceCopy } from "@/lib/readonly-mode";
  * conclui que o sistema está quebrado em vez de em manutenção.
  */
 export function ReadonlyModeBanner() {
-  const { active, source } = useReadonlyMode();
+  const { active, source, message } = useReadonlyMode();
   if (!active) return null;
 
-  const { title, body } = maintenanceCopy({ active, source, message: null });
-  const { message } = useReadonlyMode();
+  const { title, body } = maintenanceCopy({ active, source, message });
 
   return (
     <div
