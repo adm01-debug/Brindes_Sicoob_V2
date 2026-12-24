@@ -271,7 +271,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 265 | EDG-40 | P2 | RESOLVIDO | `config.toml` não declara gateway das funções com autenticação própria |
 | 266 | EDG-42 | P2 | PARCIAL | Auditoria de órfãos: botão "Executar agora" sempre falha |
 | 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
-| 268 | EDG-44 | P2 | NAO_INICIADA | Alertas Sentry e gates de observabilidade das Edge Functions |
+| 268 | EDG-44 | P2 | PRONTO | Alertas Sentry e gates de observabilidade das Edge Functions |
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
 | 270 | EDG-47 | P2 | PRONTO | `connections-hub-audit` aprova sem verificar e executa rotinas |
 | 271 | EDG-50 | P2 | PARCIAL | `mcp-server` expõe só 4 ferramentas de leitura |

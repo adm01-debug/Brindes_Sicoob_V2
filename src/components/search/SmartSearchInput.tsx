@@ -10,6 +10,7 @@ import {
   useCallback,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -27,6 +28,9 @@ import { useSearch, type SearchResult } from '@/hooks/useSearch';
 import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
 import { cn } from '@/lib/utils';
 import { GroupedSearchResults } from './SearchResultGroups';
+import { SugestaoDeBusca } from './SugestaoDeBusca';
+import { useSearchSuggestion } from '@/hooks/useSearchSuggestion';
+import { sugerirCorrecao } from '@/utils/search-suggestion';
 
 interface SmartSearchInputProps {
   placeholder?: string;
@@ -334,6 +338,12 @@ function PopularSuggestions({
 }
 
 function EmptySearch({ query, onSubmit }: { query: string; onSubmit: (query: string) => void }) {
+  // PLB-03: só sugere quando o termo não é código de produto (código errado não
+  // tem "grafia parecida", tem número trocado — sugerir levaria ao produto errado).
+  const sugestao = useMemo(
+    () => (looksLikeProductCode(query) ? null : sugerirCorrecao(query, VOCABULARIO_DE_SUGESTAO)),
+    [query],
+  );
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -344,9 +354,16 @@ function EmptySearch({ query, onSubmit }: { query: string; onSubmit: (query: str
       <p className="font-medium">
         Nenhum resultado para "<span className="text-foreground">{query}</span>"
       </p>
-      <p className="mt-1.5 text-xs text-muted-foreground/70">
-        Tente buscar por nome, SKU ou categoria
-      </p>
+      {sugestao ? null : (
+        <p className="mt-1.5 text-xs text-muted-foreground/70">
+          Tente buscar por nome, SKU ou categoria
+        </p>
+      )}
+      {sugestao ? (
+        <div className="mt-2">
+          <SugestaoDeBusca sugestao={sugestao} onAplicar={onSubmit} />
+        </div>
+      ) : null}
       <Button variant="outline" size="sm" className="mt-3 text-xs" onClick={() => onSubmit(query)}>
         <Search className="mr-1.5 h-3 w-3" />
         Buscar "{query}" no catálogo completo
