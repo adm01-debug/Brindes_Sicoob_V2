@@ -30,12 +30,18 @@ Deno.test("deveReportar: so error sobe; warn e 4xx ficam fora", () => {
   assertEquals(deveReportar("info"), false);
 });
 
-Deno.test("montarEnvelope: cabecalho, item de evento e corpo separados por linha", () => {
-  const envelope = montarEnvelope({ fn: "minha-fn", request_id: "r1", event: "request_failed" });
-  const linhas = envelope.split("\n");
-  assertEquals(linhas.length, 3);
-  assertEquals(JSON.parse(linhas[0]).sent_at !== undefined, true);
-  assertEquals(JSON.parse(linhas[2]).tags.function, "minha-fn");
+/** O corpo do evento pode conter quebras de linha (stack), entao so as duas primeiras linhas sao cabecalho. */
+function corpoDoEnvelope(envelope: string): Record<string, unknown> {
+  const [cabecalho, item, ...resto] = envelope.split("\n");
+  assertEquals(JSON.parse(item).type, "event");
+  assertStringIncludes(cabecalho, "sent_at");
+  return JSON.parse(resto.join("\n"));
+}
+
+Deno.test("montarEnvelope: cabecalho, item de evento e corpo", () => {
+  const corpo = corpoDoEnvelope(montarEnvelope({ fn: "minha-fn", request_id: "r1", event: "request_failed" }));
+  assertEquals((corpo.tags as Record<string, string>).function, "minha-fn");
+  assertEquals(corpo.level, "error");
 });
 
 Deno.test("montarEnvelope: nao vaza o corpo da requisicao nem credencial", () => {
@@ -45,7 +51,7 @@ Deno.test("montarEnvelope: nao vaza o corpo da requisicao nem credencial", () =>
     event: "request_failed",
     fields: { err: { message: "boom", stack: "x" }, status: 500 },
   });
-  const corpo = JSON.parse(envelope.split("\n")[2]);
+  const corpo = corpoDoEnvelope(envelope) as { message: { formatted: string }; extra: Record<string, unknown> };
   assertEquals(corpo.message.formatted, "boom");
   assertEquals(corpo.extra.request_id, "r2");
   assertEquals(corpo.extra.status, 500);
