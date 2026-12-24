@@ -95,8 +95,6 @@ abaixo do app: quando a aplicação nem carrega. Usá-la significa apontar a reg
 `/maintenance.html` durante o incidente e reverter ao fim. O mesmo padrão visual de
 `public/offline.html`.
 
-## 3.3 Roteiro de teste de restauração
-
 ## 4. Testes de DR
 
 *   **Backup lógico + restore: executado em 2026-12-13** contra produção. Dump de 23,1 MB
