@@ -228,11 +228,42 @@ function HistoricoRemanejamentos({ cooperativaId, pas }: { cooperativaId: string
   return <div>{conteudo}</div>;
 }
 
+function renderAvisosDePostos({
+  erro,
+  carregando,
+  total,
+  selecionada,
+}: {
+  erro: Error | null;
+  carregando: boolean;
+  total: number;
+  selecionada: string | null;
+}) {
+  if (erro) {
+    return (
+      <p role="alert" className="text-sm text-destructive">
+        Não foi possível carregar os postos: {erro.message}
+      </p>
+    );
+  }
+  if (!selecionada || carregando || total >= 2) return null;
+  return (
+    <p className="text-sm text-muted-foreground">
+      Esta cooperativa precisa de ao menos dois postos ativos para remanejar verba.
+    </p>
+  );
+}
+
 export default function AdminRemanejamentoVerbaPage() {
   const [cooperativaId, setCooperativaId] = useState('');
   const { data: cooperativas = [] } = useCooperativas();
   const selecionada = cooperativaId || cooperativas[0]?.id || null;
   const { data: pas = [], isLoading: carregandoPas, error: erroPas } = usePasDaCooperativa(selecionada);
+
+  const avisos = renderAvisosDePostos({ erro: erroPas, carregando: carregandoPas, total: pas.length, selecionada });
+  const formulario = selecionada && pas.length >= 2
+    ? <FormularioRemanejamento pas={pas} cooperativaId={selecionada} />
+    : null;
 
   return (
     <div className="container mx-auto max-w-5xl space-y-6 py-6">
@@ -265,21 +296,9 @@ export default function AdminRemanejamentoVerbaPage() {
             </Select>
           </div>
 
-          {erroPas ? (
-            <p role="alert" className="text-sm text-destructive">
-              Não foi possível carregar os postos: {erroPas.message}
-            </p>
-          ) : null}
+          {avisos}
 
-          {selecionada && !carregandoPas && pas.length < 2 ? (
-            <p className="text-sm text-muted-foreground">
-              Esta cooperativa precisa de ao menos dois postos ativos para remanejar verba.
-            </p>
-          ) : null}
-
-          {selecionada && pas.length >= 2 ? (
-            <FormularioRemanejamento pas={pas} cooperativaId={selecionada} />
-          ) : null}
+          {formulario}
 
           {selecionada ? <HistoricoRemanejamentos cooperativaId={selecionada} pas={pas} /> : null}
         </CardContent>

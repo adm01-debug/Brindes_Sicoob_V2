@@ -154,6 +154,15 @@ function availabilityMessage(state: "loading" | "unavailable", hasPaId?: boolean
     : "Aguarde enquanto consultamos a verba desta competência.";
 }
 
+function RemanejamentoLink({ href }: { href?: string | null }) {
+  if (!href) return null;
+  return (
+    <Button asChild variant="link" size="sm" className="h-auto px-0 text-[10px] font-bold">
+      <Link to={href}>Remanejar verba de outro PA</Link>
+    </Button>
+  );
+}
+
 function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, orderStatus, remanejamentoHref }: {
   allocatedBudget: number | null;
   remainingBudget: number;
@@ -206,11 +215,7 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
             </p>
           )}
           <p className="text-[10px] text-muted-foreground">{status.message}</p>
-          {state === "over" && remanejamentoHref ? (
-            <Button asChild variant="link" size="sm" className="h-auto px-0 text-[10px] font-bold">
-              <Link to={remanejamentoHref}>Remanejar verba de outro PA</Link>
-            </Button>
-          ) : null}
+          {state === "over" ? <RemanejamentoLink href={remanejamentoHref} /> : null}
         </div>
       </div>
     </>
