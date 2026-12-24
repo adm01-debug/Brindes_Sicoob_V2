@@ -427,7 +427,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 421 | PLC-57 | P2 | NAO_INICIADA | Capacidade física da embalagem do kit não validada |
 | 422 | PLC-58 | P2 | PARCIAL | Previsão de estoque do kit sem níveis de confiança (buffer fixo de 3 dias) |
 | 423 | PLC-60 | P2 | NAO_INICIADA | Cotações institucionais (2–3 propostas de fornecedores) e exceção de fornecedor  |
-| 424 | PLC-61 | P2 | NAO_INICIADA | Importação assistida da distribuição (destinos e quantidades por planilha) |
+| 424 | PLC-61 | P2 | PRONTO | Importação assistida da distribuição (destinos e quantidades por planilha) |
 | 425 | PLC-62 | P2 | NAO_INICIADA | Campanhas: marcos regressivos e modelos salvos por cooperativa |
 | 426 | PLC-63 | P2 | PARCIAL | Ciclo pós-venda incompleto (cancelamento por item/destino, avaria, crédito, conc |
 | 427 | QA-04 | P2 | BLOQUEADA_EXTERNA | Suítes remotas que dependem de credenciais nunca criadas |

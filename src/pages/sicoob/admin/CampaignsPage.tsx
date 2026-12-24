@@ -42,7 +42,12 @@ import {
   type SicoobCampaign,
 } from '@/services/sicoob/campaignService';
 import { costCenterService, type CostCenter } from '@/services/sicoob/costCenterService';
-import { calcularViabilidadeCampanha, rotuloViabilidade } from '@/lib/sicoob/campaignTimeline';
+import {
+  calcularCronogramaDaCampanha,
+  calcularViabilidadeCampanha,
+  rotuloMarco,
+  rotuloViabilidade,
+} from '@/lib/sicoob/campaignTimeline';
 
 const getErrorMessage = (error: unknown) =>
   error instanceof Error ? error.message : 'Erro desconhecido';
@@ -176,6 +181,60 @@ function ViabilidadeBadge({ campaign }: { campaign: SicoobCampaign }) {
     <Badge variant={varianteViabilidade(resultado.feasibility)}>
       {rotuloViabilidade(resultado.feasibility)}
     </Badge>
+  );
+}
+
+/** Duracao que a campanha ainda tem. Enquanto nao ha cronograma por etapa
+ *  cadastrado, a janela total informada e dividida pelos marcos na proporcao
+ *  de um cronograma tipico -- assim o painel mostra marcos coerentes sem
+ *  inventar numeros que o negocio nao definiu. */
+function distribuirPrazoTotal(prazoTotal: number) {
+  const total = Math.max(prazoTotal, 1);
+  return {
+    arte: Math.max(1, Math.round(total * 0.25)),
+    autorizacao: Math.max(1, Math.round(total * 0.1)),
+    producao: Math.max(1, Math.round(total * 0.5)),
+    transporte: Math.max(1, Math.round(total * 0.15)),
+  };
+}
+
+function CronogramaDaCampanhaPainel({
+  dataLimite,
+  prazoTotal,
+}: {
+  dataLimite: string;
+  prazoTotal: string;
+}) {
+  const dias = Number(prazoTotal);
+  if (!dataLimite || !Number.isFinite(dias) || dias <= 0) return null;
+
+  const cronograma = calcularCronogramaDaCampanha(dataLimite, distribuirPrazoTotal(dias));
+  if (cronograma.marcos.length === 0) return null;
+
+  return (
+    <div className="space-y-2 rounded-md border p-3">
+      <p className="text-sm font-medium">Cronograma sugerido (de tras para frente)</p>
+      <ul className="space-y-1 text-sm">
+        {cronograma.marcos.map((m) => (
+          <li
+            key={m.marco}
+            className={m.atrasado ? 'text-destructive' : 'text-muted-foreground'}
+          >
+            {rotuloMarco(m.marco)}: {m.inicio} a {m.fim}
+            {m.atrasado ? ' — ja passou do inicio previsto' : ''}
+          </li>
+        ))}
+      </ul>
+      {cronograma.proximaAcao ? (
+        <p className="text-sm">
+          Proxima acao: {rotuloMarco(cronograma.proximaAcao)}.
+        </p>
+      ) : (
+        <p className="text-sm text-destructive">
+          Nenhuma etapa cabe na janela ate a data limite de recebimento.
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -698,6 +757,10 @@ function CampaignFormDialog({  isOpen,
             onChange={(v) => setForm((f) => ({ ...f, costCenterId: v }))}
             options={costCenters ?? []}
           />
+          <CronogramaDaCampanhaPainel
+            dataLimite={form.dataLimiteRecebimento}
+            prazoTotal={form.prazoPreparoDias}
+          />
           <StatusField value={form.status} onChange={(v) => setForm((f) => ({ ...f, status: v }))} />
         </div>
         <DialogFooter>
@@ -828,7 +891,8 @@ export default function CampaignsPage() {
             <CardTitle className="text-base">Cadastro</CardTitle>
             <CardDescription>
               O prazo de preparo (arte + producao + transporte) e informado por voce; o sistema
-              so avisa se a janela ate a data limite de recebimento ainda comporta esse prazo.
+              avisa se a janela ate a data limite comporta esse prazo e mostra o cronograma
+              sugerido de tras para frente, etapa por etapa.
             </CardDescription>
           </CardHeader>
           <CardContent>
