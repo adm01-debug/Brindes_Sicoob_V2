@@ -5,7 +5,7 @@
  * planilha, ve o veredito linha a linha (PA inexistente, data vencida, saldo
  * estourado) e so entao aplica. Nada e gravado enquanto a previa tiver excesso.
  */
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, Download, FileUp, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
@@ -125,18 +125,12 @@ function PreviewSummary({ preview }: { preview: DistributionPreview }) {
   );
 }
 
-export function DistributionImportPanel({ items, pas, balance, onApply, disabled }: Props) {
+function usePreviewImport(items: Props['items'], pas: Props['pas'], balance: Props['balance'], onApply: Props['onApply']) {
   const [csvText, setCsvText] = useState('');
   const [preview, setPreview] = useState<DistributionPreview | null>(null);
 
-  const previewAtual = useMemo(() => {
-    if (!preview) return null;
-    return preview;
-  }, [preview]);
-
   const analisar = () => {
-    const parsed = parseDistributionCsv(csvText, items);
-    const resultado = previewDistributionImport({ parsed, pas, balance });
+    const resultado = previewDistributionImport({ parsed: parseDistributionCsv(csvText, items), pas, balance });
     setPreview(resultado);
     if (resultado.rows.length === 0 && resultado.descartadas.length > 0) {
       toast.error('Nenhuma linha pôde ser lida.', { description: resultado.descartadas[0] });
@@ -144,11 +138,68 @@ export function DistributionImportPanel({ items, pas, balance, onApply, disabled
   };
 
   const aplicar = () => {
-    if (!previewAtual || previewAtual.okCount === 0 || previewAtual.temExcesso) return;
-    onApply(previewAtual);
+    if (!preview || preview.okCount === 0 || preview.temExcesso) return;
+    onApply(preview);
     setCsvText('');
     setPreview(null);
   };
+
+  const carregarArquivo = async (file: File) => {
+    try {
+      setCsvText(await lerArquivo(file));
+      setPreview(null);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Não foi possível ler a planilha.');
+    }
+  };
+
+  return { csvText, setCsvText, setPreview, preview, analisar, aplicar, carregarArquivo };
+}
+
+function ImportActions({
+  disabled,
+  temTexto,
+  preview,
+  onArquivo,
+  onAnalisar,
+  onAplicar,
+}: {
+  disabled?: boolean;
+  temTexto: boolean;
+  preview: DistributionPreview | null;
+  onArquivo: (file: File) => Promise<void>;
+  onAnalisar: () => void;
+  onAplicar: () => void;
+}) {
+  return (
+    <div className="flex items-center gap-2 flex-wrap">
+      <input
+        id="distribuicao-arquivo"
+        type="file"
+        accept=".csv,.txt,.xlsx,.xls"
+        className="sr-only"
+        onChange={event => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file) void onArquivo(file);
+        }}
+      />
+      <Button variant="outline" size="sm" disabled={disabled} asChild>
+        <label htmlFor="distribuicao-arquivo" className="cursor-pointer">Carregar arquivo</label>
+      </Button>
+      <Button variant="outline" size="sm" onClick={onAnalisar} disabled={disabled || !temTexto}>
+        Conferir linhas
+      </Button>
+      <Button size="sm" onClick={onAplicar} disabled={disabled || !preview || preview.okCount === 0 || preview.temExcesso}>
+        <Upload className="mr-2 h-4 w-4" />
+        Importar {preview?.okCount ?? 0} linha(s)
+      </Button>
+    </div>
+  );
+}
+
+export function DistributionImportPanel({ items, pas, balance, onApply, disabled }: Props) {
+  const { csvText, setCsvText, setPreview, preview, analisar, aplicar, carregarArquivo } = usePreviewImport(items, pas, balance, onApply);
 
   return (
     <div className="space-y-2 rounded-lg border border-dashed p-3">
@@ -167,41 +218,16 @@ export function DistributionImportPanel({ items, pas, balance, onApply, disabled
         onChange={event => { setCsvText(event.target.value); setPreview(null); }}
         placeholder={'PA001;Caneta Sicoob;50;2027-03-01;Entregar pela manhã'}
       />
-      <div className="flex items-center gap-2 flex-wrap">
-        <input
-          id="distribuicao-arquivo"
-          type="file"
-          accept=".csv,.txt,.xlsx,.xls"
-          className="sr-only"
-          onChange={async event => {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (!file) return;
-            try {
-              setCsvText(await lerArquivo(file));
-              setPreview(null);
-            } catch (error) {
-              toast.error(error instanceof Error ? error.message : 'Não foi possível ler a planilha.');
-            }
-          }}
-        />
-        <Button variant="outline" size="sm" disabled={disabled} asChild>
-          <label htmlFor="distribuicao-arquivo" className="cursor-pointer">Carregar arquivo</label>
-        </Button>
-        <Button variant="outline" size="sm" onClick={analisar} disabled={disabled || !csvText.trim()}>
-          Conferir linhas
-        </Button>
-        <Button
-          size="sm"
-          onClick={aplicar}
-          disabled={disabled || !previewAtual || previewAtual.okCount === 0 || previewAtual.temExcesso}
-        >
-          <Upload className="mr-2 h-4 w-4" />
-          Importar {previewAtual?.okCount ?? 0} linha(s)
-        </Button>
-      </div>
-      {previewAtual && <PreviewSummary preview={previewAtual} />}
-      {previewAtual && previewAtual.rows.length > 0 && <PreviewTable preview={previewAtual} />}
+      <ImportActions
+        disabled={disabled}
+        temTexto={csvText.trim().length > 0}
+        preview={preview}
+        onArquivo={carregarArquivo}
+        onAnalisar={analisar}
+        onAplicar={aplicar}
+      />
+      {preview && <PreviewSummary preview={preview} />}
+      {preview && preview.rows.length > 0 && <PreviewTable preview={preview} />}
     </div>
   );
 }

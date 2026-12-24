@@ -149,6 +149,31 @@ function hojeIso(agora: Date): string {
 }
 
 /**
+ * Veredito de uma linha: PA existente, data futura e item do pedido. Toda
+ * reprovacao vira mensagem; nenhuma linha e descartada em silencio.
+ */
+function avaliarLinha(
+  row: DistributionCsvRow,
+  index: number,
+  ctx: { hoje: string; paPorCodigo: Map<string, DistributionPreviewPa>; itemIds: Set<string> },
+): DistributionPreviewRow {
+  const problemas: string[] = [];
+  const pa = ctx.paPorCodigo.get(normalizarCodigo(row.pa_codigo));
+  if (!pa) problemas.push(`PA "${row.pa_codigo}" não existe ou está inativo nesta cooperativa.`);
+  if (row.required_date && row.required_date < ctx.hoje) problemas.push(`Data necessária ${row.required_date} já passou.`);
+  if (!ctx.itemIds.has(row.order_item_id)) problemas.push('Item não pertence a este pedido.');
+
+  return {
+    ...row,
+    line: index + 2, // +1 do cabeçalho, +1 porque planilha começa em 1
+    pa_id: pa?.id ?? null,
+    pa_nome: pa?.nome ?? null,
+    status: problemas.length === 0 ? 'ok' : 'erro',
+    problemas,
+  };
+}
+
+/**
  * Casa as linhas do CSV com os PAs reais e o saldo de cada item. Nada e
  * descartado em silencio: toda linha sai com status e motivo.
  */
@@ -162,28 +187,9 @@ export function previewDistributionImport(input: {
   const paPorCodigo = new Map(input.pas.map(pa => [normalizarCodigo(pa.codigo), pa]));
   const itemPorId = new Map(input.balance.map(item => [item.order_item_id, item]));
 
-  const rows: DistributionPreviewRow[] = input.parsed.rows.map((row, index) => {
-    const problemas: string[] = [];
-    const pa = paPorCodigo.get(normalizarCodigo(row.pa_codigo));
-    if (!pa) {
-      problemas.push(`PA "${row.pa_codigo}" não existe ou está inativo nesta cooperativa.`);
-    }
-    if (row.required_date && row.required_date < hoje) {
-      problemas.push(`Data necessária ${row.required_date} já passou.`);
-    }
-    if (!itemPorId.has(row.order_item_id)) {
-      problemas.push('Item não pertence a este pedido.');
-    }
-
-    return {
-      ...row,
-      line: index + 2, // +1 do cabeçalho, +1 porque planilha começa em 1
-      pa_id: pa?.id ?? null,
-      pa_nome: pa?.nome ?? null,
-      status: problemas.length === 0 ? 'ok' : 'erro',
-      problemas,
-    };
-  });
+  const rows: DistributionPreviewRow[] = input.parsed.rows.map((row, index) =>
+    avaliarLinha(row, index, { hoje, paPorCodigo, itemIds: new Set(itemPorId.keys()) }),
+  );
 
   // A soma so vale para linhas que passaram; uma linha ruim nao pode consumir saldo.
   const consumido = new Map<string, number>();
