@@ -1,4 +1,5 @@
 import { Package, CheckCircle } from "lucide-react";
+import { useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useOrganization } from "@/contexts/OrganizationContext";
@@ -48,6 +49,11 @@ export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpen
   // era chamada duas vezes (a segunda devolvia o pedido existente, mas o toast
   // de sucesso aparecia duplicado). `useRef` barra antes de sair do handler.
   const convertendoRef = useRef(false);
+  // Sem este reset, uma falha (rede, permissão) deixaria o ref travado em `true`
+  // e o botão nunca mais converteria neste orçamento até recarregar a página.
+  useEffect(() => {
+    if (!isConverting) convertendoRef.current = false;
+  }, [isConverting]);
   const converterUmaVez = useCallback(() => {
     if (convertendoRef.current) return;
     convertendoRef.current = true;
@@ -79,7 +85,8 @@ export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpen
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction
-            onClick={handleConvert}
+            onClick={converterUmaVez}
+            data-testid="quote-convert-confirm"
             className="bg-primary hover:bg-primary/90"
             disabled={isConverting}
           >

@@ -54,16 +54,18 @@ test.describe('P0 — Checkout bloqueado', () => {
     });
 
     await gotoAndSettle(page, '/orcamentos');
-    const converter = page.locator(Sel.quote.converterPrimeiro);
+    const converter = page.locator(Sel.quote.convertConfirm);
 
     // Dois cliques no mesmo tick: é o que o usuário ansioso faz e o que o
-    // `disabled` do React só barra depois do primeiro re-render.
+    // `disabled` do React só barra depois do primeiro re-render. A guarda de
+    // `QuoteConvertToOrder.tsx` (`convertendoRef`) é o que impede as duas
+    // chamadas; sem ela a RPC rodava duas vezes.
     await Promise.all([converter.click(), converter.click()]);
     await expect(page.locator(Sel.app.errorSurface)).toHaveCount(0, { timeout: 8000 });
 
-    // O orçamento já convertido abre o pedido existente; a segunda chamada
-    // devolve o mesmo `id` e não cria um segundo pedido.
-    await expect(page.locator(Sel.quote.pedidoUnico)).toHaveCount(1);
-    expect(chamadas).toBeLessThanOrEqual(2);
+    // A RPC devolve o mesmo pedido na segunda chamada (`:91-95`) e o índice
+    // único `ux_sicoob_orders_source_quote` (`:36`) garante no banco. Aqui o
+    // que se prova é que a UI não disparou duas vezes.
+    expect(chamadas).toBe(1);
   });
 });
