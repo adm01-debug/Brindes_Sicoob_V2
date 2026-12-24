@@ -97,6 +97,9 @@ export function analisar({ workflows, scripts, sqlForaDeMigrations, codigoApp })
     if (MARCA_DESCARTAVEL.test(texto) || FIXTURE_QA.test(texto)) continue;
     // Baseline de schema e dump de referencia, nao escrita: nao tem destino.
     if (/schema-baseline\.sql$/.test(arquivo)) continue;
+    // Fixture de QA sem cabecalho: reconhecida por desligar os triggers durante
+    // a carga. Em banco real isso seria um incidente, nunca um caminho normal.
+    if (/^SET\s+session_replication_role\s*=\s*replica/im.test(texto)) continue;
     if (DDL.test(texto)) achados.push({ tipo: 'ddl-fora-de-migrations', arquivo });
   }
 
