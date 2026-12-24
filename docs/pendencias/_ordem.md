@@ -441,7 +441,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 435 | QA-24 | P2 | PARCIAL | WCAG 2.1 AA sem gate nas páginas autenticadas |
 | 436 | QA-25 | P2 | PARCIAL | Lighthouse só em `/login`, sem backend e instável |
 | 437 | QA-34 | P2 | PARCIAL | `security-compliance` roda a cada push na `main` com service role no banco canôn |
-| 438 | QA-35 | P2 | NAO_INICIADA | Endurecimento da cadeia de suprimentos dos workflows não iniciado |
+| 438 | QA-35 | P2 | PRONTO | Endurecimento da cadeia de suprimentos dos workflows não iniciado |
 | 439 | QA-36 | P2 | NAO_INICIADA | Verificação automática do inventário de secrets ("a criar") e documento desatual |
 | 440 | QA-41 | P2 | PRONTO | Lint SQL de migrations e runbook de migrations |
 | 441 | QA-43 | P2 | PRONTO | Falhas de CI e rotinas agendadas sem notificação nem issue |
