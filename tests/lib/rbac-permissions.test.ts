@@ -1,136 +1,89 @@
 /**
- * Tests for the RBAC permission matrix logic.
- * We test the pure permission checking logic without the hook's React context dependency.
+ * Testes da matriz de permissões e da hierarquia de papéis.
+ *
+ * O arquivo anterior replicava inline uma tabela de permissões (`admin`/`manager`/
+ * `seller`/`viewer`) que não existe mais no código: o papel `viewer` nunca foi usado
+ * em `src/`, e a matriz real vive na tabela `role_permissions` do banco, não numa
+ * constante. Estes testes passam a exercitar a política real em
+ * `@/lib/access/role-policy`, que é o que decide acesso às rotas hoje.
  */
 import { describe, it, expect } from 'vitest';
+import {
+  normalizeAssignedRoles,
+  hasRequiredRole,
+  SICOOB_ROUTE_ACCESS,
+} from '@/lib/access/role-policy';
 
-type RoleName = 'admin' | 'manager' | 'seller' | 'viewer';
-
-interface Permission {
-  action: string;
-  resource: string;
-}
-
-// Replicated from useRBAC.tsx for pure testing
-const rolePermissions: Record<RoleName, Permission[]> = {
-  admin: [{ action: '*', resource: '*' }],
-  manager: [
-    { action: 'read', resource: '*' },
-    { action: 'create', resource: 'quotes' },
-    { action: 'update', resource: 'quotes' },
-    { action: 'delete', resource: 'quotes' },
-    { action: 'approve', resource: 'quotes' },
-    { action: 'create', resource: 'orders' },
-    { action: 'update', resource: 'orders' },
-    { action: 'read', resource: 'reports' },
-    { action: 'manage', resource: 'team' },
-    { action: 'create', resource: 'products' },
-    { action: 'update', resource: 'products' },
-    { action: 'delete', resource: 'products' },
-    { action: 'import', resource: 'products' },
-    { action: 'manage', resource: 'suppliers' },
-    { action: 'manage', resource: 'categories' },
-  ],
-  seller: [
-    { action: 'read', resource: 'products' },
-    { action: 'read', resource: 'clients' },
-    { action: 'create', resource: 'quotes' },
-    { action: 'update', resource: 'quotes' },
-    { action: 'read', resource: 'quotes' },
-    { action: 'create', resource: 'orders' },
-    { action: 'read', resource: 'orders' },
-    { action: 'read', resource: 'mockups' },
-    { action: 'create', resource: 'mockups' },
-  ],
-  viewer: [
-    { action: 'read', resource: 'products' },
-    { action: 'read', resource: 'quotes' },
-    { action: 'read', resource: 'orders' },
-  ],
-};
-
-function hasPermission(role: RoleName, action: string, resource: string): boolean {
-  const permissions = rolePermissions[role] || [];
-  return permissions.some(
-    p => (p.action === '*' || p.action === action) && (p.resource === '*' || p.resource === resource)
-  );
-}
-
-function getRoleName(roleStr: string): RoleName {
-  if (roleStr === 'vendedor') return 'seller';
-  if (['admin', 'manager', 'seller', 'viewer'].includes(roleStr)) return roleStr as RoleName;
-  return 'seller';
-}
-
-describe('RBAC Permission Matrix', () => {
-  describe('admin', () => {
-    it('has access to everything', () => {
-      expect(hasPermission('admin', 'delete', 'users')).toBe(true);
-      expect(hasPermission('admin', 'read', 'products')).toBe(true);
-      expect(hasPermission('admin', 'anything', 'anything')).toBe(true);
-    });
+describe('normalizeAssignedRoles', () => {
+  it('mapeia admin e manager para supervisor', () => {
+    expect(normalizeAssignedRoles(['admin'])).toEqual(['supervisor']);
+    expect(normalizeAssignedRoles(['manager'])).toEqual(['supervisor']);
   });
 
-  describe('manager', () => {
-    it('can read all resources', () => {
-      expect(hasPermission('manager', 'read', 'products')).toBe(true);
-      expect(hasPermission('manager', 'read', 'quotes')).toBe(true);
-      expect(hasPermission('manager', 'read', 'anything')).toBe(true);
-    });
-    it('can CRUD quotes', () => {
-      expect(hasPermission('manager', 'create', 'quotes')).toBe(true);
-      expect(hasPermission('manager', 'update', 'quotes')).toBe(true);
-      expect(hasPermission('manager', 'delete', 'quotes')).toBe(true);
-      expect(hasPermission('manager', 'approve', 'quotes')).toBe(true);
-    });
-    it('can manage products', () => {
-      expect(hasPermission('manager', 'create', 'products')).toBe(true);
-      expect(hasPermission('manager', 'import', 'products')).toBe(true);
-    });
-    it('cannot delete users', () => {
-      expect(hasPermission('manager', 'delete', 'users')).toBe(false);
-    });
+  it('preserva papéis que já pertencem à hierarquia', () => {
+    expect(normalizeAssignedRoles(['dev'])).toEqual(['dev']);
+    expect(normalizeAssignedRoles(['vendedor'])).toEqual(['vendedor']);
+    expect(normalizeAssignedRoles(['gestor_compras'])).toEqual(['gestor_compras']);
   });
 
-  describe('seller', () => {
-    it('can read products and create quotes', () => {
-      expect(hasPermission('seller', 'read', 'products')).toBe(true);
-      expect(hasPermission('seller', 'create', 'quotes')).toBe(true);
-    });
-    it('cannot delete quotes', () => {
-      expect(hasPermission('seller', 'delete', 'quotes')).toBe(false);
-    });
-    it('cannot approve quotes', () => {
-      expect(hasPermission('seller', 'approve', 'quotes')).toBe(false);
-    });
-    it('cannot manage products', () => {
-      expect(hasPermission('seller', 'create', 'products')).toBe(false);
-    });
+  it('descarta papéis desconhecidos', () => {
+    expect(normalizeAssignedRoles(['viewer'])).toEqual([]);
+    expect(normalizeAssignedRoles(['superuser'])).toEqual([]);
   });
 
-  describe('viewer', () => {
-    it('can only read', () => {
-      expect(hasPermission('viewer', 'read', 'products')).toBe(true);
-      expect(hasPermission('viewer', 'read', 'quotes')).toBe(true);
-      expect(hasPermission('viewer', 'read', 'orders')).toBe(true);
-    });
-    it('cannot create anything', () => {
-      expect(hasPermission('viewer', 'create', 'quotes')).toBe(false);
-      expect(hasPermission('viewer', 'update', 'products')).toBe(false);
-    });
+  it('remove duplicatas', () => {
+    expect(normalizeAssignedRoles(['admin', 'supervisor'])).toEqual(['supervisor']);
+  });
+
+  it('trata nulo e indefinido como lista vazia', () => {
+    expect(normalizeAssignedRoles(null)).toEqual([]);
+    expect(normalizeAssignedRoles(undefined)).toEqual([]);
   });
 });
 
-describe('Role name mapping', () => {
-  it('maps "vendedor" to "seller"', () => {
-    expect(getRoleName('vendedor')).toBe('seller');
+describe('hasRequiredRole', () => {
+  it('dev acessa qualquer nível', () => {
+    expect(hasRequiredRole(['dev'], 'dev')).toBe(true);
+    expect(hasRequiredRole(['dev'], 'supervisor')).toBe(true);
+    expect(hasRequiredRole(['dev'], 'vendedor')).toBe(true);
   });
-  it('passes through valid role names', () => {
-    expect(getRoleName('admin')).toBe('admin');
-    expect(getRoleName('manager')).toBe('manager');
+
+  it('supervisor acessa nível de agente e de vendedor, não de dev', () => {
+    expect(hasRequiredRole(['supervisor'], 'agente')).toBe(true);
+    expect(hasRequiredRole(['supervisor'], 'vendedor')).toBe(true);
+    expect(hasRequiredRole(['supervisor'], 'dev')).toBe(false);
   });
-  it('defaults unknown roles to "seller"', () => {
-    expect(getRoleName('superuser')).toBe('seller');
-    expect(getRoleName('')).toBe('seller');
+
+  it('vendedor não acessa supervisor nem dev', () => {
+    expect(hasRequiredRole(['vendedor'], 'vendedor')).toBe(true);
+    expect(hasRequiredRole(['vendedor'], 'supervisor')).toBe(false);
+    expect(hasRequiredRole(['vendedor'], 'dev')).toBe(false);
+  });
+
+  it('admin legado é tratado como supervisor', () => {
+    expect(hasRequiredRole(['admin'], 'supervisor')).toBe(true);
+  });
+
+  it('sem papel não acessa nada acima do básico', () => {
+    expect(hasRequiredRole([], 'agente')).toBe(false);
+    expect(hasRequiredRole([], 'supervisor')).toBe(false);
+  });
+
+  it('o nível padrão é agente', () => {
+    expect(hasRequiredRole(['agente'])).toBe(true);
+    expect(hasRequiredRole(['vendedor'])).toBe(true);
+  });
+});
+
+describe('SICOOB_ROUTE_ACCESS', () => {
+  it('a verba do PA é restrita e não inclui vendedor', () => {
+    expect(SICOOB_ROUTE_ACCESS['/pa/verba']).toBeDefined();
+    expect(SICOOB_ROUTE_ACCESS['/pa/verba']).not.toContain('vendedor');
+  });
+
+  it('toda rota mapeada libera dev', () => {
+    for (const [route, roles] of Object.entries(SICOOB_ROUTE_ACCESS)) {
+      expect(roles, route).toContain('dev');
+    }
   });
 });

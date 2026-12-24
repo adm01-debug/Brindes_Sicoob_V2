@@ -1044,6 +1044,14 @@
       "reason": "Legado mantido no fluxo existente; exercita o teto de alcada superior em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-8e6a5191171a0b63",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-recompra-arte-aprovada.py"],
+      "manual": ["python3", "scripts/qa/simular-recompra-arte-aprovada.py"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-e7acc1dcde845476",
       "kind": "legacy",
       "files": ["scripts/qa/simular-recompra-sicoob.py"],
