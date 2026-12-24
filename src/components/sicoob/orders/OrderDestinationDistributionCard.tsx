@@ -137,6 +137,19 @@ function DistributionRowEditor({ row, items, pas, editable, onChange, onRemove }
   );
 }
 
+function DistributionImportSection({
+  balance,
+  pas,
+  onApply,
+}: {
+  balance: ReturnType<typeof useOrderItemDistributionBalance>['data'];
+  pas: ReturnType<typeof useCooperativaActivePas>['data'];
+  onApply: (preview: DistributionPreview) => void;
+}) {
+  const items = (balance ?? []).map(item => ({ order_item_id: item.order_item_id, product_name: item.product_name }));
+  return <DistributionImportPanel items={items} pas={pas ?? []} balance={balance ?? []} onApply={onApply} />;
+}
+
 export function OrderDestinationDistributionCard({ orderId, orderStatus, cooperativeId, canManage }: OrderDestinationDistributionCardProps) {
   const queryClient = useQueryClient();
   const balanceQuery = useOrderItemDistributionBalance(orderId);
@@ -205,14 +218,7 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
             </Button>
           </div>
         )}
-        {editable && (
-          <DistributionImportPanel
-            items={(balanceQuery.data ?? []).map(item => ({ order_item_id: item.order_item_id, product_name: item.product_name }))}
-            pas={pasQuery.data ?? []}
-            balance={balanceQuery.data ?? []}
-            onApply={applyPreview}
-          />
-        )}
+        {editable && <DistributionImportSection balance={balanceQuery.data} pas={pasQuery.data} onApply={applyPreview} />}
         {!editable && <p className="text-xs text-muted-foreground">Pedido em separação ou além: distribuição não pode mais ser alterada.</p>}
       </CardContent>
     </Card>
