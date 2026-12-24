@@ -10,6 +10,7 @@ import {
   RefreshCw,
   Mail,
   Wallet,
+  Lock,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,6 +26,7 @@ const APRESENTACAO: Record<SystemFeatureKey, { label: string; icon: ReactNode }>
   feature_cart_system: { label: "Sistema de Carrinho (B2C/Legado)", icon: <Package className="h-4 w-4" /> },
   feature_marketing_newsletter: { label: "Captura de Newsletter", icon: <Mail className="h-4 w-4" /> },
   feature_budget_enforcement: { label: "Bloquear envio de orçamento sem verba", icon: <Wallet className="h-4 w-4" /> },
+  feature_readonly_mode: { label: "Modo leitura (incidente/restore)", icon: <Lock className="h-4 w-4" /> },
 };
 
 export function SystemFeatureToggles() {
