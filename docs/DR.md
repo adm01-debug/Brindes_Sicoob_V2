@@ -48,15 +48,52 @@ Estado medido em 2026-12-14 (o mecanismo de WAL arquivou `48.752` segmentos com 
 
 ### A. Indisponibilidade Regional (Cloud Provider)
 1.  Monitorar status oficial do provedor via `useCloudStatus`.
-2.  Ativar aviso de "Modo de Leitura" via Feature Flag se o banco de dados principal estiver instável.
-3.  Redirecionar tráfego para página de manutenção estática (Edge Runtime).
+2.  Ligar o **modo leitura** (`§3.1`) se o banco principal estiver instável — antes de qualquer
+    restore, para que ninguém escreva no que vai ser sobrescrito.
+3.  Redirecionar tráfego para `public/maintenance.html` (`§3.2`).
 4.  **Não existe failover:** sem réplica, o RTO de 2 h depende da restauração do backup em
     `docs/RUNBOOKS/DATABASE_RESTORE.md` (medido em 24 s para 23,1 MB em 2026-12-13).
 
 ### B. Corrupção de Dados / Erro Humano
 1.  Identificar o `transaction_id` ou timestamp exato do incidente via `admin_audit_log`.
-2.  Utilizar o PITR do Supabase para restaurar uma nova instância do banco até 1 minuto antes do erro.
-3.  Re-executar webhooks de entrada (n8n logs) para preencher o gap de dados entre o restore e o tempo atual.
+2.  **Ligar o modo leitura antes do restore.** Escrita feita durante o restore se perde no
+    restore seguinte, e o usuário acredita que salvou.
+3.  Utilizar o PITR do Supabase para restaurar uma nova instância do banco até 1 minuto antes do erro.
+4.  Re-executar webhooks de entrada (n8n logs) para preencher o gap de dados entre o restore e o tempo atual.
+5.  Desligar o modo leitura e confirmar com `escritaBloqueada = false` antes de avisar que voltou.
+
+### 3.1 Modo leitura — procedimento
+
+Duas fontes, ambas implementadas (DOC-35):
+
+| Fonte | Quando usar | Como ligar | Como desligar |
+| --- | --- | --- | --- |
+| Flag `feature_readonly_mode` em `system_settings` | Caminho normal; banco respondendo | Admin → Configurações → *Modo leitura (incidente/restore)* | O mesmo switch |
+| `public/maintenance.json` (`{"enabled": true}`) | Banco fora do ar — a flag não é lida | Incluir o arquivo no deploy do incidente | Remover do deploy seguinte |
+
+Efeito: `ReadonlyModeBanner` aparece no topo de todas as telas internas e
+`useReadonlyMode().escritaBloqueada` fica `true` para todos **menos o papel `dev`**, que é quem
+conduz o incidente. Administrador e gestor **não** passam — o risco do cenário é justamente alguém
+operando durante a recuperação.
+
+Limites, medidos:
+
+- O banner é a barreira **de aplicação**. O banco continua aceitando escrita de quem tiver o
+  JWT — travar no banco exigiria uma policy lendo a flag em toda tabela, e uma policy errada num
+  incidente é pior que o risco que evita. Se a escrita tiver de parar de fato, é o `revoke` de
+  `service_role`/papéis de aplicação no Postgres que faz isso, no mesmo passo do restore.
+- Falha ao ler a flag **não** liga o modo leitura (travar escrita por leitura falha troca um risco
+  por um incidente real).
+- O arquivo `maintenance.json` não pode ficar commitado: `scripts/check-readonly-mode.mjs` reprova
+  o PR (`node scripts/check-readonly-mode.mjs`).
+- Coberto por `tests/lib/readonly-mode.test.ts` (8 casos) e `tests/scripts/check-readonly-mode.test.ts` (4).
+
+### 3.2 Página de manutenção estática
+
+`public/maintenance.html` — sem JavaScript, sem Supabase, sem build. Serve para o primeiro nível
+abaixo do app: quando a aplicação nem carrega. Usá-la significa apontar a regra de rewrite/CDN para
+`/maintenance.html` durante o incidente e reverter ao fim. O mesmo padrão visual de
+`public/offline.html`.
 
 ## 4. Testes de DR
 
@@ -69,6 +106,9 @@ Estado medido em 2026-12-14 (o mecanismo de WAL arquivou `48.752` segmentos com 
     não fazem parte do dump lógico.
 *   **PITR: não verificado** (403 na API de gestão). Enquanto isso, o RPO comprovado é o intervalo
     entre dumps, não 24 h garantidas.
+*   **Modo leitura: implementado em 24/12/2026 (DOC-35)** — flag, arquivo estático, banner e gate de
+  CI (§3.1). O cenário completo (ligar, restaurar, desligar) ainda **não foi executado** contra
+  produção; o que está provado é que o caminho de decisão e o bloqueio funcionam nos testes.
 *   Simulação semestral de restauração: ainda não agendada.
 *   Verificação de integridade de secrets e chaves de integração.
 
