@@ -437,7 +437,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 431 | QA-10 | P2 | PARCIAL | Matriz de cobertura funcional por módulo: lacunas |
 | 432 | QA-18 | P2 | RESOLVIDA | zero expect(true) e zero .catch mascarando; spec de PWA em playwright.pwa.config.ts; cenarios P0 congelados no gate de skip |
 | 433 | QA-20 | P3 | RESOLVIDO | Gate E2E e Dependabot: separacao de secrets confirmada, sem incompatibilidade real |
-| 434 | QA-23 | P2 | NAO_INICIADA | Testes de contrato Pact (frontend ↔ n8n/webhooks) |
+| 434 | QA-23 | P2 | PRONTO | Testes de contrato Pact (frontend ↔ n8n/webhooks) |
 | 435 | QA-24 | P2 | PARCIAL | WCAG 2.1 AA sem gate nas páginas autenticadas |
 | 436 | QA-25 | P2 | PARCIAL | Lighthouse só em `/login`, sem backend e instável |
 | 437 | QA-34 | P2 | PARCIAL | `security-compliance` roda a cada push na `main` com service role no banco canôn |
@@ -665,7 +665,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 659 | QA-48 | P3 | ORFA | Scripts npm quebrados ou ilusórios |
 | 660 | QA-50 | P3 | PARCIAL | Hooks Husky contraditos pela regra `--no-verify` |
 | 661 | QA-52 | P3 | ORFA | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
-| 662 | QA-53 | P3 | NAO_INICIADA | Infraestrutura como código (Terraform) não aplicável |
+| 662 | QA-53 | P3 | PRONTO | Infraestrutura como código (Terraform) não aplicável |
 | 663 | QA-55 | P3 | PARCIAL | `braces` vendorizado como mitigação temporária, sem critério de saída |
 | 664 | QA-59 | P3 | PARCIAL | Branch Protection Sentinel só audita depois do fato |
 | 665 | QA-60 | P3 | PARCIAL | Environments órfãos ou sem proteção e secret duplicado |
