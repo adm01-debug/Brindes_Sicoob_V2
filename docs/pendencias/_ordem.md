@@ -617,7 +617,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 611 | PLA-X03 | P3 | RESOLVIDO | sicoobBudgetService.updateBudget removido do código (PR #106) |
 | 612 | PLA-X04 | P3 | RESOLVIDO | Alçada fixa no cliente removida; política agora vem do servidor (PR #469) |
 | 613 | PLA-X05 | P3 | RESOLVIDO | Allowlist de runtime refs revisada — de 51 para 9 entradas (PR #832) |
-| 614 | PLB-03 | P3 | NAO_INICIADA | Correção sugerida explícita e vocabulário de sinônimos |
+| 614 | PLB-03 | P3 | PRONTO | Correção sugerida explícita e vocabulário de sinônimos |
 | 615 | PLB-05 | P3 | PARCIAL | Listas por campanha e colaboração por cooperativa |
 | 616 | PLB-06 | P3 | PARCIAL | Recomendações explicáveis por regra |
 | 617 | PLB-07 | P3 | PARCIAL | Estoque futuro com nível de confiança |
