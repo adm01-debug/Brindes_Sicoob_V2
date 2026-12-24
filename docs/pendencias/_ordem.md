@@ -487,7 +487,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 481 | SIC-120 | P2 | PARCIAL | Relatório Sicoob sem paginação e sem os recortes planejados |
 | 482 | SIC-130 | P2 | PARCIAL | Expedição parcial por item e destino |
 | 483 | SIC-131 | P2 | PARCIAL | Recebimento e conferência de pedido avulso |
-| 484 | SIC-132 | P2 | NAO_INICIADA | Importação assistida de distribuição |
+| 484 | SIC-132 | P2 | PRONTO | Importação assistida de distribuição |
 | 485 | SIC-133 | P2 | PRONTO | Ocorrências (avaria, falta, devolução) e atendimento ligado ao pedido |
 | 486 | SIC-136 | P2 | BLOQUEADA_EXTERNA | Reconfirmação de disponibilidade antes da expedição |
 | 487 | SIC-141 | P2 | PRONTO | Parâmetros operacionais por cooperativa |
