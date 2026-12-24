@@ -29,6 +29,8 @@ import {
   deduplicateCompletedOrders,
   formatMeasuredCurrency,
 } from '@/lib/sicoob/operationalMetrics';
+import { useIncidentFinancialSummary } from '@/hooks/sicoob/useIncidentFinancialSummary';
+import { taxaDevolucao, faixaDevolucao } from '@/lib/sicoob/incident-reconciliation';
 
 const COLORS = ['#003641', '#7DB61C', '#9DB7C3', '#E3E829'];
 
@@ -420,6 +422,88 @@ function ProductMixContent({ data }: { data: KpiStats['productMix'] }) {
   );
 }
 
+const ROTULO_SOLUCAO: Record<string, string> = {
+  reposicao: 'Reposição',
+  coleta: 'Coleta',
+  credito: 'Crédito ao cooperado',
+  reembolso: 'Reembolso',
+  sem_acao: 'Sem ação',
+};
+
+/**
+ * SIC-133: quanto das ocorrências do período voltou como dinheiro e quanto
+ * custou em mercadoria. Sem isso o gestor via o valor afetado só dentro do
+ * pedido, um por um, e o crédito concedido nunca chegava ao financeiro.
+ */
+function IncidentReconciliationCard({ from, to, faturamento }: { from: Date | null; to: Date | null; faturamento: number }) {
+  const { data, isLoading, error } = useIncidentFinancialSummary(from, to);
+
+  const resumo = data?.resumo;
+  const percentual = taxaDevolucao(resumo?.devolucao ?? 0, faturamento);
+  const faixa = faixaDevolucao(percentual);
+  const vazio = !isLoading && !error && (resumo?.totalAfetado ?? 0) === 0;
+
+  const corFaixa =
+    faixa === 'critico'
+      ? 'text-destructive'
+      : faixa === 'atencao'
+        ? 'text-status-production'
+        : 'text-sicoob-green';
+
+  return (
+    <Card className="border-[1.5px]">
+      <CardHeader>
+        <CardTitle>Reconciliação de Ocorrências</CardTitle>
+        <CardDescription>
+          Valores das ocorrências registradas no período, por tipo de solução.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {error ? (
+          <p className="text-sm text-destructive">
+            Não foi possível carregar a reconciliação: {error.message}
+          </p>
+        ) : vazio ? (
+          <p className="text-sm text-muted-foreground">
+            Nenhuma ocorrência com baixa registrada no período.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div>
+              <p className="text-xs text-muted-foreground">Devolvido em dinheiro</p>
+              <p className={`text-2xl font-bold ${corFaixa}`}>
+                {showWhenLoaded(isLoading, formatCurrency(resumo?.devolucao ?? 0))}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {percentual === null
+                  ? 'Sem faturamento no período para calcular a taxa'
+                  : `${percentual.toFixed(2)}% do volume concluído`}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Reposto em mercadoria</p>
+              <p className="text-2xl font-bold">
+                {showWhenLoaded(isLoading, formatCurrency(resumo?.reposicao ?? 0))}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {measuredCount(resumo?.unidades ?? 0, resumo?.unidades ?? 0)} unidade(s) em{' '}
+                {measuredCount(resumo?.pedidos ?? 0, resumo?.pedidos ?? 0)} pedido(s)
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Baixas revogadas</p>
+              <p className="text-2xl font-bold">
+                {showWhenLoaded(isLoading, measuredCount(resumo?.revogadas ?? 0, resumo?.revogadas ?? 0))}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">Fora dos totais acima</p>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function SicoobKpiPage() {
   const [date, setDate] = useState<DateRange | undefined>({
     from: subMonths(new Date(), 6),
@@ -443,6 +527,11 @@ export default function SicoobKpiPage() {
         <VolumeChart stats={stats} isLoading={isLoading} error={error} />
         <ProductMixChart stats={stats} isLoading={isLoading} error={error} />
       </div>
+      <IncidentReconciliationCard
+        from={date?.from ?? null}
+        to={date?.to ?? null}
+        faturamento={stats?.totalVolume ?? 0}
+      />
     </div>
   );
 }
