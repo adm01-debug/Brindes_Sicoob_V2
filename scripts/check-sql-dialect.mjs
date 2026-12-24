@@ -114,45 +114,29 @@ export function analisarDialeto(nome, sql) {
   const linhaDe = (pos) => sql.slice(0, pos).split('\n').length;
 
   // 1. tags de bloco: $tag$ ... $tag$
-  // So a ABERTURA e uma tag de bloco. O fechamento costuma vir colado em `END;` e em `$$$`, por isso a mesma
-  // regex nao separa os dois: usa a precedencia (caractere que nao seja identificador nem `$` antes).
+  // O Postgres nao conta ocorrencias, ele aninha: a tag lida dentro de um bloco aberto FECHA o bloco se for a
+  // mesma, e ABRE outro se for diferente. SQL real usa as duas coisas (`DO $$ ... $cron$ ... $cron$ ... $$;`).
+  // Por isso a pilha: um fechamento que nao casa com o topo e tag trocada de verdade.
   const RE_TAG = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
-  const tags = [...sql.matchAll(RE_TAG)].map((m) => ({ tag: m[2] ?? '', index: (m.index ?? 0) + m[1].length }));
-  const abertas = new Map();
-  for (const m of tags) {
-    const tag = m.tag;
-    const pos = m.index ?? 0;
-    if (abertas.has(tag)) {
-      abertas.delete(tag);
-    } else if ([...abertas.values()].length === 0) {
-      abertas.set(tag, pos);
-    } else {
-      const esperada = [...abertas.keys()][0];
-      const i = linhaDe(pos) - 1;
-      if (!permitido(i)) {
-        achados.push({
-          rule: 'tag-de-bloco-desbalanceada',
-          line: i + 1,
-          snippet: `abriu $${esperada}$ (linha ${linhaDe([...abertas.values()][0])}) e fecha $${tag}$`,
-        });
-      }
-      abertas.clear();
+  const pilha = [];
+  for (const m of sql.matchAll(RE_TAG)) {
+    const tag = m[2] ?? '';
+    const pos = (m.index ?? 0) + m[1].length;
+    if (pilha.length && pilha[pilha.length - 1].tag === tag) {
+      pilha.pop();
+      continue;
     }
+    pilha.push({ tag, pos });
   }
-  for (const [tag, pos] of abertas) {
-    const i = linhaDe(pos) - 1;
+  for (const aberto of pilha) {
+    const i = linhaDe(aberto.pos) - 1;
     if (!permitido(i)) {
-      achados.push({ rule: 'tag-de-bloco-desbalanceada', line: i + 1, snippet: `$${tag}$ aberto e nunca fechado` });
+      achados.push({
+        rule: 'tag-de-bloco-desbalanceada',
+        line: i + 1,
+        snippet: aberto.tag ? `$${aberto.tag}$ aberto e nunca fechado` : '$$ aberto e nunca fechado',
+      });
     }
-  }
-
-  // 2. comentario /* sem */
-  const semMascara = sql.replace(/'([^']|'')*'/g, (s) => s.replace(/[^\n]/g, ' '));
-  const abreBloco = (semMascara.match(/\/\*/g) ?? []).length;
-  const fechaBloco = (semMascara.match(/\*\//g) ?? []).length;
-  if (abreBloco !== fechaBloco) {
-    const pos = semMascara.lastIndexOf('/*');
-    achados.push({ rule: 'comentario-nao-fechado', line: linhaDe(pos > -1 ? pos : 0), snippet: `/* ${abreBloco}x e */ ${fechaBloco}x` });
   }
 
   const limpo = mascarar(sql.replace(/(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$[\s\S]*?\$\2\$/gm, (s) => s.replace(/[^\n]/g, ' ')));

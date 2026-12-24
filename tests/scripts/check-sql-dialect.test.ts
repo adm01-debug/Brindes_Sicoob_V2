@@ -37,6 +37,16 @@ $function$;`;
     expect(regras(sql)).toContain('tag-de-bloco-desbalanceada');
   });
 
+  it('aceita tag aninhada (DO $$ ... $cron$ ... $cron$ ... $$;)', () => {
+    const sql = `DO $$
+BEGIN
+  IF true THEN
+    PERFORM cron.schedule('x', '* * * * *', $cron$SELECT 1;$cron$);
+  END IF;
+END $$;`;
+    expect(regras(sql)).toEqual([]);
+  });
+
   it('pegou tag aberta e nunca fechada', () => {
     expect(regras('CREATE FUNCTION public.f() RETURNS void AS $corpo$ SELECT 1;')).toContain('tag-de-bloco-desbalanceada');
   });
