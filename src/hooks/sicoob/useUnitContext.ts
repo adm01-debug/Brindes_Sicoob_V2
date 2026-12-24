@@ -26,26 +26,10 @@ export interface UnitContextState {
   temMultiplasUnidades: boolean;
 }
 
-export function useUnitContext(): UnitContextState {
-  const { user, cooperativaId, paId } = useAuth();
+/** Troca de unidade + invalidacao do cache que depende do contexto. */
+function useTrocaDeUnidade(userId: string | undefined) {
   const queryClient = useQueryClient();
-  const habilitado = Boolean(user);
-
-  const vinculosQuery = useQuery({
-    queryKey: [...UNIT_CONTEXT_KEY, "vinculos", user?.id],
-    queryFn: listarVinculosDoUsuario,
-    enabled: habilitado,
-    staleTime: 5 * 60 * 1000,
-  });
-
-  const ativoQuery = useQuery({
-    queryKey: [...UNIT_CONTEXT_KEY, "ativo", user?.id],
-    queryFn: lerContextoAtivo,
-    enabled: habilitado,
-    staleTime: 60 * 1000,
-  });
-
-  const trocaMutation = useMutation({
+  return useMutation({
     mutationFn: ({ cooperativaId: coop, paId: pa }: ContextoAtivo) =>
       trocarContextoAtivo(coop, pa),
     onSuccess: async () => {
@@ -58,6 +42,27 @@ export function useUnitContext(): UnitContextState {
     onError: (error: Error) => {
       toast.error(error.message || "Nao foi possivel trocar de unidade.");
     },
+    meta: { userId },
+  });
+}
+
+export function useUnitContext(): UnitContextState {
+  const { user, cooperativaId, paId } = useAuth();
+  const habilitado = Boolean(user);
+
+  const trocaMutation = useTrocaDeUnidade(user?.id);
+  const vinculosQuery = useQuery({
+    queryKey: [...UNIT_CONTEXT_KEY, "vinculos", user?.id],
+    queryFn: listarVinculosDoUsuario,
+    enabled: habilitado,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const ativoQuery = useQuery({
+    queryKey: [...UNIT_CONTEXT_KEY, "ativo", user?.id],
+    queryFn: lerContextoAtivo,
+    enabled: habilitado,
+    staleTime: 60 * 1000,
   });
 
   const vinculos = vinculosQuery.data ?? [];

@@ -42,18 +42,20 @@ function UnidadeItem({ unidade, selecionado, trocando, onSelect }: ItemProps) {
   );
 }
 
+function CarregandoUnidades() {
+  return (
+    <Button variant="ghost" size="sm" disabled aria-busy="true">
+      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+      <span className="sr-only">Carregando unidades</span>
+    </Button>
+  );
+}
+
 export function UnitContextSwitcher() {
   const { grupos, ativo, padrao, isLoading, error, trocar, trocando, temMultiplasUnidades } =
     useUnitContext();
 
-  if (isLoading) {
-    return (
-      <Button variant="ghost" size="sm" disabled aria-busy="true">
-        <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-        <span className="sr-only">Carregando unidades</span>
-      </Button>
-    );
-  }
+  if (isLoading) return <CarregandoUnidades />;
 
   if (error || !temMultiplasUnidades) return null;
 
