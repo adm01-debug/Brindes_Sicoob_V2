@@ -103,6 +103,7 @@ const DIALETO = [
 /** Remove string, identificador entre aspas e comentario, preservando o comprimento para achar a linha. */
 function mascarar(sql) {
   let out = '';
+  let aspaAbertaEm = null;
   let i = 0;
   const n = sql.length;
   while (i < n) {
@@ -131,12 +132,16 @@ function mascarar(sql) {
       continue;
     }
     if (c === "'") {
+      const abreEm = i;
       out += ' '; i++;
+      let fechou = false;
       while (i < n) {
         if (sql[i] === "'" && sql[i + 1] === "'") { out += '  '; i += 2; continue; }
-        if (sql[i] === "'") { out += ' '; i++; break; }
+        if (sql[i] === "'") { out += ' '; i++; fechou = true; break; }
         out += sql[i] === '\n' ? '\n' : ' '; i++;
       }
+      // string que come o arquivo inteiro: o fechamento existe? `$$` do dollar-quote tambem conta
+      if (!fechou) aspaAbertaEm ??= abreEm;
       continue;
     }
     if (c === '"') {
@@ -147,7 +152,7 @@ function mascarar(sql) {
     }
     out += c; i++;
   }
-  return out;
+  return { limpo: out, aspaAbertaEm };
 }
 
 /**
