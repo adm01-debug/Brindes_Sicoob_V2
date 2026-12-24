@@ -18,6 +18,7 @@ const CHECKERS = [
   { id: 'test-quarantine', script: 'check-test-quarantine.mjs', severity: 'media', kind: 'falha' },
   { id: 'test-layout', script: 'check-test-layout.mjs', severity: 'media', kind: 'falha' },
   { id: 'workflow-supply-chain', script: 'check-workflow-supply-chain.mjs', severity: 'alta', kind: 'falha' },
+  { id: 'workflow-alertas', script: 'check-workflow-alertas.mjs', severity: 'media', kind: 'falha' },
   { id: 'vercel-deployment-gate', script: 'check-vercel-deployment-gate.mjs', severity: 'alta', kind: 'falha' },
 ];
 
