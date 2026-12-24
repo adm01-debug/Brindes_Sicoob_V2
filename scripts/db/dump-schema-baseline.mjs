@@ -71,7 +71,7 @@ const POOLER_PREFIX = process.env.SUPABASE_POOLER_PREFIX?.trim() || "";
  * A lista e fechada aqui, e nao descoberta do banco: crescer o arquivo versionado
  * com dados novos exige decisao explicita, nao o proximo `pg_dump`.
  */
-const REFERENCE_TABLES = [
+export const REFERENCE_TABLES = [
   "sicoob_centrais",
   "sicoob_temas",
   "permissions",
@@ -79,7 +79,7 @@ const REFERENCE_TABLES = [
   "notification_templates",
   "category_icons",
 ];
-const REFERENCE_FILE = "supabase/reference_data.sql";
+export const REFERENCE_FILE = "supabase/reference_data.sql";
 
 function poolerUrl(url) {
   let parsed;
@@ -217,7 +217,7 @@ function dumpReferenceData(rawUrl) {
  * Ordena os `INSERT` de cada tabela e tira o `\restrict`/versao, como no schema.
  * O cabecalho passa a nomear o que o arquivo e e o que ele nao e.
  */
-function normalizarDadosDeReferencia(sql) {
+export function normalizarDadosDeReferencia(sql) {
   const insercoes = new Map();
   for (const line of sql.split("\n")) {
     if (RESTRICT_LINE.test(line) || VERSION_HEADER_LINE.test(line)) continue;
@@ -351,4 +351,7 @@ function main() {
   console.log(`Dados de referencia gravados em ${REFERENCE_FILE} (${REFERENCE_TABLES.length} tabelas).`);
 }
 
-main();
+// Importado por teste: so executa quando chamado como script de verdade.
+if (process.argv[1] && process.argv[1].endsWith("dump-schema-baseline.mjs")) {
+  main();
+}
