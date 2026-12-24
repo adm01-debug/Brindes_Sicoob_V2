@@ -157,7 +157,15 @@ assinaturas que as referenciem, pois são necessárias para verificar o históri
 1. As linhas marcadas ❌ são bloqueio confirmado — configurar antes de mesclar qualquer PR.
 2. As linhas "preencher" precisam que alguém com acesso ao Supabase Dashboard e às
    integrações confirme se o secret já existe (nomes diferentes?) ou se está faltando.
-3. Depois de preenchido, um script (`scripts/check-secrets-inventory.mjs`, a criar)
-   pode comparar este arquivo contra o `grep` acima e falhar o CI se aparecer uma
-   variável nova sem documentação — fecha o ciclo para isso não precisar ser
+3. O `scripts/check-secrets-inventory.mjs` (implementado, rodando em `ci.yml`) compara
+   o que as Edge Functions leem (`Deno.env.get`) com a tabela acima e falha o CI se
+   aparecer variável nova sem documentação — fecha o ciclo para isso não precisar ser
    redescoberto lendo log de CI de novo.
+
+   Estado medido na última execução: **50 lidos no código, 67 na tabela, inventário
+   consistente**. Coberto por `tests/scripts/secrets-inventory.test.ts` (3 casos).
+
+   O que ele **não** faz, e não tem como fazer sem Management API token: dizer se o
+   segredo existe de fato no ambiente das Edge Functions e no Vault. Ele compara
+   *documentação* com *código*, não *documento* com *valor* — não é uma verificação de
+   que a integração funciona em produção.
