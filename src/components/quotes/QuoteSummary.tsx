@@ -12,8 +12,8 @@ interface QuoteSummaryProps {
   discountType: 'percent' | 'amount';
   shippingCost: number;
   total: number;
-  profit?: number;
-  marginPercent?: number;
+  profit?: number | null;
+  marginPercent?: number | null;
   paymentTerms?: string;
   deliveryTime?: string;
   validUntil?: string;
@@ -29,7 +29,7 @@ function marginColor(margin: number, bar = false): string {
   return bar ? 'bg-destructive' : 'bg-destructive/10 text-destructive';
 }
 
-function Profitability({ margin, profit }: { margin: number; profit: number | undefined }) {
+function Profitability({ margin, profit }: { margin: number; profit: number | null | undefined }) {
   return <div className="mt-4 pt-3 border-t border-border/50"><div className="flex items-center justify-between mb-2">
     <div className="flex items-center gap-1.5"><span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">Rentabilidade Real</span>
       <TooltipProvider><Tooltip><TooltipTrigger asChild><Info className="h-3 w-3 text-muted-foreground cursor-help" /></TooltipTrigger>
@@ -43,8 +43,26 @@ function Profitability({ margin, profit }: { margin: number; profit: number | un
       style={{ width: `${Math.max(0, Math.min(margin, 100))}%` }} /><div className="absolute left-[20%] top-0 bottom-0 w-0.5 bg-foreground/20 z-10" /></div>
     <div className="flex justify-between text-[9px] text-muted-foreground font-medium"><span>Crítico</span><span className="text-foreground/40 font-bold">Meta 20%</span><span>Excelente</span></div>
     <div className="mt-2.5 flex items-center justify-between text-[11px]"><span className="text-muted-foreground">Lucro Bruto:</span>
-      <span className="font-bold text-foreground tabular-nums">{profit === undefined ? '' : formatCurrency(profit)}</span></div>
+      <span className="font-bold text-foreground tabular-nums">{profit == null ? '—' : formatCurrency(profit)}</span></div>
   </div>;
+}
+
+/** Margem não exibível: nem estimada, nem inventada — o motivo é dito. */
+function SemRentabilidade({ rotulo, titulo }: { rotulo: string; titulo: string }) {
+  return <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between">
+    <span className="text-[10px] font-bold uppercase text-muted-foreground tracking-wider">Rentabilidade Real</span>
+    <span className="text-[10px] font-bold text-muted-foreground" title={titulo}>{rotulo}</span>
+  </div>;
+}
+
+/**
+ * `null` é custo ausente; NaN/Infinity é erro de cálculo. São estados
+ * diferentes e o vendedor precisa saber qual dos dois está vendo.
+ */
+function RentabilidadeBloco({ margin, profit }: { margin: number | null; profit?: number | null }) {
+  if (margin === null) return <SemRentabilidade rotulo="— sem custo cadastrado" titulo="Custo do produto não cadastrado" />;
+  if (!Number.isFinite(margin)) return <SemRentabilidade rotulo="— margem indisponível" titulo="Erro no cálculo da margem" />;
+  return <Profitability margin={margin} profit={profit} />;
 }
 
 function CommercialTerms({ paymentTerms, deliveryTime, validUntil }: Pick<QuoteSummaryProps, 'paymentTerms' | 'deliveryTime' | 'validUntil'>) {
@@ -102,7 +120,9 @@ export function QuoteSummary(props: QuoteSummaryProps) {
             </span>
           </div>
 
-          {isInternal && typeof marginPercent === "number" && Number.isFinite(marginPercent) && <Profitability margin={marginPercent} profit={profit} />}
+          {isInternal && marginPercent !== undefined && (
+            <RentabilidadeBloco margin={marginPercent} profit={profit} />
+          )}
         </div>
 
         {/* Condições Rápidas */}
