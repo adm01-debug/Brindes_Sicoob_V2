@@ -490,7 +490,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 484 | SIC-132 | P2 | NAO_INICIADA | Importação assistida de distribuição |
 | 485 | SIC-133 | P2 | PRONTO | Ocorrências (avaria, falta, devolução) e atendimento ligado ao pedido |
 | 486 | SIC-136 | P2 | BLOQUEADA_EXTERNA | Reconfirmação de disponibilidade antes da expedição |
-| 487 | SIC-141 | P2 | NAO_INICIADA | Parâmetros operacionais por cooperativa |
+| 487 | SIC-141 | P2 | PRONTO | Parâmetros operacionais por cooperativa |
 | 488 | ADM-08 | P3 | PARCIAL | Auditoria Enterprise/Evidencias com dados reais; ledger imutavel nao iniciado |
 | 489 | ADM-12 | P3 | RESOLVIDO | Pagina de status de conexoes: remocao confirmada, hub cobre o assunto |
 | 490 | ADM-16 | P3 | RESOLVIDO | Metricas de templates de kit: rota e link no menu existem |

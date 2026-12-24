@@ -349,6 +349,7 @@ export const navGroups: NavGroup[] = [
           { icon: Building, label: 'Postos de Atendimento', href: '/admin/pas' },
           { icon: GitCompare, label: 'Estrutura legada', href: '/admin/estrutura-legada' },
           { icon: Users, label: 'Parceiros', href: '/admin/cooperativas' },
+          { icon: SlidersHorizontal, label: 'Parâmetros operacionais', href: '/admin/parametros-cooperativa' },
         ],
       },
       {
