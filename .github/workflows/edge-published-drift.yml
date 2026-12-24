@@ -81,3 +81,13 @@ jobs:
       # CI de PR.
       - name: CSP da raiz publicada confere com o vercel.json
         run: node scripts/verify-csp-producao.mjs
+
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - drift-check
+    if: failure() || cancelled()
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: edge-published-drift
+    secrets: inherit
