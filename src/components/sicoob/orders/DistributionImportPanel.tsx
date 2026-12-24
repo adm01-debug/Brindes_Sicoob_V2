@@ -90,7 +90,7 @@ function PreviewTable({ preview }: { preview: DistributionPreview }) {
             <tr key={`${row.line}-${row.pa_codigo}`} className={row.status === 'erro' ? 'bg-destructive/5' : undefined}>
               <td className="px-2 py-1 tabular-nums">{row.line}</td>
               <td className="px-2 py-1">{row.pa_codigo}</td>
-              <td className="px-2 py-1 truncate">{row.product_name ?? row.order_item_id.slice(0, 8)}</td>
+              <td className="px-2 py-1 truncate">{row.pa_nome ?? row.order_item_id.slice(0, 8)}</td>
               <td className="px-2 py-1 text-right tabular-nums">{row.quantity}</td>
               <td className="px-2 py-1"><PreviewRowBadge problemas={row.problemas} /></td>
             </tr>
