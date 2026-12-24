@@ -72,6 +72,18 @@ function mascarar(sql) {
   while (i < n) {
     const c = sql[i];
     const prox = sql[i + 1];
+    // dollar-quote: `'` e `--` la dentro nao sao string nem comentario, sao conteudo do bloco
+    if (c === '$') {
+      const abre = /^\$([A-Za-z_][A-Za-z0-9_]*)?\$/.exec(sql.slice(i));
+      if (abre) {
+        const delim = abre[0];
+        const fim = sql.indexOf(delim, i + delim.length);
+        const ate = fim === -1 ? n : fim + delim.length;
+        for (let k = i; k < ate; k++) out += sql[k] === '\n' ? '\n' : ' ';
+        i = ate;
+        continue;
+      }
+    }
     if (c === '-' && prox === '-') {
       while (i < n && sql[i] !== '\n') { out += ' '; i++; }
       continue;
@@ -107,6 +119,30 @@ function mascarar(sql) {
  * @param {string} sql
  * @returns {{rule: string, line: number, snippet: string}[]}
  */
+/**
+ * Texto entre a abertura em `pos` e a tag que a fecha no mesmo nivel de aninhamento.
+ * Devolve '' se o bloco nunca fecha — a regra 1 ja reporta esse caso.
+ */
+function blocoEm(sql, pos) {
+  const re = /(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$/gm;
+  re.lastIndex = pos;
+  const abre = re.exec(sql);
+  if (!abre || abre.index + abre[1].length !== pos) return '';
+  const tag = abre[2] ?? '';
+  const fila = [tag];
+  let inicio = pos + (tag ? tag.length + 2 : 2);
+  for (let m = re.exec(sql); m; m = re.exec(sql)) {
+    const t = m[2] ?? '';
+    if (fila.length && fila[fila.length - 1] === t) {
+      fila.pop();
+      if (!fila.length) return sql.slice(inicio, m.index + m[1].length);
+      continue;
+    }
+    fila.push(t);
+  }
+  return '';
+}
+
 export function analisarDialeto(nome, sql) {
   const achados = [];
   const linhas = sql.split('\n');
@@ -128,6 +164,7 @@ export function analisarDialeto(nome, sql) {
     }
     pilha.push({ tag, pos });
   }
+  const aberturas = pilha.map((x) => x.pos);
   for (const aberto of pilha) {
     const i = linhaDe(aberto.pos) - 1;
     if (!permitido(i)) {
@@ -181,15 +218,17 @@ export function analisarDialeto(nome, sql) {
   }
 
   // 6. IF sem END IF — so em blocos plpgsql
-  for (const bloco of sql.matchAll(/(^|[^A-Za-z0-9_$])\$([A-Za-z_][A-Za-z0-9_]*)?\$([\s\S]*?)\$\2\$/gm)) {
-    bloco.index = (bloco.index ?? 0) + bloco[1].length;
-    const corpo = mascarar(bloco[3]);
-    if (!/\bplpgsql\b/i.test(sql.slice(Math.max(0, (bloco.index ?? 0) - 400), bloco.index ?? 0))) continue;
+  // A regex nao serve aqui: `$old_response$ ... $old_response$` dentro de outro bloco casa como se fosse o
+  // bloco inteiro. Quem sabe onde um bloco abre e fecha e a pilha da regra 1.
+  for (const abertura of aberturas) {
+    const corpo = mascarar(blocoEm(sql, abertura));
+    if (!corpo) continue;
+    if (!/\bplpgsql\b/i.test(sql.slice(Math.max(0, abertura - 400), abertura))) continue;
     // `IF` de `END IF` nao conta como abertura; sem tirar esses primeiro a conta nunca fecha.
     const endIfs = (corpo.match(/\bEND\s+IF\b/gi) ?? []).length;
     const ifs = (corpo.replace(/\bEND\s+IF\b/gi, ' ').match(/\bIF\b/g) ?? []).length;
     if (ifs !== endIfs) {
-      const i = linhaDe(bloco.index ?? 0) - 1;
+      const i = linhaDe(abertura) - 1;
       if (!permitido(i)) {
         achados.push({ rule: 'if-sem-end-if', line: i + 1, snippet: `${ifs} IF e ${endIfs} END IF no corpo plpgsql` });
       }
