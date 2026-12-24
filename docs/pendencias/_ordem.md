@@ -456,7 +456,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 450 | SIC-011 | P2 | RESOLVIDO | Vocabulário legado de papéis em código e RLS vivos |
 | 451 | SIC-012 | P2 | PRONTO | Seed e login de teste com papéis inexistentes |
 | 452 | SIC-013 | P2 | PARCIAL | Duas fontes de verdade para papel e vínculo |
-| 453 | SIC-015 | P2 | NAO_INICIADA | Múltiplos vínculos e contexto ativo (cooperativa/PA) visível |
+| 453 | SIC-015 | P2 | PRONTO | Múltiplos vínculos e contexto ativo (cooperativa/PA) visível |
 | 454 | SIC-016 | P2 | PARCIAL | Convite institucional sem e-mail e dependente de conta criada pelo admin |
 | 455 | SIC-023 | P3 | RESOLVIDO | SIC-023 — budgetService sem updateBudget; consumo só por RPC (RESOLVIDO) |
 | 456 | SIC-025 | P3 | RESOLVIDO | SIC-025 — teto da cooperativa vale no banco e tem tela (RESOLVIDO) |
