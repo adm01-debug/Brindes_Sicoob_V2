@@ -509,7 +509,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 503 | ADM-41 | P3 | RESOLVIDO | "Alertas inteligentes" com lista fixa (e órfão) |
 | 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
-| 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
+| 506 | ADM-53 | P3 | PRONTO | Colaboração no Magic Up (comentários, link público, reações) |
 | 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
 | 508 | ADM-56 | P3 | PARCIAL | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | PARCIAL | 4 das 12 tabelas sao funcionais (scheduled_reports, rate_limits, feature_flags, analytics_events); 8 orfas aguardam decisao de arquivamento |
@@ -544,7 +544,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 538 | DOC-26 | P3 | DOC_DIVERGENTE | Inventário de funcionalidades desatualizado (arquivos inexistentes e órfãos) |
 | 539 | DOC-40 | P3 | PRONTO | Inventário de segredos: script de conferência e coluna "Configurado em" |
 | 540 | DOC-44 | P3 | RESOLVIDO | ADR 0008: soft-delete unificado |
-| 541 | DOC-45 | P3 | NAO_INICIADA | ADR 0009: migrations "expand & contract" |
+| 541 | DOC-45 | P3 | PRONTO | ADR 0009: migrations "expand & contract" |
 | 542 | DOC-46 | P3 | DOC_DIVERGENTE | Regra dos helpers RBAC não cumprida nas policies novas |
 | 543 | DOC-47 | P3 | BLOQUEADA_EXTERNA | Lacunas conhecidas na matriz RLS (admin não enxerga coleções e campanhas alheias |
 | 544 | DOC-52 | P3 | RESOLVIDO | DOC-52 — /ajuda → HelpCenterPage já existe (commit a2456fb6f); doc nunca atualizado |
