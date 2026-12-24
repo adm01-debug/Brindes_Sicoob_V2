@@ -193,14 +193,16 @@ export function analisarDialeto(nome, sql) {
   const aberturas = [];
   for (const { tag, pos } of tagsDoSql(sql)) {
     if (pilha.length && pilha[pilha.length - 1].tag === tag) {
-      pilha.pop();
-      aberturas.push(pos);
+      // a posicao que interessa e a da ABERTURA que este token fecha, nao a do fechamento
+      const aberto = pilha.pop();
+      // so o bloco de nivel superior e corpo de funcao; aninhado e string literal dentro dela
+      if (!pilha.length) aberturas.push(aberto.pos);
       continue;
     }
     pilha.push({ tag, pos });
   }
   // blocos que nunca fecharam tambem entram: a regra 6 precisa do corpo deles para contar o IF
-  aberturas.push(...pilha.map((x) => x.pos));
+  aberturas.push(...pilha.filter((_, idx) => idx === 0).map((x) => x.pos));
   for (const aberto of pilha) {
     const i = linhaDe(aberto.pos) - 1;
     if (!permitido(i)) {
