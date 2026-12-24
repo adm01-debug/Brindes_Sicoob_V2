@@ -29,6 +29,7 @@ import { QuoteSingularRequestButton } from "@/components/quotes/QuoteSingularReq
 import { QuoteCommentsSection } from "@/components/quotes/QuoteCommentsSection";
 import { QuoteAccessLogCard } from "@/components/quotes/QuoteAccessLogCard";
 import { QuoteApprovalLinkCard } from "@/components/quotes/QuoteApprovalLinkCard";
+import { QuoteSupplierProposalsCard } from "@/components/quotes/QuoteSupplierProposalsCard";
 import { QuoteVersionHistory } from "@/components/quotes/QuoteVersionHistory";
 import { QuoteApprovalNotes } from "@/components/quotes/QuoteApprovalNotes";
 import { KitPhysicalReviewBanner } from "@/components/quotes/KitPhysicalReviewBanner";
@@ -171,7 +172,7 @@ function QuoteContent({ state, quote }: { state: QuoteViewState; quote: Quote })
 }
 
 function QuoteRelatedContent({ state, quote, quoteId }: { state: QuoteViewState; quote: Quote; quoteId: string }) {
-  return <><QuoteVersionHistory quoteId={quoteId} currentQuoteId={quoteId} /><QuoteApprovalLinkCard quoteId={quoteId} clientName={quote.client_name} clientEmail={quote.client_email} /><QuoteCommentsSection quoteId={quoteId} /><QuoteAccessLogCard quoteId={quoteId} />{state.proposalData && <div className="hidden print:block print:p-0"><ProposalHtmlTemplate data={state.proposalData} /></div>}</>;
+  return <><QuoteVersionHistory quoteId={quoteId} currentQuoteId={quoteId} /><QuoteSupplierProposalsCard quoteId={quoteId} /><QuoteApprovalLinkCard quoteId={quoteId} clientName={quote.client_name} clientEmail={quote.client_email} /><QuoteCommentsSection quoteId={quoteId} /><QuoteAccessLogCard quoteId={quoteId} />{state.proposalData && <div className="hidden print:block print:p-0"><ProposalHtmlTemplate data={state.proposalData} /></div>}</>;
 }
 
 function presentationDetails(item: QuoteItem) {
