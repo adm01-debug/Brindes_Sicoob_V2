@@ -374,7 +374,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 368 | PLB-02 | P2 | PARCIAL | Horário da consulta de estoque e condição de reconfirmação |
 | 369 | PLB-11 | P2 | PARCIAL | Prazo decomposto (análise, arte, produção, transporte) e promessa de prazo |
 | 370 | PLB-14 | P2 | RESOLVIDO | PLB-14 — rota /admin/campanhas existe e tem guard de admin |
-| 371 | PLB-15 | P2 | NAO_INICIADA | Marcos de campanha e planejamento regressivo |
+| 371 | PLB-15 | P2 | PRONTO | Marcos de campanha e planejamento regressivo |
 | 372 | PLB-16 | P2 | PARCIAL | Biblioteca institucional de marcas e ativos |
 | 373 | PLB-20 | P2 | PARCIAL | Capacidade de embalagem validada no servidor |
 | 374 | PLB-21 | P2 | PARCIAL | Modelos de kit por ocasião Sicoob, público e faixa de orçamento |
@@ -427,8 +427,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 421 | PLC-57 | P2 | NAO_INICIADA | Capacidade física da embalagem do kit não validada |
 | 422 | PLC-58 | P2 | PARCIAL | Previsão de estoque do kit sem níveis de confiança (buffer fixo de 3 dias) |
 | 423 | PLC-60 | P2 | NAO_INICIADA | Cotações institucionais (2–3 propostas de fornecedores) e exceção de fornecedor  |
-| 424 | PLC-61 | P2 | NAO_INICIADA | Importação assistida da distribuição (destinos e quantidades por planilha) |
-| 425 | PLC-62 | P2 | NAO_INICIADA | Campanhas: marcos regressivos e modelos salvos por cooperativa |
+| 424 | PLC-61 | P2 | PRONTO | Importação assistida da distribuição (destinos e quantidades por planilha) |
+| 425 | PLC-62 | P2 | PRONTO | Campanhas: marcos regressivos e modelos salvos por cooperativa |
 | 426 | PLC-63 | P2 | PARCIAL | Ciclo pós-venda incompleto (cancelamento por item/destino, avaria, crédito, conc |
 | 427 | QA-04 | P2 | BLOQUEADA_EXTERNA | Suítes remotas que dependem de credenciais nunca criadas |
 | 428 | QA-05 | P2 | RESOLVIDO | no-empty-rls-policies já está ligado ao CI (security-compliance.yml) |
