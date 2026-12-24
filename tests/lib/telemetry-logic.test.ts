@@ -471,13 +471,25 @@ describe('getBucketMs', () => {
   it('cai em 6 horas para filtro desconhecido', () => expect(getBucketMs('custom')).toBe(6 * 60 * 60 * 1000));
 });
 
+/**
+ * Instante estavel no meio do bucket corrente.
+ *
+ * Os testes abaixo montam as linhas com `Date.now()`. Quando o relogio real
+ * cruzava a virada de hora (ou de bucket de 5 min) entre duas chamadas, as
+ * linhas caiam em buckets diferentes e o teste falhava de forma intermitente
+ * (`expected 2 to be 1`). Ancorar no meio do bucket deixa folga para os
+ * deslocamentos usados nos testes (aqui ate 3 h) sem depender de fake timers.
+ * Usar o inicio exato do bucket nao serve: `inicio - 1000` cai no anterior.
+ */
+const instanteNoMeioDoBucket = (bucketMs: number) => Math.floor(Date.now() / bucketMs) * bucketMs + bucketMs / 2;
+
 describe('calculateBuckets', () => {
   it('returns empty for empty rows', () => {
     expect(aggregateTimeline([], '24h')).toEqual([]);
   });
 
   it('groups same-hour entries for 24h filter', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(60 * 60 * 1000);
     const rows = [
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 1000).toISOString() },
@@ -488,7 +500,7 @@ describe('calculateBuckets', () => {
   });
 
   it('separates different-hour entries for 24h filter', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(60 * 60 * 1000);
     const rows = [
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 2 * 3600000).toISOString() },
@@ -498,7 +510,7 @@ describe('calculateBuckets', () => {
   });
 
   it('uses 5-minute buckets for 1h filter', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(5 * 60 * 1000);
     const rows = [
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 6 * 60000).toISOString() },
@@ -508,7 +520,7 @@ describe('calculateBuckets', () => {
   });
 
   it('counts severity types correctly', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(60 * 60 * 1000);
     const rows = [
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 10000, severity: 'very_slow', created_at: new Date(now - 100).toISOString() },
@@ -521,7 +533,7 @@ describe('calculateBuckets', () => {
   });
 
   it('calculates maxMs correctly per bucket', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(60 * 60 * 1000);
     const rows = [
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 15000, severity: 'very_slow', created_at: new Date(now - 100).toISOString() },
@@ -531,7 +543,7 @@ describe('calculateBuckets', () => {
   });
 
   it('calculates totalMs correctly per bucket', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(60 * 60 * 1000);
     const rows = [
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 5000, severity: 'slow', created_at: new Date(now - 100).toISOString() },
@@ -541,7 +553,7 @@ describe('calculateBuckets', () => {
   });
 
   it('sorts buckets by time ascending', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(5 * 60 * 1000);
     const rows = [
       { table_name: 'a', rpc_name: null, duration_ms: 3000, severity: 'slow', created_at: new Date(now).toISOString() },
       { table_name: 'b', rpc_name: null, duration_ms: 4000, severity: 'slow', created_at: new Date(now - 3 * 3600000).toISOString() },
@@ -551,7 +563,7 @@ describe('calculateBuckets', () => {
   });
 
   it('handles 500 rows', () => {
-    const now = Date.now();
+    const now = instanteNoMeioDoBucket(60 * 60 * 1000);
     const rows = Array.from({ length: 500 }, (_, i) => ({
       table_name: 'products', rpc_name: null, duration_ms: 4000 + i,
       severity: i % 3 === 0 ? 'slow' : i % 3 === 1 ? 'very_slow' : 'error',
