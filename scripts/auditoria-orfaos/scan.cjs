@@ -153,7 +153,22 @@ function run(entries) {
   }
 }
 
-const ENTRIES = [path.join(SRC, 'main.tsx')]
+// Apelidos do vite.config.ts que apontam um pacote para um arquivo de src/
+// (ex.: 'trim-canvas' -> src/lib/vendor/trim-canvas.ts) são importados por
+// dependências em node_modules, não por src/: entram como entrada.
+function viteAliasEntries() {
+  const cfg = path.join(REPO, 'vite.config.ts')
+  if (!fs.existsSync(cfg)) return []
+  const rx = /['"]([^'"@][^'"]*)['"]\s*:\s*path\.resolve\(\s*__dirname\s*,\s*['"](\.\/src\/[^'"]+)['"]\s*\)/g
+  const out = []
+  for (const m of fs.readFileSync(cfg, 'utf8').matchAll(rx)) {
+    const target = path.join(REPO, m[2])
+    if (fileSet.has(target)) out.push(target)
+  }
+  return out
+}
+
+const ENTRIES = [path.join(SRC, 'main.tsx'), ...viteAliasEntries()]
 run(ENTRIES)
 const prodUsed = new Set(used)
 const prodReached = new Set(reached.keys())
