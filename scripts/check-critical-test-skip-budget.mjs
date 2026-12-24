@@ -54,9 +54,15 @@ export const BASELINE_BY_FILE = {
   //     e saíram da contagem; o que sobrou é só o que depende de sessão.
   // 03: o cenário do Bitrix 502 saiu com a edge `bitrix-sync` (PLC-42, 21/12/2026);
   //     sobrou o do bridge de CRM offline, que depende de sessão.
+  // 05 (24/12/2026, QA-13): os três cenários de admin fora do ar foram destravados.
+  //     A UX de degradação já existia (toast do painel de diagnóstico e
+  //     superfície de erro dos painéis de conexão); o que estava errado era o
+  //     caminho — `/admin/diagnostico` e `/admin` não existem como rota. Foram
+  //     apontados para `/admin/seguranca/chaves`, `/admin/conexoes` e
+  //     `/admin/sicoob`, e a asserção passou a usar `errorSurface`, que cobre
+  //     banner, toast e `role="alert"`. Zero skips no arquivo.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 1,
-  "e2e/flows/p0/05-admin-down.spec.ts": 3,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
 };
