@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "399ea0a156100dd6ed8266be0e74957287ffd322",
+  "sha": "3af7c48a4da51b3f5a855955a989e1adc333d378",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-25 18:06 UTC",
+  "generated_at": "2026-12-25 22:45 UTC",
   "files_total": 6180,
   "code_files": 4614,
   "code_lines": 669541
@@ -311545,10 +311545,20 @@
   }
  },
  "git": {
-  "sha": "399ea0a156100dd6ed8266be0e74957287ffd322",
+  "sha": "3af7c48a4da51b3f5a855955a989e1adc333d378",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3af7c48",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)",
+    "files": [
+     "docs/pendencias/ADM-25-n8n-credenciais-de-api-configur-veis-sem-consumi.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "399ea0a",
     "date": "2026-12-25",
@@ -311996,21 +312006,12 @@
      "docs/RUNBOOKS/MIGRATIONS.md",
      "docs/RUNBOOKS/RLS_INCIDENT.md"
     ]
-   },
-   {
-    "sha": "11e247d",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)",
-    "files": [
-     "tests/migrations/plc35-alertas-operacionais.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    5
+    6
    ],
    [
     "docs/auditoria-design/PLANO-150.md",
@@ -312057,6 +312058,10 @@
     2
    ],
    [
+    "docs/pendencias/ADM-25-n8n-credenciais-de-api-configur-veis-sem-consumi.md",
+    1
+   ],
+   [
     "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md",
     1
    ],
@@ -312082,10 +312087,6 @@
    ],
    [
     "src/lib/telemetry/webVitals.ts",
-    1
-   ],
-   [
-    "vercel.json",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "399ea0a156100dd6ed8266be0e74957287ffd322",
+  "commit": "3af7c48a4da51b3f5a855955a989e1adc333d378",
   "branch": "main",
-  "data_commit": "2026-12-25T13:47:32-03:00",
+  "data_commit": "2026-12-25T17:37:01Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3af7c48",
+    "data": "2026-12-25",
+    "assunto": "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)"
+   },
    {
     "sha": "399ea0a",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "f32809f",
     "data": "2026-12-23",
     "assunto": "docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)"
-   },
-   {
-    "sha": "1fef76e",
-    "data": "2026-12-23",
-    "assunto": "chore(inventario): renova contrato da Data API [auto] (#1215)"
    }
   ],
-  "arquivos_mudados_7d": 540,
+  "arquivos_mudados_7d": 541,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
