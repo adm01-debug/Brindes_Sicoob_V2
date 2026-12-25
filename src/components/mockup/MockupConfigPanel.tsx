@@ -72,6 +72,8 @@ interface MockupConfigPanelProps {
   onLogoRemove?: (areaId: string) => void;
   /** Real product locations from DB — if provided, locks areas to these */
   productLocations: { code: string; name: string; order: number }[] | null;
+  /** Id do mockup ja persistido em generated_mockups: vincula a arte anexada ao mockup. */
+  mockupId?: string | null;
   /** Logo color analysis */
   logoColorAnalysis?: {
     colors: DetectedColor[];
@@ -104,7 +106,7 @@ function LoadingState() {
   return <div className="flex items-center justify-center py-8"><div className="text-center"><Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-2" /><p className="text-sm text-muted-foreground">Carregando dados...</p></div></div>;
 }
 
-function ArtFilesSection() {
+function ArtFilesSection({ mockupId }: { mockupId?: string | null }) {
   const { user } = useAuth();
   const [attachments, setAttachments] = useState<ArtFileAttachment[]>([]);
   if (!user?.id) return null;
@@ -115,7 +117,7 @@ function ArtFilesSection() {
       isCompleted={attachments.length > 0}
       summary={attachments.length > 0 ? `${attachments.length} arquivo(s)` : undefined}
     >
-      <ArtFileUpload userId={user.id} attachments={attachments} onAttachmentsChange={setAttachments} />
+      <ArtFileUpload userId={user.id} mockupId={mockupId ?? undefined} attachments={attachments} onAttachmentsChange={setAttachments} />
     </MobileCollapsibleSection>
   );
 }
@@ -127,7 +129,7 @@ function ConfigSections(props: MockupConfigPanelProps) {
     <TechniqueSection {...props} />
     <AreasSection {...props} />
     <LogoAnalysisSection analysis={props.logoColorAnalysis} />
-    <ArtFilesSection />
+    <ArtFilesSection mockupId={props.mockupId} />
     <div className="flex gap-2 pt-4"><Tooltip><TooltipTrigger asChild><Button variant="outline" onClick={props.onReset} aria-label="Limpar formulário"><RefreshCw className="h-4 w-4" /></Button></TooltipTrigger><TooltipContent>Limpar formulário</TooltipContent></Tooltip></div>
   </>;
 }
