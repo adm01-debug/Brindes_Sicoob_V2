@@ -363,7 +363,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 357 | PLA-T085 | P2 | NAO_INICIADA | Avarias, devoluções e cancelamentos |
 | 358 | PLA-T086 | P2 | PARCIAL | Campanha e cronograma regressivo |
 | 359 | PLA-T089 | P3 | RESOLVIDO | Views de auditoria ligadas a painel autorizado e SLOs de performance medidos (#740/#749) |
-| 360 | PLA-T090 | P2 | NAO_INICIADA | Homologar fechamento de campanha distribuída |
+| 360 | PLA-T090 | P2 | PRONTO | Homologar fechamento de campanha distribuída |
 | 361 | PLA-T091 | P2 | BLOQUEADA_EXTERNA | Pesquisa com compradores e marketing |
 | 362 | PLA-T092 | P2 | PARCIAL | Experiência de loja e identidade visual |
 | 363 | PLA-T093 | P2 | PARCIAL | Acessibilidade e dispositivos |
