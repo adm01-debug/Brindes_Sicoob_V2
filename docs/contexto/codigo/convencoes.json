@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)",
    "fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)",
    "fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)",
    "fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)",
-   "fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)",
-   "chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)"
+   "fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

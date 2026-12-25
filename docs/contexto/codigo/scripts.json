@@ -93,7 +93,7 @@
   {
    "arquivo": "scripts/auditoria-orfaos/scan.cjs",
    "descricao": "Scanner de órfãos em src/: grafo de imports a partir das entradas reais. uso: node scan.cjs <repo> <saida.json>",
-   "linhas": 220,
+   "linhas": 235,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

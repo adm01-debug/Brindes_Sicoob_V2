@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8f6ec92f935a65a17c4cd329b22890eef9a08eb6` (2026-12-24T21:24:28Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04d6cdf4977c214f708e43f88c3f3cb0fb6c0e31` (2026-12-24T22:59:12Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6237 |
 | arquivos_codigo | 3864 |
-| linhas_codigo | 594433 |
+| linhas_codigo | 594448 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -541,8 +541,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45084 nós · 76709 arestas · 3125 comunidades · grafo do commit `8f6ec92f`
-- comunidades maiores: ref_components (770), ref_integrations (602), schema-baseline.sql (496), ref_lib (493), ref_hooks (432), lucide-react (413), react (384), structured-logger.ts (293), react-router-dom (284), ref_node_fs (278), ref_pages (243), ref_node_assert (194)
+- 45085 nós · 76710 arestas · 3124 comunidades · grafo do commit `04d6cdf4`
+- comunidades maiores: schema-baseline.sql (496), ref_components (473), ref_lib (427), react (394), ref_hooks (370), structured-logger.ts (308), ref_node_fs (298), react-router-dom (239), ref_pages (228), ref_integrations (214), ref_node_assert (201), ref_npm_supabase (198)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -550,7 +550,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
 - scripts/db/apply-sicoob-migrations.mjs (31)
 - scripts/automation.config.json (24)
-- docs/pendencias/_ordem.md (16)
+- docs/pendencias/_ordem.md (15)
 - package.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/pages/QuoteViewPage.tsx (11)
@@ -794,6 +794,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-24 `04d6cdf` fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)
 - 2026-12-24 `8f6ec92` fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)
 - 2026-12-24 `bffd543` fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)
 - 2026-12-24 `b1ce8ba` fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)
@@ -808,7 +809,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `d258f98` docs(pla-t012): gates honestos ja estao implementados (#1223)
 - 2026-12-23 `68eac0b` docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)
 - 2026-12-23 `a885afd` feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)
-- 2026-12-23 `03d178e` fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f6ec92f935a65a17c4cd329b22890eef9a08eb6",
+  "commit": "04d6cdf4977c214f708e43f88c3f3cb0fb6c0e31",
   "branch": "main",
-  "data_commit": "2026-12-24T21:24:28Z",
+  "data_commit": "2026-12-24T22:59:12Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "04d6cdf",
+    "data": "2026-12-24",
+    "assunto": "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)"
+   },
    {
     "sha": "8f6ec92",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "a4f8e34",
     "data": "2026-12-23",
     "assunto": "docs(qa02): indice reflete o estado real da frente de testes (#1205)"
-   },
-   {
-    "sha": "56c1071",
-    "data": "2026-12-23",
-    "assunto": "fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)"
    }
   ],
-  "arquivos_mudados_7d": 482,
+  "arquivos_mudados_7d": 484,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6237,
   "arquivos_codigo": 3864,
-  "linhas_codigo": 594433,
+  "linhas_codigo": 594448,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -500,7 +500,7 @@
   },
   "scripts/auditoria-orfaos": {
    "arquivos": 3,
-   "linhas": 281
+   "linhas": 296
   },
   "scripts/autofix": {
    "arquivos": 3,

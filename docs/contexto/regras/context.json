@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f6ec92f935a65a17c4cd329b22890eef9a08eb6",
+  "sha": "04d6cdf4977c214f708e43f88c3f3cb0fb6c0e31",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-24 22:38 UTC",
+  "generated_at": "2026-12-24 23:56 UTC",
   "files_total": 6240,
   "code_files": 4680,
-  "code_lines": 678736
+  "code_lines": 678751
  },
  "version": "1.3.2",
- "facts_hash": "fefe64b8dc376457",
+ "facts_hash": "51902f059257dfba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -75811,7 +75811,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48083,
+   "lines": 48098,
    "tables": [
     "a",
     "admin_audit_log",
@@ -220590,7 +220590,7 @@
   },
   "scripts/auditoria-orfaos/scan.cjs": {
    "path": "scripts/auditoria-orfaos/scan.cjs",
-   "lines": 220,
+   "lines": 235,
    "doc": "Scanner de órfãos em src/: grafo de imports a partir das entradas reais. uso: node scan.cjs <repo> <saida.json>",
    "side_effects": [
     ".add('default'"
@@ -312196,10 +312196,20 @@
   }
  },
  "git": {
-  "sha": "8f6ec92f935a65a17c4cd329b22890eef9a08eb6",
+  "sha": "04d6cdf4977c214f708e43f88c3f3cb0fb6c0e31",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "04d6cdf",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)",
+    "files": [
+     "scripts/auditoria-orfaos/README.md",
+     "scripts/auditoria-orfaos/scan.cjs"
+    ]
+   },
    {
     "sha": "8f6ec92",
     "date": "2026-12-24",
@@ -312552,33 +312562,16 @@
     "files": [
      "e2e/flows/p0/_mocks.ts"
     ]
-   },
-   {
-    "sha": "d389a5f",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(qa-02): testes passam a importar a lógica real e corrige filtro de estoque vazio (#1200)",
-    "files": [
-     "src/hooks/useVariantStock.ts",
-     "tests/components/intelligence/commercial-intelligence.test.ts",
-     "tests/components/pages/PageUtilities.test.ts",
-     "tests/hooks/useDiscountApproval.test.ts",
-     "tests/hooks/useProducts.test.ts",
-     "tests/lib/telemetry-logic.test.ts",
-     "tests/pages/QuoteBuilder.test.ts",
-     "tests/stock-module.test.tsx",
-     "tests/stock-performance.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "tests/lib/telemetry-logic.test.ts",
+    "docs/pendencias/_ordem.md",
     4
    ],
    [
-    "docs/pendencias/_ordem.md",
-    4
+    "tests/lib/telemetry-logic.test.ts",
+    3
    ],
    [
     "docs/auditoria-design/PLANO-150.md",
@@ -312633,6 +312626,14 @@
     2
    ],
    [
+    "scripts/auditoria-orfaos/README.md",
+    1
+   ],
+   [
+    "scripts/auditoria-orfaos/scan.cjs",
+    1
+   ],
+   [
     "supabase/functions/_shared/audit-log.ts",
     1
    ],
@@ -312642,14 +312643,6 @@
    ],
    [
     "supabase/functions/_shared/client-ip.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/public-endpoint-guard.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/rate-limiter.ts",
     1
    ]
   ]
