@@ -241,7 +241,7 @@ export function useProductRegistration() {
   }, [createProductRecord, createImageRecord, logAction]);
 
   // Delegate import logic
-  const { importProgress, importProducts, validateImportRow, generateTemplate } = useProductImport(referenceData, createProduct);
+  const { importProgress, importProducts, validateImportRow, generateTemplate } = useProductImport(referenceData);
 
   return {
     isSubmitting, importProgress, referenceData,

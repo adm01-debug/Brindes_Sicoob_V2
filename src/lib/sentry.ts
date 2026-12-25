@@ -8,6 +8,13 @@
  * Erros disparados antes do load são bufferizados e dispensados no flush.
  */
 import type * as SentryNS from '@sentry/react';
+import {
+  assinaturaDoEvento,
+  criarTetoPorSessao,
+  limparEvento,
+  limparSpanLegado,
+  limparTrilha,
+} from './sentryPrivacidade';
 
 type SentryModule = typeof SentryNS;
 
@@ -20,7 +27,7 @@ interface BufferedError {
   context?: Record<string, unknown>;
 }
 const ERROR_BUFFER: BufferedError[] = [];
-let bufferedUser: { id: string; email?: string } | null | undefined = undefined;
+let bufferedUser: { id: string } | null | undefined = undefined;
 const BUFFER_MAX = 50;
 
 function shouldLoadSentry(): boolean {
@@ -39,23 +46,31 @@ async function loadSentry(): Promise<SentryModule | null> {
       sentryRef = mod;
 
       const dsn = import.meta.env.VITE_SENTRY_DSN as string;
+      const cabeNoTeto = criarTetoPorSessao();
       mod.init({
         dsn,
         environment: import.meta.env.MODE,
         tracesSampleRate: import.meta.env.PROD ? 0.1 : 0,
         replaysSessionSampleRate: 0,
-        replaysOnErrorSampleRate: import.meta.env.PROD ? 0.1 : 0,
-        integrations: [
-          mod.browserTracingIntegration(),
-          mod.replayIntegration({ maskAllText: true, blockAllMedia: true }),
-        ],
+        replaysOnErrorSampleRate: 0,
+        // Nenhuma informação de pessoa sai do sistema: sem gravação de tela e
+        // tudo o que é enviado passa pela máscara.
+        sendDefaultPii: false,
+        integrations: [mod.browserTracingIntegration()],
+        beforeBreadcrumb: (breadcrumb) => limparTrilha(breadcrumb),
         beforeSend(event) {
-          if (event.request?.headers) {
-            delete (event.request.headers as Record<string, unknown>).authorization;
-            delete (event.request.headers as Record<string, unknown>).cookie;
-          }
-          return event;
+          const limpo = limparEvento(event);
+          return cabeNoTeto(assinaturaDoEvento(limpo)) ? limpo : null;
         },
+        // No SDK 8 o desempenho viaja num evento de transação, que não passa
+        // pelo `beforeSend`.
+        beforeSendTransaction(event) {
+          if (event.contexts?.trace) limparSpanLegado(event.contexts.trace);
+          for (const span of event.spans ?? []) limparSpanLegado(span);
+          return limparEvento(event);
+        },
+        beforeSendSpan: (span) => limparSpanLegado(span),
+        denyUrls: [/^chrome-extension:\/\//, /^moz-extension:\/\//, /^safari(-web)?-extension:\/\//],
       });
       initialized = true;
 
@@ -114,10 +129,12 @@ export function captureException(error: Error, context?: Record<string, unknown>
 
 export function setSentryUser(user: { id: string; email?: string } | null): void {
   if (!shouldLoadSentry()) return;
+  // Só o id vai para o Sentry.
+  const soId = user && { id: user.id };
   if (sentryRef && initialized) {
-    sentryRef.setUser(user);
+    sentryRef.setUser(soId);
   } else {
-    bufferedUser = user;
+    bufferedUser = soId;
     void loadSentry();
   }
 }
