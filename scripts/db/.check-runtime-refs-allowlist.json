@@ -13,6 +13,7 @@
         "crm_deals": "tabela criada na migration 20261221120000 (PLC-42, CRM nativo substitui o Bitrix24), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "seller_crm_map": "renomeada de seller_bitrix_map na migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Usada por src/hooks/useSellerCrmMap.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+<<<<<<< HEAD
         "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "apply_crm_deal_event": "tabela/view criado em 20261231190000_edg13_recebimento_de_eventos_de_crm.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache.",
         "atribuir_pa_ao_vendedor": "tabela/view criado em 20261225140000_sic014_carteira_do_vendedor.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache.",
@@ -73,5 +74,8 @@
         "sicoob_central_panel": "RPC criado em 20261231220000_sic002_papel_e_escopo_da_central.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache.",
         "sicoob_grant_central_member": "RPC criado em 20261231220000_sic002_papel_e_escopo_da_central.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache.",
         "sicoob_revoke_central_member": "RPC criado em 20261231220000_sic002_papel_e_escopo_da_central.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache."
+=======
+        "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
+>>>>>>> origin/main
     }
 }
