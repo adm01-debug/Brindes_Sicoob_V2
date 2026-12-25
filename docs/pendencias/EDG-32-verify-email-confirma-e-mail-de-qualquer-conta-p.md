@@ -34,7 +34,7 @@ despublicar e remover; a confirmação nativa do Supabase Auth já cobre o caso.
 
 ## Estado final
 
-- PARCIAL (02/12/2026). A brecha de seguranca que esta ficha descrevia **nao
+- PARCIAL (02/12/2026, reconferido em 23/12). A brecha de seguranca que esta ficha descrevia **nao
   existe mais no codigo**: `supabase/functions/verify-email/index.ts` tem 27
   linhas e todo metodo que nao e `OPTIONS` responde `410 endpoint_desativado`.
   Nao ha `auth.admin.getUserById` nem `email_confirm` no arquivo. Ninguem ativa
@@ -65,3 +65,17 @@ despublicar e remover; a confirmação nativa do Supabase Auth já cobre o caso.
   publicada sem ninguem notar.
 - Falta: o despacho com `DESPUBLICAR` e `simular=n`. E mudanca de perimetro de
   producao e fica com o dono.
+
+## Revisao de 23/12
+
+Uma correcao anterior desta sessao marcou a ficha como PRONTO por engano. **Revertido para
+PARCIAL**, com a distincao que a ficha ja fazia:
+
+- **Brecha de seguranca: FECHADA.** `supabase/functions/verify-email/index.ts` responde
+  `410 endpoint_desativado` a qualquer metodo diferente de `OPTIONS`; a medicao de 02/12
+  invocou a versao em producao com UUID zerado e recebeu 410 — a versao servindo e a inerte.
+- **Endpoint morto: AINDA PUBLICADO.** Ocupa uma das vagas de edge function, e o projeto esta
+  no teto (`402 function.max_count`). Despublicar libera vaga; nao corrige brecha.
+
+Falta apenas o disparo do workflow `despublicar-funcoes-inertes.yml` com `simular=n`. E mudanca
+de perimetro de producao — fica com o dono, como a ficha ja registrava.
