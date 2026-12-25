@@ -204,9 +204,9 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 198 | ADM-57 | P2 | RESOLVIDO | ADM-57 — dashboard pessoal já tem entrada 'Meu painel' no menu |
 | 199 | DB-03 | P2 | PRONTO | 35 migrations ativas sem ledger cujo efeito não existe no banco |
 | 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
-| 201 | DB-06 | P2 | ORFA | Busca visual por imagem chama RPC com assinatura inexistente |
+| 201 | DB-06 | P2 | PRONTO | Busca visual por imagem chama RPC com assinatura inexistente |
 | 202 | DB-07 | P2 | PRONTO | Previsão de estoque futuro (reposição) |
-| 203 | DB-09 | P2 | ORFA | Trilha de auditoria de ações do orçamento não ligada |
+| 203 | DB-09 | P2 | PRONTO | Trilha de auditoria de ações do orçamento não ligada |
 | 204 | DB-10 | P2 | PARCIAL | Numeração anual de orçamento à prova de concorrência |
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
 | 206 | DB-15 | P2 | PRONTO | Política unificada de soft-delete (lixeira) para entidades de negócio |
@@ -448,11 +448,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 442 | QA-49 | P2 | PRONTO | Gates de qualidade prontos que nunca rodam contra o código real |
 | 443 | QA-54 | P2 | ORFA | Runner self-hosted abandonado, mas ainda registrado no repositório |
 | 444 | QA-58 | P2 | PRONTO | Ruleset com bypass do Lovable e configurações do repositório pendentes |
-| 445 | QA-63 | P2 | ORFA | Gates de observabilidade documentados que não existem ou não rodam |
+| 445 | QA-63 | P2 | PRONTO | Gates de observabilidade documentados que não existem ou não rodam |
 | 446 | QA-64 | P2 | PRONTO | Alertas operacionais de banco e deploy (Etapa 48) |
 | 447 | SIC-001 | P3 | RESOLVIDO | SIC-001 — Centrais/Singulares/PAs têm rota, sidebar e CRUD próprios |
 | 448 | SIC-002 | P2 | PRONTO | Papel e escopo da Central (visão consolidada das Singulares) |
-| 449 | SIC-005 | P2 | ORFA | Tema e identidade por Central/Singular cadastrados mas nunca aplicados |
+| 449 | SIC-005 | P2 | PRONTO | Tema e identidade por Central/Singular cadastrados mas nunca aplicados |
 | 450 | SIC-011 | P2 | RESOLVIDO | Vocabulário legado de papéis em código e RLS vivos |
 | 451 | SIC-012 | P2 | PRONTO | Seed e login de teste com papéis inexistentes |
 | 452 | SIC-013 | P2 | PARCIAL | Duas fontes de verdade para papel e vínculo |
@@ -576,7 +576,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 570 | FE-032 | P3 | ORFA | Componentes de produto planejados e não ligados |
 | 571 | FE-043 | P3 | RESOLVIDO | Componentes de busca deixaram de ser orfaos: ganharam a pagina /busca-avancada |
 | 572 | FE-051 | P3 | RESOLVIDO | Mini-carrinho com cupom real, checkout redirecionado para fluxo de orcamento B2B |
-| 573 | FE-062 | P3 | ORFA | Componentes de favoritos e coleções não ligados |
+| 573 | FE-062 | P3 | PRONTO | Componentes de favoritos e coleções não ligados |
 | 574 | FE-083 | P3 | ORFA | Componentes de orçamento de versões anteriores sem uso |
 | 575 | FE-085 | P3 | PRONTO | "Editar" item no resumo do construtor sem ação |
 | 576 | FE-091 | P3 | RESOLVIDO | Botao 'Aplicar' do filtro de pedidos agora fecha o popover |
@@ -650,7 +650,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 644 | PLC-65 | P3 | PARCIAL | Dados de catálogo incompletos no mapeamento (campos fiscais e materiais) |
 | 645 | QA-07 | P3 | RESOLVIDO | Gate strict ref-warning: setup registrado e job de CI ligado |
 | 646 | QA-19 | P3 | EM_REVISAO | Regressão E2E sem `continue-on-error` e sem `--pass-with-no-tests` — shard vazio falha (PR #1185) |
-| 647 | QA-21 | P3 | ORFA | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
+| 647 | QA-21 | P3 | PRONTO | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
 | 650 | QA-27 | P3 | ORFA | Teste de carga não operacional |
@@ -671,7 +671,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 665 | QA-60 | P3 | PARCIAL | Environments órfãos ou sem proteção e secret duplicado |
 | 666 | SIC-003 | P3 | RESOLVIDO | SIC-003 — Rotas /admin/singulares, /admin/pas e /admin/cooperativas levam à tela certa |
 | 667 | SIC-004 | P3 | PARCIAL | Caminho hierárquico incompleto |
-| 668 | SIC-006 | P3 | ORFA | Tabelas de hierarquia duplicadas sem decisão |
+| 668 | SIC-006 | P3 | PRONTO | Tabelas de hierarquia duplicadas sem decisão |
 | 669 | SIC-007 | P3 | PARCIAL | Modelo duplo de tenant (organizations × cooperativas) e onboarding manual por SQ |
 | 670 | SIC-014 | P3 | PRONTO | Carteira do vendedor sem entidade |
 | 671 | SIC-032 | P3 | PRONTO | Loja com identidade Sicoob só em demonstração |

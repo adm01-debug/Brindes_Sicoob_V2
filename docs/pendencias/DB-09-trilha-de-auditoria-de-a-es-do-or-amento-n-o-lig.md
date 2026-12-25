@@ -48,3 +48,7 @@ roda na edge `quote-approval` sem sessão (`auth.uid()` nulo), e `log_quote_acti
   `src/components/quotes/QuoteAccessLogCard.tsx`, montado na página do orçamento. Dados em
   `src/hooks/useQuoteAccessLog.ts`. Coberto por `tests/hooks/quote/useQuoteAccessLog.test.ts` e
   `tests/hooks/quote/QuoteAccessLogCard.test.tsx`.
+
+## Revisao de 23/12/2026
+
+- **PRONTO.** Conferido no codigo; nada a fazer.
