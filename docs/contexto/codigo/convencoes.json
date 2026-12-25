@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(design): restaurar contraste do texto secundário no tema escuro (#1251)",
    "fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)",
    "chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)",
    "feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)",
-   "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)",
-   "fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)"
+   "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

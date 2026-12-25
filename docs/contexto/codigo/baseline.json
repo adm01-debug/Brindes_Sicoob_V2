@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e0f26bcf27bbf5612a5f89e689210dda135c4306",
+  "commit": "a2432e87edeb3a42643e6619aada0f0505e8a8ea",
   "branch": "main",
-  "data_commit": "2026-12-25T06:01:33Z",
+  "data_commit": "2026-12-25T06:50:26Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a2432e8",
+    "data": "2026-12-25",
+    "assunto": "fix(design): restaurar contraste do texto secundário no tema escuro (#1251)"
+   },
    {
     "sha": "e0f26bc",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "dce63e0",
     "data": "2026-12-23",
     "assunto": "docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)"
-   },
-   {
-    "sha": "cd95266",
-    "data": "2026-12-23",
-    "assunto": "docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)"
    }
   ],
   "arquivos_mudados_7d": 536,
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 6
    },
    {

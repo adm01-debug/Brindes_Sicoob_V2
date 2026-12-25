@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e0f26bcf27bbf5612a5f89e689210dda135c4306",
+  "sha": "a2432e87edeb3a42643e6619aada0f0505e8a8ea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-25 06:39 UTC",
+  "generated_at": "2026-12-25 07:00 UTC",
   "files_total": 6171,
   "code_files": 4611,
   "code_lines": 668828
@@ -311233,10 +311233,20 @@
   }
  },
  "git": {
-  "sha": "e0f26bcf27bbf5612a5f89e689210dda135c4306",
+  "sha": "a2432e87edeb3a42643e6619aada0f0505e8a8ea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a2432e8",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(design): restaurar contraste do texto secundário no tema escuro (#1251)",
+    "files": [
+     "docs/auditoria-design/PLANO-150.md",
+     "src/index.css"
+    ]
+   },
    {
     "sha": "e0f26bc",
     "date": "2026-12-25",
@@ -311673,18 +311683,6 @@
      "src/pages/admin/telemetry/useTelemetryData.ts",
      "tests/lib/telemetry-logic.test.ts"
     ]
-   },
-   {
-    "sha": "8c1f87b",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(design): auditoria de refinamento e plano de 150 etapas (#1207)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
@@ -311745,6 +311743,10 @@
     2
    ],
    [
+    "src/index.css",
+    1
+   ],
+   [
     "src/pages/sicoob/orders/OrdersPage.tsx",
     1
    ],
@@ -311762,10 +311764,6 @@
    ],
    [
     "src/components/admin/personalization/usePersonalizationData.ts",
-    1
-   ],
-   [
-    "src/components/admin/products/BulkImportDialog.tsx",
     1
    ]
   ]
