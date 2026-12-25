@@ -1332,7 +1332,6 @@
     "src/hooks/useExternalCategoriesQuery.ts",
     "src/hooks/useExternalSimulator.ts",
     "src/hooks/useProductSupplierSources.ts",
-    "src/hooks/useProdutoRamoAtividade.ts",
     "src/hooks/useTechniquePricing.ts",
     "src/hooks/useTechniquePricingOptions.ts",
     "src/lib/external-db-prewarm.ts",

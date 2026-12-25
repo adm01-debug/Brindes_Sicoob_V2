@@ -6,19 +6,19 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1067)",
-   "src/pages (180)",
+   "src/components (1008)",
+   "src/pages (179)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (329)",
-   "src/components (70)",
+   "src/hooks (324)",
+   "src/components (62)",
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (201)",
+   "src/lib (200)",
    "src/services (41)",
-   "src/utils (34)"
+   "src/utils (33)"
   ],
   "testes": [
    "tests/ (1049)",
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (49%)",
+  "servicos": "camelCase (48%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
- "barrels_index": 30,
+ "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1260)"
+  ".tsx (1200)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)",
    "feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)",
    "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)",
    "fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)",
-   "fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)",
-   "fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)"
+   "fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

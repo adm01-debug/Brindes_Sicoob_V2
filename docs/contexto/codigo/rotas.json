@@ -486,7 +486,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 293
+   "arquivos_puxados": 292
   },
   {
    "protegida": false,
@@ -15537,7 +15537,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/navigation/DynamicBreadcrumbs.tsx",
+   "definido_em": "src/components/mobile/SmartMobileNav.tsx",
    "resolve_para": "src/pages/Index.tsx"
   },
   {

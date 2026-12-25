@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 292,
+ "total": 289,
  "por_camada": {
   "contexts": 1,
   "data": 3,
-  "integrations": 3,
-  "lib": 201,
+  "integrations": 2,
+  "lib": 200,
   "python": 3,
   "services": 41,
   "stores": 6,
-  "utils": 34
+  "utils": 33
  },
  "arquivos": [
   {
@@ -368,29 +368,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/integrations/lovable/index.ts",
-   "camada": "integrations",
-   "exports": [
-    "lovable"
-   ],
-   "export_default": null,
-   "linhas": 39,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "@lovable.dev/cloud-auth-js"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": false
-  },
-  {
    "arquivo": "src/integrations/supabase/client.ts",
    "camada": "integrations",
    "exports": [
@@ -414,7 +391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 476,
+   "usado_por": 468,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -459,7 +436,6 @@
     "hooks/stock",
     "hooks/tecnicas",
     "hooks/voice",
-    "integrations/lovable",
     "lib",
     "lib/access",
     "lib/auth",
@@ -1688,7 +1664,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/admin",
     "components/debug",
@@ -1697,8 +1673,7 @@
     "hooks",
     "lib",
     "lib/external-db",
-    "pages",
-    "utils"
+    "pages"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -1805,30 +1780,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/lib/export-collection-pdf.ts",
-   "camada": "lib",
-   "exports": [
-    "exportCollectionPDF"
-   ],
-   "export_default": null,
-   "linhas": 106,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "jspdf",
-    "jspdf-autotable"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/lib/external-db-prewarm.ts",
    "camada": "lib",
    "exports": [
@@ -1877,9 +1828,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "components/admin",
     "lib/external-db"
    ],
    "coberto_por_testes": 0,
@@ -2144,7 +2094,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 67,
+   "usado_por": 63,
    "usado_por_modulos": [
     "components/admin",
     "components/expert",
@@ -2480,7 +2430,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/pricing",
     "components/products",
@@ -2597,7 +2547,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 57,
+   "usado_por": 56,
    "usado_por_modulos": [
     "components/admin",
     "components/bi",
@@ -3139,7 +3089,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 81,
+   "usado_por": 80,
    "usado_por_modulos": [
     "components/admin",
     "components/compare",
@@ -3417,11 +3367,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/common",
     "components/layout",
-    "components/navigation",
     "lib/navigation"
    ],
    "coberto_por_testes": 1,
@@ -3800,10 +3749,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/admin",
-    "components/products",
     "components/simulator",
     "hooks",
     "hooks/simulator",
@@ -4622,7 +4570,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/quotes",
     "hooks",
@@ -5121,7 +5069,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/sicoob",
     "lib",
@@ -5609,7 +5557,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/admin",
     "hooks",
@@ -6242,7 +6190,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 562,
+   "usado_por": 522,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -6269,7 +6217,6 @@
     "components/kit-builder",
     "components/kit-library",
     "components/layout",
-    "components/loading",
     "components/magic-up",
     "components/materials",
     "components/mobile",
@@ -8083,11 +8030,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/products",
     "contexts",
-    "hooks",
     "pages"
    ],
    "coberto_por_testes": 3,
@@ -8415,7 +8361,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components/admin",
     "components/common",
@@ -8880,30 +8826,6 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
-  },
-  {
-   "arquivo": "src/utils/resilience.ts",
-   "camada": "utils",
-   "exports": [
-    "CircuitBreaker",
-    "aiCircuitBreaker",
-    "databaseCircuitBreaker",
-    "erpCircuitBreaker"
-   ],
-   "export_default": null,
-   "linhas": 96,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/utils/sicoob/orderDossierExport.ts",

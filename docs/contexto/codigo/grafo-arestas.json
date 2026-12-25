@@ -430,25 +430,6 @@
    "src/components/ui/accordion.tsx",
    "src/components/ui/card.tsx"
   ],
-  "src/components/admin/ProductPersonalizationManager.tsx": [
-   "src/components/admin/ImageUploadButton.tsx",
-   "src/components/admin/InlineEditField.tsx",
-   "src/components/admin/SortableItem.tsx",
-   "src/components/admin/personalization/GroupInheritance.tsx",
-   "src/components/admin/personalization/ProductSelector.tsx",
-   "src/components/admin/personalization/usePersonalizationData.ts",
-   "src/components/ui/accordion.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/switch.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/integrations/supabase/client.ts"
-  ],
   "src/components/admin/ProductsManager.tsx": [
    "src/components/admin/products/ProductFiltersBar.tsx",
    "src/components/admin/products/ProductMarketingSection.tsx",
@@ -1437,23 +1418,6 @@
    "src/lib/logger.ts",
    "src/lib/supabase-untyped.ts"
   ],
-  "src/components/admin/personalization/GroupInheritance.tsx": [
-   "src/components/admin/personalization-manager/GroupInheritanceSection.tsx",
-   "src/components/admin/personalization/usePersonalizationData.ts",
-   "src/integrations/supabase/client.ts"
-  ],
-  "src/components/admin/personalization/ProductSelector.tsx": [
-   "src/components/admin/personalization/usePersonalizationData.ts",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/select.tsx"
-  ],
-  "src/components/admin/personalization/usePersonalizationData.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/external-db/index.ts",
-   "src/lib/supabase-untyped.ts"
-  ],
   "src/components/admin/product-groups/GroupAccordionItem.tsx": [
    "src/components/admin/InlineEditField.tsx",
    "src/components/admin/product-groups/useProductGroups.ts",
@@ -1475,18 +1439,6 @@
    "src/integrations/supabase/client.ts",
    "src/lib/external-db/index.ts"
   ],
-  "src/components/admin/products/BulkImportDialog.tsx": [
-   "src/components/admin/products/bulk-import/StepComplete.tsx",
-   "src/components/admin/products/bulk-import/StepMapping.tsx",
-   "src/components/admin/products/bulk-import/StepPreview.tsx",
-   "src/components/admin/products/bulk-import/StepUpload.tsx",
-   "src/components/admin/products/bulk-import/types.ts",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/lib/external-db/batch-import.ts",
-   "src/lib/logger.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/admin/products/CategoryCascadeSelector.tsx": [
    "src/components/admin/products/NewCategoryDialog.tsx",
    "src/components/ui/button.tsx",
@@ -1494,14 +1446,6 @@
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
-   "src/hooks/useExternalCategoriesQuery.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/admin/products/CategorySelect.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/popover.tsx",
-   "src/components/ui/scroll-area.tsx",
    "src/hooks/useExternalCategoriesQuery.ts",
    "src/lib/utils.ts"
   ],
@@ -1695,38 +1639,6 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx"
-  ],
-  "src/components/admin/products/bulk-import/StepComplete.tsx": [
-   "src/components/admin/products/bulk-import/types.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/progress.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/lib/external-db/batch-import.ts"
-  ],
-  "src/components/admin/products/bulk-import/StepMapping.tsx": [
-   "src/components/admin/products/bulk-import/types.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/components/ui/select.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/admin/products/bulk-import/StepPreview.tsx": [
-   "src/components/admin/products/bulk-import/types.ts",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/radio-group.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/components/ui/table.tsx",
-   "src/lib/external-db/batch-import.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/admin/products/bulk-import/StepUpload.tsx": [
-   "src/components/admin/products/bulk-import/types.ts",
-   "src/components/ui/button.tsx"
-  ],
-  "src/components/admin/products/bulk-import/types.ts": [
-   "src/lib/external-db/batch-import.ts"
   ],
   "src/components/admin/products/hooks/useProductFormDraft.ts": [
    "src/components/admin/products/ProductFormSchema.ts"
@@ -3273,21 +3185,8 @@
    "src/lib/textUtils.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/categories/CategoryTreeNavigation.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/hooks/useCategoriesTree.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/categories/CategoryTreeNavigator.tsx": [
-   "src/components/categories/CategoryTreeNavigation.tsx"
-  ],
   "src/components/categories/index.ts": [
-   "src/components/categories/CategorySidebarPanel.tsx",
-   "src/components/categories/CategoryTreeNavigation.tsx"
+   "src/components/categories/CategorySidebarPanel.tsx"
   ],
   "src/components/clients/ClientCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -3480,16 +3379,9 @@
    "src/hooks/useScroll.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/common/GlassElements.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/common/GlobalConfirmDialog.tsx": [
    "src/components/common/ConfirmDialog.tsx",
    "src/stores/useConfirmDialogStore.ts"
-  ],
-  "src/components/common/ImageWithFallback.tsx": [
-   "src/lib/utils.ts",
-   "src/utils/image-utils.ts"
   ],
   "src/components/common/IntelligenceBadges.tsx": [
    "src/components/ui/alert.tsx",
@@ -3539,9 +3431,6 @@
   ],
   "src/components/common/SocialProof.tsx": [
    "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/common/StatusTimeline.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/common/UnsavedChangesDialog.tsx": [
@@ -3821,19 +3710,11 @@
   "src/components/dev/metrics/MetricUtils.ts": [
    "src/lib/telemetry/bridgeCallMetrics.ts"
   ],
-  "src/components/effects/MiniConfetti.tsx": [
-   "src/hooks/useReducedMotion.ts"
-  ],
   "src/components/effects/PageTransition.tsx": [
    "src/stores/useNavigationStore.ts"
   ],
-  "src/components/effects/SuccessCelebration.tsx": [
-   "src/components/effects/MiniConfetti.tsx"
-  ],
   "src/components/effects/index.ts": [
-   "src/components/effects/MiniConfetti.tsx",
-   "src/components/effects/PageTransition.tsx",
-   "src/components/effects/SuccessCelebration.tsx"
+   "src/components/effects/PageTransition.tsx"
   ],
   "src/components/engraving/PricingPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -4087,10 +3968,6 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
-  "src/components/filters/FilterSection.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/collapsible.tsx"
-  ],
   "src/components/filters/InlineColorGroupFilter.tsx": [
    "src/components/filters/ColorGroupFilter.tsx",
    "src/components/ui/badge.tsx",
@@ -4116,13 +3993,6 @@
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/filters/SavedFilters.tsx": [
-   "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/popover.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/filters/StickyFilterBar.tsx": [
@@ -4194,9 +4064,6 @@
    "src/hooks/useMaterialFilter.ts",
    "src/hooks/useRamoAtividadeFilter.ts",
    "src/hooks/useSuppliers.ts"
-  ],
-  "src/components/filters/index.ts": [
-   "src/components/filters/SavedFilters.tsx"
   ],
   "src/components/filters/preset-utils.ts": [
    "src/components/filters/FilterPanel.tsx"
@@ -5002,11 +4869,6 @@
   "src/components/layout/PageHeader.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/layout/PanelComponents.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/scroll-area.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/layout/PermissionsError.tsx": [
    "src/components/ui/button.tsx",
    "src/contexts/AuthContext.tsx"
@@ -5046,7 +4908,6 @@
    "src/components/layout/Header.tsx",
    "src/components/layout/LayoutComponents.tsx",
    "src/components/layout/MainLayout.tsx",
-   "src/components/layout/PanelComponents.tsx",
    "src/components/layout/ProtectedRoute.tsx",
    "src/components/layout/SicoobRoute.tsx",
    "src/components/layout/SkeletonLoaders.tsx"
@@ -5074,17 +4935,6 @@
    "src/lib/routePrefetch.ts",
    "src/lib/utils.ts",
    "src/types/users.ts"
-  ],
-  "src/components/loading/LoadingOverlay.tsx": [
-   "src/components/a11y/index.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/loading/SkeletonShimmer.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/loading/index.ts": [
-   "src/components/loading/LoadingOverlay.tsx",
-   "src/components/loading/SkeletonShimmer.tsx"
   ],
   "src/components/magic-up/AdImageResult.tsx": [
    "src/components/magic-up/MagicUpCurationStatus.tsx",
@@ -5517,21 +5367,6 @@
    "src/components/mockup/techniqueColorUtils.ts",
    "src/utils/laser-logo-processor.ts"
   ],
-  "src/components/navigation/Breadcrumbs.tsx": [
-   "src/components/ui/button.tsx",
-   "src/contexts/AuthContext.tsx",
-   "src/hooks/useSmartNavigation.ts",
-   "src/lib/navigation/restricted-routes.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/navigation/DynamicBreadcrumbs.tsx": [
-   "src/contexts/AuthContext.tsx",
-   "src/lib/navigation/restricted-routes.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/navigation/FlowProgressBar.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/navigation/OrganizationSwitcher.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -5591,16 +5426,6 @@
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
-   "src/hooks/useNovelties.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/novelties/NoveltiesSection.tsx": [
-   "src/components/products/NoveltyBadge.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/skeleton.tsx",
    "src/hooks/useNovelties.ts",
    "src/lib/utils.ts"
   ],
@@ -5940,19 +5765,6 @@
    "src/types/external-db.ts",
    "src/types/simulation.ts"
   ],
-  "src/components/personalization/TechniqueSelector.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/radio-group.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/slider.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/lib/external-db/index.ts",
-   "src/lib/utils.ts",
-   "src/types/external-db.ts"
-  ],
   "src/components/personalization/ThemeCustomization.tsx": [
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
@@ -5960,8 +5772,7 @@
    "src/components/ui/switch.tsx"
   ],
   "src/components/personalization/index.ts": [
-   "src/components/personalization/TechniqueSLACard.tsx",
-   "src/components/personalization/TechniqueSelector.tsx"
+   "src/components/personalization/TechniqueSLACard.tsx"
   ],
   "src/components/presentation/PresentationMode.tsx": [
    "src/lib/utils.ts"
@@ -6195,14 +6006,6 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/products/EnhancedProductCard.tsx": [
-   "src/components/products/PriceFreshnessBadge.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/useProducts.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/products/FrequentlyBoughtTogetherCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -6240,10 +6043,6 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/types/product-catalog.ts"
-  ],
-  "src/components/products/KitVisualComposition.tsx": [
-   "src/components/ui/card.tsx",
-   "src/lib/utils.ts"
   ],
   "src/components/products/LayoutPopover.tsx": [
    "src/components/products/ColumnSelector.tsx",
@@ -6387,12 +6186,6 @@
    "src/lib/supplier-colors.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/products/ProductIntelligence.tsx": [
-   "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/hooks/useProductRecommendations.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/products/ProductList.tsx": [
    "src/components/collections/AddToCollectionModal.tsx",
    "src/components/common/SelectionCheckbox.tsx",
@@ -6501,10 +6294,6 @@
    "src/utils/image-utils.ts",
    "src/utils/undoToast.tsx"
   ],
-  "src/components/products/ProductVariations.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/products/QuickAddToQuote.tsx": [
    "src/components/cart/CartCompanyPicker.tsx",
    "src/components/products/SingleVariantPicker.tsx",
@@ -6516,13 +6305,6 @@
    "src/hooks/useExternalVariantStock.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/products/RecentlyViewedBar.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/contexts/ProductsContext.tsx",
-   "src/lib/utils.ts",
-   "src/stores/useRecentlyViewedStore.ts"
-  ],
   "src/components/products/RecentlyViewedPopover.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6531,11 +6313,6 @@
    "src/contexts/ProductsContext.tsx",
    "src/lib/utils.ts",
    "src/stores/useRecentlyViewedStore.ts"
-  ],
-  "src/components/products/RelatedProducts.tsx": [
-   "src/components/ui/button.tsx",
-   "src/hooks/useProducts.ts",
-   "src/lib/utils.ts"
   ],
   "src/components/products/ReplenishmentBadge.tsx": [
    "src/components/ui/badge.tsx",
@@ -6634,37 +6411,12 @@
    "src/lib/utils.ts",
    "src/utils/color-image-resolver.ts"
   ],
-  "src/components/products/ZoomableGallery.tsx": [
-   "src/components/products/zoomable-gallery/GalleryThumbnails.tsx",
-   "src/components/products/zoomable-gallery/GalleryToolbar.tsx",
-   "src/components/products/zoomable-gallery/useGalleryZoom.ts",
-   "src/components/ui/button.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/products/customization/ConfigurationPanel.tsx": [
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/hooks/useGravacaoPriceV2.ts",
-   "src/lib/external-db/index.ts",
-   "src/lib/external-rpc.ts",
-   "src/lib/personalization/adapters/index.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/products/customization/ConfigurationPanelV6.tsx": [
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/useCustomizationPrice.ts",
    "src/lib/utils.ts",
    "src/types/customization.ts"
-  ],
-  "src/components/products/customization/LocationCard.tsx": [
-   "src/components/products/customization/ConfigurationPanel.tsx",
-   "src/components/products/customization/TechniqueOption.tsx",
-   "src/components/products/customization/VariationSelector.tsx",
-   "src/components/ui/collapsible.tsx",
-   "src/hooks/useGravacaoPriceV2.ts",
-   "src/lib/utils.ts"
   ],
   "src/components/products/customization/LocationPanel.tsx": [
    "src/components/products/customization/ConfigurationPanelV6.tsx",
@@ -6676,20 +6428,10 @@
    "src/lib/utils.ts",
    "src/types/customization.ts"
   ],
-  "src/components/products/customization/TechniqueOption.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/products/customization/VariationSelector.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/hooks/useGravacaoPriceV2.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/products/customization/index.ts": [
    "src/components/products/customization/ConfigurationPanelV6.tsx",
-   "src/components/products/customization/LocationCard.tsx",
    "src/components/products/customization/LocationPanel.tsx",
-   "src/components/products/customization/TechniqueCard.tsx",
-   "src/components/products/customization/TechniqueOption.tsx"
+   "src/components/products/customization/TechniqueCard.tsx"
   ],
   "src/components/products/gallery/GalleryColorVariations.tsx": [
    "src/components/ui/button.tsx",
@@ -6709,7 +6451,6 @@
    "src/utils/cloudflare-stream.ts"
   ],
   "src/components/products/index.ts": [
-   "src/components/products/EnhancedProductCard.tsx",
    "src/components/products/InlinePriceCalculator.tsx",
    "src/components/products/KitComposition.tsx",
    "src/components/products/PackagingBadge.tsx",
@@ -6722,15 +6463,11 @@
    "src/components/products/ProductGallery.tsx",
    "src/components/products/ProductGrid.tsx",
    "src/components/products/ProductHoverPreview.tsx",
-   "src/components/products/ProductIntelligence.tsx",
    "src/components/products/ProductList.tsx",
    "src/components/products/ProductListItemSkeleton.tsx",
    "src/components/products/ProductPersonalizationRules.tsx",
    "src/components/products/QuickAddToQuote.tsx",
-   "src/components/products/RecentlyViewedBar.tsx",
-   "src/components/products/RelatedProducts.tsx",
-   "src/components/products/ShareActions.tsx",
-   "src/components/products/ZoomableGallery.tsx"
+   "src/components/products/ShareActions.tsx"
   ],
   "src/components/products/inline-price/PriceTiersTable.tsx": [
    "src/components/ui/badge.tsx",
@@ -6827,12 +6564,6 @@
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx"
   ],
-  "src/components/products/zoomable-gallery/GalleryThumbnails.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/products/zoomable-gallery/GalleryToolbar.tsx": [
-   "src/components/ui/button.tsx"
-  ],
   "src/components/providers/AppProviders.tsx": [
    "src/contexts/CollectionsContext.tsx",
    "src/contexts/DevChallengeContext.tsx",
@@ -6881,11 +6612,6 @@
    "src/integrations/supabase/client.ts",
    "src/utils/templateExport.ts"
   ],
-  "src/components/quotes/ClientPicker.tsx": [
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx"
-  ],
   "src/components/quotes/CompanyContactSelector.tsx": [
    "src/components/quotes/company-contact/CompanySearchDropdown.tsx",
    "src/components/quotes/company-contact/ContactSelector.tsx",
@@ -6907,16 +6633,6 @@
    "src/components/ui/input.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/quotes/quoteTypes.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/quotes/ItemsListEditor.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx"
-  ],
-  "src/components/quotes/OneClickReorderQuote.tsx": [
-   "src/components/ui/button.tsx",
-   "src/hooks/quotes/useQuotes.ts",
    "src/lib/utils.ts"
   ],
   "src/components/quotes/PdfGenerationDialog.tsx": [
@@ -7013,14 +6729,6 @@
    "src/components/ui/select.tsx",
    "src/hooks/quote/useQuoteCampaign.ts"
   ],
-  "src/components/quotes/QuoteCard.tsx": [
-   "src/components/quotes/OneClickReorderQuote.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/contexts/AuthContext.tsx",
-   "src/lib/quote-status-config.ts",
-   "src/lib/utils.ts"
-  ],
   "src/components/quotes/QuoteClientSelector.tsx": [
    "src/components/quotes/CompanyContactSelector.tsx"
   ],
@@ -7068,10 +6776,6 @@
    "src/hooks/useDiscountApproval.ts",
    "src/hooks/useRBAC.tsx"
   ],
-  "src/components/quotes/QuoteFilters.tsx": [
-   "src/components/ui/input.tsx",
-   "src/components/ui/select.tsx"
-  ],
   "src/components/quotes/QuoteHistoryPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7096,10 +6800,6 @@
    "src/components/ui/button.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/sheet.tsx"
-  ],
-  "src/components/quotes/QuoteItemsList.tsx": [
-   "src/components/quotes/DraggableQuoteItems.tsx",
-   "src/hooks/quotes/quoteTypes.ts"
   ],
   "src/components/quotes/QuoteItemsTable.tsx": [
    "src/components/products/PriceFreshnessBadge.tsx",
@@ -7130,10 +6830,6 @@
    "src/hooks/quotes/useQuotes.ts",
    "src/lib/quote-status-config.ts"
   ],
-  "src/components/quotes/QuoteMetricsDashboard.tsx": [
-   "src/components/ui/card.tsx",
-   "src/hooks/quotes/useQuotes.ts"
-  ],
   "src/components/quotes/QuoteMobileActionBar.tsx": [
    "src/components/ui/button.tsx"
   ],
@@ -7145,11 +6841,6 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
    "src/integrations/supabase/client.ts"
-  ],
-  "src/components/quotes/QuotePersonalizationSelector.tsx": [
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/hooks/quotes/quoteTypes.ts"
   ],
   "src/components/quotes/QuoteProductColorSelector.tsx": [
    "src/components/ui/badge.tsx",
@@ -7230,11 +6921,6 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useQuoteTemplates.ts"
-  ],
-  "src/components/quotes/QuoteTemplatePicker.tsx": [
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/integrations/supabase/client.ts"
   ],
   "src/components/quotes/QuoteTemplatePreview.tsx": [
    "src/components/ui/card.tsx",
@@ -7510,10 +7196,6 @@
   "src/components/search/EmptySearchState.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/search/GlobalSearch.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/search/GlobalSearchHelpers.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/command.tsx",
@@ -7569,10 +7251,6 @@
    "src/hooks/useDebounce.ts",
    "src/hooks/useSearch.ts",
    "src/hooks/useSpeechRecognition.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/search/SmartSuggestions.tsx": [
-   "src/components/ui/badge.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/search/VisualSearchButton.tsx": [
@@ -7641,10 +7319,6 @@
    "src/components/search/voice/VoiceVisualEffects.tsx",
    "src/components/search/voice/usePhaseColors.ts",
    "src/hooks/useVoiceAgent.ts"
-  ],
-  "src/components/search/voice/VoiceOverlaySections.tsx": [
-   "src/hooks/useVoiceAgent.ts",
-   "src/hooks/voice/useVoiceHistory.ts"
   ],
   "src/components/search/voice/VoiceSuggestionsPanel.tsx": [
    "src/hooks/useVoiceAgent.ts",
@@ -7950,17 +7624,6 @@
    "src/components/ui/select.tsx",
    "src/hooks/useCategories.ts",
    "src/hooks/useProducts.ts"
-  ],
-  "src/components/sicoob/orders/OrderAuditTimeline.tsx": [
-   "src/components/sicoob/orders/OrderHistoryDiff.tsx",
-   "src/components/sicoob/orders/SLABadge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/select.tsx",
-   "src/hooks/orders/extensions/index.ts",
-   "src/lib/sicoob-status-config.ts",
-   "src/lib/utils.ts"
   ],
   "src/components/sicoob/orders/OrderBudgetIntelligence.tsx": [
    "src/components/ui/badge.tsx",
@@ -8295,15 +7958,8 @@
    "src/contexts/ThemeContext.tsx",
    "src/lib/theme-presets.ts"
   ],
-  "src/components/ui/DataCard.tsx": [
-   "src/components/ui/card.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/EmptyState.tsx": [
    "src/components/ui/button.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/FocusTrap.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/FormSection.tsx": [
@@ -8314,27 +7970,12 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/ui/LoadingButton.tsx": [
-   "src/components/ui/button.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/LoadingOverlay.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/LoadingState.tsx": [
-   "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/RoleBadge.tsx": [
    "src/components/ui/badge.tsx",
    "src/lib/roles.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/StatCard.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/StatusBadge.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/UrgencyBadge.tsx": [
@@ -8402,17 +8043,10 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/index.ts": [
-   "src/components/ui/DataCard.tsx",
    "src/components/ui/EmptyState.tsx",
-   "src/components/ui/FocusTrap.tsx",
    "src/components/ui/FormSection.tsx",
    "src/components/ui/KpiCard.tsx",
-   "src/components/ui/LoadingButton.tsx",
-   "src/components/ui/LoadingOverlay.tsx",
-   "src/components/ui/LoadingState.tsx",
-   "src/components/ui/Sparkline.tsx",
    "src/components/ui/StatCard.tsx",
-   "src/components/ui/StatusBadge.tsx",
    "src/components/ui/UrgencyBadge.tsx",
    "src/components/ui/accordion.tsx",
    "src/components/ui/alert-dialog.tsx",
@@ -8798,15 +8432,10 @@
   ],
   "src/hooks/gravacao/index.ts": [
    "src/hooks/gravacao/useFornecedoresGravacao.ts",
-   "src/hooks/gravacao/useTecnicasGravacao.ts",
    "src/hooks/gravacao/useVariantesGravacao.ts",
    "src/hooks/useGravacaoV2.ts"
   ],
   "src/hooks/gravacao/useFornecedoresGravacao.ts": [
-   "src/lib/external-db/index.ts",
-   "src/types/gravacao-database.ts"
-  ],
-  "src/hooks/gravacao/useTecnicasGravacao.ts": [
    "src/lib/external-db/index.ts",
    "src/types/gravacao-database.ts"
   ],
@@ -9829,12 +9458,6 @@
    "src/lib/external-db/index.ts",
    "src/types/product-catalog.ts"
   ],
-  "src/hooks/useProdutoPersonalizacao.ts": [
-   "src/integrations/supabase/client.ts"
-  ],
-  "src/hooks/useProdutoRamoAtividade.ts": [
-   "src/integrations/supabase/client.ts"
-  ],
   "src/hooks/usePromoSalesRanking.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -9939,10 +9562,6 @@
   "src/hooks/useRecentProducts.ts": [
    "src/contexts/AuthContext.tsx",
    "src/lib/logger.ts"
-  ],
-  "src/hooks/useRecentlyViewed.ts": [
-   "src/hooks/useProducts.ts",
-   "src/stores/useRecentlyViewedStore.ts"
   ],
   "src/hooks/useReplenishments.ts": [
    "src/lib/external-db/bridge.ts",
@@ -10172,9 +9791,6 @@
   "src/hooks/voice/webSpeechFallback.ts": [
    "src/lib/logger.ts"
   ],
-  "src/integrations/lovable/index.ts": [
-   "src/integrations/supabase/client.ts"
-  ],
   "src/integrations/supabase/client.ts": [
    "src/integrations/supabase/types.ts"
   ],
@@ -10281,9 +9897,6 @@
    "src/lib/external-db/bridge-status-events.ts",
    "src/lib/logger.ts",
    "src/lib/sentry.ts"
-  ],
-  "src/lib/export-collection-pdf.ts": [
-   "src/hooks/useProducts.ts"
   ],
   "src/lib/external-db-prewarm.ts": [
    "src/integrations/supabase/client.ts",
@@ -11006,20 +10619,6 @@
   "src/pages/ForbiddenPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/button.tsx"
-  ],
-  "src/pages/GestorApprovalsPage.tsx": [
-   "src/components/seo/PageSEO.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/switch.tsx",
-   "src/components/ui/table.tsx",
-   "src/components/ui/tabs.tsx",
-   "src/contexts/AuthContext.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/lib/format.ts"
   ],
   "src/pages/GestorCompras.tsx": [
    "src/components/orders/ApprovalKanbanBoard.tsx",
@@ -13559,8 +13158,6 @@
    "src/types/domain/index.ts",
    "src/types/gravacao-database.ts",
    "src/types/infrastructure/index.ts",
-   "src/types/mockup.ts",
-   "src/types/product.ts",
    "src/types/quote.ts",
    "src/types/tecnica-unificada.ts"
   ],
@@ -13642,9 +13239,6 @@
   "src/utils/quoteExportUtils.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/QuoteService.ts"
-  ],
-  "src/utils/resilience.ts": [
-   "src/lib/diagnostics.ts"
   ],
   "src/utils/sicoob/orderDossierExport.ts": [
    "src/hooks/useSicoobOrderHistory.ts",

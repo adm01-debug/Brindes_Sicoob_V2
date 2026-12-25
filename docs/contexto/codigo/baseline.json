@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8ab7e11bd2b5f13c061433c6e818fb62e34430d5",
+  "commit": "f3e66c11a1bad146671dfd5df2c1762e02d82d4c",
   "branch": "main",
-  "data_commit": "2026-12-24T23:53:15Z",
+  "data_commit": "2026-12-25T00:47:29Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3e66c1",
+    "data": "2026-12-25",
+    "assunto": "chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)"
+   },
    {
     "sha": "8ab7e11",
     "data": "2026-12-24",
@@ -126,18 +131,17 @@
     "sha": "11e247d",
     "data": "2026-12-23",
     "assunto": "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)"
-   },
-   {
-    "sha": "31d13e4",
-    "data": "2026-12-23",
-    "assunto": "docs(fe-001): registra a conclusao conferida da ficha (#1206)"
    }
   ],
-  "arquivos_mudados_7d": 493,
+  "arquivos_mudados_7d": 575,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 362
+    "mudancas": 373
+   },
+   {
+    "pasta": "src/components/products",
+    "mudancas": 116
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -148,20 +152,16 @@
     "mudancas": 107
    },
    {
+    "pasta": "src/components/quotes",
+    "mudancas": 106
+   },
+   {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 104
    },
    {
-    "pasta": "src/components/products",
-    "mudancas": 100
-   },
-   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 99
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 97
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 59
+    "mudancas": 67
    },
    {
     "pasta": "src/components/kit-builder",
@@ -181,19 +181,19 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 42
+    "mudancas": 44
    },
    {
     "pasta": "src/pages/sicoob",
     "mudancas": 42
    },
    {
-    "pasta": "tests/components/admin",
+    "pasta": "src/components/common",
     "mudancas": 36
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 35
+    "pasta": "tests/components/admin",
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,16 +314,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6244,
-  "arquivos_codigo": 3870,
-  "linhas_codigo": 595340,
+  "arquivos_total": 6168,
+  "arquivos_codigo": 3794,
+  "linhas_codigo": 584396,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 138,
-  "modulos": 150,
-  "componentes": 1260,
-  "hooks": 445,
+  "modulos": 148,
+  "componentes": 1200,
+  "hooks": 432,
   "edge_functions": 113,
   "tabelas": 322,
   "migrations": 755,
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1207,
-   "linhas": 183608
+   "arquivos": 1142,
+   "linhas": 173835
   },
   "src/constants": {
    "arquivos": 3,
@@ -851,24 +851,24 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 355,
-   "linhas": 54039
+   "arquivos": 350,
+   "linhas": 53680
   },
   "src/integrations": {
-   "arquivos": 3,
-   "linhas": 14472
+   "arquivos": 2,
+   "linhas": 14433
   },
   "src/lib": {
-   "arquivos": 201,
-   "linhas": 26123
+   "arquivos": 200,
+   "linhas": 26017
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 129
   },
   "src/pages": {
-   "arquivos": 222,
-   "linhas": 59948
+   "arquivos": 221,
+   "linhas": 59553
   },
   "src/routes": {
    "arquivos": 9,
@@ -891,12 +891,12 @@
    "linhas": 394
   },
   "src/types": {
-   "arquivos": 26,
-   "linhas": 3973
+   "arquivos": 24,
+   "linhas": 3797
   },
   "src/utils": {
-   "arquivos": 34,
-   "linhas": 4842
+   "arquivos": 33,
+   "linhas": 4746
   },
   "supabase/functions": {
    "arquivos": 276,
@@ -1247,7 +1247,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 87
+  "arquivos_acima_500_linhas": 86
  },
  "todos": [
   {
@@ -1497,71 +1497,32 @@
    "get_variants_for_commemorative_date"
   ],
   "componentes_orfaos": [
-   "src/components/admin/ProductPersonalizationManager.tsx",
-   "src/components/admin/products/BulkImportDialog.tsx",
-   "src/components/admin/products/CategorySelect.tsx",
-   "src/components/common/GlassElements.tsx",
-   "src/components/common/ImageWithFallback.tsx",
-   "src/components/common/StatusTimeline.tsx",
-   "src/components/effects/SkeletonTransition.tsx",
-   "src/components/filters/FilterSection.tsx",
-   "src/components/navigation/Breadcrumbs.tsx",
-   "src/components/navigation/DynamicBreadcrumbs.tsx",
-   "src/components/navigation/FlowProgressBar.tsx",
-   "src/components/novelties/NoveltiesSection.tsx",
-   "src/components/products/KitVisualComposition.tsx",
-   "src/components/products/ProductVariations.tsx",
-   "src/components/quotes/ClientPicker.tsx",
-   "src/components/quotes/ItemsListEditor.tsx",
-   "src/components/quotes/QuoteCard.tsx",
-   "src/components/quotes/QuoteFilters.tsx",
-   "src/components/quotes/QuoteItemsList.tsx",
-   "src/components/quotes/QuoteMetricsDashboard.tsx",
-   "src/components/quotes/QuotePersonalizationSelector.tsx",
-   "src/components/quotes/QuoteTemplatePicker.tsx",
-   "src/components/search/GlobalSearch.tsx",
-   "src/components/search/SmartSuggestions.tsx",
-   "src/components/search/voice/VoiceOverlaySections.tsx",
-   "src/components/sicoob/orders/OrderAuditTimeline.tsx"
+   "src/components/effects/SkeletonTransition.tsx"
   ],
   "componentes_com_nome_duplicado": [
-   "BreadcrumbItem",
    "BulkAction",
-   "CardSkeleton",
    "CompareCartsDialog",
    "DashboardSkeleton",
    "DeleteConfirmDialog",
    "FadeInView",
-   "FilterSection",
-   "GestorApprovalsPage",
    "GroupSeparator",
    "HighlightMatch",
    "HoverCard",
    "LoadTemplateDialog",
-   "LoadingButton",
-   "LoadingOverlay",
-   "MiniStatCard",
    "MobileSummarySheet",
-   "OrderAuditTimeline",
    "OrderDetailPage",
    "OrdersPage",
    "ProductCardSkeleton",
    "ProductDetailSkeleton",
    "ProductGridSkeleton",
    "ProductLoaderAndColorSelector",
-   "ProductPersonalizationManager",
    "ProductRow",
-   "ProductSelector",
    "RankBadge",
    "STATUS_CONFIG",
    "SaveTemplateDialog",
    "Skeleton",
    "SkipToContent",
-   "SmartSuggestions",
    "StatCard",
-   "TableRowSkeleton",
-   "TableSkeleton",
-   "TechniqueSelector",
    "Toaster",
    "UnsavedChangesDialog"
   ],

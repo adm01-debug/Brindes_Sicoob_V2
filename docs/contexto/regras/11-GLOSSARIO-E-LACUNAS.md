@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ab7e11bd2` · branch `main` · 2026-12-25 00:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3e66c11a1` · branch `main` · 2026-12-25 01:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `test_suites_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `two_factor_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `user_2fa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +259 linhas — lista completa em `context.json` | | | |
+| … +258 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -334,13 +334,13 @@
 | status | valor `in_stock` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/types/stock.ts`<br>`escreve:src/components/simulator/StockAlert.tsx` |
 | status | valor `incoming` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/hooks/useVariantStock.ts`<br>`compara:src/types/stock.ts` |
 | status | valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/kit-builder/VolumeIndicator.tsx` |
+| status | valor `complete` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mockup/GeneratingOverlay.tsx` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mockup/GeneratingOverlay.tsx`<br>`compara:src/components/orders/MultiLevelTracker.tsx`<br>`compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
 | status | valor `duplicate` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/newsletter/NewsletterSignupSection.tsx` |
 | status | valor `consolidated` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/ConsolidationHistoryColumn.tsx`<br>`compara:src/components/orders/OrderConsolidationPanel.tsx`<br>`compara:src/services/quoteConsolidationService.ts`<br>`escreve:src/services/quoteConsolidationService.ts` |
 | status | valor `saving` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `saved` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
-| status | valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/search/GlobalSearch.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaChallengeDialog.tsx`<br>`compara:src/components/security/TwoFactorSetup.tsx`<br>`compara:src/hooks/use2FA.ts`<br>`compara:src/pages/MeuPerfilPage.tsx` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaEnrollmentDialog.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealtimeSync.ts` |
@@ -399,10 +399,10 @@
 | status | valor `vencido` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
 | status | valor `ilegivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
 | status | valor `futuro` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAutoSave.ts`<br>`escreve:src/hooks/useAutoSave.ts` |
-| status | valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/monthly-health-report/report-data.ts` |
 | status | valor `ready` para `cloudflare_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/external-db/products-detail.ts` |
 | status | valor `Aprovação` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
 | status | valor `Produção` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
+| status | valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/monthly-health-report/report-data.ts` |
 | status | valor `not_populated` para `materialized_view_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/external-db-bridge/index.ts` |
 | coluna | coluna `campaign_id` usada no código não existe no schema de `quotes` |  |
 | coluna | coluna `client_name` usada no código não existe no schema de `sicoob_orders` |  |

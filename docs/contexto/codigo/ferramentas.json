@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3580)",
+   "TypeScript (3504)",
    "Markdown (1035)",
    "SQL (869)",
    "JSON (301)",
@@ -1768,15 +1768,15 @@
     "arquivos": 7
    },
    {
-    "host": "hooks.slack.com",
-    "arquivos": 6
-   },
-   {
     "host": "simulacao.invalid",
     "arquivos": 6
    },
    {
     "host": "api.supabase.com",
+    "arquivos": 5
+   },
+   {
+    "host": "hooks.slack.com",
     "arquivos": 5
    },
    {
@@ -1806,10 +1806,6 @@
    {
     "host": "test.supabase.co",
     "arquivos": 4
-   },
-   {
-    "host": "exemplo.com",
-    "arquivos": 3
    },
    {
     "host": "exemplo.invalid",
@@ -1845,6 +1841,10 @@
    },
    {
     "host": "edge.test",
+    "arquivos": 2
+   },
+   {
+    "host": "exemplo.com",
     "arquivos": 2
    },
    {
@@ -2336,11 +2336,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 103
+    "ocorrencias": 102
    },
    {
     "papel": "status",
-    "ocorrencias": 67
+    "ocorrencias": 65
    },
    {
     "papel": "dev",
@@ -2376,7 +2376,7 @@
    },
    {
     "papel": "dialog",
-    "ocorrencias": 13
+    "ocorrencias": 12
    },
    {
     "papel": "group",
@@ -2391,10 +2391,6 @@
     "ocorrencias": 11
    },
    {
-    "papel": "combobox",
-    "ocorrencias": 7
-   },
-   {
     "papel": "img",
     "ocorrencias": 7
    },
@@ -2403,7 +2399,7 @@
     "ocorrencias": 6
    },
    {
-    "papel": "progressbar",
+    "papel": "combobox",
     "ocorrencias": 6
    },
    {
@@ -2439,6 +2435,10 @@
     "ocorrencias": 5
    },
    {
+    "papel": "progressbar",
+    "ocorrencias": 5
+   },
+   {
     "papel": "public",
     "ocorrencias": 5
    },
@@ -2471,10 +2471,6 @@
     "ocorrencias": 3
    },
    {
-    "papel": "presentation",
-    "ocorrencias": 3
-   },
-   {
     "papel": "separator",
     "ocorrencias": 3
    },
@@ -2500,6 +2496,10 @@
    },
    {
     "papel": "owner",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "presentation",
     "ocorrencias": 2
    },
    {
