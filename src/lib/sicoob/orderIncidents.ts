@@ -117,3 +117,51 @@ export function validateIncidentDraft(input: {
   if (invalida) return `Evidência inválida: ${invalida}`;
   return null;
 }
+/** Prazos sugeridos por categoria, em dias úteis aproximados. Avaria demora mais: precisa de coleta. */
+export const INCIDENT_PRAZO_DIAS: Record<IncidentCategory, number> = {
+  avaria: 5,
+  falta: 3,
+  troca: 5,
+  atraso: 2,
+  divergencia: 3,
+};
+
+/** Data sugerida de prazo ao abrir a ocorrência, contada a partir de agora. */
+export function incidentSuggestedDeadline(categoria: IncidentCategory, now: Date = new Date()): Date {
+  const dias = INCIDENT_PRAZO_DIAS[categoria] ?? 3;
+  const prazo = new Date(now.getTime());
+  prazo.setDate(prazo.getDate() + dias);
+  return prazo;
+}
+
+export type IncidentDeadlineState = 'sem_prazo' | 'no_prazo' | 'vence_hoje' | 'atrasada' | 'encerrada';
+
+export function incidentDeadlineState(
+  input: { status: string; prazoEm: string | null | undefined },
+  now: Date = new Date(),
+): IncidentDeadlineState {
+  if (input.status === 'resolvida' || input.status === 'recusada') return 'encerrada';
+  if (!input.prazoEm) return 'sem_prazo';
+  const prazo = new Date(input.prazoEm);
+  if (Number.isNaN(prazo.getTime())) return 'sem_prazo';
+  if (prazo.getTime() < now.getTime()) return 'atrasada';
+  const horas = (prazo.getTime() - now.getTime()) / 3_600_000;
+  return horas <= 24 ? 'vence_hoje' : 'no_prazo';
+}
+
+export function incidentDeadlineLabel(estado: IncidentDeadlineState): string {
+  if (estado === 'atrasada') return 'Prazo vencido';
+  if (estado === 'vence_hoje') return 'Vence em 24h';
+  if (estado === 'no_prazo') return 'No prazo';
+  if (estado === 'encerrada') return 'Encerrada';
+  return 'Sem prazo';
+}
+
+/** Horas de atraso, arredondadas para baixo; 0 quando ainda não venceu. */
+export function incidentHoursLate(prazoEm: string | null | undefined, now: Date = new Date()): number {
+  if (!prazoEm) return 0;
+  const prazo = new Date(prazoEm);
+  if (Number.isNaN(prazo.getTime())) return 0;
+  const diff = now.getTime() - prazo.getTime();
+  return diff > 0 ? Math.floor(diff / 3_600_000) : 0;
+}
