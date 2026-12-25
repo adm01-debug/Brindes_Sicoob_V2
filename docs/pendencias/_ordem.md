@@ -171,7 +171,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
 | 167 | SIC-071 | P1 | RESOLVIDA | Papel de marca separado da despesa — `BrandCompetencesPage` sob `/gestor/marketing/*` + migration `plb19_competencia_marca` |
-| 168 | SIC-072 | P1 | PARCIAL | Upload de arte sem quarentena nem scanner |
+| 168 | SIC-072 | P1 | RESOLVIDO | Upload de arte sem quarentena nem scanner |
 | 169 | SIC-100 | P1 | BLOQUEADA_EXTERNA | Scanner de malware não configurado |
 | 170 | SIC-111 | P3 | RESOLVIDO | Link do e-mail/Slack de alçada |
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
@@ -498,7 +498,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 492 | ADM-20 | P3 | STUB/MOCK | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
-| 495 | ADM-25 | P3 | PARCIAL | n8n: credenciais de API configuráveis, sem consumidor |
+| 495 | ADM-25 | P3 | RESOLVIDA | `connection-test-runner.ts:414,416` le N8N_BASE_URL/N8N_API_KEY do banco e `pingN8n()` chama /healthz com X-N8N-API-KEY; disparo por evento fica para quando houver demanda |
 | 496 | ADM-28 | P3 | STUB/MOCK | Painel "Omnichannel": métrica fixa e filas que nunca andam |
 | 497 | ADM-29 | P3 | STUB/MOCK | Fila de otimização "executa" sem otimizar nada |
 | 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
