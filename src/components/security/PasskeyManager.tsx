@@ -307,6 +307,7 @@ function usePasskeyManager(targetUserId?: string) {
   } = useWebAuthn();
   const [hasPlatformAuth, setHasPlatformAuth] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const reauth = useReauthentication();
 
   useEffect(() => {
     if (effectiveUserId) {
@@ -322,6 +323,8 @@ function usePasskeyManager(targetUserId?: string) {
   };
 
   const handleDelete = async (passkeyId: string) => {
+    // DOC-14: apagar uma passkey tira um jeito de entrar na conta.
+    if (!(await reauth.pedir(user?.email ?? ''))) return;
     setDeletingId(passkeyId);
     await deletePasskey(passkeyId);
     setDeletingId(null);
