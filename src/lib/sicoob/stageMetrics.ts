@@ -83,13 +83,15 @@ export function calcularTemposDeEtapa(eventos: EventoStatus[]): MetricasDeEtapa 
     const transicoes = lista.slice(0, -1);
     const seguintes = lista.slice(1);
     transicoes.forEach((atual, indice) => {
-      const horas = horasEntre(atual.created_at, seguintes[indice].created_at);
+      const proximo = seguintes[indice];
+      if (!proximo) return;
+      const horas = horasEntre(atual.created_at, proximo.created_at);
       if (horas === null) return;
       duracoes.set(atual.new_status, [...(duracoes.get(atual.new_status) ?? []), horas]);
     });
     const primeiro = lista[0];
     const ultimo = lista[lista.length - 1];
-    const ciclo = lista.length >= 2 ? horasEntre(primeiro.created_at, ultimo.created_at) : null;
+    const ciclo = primeiro && ultimo ? horasEntre(primeiro.created_at, ultimo.created_at) : null;
     if (ciclo !== null) ciclos.push(ciclo);
   }
 
