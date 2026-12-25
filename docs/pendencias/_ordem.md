@@ -262,7 +262,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 256 | EDG-27 | P2 | PARCIAL | Alerta de novo dispositivo sem e-mail e sem autenticação |
 | 257 | EDG-29 | P2 | PARCIAL | Aprovação pública descarta a observação do cliente |
 | 258 | EDG-30 | P2 | PARCIAL | Pipeline de publicação cobre 7 de 100 funções |
-| 259 | EDG-33 | P2 | NAO_INICIADA | Desafio WebAuthn no servidor (`webauthn-challenge`) |
+| 259 | EDG-33 | P2 | PARCIAL | Desafio WebAuthn no servidor (`webauthn-challenge`) |
 | 260 | EDG-34 | P2 | PARCIAL | `secure-upload` não varre arquivos de fato |
 | 261 | EDG-35 | P2 | BLOQUEADA_EXTERNA | `dropbox-list`: credencial ausente, sem renovação e sem autenticação |
 | 262 | EDG-36 | P2 | BLOQUEADA_EXTERNA | `cnpj-lookup` depende de `CNPJA_API_KEY` não configurada |
