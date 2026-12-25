@@ -7,7 +7,11 @@ const from = vi.hoisted(() => vi.fn());
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from } }));
 
-import { CRM_DEALS_MAX_ROWS, listCrmDeals } from '@/services/crmDealsService';
+import {
+  CRM_DEALS_MAX_ROWS,
+  crmDealEventActionLabel,
+  listCrmDeals,
+} from '@/services/crmDealsService';
 
 function pageOf(count: number, offset = 0) {
   return Array.from({ length: count }, (_, i) => ({ id: `deal-${offset + i}` }));
