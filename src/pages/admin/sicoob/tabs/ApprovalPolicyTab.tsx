@@ -44,7 +44,6 @@ import {
   sicoobApprovalPolicyService,
   type ApprovalPolicy,
   type PolicyScope,
-  type PublishPolicyInput as PublishInput,
 } from "@/services/sicoob/approvalPolicyService";
 
 const POLICIES_QUERY_KEY = "sicoob-approval-policies";
@@ -331,12 +330,7 @@ function PublishPolicyDialog({
   scope: PolicyScope | null;
   policies: ApprovalPolicy[];
   onOpenChange: (open: boolean) => void;
-  onSubmit: (input: {
-    version: string;
-    effectiveFrom: string;
-    forbidSelfApproval: boolean;
-    requireActiveMembership: boolean;
-  }) => void;
+  onSubmit: (input: PublishFormInput) => void;
   isPending: boolean;
 }) {
   const [version, setVersion] = useState("");
@@ -429,6 +423,13 @@ function usePodeDecidirExcecao() {
   return rolesRaw.some((role) => ["admin", "dev", "supervisor"].includes(role));
 }
 
+type PublishFormInput = {
+  version: string;
+  effectiveFrom: string;
+  forbidSelfApproval: boolean;
+  requireActiveMembership: boolean;
+};
+
 type GovernanceSectionsProps = {
   policies: UseQueryResult<ApprovalPolicy[]>;
   scopes: UseQueryResult<PolicyScope[]>;
@@ -440,7 +441,7 @@ type GovernanceSectionsProps = {
   setPublishScope: (scope: PolicyScope | null) => void;
   closeScope: PolicyScope | null;
   setCloseScope: (scope: PolicyScope | null) => void;
-  publishMutation: UseMutationResult<string, Error, PublishInput>;
+  publishMutation: UseMutationResult<string, Error, PublishFormInput>;
   closeMutation: UseMutationResult<void, Error, PolicyScope>;
 };
 
@@ -454,7 +455,7 @@ function PoliciesCard({
   setPublishScope,
   setCloseScope,
   closeMutation,
-}: Omit<GovernanceSectionsProps, 'publishMutation' | 'publishScope' | 'setPublishScope'>) {
+}: GovernanceSectionsProps) {
   return (
     <div className="space-y-4">
       <Card>
@@ -500,7 +501,7 @@ function PoliciesCard({
                 scopes={scopeList}
                 policies={policyList}
                 now={agora}
-                onPublish={(scope) => setPublishScope(scope)}
+                onPublish={setPublishScope}
                 onClose={(scope) => setCloseScope(scope)}
                 isClosing={closeMutation.isPending}
               />
@@ -536,6 +537,8 @@ function PoliciesCard({
 
 function PolicyGovernanceSections(props: GovernanceSectionsProps) {
   const { publishScope, setPublishScope, publishMutation, policyList, scopeList } = props;
+  const { user } = useAuth();
+  const podeDecidirExcecao = usePodeDecidirExcecao();
   return (
     <div className="space-y-4">
       <PoliciesCard {...props} />
