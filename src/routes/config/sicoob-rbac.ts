@@ -16,6 +16,7 @@ export const sicoobRbacRoutes = [
   
   // Módulo Gestor Singular
   defineRoute({ path: "/gestor/compras", component: lazyWithRetry(() => import("@/pages/GestorCompras")) }),
+  defineRoute({ path: "/gestor/compras/fornecedores", component: lazyWithRetry(() => import("@/pages/sicoob/admin/SupplierHandoffQueuePage")) }),
   defineRoute({ path: "/gestor", component: lazyWithRetry(() => import("@/pages/sicoob/GestorDashboardPage")) }),
   defineRoute({ path: "/gestor/agregados", component: lazyWithRetry(() => import("@/pages/sicoob/GestorConsolidatedOrdersPage")) }),
   defineRoute({ path: "/gestor/convites", component: lazyWithRetry(() => import("@/pages/sicoob/SicoobInvitationsPage")) }),

@@ -389,7 +389,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 383 | PLB-36 | P2 | PRONTO | Exceções governadas com validade e limites |
 | 384 | PLB-38 | P2 | PARCIAL | Dossiê completo e linha do tempo única do pedido |
 | 385 | PLB-39 | P2 | NAO_INICIADA | Revisão depois da aprovação e cancelamento parcial |
-| 386 | PLB-41 | P2 | NAO_INICIADA | Passagem formal do pedido ao fornecedor |
+| 386 | PLB-41 | P2 | PRONTO | Passagem formal do pedido ao fornecedor |
 | 387 | PLB-42 | P2 | NAO_INICIADA | Produção e controle de qualidade |
 | 388 | PLB-44 | P2 | BLOQUEADA_EXTERNA | Reconfirmação de disponibilidade com evidência e reserva |
 | 389 | PLB-45 | P2 | PARCIAL | Recompra sem revalidar arte e sem diferenças por item |
