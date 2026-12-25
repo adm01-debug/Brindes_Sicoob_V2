@@ -1,0 +1,52 @@
+name: Teste de carga semanal (QA-27)
+
+# QA-27: `npm run test:load` ja reprova por p95 e taxa de erro, mas nada o
+# executava. Sem agendamento o script existia e a capacidade do sistema para
+# picos de campanha continuava desconhecida. Roda toda semana contra producao
+# em janela de baixo trafego (domingo 05:00 UTC = 02:00 BRT) e sob demanda.
+on:
+  schedule:
+    - cron: '0 5 * * 0'
+  workflow_dispatch:
+    inputs:
+      concorrencia:
+        description: 'Requisicoes simultaneas'
+        required: false
+        default: '20'
+      requisicoes:
+        description: 'Total de requisicoes'
+        required: false
+        default: '400'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sicoob-teste-de-carga
+  cancel-in-progress: false
+
+jobs:
+  carga:
+    if: github.ref == 'refs/heads/main'
+    name: Carga contra health-check com limiares que reprovam
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: construction
+    steps:
+      - name: Baixar fonte versionada da main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Rodar o teste de carga
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          LOAD_TEST_CONCURRENCY: ${{ inputs.concorrencia || '20' }}
+          LOAD_TEST_REQUESTS: ${{ inputs.requisicoes || '400' }}
+        run: node scripts/load-test.mjs

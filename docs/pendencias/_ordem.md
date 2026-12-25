@@ -561,7 +561,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 555 | EDG-04 | P3 | RESOLVIDO | EDG-04 — generate-mockup-nanobanana já marcada runtime: source-only no manifesto |
 | 556 | EDG-08 | P3 | RESOLVIDO | EDG-08 — endpoints 410 despublicados em 01/12; página morta já removida |
 | 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
-| 558 | EDG-14 | P3 | ORFA | Segredos cadastráveis na UI que nenhuma função usa |
+| 558 | EDG-14 | P3 | PRONTO | Segredos cadastráveis na UI que nenhuma função usa |
 | 559 | EDG-26 | P3 | RESOLVIDA | var102 deu cron real as duas; cleanup-notifications estava fora da allowlist e em source-only, entao o cron batia em 404 toda semana. Publicadas + guarda 4c no gate |
 | 560 | EDG-31 | P3 | PRONTO | Seeds e diagnóstico de QA sem caminho de uso |
 | 561 | EDG-37 | P3 | PRONTO | Utilitários órfãos publicados |
@@ -581,7 +581,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 575 | FE-085 | P3 | PRONTO | "Editar" item no resumo do construtor sem ação |
 | 576 | FE-091 | P3 | RESOLVIDO | Botao 'Aplicar' do filtro de pedidos agora fecha o popover |
 | 577 | FE-093 | P3 | RESOLVIDO | Componentes de pedido órfãos: RevisionRequest já ligado, sem duplicados |
-| 578 | FE-096 | P3 | ORFA | Página antiga de aprovações do gestor (com canais e-mail/Slack) órfã |
+| 578 | FE-096 | P3 | PRONTO | Página antiga de aprovações do gestor (com canais e-mail/Slack) órfã |
 | 579 | FE-097 | P3 | RESOLVIDO | FE-097 — Histórico de aprovações roteado em /orcamentos/historico-aprovacoes |
 | 580 | FE-112 | P3 | RESOLVIDO | FE-112 — Comparar kits ligado à biblioteca real do vendedor |
 | 581 | FE-122 | P3 | RESOLVIDO | Calculadora didática de personalização sem rota |
@@ -653,7 +653,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 647 | QA-21 | P3 | PRONTO | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
-| 650 | QA-27 | P3 | ORFA | Teste de carga não operacional |
+| 650 | QA-27 | P3 | PRONTO | Teste de carga não operacional |
 | 651 | QA-28 | P3 | PRONTO | Notificações push da PWA |
 | 652 | QA-29 | P3 | PRONTO | Sincronização em segundo plano de orçamentos offline |
 | 653 | QA-30 | P3 | PARCIAL | Manifest PWA incompleto |
