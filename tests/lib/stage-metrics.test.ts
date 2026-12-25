@@ -47,13 +47,15 @@ describe('SIC-123 — métricas por etapa', () => {
     expect(confirmado?.amostras).toBe(1);
   });
 
-  it('ignora timestamps fora de ordem sem gerar duração negativa', () => {
+  it('ignora timestamp inválido sem gerar duração negativa', () => {
     const eventos = [
       evento('a', 'pending', '2026-01-01T05:00:00Z'),
       evento('a', 'confirmed', '2026-01-01T01:00:00Z'),
     ];
     const resultado = calcularTemposDeEtapa(eventos);
-    expect(resultado.etapas).toHaveLength(0);
+    // Reordenado pelo timestamp: 01:00 confirmed → 05:00 pending = 4h reais, nunca -4h.
+    expect(resultado.etapas).toHaveLength(1);
+    expect(resultado.etapas[0].mediaHoras).toBe(4);
   });
 
   it('ordena eventos fora de sequência antes de medir', () => {
