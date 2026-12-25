@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac2c298269692ed26779c650311e45db99cf20b2",
+  "commit": "399ea0a156100dd6ed8266be0e74957287ffd322",
   "branch": "main",
-  "data_commit": "2026-12-25T11:44:46-03:00",
+  "data_commit": "2026-12-25T13:47:32-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "399ea0a",
+    "data": "2026-12-25",
+    "assunto": "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)"
+   },
    {
     "sha": "ac2c298",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "1fef76e",
     "data": "2026-12-23",
     "assunto": "chore(inventario): renova contrato da Data API [auto] (#1215)"
-   },
-   {
-    "sha": "2033ff3",
-    "data": "2026-12-23",
-    "assunto": "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/sicoob",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "scripts/automation.config.json",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ac2c298269692ed26779c650311e45db99cf20b2",
+  "sha": "399ea0a156100dd6ed8266be0e74957287ffd322",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-25 16:20 UTC",
+  "generated_at": "2026-12-25 18:06 UTC",
   "files_total": 6180,
   "code_files": 4614,
   "code_lines": 669541
@@ -311545,10 +311545,20 @@
   }
  },
  "git": {
-  "sha": "ac2c298269692ed26779c650311e45db99cf20b2",
+  "sha": "399ea0a156100dd6ed8266be0e74957287ffd322",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "399ea0a",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)",
+    "files": [
+     "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "ac2c298",
     "date": "2026-12-25",
@@ -311995,24 +312005,15 @@
     "files": [
      "tests/migrations/plc35-alertas-operacionais.test.ts"
     ]
-   },
-   {
-    "sha": "31d13e4",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(fe-001): registra a conclusao conferida da ficha (#1206)",
-    "files": [
-     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/auditoria-design/PLANO-150.md",
-    4
+    "docs/pendencias/_ordem.md",
+    5
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "docs/auditoria-design/PLANO-150.md",
     4
    ],
    [
@@ -312056,6 +312057,10 @@
     2
    ],
    [
+    "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md",
+    1
+   ],
+   [
     "public/_headers",
     1
    ],
@@ -312081,10 +312086,6 @@
    ],
    [
     "vercel.json",
-    1
-   ],
-   [
-    "docs/audits/AUDITORIA_10_10_2026-11-28.md",
     1
    ]
   ]

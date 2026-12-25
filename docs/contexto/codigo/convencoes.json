@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)",
    "fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)",
    "docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)",
    "fix(design): restaurar contraste do texto secundário no tema escuro (#1251)",
-   "fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)",
-   "chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)"
+   "fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
