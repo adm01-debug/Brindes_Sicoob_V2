@@ -30,6 +30,12 @@ interface FavoritesActions {
   isFavorite: (productId: string) => boolean;
   clearFavorites: () => void;
   getFavoriteVariant: (productId: string) => FavoriteVariantInfo | undefined;
+  /**
+   * Produtos favoritos resolvidos pelo chamador. Veio do hook `useFavorites`,
+   * que foi desligado por ser duplicata deste store: so este metodo existia la
+   * e nada mais. Mantido generico para o store nao depender do tipo Product.
+   */
+  getFavoriteProductsFromMap: <T>(getProductsByIds: (ids: string[]) => T[]) => T[];
 }
 
 interface FavoritesStore extends FavoritesState, FavoritesActions {
@@ -122,6 +128,9 @@ export const useFavoritesStore = create<FavoritesStore>((set, get) => {
 
     getFavoriteVariant: (productId: string) =>
       get().favorites.find((f) => f.productId === productId)?.variant,
+
+    getFavoriteProductsFromMap: <T,>(getProductsByIds: (ids: string[]) => T[]) =>
+      getProductsByIds(get().favorites.map((f) => f.productId)),
 
     clearFavorites: () => {
       saveToStorage([]);
