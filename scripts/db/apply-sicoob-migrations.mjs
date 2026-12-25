@@ -1117,6 +1117,10 @@ const TARGETS = [
     sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },
   {
+    file: "supabase/migrations/20261226090000_db14_remove_enums_status_mortos.sql",
+    sha256: "6ebc0720c983004d97c4a14d46159c1d7402d372f3ff63480450317641c23439",
+  },
+  {
     file: "supabase/migrations/20261231220000_sic002_papel_e_escopo_da_central.sql",
     sha256: "06a9b831f6b2131b577c6e976e7fc01754ef65e4ede28ea9c87723488692e61a",
   },
