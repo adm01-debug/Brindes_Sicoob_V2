@@ -552,3 +552,27 @@ $$;
 
 REVOKE ALL ON FUNCTION public.plb36_registrar_uso(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.plb36_registrar_uso(uuid) TO authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 7. Reaproveitamento da excecao de fornecedor unico (PLC-60)
+-- ---------------------------------------------------------------------------
+-- PLC-60 guarda a autorizacao em tabela propria. A consulta oficial passa a
+-- olhar as duas fontes, sem copiar dados de uma para outra.
+CREATE OR REPLACE FUNCTION public.plb36_fornecedor_unico_autorizado(p_quote_id uuid)
+RETURNS boolean
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.sicoob_single_supplier_exceptions e
+     WHERE e.quote_id = p_quote_id AND e.revoked_at IS NULL
+  );
+$$;
+
+REVOKE ALL ON FUNCTION public.plb36_fornecedor_unico_autorizado(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.plb36_fornecedor_unico_autorizado(uuid) TO authenticated;
+
+COMMENT ON FUNCTION public.plb36_fornecedor_unico_autorizado(uuid) IS
+'PLB-36: fonte unica de leitura para a excecao de fornecedor unico (PLC-60).';
