@@ -5,7 +5,6 @@
 import {  useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { interpretarErroDeFuncao } from "@/lib/edge-function-error";
 import {
   fetchPublicFavoriteReactions,
   type PublicFavoriteReaction,
@@ -43,14 +42,17 @@ export function useFavoriteReactions(listId: string | null, listToken: string | 
   const react = useMutation({
     mutationFn: async ({ itemId, emoji }: { itemId: string; emoji: "👍" | "❤️" | "🔥" | "💡" }) => {
       if (!listToken) throw new Error("Lista não está pública");
-      const { data, error } = await supabase.functions.invoke("favorites-public-react", {
-        body: { list_token: listToken, item_id: itemId, emoji, anon_id: anonId },
+      const url = `https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/favorites-public-react`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ list_token: listToken, item_id: itemId, emoji, anon_id: anonId }),
       });
-      if (error) {
-        const { mensagem } = await interpretarErroDeFuncao(error, "Falha ao registrar a reação");
-        throw new Error(mensagem);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error ?? `HTTP ${res.status}`);
       }
-      return data;
+      return res.json();
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["fav-reactions", listId] });
