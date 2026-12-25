@@ -12,8 +12,10 @@ import {
 import { useSellerDashboardStats } from '@/hooks/sicoob/useSellerDashboardStats';
 import { formatCurrency } from '@/lib/format';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
 import { MonthlyGoalCard } from '@/components/sicoob/MonthlyGoalCard';
+import { useMinhaCarteira, type VinculoCarteira } from '@/hooks/sicoob/useCarteiraVendedor';
 
 type SellerStats = NonNullable<ReturnType<typeof useSellerDashboardStats>['data']>;
 
@@ -66,7 +68,7 @@ function SellerSummary({ stats }: { stats: SellerStats | null | undefined }) {
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{stats?.totalClients}</div>
-          <p className="mt-1 text-xs text-muted-foreground">Singulares e PAs ativos</p>
+          <p className="mt-1 text-xs text-muted-foreground">PAs da carteira e dos seus pedidos</p>
         </CardContent>
       </Card>
       <Card className="border-[1.5px]">
@@ -204,8 +206,44 @@ function RecentActivity({
   );
 }
 
+function CarteiraDePostos({
+  vinculos,
+  isLoading,
+}: {
+  vinculos: VinculoCarteira[] | undefined;
+  isLoading: boolean;
+}) {
+  let content = (
+    <p className="text-sm italic text-muted-foreground">
+      Nenhum posto atribuído à sua carteira. Peça ao gestor da cooperativa a atribuição.
+    </p>
+  );
+  if (isLoading) content = <SellerLoading />;
+  else if (vinculos?.length) {
+    content = (
+      <div className="flex flex-wrap gap-2">
+        {vinculos.map((vinculo) => (
+          <Badge key={vinculo.id} variant="secondary">
+            {vinculo.pa?.codigo ? `${vinculo.pa.codigo} — ` : ''}{vinculo.pa?.nome || 'Posto'}
+          </Badge>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <Card className="border-[1.5px]">
+      <CardHeader>
+        <CardTitle>Postos da carteira</CardTitle>
+        <CardDescription>PAs atribuídos a você (SIC-014).</CardDescription>
+      </CardHeader>
+      <CardContent>{content}</CardContent>
+    </Card>
+  );
+}
+
 export default function SellerDashboardPage() {
   const { data: stats, isLoading, isError, error } = useSellerDashboardStats();
+  const { data: vinculos, isLoading: carregandoCarteira } = useMinhaCarteira();
 
   return (
     <div className="container mx-auto animate-fade-in space-y-8 p-6">
@@ -213,6 +251,7 @@ export default function SellerDashboardPage() {
       <SellerError error={isError ? error : null} />
       <SellerSummary stats={stats} />
       <MonthlyGoalCard />
+      <CarteiraDePostos vinculos={vinculos} isLoading={carregandoCarteira} />
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         <TopClients stats={stats} isLoading={isLoading} />
         <RecentActivity stats={stats} isLoading={isLoading} />

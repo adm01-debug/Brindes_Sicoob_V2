@@ -45,8 +45,9 @@ export const sicoobStatsService = {
   async getSellerDashboardStats(sellerUserId: string) {
     const now = new Date();
     const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
-    const [portfolioResult, activeResult, salesResult, historyResult] = await Promise.all([
+    const [portfolioResult, carteiraResult, activeResult, salesResult, historyResult] = await Promise.all([
       supabase.from("sicoob_orders").select("pa_id").eq("created_by", sellerUserId),
+      supabase.from("sicoob_carteira_vendedor" as never).select("pa_id").eq("vendedor_user_id", sellerUserId),
       supabase.from("sicoob_orders").select("*", { count: "exact", head: true })
         .eq("created_by", sellerUserId).in("status", ["pending", "waiting_approval", "confirmed", "logistic", "in_production", "in_separation", "in_transit", "delivered"]),
       supabase.from("sicoob_orders")
@@ -60,6 +61,7 @@ export const sicoobStatsService = {
     ]);
 
     assertQuery(portfolioResult.error, 'a carteira do vendedor');
+    assertQuery(carteiraResult.error, 'a carteira formal do vendedor');
     assertQuery(activeResult.error, 'os pedidos ativos do vendedor');
     assertQuery(salesResult.error, 'as vendas do mês');
     assertQuery(historyResult.error, 'a atividade recente do vendedor');
@@ -73,7 +75,11 @@ export const sicoobStatsService = {
     }
 
     return {
-      totalClients: new Set((portfolioResult.data || []).map(order => order.pa_id).filter(Boolean)).size,
+      // SIC-014: PAs da carteira formal entram junto com os PAs dos pedidos próprios.
+      totalClients: new Set([
+        ...(portfolioResult.data || []).map(order => order.pa_id),
+        ...((carteiraResult.data || []) as unknown as Array<{ pa_id: string | null }>).map(vinculo => vinculo.pa_id),
+      ].filter(Boolean)).size,
       activeOrders: activeResult.count || 0,
       monthlySales,
       salesGoal: null as number | null,
