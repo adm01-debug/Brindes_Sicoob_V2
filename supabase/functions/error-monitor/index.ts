@@ -7,7 +7,7 @@ import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-en
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-request-id',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-request-id, traceparent',
 }
 
 Deno.serve(async (req) => {

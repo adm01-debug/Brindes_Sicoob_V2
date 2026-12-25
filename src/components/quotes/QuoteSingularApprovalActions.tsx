@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAuth } from "@/contexts/AuthContext";
+import { askConfirm } from "@/stores/useConfirmDialogStore";
 import { useQuotes } from "@/hooks/quotes/useQuotes";
 import { toast } from "sonner";
 
@@ -22,7 +23,7 @@ interface Props {
   onActionComplete?: () => void;
 }
 
-function useApprovalActions({ quoteId, onActionComplete }: Pick<Props, "quoteId" | "onActionComplete">) {
+function useApprovalActions({ quoteId, quoteNumber, onActionComplete }: Pick<Props, "quoteId" | "quoteNumber" | "onActionComplete">) {
   const { updateQuoteStatus } = useQuotes();
   const [isProcessing, setIsProcessing] = useState(false);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
@@ -42,7 +43,14 @@ function useApprovalActions({ quoteId, onActionComplete }: Pick<Props, "quoteId"
     const fullNotes = suggestedItems.trim() ? `${notes}\n\nModificações sugeridas:\n${suggestedItems}` : notes;
     await runStatus("rejected_singular", fullNotes, "Solicitação de ajuste enviada ao PAC", () => setAdjustDialogOpen(false));
   };
-  const handleApprove = () => runStatus("approved_singular", undefined, "Orçamento aprovado!");
+  const handleApprove = async () => {
+    if (!(await askConfirm({
+      title: quoteNumber ? `Aprovar o orçamento ${quoteNumber}?` : "Aprovar este orçamento?",
+      description: "A aprovação fica registrada em seu nome.",
+      confirmLabel: "Aprovar orçamento",
+    }))) return;
+    await runStatus("approved_singular", undefined, "Orçamento aprovado!");
+  };
   const handleReject = async () => {
     if (!notes.trim()) return void toast.error("Por favor, informe o motivo da rejeição");
     await runStatus("rejected_singular", notes, "Orçamento devolvido para o PAC", () => setRejectDialogOpen(false));
@@ -59,15 +67,15 @@ function ApprovalToolbar({ actions, quoteNumber }: { actions: ApprovalActions; q
     if (dialog === "adjust") actions.setAdjustDialogOpen(true);
     else actions.setRejectDialogOpen(true);
   };
-  return <div className="flex items-center gap-3 p-4 bg-emerald-50 border border-emerald-200 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
+  return <div className="flex flex-col gap-3 sm:flex-row sm:items-center p-4 bg-emerald-50 border border-emerald-200 rounded-xl animate-in fade-in slide-in-from-top-2 duration-300">
     <div className="flex-1 min-w-0"><h4 className="text-sm font-bold text-emerald-900">Aprovação Singular</h4>
       <p className="text-xs text-emerald-700 mt-0.5">O orçamento {quoteNumber} aguarda sua validação.</p></div>
-    <div className="flex items-center gap-2 shrink-0"><Button variant="outline" size="sm"
-      className="h-8 gap-1.5 border-amber-300 text-amber-700 hover:bg-amber-100" onClick={() => open("adjust")} disabled={actions.isProcessing}>
+    <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0"><Button variant="outline" size="sm"
+      className="gap-1.5 border-amber-300 text-amber-700 hover:bg-amber-100" onClick={() => open("adjust")} disabled={actions.isProcessing}>
       <Edit3 className="h-3.5 w-3.5" />Ajustar</Button>
-      <Button variant="outline" size="sm" className="h-8 gap-1.5 border-destructive/30 text-destructive hover:bg-destructive/10"
+      <Button variant="outline" size="sm" className="gap-1.5 border-destructive/30 text-destructive hover:bg-destructive/10"
         onClick={() => open("reject")} disabled={actions.isProcessing}><XCircle className="h-3.5 w-3.5" />Reprovar</Button>
-      <Button size="sm" className="h-8 gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+      <Button size="sm" className="col-span-2 gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
         onClick={actions.handleApprove} disabled={actions.isProcessing}>
         {actions.isProcessing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5" />}Aprovar</Button>
     </div></div>;
@@ -105,7 +113,7 @@ function RejectionDialog({ actions }: { actions: ApprovalActions }) {
 
 export function QuoteSingularApprovalActions({ quoteId, status, quoteNumber, onActionComplete }: Props) {
   const { isGestorCompras, isCompradorSingular, isDev } = useAuth();
-  const actions = useApprovalActions({ quoteId, onActionComplete });
+  const actions = useApprovalActions({ quoteId, quoteNumber, onActionComplete });
   if (!(isGestorCompras || isCompradorSingular || isDev) || status !== "pending_singular_approval") return null;
 
   return <><ApprovalToolbar actions={actions} quoteNumber={quoteNumber} />

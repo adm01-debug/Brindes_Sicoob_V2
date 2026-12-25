@@ -11,6 +11,22 @@ export interface SourceItem {
   unit_price?: number | null;
 }
 
+/**
+ * SIC-080 — arte aprovada do item na origem da recompra.
+ *
+ * A recompra já reconsulta preço, mínimo e estoque. Faltava a arte: sem isto a
+ * nova proposta nascia sem a prova de qual arquivo foi aprovado no pedido
+ * original, e o item podia seguir para produção sem arte nenhuma (o trigger
+ * `require_sicoob_artwork_before_production` só barra pedido que já tem alguma
+ * versão de arte registrada).
+ */
+export interface SourceArtVersion {
+  file_path: string;
+  file_sha256: string | null;
+  version_number: number;
+  spec_snapshot: Record<string, unknown> | null;
+}
+
 export interface ReorderPersonalizationRequest {
   techniqueId: string;
   colors?: number;
@@ -246,4 +262,43 @@ export function buildVerifiedReorderItems(
     catalog_checked_at: checkedAt,
     catalog_valid_until: validUntil,
   }));
+}
+
+/**
+ * SIC-080 — escolhe a arte que a recompra deve herdar.
+ *
+ * A versão aprovada é a única reaproveitável: uma arte pendente, rejeitada ou
+ * em revisão no pedido original não pode ser apresentada como aprovada no novo
+ * compromisso. Devolve `undefined` quando não há arte aprovada (nunca inventa
+ * aprovação) e levanta erro quando há mais de uma aprovada no mesmo item, que
+ * seria ambiguidade silenciosa.
+ */
+export function selectApprovedSourceArt(
+  versions: SourceArtVersion[],
+  quoteItemId: string,
+): SourceArtVersion | undefined {
+  const approved = versions.filter((version) => version.file_path);
+  if (approved.length > 1) {
+    throw new ReorderValidationError(`O item ${quoteItemId} tem mais de uma arte aprovada e precisa ser revisado antes da recompra.`);
+  }
+  return approved[0];
+}
+
+/**
+ * A arte herdada só continua válida se a especificação aprovada continuar igual
+ * à especificação atual do item. Qualquer divergência exige confirmação humana
+ * antes de produzir com a mesma arte.
+ */
+export function artSpecDivergence(
+  sourceArt: SourceArtVersion,
+  currentSpec: Record<string, unknown> | null,
+): string[] {
+  const previous = sourceArt.spec_snapshot ?? {};
+  const current = currentSpec ?? {};
+  const keys = new Set([...Object.keys(previous), ...Object.keys(current)]);
+  const changed: string[] = [];
+  for (const key of keys) {
+    if (JSON.stringify(previous[key] ?? null) !== JSON.stringify(current[key] ?? null)) changed.push(key);
+  }
+  return changed.sort();
 }
