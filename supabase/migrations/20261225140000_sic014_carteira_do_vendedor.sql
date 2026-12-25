@@ -28,7 +28,7 @@ REVOKE ALL ON public.sicoob_carteira_vendedor FROM PUBLIC, anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.sicoob_carteira_vendedor TO authenticated;
 GRANT ALL ON public.sicoob_carteira_vendedor TO service_role;
 
--- -- vínculos institucionais ativos que enxergam/gerem a carteira
+-- vínculos institucionais ativos que enxergam/gerem a carteira
 CREATE OR REPLACE FUNCTION public.sic014_pode_gerir_carteira(p_cooperativa_id uuid)
 RETURNS boolean
 LANGUAGE sql
@@ -92,7 +92,7 @@ CREATE TRIGGER tg_sic014_carteira_updated_at
   BEFORE UPDATE ON public.sicoob_carteira_vendedor
   FOR EACH ROW EXECUTE FUNCTION public.tg_sic014_carteira_updated_at();
 
--- -- um vendedor só recebe PA da própria cooperativa
+-- um vendedor só recebe PA da própria cooperativa
 CREATE OR REPLACE FUNCTION public.tg_sic014_valida_vinculo()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -123,7 +123,7 @@ CREATE TRIGGER tg_sic014_valida_vinculo
   BEFORE INSERT OR UPDATE ON public.sicoob_carteira_vendedor
   FOR EACH ROW EXECUTE FUNCTION public.tg_sic014_valida_vinculo();
 
--- -- vendedor enxerga os pedidos dos PAs da própria carteira
+-- vendedor enxerga os pedidos dos PAs da própria carteira
 CREATE OR REPLACE FUNCTION public.sic014_actor_is_carteira_of(p_actor_id uuid, p_pa_id uuid)
 RETURNS boolean
 LANGUAGE sql
@@ -189,7 +189,7 @@ $$;
 REVOKE ALL ON FUNCTION public.sicoob_actor_can_manage_fulfillment(uuid, uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.sicoob_actor_can_manage_fulfillment(uuid, uuid) TO authenticated, service_role;
 
--- -- RPCs de gestão da carteira
+-- RPCs de gestão da carteira
 CREATE OR REPLACE FUNCTION public.atribuir_pa_ao_vendedor(p_vendedor_id uuid, p_pa_id uuid)
 RETURNS uuid
 LANGUAGE plpgsql
