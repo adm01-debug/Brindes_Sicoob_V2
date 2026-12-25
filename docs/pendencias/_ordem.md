@@ -354,7 +354,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 348 | PLA-T072 | P2 | PARCIAL | Vincular arte ao item e à versão |
 | 349 | PLA-T073 | P2 | PARCIAL | Prova técnica e decisão de arte |
 | 350 | PLA-T074 | P2 | EM_REVISAO | Ingestão e quarentena documental — coleta agendada de órfãos na PR #1171 (allowlist com 101 funções) |
-| 351 | PLA-T076 | P2 | NAO_INICIADA | Retenção, revogação e recuperação de anexos |
+| 351 | PLA-T076 | P2 | PRONTO | Retenção, revogação e recuperação de anexos |
 | 352 | PLA-T077 | P2 | PARCIAL | Arte, exportações e dossiê |
 | 353 | PLA-T079 | P2 | BLOQUEADA_EXTERNA | Webhooks, Bitrix e serviços externos (decisão D01) |
 | 354 | PLA-T081 | P2 | PARCIAL | Paginação e distribuição logística |
