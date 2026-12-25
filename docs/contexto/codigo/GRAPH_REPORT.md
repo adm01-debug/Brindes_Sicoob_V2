@@ -1,17 +1,17 @@
 # Graph Report - Brindes_Sicoob_V2  (2026-12-25)
 
 ## Corpus Check
-- 5555 files · ~4,321,234 words
+- 5555 files · ~4,321,313 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 13, .csv 9, .toml 6)
 
 ## Summary
-- 44551 nodes · 75556 edges · 3087 communities (2259 shown, 828 thin omitted)
+- 44551 nodes · 75558 edges · 3086 communities (2258 shown, 828 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2647 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f3e66c11`
+- Built from commit: `e0f26bcf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2069,7 +2069,6 @@
 - useIPValidation.ts
 - useLoginRateLimit.ts
 - useQuoteAccessLog.ts
-- useRetestCooldownSetting.ts
 - useSupplierComparison.ts
 - useSupplierSalesRanking.ts
 - useVoiceCommandHistory.ts
@@ -2673,7 +2672,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3087 total, 828 thin omitted)
+## Communities (3086 total, 828 thin omitted)
 
 ### Community 0 - "ref_lib"
 Cohesion: 0.00
@@ -2681,7 +2680,7 @@ Nodes (290): { from, listOrders }, vitest, Props, AuthDiagnosticsWidget, DebugLo
 
 ### Community 1 - "ref_integrations"
 Cohesion: 0.00
-Nodes (351): MiniCart.tsx + useCart.ts (etapa 17), 2. Substituto já em produção (PLC-42), sonner, @tanstack/react-query, AutoTestIntervalCard(), formatLabel(), INTERVAL_OPTIONS, IntervalInfoTooltip() (+343 more)
+Nodes (358): MiniCart.tsx + useCart.ts (etapa 17), 2. Substituto já em produção (PLC-42), sonner, @tanstack/react-query, AutoTestIntervalCard(), formatLabel(), INTERVAL_OPTIONS, IntervalInfoTooltip() (+350 more)
 
 ### Community 2 - "ref_components"
 Cohesion: 0.01
@@ -2713,23 +2712,23 @@ Nodes (126): CHART_TOOLTIP_STYLE, ERROR_COLORS, ERROR_KINDS_FOR_STACK, formatTic
 
 ### Community 9 - "ref_contexts"
 Cohesion: 0.01
-Nodes (129): `src/components/orders/OrderStatsBar.tsx` (etapa 17, 7 → 0 erros — **achado real de bug de crash em produção**), APRESENTACAO, descreverAlcance(), FeatureToggle(), FeatureToggleProps, SystemFeatureToggles(), CollectionsTrashView(), daysUntil() (+121 more)
+Nodes (124): `src/components/orders/OrderStatsBar.tsx` (etapa 17, 7 → 0 erros — **achado real de bug de crash em produção**), ApprovalBadge(), DiscountApprovalHeaderBadge(), QUERY_KEY, useDiscountApprovalRealtime(), APRESENTACAO, descreverAlcance(), FeatureToggle() (+116 more)
 
 ### Community 10 - "react-router-dom"
 Cohesion: 0.01
-Nodes (133): O que falta, react-router-dom, ClientDetailHeaderProps, booleano(), CmsSections(), ConteudoDaSecao(), SecaoHtml(), texto() (+125 more)
+Nodes (132): O que falta, react-router-dom, ClientDetailHeaderProps, booleano(), CmsSections(), ConteudoDaSecao(), SecaoHtml(), texto() (+124 more)
 
 ### Community 11 - "framer-motion"
 Cohesion: 0.01
 Nodes (151): PersonalizationSummary.tsx (etapa 17), ReplenishmentProductGrid.tsx (etapa 17), O que falta (auditoria), framer-motion, CatalogActiveFilters(), CatalogActiveFiltersProps, resolveCategoryLabel(), AddToCollectionModal() (+143 more)
 
 ### Community 12 - "date-fns"
-Cohesion: 0.01
-Nodes (150): Onda 5 — Operacional 10/10 ✅, Onda 8 — Telemetria Executiva e Auto-cura ✅, date-fns, react-day-picker, CatalogQualityDashboard(), formatLastRun(), healthBarClass(), QualityMetrics (+142 more)
+Cohesion: 0.02
+Nodes (148): Onda 5 — Operacional 10/10 ✅, Onda 8 — Telemetria Executiva e Auto-cura ✅, date-fns, react-day-picker, CatalogQualityDashboard(), formatLastRun(), healthBarClass(), QualityMetrics (+140 more)
 
 ### Community 13 - "ref_stores"
 Cohesion: 0.01
-Nodes (124): AdminCMSPage.tsx (etapa 17), { invokeExternalDb, maybeSingle }, item, Etapa 188 — Passar o formulario de verba de PA para react-hook-form com zodResolver, pluralMessage(), quoteItem(), quoteParams(), quoteVariantFields() (+116 more)
+Nodes (131): AdminCMSPage.tsx (etapa 17), { invokeExternalDb, maybeSingle }, item, Etapa 188 — Passar o formulario de verba de PA para react-hook-form com zodResolver, pluralMessage(), quoteItem(), quoteParams(), quoteVariantFields() (+123 more)
 
 ### Community 14 - "ref_node_assert"
 Cohesion: 0.02
@@ -10791,629 +10790,629 @@ Nodes (6): AttemptRecord, checkLoginAllowed(), clearLoginAttempts(), getRecords(
 Cohesion: 0.38
 Nodes (5): buscarAcessosOrcamento(), nomesPorUsuario(), QuoteAccessAction, QuoteAccessEntry, useQuoteAccessLog()
 
-### Community 2054 - "useRetestCooldownSetting.ts"
-Cohesion: 0.33
-Nodes (6): broadcast(), listeners, RETEST_COOLDOWN_PRESETS_MS, RetestCooldownPreset, SettingRow, useRetestCooldownSetting()
-
-### Community 2055 - "useSupplierComparison.ts"
+### Community 2054 - "useSupplierComparison.ts"
 Cohesion: 0.33
 Nodes (5): calculateNameSimilarity(), STOP_WORDS, SupplierComparisonResult, SupplierProduct, useSupplierComparison()
 
-### Community 2056 - "useSupplierSalesRanking.ts"
+### Community 2055 - "useSupplierSalesRanking.ts"
 Cohesion: 0.43
 Nodes (6): ProductIntelligenceRanking, salesEntry(), SupplierSalesEntry, unavailableMaterializedView(), useSupplierSalesRanking(), valueOr()
 
-### Community 2057 - "useVoiceCommandHistory.ts"
+### Community 2056 - "useVoiceCommandHistory.ts"
 Cohesion: 0.43
 Nodes (6): CommandPattern, detectCommandType(), normalizeCommand(), useVoiceCommandHistory(), UseVoiceCommandHistoryReturn, VoiceCommandRecord
 
-### Community 2058 - "auth-utils.ts"
+### Community 2057 - "auth-utils.ts"
 Cohesion: 0.33
 Nodes (4): FLOW_GREETINGS, getGreeting(), getRandomGreeting(), ROLE_HIERARCHY
 
-### Community 2059 - "carriers-for-destination.ts"
+### Community 2058 - "carriers-for-destination.ts"
 Cohesion: 0.38
 Nodes (5): CarrierOption, carrierOptionFromEspelho(), carriersForUf(), CotacaoTransportadora, fetchCarriersForUf()
 
-### Community 2060 - "roles.ts"
+### Community 2059 - "roles.ts"
 Cohesion: 0.29
 Nodes (4): AppRole, ROLE_ALIASES, ROLE_VISUAL, RoleVisual
 
-### Community 2061 - "sanitize-error.ts"
+### Community 2060 - "sanitize-error.ts"
 Cohesion: 0.38
 Nodes (6): ErrorLike, SAFE_MESSAGES, sanitizeError(), SENSITIVE_CODES, sensitiveMessage(), statusMessage()
 
-### Community 2062 - "campaignTimeline.ts"
+### Community 2061 - "campaignTimeline.ts"
 Cohesion: 0.38
 Nodes (5): calcularViabilidadeCampanha(), CampaignFeasibility, CampaignTimelineResult, diferencaEmDias(), parseDataLocal()
 
-### Community 2063 - "consolidation-intent.ts"
+### Community 2062 - "consolidation-intent.ts"
 Cohesion: 0.29
 Nodes (3): ConsolidationIntent, DeliveryReceiptInput, DeliveryReceiptIntent
 
-### Community 2064 - "RolePermissionsPage.tsx"
+### Community 2063 - "RolePermissionsPage.tsx"
 Cohesion: 0.33
 Nodes (6): AppRole, getErrorMessage(), Permission, RolePermission, RolePermissionsPage(), ROLES
 
-### Community 2065 - "magicUpCollaborationService.ts"
+### Community 2064 - "magicUpCollaborationService.ts"
 Cohesion: 0.33
 Nodes (3): createPublicShare(), MagicUpPublicShare, shareExpiry()
 
-### Community 2066 - "quoteVersionService.ts"
+### Community 2065 - "quoteVersionService.ts"
 Cohesion: 0.29
 Nodes (4): QuoteVersionRpc, QuoteVersionRpcError, QuoteVersionRpcResponse, quoteVersionService
 
-### Community 2067 - "imageProxy.ts"
+### Community 2066 - "imageProxy.ts"
 Cohesion: 0.38
 Nodes (5): appendProxyOptions(), getProxiedImageUrl(), ImageTransformOptions, PROXIED_DOMAINS, storageTransform()
 
-### Community 2068 - "templateExport.ts"
+### Community 2067 - "templateExport.ts"
 Cohesion: 0.43
 Nodes (6): ExportedTemplate, exportSingleTemplate(), exportTemplatesToJson(), isValidImportedTemplate(), readTemplateFile(), validateImportedTemplates()
 
-### Community 2069 - "validate.ts"
+### Community 2068 - "validate.ts"
 Cohesion: 0.48
 Nodes (4): isNonEmptyString(), isPositiveNumber(), safeParseBody(), validateRequired()
 
-### Community 2070 - "20251214202150_2537b013-3d76-49df-b2a9-1b345cc14878.sql"
+### Community 2069 - "20251214202150_2537b013-3d76-49df-b2a9-1b345cc14878.sql"
 Cohesion: 0.43
 Nodes (4): public.product_component_location_techniques, public.product_component_locations, public.product_components, update_product_components_updated_at
 
-### Community 2071 - "20251215002227_ba71d2dc-e527-4f63-8c01-ca9b43f83daf.sql"
+### Community 2070 - "20251215002227_ba71d2dc-e527-4f63-8c01-ca9b43f83daf.sql"
 Cohesion: 0.48
 Nodes (5): idx_expert_conversations_seller, idx_expert_messages_conversation, public.expert_conversations, public.expert_messages, update_expert_conversations_updated_at
 
-### Community 2072 - "20260304004120_5ce3d07d-0560-4175-93f4-9307b6247652.sql"
+### Community 2071 - "20260304004120_5ce3d07d-0560-4175-93f4-9307b6247652.sql"
 Cohesion: 0.43
 Nodes (4): on_auth_user_created, public.has_role(), public.profiles, public.user_roles
 
-### Community 2073 - "20260304014416_bbad6fe9-94ed-41cb-9ca2-0aba506fdab9.sql"
+### Community 2072 - "20260304014416_bbad6fe9-94ed-41cb-9ca2-0aba506fdab9.sql"
 Cohesion: 0.48
 Nodes (5): public.expert_conversations, public.expert_messages, public.seller_cart_items, public.seller_carts, public.user_onboarding
 
-### Community 2074 - "public.organization_members"
+### Community 2073 - "public.organization_members"
 Cohesion: 0.48
 Nodes (5): public.get_user_org_ids(), public.has_org_role(), public.is_org_member(), public.organization_members, public.organizations
 
-### Community 2075 - "20260402112639_5bd2b86f-e2ed-4592-ba30-28e73bd297ef.sql"
+### Community 2074 - "20260402112639_5bd2b86f-e2ed-4592-ba30-28e73bd297ef.sql"
 Cohesion: 0.38
 Nodes (3): idx_approval_tokens_token_status, trg_generate_secure_approval_token, trg_invalidate_used_approval_token
 
-### Community 2076 - "20260404160306_350650c2-1099-41a7-bc9f-1db35424776f.sql"
+### Community 2075 - "20260404160306_350650c2-1099-41a7-bc9f-1db35424776f.sql"
 Cohesion: 0.29
 Nodes (3): idx_order_items_organization_id, idx_orders_organization_id, idx_quotes_organization_id
 
-### Community 2077 - "20260412182408_a60c0965-6c47-4779-82e3-a2bbc011e204.sql"
+### Community 2076 - "20260412182408_a60c0965-6c47-4779-82e3-a2bbc011e204.sql"
 Cohesion: 0.48
 Nodes (5): idx_collection_items_collection_id, idx_collections_user_id, public.collection_items, public.collections, update_collections_updated_at
 
-### Community 2078 - "20260418131950_ac0f8ad7-b1bf-4c81-8849-6cd759e19198.sql"
+### Community 2077 - "20260418131950_ac0f8ad7-b1bf-4c81-8849-6cd759e19198.sql"
 Cohesion: 0.48
 Nodes (6): idx_ai_insights_cache_expires, idx_ai_usage_events_fn_created, idx_ai_usage_events_user_created, public.ai_insights_cache, public.ai_usage_events, ux_ai_insights_cache_user_fn_key
 
-### Community 2080 - "20260426130335_aa01f61b-1df1-491d-a5b7-7517413f30f1.sql"
+### Community 2079 - "20260426130335_aa01f61b-1df1-491d-a5b7-7517413f30f1.sql"
 Cohesion: 0.29
 Nodes (3): idx_quote_history_user_id, idx_quote_templates_seller_id, idx_seller_discount_limits_user_id
 
-### Community 2081 - "20260426131442_16ccbfea-d95c-4715-9650-8fa00b4709e7.sql"
+### Community 2080 - "20260426131442_16ccbfea-d95c-4715-9650-8fa00b4709e7.sql"
 Cohesion: 0.43
 Nodes (5): idx_rls_denial_created, idx_rls_denial_table, idx_rls_denial_user, public.log_rls_denial(), public.rls_denial_log
 
-### Community 2083 - "20260426200011_1f6f92f7-035d-49de-a218-78241e85c1ba.sql"
+### Community 2082 - "20260426200011_1f6f92f7-035d-49de-a218-78241e85c1ba.sql"
 Cohesion: 0.43
 Nodes (5): idx_e2e_cleanup_audit_created_at, idx_e2e_cleanup_audit_email, idx_e2e_cleanup_audit_status, public.e2e_cleanup_audit, public.e2e_cleanup_rate_limit
 
-### Community 2084 - "20260427122230_9848331f-fc90-4721-bf9e-caf78ba9cbfd.sql"
+### Community 2083 - "20260427122230_9848331f-fc90-4721-bf9e-caf78ba9cbfd.sql"
 Cohesion: 0.52
 Nodes (6): idx_webhook_metrics_failures, idx_webhook_metrics_occurred_at, idx_webhook_metrics_request_id, idx_webhook_metrics_source_status, public.get_webhook_delivery_summary(), public.webhook_delivery_metrics
 
-### Community 2090 - "20260912130000_quote_versioning_family_roots.sql"
+### Community 2089 - "20260912130000_quote_versioning_family_roots.sql"
 Cohesion: 0.43
 Nodes (4): idx_quotes_one_latest_version_per_family, public.normalize_quote_parent_root(), tr_normalize_quote_parent_root, tr_protect_latest_quote_version_deletion
 
-### Community 2097 - "20261130130000_adm39_industry_recommendations.sql"
+### Community 2096 - "20261130130000_adm39_industry_recommendations.sql"
 Cohesion: 0.48
 Nodes (5): industry_recommendation_products_rec_idx, industry_recommendations_um_fallback, public.industry_recommendation_products, public.industry_recommendations, trg_industry_recommendations_updated_at
 
-### Community 2098 - "20261130210000_dispatch_notification_queue.sql"
+### Community 2097 - "20261130210000_dispatch_notification_queue.sql"
 Cohesion: 0.29
 Nodes (3): idx_notification_digests_due, idx_scheduled_notifications_due, public.dispatch_notification_queue()
 
-### Community 2099 - "20261207010000_workflows_ia_persistidos.sql"
+### Community 2098 - "20261207010000_workflows_ia_persistidos.sql"
 Cohesion: 0.43
 Nodes (4): ai_workflows_owner_idx, ai_workflows_touch, public.ai_workflows, public.record_ai_workflow_run()
 
-### Community 2100 - "public.coupon_redemptions"
+### Community 2099 - "public.coupon_redemptions"
 Cohesion: 0.38
 Nodes (3): coupon_redemptions_code_idx, coupon_redemptions_coupon_idx, public.coupon_redemptions
 
-### Community 2103 - "20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+### Community 2102 - "20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
 Cohesion: 0.38
 Nodes (3): public.confirm_sicoob_order(), public.escalate_sicoob_order_above_board_ceiling(), public.sicoob_order_exceeds_board_ceiling()
 
-### Community 2105 - "public.mockup_prompt_configs"
+### Community 2104 - "public.mockup_prompt_configs"
 Cohesion: 0.29
 Nodes (7): idx_mockup_prompt_configs_key, idx_mockup_prompt_configs_technique, idx_mockup_prompt_history_config, public.mockup_prompt_configs, public.mockup_prompt_history, trg_log_mockup_prompt_change, update_mockup_prompt_configs_updated_at
 
-### Community 2106 - "public.product_component_locations"
+### Community 2105 - "public.product_component_locations"
 Cohesion: 0.29
 Nodes (7): idx_product_comp_loc_component, product_component_location_techniques_location_idx, product_component_location_techniques_one_default_idx, public.product_component_location_techniques, public.product_component_locations, public.product_components, update_product_comp_loc_updated_at
 
-### Community 2107 - "public.role_migration_items"
+### Community 2106 - "public.role_migration_items"
 Cohesion: 0.29
 Nodes (7): idx_role_mig_batches_created_at, idx_role_mig_batches_initiated_by, idx_role_mig_items_batch, idx_role_mig_items_status, idx_role_mig_items_user, public.role_migration_batches, public.role_migration_items
 
-### Community 2108 - "help-center-shortcuts.test.ts"
+### Community 2107 - "help-center-shortcuts.test.ts"
 Cohesion: 0.33
 Nodes (4): atalhosPublicados(), IMPLEMENTACOES, ler(), raiz
 
-### Community 2109 - "KitComposition.test.tsx"
+### Community 2108 - "KitComposition.test.tsx"
 Cohesion: 0.29
 Nodes (4): ITEM_A, ITEM_B, ITEM_C, PACKAGING
 
-### Community 2111 - "Codex CLI neste repositório"
+### Community 2110 - "Codex CLI neste repositório"
 Cohesion: 0.33
 Nodes (5): Baseline de MCP, Codex CLI neste repositório, Multi-agente, Ordem de leitura, Skill do repo
 
-### Community 2112 - "🎯 FASE 2: Páginas Principais (3-5 dias)"
+### Community 2111 - "🎯 FASE 2: Páginas Principais (3-5 dias)"
 Cohesion: 0.33
 Nodes (6): **2.1: Dashboard**, **2.2: Produtos**, **2.3: Orçamentos (Quotes)**, **2.4: Pedidos (Orders)**, **2.5: Clientes**, 🎯 FASE 2: Páginas Principais (3-5 dias)
 
-### Community 2113 - "🎯 FASE 3: Features Avançadas (5-7 dias)"
+### Community 2112 - "🎯 FASE 3: Features Avançadas (5-7 dias)"
 Cohesion: 0.33
 Nodes (6): **3.1: Geração de Mockups com IA**, **3.2: Aprovação Pública de Orçamentos**, **3.3: Módulo de Pagamentos**, **3.4: Relatórios e Analytics**, **3.5: Gerenciamento de Usuários**, 🎯 FASE 3: Features Avançadas (5-7 dias)
 
-### Community 2114 - "ADR 0001 — SSOT em Banco Externo (Catálogo & CRM)"
+### Community 2113 - "ADR 0001 — SSOT em Banco Externo (Catálogo & CRM)"
 Cohesion: 0.33
 Nodes (5): ADR 0001 — SSOT em Banco Externo (Catálogo & CRM), Alternativas rejeitadas, Consequências, Contexto, Decisão
 
-### Community 2115 - "ADR 0002 — RLS-First Security Model"
+### Community 2114 - "ADR 0002 — RLS-First Security Model"
 Cohesion: 0.33
 Nodes (5): ADR 0002 — RLS-First Security Model, Alternativas rejeitadas, Consequências, Contexto, Decisão
 
-### Community 2116 - "ADR 0007 — Arquitetura Multi-Tenant de 3 Bancos"
+### Community 2115 - "ADR 0007 — Arquitetura Multi-Tenant de 3 Bancos"
 Cohesion: 0.33
 Nodes (5): ADR 0007 — Arquitetura Multi-Tenant de 3 Bancos, Alternativas rejeitadas, Consequências, Contexto, Decisão
 
-### Community 2117 - "🌐 Diagrama C4 — Arquitetura do Sistema"
+### Community 2116 - "🌐 Diagrama C4 — Arquitetura do Sistema"
 Cohesion: 0.33
 Nodes (5): 🌐 Diagrama C4 — Arquitetura do Sistema, Entidades Principais, Nível 1: Contexto do Sistema, Nível 2: Contêineres, Nível 3: Componentes (Edge Functions)
 
-### Community 2118 - "Tabelas Principais"
+### Community 2117 - "Tabelas Principais"
 Cohesion: 0.33
 Nodes (5): 🗄️ Diagrama Entidade-Relacionamento (ER), Núcleo de Vendas, Organização Sicoob, Segurança e Governança, Tabelas Principais
 
-### Community 2119 - "Proteção da branch `main`"
+### Community 2118 - "Proteção da branch `main`"
 Cohesion: 0.33
 Nodes (5): Configuração alvo, Estado configurado em 31/10/2026, Estado observado em 22/09/2026 (histórico — superado abaixo), Proteção da branch `main`, Validação após configurar
 
-### Community 2120 - "supplier-colors.ts"
+### Community 2119 - "supplier-colors.ts"
 Cohesion: 0.40
 Nodes (5): supplier-colors.ts (etapa 17), getSupplierBadgeClasses(), getSupplierColors(), SUPPLIER_COLORS, SupplierColorConfig
 
-### Community 2121 - "useCategoryIcons.ts"
+### Community 2120 - "useCategoryIcons.ts"
 Cohesion: 0.33
 Nodes (4): useCategoryIcons.ts (etapa 17), CategoryIcon, getCategoryIcon(), KEYWORD_ICONS
 
-### Community 2122 - "Publicação e migrations"
+### Community 2121 - "Publicação e migrations"
 Cohesion: 0.33
 Nodes (6): Aplicar migrations autorizadas, Estado e limites, Publicador oficial do frontend: Vercel, Publicar Edge Functions Sicoob, Publicação e migrations, Verificação da publicação
 
-### Community 2123 - "SEC-187 — Redator de erro do gate de ledger vazava segredo em log publico"
+### Community 2122 - "SEC-187 — Redator de erro do gate de ledger vazava segredo em log publico"
 Cohesion: 0.33
 Nodes (5): Estado final, Estado real conferido (18/12/2026), Evidencia verificada, O que foi feito, SEC-187 — Redator de erro do gate de ledger vazava segredo em log publico
 
-### Community 2124 - "Performance Optimization"
+### Community 2123 - "Performance Optimization"
 Cohesion: 0.33
 Nodes (5): Backend, Frontend, Monitoring, Performance Optimization, Targets (Google Core Web Vitals — official thresholds)
 
-### Community 2125 - "useTransactionalEmail.ts"
+### Community 2124 - "useTransactionalEmail.ts"
 Cohesion: 0.33
 Nodes (5): Etapa 146 — Remover o botao "Notificar SLA" da barra de acoes em lote, que so mostra toast de sucesso sem enviar nada, EmailEventType, SendEmailParams, SendEmailParamsBase, sendTransactionalEmail()
 
-### Community 2126 - "buildCustomKitInsert.ts"
+### Community 2125 - "buildCustomKitInsert.ts"
 Cohesion: 0.40
 Nodes (5): Dependência não registrada e sem guarda: o lockfile da main prende 57 pacotes (48 de produção, 9 dev) ao registry privado de terceiro `europe-west1-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache`. Os 10 workflows que rodam `npm ci` dependem desse host de fornecedor continuar público; não há `.npmrc`, nenhum doc e nenhum gate de CI que detecte isso. A PR #137 diagnosticou exatamente isso e parou aí — a conclusão que ela construiu em cima (npm ci impossível) está errada hoje e NÃO deve ser recuperada; o que falta é a metade não feita: normalizar os 57 `resolved` para `registry.npmjs.org` (mantendo os `integrity`, que já existem em todas as 57) ou registrar a dependência explicitamente e adicionar uma checagem que falhe se o lockfile apontar para host fora de `registry.npmjs.org`. Risco é de disponibilidade/vendor-lock, não de tamper., PR #137 — NADA_A_RECUPERAR, buildCustomKitInsert(), CustomKitInsertPayload, resolved()
 
-### Community 2127 - "🛡️ Cronograma de Segurança e Monitoramento"
+### Community 2126 - "🛡️ Cronograma de Segurança e Monitoramento"
 Cohesion: 0.33
 Nodes (5): 1. Monitoramento de Uptime (Externo), 2. Pen Tests (Testes de Intrusão), 3. Rotação de Credenciais, 🛡️ Cronograma de Segurança e Monitoramento, Meta (SLA)
 
-### Community 2128 - "Inventário Visual de Skins — Skins Factory"
+### Community 2127 - "Inventário Visual de Skins — Skins Factory"
 Cohesion: 0.33
 Nodes (5): 1. Categorias de Skins, 3. Cobertura de Tokens, 🟢 Categoria: Classic, 🦈 Categoria: Opera GX Edition (Neon/Gamer Tech), Inventário Visual de Skins — Skins Factory
 
-### Community 2129 - "Guia de testes"
+### Community 2128 - "Guia de testes"
 Cohesion: 0.33
 Nodes (6): Critério de evidência, Guia de testes, Playwright (navegador), Pré-requisitos, Suíte Deno (Edge Functions), Suíte Vitest
 
-### Community 2130 - "Remoção da edge function `migrate-helper`"
+### Community 2129 - "Remoção da edge function `migrate-helper`"
 Cohesion: 0.33
 Nodes (5): Detalhes técnicos, Plano, Remoção da edge function `migrate-helper`, Se o objetivo era migrar o banco, Situação atual (verificada)
 
-### Community 2132 - "20261107190600_harden_rpc_acl_and_fk_indexes.sql"
+### Community 2131 - "20261107190600_harden_rpc_acl_and_fk_indexes.sql"
 Cohesion: 0.40
 Nodes (3): idx_catalog_marketing_terms_created_by, idx_catalog_marketing_terms_updated_by, idx_catalog_product_marketing_created_by
 
-### Community 2133 - "20261209160000_component_media_capa_unica_e_indices.sql"
+### Community 2132 - "20261209160000_component_media_capa_unica_e_indices.sql"
 Cohesion: 0.47
 Nodes (3): component_media_uma_capa_por_componente, idx_component_media_componente_ordem, trg_component_media_updated_at
 
-### Community 2135 - "demo-browser.mjs"
+### Community 2134 - "demo-browser.mjs"
 Cohesion: 0.33
 Nodes (5): axe-core, parsedUrl, results, scenarios, viewports
 
-### Community 2136 - "input-otp.tsx"
+### Community 2135 - "input-otp.tsx"
 Cohesion: 0.33
 Nodes (5): input-otp, InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot
 
-### Community 2137 - "Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026"
+### Community 2136 - "Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026"
 Cohesion: 0.33
 Nodes (6): 1. O deploy de edge functions já morreu por política de Actions, não por Docker Hub, 2. O `Processing Request` do Copilot já foi diagnosticado: firewall da action, 3. Medição de 28/10/2026: 16 funções publicadas divergiam do repositório, 4.1. Causa encontrada e publicação executada em 18/11/2026, 4. Medição nova, de 18/11/2026: 11 das 28 funções medidas divergem, Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026
 
-### Community 2138 - "simular-notificacao-decisao-singular.py"
+### Community 2137 - "simular-notificacao-decisao-singular.py"
 Cohesion: 0.60
 Nodes (4): command(), decidir(), notificacoes(), sql()
 
-### Community 2139 - "GlobalRefreshFromDbButton.tsx"
+### Community 2138 - "GlobalRefreshFromDbButton.tsx"
 Cohesion: 0.47
 Nodes (5): GlobalRefreshFromDbButton(), onKey(), GlobalRefreshFromDbButtonProps, isRefreshShortcut(), reportRefresh()
 
-### Community 2140 - "ZoneSection.tsx"
+### Community 2139 - "ZoneSection.tsx"
 Cohesion: 0.47
 Nodes (5): TONE_CLS, ZoneActions(), ZoneHeader(), ZoneSection(), ZoneSectionProps
 
-### Community 2141 - "ImageUploadArea.tsx"
+### Community 2140 - "ImageUploadArea.tsx"
 Cohesion: 0.60
 Nodes (5): ImageDropZone(), ImageTypeSelect(), ImageUploadArea(), UploadContextBadge(), VariantSelect()
 
-### Community 2142 - "SkipToContent.tsx"
+### Community 2141 - "SkipToContent.tsx"
 Cohesion: 0.33
 Nodes (5): defaultLinks, SkipLink, SkipLinkProps, SkipToContent, SkipToContentProps
 
-### Community 2143 - "ComparisonPresentationLauncher.tsx"
+### Community 2142 - "ComparisonPresentationLauncher.tsx"
 Cohesion: 0.53
 Nodes (5): ComparisonPresentationLauncher(), FinalSlide(), ProductSlide(), Props, Stat()
 
-### Community 2144 - "SyncedZoomGallery.tsx"
+### Community 2143 - "SyncedZoomGallery.tsx"
 Cohesion: 0.40
 Nodes (5): Product, ProductColor, productSlotKey(), SyncedZoomGallery(), SyncedZoomGalleryProps
 
-### Community 2145 - "CommemorativeDateFilter.tsx"
+### Community 2144 - "CommemorativeDateFilter.tsx"
 Cohesion: 0.47
 Nodes (5): CommemorativeDateFilter(), CommemorativeDateFilterProps, CommemorativeDateItem(), CommemorativeDateItemProps, getDaysUntilText()
 
-### Community 2146 - "OrderEventAlerts.tsx"
+### Community 2145 - "OrderEventAlerts.tsx"
 Cohesion: 0.40
 Nodes (5): ALL_KEYS, EVENT_DEFS, EventDef, EventToggle(), OrderEventAlerts()
 
-### Community 2147 - "usePositionHistory.ts"
+### Community 2146 - "usePositionHistory.ts"
 Cohesion: 0.47
 Nodes (5): isEditableTarget(), PositionState, requestedHistoryAction(), usePositionHistory(), UsePositionHistoryOptions
 
-### Community 2148 - "useQuoteFunnel.ts"
+### Community 2147 - "useQuoteFunnel.ts"
 Cohesion: 0.47
 Nodes (5): FunnelStage, quoteCycleDays(), QuoteFunnelData, useQuoteFunnel(), wasViewed()
 
-### Community 2150 - "dev-route-telemetry.ts"
+### Community 2149 - "dev-route-telemetry.ts"
 Cohesion: 0.40
 Nodes (5): DevRouteUxEvent, recent, recordDevRouteTelemetry(), RecordParams, shouldDrop()
 
-### Community 2151 - "log-access-denied.ts"
+### Community 2150 - "log-access-denied.ts"
 Cohesion: 0.47
 Nodes (5): loadThrottle(), logAccessDenied(), LogAccessDeniedInput, saveThrottle(), ThrottleMap
 
-### Community 2152 - "sso-errors.ts"
+### Community 2151 - "sso-errors.ts"
 Cohesion: 0.33
 Nodes (3): SSO_ERROR_QUERY_PARAM, SSO_FAILURE_MESSAGES, SsoFailureReason
 
-### Community 2153 - "lib/notification-channel-catalog.ts"
+### Community 2152 - "lib/notification-channel-catalog.ts"
 Cohesion: 0.40
 Nodes (5): CANAIS_CATALOGO, CanalCatalogoUi, encontrarCanal(), NomeCanal, validarCanal()
 
-### Community 2154 - "overlay.ts"
+### Community 2153 - "overlay.ts"
 Cohesion: 0.47
 Nodes (4): dismissTopmostOverlay(), hasOpenOverlay(), isInteractivePopperWrapper(), OPEN_OVERLAY_SELECTOR
 
-### Community 2155 - "sensitive-masking.ts"
+### Community 2154 - "sensitive-masking.ts"
 Cohesion: 0.40
 Nodes (4): FILL, maskSecretValue(), maskSensitiveText(), PATTERNS
 
-### Community 2156 - "invitationForm.ts"
+### Community 2155 - "invitationForm.ts"
 Cohesion: 0.33
 Nodes (3): InvitationField, InvitationFormErrors, InvitationFormInput
 
-### Community 2157 - "orderCostCenterAllocation.ts"
+### Community 2156 - "orderCostCenterAllocation.ts"
 Cohesion: 0.47
 Nodes (5): ajustarDiferenca(), AllocationPayloadItem, AllocationRowInput, buildAllocationPayload(), validarCentros()
 
-### Community 2158 - "sla-cycle.ts"
+### Community 2157 - "sla-cycle.ts"
 Cohesion: 0.33
 Nodes (3): SLA_APPROVAL_STAGES, SLA_CYCLE_STATUSES, SlaHistoryEvent
 
-### Community 2159 - "variant-matching.ts"
+### Community 2158 - "variant-matching.ts"
 Cohesion: 0.53
 Nodes (5): ColorLike, findMatchingColorIndex(), hexDistance(), normalizeColorName(), parseHex()
 
-### Community 2160 - "quoteConsolidationService.ts"
+### Community 2159 - "quoteConsolidationService.ts"
 Cohesion: 0.33
 Nodes (4): ConsolidatedOrder, CONSOLIDATION_CONVERTED_EVENT, ConsolidationFailure, DispatchResult
 
-### Community 2161 - "approvalDelegationService.ts"
+### Community 2160 - "approvalDelegationService.ts"
 Cohesion: 0.33
 Nodes (4): ApprovalDelegation, DelegationCandidate, DelegationRow, sicoobApprovalDelegationService
 
-### Community 2162 - "parseAiResponse.ts"
+### Community 2161 - "parseAiResponse.ts"
 Cohesion: 0.47
 Nodes (4): FALLBACK_RESULT, parseAiResponse(), validateResult(), VoiceCommandResult
 
-### Community 2163 - "003_notification_templates.sql"
+### Community 2162 - "003_notification_templates.sql"
 Cohesion: 0.47
 Nodes (4): idx_webhook_logs_webhook, notification_templates, webhook_configs, webhook_logs
 
-### Community 2164 - "20251215113936_0e13449e-e4f8-4811-8902-d69704923f5c.sql"
+### Community 2163 - "20251215113936_0e13449e-e4f8-4811-8902-d69704923f5c.sql"
 Cohesion: 0.53
 Nodes (4): public.achievements, public.seller_achievements, public.seller_gamification, update_seller_gamification_updated_at
 
-### Community 2165 - "20251228100001_quote_versioning.sql"
+### Community 2164 - "20251228100001_quote_versioning.sql"
 Cohesion: 0.47
 Nodes (3): create_quote_version(), idx_quotes_parent, idx_quotes_version
 
-### Community 2166 - "20260322010007_d4d996b0-d883-4e68-936d-5bcf4ad29032.sql"
+### Community 2165 - "20260322010007_d4d996b0-d883-4e68-936d-5bcf4ad29032.sql"
 Cohesion: 0.47
 Nodes (4): public.generate_order_number(), public.login_attempts, public.orders, set_order_number
 
-### Community 2168 - "public.connection_test_history"
+### Community 2167 - "public.connection_test_history"
 Cohesion: 0.53
 Nodes (4): idx_connection_test_history_conn_time, public.connection_test_history, public.trim_connection_test_history(), trg_trim_connection_test_history
 
-### Community 2172 - "20260425205426_5eacced4-9096-4fa6-9962-5408341f9d11.sql"
+### Community 2171 - "20260425205426_5eacced4-9096-4fa6-9962-5408341f9d11.sql"
 Cohesion: 0.47
 Nodes (3): public.has_role(), public.is_dev(), public.is_supervisor_or_above()
 
-### Community 2173 - "20260426010557_27a64407-f199-43c2-87b2-e8aeaec63f40.sql"
+### Community 2172 - "20260426010557_27a64407-f199-43c2-87b2-e8aeaec63f40.sql"
 Cohesion: 0.47
 Nodes (3): public.has_role(), public.is_dev(), public.is_supervisor_or_above()
 
-### Community 2174 - "20260426145642_948756c0-6c4a-4be4-8757-9533bd4e291a.sql"
+### Community 2173 - "20260426145642_948756c0-6c4a-4be4-8757-9533bd4e291a.sql"
 Cohesion: 0.47
 Nodes (3): idx_ownership_repair_logs_created_at, idx_ownership_repair_logs_report, public.ownership_repair_logs
 
-### Community 2177 - "20260503150940_278af794-cf56-48b3-a1c1-e8b3e9548a70.sql"
+### Community 2176 - "20260503150940_278af794-cf56-48b3-a1c1-e8b3e9548a70.sql"
 Cohesion: 0.47
 Nodes (3): public.is_singular_buyer_for_quote(), public.set_quote_hierarchy(), tr_set_quote_hierarchy
 
-### Community 2179 - "20260503160341_84e732be-f325-45ef-80a0-ec5d22b0326b.sql"
+### Community 2178 - "20260503160341_84e732be-f325-45ef-80a0-ec5d22b0326b.sql"
 Cohesion: 0.40
 Nodes (3): public.get_user_cooperative_id(), public.get_user_pa_id(), public.scheduled_exports
 
-### Community 2180 - "20260503175512_115f0a9c-0f07-4475-8cb2-753fe80adc2e.sql"
+### Community 2179 - "20260503175512_115f0a9c-0f07-4475-8cb2-753fe80adc2e.sql"
 Cohesion: 0.40
 Nodes (3): public.admin_audit_log, public.pa_singularidades, public.pontos_atendimento
 
-### Community 2183 - "20260503204735_d54feab6-81d5-44bd-8ec3-ae33e3a71de1.sql"
+### Community 2182 - "20260503204735_d54feab6-81d5-44bd-8ec3-ae33e3a71de1.sql"
 Cohesion: 0.47
 Nodes (3): public.qa_release_evidences, public.qa_releases, public.qa_run_steps
 
-### Community 2185 - "20260504211811_2c878015-23d1-40c7-8b0b-2a442cf2411e.sql"
+### Community 2184 - "20260504211811_2c878015-23d1-40c7-8b0b-2a442cf2411e.sql"
 Cohesion: 0.40
 Nodes (3): idx_category_threshold_lookup, public.manager_notification_config, public.pa_category_thresholds
 
-### Community 2189 - "public.audit_log"
+### Community 2188 - "public.audit_log"
 Cohesion: 0.53
 Nodes (4): idx_audit_log_created_at, idx_audit_log_entity, idx_audit_log_user_id, public.audit_log
 
-### Community 2196 - "20261207160000_passkeys_webauthn.sql"
+### Community 2195 - "20261207160000_passkeys_webauthn.sql"
 Cohesion: 0.53
 Nodes (4): idx_user_passkeys_user_id, idx_webauthn_challenges_user, public.user_passkeys, public.webauthn_challenges
 
-### Community 2197 - "20261207250000_plax02_evidencias_de_auditoria.sql"
+### Community 2196 - "20261207250000_plax02_evidencias_de_auditoria.sql"
 Cohesion: 0.47
 Nodes (3): idx_audit_evidence_status_priority, public.audit_evidence, trg_audit_evidence_updated_at
 
-### Community 2198 - "20261207320000_sic021_verba_pa_sem_autoalteracao.sql"
+### Community 2197 - "20261207320000_sic021_verba_pa_sem_autoalteracao.sql"
 Cohesion: 0.47
 Nodes (3): trg_pa_budget_value_authority_del, trg_pa_budget_value_authority_ins, trg_pa_budget_value_authority_upd
 
-### Community 2200 - "20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql"
+### Community 2199 - "20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql"
 Cohesion: 0.47
 Nodes (3): idx_quotes_bitrix_sync_retry, public.list_quotes_due_for_bitrix_retry(), public.record_quote_bitrix_sync_failure()
 
-### Community 2201 - "public.sicoob_order_comments"
+### Community 2200 - "public.sicoob_order_comments"
 Cohesion: 0.47
 Nodes (3): idx_sicoob_order_comments_author, idx_sicoob_order_comments_order, public.sicoob_order_comments
 
-### Community 2204 - "20261224190000_cria_tabela_local_products.sql"
+### Community 2203 - "20261224190000_cria_tabela_local_products.sql"
 Cohesion: 0.53
 Nodes (4): idx_local_products_created_at, idx_local_products_name_ativos, public.local_products, trg_local_products_updated_at
 
-### Community 2205 - "public.ownership_audit_reports"
+### Community 2204 - "public.ownership_audit_reports"
 Cohesion: 0.33
 Nodes (6): idx_ownership_audit_reports_generated_at, idx_ownership_repair_logs_created_at, idx_ownership_repair_logs_report, public.ownership_audit_reports, public.ownership_repair_logs, public.repair_ownership_orphans()
 
-### Community 2208 - "useWorkspaceNotifications-cache-persistence.test.tsx"
+### Community 2207 - "useWorkspaceNotifications-cache-persistence.test.tsx"
 Cohesion: 0.33
 Nodes (4): limitMock, loadHookAndMetrics(), SEED, STABLE_USER
 
-### Community 2209 - "useWorkspaceNotifications-fetch-error.test.tsx"
+### Community 2208 - "useWorkspaceNotifications-fetch-error.test.tsx"
 Cohesion: 0.33
 Nodes (3): limitMock, loadHookAndMetrics(), STABLE_USER
 
-### Community 2210 - "@/hooks/useWorkspaceNotifications"
+### Community 2209 - "@/hooks/useWorkspaceNotifications"
 Cohesion: 0.33
 Nodes (4): limitMock, loadHook(), SAMPLE_NOTIFICATIONS, STABLE_USER
 
-### Community 2211 - "suppliers-from-singu.test.ts"
+### Community 2210 - "suppliers-from-singu.test.ts"
 Cohesion: 0.33
 Nodes (5): eqMock, limitMock, linhaBase, orderMock, selectMock
 
-### Community 2212 - "RLS Test Suite"
+### Community 2211 - "RLS Test Suite"
 Cohesion: 0.33
 Nodes (5): Matriz de cobertura, Personas, RLS Test Suite, Setup, Status
 
-### Community 2213 - "rls-seller-policies.spec.ts"
+### Community 2212 - "rls-seller-policies.spec.ts"
 Cohesion: 0.33
 Nodes (4): CHILD_POLICY_SNAPSHOT, EXPECTED_POLICIES, POLICY_SNAPSHOT, PolicyExpectation
 
-### Community 2214 - "quoteConsolidationList.test.ts"
+### Community 2213 - "quoteConsolidationList.test.ts"
 Cohesion: 0.33
 Nodes (3): createBuilder(), query, database
 
-### Community 2216 - "imports"
+### Community 2215 - "imports"
 Cohesion: 0.40
 Nodes (4): imports, hono, mcp-lite, nodeModulesDir
 
-### Community 2218 - "📊 CATEGORIES (Categorias)"
+### Community 2217 - "📊 CATEGORIES (Categorias)"
 Cohesion: 0.40
 Nodes (5): 📊 CATEGORIES (Categorias), **Policy 1: org_members_view_categories**, **Policy 2: org_admins_create_categories**, **Policy 3: org_admins_update_categories**, **Policy 4: org_admins_delete_categories**
 
-### Community 2219 - "💰 QUOTES (Orçamentos)"
+### Community 2218 - "💰 QUOTES (Orçamentos)"
 Cohesion: 0.40
 Nodes (5): **Policy 1: org_members_view_quotes**, **Policy 2: org_members_create_quotes**, **Policy 3: org_members_update_own_quotes**, **Policy 4: org_admins_delete_quotes**, 💰 QUOTES (Orçamentos)
 
-### Community 2220 - "🎯 FASE 1: Setup Inicial (1-2 dias)"
+### Community 2219 - "🎯 FASE 1: Setup Inicial (1-2 dias)"
 Cohesion: 0.40
 Nodes (5): **1.1: Criar primeira Organization**, **1.2: Implementar OrganizationContext**, **1.3: Criar hooks customizados**, **1.4: Adicionar OrganizationSwitcher**, 🎯 FASE 1: Setup Inicial (1-2 dias)
 
-### Community 2221 - "ADR 0004 — Plataforma Fechada (No Public Signup)"
+### Community 2220 - "ADR 0004 — Plataforma Fechada (No Public Signup)"
 Cohesion: 0.40
 Nodes (4): ADR 0004 — Plataforma Fechada (No Public Signup), Consequências, Contexto, Decisão
 
-### Community 2222 - "ADR 0005 — Circuit Breaker em Bridges Externas"
+### Community 2221 - "ADR 0005 — Circuit Breaker em Bridges Externas"
 Cohesion: 0.40
 Nodes (4): ADR 0005 — Circuit Breaker em Bridges Externas, Consequências, Contexto, Decisão
 
-### Community 2223 - "Validação do plano de 50 etapas — correções encontradas (2026-09-13)"
+### Community 2222 - "Validação do plano de 50 etapas — correções encontradas (2026-09-13)"
 Cohesion: 0.40
 Nodes (5): Achado novo, fora do plano original, Achados que invalidam etapas do plano original, Correções aplicadas nesta sessão, Pendências que ficaram de fora desta rodada (motivo), Validação do plano de 50 etapas — correções encontradas (2026-09-13)
 
-### Community 2224 - "Helpers semânticos de RBAC (RLS)"
+### Community 2223 - "Helpers semânticos de RBAC (RLS)"
 Cohesion: 0.40
 Nodes (4): Exemplo de uso em policy, Funções disponíveis, Helpers semânticos de RBAC (RLS), Regras
 
-### Community 2225 - "📑 Revisão de SLAs e Acordos de Serviço"
+### Community 2224 - "📑 Revisão de SLAs e Acordos de Serviço"
 Cohesion: 0.40
 Nodes (4): Penalidades e Notificações, Procedimento de Review, 📑 Revisão de SLAs e Acordos de Serviço, SLAs Vigentes (Q2 2026)
 
-### Community 2226 - "pull_request_template.md"
+### Community 2225 - "pull_request_template.md"
 Cohesion: 0.40
 Nodes (4): Checklist, Evidência verificada, O que muda, Tipo de mudança
 
-### Community 2227 - "PULL_REQUEST_TEMPLATE.md"
+### Community 2226 - "PULL_REQUEST_TEMPLATE.md"
 Cohesion: 0.40
 Nodes (4): Checklist, Evidência verificada, O que muda, Tipo de mudança
 
-### Community 2228 - "Runner self-hosted — **DESATIVADO, não reutilize**"
+### Community 2227 - "Runner self-hosted — **DESATIVADO, não reutilize**"
 Cohesion: 0.40
 Nodes (4): Estado atual, O que fazer (dono, infra), Por que não pode voltar como está, Runner self-hosted — **DESATIVADO, não reutilize**
 
-### Community 2232 - "accordion.tsx"
+### Community 2231 - "accordion.tsx"
 Cohesion: 0.40
 Nodes (4): @radix-ui/react-accordion, AccordionContent, AccordionItem, AccordionTrigger
 
-### Community 2233 - "Comandos (na raiz do repositório, com `node_modules` instalado)"
+### Community 2232 - "Comandos (na raiz do repositório, com `node_modules` instalado)"
 Cohesion: 0.40
 Nodes (4): auditoria-orfaos, Comandos (na raiz do repositório, com `node_modules` instalado), Limitações conhecidas, Regras que o `scan.cjs` aplica
 
-### Community 2234 - "inventario — estado real do banco e do código"
+### Community 2233 - "inventario — estado real do banco e do código"
 Cohesion: 0.40
 Nodes (4): Como rodar, Garantias, inventario — estado real do banco e do código, Quem roda isso sozinho
 
-### Community 2235 - "simular-governanca-orcamento.sh"
+### Community 2234 - "simular-governanca-orcamento.sh"
 Cohesion: 0.60
 Nodes (3): docker_mandatory(), is_true(), simular-governanca-orcamento.sh script
 
-### Community 2236 - "SupplierSelect.tsx"
+### Community 2235 - "SupplierSelect.tsx"
 Cohesion: 0.50
 Nodes (4): Supplier, SupplierOptions(), SupplierPopoverContent(), SupplierSelectProps
 
-### Community 2237 - "CatalogStorefrontHero.tsx"
+### Community 2236 - "CatalogStorefrontHero.tsx"
 Cohesion: 0.40
 Nodes (3): budgetRanges, CatalogStorefrontHeroProps, purchaseIntents
 
-### Community 2238 - "useLogoProcessing.ts"
+### Community 2237 - "useLogoProcessing.ts"
 Cohesion: 0.60
 Nodes (4): createProcessingTask(), ProcessingSetters, trackProcessing(), useLogoProcessing()
 
-### Community 2239 - "QuoteClientInfo.tsx"
+### Community 2238 - "QuoteClientInfo.tsx"
 Cohesion: 0.60
 Nodes (4): CompanyInfo(), ContactInfo(), QuoteClientInfo(), QuoteClientInfoProps
 
-### Community 2240 - "useDeliveryReceiptEvents.ts"
+### Community 2239 - "useDeliveryReceiptEvents.ts"
 Cohesion: 0.50
 Nodes (4): buscarRecebimentosDaAlocacao(), DELIVERY_RECEIPT_EVENTS_KEY, DeliveryReceiptEvent, useDeliveryReceiptEvents()
 
-### Community 2241 - "useCatalogRealStats.ts"
+### Community 2240 - "useCatalogRealStats.ts"
 Cohesion: 0.50
 Nodes (4): CatalogRealStats, HIDDEN_CATEGORY_PATTERNS, isHiddenCategory(), useCatalogRealStats()
 
-### Community 2243 - "useFavorites.ts"
+### Community 2242 - "useFavorites.ts"
 Cohesion: 0.50
 Nodes (4): FavoriteItem, parseFavorites(), useFavorites(), UseFavoritesOptions
 
-### Community 2244 - "useProductSupplierSources.ts"
+### Community 2243 - "useProductSupplierSources.ts"
 Cohesion: 0.50
 Nodes (4): bridgeInvoke(), SupplierSource, SupplierSourceInput, useProductSupplierSources()
 
-### Community 2245 - "useScrollLockFix.ts"
+### Community 2244 - "useScrollLockFix.ts"
 Cohesion: 0.70
 Nodes (4): cleanupScrollLock(), hasActiveOverlay(), resetScrollStyles(), useScrollLockFix()
 
-### Community 2246 - "speechSynthesisFallback.ts"
+### Community 2245 - "speechSynthesisFallback.ts"
 Cohesion: 0.60
 Nodes (4): escolherVoz(), isSpeechSynthesisSupported(), speakWithBrowser(), SpeechSynthesisOptions
 
-### Community 2247 - "industryRecommendations.ts"
+### Community 2246 - "industryRecommendations.ts"
 Cohesion: 0.40
 Nodes (3): FALLBACK, INDUSTRY_RECOMMENDATIONS, IndustryRecommendation
 
-### Community 2248 - "error-kind-inference.ts"
+### Community 2247 - "error-kind-inference.ts"
 Cohesion: 0.60
 Nodes (4): inferConfigOrUnknown(), inferErrorKind(), inferMessageKind(), MESSAGE_KIND_PATTERNS
 
-### Community 2249 - "image-converter.ts"
+### Community 2248 - "image-converter.ts"
 Cohesion: 0.60
 Nodes (4): convertToPng(), ensureSupportedFormat(), needsConversion(), SUPPORTED_FORMATS
 
-### Community 2250 - "custom-kit-payload.ts"
+### Community 2249 - "custom-kit-payload.ts"
 Cohesion: 0.70
 Nodes (4): buildCustomKitPayload(), customKitStatus(), kitIdentityDetails(), kitIdentityLabels()
 
-### Community 2251 - "order-status-config.ts"
+### Community 2250 - "order-status-config.ts"
 Cohesion: 0.40
 Nodes (3): ORDER_STATUS_CONFIG, OrderStatus, OrderStatusConfig
 
-### Community 2252 - "expert-quote-draft-key.ts"
+### Community 2251 - "expert-quote-draft-key.ts"
 Cohesion: 0.70
 Nodes (4): armazenamento(), esquecerChaveDeRascunho(), gerar(), lerOuCriarChaveDeRascunho()
 
-### Community 2253 - "quote-create-key.ts"
+### Community 2252 - "quote-create-key.ts"
 Cohesion: 0.70
 Nodes (4): chaveDeArmazenamento(), esquecerChaveDeCriacao(), gerar(), lerOuCriarChaveDeCriacao()
 
-### Community 2254 - "rateLimitCheck.ts"
+### Community 2253 - "rateLimitCheck.ts"
 Cohesion: 0.50
 Nodes (4): checkRateLimit(), RateLimitCheckEndpoint, RateLimitCheckResult, retryAfterFromError()
 
-### Community 2256 - "sicoob-status-config.ts"
+### Community 2255 - "sicoob-status-config.ts"
 Cohesion: 0.40
 Nodes (3): SICOOB_STATUS_CONFIG, SicoobFulfillmentStatus, StatusConfig
 
-### Community 2258 - "usage-telemetry.ts"
+### Community 2257 - "usage-telemetry.ts"
 Cohesion: 0.50
 Nodes (4): caminhoAtual(), EVENTO_ORCAMENTO_CRIADO, EVENTO_RECOMPRA, registrarEventoDeUso()
 
-### Community 2259 - "PermissionsPage.tsx"
+### Community 2258 - "PermissionsPage.tsx"
 Cohesion: 0.50
 Nodes (4): CATEGORIES, getErrorMessage(), Permission, PermissionsPage()
 
-### Community 2261 - "invitationEventsService.ts"
+### Community 2260 - "invitationEventsService.ts"
 Cohesion: 0.50
 Nodes (4): buscarNomes(), INVITATION_EVENTS_KEY, InvitationEventRow, listInvitationEvents()
 
-### Community 2262 - "external-db.ts"
+### Community 2261 - "external-db.ts"
 Cohesion: 0.40
 Nodes (4): ExternalPrintArea, ExternalProduct, ExternalTechnique, MockupTechnique
+
+### Community 2262 - "imports"
+Cohesion: 0.40
+Nodes (4): imports, hono, mcp-lite, @supabase/supabase-js
 
 ### Community 2263 - "imports"
 Cohesion: 0.40
@@ -11423,291 +11422,287 @@ Nodes (4): imports, hono, mcp-lite, @supabase/supabase-js
 Cohesion: 0.40
 Nodes (4): imports, hono, mcp-lite, @supabase/supabase-js
 
-### Community 2265 - "imports"
-Cohesion: 0.40
-Nodes (4): imports, hono, mcp-lite, @supabase/supabase-js
-
-### Community 2266 - "approval-delivery.ts"
+### Community 2265 - "approval-delivery.ts"
 Cohesion: 0.40
 Nodes (4): ApprovalDelivery, APPROVER_QUEUE_PATH, deliverApprovalNotification(), DeliveryResult
 
-### Community 2268 - "public.quote_history"
+### Community 2267 - "public.quote_history"
 Cohesion: 0.60
 Nodes (3): idx_quote_history_created_at, idx_quote_history_quote_id, public.quote_history
 
-### Community 2269 - "public.quote_approval_tokens"
+### Community 2268 - "public.quote_approval_tokens"
 Cohesion: 0.60
 Nodes (3): idx_quote_approval_tokens_quote_id, idx_quote_approval_tokens_token, public.quote_approval_tokens
 
-### Community 2270 - "20251220140213_3ea8f71f-d506-46a7-8f3b-ef6b5607a592.sql"
+### Community 2269 - "20251220140213_3ea8f71f-d506-46a7-8f3b-ef6b5607a592.sql"
 Cohesion: 0.70
 Nodes (4): idx_notifications_created_at, idx_notifications_is_read, idx_notifications_user_id, public.notifications
 
-### Community 2271 - "push_subscriptions"
+### Community 2270 - "push_subscriptions"
 Cohesion: 0.60
 Nodes (3): idx_push_subscriptions_active, idx_push_subscriptions_user, push_subscriptions
 
-### Community 2272 - "sync_jobs"
+### Community 2271 - "sync_jobs"
 Cohesion: 0.60
 Nodes (3): idx_sync_jobs_created, idx_sync_jobs_status, sync_jobs
 
-### Community 2273 - "user_filter_presets"
+### Community 2272 - "user_filter_presets"
 Cohesion: 0.60
 Nodes (3): idx_user_filters_context, idx_user_filters_user, user_filter_presets
 
-### Community 2274 - "public.password_reset_requests"
+### Community 2273 - "public.password_reset_requests"
 Cohesion: 0.60
 Nodes (3): idx_password_reset_requests_email, idx_password_reset_requests_status, public.password_reset_requests
 
-### Community 2275 - "20251231024837_c924e1c3-b77f-4076-9cdc-195effdf6ea2.sql"
+### Community 2274 - "20251231024837_c924e1c3-b77f-4076-9cdc-195effdf6ea2.sql"
 Cohesion: 0.50
 Nodes (4): public.login_attempts, public.user_2fa_settings, public.user_allowed_ips, update_user_2fa_settings_updated_at
 
-### Community 2276 - "20251231121324_9bfed8fc-56ff-45e4-8175-e1bd0bb0f72f.sql"
+### Community 2275 - "20251231121324_9bfed8fc-56ff-45e4-8175-e1bd0bb0f72f.sql"
 Cohesion: 0.70
 Nodes (4): idx_user_known_devices_user_fingerprint, idx_user_known_devices_user_ip, public.device_login_notifications, public.user_known_devices
 
-### Community 2278 - "20260110122053_76b9a5d8-add2-4fb9-a27f-dceca92cf817.sql"
+### Community 2277 - "20260110122053_76b9a5d8-add2-4fb9-a27f-dceca92cf817.sql"
 Cohesion: 0.60
 Nodes (3): public.can_manage(), public.get_user_role(), public.has_role()
 
-### Community 2279 - "public.magic_up_generations"
+### Community 2278 - "public.magic_up_generations"
 Cohesion: 0.60
 Nodes (3): idx_magic_up_generations_favorite, idx_magic_up_generations_user, public.magic_up_generations
 
-### Community 2281 - "public.mockup_prompt_configs"
+### Community 2280 - "public.mockup_prompt_configs"
 Cohesion: 0.60
 Nodes (3): public.mockup_prompt_configs, public.mockup_prompt_history, update_mockup_prompt_configs_updated_at
 
-### Community 2282 - "public.product_price_history"
+### Community 2281 - "public.product_price_history"
 Cohesion: 0.60
 Nodes (3): idx_price_history_created, idx_price_history_product, public.product_price_history
 
-### Community 2283 - "public.web_vitals"
+### Community 2282 - "public.web_vitals"
 Cohesion: 0.60
 Nodes (3): idx_web_vitals_created_at, idx_web_vitals_metric_name, public.web_vitals
 
-### Community 2284 - "20260326191912_07b386c9-cb61-45d6-aa44-bf2452d07c0e.sql"
+### Community 2283 - "20260326191912_07b386c9-cb61-45d6-aa44-bf2452d07c0e.sql"
 Cohesion: 0.70
 Nodes (4): idx_admin_audit_log_action, idx_admin_audit_log_created_at, idx_admin_audit_log_user_id, public.admin_audit_log
 
-### Community 2287 - "20260416231122_95edd411-9f96-4389-a9fe-93b2d4c557d8.sql"
+### Community 2286 - "20260416231122_95edd411-9f96-4389-a9fe-93b2d4c557d8.sql"
 Cohesion: 0.70
 Nodes (4): idx_search_analytics_created_at, idx_search_analytics_term_lower, idx_search_analytics_zero_results, public.search_analytics
 
-### Community 2290 - "20260419025022_7d122b20-2611-49b6-874d-b1d72d133ad3.sql"
+### Community 2289 - "20260419025022_7d122b20-2611-49b6-874d-b1d72d133ad3.sql"
 Cohesion: 0.60
 Nodes (3): idx_public_token_failures_ip, idx_public_token_failures_resource, public.public_token_failures
 
-### Community 2292 - "20260423145604_f3748654-19e3-4d8c-bc72-bcfeee5df79c.sql"
+### Community 2291 - "20260423145604_f3748654-19e3-4d8c-bc72-bcfeee5df79c.sql"
 Cohesion: 0.60
 Nodes (3): idx_integration_credentials_name, public.integration_credentials, trg_fill_integration_credential_metadata
 
-### Community 2293 - "public.product_price_freshness_overrides"
+### Community 2292 - "public.product_price_freshness_overrides"
 Cohesion: 0.60
 Nodes (3): idx_pfo_product_id, public.product_price_freshness_overrides, trg_pfo_set_updated_at
 
-### Community 2295 - "20260425200038_59ad5d9b-5dfa-4155-9def-36eee218c2ee.sql"
+### Community 2294 - "20260425200038_59ad5d9b-5dfa-4155-9def-36eee218c2ee.sql"
 Cohesion: 0.60
 Nodes (3): idx_admin_audit_log_request_id, idx_admin_audit_log_source, idx_admin_audit_log_status
 
-### Community 2302 - "20260517124846_126d6f73-eac5-4be3-8a6b-08919cb18539.sql"
+### Community 2301 - "20260517124846_126d6f73-eac5-4be3-8a6b-08919cb18539.sql"
 Cohesion: 0.50
 Nodes (3): public.sicoob_centrais, public.sicoob_temas, tr_sicoob_centrais_updated_at
 
-### Community 2307 - "public.password_reset_requests"
+### Community 2306 - "public.password_reset_requests"
 Cohesion: 0.60
 Nodes (3): idx_password_reset_requests_email_status, idx_password_reset_requests_requested_at, public.password_reset_requests
 
-### Community 2308 - "public.personalization_simulations"
+### Community 2307 - "public.personalization_simulations"
 Cohesion: 0.60
 Nodes (3): personalization_simulations_seller_created_idx, public.personalization_simulations, update_personalization_simulations_updated_at
 
-### Community 2319 - "20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+### Community 2318 - "20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
 Cohesion: 0.50
 Nodes (3): idx_monthly_health_reports_period_desc, public.dispatch_sicoob_monthly_health_report(), public.monthly_health_reports
 
-### Community 2329 - "Contratos P0"
+### Community 2328 - "Contratos P0"
 Cohesion: 0.40
 Nodes (4): Como validar, Contratos P0, Convenção, Mapeamento P0 → Arquivo
 
-### Community 2330 - "group-personalization-fixture.sql"
+### Community 2329 - "group-personalization-fixture.sql"
 Cohesion: 0.60
 Nodes (4): public.product_component_locations, public.product_components, public.product_group_members, public.product_groups
 
-### Community 2331 - "sicoob-notification-outbox-fixture.sql"
+### Community 2330 - "sicoob-notification-outbox-fixture.sql"
 Cohesion: 0.50
 Nodes (4): public.pa_notification_settings, public.profiles, public.sicoob_approval_requests, public.sicoob_orders
+
+### Community 2332 - "Brindes Sicoob V2 — convenções"
+Cohesion: 0.50
+Nodes (3): Brindes Sicoob V2 — convenções, Commits, Código
 
 ### Community 2333 - "Brindes Sicoob V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Brindes Sicoob V2 — convenções, Commits, Código
 
-### Community 2334 - "Brindes Sicoob V2 — convenções"
-Cohesion: 0.50
-Nodes (3): Brindes Sicoob V2 — convenções, Commits, Código
-
-### Community 2335 - "🎯 Funções Helper"
+### Community 2334 - "🎯 Funções Helper"
 Cohesion: 0.50
 Nodes (4): **1. user_is_org_member()**, **2. is_org_admin()**, **3. is_org_owner_or_admin()**, 🎯 Funções Helper
 
-### Community 2336 - "🧪 Como Testar Policies"
+### Community 2335 - "🧪 Como Testar Policies"
 Cohesion: 0.50
 Nodes (4): 🧪 Como Testar Policies, **Teste 1: Member vê apenas dados da própria org**, **Teste 2: Member não pode deletar**, **Teste 3: Admin pode gerenciar**
 
-### Community 2337 - "⭐ PRODUCT_REVIEWS"
+### Community 2336 - "⭐ PRODUCT_REVIEWS"
 Cohesion: 0.50
 Nodes (4): **Policy 1: org_members_view_product_reviews**, **Policy 2: authenticated_create_reviews**, **Policy 3: users_manage_own_reviews**, ⭐ PRODUCT_REVIEWS
 
-### Community 2338 - "🎯 FASE 6: Testes e Qualidade (3-4 dias)"
+### Community 2337 - "🎯 FASE 6: Testes e Qualidade (3-4 dias)"
 Cohesion: 0.50
 Nodes (4): **6.1: Testes Unitários**, **6.2: Testes E2E**, **6.3: Testes de RLS**, 🎯 FASE 6: Testes e Qualidade (3-4 dias)
 
-### Community 2339 - "Lote 2 — análises 2026-10-07 (`analises/Brindes_Sicoob_V2`)"
+### Community 2338 - "Lote 2 — análises 2026-10-07 (`analises/Brindes_Sicoob_V2`)"
 Cohesion: 0.50
 Nodes (3): Arquivos deste lote (24, ~2 MB; texto somado ≈ 77 KB), Fica para o lote 2b (mesma origem, ~78 KB de texto), Lote 2 — análises 2026-10-07 (`analises/Brindes_Sicoob_V2`)
 
-### Community 2340 - "Fixtures E2E por Papel"
+### Community 2339 - "Fixtures E2E por Papel"
 Cohesion: 0.50
 Nodes (3): 1. Gerente PA, 2. Gestor Compras, Fixtures E2E por Papel
 
-### Community 2341 - "05 — Progresso da execução"
+### Community 2340 - "05 — Progresso da execução"
 Cohesion: 0.50
 Nodes (3): 05 — Progresso da execução, Achados novos, Etapas que o código já não sustenta
 
-### Community 2342 - "Branches locais arquivadas (2026-12-08)"
+### Community 2341 - "Branches locais arquivadas (2026-12-08)"
 Cohesion: 0.50
 Nodes (3): Branches locais arquivadas (2026-12-08), Como recuperar, Inventario
 
-### Community 2347 - "Suíte E2E por rota"
+### Community 2346 - "Suíte E2E por rota"
 Cohesion: 0.50
 Nodes (3): Como rodar, Padrão por rota (8 casos), Suíte E2E por rota
 
-### Community 2348 - "☁️ Infraestrutura como Código (IaC) — Promo Brindes"
+### Community 2347 - "☁️ Infraestrutura como Código (IaC) — Promo Brindes"
 Cohesion: 0.50
 Nodes (3): Estrutura, ☁️ Infraestrutura como Código (IaC) — Promo Brindes, Uso (Roadmap 10/10)
 
-### Community 2355 - "isSrc"
+### Community 2354 - "isSrc"
 Cohesion: 0.50
 Nodes (4): appFiles, envUsadas, isSrc(), routeFiles
 
-### Community 2357 - "redact"
+### Community 2356 - "redact"
 Cohesion: 0.50
 Nodes (3): redact(), scrub(), scrub_value()
 
-### Community 2358 - "tsconfig.probe.34358.json"
+### Community 2357 - "tsconfig.probe.34358.json"
 Cohesion: 0.50
 Nodes (3): extends, include, ./tsconfig.app.json
 
-### Community 2363 - "edge-function-error.ts"
+### Community 2362 - "edge-function-error.ts"
 Cohesion: 0.67
 Nodes (3): ErroDeFuncaoInterpretado, interpretarErroDeFuncao(), lerStatus()
 
-### Community 2364 - "status.ts"
+### Community 2363 - "status.ts"
 Cohesion: 0.50
 Nodes (3): CUSTOM_KIT_STATUS, CUSTOM_KIT_STATUS_LABELS, CustomKitStatus
 
-### Community 2368 - "costCenterService.ts"
+### Community 2367 - "costCenterService.ts"
 Cohesion: 0.50
 Nodes (3): CostCenter, costCenterService, OrderAllocation
 
-### Community 2369 - "documentIngestService.ts"
+### Community 2368 - "documentIngestService.ts"
 Cohesion: 0.50
 Nodes (3): IngestedDocument, sicoobDocumentIngestService, SicoobDocumentPurpose
 
-### Community 2370 - "campaignExport.ts"
+### Community 2369 - "campaignExport.ts"
 Cohesion: 0.67
 Nodes (3): CampaignExportRow, campaignRowsToCsv(), escapeCsvCell()
 
-### Community 2374 - "20251220181321_e148d318-752b-4c4a-8bb3-da2163faab3c.sql"
+### Community 2373 - "20251220181321_e148d318-752b-4c4a-8bb3-da2163faab3c.sql"
 Cohesion: 0.83
 Nodes (3): idx_sales_goals_user_date, public.sales_goals, update_sales_goals_updated_at
 
-### Community 2375 - "20251231124614_527fd53c-cfd4-4106-b454-fdc2ed3a708e.sql"
+### Community 2374 - "20251231124614_527fd53c-cfd4-4106-b454-fdc2ed3a708e.sql"
 Cohesion: 0.83
 Nodes (3): idx_user_passkeys_credential_id, idx_user_passkeys_user_id, public.user_passkeys
 
-### Community 2377 - "20260314133410_b4a5983b-76fc-4419-b422-a590dc0fa2ed.sql"
+### Community 2376 - "20260314133410_b4a5983b-76fc-4419-b422-a590dc0fa2ed.sql"
 Cohesion: 0.83
 Nodes (3): idx_query_telemetry_created, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 2385 - "20260416232134_c5bae7ef-804a-4d27-81b4-73ce0154fdc8.sql"
+### Community 2384 - "20260416232134_c5bae7ef-804a-4d27-81b4-73ce0154fdc8.sql"
 Cohesion: 0.83
 Nodes (3): idx_saved_trends_views_user, public.saved_trends_views, update_saved_trends_views_updated_at
 
-### Community 2399 - "20260427213016_bce59025-f18c-4ad2-a056-23de8ca5d9a8.sql"
+### Community 2398 - "20260427213016_bce59025-f18c-4ad2-a056-23de8ca5d9a8.sql"
 Cohesion: 0.83
 Nodes (3): idx_file_scan_logs_hash, idx_file_scan_logs_user_id, public.file_scan_logs
 
-### Community 2412 - "public.limit_increase_requests"
+### Community 2411 - "public.limit_increase_requests"
 Cohesion: 0.50
 Nodes (3): idx_fk_limit_increase_requests_approved_by_fkey, idx_fk_limit_increase_requests_pa_id_fkey, idx_fk_limit_increase_requests_requested_by_fkey
 
-### Community 2441 - "Migrations-esqueleto de 2025-12-28 (DB-02)"
+### Community 2440 - "Migrations-esqueleto de 2025-12-28 (DB-02)"
 Cohesion: 0.50
 Nodes (3): Decisão, Migrations-esqueleto de 2025-12-28 (DB-02), Situação medida
 
-### Community 2442 - "public.product_categories"
+### Community 2441 - "public.product_categories"
 Cohesion: 0.50
 Nodes (4): idx_fk_product_categories_parent_id_fkey, idx_product_categories_deleted_at, public.product_categories, set_updated_at_categories
 
-### Community 2447 - "👀 PRODUCT_VIEWS (Analytics)"
+### Community 2446 - "👀 PRODUCT_VIEWS (Analytics)"
 Cohesion: 0.67
 Nodes (3): **Policy 1: authenticated_view_product_views**, **Policy 2: authenticated_create_product_views**, 👀 PRODUCT_VIEWS (Analytics)
 
-### Community 2448 - "💵 PRODUCT_PRICE_HISTORY"
+### Community 2447 - "💵 PRODUCT_PRICE_HISTORY"
 Cohesion: 0.67
 Nodes (3): **Policy 1: org_members_view_price_history**, **Policy 2: system_create_price_history**, 💵 PRODUCT_PRICE_HISTORY
 
-### Community 2449 - "📦 PRODUCTS (Produtos)"
+### Community 2448 - "📦 PRODUCTS (Produtos)"
 Cohesion: 0.67
 Nodes (3): **Policy 1: org_members_view_products**, **Policy 2: org_admins_manage_products**, 📦 PRODUCTS (Produtos)
 
-### Community 2450 - "🏭 SUPPLIERS (Fornecedores)"
+### Community 2449 - "🏭 SUPPLIERS (Fornecedores)"
 Cohesion: 0.67
 Nodes (3): **Policy 1: org_members_view_suppliers**, **Policy 2: org_admins_manage_suppliers**, 🏭 SUPPLIERS (Fornecedores)
 
-### Community 2451 - "PR #4"
+### Community 2450 - "PR #4"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #4, Tentativa de refutação
 
-### Community 2452 - "PR #81"
+### Community 2451 - "PR #81"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #81, Tentativa de refutação
 
-### Community 2453 - "PR #84"
+### Community 2452 - "PR #84"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #84, Tentativa de refutação
 
-### Community 2454 - "PR #97"
+### Community 2453 - "PR #97"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #97, Tentativa de refutação
 
-### Community 2455 - "PR #137"
+### Community 2454 - "PR #137"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #137, Tentativa de refutação
 
-### Community 2456 - "PR #154"
+### Community 2455 - "PR #154"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #154, Tentativa de refutação
 
-### Community 2457 - "PR #158"
+### Community 2456 - "PR #158"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #158, Tentativa de refutação
 
-### Community 2458 - "PR #165"
+### Community 2457 - "PR #165"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #165, Tentativa de refutação
 
-### Community 2459 - "PR #172"
+### Community 2458 - "PR #172"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #172, Tentativa de refutação
 
-### Community 2460 - "PR #185"
+### Community 2459 - "PR #185"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #185, Tentativa de refutação
 
-### Community 2461 - "PR #209"
+### Community 2460 - "PR #209"
 Cohesion: 0.67
 Nodes (3): Evidência, PR #209, Tentativa de refutação
 
@@ -11719,17 +11714,17 @@ Nodes (3): Evidência, PR #209, Tentativa de refutação
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `ref_lib`, `ref_integrations`, `ref_components`, `DevChallengeContext.tsx`, `lucide-react`, `useIPValidation.ts`, `useQuoteAccessLog.ts`, `useRetestCooldownSetting.ts`, `ref_pages`, `ref_contexts`, `react-router-dom`, `framer-motion`, `date-fns`, `ref_stores`, `useSupplierComparison.ts`, `useVoiceCommandHistory.ts`, `ref_utils`, `RolePermissionsPage.tsx`, `App.tsx`, `TrendsPage.tsx`, `SupabaseConnectionsTab.tsx`, `MockupGenerator.tsx`, `useExternalDatabase.ts`, `AdminTelemetriaPage.tsx`, `render-hook-providers.tsx`, `package.json`, `SharePreviewDialog.tsx`, `SecretField.tsx`, `useCategoryRanking.pagination.test.tsx`, `NoveltyProductGrid.tsx`, `AIChat.tsx`, `ui/index.ts`, `OrderService`, `ref_types`, `products/index.ts`, `ProductDetail.tsx`, `ProductFormStepContent.tsx`, `useNewSupplierForm.ts`, `BudgetsTab.tsx`, `tecnicas/index.ts`, `input-otp.tsx`, `KitBuilderPage`, `ProductTableView.tsx`, `ConnectionsOverviewTable.tsx`, `GlobalRefreshFromDbButton.tsx`, `ZoneSection.tsx`, `ImageUploadArea.tsx`, `SkipToContent.tsx`, `ComparisonPresentationLauncher.tsx`, `SyncedZoomGallery.tsx`, `PromptGenerator.tsx`, `OrdersKanbanPage.tsx`, `MockupHistoryPanel.tsx`, `useClientsComparison.ts`, `useSuppliersManager.ts`, `useGravacaoV2.ts`, `usePositionHistory.ts`, `PromotionDialog.tsx`, `index.tsx`, `useQuoteFunnel.ts`, `useScroll.ts`, `AdvancedPriceSearchPage.tsx`, `SecurityDashboardSections.tsx`, `ConnectionTestHistoryPanel.tsx`, `SocialProof.tsx`, `CmsSectionFormDialog.tsx`, `CompareTableView.tsx`, `ProductFormFullscreen.tsx`, `ProductQuickView.tsx`, `QuoteItemDetailSheet.tsx`, `useGlobalSearch.ts`, `PropostaComercialTailwind.tsx`, `route-guards-ref-warning.test.tsx`, `FiltersPage.tsx`, `orders/OrdersPage.tsx`, `IntegrationsHealthCard.tsx`, `ProductSupplierSection.tsx`, `useMockupGenerator.ts`, `SicoobInvitationsPage.tsx`, `useProductsLightweight.ts`, `magic-up-result-panel-keyboard.test.tsx`, `ProductCard.tsx`, `PriceFreshnessBadge.tsx`, `useQuotesDashboard.ts`, `GlobalSearchPaletteView.tsx`, `filters-page-helpers.ts`, `orders/OrderDetailPage.tsx`, `ProductEngravingSection.tsx`, `useSimulatorWizard.ts`, `ClientsPage.tsx`, `useWorkspaceNotifications.tsx`, `useVoiceAgent.ts`, `HeaderSeveritySummary.tsx`, `SupplierFormDialog.tsx`, `accordion.tsx`, `FavoritesPage`, `SupplierSelect.tsx`, `useExpertChat.ts`, `useLogoProcessing.ts`, `ProductGallery.tsx`, `MainLayout.tsx`, `CollectionDetailPage.tsx`, `FilterPanel.tsx`, `ConnectionsPulseBar.tsx`, `VariantGridMatrix.tsx`, `QuoteKanbanBoard.tsx`, `VoiceSearchOverlay.tsx`, `StepSpecs.tsx`, `useCatalogState.ts`, `useQuoteInitialization.ts`, `useDebounce.ts`, `useUserManagement`, `useFavorites.ts`, `useProductSupplierSources.ts`, `VoiceOrb.tsx`, `ComparePage.tsx`, `OrderCostCenterAllocation.tsx`, `useQuoteBuilderState.ts`, `McpAuditRow.tsx`, `MarketIntelligenceChart.tsx`, `FutureStockDialog.tsx`, `ProposalSections.tsx`, `PermissionsPage.tsx`, `AdminProductFormPage.tsx`, `NotificationDrawer.tsx`, `AdminAiUsagePage.tsx`, `FlowFilterPanel.tsx`, `ConfigurationPanelV6.tsx`, `CrmDealDialog.tsx`, `usePaBudget.ts`, `Cobertura das refs — toda branch remota contabilizada`, `ProductPersonalizationManager.tsx`, `StepUpAttemptsPanel.tsx`, `StockDashboard.tsx`, `SidebarReorganized.tsx`, `useClientHealthScore.ts`, `a11y/index.ts`, `QuoteViewPage.tsx`, `ProductPriceSimulator.tsx`, `SystemStatusPage.tsx`, `PAWalletPage.tsx`, `useQuoteViewData.ts`, `QuoteConsolidationPanel.tsx`, `OffscreenLayoutCapture.tsx`, `toast.tsx`, `command.tsx`, `ProductRegistrationForm.tsx`, `DataSourceDebugTab.tsx`, `MockupLayoutButtons.tsx`, `sidebar.tsx`, `QuotesListPage.tsx`, `ProductListItem.tsx`, `QuickAddToQuote.tsx`, `QuoteAutoSave.tsx`, `AuditEvidenceDashboard.tsx`, `form.tsx`, `ChatMessageList.tsx`, `useFilterPanelState.ts`, `ProductRiskDetail.tsx`, `MockupTemplatesMenu.tsx`, `QuantityAndResult.tsx`, `FutureStockModal.tsx`, `VisualSearchButton.tsx`, `CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente`, `AppHealthDashboard.tsx`, `ImageGrid.tsx`, `TechniqueSLACard.tsx`, `QuoteTemplateForm.tsx`, `SmartSearchInput.tsx`, `useReplenishments.ts`, `CampaignsPage.tsx`, `SecretField.test.tsx`, `BIAiCopilot.tsx`, `FavoritesViewHeader.tsx`, `@dnd-kit/sortable`, `MockupProductSelector.tsx`, `AccessSecurityManager.tsx`, `DiscountManagementPanel.tsx`, `useSpeechRecognition.ts`, `pricing/simulator/index.ts`, `AnomalyCards.tsx`, `PrintAreasManager.tsx`, `DatabaseIntegrityCard.tsx`, `ClientCategoryRadar.tsx`, `CartHeaderButton.tsx`, `MockupConfigPanel.tsx`, `QuantityPriceCalculator.tsx`, `ProductCardImage.tsx`, `ModelosTab.tsx`, `ProductMatchPage.tsx`, `SellerCartsPage.tsx`, `quotes/useQuotes.ts`, `OnboardingTour.tsx`, `ZoneQuickNav.tsx`, `Arquivos finais`, `IdentitySuggestionButton.tsx`, `BlogPostFormDialog.tsx`, `TechniqueTable.tsx`, `RoleAuditLogPanel.tsx`, `VariantRow.tsx`, `ProposalProductTable.tsx`, `InlinePriceCalculator.tsx`, `QuoteBuilderSummaryColumn.tsx`, `QuoteVersionCompare.tsx`, `ReplenishmentProductGrid.tsx`, `GeoBlockingManager.tsx`, `NotificationOmnichannelPanel.tsx`, `QuoteBuilderPage.tsx`, `Header.tsx`, `QuotesConfigurableList.tsx`, `useProductVideoGallery.ts`, `PasskeyManager.tsx`, `PublicKitViewPage.tsx`, `ClientVsIndustryComparison.tsx`, `SidebarNavGroup.tsx`, `PortfolioItemsTab.tsx`, `ErrorDetailsDialog.tsx`, `McpTab.tsx`, `BackButton.tsx`, `PersonalizationConfig.tsx`, `chart.tsx`, `magic-up-onda5.test.tsx`, `infra-banners-prod.test.tsx`, `PreflightPage.tsx`, `ProtectedRoute.tsx`, `KitTemplatesMetricsPage.tsx`, `useAutoSave.ts`, `ProductKitComponentsSection.tsx`, `BulkAddToCartModal.tsx`, `StockFilterToolbar.tsx`, `useRamoAtividadeFilho.ts`, `GestorConsolidatedOrdersPage.tsx`, `AdminRoute.tsx`, `GlobalCommandBar.tsx`, `AdImageResult.tsx`, `structuredLogger.ts`, `useQuoteHistory.ts`, `BIBriefingMode.tsx`, `CartUtilComponents.tsx`, `BulkImportPanel.tsx`, `ConnectionsIncidentStrip.tsx`, `ConnectionTestDetailsDialog.tsx`, `KeysValidationTab.tsx`, `SmokeTestChecklist.tsx`, `api.ts`, `ClientSeasonalityHeatmap.tsx`, `CatalogContent.tsx`, `BridgeMetricsOverlay.tsx`, `PresetsBar.tsx`, `StockAlertsIndicator.tsx`, `useCatalogFiltering.ts`, `useColorEnrichment.ts`, `useMagicUpGeneration.ts`, `PresentationMode.tsx`, `E022 — LGPD: Análise de Impacto (RIPD Simplificado)`, `DevRoute.tsx`, `AuthContext.tsx`, `useProductIntelligenceBadges.ts`, `PublicCollectionPage.tsx`, `PublicFavoriteListPage.tsx`, `recharts`, `ProductImageGallery.tsx`, `ProductVariantsSection.tsx`, `ExportFavoritesButton.tsx`, `ProductRankingSearch.tsx`, `KitIsometricPreview.tsx`, `TechniqueSelector.tsx`, `KitComponentCard.tsx`, `RamoAtividadeGroupAccordion.tsx`, `useConnectionTester.ts`, `useSecretsManager.ts`, `GlobalSearchIdleState.tsx`, `useMagicUpState.ts`, `CategoriesManager.tsx`, `ProductSparkline.tsx`, `logisticsReportService.ts`, `CategoryCascadeSelector.tsx`, `Auth.tsx`, `InboundEventsPanel.tsx`, `TestDashboard.tsx`, `IncidentTimeline72h.tsx`, `NotificationWebhooksPanel.tsx`, `ProductVideoGallery.tsx`, `ProductFiltersBar.tsx`, `CartCompanyPickerDialog.tsx`, `SupplierRiskPanel.tsx`, `FloatingParticles.tsx`, `quote-url-prefill.ts`, `useMockupTechniques.ts`, `useSupplierFiscalData.ts`, `MagicUpResultPanel.tsx`, `useCollections.ts`, `CompanyContactSelector.tsx`, `DraggableQuoteItems.tsx`, `telemetry-logs-connections-access.test.ts`, `FreightEstimator.tsx`, `QuoteOrderBadge.tsx`, `AutoTestJobStatusCard.tsx`, `SeverityFilterContext.tsx`, `ExecutiveSummaryButton.tsx`, `MicroInteractions.tsx`, `IPRestrictionManager.tsx`, `OrderIncidentsTab.tsx`, `OrderPaymentReceiptsCard.tsx`, `useCatalogRelationFilters.ts`, `AdminCooperativasPage.tsx`, `AdminExternalDbPage.tsx`, `OwnershipAuditAdminPage.tsx`, `MockupPromptManager.tsx`, `ExpertChatDialog.tsx`, `GroupAccordionItem.tsx`, `ColorGroupFilter.tsx`, `CategoryRanking.tsx`, `LogoPositionEditor.tsx`, `TechniqueColorConfigDialog.tsx`, `ProductList.tsx`, `PdfGenerationDialog.tsx`, `OrderDeliveryDetailsCard.tsx`, `useKitBuilder.ts`, `useProductsByColor.ts`, `AdminTestSuitesPage.tsx`, `route-no-error-element.test.tsx`, `QuoteHistoryPanel.tsx`, `KitBuilderHeader.tsx`, `FailedDeliveriesPanel.tsx`, `Index.tsx`, `SecretImpactTooltip.tsx`, `TestAllConnectionsButton.tsx`, `ActiveIpsList.tsx`, `BridgeCallDetailDrawer.tsx`, `IndustryTrendingProducts.tsx`, `ExternalCategoryFilter.tsx`, `components/kit-builder/index.ts`, `SkeletonLoaders.tsx`, `OrderIncidentsPanel.tsx`, `MfaEnrollmentDialog.tsx`, `useWebAuthn.ts`, `TechniqueTooltip.tsx`, `@e965/xlsx`, `AdminEvidenciaAprovacaoPage.tsx`, `BridgeProductsPreviewPanel.tsx`, `CredentialCacheMetricsPanel.tsx`, `CredentialsSourceIndicator.tsx`, `WebhooksTab.tsx`, `ExpectedKeysMatchPanel.tsx`, `IssueMcpKeyForm.tsx`, `HorizontalStepper.tsx`, `AuditHistory.tsx`, `InlineColorGroupFilter.tsx`, `layout/index.ts`, `MaterialBadge.tsx`, `CompanySearchDropdown.tsx`, `BudgetAuditCard.tsx`, `useAIRecommendations.ts`, `useGravacaoPriceV2.ts`, `useScheduledReports.ts`, `AuditEnterprisePage.tsx`, `ApprovalPolicyTab.tsx`, `BusinessIntelligencePage.tsx`, `WorkflowCanvas.tsx`, `DOC-51 — "Instalar App" leva a rota inexistente (`/instalar` → 404)`, `useSmartNavigation.ts`, `QuickListPicker.tsx`, `carousel.tsx`, `BudgetCompetenceDialog.tsx`, `useProductImageGallery.ts`, `useMcpKeys.ts`, `CategorySidebarPanel.tsx`, `ExportCollectionButton.tsx`, `OptimizedImage.tsx`, `TrendsForecastChart.tsx`, `MockupClientSelector.tsx`, `SalesHistoryChart.tsx`, `QuoteCommentsSection.tsx`, `GlobalSearchPalette.tsx`, `OrganizationContext.tsx`, `useLivePricePreview.ts`, `useMaterialTypes.ts`, `reduced-app-navigation.test.tsx`, `main.tsx`, `usePhaseColors.ts`, `🆘 Plano de Recuperação de Desastres (DR)`, `useVariantStock.ts`, `KitTemplatePreviewDialog.tsx`, `FailureWindowCard.tsx`, `AuthEntry.tsx`, `AdminDataTable.tsx`, `RotationHistoryDialog.tsx`, `CouponManager.tsx`, `BreakerStatusCard.tsx`, `BridgeAlertsCard.tsx`, `ClientHealthHero.tsx`, `ErrorBoundary.tsx`, `BoxSelector.tsx`, `MagicUpFeedbackPanel.tsx`, `ArtFileUpload.tsx`, `QuoteRowQuickActions.tsx`, `SearchResultGroups.tsx`, `use-toast.ts`, `useDiscountApproval.ts`, `useTechniqueRecommendations.ts`, `QARunDetailPage.tsx`, `useFiltersSelectionMode.ts`, `useKitBuilderQuote.ts`, `KitLibraryPage.tsx`, `PADashboardPage.tsx`, `SicoobInvitationAcceptPage.tsx`, `TrendsCharts.tsx`, `LogoPreviewCanvas.tsx`, `NoveltyStatsCards.tsx`, `QuoteSignaturePad.tsx`, `ClientDetailPage.tsx`, `CredentialsChangedBanner.tsx`, `useProductsManager.ts`, `FullScopeGrantsPanel.tsx`, `RoleMigrationPanel.tsx`, `RegressionGuardrailBanner.tsx`, `ResolveProductsSelectComparisonCard.tsx`, `PasswordStrengthIndicator.tsx`, `ItemSelector.tsx`, `KitConflictAlerts.tsx`, `SmartRecommendations.tsx`, `RamoAtividadeBadge.tsx`, `OrderAddItemDialog.tsx`, `useClientCategoryAffinity.ts`, `useCatalogMarketing.ts`, `AdminPerformancePage.tsx`, `usePlatformFailureAlert.ts`, `useFavoriteQuickAdd.ts`, `useFavoriteLists.ts`, `ConfirmDialog.tsx`, `Descartados com evidência (equivalente superior na `main`)`, `useCategoriesTree.ts`, `NotificationWebhookLogsDialog.tsx`, `RetestButton.tsx`, `MaterialGroupTree.tsx`, `ProductMarketingSection.tsx`, `ProductsManager.tsx`, `ForceGlobalLogoutDialog.tsx`, `McpKeyDetailsDrawer.tsx`, `EdgeFunctionLogsPanel.tsx`, `ClientComparator.tsx`, `ClientOverview360.tsx`, `AIComparisonAdvisor.tsx`, `PageTransition.tsx`, `IntelligenceFilterBar.tsx`, `SalesOverviewChart.tsx`, `KitIdentityPicker.tsx`, `TemplateSelector.tsx`, `ProductQuickActions.tsx`, `QuoteListCellRenderer.tsx`, `QuoteNextActionBanner.tsx`, `SearchWithSuggestions.tsx`, `PushNotificationSettings.tsx`, `OrderLogisticsTab.tsx`, `SettlementAuditCard.tsx`, `useSparklineSales.tsx`, `ResetPassword.tsx`, `StorePage.tsx`, `ProductsContext.tsx`, `useComparisonScore.ts`, `Lacunas apontadas e derrubadas na refutação`, `dropdown-menu.tsx`, `FieldSourceDrillDownDialog.tsx`, `LastSyncRunPanel.tsx`, `SecretsManagerHealthPanel.tsx`, `WebhookPlaygroundPanel.tsx`, `useProductVariants.ts`, `VideoGrid.tsx`, `UpdateMcpKeyDialog.tsx`, `ClientAffinityProducts.tsx`, `EnrichedOrdersTimeline.tsx`, `SortableCartItem.tsx`, `SortableProductItem.tsx`, `EnhancedErrorBoundary.tsx`, `ProductLinkRenderer.tsx`, `SalesGoalsCard.tsx`, `StockAlertDialogs.tsx`, `MagicUpVariationComparator.tsx`, `GeneratingOverlay.tsx`, `OrderFulfillmentManager.tsx`, `ProductVariantSelector.tsx`, `CustomizationOptions.tsx`, `ProductSearch.tsx`, `useScrollLockFix.ts`, `ReorderCatalogValidityBanner.tsx`, `ManagerNotificationChannelsCard.tsx`, `useIndustryCategoryTrends.ts`, `useConnectionsOverviewFilters.ts`, `useProductsByCategory.ts`, `AdminLoginAttemptsPage.tsx`, `SellerDiscountLimitsAdminPage.tsx`, `useOptimizationQueue.ts`, `MagicUpPublicSharePage.tsx`, `GestorAuditPage.tsx`, `proposalPdfReactGenerator.ts`, `OrderActionDialog.tsx`, `useTechniquePricingOptions.ts`, `CatalogToolbar.tsx`, `alert-dialog.tsx`, `ProductRamosSection.tsx`, `ProductTagsSection.tsx`, `ProductVariationAxesConfig.tsx`, `ProductClassificationSection.tsx`, `McpKeysList.tsx`, `BundleSuggestions.tsx`, `MarketIntelligenceInsightsCard.tsx`, `AreaCard.tsx`, `KeyboardShortcuts.tsx`, `ProductHoverPreview.tsx`, `useStockChartData.ts`, `useSeasonalPeakNotifications.ts`, `useVoiceSearchAction.ts`, `useErrorHandler.ts`, `useGlobalShortcuts.ts`, `visibility-scope.ts`, `SicoobApprovalReconciliationPage.tsx`, `ExternalDatabaseTest.tsx`, `useKitAutoSave.test.tsx`, `select.tsx`, `drawer.tsx`, `DevAccessDeniedPage.tsx`, `ProductMaterialsSection.tsx`, `ProductPreviewPanel.tsx`, `VariantForm.tsx`, `AccessManagement.tsx`, `CollectionTableView.tsx`, `PriceSparkline.tsx`, `FavoritesTrashView.tsx`, `SizeFilter.tsx`, `KitPersonalizationPreview.tsx`, `PriceFreshnessThresholdEditor.tsx`, `SingleVariantPicker.tsx`, `QuoteProductColorSelector.tsx`, `MfaChallengeDialog.tsx`, `TwoFactorSetup.tsx`, `OrderPilotApprovalsTab.tsx`, `pagination.tsx`, `table.tsx`, `useComparisonShortcuts.ts`, `useContextualSuggestions.ts`, `useGenericFuzzySearch.ts`, `useCopilotQuote.ts`, `DevAccessAuditAlert.tsx`, `KitCard.tsx`, `ProductDimensions.tsx`, `QuoteApprovalLinkCard.tsx`, `admin/useAccessSecurity.ts`, `useChurnRisk.ts`, `useDeviceDetection.ts`, `useKitWizardShortcuts.ts`, `useMarketIntelligenceMacro.order.test.tsx`, `GestorCompras.metrics.test.tsx`, `LogoColorAnalyzer.tsx`, `PerformanceReportPanel.tsx`, `ImageUploadButton.tsx`, `CatalogHeader.tsx`, `FilterSection.tsx`, `RiskTooltip.tsx`, `logoTechniqueFilters.ts`, `MockupWizard.tsx`, `RevisionRequest.tsx`, `NegotiationMarkupCard.tsx`, `QuoteProductCustomization.tsx`, `card.tsx`?**
+- **Why does `react` connect `react` to `ref_lib`, `ref_integrations`, `ref_components`, `DevChallengeContext.tsx`, `lucide-react`, `useIPValidation.ts`, `useQuoteAccessLog.ts`, `useSupplierComparison.ts`, `ref_pages`, `ref_contexts`, `react-router-dom`, `framer-motion`, `date-fns`, `ref_stores`, `useVoiceCommandHistory.ts`, `RolePermissionsPage.tsx`, `ref_utils`, `App.tsx`, `TrendsPage.tsx`, `SupabaseConnectionsTab.tsx`, `MockupGenerator.tsx`, `useExternalDatabase.ts`, `AdminTelemetriaPage.tsx`, `render-hook-providers.tsx`, `package.json`, `SharePreviewDialog.tsx`, `SecretField.tsx`, `useCategoryRanking.pagination.test.tsx`, `NoveltyProductGrid.tsx`, `AIChat.tsx`, `ui/index.ts`, `OrderService`, `ref_types`, `products/index.ts`, `ProductDetail.tsx`, `ProductFormStepContent.tsx`, `useNewSupplierForm.ts`, `BudgetsTab.tsx`, `tecnicas/index.ts`, `input-otp.tsx`, `KitBuilderPage`, `GlobalRefreshFromDbButton.tsx`, `ConnectionsOverviewTable.tsx`, `ZoneSection.tsx`, `ImageUploadArea.tsx`, `SkipToContent.tsx`, `ComparisonPresentationLauncher.tsx`, `SyncedZoomGallery.tsx`, `ProductTableView.tsx`, `PromptGenerator.tsx`, `OrdersKanbanPage.tsx`, `MockupHistoryPanel.tsx`, `useClientsComparison.ts`, `useSuppliersManager.ts`, `useGravacaoV2.ts`, `usePositionHistory.ts`, `PromotionDialog.tsx`, `index.tsx`, `useQuoteFunnel.ts`, `useScroll.ts`, `AdvancedPriceSearchPage.tsx`, `SecurityDashboardSections.tsx`, `ConnectionTestHistoryPanel.tsx`, `SocialProof.tsx`, `CmsSectionFormDialog.tsx`, `CompareTableView.tsx`, `ProductFormFullscreen.tsx`, `ProductQuickView.tsx`, `QuoteItemDetailSheet.tsx`, `useGlobalSearch.ts`, `PropostaComercialTailwind.tsx`, `route-guards-ref-warning.test.tsx`, `FiltersPage.tsx`, `orders/OrdersPage.tsx`, `IntegrationsHealthCard.tsx`, `ProductSupplierSection.tsx`, `useMockupGenerator.ts`, `SicoobInvitationsPage.tsx`, `useProductsLightweight.ts`, `magic-up-result-panel-keyboard.test.tsx`, `ProductCard.tsx`, `PriceFreshnessBadge.tsx`, `useQuotesDashboard.ts`, `GlobalSearchPaletteView.tsx`, `filters-page-helpers.ts`, `orders/OrderDetailPage.tsx`, `ProductEngravingSection.tsx`, `useSimulatorWizard.ts`, `ClientsPage.tsx`, `useWorkspaceNotifications.tsx`, `useVoiceAgent.ts`, `HeaderSeveritySummary.tsx`, `SupplierFormDialog.tsx`, `accordion.tsx`, `FavoritesPage`, `SupplierSelect.tsx`, `useExpertChat.ts`, `useLogoProcessing.ts`, `ProductGallery.tsx`, `MainLayout.tsx`, `CollectionDetailPage.tsx`, `FilterPanel.tsx`, `ConnectionsPulseBar.tsx`, `VariantGridMatrix.tsx`, `QuoteKanbanBoard.tsx`, `VoiceSearchOverlay.tsx`, `StepSpecs.tsx`, `useCatalogState.ts`, `useQuoteInitialization.ts`, `useDebounce.ts`, `useUserManagement`, `useProductSupplierSources.ts`, `useScrollLockFix.ts`, `VoiceOrb.tsx`, `ComparePage.tsx`, `OrderCostCenterAllocation.tsx`, `useQuoteBuilderState.ts`, `PermissionsPage.tsx`, `McpAuditRow.tsx`, `MarketIntelligenceChart.tsx`, `FutureStockDialog.tsx`, `ProposalSections.tsx`, `AdminProductFormPage.tsx`, `NotificationDrawer.tsx`, `AdminAiUsagePage.tsx`, `FlowFilterPanel.tsx`, `ConfigurationPanelV6.tsx`, `CrmDealDialog.tsx`, `usePaBudget.ts`, `Cobertura das refs — toda branch remota contabilizada`, `ProductPersonalizationManager.tsx`, `StepUpAttemptsPanel.tsx`, `StockDashboard.tsx`, `SidebarReorganized.tsx`, `useClientHealthScore.ts`, `a11y/index.ts`, `QuoteViewPage.tsx`, `ProductPriceSimulator.tsx`, `SystemStatusPage.tsx`, `PAWalletPage.tsx`, `useQuoteViewData.ts`, `QuoteConsolidationPanel.tsx`, `OffscreenLayoutCapture.tsx`, `toast.tsx`, `command.tsx`, `ProductRegistrationForm.tsx`, `DataSourceDebugTab.tsx`, `MockupLayoutButtons.tsx`, `sidebar.tsx`, `QuotesListPage.tsx`, `ProductListItem.tsx`, `QuickAddToQuote.tsx`, `QuoteAutoSave.tsx`, `AuditEvidenceDashboard.tsx`, `form.tsx`, `ChatMessageList.tsx`, `useFilterPanelState.ts`, `ProductRiskDetail.tsx`, `MockupTemplatesMenu.tsx`, `QuantityAndResult.tsx`, `FutureStockModal.tsx`, `VisualSearchButton.tsx`, `CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente`, `AppHealthDashboard.tsx`, `ImageGrid.tsx`, `TechniqueSLACard.tsx`, `QuoteTemplateForm.tsx`, `SmartSearchInput.tsx`, `useReplenishments.ts`, `CampaignsPage.tsx`, `SecretField.test.tsx`, `BIAiCopilot.tsx`, `FavoritesViewHeader.tsx`, `@dnd-kit/sortable`, `MockupProductSelector.tsx`, `AccessSecurityManager.tsx`, `DiscountManagementPanel.tsx`, `useSpeechRecognition.ts`, `pricing/simulator/index.ts`, `AnomalyCards.tsx`, `PrintAreasManager.tsx`, `DatabaseIntegrityCard.tsx`, `ClientCategoryRadar.tsx`, `CartHeaderButton.tsx`, `MockupConfigPanel.tsx`, `QuantityPriceCalculator.tsx`, `ProductCardImage.tsx`, `ModelosTab.tsx`, `ProductMatchPage.tsx`, `SellerCartsPage.tsx`, `quotes/useQuotes.ts`, `OnboardingTour.tsx`, `ZoneQuickNav.tsx`, `Arquivos finais`, `IdentitySuggestionButton.tsx`, `BlogPostFormDialog.tsx`, `TechniqueTable.tsx`, `RoleAuditLogPanel.tsx`, `VariantRow.tsx`, `ProposalProductTable.tsx`, `InlinePriceCalculator.tsx`, `QuoteBuilderSummaryColumn.tsx`, `QuoteVersionCompare.tsx`, `ReplenishmentProductGrid.tsx`, `GeoBlockingManager.tsx`, `NotificationOmnichannelPanel.tsx`, `QuoteBuilderPage.tsx`, `Header.tsx`, `QuotesConfigurableList.tsx`, `useProductVideoGallery.ts`, `PasskeyManager.tsx`, `PublicKitViewPage.tsx`, `ClientVsIndustryComparison.tsx`, `SidebarNavGroup.tsx`, `PortfolioItemsTab.tsx`, `ErrorDetailsDialog.tsx`, `McpTab.tsx`, `BackButton.tsx`, `PersonalizationConfig.tsx`, `chart.tsx`, `magic-up-onda5.test.tsx`, `infra-banners-prod.test.tsx`, `PreflightPage.tsx`, `ProtectedRoute.tsx`, `KitTemplatesMetricsPage.tsx`, `useAutoSave.ts`, `ProductKitComponentsSection.tsx`, `BulkAddToCartModal.tsx`, `StockFilterToolbar.tsx`, `useRamoAtividadeFilho.ts`, `GestorConsolidatedOrdersPage.tsx`, `AdminRoute.tsx`, `GlobalCommandBar.tsx`, `AdImageResult.tsx`, `structuredLogger.ts`, `useQuoteHistory.ts`, `BIBriefingMode.tsx`, `CartUtilComponents.tsx`, `BulkImportPanel.tsx`, `ConnectionsIncidentStrip.tsx`, `ConnectionTestDetailsDialog.tsx`, `KeysValidationTab.tsx`, `SmokeTestChecklist.tsx`, `api.ts`, `ClientSeasonalityHeatmap.tsx`, `CatalogContent.tsx`, `BridgeMetricsOverlay.tsx`, `PresetsBar.tsx`, `StockAlertsIndicator.tsx`, `useCatalogFiltering.ts`, `useColorEnrichment.ts`, `useMagicUpGeneration.ts`, `PresentationMode.tsx`, `E022 — LGPD: Análise de Impacto (RIPD Simplificado)`, `DevRoute.tsx`, `AuthContext.tsx`, `useProductIntelligenceBadges.ts`, `PublicCollectionPage.tsx`, `PublicFavoriteListPage.tsx`, `recharts`, `ProductImageGallery.tsx`, `ProductVariantsSection.tsx`, `ExportFavoritesButton.tsx`, `ProductRankingSearch.tsx`, `KitIsometricPreview.tsx`, `TechniqueSelector.tsx`, `KitComponentCard.tsx`, `RamoAtividadeGroupAccordion.tsx`, `useConnectionTester.ts`, `useSecretsManager.ts`, `GlobalSearchIdleState.tsx`, `useMagicUpState.ts`, `CategoriesManager.tsx`, `ProductSparkline.tsx`, `logisticsReportService.ts`, `CategoryCascadeSelector.tsx`, `Auth.tsx`, `InboundEventsPanel.tsx`, `TestDashboard.tsx`, `IncidentTimeline72h.tsx`, `NotificationWebhooksPanel.tsx`, `ProductVideoGallery.tsx`, `ProductFiltersBar.tsx`, `CartCompanyPickerDialog.tsx`, `SupplierRiskPanel.tsx`, `FloatingParticles.tsx`, `quote-url-prefill.ts`, `useMockupTechniques.ts`, `useSupplierFiscalData.ts`, `MagicUpResultPanel.tsx`, `useCollections.ts`, `CompanyContactSelector.tsx`, `DraggableQuoteItems.tsx`, `telemetry-logs-connections-access.test.ts`, `FreightEstimator.tsx`, `QuoteOrderBadge.tsx`, `AutoTestJobStatusCard.tsx`, `SeverityFilterContext.tsx`, `ExecutiveSummaryButton.tsx`, `MicroInteractions.tsx`, `IPRestrictionManager.tsx`, `OrderIncidentsTab.tsx`, `OrderPaymentReceiptsCard.tsx`, `useCatalogRelationFilters.ts`, `AdminCooperativasPage.tsx`, `AdminExternalDbPage.tsx`, `OwnershipAuditAdminPage.tsx`, `MockupPromptManager.tsx`, `ExpertChatDialog.tsx`, `GroupAccordionItem.tsx`, `ColorGroupFilter.tsx`, `CategoryRanking.tsx`, `LogoPositionEditor.tsx`, `TechniqueColorConfigDialog.tsx`, `ProductList.tsx`, `PdfGenerationDialog.tsx`, `OrderDeliveryDetailsCard.tsx`, `useKitBuilder.ts`, `useProductsByColor.ts`, `AdminTestSuitesPage.tsx`, `route-no-error-element.test.tsx`, `QuoteHistoryPanel.tsx`, `KitBuilderHeader.tsx`, `FailedDeliveriesPanel.tsx`, `Index.tsx`, `SecretImpactTooltip.tsx`, `TestAllConnectionsButton.tsx`, `ActiveIpsList.tsx`, `BridgeCallDetailDrawer.tsx`, `IndustryTrendingProducts.tsx`, `ExternalCategoryFilter.tsx`, `components/kit-builder/index.ts`, `SkeletonLoaders.tsx`, `OrderIncidentsPanel.tsx`, `MfaEnrollmentDialog.tsx`, `useWebAuthn.ts`, `TechniqueTooltip.tsx`, `@e965/xlsx`, `AdminEvidenciaAprovacaoPage.tsx`, `BridgeProductsPreviewPanel.tsx`, `CredentialCacheMetricsPanel.tsx`, `CredentialsSourceIndicator.tsx`, `WebhooksTab.tsx`, `ExpectedKeysMatchPanel.tsx`, `IssueMcpKeyForm.tsx`, `HorizontalStepper.tsx`, `AuditHistory.tsx`, `InlineColorGroupFilter.tsx`, `layout/index.ts`, `MaterialBadge.tsx`, `CompanySearchDropdown.tsx`, `BudgetAuditCard.tsx`, `useAIRecommendations.ts`, `useGravacaoPriceV2.ts`, `useScheduledReports.ts`, `AuditEnterprisePage.tsx`, `ApprovalPolicyTab.tsx`, `BusinessIntelligencePage.tsx`, `WorkflowCanvas.tsx`, `DOC-51 — "Instalar App" leva a rota inexistente (`/instalar` → 404)`, `useSmartNavigation.ts`, `QuickListPicker.tsx`, `carousel.tsx`, `BudgetCompetenceDialog.tsx`, `useProductImageGallery.ts`, `useMcpKeys.ts`, `CategorySidebarPanel.tsx`, `ExportCollectionButton.tsx`, `OptimizedImage.tsx`, `TrendsForecastChart.tsx`, `MockupClientSelector.tsx`, `SalesHistoryChart.tsx`, `QuoteCommentsSection.tsx`, `GlobalSearchPalette.tsx`, `OrganizationContext.tsx`, `useLivePricePreview.ts`, `useMaterialTypes.ts`, `reduced-app-navigation.test.tsx`, `main.tsx`, `usePhaseColors.ts`, `🆘 Plano de Recuperação de Desastres (DR)`, `useVariantStock.ts`, `KitTemplatePreviewDialog.tsx`, `FailureWindowCard.tsx`, `AuthEntry.tsx`, `AdminDataTable.tsx`, `RotationHistoryDialog.tsx`, `CouponManager.tsx`, `BreakerStatusCard.tsx`, `BridgeAlertsCard.tsx`, `ClientHealthHero.tsx`, `ErrorBoundary.tsx`, `BoxSelector.tsx`, `MagicUpFeedbackPanel.tsx`, `ArtFileUpload.tsx`, `QuoteRowQuickActions.tsx`, `SearchResultGroups.tsx`, `use-toast.ts`, `useDiscountApproval.ts`, `useTechniqueRecommendations.ts`, `QARunDetailPage.tsx`, `useFiltersSelectionMode.ts`, `useKitBuilderQuote.ts`, `KitLibraryPage.tsx`, `PADashboardPage.tsx`, `SicoobInvitationAcceptPage.tsx`, `TrendsCharts.tsx`, `LogoPreviewCanvas.tsx`, `NoveltyStatsCards.tsx`, `QuoteSignaturePad.tsx`, `ClientDetailPage.tsx`, `CredentialsChangedBanner.tsx`, `useProductsManager.ts`, `FullScopeGrantsPanel.tsx`, `RoleMigrationPanel.tsx`, `RegressionGuardrailBanner.tsx`, `ResolveProductsSelectComparisonCard.tsx`, `PasswordStrengthIndicator.tsx`, `ItemSelector.tsx`, `KitConflictAlerts.tsx`, `SmartRecommendations.tsx`, `RamoAtividadeBadge.tsx`, `OrderAddItemDialog.tsx`, `useClientCategoryAffinity.ts`, `useCatalogMarketing.ts`, `AdminPerformancePage.tsx`, `usePlatformFailureAlert.ts`, `useFavoriteQuickAdd.ts`, `useFavoriteLists.ts`, `ConfirmDialog.tsx`, `Descartados com evidência (equivalente superior na `main`)`, `useCategoriesTree.ts`, `NotificationWebhookLogsDialog.tsx`, `RetestButton.tsx`, `MaterialGroupTree.tsx`, `ProductMarketingSection.tsx`, `ProductsManager.tsx`, `ForceGlobalLogoutDialog.tsx`, `McpKeyDetailsDrawer.tsx`, `EdgeFunctionLogsPanel.tsx`, `ClientComparator.tsx`, `ClientOverview360.tsx`, `AIComparisonAdvisor.tsx`, `PageTransition.tsx`, `IntelligenceFilterBar.tsx`, `SalesOverviewChart.tsx`, `KitIdentityPicker.tsx`, `TemplateSelector.tsx`, `ProductQuickActions.tsx`, `QuoteListCellRenderer.tsx`, `QuoteNextActionBanner.tsx`, `SearchWithSuggestions.tsx`, `PushNotificationSettings.tsx`, `OrderLogisticsTab.tsx`, `SettlementAuditCard.tsx`, `useSparklineSales.tsx`, `ResetPassword.tsx`, `StorePage.tsx`, `ProductsContext.tsx`, `useComparisonScore.ts`, `Lacunas apontadas e derrubadas na refutação`, `dropdown-menu.tsx`, `FieldSourceDrillDownDialog.tsx`, `LastSyncRunPanel.tsx`, `SecretsManagerHealthPanel.tsx`, `WebhookPlaygroundPanel.tsx`, `useFavorites.ts`, `useProductVariants.ts`, `VideoGrid.tsx`, `UpdateMcpKeyDialog.tsx`, `ClientAffinityProducts.tsx`, `EnrichedOrdersTimeline.tsx`, `SortableCartItem.tsx`, `SortableProductItem.tsx`, `EnhancedErrorBoundary.tsx`, `ProductLinkRenderer.tsx`, `SalesGoalsCard.tsx`, `StockAlertDialogs.tsx`, `MagicUpVariationComparator.tsx`, `GeneratingOverlay.tsx`, `OrderFulfillmentManager.tsx`, `ProductVariantSelector.tsx`, `CustomizationOptions.tsx`, `ProductSearch.tsx`, `ReorderCatalogValidityBanner.tsx`, `ManagerNotificationChannelsCard.tsx`, `useIndustryCategoryTrends.ts`, `useConnectionsOverviewFilters.ts`, `useProductsByCategory.ts`, `AdminLoginAttemptsPage.tsx`, `SellerDiscountLimitsAdminPage.tsx`, `useOptimizationQueue.ts`, `MagicUpPublicSharePage.tsx`, `GestorAuditPage.tsx`, `proposalPdfReactGenerator.ts`, `OrderActionDialog.tsx`, `useTechniquePricingOptions.ts`, `CatalogToolbar.tsx`, `alert-dialog.tsx`, `ProductRamosSection.tsx`, `ProductTagsSection.tsx`, `ProductVariationAxesConfig.tsx`, `ProductClassificationSection.tsx`, `McpKeysList.tsx`, `BundleSuggestions.tsx`, `MarketIntelligenceInsightsCard.tsx`, `AreaCard.tsx`, `KeyboardShortcuts.tsx`, `ProductHoverPreview.tsx`, `useStockChartData.ts`, `useSeasonalPeakNotifications.ts`, `useVoiceSearchAction.ts`, `useErrorHandler.ts`, `useGlobalShortcuts.ts`, `visibility-scope.ts`, `SicoobApprovalReconciliationPage.tsx`, `ExternalDatabaseTest.tsx`, `useKitAutoSave.test.tsx`, `select.tsx`, `drawer.tsx`, `DevAccessDeniedPage.tsx`, `ProductMaterialsSection.tsx`, `ProductPreviewPanel.tsx`, `VariantForm.tsx`, `AccessManagement.tsx`, `CollectionTableView.tsx`, `PriceSparkline.tsx`, `FavoritesTrashView.tsx`, `SizeFilter.tsx`, `KitPersonalizationPreview.tsx`, `PriceFreshnessThresholdEditor.tsx`, `SingleVariantPicker.tsx`, `QuoteProductColorSelector.tsx`, `MfaChallengeDialog.tsx`, `TwoFactorSetup.tsx`, `OrderPilotApprovalsTab.tsx`, `pagination.tsx`, `table.tsx`, `useComparisonShortcuts.ts`, `useContextualSuggestions.ts`, `useGenericFuzzySearch.ts`, `useCopilotQuote.ts`, `DevAccessAuditAlert.tsx`, `KitCard.tsx`, `ProductDimensions.tsx`, `QuoteApprovalLinkCard.tsx`, `admin/useAccessSecurity.ts`, `useChurnRisk.ts`, `useDeviceDetection.ts`, `useKitWizardShortcuts.ts`, `useMarketIntelligenceMacro.order.test.tsx`, `GestorCompras.metrics.test.tsx`, `LogoColorAnalyzer.tsx`, `PerformanceReportPanel.tsx`, `ImageUploadButton.tsx`, `CatalogHeader.tsx`, `FilterSection.tsx`, `RiskTooltip.tsx`, `logoTechniqueFilters.ts`, `MockupWizard.tsx`, `RevisionRequest.tsx`, `NegotiationMarkupCard.tsx`, `QuoteProductCustomization.tsx`, `card.tsx`?**
   _High betweenness centrality (0.086) - this node is a cross-community bridge._
-- **Why does `vitest` connect `ref_lib` to `ref_integrations`, `ref_components`, `privileged-client-data-guards.test.ts`, `structured-logger.ts`, `ref_node_fs`, `react`, `ref_pages`, `ref_contexts`, `react-router-dom`, `_contracts.ts`, `telemetry-logs-connections-access.test.ts`, `ref_stores`, `ref_node_assert`, `mcp-keys-issue/index.ts`, `ref_utils`, `external-db-bridge/index.ts`, `Validação do plano — sessão 2026-09-14`, `ref_node_child_process`, `validate.ts`, `gotoAndSettle`, `ProductLinkRenderer.tsx`, `handler.ts`, `ref_node_url`, `notification-template-render.ts`, `crm-db-bridge/index.ts`, `webhook-dispatcher/index.ts`, `TrendsPage.tsx`, `check-migration-ledger-drift.mjs`, `cli.mjs`, `credentials.ts`, `push-subscription.test.ts`, `render-hook-providers.tsx`, `package.json`, `help-center-shortcuts.test.ts`, `KitComposition.test.tsx`, `monthly-health-report/index.ts`, `bi-share-dossier/index.ts`, `useCategoryRanking.pagination.test.tsx`, `sicoob-document-ingest/index.ts`, `OrderService`, `autofix/run.mjs`, `ref_types`, `e2e-feature-summary.mjs`, `check-edge-authorization.mjs`, `expert-chat/index.ts`, `hub-notificacoes-edge.test.ts`, `useClientSeasonality.test.tsx`, `route-no-error-element.test.tsx`, `builder`, `rotina.mjs`, `sicoob-reorder/index.ts`, `rerank.ts`, `Auditoria de cobertura — Smoke E2E`, `Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)`, `useWebAuthn.ts`, `process-queue/index.ts`, `parseAiResponse.ts`, `dump-schema-baseline.mjs`, `automation.mjs`, `gerar-manifesto-ambientes.mjs`, `Cada descarte derrubado, por extenso`, `products`, `graphify-local.mjs`, `check-realtime-coverage.mjs`, `route-guards-ref-warning.test.tsx`, `ref_node_crypto`, `cleanup-client.ts`, `QuoteService.ts`, `magic-up-result-panel-keyboard.test.tsx`, `useReplenishments.test.ts`, `useWorkspaceNotifications-cache-persistence.test.tsx`, `useWorkspaceNotifications-fetch-error.test.tsx`, `@/hooks/useWorkspaceNotifications`, `suppliers-from-singu.test.ts`, `qa-block-monitor/verificacoes.ts`, `rls-seller-policies.spec.ts`, `quoteConsolidationList.test.ts`, `scheduled-report-data.ts`, `github-fix-config.test.ts`, `useClientsPortfolioKpis.test.ts`, `Justificativa de cada PR`, `notification-loop-guard.ts`, `confirma.cjs`, `check-npm-audit.mjs`, `check-smoke-tags.mjs`, `check-migration-immutability.test.ts`, `useUserManagement`, `plano-melhorias.mjs`, `reduced-app-navigation.test.tsx`, `SidebarReorganized.tsx`, `log-login-attempt/index.ts`, `useKitAutoSave.test.tsx`, `useWorkspaceNotifications-cache-invalidation.test.tsx`, `useWorkspaceNotifications-unread-count.test.tsx`, `useQuoteAccessLog.test.ts`, `sicoobOrderService.test.ts`, `SecretField.test.tsx`, `check-edge-published-source.mjs`, `validations/index.ts`, `check-edge-allowlist-coverage.mjs`, `dr-claims.lib.mjs`, `migration-health-check.test.ts`, `hasJwtStructure`, `auth.setup.ts`, `pagination.ts`, `ref_constants`, `useGlobalSearch-expanded-search.test.ts`, `DOC-58 — Configuração global de locale e fuso (pt-BR / America/Sao_Paulo)`, `DevRoute.test.tsx`, `useWorkspaceNotifications-cache-freshness.test.tsx`, `search-analytics-reconciliation.test.ts`, `supabase-mock.ts`, `scheduled-edge-deploy-parity.test.ts`, `setup-ref-warning-capture.ts`, `db-performance-audit.mjs`, `load-test.mjs`, `useTechniquePricing.test.ts`, `magic-up-onda5.test.tsx`, `infra-banners-prod.test.tsx`, `aiRecommendationsJsonParsing.test.ts`, `PriceFreshnessBadge.colorAndIcon.test.tsx`, `PriceFreshnessBadge.thresholdHosts.test.tsx`, `tests/p0/_mocks.ts`, `crm-nativo.test.ts`, `app-router-parity.test.tsx`, `AuthContext.tsx`, `ScheduledReportsManager.test.tsx`, `useWizardPricing.recalculo.test.tsx`, `useLoginAttempts.test.ts`, `useMarketIntelligenceMacro.order.test.tsx`, `component-media-api.test.ts`, `GestorCompras.metrics.test.tsx`, `component-media.test.ts`, `KitIsometricPreview.tsx`, `external-db-bridge-telemetry.test.ts`, `route`, `useWorkspaceNotifications-badge-render-log.test.tsx`, `commercial-intelligence.test.ts`?**
+- **Why does `vitest` connect `ref_lib` to `ref_integrations`, `ref_components`, `privileged-client-data-guards.test.ts`, `structured-logger.ts`, `ref_node_fs`, `react`, `ref_pages`, `ref_contexts`, `react-router-dom`, `_contracts.ts`, `telemetry-logs-connections-access.test.ts`, `ref_stores`, `ref_node_assert`, `mcp-keys-issue/index.ts`, `ref_utils`, `external-db-bridge/index.ts`, `Validação do plano — sessão 2026-09-14`, `ref_node_child_process`, `validate.ts`, `gotoAndSettle`, `ProductLinkRenderer.tsx`, `handler.ts`, `ref_node_url`, `notification-template-render.ts`, `crm-db-bridge/index.ts`, `webhook-dispatcher/index.ts`, `TrendsPage.tsx`, `check-migration-ledger-drift.mjs`, `cli.mjs`, `credentials.ts`, `push-subscription.test.ts`, `render-hook-providers.tsx`, `package.json`, `help-center-shortcuts.test.ts`, `KitComposition.test.tsx`, `monthly-health-report/index.ts`, `bi-share-dossier/index.ts`, `useCategoryRanking.pagination.test.tsx`, `sicoob-document-ingest/index.ts`, `OrderService`, `autofix/run.mjs`, `ref_types`, `e2e-feature-summary.mjs`, `check-edge-authorization.mjs`, `expert-chat/index.ts`, `hub-notificacoes-edge.test.ts`, `useClientSeasonality.test.tsx`, `route-no-error-element.test.tsx`, `builder`, `rotina.mjs`, `sicoob-reorder/index.ts`, `rerank.ts`, `Auditoria de cobertura — Smoke E2E`, `Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)`, `useWebAuthn.ts`, `process-queue/index.ts`, `parseAiResponse.ts`, `dump-schema-baseline.mjs`, `automation.mjs`, `gerar-manifesto-ambientes.mjs`, `Cada descarte derrubado, por extenso`, `products`, `graphify-local.mjs`, `check-realtime-coverage.mjs`, `route-guards-ref-warning.test.tsx`, `ref_node_crypto`, `cleanup-client.ts`, `QuoteService.ts`, `magic-up-result-panel-keyboard.test.tsx`, `useReplenishments.test.ts`, `useWorkspaceNotifications-cache-persistence.test.tsx`, `useWorkspaceNotifications-fetch-error.test.tsx`, `@/hooks/useWorkspaceNotifications`, `suppliers-from-singu.test.ts`, `rls-seller-policies.spec.ts`, `qa-block-monitor/verificacoes.ts`, `quoteConsolidationList.test.ts`, `scheduled-report-data.ts`, `github-fix-config.test.ts`, `useClientsPortfolioKpis.test.ts`, `Justificativa de cada PR`, `notification-loop-guard.ts`, `confirma.cjs`, `check-npm-audit.mjs`, `check-smoke-tags.mjs`, `check-migration-immutability.test.ts`, `useUserManagement`, `plano-melhorias.mjs`, `reduced-app-navigation.test.tsx`, `SidebarReorganized.tsx`, `log-login-attempt/index.ts`, `useKitAutoSave.test.tsx`, `useWorkspaceNotifications-cache-invalidation.test.tsx`, `useWorkspaceNotifications-unread-count.test.tsx`, `useQuoteAccessLog.test.ts`, `sicoobOrderService.test.ts`, `SecretField.test.tsx`, `check-edge-published-source.mjs`, `validations/index.ts`, `check-edge-allowlist-coverage.mjs`, `dr-claims.lib.mjs`, `migration-health-check.test.ts`, `hasJwtStructure`, `auth.setup.ts`, `pagination.ts`, `ref_constants`, `useGlobalSearch-expanded-search.test.ts`, `DOC-58 — Configuração global de locale e fuso (pt-BR / America/Sao_Paulo)`, `DevRoute.test.tsx`, `useWorkspaceNotifications-cache-freshness.test.tsx`, `search-analytics-reconciliation.test.ts`, `supabase-mock.ts`, `scheduled-edge-deploy-parity.test.ts`, `setup-ref-warning-capture.ts`, `db-performance-audit.mjs`, `load-test.mjs`, `useTechniquePricing.test.ts`, `magic-up-onda5.test.tsx`, `infra-banners-prod.test.tsx`, `aiRecommendationsJsonParsing.test.ts`, `PriceFreshnessBadge.colorAndIcon.test.tsx`, `PriceFreshnessBadge.thresholdHosts.test.tsx`, `tests/p0/_mocks.ts`, `crm-nativo.test.ts`, `app-router-parity.test.tsx`, `AuthContext.tsx`, `ScheduledReportsManager.test.tsx`, `useWizardPricing.recalculo.test.tsx`, `useLoginAttempts.test.ts`, `useMarketIntelligenceMacro.order.test.tsx`, `component-media-api.test.ts`, `GestorCompras.metrics.test.tsx`, `component-media.test.ts`, `KitIsometricPreview.tsx`, `external-db-bridge-telemetry.test.ts`, `route`, `useWorkspaceNotifications-badge-render-log.test.tsx`, `commercial-intelligence.test.ts`?**
   _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Why does `lucide-react` connect `lucide-react` to `ref_lib`, `ref_integrations`, `ref_components`, `react`, `ref_pages`, `ref_contexts`, `react-router-dom`, `framer-motion`, `date-fns`, `ref_stores`, `roles.ts`, `ref_utils`, `RolePermissionsPage.tsx`, `App.tsx`, `TrendsPage.tsx`, `SupabaseConnectionsTab.tsx`, `MockupGenerator.tsx`, `AdminTelemetriaPage.tsx`, `package.json`, `SharePreviewDialog.tsx`, `SecretField.tsx`, `NoveltyProductGrid.tsx`, `AIChat.tsx`, `ui/index.ts`, `ref_types`, `products/index.ts`, `ProductDetail.tsx`, `ProductFormStepContent.tsx`, `useNewSupplierForm.ts`, `BudgetsTab.tsx`, `input-otp.tsx`, `KitBuilderPage`, `ProductTableView.tsx`, `ConnectionsOverviewTable.tsx`, `GlobalRefreshFromDbButton.tsx`, `ZoneSection.tsx`, `ImageUploadArea.tsx`, `ComparisonPresentationLauncher.tsx`, `SyncedZoomGallery.tsx`, `useSecurityLevels.ts`, `PromptGenerator.tsx`, `MockupHistoryPanel.tsx`, `OrdersKanbanPage.tsx`, `OrderEventAlerts.tsx`, `PromotionDialog.tsx`, `index.tsx`, `AdvancedPriceSearchPage.tsx`, `SecurityDashboardSections.tsx`, `ConnectionTestHistoryPanel.tsx`, `SocialProof.tsx`, `simular-duplicacao-pedido-atomica.py`, `CompareTableView.tsx`, `ProductFormFullscreen.tsx`, `ProductQuickView.tsx`, `QuoteItemDetailSheet.tsx`, `FiltersPage.tsx`, `orders/OrdersPage.tsx`, `IntegrationsHealthCard.tsx`, `ProductSupplierSection.tsx`, `SicoobInvitationsPage.tsx`, `ProductCard.tsx`, `PriceFreshnessBadge.tsx`, `useQuotesDashboard.ts`, `useCrmCompanies.ts`, `GlobalSearchPaletteView.tsx`, `orders/OrderDetailPage.tsx`, `ProductEngravingSection.tsx`, `ClientsPage.tsx`, `HeaderSeveritySummary.tsx`, `SupplierFormDialog.tsx`, `accordion.tsx`, `FavoritesPage`, `SupplierSelect.tsx`, `CatalogStorefrontHero.tsx`, `ProductGallery.tsx`, `QuoteClientInfo.tsx`, `CollectionDetailPage.tsx`, `FilterPanel.tsx`, `ConnectionsPulseBar.tsx`, `VariantGridMatrix.tsx`, `QuoteKanbanBoard.tsx`, `VoiceSearchOverlay.tsx`, `StepSpecs.tsx`, `useCatalogState.ts`, `order-status-config.ts`, `VoiceOrb.tsx`, `ComparePage.tsx`, `OrderCostCenterAllocation.tsx`, `sicoob-status-config.ts`, `McpAuditRow.tsx`, `MarketIntelligenceChart.tsx`, `FutureStockDialog.tsx`, `PermissionsPage.tsx`, `AdminProductFormPage.tsx`, `NotificationDrawer.tsx`, `AdminAiUsagePage.tsx`, `FlowFilterPanel.tsx`, `ConfigurationPanelV6.tsx`, `CrmDealDialog.tsx`, `Cobertura das refs — toda branch remota contabilizada`, `ProductPersonalizationManager.tsx`, `StepUpAttemptsPanel.tsx`, `StockDashboard.tsx`, `SidebarReorganized.tsx`, `QuoteViewPage.tsx`, `ProductPriceSimulator.tsx`, `MagicUpConfigPanel.tsx`, `SystemStatusPage.tsx`, `PAWalletPage.tsx`, `QuoteConsolidationPanel.tsx`, `OffscreenLayoutCapture.tsx`, `toast.tsx`, `command.tsx`, `ProductRegistrationForm.tsx`, `DataSourceDebugTab.tsx`, `MockupLayoutButtons.tsx`, `sidebar.tsx`, `QuotesListPage.tsx`, `ProductListItem.tsx`, `QuickAddToQuote.tsx`, `QuoteAutoSave.tsx`, `BudgetEntriesDialog.tsx`, `AuditEvidenceDashboard.tsx`, `form.tsx`, `ChatMessageList.tsx`, `ProductRiskDetail.tsx`, `MockupTemplatesMenu.tsx`, `QuantityAndResult.tsx`, `FutureStockModal.tsx`, `VisualSearchButton.tsx`, `CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente`, `AppHealthDashboard.tsx`, `ImageGrid.tsx`, `TechniqueSLACard.tsx`, `StockHistoryChart.tsx`, `QuoteTemplateForm.tsx`, `SmartSearchInput.tsx`, `CampaignsPage.tsx`, `BIAiCopilot.tsx`, `QuoteAccessLogCard.tsx`, `FavoritesViewHeader.tsx`, `@dnd-kit/sortable`, `MockupProductSelector.tsx`, `AccessSecurityManager.tsx`, `DiscountManagementPanel.tsx`, `pricing/simulator/index.ts`, `AnomalyCards.tsx`, `PrintAreasManager.tsx`, `DatabaseIntegrityCard.tsx`, `ClientCategoryRadar.tsx`, `CartHeaderButton.tsx`, `MockupConfigPanel.tsx`, `QuantityPriceCalculator.tsx`, `ProductCardImage.tsx`, `ProductMatchPage.tsx`, `SellerCartsPage.tsx`, `OnboardingTour.tsx`, `ZoneQuickNav.tsx`, `Arquivos finais`, `IdentitySuggestionButton.tsx`, `ref_constants`, `BlogPostFormDialog.tsx`, `TechniqueTable.tsx`, `RoleAuditLogPanel.tsx`, `VariantRow.tsx`, `InlinePriceCalculator.tsx`, `QuoteBuilderSummaryColumn.tsx`, `QuoteVersionCompare.tsx`, `ReplenishmentProductGrid.tsx`, `GeoBlockingManager.tsx`, `NotificationOmnichannelPanel.tsx`, `QuoteBuilderPage.tsx`, `Header.tsx`, `QuotesConfigurableList.tsx`, `useProductVideoGallery.ts`, `PasskeyManager.tsx`, `PublicKitViewPage.tsx`, `ClientVsIndustryComparison.tsx`, `SidebarNavGroup.tsx`, `PortfolioItemsTab.tsx`, `ErrorDetailsDialog.tsx`, `McpTab.tsx`, `BackButton.tsx`, `PersonalizationConfig.tsx`, `PreflightPage.tsx`, `ProtectedRoute.tsx`, `KitTemplatesMetricsPage.tsx`, `stock-chart-utils.ts`, `ProductKitComponentsSection.tsx`, `BulkAddToCartModal.tsx`, `StockFilterToolbar.tsx`, `GestorConsolidatedOrdersPage.tsx`, `AdminRoute.tsx`, `GlobalCommandBar.tsx`, `AdImageResult.tsx`, `OrderBudgetIntelligence.tsx`, `BIBriefingMode.tsx`, `CartUtilComponents.tsx`, `BulkImportPanel.tsx`, `ConnectionsIncidentStrip.tsx`, `ConnectionTestDetailsDialog.tsx`, `KeysValidationTab.tsx`, `SmokeTestChecklist.tsx`, `api.ts`, `ClientSeasonalityHeatmap.tsx`, `CatalogContent.tsx`, `BridgeMetricsOverlay.tsx`, `PresetsBar.tsx`, `StockAlertsIndicator.tsx`, `ProductPersonalizationRules.tsx`, `PresentationMode.tsx`, `DevRoute.tsx`, `PublicCollectionPage.tsx`, `PublicFavoriteListPage.tsx`, `recharts`, `IncidentDetailsDrawer.tsx`, `ProductImageGallery.tsx`, `ProductVariantsSection.tsx`, `ExportFavoritesButton.tsx`, `ProductRankingSearch.tsx`, `KitIsometricPreview.tsx`, `TechniqueSelector.tsx`, `KitComponentCard.tsx`, `RamoAtividadeGroupAccordion.tsx`, `GlobalSearchIdleState.tsx`, `CategoriesManager.tsx`, `ProductSparkline.tsx`, `ClientLookalikes.tsx`, `CategoryCascadeSelector.tsx`, `Auth.tsx`, `InboundEventsPanel.tsx`, `TestDashboard.tsx`, `secretValidators.ts`, `IncidentTimeline72h.tsx`, `NotificationWebhooksPanel.tsx`, `ProductVideoGallery.tsx`, `ProductFiltersBar.tsx`, `CartCompanyPickerDialog.tsx`, `SupplierRiskPanel.tsx`, `MagicUpResultPanel.tsx`, `CompanyContactSelector.tsx`, `DraggableQuoteItems.tsx`, `FE-095 — "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação`, `FreightEstimator.tsx`, `QuoteOrderBadge.tsx`, `AutoTestJobStatusCard.tsx`, `SeverityFilterContext.tsx`, `ExecutiveSummaryButton.tsx`, `IPRestrictionManager.tsx`, `OrderIncidentsTab.tsx`, `OrderPaymentReceiptsCard.tsx`, `AdminCooperativasPage.tsx`, `AdminExternalDbPage.tsx`, `OwnershipAuditAdminPage.tsx`, `MockupPromptManager.tsx`, `ExpertChatDialog.tsx`, `GroupAccordionItem.tsx`, `ColorGroupFilter.tsx`, `CategoryRanking.tsx`, `MagicUpBrandSafetyChecklist.tsx`, `LogoPositionEditor.tsx`, `TechniqueColorConfigDialog.tsx`, `ProductList.tsx`, `PdfGenerationDialog.tsx`, `QuoteStatusTimeline.tsx`, `OrderDeliveryDetailsCard.tsx`, `AdminTestSuitesPage.tsx`, `CollectionsPage.tsx`, `ADM-10 — Dashboard Executivo e metas de vendas desligados`, `QuoteBuilderProductSearch.tsx`, `crm.ts`, `QuoteHistoryPanel.tsx`, `ConversionFunnel.tsx`, `KitBuilderHeader.tsx`, `FailedDeliveriesPanel.tsx`, `SecretImpactTooltip.tsx`, `TestAllConnectionsButton.tsx`, `ActiveIpsList.tsx`, `BridgeCallDetailDrawer.tsx`, `IndustryTrendingProducts.tsx`, `ExternalCategoryFilter.tsx`, `components/kit-builder/index.ts`, `OrderIncidentsPanel.tsx`, `MfaEnrollmentDialog.tsx`, `TechniqueTooltip.tsx`, `EDG-12 — `sync-quote-bitrix`: fluxo ativo, porém incompleto`, `BridgeProductsPreviewPanel.tsx`, `CredentialCacheMetricsPanel.tsx`, `CredentialsSourceIndicator.tsx`, `WebhooksTab.tsx`, `ExpectedKeysMatchPanel.tsx`, `IssueMcpKeyForm.tsx`, `HorizontalStepper.tsx`, `AuditHistory.tsx`, `InlineColorGroupFilter.tsx`, `MaterialBadge.tsx`, `CompanySearchDropdown.tsx`, `BudgetAuditCard.tsx`, `AuditEnterprisePage.tsx`, `ApprovalPolicyTab.tsx`, `BusinessIntelligencePage.tsx`, `WorkflowCanvas.tsx`, `QuickListPicker.tsx`, `carousel.tsx`, `BudgetCompetenceDialog.tsx`, `useMcpKeys.ts`, `CategorySidebarPanel.tsx`, `ExportCollectionButton.tsx`, `TrendsForecastChart.tsx`, `UnmetDemandCard.tsx`, `MockupClientSelector.tsx`, `SalesHistoryChart.tsx`, `QuoteCommentsSection.tsx`, `GlobalSearchPalette.tsx`, `KitTemplatePreviewDialog.tsx`, `FailureWindowCard.tsx`, `AdminDataTable.tsx`, `RotationHistoryDialog.tsx`, `CouponManager.tsx`, `BreakerStatusCard.tsx`, `BridgeAlertsCard.tsx`, `ClientHealthHero.tsx`, `ErrorBoundary.tsx`, `BoxSelector.tsx`, `MagicUpFeedbackPanel.tsx`, `ArtFileUpload.tsx`, `QuoteRowQuickActions.tsx`, `SearchResultGroups.tsx`, `QARunDetailPage.tsx`, `KitLibraryPage.tsx`, `PADashboardPage.tsx`, `SicoobInvitationAcceptPage.tsx`, `TrendsCharts.tsx`, `LogoPreviewCanvas.tsx`, `NoveltyStatsCards.tsx`, `QuoteSignaturePad.tsx`, `ClientDetailPage.tsx`, `CredentialsChangedBanner.tsx`, `FullScopeGrantsPanel.tsx`, `RoleMigrationPanel.tsx`, `RegressionGuardrailBanner.tsx`, `ResolveProductsSelectComparisonCard.tsx`, `PasswordStrengthIndicator.tsx`, `CartApprovalThresholdNotice.tsx`, `ItemSelector.tsx`, `KitConflictAlerts.tsx`, `SmartRecommendations.tsx`, `RamoAtividadeBadge.tsx`, `OrderAddItemDialog.tsx`, `AdminPerformancePage.tsx`, `QuoteApprovalCard.tsx`, `ConfirmDialog.tsx`, `Descartados com evidência (equivalente superior na `main`)`, `NotificationWebhookLogsDialog.tsx`, `RetestButton.tsx`, `VolumeValidation.tsx`, `MaterialGroupTree.tsx`, `ProductMarketingSection.tsx`, `ProductsManager.tsx`, `ForceGlobalLogoutDialog.tsx`, `McpKeyDetailsDrawer.tsx`, `EdgeFunctionLogsPanel.tsx`, `ClientComparator.tsx`, `ClientOverview360.tsx`, `AIComparisonAdvisor.tsx`, `IntelligenceFilterBar.tsx`, `SalesOverviewChart.tsx`, `KitIdentityPicker.tsx`, `TemplateSelector.tsx`, `ProductQuickActions.tsx`, `QuoteListCellRenderer.tsx`, `QuoteNextActionBanner.tsx`, `SearchWithSuggestions.tsx`, `PushNotificationSettings.tsx`, `OrderLogisticsTab.tsx`, `SettlementAuditCard.tsx`, `MigrationHealthCard.tsx`, `ResetPassword.tsx`, `StorePage.tsx`, `dropdown-menu.tsx`, `FieldSourceDrillDownDialog.tsx`, `LastSyncRunPanel.tsx`, `SecretsManagerHealthPanel.tsx`, `WebhookPlaygroundPanel.tsx`, `ProductFlagsSection.tsx`, `VideoGrid.tsx`, `McpKeyRow.tsx`, `UpdateMcpKeyDialog.tsx`, `ProductsListingLatencyAlert.tsx`, `ClientAffinityProducts.tsx`, `EnrichedOrdersTimeline.tsx`, `SortableCartItem.tsx`, `SortableProductItem.tsx`, `ComparisonMobileView.tsx`, `EnhancedErrorBoundary.tsx`, `ProductLinkRenderer.tsx`, `SalesGoalsCard.tsx`, `StockAlertDialogs.tsx`, `MagicUpVariationComparator.tsx`, `GeneratingOverlay.tsx`, `OrderFulfillmentManager.tsx`, `ProductVariantSelector.tsx`, `CustomizationOptions.tsx`, `ProductSearch.tsx`, `QuoteBuilderStepper.tsx`, `ReorderCatalogValidityBanner.tsx`, `ReplenishmentToolbar.tsx`, `ManagerNotificationChannelsCard.tsx`, `AdminLoginAttemptsPage.tsx`, `SellerDiscountLimitsAdminPage.tsx`, `MagicUpPublicSharePage.tsx`, `GestorAuditPage.tsx`, `OrderActionDialog.tsx`, `CatalogToolbar.tsx`, `pages/OrderDetailPage.tsx`, `MaskedSuffixBadge.tsx`, `MonthlyHealthReportHistory.tsx`, `ProductRamosSection.tsx`, `ProductTagsSection.tsx`, `ProductVariationAxesConfig.tsx`, `ProductClassificationSection.tsx`, `McpKeysList.tsx`, `QaBlockMonitorCard.tsx`, `BundleSuggestions.tsx`, `MarketIntelligenceInsightsCard.tsx`, `KitHealthCard.tsx`, `WizardSteps.tsx`, `AreaCard.tsx`, `LogoSizeControls.tsx`, `ProductHoverPreview.tsx`, `StatCard.tsx`, `connection-error-copy.ts`, `SicoobApprovalReconciliationPage.tsx`, `ExternalDatabaseTest.tsx`, `TrendsKpiCards.tsx`, `select.tsx`, `DevAccessDeniedPage.tsx`, `ImageFilterBar.tsx`, `ProductMaterialsSection.tsx`, `ProductPreviewPanel.tsx`, `VariantForm.tsx`, `AutoRevocationsPanel.tsx`, `OptimizationRunsPanel.tsx`, `UsageEventsPanel.tsx`, `AccessManagement.tsx`, `CollectionTableView.tsx`, `PriceSparkline.tsx`, `UpcomingDatesWidget.tsx`, `FavoritesTrashView.tsx`, `SizeFilter.tsx`, `KitPersonalizationPreview.tsx`, `PriceFreshnessThresholdEditor.tsx`, `SingleVariantPicker.tsx`, `CommercialConditions.tsx`, `QuoteProductColorSelector.tsx`, `MfaChallengeDialog.tsx`, `TwoFactorSetup.tsx`, `OrderPilotApprovalsTab.tsx`, `pagination.tsx`, `SellerDashboardPage.tsx`, `undoToast.tsx`, `DevAccessAuditAlert.tsx`, `KitCard.tsx`, `RestrictedRouteNotice.tsx`, `ProductDimensions.tsx`, `SupplierComparisonCards.tsx`, `QuoteApprovalLinkCard.tsx`, `QuoteSummary.tsx`, `QuoteValidityBanner.tsx`, `LogoColorAnalyzer.tsx`, `PerformanceReportPanel.tsx`, `ImageUploadButton.tsx`, `CatalogHeader.tsx`, `FilterSection.tsx`, `KitStockForecastCard.tsx`, `MockupWizard.tsx`, `RevisionRequest.tsx`, `ReplenishmentBadge.tsx`, `NegotiationMarkupCard.tsx`, `QuoteProductCustomization.tsx`?**
+- **Why does `lucide-react` connect `lucide-react` to `ref_lib`, `ref_integrations`, `ref_components`, `react`, `ref_pages`, `ref_contexts`, `react-router-dom`, `framer-motion`, `date-fns`, `ref_stores`, `roles.ts`, `RolePermissionsPage.tsx`, `ref_utils`, `App.tsx`, `TrendsPage.tsx`, `SupabaseConnectionsTab.tsx`, `MockupGenerator.tsx`, `AdminTelemetriaPage.tsx`, `package.json`, `SharePreviewDialog.tsx`, `SecretField.tsx`, `NoveltyProductGrid.tsx`, `AIChat.tsx`, `ui/index.ts`, `ref_types`, `products/index.ts`, `ProductDetail.tsx`, `ProductFormStepContent.tsx`, `useNewSupplierForm.ts`, `BudgetsTab.tsx`, `input-otp.tsx`, `KitBuilderPage`, `GlobalRefreshFromDbButton.tsx`, `ConnectionsOverviewTable.tsx`, `ZoneSection.tsx`, `ImageUploadArea.tsx`, `ComparisonPresentationLauncher.tsx`, `SyncedZoomGallery.tsx`, `PromptGenerator.tsx`, `useSecurityLevels.ts`, `OrdersKanbanPage.tsx`, `MockupHistoryPanel.tsx`, `OrderEventAlerts.tsx`, `PromotionDialog.tsx`, `index.tsx`, `AdvancedPriceSearchPage.tsx`, `SecurityDashboardSections.tsx`, `ConnectionTestHistoryPanel.tsx`, `SocialProof.tsx`, `simular-duplicacao-pedido-atomica.py`, `CompareTableView.tsx`, `ProductFormFullscreen.tsx`, `ProductQuickView.tsx`, `QuoteItemDetailSheet.tsx`, `FiltersPage.tsx`, `orders/OrdersPage.tsx`, `IntegrationsHealthCard.tsx`, `ProductSupplierSection.tsx`, `SicoobInvitationsPage.tsx`, `ProductCard.tsx`, `PriceFreshnessBadge.tsx`, `useQuotesDashboard.ts`, `useCrmCompanies.ts`, `GlobalSearchPaletteView.tsx`, `orders/OrderDetailPage.tsx`, `ProductEngravingSection.tsx`, `ClientsPage.tsx`, `HeaderSeveritySummary.tsx`, `SupplierFormDialog.tsx`, `accordion.tsx`, `FavoritesPage`, `SupplierSelect.tsx`, `CatalogStorefrontHero.tsx`, `ProductGallery.tsx`, `QuoteClientInfo.tsx`, `CollectionDetailPage.tsx`, `FilterPanel.tsx`, `ConnectionsPulseBar.tsx`, `VariantGridMatrix.tsx`, `QuoteKanbanBoard.tsx`, `VoiceSearchOverlay.tsx`, `StepSpecs.tsx`, `useCatalogState.ts`, `order-status-config.ts`, `VoiceOrb.tsx`, `sicoob-status-config.ts`, `OrderCostCenterAllocation.tsx`, `ComparePage.tsx`, `PermissionsPage.tsx`, `McpAuditRow.tsx`, `MarketIntelligenceChart.tsx`, `FutureStockDialog.tsx`, `AdminProductFormPage.tsx`, `NotificationDrawer.tsx`, `AdminAiUsagePage.tsx`, `FlowFilterPanel.tsx`, `ConfigurationPanelV6.tsx`, `CrmDealDialog.tsx`, `Cobertura das refs — toda branch remota contabilizada`, `ProductPersonalizationManager.tsx`, `StepUpAttemptsPanel.tsx`, `StockDashboard.tsx`, `SidebarReorganized.tsx`, `PublicFavoriteListPage.tsx`, `QuoteViewPage.tsx`, `ProductPriceSimulator.tsx`, `MagicUpConfigPanel.tsx`, `SystemStatusPage.tsx`, `PAWalletPage.tsx`, `QuoteConsolidationPanel.tsx`, `OffscreenLayoutCapture.tsx`, `toast.tsx`, `command.tsx`, `ProductRegistrationForm.tsx`, `DataSourceDebugTab.tsx`, `MockupLayoutButtons.tsx`, `sidebar.tsx`, `QuotesListPage.tsx`, `ProductListItem.tsx`, `QuickAddToQuote.tsx`, `QuoteAutoSave.tsx`, `BudgetEntriesDialog.tsx`, `AuditEvidenceDashboard.tsx`, `form.tsx`, `ChatMessageList.tsx`, `ProductRiskDetail.tsx`, `MockupTemplatesMenu.tsx`, `QuantityAndResult.tsx`, `FutureStockModal.tsx`, `VisualSearchButton.tsx`, `CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente`, `AppHealthDashboard.tsx`, `ImageGrid.tsx`, `TechniqueSLACard.tsx`, `StockHistoryChart.tsx`, `QuoteTemplateForm.tsx`, `SmartSearchInput.tsx`, `CampaignsPage.tsx`, `BIAiCopilot.tsx`, `QuoteAccessLogCard.tsx`, `FavoritesViewHeader.tsx`, `@dnd-kit/sortable`, `MockupProductSelector.tsx`, `AccessSecurityManager.tsx`, `DiscountManagementPanel.tsx`, `pricing/simulator/index.ts`, `AnomalyCards.tsx`, `PrintAreasManager.tsx`, `DatabaseIntegrityCard.tsx`, `ClientCategoryRadar.tsx`, `CartHeaderButton.tsx`, `MockupConfigPanel.tsx`, `QuantityPriceCalculator.tsx`, `ProductCardImage.tsx`, `ProductMatchPage.tsx`, `SellerCartsPage.tsx`, `OnboardingTour.tsx`, `ZoneQuickNav.tsx`, `Arquivos finais`, `IdentitySuggestionButton.tsx`, `ref_constants`, `BlogPostFormDialog.tsx`, `TechniqueTable.tsx`, `RoleAuditLogPanel.tsx`, `VariantRow.tsx`, `InlinePriceCalculator.tsx`, `QuoteBuilderSummaryColumn.tsx`, `QuoteVersionCompare.tsx`, `ReplenishmentProductGrid.tsx`, `GeoBlockingManager.tsx`, `NotificationOmnichannelPanel.tsx`, `QuoteBuilderPage.tsx`, `Header.tsx`, `QuotesConfigurableList.tsx`, `useProductVideoGallery.ts`, `PasskeyManager.tsx`, `PublicKitViewPage.tsx`, `ClientVsIndustryComparison.tsx`, `SidebarNavGroup.tsx`, `PortfolioItemsTab.tsx`, `ErrorDetailsDialog.tsx`, `McpTab.tsx`, `BackButton.tsx`, `PersonalizationConfig.tsx`, `PreflightPage.tsx`, `ProtectedRoute.tsx`, `KitTemplatesMetricsPage.tsx`, `stock-chart-utils.ts`, `ProductKitComponentsSection.tsx`, `BulkAddToCartModal.tsx`, `StockFilterToolbar.tsx`, `GestorConsolidatedOrdersPage.tsx`, `AdminRoute.tsx`, `GlobalCommandBar.tsx`, `AdImageResult.tsx`, `OrderBudgetIntelligence.tsx`, `BIBriefingMode.tsx`, `CartUtilComponents.tsx`, `BulkImportPanel.tsx`, `ConnectionsIncidentStrip.tsx`, `ConnectionTestDetailsDialog.tsx`, `KeysValidationTab.tsx`, `SmokeTestChecklist.tsx`, `api.ts`, `ClientSeasonalityHeatmap.tsx`, `CatalogContent.tsx`, `BridgeMetricsOverlay.tsx`, `PresetsBar.tsx`, `StockAlertsIndicator.tsx`, `ProductPersonalizationRules.tsx`, `PresentationMode.tsx`, `DevRoute.tsx`, `PublicCollectionPage.tsx`, `ProductTableView.tsx`, `recharts`, `IncidentDetailsDrawer.tsx`, `ProductImageGallery.tsx`, `ProductVariantsSection.tsx`, `ExportFavoritesButton.tsx`, `ProductRankingSearch.tsx`, `KitIsometricPreview.tsx`, `TechniqueSelector.tsx`, `KitComponentCard.tsx`, `RamoAtividadeGroupAccordion.tsx`, `GlobalSearchIdleState.tsx`, `CategoriesManager.tsx`, `ProductSparkline.tsx`, `ClientLookalikes.tsx`, `CategoryCascadeSelector.tsx`, `Auth.tsx`, `InboundEventsPanel.tsx`, `TestDashboard.tsx`, `secretValidators.ts`, `IncidentTimeline72h.tsx`, `NotificationWebhooksPanel.tsx`, `ProductVideoGallery.tsx`, `ProductFiltersBar.tsx`, `CartCompanyPickerDialog.tsx`, `SupplierRiskPanel.tsx`, `MagicUpResultPanel.tsx`, `CompanyContactSelector.tsx`, `DraggableQuoteItems.tsx`, `FE-095 — "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação`, `FreightEstimator.tsx`, `QuoteOrderBadge.tsx`, `AutoTestJobStatusCard.tsx`, `SeverityFilterContext.tsx`, `ExecutiveSummaryButton.tsx`, `IPRestrictionManager.tsx`, `OrderIncidentsTab.tsx`, `OrderPaymentReceiptsCard.tsx`, `AdminCooperativasPage.tsx`, `AdminExternalDbPage.tsx`, `OwnershipAuditAdminPage.tsx`, `MockupPromptManager.tsx`, `ExpertChatDialog.tsx`, `GroupAccordionItem.tsx`, `ColorGroupFilter.tsx`, `CategoryRanking.tsx`, `MagicUpBrandSafetyChecklist.tsx`, `LogoPositionEditor.tsx`, `TechniqueColorConfigDialog.tsx`, `ProductList.tsx`, `PdfGenerationDialog.tsx`, `QuoteStatusTimeline.tsx`, `OrderDeliveryDetailsCard.tsx`, `AdminTestSuitesPage.tsx`, `CollectionsPage.tsx`, `ADM-10 — Dashboard Executivo e metas de vendas desligados`, `QuoteBuilderProductSearch.tsx`, `crm.ts`, `QuoteHistoryPanel.tsx`, `ConversionFunnel.tsx`, `KitBuilderHeader.tsx`, `FailedDeliveriesPanel.tsx`, `SecretImpactTooltip.tsx`, `TestAllConnectionsButton.tsx`, `ActiveIpsList.tsx`, `BridgeCallDetailDrawer.tsx`, `IndustryTrendingProducts.tsx`, `ExternalCategoryFilter.tsx`, `components/kit-builder/index.ts`, `OrderIncidentsPanel.tsx`, `MfaEnrollmentDialog.tsx`, `TechniqueTooltip.tsx`, `EDG-12 — `sync-quote-bitrix`: fluxo ativo, porém incompleto`, `BridgeProductsPreviewPanel.tsx`, `CredentialCacheMetricsPanel.tsx`, `CredentialsSourceIndicator.tsx`, `WebhooksTab.tsx`, `ExpectedKeysMatchPanel.tsx`, `IssueMcpKeyForm.tsx`, `HorizontalStepper.tsx`, `AuditHistory.tsx`, `InlineColorGroupFilter.tsx`, `MaterialBadge.tsx`, `CompanySearchDropdown.tsx`, `BudgetAuditCard.tsx`, `AuditEnterprisePage.tsx`, `ApprovalPolicyTab.tsx`, `BusinessIntelligencePage.tsx`, `WorkflowCanvas.tsx`, `QuickListPicker.tsx`, `carousel.tsx`, `BudgetCompetenceDialog.tsx`, `useMcpKeys.ts`, `CategorySidebarPanel.tsx`, `ExportCollectionButton.tsx`, `TrendsForecastChart.tsx`, `UnmetDemandCard.tsx`, `MockupClientSelector.tsx`, `SalesHistoryChart.tsx`, `QuoteCommentsSection.tsx`, `GlobalSearchPalette.tsx`, `KitTemplatePreviewDialog.tsx`, `FailureWindowCard.tsx`, `AdminDataTable.tsx`, `RotationHistoryDialog.tsx`, `CouponManager.tsx`, `BreakerStatusCard.tsx`, `BridgeAlertsCard.tsx`, `ClientHealthHero.tsx`, `ErrorBoundary.tsx`, `BoxSelector.tsx`, `MagicUpFeedbackPanel.tsx`, `ArtFileUpload.tsx`, `QuoteRowQuickActions.tsx`, `SearchResultGroups.tsx`, `QARunDetailPage.tsx`, `KitLibraryPage.tsx`, `PADashboardPage.tsx`, `SicoobInvitationAcceptPage.tsx`, `TrendsCharts.tsx`, `LogoPreviewCanvas.tsx`, `NoveltyStatsCards.tsx`, `QuoteSignaturePad.tsx`, `ClientDetailPage.tsx`, `CredentialsChangedBanner.tsx`, `FullScopeGrantsPanel.tsx`, `RoleMigrationPanel.tsx`, `RegressionGuardrailBanner.tsx`, `ResolveProductsSelectComparisonCard.tsx`, `PasswordStrengthIndicator.tsx`, `CartApprovalThresholdNotice.tsx`, `ItemSelector.tsx`, `KitConflictAlerts.tsx`, `SmartRecommendations.tsx`, `RamoAtividadeBadge.tsx`, `OrderAddItemDialog.tsx`, `AdminPerformancePage.tsx`, `QuoteApprovalCard.tsx`, `ConfirmDialog.tsx`, `Descartados com evidência (equivalente superior na `main`)`, `NotificationWebhookLogsDialog.tsx`, `RetestButton.tsx`, `VolumeValidation.tsx`, `MaterialGroupTree.tsx`, `ProductMarketingSection.tsx`, `ProductsManager.tsx`, `ForceGlobalLogoutDialog.tsx`, `McpKeyDetailsDrawer.tsx`, `EdgeFunctionLogsPanel.tsx`, `ClientComparator.tsx`, `ClientOverview360.tsx`, `AIComparisonAdvisor.tsx`, `IntelligenceFilterBar.tsx`, `SalesOverviewChart.tsx`, `KitIdentityPicker.tsx`, `TemplateSelector.tsx`, `ProductQuickActions.tsx`, `QuoteListCellRenderer.tsx`, `QuoteNextActionBanner.tsx`, `SearchWithSuggestions.tsx`, `PushNotificationSettings.tsx`, `OrderLogisticsTab.tsx`, `SettlementAuditCard.tsx`, `MigrationHealthCard.tsx`, `ResetPassword.tsx`, `StorePage.tsx`, `dropdown-menu.tsx`, `FieldSourceDrillDownDialog.tsx`, `LastSyncRunPanel.tsx`, `SecretsManagerHealthPanel.tsx`, `WebhookPlaygroundPanel.tsx`, `ProductFlagsSection.tsx`, `VideoGrid.tsx`, `McpKeyRow.tsx`, `UpdateMcpKeyDialog.tsx`, `ProductsListingLatencyAlert.tsx`, `ClientAffinityProducts.tsx`, `EnrichedOrdersTimeline.tsx`, `SortableCartItem.tsx`, `SortableProductItem.tsx`, `ComparisonMobileView.tsx`, `EnhancedErrorBoundary.tsx`, `ProductLinkRenderer.tsx`, `SalesGoalsCard.tsx`, `StockAlertDialogs.tsx`, `MagicUpVariationComparator.tsx`, `GeneratingOverlay.tsx`, `OrderFulfillmentManager.tsx`, `ProductVariantSelector.tsx`, `CustomizationOptions.tsx`, `ProductSearch.tsx`, `QuoteBuilderStepper.tsx`, `ReorderCatalogValidityBanner.tsx`, `ReplenishmentToolbar.tsx`, `ManagerNotificationChannelsCard.tsx`, `AdminLoginAttemptsPage.tsx`, `SellerDiscountLimitsAdminPage.tsx`, `MagicUpPublicSharePage.tsx`, `GestorAuditPage.tsx`, `OrderActionDialog.tsx`, `CatalogToolbar.tsx`, `pages/OrderDetailPage.tsx`, `MaskedSuffixBadge.tsx`, `MonthlyHealthReportHistory.tsx`, `ProductRamosSection.tsx`, `ProductTagsSection.tsx`, `ProductVariationAxesConfig.tsx`, `ProductClassificationSection.tsx`, `McpKeysList.tsx`, `QaBlockMonitorCard.tsx`, `BundleSuggestions.tsx`, `MarketIntelligenceInsightsCard.tsx`, `KitHealthCard.tsx`, `WizardSteps.tsx`, `AreaCard.tsx`, `LogoSizeControls.tsx`, `ProductHoverPreview.tsx`, `StatCard.tsx`, `connection-error-copy.ts`, `SicoobApprovalReconciliationPage.tsx`, `ExternalDatabaseTest.tsx`, `TrendsKpiCards.tsx`, `select.tsx`, `DevAccessDeniedPage.tsx`, `ImageFilterBar.tsx`, `ProductMaterialsSection.tsx`, `ProductPreviewPanel.tsx`, `VariantForm.tsx`, `AutoRevocationsPanel.tsx`, `OptimizationRunsPanel.tsx`, `UsageEventsPanel.tsx`, `AccessManagement.tsx`, `CollectionTableView.tsx`, `PriceSparkline.tsx`, `UpcomingDatesWidget.tsx`, `FavoritesTrashView.tsx`, `SizeFilter.tsx`, `KitPersonalizationPreview.tsx`, `PriceFreshnessThresholdEditor.tsx`, `SingleVariantPicker.tsx`, `CommercialConditions.tsx`, `QuoteProductColorSelector.tsx`, `MfaChallengeDialog.tsx`, `TwoFactorSetup.tsx`, `OrderPilotApprovalsTab.tsx`, `pagination.tsx`, `SellerDashboardPage.tsx`, `undoToast.tsx`, `DevAccessAuditAlert.tsx`, `KitCard.tsx`, `RestrictedRouteNotice.tsx`, `ProductDimensions.tsx`, `SupplierComparisonCards.tsx`, `QuoteApprovalLinkCard.tsx`, `QuoteSummary.tsx`, `QuoteValidityBanner.tsx`, `LogoColorAnalyzer.tsx`, `PerformanceReportPanel.tsx`, `ImageUploadButton.tsx`, `CatalogHeader.tsx`, `FilterSection.tsx`, `KitStockForecastCard.tsx`, `MockupWizard.tsx`, `RevisionRequest.tsx`, `ReplenishmentBadge.tsx`, `NegotiationMarkupCard.tsx`, `QuoteProductCustomization.tsx`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **What connects `session-start.sh script`, `PATH`, `$schema` to the rest of the system?**
   _16025 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_lib` be split into smaller, more focused modules?**
   _Cohesion score 0.003403718878033407 - nodes in this community are weakly interconnected._
 - **Should `ref_integrations` be split into smaller, more focused modules?**
-  _Cohesion score 0.004858569051580699 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.004827755502823009 - nodes in this community are weakly interconnected._
 - **Should `ref_components` be split into smaller, more focused modules?**
   _Cohesion score 0.005239167292031463 - nodes in this community are weakly interconnected._

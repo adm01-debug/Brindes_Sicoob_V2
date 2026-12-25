@@ -10419,7 +10419,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 178
   },
   {
    "protegida": true,
@@ -10807,7 +10807,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 178
   },
   {
    "protegida": true,
@@ -13615,7 +13615,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,

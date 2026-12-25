@@ -10961,7 +10961,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 30,
    "usado_por_arquivos": [
     "src/components/admin/BudgetCompetenceDialog.tsx",
     "src/components/admin/CouponManager.tsx",
@@ -10972,6 +10972,7 @@
     "src/components/admin/products/sections/engraving/useEngravingWizard.ts",
     "src/components/admin/suppliers-manager/useSuppliersManager.ts",
     "src/components/common/GlobalConfirmDialog.tsx",
+    "src/components/quotes/QuoteSingularApprovalActions.tsx",
     "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
     "src/components/sicoob/orders/OrderIncidentsTab.tsx",
     "src/hooks/useSmartNavigation.ts",
@@ -10990,7 +10991,8 @@
     "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
     "src/pages/sicoob/admin/CampaignsPage.tsx",
     "src/pages/sicoob/admin/CostCentersPage.tsx",
-    "src/pages/sicoob/orders/OrderDetailPage.tsx"
+    "src/pages/sicoob/orders/OrderDetailPage.tsx",
+    "src/pages/sicoob/orders/OrdersPage.tsx"
    ],
    "coberto_por_testes": 5
   },

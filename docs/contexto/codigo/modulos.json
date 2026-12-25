@@ -6148,7 +6148,7 @@
    "modulo": "components/quotes",
    "arquivos": 70,
    "testes": 0,
-   "linhas": 9719,
+   "linhas": 9727,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6337,6 +6337,7 @@
     "lib/sales",
     "services",
     "services/sicoob",
+    "stores",
     "types",
     "utils"
    ],
@@ -15880,7 +15881,7 @@
    "modulo": "pages/sicoob",
    "arquivos": 27,
    "testes": 0,
-   "linhas": 9418,
+   "linhas": 9421,
    "itens_menu": [
     "Acompanhamento",
     "Agregados e recebimentos",
@@ -17924,6 +17925,7 @@
     "components/novelties",
     "components/products",
     "components/quote",
+    "components/quotes",
     "components/replenishments",
     "components/sicoob",
     "contexts",

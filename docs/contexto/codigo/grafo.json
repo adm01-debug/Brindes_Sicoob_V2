@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2443,
- "arestas": 10143,
+ "arestas": 10145,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -142,7 +142,7 @@
   },
   {
    "arquivo": "src/stores/useConfirmDialogStore.ts",
-   "importado_por": 33
+   "importado_por": 35
   },
   {
    "arquivo": "src/components/admin/utils/nullish.ts",
@@ -412,19 +412,24 @@
    "importado_por": 15
   },
   {
+   "modulo": "components/quotes",
+   "depende_de": 21,
+   "importado_por": 5
+  },
+  {
    "modulo": "lib/external-db",
    "depende_de": 4,
    "importado_por": 22
   },
   {
-   "modulo": "components/quotes",
-   "depende_de": 20,
-   "importado_por": 5
-  },
-  {
    "modulo": "services",
    "depende_de": 11,
    "importado_por": 14
+  },
+  {
+   "modulo": "stores",
+   "depende_de": 2,
+   "importado_por": 23
   },
   {
    "modulo": "components/catalog",
@@ -435,11 +440,6 @@
    "modulo": "components/common",
    "depende_de": 10,
    "importado_por": 14
-  },
-  {
-   "modulo": "stores",
-   "depende_de": 2,
-   "importado_por": 22
   },
   {
    "modulo": "pages/sicoob",

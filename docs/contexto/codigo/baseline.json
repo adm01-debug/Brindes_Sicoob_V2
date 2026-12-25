@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3e66c11a1bad146671dfd5df2c1762e02d82d4c",
+  "commit": "e0f26bcf27bbf5612a5f89e689210dda135c4306",
   "branch": "main",
-  "data_commit": "2026-12-25T00:47:29Z",
+  "data_commit": "2026-12-25T06:01:33Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e0f26bc",
+    "data": "2026-12-25",
+    "assunto": "fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)"
+   },
    {
     "sha": "f3e66c1",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "cd95266",
     "data": "2026-12-23",
     "assunto": "docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)"
-   },
-   {
-    "sha": "11e247d",
-    "data": "2026-12-23",
-    "assunto": "test(plc35): cobre os alertas operacionais de RLS e de cron (#1208)"
    }
   ],
-  "arquivos_mudados_7d": 575,
+  "arquivos_mudados_7d": 536,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -148,12 +148,12 @@
     "mudancas": 112
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/components/quotes",
     "mudancas": 107
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 106
+    "pasta": "src/pages/admin",
+    "mudancas": 107
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/common",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6168,
   "arquivos_codigo": 3794,
-  "linhas_codigo": 584396,
+  "linhas_codigo": 584407,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1142,
-   "linhas": 173835
+   "linhas": 173843
   },
   "src/constants": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 221,
-   "linhas": 59553
+   "linhas": 59556
   },
   "src/routes": {
    "arquivos": 9,

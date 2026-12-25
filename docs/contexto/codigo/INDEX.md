@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f3e66c11a1bad146671dfd5df2c1762e02d82d4c` (2026-12-25T00:47:29Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e0f26bcf27bbf5612a5f89e689210dda135c4306` (2026-12-25T06:01:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6168 |
 | arquivos_codigo | 3794 |
-| linhas_codigo | 584396 |
+| linhas_codigo | 584407 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -539,8 +539,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44551 nós · 75556 arestas · 3087 comunidades · grafo do commit `f3e66c11`
-- comunidades maiores: ref_lib (836), ref_integrations (601), ref_components (537), schema-baseline.sql (496), lucide-react (357), structured-logger.ts (330), ref_node_fs (315), react (284), ref_pages (257), ref_contexts (220), react-router-dom (218), framer-motion (211)
+- 44551 nós · 75558 arestas · 3086 comunidades · grafo do commit `e0f26bcf`
+- comunidades maiores: ref_lib (836), ref_integrations (606), ref_components (537), schema-baseline.sql (496), lucide-react (357), structured-logger.ts (330), ref_node_fs (315), react (284), ref_pages (257), ref_contexts (219), react-router-dom (217), framer-motion (211)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -792,6 +792,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `e0f26bc` fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)
 - 2026-12-25 `f3e66c1` chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)
 - 2026-12-24 `8ab7e11` feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)
 - 2026-12-24 `04d6cdf` fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)
@@ -806,7 +807,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `2a57d32` fix(test): telemetria deixa de falhar na virada do bucket (#1217)
 - 2026-12-23 `3254c27` chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)
 - 2026-12-23 `95436d4` docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)
-- 2026-12-23 `d258f98` docs(pla-t012): gates honestos ja estao implementados (#1223)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

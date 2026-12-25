@@ -13090,7 +13090,7 @@
     "QuoteSingularApprovalActions"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 122,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useAuth",
@@ -18840,7 +18840,7 @@
     "OrdersPage"
    ],
    "export_default": "OrdersPage",
-   "linhas": 333,
+   "linhas": 336,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"
