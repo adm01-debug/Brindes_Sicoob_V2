@@ -521,7 +521,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 515 | DB-17 | P3 | PRONTO | Alertas de gestor por Slack/e-mail |
 | 516 | DB-18 | P3 | ORFA | Templates de mockup, mídia de componente e buckets de arte planejados |
 | 517 | DB-20 | P3 | RESOLVIDO | DB-20 — relatório de performance Sicoob agora roda EXPLAIN real por papel |
-| 518 | DB-21 | P3 | ORFA | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
+| 518 | DB-21 | P3 | PRONTO | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
 | 519 | DB-24 | P3 | RESOLVIDO | DB-24 — RPCs de notificação (contagem/marcar como lidas) agora em uso real |
 | 520 | DB-27 | P3 | RESOLVIDO | DB-27 — abas de histórico de Convites, Consolidação e Segurança entregues |
 | 521 | DB-28 | P3 | RESOLVIDO | Painel de saúde de segurança com status fixo |
