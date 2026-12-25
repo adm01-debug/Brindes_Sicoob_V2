@@ -34,7 +34,6 @@ medir `src/`, com limite mínimo por módulo crítico (orçamento, verba, pedido
 
 ## Estado final
 
-- NAO INICIADO
 
 ### Estado real conferido em 2026-12-15 (repositorio)
 
