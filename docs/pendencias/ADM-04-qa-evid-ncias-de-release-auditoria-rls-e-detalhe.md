@@ -34,16 +34,16 @@ registrar as 3 rotas sob `DevRoute`, por exemplo `/admin/qa/runs/:id`, e linkar 
 
 ## Estado final
 
-- NAO INICIADO
+- PRONTO (23/12/2026). A ficha estava desatualizada: as tres rotas existem e estao ligadas.
 
-## Remedição 2026-12-17 (verificação própria)
+| Peca | Evidencia |
+|---|---|
+| Rota de detalhe | `src/routes/config/admin.ts:170-171` — `/admin/qa/run/:id` -> `QARunDetailPage` |
+| Link a partir do Pre-flight | `src/pages/admin/qa/PreflightPage.tsx:174` — `navigate(\`/admin/qa/run/${run.id}\`)` |
+| Evidencias de release | `src/routes/config/dev.ts:64-65` — `/admin/qa/release-evidences` |
+| Pre-flight | `src/routes/config/dev.ts:56-57` — `/admin/qa/preflight` |
+| Auditoria RLS | `src/routes/config/dev.ts:68-69` — `/admin/seguranca/rls` |
 
-As três rotas pedidas existem e o detalhe está linkado:
-
-- detalhe de execução — `/admin/qa/run/:id` (`src/routes/config/admin.ts:130-131`), aberto por
-  `PreflightPage.tsx:174` (`navigate(`/admin/qa/run/${run.id}`)`);
-- evidências de release — `/admin/qa/release-evidences` (`src/routes/config/dev.ts:64-65`);
-- auditoria RLS — `RLSAuditPage` roteada em `src/routes/config/dev.ts:69` e `/admin/seguranca/rls` na matriz
-  de rotas.
-
-Além disso `FixedUsersSeedCard` está montado em `PreflightPage.tsx:259`. Nada pendente.
+`QARunDetailPage.tsx` le `qa_runs` e `qa_run_steps` direto do Supabase, entao o detalhe mostra os passos
+da execucao de verdade, nao um mock. O `MainLayout` esta importado no arquivo mas comentado porque o
+layout vem do `defineRoute` — nao e codigo morto acidental.
