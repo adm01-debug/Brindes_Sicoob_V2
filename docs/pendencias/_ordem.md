@@ -596,7 +596,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 590 | FE-182 | P3 | PRONTO | Criptografia de PII no cliente órfã (e com segredo público) |
 | 591 | FE-190 | P3 | BLOQUEADA_EXTERNA | Navegador Dropbox depende de token, só lista e não está no menu |
 | 592 | FE-192 | P3 | PRONTO | Exportação Excel da lista de clientes (guia de integração não executado) |
-| 593 | FE-193 | P3 | ORFA | Utilitários de infraestrutura planejados sem uso |
+| 593 | FE-193 | P3 | PRONTO | Utilitários de infraestrutura planejados sem uso |
 | 594 | FE-194 | P3 | PRONTO | Cadastro de ramos e segmentos de atividade sem tela |
 | 595 | FE-195 | P3 | PARCIAL | Bloqueio geográfico por país gravado como cidade ("provisório") |
 | 596 | PLA-D03 | P3 | BLOQUEADA_EXTERNA | `mcp-keys-revoke`: publicação e trilha atômica |
@@ -653,7 +653,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 647 | QA-21 | P3 | PRONTO | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
-| 650 | QA-27 | P3 | ORFA | Teste de carga não operacional |
+| 650 | QA-27 | P3 | PRONTO | Teste de carga não operacional |
 | 651 | QA-28 | P3 | PRONTO | Notificações push da PWA |
 | 652 | QA-29 | P3 | PRONTO | Sincronização em segundo plano de orçamentos offline |
 | 653 | QA-30 | P3 | PARCIAL | Manifest PWA incompleto |
