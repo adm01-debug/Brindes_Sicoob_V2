@@ -163,6 +163,23 @@ function RemanejamentoLink({ href }: { href?: string | null }) {
   );
 }
 
+function EstadoDaVerba({ state, remanejamentoHref }: { state: BudgetState; remanejamentoHref?: string | null }) {
+  const status = BUDGET_STATUS[state];
+  const StatusIcon = budgetIcon(state);
+  return (
+    <div className={cn("p-3 rounded-lg flex items-start gap-3 border", budgetPanelClass(state))}>
+      <StatusIcon className={cn("h-4 w-4 mt-0.5 shrink-0", budgetAmountClass(state))} />
+      <div className="space-y-1">
+        <p className="text-xs font-bold leading-none">{budgetTitle(state)}</p>
+        {state === "zero" && <p className="text-[10px] font-semibold text-foreground">Análise indisponível</p>}
+        {state === "zero" && <p className="text-[10px] font-semibold text-foreground"><span>Verba indisponível</span><span aria-hidden="true"> · </span><span>Não configurada</span></p>}
+        <p className="text-[10px] text-muted-foreground">{status.message}</p>
+        {state === "over" ? <RemanejamentoLink href={remanejamentoHref} /> : null}
+      </div>
+    </div>
+  );
+}
+
 function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, orderStatus, remanejamentoHref }: {
   allocatedBudget: number | null;
   remainingBudget: number;
@@ -180,8 +197,6 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
     ? "Indisponível"
     : `${percentageAfterOrder.toFixed(1)}%`;
   const impactLabel = getBudgetImpactLabel(configuredBudget, impact, orderStatus === "cancelled" || orderStatus === "rejected");
-  const StatusIcon = budgetIcon(state);
-
   return (
     <>
       <div className="grid grid-cols-2 gap-4">
@@ -202,22 +217,7 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
         <Progress value={percentageAfterOrder} className="h-1.5" indicatorClassName={state === "over" ? "bg-destructive" : "bg-sicoob-green"} />
         <p className="text-[9px] text-muted-foreground italic">{impactLabel}</p>
       </div>
-      <div className={cn("p-3 rounded-lg flex items-start gap-3 border", budgetPanelClass(state))}>
-        <StatusIcon className={cn("h-4 w-4 mt-0.5 shrink-0", budgetAmountClass(state))} />
-        <div className="space-y-1">
-          <p className="text-xs font-bold leading-none">{budgetTitle(state)}</p>
-          {state === "zero" && <p className="text-[10px] font-semibold text-foreground">Análise indisponível</p>}
-          {state === "zero" && (
-            <p className="text-[10px] font-semibold text-foreground">
-              <span>Verba indisponível</span>
-              <span aria-hidden="true"> · </span>
-              <span>Não configurada</span>
-            </p>
-          )}
-          <p className="text-[10px] text-muted-foreground">{status.message}</p>
-          {state === "over" ? <RemanejamentoLink href={remanejamentoHref} /> : null}
-        </div>
-      </div>
+      <EstadoDaVerba state={state} remanejamentoHref={remanejamentoHref} />
     </>
   );
 }
