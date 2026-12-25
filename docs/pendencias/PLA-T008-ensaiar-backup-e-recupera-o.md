@@ -19,6 +19,24 @@ validar hoje — a restauração de metadata não perde nada.
 RTO medido para o banco: ~3m20s (dump) + 24 s (restore). RPO real = intervalo entre dumps executados,
 não as 24 h prometidas no `DR.md`.
 
+## Achado de 23/12: o ensaio nunca havia rodado
+
+`gh run list --workflow=prova-de-restore.yml` devolvia **lista vazia**: o workflow
+`.github/workflows/prova-de-restore.yml` (PLC-27/QA-65) existe desde que foi escrito,
+mas **nunca executou nenhuma vez**. Restore que so roda quando alguem lembra nao e plano
+de recuperacao.
+
+Providenciado nesta data: `gh workflow run prova-de-restore.yml --ref main` ->
+run [51833034226](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/51833034226).
+O workflow faz dump com hash, restaura num Postgres descartavel do runner e compara as
+contagens de `public`; nao escreve no banco de origem.
+
+Lacunas que continuam abertas (dependem de credencial de dono do projeto, nao de codigo):
+- **PITR** — API de gestao responde 403; endpoint de backups responde 404.
+- **Storage** — objetos nao fazem parte do dump logico. Hoje sao 0 objetos, entao nao ha o
+  que restaurar, mas o teste precisa cobrir quando houver arquivo.
+- **Auth ponta a ponta** — as tabelas restauram, o login apos o restore nao foi exercitado.
+
 ## O que falta (auditoria)
 
 - Confirmar PITR: API de gestão responde **403** (`account does not have the necessary privileges`) e o
