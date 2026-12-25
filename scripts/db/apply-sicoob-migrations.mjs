@@ -1096,6 +1096,18 @@ const TARGETS = [
     file: "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
     sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },
+  {
+    file: "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+    sha256: "7e918bfdc3e4e07854fb6be2959fdb171b48da12e4dd9c9a7ab18a167eca17e1",
+  },
+  {
+    file: "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+    sha256: "613dc0031fd778cbe300b675602ce34261a447ff7665efcb2e5ef1bd0a6f0599",
+  },
+  {
+    file: "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
+    sha256: "73b24c97354b8a160b45d19a60a3aa11389778929182f8212304d9eb099cf4d0",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
