@@ -17,8 +17,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 11 | PLC-01 | P0 | BLOQUEADA_EXTERNA | CI hospedada não executa na `main` (startup_failure) |
 | 12 | PLC-02 | P0 | PRONTO | Proteção da `main` sem checks obrigatórios, com bypass de admin e ajustes de rep |
 | 13 | PLC-40 | P0 | BLOQUEADA_EXTERNA | Scanner antimalware de documentos não configurado: ingestão de NF e comprovante  |
-| 14 | QA-11 | P0 | PARCIAL | Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções |
-| 15 | QA-38 | P0 | PARCIAL | HEAD `dc08200` entrou na `main` sem CI concluído (PR #98 mesclado com gates verm |
+| 14 | QA-11 | P0 | RESOLVIDO | Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções |
+| 15 | QA-38 | P0 | RESOLVIDO | HEAD `dc08200` entrou na `main` sem CI concluído (PR #98 mesclado com gates verm |
 | 16 | QA-56 | P0 | PRONTO | `main` sem status checks obrigatórios; validação pós-configuração nunca feita |
 | 17 | SIC-021 | P0 | CONFIRMADO | RLS de pa_budgets permite autoalteração e acesso entre cooperativas |
 | 18 | SIC-040 | P0 | PARCIAL | Conversão de orçamento em pedido barrada pelo guard de governança |
@@ -74,7 +74,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 68 | FE-087 | P1 | PRONTO | Simulador de Preços e Tendências → Orçamento sem pré-carga |
 | 69 | FE-095 | P2 | RESOLVIDO | FE-095 — Gestão de Compras com KPIs reais e aprovação em lote funcional |
 | 70 | FE-100 | P2 | RESOLVIDO | FE-100 — Tela de Clientes com KPIs reais, filtro, ordenação e decisão sobre cadastro |
-| 71 | FE-110 | P1 | PARCIAL | Salvar kit completo grava status inválido; ciclo de vida do kit não implementado |
+| 71 | FE-110 | P1 | PRONTO | Salvar kit completo grava status inválido; ciclo de vida do kit não implementado |
 | 72 | FE-130 | P2 | RESOLVIDO | FE-130 — Assistente IA do mockup ligado à edge function expert-chat real |
 | 73 | FE-140 | P3 | RESOLVIDO | Tendências já abre com dado real por padrão; consultas reais validadas |
 | 74 | PLA-D11 | P1 | BLOQUEADA_EXTERNA | Regras de branch e rastreabilidade de commits |
