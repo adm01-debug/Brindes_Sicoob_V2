@@ -446,7 +446,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 440 | QA-41 | P2 | PRONTO | Lint SQL de migrations e runbook de migrations |
 | 441 | QA-43 | P2 | PRONTO | Falhas de CI e rotinas agendadas sem notificação nem issue |
 | 442 | QA-49 | P2 | PRONTO | Gates de qualidade prontos que nunca rodam contra o código real |
-| 443 | QA-54 | P2 | ORFA | Runner self-hosted abandonado, mas ainda registrado no repositório |
+| 443 | QA-54 | P2 | PRONTO | Runner self-hosted abandonado, mas ainda registrado no repositório |
 | 444 | QA-58 | P2 | PRONTO | Ruleset com bypass do Lovable e configurações do repositório pendentes |
 | 445 | QA-63 | P2 | PRONTO | Gates de observabilidade documentados que não existem ou não rodam |
 | 446 | QA-64 | P2 | PRONTO | Alertas operacionais de banco e deploy (Etapa 48) |
@@ -563,8 +563,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
 | 558 | EDG-14 | P3 | ORFA | Segredos cadastráveis na UI que nenhuma função usa |
 | 559 | EDG-26 | P3 | RESOLVIDA | var102 deu cron real as duas; cleanup-notifications estava fora da allowlist e em source-only, entao o cron batia em 404 toda semana. Publicadas + guarda 4c no gate |
-| 560 | EDG-31 | P3 | ORFA | Seeds e diagnóstico de QA sem caminho de uso |
-| 561 | EDG-37 | P3 | ORFA | Utilitários órfãos publicados |
+| 560 | EDG-31 | P3 | PRONTO | Seeds e diagnóstico de QA sem caminho de uso |
+| 561 | EDG-37 | P3 | PRONTO | Utilitários órfãos publicados |
 | 562 | EDG-46 | P3 | PRONTO | `system-healthcheck` com resultado fixo |
 | 563 | EDG-48 | P3 | RESOLVIDO | Teste de conexão MCP faz ping real ao mcp-server, não mais fingido |
 | 564 | EDG-49 | P3 | RESOLVIDO | migration-health-check agora tem painel chamador (SystemStatusPage) |
@@ -577,7 +577,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 571 | FE-043 | P3 | RESOLVIDO | Componentes de busca deixaram de ser orfaos: ganharam a pagina /busca-avancada |
 | 572 | FE-051 | P3 | RESOLVIDO | Mini-carrinho com cupom real, checkout redirecionado para fluxo de orcamento B2B |
 | 573 | FE-062 | P3 | PRONTO | Componentes de favoritos e coleções não ligados |
-| 574 | FE-083 | P3 | ORFA | Componentes de orçamento de versões anteriores sem uso |
+| 574 | FE-083 | P3 | PRONTO | Componentes de orçamento de versões anteriores sem uso |
 | 575 | FE-085 | P3 | PRONTO | "Editar" item no resumo do construtor sem ação |
 | 576 | FE-091 | P3 | RESOLVIDO | Botao 'Aplicar' do filtro de pedidos agora fecha o popover |
 | 577 | FE-093 | P3 | RESOLVIDO | Componentes de pedido órfãos: RevisionRequest já ligado, sem duplicados |
@@ -585,7 +585,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 579 | FE-097 | P3 | RESOLVIDO | FE-097 — Histórico de aprovações roteado em /orcamentos/historico-aprovacoes |
 | 580 | FE-112 | P3 | RESOLVIDO | FE-112 — Comparar kits ligado à biblioteca real do vendedor |
 | 581 | FE-122 | P3 | RESOLVIDO | Calculadora didática de personalização sem rota |
-| 582 | FE-123 | P3 | ORFA | Camada service/repository de personalização sem uso |
+| 582 | FE-123 | P3 | PRONTO | Camada service/repository de personalização sem uso |
 | 583 | FE-142 | P3 | PRONTO | BI com cliente de demonstração |
 | 584 | FE-161 | P3 | PARCIAL | Passkeys/biometria: hook stub |
 | 585 | FE-162 | P3 | RESOLVIDO | Login rápido de personas de teste: já restrito a DEV, sem senha padrão |
@@ -593,7 +593,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 587 | FE-172 | P3 | PARCIAL | Tour de onboarding aponta para elementos inexistentes |
 | 588 | FE-173 | P3 | PARCIAL | Navegação mobile sem as áreas Sicoob |
 | 589 | FE-180 | P3 | RESOLVIDO | Decisão tomada: flags novas com fonte remota; legado documentado |
-| 590 | FE-182 | P3 | ORFA | Criptografia de PII no cliente órfã (e com segredo público) |
+| 590 | FE-182 | P3 | PRONTO | Criptografia de PII no cliente órfã (e com segredo público) |
 | 591 | FE-190 | P3 | BLOQUEADA_EXTERNA | Navegador Dropbox depende de token, só lista e não está no menu |
 | 592 | FE-192 | P3 | PRONTO | Exportação Excel da lista de clientes (guia de integração não executado) |
 | 593 | FE-193 | P3 | ORFA | Utilitários de infraestrutura planejados sem uso |
@@ -659,12 +659,12 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 653 | QA-30 | P3 | PARCIAL | Manifest PWA incompleto |
 | 654 | QA-37 | P3 | PARCIAL | Gitleaks: checklist de rotação e evidência em aberto |
 | 655 | QA-42 | P3 | PARCIAL | Higiene do `deploy-sicoob-functions.yml` |
-| 656 | QA-45 | P3 | ORFA | Templates e CODEOWNERS com referências quebradas |
+| 656 | QA-45 | P3 | PRONTO | Templates e CODEOWNERS com referências quebradas |
 | 657 | QA-46 | P3 | PARCIAL | PRs substituídos ainda abertos (#94, #97) |
 | 658 | QA-47 | P3 | PRONTO | Documentação de CI e runbook "CI vermelha" desatualizados ou inexistentes |
-| 659 | QA-48 | P3 | ORFA | Scripts npm quebrados ou ilusórios |
+| 659 | QA-48 | P3 | PRONTO | Scripts npm quebrados ou ilusórios |
 | 660 | QA-50 | P3 | PARCIAL | Hooks Husky contraditos pela regra `--no-verify` |
-| 661 | QA-52 | P3 | ORFA | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
+| 661 | QA-52 | P3 | PRONTO | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
 | 662 | QA-53 | P3 | PRONTO | Infraestrutura como código (Terraform) não aplicável |
 | 663 | QA-55 | P3 | PARCIAL | `braces` vendorizado como mitigação temporária, sem critério de saída |
 | 664 | QA-59 | P3 | PARCIAL | Branch Protection Sentinel só audita depois do fato |
@@ -675,7 +675,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 669 | SIC-007 | P3 | PARCIAL | Modelo duplo de tenant (organizations × cooperativas) e onboarding manual por SQ |
 | 670 | SIC-014 | P3 | PRONTO | Carteira do vendedor sem entidade |
 | 671 | SIC-032 | P3 | PRONTO | Loja com identidade Sicoob só em demonstração |
-| 672 | SIC-047 | P3 | ORFA | Componentes e serviços Sicoob órfãos |
+| 672 | SIC-047 | P3 | PRONTO | Componentes e serviços Sicoob órfãos |
 | 673 | SIC-048 | P3 | RESOLVIDO | SIC-048 — canal realtime do Kanban de pedidos deixou de ser fixo (RESOLVIDO) |
 | 674 | SIC-049 | P3 | PARCIAL | Documentação do workflow de pedidos desatualizada |
 | 675 | SIC-055 | P3 | PARCIAL | Rascunhos sem controle entre abas e sem escopo cooperativa/PA |

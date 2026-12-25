@@ -9,6 +9,7 @@
 // Uso:
 //   SUPABASE_DB_URL='postgresql://...' node scripts/db/test-restore.mjs [--keep-dump]
 import { spawnSync } from 'node:child_process';
+import dns from 'node:dns';
 import { createHash } from 'node:crypto';
 import { createReadStream, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -57,9 +58,25 @@ function docker(args, options = {}) {
 }
 
 // Credenciais do banco via env do container temporário: nunca em argv.
+//
+// `PGHOSTADDR` + `hostaddr` do libpq forçam IPv4 quando o host tem registro
+// duplo. O pooler do Supabase publica AAAA além de A, e o container do GitHub
+// Actions não tem rota IPv6: sem isto o `psql` resolve para `2600:...` e morre
+// com "Network unreachable" antes de tentar o IPv4 (prova-de-restore de
+// 25/12/2026). O nome fica em `PGHOST` para manter o SNI/TLS.
 function pgEnv(url) {
   const parsed = new URL(url);
   const env = ['-e', `PGHOST=${parsed.hostname}`, '-e', `PGPORT=${parsed.port || '5432'}`];
+  if (parsed.hostname.includes('.') && !/^\d+(\.\d+){3}$/.test(parsed.hostname)) {
+    try {
+      const v4 = dns.lookupSync
+        ? dns.lookupSync(parsed.hostname, { family: 4 })
+        : dns.lookup(parsed.hostname, { family: 4 });
+      if (typeof v4 === 'string') env.push('-e', `PGHOSTADDR=${v4}`);
+    } catch {
+      // Sem resolução IPv4 local: deixa o libpq decidir.
+    }
+  }
   env.push('-e', `PGUSER=${decodeURIComponent(parsed.username)}`);
   env.push('-e', `PGPASSWORD=${decodeURIComponent(parsed.password)}`);
   env.push('-e', `PGDATABASE=${parsed.pathname.replace(/^\//, '') || 'postgres'}`);

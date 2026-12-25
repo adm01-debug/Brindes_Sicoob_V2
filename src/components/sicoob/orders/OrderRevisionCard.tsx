@@ -56,7 +56,7 @@ function ResumoRevisao({ revisao }: { revisao: RevisaoPedido }) {
       {variacao !== 0 && (
         <p className="text-xs">
           Total do pedido: {formatarMoeda(revisao.total_antes)} {'->'} {formatarMoeda(revisao.total_depois)}
-          <span className={variacao < 0 ? 'ml-1 text-emerald-600' : 'ml-1 text-destructive'}>
+          <span className={variacao < 0 ? 'ml-1 text-success' : 'ml-1 text-destructive'}>
             ({variacao > 0 ? '+' : ''}{formatarMoeda(variacao)})
           </span>
         </p>
