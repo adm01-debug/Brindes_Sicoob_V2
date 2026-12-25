@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -13,7 +12,7 @@ import {
   useGrantCentralMember,
   useRevokeCentralMember,
 } from '@/hooks/sicoob/useCentral';
-import { CENTRAL_SCOPE_LABEL, summarizeCentralPanel, type CentralScope } from '@/services/sicoobCentralService';
+import { CENTRAL_SCOPE_LABEL, summarizeCentralPanel, type Central, type CentralScope } from '@/services/sicoobCentralService';
 import { supabase } from '@/integrations/supabase/client';
 
 function moeda(valor: number): string {
@@ -170,6 +169,43 @@ function MembersPanel({ centralId }: { centralId: string }) {
   );
 }
 
+
+interface ListaDeCentraisProps {
+  carregando: boolean;
+  erro: boolean;
+  lista: Central[];
+  ativaId: string | null;
+  onSelecionar: (id: string) => void;
+}
+
+function ListaDeCentrais({ carregando, erro, lista, ativaId, onSelecionar }: ListaDeCentraisProps) {
+  if (carregando) return <Skeleton className="h-10 w-full" />;
+  if (erro) {
+    return <p role="alert" className="text-sm text-destructive">Não foi possível carregar as Centrais.</p>;
+  }
+  if (lista.length === 0) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        Você não tem vínculo com nenhuma Central. Peça o acesso ao administrador da Promo.
+      </p>
+    );
+  }
+  return (
+    <div className="flex flex-wrap gap-2">
+      {lista.map((central) => (
+        <button
+          key={central.id}
+          type="button"
+          onClick={() => onSelecionar(central.id)}
+          className={`rounded-md border px-3 py-1 text-sm ${central.id === ativaId ? 'bg-primary text-primary-foreground' : ''}`}
+        >
+          {central.name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /**
  * SIC-002: a Central acompanha as compras das suas Singulares sem depender de admin da Promo.
  * A visão é consolidada por Singular — nunca desce a PA nem a pessoa.
@@ -197,30 +233,16 @@ export default function CentralPanelPage() {
       </div>
 
       <MfaGate>
-        {centrais.isLoading && <Skeleton className="h-40 w-full" />}
-        {centrais.isError && (
-          <p role="alert" className="text-sm text-destructive">Não foi possível carregar as Centrais.</p>
-        )}
-        {!centrais.isLoading && !centrais.isError && lista.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            Você não tem vínculo com nenhuma Central. Peça o acesso ao administrador da Promo.
-          </p>
-        )}
+        <ListaDeCentrais
+          carregando={centrais.isLoading}
+          erro={centrais.isError}
+          lista={lista}
+          ativaId={centralId}
+          onSelecionar={setSelecionada}
+        />
 
         {lista.length > 0 && (
           <>
-            <div className="flex flex-wrap gap-2">
-              {lista.map((central) => (
-                <button
-                  key={central.id}
-                  type="button"
-                  onClick={() => setSelecionada(central.id)}
-                  className={`rounded-md border px-3 py-1 text-sm ${central.id === centralId ? 'bg-primary text-primary-foreground' : ''}`}
-                >
-                  {central.name}
-                </button>
-              ))}
-            </div>
             <Card>
               <CardHeader className="pb-2"><CardTitle className="text-base">Consolidado</CardTitle></CardHeader>
               <CardContent>{centralId && <PanelRows centralId={centralId} />}</CardContent>
