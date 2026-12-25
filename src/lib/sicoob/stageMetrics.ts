@@ -61,6 +61,14 @@ export function agruparEventosPorPedido(eventos: EventoStatus[]): Map<string, Ev
   return porPedido;
 }
 
+/** Horas entre dois instantes; `null` quando o intervalo é inválido ou negativo. */
+function horasEntre(inicioISO: string, fimISO: string): number | null {
+  const inicio = new Date(inicioISO).getTime();
+  const fim = new Date(fimISO).getTime();
+  if (!Number.isFinite(inicio) || !Number.isFinite(fim) || fim < inicio) return null;
+  return (fim - inicio) / HORA_MS;
+}
+
 /**
  * Duração de cada status = intervalo entre entrar nele e sair dele. Eventos
  * com timestamp inválido ou fora de ordem são ignorados em vez de gerar
@@ -73,24 +81,14 @@ export function calcularTemposDeEtapa(eventos: EventoStatus[]): MetricasDeEtapa 
 
   for (const lista of porPedido.values()) {
     for (let indice = 0; indice < lista.length - 1; indice += 1) {
-      const atual = lista[indice];
-      const proximo = lista[indice + 1];
-      const inicio = new Date(atual.created_at).getTime();
-      const fim = new Date(proximo.created_at).getTime();
-      if (!Number.isFinite(inicio) || !Number.isFinite(fim) || fim < inicio) continue;
-      const horas = (fim - inicio) / HORA_MS;
-      const lista_duracoes = duracoes.get(atual.new_status) ?? [];
-      lista_duracoes.push(horas);
-      duracoes.set(atual.new_status, lista_duracoes);
+      const horas = horasEntre(lista[indice].created_at, lista[indice + 1].created_at);
+      if (horas === null) continue;
+      const status = lista[indice].new_status;
+      duracoes.set(status, [...(duracoes.get(status) ?? []), horas]);
     }
-    const primeiro = lista[0];
-    const ultimo = lista[lista.length - 1];
     if (lista.length >= 2) {
-      const inicio = new Date(primeiro.created_at).getTime();
-      const fim = new Date(ultimo.created_at).getTime();
-      if (Number.isFinite(inicio) && Number.isFinite(fim) && fim >= inicio) {
-        ciclos.push((fim - inicio) / HORA_MS);
-      }
+      const ciclo = horasEntre(lista[0].created_at, lista[lista.length - 1].created_at);
+      if (ciclo !== null) ciclos.push(ciclo);
     }
   }
 
