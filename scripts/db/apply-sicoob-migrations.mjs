@@ -1100,6 +1100,10 @@ const TARGETS = [
     file: "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
     sha256: "4e935d946416eb9ff3e45463e87eef1950b02f2d55b6894d09726c0865f2d1f2",
   },
+  {
+    file: "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+    sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
