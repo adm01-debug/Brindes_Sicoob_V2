@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type UseMutationResult,
+  type UseQueryResult,
+} from "@tanstack/react-query";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { AlertTriangle, FileSignature, Plus, ShieldCheck, ShieldOff, UserCheck } from "lucide-react";
@@ -38,6 +44,7 @@ import {
   sicoobApprovalPolicyService,
   type ApprovalPolicy,
   type PolicyScope,
+  type PublishPolicyInput as PublishInput,
 } from "@/services/sicoob/approvalPolicyService";
 
 const POLICIES_QUERY_KEY = "sicoob-approval-policies";
@@ -422,6 +429,118 @@ function usePodeDecidirExcecao() {
   return rolesRaw.some((role) => ["admin", "dev", "supervisor"].includes(role));
 }
 
+type GovernanceSectionsProps = {
+  policies: UseQueryResult<ApprovalPolicy[]>;
+  scopes: UseQueryResult<PolicyScope[]>;
+  policyList: ApprovalPolicy[];
+  scopeList: PolicyScope[];
+  agora: Date;
+  error: Error | null;
+  publishScope: PolicyScope | null;
+  setPublishScope: (scope: PolicyScope | null) => void;
+  closeScope: PolicyScope | null;
+  setCloseScope: (scope: PolicyScope | null) => void;
+  publishMutation: UseMutationResult<string, Error, PublishInput>;
+  closeMutation: UseMutationResult<void, Error, PolicyScope>;
+};
+
+function PoliciesCard(props: Omit<GovernanceSectionsProps, 'publishMutation' | 'publishScope' | 'setPublishScope'>) {
+  return (
+    <div className="space-y-4">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <FileSignature className="h-5 w-5 text-primary" />
+            Políticas de aprovação por Singular
+          </CardTitle>
+          <CardDescription>
+            As regras desta tela são obedecidas pelo servidor em cada decisão de pedido e viram
+            histórico imutável: mudar uma regra significa publicar uma nova versão. Sem versão
+            publicada, vale o padrão do sistema ({BASELINE_POLICY.version}).
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {error && (
+            <Alert variant="destructive">
+              <AlertTriangle className="h-4 w-4" />
+              <AlertTitle>Não foi possível carregar as políticas</AlertTitle>
+              <AlertDescription>{error.message}</AlertDescription>
+            </Alert>
+          )}
+
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Escopo</TableHead>
+                <TableHead>Política vigente</TableHead>
+                <TableHead>Regras em vigor</TableHead>
+                <TableHead className="text-right">Ações</TableHead>
+              </TableRow>
+            </TableHeader>
+            {policies.isLoading || scopes.isLoading ? (
+              <TableBody>
+                <TableRow>
+                  <TableCell colSpan={4} className="py-10 text-center text-muted-foreground">
+                    Carregando políticas...
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            ) : (
+              <ScopesTableBody
+                scopes={scopeList}
+                policies={policyList}
+                now={agora}
+                onPublish={(scope) => setPublishScope(scope)}
+                onClose={(scope) => setCloseScope(scope)}
+                isClosing={closeMutation.isPending}
+              />
+            )}
+          </Table>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Histórico de versões</CardTitle>
+          <CardDescription>
+            Cada pedido guarda a versão aplicada no momento da solicitação.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {policyList.length === 0 ? (
+            <Alert>
+              <AlertTriangle className="h-4 w-4" />
+              <AlertTitle>Nenhuma política publicada</AlertTitle>
+              <AlertDescription>
+                Todos os pedidos estão sendo avaliados pelo padrão do sistema.
+              </AlertDescription>
+            </Alert>
+          ) : (
+            <PolicyHistoryTable policies={policyList} now={agora} />
+          )}
+        </CardContent>
+      </Card>
+  );
+}
+
+function PolicyGovernanceSections(props: GovernanceSectionsProps) {
+  const { publishScope, setPublishScope, publishMutation, policyList } = props;
+  return (
+    <div className="space-y-4">
+      <PoliciesCard {...props} />
+      <PublishPolicyDialog
+        scope={publishScope}
+        policies={policyList}
+        onOpenChange={(open) => {
+          if (!open) setPublishScope(null);
+        }}
+        onSubmit={(input) => publishMutation.mutate(input)}
+        isPending={publishMutation.isPending}
+      />
+    </div>
+  );
+}
+
 export const ApprovalPolicyTab = () => {
   const queryClient = useQueryClient();
   const [publishScope, setPublishScope] = useState<PolicyScope | null>(null);
@@ -481,122 +600,19 @@ export const ApprovalPolicyTab = () => {
   const policyList = policies.data ?? [];
 
   return (
-    <div className="space-y-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <FileSignature className="h-5 w-5 text-primary" />
-            Políticas de aprovação por Singular
-          </CardTitle>
-          <CardDescription>
-            As regras desta tela são obedecidas pelo servidor em cada decisão de pedido e viram
-            histórico imutável: mudar uma regra significa publicar uma nova versão. Sem versão
-            publicada, vale o padrão do sistema ({BASELINE_POLICY.version}).
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {error && (
-            <Alert variant="destructive">
-              <AlertTriangle className="h-4 w-4" />
-              <AlertTitle>Não foi possível carregar as políticas</AlertTitle>
-              <AlertDescription>{error.message}</AlertDescription>
-            </Alert>
-          )}
-
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Escopo</TableHead>
-                <TableHead>Política vigente</TableHead>
-                <TableHead>Regras em vigor</TableHead>
-                <TableHead className="text-right">Ações</TableHead>
-              </TableRow>
-            </TableHeader>
-            {policies.isLoading || scopes.isLoading ? (
-              <TableBody>
-                <TableRow>
-                  <TableCell colSpan={4} className="py-10 text-center text-muted-foreground">
-                    Carregando políticas...
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            ) : (
-              <ScopesTableBody
-                scopes={scopeList}
-                policies={policyList}
-                now={agora}
-                onPublish={setPublishScope}
-                onClose={setCloseScope}
-                isClosing={closeMutation.isPending}
-              />
-            )}
-          </Table>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Histórico de versões</CardTitle>
-          <CardDescription>
-            Cada pedido guarda a versão aplicada no momento da solicitação.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {policyList.length === 0 ? (
-            <Alert>
-              <AlertTriangle className="h-4 w-4" />
-              <AlertTitle>Nenhuma política publicada</AlertTitle>
-              <AlertDescription>
-                Todos os pedidos estão sendo avaliados pelo padrão do sistema.
-              </AlertDescription>
-            </Alert>
-          ) : (
-            <PolicyHistoryTable policies={policyList} now={agora} />
-          )}
-        </CardContent>
-      </Card>
-
-      <PublishPolicyDialog
-        scope={publishScope}
-        policies={policyList}
-        onOpenChange={(open) => {
-          if (!open) setPublishScope(null);
-        }}
-        onSubmit={(input) => publishMutation.mutate(input)}
-        isPending={publishMutation.isPending}
-      />
-
-      <PolicyExceptionsCard
-        scopes={scopeList}
-        actorId={user?.id ?? null}
-        temAutoridade={podeDecidirExcecao}
-      />
-
-      <Dialog open={closeScope !== null} onOpenChange={(open) => !open && setCloseScope(null)}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Encerrar política vigente</DialogTitle>
-            <DialogDescription>
-              {closeScope?.cooperativeName ?? "—"} volta a usar a política global e, sem política
-              global ativa, o padrão do sistema. O histórico é preservado.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setCloseScope(null)}>
-              Cancelar
-            </Button>
-            <Button
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              disabled={closeMutation.isPending}
-              onClick={() => closeScope && closeMutation.mutate(closeScope)}
-            >
-              Encerrar política
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </div>
+    <PolicyGovernanceSections
+      policies={policies}
+      scopes={scopes}
+      policyList={policyList}
+      scopeList={scopeList}
+      agora={agora}
+      error={error}
+      publishScope={publishScope}
+      setPublishScope={setPublishScope}
+      closeScope={closeScope}
+      setCloseScope={setCloseScope}
+      publishMutation={publishMutation}
+      closeMutation={closeMutation}
+    />
   );
 };
-
-export default ApprovalPolicyTab;
