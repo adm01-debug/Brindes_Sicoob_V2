@@ -47,6 +47,7 @@ const routeLabels: Record<string, string> = {
   "/gestor/metas": "Metas de Vendas",
   "/gestor/alertas": "Alertas e avisos",
   "/gestor/ocorrencias": "Ocorrências em atraso",
+  "/central/painel": "Painel da Central",
   "/gestor/convites": "Convites institucionais",
 };
 
