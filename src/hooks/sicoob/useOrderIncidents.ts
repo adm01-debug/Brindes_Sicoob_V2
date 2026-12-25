@@ -28,8 +28,26 @@ export interface SicoobOrderIncident {
   resolvido_em: string | null;
   discordancia_motivo: string | null;
   reaberto_em: string | null;
+  /** PLA-T085: quem responde pela ocorrência; nulo = sem dono. */
+  responsavel_id: string | null;
+  /** PLA-T085: prazo combinado com o cooperado. */
+  prazo_em: string | null;
+  alerta_prazo_em: string | null;
   created_at: string;
   updated_at: string;
+}
+
+/** PLA-T085: ocorrência aberta com prazo vencido, para a fila de cobrança. */
+export interface SicoobOrderIncidentLate {
+  id: string;
+  order_id: string;
+  protocol: string | null;
+  categoria: IncidentCategory;
+  status: IncidentStatus;
+  prazo_em: string;
+  horas_atraso: number;
+  responsavel_id: string | null;
+  created_at: string;
 }
 
 export interface SicoobOrderIncidentEvent {
@@ -62,6 +80,7 @@ interface IncidentsDb {
 const db = supabase as unknown as IncidentsDb;
 
 export const orderIncidentsKeys = {
+  late: () => ['sicoob_order_incidents_late'] as const,
   byOrder: (orderId: string | undefined) => ['sicoob_order_incidents', orderId] as const,
   events: (incidentIds: string[]) => ['sicoob_order_incident_events', incidentIds.join(',')] as const,
 };
@@ -279,5 +298,52 @@ export function useRevokeIncidentItemOutcome(orderId?: string) {
     onError: (error: unknown) => {
       toast.error('Não foi possível estornar: ' + (error instanceof Error ? error.message : String(error)));
     },
+  });
+}
+
+
+/** PLA-T085: define responsável e prazo sem passar pelo fluxo de status. */
+export function useAssignOrderIncident(orderId?: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (input: {
+      incidentId: string;
+      responsavelId: string | null;
+      prazoEm: string | null;
+    }) => {
+      const { data, error } = await db.rpc('sicoob_assign_order_incident', {
+        p_incident_id: input.incidentId,
+        p_responsavel_id: input.responsavelId,
+        p_prazo_em: input.prazoEm,
+      });
+      if (error) throw new Error(error.message);
+      return data as SicoobOrderIncident;
+    },
+    onSuccess: (row) => {
+      queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.byOrder(orderId) });
+      queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.late() });
+      toast.success(
+        row.responsavel_id
+          ? `Ocorrência ${row.protocol ?? ''} atribuída`
+          : `Ocorrência ${row.protocol ?? ''} sem responsável`,
+      );
+    },
+    onError: (error: unknown) => {
+      toast.error('Não foi possível atribuir a ocorrência: ' + (error instanceof Error ? error.message : String(error)));
+    },
+  });
+}
+
+/** PLA-T085: ocorrências abertas com prazo vencido. */
+export function useLateOrderIncidents(limit = 50) {
+  return useQuery({
+    queryKey: orderIncidentsKeys.late(),
+    queryFn: async (): Promise<SicoobOrderIncidentLate[]> => {
+      const { data, error } = await db.rpc('sicoob_order_incidents_em_atraso', { p_limit: limit });
+      if (error) throw new Error(error.message);
+      return (data ?? []) as SicoobOrderIncidentLate[];
+    },
+    staleTime: 60_000,
   });
 }
