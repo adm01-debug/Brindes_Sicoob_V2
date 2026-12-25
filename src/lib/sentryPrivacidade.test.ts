@@ -268,9 +268,16 @@ describe('limparEvento e limparTrilha', () => {
 
 describe('link público e span do SDK 8', () => {
   it('a chave de acesso no caminho não sai', () => {
-    for (const rota of ['proposta', 'approve', 'public/orcamento', 'dossie', 'convite']) {
+    for (const rota of [
+      'proposta',
+      'approve',
+      'public/orcamento',
+      'dossie',
+      'convite',
+      'verificacao',
+    ]) {
       expect(mascararTexto(`https://app.exemplo.com/${rota}/AbC123segredo`)).toBe(
-        `https://app.exemplo.com/${rota}/[token]`,
+        `https://app.exemplo.com/${rota}/[codigo]`,
       );
     }
   });
@@ -281,5 +288,51 @@ describe('link público e span do SDK 8', () => {
       data: { 'http.query': '?nome=maria', url: 'https://p.supabase.co/rest/v1/x?nome=maria' },
     });
     expect(JSON.stringify(span)).not.toContain('maria');
+  });
+});
+
+describe('itens conferidos um a um', () => {
+  const sem = (saida: unknown) => expect(JSON.stringify(saida)).not.toContain('segredo');
+
+  it('registro do Postgres, arquivo do Storage, query e fragmento em texto', () => {
+    sem(mascararTexto('Failing row contains (1, segredo (filha), null).'));
+    sem(mascararTexto('Failing row contains (1, segredo cortado'));
+    sem(mascararTexto('Key (nome)=(segredo (filha)) already exists'));
+    sem(mascararTexto('https://p.supabase.co/storage/v1/object/public/docs/u1/segredo.pdf'));
+    sem(mascararTexto('POST /storage/v1/object/docs/segredo%20cpf.pdf'));
+    sem(mascararTexto('GET https://app.exemplo.com/a?segredo falhou'));
+    sem(mascararTexto('voltou para https://app.exemplo.com/#access_token=segredo'));
+  });
+
+  it('campos secretos pelo nome', () => {
+    sem(
+      mascararValor({
+        token: 'segredo',
+        Senha: 'segredo',
+        password: 1,
+        a: { fileName: 'segredo' },
+      }),
+    );
+    sem(mascararValor({ access_token: 'segredo', apiKey: 'segredo', audio_path: 'u/segredo.mp3' }));
+    expect(mascararValor({ prompt_tokens: 12 })).toEqual({ prompt_tokens: 12 });
+  });
+
+  it('objeto lançado como erro leva só código e mensagem', () => {
+    const evento = limparEvento({
+      extra: { __serialized__: { code: '23505', message: 'duplicado', details: 'segredo' } },
+    });
+    expect(evento.extra.__serialized__).toEqual({ code: '23505', message: 'duplicado' });
+  });
+
+  it('span e clique sem rótulo nem dado do usuário', () => {
+    const rotulos =
+      'a[aria-label="segredo um"] > b[title="segredo? dois"] > i[alt="segredo"][name="segredo"]';
+    sem(
+      limparSpan({
+        name: rotulos,
+        attributes: { 'lcp.element': rotulos, 'user.email': 'segredo' },
+      }),
+    );
+    sem(limparTrilha({ category: 'ui.click', message: rotulos }));
   });
 });
