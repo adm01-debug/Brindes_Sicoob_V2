@@ -1,7 +1,7 @@
 # PLA-T064 — Validar embalagem no servidor
 
 - Origem: Fase 7 — Catálogo, kits e recompra (Plano de encerramento (100 etapas))
-- Status auditoria: NAO_INICIADA | Prioridade: P2 | Esforco: M
+- Status auditoria: PRONTO | Prioridade: P2 | Esforco: M
 - Impacto no negocio: retrabalho e prejuízo quando o kit montado não fecha.
 
 ## Estado real conferido

@@ -66,7 +66,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 60 | FE-010 | P1 | PRONTO | Sidebar ignora o controle de acesso Sicoob (itens levam a 403; gestor sem o próp |
 | 61 | FE-012 | P1 | PRONTO | Admin/supervisor cai em "acesso negado" logo após o login |
 | 62 | FE-015 | P1 | PRONTO | Link compartilhado de carrinho e `/carrinhos/novo` dão 404 |
-| 63 | FE-020 | P1 | PARCIAL | Filtros exibidos e contados, mas não aplicados |
+| 63 | FE-020 | P1 | PRONTO | Filtros exibidos e contados, mas não aplicados |
 | 64 | FE-030 | P1 | PARCIAL | Selos de inteligência de mercado com dados fictícios na página do produto |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
@@ -74,7 +74,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 68 | FE-087 | P1 | PRONTO | Simulador de Preços e Tendências → Orçamento sem pré-carga |
 | 69 | FE-095 | P2 | RESOLVIDO | FE-095 — Gestão de Compras com KPIs reais e aprovação em lote funcional |
 | 70 | FE-100 | P2 | RESOLVIDO | FE-100 — Tela de Clientes com KPIs reais, filtro, ordenação e decisão sobre cadastro |
-| 71 | FE-110 | P1 | PARCIAL | Salvar kit completo grava status inválido; ciclo de vida do kit não implementado |
+| 71 | FE-110 | P1 | PRONTO | Salvar kit completo grava status inválido; ciclo de vida do kit não implementado |
 | 72 | FE-130 | P2 | RESOLVIDO | FE-130 — Assistente IA do mockup ligado à edge function expert-chat real |
 | 73 | FE-140 | P3 | RESOLVIDO | Tendências já abre com dado real por padrão; consultas reais validadas |
 | 74 | PLA-D11 | P1 | BLOQUEADA_EXTERNA | Regras de branch e rastreabilidade de commits |
