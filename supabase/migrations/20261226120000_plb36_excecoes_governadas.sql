@@ -348,6 +348,7 @@ CREATE OR REPLACE FUNCTION public.plb36_regra_afeta_excecao(p_regra text)
 RETURNS boolean
 LANGUAGE sql
 IMMUTABLE
+SET search_path = pg_catalog, public
 AS $$
   SELECT p_regra IN (
     'forbid_self_approval',
