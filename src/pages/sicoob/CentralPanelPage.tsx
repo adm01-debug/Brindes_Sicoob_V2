@@ -84,6 +84,7 @@ function MembersPanel({ centralId }: { centralId: string }) {
   const revogar = useRevokeCentralMember(centralId);
   const [email, setEmail] = useState('');
   const [escopo, setEscopo] = useState<CentralScope>('leitura');
+  const [erroEmail, setErroEmail] = useState<string | null>(null);
 
   const adicionar = async () => {
     const alvo = email.trim();
@@ -94,9 +95,10 @@ function MembersPanel({ centralId }: { centralId: string }) {
       .eq('email', alvo)
       .maybeSingle();
     if (error || !data) {
-      conceder.mutate({ userId: '', escopo });
+      setErroEmail('Nenhuma pessoa cadastrada com este e-mail.');
       return;
     }
+    setErroEmail(null);
     conceder.mutate({ userId: (data as { user_id: string }).user_id, escopo });
     setEmail('');
   };
@@ -136,6 +138,8 @@ function MembersPanel({ centralId }: { centralId: string }) {
           {conceder.isPending ? 'Concedendo…' : 'Conceder acesso'}
         </button>
       </div>
+
+      {erroEmail && <p role="alert" className="text-sm text-destructive">{erroEmail}</p>}
 
       {membros.isError && (
         <p role="alert" className="text-sm text-destructive">Não foi possível listar os acessos.</p>
