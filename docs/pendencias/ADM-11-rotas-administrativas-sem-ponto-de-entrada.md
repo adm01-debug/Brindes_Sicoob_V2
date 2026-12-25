@@ -46,3 +46,17 @@ Rotas registradas; falta um item de menu.
 A correcao depende de `src/components/layout/SidebarReorganized.tsx`, que e tocado pela PR #986 (DB-12) ainda aberta; editar agora geraria conflito com trabalho de outro fluxo.
 
 Medicao contra `origin/main` (88742ea9c) nesta data.
+
+## Revisao de 23/12/2026 — duas rotas sem porta de entrada
+
+O gate estava vermelho e a causa era real: `/admin/catalogo-cooperativa` (`src/routes/config/admin.ts:90`) e
+`/admin/lixeira` (`:46`) existiam com tela completa, mas nenhuma tela abria a outra. Corrigido:
+
+- `Catálogo por cooperativa` entrou no grupo **Estrutura SICOOB** do menu (`SidebarReorganized.tsx:364`).
+- `Lixeira` entrou no grupo **Cadastros** (`SidebarReorganized.tsx:346`) — e onde o ADR 0008 guarda o
+  soft-delete de orcamentos, com `listar_orcamentos_excluidos` / `restaurar_orcamento_excluido`
+  (`src/lib/rbac/route-matrix.ts:168`).
+
+Verificacao: `npx vitest run tests/components/layout/SidebarReorganized.admin-routes.test.ts tests/routes/app-router-parity.test.tsx`
+-> **8 testes, 8 passaram** (antes: 1 falhava com `["/admin/catalogo-cooperativa", "/admin/lixeira"]`).
+`tsc --noEmit` -> 0 erros.
