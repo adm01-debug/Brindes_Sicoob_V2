@@ -162,7 +162,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: `rg -cU ':root \.text-muted-foreground \{\n\s+color' src/index.css` não acha nada (hoje 1). No tema escuro em /orcamentos, o contraste do texto secundário é ≥ 4,5:1 no fundo, no card e no cinza de apoio.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E009 — Tirar o fundo branco fixo dos cards que ficam claros no tema escuro
 
@@ -1920,7 +1920,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E132, 
 * Aceite: `rg -c "askConfirm" src/components/quotes/QuoteSingularApprovalActions.tsx` → 2 (hoje 0); clicar em "Aprovar" abre a confirmação e "Cancelar" não grava nada.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E133 — Parar de mostrar a mensagem técnica do sistema nos avisos de erro
 
@@ -1962,7 +1962,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E132, 
 * Aceite: `rg -o 'askConfirm\(' src/pages/sicoob/orders/OrdersPage.tsx | wc -l` → 1 (hoje 0). Com 3 pedidos marcados, Aprovar abre a janela "Aprovar 3 pedidos?"; Cancelar não grava e mantém a seleção; confirmar grava uma vez.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E136 — Travar os botões de decisão do pedido enquanto a gravação corre
 
