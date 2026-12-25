@@ -3,13 +3,16 @@ import { Link, useSearchParams } from "react-router-dom";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Package, Palette, FolderOpen, Truck, Network, Plus, Lock } from "lucide-react";
+import { Package, Palette, FolderOpen, Truck, Network, Plus, Lock, Database } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
 const ProductsManager = lazyWithRetry(() =>
   import("@/components/admin/ProductsManager").then(m => ({ default: m.ProductsManager }))
+);
+const LocalProductsManager = lazyWithRetry(() =>
+  import("@/components/admin/LocalProductsManager").then(m => ({ default: m.LocalProductsManager }))
 );
 const SuppliersManager = lazyWithRetry(() =>
   import("@/components/admin/suppliers-manager").then(m => ({ default: m.SuppliersManager }))
@@ -30,7 +33,7 @@ function TabFallback() {
   );
 }
 
-const VALID_TABS = ["products", "suppliers", "personalizacao", "ramos"] as const;
+const VALID_TABS = ["products", "base-local", "suppliers", "personalizacao", "ramos"] as const;
 
 export default function AdminCadastrosPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -80,6 +83,10 @@ export default function AdminCadastrosPage() {
               <Package className="h-4 w-4" />
               Produtos
             </TabsTrigger>
+            <TabsTrigger value="base-local" className="gap-2">
+              <Database className="h-4 w-4" />
+              Base local
+            </TabsTrigger>
             <TabsTrigger value="suppliers" className="gap-2">
               <Truck className="h-4 w-4" />
               Fornecedores
@@ -97,6 +104,12 @@ export default function AdminCadastrosPage() {
           <TabsContent value="products">
             <Suspense fallback={<TabFallback />}>
               <ProductsManager />
+            </Suspense>
+          </TabsContent>
+
+          <TabsContent value="base-local">
+            <Suspense fallback={<TabFallback />}>
+              <LocalProductsManager />
             </Suspense>
           </TabsContent>
 
