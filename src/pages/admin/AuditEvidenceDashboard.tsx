@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   FileCode, Shield, CheckCircle2, Search,
-  ChevronDown, ChevronRight, Activity, Clock, ShieldAlert, AlertTriangle
+  ChevronDown, ChevronRight, Activity, Clock, ShieldAlert, AlertTriangle,
+  Wallet, KeyRound
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -306,6 +307,189 @@ function SecurityTimeline() {
   );
 }
 
+interface BudgetAuditRow {
+  pa_id: string;
+  pa_nome: string;
+  ano: number;
+  mes: number;
+  verba_total: number;
+  verba_registrada: number;
+  verba_calculada_pedidos: number;
+  discrepancia: number;
+}
+
+const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+function BudgetAuditPanel() {
+  const { data: rows = [], isLoading, error } = useQuery({
+    queryKey: ['sicoob-budget-audit'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('sicoob_budget_audit')
+        .select('pa_id, pa_nome, ano, mes, verba_total, verba_registrada, verba_calculada_pedidos, discrepancia')
+        .order('ano', { ascending: false })
+        .order('mes', { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as BudgetAuditRow[];
+    },
+  });
+
+  const divergentes = rows.filter((r) => Math.abs(r.discrepancia) > 0.01);
+  const totalDiscrepancia = divergentes.reduce((acc, r) => acc + r.discrepancia, 0);
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <StatCard label="Competências auditadas" value={rows.length} className="bg-primary/5" />
+        <StatCard label="Com divergência" value={divergentes.length} className="bg-red-50" />
+        <StatCard label="Discrepância acumulada" value={Number(totalDiscrepancia.toFixed(2))} className="bg-yellow-50" />
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Reconciliação por Posto de Atendimento</CardTitle>
+          <CardDescription>
+            Compara a verba gravada em <code>pa_budgets</code> com a soma dos pedidos Sicoob que consomem verba.
+            Diferença diferente de zero indica verba lançada à mão ou pedido fora do status esperado.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="p-0">
+          {isLoading ? (
+            <div className="p-8 text-center text-muted-foreground">Carregando verbas...</div>
+          ) : error ? (
+            <div className="p-8 text-center text-red-600">Não foi possível carregar a reconciliação de verba.</div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Posto</TableHead>
+                  <TableHead>Competência</TableHead>
+                  <TableHead className="text-right">Verba total</TableHead>
+                  <TableHead className="text-right">Verba gravada</TableHead>
+                  <TableHead className="text-right">Pedidos</TableHead>
+                  <TableHead className="text-right">Divergência</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {rows.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="p-8 text-center text-muted-foreground">
+                      Nenhuma verba registrada ainda.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  rows.map((row) => {
+                    const diverge = Math.abs(row.discrepancia) > 0.01;
+                    return (
+                      <TableRow key={`${row.pa_id}-${row.ano}-${row.mes}`} className={diverge ? 'bg-red-50/40' : undefined}>
+                        <TableCell className="font-medium">{row.pa_nome}</TableCell>
+                        <TableCell>{String(row.mes).padStart(2, '0')}/{row.ano}</TableCell>
+                        <TableCell className="text-right">{brl.format(row.verba_total)}</TableCell>
+                        <TableCell className="text-right">{brl.format(row.verba_registrada)}</TableCell>
+                        <TableCell className="text-right">{brl.format(row.verba_calculada_pedidos)}</TableCell>
+                        <TableCell className={`text-right font-semibold ${diverge ? 'text-red-600' : 'text-green-600'}`}>
+                          {brl.format(row.discrepancia)}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
+                )}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+interface FullScopeGrantRow {
+  audit_id: string;
+  granted_at: string;
+  granted_to_name: string | null;
+  granted_to_email: string | null;
+  step_up_action: string;
+  operation: string | null;
+  key_prefix: string | null;
+  key_expires_at: string | null;
+  justification: string | null;
+  ip_address: string | null;
+}
+
+function FullScopeGrantsPanel() {
+  const { data: grants = [], isLoading, error } = useQuery({
+    queryKey: ['full-scope-grants'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('v_full_scope_grants')
+        .select('audit_id, granted_at, granted_to_name, granted_to_email, step_up_action, operation, key_prefix, key_expires_at, justification, ip_address')
+        .order('granted_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return (data ?? []) as FullScopeGrantRow[];
+    },
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Concessões de escopo total (chave MCP com escopo *)</CardTitle>
+        <CardDescription>
+          Toda chave com escopo curinga exige step-up autenticado. Esta lista mostra quem recebeu, quando,
+          por quanto tempo e com qual justificativa registrada.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="p-0">
+        {isLoading ? (
+          <div className="p-8 text-center text-muted-foreground">Carregando concessões...</div>
+        ) : error ? (
+          <div className="p-8 text-center text-red-600">Não foi possível carregar as concessões de escopo total.</div>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Concedida em</TableHead>
+                <TableHead>Usuário</TableHead>
+                <TableHead>Operação</TableHead>
+                <TableHead>Chave</TableHead>
+                <TableHead>Expira em</TableHead>
+                <TableHead>Justificativa</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {grants.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="p-8 text-center text-muted-foreground">
+                    Nenhuma concessão de escopo total registrada.
+                  </TableCell>
+                </TableRow>
+              ) : (
+                grants.map((g) => (
+                  <TableRow key={g.audit_id}>
+                    <TableCell className="whitespace-nowrap">{format(new Date(g.granted_at), 'dd/MM/yyyy HH:mm', { locale: ptBR })}</TableCell>
+                    <TableCell>
+                      <div className="font-medium">{g.granted_to_name || '—'}</div>
+                      <div className="text-xs text-muted-foreground">{g.granted_to_email || '—'}</div>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">{g.operation || g.step_up_action}</TableCell>
+                    <TableCell className="font-mono text-xs">{g.key_prefix ? `${g.key_prefix}…` : '—'}</TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {g.key_expires_at ? format(new Date(g.key_expires_at), 'dd/MM/yyyy HH:mm', { locale: ptBR }) : '—'}
+                    </TableCell>
+                    <TableCell className="max-w-[280px] truncate" title={g.justification ?? undefined}>
+                      {g.justification || '—'}
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function AuditEvidenceDashboard() {
   return (
     <>
@@ -326,6 +510,12 @@ export default function AuditEvidenceDashboard() {
             <TabsTrigger value="security-timeline" className="gap-2 text-red-600 data-[state=active]:bg-red-50">
               <ShieldAlert className="h-4 w-4" /> Timeline de Segurança (RLS)
             </TabsTrigger>
+            <TabsTrigger value="budget-audit" className="gap-2">
+              <Wallet className="h-4 w-4" /> Reconciliação de Verba
+            </TabsTrigger>
+            <TabsTrigger value="full-scope" className="gap-2">
+              <KeyRound className="h-4 w-4" /> Escopo Total
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="evidencias" className="space-y-6">
@@ -334,6 +524,14 @@ export default function AuditEvidenceDashboard() {
 
           <TabsContent value="security-timeline">
             <SecurityTimeline />
+          </TabsContent>
+
+          <TabsContent value="budget-audit">
+            <BudgetAuditPanel />
+          </TabsContent>
+
+          <TabsContent value="full-scope">
+            <FullScopeGrantsPanel />
           </TabsContent>
         </Tabs>
       </div>
