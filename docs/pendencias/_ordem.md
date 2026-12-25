@@ -386,7 +386,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 380 | PLB-31 | P2 | PRONTO | PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificaçã |
 | 381 | PLB-34 | P3 | RESOLVIDO | PLB-34 — verba inventada e selo falso já foram removidos (confirmado) |
 | 382 | PLB-35 | P2 | PARCIAL | Fila de aprovações orientada à decisão e devolução para correção |
-| 383 | PLB-36 | P2 | NAO_INICIADA | Exceções governadas com validade e limites |
+| 383 | PLB-36 | P2 | PRONTO | Exceções governadas com validade e limites |
 | 384 | PLB-38 | P2 | PARCIAL | Dossiê completo e linha do tempo única do pedido |
 | 385 | PLB-39 | P2 | NAO_INICIADA | Revisão depois da aprovação e cancelamento parcial |
 | 386 | PLB-41 | P2 | NAO_INICIADA | Passagem formal do pedido ao fornecedor |
