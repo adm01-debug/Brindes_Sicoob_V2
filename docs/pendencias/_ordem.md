@@ -66,7 +66,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 60 | FE-010 | P1 | PRONTO | Sidebar ignora o controle de acesso Sicoob (itens levam a 403; gestor sem o próp |
 | 61 | FE-012 | P1 | PRONTO | Admin/supervisor cai em "acesso negado" logo após o login |
 | 62 | FE-015 | P1 | PRONTO | Link compartilhado de carrinho e `/carrinhos/novo` dão 404 |
-| 63 | FE-020 | P1 | PARCIAL | Filtros exibidos e contados, mas não aplicados |
+| 63 | FE-020 | P1 | PRONTO | Filtros exibidos e contados, mas não aplicados |
 | 64 | FE-030 | P1 | PARCIAL | Selos de inteligência de mercado com dados fictícios na página do produto |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
@@ -136,7 +136,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 130 | PLC-41 | P1 | BLOQUEADA_EXTERNA | Entrega real de notificações (e-mail e Slack) e reconciliação não homologadas |
 | 131 | PLC-47 | P1 | RESOLVIDO | Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitur |
 | 132 | PLC-64 | P1 | BLOQUEADA_EXTERNA | Homologação integral, gate de release e piloto |
-| 133 | QA-01 | P1 | PARCIAL | Gate de cobertura de 80% restrito a 9 arquivos |
+| 133 | QA-01 | P1 | RESOLVIDO | Gate de cobertura de 80% restrito a 9 arquivos |
 | 134 | QA-02 | P1 | RESOLVIDA | 9 arquivos com logica copiada convertidos para import real (PR #1200); o teste revelou que o painel de estoque abria vazio com status='all' |
 | 135 | QA-03 | P1 | RESOLVIDA | critical-tables-rls le pg_policies de verdade; sem credencial faz skip com motivo e o gate check-critical-test-skip-budget contabiliza cada skip |
 | 136 | QA-09 | P3 | RESOLVIDO | 25 de 26 testes Deno das Edge Functions nunca executam |
