@@ -47,7 +47,7 @@ jobs:
       - name: Conferir rota IPv6 ate o banco
         run: |
           set -euo pipefail
-          host="$(node -e 'console.log(new URL(process.env.DB_URL).hostname)' DB_URL="$SUPABASE_DB_URL" 2>/dev/null || true)"
+          host="$(node -e 'console.log(new URL(process.env.SUPABASE_DB_URL).hostname)' 2>/dev/null || true)"
           if [ -z "$host" ]; then echo "SUPABASE_DB_URL ausente ou invalido"; exit 1; fi
           echo "host=$host"
           if getent ahostsv4 "$host" >/dev/null 2>&1; then
