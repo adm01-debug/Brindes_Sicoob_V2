@@ -6,7 +6,9 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+PARCIAL (25/12/2026): a tela pagina os pedidos, filtra por campanha e separa confirmados, em aberto e
+cancelados/rejeitados (`src/lib/sicoob/ordersReport.ts`). Falta o recorte por categoria de produto:
+`sicoob_order_items` não tem categoria, exige mapear `product_id` pelo catálogo.
 
 ## O que falta (auditoria)
 
@@ -34,4 +36,4 @@ paginar e exportar em lote; recortes por campanha (SIC-031) e categoria; parciai
 
 ## Estado final
 
-- NAO INICIADO
+- PARCIAL: falta o recorte por categoria
