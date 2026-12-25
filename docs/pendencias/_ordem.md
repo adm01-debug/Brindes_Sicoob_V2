@@ -573,7 +573,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 567 | EDG-53 | P3 | PARCIAL | Relatório de divergência obsoleto e scripts fora do CI |
 | 568 | EDG-56 | P3 | RESOLVIDA | 31 casos reais de webhook-inbound (HMAC sobre corpo cru) e webhook-dispatcher (orçamento de 45s, truncamento) rodando verdes |
 | 569 | FE-016 | P3 | RESOLVIDO | QAPage já está roteada e não duplica mais a aprovação pública |
-| 570 | FE-032 | P3 | ORFA | Componentes de produto planejados e não ligados |
+| 570 | FE-032 | P3 | PRONTO | Componentes de produto planejados e não ligados |
 | 571 | FE-043 | P3 | RESOLVIDO | Componentes de busca deixaram de ser orfaos: ganharam a pagina /busca-avancada |
 | 572 | FE-051 | P3 | RESOLVIDO | Mini-carrinho com cupom real, checkout redirecionado para fluxo de orcamento B2B |
 | 573 | FE-062 | P3 | PRONTO | Componentes de favoritos e coleções não ligados |
@@ -597,7 +597,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 591 | FE-190 | P3 | BLOQUEADA_EXTERNA | Navegador Dropbox depende de token, só lista e não está no menu |
 | 592 | FE-192 | P3 | PRONTO | Exportação Excel da lista de clientes (guia de integração não executado) |
 | 593 | FE-193 | P3 | ORFA | Utilitários de infraestrutura planejados sem uso |
-| 594 | FE-194 | P3 | ORFA | Cadastro de ramos e segmentos de atividade sem tela |
+| 594 | FE-194 | P3 | PRONTO | Cadastro de ramos e segmentos de atividade sem tela |
 | 595 | FE-195 | P3 | PARCIAL | Bloqueio geográfico por país gravado como cidade ("provisório") |
 | 596 | PLA-D03 | P3 | BLOQUEADA_EXTERNA | `mcp-keys-revoke`: publicação e trilha atômica |
 | 597 | PLA-D06 | P3 | BLOQUEADA_EXTERNA | Módulo white-label (`companies`) |

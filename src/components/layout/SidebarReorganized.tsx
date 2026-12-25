@@ -7,6 +7,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Package,
+  Tag,
+  Trash2,
   Users,
   Filter,
   Heart,
