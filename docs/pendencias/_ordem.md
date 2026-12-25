@@ -673,7 +673,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 667 | SIC-004 | P3 | PARCIAL | Caminho hierárquico incompleto |
 | 668 | SIC-006 | P3 | ORFA | Tabelas de hierarquia duplicadas sem decisão |
 | 669 | SIC-007 | P3 | PARCIAL | Modelo duplo de tenant (organizations × cooperativas) e onboarding manual por SQ |
-| 670 | SIC-014 | P3 | NAO_INICIADA | Carteira do vendedor sem entidade |
+| 670 | SIC-014 | P3 | PRONTO | Carteira do vendedor sem entidade |
 | 671 | SIC-032 | P3 | PRONTO | Loja com identidade Sicoob só em demonstração |
 | 672 | SIC-047 | P3 | ORFA | Componentes e serviços Sicoob órfãos |
 | 673 | SIC-048 | P3 | RESOLVIDO | SIC-048 — canal realtime do Kanban de pedidos deixou de ser fixo (RESOLVIDO) |
