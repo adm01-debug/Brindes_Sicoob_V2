@@ -62,9 +62,9 @@ function CorpoDoFechamento({ rows, campaignId }: { rows: CampaignClosingRow[]; c
         <div className="space-y-1 text-sm">
           {resumoEmTexto(summary.data).map(linha => <p key={linha} className="text-muted-foreground">{linha}</p>)}
           {summary.data.pode_encerrar ? (
-            <p className="font-medium text-emerald-600">Pode encerrar: tudo distribuído e sem lote em aberto.</p>
+            <p className="font-medium text-success">Pode encerrar: tudo distribuído e sem lote em aberto.</p>
           ) : (
-            <p className="font-medium text-amber-600">{pendencia ?? 'Ainda há pendência para encerrar.'}</p>
+            <p className="font-medium text-warning-foreground dark:text-warning">{pendencia ?? 'Ainda há pendência para encerrar.'}</p>
           )}
         </div>
       )}
