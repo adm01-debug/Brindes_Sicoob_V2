@@ -684,7 +684,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 678 | SIC-115 | P3 | RESOLVIDO | Menções em comentários (pedido e orçamento) agora notificam de verdade o citado |
 | 679 | SIC-121 | P3 | PARCIAL | Painel do vendedor sem meta nem crescimento |
 | 680 | SIC-122 | P3 | BLOQUEADA_EXTERNA | Exportação ERP/SISBR |
-| 681 | SIC-123 | P3 | NAO_INICIADA | Indicadores de eficiência da jornada |
+| 681 | SIC-123 | P3 | PRONTO | Indicadores de eficiência da jornada |
 | 682 | SIC-134 | P3 | PARCIAL | Rastreio sem integração nem previsão de entrega |
 | 683 | SIC-135 | P3 | RESOLVIDO | Remessas do relatório logístico agora paginam em lotes sem truncar |
 | 684 | DB-44 | P2 | PARCIAL | Sincronização de cadastros externos: colaboradores e o log de execução sem tela |
