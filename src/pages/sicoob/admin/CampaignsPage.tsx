@@ -31,9 +31,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Plus, Pencil, Trash2, Megaphone, Link2, Unlink } from 'lucide-react';
+import { Plus, Pencil, Trash2, Megaphone, Link2, Unlink, PackageCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { askConfirm } from '@/stores/useConfirmDialogStore';
+import { CampaignClosingCard } from '@/components/sicoob/campaigns/CampaignClosingCard';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   campaignService,
@@ -332,6 +333,7 @@ function CampaignsTable({
   onEdit,
   onRemove,
   onManageQuotes,
+  onOpenClosing,
 }: {
   campaigns: SicoobCampaign[] | undefined;
   isLoading: boolean;
@@ -340,6 +342,7 @@ function CampaignsTable({
   onEdit: (row: SicoobCampaign) => void;
   onRemove: (row: SicoobCampaign) => void;
   onManageQuotes: (row: SicoobCampaign) => void;
+  onOpenClosing: (row: SicoobCampaign) => void;
 }) {
   if (isLoading) {
     return <p className="text-sm text-muted-foreground">Carregando…</p>;
@@ -391,6 +394,14 @@ function CampaignsTable({
               <ViabilidadeBadge campaign={row} />
             </TableCell>
             <TableCell className="sticky right-0 bg-card px-2 text-right">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => onOpenClosing(row)}
+                aria-label={`Ver fechamento da campanha ${row.nome}`}
+              >
+                <PackageCheck className="h-4 w-4" />
+              </Button>
               <Button variant="ghost" size="icon" onClick={() => onEdit(row)} aria-label="Editar campanha">
                 <Pencil className="h-4 w-4" />
               </Button>
@@ -783,6 +794,7 @@ export default function CampaignsPage() {
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState<CampaignFormState>(ESTADO_INICIAL);
   const [campanhaOrcamentos, setCampanhaOrcamentos] = useState<SicoobCampaign | null>(null);
+  const [campanhaFechamento, setCampanhaFechamento] = useState<SicoobCampaign | null>(null);
 
   const { data: cooperatives } = useQuery({
     queryKey: ['cooperativas_options', cooperativaDoPerfil],
@@ -904,9 +916,25 @@ export default function CampaignsPage() {
               onEdit={openEdit}
               onRemove={(row) => void handleRemove(row)}
               onManageQuotes={setCampanhaOrcamentos}
+              onOpenClosing={setCampanhaFechamento}
             />
           </CardContent>
         </Card>
+
+        {campanhaFechamento && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold">{campanhaFechamento.nome}</h2>
+              <Button variant="ghost" size="sm" onClick={() => setCampanhaFechamento(null)}>
+                Fechar extrato
+              </Button>
+            </div>
+            <CampaignClosingCard
+              campaignId={campanhaFechamento.id}
+              campaignName={campanhaFechamento.nome}
+            />
+          </div>
+        )}
       </div>
 
       <CampaignQuotesDialog
