@@ -417,6 +417,11 @@ function PublishPolicyDialog({
   );
 }
 
+function usePodeDecidirExcecao() {
+  const { rolesRaw } = useAuth();
+  return rolesRaw.some((role) => ["admin", "dev", "supervisor"].includes(role));
+}
+
 export const ApprovalPolicyTab = () => {
   const queryClient = useQueryClient();
   const [publishScope, setPublishScope] = useState<PolicyScope | null>(null);
@@ -433,8 +438,8 @@ export const ApprovalPolicyTab = () => {
   // Um unico relogio para resumo e historico: a virada da vigencia tem que
   // refletir nas duas tabelas, e uma publicacao ja vale na leitura seguinte.
   const agora = useRelogio(60_000, policies.dataUpdatedAt);
-  const { user, rolesRaw } = useAuth();
-  const podeDecidirExcecao = ["admin", "dev", "supervisor"].some((role) => rolesRaw.includes(role));
+  const { user } = useAuth();
+  const podeDecidirExcecao = usePodeDecidirExcecao();
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: [POLICIES_QUERY_KEY] });

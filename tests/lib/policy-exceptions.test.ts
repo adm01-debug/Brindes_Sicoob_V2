@@ -45,9 +45,10 @@ describe("PLB-36 excecoes governadas", () => {
   });
 
   it("impede quem solicitou de decidir a propria excecao", () => {
-    expect(podeDecidir(base, "u1", true)).toBe(false);
-    expect(podeDecidir(base, "u2", true)).toBe(true);
-    expect(podeDecidir(base, "u2", false)).toBe(false);
+    const pendente: ExcecaoPolitica = { ...base, status: "pendente" };
+    expect(podeDecidir(pendente, "u1", true)).toBe(false);
+    expect(podeDecidir(pendente, "u2", true)).toBe(true);
+    expect(podeDecidir(pendente, "u2", false)).toBe(false);
     expect(podeDecidir({ ...base, status: "aprovada" }, "u2", true)).toBe(false);
   });
 
