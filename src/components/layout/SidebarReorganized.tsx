@@ -343,9 +343,9 @@ export const navGroups: NavGroup[] = [
             href: '/admin/qualidade-catalogo',
           },
           { icon: Activity, label: 'Dívida técnica', href: '/admin/divida-tecnica' },
+          { icon: Trash2, label: 'Lixeira', href: '/admin/lixeira' },
           { icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
-          { icon: Filter, label: 'Ramos e segmentos', href: '/admin/taxonomia' },
           { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
         ],
       },
@@ -361,6 +361,7 @@ export const navGroups: NavGroup[] = [
           { icon: GitCompare, label: 'Estrutura legada', href: '/admin/estrutura-legada' },
           { icon: Users, label: 'Parceiros', href: '/admin/cooperativas' },
           { icon: SlidersHorizontal, label: 'Parâmetros operacionais', href: '/admin/parametros-cooperativa' },
+          { icon: Tag, label: 'Catálogo por cooperativa', href: '/admin/catalogo-cooperativa' },
         ],
       },
       {

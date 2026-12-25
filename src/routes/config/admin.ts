@@ -123,10 +123,6 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/PriceFreshnessSettings')),
   }),
   defineRoute({
-    path: '/admin/taxonomia',
-    component: lazyWithRetry(() => import('@/pages/admin/AdminTaxonomiaPage')),
-  }),
-  defineRoute({
     path: '/admin/limites-desconto',
     component: lazyWithRetry(() => import('@/pages/admin/SellerDiscountLimitsAdminPage')),
   }),
