@@ -444,7 +444,17 @@ type GovernanceSectionsProps = {
   closeMutation: UseMutationResult<void, Error, PolicyScope>;
 };
 
-function PoliciesCard(props: Omit<GovernanceSectionsProps, 'publishMutation' | 'publishScope' | 'setPublishScope'>) {
+function PoliciesCard({
+  policies,
+  scopes,
+  error,
+  agora,
+  scopeList,
+  policyList,
+  setPublishScope,
+  setCloseScope,
+  closeMutation,
+}: Omit<GovernanceSectionsProps, 'publishMutation' | 'publishScope' | 'setPublishScope'>) {
   return (
     <div className="space-y-4">
       <Card>
@@ -525,10 +535,15 @@ function PoliciesCard(props: Omit<GovernanceSectionsProps, 'publishMutation' | '
 }
 
 function PolicyGovernanceSections(props: GovernanceSectionsProps) {
-  const { publishScope, setPublishScope, publishMutation, policyList } = props;
+  const { publishScope, setPublishScope, publishMutation, policyList, scopeList } = props;
   return (
     <div className="space-y-4">
       <PoliciesCard {...props} />
+      <PolicyExceptionsCard
+        scopes={scopeList}
+        actorId={user?.id ?? null}
+        temAutoridade={podeDecidirExcecao}
+      />
       <PublishPolicyDialog
         scope={publishScope}
         policies={policyList}
