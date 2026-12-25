@@ -520,6 +520,7 @@ function PoliciesCard(props: Omit<GovernanceSectionsProps, 'publishMutation' | '
           )}
         </CardContent>
       </Card>
+    </div>
   );
 }
 
