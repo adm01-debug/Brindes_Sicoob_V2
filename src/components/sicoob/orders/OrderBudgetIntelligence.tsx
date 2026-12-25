@@ -188,7 +188,6 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
   orderStatus?: OrderStatus | null;
   remanejamentoHref?: string | null;
 }) {
-  const status = BUDGET_STATUS[state];
   const configuredBudget = state === "unconfigured" ? null : allocatedBudget;
   const { percentageAfterOrder, impact } = getBudgetMetrics(configuredBudget, remainingBudget, orderTotal, orderStatus);
   const allocatedLabel = configuredBudget === null ? "—" : `R$ ${configuredBudget.toLocaleString('pt-BR')}`;
