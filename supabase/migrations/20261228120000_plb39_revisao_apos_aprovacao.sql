@@ -124,3 +124,289 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION public.plb39_recalcular_total_pedido(uuid) FROM PUBLIC, anon, authenticated;
+-- Invalida tudo que foi aprovado sobre o pedido e deixa de valer com a revisao:
+-- pacote ao fornecedor (PLB-41) e pedidos de aprovacao pendentes (PLB-15).
+-- Devolve o id do handoff invalidado para gravar na revisao.
+CREATE OR REPLACE FUNCTION public.plb39_invalidar_aceites(p_order_id uuid)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+  v_handoff_id uuid;
+BEGIN
+  SELECT id INTO v_handoff_id
+    FROM public.sicoob_supplier_handoffs
+   WHERE order_id = p_order_id
+     AND status IN ('sent', 'accepted')
+   ORDER BY sequence DESC
+   LIMIT 1;
+
+  IF v_handoff_id IS NOT NULL THEN
+    -- superseded_by exige destino vivo: a propria revisao aponta para ele, entao
+    -- marcamos como superseded usando o mesmo registro reenviado em seguida pela
+    -- tela. Sem reenvio, o pacote fica 'divergent' com nota do sistema.
+    UPDATE public.sicoob_supplier_handoffs
+       SET status = 'divergent',
+           decided_by = COALESCE(decided_by, sent_by),
+           decided_at = now(),
+           decision_note = 'Invalidado por revisao aprovada do pedido (PLB-39). Novo pacote obrigatorio.',
+           updated_at = now()
+     WHERE id = v_handoff_id;
+  END IF;
+
+  UPDATE public.sicoob_approval_requests
+     SET status = 'rejected',
+         decision_note = COALESCE(decision_note, 'Reaberto por revisao aprovada do pedido (PLB-39).')
+   WHERE order_id = p_order_id
+     AND status = 'pending';
+
+  RETURN v_handoff_id;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.plb39_invalidar_aceites(uuid) FROM PUBLIC, anon, authenticated;
+
+-- Invalida a arte aprovada dos itens afetados pela revisao.
+CREATE OR REPLACE FUNCTION public.plb39_invalidar_arte(
+  p_item_id uuid,
+  p_escopo text
+)
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+  v_count integer := 0;
+  v_afetados uuid[];
+BEGIN
+  IF p_escopo = 'item_cancel' THEN
+    -- o proprio item ja foi removido; nao ha arte viva a invalidar
+    RETURN 0;
+  END IF;
+
+  IF p_escopo IN ('destination_cancel', 'destination_quantity') THEN
+    SELECT ARRAY(SELECT DISTINCT order_item_id
+                   FROM public.sicoob_order_item_destinations
+                  WHERE order_item_id = p_item_id)
+      INTO v_afetados;
+  ELSE
+    v_afetados := ARRAY[p_item_id];
+  END IF;
+
+  UPDATE public.sicoob_order_artwork_versions
+     SET status = 'revision',
+         is_latest = false
+   WHERE status = 'approved'
+     AND (
+       sicoob_order_item_id = ANY (v_afetados)
+       OR (sicoob_order_item_id IS NULL AND order_id = (
+             SELECT order_id FROM public.sicoob_order_items WHERE id = p_item_id))
+     );
+  GET DIAGNOSTICS v_count = ROW_COUNT;
+  RETURN v_count;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.plb39_invalidar_arte(uuid, text) FROM PUBLIC, anon, authenticated;
+-- Solicitacao de revisao ou cancelamento parcial. Nao altera nada ainda: apenas
+-- congela o que muda e deixa pendente de decisao de quem nao solicitou.
+CREATE OR REPLACE FUNCTION public.request_sicoob_order_change(
+  p_order_id uuid,
+  p_escopo text,
+  p_item_id uuid,
+  p_destination_id uuid DEFAULT NULL,
+  p_quantity_after integer DEFAULT NULL,
+  p_motivo text DEFAULT NULL
+)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_order public.sicoob_orders%ROWTYPE;
+  v_item public.sicoob_order_items%ROWTYPE;
+  v_dest public.sicoob_order_item_destinations%ROWTYPE;
+  v_total numeric(12,2);
+  v_after numeric(12,2);
+  v_qbefore integer;
+  v_id uuid;
+  v_antes jsonb;
+  v_depois jsonb;
+BEGIN
+  IF v_actor IS NULL THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Autenticacao obrigatoria.';
+  END IF;
+  IF p_escopo NOT IN ('item_quantity', 'item_cancel', 'destination_cancel', 'destination_quantity') THEN
+    RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Escopo de revisao invalido.';
+  END IF;
+  IF p_motivo IS NULL OR length(trim(p_motivo)) < 20 THEN
+    RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Motivo da revisao precisa de ao menos 20 caracteres.';
+  END IF;
+
+  SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido nao encontrado.';
+  END IF;
+  IF v_order.cooperative_id IS NULL
+     OR NOT public.sicoob_actor_can_manage_consolidation(v_actor, v_order.cooperative_id) THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuario sem competencia de compra nesta cooperativa.';
+  END IF;
+  IF v_order.status IN ('completed', 'cancelled', 'rejected') THEN
+    RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Pedido encerrado: revisao nao se aplica.';
+  END IF;
+
+  SELECT * INTO v_item FROM public.sicoob_order_items WHERE id = p_item_id AND order_id = p_order_id;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Item nao pertence a este pedido.';
+  END IF;
+
+  v_total := COALESCE(v_order.total_amount, 0);
+  v_antes := jsonb_build_object(
+    'quantidade', v_item.quantity,
+    'total_item', v_item.total_price,
+    'total_pedido', v_total
+  );
+
+  IF p_escopo LIKE 'destination%' THEN
+    IF p_destination_id IS NULL THEN
+      RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Destino obrigatorio neste escopo.';
+    END IF;
+    SELECT * INTO v_dest FROM public.sicoob_order_item_destinations
+     WHERE id = p_destination_id AND order_item_id = p_item_id;
+    IF NOT FOUND THEN
+      RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Destino nao pertence a este item.';
+    END IF;
+    v_qbefore := v_dest.quantity;
+    v_antes := v_antes || jsonb_build_object('destino', v_dest.destination_name, 'quantidade_destino', v_dest.quantity);
+  ELSE
+    v_qbefore := v_item.quantity;
+  END IF;
+
+  IF p_escopo IN ('item_cancel', 'destination_cancel') THEN
+    v_after := CASE WHEN p_escopo = 'item_cancel'
+                    THEN v_total - v_item.total_price
+                    ELSE v_total END;
+    v_depois := jsonb_build_object('cancelado', true);
+  ELSE
+    IF p_quantity_after IS NULL OR p_quantity_after < 0 THEN
+      RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Quantidade nova invalida.';
+    END IF;
+    IF p_escopo = 'item_quantity' THEN
+      v_after := v_total - v_item.total_price + round(v_item.unit_price * p_quantity_after, 2);
+    ELSE
+      v_after := v_total;
+    END IF;
+    v_depois := jsonb_build_object('quantidade', p_quantity_after);
+  END IF;
+  IF v_after < 0 THEN
+    v_after := 0;
+  END IF;
+
+  INSERT INTO public.sicoob_order_change_requests (
+    order_id, escopo, order_item_id, destination_id, quantity_before, quantity_after,
+    total_before, total_after, motivo, before_snapshot, after_snapshot, requested_by
+  ) VALUES (
+    p_order_id, p_escopo, p_item_id, p_destination_id, v_qbefore, p_quantity_after,
+    v_total, v_after, trim(p_motivo), v_antes, v_depois, v_actor
+  )
+  RETURNING id INTO v_id;
+
+  RETURN v_id;
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.request_sicoob_order_change(uuid, text, uuid, uuid, integer, text)
+  TO authenticated;
+-- Decisao da revisao. Aprovar aplica o ajuste, recalcula o total e invalida os
+-- aceites afetados na mesma transacao.
+CREATE OR REPLACE FUNCTION public.decide_sicoob_order_change(
+  p_change_id uuid,
+  p_aprovar boolean,
+  p_nota text DEFAULT NULL
+)
+RETURNS public.sicoob_order_change_requests
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+DECLARE
+  v_actor uuid := auth.uid();
+  v_req public.sicoob_order_change_requests%ROWTYPE;
+  v_order public.sicoob_orders%ROWTYPE;
+  v_handoff uuid;
+  v_artes integer := 0;
+  v_ret public.sicoob_order_change_requests%ROWTYPE;
+BEGIN
+  IF v_actor IS NULL THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Autenticacao obrigatoria.';
+  END IF;
+
+  SELECT * INTO v_req FROM public.sicoob_order_change_requests WHERE id = p_change_id FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Revisao nao encontrada.';
+  END IF;
+  IF v_req.status <> 'pending' THEN
+    RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Revisao ja decidida.';
+  END IF;
+  IF v_req.requested_by = v_actor THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Quem solicita a revisao nao pode decidir sobre ela.';
+  END IF;
+
+  SELECT * INTO v_order FROM public.sicoob_orders WHERE id = v_req.order_id FOR UPDATE;
+  IF v_order.cooperative_id IS NULL
+     OR NOT public.sicoob_actor_can_manage_consolidation(v_actor, v_order.cooperative_id) THEN
+    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuario sem competencia para decidir revisao neste pedido.';
+  END IF;
+
+  IF NOT COALESCE(p_aprovar, false) THEN
+    IF p_nota IS NULL OR length(trim(p_nota)) < 10 THEN
+      RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Recusa exige justificativa de ao menos 10 caracteres.';
+    END IF;
+    UPDATE public.sicoob_order_change_requests
+       SET status = 'rejected', decided_by = v_actor, decided_at = now(),
+           decision_note = trim(p_nota), updated_at = now()
+     WHERE id = p_change_id
+    RETURNING * INTO v_ret;
+    RETURN v_ret;
+  END IF;
+
+  -- 1. arte dos itens afetados deixa de valer
+  v_artes := public.plb39_invalidar_arte(v_req.order_item_id, v_req.escopo);
+
+  -- 2. pacote ao fornecedor e aprovacoes pendentes sao invalidados
+  v_handoff := public.plb39_invalidar_aceites(v_req.order_id);
+
+  -- 3. o ajuste em si e aplicado
+  PERFORM public.plb39_aplicar_revisao(v_req.escopo, v_req.order_item_id, v_req.destination_id, v_req.quantity_after);
+  PERFORM public.plb39_recalcular_total_pedido(v_req.order_id);
+
+  UPDATE public.sicoob_order_change_requests
+     SET status = 'approved',
+         decided_by = v_actor,
+         decided_at = now(),
+         decision_note = NULLIF(trim(COALESCE(p_nota, '')), ''),
+         applied_at = now(),
+         invalidated_handoff_id = v_handoff,
+         invalidated_artwork_count = v_artes,
+         updated_at = now()
+   WHERE id = p_change_id
+  RETURNING * INTO v_ret;
+
+  INSERT INTO public.sicoob_order_history (order_id, user_id, previous_status, new_status, comment)
+  VALUES (
+    v_req.order_id, v_actor, v_order.status, v_order.status,
+    format('Revisao %s aplicada: %s (%s). Aceites invalidados: handoff=%s, artes=%s.',
+           v_req.escopo, v_req.quantity_before, COALESCE(v_req.quantity_after::text, 'cancelado'),
+           COALESCE(v_handoff::text, 'nenhum'), v_artes)
+  );
+
+  RETURN v_ret;
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.decide_sicoob_order_change(uuid, boolean, text) TO authenticated;
