@@ -446,7 +446,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 440 | QA-41 | P2 | PRONTO | Lint SQL de migrations e runbook de migrations |
 | 441 | QA-43 | P2 | PRONTO | Falhas de CI e rotinas agendadas sem notificação nem issue |
 | 442 | QA-49 | P2 | PRONTO | Gates de qualidade prontos que nunca rodam contra o código real |
-| 443 | QA-54 | P2 | ORFA | Runner self-hosted abandonado, mas ainda registrado no repositório |
+| 443 | QA-54 | P2 | PRONTO | Runner self-hosted abandonado, mas ainda registrado no repositório |
 | 444 | QA-58 | P2 | PRONTO | Ruleset com bypass do Lovable e configurações do repositório pendentes |
 | 445 | QA-63 | P2 | PRONTO | Gates de observabilidade documentados que não existem ou não rodam |
 | 446 | QA-64 | P2 | PRONTO | Alertas operacionais de banco e deploy (Etapa 48) |
@@ -659,12 +659,12 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 653 | QA-30 | P3 | PARCIAL | Manifest PWA incompleto |
 | 654 | QA-37 | P3 | PARCIAL | Gitleaks: checklist de rotação e evidência em aberto |
 | 655 | QA-42 | P3 | PARCIAL | Higiene do `deploy-sicoob-functions.yml` |
-| 656 | QA-45 | P3 | ORFA | Templates e CODEOWNERS com referências quebradas |
+| 656 | QA-45 | P3 | PRONTO | Templates e CODEOWNERS com referências quebradas |
 | 657 | QA-46 | P3 | PARCIAL | PRs substituídos ainda abertos (#94, #97) |
 | 658 | QA-47 | P3 | PRONTO | Documentação de CI e runbook "CI vermelha" desatualizados ou inexistentes |
-| 659 | QA-48 | P3 | ORFA | Scripts npm quebrados ou ilusórios |
+| 659 | QA-48 | P3 | PRONTO | Scripts npm quebrados ou ilusórios |
 | 660 | QA-50 | P3 | PARCIAL | Hooks Husky contraditos pela regra `--no-verify` |
-| 661 | QA-52 | P3 | ORFA | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
+| 661 | QA-52 | P3 | PRONTO | Cerca de 20 scripts utilitários órfãos e o diretório `docs/historico/scripts-revisao/` históric |
 | 662 | QA-53 | P3 | PRONTO | Infraestrutura como código (Terraform) não aplicável |
 | 663 | QA-55 | P3 | PARCIAL | `braces` vendorizado como mitigação temporária, sem critério de saída |
 | 664 | QA-59 | P3 | PARCIAL | Branch Protection Sentinel só audita depois do fato |
