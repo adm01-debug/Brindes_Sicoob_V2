@@ -561,7 +561,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 555 | EDG-04 | P3 | RESOLVIDO | EDG-04 — generate-mockup-nanobanana já marcada runtime: source-only no manifesto |
 | 556 | EDG-08 | P3 | RESOLVIDO | EDG-08 — endpoints 410 despublicados em 01/12; página morta já removida |
 | 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
-| 558 | EDG-14 | P3 | ORFA | Segredos cadastráveis na UI que nenhuma função usa |
+| 558 | EDG-14 | P3 | PRONTO | Segredos cadastráveis na UI que nenhuma função usa |
 | 559 | EDG-26 | P3 | RESOLVIDA | var102 deu cron real as duas; cleanup-notifications estava fora da allowlist e em source-only, entao o cron batia em 404 toda semana. Publicadas + guarda 4c no gate |
 | 560 | EDG-31 | P3 | PRONTO | Seeds e diagnóstico de QA sem caminho de uso |
 | 561 | EDG-37 | P3 | PRONTO | Utilitários órfãos publicados |
