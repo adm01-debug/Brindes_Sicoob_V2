@@ -61,6 +61,10 @@ Deno.serve(async (req: Request) => {
     resendKey: Deno.env.get("RESEND_API_KEY"),
     zappUrl: Deno.env.get("ZAPP_MENSAGENS_URL"),
     zappSecret: Deno.env.get("ZAPP_MENSAGENS_SECRET"),
+    // EDG-23: SMS pela Twilio; sem as tres variaveis o canal fica desligado.
+    twilioAccountSid: Deno.env.get("TWILIO_ACCOUNT_SID"),
+    twilioAuthToken: Deno.env.get("TWILIO_AUTH_TOKEN"),
+    twilioFrom: Deno.env.get("TWILIO_SMS_FROM"),
     canalAtivo: (canal) => canalAtivo(supabase as unknown as ClienteCanais, canal),
     buscarVencidas: async (limite) => {
       const { data, error } = await supabase
@@ -87,7 +91,7 @@ Deno.serve(async (req: Request) => {
     buscarPreferencias: async (userId) => {
       const { data } = await supabase
         .from("notification_preferences")
-        .select("email_enabled, push_enabled, whatsapp_enabled, dnd_enabled, dnd_start, dnd_end, digest_enabled, digest_frequency")
+        .select("email_enabled, push_enabled, whatsapp_enabled, sms_enabled, phone_number, dnd_enabled, dnd_start, dnd_end, digest_enabled, digest_frequency")
         .eq("user_id", userId)
         .maybeSingle();
       return (data ?? null) as NotificationPreferences | null;
@@ -104,6 +108,22 @@ Deno.serve(async (req: Request) => {
         .maybeSingle();
       const telefone = (data as { phone?: string | null } | null)?.phone ?? undefined;
       return telefone?.trim() || undefined;
+    },
+    buscarTelefoneSms: async (userId) => {
+      // O numero escolhido pelo proprio colaborador vence o telefone do perfil.
+      const { data: prefs } = await supabase
+        .from("notification_preferences")
+        .select("phone_number")
+        .eq("user_id", userId)
+        .maybeSingle();
+      const escolhido = (prefs as { phone_number?: string | null } | null)?.phone_number;
+      if (escolhido?.trim()) return escolhido.trim();
+      const { data: perfil } = await supabase
+        .from("profiles")
+        .select("phone")
+        .eq("user_id", userId)
+        .maybeSingle();
+      return (perfil as { phone?: string | null } | null)?.phone?.trim() || undefined;
     },
     inserirNoApp: async (userId, notificacao) => {
       await supabase.from("workspace_notifications").insert({
