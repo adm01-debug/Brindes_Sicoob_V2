@@ -73,6 +73,56 @@ function ehUrlValida(valor: string): boolean {
 }
 
 /**
+ * Valida um valor do catalogo. Devolve o valor normalizado ou o motivo da recusa.
+ * Separado para que `validarComplemento` fique so com o laco e as regras gerais.
+ */
+function validarCampoDoCatalogo(
+  campo: CampoDoComplemento,
+  valor: unknown,
+): { ok: true; valor: string | number } | { ok: false; problema: string } {
+  if (valor === null || valor === '') return { ok: false, problema: '' };
+
+  if (campo.tipo === 'numero') {
+    const n = typeof valor === 'number' ? valor : Number(valor);
+    if (!Number.isFinite(n)) {
+      return { ok: false, problema: `"${campo.rotulo}" precisa ser numérico.` };
+    }
+    return { ok: true, valor: n };
+  }
+
+  if (typeof valor !== 'string') {
+    return { ok: false, problema: `"${campo.rotulo}" precisa ser texto.` };
+  }
+
+  const texto = valor.trim();
+  if (texto === '') return { ok: false, problema: '' };
+
+  if (campo.tipo === 'data' && !ehDataValida(texto)) {
+    return { ok: false, problema: `"${campo.rotulo}" precisa estar no formato AAAA-MM-DD.` };
+  }
+  if (campo.tipo === 'url' && !ehUrlValida(texto)) {
+    return { ok: false, problema: `"${campo.rotulo}" precisa ser um endereço http(s).` };
+  }
+
+  return { ok: true, valor: texto };
+}
+
+/** Chave fora do catalogo: a automacao pode evoluir antes desta tela. */
+function validarCampoDesconhecido(
+  chave: string,
+  valor: unknown,
+): { ok: true; valor: string | number } | { ok: false; problema: string } {
+  if (valor === null || valor === '') return { ok: false, problema: '' };
+  if (typeof valor === 'number') return { ok: true, valor };
+  if (typeof valor !== 'string') {
+    return { ok: false, problema: `"${chave}" precisa ser texto.` };
+  }
+  const texto = valor.trim();
+  if (texto === '') return { ok: false, problema: '' };
+  return { ok: true, valor: texto };
+}
+
+/**
  * Valida o JSON que a automacao devolveu.
  *
  * Regras: precisa ser objeto; campo protegido (valor/status/id) e recusado com
@@ -80,17 +130,21 @@ function ehUrlValida(valor: string): boolean {
  * pode evoluir antes desta tela), mas chave conhecida tem o tipo conferido.
  */
 export function validarComplemento(bruto: unknown): ResultadoDaValidacao {
-  const problemas: string[] = [];
-  const aceitos: Record<string, string | number> = {};
-
-  if (bruto === null || typeof bruto !== "object" || Array.isArray(bruto)) {
-    return { ok: false, problemas: ["O complemento precisa ser um objeto JSON."], aceitos };
+  if (bruto === null || typeof bruto !== 'object' || Array.isArray(bruto)) {
+    return {
+      ok: false,
+      problemas: ['O complemento precisa ser um objeto JSON.'],
+      aceitos: {},
+    };
   }
 
   const entradas = Object.entries(bruto as Record<string, unknown>);
   if (entradas.length === 0) {
-    return { ok: false, problemas: ["O complemento está vazio: nada a registrar."], aceitos };
+    return { ok: false, problemas: ['O complemento está vazio: nada a registrar.'], aceitos: {} };
   }
+
+  const problemas: string[] = [];
+  const aceitos: Record<string, string | number> = {};
 
   for (const [chave, valor] of entradas) {
     if (CHAVES_PROTEGIDAS.has(chave)) {
@@ -100,41 +154,23 @@ export function validarComplemento(bruto: unknown): ResultadoDaValidacao {
       continue;
     }
 
-    if (valor === null || valor === "") continue;
+    const campo = CAMPOS_DO_COMPLEMENTO.find((c) => c.chave === chave);
+    const resultado = campo
+      ? validarCampoDoCatalogo(campo, valor)
+      : validarCampoDesconhecido(chave, valor);
 
-    const catalogo = CAMPOS_DO_COMPLEMENTO.find((c) => c.chave === chave);
-
-    if (catalogo?.tipo === "numero") {
-      const n = typeof valor === "number" ? valor : Number(valor);
-      if (!Number.isFinite(n)) {
-        problemas.push(`"${catalogo.rotulo}" precisa ser numérico.`);
-        continue;
-      }
-      aceitos[chave] = n;
+    if (!resultado.ok) {
+      if (resultado.problema !== '') problemas.push(resultado.problema);
       continue;
     }
-
-    if (typeof valor !== "string") {
-      problemas.push(`"${chave}" precisa ser texto.`);
-      continue;
-    }
-
-    const texto = valor.trim();
-    if (texto === "") continue;
-
-    if (catalogo?.tipo === "data" && !ehDataValida(texto)) {
-      problemas.push(`"${catalogo.rotulo}" precisa estar no formato AAAA-MM-DD.`);
-      continue;
-    }
-    if (catalogo?.tipo === "url" && !ehUrlValida(texto)) {
-      problemas.push(`"${catalogo.rotulo}" precisa ser um endereço http(s).`);
-      continue;
-    }
-
-    aceitos[chave] = texto;
+    aceitos[chave] = resultado.valor;
   }
 
-  return { ok: problemas.length === 0 && Object.keys(aceitos).length > 0, problemas, aceitos };
+  return {
+    ok: problemas.length === 0 && Object.keys(aceitos).length > 0,
+    problemas,
+    aceitos,
+  };
 }
 
 /** Leitura do complemento gravado, na ordem do catalogo, sem campo desconhecido. */
