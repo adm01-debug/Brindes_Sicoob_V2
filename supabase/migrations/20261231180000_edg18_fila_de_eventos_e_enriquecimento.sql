@@ -464,7 +464,7 @@ BEGIN
     body := jsonb_build_object('limit', 50),
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
-      'x-internal-secret', v_segredo
+      'x-sicoob-internal-secret', v_segredo
     ),
     timeout_milliseconds := 10000
   ) INTO v_job_id;
@@ -476,16 +476,13 @@ $function$;
 REVOKE ALL ON FUNCTION public.dispatch_outbound_event_worker() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.dispatch_outbound_event_worker() TO postgres, service_role;
 
-DO $$
+DO $block$
 BEGIN
-  PERFORM cron.unschedule('outbound-event-worker')
-  WHERE EXISTS (
-    SELECT 1 FROM cron.job WHERE jobname = 'outbound-event-worker'
-  );
-EXCEPTION WHEN OTHERS THEN
-  NULL;
+  PERFORM cron.unschedule(jobid)
+  FROM cron.job
+  WHERE jobname = 'outbound-event-worker';
 END;
-$$;
+$block$;
 
 SELECT cron.schedule(
   'outbound-event-worker',
