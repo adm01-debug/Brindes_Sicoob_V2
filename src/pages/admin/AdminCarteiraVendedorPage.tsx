@@ -110,7 +110,7 @@ function FormularioVinculo({ cooperativaId }: { cooperativaId: string }) {
   const [paId, setPaId] = useState('');
   const { data: postos = [] } = usePostos(cooperativaId);
   const { data: vendedores = [] } = useVendedoresDaCooperativa(cooperativaId);
-  const atribuir = useAtribuirCarteira(cooperativaId);
+  const atribuir = useAtribuirCarteira();
 
   const submeter = async () => {
     if (!vendedorId || !paId) {
@@ -176,7 +176,7 @@ function FormularioVinculo({ cooperativaId }: { cooperativaId: string }) {
 }
 
 function ListaCarteira({ cooperativaId, vinculos }: { cooperativaId: string; vinculos: VinculoCarteira[] }) {
-  const remover = useRemoverCarteira(cooperativaId);
+  const remover = useRemoverCarteira();
   const porVendedor = useMemo(() => {
     const mapa = new Map<string, { nome: string; postos: VinculoCarteira[] }>();
     for (const vinculo of vinculos) {

@@ -5,6 +5,17 @@ function assertQuery(error: { message?: string } | null, label: string): void {
   if (error) throw new Error(`Não foi possível carregar ${label}: ${error.message || 'erro de consulta'}`);
 }
 
+/** SIC-014: união dos PAs dos pedidos próprios com os PAs da carteira formal. */
+function contarPasDaCarteira(
+  pedidos: Array<{ pa_id: string | null }> | null,
+  vinculos: Array<{ pa_id: string | null }> | null,
+): number {
+  const ids = [...(pedidos || []), ...(vinculos || [])]
+    .map((linha) => linha.pa_id)
+    .filter((paId): paId is string => Boolean(paId));
+  return new Set(ids).size;
+}
+
 export const sicoobStatsService = {
   async getPaDashboardStats(paId: string) {
     const now = new Date();
@@ -75,11 +86,10 @@ export const sicoobStatsService = {
     }
 
     return {
-      // SIC-014: PAs da carteira formal entram junto com os PAs dos pedidos próprios.
-      totalClients: new Set([
-        ...(portfolioResult.data || []).map(order => order.pa_id),
-        ...((carteiraResult.data || []) as unknown as Array<{ pa_id: string | null }>).map(vinculo => vinculo.pa_id),
-      ].filter(Boolean)).size,
+      totalClients: contarPasDaCarteira(
+        portfolioResult.data as Array<{ pa_id: string | null }> | null,
+        carteiraResult.data as unknown as Array<{ pa_id: string | null }> | null,
+      ),
       activeOrders: activeResult.count || 0,
       monthlySales,
       salesGoal: null as number | null,

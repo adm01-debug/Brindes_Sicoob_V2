@@ -53,7 +53,7 @@ export function useMinhaCarteira() {
   });
 }
 
-export function useAtribuirCarteira(cooperativaId: string | null) {
+export function useAtribuirCarteira() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: { vendedorId: string; paId: string }) => {
@@ -69,7 +69,7 @@ export function useAtribuirCarteira(cooperativaId: string | null) {
   });
 }
 
-export function useRemoverCarteira(cooperativaId: string | null) {
+export function useRemoverCarteira() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (input: { vendedorId: string; paId: string }) => {
