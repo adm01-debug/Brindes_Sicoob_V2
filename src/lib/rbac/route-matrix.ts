@@ -172,6 +172,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/recomendacoes-ramo", label: "Recomendações por ramo", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Curadoria do BI por setor; ADM-39. Leitura em industry_recommendations (RLS de escrita por is_supervisor_or_above)." },
   { path: "/admin/cms", label: "CMS", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/verbas", label: "Verbas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
+  { path: "/admin/remanejamento-verba", label: "Remanejamento de verba", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "SIC-027: move saldo livre entre PAs da mesma cooperativa pela RPC remanejar_verba_pa (trilha em sis027_remanejamentos)." },
   { path: "/admin/sicoob", label: "Gestão SICOOB", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/sicoob/notificacoes", label: "Notificações Sicoob", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_supervisor_or_above", category: "admin", notes: "Operação e reconciliação da outbox de aprovações." },
   { path: "/admin/notificacoes", label: "Hub de notificações", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Canais de entrega (notification_channels) e modelos de texto (notification_templates); leitura e escrita só is_admin()." },
