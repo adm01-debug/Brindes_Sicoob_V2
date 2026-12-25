@@ -125,6 +125,23 @@ function PreviewSummary({ preview }: { preview: DistributionPreview }) {
   );
 }
 
+/**
+ * Compara a previa exibida com a reavaliacao. Se o veredito de alguma linha
+ * mudou, a pessoa esta vendo algo que nao vai acontecer.
+ */
+function linhasDivergentes(anterior: DistributionPreview, atual: DistributionPreview): string[] {
+  const porLinha = new Map(atual.rows.map(row => [row.line, row]));
+  const divergentes: string[] = [];
+  for (const linha of anterior.rows) {
+    const nova = porLinha.get(linha.line);
+    if (!nova) continue;
+    if (nova.status !== linha.status || nova.quantity !== linha.quantity || nova.pa_codigo !== linha.pa_codigo) {
+      divergentes.push(`Linha ${linha.line}: ${nova.problemas[0] ?? 'mudou o saldo do item'}.`);
+    }
+  }
+  return divergentes;
+}
+
 function usePreviewImport(items: Props['items'], pas: Props['pas'], balance: Props['balance'], onApply: Props['onApply']) {
   const [csvText, setCsvText] = useState('');
   const [preview, setPreview] = useState<DistributionPreview | null>(null);
@@ -139,7 +156,23 @@ function usePreviewImport(items: Props['items'], pas: Props['pas'], balance: Pro
 
   const aplicar = () => {
     if (!preview || preview.okCount === 0 || preview.temExcesso) return;
-    onApply(preview);
+    // Reavalia com o relogio de agora: a previa pode ter sido feita ontem e a
+    // data necessaria ter vencido enquanto a tela estava aberta.
+    const revalidado = previewDistributionImport({
+      parsed: parseDistributionCsv(csvText, items),
+      pas,
+      balance,
+      agora: new Date(),
+    });
+    const divergentes = linhasDivergentes(preview, revalidado);
+    if (revalidado.okCount === 0 || revalidado.temExcesso || divergentes.length > 0) {
+      setPreview(revalidado);
+      toast.error('A prévia ficou desatualizada. Confira as linhas novamente antes de importar.', {
+        description: divergentes[0],
+      });
+      return;
+    }
+    onApply(revalidado);
     setCsvText('');
     setPreview(null);
   };
@@ -226,6 +259,12 @@ export function DistributionImportPanel({ items, pas, balance, onApply, disabled
         onAnalisar={analisar}
         onAplicar={aplicar}
       />
+      {preview && preview.okCount > 0 && (
+        <p className="text-xs text-muted-foreground">
+          Atenção: a importação substitui a distribuição atual deste pedido. Os destinos
+          existentes que não estiverem na planilha serão removidos.
+        </p>
+      )}
       {preview && <PreviewSummary preview={preview} />}
       {preview && preview.rows.length > 0 && <PreviewTable preview={preview} />}
     </div>
