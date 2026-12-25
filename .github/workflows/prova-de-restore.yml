@@ -40,6 +40,31 @@ jobs:
       - name: Conferir espaço em disco antes do dump
         run: df -h /
 
+      # O host direto do Supabase publica somente AAAA: sem rota IPv6 no runner
+      # o psql morre em "Network unreachable" e a prova falha por infraestrutura,
+      # nao por backup ruim. GitHub-hosted runners tem IPv6; um runner self-hosted
+      # ou rede sem IPv6 precisa disto visivel no log.
+      - name: Conferir rota IPv6 ate o banco
+        run: |
+          set -euo pipefail
+          host="$(node -e 'console.log(new URL(process.env.SUPABASE_DB_URL).hostname)' 2>/dev/null || true)"
+          if [ -z "$host" ]; then echo "SUPABASE_DB_URL ausente ou invalido"; exit 1; fi
+          echo "host=$host"
+          if getent ahostsv4 "$host" >/dev/null 2>&1; then
+            echo "host tem registro A (IPv4): prova usa IPv4"
+          elif getent ahostsv6 "$host" >/dev/null 2>&1; then
+            echo "host so tem AAAA (IPv6-only): a rota IPv6 deste runner e obrigatoria"
+            if ! ip -6 route get "$(getent ahostsv6 "$host" | awk 'NR==1{print $1}')" >/dev/null 2>&1; then
+              echo "::error::sem rota IPv6 para $host — prova de restore nao pode rodar neste runner"
+              exit 1
+            fi
+          else
+            echo "::error::DNS nao resolve $host"
+            exit 1
+          fi
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+
       - name: Dump com hash e restore em Postgres descartavel
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
