@@ -1920,7 +1920,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E132, 
 * Aceite: `rg -c "askConfirm" src/components/quotes/QuoteSingularApprovalActions.tsx` → 2 (hoje 0); clicar em "Aprovar" abre a confirmação e "Cancelar" não grava nada.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E133 — Parar de mostrar a mensagem técnica do sistema nos avisos de erro
 
@@ -1962,7 +1962,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E132, 
 * Aceite: `rg -o 'askConfirm\(' src/pages/sicoob/orders/OrdersPage.tsx | wc -l` → 1 (hoje 0). Com 3 pedidos marcados, Aprovar abre a janela "Aprovar 3 pedidos?"; Cancelar não grava e mantém a seleção; confirmar grava uma vez.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E136 — Travar os botões de decisão do pedido enquanto a gravação corre
 
