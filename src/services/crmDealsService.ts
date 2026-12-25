@@ -33,6 +33,10 @@ export interface CrmDeal {
   seller_email: string | null;
   seller_color: string | null;
   products: Array<{ product_name?: string | null; quantity?: number | null }>;
+  /** EDG-13: origem externa do negócio (ex.: `bitrix`), nula quando nasceu aqui. */
+  source_system?: string | null;
+  external_id?: string | null;
+  last_event_at?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -48,7 +52,7 @@ export interface CrmDealUpsert {
 }
 
 const SELECTED_COLUMNS =
-  'id, quote_id, title, company_name, value, currency, stage, close_date, comments, seller_email, seller_color, products, created_at, updated_at';
+  'id, quote_id, title, company_name, value, currency, stage, close_date, comments, seller_email, seller_color, products, source_system, external_id, last_event_at, created_at, updated_at';
 
 /** Tamanho de cada página lida do PostgREST (o teto do próprio Supabase é 1.000 linhas por resposta). */
 export const CRM_DEALS_PAGE_SIZE = 500;
@@ -98,4 +102,40 @@ export async function updateCrmDeal(id: string, payload: CrmDealUpsert): Promise
 export async function deleteCrmDeal(id: string): Promise<void> {
   const { error } = await supabase.from('crm_deals').delete().eq('id', id);
   if (error) throw new Error(error.message);
+}
+/** EDG-13: evento externo que formou ou alterou um negócio do CRM nativo. */
+export interface CrmDealEvent {
+  id: string;
+  deal_id: string;
+  source_system: string;
+  event_type: string;
+  external_id: string | null;
+  action: 'criou' | 'atualizou' | 'sem_mudanca';
+  inbound_event_id: string | null;
+  created_at: string;
+}
+
+export const CRM_DEAL_EVENTS_PAGE_SIZE = 100;
+
+/**
+ * Histórico de eventos externos de um negócio, do mais recente para o mais antigo.
+ * Serve para o operador ver de onde o negócio veio e o que mudou fora do sistema.
+ */
+export async function listCrmDealEvents(dealId: string, limit = CRM_DEAL_EVENTS_PAGE_SIZE): Promise<CrmDealEvent[]> {
+  const { data, error } = await supabase
+    .from('crm_deal_events' as never)
+    .select('id, deal_id, source_system, event_type, external_id, action, inbound_event_id, created_at')
+    .eq('deal_id', dealId)
+    .order('created_at', { ascending: false })
+    .limit(Math.min(Math.max(1, limit), CRM_DEAL_EVENTS_PAGE_SIZE));
+  if (error) throw new Error(error.message);
+  return (data ?? []) as unknown as CrmDealEvent[];
+}
+
+/** Ação do evento em texto legível para a interface. */
+export function crmDealEventActionLabel(action: string): string {
+  if (action === 'criou') return 'Criou o negócio';
+  if (action === 'atualizou') return 'Atualizou o negócio';
+  if (action === 'sem_mudanca') return 'Sem mudança';
+  return action;
 }
