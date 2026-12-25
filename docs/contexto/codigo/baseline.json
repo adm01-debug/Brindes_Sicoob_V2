@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a2432e87edeb3a42643e6619aada0f0505e8a8ea",
+  "commit": "0a73154d5c37e7808df57d5f1256253af58b5d7b",
   "branch": "main",
-  "data_commit": "2026-12-25T06:50:26Z",
+  "data_commit": "2026-12-25T08:14:21Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a73154",
+    "data": "2026-12-25",
+    "assunto": "docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)"
+   },
    {
     "sha": "a2432e8",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "31bd666",
     "data": "2026-12-23",
     "assunto": "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)"
-   },
-   {
-    "sha": "dce63e0",
-    "data": "2026-12-23",
-    "assunto": "docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)"
    }
   ],
-  "arquivos_mudados_7d": 536,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -156,12 +156,12 @@
     "mudancas": 107
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 104
-   },
-   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 99
+   },
+   {
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 98
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -246,12 +246,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 8
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 7
    },
    {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
@@ -263,10 +263,6 @@
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
     "mudancas": 6
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/ROUTES.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6168,
+  "arquivos_total": 6174,
   "arquivos_codigo": 3794,
   "linhas_codigo": 584407,
   "rotas": 171,
@@ -331,7 +331,7 @@
   "testes": 1352,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1035
+  "docs_md": 1041
  },
  "por_pasta": {
   "docs/execucao": {

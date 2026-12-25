@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a2432e87edeb3a42643e6619aada0f0505e8a8ea` (2026-12-25T06:50:26Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a73154d5c37e7808df57d5f1256253af58b5d7b` (2026-12-25T08:14:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3504), Markdown (1035), SQL (869), JSON (301), JavaScript (205), Python (88), YAML (30), CSS (7)
+- linguagens: TypeScript (3504), Markdown (1041), SQL (869), JSON (301), JavaScript (205), Python (88), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6168 |
+| arquivos_total | 6174 |
 | arquivos_codigo | 3794 |
 | linhas_codigo | 584407 |
 | rotas | 171 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1352 |
 | workflows | 23 |
 | scripts | 136 |
-| docs_md | 1035 |
+| docs_md | 1041 |
 
 ## Onde ficam as coisas
 - telas: src/pages (148)
@@ -539,13 +539,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44551 nós · 75558 arestas · 3086 comunidades · grafo do commit `a2432e87`
+- 44551 nós · 75558 arestas · 3086 comunidades · grafo do commit `0a73154d`
 - comunidades maiores: ref_lib (836), ref_integrations (606), ref_components (537), schema-baseline.sql (496), lucide-react (357), structured-logger.ts (330), ref_node_fs (315), react (284), ref_pages (257), ref_contexts (219), react-router-dom (217), framer-motion (211)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (52)
 - scripts/db/apply-sicoob-migrations.mjs (32)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (14)
@@ -557,8 +557,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/RECUPERACAO/README.md (10)
 - package-lock.json (9)
 - .github/workflows/ci.yml (8)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (8)
 - src/components/layout/SidebarReorganized.tsx (8)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (7)
 - src/pages/QuoteBuilderPage.tsx (7)
 
 ## Workflows
@@ -788,10 +788,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (164 linhas)
-- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/adr (11), docs/pesquisa (11), docs/audits (10), docs/agentes (7), docs/RUNBOOKS (6), docs/qa (6), docs/auditoria-design (4), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/audits (16), docs/adr (11), docs/pesquisa (11), docs/agentes (7), docs/RUNBOOKS (6), docs/qa (6), docs/auditoria-design (4), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `0a73154` docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)
 - 2026-12-25 `a2432e8` fix(design): restaurar contraste do texto secundário no tema escuro (#1251)
 - 2026-12-25 `e0f26bc` fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)
 - 2026-12-25 `f3e66c1` chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)
@@ -806,7 +807,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `ed8bc4f` feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)
 - 2026-12-23 `03f29a2` fix(sicoob): recompra herda arte aprovada so se a especificacao nao mudou (#1196)
 - 2026-12-23 `2a57d32` fix(test): telemetria deixa de falhar na virada do bucket (#1217)
-- 2026-12-23 `3254c27` chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

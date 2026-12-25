@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a2432e87edeb3a42643e6619aada0f0505e8a8ea",
+  "sha": "0a73154d5c37e7808df57d5f1256253af58b5d7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-25 07:00 UTC",
-  "files_total": 6171,
+  "generated_at": "2026-12-25 08:19 UTC",
+  "files_total": 6177,
   "code_files": 4611,
   "code_lines": 668828
  },
@@ -311233,10 +311233,25 @@
   }
  },
  "git": {
-  "sha": "a2432e87edeb3a42643e6619aada0f0505e8a8ea",
+  "sha": "0a73154d5c37e7808df57d5f1256253af58b5d7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0a73154",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)",
+    "files": [
+     "docs/audits/AUDITORIA_10_10_2026-11-28.md",
+     "docs/audits/auditoria-10-10-2026-12-25/anexo-a-seguranca-e-acesso.md",
+     "docs/audits/auditoria-10-10-2026-12-25/anexo-b-codigo.md",
+     "docs/audits/auditoria-10-10-2026-12-25/anexo-c-entrega-e-operacao.md",
+     "docs/audits/auditoria-10-10-2026-12-25/anexo-d-banco-e-integridade.md",
+     "docs/audits/auditoria-10-10-2026-12-25/anexo-e-negocio-e-monitoramento.md",
+     "docs/audits/auditoria-10-10-2026-12-25/anexo-f-matriz-edge-functions.md"
+    ]
+   },
    {
     "sha": "a2432e8",
     "date": "2026-12-25",
@@ -311671,18 +311686,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "56c1071",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(qa02): telemetria deixa de ter cópias e passa a importar o código real (#1204)",
-    "files": [
-     "src/components/admin/telemetry/TelemetryCharts.tsx",
-     "src/pages/admin/telemetry/timeHelpers.ts",
-     "src/pages/admin/telemetry/useTelemetryData.ts",
-     "tests/lib/telemetry-logic.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -311735,35 +311738,35 @@
     2
    ],
    [
-    "tests/lib/telemetry-logic.test.ts",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     2
    ],
    [
-    "src/index.css",
+    "docs/audits/AUDITORIA_10_10_2026-11-28.md",
     1
    ],
    [
-    "src/pages/sicoob/orders/OrdersPage.tsx",
+    "docs/audits/auditoria-10-10-2026-12-25/anexo-a-seguranca-e-acesso.md",
     1
    ],
    [
-    "src/components/admin/ProductPersonalizationManager.tsx",
+    "docs/audits/auditoria-10-10-2026-12-25/anexo-b-codigo.md",
     1
    ],
    [
-    "src/components/admin/personalization/GroupInheritance.tsx",
+    "docs/audits/auditoria-10-10-2026-12-25/anexo-c-entrega-e-operacao.md",
     1
    ],
    [
-    "src/components/admin/personalization/ProductSelector.tsx",
+    "docs/audits/auditoria-10-10-2026-12-25/anexo-d-banco-e-integridade.md",
     1
    ],
    [
-    "src/components/admin/personalization/usePersonalizationData.ts",
+    "docs/audits/auditoria-10-10-2026-12-25/anexo-e-negocio-e-monitoramento.md",
+    1
+   ],
+   [
+    "docs/audits/auditoria-10-10-2026-12-25/anexo-f-matriz-edge-functions.md",
     1
    ]
   ]
