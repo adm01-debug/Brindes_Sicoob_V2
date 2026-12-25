@@ -154,3 +154,132 @@ export function resumir(bucket: string, objetos: StorageObject[], decisoes: Deci
 export function deveExecutar(argv: string[]): boolean {
   return argv.includes('--executar');
 }
+
+/**
+ * PLA-T076 — revogação e recuperação.
+ *
+ * Revogar é diferente de apagar: quando o cooperado pede exclusão (LGPD art. 18)
+ * ou quando o próprio pedido é cancelado, o arquivo sai de circulação mas a
+ * operação precisa continuar auditável. O registro ganha um estado de
+ * revogação com motivo, data e responsável; o objeto físico só sai na varredura
+ * depois do prazo de carência da revogação — tempo de desfazer erro humano.
+ */
+export type EstadoRevogacao = {
+  /** ISO-8601; null quando vigente. */
+  revoked_at: string | null;
+  revoked_reason: string | null;
+};
+
+/** Arquivo revogado continua recuperável dentro deste prazo. */
+export const REVOGACAO_CARENCIA_DIAS = 30;
+
+/** Motivos aceitos — cada um tem consequência jurídica diferente. */
+export const MOTIVOS_REVOGACAO = [
+  'pedido_lgpd',
+  'pedido_cancelado',
+  'substituido_por_versao_nova',
+  'envio_indevido',
+] as const;
+export type MotivoRevogacao = (typeof MOTIVOS_REVOGACAO)[number];
+
+export const ROTULO_MOTIVO_REVOGACAO: Record<MotivoRevogacao, string> = {
+  pedido_lgpd: 'Exclusão solicitada pelo titular (LGPD)',
+  pedido_cancelado: 'Pedido cancelado',
+  substituido_por_versao_nova: 'Substituído por versão nova',
+  envio_indevido: 'Enviado ao destinatário errado',
+};
+
+export type Revogacao =
+  | { ok: true; motivo: MotivoRevogacao; detalhe: string }
+  | { ok: false; erro: string };
+
+/**
+ * Valida um pedido de revogação. Quem revoga precisa dizer por quê: revogação
+ * sem motivo verificável é indistinguível de perda de arquivo.
+ */
+export function validarRevogacao(input: {
+  motivo: string;
+  detalhe?: string | null;
+  registrosAfetados: number;
+}): Revogacao {
+  if (input.registrosAfetados <= 0) {
+    return { ok: false, erro: 'Nenhum arquivo encontrado para revogar.' };
+  }
+  if (!(MOTIVOS_REVOGACAO as readonly string[]).includes(input.motivo)) {
+    return { ok: false, erro: 'Motivo de revogação inválido.' };
+  }
+  const detalhe = (input.detalhe ?? '').trim();
+  const exigeDetalhe = input.motivo === 'envio_indevido' || input.motivo === 'pedido_lgpd';
+  if (exigeDetalhe && detalhe.length < 20) {
+    return {
+      ok: false,
+      erro: 'Este motivo exige detalhe de ao menos 20 caracteres para a trilha de auditoria.',
+    };
+  }
+  return { ok: true, motivo: input.motivo as MotivoRevogacao, detalhe };
+}
+
+/**
+ * Dentro da carência, a revogação pode ser desfeita: o arquivo voltou a ser
+ * necessário. Depois dela, a recuperação exige restauração de backup.
+ */
+export function podeDesfazerRevogacao(
+  estado: EstadoRevogacao,
+  agora: Date,
+  carenciaDias = REVOGACAO_CARENCIA_DIAS,
+): boolean {
+  if (!estado.revoked_at) return false;
+  const dias = idadeEmDias(estado.revoked_at, agora);
+  if (Number.isNaN(dias)) return false;
+  return dias <= carenciaDias;
+}
+
+/** Prazo declarado ao titular: quando o arquivo deixa de existir. */
+export function calcularExpurgo(
+  criadoEm: string,
+  retencao: BucketRetention,
+): { expurgo_em: string | null; dias_restantes: number | null } {
+  const base = Date.parse(criadoEm);
+  if (Number.isNaN(base)) return { expurgo_em: null, dias_restantes: null };
+  const expurgo = base + retencao.retentionDays * DIA;
+  return {
+    expurgo_em: new Date(expurgo).toISOString(),
+    dias_restantes: Math.ceil((expurgo - Date.now()) / DIA),
+  };
+}
+
+/**
+ * Ensaio de recuperação: prova que o arquivo de um registro ainda pode ser
+ * aberto. Retorna os problemas encontrados, no vocabulário de quem opera.
+ */
+export function avaliarEnsaioDeRecuperacao(
+  amostra: { path: string; bucket: string; criado_em: string; revogado_em?: string | null }[],
+  respostas: Map<string, 'ok' | 'ausente' | 'sem_permissao' | 'erro'>,
+): { total: number; recuperados: number; falhas: { path: string; motivo: string }[] } {
+  const falhas: { path: string; motivo: string }[] = [];
+  let recuperados = 0;
+  for (const item of amostra) {
+    const chave = `${item.bucket}/${item.path}`;
+    const resposta = respostas.get(chave) ?? 'erro';
+    if (resposta === 'ok') {
+      recuperados += 1;
+      continue;
+    }
+    falhas.push({
+      path: chave,
+      motivo: DESCRICAO_RESPOSTA[resposta],
+    });
+  }
+  return { total: amostra.length, recuperados, falhas };
+}
+
+const DESCRICAO_RESPOSTA: Record<'ausente' | 'sem_permissao' | 'erro', string> = {
+  ausente: 'Arquivo não existe mais no bucket — restaurar do backup antes de prometer ao titular.',
+  sem_permissao: 'Política do bucket bloqueia a leitura — conferir RLS e grant de storage.',
+  erro: 'Falha ao abrir o arquivo — investigar antes de considerar o acervo recuperável.',
+};
+
+/** Amostra determinística: os mais antigos de cada motivo, para pegar o pior caso. */
+export function amostraDoEnsaio<T extends { criado_em: string }>(itens: T[], tamanho = 25): T[] {
+  return [...itens].sort((a, b) => a.criado_em.localeCompare(b.criado_em)).slice(0, tamanho);
+}
