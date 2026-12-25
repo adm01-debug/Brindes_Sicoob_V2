@@ -262,7 +262,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 256 | EDG-27 | P2 | PARCIAL | Alerta de novo dispositivo sem e-mail e sem autenticação |
 | 257 | EDG-29 | P2 | PARCIAL | Aprovação pública descarta a observação do cliente |
 | 258 | EDG-30 | P2 | PARCIAL | Pipeline de publicação cobre 7 de 100 funções |
-| 259 | EDG-33 | P2 | NAO_INICIADA | Desafio WebAuthn no servidor (`webauthn-challenge`) |
+| 259 | EDG-33 | P2 | PARCIAL | Desafio WebAuthn no servidor (`webauthn-challenge`) |
 | 260 | EDG-34 | P2 | PARCIAL | `secure-upload` não varre arquivos de fato |
 | 261 | EDG-35 | P2 | BLOQUEADA_EXTERNA | `dropbox-list`: credencial ausente, sem renovação e sem autenticação |
 | 262 | EDG-36 | P2 | BLOQUEADA_EXTERNA | `cnpj-lookup` depende de `CNPJA_API_KEY` não configurada |
@@ -415,8 +415,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 409 | PLC-32 | P2 | BLOQUEADA_EXTERNA | Limite de 100 Edge Functions do plano Supabase esgotado |
 | 410 | PLC-36 | P2 | PARCIAL | Logging estruturado ausente em 77 Edge Functions legadas |
 | 411 | PLC-42 | P2 | BLOQUEADA_EXTERNA | Bitrix24: decisão de produto e homologação pendentes |
-| 412 | PLC-43 | P2 | NAO_INICIADA | Gateway de pagamento (Mercado Pago), webhooks e conciliação automática — atenção: a PR #1151 usa informalmente o rótulo "PLC-43" para a remoção das colunas `bitrix_*` de `quotes`, que é outro trabalho (ver `docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md`) |
-| 413 | PLC-44 | P2 | NAO_INICIADA | WhatsApp Business API (envio de link de aprovação, notificações de status, chat) |
+| 412 | PLC-43 | P2 | AGUARDANDO O DONO | Gateway de pagamento (Mercado Pago), webhooks e conciliação automática — atenção: a PR #1151 usa informalmente o rótulo "PLC-43" para a remoção das colunas `bitrix_*` de `quotes`, que é outro trabalho (ver `docs/recuperacao/PLANO-BITRIX24-SUBSTITUICAO.md`) |
+| 413 | PLC-44 | P2 | PRONTO | WhatsApp Business API (envio de link de aprovação, notificações de status, chat) |
 | 414 | PLC-46 | P2 | BLOQUEADA_EXTERNA | Catálogo externo: credencial somente leitura certificada e semântica de reserva  |
 | 415 | PLC-48 | P2 | PARCIAL | Login por passkey/WebAuthn exposto na UI, mas desativado |
 | 416 | PLC-49 | P3 | RESOLVIDO | PLC-49 — RESOLVIDO: trilha de auditoria roteada com guarda admin+MFA |
