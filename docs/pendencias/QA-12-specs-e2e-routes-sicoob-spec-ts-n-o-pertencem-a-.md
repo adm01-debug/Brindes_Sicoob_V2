@@ -6,7 +6,7 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO — medido em 23/12.** `playwright.config.ts:306` e `:317` incluem `sicoob` no `testMatch` de `routes-authed` e `routes-guards`; os 6 specs de `e2e/routes/sicoob/` importam `fixtures/test-base` e nao ha UUID fixo (`grep` por uuid: zero ocorrencias). Conferido em 23/12.
 
 ## O que falta (auditoria)
 
@@ -34,4 +34,4 @@ incluir `sicoob` no `testMatch` de `routes-authed`/`routes-guards`, trocar os ID
 
 ## Estado final
 
-- NAO INICIADO
+- RESOLVIDO. `playwright.config.ts:306` e `:317` incluem `sicoob` no `testMatch` de `routes-authed` e `routes-guards`; os 6 specs de `e2e/routes/sicoob/` importam `fixtures/test-base` e nao ha UUID fixo (`grep` por uuid: zero ocorrencias). Conferido em 23/12.
