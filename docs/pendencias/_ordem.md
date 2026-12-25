@@ -460,7 +460,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 454 | SIC-016 | P2 | PARCIAL | Convite institucional sem e-mail e dependente de conta criada pelo admin |
 | 455 | SIC-023 | P3 | RESOLVIDO | SIC-023 — budgetService sem updateBudget; consumo só por RPC (RESOLVIDO) |
 | 456 | SIC-025 | P3 | RESOLVIDO | SIC-025 — teto da cooperativa vale no banco e tem tela (RESOLVIDO) |
-| 457 | SIC-027 | P2 | NAO_INICIADA | Remanejamento de verba entre PAs |
+| 457 | SIC-027 | P2 | PRONTO | Remanejamento de verba entre PAs |
 | 458 | SIC-028 | P2 | PRONTO | Indicadores de verba com competência errada e valor fixo |
 | 459 | SIC-029 | P3 | RESOLVIDO | SIC-029 — auditoria de verba ganhou tela ligada à rota (RESOLVIDO) |
 | 460 | SIC-030 | P2 | PRONTO | Catálogo, curadoria e preço contratado por cooperativa |

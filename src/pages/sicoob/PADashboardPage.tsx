@@ -231,6 +231,7 @@ function DashboardSidebar({ stats, paName }: { stats?: DashboardStats; paName: s
         remainingBudget={stats?.availableBudget || 0}
         allocatedBudget={stats?.monthlyLimit || 0}
         paName={paName}
+        remanejamentoHref="/admin/remanejamento-verba"
       />
       <Card className="h-full border-[1.5px]">
         <CardHeader>
