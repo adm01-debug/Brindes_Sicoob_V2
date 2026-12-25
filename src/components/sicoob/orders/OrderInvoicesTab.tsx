@@ -15,6 +15,7 @@ interface OrderInvoicesTabProps {
 }
 
 type Invoice = NonNullable<ReturnType<typeof useOrderInvoices>["invoices"]>[number];
+import { AttachmentRetentionCard } from "@/components/sicoob/orders/AttachmentRetentionCard";
 
 export function OrderInvoicesTab({ orderId, canManage }: OrderInvoicesTabProps) {
   const { invoices, addInvoice, uploadFile, getInvoiceDownloadUrl, isLoading, error } = useOrderInvoices(orderId);
@@ -179,17 +180,19 @@ export function OrderInvoicesTab({ orderId, canManage }: OrderInvoicesTabProps) 
         </CardContent>
       </Card>}
 
-      <InvoiceList invoices={invoices} downloadingId={downloadingId} onDownload={handleDownload} />
+      <InvoiceList invoices={invoices} downloadingId={downloadingId} onDownload={handleDownload} canManage={canManage} />
     </div>
   );
 }
 
-function InvoiceCard({ invoice, downloading, onDownload }: {
+function InvoiceCard({ invoice, downloading, onDownload, canManage }: {
   invoice: Invoice;
   downloading: boolean;
   onDownload: (invoice: Invoice) => void;
+  canManage: boolean;
 }) {
   return (
+    <>
     <Card>
       <CardContent className="flex items-center justify-between py-4">
         <div className="flex items-center gap-4">
@@ -211,6 +214,13 @@ function InvoiceCard({ invoice, downloading, onDownload }: {
         </Button>
       </CardContent>
     </Card>
+    <AttachmentRetentionCard
+      bucket="sicoob-order-documents"
+      path={invoice.file_path}
+      rotulo={`NF ${invoice.invoice_number}`}
+      podeGerenciar={canManage}
+    />
+    </>
   );
 }
 
@@ -218,10 +228,12 @@ function InvoiceList({
   invoices,
   downloadingId,
   onDownload,
+  canManage,
 }: {
   invoices: Invoice[] | undefined;
   downloadingId: string | null;
   onDownload: (invoice: Invoice) => void;
+  canManage: boolean;
 }) {
   if (!invoices?.length) {
     return (
@@ -234,7 +246,7 @@ function InvoiceList({
   return (
     <div className="grid grid-cols-1 gap-4">
       {invoices.map((invoice) => (
-        <InvoiceCard key={invoice.id} invoice={invoice} downloading={downloadingId === invoice.id} onDownload={onDownload} />
+        <InvoiceCard key={invoice.id} invoice={invoice} downloading={downloadingId === invoice.id} onDownload={onDownload} canManage={canManage} />
       ))}
     </div>
   );
