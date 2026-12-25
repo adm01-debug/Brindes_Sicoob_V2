@@ -345,6 +345,7 @@ export const navGroups: NavGroup[] = [
           { icon: Activity, label: 'Dívida técnica', href: '/admin/divida-tecnica' },
           { icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
+          { icon: Filter, label: 'Ramos e segmentos', href: '/admin/taxonomia' },
           { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
         ],
       },
