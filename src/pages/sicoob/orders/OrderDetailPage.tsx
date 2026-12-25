@@ -38,6 +38,7 @@ import { LogisticsCommandCenter } from "@/components/sicoob/orders/LogisticsComm
 import { OrderProductionReadiness } from "@/components/sicoob/orders/OrderProductionReadiness";
 import { OrderSupplierHandoffCard } from "@/components/sicoob/orders/OrderSupplierHandoffCard";
 import { OrderRevisionBlock } from "@/components/sicoob/orders/OrderRevisionBlock";
+import { ProductionBatchesBlock } from "@/components/sicoob/orders/ProductionBatchesBlock";
 import { OneClickReorder } from "@/components/orders/OneClickReorder";
 import { OrderAddItemDialog } from "@/components/sicoob/orders/OrderAddItemDialog";
 import { cn } from "@/lib/utils";
@@ -390,6 +391,17 @@ function OrderRevisionSlot({ controller }: { controller: DetailController }) {
   );
 }
 
+function ProductionBatchesSlot({ controller }: { controller: DetailController }) {
+  if (!controller.order) return null;
+  return (
+    <ProductionBatchesBlock
+      orderId={controller.orderId}
+      canManage={controller.canManageFulfillment}
+      items={controller.resources.details.items ?? []}
+    />
+  );
+}
+
 function ProductionCard({ controller }: { controller: DetailController }) {
   const order = controller.order;
   if (!order) return null;
@@ -408,5 +420,5 @@ export default function OrderDetailPage() {
   const controller = useOrderDetailController();
   if (controller.resources.orderQuery.isLoading) return <div className="flex items-center justify-center h-64"><p>Carregando detalhes do pedido...</p></div>;
   if (!controller.order) return null;
-  return <><PageSEO title={`Pedido #${controller.order.order_number || controller.orderId} - Sicoob`} description="Detalhes do pedido Sicoob." path={`/sicoob/pedidos/${controller.orderId}`} noIndex /><div className="space-y-6"><OrderAlerts controller={controller} /><DetailHeader controller={controller} /><OrderProductionReadiness orderId={controller.order.id} orderStatus={controller.order.status} requiresArtwork={controller.order.requires_artwork} /><div className="grid grid-cols-1 lg:grid-cols-3 gap-6"><div className="lg:col-span-2 space-y-6"><OrderItemsCard controller={controller} /><DetailTabs controller={controller} /></div><div className="space-y-6"><ProductionCard controller={controller} /><SupplierHandoffBlock controller={controller} /><OrderRevisionSlot controller={controller} /></div><IntelligenceSidebar controller={controller} /></div></div></>;
+  return <><PageSEO title={`Pedido #${controller.order.order_number || controller.orderId} - Sicoob`} description="Detalhes do pedido Sicoob." path={`/sicoob/pedidos/${controller.orderId}`} noIndex /><div className="space-y-6"><OrderAlerts controller={controller} /><DetailHeader controller={controller} /><OrderProductionReadiness orderId={controller.order.id} orderStatus={controller.order.status} requiresArtwork={controller.order.requires_artwork} /><div className="grid grid-cols-1 lg:grid-cols-3 gap-6"><div className="lg:col-span-2 space-y-6"><OrderItemsCard controller={controller} /><DetailTabs controller={controller} /></div><div className="space-y-6"><ProductionCard controller={controller} /><SupplierHandoffBlock controller={controller} /><OrderRevisionSlot controller={controller} /><ProductionBatchesSlot controller={controller} /></div><IntelligenceSidebar controller={controller} /></div></div></>;
 }
