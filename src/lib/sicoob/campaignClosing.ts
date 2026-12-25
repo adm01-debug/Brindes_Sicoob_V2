@@ -79,7 +79,7 @@ export function agruparPorDestino(rows: CampaignClosingRow[]) {
     porDestino.set(chave, atual);
   }
   return [...porDestino.entries()]
-    .map(([pa_id, dados]) => ({ pa_id, ...dados }))
+    .map(([chave, dados]) => ({ paId: chave, ...dados }))
     .sort((a, b) => a.pa_nome.localeCompare(b.pa_nome, 'pt-BR'));
 }
 

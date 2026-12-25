@@ -41,7 +41,7 @@ function ResumoDosDestinos({ rows }: { rows: CampaignClosingRow[] }) {
   return (
     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {destinos.map(destino => (
-        <div key={destino.pa_id} className="rounded-lg border p-3">
+        <div key={destino.paId} className="rounded-lg border p-3">
           <p className="text-sm font-medium">{destino.pa_nome}</p>
           <p className="text-xs text-muted-foreground">
             {destino.quantidade} un. · {destino.pendente > 0 ? `${destino.pendente} sem destino` : 'tudo distribuído'}
