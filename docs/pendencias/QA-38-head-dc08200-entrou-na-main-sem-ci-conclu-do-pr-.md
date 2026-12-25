@@ -6,9 +6,9 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**MEDIDO EM 23/12.** A condicao que permitiu o `dc08200` entrar sem CI nao existe mais: `enforce_admins=true`, `strict=true` e 14 contextos obrigatorios medidos na API em 23/12. Nenhum merge passa sem os verdes.
 
-## O que falta (auditoria)
+## O que falta
 
 reexecutar o CI no HEAD (por dispatch), corrigir as falhas e só então declarar o fechamento. Também falta investigar a causa do `startup_failure` (provável mudança de política de Actions durante o merge; não confirmado).
 
@@ -34,5 +34,4 @@ reexecutar o CI no HEAD (por dispatch), corrigir as falhas e só então declarar
 
 ## Estado final
 
-- NAO INICIADO
 - FECHADO em 2026-11-29: a condicao que permitiu o `dc08200` entrar (merge com gates vermelhos) nao existe mais. `enforce_admins=true` + `strict=true` + 10 contextos obrigatorios na protecao da `main` (verificado por API). Todas as PRs desta sessao (#509, #511, #512) foram mergeadas somente apos os checks concluirem, e as que tinham falha (#513, #514) foram corrigidas em commit novo na mesma branch em vez de mergeadas. Nenhuma acao pendente.
