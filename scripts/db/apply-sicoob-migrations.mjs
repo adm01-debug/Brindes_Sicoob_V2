@@ -1103,6 +1103,8 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261231220000_sic002_papel_e_escopo_da_central.sql",
     sha256: "06a9b831f6b2131b577c6e976e7fc01754ef65e4ede28ea9c87723488692e61a",
+    file: "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+    sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
