@@ -22,9 +22,9 @@ export function useOrderEnrichment(orderId: string | undefined) {
     staleTime: 30_000,
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('sicoob_orders')
+        .from('sicoob_orders' as never)
         .select('enrichment, enriched_at')
-        .eq('id', orderId)
+        .eq('id', orderId as never)
         .maybeSingle();
       if (error) throw new Error(error.message);
       return {
@@ -43,9 +43,9 @@ export function useOrderEnrichmentHistory(orderId: string | undefined, limite = 
     staleTime: 30_000,
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('sicoob_order_enrichments')
+        .from('sicoob_order_enrichments' as never)
         .select('*')
-        .eq('order_id', orderId)
+        .eq('order_id', orderId as never)
         .order('received_at', { ascending: false })
         .limit(limite);
       if (error) throw new Error(error.message);
