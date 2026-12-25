@@ -197,6 +197,8 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/gestor/verbas", label: "Verbas do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Gravar verba exige gestor_compras ou administração." },
   { path: "/gestor/metas", label: "Metas", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
   { path: "/gestor/alertas", label: "Alertas do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/gestor/compras/fornecedores", label: "Fila de repasse ao fornecedor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "PLB-41: pedidos aprovados aguardando aceite do fornecedor." },
+  { path: "/gestor/compras/revisoes", label: "Revisões de pedido", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "PLB-39: pedido que volta para revisão depois de aprovado." },
   { path: "/gestor/ocorrencias", label: "Ocorrências em atraso", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "PLA-T085: ocorrências de avaria, falta e troca com prazo vencido." },
   { path: "/gestor/auditoria", label: "Auditoria do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "audit" },
   { path: "/gestor/marketing/artes", label: "Fila de artes do marketing", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Decisão de arte por competência de marca, separada da alçada financeira (PLB-19/SIC-071)." },
