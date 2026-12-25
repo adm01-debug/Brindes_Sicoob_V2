@@ -72,6 +72,17 @@ function ehUrlValida(valor: string): boolean {
   }
 }
 
+/** Regra de formato por tipo, para o valor de texto ja aparado. */
+function problemaDeFormato(campo: CampoDoComplemento, texto: string): string | null {
+  if (campo.tipo === 'data' && !ehDataValida(texto)) {
+    return `"${campo.rotulo}" precisa estar no formato AAAA-MM-DD.`;
+  }
+  if (campo.tipo === 'url' && !ehUrlValida(texto)) {
+    return `"${campo.rotulo}" precisa ser um endereço http(s).`;
+  }
+  return null;
+}
+
 /**
  * Valida um valor do catalogo. Devolve o valor normalizado ou o motivo da recusa.
  * Separado para que `validarComplemento` fique so com o laco e as regras gerais.
@@ -84,10 +95,9 @@ function validarCampoDoCatalogo(
 
   if (campo.tipo === 'numero') {
     const n = typeof valor === 'number' ? valor : Number(valor);
-    if (!Number.isFinite(n)) {
-      return { ok: false, problema: `"${campo.rotulo}" precisa ser numérico.` };
-    }
-    return { ok: true, valor: n };
+    return Number.isFinite(n)
+      ? { ok: true, valor: n }
+      : { ok: false, problema: `"${campo.rotulo}" precisa ser numérico.` };
   }
 
   if (typeof valor !== 'string') {
@@ -97,14 +107,8 @@ function validarCampoDoCatalogo(
   const texto = valor.trim();
   if (texto === '') return { ok: false, problema: '' };
 
-  if (campo.tipo === 'data' && !ehDataValida(texto)) {
-    return { ok: false, problema: `"${campo.rotulo}" precisa estar no formato AAAA-MM-DD.` };
-  }
-  if (campo.tipo === 'url' && !ehUrlValida(texto)) {
-    return { ok: false, problema: `"${campo.rotulo}" precisa ser um endereço http(s).` };
-  }
-
-  return { ok: true, valor: texto };
+  const problema = problemaDeFormato(campo, texto);
+  return problema ? { ok: false, problema } : { ok: true, valor: texto };
 }
 
 /** Chave fora do catalogo: a automacao pode evoluir antes desta tela. */
@@ -122,6 +126,21 @@ function validarCampoDesconhecido(
   return { ok: true, valor: texto };
 }
 
+/** Uma chave do complemento: protegida, conhecida no catalogo ou livre. */
+function validarChave(
+  chave: string,
+  valor: unknown,
+): { ok: true; valor: string | number } | { ok: false; problema: string } {
+  if (CHAVES_PROTEGIDAS.has(chave)) {
+    return {
+      ok: false,
+      problema: `"${chave}" não pode vir no complemento: valor, status e identificador mudam pelo fluxo comercial.`,
+    };
+  }
+  const campo = CAMPOS_DO_COMPLEMENTO.find((c) => c.chave === chave);
+  return campo ? validarCampoDoCatalogo(campo, valor) : validarCampoDesconhecido(chave, valor);
+}
+
 /**
  * Valida o JSON que a automacao devolveu.
  *
@@ -131,11 +150,7 @@ function validarCampoDesconhecido(
  */
 export function validarComplemento(bruto: unknown): ResultadoDaValidacao {
   if (bruto === null || typeof bruto !== 'object' || Array.isArray(bruto)) {
-    return {
-      ok: false,
-      problemas: ['O complemento precisa ser um objeto JSON.'],
-      aceitos: {},
-    };
+    return { ok: false, problemas: ['O complemento precisa ser um objeto JSON.'], aceitos: {} };
   }
 
   const entradas = Object.entries(bruto as Record<string, unknown>);
@@ -147,30 +162,12 @@ export function validarComplemento(bruto: unknown): ResultadoDaValidacao {
   const aceitos: Record<string, string | number> = {};
 
   for (const [chave, valor] of entradas) {
-    if (CHAVES_PROTEGIDAS.has(chave)) {
-      problemas.push(
-        `"${chave}" não pode vir no complemento: valor, status e identificador mudam pelo fluxo comercial.`,
-      );
-      continue;
-    }
-
-    const campo = CAMPOS_DO_COMPLEMENTO.find((c) => c.chave === chave);
-    const resultado = campo
-      ? validarCampoDoCatalogo(campo, valor)
-      : validarCampoDesconhecido(chave, valor);
-
-    if (!resultado.ok) {
-      if (resultado.problema !== '') problemas.push(resultado.problema);
-      continue;
-    }
-    aceitos[chave] = resultado.valor;
+    const resultado = validarChave(chave, valor);
+    if (resultado.ok) aceitos[chave] = resultado.valor;
+    else if (resultado.problema !== '') problemas.push(resultado.problema);
   }
 
-  return {
-    ok: problemas.length === 0 && Object.keys(aceitos).length > 0,
-    problemas,
-    aceitos,
-  };
+  return { ok: problemas.length === 0 && Object.keys(aceitos).length > 0, problemas, aceitos };
 }
 
 /** Leitura do complemento gravado, na ordem do catalogo, sem campo desconhecido. */
