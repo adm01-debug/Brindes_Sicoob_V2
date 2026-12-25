@@ -171,7 +171,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
 | 167 | SIC-071 | P1 | RESOLVIDA | Papel de marca separado da despesa — `BrandCompetencesPage` sob `/gestor/marketing/*` + migration `plb19_competencia_marca` |
-| 168 | SIC-072 | P1 | PARCIAL | Upload de arte sem quarentena nem scanner |
+| 168 | SIC-072 | P1 | RESOLVIDO | Upload de arte sem quarentena nem scanner |
 | 169 | SIC-100 | P1 | BLOQUEADA_EXTERNA | Scanner de malware não configurado |
 | 170 | SIC-111 | P3 | RESOLVIDO | Link do e-mail/Slack de alçada |
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
