@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { AlertCircle, CheckCircle2, Wallet, BarChart3, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { resolvePaBudgetState } from "@/lib/sicoob/paBudgetState";
@@ -19,6 +20,12 @@ interface OrderBudgetIntelligenceProps {
   hasPaId?: boolean;
   onRetry?: () => void;
   orderStatus?: OrderStatus | null;
+  /**
+   * SIC-027: quando o pedido estoura o saldo, o texto prometia "remanejamento"
+   * e nao havia acao. Este link leva o gerente do PA direto para a tela que
+   * transfere o saldo livre de outro PA da mesma cooperativa.
+   */
+  remanejamentoHref?: string | null;
 }
 
 type BudgetState = "unconfigured" | "zero" | "over" | "available" | "consumed" | "inactive";
@@ -147,14 +154,40 @@ function availabilityMessage(state: "loading" | "unavailable", hasPaId?: boolean
     : "Aguarde enquanto consultamos a verba desta competência.";
 }
 
-function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, orderStatus }: {
+function RemanejamentoLink({ href }: { href?: string | null }) {
+  if (!href) return null;
+  return (
+    <Button asChild variant="link" size="sm" className="h-auto px-0 text-[10px] font-bold">
+      <Link to={href}>Remanejar verba de outro PA</Link>
+    </Button>
+  );
+}
+
+function EstadoDaVerba({ state, remanejamentoHref }: { state: BudgetState; remanejamentoHref?: string | null }) {
+  const status = BUDGET_STATUS[state];
+  const StatusIcon = budgetIcon(state);
+  return (
+    <div className={cn("p-3 rounded-lg flex items-start gap-3 border", budgetPanelClass(state))}>
+      <StatusIcon className={cn("h-4 w-4 mt-0.5 shrink-0", budgetAmountClass(state))} />
+      <div className="space-y-1">
+        <p className="text-xs font-bold leading-none">{budgetTitle(state)}</p>
+        {state === "zero" && <p className="text-[10px] font-semibold text-foreground">Análise indisponível</p>}
+        {state === "zero" && <p className="text-[10px] font-semibold text-foreground"><span>Verba indisponível</span><span aria-hidden="true"> · </span><span>Não configurada</span></p>}
+        <p className="text-[10px] text-muted-foreground">{status.message}</p>
+        {state === "over" ? <RemanejamentoLink href={remanejamentoHref} /> : null}
+      </div>
+    </div>
+  );
+}
+
+function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, orderStatus, remanejamentoHref }: {
   allocatedBudget: number | null;
   remainingBudget: number;
   orderTotal: number;
   state: BudgetState;
   orderStatus?: OrderStatus | null;
+  remanejamentoHref?: string | null;
 }) {
-  const status = BUDGET_STATUS[state];
   const configuredBudget = state === "unconfigured" ? null : allocatedBudget;
   const { percentageAfterOrder, impact } = getBudgetMetrics(configuredBudget, remainingBudget, orderTotal, orderStatus);
   const allocatedLabel = configuredBudget === null ? "—" : `R$ ${configuredBudget.toLocaleString('pt-BR')}`;
@@ -163,8 +196,6 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
     ? "Indisponível"
     : `${percentageAfterOrder.toFixed(1)}%`;
   const impactLabel = getBudgetImpactLabel(configuredBudget, impact, orderStatus === "cancelled" || orderStatus === "rejected");
-  const StatusIcon = budgetIcon(state);
-
   return (
     <>
       <div className="grid grid-cols-2 gap-4">
@@ -185,21 +216,7 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
         <Progress value={percentageAfterOrder} className="h-1.5" indicatorClassName={state === "over" ? "bg-destructive" : "bg-sicoob-green"} />
         <p className="text-[9px] text-muted-foreground italic">{impactLabel}</p>
       </div>
-      <div className={cn("p-3 rounded-lg flex items-start gap-3 border", budgetPanelClass(state))}>
-        <StatusIcon className={cn("h-4 w-4 mt-0.5 shrink-0", budgetAmountClass(state))} />
-        <div className="space-y-1">
-          <p className="text-xs font-bold leading-none">{budgetTitle(state)}</p>
-          {state === "zero" && <p className="text-[10px] font-semibold text-foreground">Análise indisponível</p>}
-          {state === "zero" && (
-            <p className="text-[10px] font-semibold text-foreground">
-              <span>Verba indisponível</span>
-              <span aria-hidden="true"> · </span>
-              <span>Não configurada</span>
-            </p>
-          )}
-          <p className="text-[10px] text-muted-foreground">{status.message}</p>
-        </div>
-      </div>
+      <EstadoDaVerba state={state} remanejamentoHref={remanejamentoHref} />
     </>
   );
 }
@@ -215,6 +232,7 @@ export function OrderBudgetIntelligence({
   hasPaId = true,
   onRetry,
   orderStatus,
+  remanejamentoHref = null,
 }: OrderBudgetIntelligenceProps) {
   const availability = resolvePaBudgetState({ isLoading, hasError, hasPaId, hasBudget: allocatedBudget !== null });
   const projection = projectOrderAgainstBudget({ allocatedBudget, remainingBudget, orderTotal, orderStatus });
@@ -244,7 +262,7 @@ export function OrderBudgetIntelligence({
         </div>
       </CardHeader>
       <CardContent className="pt-4 space-y-4">
-        <BudgetNumbers allocatedBudget={allocatedBudget} remainingBudget={remainingBudget} orderTotal={orderTotal} state={state} orderStatus={orderStatus} />
+        <BudgetNumbers allocatedBudget={allocatedBudget} remainingBudget={remainingBudget} orderTotal={orderTotal} state={state} orderStatus={orderStatus} remanejamentoHref={remanejamentoHref} />
       </CardContent>
     </Card>
   );
