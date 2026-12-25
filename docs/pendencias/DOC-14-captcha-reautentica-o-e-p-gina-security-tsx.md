@@ -33,7 +33,48 @@ CAPTCHA no login e na redefinição de senha, e reautenticação para ações se
 
 ## Estado final
 
-- NAO INICIADO
+- **PRONTO** (2026-12-25) — a parte de código está implementada; CAPTCHA segue BLOQUEADA_EXTERNA.
+
+### Reautenticação (implementada)
+
+A auditoria dizia que `useReauthentication.ts` foi "nome inventado". Parte certo: nunca existiu. Foi escrito agora.
+
+| Peça | Onde | O que faz |
+|---|---|---|
+| Regra | `src/lib/security/reauth.ts` | Janela de 5 min (`REAUTH_JANELA_MS`), 5 tentativas antes de bloquear 5 min, funções puras testáveis |
+| Hook | `src/hooks/useReauthentication.ts` | `pedir(email)` devolve `true` sem perguntar dentro da janela; fora dela abre o diálogo |
+| Diálogo | `src/components/security/ReauthDialog.tsx` | Pede a senha, mostra erro sem revelar a senha, conta o bloqueio |
+| Prova | `supabase.auth.signInWithPassword` | Única forma que o servidor aceita como "é você mesmo agora" |
+
+Ações sensíveis protegidas:
+
+| Ação | Arquivo |
+|---|---|
+| Encerrar outras sessões / todas | `ActiveSessionsCard.tsx` |
+| Remover passkey | `PasskeyManager.tsx` |
+| Excluir IP permitido | `IPRestrictionManager.tsx` |
+| Trocar a senha | `MeuPerfilPage.tsx` (`PasswordCard`) |
+
+**Trocar senha exige a senha atual.** O Supabase não tem "trocar informando a atual"; a alternativa
+oficial é o link por e-mail (`resetPasswordForEmail` com `redirectTo: /reset-password`), que virou o botão
+"Enviar link para criar nova senha" ao lado do formulário. A mensagem não revela se o e-mail existe.
+Antes, uma sessão aberta em notebook destravado trocava a senha e tomava a conta.
+
+### CAPTCHA (não implementado — bloqueado na plataforma)
+
+Precisa de Turnstile + configuração no painel do Supabase Auth, que não é código deste repositório.
+Não adiantei porque sem a chave no painel o `captchaToken` enviado pelo cliente faz o login FALHAR
+(Supabase rejeita token quando a proteção está desligada no projeto) — implementar agora quebraria o login
+de todo mundo. Mitigação em vigor: rate-limit por e-mail no `AuthContext` (5 tentativas, bloqueio com
+mensagem ao usuário).
+
+## Verificação
+
+- `npx tsc --noEmit -p tsconfig.app.json` — limpo
+- `npx eslint` nos arquivos tocados — 0 erros (só `max-lines-per-function`, norma do repo)
+- `npx vitest run tests/lib/security tests/services/` — **201 testes, 30 arquivos, todos passando**
+- `node scripts/check-route-ref-usage.mjs` — 202 arquivos, nenhum achado
+- **NÃO VERIFICADO:** o fluxo real de login dentro do diálogo não foi exercitado contra o Supabase (sem credencial nesta sessão)
 
 ## Remedição 2026-12-17 (verificação própria)
 
