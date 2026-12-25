@@ -33,9 +33,10 @@ function mediana(valores: number[]): number | null {
   if (valores.length === 0) return null;
   const ordenados = [...valores].sort((a, b) => a - b);
   const meio = Math.floor(ordenados.length / 2);
-  return ordenados.length % 2 === 0
-    ? (ordenados[meio - 1] + ordenados[meio]) / 2
-    : ordenados[meio];
+  if (ordenados.length % 2 === 1) return ordenados[meio] ?? null;
+  const anterior = ordenados[meio - 1];
+  const atual = ordenados[meio];
+  return anterior !== undefined && atual !== undefined ? (anterior + atual) / 2 : null;
 }
 
 function media(valores: number[]): number | null {
