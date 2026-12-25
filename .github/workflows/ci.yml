@@ -163,6 +163,16 @@ jobs:
           npm run check:search-imports
           npm run check:sicoob-colors
           npm run check:wcag-colors
+          # QA-49 (2a leva, 2026-12-23): os cinco abaixo tambem existiam no
+          # package.json sem nenhuma referencia de workflow. Medidos com exit 0
+          # contra a arvore desta data antes de entrar; check:client-logging
+          # reprovava QAPage.tsx e a tela foi corrigida junto.
+          npm run check:edge-request-id
+          npm run check:route-error-element
+          npm run check:aschild-nesting
+          npm run check:route-ref-usage
+          npm run check:client-logging
+          npm run check:docs-consistency
 
       - name: Verificar dependências e autorização das Edge Functions
         run: |
