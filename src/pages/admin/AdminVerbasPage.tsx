@@ -169,6 +169,28 @@ export default function AdminVerbasPage() {
 
   const handleSave = async (formData: BudgetFormData) => {
     try {
+      // Os campos sao <input type="number"> soltos: em branco viram NaN, intocados viram 0.
+      const verbaTotal = Number(formData.verba_total ?? 0);
+      const alcadaBruta = formData.limite_alcada;
+      const limiteAlcada =
+        alcadaBruta == null || !Number.isFinite(Number(alcadaBruta)) ? null : Number(alcadaBruta);
+      if (!Number.isFinite(verbaTotal) || verbaTotal < 0) {
+        toast.error("Informe um valor de verba válido (zero ou maior)");
+        return;
+      }
+      // check_limite_alcada_within_budget continua valendo no banco (migration
+      // 20261223235600); avisa aqui com a mesma mensagem de BudgetsTab.tsx:510-513.
+      if (limiteAlcada !== null && limiteAlcada > verbaTotal) {
+        toast.error("O limite de alçada não pode ser maior que a verba total");
+        return;
+      }
+      // Verba zero e estado legitimo, mas nunca por descuido: o formulario nasce zerado.
+      if (verbaTotal === 0 && !(await askConfirm({
+        title: "Gravar verba zerada?",
+        description: "O PA ficará com R$ 0,00 nesta competência e nenhum pedido entrará no ciclo. Confirma?",
+        variant: "warning",
+        confirmLabel: "Gravar zero",
+      }))) return;
       // RPC transacional: bloqueia o PA antes da verba, a mesma ordem da
       // exclusao de um PA (cascata da FK). O UPDATE direto travava a verba
       // primeiro e podia dar deadlock com uma exclusao de PA em andamento.
@@ -176,8 +198,8 @@ export default function AdminVerbasPage() {
         p_pa_id: formData.pa_id,
         p_ano: formData.ano ?? new Date().getFullYear(),
         p_mes: formData.mes ?? new Date().getMonth() + 1,
-        p_verba_total: formData.verba_total ?? 0,
-        p_limite_alcada: formData.limite_alcada,
+        p_verba_total: verbaTotal,
+        p_limite_alcada: limiteAlcada,
         p_observacoes: formData.observacoes,
         p_budget_id: editingBudget?.id ?? null,
       });
@@ -301,7 +323,7 @@ export default function AdminVerbasPage() {
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">Alertas de Limite</p>
                   <h3 className="text-2xl font-bold mt-1 text-red-600">
-                    {budgets.filter(b => (b.verba_consumida / b.verba_total) * 100 > alertConfig.criticalThreshold).length}
+                    {budgets.filter(b => b.verba_total > 0 && (b.verba_consumida / b.verba_total) * 100 > alertConfig.criticalThreshold).length}
                   </h3>
                 </div>
                 <div className="p-2 bg-red-500/10 rounded-lg text-red-600"><AlertTriangle className="h-5 w-5" /></div>
@@ -348,7 +370,7 @@ export default function AdminVerbasPage() {
                         <TableRow><TableCell colSpan={7} className="text-center py-8 text-muted-foreground">Nenhuma verba encontrada</TableCell></TableRow>
                       ) : (
                         filtered.map((b) => {
-                          const percent = (b.verba_consumida / b.verba_total) * 100;
+                          const percent = b.verba_total > 0 ? (b.verba_consumida / b.verba_total) * 100 : 0;
                           return (
                             <TableRow key={b.id}>
                               <TableCell><div className="font-medium">{b.postos_atendimento?.nome}</div><div className="text-xs text-muted-foreground">{b.postos_atendimento?.codigo}</div></TableCell>
