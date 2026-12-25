@@ -16,6 +16,8 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useWebAuthn } from '@/hooks/useWebAuthn';
 import { useAuth } from '@/contexts/AuthContext';
+import { useReauthentication } from '@/hooks/useReauthentication';
+import { ReauthDialog } from './ReauthDialog';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -287,6 +289,11 @@ export function PasskeyManager({ targetUserId }: PasskeyManagerProps) {
           ID) ou PIN para autenticação.
         </p>
       </CardContent>
+      <ReauthDialog
+        {...manager.reauth.dialogo}
+        titulo="Confirme sua senha para remover a passkey"
+        descricao="A passkey é um jeito de entrar na sua conta. Digite a senha para continuar."
+      />
     </Card>
   );
 }
@@ -331,6 +338,7 @@ function usePasskeyManager(targetUserId?: string) {
   };
 
   return {
+    reauth,
     isSupported,
     isLoading,
     passkeys,
