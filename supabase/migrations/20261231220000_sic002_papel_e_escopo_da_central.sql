@@ -183,7 +183,7 @@ BEGIN
 
   RETURN QUERY
   SELECT s.id,
-         s.name,
+         s.nome,
          coalesce(count(o.id), 0)::integer,
          coalesce(sum(o.total_amount), 0),
          coalesce(count(o.id) FILTER (
@@ -199,8 +199,8 @@ BEGIN
      AND o.created_at >= p_from::timestamptz
      AND o.created_at < (p_to + 1)::timestamptz
    WHERE s.central_id = p_central_id
-   GROUP BY s.id, s.name
-   ORDER BY coalesce(sum(o.total_amount), 0) DESC, s.name;
+   GROUP BY s.id, s.nome
+   ORDER BY coalesce(sum(o.total_amount), 0) DESC, s.nome;
 END;
 $function$;
 
