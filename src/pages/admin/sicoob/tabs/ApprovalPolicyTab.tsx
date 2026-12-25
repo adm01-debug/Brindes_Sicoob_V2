@@ -5,6 +5,9 @@ import { ptBR } from "date-fns/locale";
 import { AlertTriangle, FileSignature, Plus, ShieldCheck, ShieldOff, UserCheck } from "lucide-react";
 import { toast } from "sonner";
 
+import { useAuth } from "@/contexts/AuthContext";
+import { PolicyExceptionsCard } from "@/pages/admin/sicoob/tabs/PolicyExceptionsCard";
+
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -430,6 +433,8 @@ export const ApprovalPolicyTab = () => {
   // Um unico relogio para resumo e historico: a virada da vigencia tem que
   // refletir nas duas tabelas, e uma publicacao ja vale na leitura seguinte.
   const agora = useRelogio(60_000, policies.dataUpdatedAt);
+  const { user, rolesRaw } = useAuth();
+  const podeDecidirExcecao = ["admin", "dev", "supervisor"].some((role) => rolesRaw.includes(role));
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: [POLICIES_QUERY_KEY] });
@@ -554,6 +559,12 @@ export const ApprovalPolicyTab = () => {
         }}
         onSubmit={(input) => publishMutation.mutate(input)}
         isPending={publishMutation.isPending}
+      />
+
+      <PolicyExceptionsCard
+        scopes={scopeList}
+        actorId={user?.id ?? null}
+        temAutoridade={podeDecidirExcecao}
       />
 
       <Dialog open={closeScope !== null} onOpenChange={(open) => !open && setCloseScope(null)}>
