@@ -199,7 +199,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 193 | ADM-46 | P2 | RESOLVIDA | dropdown "Exportar CSV" com 7 relatorios via `useIntelligenceExport` (CommercialIntelligencePage.tsx:126-148) |
 | 194 | ADM-47 | P2 | RESOLVIDO | ADM-47 — risco do produto já usa estado vazio real, não dado sintético |
 | 195 | ADM-49 | P2 | RESOLVIDO | ADM-49 — templates de mockup já salvam e reaplicam a configuração |
-| 196 | ADM-50 | P2 | ORFA | Anexo de arquivo de arte vetorial ao mockup |
+| 196 | ADM-50 | P2 | PRONTO | ADM-50 Anexo de arquivo de arte vetorial ao mockup |
 | 197 | ADM-51 | P2 | PARCIAL | Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole fa |
 | 198 | ADM-57 | P2 | RESOLVIDO | ADM-57 — dashboard pessoal já tem entrada 'Meu painel' no menu |
 | 199 | DB-03 | P2 | PRONTO | 35 migrations ativas sem ledger cujo efeito não existe no banco |
@@ -220,7 +220,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
 | 215 | DB-41 | P2 | PARCIAL | Política de retenção de dados incompleta |
 | 216 | DOC-03 | P2 | RESOLVIDO | Flow em "modo CRM" (análise do cliente) inalcançável |
-| 217 | DOC-04 | P2 | ORFA | Login social Google |
+| 217 | DOC-04 | P2 | PRONTO | DOC-04 Login social Google |
 | 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
 | 219 | DOC-08 | P2 | PRONTO | Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa |
 | 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
@@ -242,7 +242,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 236 | DOC-43 | P2 | DOC_DIVERGENTE | ADR 0003: "100% das edge functions com Zod" |
 | 237 | DOC-48 | P2 | BLOQUEADA_EXTERNA | ADR 0001 (buckets): PDF de proposta em bucket privado enviado ao Bitrix por URL  |
 | 238 | DOC-49 | P2 | DOC_DIVERGENTE | Auditorias "enterprise": criptografia em repouso e "cold storage" dados como con |
-| 239 | DOC-50 | P2 | ORFA | ROUTES.md desatualizado e páginas planejadas sem rota |
+| 239 | DOC-50 | P2 | PRONTO | DOC-50 ROUTES.md desatualizado e páginas planejadas sem rota |
 | 240 | DOC-51 | P3 | RESOLVIDO | DOC-51 — /instalar já registrada em tools.ts:16-19 (PR #330); doc desatualizado |
 | 241 | DOC-54 | P2 | DOC_DIVERGENTE | order-workflow.md: testes citados não existem e status divergem |
 | 242 | DOC-55 | P2 | DOC_DIVERGENTE | SICOOB_TESTING.md: papéis de teste não existem no RBAC |
@@ -292,7 +292,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 286 | FE-042 | P2 | PRONTO | Busca visual por foto e busca avançada não ligadas |
 | 287 | FE-050 | P3 | RESOLVIDO | Card 'Comprados juntos' ligado na pagina de produto |
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |
-| 289 | FE-070 | P2 | ORFA | "Onda C6" do comparador praticamente toda órfã |
+| 289 | FE-070 | P2 | PRONTO | FE-070 "Onda C6" do comparador praticamente toda órfã |
 | 290 | FE-080 | P2 | PARCIAL | Kanban de orçamentos cobre 5 de 13 status |
 | 291 | FE-081 | P2 | PRONTO | Limite de desconto exibido fixo em 10% |
 | 292 | FE-082 | P3 | RESOLVIDO | Insight de margem vs. historico do vendedor ligado no construtor de orcamento |
@@ -503,7 +503,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 497 | ADM-29 | P3 | RESOLVIDO | Fila de otimização "executa" sem otimizar nada |
 | 498 | ADM-31 | P3 | RESOLVIDO | "Workflows IA": canvas só em memória |
 | 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
-| 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
+| 500 | ADM-33 | P3 | PRONTO | ADM-33 Componentes legados ou duplicados órfãos |
 | 501 | ADM-39 | P3 | RESOLVIDA | Recomendações por ramo: `AdminRecomendacoesRamoPage` roteada em `/admin/recomendacoes-ramo` (App.tsx:145), `EmpiricalRecommendations.tsx` no consumo, hooks de leitura e mutacao e 2 migrations |
 | 502 | ADM-40 | P3 | PARCIAL | Tendência setorial sempre "estável" e categoria adivinhada pelo nome |
 | 503 | ADM-41 | P3 | RESOLVIDO | "Alertas inteligentes" com lista fixa (e órfão) |
