@@ -251,7 +251,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 245 | EDG-07 | P2 | RESOLVIDO | EDG-07 — price_history alimentado via catálogo externo; cron sicoob-price-watchers ativo em produção |
 | 246 | EDG-10 | P2 | ORFA | `bitrix-sync` sem chamador e com ações de deal não implementadas |
 | 247 | EDG-11 | P2 | PARCIAL | EDG-11 — quote-sync desativada via flag (sempre 410); remoção definitiva aguarda desligamento do Bitrix |
-| 248 | EDG-13 | P2 | NAO_INICIADA | Recebimento de eventos do Bitrix (leads/negócios) |
+| 248 | EDG-13 | P2 | PRONTO | Recebimento de eventos do Bitrix (leads/negócios) |
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
 | 250 | EDG-18 | P2 | PRONTO | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
 | 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
