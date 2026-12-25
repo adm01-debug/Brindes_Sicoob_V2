@@ -8249,23 +8249,24 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/product-registration/BulkImportPanel.tsx",
     "src/components/product-registration/BulkImportSteps.tsx",
     "src/components/product-registration/ProductRegistrationForm.tsx",
     "src/hooks/useBulkImportFile.ts",
     "src/hooks/useProductRegistrationImport.ts",
+    "src/lib/local-products.ts",
     "src/pages/ProductRegistrationPage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useProductRegistrationImport.ts",
    "hooks_exportados": [
     "useProductImport"
    ],
-   "linhas": 176,
+   "linhas": 257,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8278,7 +8279,7 @@
    "usado_por_arquivos": [
     "src/hooks/useProductRegistration.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useProducts.ts",

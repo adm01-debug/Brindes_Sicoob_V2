@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2517,
- "arestas": 10396,
+ "nos": 2519,
+ "arestas": 10409,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 708
+   "importado_por": 709
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 562
+   "importado_por": 563
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 501
+   "importado_por": 502
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 188
+   "importado_por": 189
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 90
+   "importado_por": 91
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 84
+   "importado_por": 85
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -98,7 +98,11 @@
   },
   {
    "arquivo": "src/lib/format.ts",
-   "importado_por": 63
+   "importado_por": 64
+  },
+  {
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -107,10 +111,6 @@
   {
    "arquivo": "src/lib/kit-builder/index.ts",
    "importado_por": 56
-  },
-  {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 55
   },
   {
    "arquivo": "src/lib/telemetry/structuredLogger.ts",
@@ -125,12 +125,12 @@
    "importado_por": 44
   },
   {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 41
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 40
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 41
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -216,6 +216,14 @@
     ]
    },
    {
+    "tamanho": 3,
+    "arquivos": [
+     "src/hooks/useProductRegistration.ts",
+     "src/hooks/useProductRegistrationImport.ts",
+     "src/lib/local-products.ts"
+    ]
+   },
+   {
     "tamanho": 2,
     "arquivos": [
      "src/components/expert/FlowFilterPanel.tsx",
@@ -269,13 +277,6 @@
     "arquivos": [
      "src/hooks/useMagicUpGeneration.ts",
      "src/hooks/useMagicUpState.ts"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/hooks/useProductRegistration.ts",
-     "src/hooks/useProductRegistrationImport.ts"
     ]
    }
   ]

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 00:51 UTC
+
+- **functions** alterado (1): `public.is_supervisor_or_above(_user_id uuid)`
+
 ## 2026-12-23 21:57 UTC
 
 - **functions** alterado (1): `public.reorder_sicoob_quote_as_quote(p_quote_id uuid, p_items jsonb, p_idempotency_key text, p_actor_id uuid, p_request_hash text)`

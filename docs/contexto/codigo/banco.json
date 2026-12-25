@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 754,
+ "migrations": 755,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -508,6 +508,7 @@
   "set_connections_auto_test_interval",
   "set_crm_deals_updated_at",
   "set_custom_kit_pinned",
+  "set_local_products_updated_at",
   "set_magic_up_updated_at",
   "set_optimization_queue_updated_at",
   "set_postgrest_request_timeout",
@@ -1025,6 +1026,13 @@
    "evento": "update",
    "tabela": "kit_variants",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_local_products_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "local_products",
+   "funcao": "set_local_products_updated_at"
   },
   {
    "nome": "set_magic_up_brand_kits_updated_at",
@@ -15548,6 +15556,256 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "local_products": {
+   "colunas": {
+    "brand": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "category_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "category_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "colors": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "cost_price": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "images": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "materials": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "min_quantity": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "model": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "price_updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "primary_image_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sale_price": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "sku": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "stock_quantity": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "supplier_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "supplier_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "weight_grams": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "local_products_delete_supervisor",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "local_products_insert_supervisor",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "local_products_select_supervisor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "local_products_update_supervisor",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_local_products_created_at",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_local_products_name_ativos",
+     "colunas": "name",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261224190000_cria_tabela_local_products.sql",
+   "colunas_types": {
+    "brand": "string | null",
+    "category_id": "string | null",
+    "category_name": "string | null",
+    "colors": "string[]",
+    "cost_price": "number | null",
+    "created_at": "string",
+    "created_by": "string | null",
+    "description": "string | null",
+    "id": "string",
+    "images": "string[]",
+    "is_active": "boolean",
+    "materials": "string[]",
+    "min_quantity": "number",
+    "model": "string | null",
+    "name": "string",
+    "price_updated_at": "string",
+    "primary_image_url": "string | null",
+    "sale_price": "number",
+    "sku": "string",
+    "stock_quantity": "number",
+    "supplier_id": "string | null",
+    "supplier_name": "string | null",
+    "updated_at": "string",
+    "weight_grams": "number | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_local_products_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },

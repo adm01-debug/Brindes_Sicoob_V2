@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `04d6cdf497` · branch `main` · 2026-12-24 23:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8ab7e11bd2` · branch `main` · 2026-12-25 00:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
-| … +612 linhas — lista completa em `context.json` | | | | | | |
+| … +616 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `orders` | `fulfillment_status` | default 'unfulfilled'::text |
 | `orders` | `subtotal` | default 0 |
 | `orders` | `discount_amount` | default 0 |
-| … +2108 linhas — lista completa em `context.json` | | |
+| … +2125 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -845,6 +845,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_quote_inherit_seller_scope | BEFORE INSERT | `quotes` | `tg_quote_inherit_seller_scope` |  |
 | trg_seller_crm_map_fill_user_id | BEFORE INSERT | `seller_crm_map` | `seller_crm_map_fill_user_id` |  |
 | trg_crm_deals_updated_at | BEFORE UPDATE | `crm_deals` | `set_crm_deals_updated_at` |  |
+| trg_local_products_updated_at | BEFORE UPDATE | `local_products` | `set_local_products_updated_at` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1534,6 +1535,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | role_migration_item_status | `pending`, `success`, `failed`, `skipped`, `dry_run` | banco |
 | role_migration_status | `pending`, `running`, `completed`, `failed`, `partial`, `dry_run` | banco |
 | DevAccessUserRole | supervisor \| agente \| agent \| vendedor | `src/components/access/DevAccessDeniedPage.tsx` |
+| LOCAL_PRODUCTS_QUERY_KEY | 'local-products' | `src/components/admin/LocalProductsManager.tsx` |
 | CATEGORIAS_DO_BLOG | 'Notícias', 'Cooperativismo', 'Brindes', 'Campanhas', 'Institucional', | `src/components/admin/cms/BlogPostFormDialog.tsx` |
 | CredentialSource | all \| db \| env \| none | `src/components/admin/connections/CredentialsSourceFilterContext.tsx` |
 | FieldSourceKind | integration_credentials \| external_connections \| ambos (sync trigger) | `src/components/admin/connections/FieldSourceDrillDownDialog.tsx` |
@@ -3463,9 +3465,17 @@ _nenhum item encontrado_
   ```
   return (rows ?? []).map((row) => ({ date: new Date(row.recorded_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }), price: Number(row.price ?? 0), }));
   ```
+- **validateText(value: string | undefined, label: string, max: number, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
+  ```
+  const text = value?.trim() ?? ''; if (!text) errors.push(`${label} é obrigatório`); else if (text.length > max) errors.push(`${label} com mais de ${max} caracteres`);
+  ```
 - **validateIdentity(row: BulkImportRow, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
   ```
-  if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');
+  validateText(row.name, 'Nome', 300, errors); validateText(row.sku, 'SKU', 50, errors);
+  ```
+- **validateQuantities(row: BulkImportRow, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
+  ```
+  const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalInteger(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }
   ```
 - **parsePrice(value: string | number, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
   ```
@@ -5468,7 +5478,7 @@ _nenhum item encontrado_
 | `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
-| … +387 linhas — lista completa em `context.json` | | |
+| … +389 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6168,6 +6178,9 @@ _nenhum item encontrado_
 | Erro ao enviar imagem | `src/components/admin/ImageUploadButton.tsx` |
 | Erro ao remover imagem | `src/components/admin/ImageUploadButton.tsx` |
 | URL de upload ausente | `src/components/admin/ImageUploadButton.tsx` |
+| ; import { Skeleton } from  | `src/components/admin/LocalProductsManager.tsx` |
+| >         <AlertCircle className= | `src/components/admin/LocalProductsManager.tsx` |
+| Não foi possível remover: ${error.message} | `src/components/admin/LocalProductsManager.tsx` |
 | Erro ao carregar configurações | `src/components/admin/MockupPromptManager.tsx` |
 | Erro ao carregar histórico | `src/components/admin/MockupPromptManager.tsx` |
 | Erro ao criar prompt | `src/components/admin/MockupPromptManager.tsx` |
@@ -6227,10 +6240,7 @@ _nenhum item encontrado_
 | Erro ao carregar violações de acesso | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
-| >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| >         <p className= | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| Falha ao disparar o teste | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
-| … +1217 linhas — lista completa em `context.json` | |
+| … +1220 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6351,7 +6361,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9448 testes em 1108 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9484 testes em 1112 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6507,6 +6517,7 @@ _nenhum item encontrado_
 | `tests/lib/theme-radius-smoke.test.ts` | 14 | Smoke E2E — boot fresh com defaults pós-bump · boot fresh sem localStorage usa defaults novos (corporate, radius=14) · botões (rounded-md = --radius - 2px) ficam com 12px no estado padrão · cards (rounded-lg = --radius) ficam com 14px no estado padrão … |
 | `tests/migrations/db25-realtime-quote-items.test.ts` | 14 | DB-25 — publicação de quote_items no Realtime · adiciona quote_items à publicação seletiva · exige publicação seletiva existente · recusa tabela sem RLS … |
 | `tests/pages/trends-queries.test.ts` | 14 | consultas de tendências · alinha as janelas aos dias civis, incluindo o dia atual · alinha o papel %s às capacidades comprovadas pela RLS · filtra cada evento pela coluna de autoria observada no banco … |
+| `tests/rls/local-products.test.ts` | 14 | local_products: tabela · sku único e obrigatório, nome e preço validados · usa os nomes de coluna do contrato do catálogo · ids do catálogo externo são texto, sem chave estrangeira … |
 | `tests/scripts/autofix-colors.test.ts` | 14 | autofix colors-map · texto: qualquer tom vira o token · fundo claro vira /10 (ou /5 quando já tinha opacidade) · fundo forte vira sólido … |
 | `tests/scripts/rules-definer-search-path.test.ts` | 14 | rules/plano-definer-sem-search-path · acusa DEFINER sem SET (atributos antes do corpo) · aceita SET search_path antes ou depois do corpo · reconhece o schema public entre aspas (CREATE, ALTER e DROP) … |
 | `tests/unit/scheduled-report-invoice-amount.test.ts` | 14 | faturamento por nota fiscal no relatorio agendado · preserva o valor informado no anexo anterior quando o mais recente vem em branco · nao soma em ajustes o anexo atrasado de nota que ja esta no faturamento · nao soma a mesma nota duas vezes nos ajustes quando os dois anexos trazem valor … |
@@ -6580,6 +6591,7 @@ _nenhum item encontrado_
 | `tests/hooks/useUndoRedo.test.ts` | 11 | useUndoableReducer · starts with initial state · dispatches tracked actions and enables undo · undo restores previous state … |
 | `tests/hooks/bi/useClientBI.test.tsx` | 11 | calculateTopCategories · soma quantidade e receita por categoria real do catálogo BI · usa o mesmo rótulo de resolveBICategory, sem lista paralela · item sem nome não vira categoria … |
 | `tests/lib/image-converter-extended.test.ts` | 11 | needsConversion — extended · false for PNG · false for JPEG · false for JPG type … |
+| `tests/lib/local-products.test.ts` | 11 | toLocalProductRow · limpa sku e nome e usa os nomes de coluna do catálogo · grava os nomes de fornecedor e categoria quando informados · aplica os padrões de estoque e quantidade mínima … |
 | `tests/lib/textUtils-extended.test.ts` | 11 | toTitleCase — comprehensive · capitalizes single word · capitalizes all-caps input · keeps prepositions lowercase … |
 | `tests/lib/auth/sensitive-browser-data.test.ts` | 11 | clearSensitiveBrowserData · apaga o histórico de navegação do armazenamento e do store · apaga todas as chaves por usuário e limpa a sessão · não propaga erro quando o armazenamento está bloqueado … |
 | `tests/lib/sicoob/orderCostCenterAllocation.test.ts` | 11 | buildAllocationPayload · fecha 100,00 em rateio de tres centros iguais · fecha 100,00 em rateio de seis centros iguais · fecha 100,00 em rateio de sete centros iguais … |
@@ -6653,9 +6665,7 @@ _nenhum item encontrado_
 | `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
 | `tests/components/quotes/QuoteShareDialog.test.tsx` | 9 | QuoteShareDialog · reutiliza o token ativo e compartilha somente a rota pública · gera um novo token pelo fluxo canônico quando não há link · oferece novo link quando o token está %s … |
 | `tests/components/sicoob/BudgetAuditCard.test.tsx` | 9 | BudgetAuditCard · abre na competência mais recente com verba registrada · mostra a verba registrada e o calculado pelos pedidos · destaca o PA com divergência em vez de marcar como conciliado … |
-| `tests/e2e/infra-banners-prod.test.tsx` | 9 | E2E Infra Banners — Modo PROD (Usuário Não-Dev) · CloudStatusBanner · OCULTA mensagem técnica  · EXIBE mensagem crítica  … |
-| `tests/edge-functions/parseAiResponse.test.ts` | 9 | parseAiResponse · parses tool call arguments correctly · falls back to content parsing when no tool calls · returns fallback for invalid JSON in tool call args … |
-| … +808 linhas — lista completa em `context.json` | | |
+| … +812 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6883,6 +6893,7 @@ _nenhum item encontrado_
 | o incrementava, entao o limite de uso nunca era atingido. Os resgates agora | `src/components/admin/CouponRedemptionsPanel.tsx` |
 | * Visível apenas para devs. Em ambiente saudável, renderiza um banner | `src/components/admin/DevAccessAuditAlert.tsx` |
 | 🛡️ Camada de Segurança V2.0: Validação de integridade e tipo real | `src/components/admin/ImageUploadButton.tsx` |
+| gravou no banco oficial. O catálogo mestre segue somente leitura na aba Produtos. | `src/components/admin/LocalProductsManager.tsx` |
 | * Consulta paginada do catálogo mestre, com modo somente leitura. | `src/components/admin/ProductsManager.tsx` |
 | ativos/inativos, faixa de preço e estoque mínimo, com paginação server-side | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | (limit/offset) e contagem exata para revisar o catálogo externo sem precisar | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
@@ -7166,5 +7177,4 @@ _nenhum item encontrado_
 | abrisse /instalar depois montava outra instância, sem o evento, e via apenas | `src/hooks/usePWAInstall.ts` |
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
-| - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
-| … +617 linhas — lista completa em `context.json` | |
+| … +621 linhas — lista completa em `context.json` | |

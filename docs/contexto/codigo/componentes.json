@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1259,
+ "total": 1260,
  "orfaos": 26,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -2065,6 +2065,21 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 6,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/LocalProductsManager.tsx",
+   "exports": [
+    "LOCAL_PRODUCTS_QUERY_KEY",
+    "LocalProductsManager"
+   ],
+   "export_default": null,
+   "linhas": 183,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -15938,7 +15953,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -15954,7 +15969,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -15985,7 +16000,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 558,
+   "usado_por": 559,
    "orfao": false
   },
   {
@@ -16020,7 +16035,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 702,
+   "usado_por": 703,
    "orfao": false
   },
   {
@@ -16634,7 +16649,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 188,
+   "usado_por": 189,
    "orfao": false
   },
   {
@@ -16743,7 +16758,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 90,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -17178,7 +17193,7 @@
     "AdminCadastrosPage"
    ],
    "export_default": "AdminCadastrosPage",
-   "linhas": 125,
+   "linhas": 138,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -19170,7 +19185,7 @@
     "ProductRegistrationPage"
    ],
    "export_default": "ProductRegistrationPage",
-   "linhas": 130,
+   "linhas": 132,
    "dominio": "pages",
    "hooks_locais": [
     "useProductRegistration"

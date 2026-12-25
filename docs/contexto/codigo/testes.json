@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1348,
+ "total": 1352,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1094
+  "unit": 1098
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1045
+   "arquivos": 1049
   },
   {
    "padrao": "e2e/",
@@ -3699,6 +3699,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/components/LocalProductsManager.test.tsx",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/components/admin/LocalProductsManager.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/components/magic-up-onda5.test.tsx",
    "tipo": "unit",
    "linhas": 4921,
@@ -5964,6 +5973,16 @@
     "src/hooks/useStockHistory.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "tests/hooks/product-import-local-base.test.ts",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/hooks/useProductRegistrationImport.ts",
+    "src/lib/local-products.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/hooks/product-intelligence-real-data.test.tsx",
@@ -8384,6 +8403,16 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/lib/local-products.test.ts",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "src/hooks/useProductRegistration.ts",
+    "src/lib/local-products.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "tests/lib/locale-config.test.ts",
    "tipo": "unit",
    "linhas": 19,
@@ -9899,6 +9928,13 @@
    "linhas": 92,
    "testa": [],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/rls/local-products.test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [],
+   "casos": 12
   },
   {
    "arquivo": "tests/rls/no-empty-rls-policies.test.ts",
@@ -11932,6 +11968,7 @@
   "src/components/a11y/AriaLive.tsx": 1,
   "src/components/admin/CouponRedemptionsPanel.tsx": 1,
   "src/components/admin/DiscountManagementPanel.tsx": 1,
+  "src/components/admin/LocalProductsManager.tsx": 1,
   "src/components/admin/OwnershipRepairDialog.tsx": 1,
   "src/components/admin/ProductsManager.tsx": 1,
   "src/components/admin/RlsIntegrationTestsDialog.tsx": 1,
@@ -12333,7 +12370,8 @@
   "src/hooks/useProductMatch.ts": 1,
   "src/hooks/useProductPriceHistory.ts": 1,
   "src/hooks/useProductRecommendations.ts": 1,
-  "src/hooks/useProductRegistration.ts": 2,
+  "src/hooks/useProductRegistration.ts": 3,
+  "src/hooks/useProductRegistrationImport.ts": 1,
   "src/hooks/useProducts.ts": 9,
   "src/hooks/useProductsByCategory.ts": 1,
   "src/hooks/useProductsByColor.ts": 1,
@@ -12441,6 +12479,7 @@
   "src/lib/kit-builder/types.ts": 3,
   "src/lib/kit-builder/volume-calculator.ts": 1,
   "src/lib/kit-library/buildCustomKitInsert.ts": 1,
+  "src/lib/local-products.ts": 2,
   "src/lib/locale-config.ts": 1,
   "src/lib/logger.ts": 1,
   "src/lib/masked-suffix.ts": 2,
@@ -13017,7 +13056,6 @@
    "src/hooks/useProductFuzzySearch.ts",
    "src/hooks/useProductImages.ts",
    "src/hooks/useProductInsights.ts",
-   "src/hooks/useProductRegistrationImport.ts",
    "src/hooks/useProductsByMaterial.ts",
    "src/hooks/useProductSeoAI.ts",
    "src/hooks/useProductSupplierSources.ts",

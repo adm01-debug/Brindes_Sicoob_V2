@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "04d6cdf4977c214f708e43f88c3f3cb0fb6c0e31",
+  "sha": "8ab7e11bd2b5f13c061433c6e818fb62e34430d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-24 23:56 UTC",
-  "files_total": 6240,
-  "code_files": 4680,
-  "code_lines": 678751
+  "generated_at": "2026-12-25 00:48 UTC",
+  "files_total": 6247,
+  "code_files": 4687,
+  "code_lines": 679761
  },
  "version": "1.3.2",
- "facts_hash": "51902f059257dfba",
+ "facts_hash": "3e8ec532fd10e6d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,9 +422,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1860,
-   ".tsx": 1709,
-   ".sql": 868,
+   ".ts": 1864,
+   ".tsx": 1711,
+   ".sql": 869,
    ".mjs": 190,
    ".py": 88,
    ".cjs": 10,
@@ -24953,6 +24953,184 @@
     "comment": "CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM).",
     "origin": "migration"
    },
+   "local_products": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "sku",
+      "type": "text NOT NULL CHECK (length(btrim(sku)) BETWEEN 1 AND 50)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "name",
+      "type": "text NOT NULL CHECK (length(btrim(name)) BETWEEN 1 AND 300)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "sale_price",
+      "type": "numeric NOT NULL DEFAULT 0 CHECK (sale_price >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "cost_price",
+      "type": "numeric CHECK (cost_price IS NULL OR cost_price >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "supplier_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "supplier_name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "category_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "category_name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "description",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "brand",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "model",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "weight_grams",
+      "type": "numeric CHECK (weight_grams IS NULL OR weight_grams >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "colors",
+      "type": "text[] NOT NULL DEFAULT '{}'::text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "materials",
+      "type": "text[] NOT NULL DEFAULT '{}'::text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "images",
+      "type": "text[] NOT NULL DEFAULT '{}'::text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "primary_image_url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "stock_quantity",
+      "type": "integer NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "min_quantity",
+      "type": "integer NOT NULL DEFAULT 1 CHECK (min_quantity >= 1)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "price_updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid DEFAULT auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT local_products_sku_key UNIQUE (sku)"
+    ],
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+    "comment": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura.",
+    "origin": "migration"
+   },
    "t_ids": {
     "columns": [
      {
@@ -37173,6 +37351,46 @@
     "using": "public.can_manage_connections((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
+   },
+   {
+    "name": "local_products_select_supervisor",
+    "table": "local_products",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "local_products_insert_supervisor",
+    "table": "local_products",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_supervisor_or_above((SELECT auth.uid())) AND created_by = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "local_products_update_supervisor",
+    "table": "local_products",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "local_products_delete_supervisor",
+    "table": "local_products",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
    }
   ],
   "triggers": [
@@ -39173,6 +39391,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
+   },
+   {
+    "name": "trg_local_products_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "local_products",
+    "function": "set_local_products_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
    }
   ],
   "functions": {
@@ -46776,6 +47003,19 @@
      "quote_items"
     ]
    },
+   "set_local_products_updated_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); NEW.created_by := OLD.created_by; IF NEW.sale_price IS DISTINCT FROM OLD.sale_price THEN NEW.price_updated_at := now(); END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD"
+    ]
+   },
    "apply_local_quote_approval_response_core_20261013": {
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
@@ -52502,6 +52742,22 @@
     "unique": false,
     "where": "WHERE central_id IS NOT NULL",
     "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "name": "idx_local_products_created_at",
+    "table": "local_products",
+    "columns": "created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "idx_local_products_name_ativos",
+    "table": "local_products",
+    "columns": "name",
+    "unique": false,
+    "where": "WHERE is_active",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
    }
   ],
   "cron_jobs": [
@@ -53432,6 +53688,7 @@
    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
    "supabase/migrations/20261222210000_sic002_papel_central.sql",
    "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+   "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -53739,7 +53996,8 @@
    "quote_approval_evidence_key_rotations": "enabled",
    "seller_crm_map": "enabled",
    "crm_deals": "enabled",
-   "_backup_quotes_bitrix_legado_20261221": "enabled"
+   "_backup_quotes_bitrix_legado_20261221": "enabled",
+   "local_products": "enabled"
   },
   "grants": [
    {
@@ -63549,6 +63807,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_local_products_updated_at",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
    }
   ],
   "raises": [
@@ -64800,7 +65106,8 @@
    "column:seller_crm_map.legacy_bitrix_seller_id": "Legado Bitrix24 (somente historico; nao usado pelo CRM nativo). O responsavel e resolvido por e-mail / user_id.",
    "column:seller_crm_map.user_id": "Usuario de auth.users resolvido pelo e-mail do vendedor (trigger seller_crm_map_fill_user_id).",
    "table:seller_crm_map": "CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes.",
-   "table:crm_deals": "CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM)."
+   "table:crm_deals": "CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM).",
+   "table:local_products": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -66093,6 +66400,7 @@
     "tables_transitive": [
      "audit_log",
      "cms_config",
+     "local_products",
      "profiles"
     ],
     "invokes_transitive": [
@@ -66105,7 +66413,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -72852,7 +73160,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1473,
+  "components_count": 1475,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -75811,7 +76119,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48098,
+   "lines": 48102,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76046,8 +76354,8 @@
   },
   {
    "module": "src/components",
-   "files": 1206,
-   "lines": 183425,
+   "files": 1207,
+   "lines": 183608,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76143,6 +76451,7 @@
     "GroupPersonalizationManager.tsx: GroupPersonalizationManager",
     "ImageUploadButton.tsx: ImageUploadButton",
     "InlineEditField.tsx: InlineEditField",
+    "LocalProductsManager.tsx: LOCAL_PRODUCTS_QUERY_KEY, LocalProductsManager",
     "MockupPromptManager.tsx: MockupPromptManager",
     "OrdersHeatmap.tsx: OrdersHeatmap",
     "OwnershipRepairDialog.tsx: OwnershipRepairDialog",
@@ -76163,8 +76472,7 @@
     "CategoryTreeDiagram.tsx: CategoryTreeDiagram",
     "BlogPostFormDialog.tsx: CATEGORIAS_DO_BLOG, BlogPostFormDialog",
     "BlogPostsTab.tsx: BlogPostsTab",
-    "CmsSectionFormDialog.tsx: SaveCmsSectionInput, CmsSectionFormDialog",
-    "PortfolioItemFormDialog.tsx: PortfolioItemFormDialog"
+    "CmsSectionFormDialog.tsx: SaveCmsSectionInput, CmsSectionFormDialog"
    ],
    "docs": [
     "AccessSecurityManager.tsx: AccessSecurityManager — Refactored orchestrator Sub-components extracted to ./access-security/",
@@ -76237,6 +76545,7 @@
     "src/components/admin/GroupPersonalizationManager.tsx",
     "src/components/admin/ImageUploadButton.tsx",
     "src/components/admin/InlineEditField.tsx",
+    "src/components/admin/LocalProductsManager.tsx",
     "src/components/admin/MockupPromptManager.tsx",
     "src/components/admin/OrdersHeatmap.tsx",
     "src/components/admin/OwnershipRepairDialog.tsx",
@@ -76294,8 +76603,7 @@
     "src/components/admin/connections/ExplainModeToggle.tsx",
     "src/components/admin/connections/ExportButton.tsx",
     "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx",
-    "src/components/admin/connections/FailedDeliveriesPanel.tsx",
-    "src/components/admin/connections/FailureWindowCard.tsx"
+    "src/components/admin/connections/FailedDeliveriesPanel.tsx"
    ]
   },
   {
@@ -76401,7 +76709,7 @@
   {
    "module": "src/hooks",
    "files": 355,
-   "lines": 53958,
+   "lines": 54039,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -76682,7 +76990,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14391,
+   "lines": 14472,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -76706,9 +77014,10 @@
   },
   {
    "module": "src/lib",
-   "files": 200,
-   "lines": 25988,
+   "files": 201,
+   "lines": 26123,
    "tables": [
+    "local_products",
     "push_subscriptions",
     "quotes",
     "telemetry_events",
@@ -76747,6 +77056,7 @@
     "image-converter.ts: needsConversion, convertToPng, ensureSupportedFormat",
     "kit-og-image.ts: generateKitOgImage",
     "lazyWithRetry.ts: lazyWithRetry",
+    "local-products.ts: LocalProduct, LOCAL_PRODUCTS_CHUNK, LocalUpsertResult, LocalProductNames, toLocalProductRow, traduzirErroLocal",
     "locale-config.ts: setupLocale",
     "logger.ts: logger",
     "loginLockout.ts: ServerLoginLockout, checkServerLoginLockout",
@@ -76754,8 +77064,7 @@
     "mockup-storage.ts: uploadLogoToStorage, downloadImageFromUrl, downloadImageAsPdfFromUrl",
     "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal",
     "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
-    "notification-webhooks.ts: MAX_DESTINOS, MAX_RETRIES_LIMITE, RETRY_DELAY_MIN_SEGUNDOS, RETRY_DELAY_MAX_SEGUNDOS, ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS, ORCAMENTO_DE_ESPERA_SEGUNDOS",
-    "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget"
+    "notification-webhooks.ts: MAX_DESTINOS, MAX_RETRIES_LIMITE, RETRY_DELAY_MIN_SEGUNDOS, RETRY_DELAY_MAX_SEGUNDOS, ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS, ORCAMENTO_DE_ESPERA_SEGUNDOS"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -76823,6 +77132,7 @@
     "src/lib/index.ts",
     "src/lib/kit-og-image.ts",
     "src/lib/lazyWithRetry.ts",
+    "src/lib/local-products.ts",
     "src/lib/locale-config.ts",
     "src/lib/logger.ts",
     "src/lib/loginLockout.ts",
@@ -76869,14 +77179,13 @@
     "src/lib/webhook-events-catalog.ts",
     "src/lib/webhook-events-payload-samples.ts",
     "src/lib/access/dev-route-telemetry.ts",
-    "src/lib/access/log-access-denied.ts",
-    "src/lib/access/request-dev-access.ts"
+    "src/lib/access/log-access-denied.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 222,
-   "lines": 59933,
+   "lines": 59948,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77839,9 +78148,11 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 754,
-   "lines": 75070,
-   "tables": [],
+   "files": 755,
+   "lines": 75188,
+   "tables": [
+    "products"
+   ],
    "exports": [],
    "docs": [],
    "deps": [],
@@ -77957,8 +78268,8 @@
   },
   {
    "module": "tests",
-   "files": 1071,
-   "lines": 127036,
+   "files": 1075,
+   "lines": 127429,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78109,6 +78420,7 @@
     "tests/components/KitComposition.test.tsx",
     "tests/components/LastTestLine.test.tsx",
     "tests/components/LoadingScreen.test.tsx",
+    "tests/components/LocalProductsManager.test.tsx",
     "tests/components/McpAccessViolationsPanel.test.tsx",
     "tests/components/MfaGate.test.tsx",
     "tests/components/NavigationHistoryMenu.test.tsx",
@@ -78124,8 +78436,7 @@
     "tests/components/PriceFreshnessBadge.a11y.test.tsx",
     "tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx",
     "tests/components/PriceFreshnessBadge.colorAndIcon.test.tsx",
-    "tests/components/PriceFreshnessBadge.colorMatrix.test.tsx",
-    "tests/components/PriceFreshnessBadge.confirmation-and-tooltip.test.tsx"
+    "tests/components/PriceFreshnessBadge.colorMatrix.test.tsx"
    ]
   }
  ],
@@ -79148,6 +79459,17 @@
      "src/services/sicoob/approvalService.ts"
     ]
    },
+   "local_products": {
+    "select": [
+     "src/lib/local-products.ts"
+    ],
+    "upsert": [
+     "src/lib/local-products.ts"
+    ],
+    "delete": [
+     "src/lib/local-products.ts"
+    ]
+   },
    "login_attempts": {
     "select": [
      "src/components/admin/security/AnomalyCards.tsx",
@@ -79898,6 +80220,9 @@
     ],
     "update": [
      "supabase/functions/external-db-bridge/index.ts"
+    ],
+    "ref": [
+     "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
     ]
    },
    "profiles": {
@@ -81609,6 +81934,10 @@
    "limit_increase_requests": [
     "pa_id",
     "status"
+   ],
+   "local_products": [
+    "id",
+    "sku"
    ],
    "login_attempts": [
     "created_at",
@@ -86792,6 +87121,11 @@
     "values": "supervisor | agente | agent | vendedor"
    },
    {
+    "file": "src/components/admin/LocalProductsManager.tsx",
+    "name": "LOCAL_PRODUCTS_QUERY_KEY",
+    "values": "'local-products'"
+   },
+   {
     "file": "src/components/admin/cms/BlogPostFormDialog.tsx",
     "name": "CATEGORIAS_DO_BLOG",
     "values": "'Notícias', 'Cooperativismo', 'Brindes', 'Campanhas', 'Institucional',"
@@ -88884,6 +89218,18 @@
    {
     "file": "src/components/admin/ImageUploadButton.tsx",
     "msg": "URL de upload ausente"
+   },
+   {
+    "file": "src/components/admin/LocalProductsManager.tsx",
+    "msg": ";\nimport { Skeleton } from "
+   },
+   {
+    "file": "src/components/admin/LocalProductsManager.tsx",
+    "msg": ">\n        <AlertCircle className="
+   },
+   {
+    "file": "src/components/admin/LocalProductsManager.tsx",
+    "msg": "Não foi possível remover: ${error.message}"
    },
    {
     "file": "src/components/admin/MockupPromptManager.tsx",
@@ -94526,6 +94872,10 @@
     "text": "🛡️ Camada de Segurança V2.0: Validação de integridade e tipo real"
    },
    {
+    "file": "src/components/admin/LocalProductsManager.tsx",
+    "text": "gravou no banco oficial. O catálogo mestre segue somente leitura na aba Produtos."
+   },
+   {
     "file": "src/components/admin/ProductsManager.tsx",
     "text": "* Consulta paginada do catálogo mestre, com modo somente leitura."
    },
@@ -95710,6 +96060,14 @@
     "text": "somente leitura por contrato (`PERMISSIONS.products = ['select']` em"
    },
    {
+    "file": "src/hooks/useProductRegistrationImport.ts",
+    "text": "* Mesmos limites da tabela local_products: número válido e não negativo; mínimo 1 na quantidade. */"
+   },
+   {
+    "file": "src/hooks/useProductRegistrationImport.ts",
+    "text": "mestre externo segue somente leitura; createProduct continua barrado para ele."
+   },
+   {
     "file": "src/hooks/usePushNotifications.tsx",
     "text": "Permissão só libera notificação local. A inscrição torna o dispositivo"
    },
@@ -96116,6 +96474,10 @@
    {
     "file": "src/lib/lazyWithRetry.ts",
     "text": "Se já estourou o limite de reloads na janela, propaga o erro para"
+   },
+   {
+    "file": "src/lib/local-products.ts",
+    "text": "mestre externo segue somente leitura; aqui ficam só os produtos importados no admin."
    },
    {
     "file": "src/lib/locale-config.ts",
@@ -109707,6 +110069,91 @@
     "rule": "default now()"
    },
    {
+    "table": "local_products",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "local_products",
+    "column": "sku",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "local_products",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "local_products",
+    "column": "sale_price",
+    "rule": "default 0; CHECK sale_price >= 0"
+   },
+   {
+    "table": "local_products",
+    "column": "cost_price",
+    "rule": "CHECK cost_price IS NULL OR cost_price >= 0"
+   },
+   {
+    "table": "local_products",
+    "column": "weight_grams",
+    "rule": "CHECK weight_grams IS NULL OR weight_grams >= 0"
+   },
+   {
+    "table": "local_products",
+    "column": "colors",
+    "rule": "default '{}'::text[]"
+   },
+   {
+    "table": "local_products",
+    "column": "materials",
+    "rule": "default '{}'::text[]"
+   },
+   {
+    "table": "local_products",
+    "column": "images",
+    "rule": "default '{}'::text[]"
+   },
+   {
+    "table": "local_products",
+    "column": "stock_quantity",
+    "rule": "default 0; CHECK stock_quantity >= 0"
+   },
+   {
+    "table": "local_products",
+    "column": "min_quantity",
+    "rule": "default 1; CHECK min_quantity >= 1"
+   },
+   {
+    "table": "local_products",
+    "column": "is_active",
+    "rule": "default true"
+   },
+   {
+    "table": "local_products",
+    "column": "price_updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "local_products",
+    "column": "created_by",
+    "rule": "default auth.uid()"
+   },
+   {
+    "table": "local_products",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "local_products",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "local_products",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT local_products_sku_key UNIQUE (sku)"
+   },
+   {
     "table": "t_ids",
     "column": "nome",
     "rule": "PK"
@@ -112027,6 +112474,16 @@
     "file": "src/lib/freight-estimate.ts",
     "name": "FREIGHT_REFERENCE_UF",
     "value": "'SP'"
+   },
+   {
+    "file": "src/lib/local-products.ts",
+    "name": "LOCAL_PRODUCTS_CHUNK",
+    "value": "100"
+   },
+   {
+    "file": "src/lib/local-products.ts",
+    "name": "LOCAL_PRODUCTS_LIST_LIMIT",
+    "value": "500"
    },
    {
     "file": "src/lib/notification-template-render.ts",
@@ -128719,9 +129176,21 @@
    },
    {
     "file": "src/hooks/useProductRegistrationImport.ts",
+    "name": "validateText",
+    "params": "value: string | undefined, label: string, max: number, errors: string[]",
+    "body": "const text = value?.trim() ?? ''; if (!text) errors.push(`${label} é obrigatório`); else if (text.length > max) errors.push(`${label} com mais de ${max} caracteres`);"
+   },
+   {
+    "file": "src/hooks/useProductRegistrationImport.ts",
     "name": "validateIdentity",
     "params": "row: BulkImportRow, errors: string[]",
-    "body": "if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');"
+    "body": "validateText(row.name, 'Nome', 300, errors); validateText(row.sku, 'SKU', 50, errors);"
+   },
+   {
+    "file": "src/hooks/useProductRegistrationImport.ts",
+    "name": "validateQuantities",
+    "params": "row: BulkImportRow, errors: string[]",
+    "body": "const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalInteger(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }"
    },
    {
     "file": "src/hooks/useProductRegistrationImport.ts",
@@ -139296,6 +139765,26 @@
     "name": "has min-h-screen for full page"
    },
    {
+    "file": "tests/components/LocalProductsManager.test.tsx",
+    "name": "LocalProductsManager"
+   },
+   {
+    "file": "tests/components/LocalProductsManager.test.tsx",
+    "name": "mostra a tabela com os produtos da base local"
+   },
+   {
+    "file": "tests/components/LocalProductsManager.test.tsx",
+    "name": "mostra o estado vazio com o caminho para importar"
+   },
+   {
+    "file": "tests/components/LocalProductsManager.test.tsx",
+    "name": "mostra o erro e tenta de novo"
+   },
+   {
+    "file": "tests/components/LocalProductsManager.test.tsx",
+    "name": "avisa quando a lista chega ao limite e foi cortada"
+   },
+   {
     "file": "tests/components/McpAccessViolationsPanel.test.tsx",
     "name": "McpAccessViolationsPanel"
    },
@@ -149768,6 +150257,30 @@
     "name": "keeps real intelligence badges when velocity data is unavailable"
    },
    {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "importação em massa → base local"
+   },
+   {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "grava as linhas válidas e recusa as inválidas sem enviar"
+   },
+   {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "conta como falha o que o banco não confirmou, com a mensagem dele"
+   },
+   {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "recusa na própria linha o que a tabela recusaria (estoque inválido, mínimo 0, SKU longo)"
+   },
+   {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "SKU repetido grava só a última linha e aponta as anteriores"
+   },
+   {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "grava o nome do fornecedor e da categoria resolvidos pela planilha"
+   },
+   {
     "file": "tests/hooks/product-intelligence-real-data.test.tsx",
     "name": "inteligência de produto baseada em dados reais"
    },
@@ -158520,6 +159033,50 @@
     "name": "a biblioteca separa arquivados dos ativos"
    },
    {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "toLocalProductRow"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "limpa sku e nome e usa os nomes de coluna do catálogo"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "grava os nomes de fornecedor e categoria quando informados"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "aplica os padrões de estoque e quantidade mínima"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "upsertLocalProducts"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "faz upsert por sku e conta só o que o banco devolveu"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "remove sku repetido antes de enviar (o último vence)"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "lote recusado tenta linha a linha e aponta só a linha com problema"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "divide em lotes de LOCAL_PRODUCTS_CHUNK e informa o progresso"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "traduzirErroLocal"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "traduz as recusas do Postgres para o relatório"
+   },
+   {
     "file": "tests/lib/locale-config.test.ts",
     "name": "locale global pt-BR (DOC-58)"
    },
@@ -164622,6 +165179,62 @@
    {
     "file": "tests/rls/estrutura-legada.test.ts",
     "name": "EXECUTE só para authenticated e service_role; anon e PUBLIC revogados"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "local_products: tabela"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "sku único e obrigatório, nome e preço validados"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "usa os nomes de coluna do contrato do catálogo"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "ids do catálogo externo são texto, sem chave estrangeira"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "updated_at e price_updated_at mantidos por trigger com search_path fixo"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "não reaproveita o nome products do catálogo mestre"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "local_products: RLS e grants"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "RLS ligada e grants mínimos (anon e PUBLIC sem nada)"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "uma policy por comando, todas para authenticated e por is_supervisor_or_above"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "inserção exige autoria igual ao próprio usuário"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "nunca usa auth.uid() cru, has_role de admin nem USING (true)"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "sem BEGIN/COMMIT nem CONCURRENTLY (o aplicador recusa)"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "local_products: aplicação"
+   },
+   {
+    "file": "tests/rls/local-products.test.ts",
+    "name": "está na allowlist de aplicação com o sha256 do arquivo"
    },
    {
     "file": "tests/rls/no-empty-rls-policies.test.ts",
@@ -181168,6 +181781,46 @@
     "using": "public.can_manage_connections((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
+   },
+   {
+    "name": "local_products_select_supervisor",
+    "table": "local_products",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "local_products_insert_supervisor",
+    "table": "local_products",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_supervisor_or_above((SELECT auth.uid())) AND created_by = (SELECT auth.uid())",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "local_products_update_supervisor",
+    "table": "local_products",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "local_products_delete_supervisor",
+    "table": "local_products",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
    }
   ],
   "db_triggers": [
@@ -183168,6 +183821,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
+   },
+   {
+    "name": "trg_local_products_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "local_products",
+    "function": "set_local_products_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
    }
   ],
   "db_functions": {
@@ -190771,6 +191433,19 @@
      "quote_items"
     ]
    },
+   "set_local_products_updated_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); NEW.created_by := OLD.created_by; IF NEW.sale_price IS DISTINCT FROM OLD.sale_price THEN NEW.price_updated_at := now(); END IF; RETURN NEW; END",
+    "raises": [],
+    "tables": [
+     "OLD"
+    ]
+   },
    "apply_local_quote_approval_response_core_20261013": {
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
@@ -197879,6 +198554,21 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "local_products": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_supervisor_or_above((SELECT auth.uid()))"
+    ],
+    "INSERT": [
+     "authenticated: public.is_supervisor_or_above((SELECT auth.uid())) AND created_by = (SELECT auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_supervisor_or_above((SELECT auth.uid()))"
+    ],
+    "DELETE": [
+     "authenticated: public.is_supervisor_or_above((SELECT auth.uid()))"
+    ]
+   },
    "login_attempts": {
     "rls": "enabled",
     "SELECT": [
@@ -201243,6 +201933,7 @@
    "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
    "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+   "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -211607,6 +212298,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_local_products_updated_at",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "local_products",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
    }
   ],
   "guards": [
@@ -212102,6 +212841,10 @@
    [
     "seller_crm_map",
     "ativo"
+   ],
+   [
+    "local_products",
+    "is_active"
    ]
   ],
   "audit": {
@@ -213091,6 +213834,11 @@
     "created_by",
     "updated_at"
    ],
+   "local_products": [
+    "created_at",
+    "created_by",
+    "updated_at"
+   ],
    "t_ids": [],
    "admin_audit_log_default": [
     "created_at"
@@ -213773,6 +214521,16 @@
     "crm_deals",
     "discount_percent",
     "numeric"
+   ],
+   [
+    "local_products",
+    "cost_price",
+    "numeric"
+   ],
+   [
+    "local_products",
+    "price_updated_at",
+    "timestamptz"
    ],
    [
     "sicoob_order_settlement_audit",
@@ -215556,7 +216314,7 @@
    "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "281/320 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
+   "281/321 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -220774,7 +221532,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2679,
+   "lines": 2683,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -224055,6 +224813,29 @@
      "kind": "escreve"
     }
    ]
+  },
+  "src/components/admin/LocalProductsManager.tsx": {
+   "path": "src/components/admin/LocalProductsManager.tsx",
+   "lines": 183,
+   "exports": [
+    "const LOCAL_PRODUCTS_QUERY_KEY",
+    "function LocalProductsManager"
+   ],
+   "errors": [
+    ";\nimport { Skeleton } from ",
+    ">\n        <AlertCircle className=",
+    "Não foi possível remover: ${error.message}"
+   ],
+   "enums": [
+    {
+     "name": "LOCAL_PRODUCTS_QUERY_KEY",
+     "values": "'local-products'"
+    }
+   ],
+   "rule_comments": [
+    "gravou no banco oficial. O catálogo mestre segue somente leitura na aba Produtos."
+   ],
+   "doc": "Base local de produtos (`public.local_products`): o que a importação em massa gravou no banco oficial. O catálogo mestre segue somente leitura na aba Produtos."
   },
   "src/components/admin/MockupPromptManager.tsx": {
    "path": "src/components/admin/MockupPromptManager.tsx",
@@ -251805,12 +252586,16 @@
   },
   "src/hooks/useProductRegistrationImport.ts": {
    "path": "src/hooks/useProductRegistrationImport.ts",
-   "lines": 176,
+   "lines": 257,
    "exports": [
     "function useProductImport"
    ],
    "errors": [
     "${progress.failed} produto(s) falharam na importação"
+   ],
+   "rule_comments": [
+    "* Mesmos limites da tabela local_products: número válido e não negativo; mínimo 1 na quantidade. */",
+    "mestre externo segue somente leitura; createProduct continua barrado para ele."
    ],
    "doc": "Import-related logic extracted from useProductRegistration",
    "hooks": [
@@ -251818,9 +252603,19 @@
    ],
    "calc_fns": [
     {
+     "name": "validateText",
+     "params": "value: string | undefined, label: string, max: number, errors: string[]",
+     "body": "const text = value?.trim() ?? ''; if (!text) errors.push(`${label} é obrigatório`); else if (text.length > max) errors.push(`${label} com mais de ${max} caracteres`);"
+    },
+    {
      "name": "validateIdentity",
      "params": "row: BulkImportRow, errors: string[]",
-     "body": "if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');"
+     "body": "validateText(row.name, 'Nome', 300, errors); validateText(row.sku, 'SKU', 50, errors);"
+    },
+    {
+     "name": "validateQuantities",
+     "params": "row: BulkImportRow, errors: string[]",
+     "body": "const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalInteger(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }"
     },
     {
      "name": "parsePrice",
@@ -258624,7 +259419,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14280,
+   "lines": 14361,
    "exports": [
     "type Json",
     "type Database",
@@ -259494,6 +260289,56 @@
    "rule_comments": [
     "Se já estourou o limite de reloads na janela, propaga o erro para"
    ]
+  },
+  "src/lib/local-products.ts": {
+   "path": "src/lib/local-products.ts",
+   "lines": 135,
+   "exports": [
+    "type LocalProduct",
+    "const LOCAL_PRODUCTS_CHUNK",
+    "interface LocalUpsertResult",
+    "interface LocalProductNames",
+    "function toLocalProductRow",
+    "function traduzirErroLocal",
+    "function upsertLocalProducts",
+    "const LOCAL_PRODUCTS_LIST_LIMIT",
+    "function listLocalProducts",
+    "function deleteLocalProduct"
+   ],
+   "tables": [
+    {
+     "table": "local_products",
+     "op": "select,upsert"
+    },
+    {
+     "table": "local_products",
+     "op": "select"
+    },
+    {
+     "table": "local_products",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "local_products": [
+     "id",
+     "sku"
+    ]
+   },
+   "params": [
+    {
+     "name": "LOCAL_PRODUCTS_CHUNK",
+     "value": "100"
+    },
+    {
+     "name": "LOCAL_PRODUCTS_LIST_LIMIT",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "mestre externo segue somente leitura; aqui ficam só os produtos importados no admin."
+   ],
+   "doc": "Base local de produtos (`public.local_products`, banco oficial). Destino da importação em massa por planilha (decisão do dono, 24/12/2026). O catálogo mestre externo segue somente leitura; aqui ficam só os produtos importados no admin. RLS: leitura e escrita para supervisor ou acima (migration 20261 …"
   },
   "src/lib/locale-config.ts": {
    "path": "src/lib/locale-config.ts",
@@ -265919,7 +266764,7 @@
   },
   "src/pages/ProductRegistrationPage.tsx": {
    "path": "src/pages/ProductRegistrationPage.tsx",
-   "lines": 130,
+   "lines": 132,
    "exports": [
     "function ProductRegistrationPage"
    ],
@@ -266895,7 +267740,7 @@
   },
   "src/pages/admin/AdminCadastrosPage.tsx": {
    "path": "src/pages/admin/AdminCadastrosPage.tsx",
-   "lines": 125,
+   "lines": 138,
    "exports": [
     "function AdminCadastrosPage"
    ]
@@ -292191,6 +293036,17 @@
    "lines": 175,
    "uses_service_role": true
   },
+  "supabase/migrations/20261224190000_cria_tabela_local_products.sql": {
+   "path": "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+   "lines": 118,
+   "tables": [
+    {
+     "table": "products",
+     "op": "ref"
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -293890,6 +294746,22 @@
     "renders loading text",
     "renders spinner",
     "has min-h-screen for full page"
+   ]
+  },
+  "tests/components/LocalProductsManager.test.tsx": {
+   "path": "tests/components/LocalProductsManager.test.tsx",
+   "lines": 72,
+   "is_test": true,
+   "errors": [
+    ")).textContent).toContain("
+   ],
+   "doc": "Aba \"Base local\" de /admin/cadastros: carregando, erro com tentar de novo, vazio e tabela dos produtos gravados pela importação em massa.",
+   "tests": [
+    "LocalProductsManager",
+    "mostra a tabela com os produtos da base local",
+    "mostra o estado vazio com o caminho para importar",
+    "mostra o erro e tenta de novo",
+    "avisa quando a lista chega ao limite e foi cortada"
    ]
   },
   "tests/components/McpAccessViolationsPanel.test.tsx": {
@@ -299697,6 +300569,27 @@
     "keeps real intelligence badges when velocity data is unavailable"
    ]
   },
+  "tests/hooks/product-import-local-base.test.ts": {
+   "path": "tests/hooks/product-import-local-base.test.ts",
+   "lines": 104,
+   "is_test": true,
+   "doc": "Importação em massa grava na base local (decisão do dono, 24/12/2026): linha válida vai para upsertLocalProducts, linha inválida não sai do navegador, e o resultado conta só o que o banco confirmou (antes, a planilha anunciava sucesso sem gravar nada).",
+   "calc_fns": [
+    {
+     "name": "linhaValida",
+     "params": "sku: string",
+     "body": "name: 'Caneta', sku, price: '5.99', supplier_name: 'Fornecedor ABC', category_name: 'Canetas', colors: 'Azul', materials: 'Plástico', images: 'https://x/1.jpg',"
+    }
+   ],
+   "tests": [
+    "importação em massa → base local",
+    "grava as linhas válidas e recusa as inválidas sem enviar",
+    "conta como falha o que o banco não confirmou, com a mensagem dele",
+    "recusa na própria linha o que a tabela recusaria (estoque inválido, mínimo 0, SKU longo)",
+    "SKU repetido grava só a última linha e aponta as anteriores",
+    "grava o nome do fornecedor e da categoria resolvidos pela planilha"
+   ]
+  },
   "tests/hooks/product-intelligence-real-data.test.tsx": {
    "path": "tests/hooks/product-intelligence-real-data.test.tsx",
    "lines": 268,
@@ -304385,6 +305278,25 @@
     "a biblioteca separa arquivados dos ativos"
    ]
   },
+  "tests/lib/local-products.test.ts": {
+   "path": "tests/lib/local-products.test.ts",
+   "lines": 115,
+   "is_test": true,
+   "doc": "Base local de produtos: mapeamento da linha importada, upsert em lotes por SKU e contagem do que o banco confirmou (decisão do dono, 24/12/2026).",
+   "tests": [
+    "toLocalProductRow",
+    "limpa sku e nome e usa os nomes de coluna do catálogo",
+    "grava os nomes de fornecedor e categoria quando informados",
+    "aplica os padrões de estoque e quantidade mínima",
+    "upsertLocalProducts",
+    "faz upsert por sku e conta só o que o banco devolveu",
+    "remove sku repetido antes de enviar (o último vence)",
+    "lote recusado tenta linha a linha e aponta só a linha com problema",
+    "divide em lotes de LOCAL_PRODUCTS_CHUNK e informa o progresso",
+    "traduzirErroLocal",
+    "traduz as recusas do Postgres para o relatório"
+   ]
+  },
   "tests/lib/locale-config.test.ts": {
    "path": "tests/lib/locale-config.test.ts",
    "lines": 19,
@@ -307667,6 +308579,27 @@
     "EXECUTE só para authenticated e service_role; anon e PUBLIC revogados"
    ],
    "uses_service_role": true
+  },
+  "tests/rls/local-products.test.ts": {
+   "path": "tests/rls/local-products.test.ts",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "local_products: tabela",
+    "sku único e obrigatório, nome e preço validados",
+    "usa os nomes de coluna do contrato do catálogo",
+    "ids do catálogo externo são texto, sem chave estrangeira",
+    "updated_at e price_updated_at mantidos por trigger com search_path fixo",
+    "não reaproveita o nome products do catálogo mestre",
+    "local_products: RLS e grants",
+    "RLS ligada e grants mínimos (anon e PUBLIC sem nada)",
+    "uma policy por comando, todas para authenticated e por is_supervisor_or_above",
+    "inserção exige autoria igual ao próprio usuário",
+    "nunca usa auth.uid() cru, has_role de admin nem USING (true)",
+    "sem BEGIN/COMMIT nem CONCURRENTLY (o aplicador recusa)",
+    "local_products: aplicação",
+    "está na allowlist de aplicação com o sha256 do arquivo"
+   ]
   },
   "tests/rls/no-empty-rls-policies.test.ts": {
    "path": "tests/rls/no-empty-rls-policies.test.ts",
@@ -312196,10 +313129,33 @@
   }
  },
  "git": {
-  "sha": "04d6cdf4977c214f708e43f88c3f3cb0fb6c0e31",
+  "sha": "8ab7e11bd2b5f13c061433c6e818fb62e34430d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8ab7e11",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)",
+    "files": [
+     "PENDENCIAS.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/admin/LocalProductsManager.tsx",
+     "src/hooks/useProductRegistration.ts",
+     "src/hooks/useProductRegistrationImport.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/local-products.ts",
+     "src/pages/ProductRegistrationPage.tsx",
+     "src/pages/admin/AdminCadastrosPage.tsx",
+     "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+     "tests/components/LocalProductsManager.test.tsx",
+     "tests/hooks/product-import-local-base.test.ts",
+     "tests/lib/local-products.test.ts",
+     "tests/rls/local-products.test.ts"
+    ]
+   },
    {
     "sha": "04d6cdf",
     "date": "2026-12-24",
@@ -312553,15 +313509,6 @@
      "supabase/functions/_shared/connection-timeouts.test.ts",
      "supabase/functions/_shared/connection-timeouts.ts"
     ]
-   },
-   {
-    "sha": "7ca22e3",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore(e2e): resgata mockCrmSyncFail da PR #1197 adaptado ao CRM nativo (#1201)",
-    "files": [
-     "e2e/flows/p0/_mocks.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -312626,23 +313573,23 @@
     2
    ],
    [
-    "scripts/auditoria-orfaos/README.md",
+    "PENDENCIAS.md",
     1
    ],
    [
-    "scripts/auditoria-orfaos/scan.cjs",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     1
    ],
    [
-    "supabase/functions/_shared/audit-log.ts",
+    "scripts/db/apply-sicoob-migrations.mjs",
     1
    ],
    [
-    "supabase/functions/_shared/bot-protection.ts",
+    "src/components/admin/LocalProductsManager.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/client-ip.ts",
+    "src/hooks/useProductRegistration.ts",
     1
    ]
   ]
