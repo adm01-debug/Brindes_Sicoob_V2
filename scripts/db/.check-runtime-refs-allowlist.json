@@ -12,6 +12,11 @@
         "verificar_evidencia_aprovacao": "DB-12 - funcao criada em supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql, ainda nao aplicada em producao. Usada por src/hooks/useQuoteEvidence.ts. Remover assim que a migration rodar e o cache de inventario for renovado.",
         "crm_deals": "tabela criada na migration 20261221120000 (PLC-42, CRM nativo substitui o Bitrix24), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
-        "seller_crm_map": "renomeada de seller_bitrix_map na migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Usada por src/hooks/useSellerCrmMap.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
+        "seller_crm_map": "renomeada de seller_bitrix_map na migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Usada por src/hooks/useSellerCrmMap.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "central_visao_consolidada": "SIC-002 - funcao criada na migration 20261222210000, que ficou fora do TARGETS do aplicador e nunca chegou a producao. Agora registrada em TARGETS junto com 20261231220000. Usada por src/services/sicoobCentralService.ts. Remover desta allowlist apos aplicar e renovar o cache de runtime refs.",
+        "vincular_usuario_central": "SIC-002 - funcao criada na migration 20261222210000, mesmo motivo. Remover desta allowlist apos aplicar e renovar o cache de runtime refs.",
+        "sicoob_central_panel": "SIC-002 - funcao criada na migration 20261231220000_sic002_papel_e_escopo_da_central.sql, pendente de aplicacao. Usada por src/services/sicoobCentralService.ts. Remover apos aplicar.",
+        "sicoob_grant_central_member": "SIC-002 - funcao criada na migration 20261231220000, pendente de aplicacao. Usada por src/services/sicoobCentralService.ts. Remover apos aplicar.",
+        "sicoob_revoke_central_member": "SIC-002 - funcao criada na migration 20261231220000, pendente de aplicacao. Usada por src/services/sicoobCentralService.ts. Remover apos aplicar."
     }
 }
