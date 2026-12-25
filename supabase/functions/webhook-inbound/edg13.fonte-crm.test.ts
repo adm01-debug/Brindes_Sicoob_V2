@@ -1,5 +1,7 @@
+import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { ehFonteDeCrm } from "./router.ts";
 
-import { ehFonteDeCrm } from "../webhook-inbound/router.ts";
+
 
 Deno.test("EDG-13: fontes de CRM sao reconhecidas com variacao de caixa e espaco", () => {
   assertEquals(ehFonteDeCrm("bitrix"), true);
