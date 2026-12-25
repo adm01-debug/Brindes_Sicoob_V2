@@ -452,7 +452,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 446 | QA-64 | P2 | PRONTO | Alertas operacionais de banco e deploy (Etapa 48) |
 | 447 | SIC-001 | P3 | RESOLVIDO | SIC-001 — Centrais/Singulares/PAs têm rota, sidebar e CRUD próprios |
 | 448 | SIC-002 | P2 | PRONTO | Papel e escopo da Central (visão consolidada das Singulares) |
-| 449 | SIC-005 | P2 | ORFA | Tema e identidade por Central/Singular cadastrados mas nunca aplicados |
+| 449 | SIC-005 | P2 | PRONTO | Tema e identidade por Central/Singular cadastrados mas nunca aplicados |
 | 450 | SIC-011 | P2 | RESOLVIDO | Vocabulário legado de papéis em código e RLS vivos |
 | 451 | SIC-012 | P2 | PRONTO | Seed e login de teste com papéis inexistentes |
 | 452 | SIC-013 | P2 | PARCIAL | Duas fontes de verdade para papel e vínculo |

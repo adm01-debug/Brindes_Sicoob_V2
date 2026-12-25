@@ -85,4 +85,45 @@ describe('useCooperativeIdentity', () => {
     await waitFor(() => expect(result.current.identity?.temaNome).toBe('Tradição Gaúcha'));
     expect(result.current.identity?.codigo).toBeNull();
   });
+
+  it('traz a marca da Central (nome, cor e logo) que a Singular herda', async () => {
+    mocks.cooperativaId = 'coop-3';
+    mocks.from.mockImplementation((tabelaNome: string) => {
+      if (tabelaNome === 'cooperativas') {
+        return tabela({
+          id: 'coop-3', nome: 'Singular Planalto', codigo: 'SING-003',
+          cidade: 'Brasília', uf: 'DF', sicoob_tema_id: null, central_id: 'central-1',
+        });
+      }
+      if (tabelaNome === 'sicoob_centrais') {
+        return tabela({ id: 'central-1', name: 'Sicoob Central Planalto Central', primary_color: '#0a6b3f', logo_url: 'https://cdn/central.svg' });
+      }
+      return tabela(null);
+    });
+
+    const { result } = renderHook(() => useCooperativeIdentity(), { wrapper: createWrapper() });
+
+    await waitFor(() => expect(result.current.identity?.centralCor).toBe('#0a6b3f'));
+    expect(result.current.identity).toMatchObject({
+      centralNome: 'Sicoob Central Planalto Central',
+      centralLogoUrl: 'https://cdn/central.svg',
+    });
+    expect(mocks.from).toHaveBeenCalledWith('sicoob_centrais');
+  });
+
+  it('não busca Central quando a Singular não está vinculada a nenhuma', async () => {
+    mocks.cooperativaId = 'coop-4';
+    mocks.from.mockImplementation((tabelaNome: string) => {
+      if (tabelaNome === 'cooperativas') {
+        return tabela({ id: 'coop-4', nome: 'Singular Solta', codigo: null, cidade: null, uf: null, sicoob_tema_id: null, central_id: null });
+      }
+      return tabela(null);
+    });
+
+    const { result } = renderHook(() => useCooperativeIdentity(), { wrapper: createWrapper() });
+
+    await waitFor(() => expect(result.current.identity?.nome).toBe('Singular Solta'));
+    expect(result.current.identity?.centralCor).toBeNull();
+    expect(mocks.from).not.toHaveBeenCalledWith('sicoob_centrais');
+  });
 });

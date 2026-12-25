@@ -22,6 +22,10 @@ export interface CooperativeIdentity {
   cidade: string | null;
   uf: string | null;
   temaNome: string | null;
+  /** SIC-005: marca da Central a que a Singular pertence (`sicoob_centrais`). */
+  centralNome: string | null;
+  centralCor: string | null;
+  centralLogoUrl: string | null;
 }
 
 interface CooperativaRow {
@@ -31,12 +35,20 @@ interface CooperativaRow {
   cidade: string | null;
   uf: string | null;
   sicoob_tema_id: string | null;
+  central_id: string | null;
+}
+
+interface CentralRow {
+  id: string;
+  name: string;
+  primary_color: string | null;
+  logo_url: string | null;
 }
 
 async function fetchCooperativa(id: string): Promise<CooperativaRow | null> {
   const { data, error } = await supabase
     .from("cooperativas")
-    .select("id, nome, codigo, cidade, uf, sicoob_tema_id")
+    .select("id, nome, codigo, cidade, uf, sicoob_tema_id, central_id")
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
@@ -54,6 +66,22 @@ export function useCooperativeIdentity() {
   });
 
   const temaId = query.data?.sicoob_tema_id ?? null;
+  const centralId = query.data?.central_id ?? null;
+
+  const centralQuery = useQuery({
+    queryKey: ["cooperative_central", centralId],
+    enabled: Boolean(centralId),
+    staleTime: 30 * 60 * 1000,
+    queryFn: async (): Promise<CentralRow | null> => {
+      const { data, error } = await supabase
+        .from("sicoob_centrais")
+        .select("id, name, primary_color, logo_url")
+        .eq("id", centralId as string)
+        .maybeSingle();
+      if (error) throw error;
+      return (data as CentralRow | null) ?? null;
+    },
+  });
 
   const temaQuery = useQuery({
     queryKey: ["cooperative_theme_name", temaId],
@@ -78,6 +106,9 @@ export function useCooperativeIdentity() {
         cidade: query.data.cidade,
         uf: query.data.uf,
         temaNome: temaQuery.data ?? null,
+        centralNome: centralQuery.data?.name ?? null,
+        centralCor: centralQuery.data?.primary_color ?? null,
+        centralLogoUrl: centralQuery.data?.logo_url ?? null,
       }
     : null;
 
