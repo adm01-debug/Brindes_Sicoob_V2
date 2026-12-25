@@ -445,7 +445,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 439 | QA-36 | P2 | PRONTO | Verificação automática do inventário de secrets ("a criar") e documento desatual |
 | 440 | QA-41 | P2 | PRONTO | Lint SQL de migrations e runbook de migrations |
 | 441 | QA-43 | P2 | PRONTO | Falhas de CI e rotinas agendadas sem notificação nem issue |
-| 442 | QA-49 | P2 | ORFA | Gates de qualidade prontos que nunca rodam contra o código real |
+| 442 | QA-49 | P2 | PRONTO | Gates de qualidade prontos que nunca rodam contra o código real |
 | 443 | QA-54 | P2 | ORFA | Runner self-hosted abandonado, mas ainda registrado no repositório |
 | 444 | QA-58 | P2 | PRONTO | Ruleset com bypass do Lovable e configurações do repositório pendentes |
 | 445 | QA-63 | P2 | ORFA | Gates de observabilidade documentados que não existem ou não rodam |
@@ -465,7 +465,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 459 | SIC-029 | P3 | RESOLVIDO | SIC-029 — auditoria de verba ganhou tela ligada à rota (RESOLVIDO) |
 | 460 | SIC-030 | P2 | PRONTO | Catálogo, curadoria e preço contratado por cooperativa |
 | 461 | SIC-033 | P2 | BLOQUEADA_EXTERNA | Certificação do catálogo mestre somente leitura na origem |
-| 462 | SIC-043 | P2 | ORFA | SLA de pedido inerte |
+| 462 | SIC-043 | P2 | PRONTO | SLA de pedido inerte |
 | 463 | SIC-044 | P2 | PARCIAL | Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo inc |
 | 464 | SIC-045 | P2 | PARCIAL | Cancelamento parcial e regra pós-produção |
 | 465 | SIC-046 | P3 | RESOLVIDO | SIC-046 — consolidação de orçamentos agora desdobra em pedidos (RESOLVIDO) |
