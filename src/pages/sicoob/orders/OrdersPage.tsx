@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, type MouseEvent, type ReactNode } from "react";
+import { askConfirm } from "@/stores/useConfirmDialogStore";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Button } from "@/components/ui/button";
@@ -207,6 +208,8 @@ function useOrderSelection(navigate: ReturnType<typeof useNavigate>) {
   const toggle = (id: string) => setSelectedOrderIds(previous => previous.includes(id) ? previous.filter(orderId => orderId !== id) : [...previous, id]);
   const approve = async () => {
     if (!selectedOrderIds.length) return;
+    const n = selectedOrderIds.length;
+    if (!(await askConfirm({ title: n === 1 ? 'Aprovar 1 pedido?' : `Aprovar ${n} pedidos?`, description: 'A decisão vale para todos os pedidos marcados.', variant: 'warning', confirmLabel: 'Aprovar' }))) return;
     setIsBulkApproving(true);
     try {
       const result = await sicoobOrderService.approveOrdersBulk(selectedOrderIds);
