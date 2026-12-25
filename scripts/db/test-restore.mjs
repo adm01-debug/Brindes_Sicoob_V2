@@ -9,7 +9,6 @@
 // Uso:
 //   SUPABASE_DB_URL='postgresql://...' node scripts/db/test-restore.mjs [--keep-dump]
 import { spawnSync } from 'node:child_process';
-import dns from 'node:dns';
 import { createHash } from 'node:crypto';
 import { createReadStream, mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -64,17 +63,39 @@ function docker(args, options = {}) {
 // Actions não tem rota IPv6: sem isto o `psql` resolve para `2600:...` e morre
 // com "Network unreachable" antes de tentar o IPv4 (prova-de-restore de
 // 25/12/2026). O nome fica em `PGHOST` para manter o SNI/TLS.
-function pgEnv(url) {
+const ipv4Cache = new Map();
+
+// `--hostaddr` é o que o libpq usa para conectar; `--host` continua valendo para
+// SNI/TLS. Resolver A dentro do PRÓPRIO container é o único jeito de garantir
+// que o endereço escolhido é alcançável de onde a conexão sai: o pooler do
+// Supabase publica AAAA além de A e o container do Actions não tem rota IPv6,
+// então o libpq pega o IPv6 e morre em "Network unreachable" sem tentar o IPv4
+// (prova-de-restore de 25/12/2026). Se o container não tiver getent, a lista
+// volta vazia e o libpq decide sozinho — nunca piora o que já era.
+function resolverIpv4(image, host) {
+  const chave = `${image}::${host}`;
+  if (ipv4Cache.has(chave)) return ipv4Cache.get(chave);
+  let achado = null;
+  const r = spawnSync('docker', ['run', '--rm', '--entrypoint', 'getent', image, 'ahostsv4', host], {
+    encoding: 'utf8',
+  });
+  if (r.status === 0 && r.stdout) {
+    for (const linha of r.stdout.split(/\r?\n/)) {
+      const ip = linha.trim().split(/\s+/)[0];
+      if (/^\d+(\.\d+){3}$/.test(ip)) { achado = ip; break; }
+    }
+  }
+  ipv4Cache.set(chave, achado);
+  return achado;
+}
+
+function pgEnv(url, image) {
   const parsed = new URL(url);
   const env = ['-e', `PGHOST=${parsed.hostname}`, '-e', `PGPORT=${parsed.port || '5432'}`];
   if (parsed.hostname.includes('.') && !/^\d+(\.\d+){3}$/.test(parsed.hostname)) {
-    try {
-      const v4 = dns.lookupSync
-        ? dns.lookupSync(parsed.hostname, { family: 4 })
-        : dns.lookup(parsed.hostname, { family: 4 });
-      if (typeof v4 === 'string') env.push('-e', `PGHOSTADDR=${v4}`);
-    } catch {
-      // Sem resolução IPv4 local: deixa o libpq decidir.
+    if (image) {
+      const v4 = resolverIpv4(image, parsed.hostname);
+      if (v4) env.push('-e', `PGHOSTADDR=${v4}`);
     }
   }
   env.push('-e', `PGUSER=${decodeURIComponent(parsed.username)}`);
@@ -84,7 +105,7 @@ function pgEnv(url) {
 }
 
 function psqlOnSource(image, url, sql) {
-  return docker(['run', '--rm', ...pgEnv(url), image, 'psql', '-tA', '-c', sql]);
+  return docker(['run', '--rm', ...pgEnv(url, image), image, 'psql', '-tA', '-c', sql]);
 }
 
 function serverMajor(url) {
@@ -95,7 +116,7 @@ function serverMajor(url) {
 }
 
 function dumpDatabase(url, image, dir) {
-  docker(['run', '--rm', ...pgEnv(url), '-v', `${dir}:/out`, image, 'pg_dump', '-Fc', '-f', '/out/prod.dump']);
+  docker(['run', '--rm', ...pgEnv(url, image), '-v', `${dir}:/out`, image, 'pg_dump', '-Fc', '-f', '/out/prod.dump']);
   return join(dir, 'prod.dump');
 }
 
