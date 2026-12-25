@@ -43,3 +43,7 @@ degrada para a ordem do catálogo em vez de derrubar a busca.
 - RESOLVIDO — `supabase/functions/visual-search/rerank.ts` (novo) e `index.ts`; coberto por
   `tests/edge-functions/visual-search-rerank.test.ts`. A função está na allowlist de
   `deploy-sicoob-functions.yml:138`, então a correção chega a produção na próxima publicação.
+
+## Revisao de 23/12/2026
+
+- **PRONTO.** Conferido no codigo; nada a fazer.
