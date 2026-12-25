@@ -31,6 +31,7 @@ import {
 } from '@/lib/sicoob/operationalMetrics';
 import { useIncidentFinancialSummary } from '@/hooks/sicoob/useIncidentFinancialSummary';
 import { taxaDevolucao, faixaDevolucao } from '@/lib/sicoob/incident-reconciliation';
+import { StageTimeCard } from '@/components/sicoob/reports/StageTimeCard';
 
 const COLORS = ['#003641', '#7DB61C', '#9DB7C3', '#E3E829'];
 
@@ -553,6 +554,7 @@ export default function SicoobKpiPage() {
         <VolumeChart stats={stats} isLoading={isLoading} error={error} />
         <ProductMixChart stats={stats} isLoading={isLoading} error={error} />
       </div>
+      <StageTimeCard date={date} />
       <IncidentReconciliationCard
         from={date?.from ?? null}
         to={date?.to ?? null}
