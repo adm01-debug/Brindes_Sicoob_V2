@@ -9,10 +9,13 @@
 | `/admin/sicoob/notificacoes` | `@/pages/admin/sicoob/SicoobApprovalReconciliationPage` |
 | `/admin/notificacoes` | `@/pages/admin/AdminNotificacoesPage` |
 | `/admin/usuarios` | `@/pages/admin/AdminUsuariosPage` |
+| `/admin/frete` | `@/pages/admin/AdminFretePage` |
 | `/admin/cadastros` | `@/pages/admin/AdminCadastrosPage` |
 | `/admin/cadastros/produtos/novo` | `@/pages/ProductRegistrationPage` |
 | `/admin/cadastros/produtos/:id` | `@/pages/admin/AdminProductFormPage` |
 | `/admin/categories` | `@/pages/admin/AdminCategoriesPage` |
+| `/admin/lixeira` | `@/pages/admin/AdminLixeiraPage` |
+| `/admin/divida-tecnica` | `@/pages/admin/AdminDividaTecnicaPage` |
 | `/admin/qualidade-catalogo` | `@/pages/admin/AdminQualidadeCatalogoPage` |
 | `/admin/qualidade/suites` | `@/pages/admin/AdminTestSuitesPage` |
 | `/admin/centrais` | `@/pages/admin/AdminCentraisPage` |
@@ -21,10 +24,14 @@
 | `/admin/estrutura-legada` | `@/pages/admin/AdminEstruturaLegadaPage` |
 | `/admin/evidencia-aceite` | `@/pages/admin/AdminEvidenciaAprovacaoPage` |
 | `/admin/cooperativas` | `@/pages/admin/AdminCooperativasPage` |
+| `/admin/parametros-cooperativa` | `@/pages/admin/AdminParametrosCooperativaPage` |
+| `/admin/catalogo-cooperativa` | `@/pages/admin/AdminCatalogoCooperativaPage` |
 | `/admin/cms` | `@/pages/admin/AdminCMSPage` |
 | `/admin/newsletter` | `@/pages/admin/AdminNewsletterPage` |
 | `/admin/campanhas` | `@/pages/admin/AdminCampanhasPage` |
 | `/admin/verbas` | `@/pages/admin/AdminVerbasPage` |
+| `/admin/remanejamento-verba` | `@/pages/admin/AdminRemanejamentoVerbaPage` |
+| `/admin/carteira-vendedor` | `@/pages/admin/AdminCarteiraVendedorPage` |
 | `/admin/validade-precos` | `@/pages/admin/PriceFreshnessSettings` |
 | `/admin/limites-desconto` | `@/pages/admin/SellerDiscountLimitsAdminPage` |
 | `/admin/permissoes` | `@/pages/PermissionsPage` |
@@ -115,6 +122,8 @@
 | `/public/comparativo/:token` | `@/pages/PublicComparisonPage` |
 | `/public/dossie/:token` | `@/pages/PublicDossierPage` |
 | `/public/favoritos/:token` | `@/pages/PublicFavoriteListPage` |
+| `/blog` | `@/pages/BlogPage` |
+| `/blog/:slug` | `@/pages/BlogPostPage` |
 
 ## 📂 Seção: QUOTES
 | Rota | Componente |
@@ -142,6 +151,8 @@
 | `/pa/verba` | `@/pages/sicoob/PAWalletPage` |
 | `/dashboard-pa` | `@/pages/sicoob/PADashboardPage` |
 | `/gestor/compras` | `@/pages/GestorCompras` |
+| `/gestor/compras/fornecedores` | `@/pages/sicoob/admin/SupplierHandoffQueuePage` |
+| `/gestor/compras/revisoes` | `@/pages/sicoob/admin/OrderRevisionQueuePage` |
 | `/gestor` | `@/pages/sicoob/GestorDashboardPage` |
 | `/gestor/agregados` | `@/pages/sicoob/GestorConsolidatedOrdersPage` |
 | `/gestor/convites` | `@/pages/sicoob/SicoobInvitationsPage` |
@@ -150,6 +161,8 @@
 | `/gestor/verbas` | `@/pages/sicoob/GestorBudgetsPage` |
 | `/gestor/metas` | `@/pages/sicoob/GestorMetasPage` |
 | `/gestor/alertas` | `@/pages/sicoob/GestorAlertsPage` |
+| `/gestor/ocorrencias` | `@/pages/sicoob/GestorIncidentsPage` |
+| `/central/painel` | `@/pages/sicoob/CentralPanelPage` |
 | `/gestor/auditoria` | `@/pages/sicoob/GestorAuditPage` |
 | `/gestor/marketing/artes` | `@/pages/sicoob/marketing/BrandArtworkQueuePage` |
 | `/gestor/marketing/competencias` | `@/pages/sicoob/admin/BrandCompetencesPage` |
