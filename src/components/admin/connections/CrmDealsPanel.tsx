@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useCrmDeals } from "@/hooks/useCrmDeals";
 import { crmDealStageLabel, type CrmDeal } from "@/services/crmDealsService";
 import { CrmDealDialog } from "./CrmDealDialog";
+import { CrmDealEventsPanel } from "./CrmDealEventsPanel";
 
 function stageVariant(stage: string): "success" | "destructive" | "secondary" {
   if (stage === "ganho") return "success";
@@ -28,8 +29,10 @@ function DealRow({ deal, onEdit, onDelete, busy }: {
   onDelete: (deal: CrmDeal) => void;
   busy: boolean;
 }) {
+  const [mostrarEventos, setMostrarEventos] = useState(false);
   return (
-    <li className="flex flex-wrap items-center gap-3 py-2 text-sm">
+    <li className="py-2 text-sm">
+    <div className="flex flex-wrap items-center gap-3">
       {deal.seller_color && (
         <span className="h-4 w-4 shrink-0 rounded-full border" style={{ backgroundColor: deal.seller_color }} title={`Vendedor: ${deal.seller_email ?? "—"}`} aria-hidden />
       )}
@@ -49,6 +52,21 @@ function DealRow({ deal, onEdit, onDelete, busy }: {
       <Button variant="ghost" size="icon" aria-label={`Excluir ${deal.title}`} disabled={busy} onClick={() => onDelete(deal)}>
         <Trash2 className="h-4 w-4" />
       </Button>
+    </div>
+    {deal.source_system && (
+      <div className="mt-1 flex flex-wrap items-center gap-2">
+        <Badge variant="outline" className="h-5">Veio de {deal.source_system}</Badge>
+        <button
+          type="button"
+          className="text-xs underline text-muted-foreground"
+          aria-expanded={mostrarEventos}
+          onClick={() => setMostrarEventos((aberto) => !aberto)}
+        >
+          {mostrarEventos ? "Ocultar histórico externo" : "Ver histórico externo"}
+        </button>
+      </div>
+    )}
+    {mostrarEventos && <div className="mt-2"><CrmDealEventsPanel dealId={deal.id} /></div>}
     </li>
   );
 }
