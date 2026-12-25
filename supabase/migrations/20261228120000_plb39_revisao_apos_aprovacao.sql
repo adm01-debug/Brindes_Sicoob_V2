@@ -410,3 +410,89 @@ END;
 $$;
 
 GRANT EXECUTE ON FUNCTION public.decide_sicoob_order_change(uuid, boolean, text) TO authenticated;
+-- Leitura da revisao pendente/vigente de um pedido, com o resumo pronto para a tela.
+CREATE OR REPLACE FUNCTION public.get_sicoob_order_change(p_order_id uuid)
+RETURNS TABLE (
+  change_id uuid,
+  escopo text,
+  status text,
+  item_id uuid,
+  item_nome text,
+  destination_id uuid,
+  destino_nome text,
+  quantidade_antes integer,
+  quantidade_depois integer,
+  total_antes numeric,
+  total_depois numeric,
+  motivo text,
+  solicitado_por uuid,
+  solicitado_em timestamptz,
+  decidido_por uuid,
+  decidido_em timestamptz,
+  nota_decisao text,
+  handoff_invalidado uuid,
+  artes_invalidadas integer
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+  SELECT c.id, c.escopo, c.status, c.order_item_id, oi.product_name,
+         c.destination_id, d.destination_name, c.quantity_before, c.quantity_after,
+         c.total_before, c.total_after, c.motivo, c.requested_by, c.requested_at,
+         c.decided_by, c.decided_at, c.decision_note, c.invalidated_handoff_id,
+         c.invalidated_artwork_count
+    FROM public.sicoob_order_change_requests c
+    LEFT JOIN public.sicoob_order_items oi ON oi.id = c.order_item_id
+    LEFT JOIN public.sicoob_order_item_destinations d ON d.id = c.destination_id
+   WHERE c.order_id = p_order_id
+     AND c.status IN ('pending', 'approved')
+     AND public.sicoob_current_actor_can_read_order(p_order_id)
+   ORDER BY c.requested_at DESC
+   LIMIT 1;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_sicoob_order_change(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_sicoob_order_change(uuid) TO authenticated;
+
+-- Fila operacional de revisoes aguardando decisao.
+CREATE OR REPLACE FUNCTION public.list_sicoob_order_changes_pending()
+RETURNS TABLE (
+  change_id uuid,
+  order_id uuid,
+  order_number text,
+  escopo text,
+  item_nome text,
+  quantidade_antes integer,
+  quantidade_depois integer,
+  total_antes numeric,
+  total_depois numeric,
+  motivo text,
+  solicitado_em timestamptz,
+  dias_aguardando integer
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+  SELECT c.id, c.order_id, o.order_number, c.escopo, oi.product_name,
+         c.quantity_before, c.quantity_after, c.total_before, c.total_after,
+         c.motivo, c.requested_at,
+         GREATEST(0, floor(EXTRACT(EPOCH FROM (now() - c.requested_at)) / 86400))::integer
+    FROM public.sicoob_order_change_requests c
+    JOIN public.sicoob_orders o ON o.id = c.order_id
+    LEFT JOIN public.sicoob_order_items oi ON oi.id = c.order_item_id
+   WHERE c.status = 'pending'
+     AND public.sicoob_current_actor_can_read_order(c.order_id)
+   ORDER BY c.requested_at ASC;
+$$;
+
+REVOKE ALL ON FUNCTION public.list_sicoob_order_changes_pending() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.list_sicoob_order_changes_pending() TO authenticated;
+
+DROP TRIGGER IF EXISTS trg_sicoob_order_change_requests_updated_at ON public.sicoob_order_change_requests;
+CREATE TRIGGER trg_sicoob_order_change_requests_updated_at
+BEFORE UPDATE ON public.sicoob_order_change_requests
+FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();

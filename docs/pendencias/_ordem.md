@@ -388,7 +388,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 382 | PLB-35 | P2 | PARCIAL | Fila de aprovações orientada à decisão e devolução para correção |
 | 383 | PLB-36 | P2 | PRONTO | Exceções governadas com validade e limites |
 | 384 | PLB-38 | P2 | PARCIAL | Dossiê completo e linha do tempo única do pedido |
-| 385 | PLB-39 | P2 | NAO_INICIADA | Revisão depois da aprovação e cancelamento parcial |
+| 385 | PLB-39 | P2 | PRONTO | Revisão depois da aprovação e cancelamento parcial |
 | 386 | PLB-41 | P2 | PRONTO | Passagem formal do pedido ao fornecedor |
 | 387 | PLB-42 | P2 | NAO_INICIADA | Produção e controle de qualidade |
 | 388 | PLB-44 | P2 | BLOQUEADA_EXTERNA | Reconfirmação de disponibilidade com evidência e reserva |
