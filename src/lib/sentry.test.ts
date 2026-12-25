@@ -26,7 +26,6 @@ describe('Sentry: o que sai do navegador', () => {
     const Sentry = await import('@sentry/react');
     await vi.waitFor(() => expect(Sentry.getClient()).toBeDefined());
     botao.click();
-    // eslint-disable-next-line no-console -- prova que o console não vira trilha
     console.warn('segredoconsole');
     Sentry.startSpan(
       {

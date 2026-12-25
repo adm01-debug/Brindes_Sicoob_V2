@@ -23,14 +23,16 @@ describe('mascararTexto', () => {
     expect(mascararTexto('contato (11) 98765-4321')).toBe('contato [telefone]');
     expect(mascararTexto('whats +55 11 987654321')).toBe('whats [telefone]');
     // Token falso montado em pedaços: escrito inteiro, o gitleaks reprova a PR.
-    const token = ['eyJhbGciOiJIUzI1NiIs', 'eyJzdWIiOiIxMjM0NTY3ODkw', 'SflKxwRJSMeKKF2QT4'].join('.');
+    const token = ['eyJhbGciOiJIUzI1NiIs', 'eyJzdWIiOiIxMjM0NTY3ODkw', 'SflKxwRJSMeKKF2QT4'].join(
+      '.',
+    );
     expect(mascararTexto(`Bearer ${token}`)).toBe('Bearer [token]');
   });
 
   it('esconde o valor da chave em erro do Postgres, qualquer que seja a coluna', () => {
-    expect(
-      mascararTexto('duplicate key: Key (nome)=(Maria da Silva) already exists.'),
-    ).toBe('duplicate key: Key (nome)=([valor]) already exists.');
+    expect(mascararTexto('duplicate key: Key (nome)=(Maria da Silva) already exists.')).toBe(
+      'duplicate key: Key (nome)=([valor]) already exists.',
+    );
     expect(mascararTexto('Key (empresa_id, cpf)=(7, 12345678909) already exists')).toBe(
       'Key (empresa_id, cpf)=([valor]) already exists',
     );
@@ -55,7 +57,7 @@ describe('bateria de cenários: dado de pessoa nunca passa', () => {
         `${d.slice(0, 9)}-${d.slice(9)}`,
       ];
       for (const cpf of formatos) {
-        const saida = mascararTexto(frases[i % frases.length](cpf));
+        const saida = mascararTexto((frases[i % frases.length] as (x: string) => string)(cpf));
         expect(saida, cpf).not.toContain(cpf);
         expect(saida, cpf).not.toMatch(/\d{5,}/);
         conferidos += 1;
@@ -79,7 +81,7 @@ describe('bateria de cenários: dado de pessoa nunca passa', () => {
         `${ddd}.9${a}.${b}`,
       ];
       for (const fone of formatos) {
-        const saida = mascararTexto(frases[ddd % frases.length](fone));
+        const saida = mascararTexto((frases[ddd % frases.length] as (x: string) => string)(fone));
         // 11 dígitos colados também têm formato de CPF: o rótulo pode ser um ou outro.
         expect(saida, fone).toMatch(/\[(telefone|cpf)\]/);
         expect(saida, fone).not.toContain(b);
@@ -95,7 +97,7 @@ describe('bateria de cenários: dado de pessoa nunca passa', () => {
     let conferidos = 0;
     for (let i = 0; i < 120; i += 1) {
       const email = `${nomes[i % nomes.length]}${i}@${dominios[i % dominios.length]}`;
-      const saida = mascararTexto(frases[i % frases.length](email));
+      const saida = mascararTexto((frases[i % frases.length] as (x: string) => string)(email));
       expect(saida, email).not.toContain('@');
       expect(saida, email).toContain('[email]');
       conferidos += 1;
@@ -104,9 +106,9 @@ describe('bateria de cenários: dado de pessoa nunca passa', () => {
   });
 
   it('vários dados na mesma frase', () => {
-    expect(
-      mascararTexto('cliente ana@x.com, cpf 111.222.333-44, fone (62) 99999-8888, fim'),
-    ).toBe('cliente [email], cpf [cpf], fone [telefone], fim');
+    expect(mascararTexto('cliente ana@x.com, cpf 111.222.333-44, fone (62) 99999-8888, fim')).toBe(
+      'cliente [email], cpf [cpf], fone [telefone], fim',
+    );
   });
 });
 

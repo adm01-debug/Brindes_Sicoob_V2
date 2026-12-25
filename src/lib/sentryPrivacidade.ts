@@ -142,6 +142,13 @@ export function limparTrilha<T extends Trilha>(trilha: T): T | null {
   return trilha;
 }
 
+interface Excecao {
+  type?: string;
+  value?: string;
+  mechanism?: { data?: unknown };
+  stacktrace?: { frames?: Array<{ filename?: string; abs_path?: string }> };
+}
+
 interface Evento {
   message?: string;
   transaction?: string;
@@ -152,14 +159,7 @@ interface Evento {
     cookies?: unknown;
     data?: unknown;
   };
-  exception?: {
-    values?: Array<{
-      type?: string;
-      value?: string;
-      mechanism?: { data?: unknown };
-      stacktrace?: { frames?: Array<{ filename?: string; abs_path?: string }> };
-    }>;
-  };
+  exception?: { values?: Excecao[] };
   extra?: unknown;
   contexts?: unknown;
   tags?: unknown;
@@ -169,29 +169,28 @@ interface Evento {
 
 const semEnderecoSensivel = (url: string) => mascararTexto(semQueryString(url));
 
-/** Última limpeza do evento inteiro antes do envio. */
-export function limparEvento<T extends object>(evento: T): T {
-  const e = evento as Evento;
-  if (e.request) {
-    const agente = e.request.headers?.['User-Agent'];
-    if (e.request.url) e.request.url = semEnderecoSensivel(e.request.url);
-    e.request.headers = agente ? { 'User-Agent': agente } : {};
-    delete e.request.query_string;
-    delete e.request.cookies;
-    delete e.request.data;
+function limparRequisicao(requisicao: NonNullable<Evento['request']>): void {
+  const agente = requisicao.headers?.['User-Agent'];
+  if (requisicao.url) requisicao.url = semEnderecoSensivel(requisicao.url);
+  requisicao.headers = agente ? { 'User-Agent': agente } : {};
+  delete requisicao.query_string;
+  delete requisicao.cookies;
+  delete requisicao.data;
+}
+
+function limparExcecao(excecao: Excecao): void {
+  if (typeof excecao.value === 'string') excecao.value = mascararTexto(excecao.value);
+  if (excecao.mechanism?.data) excecao.mechanism.data = mascararValor(excecao.mechanism.data);
+  for (const quadro of excecao.stacktrace?.frames ?? []) {
+    if (quadro.filename) quadro.filename = semQueryString(quadro.filename);
+    if (quadro.abs_path) quadro.abs_path = semQueryString(quadro.abs_path);
   }
+}
+
+/** Campos livres do evento: texto, anexos, trilhas e usuário. */
+function limparCampos(e: Evento): void {
   if (typeof e.message === 'string') e.message = mascararTexto(e.message);
   if (typeof e.transaction === 'string') e.transaction = semEnderecoSensivel(e.transaction);
-  for (const excecao of e.exception?.values ?? []) {
-    if (typeof excecao.value === 'string') excecao.value = mascararTexto(excecao.value);
-    if (excecao.mechanism?.data) {
-      excecao.mechanism.data = mascararValor(excecao.mechanism.data);
-    }
-    for (const quadro of excecao.stacktrace?.frames ?? []) {
-      if (quadro.filename) quadro.filename = semQueryString(quadro.filename);
-      if (quadro.abs_path) quadro.abs_path = semQueryString(quadro.abs_path);
-    }
-  }
   if (e.extra) e.extra = mascararValor(e.extra);
   if (e.contexts) e.contexts = mascararValor(e.contexts);
   if (e.tags) e.tags = mascararValor(e.tags);
@@ -199,6 +198,14 @@ export function limparEvento<T extends object>(evento: T): T {
     e.breadcrumbs = e.breadcrumbs.map(limparTrilha).filter((t): t is Trilha => t !== null);
   }
   if (e.user) e.user = e.user.id === undefined ? {} : { id: e.user.id };
+}
+
+/** Última limpeza do evento inteiro antes do envio. */
+export function limparEvento<T extends object>(evento: T): T {
+  const e = evento as Evento;
+  if (e.request) limparRequisicao(e.request);
+  for (const excecao of e.exception?.values ?? []) limparExcecao(excecao);
+  limparCampos(e);
   return evento;
 }
 
