@@ -175,7 +175,7 @@ function FormularioVinculo({ cooperativaId }: { cooperativaId: string }) {
   );
 }
 
-function ListaCarteira({ cooperativaId, vinculos }: { cooperativaId: string; vinculos: VinculoCarteira[] }) {
+function ListaCarteira({ vinculos }: { vinculos: VinculoCarteira[] }) {
   const remover = useRemoverCarteira();
   const porVendedor = useMemo(() => {
     const mapa = new Map<string, { nome: string; postos: VinculoCarteira[] }>();
@@ -271,7 +271,7 @@ export default function AdminCarteiraVendedorPage() {
                     {error instanceof Error ? error.message : 'Falha ao carregar a carteira.'}
                   </p>
                 )}
-                {!isLoading && !error && <ListaCarteira cooperativaId={cooperativaId} vinculos={vinculos} />}
+                {!isLoading && !error && <ListaCarteira vinculos={vinculos} />}
               </CardContent>
             </Card>
           </>
