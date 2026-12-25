@@ -38,6 +38,7 @@ import { LogisticsCommandCenter } from "@/components/sicoob/orders/LogisticsComm
 import { OrderProductionReadiness } from "@/components/sicoob/orders/OrderProductionReadiness";
 import { OrderSupplierHandoffCard } from "@/components/sicoob/orders/OrderSupplierHandoffCard";
 import { OrderRevisionBlock } from "@/components/sicoob/orders/OrderRevisionBlock";
+import { OrderEnrichmentCard } from "@/components/sicoob/orders/OrderEnrichmentCard";
 import { ProductionBatchesBlock } from "@/components/sicoob/orders/ProductionBatchesBlock";
 import { OneClickReorder } from "@/components/orders/OneClickReorder";
 import { OrderAddItemDialog } from "@/components/sicoob/orders/OrderAddItemDialog";
@@ -400,6 +401,11 @@ function ProductionBatchesSlot({ controller }: { controller: DetailController })
       items={controller.resources.details.items ?? []}
     />
   );
+}
+
+function EnrichmentSlot({ controller }: { controller: DetailController }) {
+  if (!controller.order) return null;
+  return <OrderEnrichmentCard orderId={controller.orderId} canManage={controller.canManageFulfillment} />;
 }
 
 function ProductionCard({ controller }: { controller: DetailController }) {
