@@ -13,6 +13,9 @@ import { Separator } from "@/components/ui/separator";
 import { Loader2, Upload, Trash2, KeyRound, User, ShieldCheck, ShieldOff, PenLine } from "lucide-react";
 import { MfaEnrollmentDialog } from "@/components/security/MfaEnrollmentDialog";
 import { ActiveSessionsCard } from "@/components/security/ActiveSessionsCard";
+import { ReauthDialog } from "@/components/security/ReauthDialog";
+import { useReauthentication } from "@/hooks/useReauthentication";
+import { MSG_REDEFINICAO_ENVIADA, baseUrlDeRedefinicao, podeSolicitarRedefinicao } from "@/lib/security/senha";
 import { toast } from "sonner";
 import { PageSEO } from "@/components/seo/PageSEO";
 
@@ -342,6 +345,21 @@ function UsabilityNote() {
 function PasswordCard() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  // DOC-14: sem a senha atual, a troca passa pelo link por e-mail.
+  const reauth = useReauthentication();
+  const { user } = useAuth();
+  const [linkEnviado, setLinkEnviado] = useState(false);
+  const pedirLink = useMutation({
+    mutationFn: async () => {
+      if (!user?.email) throw new Error("Conta sem e-mail cadastrado.");
+      const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+        redirectTo: baseUrlDeRedefinicao(window.location.origin),
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => setLinkEnviado(true),
+    onError: (error: Error) => toast.error(error.message || "Não foi possível enviar o link."),
+  });
 
   const change = useMutation({
     mutationFn: async (password: string) => {
@@ -356,7 +374,7 @@ function PasswordCard() {
     onError: (error: Error) => toast.error(error.message || "Não foi possível trocar a senha."),
   });
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (newPassword.length < MIN_PASSWORD_LENGTH) {
       toast.error(`A senha precisa ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`);
@@ -366,6 +384,7 @@ function PasswordCard() {
       toast.error("As senhas não conferem.");
       return;
     }
+    if (!(await reauth.pedir(user?.email ?? ""))) return;
     change.mutate(newPassword);
   };
 
@@ -404,8 +423,31 @@ function PasswordCard() {
             {change.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Trocar senha
           </Button>
+          <Separator />
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground">
+              Não lembra a senha atual? Mandamos um link por e-mail para você criar uma nova.
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              disabled={pedirLink.isPending || !podeSolicitarRedefinicao(user?.email)}
+              onClick={() => pedirLink.mutate()}
+            >
+              {pedirLink.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              Enviar link para criar nova senha
+            </Button>
+            {linkEnviado && (
+              <p role="status" className="text-sm text-muted-foreground">{MSG_REDEFINICAO_ENVIADA}</p>
+            )}
+          </div>
         </form>
       </CardContent>
+      <ReauthDialog
+        {...reauth.dialogo}
+        titulo="Confirme sua senha atual"
+        descricao="Digite a senha atual para trocar por uma nova. Se não lembrar, peça o link por e-mail."
+      />
     </Card>
   );
 }
