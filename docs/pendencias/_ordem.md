@@ -448,7 +448,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 442 | QA-49 | P2 | PRONTO | Gates de qualidade prontos que nunca rodam contra o código real |
 | 443 | QA-54 | P2 | ORFA | Runner self-hosted abandonado, mas ainda registrado no repositório |
 | 444 | QA-58 | P2 | PRONTO | Ruleset com bypass do Lovable e configurações do repositório pendentes |
-| 445 | QA-63 | P2 | ORFA | Gates de observabilidade documentados que não existem ou não rodam |
+| 445 | QA-63 | P2 | PRONTO | Gates de observabilidade documentados que não existem ou não rodam |
 | 446 | QA-64 | P2 | PRONTO | Alertas operacionais de banco e deploy (Etapa 48) |
 | 447 | SIC-001 | P3 | RESOLVIDO | SIC-001 — Centrais/Singulares/PAs têm rota, sidebar e CRUD próprios |
 | 448 | SIC-002 | P2 | PRONTO | Papel e escopo da Central (visão consolidada das Singulares) |
@@ -650,7 +650,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 644 | PLC-65 | P3 | PARCIAL | Dados de catálogo incompletos no mapeamento (campos fiscais e materiais) |
 | 645 | QA-07 | P3 | RESOLVIDO | Gate strict ref-warning: setup registrado e job de CI ligado |
 | 646 | QA-19 | P3 | EM_REVISAO | Regressão E2E sem `continue-on-error` e sem `--pass-with-no-tests` — shard vazio falha (PR #1185) |
-| 647 | QA-21 | P3 | ORFA | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
+| 647 | QA-21 | P3 | PRONTO | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
 | 649 | QA-26 | P3 | PARCIAL | Orçamento de bundle sem comparação com a `main` |
 | 650 | QA-27 | P3 | ORFA | Teste de carga não operacional |
@@ -671,7 +671,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 665 | QA-60 | P3 | PARCIAL | Environments órfãos ou sem proteção e secret duplicado |
 | 666 | SIC-003 | P3 | RESOLVIDO | SIC-003 — Rotas /admin/singulares, /admin/pas e /admin/cooperativas levam à tela certa |
 | 667 | SIC-004 | P3 | PARCIAL | Caminho hierárquico incompleto |
-| 668 | SIC-006 | P3 | ORFA | Tabelas de hierarquia duplicadas sem decisão |
+| 668 | SIC-006 | P3 | PRONTO | Tabelas de hierarquia duplicadas sem decisão |
 | 669 | SIC-007 | P3 | PARCIAL | Modelo duplo de tenant (organizations × cooperativas) e onboarding manual por SQ |
 | 670 | SIC-014 | P3 | PRONTO | Carteira do vendedor sem entidade |
 | 671 | SIC-032 | P3 | PRONTO | Loja com identidade Sicoob só em demonstração |
