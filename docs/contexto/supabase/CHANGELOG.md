@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 01:27 UTC
+
+- **functions** alterado (1): `public.copy_group_personalization_to_product(p_membership_id uuid)`
+
 ## 2026-12-25 00:51 UTC
 
 - **functions** alterado (1): `public.is_supervisor_or_above(_user_id uuid)`

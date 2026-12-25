@@ -63031,13 +63031,9 @@
             {
               "file": "src/components/admin/personalization-manager/usePersonalizationManager.ts",
               "hits": 1
-            },
-            {
-              "file": "src/components/admin/personalization/GroupInheritance.tsx",
-              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
