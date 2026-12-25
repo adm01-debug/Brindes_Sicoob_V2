@@ -49,3 +49,15 @@ describe('listCrmDeals', () => {
     expect(range).toHaveBeenCalledTimes(CRM_DEALS_MAX_ROWS / 1000);
   });
 });
+
+describe('crmDealEventActionLabel (EDG-13)', () => {
+  it('traduz as ações gravadas pelo banco', () => {
+    expect(crmDealEventActionLabel('criou')).toBe('Criou o negócio');
+    expect(crmDealEventActionLabel('atualizou')).toBe('Atualizou o negócio');
+    expect(crmDealEventActionLabel('sem_mudanca')).toBe('Sem mudança');
+  });
+
+  it('devolve a ação crua quando aparece uma nova', () => {
+    expect(crmDealEventActionLabel('reabriu')).toBe('reabriu');
+  });
+});
