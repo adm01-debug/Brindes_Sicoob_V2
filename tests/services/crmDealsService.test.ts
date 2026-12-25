@@ -7,7 +7,11 @@ const from = vi.hoisted(() => vi.fn());
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from } }));
 
-import { CRM_DEALS_MAX_ROWS, listCrmDeals } from '@/services/crmDealsService';
+import {
+  CRM_DEALS_MAX_ROWS,
+  crmDealEventActionLabel,
+  listCrmDeals,
+} from '@/services/crmDealsService';
 
 function pageOf(count: number, offset = 0) {
   return Array.from({ length: count }, (_, i) => ({ id: `deal-${offset + i}` }));
@@ -47,5 +51,17 @@ describe('listCrmDeals', () => {
     range.mockImplementation((fromRow: number) => Promise.resolve({ data: pageOf(1000, fromRow), error: null }));
     await expect(listCrmDeals(5000)).rejects.toThrow(`excede ${CRM_DEALS_MAX_ROWS}`);
     expect(range).toHaveBeenCalledTimes(CRM_DEALS_MAX_ROWS / 1000);
+  });
+});
+
+describe('crmDealEventActionLabel (EDG-13)', () => {
+  it('traduz as ações gravadas pelo banco', () => {
+    expect(crmDealEventActionLabel('criou')).toBe('Criou o negócio');
+    expect(crmDealEventActionLabel('atualizou')).toBe('Atualizou o negócio');
+    expect(crmDealEventActionLabel('sem_mudanca')).toBe('Sem mudança');
+  });
+
+  it('devolve a ação crua quando aparece uma nova', () => {
+    expect(crmDealEventActionLabel('reabriu')).toBe('reabriu');
   });
 });
