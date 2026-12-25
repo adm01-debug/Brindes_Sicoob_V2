@@ -56,6 +56,8 @@ import {
   Store,
   Network,
   Cloud,
+  ArrowRightLeft,
+  UserRoundCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -375,7 +377,11 @@ export const navGroups: NavGroup[] = [
         label: 'Financeiro',
         href: '',
         adminOnly: true,
-        children: [{ icon: Wallet, label: 'Verbas', href: '/admin/verbas' }],
+        children: [
+          { icon: Wallet, label: 'Verbas', href: '/admin/verbas' },
+          { icon: ArrowRightLeft, label: 'Remanejamento de verba', href: '/admin/remanejamento-verba' },
+          { icon: UserRoundCheck, label: 'Carteira do vendedor', href: '/admin/carteira-vendedor' },
+        ],
       },
       { icon: Activity, label: 'Telemetria', href: '/admin/telemetria', devOnly: true },
       { icon: ShieldCheck, label: 'Segurança', href: '/admin/seguranca', devOnly: true },

@@ -110,6 +110,10 @@ export const adminRoutes = [
     path: '/admin/remanejamento-verba',
     component: lazyWithRetry(() => import('@/pages/admin/AdminRemanejamentoVerbaPage')),
   }),
+  defineRoute({
+    path: '/admin/carteira-vendedor',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminCarteiraVendedorPage')),
+  }),
   // ADM-11: a tela declara-se admin-only e as policies de
   // `product_price_freshness_overrides` exigem `is_admin` (admin/dev/supervisor).
   // Em `devRoutes` ela ficava sob DevRoute e o supervisor recebia acesso negado
