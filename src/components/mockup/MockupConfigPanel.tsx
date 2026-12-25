@@ -129,7 +129,7 @@ function ConfigSections(props: MockupConfigPanelProps) {
     <TechniqueSection {...props} />
     <AreasSection {...props} />
     <LogoAnalysisSection analysis={props.logoColorAnalysis} />
-    <ArtFilesSection />
+    <ArtFilesSection mockupId={props.mockupId} />
     <div className="flex gap-2 pt-4"><Tooltip><TooltipTrigger asChild><Button variant="outline" onClick={props.onReset} aria-label="Limpar formulário"><RefreshCw className="h-4 w-4" /></Button></TooltipTrigger><TooltipContent>Limpar formulário</TooltipContent></Tooltip></div>
   </>;
 }
