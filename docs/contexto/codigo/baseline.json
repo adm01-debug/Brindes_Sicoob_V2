@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a73154d5c37e7808df57d5f1256253af58b5d7b",
+  "commit": "ac2c298269692ed26779c650311e45db99cf20b2",
   "branch": "main",
-  "data_commit": "2026-12-25T08:14:21Z",
+  "data_commit": "2026-12-25T11:44:46-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ac2c298",
+    "data": "2026-12-25",
+    "assunto": "fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)"
+   },
    {
     "sha": "0a73154",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "2033ff3",
     "data": "2026-12-23",
     "assunto": "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)"
-   },
-   {
-    "sha": "31bd666",
-    "data": "2026-12-23",
-    "assunto": "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)"
    }
   ],
-  "arquivos_mudados_7d": 533,
+  "arquivos_mudados_7d": 539,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 98
+    "mudancas": 96
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6174,
-  "arquivos_codigo": 3794,
-  "linhas_codigo": 584407,
+  "arquivos_total": 6177,
+  "arquivos_codigo": 3797,
+  "linhas_codigo": 585120,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 322,
   "migrations": 755,
   "cron_jobs": 58,
-  "testes": 1352,
+  "testes": 1354,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1041
@@ -859,8 +859,8 @@
    "linhas": 14433
   },
   "src/lib": {
-   "arquivos": 200,
-   "linhas": 26017
+   "arquivos": 203,
+   "linhas": 26730
   },
   "src/main.tsx": {
    "arquivos": 1,

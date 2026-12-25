@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1352,
+ "total": 1354,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1098
+  "unit": 1100
  },
  "onde_ficam": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 64
+   "arquivos": 66
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1709,6 +1709,24 @@
     "src/hooks/useProducts.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/lib/sentry.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/lib/sentry.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/lib/sentryPrivacidade.test.ts",
+   "tipo": "unit",
+   "linhas": 339,
+   "testa": [
+    "src/lib/sentryPrivacidade.ts"
+   ],
+   "casos": 23
   },
   {
    "arquivo": "src/pages/admin/qa/FixedUsersSeedCard.tsx",
@@ -12515,7 +12533,8 @@
   "src/lib/rbac/route-matrix.ts": 6,
   "src/lib/sales/roteiro-de-objecao.ts": 1,
   "src/lib/security/rls-denial-logger.ts": 1,
-  "src/lib/sentry.ts": 1,
+  "src/lib/sentry.ts": 2,
+  "src/lib/sentryPrivacidade.ts": 1,
   "src/lib/sicoob-status-config.ts": 1,
   "src/lib/sicoob/artworkComparison.ts": 1,
   "src/lib/sicoob/brandCompetenceLabels.ts": 1,

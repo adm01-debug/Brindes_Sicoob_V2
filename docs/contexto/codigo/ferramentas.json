@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3504)",
+   "TypeScript (3507)",
    "Markdown (1041)",
    "SQL (869)",
    "JSON (301)",
@@ -1888,6 +1888,10 @@
     "arquivos": 2
    },
    {
+    "host": "www.promogifts.com.br",
+    "arquivos": 2
+   },
+   {
     "host": "www.spotgifts.com.br",
     "arquivos": 2
    },
@@ -1941,6 +1945,10 @@
    },
    {
     "host": "app.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com",
     "arquivos": 1
    },
    {
@@ -2144,6 +2152,14 @@
     "arquivos": 1
    },
    {
+    "host": "p.co",
+    "arquivos": 1
+   },
+   {
+    "host": "p.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "pgxfvjmuubtbowutlide.supabase.co",
     "arquivos": 1
    },
@@ -2177,6 +2193,10 @@
    },
    {
     "host": "qualquer-outro.lovableproject.com",
+    "arquivos": 1
+   },
+   {
+    "host": "r.exemplo.com",
     "arquivos": 1
    },
    {
@@ -2241,10 +2261,6 @@
    },
    {
     "host": "www.googletagmanager.com",
-    "arquivos": 1
-   },
-   {
-    "host": "www.promogifts.com.br",
     "arquivos": 1
    },
    {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a73154d5c` · branch `main` · 2026-12-25 08:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ac2c298269` · branch `main` · 2026-12-25 16:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3864,6 +3864,10 @@ _nenhum item encontrado_
   ```
   const dsn = import.meta.env.VITE_SENTRY_DSN as string | undefined; return !!dsn;
   ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `src/lib/sentryPrivacidade.ts`
+  ```
+  if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = campoSecreto(chave, item) ? '[oculto]' : mascararValor(item, profundidade + 1); } ret …
+  ```
 - **generateMockStockData(productId: string, days: number)** — `src/lib/stock-chart-utils.ts`
   ```
   const baseSeed = hashCode(productId); const data: MockChartPoint[] = []; const now = new Date(); let stock = 850 + Math.floor(seededRandom(baseSeed) * 200); for (let i = days - 1; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); const dayIdx = days - 1 - i; const depleted = Math.floor(seededRandom(baseSeed + dayIdx * 3) * 25) + 3; const isRestock = seededRandom(baseSeed + dayIdx * 3 + 1) < 0.08; const restocked = isRestock ? Math.floor(seededRandom(baseSeed + dayIdx * 3 + 2) * …
@@ -5433,7 +5437,7 @@ _nenhum item encontrado_
 | `MAX_STACK` | `10` | `src/hooks/useUndoStack.ts` |
 | `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
 | `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
-| … +384 linhas — lista completa em `context.json` | | |
+| … +389 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5697,6 +5701,7 @@ _nenhum item encontrado_
 | `VERY_STABLE: 60 * 60 * 1000, // 1 hora` | `src/lib/query-config.ts` |
 | `.requestIdleCallback(trigger, { timeout: 3000 });` | `src/lib/sentry.ts` |
 | `setTimeout(trigger, 3000);` | `src/lib/sentry.ts` |
+| `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
 | `const TTL_MS = 5 * 60 * 1000; // 5 minutes — refs change rarely` | `src/lib/external-db/immutableCache.ts` |
 | `if (attempt < maxRetries) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));` | `src/lib/external-db/products-detail.ts` |
 | `await new Promise(resolve => setTimeout(resolve, 1000 * consecutiveErrors));` | `src/lib/external-db/products.ts` |
@@ -5738,8 +5743,7 @@ _nenhum item encontrado_
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
 | `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/connections-hub-audit/audit-core.ts` |
-| … +149 linhas — lista completa em `context.json` | |
+| … +150 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6316,7 +6320,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9484 testes em 1112 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9519 testes em 1114 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6343,6 +6347,7 @@ _nenhum item encontrado_
 | `tests/scripts/audit-scripts.test.ts` | 39 | inventário de evidências de auditoria · todo item  · reprova arquivo inexistente e trecho ausente, e não confere item a implementar · leitura da RPC check_tables_rls … |
 | `tests/hooks/useKitAutoSave.test.tsx` | 36 | useKitAutoSave · nao rebaixa para rascunho o kit que o montador considera valido · grava a identidade escolhida no primeiro autosave de um kit novo · não confirma salvamento quando o Supabase retorna erro e permite nova tentativa … |
 | `tests/lib/date-utils.test.ts` | 35 | date-utils · formatDate · formats ISO string with default pattern · formats Date object … |
+| `src/lib/sentryPrivacidade.test.ts` | 33 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `tests/scripts/classify-migrations-manifest.test.ts` | 32 | extração de objetos: parser, não texto · ignora o que está em comentário · não confunde a palavra  · enxerga objeto qualificado por schema e as sete classes … |
 | `tests/ai-usage.test.ts` | 31 | AI Usage - Cost Estimation · calculates Gemini 2.5 Flash cost correctly · calculates Gemini 3 Flash Preview cost correctly · calculates GPT-5 cost correctly … |
 | `tests/lib/date-utils-extended.test.ts` | 31 | formatDate — extended · formats Date object dd/MM/yyyy · formats ISO string · formats timestamp … |
@@ -6619,8 +6624,7 @@ _nenhum item encontrado_
 | `tests/components/products/ProductSparkline.labels.test.tsx` | 9 | ProductSparkline — origem dos dados · renders the sparkline SVG when real data is available · does NOT show old  · identifica as saídas de estoque na grade de métricas … |
 | `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
 | `tests/components/quotes/QuoteShareDialog.test.tsx` | 9 | QuoteShareDialog · reutiliza o token ativo e compartilha somente a rota pública · gera um novo token pelo fluxo canônico quando não há link · oferece novo link quando o token está %s … |
-| `tests/components/sicoob/BudgetAuditCard.test.tsx` | 9 | BudgetAuditCard · abre na competência mais recente com verba registrada · mostra a verba registrada e o calculado pelos pedidos · destaca o PA com divergência em vez de marcar como conciliado … |
-| … +812 linhas — lista completa em `context.json` | | |
+| … +814 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7130,4 +7134,4 @@ _nenhum item encontrado_
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
 | - Fuse index é recriado apenas quando os produtos mudam (referência estável) | `src/hooks/useProductFuzzySearch.ts` |
 | - Busca com debounce deve ser feita pelo consumidor (ex: useDebounce) | `src/hooks/useProductFuzzySearch.ts` |
-| … +618 linhas — lista completa em `context.json` | |
+| … +625 linhas — lista completa em `context.json` | |

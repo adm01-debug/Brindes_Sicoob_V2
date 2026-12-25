@@ -486,7 +486,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 292
+   "arquivos_puxados": 293
   },
   {
    "protegida": false,
@@ -675,7 +675,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -846,7 +846,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -1078,7 +1078,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 186
+   "arquivos_puxados": 187
   },
   {
    "protegida": true,
@@ -1251,7 +1251,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 189
+   "arquivos_puxados": 190
   },
   {
    "protegida": true,
@@ -1437,7 +1437,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 200
+   "arquivos_puxados": 201
   },
   {
    "protegida": true,
@@ -1533,7 +1533,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -1853,7 +1853,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 199
+   "arquivos_puxados": 200
   },
   {
    "protegida": true,
@@ -2084,7 +2084,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 199
+   "arquivos_puxados": 200
   },
   {
    "protegida": true,
@@ -2155,7 +2155,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -2348,7 +2348,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -2412,7 +2412,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -2522,7 +2522,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -2586,7 +2586,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -2714,7 +2714,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -2814,7 +2814,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "protegida": true,
@@ -2866,7 +2866,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -2901,7 +2901,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 12
   },
   {
    "protegida": true,
@@ -2936,7 +2936,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -3079,7 +3079,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -3136,7 +3136,7 @@
     "public",
     "vendedor"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -3203,7 +3203,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -3238,7 +3238,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -3501,7 +3501,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -3563,7 +3563,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -3628,7 +3628,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -3670,7 +3670,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -3702,7 +3702,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -3783,7 +3783,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "protegida": true,
@@ -3946,7 +3946,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -4091,7 +4091,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -4153,7 +4153,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -4199,7 +4199,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -4348,7 +4348,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -4407,7 +4407,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": false,
@@ -4597,7 +4597,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -4794,7 +4794,7 @@
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -4890,7 +4890,7 @@
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -4986,7 +4986,7 @@
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -5065,7 +5065,7 @@
     "presentation",
     "supervisor"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "protegida": false,
@@ -5446,7 +5446,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 179
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -5616,7 +5616,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 161
+   "arquivos_puxados": 162
   },
   {
    "protegida": true,
@@ -5745,7 +5745,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -5811,7 +5811,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": false,
@@ -5874,7 +5874,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -6006,7 +6006,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -6062,7 +6062,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": false,
@@ -6613,7 +6613,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 179
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -6734,7 +6734,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 104
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -7226,7 +7226,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 265
   },
   {
    "protegida": true,
@@ -7283,7 +7283,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -7347,7 +7347,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -7416,7 +7416,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -7486,7 +7486,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -7559,7 +7559,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -7625,7 +7625,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -7687,7 +7687,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -7944,7 +7944,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -8012,7 +8012,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -8192,7 +8192,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -8336,7 +8336,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 140
   },
   {
    "protegida": true,
@@ -8413,7 +8413,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -8630,7 +8630,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": false,
@@ -8717,7 +8717,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -8838,7 +8838,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "protegida": false,
@@ -8910,7 +8910,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -8986,7 +8986,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 75
   },
   {
    "protegida": false,
@@ -9134,7 +9134,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 124
   },
   {
    "protegida": false,
@@ -9296,7 +9296,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 67
   },
   {
    "protegida": true,
@@ -9434,7 +9434,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -9637,7 +9637,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 177
+   "arquivos_puxados": 178
   },
   {
    "protegida": true,
@@ -9692,7 +9692,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -9846,7 +9846,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -9944,7 +9944,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -10094,7 +10094,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 146
+   "arquivos_puxados": 147
   },
   {
    "protegida": true,
@@ -10218,7 +10218,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -10419,7 +10419,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 178
+   "arquivos_puxados": 179
   },
   {
    "protegida": true,
@@ -10606,7 +10606,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 184
   },
   {
    "protegida": true,
@@ -10807,7 +10807,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 178
+   "arquivos_puxados": 179
   },
   {
    "protegida": true,
@@ -10914,7 +10914,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -10991,7 +10991,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -11097,7 +11097,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -11221,7 +11221,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 118
   },
   {
    "protegida": true,
@@ -11408,7 +11408,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 184
   },
   {
    "protegida": true,
@@ -11512,7 +11512,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -11580,7 +11580,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -11786,7 +11786,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 136
   },
   {
    "protegida": true,
@@ -12010,7 +12010,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 152
+   "arquivos_puxados": 153
   },
   {
    "protegida": true,
@@ -12121,7 +12121,7 @@
     "all",
     "manager"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -12187,7 +12187,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -12372,7 +12372,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 202
+   "arquivos_puxados": 203
   },
   {
    "protegida": true,
@@ -12786,7 +12786,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 264
+   "arquivos_puxados": 265
   },
   {
    "protegida": false,
@@ -12905,7 +12905,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   },
   {
    "protegida": false,
@@ -13148,7 +13148,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -13297,7 +13297,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 150
+   "arquivos_puxados": 151
   },
   {
    "protegida": false,
@@ -13496,7 +13496,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 71
+   "arquivos_puxados": 72
   },
   {
    "protegida": true,
@@ -13536,7 +13536,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -13615,7 +13615,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -13825,7 +13825,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 157
+   "arquivos_puxados": 158
   },
   {
    "protegida": true,
@@ -13902,7 +13902,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -13937,7 +13937,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 12
   },
   {
    "protegida": true,
@@ -13994,7 +13994,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -14229,7 +14229,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 138
+   "arquivos_puxados": 139
   },
   {
    "protegida": false,
@@ -14285,7 +14285,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -14340,7 +14340,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -14464,7 +14464,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 70
+   "arquivos_puxados": 71
   },
   {
    "protegida": true,
@@ -14520,7 +14520,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": false,

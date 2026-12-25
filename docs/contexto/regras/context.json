@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a73154d5c37e7808df57d5f1256253af58b5d7b",
+  "sha": "ac2c298269692ed26779c650311e45db99cf20b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-25 08:19 UTC",
-  "files_total": 6177,
-  "code_files": 4611,
-  "code_lines": 668828
+  "generated_at": "2026-12-25 16:20 UTC",
+  "files_total": 6180,
+  "code_files": 4614,
+  "code_lines": 669541
  },
  "version": "1.3.2",
- "facts_hash": "11c1218a4fa76e88",
+ "facts_hash": "fccc9520b9825079",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1849,
+   ".ts": 1852,
    ".tsx": 1650,
    ".sql": 869,
    ".mjs": 190,
@@ -65391,7 +65391,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -65627,7 +65627,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -65673,7 +65673,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 146
+    "deps_count": 147
    },
    {
     "path": "",
@@ -65692,7 +65692,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -65797,7 +65797,7 @@
      "increment_kit_template_usage",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -65853,7 +65853,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 39
+    "deps_count": 40
    },
    {
     "path": "",
@@ -65907,7 +65907,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -65958,7 +65958,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 163
+    "deps_count": 164
    },
    {
     "path": "",
@@ -65976,7 +65976,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -66252,7 +66252,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -66418,7 +66418,7 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -66552,7 +66552,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 194
+    "deps_count": 195
    },
    {
     "path": "",
@@ -66579,7 +66579,7 @@
      "bulk_update_quote_status_atomic",
      "get_sicoob_access_state"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -66617,7 +66617,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -66657,7 +66657,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -66696,7 +66696,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -66716,7 +66716,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 66
+    "deps_count": 67
    },
    {
     "path": "",
@@ -66876,7 +66876,7 @@
      "get_sicoob_access_state",
      "has_role"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -67904,7 +67904,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 166
+    "deps_count": 167
    },
    {
     "path": "",
@@ -67979,7 +67979,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 173
+    "deps_count": 174
    },
    {
     "path": "",
@@ -68016,7 +68016,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -68154,7 +68154,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "/orcamentos/:id",
@@ -68234,7 +68234,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 190
+    "deps_count": 191
    },
    {
     "path": "/reset-password",
@@ -68263,7 +68263,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "/verificacao",
@@ -76939,8 +76939,8 @@
   },
   {
    "module": "src/lib",
-   "files": 200,
-   "lines": 26017,
+   "files": 203,
+   "lines": 26730,
    "tables": [
     "local_products",
     "push_subscriptions",
@@ -77013,6 +77013,7 @@
     "sonner",
     "tailwind-merge",
     "uuid",
+    "vitest",
     "web-vitals",
     "zod"
    ],
@@ -77083,7 +77084,10 @@
     "src/lib/routePrefetch.ts",
     "src/lib/router-utils.ts",
     "src/lib/sensitive-masking.ts",
+    "src/lib/sentry.test.ts",
     "src/lib/sentry.ts",
+    "src/lib/sentryPrivacidade.test.ts",
+    "src/lib/sentryPrivacidade.ts",
     "src/lib/sicoob-status-config.ts",
     "src/lib/stock-chart-utils.ts",
     "src/lib/supabase-untyped.ts",
@@ -77101,10 +77105,7 @@
     "src/lib/variant-matching.ts",
     "src/lib/visitorInfo.ts",
     "src/lib/webhook-events-catalog.ts",
-    "src/lib/webhook-events-payload-samples.ts",
-    "src/lib/access/dev-route-telemetry.ts",
-    "src/lib/access/log-access-denied.ts",
-    "src/lib/access/request-dev-access.ts"
+    "src/lib/webhook-events-payload-samples.ts"
    ]
   },
   {
@@ -96304,6 +96305,34 @@
     "text": "* Re-export do ErrorBoundary do Sentry (apenas após o load assíncrono)."
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "não é reconhecido — por isso mensagem de erro não deve carregar nome."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "sistemas e não tem limite de taxa por projeto (isso é do plano Business)."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
+   },
+   {
     "file": "src/lib/sw-register.ts",
     "text": "* Deve ser chamado no main.tsx após setupLocale()"
    },
@@ -112329,6 +112358,31 @@
     "file": "src/lib/sentry.ts",
     "name": "BUFFER_MAX",
     "value": "50"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "PROFUNDIDADE_MAXIMA",
+    "value": "6"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_EVENTOS_POR_JANELA",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_REPETICAO_POR_ABA",
+    "value": "2"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "JANELA_DO_TETO_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "MAXIMO_DE_ASSINATURAS",
+    "value": "500"
    },
    {
     "file": "src/lib/theme-presets.ts",
@@ -129288,6 +129342,12 @@
     "body": "const dsn = import.meta.env.VITE_SENTRY_DSN as string | undefined; return !!dsn;"
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "mascararValor",
+    "params": "valor: unknown, profundidade = 0",
+    "body": "if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = campoSecreto(chave, item) ? '[oculto]' : mascararValor(item, profundidade + 1); } ret …"
+   },
+   {
     "file": "src/lib/stock-chart-utils.ts",
     "name": "generateMockStockData",
     "params": "productId: string, days: number",
@@ -131982,6 +132042,10 @@
    {
     "file": "src/lib/sentry.ts",
     "line": "setTimeout(trigger, 3000);"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "line": "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
    },
    {
     "file": "src/lib/external-db/immutableCache.ts",
@@ -134766,6 +134830,146 @@
    {
     "file": "src/components/products/__tests__/ProductGridStability.test.tsx",
     "name": "ProductGrid handles empty search results with grace"
+   },
+   {
+    "file": "src/lib/sentry.test.ts",
+    "name": "Sentry: o que sai do navegador"
+   },
+   {
+    "file": "src/lib/sentry.test.ts",
+    "name": "envia o erro e o desempenho sem dado de pessoa e sem gravação de tela"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "mascararTexto"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "troca e-mail, CPF, telefone e token por marcadores"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: dado de pessoa nunca passa"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "600 CPFs em 3 formatos e 4 frases"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "telefones de todos os DDDs em 7 formatos"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "120 e-mails com nomes, pontos, sinais e domínios variados"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "vários dados na mesma frase"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: texto técnico fica intacto"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "${intactos.length} frases sem dado de pessoa não mudam"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "mascararValor"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "percorre objetos e listas"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "corta o que está fundo demais em vez de deixar sair sem máscara"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "não entra em laço com referência circular"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "semQueryString"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "tira o filtro da chamada ao banco, onde vai nome de pessoa"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "limparSpan"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "tira a query do nome e dos atributos de endereço e descarta os de query"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "criarTetoPorSessao"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "laço de erro: 1.000 vezes o mesmo erro, saem 2"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "tempestade de erros diferentes: 1.000 na mesma hora, saem 20"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "limparEvento e limparTrilha"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "nada de pessoa sobra no evento inteiro"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "link público e span do SDK 8"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "a chave de acesso no caminho não sai"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "limpa description e data"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "itens conferidos um a um"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "registro do Postgres, arquivo do Storage, query e fragmento em texto"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "campos secretos pelo nome"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "objeto lançado como erro leva só código e mensagem"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.test.ts",
+    "name": "span e clique sem rótulo nem dado do usuário"
    },
    {
     "file": "src/tests/hooks/useFavorites.test.ts",
@@ -259319,9 +259523,18 @@
    "doc": "Defensive client-side masking system. Prevents sensitive credentials (Supabase URLs, anon keys, tokens) from appearing in the UI panels, protecting developer information during demonstrations or previews. Improvement: refined patterns for broader coverage of authentication tokens and stricter idempo …",
    "uses_service_role": true
   },
+  "src/lib/sentry.test.ts": {
+   "path": "src/lib/sentry.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "Sentry: o que sai do navegador",
+    "envia o erro e o desempenho sem dado de pessoa e sem gravação de tela"
+   ]
+  },
   "src/lib/sentry.ts": {
    "path": "src/lib/sentry.ts",
-   "lines": 133,
+   "lines": 150,
    "exports": [
     "function initSentry",
     "function captureException",
@@ -259353,6 +259566,105 @@
    "temporal": [
     ".requestIdleCallback(trigger, { timeout: 3000 });",
     "setTimeout(trigger, 3000);"
+   ]
+  },
+  "src/lib/sentryPrivacidade.test.ts": {
+   "path": "src/lib/sentryPrivacidade.test.ts",
+   "lines": 339,
+   "is_test": true,
+   "tests": [
+    "mascararTexto",
+    "troca e-mail, CPF, telefone e token por marcadores",
+    "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna",
+    "bateria de cenários: dado de pessoa nunca passa",
+    "600 CPFs em 3 formatos e 4 frases",
+    "telefones de todos os DDDs em 7 formatos",
+    "120 e-mails com nomes, pontos, sinais e domínios variados",
+    "vários dados na mesma frase",
+    "bateria de cenários: texto técnico fica intacto",
+    "${intactos.length} frases sem dado de pessoa não mudam",
+    "mascararValor",
+    "percorre objetos e listas",
+    "corta o que está fundo demais em vez de deixar sair sem máscara",
+    "não entra em laço com referência circular",
+    "semQueryString",
+    "tira o filtro da chamada ao banco, onde vai nome de pessoa",
+    "limparSpan",
+    "tira a query do nome e dos atributos de endereço e descarta os de query",
+    "criarTetoPorSessao",
+    "laço de erro: 1.000 vezes o mesmo erro, saem 2",
+    "tempestade de erros diferentes: 1.000 na mesma hora, saem 20",
+    "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não",
+    "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480",
+    "limparEvento e limparTrilha",
+    "nada de pessoa sobra no evento inteiro",
+    "link público e span do SDK 8",
+    "a chave de acesso no caminho não sai",
+    "limpa description e data",
+    "itens conferidos um a um",
+    "registro do Postgres, arquivo do Storage, query e fragmento em texto",
+    "campos secretos pelo nome",
+    "objeto lançado como erro leva só código e mensagem",
+    "span e clique sem rótulo nem dado do usuário"
+   ]
+  },
+  "src/lib/sentryPrivacidade.ts": {
+   "path": "src/lib/sentryPrivacidade.ts",
+   "lines": 293,
+   "exports": [
+    "function mascararTexto",
+    "function mascararValor",
+    "function semQueryString",
+    "function limparSpan",
+    "function limparSpanLegado",
+    "function limparTrilha",
+    "function limparEvento",
+    "function assinaturaDoEvento",
+    "const TETO_EVENTOS_POR_JANELA",
+    "const TETO_REPETICAO_POR_ABA",
+    "const JANELA_DO_TETO_MS",
+    "function criarTetoPorSessao"
+   ],
+   "params": [
+    {
+     "name": "PROFUNDIDADE_MAXIMA",
+     "value": "6"
+    },
+    {
+     "name": "TETO_EVENTOS_POR_JANELA",
+     "value": "20"
+    },
+    {
+     "name": "TETO_REPETICAO_POR_ABA",
+     "value": "2"
+    },
+    {
+     "name": "JANELA_DO_TETO_MS",
+     "value": "60"
+    },
+    {
+     "name": "MAXIMO_DE_ASSINATURAS",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma",
+    "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,",
+    "não é reconhecido — por isso mensagem de erro não deve carregar nome.",
+    "sistemas e não tem limite de taxa por projeto (isso é do plano Business).",
+    "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver",
+    "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera",
+    "* Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "mascararValor",
+     "params": "valor: unknown, profundidade = 0",
+     "body": "if (typeof valor === 'string') return mascararTexto(valor); if (valor === null || typeof valor !== 'object') return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return '[cortado]'; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = campoSecreto(chave, item) ? '[oculto]' : mascararValor(item, profundidade + 1); } ret …"
+    }
+   ],
+   "temporal": [
+    "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
    ]
   },
   "src/lib/sicoob-status-config.ts": {
@@ -263883,7 +264195,7 @@
   },
   "src/lib/telemetry/webVitals.ts": {
    "path": "src/lib/telemetry/webVitals.ts",
-   "lines": 41,
+   "lines": 31,
    "exports": [
     "function reportWebVitals"
    ],
@@ -311233,10 +311545,25 @@
   }
  },
  "git": {
-  "sha": "0a73154d5c37e7808df57d5f1256253af58b5d7b",
+  "sha": "ac2c298269692ed26779c650311e45db99cf20b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ac2c298",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)",
+    "files": [
+     "public/_headers",
+     "src/lib/sentry.test.ts",
+     "src/lib/sentry.ts",
+     "src/lib/sentryPrivacidade.test.ts",
+     "src/lib/sentryPrivacidade.ts",
+     "src/lib/telemetry/webVitals.ts",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "0a73154",
     "date": "2026-12-25",
@@ -311677,15 +312004,6 @@
     "files": [
      "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md"
     ]
-   },
-   {
-    "sha": "a4f8e34",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(qa02): indice reflete o estado real da frente de testes (#1205)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -311738,35 +312056,35 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    2
+    "public/_headers",
+    1
+   ],
+   [
+    "src/lib/sentry.test.ts",
+    1
+   ],
+   [
+    "src/lib/sentry.ts",
+    1
+   ],
+   [
+    "src/lib/sentryPrivacidade.test.ts",
+    1
+   ],
+   [
+    "src/lib/sentryPrivacidade.ts",
+    1
+   ],
+   [
+    "src/lib/telemetry/webVitals.ts",
+    1
+   ],
+   [
+    "vercel.json",
+    1
    ],
    [
     "docs/audits/AUDITORIA_10_10_2026-11-28.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-10-10-2026-12-25/anexo-a-seguranca-e-acesso.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-10-10-2026-12-25/anexo-b-codigo.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-10-10-2026-12-25/anexo-c-entrega-e-operacao.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-10-10-2026-12-25/anexo-d-banco-e-integridade.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-10-10-2026-12-25/anexo-e-negocio-e-monitoramento.md",
-    1
-   ],
-   [
-    "docs/audits/auditoria-10-10-2026-12-25/anexo-f-matriz-edge-functions.md",
     1
    ]
   ]

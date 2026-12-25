@@ -10215,6 +10215,9 @@
   "src/lib/security/rls-denial-logger.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/lib/sentry.ts": [
+   "src/lib/sentryPrivacidade.ts"
+  ],
   "src/lib/sicoob/operationalMetrics.ts": [
    "src/types/sicoob/orders.ts"
   ],
@@ -10260,7 +10263,6 @@
    "src/lib/telemetry/requestId.ts"
   ],
   "src/lib/telemetry/webVitals.ts": [
-   "src/lib/sentry.ts",
    "src/lib/telemetry/structuredLogger.ts"
   ],
   "src/lib/usage-telemetry.ts": [
