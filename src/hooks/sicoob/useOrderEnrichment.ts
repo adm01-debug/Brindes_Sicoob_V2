@@ -27,9 +27,12 @@ export function useOrderEnrichment(orderId: string | undefined) {
         .eq('id', orderId as never)
         .maybeSingle();
       if (error) throw new Error(error.message);
+      const linha = (data ?? null) as unknown as
+        | { enrichment?: Record<string, unknown> | null; enriched_at?: string | null }
+        | null;
       return {
-        enrichment: ((data?.enrichment ?? {}) as Record<string, unknown>),
-        enrichedAt: (data?.enriched_at ?? null) as string | null,
+        enrichment: (linha?.enrichment ?? {}) as Record<string, unknown>,
+        enrichedAt: (linha?.enriched_at ?? null) as string | null,
       };
     },
   });
