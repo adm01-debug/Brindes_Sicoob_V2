@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 
-import { BcpEmpty } from '@/components/common/BcpSurface';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MfaGate } from '@/components/layout/MfaGate';
@@ -59,7 +58,9 @@ export default function GestorIncidentsPage() {
               </p>
             )}
             {!atrasadas.isLoading && !atrasadas.isError && lista.length === 0 && (
-              <BcpEmpty title="Nenhuma ocorrência fora do prazo" description="Tudo em dia com os prazos combinados." />
+              <p className="text-sm text-muted-foreground">
+                Nenhuma ocorrência fora do prazo. Tudo em dia com os prazos combinados.
+              </p>
             )}
             {lista.length > 0 && (
               <ul className="divide-y">

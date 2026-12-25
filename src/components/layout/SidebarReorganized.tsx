@@ -134,6 +134,12 @@ export const navGroups: NavGroup[] = [
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
       {
+        icon: AlertTriangle,
+        label: 'Ocorrências em atraso',
+        href: '/gestor/ocorrencias',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras'],
+      },
+      {
         icon: Palette,
         label: 'Fila de artes (marketing)',
         href: '/gestor/marketing/artes',
