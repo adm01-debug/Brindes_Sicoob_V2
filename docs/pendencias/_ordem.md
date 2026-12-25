@@ -360,7 +360,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 354 | PLA-T081 | P2 | PARCIAL | Paginação e distribuição logística |
 | 355 | PLA-T082 | P2 | PRONTO | Importação assistida de destinos (CSV/XLSX) |
 | 356 | PLA-T083 | P2 | PARCIAL | Reconfirmar estoque e registrar expedição |
-| 357 | PLA-T085 | P2 | NAO_INICIADA | Avarias, devoluções e cancelamentos |
+| 357 | PLA-T085 | P2 | PRONTO | Avarias, devoluções e cancelamentos |
 | 358 | PLA-T086 | P2 | PARCIAL | Campanha e cronograma regressivo |
 | 359 | PLA-T089 | P3 | RESOLVIDO | Views de auditoria ligadas a painel autorizado e SLOs de performance medidos (#740/#749) |
 | 360 | PLA-T090 | P2 | PRONTO | Homologar fechamento de campanha distribuída |

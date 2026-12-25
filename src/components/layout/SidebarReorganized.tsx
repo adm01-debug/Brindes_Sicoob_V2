@@ -42,6 +42,7 @@ import {
   X,
   LayoutGrid,
   Bell,
+  AlertTriangle,
   ClipboardCheck,
   Building,
   Globe,
@@ -132,6 +133,12 @@ export const navGroups: NavGroup[] = [
         label: 'Alertas e avisos',
         href: '/gestor/alertas',
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
+      },
+      {
+        icon: AlertTriangle,
+        label: 'Ocorrências em atraso',
+        href: '/gestor/ocorrencias',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras'],
       },
       {
         icon: Palette,

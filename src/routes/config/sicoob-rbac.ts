@@ -26,6 +26,7 @@ export const sicoobRbacRoutes = [
   defineRoute({ path: "/gestor/verbas", component: lazyWithRetry(() => import("@/pages/sicoob/GestorBudgetsPage")) }),
   defineRoute({ path: "/gestor/metas", component: lazyWithRetry(() => import("@/pages/sicoob/GestorMetasPage")) }),
   defineRoute({ path: "/gestor/alertas", component: lazyWithRetry(() => import("@/pages/sicoob/GestorAlertsPage")) }),
+  defineRoute({ path: "/gestor/ocorrencias", component: lazyWithRetry(() => import("@/pages/sicoob/GestorIncidentsPage")) }),
   defineRoute({ path: "/gestor/auditoria", component: lazyWithRetry(() => import("@/pages/sicoob/GestorAuditPage")) }),
 
   // Competência de marca (PLB-19/SIC-071): decisão de arte separada da alçada financeira
