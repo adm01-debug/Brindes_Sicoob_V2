@@ -253,7 +253,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 247 | EDG-11 | P2 | PARCIAL | EDG-11 — quote-sync desativada via flag (sempre 410); remoção definitiva aguarda desligamento do Bitrix |
 | 248 | EDG-13 | P2 | NAO_INICIADA | Recebimento de eventos do Bitrix (leads/negócios) |
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
-| 250 | EDG-18 | P2 | NAO_INICIADA | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
+| 250 | EDG-18 | P2 | PRONTO | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
 | 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
 | 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | PRONTO | Omnichannel de notificações e canais push/SMS/WhatsApp |
