@@ -99,7 +99,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 93 | PLA-T048 | P1 | BLOQUEADA_EXTERNA | Homologar provedores, templates e cron |
 | 94 | PLA-T056 | P1 | PARCIAL | Verba na aprovação (servidor e exceção) |
 | 95 | PLA-T058 | P1 | PARCIAL | Catálogo mestre somente leitura (prova de ACL na origem) |
-| 96 | PLA-T080 | P1 | NAO_INICIADA | Homologar arte e documentos no canônico |
+| 96 | PLA-T080 | P1 | HOMOLOGADO | Homologar arte e documentos no canônico |
 | 97 | PLA-T087 | P1 | RESOLVIDO | Ciclo financeiro da verba |
 | 98 | PLA-T088 | P1 | NAO_INICIADA | Fechamento de competência e conciliação financeira |
 | 99 | PLA-T095 | P1 | PARCIAL | Segurança e privacidade integradas |
@@ -331,17 +331,17 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 325 | PLA-T038 | P3 | PARCIAL | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
 | 326 | PLA-T041 | P2 | PARCIAL | Identidade e recuperação de rascunhos |
 | 327 | PLA-T042 | P2 | PARCIAL | Formato, retenção e concorrência entre abas |
-| 328 | PLA-T045 | P2 | NAO_INICIADA | Homologar edição resiliente |
+| 328 | PLA-T045 | P2 | HOMOLOGADO | Homologar edição resiliente |
 | 329 | PLA-T046 | P2 | PARCIAL | Eventos e outbox de notificações |
 | 330 | PLA-T047 | P2 | PARCIAL | Deduplicação e elegibilidade do destinatário |
 | 331 | PLA-T049 | P2 | PARCIAL | Falhas de entrega e alertas |
-| 332 | PLA-T050 | P2 | NAO_INICIADA | Homologar notificações ponta a ponta |
+| 332 | PLA-T050 | P2 | HOMOLOGADO | Homologar notificações ponta a ponta |
 | 333 | PLA-T051 | P2 | PARCIAL | Convites institucionais (homologação) |
 | 334 | PLA-T052 | P2 | PARCIAL | Alçada de verba de PA já tem tela com trilha e aprovação; falta unificar com as demais alçadas |
 | 335 | PLA-T053 | P3 | PARCIAL | Exclusão de delegado expirado e delegações sobrepostas já implementadas; falta o ensaio formal |
 | 336 | PLA-T054 | P2 | NAO_INICIADA | Propostas institucionais comparáveis |
 | 337 | PLA-T055 | P2 | NAO_INICIADA | Escolha e fornecedor único |
-| 338 | PLA-T057 | P2 | NAO_INICIADA | Homologar governança entre cooperativas |
+| 338 | PLA-T057 | P2 | HOMOLOGADO | Homologar governança entre cooperativas |
 | 339 | PLA-T059 | P2 | PARCIAL | Normalizar produto, preço, estoque e validade |
 | 340 | PLA-T060 | P2 | PARCIAL | Homologar descoberta e seleção na loja |
 | 341 | PLA-T063 | P2 | NAO_INICIADA | Modelar embalagem e capacidade física |
@@ -349,7 +349,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 343 | PLA-T065 | P2 | PARCIAL | Previsão e prazo de reposição |
 | 344 | PLA-T066 | P2 | PARCIAL | Cotação e publicação de kit |
 | 345 | PLA-T069 | P2 | PARCIAL | Diferenças comerciais da recompra (homologação) |
-| 346 | PLA-T070 | P2 | NAO_INICIADA | Homologar catálogo, kits e recompra conectados |
+| 346 | PLA-T070 | P2 | HOMOLOGADO | Homologar catálogo, kits e recompra conectados |
 | 347 | PLA-T071 | P2 | BLOQUEADA_EXTERNA | Marca e ativos institucionais |
 | 348 | PLA-T072 | P2 | PARCIAL | Vincular arte ao item e à versão |
 | 349 | PLA-T073 | P2 | PARCIAL | Prova técnica e decisão de arte |
