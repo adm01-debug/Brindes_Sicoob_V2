@@ -8,7 +8,7 @@
 
 CODIGO em main e877d0c58 (aplicacao em producao CONFIRMADA em 2026-11-21 via swagger REST: RPC `assert_quote_content_editable` presente (funcao criada pela migration 13120512; sem sufixo; EXECUTE revogado de anon/authenticated/public conforme migration l.657-658). A prova de aplicacao da migration 13120512 vem da presenca dos nucleos `_core_20261013` (ver SIC-040/060). Comportamento de congelamento NAO exercitado - sem SQL direto). Migration `supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql`: `assert_quote_content_editable` (l.620-655) recusa edicao quando status fora de `draft, revision, rejected, rejected_singular` ou versao nao-latest (erro 42501 'Os itens de um or?amento enviado ou decidido s?o imut?veis'); triggers `guard_quote_item_content_write` em quote_items (l.660-695) e `guard_quote_personalization_content_write` em quote_item_personalizations (l.697-747); guard em has_function_privilege no postflight (l.1028-1030).
 
-## O que falta (auditoria)
+## O que falta
 
 RLS e trigger — negar escrita direta em itens, personalizações e campos comerciais fora de draft/revision, ou fazê-la só por RPC; snapshot imutável da versão aprovada pela Singular.
 
