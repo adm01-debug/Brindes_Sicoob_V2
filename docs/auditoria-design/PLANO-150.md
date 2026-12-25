@@ -162,7 +162,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: `rg -cU ':root \.text-muted-foreground \{\n\s+color' src/index.css` não acha nada (hoje 1). No tema escuro em /orcamentos, o contraste do texto secundário é ≥ 4,5:1 no fundo, no card e no cinza de apoio.
 * Impacto: A · Esforço: P · Risco: B
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E009 — Tirar o fundo branco fixo dos cards que ficam claros no tema escuro
 
