@@ -178,7 +178,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 172 | SIC-140 | P1 | PARCIAL | Isolamento pedido/aprovação/verba já provado em CI; falta E2E de arte/entrega |
 | 173 | SIC-142 | P1 | BLOQUEADA_EXTERNA | Piloto, primeira compra real e segunda cooperativa |
 | 174 | ADM-03 | P2 | PARCIAL | Marketing: rotas/menu corrigidos; falta captacao publica e uso de campanhas |
-| 175 | ADM-04 | P2 | ORFA | QA: Evidências de release, Auditoria RLS e detalhe de execução sem rota |
+| 175 | ADM-04 | P2 | PRONTO | QA: Evidências de release, Auditoria RLS e detalhe de execução sem rota |
 | 176 | ADM-05 | P2 | PARCIAL | Estrutura Sicoob: Singulares, PAs, Parceiros e Centrais |
 | 177 | ADM-06 | P2 | RESOLVIDO | "Promover Agente": rota registrada, botao linka corretamente |
 | 178 | ADM-07 | P2 | RESOLVIDO | Trilha de auditoria administrativa: rota e item de menu existem |
@@ -188,7 +188,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 182 | ADM-13 | P2 | PARCIAL | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
 | 183 | ADM-14 | P2 | RESOLVIDO | Skins: rota liberada para qualquer usuario autenticado |
 | 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
-| 185 | ADM-21 | P2 | ORFA | Central de segurança da própria conta inacessível para usuários comuns |
+| 185 | ADM-21 | P2 | PRONTO | Central de segurança da própria conta inacessível para usuários comuns |
 | 186 | ADM-23 | P2 | BLOQUEADA_EXTERNA | Varredura antivírus de uploads depende de chave ausente |
 | 187 | ADM-26 | P3 | PARCIAL | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
 | 188 | ADM-30 | P2 | PARCIAL | Consumo e cota de IA não cobre todas as funções |
@@ -257,7 +257,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
 | 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | PRONTO | Omnichannel de notificações e canais push/SMS/WhatsApp |
-| 254 | EDG-24 | P2 | ORFA | Relatórios agendados: UI cria, ninguém envia |
+| 254 | EDG-24 | P2 | PRONTO | Relatórios agendados: UI cria, ninguém envia |
 | 255 | EDG-25 | P3 | RESOLVIDO | Lembrete de follow-up já notifica o vendedor (app+push) via cron ativo |
 | 256 | EDG-27 | P2 | PARCIAL | Alerta de novo dispositivo sem e-mail e sem autenticação |
 | 257 | EDG-29 | P2 | PARCIAL | Aprovação pública descarta a observação do cliente |
@@ -289,7 +289,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 283 | FE-022 | P2 | PARCIAL | Deep links para o Super Filtro com parâmetros não reconhecidos |
 | 284 | FE-031 | P2 | RESOLVIDO | Histórico de preço do produto não exibido |
 | 285 | FE-040 | P2 | PARCIAL | Busca global só procura produtos e clientes |
-| 286 | FE-042 | P2 | ORFA | Busca visual por foto e busca avançada não ligadas |
+| 286 | FE-042 | P2 | PRONTO | Busca visual por foto e busca avançada não ligadas |
 | 287 | FE-050 | P3 | RESOLVIDO | Card 'Comprados juntos' ligado na pagina de produto |
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |
 | 289 | FE-070 | P2 | ORFA | "Onda C6" do comparador praticamente toda órfã |
