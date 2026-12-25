@@ -1,7 +1,7 @@
 # SIC-006 — Tabelas de hierarquia duplicadas sem decisão
 
 - Origem: 1. Cadastro de cooperativa/organização e hierarquia Central→Singular→PA (Fluxos Sicoob)
-- Status auditoria: ORFA | Prioridade: P3 | Esforco: P
+- Status auditoria: PRONTO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: risco de alguém cadastrar PA na tabela errada.
 
 ## Estado real conferido
