@@ -1093,6 +1093,14 @@ const TARGETS = [
     sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
   },
   {
+    file: "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
+    sha256: "281daff84e10230e6381358364aacfe711404f1de41f62b0b45613849dad1fee",
+  },
+  {
+    file: "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
+  },
+  {
     file: "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
     sha256: "7e918bfdc3e4e07854fb6be2959fdb171b48da12e4dd9c9a7ab18a167eca17e1",
   },
@@ -1107,6 +1115,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
     sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
+  },
+  {
+    file: "supabase/migrations/20261231220000_sic002_papel_e_escopo_da_central.sql",
+    sha256: "06a9b831f6b2131b577c6e976e7fc01754ef65e4ede28ea9c87723488692e61a",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
