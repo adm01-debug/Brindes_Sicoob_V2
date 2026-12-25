@@ -256,7 +256,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 250 | EDG-18 | P2 | NAO_INICIADA | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
 | 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
 | 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
-| 253 | EDG-23 | P2 | NAO_INICIADA | Omnichannel de notificações e canais push/SMS/WhatsApp |
+| 253 | EDG-23 | P2 | PRONTO | Omnichannel de notificações e canais push/SMS/WhatsApp |
 | 254 | EDG-24 | P2 | ORFA | Relatórios agendados: UI cria, ninguém envia |
 | 255 | EDG-25 | P3 | RESOLVIDO | Lembrete de follow-up já notifica o vendedor (app+push) via cron ativo |
 | 256 | EDG-27 | P2 | PARCIAL | Alerta de novo dispositivo sem e-mail e sem autenticação |
