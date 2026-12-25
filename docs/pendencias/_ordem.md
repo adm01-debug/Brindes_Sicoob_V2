@@ -577,7 +577,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 571 | FE-043 | P3 | RESOLVIDO | Componentes de busca deixaram de ser orfaos: ganharam a pagina /busca-avancada |
 | 572 | FE-051 | P3 | RESOLVIDO | Mini-carrinho com cupom real, checkout redirecionado para fluxo de orcamento B2B |
 | 573 | FE-062 | P3 | PRONTO | Componentes de favoritos e coleções não ligados |
-| 574 | FE-083 | P3 | ORFA | Componentes de orçamento de versões anteriores sem uso |
+| 574 | FE-083 | P3 | PRONTO | Componentes de orçamento de versões anteriores sem uso |
 | 575 | FE-085 | P3 | PRONTO | "Editar" item no resumo do construtor sem ação |
 | 576 | FE-091 | P3 | RESOLVIDO | Botao 'Aplicar' do filtro de pedidos agora fecha o popover |
 | 577 | FE-093 | P3 | RESOLVIDO | Componentes de pedido órfãos: RevisionRequest já ligado, sem duplicados |
@@ -585,7 +585,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 579 | FE-097 | P3 | RESOLVIDO | FE-097 — Histórico de aprovações roteado em /orcamentos/historico-aprovacoes |
 | 580 | FE-112 | P3 | RESOLVIDO | FE-112 — Comparar kits ligado à biblioteca real do vendedor |
 | 581 | FE-122 | P3 | RESOLVIDO | Calculadora didática de personalização sem rota |
-| 582 | FE-123 | P3 | ORFA | Camada service/repository de personalização sem uso |
+| 582 | FE-123 | P3 | PRONTO | Camada service/repository de personalização sem uso |
 | 583 | FE-142 | P3 | PRONTO | BI com cliente de demonstração |
 | 584 | FE-161 | P3 | PARCIAL | Passkeys/biometria: hook stub |
 | 585 | FE-162 | P3 | RESOLVIDO | Login rápido de personas de teste: já restrito a DEV, sem senha padrão |
@@ -675,7 +675,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 669 | SIC-007 | P3 | PARCIAL | Modelo duplo de tenant (organizations × cooperativas) e onboarding manual por SQ |
 | 670 | SIC-014 | P3 | PRONTO | Carteira do vendedor sem entidade |
 | 671 | SIC-032 | P3 | PRONTO | Loja com identidade Sicoob só em demonstração |
-| 672 | SIC-047 | P3 | ORFA | Componentes e serviços Sicoob órfãos |
+| 672 | SIC-047 | P3 | PRONTO | Componentes e serviços Sicoob órfãos |
 | 673 | SIC-048 | P3 | RESOLVIDO | SIC-048 — canal realtime do Kanban de pedidos deixou de ser fixo (RESOLVIDO) |
 | 674 | SIC-049 | P3 | PARCIAL | Documentação do workflow de pedidos desatualizada |
 | 675 | SIC-055 | P3 | PARCIAL | Rascunhos sem controle entre abas e sem escopo cooperativa/PA |
