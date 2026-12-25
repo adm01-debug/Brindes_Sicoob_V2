@@ -1,39 +1,33 @@
-import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { useComparisonStore } from '@/stores/useComparisonStore';
 
-// Mock auth context
-vi.mock('@/contexts/AuthContext', () => ({
-  useAuth: () => ({ user: null, role: 'vendedor', isLoading: false, profile: null }),
-}));
-
-// Mock supabase
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    from: () => ({ insert: () => ({ select: () => Promise.resolve({ data: [], error: null }) }) }),
-  },
-}));
-
-import { useComparison } from '@/hooks/useComparison';
-
-const createWrapper = () => {
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
-};
-
-describe('useComparison', () => {
-  it('should initialize with empty compareIds', () => {
-    const { result } = renderHook(() => useComparison(), { wrapper: createWrapper() });
-    expect(result.current).toBeDefined();
-    expect(result.current.compareIds).toEqual([]);
+// Este arquivo cobria o hook `useComparison`, duplicata de `useComparisonStore`
+// sem nenhum consumidor (ADM-33). O store e o codigo de producao; a unica funcao
+// exclusiva do hook, `getCompareProductsFromMap`, foi portada para ele.
+describe('useComparisonStore', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    useComparisonStore.setState({ compareItems: [], compareIds: [], compareCount: 0, isLoaded: false });
   });
 
-  it('should add items to comparison', () => {
-    const { result } = renderHook(() => useComparison(), { wrapper: createWrapper() });
-    act(() => { result.current.toggleCompare('product-1'); });
-    expect(result.current.compareIds).toContain('product-1');
+  it('inicia sem produtos para comparar', () => {
+    expect(useComparisonStore.getState().compareIds).toEqual([]);
+    expect(useComparisonStore.getState().canAddMore).toBe(true);
+  });
+
+  it('adiciona e remove da comparacao', () => {
+    const { addToCompare, removeFromCompare } = useComparisonStore.getState();
+    addToCompare('prod-1');
+    expect(useComparisonStore.getState().compareIds).toContain('prod-1');
+    removeFromCompare('prod-1');
+    expect(useComparisonStore.getState().compareIds).toEqual([]);
+  });
+
+  it('resolve produtos comparados pelo mapa do chamador', () => {
+    const { addToCompare, getCompareProductsFromMap } = useComparisonStore.getState();
+    addToCompare('prod-1');
+    addToCompare('prod-2');
+    const produtos = getCompareProductsFromMap((ids: string[]) => ids.map((id) => ({ id })));
+    expect(produtos.map((p) => p.id).sort()).toEqual(['prod-1', 'prod-2']);
   });
 });
-import React from 'react';

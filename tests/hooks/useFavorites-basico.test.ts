@@ -1,84 +1,73 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { useFavoritesStore } from '@/stores/useFavoritesStore';
 
-// Mock dependencies
-vi.mock('@/contexts/AuthContext', () => ({
-  useAuth: () => ({ user: null, role: 'vendedor', isLoading: false, profile: null }),
-}));
-vi.mock('@/integrations/supabase/client', () => ({
-  supabase: {
-    from: () => ({ insert: () => ({ select: () => Promise.resolve({ data: [], error: null }) }) }),
-  },
-}));
-
-import { useFavorites } from '@/hooks/useFavorites';
-
-describe('useFavorites', () => {
-  beforeEach(() => {
+// Este arquivo cobria o hook `useFavorites`, que era duplicata de
+// `useFavoritesStore` e nao tinha nenhum consumidor (ADM-33). O store e quem
+// roda em producao, entao a cobertura veio para ca junto com a unica funcao
+// exclusiva do hook, `getFavoriteProductsFromMap`.
+describe('useFavoritesStore', () => {
+  const reset = () => {
     localStorage.clear();
+    useFavoritesStore.setState({ favorites: [], favoriteCount: 0, isLoaded: false });
+  };
+
+  beforeEach(reset);
+  afterEach(() => localStorage.clear());
+
+  it('inicia sem favoritos', () => {
+    expect(useFavoritesStore.getState().favorites).toEqual([]);
+    expect(useFavoritesStore.getState().favoriteCount).toBe(0);
   });
 
-  afterEach(() => {
-    localStorage.clear();
+  it('adiciona favorito', () => {
+    useFavoritesStore.getState().addFavorite('prod-1');
+    expect(useFavoritesStore.getState().favoriteCount).toBe(1);
+    expect(useFavoritesStore.getState().isFavorite('prod-1')).toBe(true);
   });
 
-  it('initializes with empty favorites', () => {
-    const { result } = renderHook(() => useFavorites());
-    expect(result.current.favorites).toEqual([]);
-    expect(result.current.favoriteCount).toBe(0);
+  it('nao duplica favorito', () => {
+    const { addFavorite } = useFavoritesStore.getState();
+    addFavorite('prod-1');
+    addFavorite('prod-1');
+    expect(useFavoritesStore.getState().favoriteCount).toBe(1);
   });
 
-  it('adds a favorite', () => {
-    const { result } = renderHook(() => useFavorites());
-    act(() => { result.current.addFavorite('prod-1'); });
-    expect(result.current.favoriteCount).toBe(1);
-    expect(result.current.isFavorite('prod-1')).toBe(true);
+  it('remove favorito', () => {
+    const { addFavorite, removeFavorite } = useFavoritesStore.getState();
+    addFavorite('prod-1');
+    removeFavorite('prod-1');
+    expect(useFavoritesStore.getState().favoriteCount).toBe(0);
+    expect(useFavoritesStore.getState().isFavorite('prod-1')).toBe(false);
   });
 
-  it('does not duplicate favorites', () => {
-    const { result } = renderHook(() => useFavorites());
-    act(() => { result.current.addFavorite('prod-1'); });
-    act(() => { result.current.addFavorite('prod-1'); });
-    expect(result.current.favoriteCount).toBe(1);
+  it('alterna favorito', () => {
+    const { toggleFavorite } = useFavoritesStore.getState();
+    toggleFavorite('prod-1');
+    expect(useFavoritesStore.getState().isFavorite('prod-1')).toBe(true);
+    toggleFavorite('prod-1');
+    expect(useFavoritesStore.getState().isFavorite('prod-1')).toBe(false);
   });
 
-  it('removes a favorite', () => {
-    const { result } = renderHook(() => useFavorites());
-    act(() => { result.current.addFavorite('prod-1'); });
-    act(() => { result.current.removeFavorite('prod-1'); });
-    expect(result.current.favoriteCount).toBe(0);
-    expect(result.current.isFavorite('prod-1')).toBe(false);
+  it('limpa todos os favoritos', () => {
+    const { addFavorite, clearFavorites } = useFavoritesStore.getState();
+    addFavorite('prod-1');
+    addFavorite('prod-2');
+    clearFavorites();
+    expect(useFavoritesStore.getState().favoriteCount).toBe(0);
   });
 
-  it('toggles a favorite', () => {
-    const { result } = renderHook(() => useFavorites());
-    act(() => { result.current.toggleFavorite('prod-1'); });
-    expect(result.current.isFavorite('prod-1')).toBe(true);
-    act(() => { result.current.toggleFavorite('prod-1'); });
-    expect(result.current.isFavorite('prod-1')).toBe(false);
-  });
-
-  it('clears all favorites', () => {
-    const { result } = renderHook(() => useFavorites());
-    act(() => { result.current.addFavorite('prod-1'); });
-    act(() => { result.current.addFavorite('prod-2'); });
-    act(() => { result.current.clearFavorites(); });
-    expect(result.current.favoriteCount).toBe(0);
-  });
-
-  it('persists to localStorage', () => {
-    const { result } = renderHook(() => useFavorites());
-    act(() => { result.current.addFavorite('prod-1'); });
+  it('persiste no localStorage', () => {
+    useFavoritesStore.getState().addFavorite('prod-1');
     const stored = JSON.parse(localStorage.getItem('product-favorites') || '[]');
     expect(stored).toHaveLength(1);
     expect(stored[0].productId).toBe('prod-1');
   });
 
-  it('loads from localStorage on init', () => {
-    localStorage.setItem('product-favorites', JSON.stringify([
-      { productId: 'prod-x', addedAt: '2026-01-01T00:00:00Z' },
-    ]));
-    const { result } = renderHook(() => useFavorites());
-    expect(result.current.isFavorite('prod-x')).toBe(true);
+  it('resolve produtos favoritos pelo mapa do chamador', () => {
+    const { addFavorite, getFavoriteProductsFromMap } = useFavoritesStore.getState();
+    addFavorite('prod-1');
+    addFavorite('prod-2');
+    const produtos = getFavoriteProductsFromMap((ids: string[]) => ids.map((id) => ({ id })));
+    expect(produtos.map((p) => p.id).sort()).toEqual(['prod-1', 'prod-2']);
   });
 });

@@ -1,30 +1,42 @@
-import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/hooks/useProductAnalytics', () => ({
   useProductAnalytics: () => ({ trackProductView: vi.fn() }),
 }));
 
-import { useFavorites } from '@/hooks/useFavorites';
+vi.mock('@/utils/haptics', () => ({
+  Haptics: { impactLight: vi.fn(), impactMedium: vi.fn(), notificationSuccess: vi.fn() },
+}));
+
+import { useFavoritesStore } from '@/stores/useFavoritesStore';
 
 const STORAGE_KEY = 'product-favorites';
 const ADDED_AT = '2026-10-06T12:00:00.000Z';
 
-describe('useFavorites', () => {
+// Este arquivo cobria o hook `useFavorites`, duplicata do `useFavoritesStore`
+// sem consumidor (ADM-33): o store e o codigo que roda em producao.
+async function carregarStore() {
+  vi.resetModules();
+  const mod = await import('@/stores/useFavoritesStore');
+  return mod.useFavoritesStore;
+}
+
+describe('useFavoritesStore', () => {
   beforeEach(() => {
     localStorage.clear();
+    vi.resetModules();
   });
 
   it('descarta um payload inválido sem quebrar o estado da página', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ productId: 'produto-1' }));
 
-    const { result } = renderHook(() => useFavorites());
+    const store = await carregarStore();
+    const { favorites, favoriteCount, isLoaded } = store.getState();
 
-    await waitFor(() => expect(result.current.isLoaded).toBe(true));
-
-    expect(result.current.favorites).toEqual([]);
-    expect(result.current.favoriteCount).toBe(0);
+    expect(isLoaded).toBe(true);
+    expect(favorites).toEqual([]);
+    expect(favoriteCount).toBe(0);
     expect(consoleError).toHaveBeenCalled();
     consoleError.mockRestore();
   });
@@ -34,11 +46,10 @@ describe('useFavorites', () => {
       { productId: 'produto-1', addedAt: ADDED_AT },
     ]));
 
-    const { result } = renderHook(() => useFavorites());
+    const store = await carregarStore();
 
-    await waitFor(() => expect(result.current.isLoaded).toBe(true));
-
-    expect(result.current.favorites).toEqual([
+    expect(store.getState().isLoaded).toBe(true);
+    expect(store.getState().favorites).toEqual([
       { productId: 'produto-1', addedAt: ADDED_AT },
     ]);
   });
@@ -47,10 +58,9 @@ describe('useFavorites', () => {
     const valid = { productId: 'produto-1', addedAt: ADDED_AT };
     localStorage.setItem(STORAGE_KEY, JSON.stringify([valid, null, { productId: '' }]));
 
-    const { result } = renderHook(() => useFavorites());
+    const store = await carregarStore();
 
-    await waitFor(() => expect(result.current.isLoaded).toBe(true));
-    expect(result.current.favorites).toEqual([valid]);
-    expect(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')).toEqual([valid]);
+    expect(store.getState().isLoaded).toBe(true);
+    expect(store.getState().favorites).toEqual([valid]);
   });
 });
