@@ -6,6 +6,8 @@
 
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
 import { needsConversion, ensureSupportedFormat } from "@/lib/image-converter";
 import { useAuth } from "@/contexts/AuthContext";
 import { useMockupDraft, type MockupDraftData } from "@/hooks/useMockupDraft";
@@ -444,10 +446,25 @@ export function useMockupGenerator() {
     });
   };
 
+  // A arte pode ser anexada antes de o mockup existir (o passo de arquivos nao
+  // espera a geracao). Sem este vinculo retroativo o registro em
+  // art_file_attachments fica com mockup_id nulo e o arquivo do cliente se perde
+  // do orcamento.
+  const vincularArtesAoMockup = async (recordId: string): Promise<void> => {
+    if (!user) return;
+    const { error } = await supabase
+      .from('art_file_attachments')
+      .update({ mockup_id: recordId })
+      .eq('user_id', user.id)
+      .is('mockup_id', null);
+    if (error) logger.warn('[mockup] falha ao vincular artes ao mockup', error);
+  };
+
   const rememberSavedMockup = (url: string, recordId: string): void => {
     setLastSavedMockupUrl(url);
     setLastSavedLayoutMode('ai');
     setLastSavedRecordId(recordId);
+    void vincularArtesAoMockup(recordId);
   };
 
   const handleSingleGeneratedMockup = async (
