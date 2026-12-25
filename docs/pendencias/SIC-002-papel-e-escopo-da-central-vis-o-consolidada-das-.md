@@ -49,3 +49,19 @@ entre usuário e Central. O papel da Central só era possível dando `admin` glo
 ## Estado final
 
 - PRONTO na branch `copilot/chore-stub5-241223-2000` (PR #1235, bloqueada por regra 8 — migration).
+
+### Achado de 23/12 (recuperado da branch `copilot/fix-sic002-sic056-231223-1200`, PR #1212)
+
+A migration `20261222210000_sic002_papel_central.sql` (que cria `get_user_central_id`,
+`vincular_usuario_central` e `central_visao_consolidada`) **já está na `main`**, mas nunca foi registrada
+no `TARGETS` de `scripts/db/apply-sicoob-migrations.mjs` — portanto jamais chegou a produção. As três
+funções existiam só no repositório.
+
+Corrigido nesta entrega: `TARGETS` passou de 267 para 270 migrations, registrando
+`20261222203000` (SIC-056), `20261222210000` (SIC-002 original) e `20261231220000` (esta entrega), e o
+allowlist de runtime refs ganhou as cinco funções ainda não aplicadas.
+
+O service e a página da PR #1212 (`central_visao_consolidada`, rota `/central`) foram descartados em favor
+desta entrega, por serem incompatíveis entre si e por esta cobrir o escopo inteiro (vínculo explícito,
+revogação auditável, concessão restrita, painel agregado). A correção de join daquela PR — `cooperativas`
+não tem auto-referência por `singular_id` — foi conferida: a migration desta entrega já não usa esse filtro.
