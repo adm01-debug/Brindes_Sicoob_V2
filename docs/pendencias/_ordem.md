@@ -24,7 +24,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 18 | SIC-040 | P0 | PARCIAL | Conversão de orçamento em pedido barrada pelo guard de governança |
 | 19 | SIC-041 | P0 | PARCIAL | Orçamento aprovado não congela itens nem valores |
 | 20 | SIC-060 | P0 | PARCIAL | Resposta pelo link público barrada pelo guard |
-| 21 | ADM-01 | P1 | ORFA | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
+| 21 | ADM-01 | P1 | PRONTO | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
 | 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
@@ -58,11 +58,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 52 | EDG-16 | P3 | RESOLVIDO | Segredos HMAC criados pela UI não chegam às funções |
 | 53 | EDG-20 | P2 | RESOLVIDO | E-mail transacional |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
-| 55 | EDG-32 | P1 | ORFA | `verify-email` confirma e-mail de qualquer conta pelo UUID |
+| 55 | EDG-32 | P1 | PARCIAL | `verify-email` confirma e-mail de qualquer conta pelo UUID |
 | 56 | EDG-41 | P2 | PARCIAL | 13 rotinas "de cron" sem agendamento |
 | 57 | FE-002 | P1 | PRONTO | "Monte seu Kit" leva a rota inexistente `/kit-builder` |
 | 58 | FE-003 | P1 | PRONTO | Links para `/catalogo` (rota inexistente) |
-| 59 | FE-005 | P1 | ORFA | `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrad |
+| 59 | FE-005 | P1 | PRONTO | `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrad |
 | 60 | FE-010 | P1 | PRONTO | Sidebar ignora o controle de acesso Sicoob (itens levam a 403; gestor sem o próp |
 | 61 | FE-012 | P1 | PRONTO | Admin/supervisor cai em "acesso negado" logo após o login |
 | 62 | FE-015 | P1 | PRONTO | Link compartilhado de carrinho e `/carrinhos/novo` dão 404 |
@@ -140,7 +140,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 134 | QA-02 | P1 | RESOLVIDA | 9 arquivos com logica copiada convertidos para import real (PR #1200); o teste revelou que o painel de estoque abria vazio com status='all' |
 | 135 | QA-03 | P1 | RESOLVIDA | critical-tables-rls le pg_policies de verdade; sem credencial faz skip com motivo e o gate check-critical-test-skip-budget contabiliza cada skip |
 | 136 | QA-09 | P3 | RESOLVIDO | 25 de 26 testes Deno das Edge Functions nunca executam |
-| 137 | QA-12 | P1 | ORFA | Specs `e2e/routes/sicoob/*.spec.ts` não pertencem a nenhum projeto Playwright |
+| 137 | QA-12 | P1 | PRONTO | Specs `e2e/routes/sicoob/*.spec.ts` não pertencem a nenhum projeto Playwright |
 | 138 | QA-13 | P1 | PRONTO | 16 cenários P0 de resiliência com `test.skip` permanente (UX de degradação não i |
 | 139 | QA-14 | P1 | RESOLVIDA | Nenhuma jornada E2E transacional (orçamento → aprovação → pedido) |
 | 140 | QA-15 | P1 | RESOLVIDA | Portal Sicoob sem E2E — 6 specs em `e2e/routes/sicoob/` (`papeis`, `vendas-access`, `fluxos-por-papel`, `order-rbac`, `logistica-onda-a`, `orders-list`) |
@@ -226,7 +226,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
 | 221 | DOC-12 | P3 | RESOLVIDO | BI não mais mostra dados simulados como reais para cliente sem histórico |
 | 222 | DOC-15 | P2 | RESOLVIDA | `MeuPerfilPage.tsx` em `/perfil` e `/seguranca` (`MinhaSegurancaPage.tsx`), no menu do usuario |
-| 223 | DOC-16 | P2 | ORFA | Integração Bitrix24 (sincronização de empresas/negócios) sem interface nem agend |
+| 223 | DOC-16 | P2 | PRONTO | Integração Bitrix24 (sincronização de empresas/negócios) sem interface nem agend |
 | 224 | DOC-18 | P2 | ORFA | Gerador de mockups: templates de posicionamento e upload de arquivo de arte |
 | 225 | DOC-20 | P2 | RESOLVIDO | Cadastros administrativos (produtos, fornecedores, preços de gravação) não grava |
 | 226 | DOC-21 | P2 | RESOLVIDO | Metas de vendas |
@@ -249,7 +249,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 243 | DOC-56 | P2 | BLOQUEADA_EXTERNA | SCOPE_ALIGNMENT contradiz README e inventário |
 | 244 | EDG-06 | P2 | PARCIAL | Seis funções leem o catálogo só por variável de ambiente |
 | 245 | EDG-07 | P2 | RESOLVIDO | EDG-07 — price_history alimentado via catálogo externo; cron sicoob-price-watchers ativo em produção |
-| 246 | EDG-10 | P2 | ORFA | `bitrix-sync` sem chamador e com ações de deal não implementadas |
+| 246 | EDG-10 | P2 | PRONTO | `bitrix-sync` sem chamador e com ações de deal não implementadas |
 | 247 | EDG-11 | P2 | PARCIAL | EDG-11 — quote-sync desativada via flag (sempre 410); remoção definitiva aguarda desligamento do Bitrix |
 | 248 | EDG-13 | P2 | PRONTO | Recebimento de eventos do Bitrix (leads/negócios) |
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
@@ -257,7 +257,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
 | 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | PRONTO | Omnichannel de notificações e canais push/SMS/WhatsApp |
-| 254 | EDG-24 | P2 | ORFA | Relatórios agendados: UI cria, ninguém envia |
+| 254 | EDG-24 | P2 | PRONTO | Relatórios agendados: UI cria, ninguém envia |
 | 255 | EDG-25 | P3 | RESOLVIDO | Lembrete de follow-up já notifica o vendedor (app+push) via cron ativo |
 | 256 | EDG-27 | P2 | PARCIAL | Alerta de novo dispositivo sem e-mail e sem autenticação |
 | 257 | EDG-29 | P2 | PARCIAL | Aprovação pública descarta a observação do cliente |
