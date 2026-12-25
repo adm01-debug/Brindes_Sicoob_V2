@@ -49,16 +49,8 @@ export * from "./toggle";
 export * from "./tooltip";
 
 // Custom UI (moléculas reutilizáveis)
-export { LoadingButton, IconButton } from "./LoadingButton";
-export { LoadingState, LoadingSkeleton, LoadingCard, LoadingTable } from "./LoadingState";
-export { LoadingOverlay, InlineLoader, SkeletonPulse } from "./LoadingOverlay";
-export { StatusBadge, mapToStatus } from "./StatusBadge";
 export { UrgencyBadge, LimitedStockBadge, TrendingBadge, FlashSaleBadge, LastUnitsBadge } from "./UrgencyBadge";
 export { EmptyState, InlineEmptyState } from "./EmptyState";
-export { DataCard } from "./DataCard";
 export { FormSection } from "./FormSection";
-export { Sparkline } from "./Sparkline";
 export { StatCard } from "./StatCard";
 export { KpiCard } from "./KpiCard";
-
-export { FocusTrap, useFocusTrap, AccessibleModal } from "./FocusTrap";
