@@ -166,7 +166,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 160 | SIC-026 | P1 | PARCIAL | Alçadas configuráveis que o servidor ignora |
 | 161 | SIC-031 | P1 | RESOLVIDA | Campanha ligada ao orçamento — `20261213030000_plb13_campanha_no_orcamento.sql` + `20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql` |
 | 162 | SIC-042 | P3 | RESOLVIDO | SIC-042 — /gestor/compras com indicadores reais e botões funcionais (RESOLVIDO) |
-| 163 | SIC-051 | P1 | PARCIAL | Idempotência do salvamento incompleta |
+| 163 | SIC-051 | P1 | RESOLVIDO | Idempotência do salvamento incompleta |
 | 164 | SIC-053 | P1 | PRONTO | Preços do orçamento sem autoridade no servidor |
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
@@ -215,7 +215,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
 | 210 | DB-26 | P2 | EM_REVISAO | Log de acesso a dados sensíveis (LGPD) — trilha de acesso e RPCs na PR #1180 (aguarda liberação: migration) |
 | 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
-| 212 | DB-31 | P2 | PARCIAL | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
+| 212 | DB-31 | P2 | RESOLVIDO | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
 | 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
 | 215 | DB-41 | P2 | PARCIAL | Política de retenção de dados incompleta |
@@ -624,7 +624,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 618 | PLB-08 | P3 | PARCIAL | Catálogo personalizado por cooperativa sem bifurcar código |
 | 619 | PLB-12 | P3 | PRONTO | Análise manual quando o catálogo não tem dado suficiente |
 | 620 | PLB-17 | P3 | PARCIAL | Assistente de briefing estruturado para kits e campanhas |
-| 621 | PLB-22 | P3 | PARCIAL | Reordenar itens do kit por botões |
+| 621 | PLB-22 | P3 | RESOLVIDO | Reordenar itens do kit por botões |
 | 622 | PLB-37 | P3 | RESOLVIDO | Delegação restrita (sem arte e só no painel admin) |
 | 623 | PLB-47 | P3 | PRONTO | Troca de cooperativa sem aviso de trabalho não salvo |
 | 624 | PLB-52 | P3 | PARCIAL | Core Web Vitals das jornadas autenticadas no domínio de homologação |
