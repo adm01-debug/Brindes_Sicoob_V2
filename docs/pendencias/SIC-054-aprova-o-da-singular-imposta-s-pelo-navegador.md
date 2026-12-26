@@ -95,3 +95,28 @@ na função, nada mais muda. Catraca de CI (sem banco):
 
 - PARCIAL — gate de status pronto, obrigatoriedade da Singular pronta e o aval do próprio PA recusado.
   Resta só a auto-aprovação do próprio vendedor (item 1 acima), que é decisão do dono.
+
+## Fechamento do item 1 (2026-12-27)
+
+**A auto-aprovação do próprio vendedor foi corrigida e provada em Postgres real.**
+
+Migration `supabase/migrations/20261227090000_sic054_vendedor_nao_aprova_o_proprio_orcamento.sql`:
+`assert_quote_transition` passou a recusar o aval da Singular quando `p_quote.seller_id = p_actor_id`,
+aplicando a orçamento a mesma regra que `sicoob_actor_can_approve` já aplicava a pedido
+(`NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id`). A proteção anterior
+(20261219030000) barrava só quem estava lotado no próprio PA — o vendedor com papel de
+`comprador_singular` passava por fora.
+
+**Medido em `pg-descartavel` (PostgreSQL real, schema de `quotes` extraído do baseline, banco novo por caso):**
+
+| Cenário | Esperado | Real |
+| --- | --- | --- |
+| vendedor aprova o próprio orçamento | barrar | `RECUSOU: O aval da Singular não pode ser dado pelo vendedor que criou o orçamento.` |
+| outro comprador da mesma Singular aprova | passar | `PERMITIU` |
+| vendedor rejeita o próprio orçamento | barrar | `RECUSOU` (mesma mensagem) |
+| comprador em status comum do orçamento | barrar | `RECUSOU: A transição de status não é permitida…` |
+
+**Prova negativa:** aplicando a função **anterior** (sem o bloco novo) ao mesmo banco, o cenário 1 responde
+`PERMITIU` — confirma que o buraco existia e que a migration é o que o fecha. Bancos descartáveis apagados.
+
+**NÃO VERIFICADO:** a migration não está aplicada em produção — entra pela PR #1235 (regra 8, decisão do dono).
