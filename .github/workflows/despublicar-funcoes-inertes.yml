@@ -49,6 +49,39 @@ jobs:
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/antes.json
           echo "Total publicado: $(python3 -c 'import json;print(len(json.load(open("/tmp/antes.json"))))')"
 
+      - name: Recusar lista com função viva
+        run: |
+          set -euo pipefail
+          # GUARD (25/12/2026): o OPTIONS abaixo devolve 200 para TODA função publicada
+          # (é o preflight de CORS), então ele nunca prova inércia. Esta checagem roda
+          # antes de qualquer exclusão: uma função só é aceita na lista se o código
+          # dela recusa tudo (endpoint_desativado) e ninguém a chama.
+          recusadas=""
+          for fn in $INERTES; do
+            if [ -f "supabase/functions/${fn}/index.ts" ] \
+               && ! grep -qE "endpoint_desa(bilitad|tivad)o|endpoint_descontinuado" "supabase/functions/${fn}/index.ts"; then
+              echo "::error::${fn} tem código no repositório e NÃO recusa tudo — está viva"
+              recusadas="${recusadas} ${fn}(codigo-vivo)"
+              continue
+            fi
+            chamadores=$(grep -rl --include='*.ts' --include='*.tsx' --include='*.sql' --include='*.yml' \
+              -e "functions/v1/${fn}" -e "\"${fn}\"" \
+              supabase src .github scripts 2>/dev/null \
+              | grep -v "supabase/functions/${fn}/" \
+              | grep -v "_shared/edge-authz-manifest.ts" \
+              | grep -v "scripts/qa/contrato" || true)
+            if [ -n "$chamadores" ]; then
+              echo "::error::${fn} ainda é chamada por:"
+              echo "$chamadores"
+              recusadas="${recusadas} ${fn}(tem-chamador)"
+            fi
+          done
+          if [ -n "$recusadas" ]; then
+            echo "::error::Lista recusada, nada foi removido:${recusadas}"
+            exit 1
+          fi
+          echo "Lista aprovada: nenhuma das funções tem código vivo nem chamador."
+
       - name: Despublicar (410 confirmados)
         run: |
           set -euo pipefail
