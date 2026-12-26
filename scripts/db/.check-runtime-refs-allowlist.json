@@ -13,6 +13,8 @@
         "crm_deals": "tabela criada na migration 20261221120000 (PLC-42, CRM nativo substitui o Bitrix24), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "seller_crm_map": "renomeada de seller_bitrix_map na migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Usada por src/hooks/useSellerCrmMap.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "central_visao_consolidada": "SIC-002 - funcao criada na migration 20261222210000 (papel e escopo da Central), que ficou fora da allowlist do aplicador e nunca chegou a producao. Usada por src/services/sicoob/centralService.ts. PR #1212 registra a migration em TARGETS; remover desta allowlist apos aplicar e renovar o cache de runtime refs.",
+        "vincular_usuario_central": "SIC-002 - funcao criada na migration 20261222210000, ainda nao aplicada em producao pelo mesmo motivo. Usada por src/services/sicoob/centralService.ts. PR #1212 registra a migration em TARGETS; remover desta allowlist apos aplicar e renovar o cache de runtime refs.",
         "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
     }
 }

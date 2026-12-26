@@ -20,4 +20,11 @@ describe("sicoobRbacRoutes (QA-01)", () => {
       expect(rota.component).toBeDefined();
     }
   });
+
+  // SIC-002: a Central precisa de tela própria para acompanhar as Singulares.
+  it("monta a rota /central do módulo Central", () => {
+    const central = sicoobRbacRoutes.find((r) => r.path === "/central");
+    expect(central).toBeDefined();
+    expect(central?.component).toBeDefined();
+  });
 });
