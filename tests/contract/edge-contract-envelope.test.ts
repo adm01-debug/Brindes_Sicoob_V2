@@ -1,3 +1,8 @@
+// @vitest-environment node
+//
+// Ambiente `node`, não o `jsdom` padrão do repo: este arquivo exercita a
+// runtime das edges (Request, FormData, File), e o `req.formData()` do jsdom
+// não resolve — os três casos de multipart travavam em timeout.
 // Contrato de entrada das edge functions: envelope único, 422 na v2, 400
 // legado na v1 e negociação de versão.
 //
