@@ -301,7 +301,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 295 | FE-092 | P2 | RESOLVIDO | FE-092 — Alçada superior da Diretoria aplicada e configurável (cliente + servidor) |
 | 296 | FE-111 | P2 | PRONTO | Estimativa de frete do kit com tabela fixa |
 | 297 | FE-120 | P3 | RESOLVIDO | FE-120 — Simulador por Tiragem usa preço real do produto selecionado |
-| 298 | FE-121 | P2 | ORFA | Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados |
+| 298 | FE-121 | P2 | PRONTO | Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados |
 | 299 | FE-131 | P2 | PARCIAL | "Visualizar com Logo" não pré-seleciona o produto no gerador |
 | 300 | FE-132 | P2 | PRONTO | Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos |
 | 301 | FE-141 | P3 | RESOLVIDO | Cards Oportunidades e Receita no período já estão na tela |
