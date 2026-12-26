@@ -278,6 +278,9 @@ jobs:
       - name: Simular catálogo de eventos e conserto das notificações internas
         run: python3 scripts/qa/simular-catalogo-eventos-notificacao.py
 
+      - name: Simular agenda do health-check de conexões
+        run: python3 scripts/qa/simular-agenda-health-check.py
+
       - name: Simular teto de alçada superior na aprovação Sicoob
         run: python3 scripts/qa/simular-alcada-superior-sicoob.py
 
