@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3af7c48a4da51b3f5a855955a989e1adc333d378` (2026-12-25T17:37:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb59019e9eef628da8216db7858c9f1748534880` (2026-12-25T21:22:58Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3507), Markdown (1041), SQL (869), JSON (301), JavaScript (205), Python (88), YAML (30), CSS (7)
+- linguagens: TypeScript (3507), Markdown (1041), SQL (872), JSON (301), JavaScript (205), Python (88), YAML (30), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6177 |
+| arquivos_total | 6180 |
 | arquivos_codigo | 3797 |
-| linhas_codigo | 585120 |
+| linhas_codigo | 585132 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 432 |
 | edge_functions | 113 |
 | tabelas | 322 |
-| migrations | 755 |
+| migrations | 758 |
 | cron_jobs | 58 |
 | testes | 1354 |
 | workflows | 23 |
@@ -452,7 +452,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Cron jobs (pg_cron / vercel)
 - `archive-old-admin-audit-logs` 0 2 * * * (20260916120000_admin_audit_log_operations.sql)
 - `audit-sicoob-rls` 0 0 * * * (20260502151242_d1ada440-f79e-40a8-838a-210eb0f65d1f.sql)
-- `auto-block-extreme-offenders` */15 * * * * (20261218250000_db32_crons_hardening_em_producao.sql)
+- `auto-block-extreme-offenders` */15 * * * * (20261223110000_db32_crons_hardening_em_producao.sql)
 - `auto-revoke-orphan-mcp-full-keys` */15 * * * * (20260426122751_c0bc82e4-dc78-47da-8da4-74691b181d3d.sql)
 - `cleanup-discount-test-data` 10 4 * * * (20260916120000_admin_audit_log_operations.sql)
 - `cleanup-expired-collection-trash` 0 3 * * * (20260916120000_admin_audit_log_operations.sql)
@@ -474,7 +474,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `expurgo-cache-insights-ia` 41 3 * * * (20261209260000_expurgo_cache_insights_ia.sql)
 - `external-db-bridge-keepalive` */4 * * * * → edge external-db-bridge (20260424154125_0988f1e1-658b-423c-ae58-d4166a59fc10.sql)
 - `favorites-watcher` 37 5 * * * (20261218240000_var102_crons_watchers_e_filas.sql)
-- `hardening-regression-check-daily` 15 4 * * * (20261218250000_db32_crons_hardening_em_producao.sql)
+- `hardening-regression-check-daily` 15 4 * * * (20261223110000_db32_crons_hardening_em_producao.sql)
 - `inbound-webhook-processor` */2 * * * * (20261212030000_edg17_roteador_webhooks_entrada.sql)
 - `limpar-pre-login-ip-checks` 17 * * * * (20261212170000_doc05_bloqueio_emissao_token_por_ip.sql)
 - `notification-queue-dispatch` */5 * * * * (20261130210000_dispatch_notification_queue.sql)
@@ -503,7 +503,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `sicoob-seasonal-peak-reminders` 10 11 * * * (20261207380000_adm35_lembrete_sazonal_client_id_text.sql)
 - `sicoob-sincroniza-cadastros` 20 4 * * * (20261203010000_espelho_de_cadastros_externos.sql)
 - `sicoob-webhook-health` */15 * * * * (20261207280000_qa63_alerta_de_webhooks.sql)
-- `snapshot-hardening-daily` 5 4 * * * (20261218250000_db32_crons_hardening_em_producao.sql)
+- `snapshot-hardening-daily` 5 4 * * * (20261223110000_db32_crons_hardening_em_producao.sql)
 - `trim-connection-test-history` 0 4 * * * (20260916120000_admin_audit_log_operations.sql)
 - `webhook-logs-cleanup-daily` 30 3 * * * (20260419132122_f0173d5d-9d5c-4974-bf22-bfb2f22f7000.sql)
 - `webhook-retry-failed` */10 * * * * (20260419132122_f0173d5d-9d5c-4974-bf22-bfb2f22f7000.sql)
@@ -539,14 +539,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44577 nós · 75628 arestas · 3071 comunidades · grafo do commit `3af7c48a`
+- 44580 nós · 75628 arestas · 3074 comunidades · grafo do commit `cb59019e`
 - comunidades maiores: ref_components (642), ref_lib (557), ref_integrations (548), schema-baseline.sql (496), ref_hooks (363), lucide-react (326), react (319), react-router-dom (302), ref_node_fs (291), structured-logger.ts (291), framer-motion (245), ref_pages (232)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (51)
-- scripts/db/apply-sicoob-migrations.mjs (31)
+- scripts/db/apply-sicoob-migrations.mjs (32)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (15)
 - package.json (12)
@@ -792,6 +792,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-25 `cb59019` fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)
 - 2026-12-25 `3af7c48` docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)
 - 2026-12-25 `399ea0a` docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)
 - 2026-12-25 `ac2c298` fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)
@@ -806,7 +807,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `b1ce8ba` fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)
 - 2026-12-24 `6f7acfa` fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)
 - 2026-12-24 `9047b72` chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)
-- 2026-12-23 `b9414f8` fix(edge): paginas publicas voltam a falar com o servidor (#1242)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

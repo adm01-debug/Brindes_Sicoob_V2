@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 755,
+ "migrations": 758,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2099,7 +2099,7 @@
   {
    "nome": "auto-block-extreme-offenders",
    "agenda": "*/15 * * * *",
-   "migration": "20261218250000_db32_crons_hardening_em_producao.sql"
+   "migration": "20261223110000_db32_crons_hardening_em_producao.sql"
   },
   {
    "nome": "auto-revoke-orphan-mcp-full-keys",
@@ -2211,7 +2211,7 @@
   {
    "nome": "hardening-regression-check-daily",
    "agenda": "15 4 * * *",
-   "migration": "20261218250000_db32_crons_hardening_em_producao.sql"
+   "migration": "20261223110000_db32_crons_hardening_em_producao.sql"
   },
   {
    "nome": "inbound-webhook-processor",
@@ -2357,7 +2357,7 @@
   {
    "nome": "snapshot-hardening-daily",
    "agenda": "5 4 * * *",
-   "migration": "20261218250000_db32_crons_hardening_em_producao.sql"
+   "migration": "20261223110000_db32_crons_hardening_em_producao.sql"
   },
   {
    "nome": "trim-connection-test-history",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3af7c48a4da51b3f5a855955a989e1adc333d378",
+  "commit": "cb59019e9eef628da8216db7858c9f1748534880",
   "branch": "main",
-  "data_commit": "2026-12-25T17:37:01Z",
+  "data_commit": "2026-12-25T21:22:58Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "cb59019",
+    "data": "2026-12-25",
+    "assunto": "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)"
+   },
    {
     "sha": "3af7c48",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "03d178e",
     "data": "2026-12-23",
     "assunto": "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)"
-   },
-   {
-    "sha": "f32809f",
-    "data": "2026-12-23",
-    "assunto": "docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)"
    }
   ],
-  "arquivos_mudados_7d": 541,
+  "arquivos_mudados_7d": 544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -262,14 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 6
    },
@@ -282,11 +274,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "AGENTS.md",
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 5
    },
    {
@@ -295,6 +283,18 @@
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/secrets.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6177,
+  "arquivos_total": 6180,
   "arquivos_codigo": 3797,
-  "linhas_codigo": 585120,
+  "linhas_codigo": 585132,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 432,
   "edge_functions": 113,
   "tabelas": 322,
-  "migrations": 755,
+  "migrations": 758,
   "cron_jobs": 58,
   "testes": 1354,
   "workflows": 23,
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5675
+   "linhas": 5687
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2683
+   "linhas": 2695
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

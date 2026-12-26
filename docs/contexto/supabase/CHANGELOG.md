@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 00:33 UTC
+
+- **functions** alterado (5): `public.auto_block_extreme_offenders()`, `public.cleanup_old_notifications()`, `public.dispatch_sicoob_price_watchers()`, `public.notify_hardening_regression()`, `public.snapshot_hardening_status()`
+
 ## 2026-12-25 01:27 UTC
 
 - **functions** alterado (1): `public.copy_group_personalization_to_product(p_membership_id uuid)`

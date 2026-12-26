@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3af7c48a4d` · branch `main` · 2026-12-25 22:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb59019e9e` · branch `main` · 2026-12-26 00:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6824,6 +6824,7 @@ _nenhum item encontrado_
 | `notify` | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql` |
+| `notify_hardening_regression` | `supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql` |
 | `notify_hardening_regression` | `tests/scenarios/business-realtime-contract.scenario.mjs` |
 | `slack.com` | `tests/scenarios/notificacoes-aprovacao.mjs` |
 | `notify_approval_request` | `tests/scenarios/sql/sicoob-approval-policy-fixture.sql` |

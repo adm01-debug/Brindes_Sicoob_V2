@@ -60315,9 +60315,13 @@
             {
               "file": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62333,9 +62337,13 @@
             {
               "file": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [
             "8:cleanup-old-notifications"
           ],
@@ -64423,9 +64431,13 @@
             {
               "file": "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "43:sicoob-price-watchers"
           ],
@@ -70862,9 +70874,13 @@
             {
               "file": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -76924,9 +76940,13 @@
             {
               "file": "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],

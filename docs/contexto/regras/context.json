@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3af7c48a4da51b3f5a855955a989e1adc333d378",
+  "sha": "cb59019e9eef628da8216db7858c9f1748534880",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-25 22:45 UTC",
-  "files_total": 6180,
-  "code_files": 4614,
-  "code_lines": 669541
+  "generated_at": "2026-12-26 00:31 UTC",
+  "files_total": 6183,
+  "code_files": 4617,
+  "code_lines": 669728
  },
  "version": "1.3.2",
- "facts_hash": "fccc9520b9825079",
+ "facts_hash": "887248436201648d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -424,7 +424,7 @@
   "languages": {
    ".ts": 1852,
    ".tsx": 1650,
-   ".sql": 869,
+   ".sql": 872,
    ".mjs": 190,
    ".py": 88,
    ".cjs": 10,
@@ -53687,6 +53687,9 @@
    "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
    "supabase/migrations/20261222210000_sic002_papel_central.sql",
+   "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+   "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+   "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
    "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -76050,7 +76053,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48102,
+   "lines": 48114,
    "tables": [
     "a",
     "admin_audit_log",
@@ -78067,8 +78070,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 755,
-   "lines": 75188,
+   "files": 758,
+   "lines": 75363,
    "tables": [
     "products"
    ],
@@ -172248,6 +172251,10 @@
     "call": "notify_hardening_regression"
    },
    {
+    "file": "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+    "call": "notify_hardening_regression"
+   },
+   {
     "file": "tests/scenarios/business-realtime-contract.scenario.mjs",
     "call": "notify_hardening_regression"
    },
@@ -221090,7 +221097,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2683,
+   "lines": 2695,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -291447,6 +291454,21 @@
    "path": "supabase/migrations/20261222210000_sic002_papel_central.sql",
    "lines": 153
   },
+  "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql": {
+   "path": "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+   "lines": 62
+  },
+  "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql": {
+   "path": "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+   "lines": 80,
+   "side_effects": [
+    "notify_hardening_regression"
+   ]
+  },
+  "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql": {
+   "path": "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
+   "lines": 33
+  },
   "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql": {
    "path": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
    "lines": 175,
@@ -311545,10 +311567,23 @@
   }
  },
  "git": {
-  "sha": "3af7c48a4da51b3f5a855955a989e1adc333d378",
+  "sha": "cb59019e9eef628da8216db7858c9f1748534880",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "cb59019",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)",
+    "files": [
+     "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+     "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+     "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql"
+    ]
+   },
    {
     "sha": "3af7c48",
     "date": "2026-12-25",
@@ -311995,17 +312030,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "cd95266",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(qa65): runbooks de incidente de RLS, migration e deploy de edge function (#1209)",
-    "files": [
-     "docs/RUNBOOKS/EDGE_FUNCTION_DEPLOY.md",
-     "docs/RUNBOOKS/MIGRATIONS.md",
-     "docs/RUNBOOKS/RLS_INCIDENT.md"
-    ]
    }
   ],
   "hot_files": [
@@ -312016,6 +312040,10 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     4
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
    ],
    [
     "src/components/quotes/QuoteSingularApprovalActions.tsx",
@@ -312058,6 +312086,22 @@
     2
    ],
    [
+    "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
+    1
+   ],
+   [
     "docs/pendencias/ADM-25-n8n-credenciais-de-api-configur-veis-sem-consumi.md",
     1
    ],
@@ -312067,26 +312111,6 @@
    ],
    [
     "public/_headers",
-    1
-   ],
-   [
-    "src/lib/sentry.test.ts",
-    1
-   ],
-   [
-    "src/lib/sentry.ts",
-    1
-   ],
-   [
-    "src/lib/sentryPrivacidade.test.ts",
-    1
-   ],
-   [
-    "src/lib/sentryPrivacidade.ts",
-    1
-   ],
-   [
-    "src/lib/telemetry/webVitals.ts",
     1
    ]
   ]
