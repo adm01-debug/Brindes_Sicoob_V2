@@ -22,8 +22,12 @@ on:
         required: false
         type: string
 
+# O teto do workflow precisa conceder tudo o que o job pede. Declarar so
+# `contents: read` aqui e `issues: write` no job faz o chamador inteiro cair
+# em `startup_failure` (o run nao chega a enfileirar job nenhum).
 permissions:
   contents: read
+  issues: write
 
 jobs:
   notificar:
