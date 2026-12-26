@@ -118,6 +118,7 @@ jobs:
           python3 scripts/qa/simular-plc35-alertas-operacionais.py
           python3 scripts/qa/simular-jornada-receita.py
           python3 scripts/qa/simular-recompra-arte-aprovada.py
+          python3 scripts/qa/simular-catalogo-eventos-notificacao.py
 
   experiencia:
     needs: escopo
