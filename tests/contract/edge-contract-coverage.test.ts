@@ -232,4 +232,22 @@ describe("catraca de validação de entrada das edge functions", () => {
       `Webhook sem contrato nem isenção em _shared/edge-contracts.ts: ${semCobertura.join(", ")}`,
     ).toEqual([]);
   });
+  it("toda dívida restante tem motivo declarado: ou contrato pendente, ou isenção", () => {
+    // Esta é a catraca que dá sentido a "nenhum endpoint fica sem validação".
+    // Não basta a dívida não crescer: cada função que ainda lê o corpo sem
+    // schema precisa estar nomeada em EDGE_CONTRACTS_PENDENTES (spec pronta,
+    // função ainda não ligada — normalmente porque há PR de outro agente no
+    // arquivo) ou em EDGE_CONTRACT_EXEMPTIONS (não dá para validar ali, com o
+    // motivo e a evidência). Dívida sem motivo declarado é dívida esquecida.
+    const semMotivo = baseline.leCorpoSemSchema.filter(
+      (nome) =>
+        !(nome in EDGE_CONTRACTS_PENDENTES) && !(nome in EDGE_CONTRACT_EXEMPTIONS),
+    );
+    expect(
+      semMotivo,
+      `Lê o corpo sem schema e não está declarado como pendente nem isento: ` +
+        `${semMotivo.join(", ")}. Aplique o contrato ou declare o motivo em ` +
+        `supabase/functions/_shared/edge-contracts.ts.`,
+    ).toEqual([]);
+  });
 });

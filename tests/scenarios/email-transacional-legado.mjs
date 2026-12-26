@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { stubsDeContrato } from './_modulos-edge.mjs';
+
+// Módulos de contrato carregados de verdade, não falsificados: o envelope é a
+// resposta que estes cenários conferem.
+const MODULOS_DE_CONTRATO = stubsDeContrato();
 
 const code = ts.transpileModule(
   readFileSync('supabase/functions/send-transactional-email/index.ts', 'utf8'),
@@ -90,6 +95,9 @@ function app({
             ? null
             : { subject: 'Assunto sintetico', html: `<p>${context.data?.action_url ?? 'sem-link'}</p>` },
         };
+      }
+      for (const [trecho, valor] of Object.entries(MODULOS_DE_CONTRATO)) {
+        if (name.includes(trecho)) return valor;
       }
       throw new Error(name);
     },

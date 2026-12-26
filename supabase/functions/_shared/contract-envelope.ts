@@ -250,7 +250,12 @@ export function contractFieldCode(
     case "invalid_enum_value":
     case "invalid_value":
     case "invalid_literal":
-      return CONTRACT_FIELD_CODES.invalidValue;
+      // Campo de `enum` ausente não vira `invalid_type` no Zod 4: vem como
+      // `invalid_value`. Quem não mandou o campo precisa ler "required", senão
+      // o cliente procura valor errado onde não há valor nenhum.
+      return isMissing(issue, corpo)
+        ? CONTRACT_FIELD_CODES.required
+        : CONTRACT_FIELD_CODES.invalidValue;
     case "unrecognized_keys":
       return CONTRACT_FIELD_CODES.unknownField;
     default:
@@ -423,6 +428,15 @@ export interface ContractSpec {
   /** `reject` devolve `unknown_field`; `strip` descarta chave extra em silêncio. */
   unknownKeys: "strip" | "reject";
   fields: readonly ContractFieldSpec[];
+  /**
+   * Campos que a v1 declara e esta versão retira de propósito, para que
+   * `unknownKeys: "reject"` passe a recusá-los como `unknown_field`. Só faz
+   * sentido na v2, e só para campo que a v1 declara apenas para poder recusar
+   * (caso de `send-transactional-email`, cujos campos de destinatário são
+   * recusados com 422 pela própria função). Sem esta lista, retirar campo da
+   * v2 é regressão: quem migra de versão perde entrada que a v1 aceitava.
+   */
+  camposRetirados?: readonly string[];
   /** Por que esse contrato é assim — citando o consumidor real. */
   observacao?: string;
 }

@@ -307,15 +307,31 @@ describe.each(ENDPOINTS)("contrato do endpoint %s", (endpoint) => {
     expect(contratos.v2.version).toBe("v2");
     expect(contratos.v1.unknownKeys).toBe("strip");
     expect(contratos.v2.unknownKeys).toBe("reject");
-    // A v2 pode endurecer (teto de tamanho, `metadata` como objeto), mas não
-    // pode deixar de aceitar um campo que a v1 aceita, nem passar a exigir
-    // campo que a v1 não exigia: isso quebraria quem migrar de versão.
+    // A v2 pode endurecer: teto de tamanho, `uuid`/`email`/`enum`, campo novo
+    // obrigatório. O que ela NÃO pode é deixar de aceitar entrada que a v1
+    // aceita sem dizer, nem tornar opcional o que a v1 exige — aí o handler
+    // receberia menos do que precisa. Campo retirado de propósito vai em
+    // `camposRetirados`, para que a retirada seja decisão escrita e não
+    // esquecimento.
     const nomesV1 = contratos.v1.fields.map((f) => f.name).sort();
-    const nomesV2 = contratos.v2.fields.map((f) => f.name).sort();
+    const retirados = contratos.v2.camposRetirados ?? [];
+    for (const nome of retirados) {
+      expect(
+        nomesV1,
+        `${endpoint}: ${nome} está em camposRetirados mas a v1 não o declara`,
+      ).toContain(nome);
+    }
+    const nomesV2 = [...contratos.v2.fields.map((f) => f.name), ...retirados].sort();
     expect(nomesV2).toEqual(nomesV1);
     for (const campoV1 of contratos.v1.fields) {
+      if (retirados.includes(campoV1.name)) continue;
       const campoV2 = contratos.v2.fields.find((f) => f.name === campoV1.name);
-      expect(campoV2?.required, `${endpoint}.${campoV1.name}`).toBe(campoV1.required);
+      expect(campoV2, `${endpoint}.${campoV1.name} sumiu da v2`).toBeDefined();
+      if (campoV1.required) {
+        // Exigido na v1 e opcional na v2 seria afrouxar justamente onde o
+        // handler conta com o campo.
+        expect(campoV2?.required, `${endpoint}.${campoV1.name}`).toBe(true);
+      }
     }
   });
 
