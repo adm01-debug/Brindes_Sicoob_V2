@@ -7,6 +7,7 @@ import {
   sourceList,
   type OrderDossier,
 } from "@/services/sicoob/orderDossierService";
+import { sicoobOrderService } from "@/services/sicoob/orderService";
 import { ORDER_STATUS_CONFIG, type SicoobOrder, type SicoobOrderItem } from "@/types/sicoob/orders";
 import type { OrderHistory } from "@/hooks/useSicoobOrderHistory";
 
@@ -104,7 +105,7 @@ function saveDossierPdf(
     head: [["Produto", "Qtd", "Vlr Unit", "Subtotal"]],
     body: tableData,
     headStyles: { fillColor: darkColor },
-    foot: [["", "", "TOTAL", `R$ ${orderTotal.toLocaleString("pt-BR")}`]],
+    foot: [["", "", "TOTAL", currency(orderTotal)]],
     footStyles: { fillColor: primaryColor, textColor: darkColor, fontStyle: "bold" },
   });
 
@@ -151,12 +152,21 @@ function saveDossierPdf(
   doc.save(`Dossie-Sicoob-${orderData.order_number}.pdf`);
 }
 
-/** Gera o PDF mesmo com fonte indisponível, avisando o que ficou de fora. */
-export const exportOrderDossier = async (options: ExportDossierOptions) => {
+/** A tela manda lista vazia também quando a leitura falhou ou não terminou. `null` = falhou de novo. */
+async function resolveItems({ orderData, orderItems }: ExportDossierOptions) {
+  if (orderItems.length > 0) return orderItems;
+  return sicoobOrderService.getOrderItems(orderData.id).catch(() => null);
+}
+
+async function buildDossier(options: ExportDossierOptions) {
   const loadingToast = toast.loading("Montando o dossiê do pedido...");
   try {
-    const dossier = await loadOrderDossier(options.orderData.id);
-    saveDossierPdf(options, dossier);
+    const [dossier, items] = await Promise.all([
+      loadOrderDossier(options.orderData.id),
+      resolveItems(options),
+    ]);
+    if (!items) dossier.failed.push("items");
+    saveDossierPdf({ ...options, orderItems: items ?? [] }, dossier);
     if (dossier.failed.length > 0) {
       toast.warning("Dossiê gerado incompleto", {
         description: `Não foi possível carregar: ${sourceList(dossier.failed)}.`,
@@ -169,4 +179,19 @@ export const exportOrderDossier = async (options: ExportDossierOptions) => {
   } finally {
     toast.dismiss(loadingToast);
   }
+};
+
+const exportsInProgress = new Map<string, Promise<void>>();
+
+/**
+ * Gera o PDF mesmo com fonte indisponível, avisando o que ficou de fora.
+ * Novo pedido de exportação do mesmo pedido, com uma em andamento, não gera outro PDF.
+ */
+export const exportOrderDossier = (options: ExportDossierOptions): Promise<void> => {
+  const orderId = options.orderData.id;
+  const running = exportsInProgress.get(orderId);
+  if (running) return running;
+  const task = buildDossier(options).finally(() => exportsInProgress.delete(orderId));
+  exportsInProgress.set(orderId, task);
+  return task;
 };

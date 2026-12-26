@@ -33,7 +33,10 @@ vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       from,
-      auth: { getSession: async () => ({ data: { session: { user: { id: 'viewer' } } } }) },
+      auth: {
+        getSession: async () => ({ data: { session: { user: { id: 'viewer' } } } }),
+        getUser: async () => ({ data: { user: { id: 'viewer' } } }),
+      },
     },
   };
 });
@@ -215,6 +218,48 @@ describe('exportOrderDossier', () => {
       description: 'Não foi possível carregar: Pagamentos.',
     });
     expect(mocks.toast.dismiss).toHaveBeenCalledWith('toast-id');
+  });
+
+  it('gera um único PDF quando a exportação é repetida antes de terminar', async () => {
+    await Promise.all([
+      exportOrderDossier(options),
+      exportOrderDossier(options),
+      exportOrderDossier(options),
+    ]);
+    expect(mocks.save).toHaveBeenCalledTimes(1);
+
+    await exportOrderDossier(options);
+    expect(mocks.save).toHaveBeenCalledTimes(2);
+  });
+
+  it('marca o dossiê como incompleto quando os itens não podem ser lidos', async () => {
+    mocks.tables.sicoob_order_items = fail();
+
+    await exportOrderDossier(options);
+
+    expect(mocks.save).toHaveBeenCalledWith('Dossie-Sicoob-42.pdf');
+    expect(mocks.toast.warning).toHaveBeenCalledWith('Dossiê gerado incompleto', {
+      description: 'Não foi possível carregar: Itens do pedido.',
+    });
+  });
+
+  it('relê os itens quando a tela ainda não os tem', async () => {
+    mocks.tables.sicoob_order_items = ok([
+      { product_name: 'Caneca', quantity: 2, unit_price: 250 },
+    ]);
+
+    await exportOrderDossier(options);
+
+    const items = mocks.autoTable.mock.calls[0]?.[0] as { body: string[][] };
+    expect(items.body.map((row) => row[0])).toEqual(['Caneca']);
+    expect(mocks.toast.warning).not.toHaveBeenCalled();
+  });
+
+  it('mostra o total do rodapé com os centavos', async () => {
+    await exportOrderDossier({ ...options, orderTotal: 1250.5 });
+
+    const items = mocks.autoTable.mock.calls[0]?.[0] as { foot: string[][] };
+    expect(items.foot[0]?.[3]?.replace(/\s/g, ' ')).toBe('R$ 1.250,50');
   });
 
   it('mostra erro quando o PDF não pode ser salvo', async () => {
