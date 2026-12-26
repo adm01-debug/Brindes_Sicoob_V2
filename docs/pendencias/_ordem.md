@@ -212,13 +212,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 206 | DB-15 | P2 | PRONTO | Política unificada de soft-delete (lixeira) para entidades de negócio |
 | 207 | DB-16 | P3 | RESOLVIDO | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
 | 208 | DB-23 | P2 | RESOLVIDA | edges `send-notification`, `dispatch-notification-queue` e `cleanup-notifications`; web push em `public/sw.js:162` |
-| 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
+| 209 | DB-25 | P2 | RESOLVIDO | Assinaturas Realtime sem publicação correspondente |
 | 210 | DB-26 | P2 | EM_REVISAO | Log de acesso a dados sensíveis (LGPD) — trilha de acesso e RPCs na PR #1180 (aguarda liberação: migration) |
-| 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
+| 211 | DB-29 | P2 | RESOLVIDO | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | RESOLVIDO | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
 | 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
-| 215 | DB-41 | P2 | PARCIAL | Política de retenção de dados incompleta |
+| 215 | DB-41 | P2 | RESOLVIDO | Política de retenção de dados incompleta |
 | 216 | DOC-03 | P2 | RESOLVIDO | Flow em "modo CRM" (análise do cliente) inalcançável |
 | 217 | DOC-04 | P2 | PRONTO | DOC-04 Login social Google |
 | 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
@@ -270,7 +270,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 264 | EDG-39 | P2 | RESOLVIDO | Padrão de CORS não aplicado |
 | 265 | EDG-40 | P2 | RESOLVIDO | `config.toml` não declara gateway das funções com autenticação própria |
 | 266 | EDG-42 | P2 | RESOLVIDO | Auditoria de órfãos: botão "Executar agora" sempre falha |
-| 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
+| 267 | EDG-43 | P2 | RESOLVIDO | Monitores de erro sem execução e sem substituto |
 | 268 | EDG-44 | P2 | PRONTO | Alertas Sentry e gates de observabilidade das Edge Functions |
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
 | 270 | EDG-47 | P2 | PRONTO | `connections-hub-audit` aprova sem verificar e executa rotinas |

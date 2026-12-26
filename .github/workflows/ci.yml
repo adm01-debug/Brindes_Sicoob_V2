@@ -293,6 +293,11 @@ jobs:
       - name: Verificar inventário de segredos das Edge Functions
         run: node scripts/check-secrets-inventory.mjs
 
+      # DB-25: uma assinatura postgres_changes em tabela fora de supabase_realtime
+      # fica muda em silencio — a tela abre, carrega, e nunca atualiza sozinha.
+      - name: Verificar cobertura Realtime (assinaturas x tabelas publicadas)
+        run: node scripts/qa/check-realtime-coverage.mjs
+
       - name: Simular aprovação pública, RLS e respostas concorrentes
         run: python3 scripts/qa/simular-aprovacao-publica.py
 

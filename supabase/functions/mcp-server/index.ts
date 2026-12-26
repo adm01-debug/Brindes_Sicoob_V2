@@ -12,6 +12,24 @@ import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.t
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { summarizePayload } from "../_shared/audit-log.ts";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
+import { getReadOnlyCatalogClient } from "../_shared/catalog-client.ts";
+import {
+  LIMITE_MAXIMO,
+  normalizarLimite,
+  resumirPedido,
+  resumirProdutos,
+  termoDeBuscaValido,
+} from "./ferramentas.ts";
+import { resolveCredentials } from "../_shared/credentials.ts";
+import {
+  branchAceitaEscrita,
+  codificarConteudo,
+  decodificarConteudo,
+  leituraPermitida,
+  resumirEntradas,
+  validarCaminho,
+  validarRepositorio,
+} from "./codigo.ts";
 
 type ValidateMcpKeyRow = {
   key_id: string;
@@ -348,6 +366,93 @@ defineTool<{ limit?: number }>(
     ).order("created_at", { ascending: false }).limit(lim);
     if (error) throw new Error(error.message);
     return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+  },
+);
+
+// ────────────────────────────────────────────────────────────────────────────
+// EDG-50: catálogo, estoque e status de pedido
+// ────────────────────────────────────────────────────────────────────────────
+
+defineTool<{ termo: string; limit?: number }>(
+  "search_products",
+  { scope: "products:read", mode: "read" },
+  "Busca produtos do catálogo por nome, SKU ou categoria e devolve preço e estoque por variante.",
+  {
+    type: "object",
+    required: ["termo"],
+    properties: {
+      termo: { type: "string", description: "Nome, SKU ou categoria (mínimo 2 caracteres)" },
+      limit: { type: "number", description: `Máximo ${LIMITE_MAXIMO}`, default: 20 },
+    },
+  },
+  async ({ termo, limit }) => {
+    const termoOk = termoDeBuscaValido(termo);
+    if (!termoOk.ok) throw new Error(termoOk.motivo);
+    // `,` e `()` fecham o filtro `.or()` do PostgREST: precisam sair antes.
+    const seguro = termoOk.termo.replace(/[,()%*]/g, " ").trim();
+    if (seguro.length < 2) throw new Error("Termo de busca inválido.");
+
+    // O portal não tem tabela `products`: ela vive no catálogo externo.
+    const catalogo = await getReadOnlyCatalogClient();
+    if (!catalogo) throw new Error("Catálogo externo não configurado.");
+
+    const lim = normalizarLimite(limit);
+    const { data: produtos, error } = await catalogo
+      .from("products")
+      .select("id, name, sku, category_name, sale_price, price")
+      .eq("is_active", true)
+      .or(`name.ilike.%${seguro}%,sku.ilike.%${seguro}%,category_name.ilike.%${seguro}%`)
+      .limit(lim);
+    if (error) throw new Error(error.message);
+
+    const ids = (produtos ?? []).map((p) => String(p.id));
+    let variantes: Array<Record<string, unknown>> = [];
+    if (ids.length > 0) {
+      // `product_variants` é a fonte que o front já lê (`useProductVariants`),
+      // com `stock_quantity` por cor — o mesmo número que a tela mostra.
+      const { data: estoque, error: erroEstoque } = await catalogo
+        .from("product_variants")
+        .select("product_id, sku, color_name, stock_quantity")
+        .eq("is_active", true)
+        .in("product_id", ids)
+        .limit(LIMITE_MAXIMO * 20);
+      if (erroEstoque) throw new Error(erroEstoque.message);
+      variantes = estoque ?? [];
+    }
+
+    const resumo = resumirProdutos(produtos ?? [], variantes);
+    return { content: [{ type: "text", text: JSON.stringify(resumo, null, 2) }] };
+  },
+);
+
+defineTool<{ id?: string; numero?: string }>(
+  "get_order_status",
+  { scope: "orders:read", mode: "read" },
+  "Mostra status, entrega e rastreio de um pedido pelo id ou pelo número.",
+  {
+    type: "object",
+    properties: {
+      id: { type: "string", description: "UUID do pedido" },
+      numero: { type: "string", description: "Número do pedido (ex.: PED-123)" },
+    },
+  },
+  async ({ id, numero }) => {
+    const ident = String(id ?? "").trim();
+    const num = String(numero ?? "").trim();
+    if (!ident && !num) throw new Error("Informe o id ou o número do pedido.");
+
+    const colunas =
+      "id, order_number, status, fulfillment_status, total, created_at, updated_at, tracking_number, shipping_carrier, shipping_delivery_forecast, client_name";
+    let q = supabase.from("orders").select(colunas);
+    // Número de pedido não é único no banco: devolve a lista em vez de um
+    // `maybeSingle()` que estouraria em caso de duplicata.
+    q = ident ? q.eq("id", ident) : q.eq("order_number", num);
+    const { data, error } = await q.order("created_at", { ascending: false }).limit(LIMITE_MAXIMO);
+    if (error) throw new Error(error.message);
+    if (!data || data.length === 0) throw new Error("Pedido não encontrado.");
+
+    const pedidos = data.map((p) => resumirPedido(p as never));
+    return { content: [{ type: "text", text: JSON.stringify(ident ? pedidos[0] : pedidos, null, 2) }] };
   },
 );
 
