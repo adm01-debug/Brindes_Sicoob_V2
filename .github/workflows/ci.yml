@@ -298,6 +298,12 @@ jobs:
       - name: Verificar cobertura Realtime (assinaturas x tabelas publicadas)
         run: node scripts/qa/check-realtime-coverage.mjs
 
+      # EDG-50: a tela de chaves anuncia quais tools cada escopo libera. Sem este
+      # guarda, um escopo pode prometer ferramenta inexistente (ou uma tool nova
+      # ficar visivel so para chave FULL) sem ninguem perceber.
+      - name: Verificar escopos MCP x ferramentas registradas
+        run: node scripts/qa/check-mcp-scopes-coverage.mjs
+
       - name: Simular aprovação pública, RLS e respostas concorrentes
         run: python3 scripts/qa/simular-aprovacao-publica.py
 
