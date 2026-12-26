@@ -181,15 +181,35 @@ describe('atestação de preço do orçamento', () => {
     },
   );
 
-  it('não aceita item sem custo quando o catálogo tem custo, nem custo inventado quando não tem', () => {
-    for (const unitCost of [null, 0]) {
-      expect(() => verifyQuoteCatalogItem(
+  it.each([[null], [0], [7]])(
+    'aceita o custo que a tela consegue enviar (%s) mesmo com custo no catálogo, que ela não recebe',
+    (unitCost) => {
+      expect(verifyQuoteCatalogItem(
         item({ unit_cost: unitCost }), { ...product, cost_price: 5.25 }, undefined, undefined,
+      )).toMatchObject({ unitPrice: 10, unitCost: unitCost ?? 0 });
+    },
+  );
+
+  it('recusa custo inventado, com ou sem custo no catálogo', () => {
+    for (const costPrice of [null, 5.25]) {
+      expect(() => verifyQuoteCatalogItem(
+        item({ unit_cost: 5 }), { ...product, cost_price: costPrice }, undefined, undefined,
       )).toThrow('Preço ou custo do item diverge');
     }
-    expect(() => verifyQuoteCatalogItem(
-      item({ unit_cost: 5 }), { ...product, cost_price: null }, undefined, undefined,
-    )).toThrow('Preço ou custo do item diverge');
+  });
+
+  it('aceita o sku público da variante, já que o supplier_sku não chega à tela', () => {
+    for (const supplierSku of ['FORN-VD', '']) {
+      expect(verifyQuoteCatalogItem(item({
+        source_variant_id: 'variante-1',
+        source_variant_sku: 'CAN-VD',
+        color_name: 'Verde',
+        color_hex: '#00A091',
+        unit_price: 12.5,
+        unit_cost: null,
+      }), product, { ...variant, sku: 'CAN-VD', supplier_sku: supplierSku }, undefined))
+        .toMatchObject({ unitPrice: 12.5, unitCost: 0 });
+    }
   });
 
   it.each([[null], [0], [6.3]])(
