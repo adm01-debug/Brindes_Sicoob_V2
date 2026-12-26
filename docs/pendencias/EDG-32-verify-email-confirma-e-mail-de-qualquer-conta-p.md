@@ -104,3 +104,24 @@ si mesmo e do manifesto de autorização. Testado nos dois sentidos: a guarda ba
 `SUPABASE_ACCESS_TOKEN` (em rotação) e roda em `refs/heads/main`. Liberar as 4 vagas
 destrava o teto `402 function.max_count`, que hoje impede todo deploy novo de edge
 function do ecossistema.
+
+## Fechado em 2026-12-24 — código removido do repositório
+
+A vulnerabilidade nunca esteve no ar: o handler já havia sido substituído por um retorno fixo
+`410 endpoint_desativado` (`supabase/functions/verify-email/index.ts`), sem ler `service_role` nem
+tocar em `auth.users`. Faltava tirar o resto.
+
+Medido e removido nesta rodada:
+
+1. **Handler**: `git rm -r supabase/functions/verify-email` — o arquivo sai do repositório. A
+   confirmação de e-mail passa a existir só no fluxo assinado e de uso único do Supabase Auth.
+2. **Manifesto de autorização** (`supabase/functions/_shared/edge-authz-manifest.ts`): entrada
+   `"verify-email"` apagada. Gate `check-edge-authorization.mjs` → **114/114 declaradas, exit 0**.
+3. **`supabase/config.toml`**: bloco `[functions.verify-email]` removido (apontava para um diretório
+   que não existe mais).
+4. **Produção**: a função está publicada e responde 410. Quem a despublica é o workflow já existente
+   `.github/workflows/despublicar-funcoes-inertes.yml:60,113`, que a lista em `INERTES` — nenhum
+   deploy novo a publica porque ela saiu do repositório.
+
+`NÃO VERIFICADO`: a execução do workflow de despublicação (`workflow_dispatch`) exige credencial e
+aprovação do dono; o estado publicado só muda quando ele rodar.
