@@ -148,6 +148,16 @@ async function enviarEmailImediato(
   if (prefs?.email_enabled === false) return { status: 'skipped', motivo: 'email desabilitado' };
   if (!(await canalAtivo('email'))) return { status: 'skipped', motivo: 'canal_desativado' };
 
+  // PLA-T047: desligado nao recebe aviso por e-mail (mesma regra do despachante).
+  const { data: perfil } = await supabase
+    .from('profiles')
+    .select('is_active, deleted_at')
+    .or(`user_id.eq.${payload.user_id},id.eq.${payload.user_id}`)
+    .maybeSingle();
+  if (perfil && (perfil.is_active !== true || perfil.deleted_at)) {
+    return { status: 'skipped', motivo: 'destinatario_inativo' };
+  }
+
   const { data: usuario, error: erroUsuario } = await supabase.auth.admin.getUserById(payload.user_id);
   const destino = usuario?.user?.email ?? undefined;
   if (erroUsuario || !destino) return { status: 'skipped', motivo: 'usuario sem e-mail' };
