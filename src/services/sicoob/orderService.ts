@@ -1,5 +1,6 @@
 import { SLA_APPROVAL_STAGES } from "@/lib/sicoob/sla-cycle";
 import { supabase } from "@/integrations/supabase/client";
+import { interpretarErroDeFuncao } from "@/lib/edge-function-error";
 import { beginReorderIntent, completeReorderIntent } from "./reorderIdempotency";
 import {
   canSicoobTransitionTo,
@@ -329,8 +330,10 @@ export const sicoobOrderService = {
       body: { revalidateQuoteId: quoteId },
     });
     if (error) {
-      if (typeof data?.error === 'string') throw new Error(data.error);
-      throw error;
+      // Em resposta não-2xx o `data` vem nulo: a mensagem está no corpo, em `error.context`.
+      const padrao = 'Tente novamente em alguns instantes.';
+      const { mensagem, status = 0 } = await interpretarErroDeFuncao(error, padrao);
+      throw new Error(status >= 500 ? padrao : mensagem);
     }
     if (data?.quoteId !== quoteId || data?.stockIsReserved !== false) {
       throw new Error('O servidor não confirmou a revalidação segura da recompra.');

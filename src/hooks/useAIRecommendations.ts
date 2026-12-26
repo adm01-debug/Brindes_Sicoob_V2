@@ -61,7 +61,7 @@ const INITIAL_BACKOFF_MS = 500;
 
 /** Gera chave de cache a partir do payload */
 function cacheKey(client: ClientProfile, products: ProductForRecommendation[]): string {
-  return `${client.name}|${client.industry ?? ""}|${products.map((p) => p.id).sort().join(",")}`;
+  return JSON.stringify([client, products.map((p) => p.id).sort()]);
 }
 
 /** Delay com promise */

@@ -60,6 +60,30 @@ describe("useAIRecommendations", () => {
     expect(result.current.error).toBeNull();
   });
 
+  it("asks the AI again when company, budget or preferences change", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve(mockResult),
+    });
+    const { result } = renderHook(() => useAIRecommendations());
+    const clients = [
+      mockClient,
+      { ...mockClient, company: "Acme SA" },
+      { ...mockClient, budget: "até R$ 5.000" },
+      { ...mockClient, preferences: ["azul"] },
+      mockClient,
+    ];
+
+    for (const client of clients) {
+      await act(async () => {
+        await result.current.fetchRecommendations(client, mockProducts);
+      });
+    }
+
+    // O último repete o primeiro e sai do cache.
+    expect(global.fetch).toHaveBeenCalledTimes(4);
+  });
+
   // EDG-02: quando a IA falha o backend devolve a selecao deterministica com
   // fallback:true. O hook precisa repassar o sinal para a UI avisar o usuario.
   it("exposes isFallback when the backend returned the deterministic selection", async () => {

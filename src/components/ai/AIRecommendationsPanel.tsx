@@ -147,7 +147,7 @@ function ClientForm({ visible, client, onFieldChange }: ClientFormProps) {
             <Input placeholder="Empresa" value={client.company ?? ""} onChange={onFieldChange("company")} aria-label="Empresa" />
             <Input placeholder="Segmento (ex: tecnologia)" value={client.industry ?? ""} onChange={onFieldChange("industry")} aria-label="Segmento" />
             <Input placeholder="Orçamento (ex: até R$ 5.000)" value={client.budget ?? ""} onChange={onFieldChange("budget")} aria-label="Orçamento" />
-            <Input className="sm:col-span-2" placeholder="Preferências separadas por vírgula" value={(client.preferences ?? []).join(", ")} onChange={onFieldChange("preferences")} aria-label="Preferências" />
+            <Input className="sm:col-span-2" placeholder="Preferências separadas por vírgula" value={(client.preferences ?? []).join(",")} onChange={onFieldChange("preferences")} aria-label="Preferências" />
           </div>
         </FormSection>
       </CardContent>
@@ -244,7 +244,8 @@ function initialClientProfile(initialClient: Partial<ClientProfile> = {}): Clien
 
 function normalizeClientField(field: keyof ClientProfile, value: string) {
   if (field !== "preferences") return value;
-  return value.split(",").map(item => item.trim()).filter(Boolean);
+  // Sem aparar aqui: o campo é controlado e perderia a vírgula e o espaço recém-digitados.
+  return value.split(",");
 }
 
 function canGenerateRecommendations(client: ClientProfile, productCount: number, isLoading: boolean) {
@@ -297,7 +298,8 @@ export function AIRecommendationsPanel({
 
   const handleGenerate = useCallback(() => {
     if (!client.name.trim() || products.length === 0) return;
-    fetchRecommendations(client, products);
+    const preferences = (client.preferences ?? []).map(item => item.trim()).filter(Boolean);
+    fetchRecommendations({ ...client, preferences }, products);
   }, [client, products, fetchRecommendations]);
 
   const canGenerate = canGenerateRecommendations(client, products.length, isLoading);
