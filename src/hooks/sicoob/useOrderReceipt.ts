@@ -39,6 +39,9 @@ function successMessage(lines: ReceiptPayloadLine[]): string {
 function useReceiptSender(orderId: string) {
   const uploaded = useRef<{ file: File; documentId: string } | null>(null);
   const attempt = useRef<{ signature: string; key: string } | null>(null);
+  // Todas as chaves ainda sem resposta: corrigir o formulário gera chave nova,
+  // mas o envio anterior pode ter sido gravado.
+  const sentKeys = useRef(new Set<string>());
 
   return {
     async send(input: ReceiptInput) {
@@ -55,6 +58,7 @@ function useReceiptSender(orderId: string) {
       if (attempt.current?.signature !== signature) {
         attempt.current = { signature, key: crypto.randomUUID() };
       }
+      sentKeys.current.add(attempt.current.key);
       return sicoobOrderReceiptService.record({
         orderId,
         idempotencyKey: attempt.current.key,
@@ -63,10 +67,11 @@ function useReceiptSender(orderId: string) {
         notes: input.notes,
       });
     },
-    pendingKey: () => attempt.current?.key,
+    wasSent: (key: string) => sentKeys.current.has(key),
     reset() {
       uploaded.current = null;
       attempt.current = null;
+      sentKeys.current.clear();
     },
   };
 }
@@ -98,9 +103,8 @@ export function useRecordOrderReceipt(
   // Gravou mas a resposta se perdeu: a releitura traz a chave do envio. Sem
   // limpar o formulário, um novo clique poderia registrar o restante em dobro.
   useEffect(() => {
-    const key = sender.pendingKey();
-    if (mutation.isPending || !key) return;
-    if (!receipts.some((receipt) => receipt.idempotency_key === key)) return;
+    if (mutation.isPending) return;
+    if (!receipts.some((receipt) => sender.wasSent(receipt.idempotency_key))) return;
     sender.reset();
     onRecovered();
     toast.success('A conferência foi registrada, apesar da falha na resposta.');

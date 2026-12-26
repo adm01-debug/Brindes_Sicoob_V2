@@ -180,4 +180,63 @@ describe('OrderReceiptCard', () => {
     await waitFor(() => expect(screen.getByLabelText(/Recebidas/)).toHaveValue(null));
     expect(mocks.record).toHaveBeenCalledTimes(1);
   });
+
+  const savedReceipt = (key: string, received: number) => ({
+    id: 'receipt-1',
+    idempotency_key: key,
+    notes: null,
+    received_at: '2026-12-26T12:00:00Z',
+    received_by_name: 'Gerente',
+    proof_url: null,
+    lines: [
+      {
+        order_item_id: 'i1',
+        received_quantity: received,
+        damaged_quantity: 0,
+        missing_quantity: 0,
+      },
+    ],
+  });
+
+  it('reconhece o envio gravado mesmo depois de o formulário ter sido corrigido', async () => {
+    mocks.record.mockRejectedValueOnce(new Error('resposta perdida'));
+    renderCard();
+    await fillAndSubmit('4');
+    await waitFor(() => expect(mocks.record).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(submitButton()).toBeEnabled());
+
+    const firstKey = mocks.record.mock.calls[0][0].idempotencyKey;
+    mocks.load.mockResolvedValue({ ...data, receipts: [savedReceipt(firstKey, 4)] });
+    mocks.record.mockRejectedValueOnce(new Error('Comprovante já utilizado.'));
+    type(/Recebidas/, '5');
+    fireEvent.click(submitButton());
+
+    await waitFor(() => expect(screen.getByLabelText(/Recebidas/)).toHaveValue(null));
+    expect(mocks.record).toHaveBeenCalledTimes(2);
+  });
+
+  it('deixa apagar o digitado em item que outra conferência zerou', async () => {
+    const two = {
+      ...data,
+      items: [...data.items, { id: 'i2', product_name: 'Copo', quantity: 3 }],
+    };
+    mocks.load.mockResolvedValueOnce(two);
+    mocks.load.mockResolvedValue({ ...two, receipts: [savedReceipt('outra-chave', 10)] });
+    mocks.record.mockRejectedValueOnce(new Error('a soma passa do pedido'));
+    renderCard();
+    await screen.findByText('Copo');
+    type(/Recebidas de Caneta/, '10');
+    fireEvent.change(screen.getByLabelText(/Comprovante \(/), { target: { files: [proof] } });
+    fireEvent.click(submitButton());
+    expect(await screen.findByText('Conferências registradas')).toBeInTheDocument();
+    await waitFor(() => expect(submitButton()).toBeEnabled());
+
+    type(/Recebidas de Caneta/, '');
+    type(/Recebidas de Copo/, '3');
+    fireEvent.click(submitButton());
+    await waitFor(() => expect(mocks.record).toHaveBeenCalledTimes(2));
+    expect(mocks.record.mock.calls[1][0].lines).toEqual([
+      { order_item_id: 'i2', received: 3, damaged: 0, missing: 0 },
+    ]);
+  });
 });

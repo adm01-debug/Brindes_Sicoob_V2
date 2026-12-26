@@ -28,6 +28,10 @@ const FIELDS: ReadonlyArray<{ key: keyof ReceiptDraftLine; label: string }> = [
   { key: 'missing', label: 'Faltantes' },
 ];
 
+// Outra conferência pode zerar o saldo com o campo já digitado: ele segue visível
+// para ser apagado, senão o envio dos demais itens fica travado.
+const hasTyped = (draft: ReceiptDraftLine) => Object.values(draft).some(Boolean);
+
 function ItemRow({
   item,
   receipts,
@@ -54,7 +58,7 @@ function ItemRow({
           {totals.missing} faltante(s) · {totals.pending} a conferir
         </p>
       </div>
-      {editable && totals.pending > 0 && (
+      {editable && (totals.pending > 0 || hasTyped(draft)) && (
         <div className="grid grid-cols-3 gap-2 sm:max-w-md">
           {FIELDS.map(({ key, label }) => (
             <div key={key} className="space-y-1">
