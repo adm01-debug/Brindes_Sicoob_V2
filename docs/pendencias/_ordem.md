@@ -37,7 +37,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 31 | DB-01 | P1 | RESOLVIDO | Passivo de 491 divergências de ledger (repositório × banco) |
 | 32 | DB-19 | P3 | RESOLVIDO | DB-19 — teto de cooperativa, saldo no carrinho e tela de conciliação de verba entregues |
 | 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
-| 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
+| 34 | DB-40 | P2 | RESOLVIDO | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | RESOLVIDO | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
 | 36 | DOC-02 | P1 | PRONTO | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
@@ -45,7 +45,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
 | 40 | DOC-27 | P1 | RESOLVIDA | dispatch-notification-queue com canais app/email/whatsapp, cron notification-queue-dispatch e fuso America/Sao_Paulo (notification-channels.ts:33) |
 | 41 | DOC-28 | P2 | RESOLVIDO | E-mail transacional (status de pedido, orçamento enviado/aprovado) |
-| 42 | DOC-29 | P2 | PARCIAL | Funções de rotina declaradas como "pg_cron" sem agendamento |
+| 42 | DOC-29 | P2 | RESOLVIDO | Funções de rotina declaradas como "pg_cron" sem agendamento |
 | 43 | DOC-32 | P1 | BLOQUEADA_EXTERNA | Sentry: DSN em produção e regras de alerta |
 | 44 | DOC-36 | P1 | BLOQUEADA_EXTERNA | Checklist de Go-Live sem nenhum item cumprido ou evidenciado |
 | 45 | DOC-38 | P1 | BLOQUEADA_EXTERNA | Proteção da branch `main` |
@@ -59,7 +59,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 53 | EDG-20 | P2 | RESOLVIDO | E-mail transacional |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
 | 55 | EDG-32 | P1 | PARCIAL | `verify-email` confirma e-mail de qualquer conta pelo UUID |
-| 56 | EDG-41 | P2 | PARCIAL | 13 rotinas "de cron" sem agendamento |
+| 56 | EDG-41 | P2 | RESOLVIDO | 13 rotinas "de cron" sem agendamento |
 | 57 | FE-002 | P1 | PRONTO | "Monte seu Kit" leva a rota inexistente `/kit-builder` |
 | 58 | FE-003 | P1 | PRONTO | Links para `/catalogo` (rota inexistente) |
 | 59 | FE-005 | P1 | PRONTO | `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrad |
