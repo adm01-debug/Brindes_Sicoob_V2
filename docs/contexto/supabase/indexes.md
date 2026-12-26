@@ -289,6 +289,9 @@ Uso e tamanho em `stats.md`.
 | public.crm_deals | crm_deals_quote_id_key | btree | quote_id | sim | sim |  |
 | public.crm_deals | idx_crm_deals_created_at | btree | created_at | não | sim |  |
 | public.crm_deals | idx_crm_deals_seller_user | btree | seller_user_id | não | sim | `(seller_user_id IS NOT NULL)` |
+| public.cron_dispatch_runs | cron_dispatch_runs_pkey | btree | id | sim | sim |  |
+| public.cron_dispatch_runs | idx_cron_dispatch_runs_queued_request | btree | request_id, requested_at | não | sim | `(state = 'queued'::text)` |
+| public.cron_dispatch_runs | idx_cron_dispatch_runs_state | btree | state, requested_at | não | sim |  |
 | public.custom_kits | custom_kits_pkey | btree | id | sim | sim |  |
 | public.custom_kits | idx_custom_kits_one_pinned_per_user | btree | user_id | sim | sim | `is_pinned` |
 | public.custom_kits | idx_custom_kits_tag | btree | tag | não | sim |  |
@@ -411,6 +414,10 @@ Uso e tamanho em `stats.md`.
 | public.limit_increase_requests | idx_fk_limit_increase_requests_pa_id_fkey | btree | pa_id | não | sim |  |
 | public.limit_increase_requests | idx_fk_limit_increase_requests_requested_by_fkey | btree | requested_by | não | sim |  |
 | public.limit_increase_requests | limit_increase_requests_pkey | btree | id | sim | sim |  |
+| public.local_products | idx_local_products_created_at | btree | created_at | não | sim |  |
+| public.local_products | idx_local_products_name_ativos | btree | name | não | sim | `is_active` |
+| public.local_products | local_products_pkey | btree | id | sim | sim |  |
+| public.local_products | local_products_sku_key | btree | sku | sim | sim |  |
 | public.login_attempts | idx_login_attempts_email_created | btree | email, created_at | não | sim |  |
 | public.login_attempts | login_attempts_pkey | btree | id | sim | sim |  |
 | public.magic_up_brand_kits | idx_magic_up_brand_kits_user_client | btree | user_id, client_id | não | sim |  |

@@ -16,6 +16,7 @@
 | supabase_realtime | public.discount_approval_requests | full |
 | supabase_realtime | public.kit_comments | full |
 | supabase_realtime | public.login_attempts | default |
+| supabase_realtime | public.mcp_api_keys | default |
 | supabase_realtime | public.notifications | default |
 | supabase_realtime | public.orders | full |
 | supabase_realtime | public.product_views | default |

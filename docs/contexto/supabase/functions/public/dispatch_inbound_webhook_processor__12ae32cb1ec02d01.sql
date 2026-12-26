@@ -39,6 +39,9 @@ BEGIN
     timeout_milliseconds := 40000
   ) INTO v_request_id;
 
+  INSERT INTO public.cron_dispatch_runs (dispatcher, target, request_id)
+  VALUES ('dispatch_inbound_webhook_processor', 'inbound-webhook-processor', v_request_id);
+
   RETURN v_request_id;
 END;
 $function$

@@ -34,6 +34,9 @@ BEGIN
     timeout_milliseconds := 60000
   ) INTO v_request_id;
 
+  INSERT INTO public.cron_dispatch_runs (dispatcher, target, request_id)
+  VALUES ('dispatch_error_monitor', 'error-monitor', v_request_id);
+
   RETURN v_request_id;
 END
 $function$

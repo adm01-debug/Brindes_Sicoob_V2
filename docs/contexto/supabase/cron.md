@@ -45,3 +45,7 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 85 | quote-approval-evidence-key-rotation | `15 5 * * *` | sim | postgres | postgres | `SELECT public.checar_rotacao_chave_evidencia();` |
 | 86 | sicoob-rls-denial-health | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.check_rls_denials();` |
 | 87 | sicoob-cron-job-health | `7 * * * *` | sim | postgres | postgres | `SELECT public.check_cron_jobs_failing();` |
+| 88 | snapshot-hardening-daily | `5 4 * * *` | sim | postgres | postgres | ` SELECT public.snapshot_hardening_status(); ` |
+| 89 | hardening-regression-check-daily | `15 4 * * *` | sim | postgres | postgres | ` SELECT public.notify_hardening_regression(); ` |
+| 90 | auto-block-extreme-offenders | `*/15 * * * *` | sim | postgres | postgres | ` SELECT public.auto_block_extreme_offenders(); ` |
+| 91 | sicoob-cron-dispatch-collect | `3-57/6 * * * *` | sim | postgres | postgres | `SELECT public.collect_cron_dispatch_results();` |

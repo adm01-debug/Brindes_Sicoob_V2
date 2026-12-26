@@ -9574,7 +9574,7 @@
         "type": "integer"
       },
       {
-        "comment": null,
+        "comment": "Teto da cooperativa na competencia. Zero e valido, desde que limite_alcada seja 0 ou NULL (check_limite_alcada_within_budget segue em vigor). O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK.",
         "default": "0",
         "generated": null,
         "identity": null,
@@ -10598,6 +10598,123 @@
         "position": 19,
         "schema": "public",
         "table": "crm_deals",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dispatcher",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "target",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": "'queued'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "state",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status_code",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_message",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "clock_timestamp()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "requested_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_at",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
         "type": "timestamp with time zone"
       },
       {
@@ -16370,6 +16487,318 @@
         "position": 11,
         "schema": "public",
         "table": "limit_increase_requests",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "local_products",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sku",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sale_price",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "local_products",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cost_price",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "local_products",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "supplier_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "supplier_name",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "category_id",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "category_name",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "description",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "brand",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "model",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "weight_grams",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "local_products",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colors",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "materials",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "images",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "primary_image_url",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "local_products",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "stock_quantity",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "local_products",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "min_quantity",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "local_products",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_active",
+        "nullable": false,
+        "position": 20,
+        "schema": "public",
+        "table": "local_products",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "price_updated_at",
+        "nullable": false,
+        "position": 21,
+        "schema": "public",
+        "table": "local_products",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "local_products",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 23,
+        "schema": "public",
+        "table": "local_products",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 24,
+        "schema": "public",
+        "table": "local_products",
         "type": "timestamp with time zone"
       },
       {
@@ -23575,7 +24004,7 @@
         "type": "integer"
       },
       {
-        "comment": null,
+        "comment": "Verba do PA na competencia. Zero e valido (PA sem verba no mes), desde que limite_alcada seja 0 ou NULL: check_limite_alcada_within_budget (limite_alcada <= verba_total) continua valendo e e proposital. O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto.",
         "default": "0",
         "generated": null,
         "identity": null,
@@ -43779,80 +44208,12 @@
       },
       {
         "columns": [
-          "ano"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (ano >= 2000 AND ano <= 2100)",
-        "name": "check_ano_range",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "cooperativa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "limite_alcada"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (limite_alcada >= 0::numeric)",
-        "name": "check_limite_alcada_non_negative",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "cooperativa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
           "limite_alcada",
           "verba_total"
         ],
         "deferrable": false,
         "definition": "CHECK (limite_alcada <= verba_total)",
         "name": "check_limite_alcada_within_budget",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "cooperativa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "mes"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (mes >= 1 AND mes <= 12)",
-        "name": "check_mes_range",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "cooperativa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "verba_total"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (verba_total > 0::numeric)",
-        "name": "check_verba_total_positive",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -44542,6 +44903,40 @@
         "ref_table": null,
         "schema": "public",
         "table": "crm_deals",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "cron_dispatch_runs_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "state"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (state = ANY (ARRAY['queued'::text, 'succeeded'::text, 'failed'::text, 'timed_out'::text]))",
+        "name": "cron_dispatch_runs_state_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cron_dispatch_runs",
         "type": "CHECK",
         "validated": true
       },
@@ -46060,6 +46455,159 @@
         "schema": "public",
         "table": "limit_increase_requests",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cost_price"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (cost_price IS NULL OR cost_price >= 0::numeric)",
+        "name": "local_products_cost_price_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "min_quantity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (min_quantity >= 1)",
+        "name": "local_products_min_quantity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(name)) >= 1 AND length(btrim(name)) <= 300)",
+        "name": "local_products_name_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "local_products_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sale_price"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (sale_price >= 0::numeric)",
+        "name": "local_products_sale_price_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sku"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(sku)) >= 1 AND length(btrim(sku)) <= 50)",
+        "name": "local_products_sku_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "sku"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (sku)",
+        "name": "local_products_sku_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "stock_quantity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (stock_quantity >= 0)",
+        "name": "local_products_stock_quantity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "weight_grams"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (weight_grams IS NULL OR weight_grams >= 0::numeric)",
+        "name": "local_products_weight_grams_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "local_products",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -49083,131 +49631,12 @@
       },
       {
         "columns": [
-          "ano"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (ano >= 2000 AND ano <= 2100)",
-        "name": "check_ano_range",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "limite_alcada"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (limite_alcada >= 0::numeric)",
-        "name": "check_limite_alcada_non_negative",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
           "limite_alcada",
           "verba_total"
         ],
         "deferrable": false,
         "definition": "CHECK (limite_alcada <= verba_total)",
         "name": "check_limite_alcada_within_budget",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "mes"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (mes >= 1 AND mes <= 12)",
-        "name": "check_mes_range",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "limite_alcada"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (limite_alcada >= 0::numeric)",
-        "name": "check_positive_limite_alcada",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "verba_consumida"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (verba_consumida >= 0::numeric)",
-        "name": "check_positive_verba_consumida",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "verba_total"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (verba_total >= 0::numeric)",
-        "name": "check_positive_verba_total",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "verba_total"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (verba_total > 0::numeric)",
-        "name": "check_verba_total_positive",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -49380,23 +49809,6 @@
         "schema": "public",
         "table": "pa_budgets",
         "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "verba_consumida"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (verba_consumida >= 0::numeric)",
-        "name": "pa_budgets_verba_consumida_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "pa_budgets",
-        "type": "CHECK",
         "validated": true
       },
       {
@@ -58582,6 +58994,42 @@
           "jobname": "sicoob-cron-job-health",
           "schedule": "7 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": " SELECT public.snapshot_hardening_status(); ",
+          "database": "postgres",
+          "jobid": 88,
+          "jobname": "snapshot-hardening-daily",
+          "schedule": "5 4 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": " SELECT public.notify_hardening_regression(); ",
+          "database": "postgres",
+          "jobid": 89,
+          "jobname": "hardening-regression-check-daily",
+          "schedule": "15 4 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": " SELECT public.auto_block_extreme_offenders(); ",
+          "database": "postgres",
+          "jobid": 90,
+          "jobname": "auto-block-extreme-offenders",
+          "schedule": "*/15 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.collect_cron_dispatch_results();",
+          "database": "postgres",
+          "jobid": 91,
+          "jobname": "sicoob-cron-dispatch-collect",
+          "schedule": "3-57/6 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -60326,7 +60774,9 @@
             }
           ],
           "code_total_files": 3,
-          "cron": [],
+          "cron": [
+            "90:auto-block-extreme-offenders"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -61175,6 +61625,47 @@
         "name": "capture_sicoob_order_approval_policy",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_quote_id uuid, p_quote_item_id uuid, p_current_spec jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/qa/simular-recompra-arte-aprovada.py",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.reorder_sicoob_quote_as_quote_with_art"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "SIC-080: copia a arte aprovada da origem da recompra para o item novo, somente se a especificação não mudou.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d877553f66ded4de",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "carry_reorder_approved_art",
+        "owner": "postgres",
+        "returns": "uuid",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -62615,6 +63106,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "91:sicoob-cron-dispatch-collect"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Materializa em cron_dispatch_runs o resultado HTTP dos disparos de cron feitos por pg_net e abre incidente em workspace_notifications quando as 3 ultimas chamadas de um destino falham.",
+        "config": [
+          "search_path=pg_catalog, public, net"
+        ],
+        "definition": null,
+        "definition_sha": "fe42d6c74232d8f3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "collect_cron_dispatch_results",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql",
               "hits": 2
             }
@@ -63876,7 +64404,7 @@
           "search_path=pg_catalog, public, vault, net"
         ],
         "definition": null,
-        "definition_sha": "78f426eab93b045b",
+        "definition_sha": "15588470d84f41a6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -63913,7 +64441,7 @@
           "search_path=pg_catalog, public, vault, net"
         ],
         "definition": null,
-        "definition_sha": "d1342c424922e945",
+        "definition_sha": "fe993cbe8711d466",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70893,7 +71421,9 @@
             }
           ],
           "code_total_files": 7,
-          "cron": [],
+          "cron": [
+            "89:hardening-regression-check-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -73530,7 +74060,9 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.reorder_sicoob_quote_as_quote_with_art"
+          ],
           "triggers": [],
           "views": []
         },
@@ -73547,6 +74079,41 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "reorder_sicoob_quote_as_quote",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_quote_id uuid, p_items jsonb, p_idempotency_key text, p_actor_id uuid, p_request_hash text",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/qa/simular-recompra-arte-aprovada.py",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2984dd09904341c5",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "reorder_sicoob_quote_as_quote_with_art",
         "owner": "postgres",
         "returns": "uuid",
         "schema": "public",
@@ -75041,6 +75608,43 @@
         "returns": "boolean",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.local_products.trg_local_products_updated_at"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "f55fdaffb94ae638",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "set_local_products_updated_at",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -76967,7 +77571,9 @@
             }
           ],
           "code_total_files": 4,
-          "cron": [],
+          "cron": [
+            "88:snapshot-hardening-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -83413,6 +84019,50 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX cron_dispatch_runs_pkey ON public.cron_dispatch_runs USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "cron_dispatch_runs_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "cron_dispatch_runs"
+      },
+      {
+        "columns": [
+          "request_id",
+          "requested_at"
+        ],
+        "definition": "CREATE INDEX idx_cron_dispatch_runs_queued_request ON public.cron_dispatch_runs USING btree (request_id, requested_at DESC) WHERE (state = 'queued'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_cron_dispatch_runs_queued_request",
+        "predicate": "(state = 'queued'::text)",
+        "schema": "public",
+        "table": "cron_dispatch_runs"
+      },
+      {
+        "columns": [
+          "state",
+          "requested_at"
+        ],
+        "definition": "CREATE INDEX idx_cron_dispatch_runs_state ON public.cron_dispatch_runs USING btree (state, requested_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_cron_dispatch_runs_state",
+        "predicate": null,
+        "schema": "public",
+        "table": "cron_dispatch_runs"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX custom_kits_pkey ON public.custom_kits USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -85148,6 +85798,62 @@
         "predicate": null,
         "schema": "public",
         "table": "limit_increase_requests"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_local_products_created_at ON public.local_products USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_local_products_created_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "local_products"
+      },
+      {
+        "columns": [
+          "name"
+        ],
+        "definition": "CREATE INDEX idx_local_products_name_ativos ON public.local_products USING btree (name) WHERE is_active",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_local_products_name_ativos",
+        "predicate": "is_active",
+        "schema": "public",
+        "table": "local_products"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX local_products_pkey ON public.local_products USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "local_products_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "local_products"
+      },
+      {
+        "columns": [
+          "sku"
+        ],
+        "definition": "CREATE UNIQUE INDEX local_products_sku_key ON public.local_products USING btree (sku)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "local_products_sku_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "local_products"
       },
       {
         "columns": [
@@ -93938,6 +94644,12 @@
       {
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
+        "object": "public.mcp_api_keys",
+        "severity": "INFO"
+      },
+      {
+        "code": "realtime_replica_identity",
+        "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
         "object": "public.notifications",
         "severity": "INFO"
       },
@@ -95800,6 +96512,48 @@
         "statements": 1,
         "statements_sha": "8881bd6a4d88865a",
         "version": "20261222040000"
+      },
+      {
+        "name": "var102_crons_watchers_e_filas_rede_seguranca",
+        "statements": 1,
+        "statements_sha": "f5df98d166a3c17e",
+        "version": "20261223100000"
+      },
+      {
+        "name": "db32_crons_hardening_em_producao",
+        "statements": 1,
+        "statements_sha": "aad6430345e6706d",
+        "version": "20261223110000"
+      },
+      {
+        "name": "var162_realtime_chaves_mcp",
+        "statements": 1,
+        "statements_sha": "740771694ec56c7c",
+        "version": "20261223120000"
+      },
+      {
+        "name": "sic080_recompra_herda_arte_aprovada",
+        "statements": 1,
+        "statements_sha": "445c1a4de148e9e8",
+        "version": "20261223235500"
+      },
+      {
+        "name": "verba_total_uma_regra_por_coluna",
+        "statements": 1,
+        "statements_sha": "6bd5081d87dc9251",
+        "version": "20261223235600"
+      },
+      {
+        "name": "monitor_de_disparos_cron_pg_net",
+        "statements": 1,
+        "statements_sha": "6f24ad6d937ce226",
+        "version": "20261223235700"
+      },
+      {
+        "name": "cria_tabela_local_products",
+        "statements": 1,
+        "statements_sha": "35176ed5210e8c8b",
+        "version": "20261224190000"
       }
     ],
     "policies": [
@@ -97679,6 +98433,18 @@
         "with_check": "can_manage_connections(( SELECT auth.uid() AS uid))"
       },
       {
+        "cmd": "ALL",
+        "name": "deny_non_service_role",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "cron_dispatch_runs",
+        "using": "false",
+        "with_check": null
+      },
+      {
         "cmd": "UPDATE",
         "name": "sicoob_merged_539e08070cdd273f_update",
         "permissive": "PERMISSIVE",
@@ -98631,6 +99397,54 @@
         "table": "limit_increase_requests",
         "using": "(is_admin(( SELECT auth.uid() AS uid)) OR ((pa_id = current_user_pa_id()) AND (has_role(( SELECT auth.uid() AS uid), 'gerente_pa'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'comprador_pac'::app_role))) OR ((has_role(( SELECT auth.uid() AS uid), 'gestor_compras'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'comprador_singular'::app_role)) AND (EXISTS ( SELECT 1\n   FROM postos_atendimento service_point\n  WHERE ((service_point.id = limit_increase_requests.pa_id) AND (service_point.is_active IS TRUE) AND (service_point.cooperativa_id = current_user_cooperativa_id()))))))",
         "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "local_products_delete_supervisor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "local_products",
+        "using": "is_supervisor_or_above(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "local_products_insert_supervisor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "local_products",
+        "using": null,
+        "with_check": "(is_supervisor_or_above(( SELECT auth.uid() AS uid)) AND (created_by = ( SELECT auth.uid() AS uid)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "local_products_select_supervisor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "local_products",
+        "using": "is_supervisor_or_above(( SELECT auth.uid() AS uid))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "local_products_update_supervisor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "local_products",
+        "using": "is_supervisor_or_above(( SELECT auth.uid() AS uid))",
+        "with_check": "is_supervisor_or_above(( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "SELECT",
@@ -104942,6 +105756,11 @@
         {
           "publication": "supabase_realtime",
           "schema": "public",
+          "table": "mcp_api_keys"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
           "table": "notifications"
         },
         {
@@ -106373,6 +107192,21 @@
         "schema": "public"
       },
       {
+        "comment": "Uma linha por disparo HTTP assincrono feito por cron via pg_net. O resultado e materializado por collect_cron_dispatch_results(), porque net.http_post devolve request_id e nao status HTTP.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "cron_dispatch_runs",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -106918,6 +107752,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "limit_increase_requests",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "local_products",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -110215,6 +111064,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "kit_variants",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_local_products_updated_at BEFORE UPDATE ON local_products FOR EACH ROW EXECUTE FUNCTION set_local_products_updated_at()",
+        "events": "UPDATE",
+        "function": "public.set_local_products_updated_at",
+        "level": "ROW",
+        "name": "trg_local_products_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "local_products",
         "timing": "BEFORE"
       },
       {

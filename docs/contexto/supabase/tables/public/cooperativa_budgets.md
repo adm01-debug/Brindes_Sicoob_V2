@@ -20,7 +20,7 @@
 | 2 | `cooperativa_id` | `uuid` | não |  |  |  |
 | 3 | `ano` | `integer` | não |  |  |  |
 | 4 | `mes` | `integer` | não |  |  |  |
-| 5 | `verba_total` | `numeric(14,2)` | não | `0` |  |  |
+| 5 | `verba_total` | `numeric(14,2)` | não | `0` |  | Teto da cooperativa na competencia. Zero e valido, desde que limite_alcada seja 0 ou NULL (check_limite_alcada_within_budget segue em vigor). O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK. |
 | 6 | `limite_alcada` | `numeric(14,2)` | sim |  |  |  |
 | 7 | `observacoes` | `text` | sim |  |  |  |
 | 8 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
@@ -31,11 +31,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| check_ano_range | CHECK | `CHECK (ano >= 2000 AND ano <= 2100)` |  |  | sim |
-| check_limite_alcada_non_negative | CHECK | `CHECK (limite_alcada >= 0::numeric)` |  |  | sim |
 | check_limite_alcada_within_budget | CHECK | `CHECK (limite_alcada <= verba_total)` |  |  | sim |
-| check_mes_range | CHECK | `CHECK (mes >= 1 AND mes <= 12)` |  |  | sim |
-| check_verba_total_positive | CHECK | `CHECK (verba_total > 0::numeric)` |  |  | sim |
 | cooperativa_budgets_ano_check | CHECK | `CHECK (ano >= 2024 AND ano <= 2100)` |  |  | sim |
 | cooperativa_budgets_cooperativa_id_ano_mes_key | UNIQUE | `UNIQUE (cooperativa_id, ano, mes)` |  |  | sim |
 | cooperativa_budgets_cooperativa_id_fkey | FOREIGN KEY | `FOREIGN KEY (cooperativa_id) REFERENCES cooperativas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |

@@ -21,7 +21,7 @@
 | 2 | `pa_id` | `uuid` | não |  |  |  |
 | 3 | `ano` | `integer` | não |  |  |  |
 | 4 | `mes` | `integer` | não |  |  |  |
-| 5 | `verba_total` | `numeric(14,2)` | não | `0` |  |  |
+| 5 | `verba_total` | `numeric(14,2)` | não | `0` |  | Verba do PA na competencia. Zero e valido (PA sem verba no mes), desde que limite_alcada seja 0 ou NULL: check_limite_alcada_within_budget (limite_alcada <= verba_total) continua valendo e e proposital. O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto. |
 | 6 | `verba_consumida` | `numeric(14,2)` | não | `0` |  |  |
 | 7 | `limite_alcada` | `numeric(14,2)` | sim |  |  |  |
 | 8 | `observacoes` | `text` | sim |  |  |  |
@@ -39,14 +39,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| check_ano_range | CHECK | `CHECK (ano >= 2000 AND ano <= 2100)` |  |  | sim |
-| check_limite_alcada_non_negative | CHECK | `CHECK (limite_alcada >= 0::numeric)` |  |  | sim |
 | check_limite_alcada_within_budget | CHECK | `CHECK (limite_alcada <= verba_total)` |  |  | sim |
-| check_mes_range | CHECK | `CHECK (mes >= 1 AND mes <= 12)` |  |  | sim |
-| check_positive_limite_alcada | CHECK | `CHECK (limite_alcada >= 0::numeric)` |  |  | sim |
-| check_positive_verba_consumida | CHECK | `CHECK (verba_consumida >= 0::numeric)` |  |  | sim |
-| check_positive_verba_total | CHECK | `CHECK (verba_total >= 0::numeric)` |  |  | sim |
-| check_verba_total_positive | CHECK | `CHECK (verba_total > 0::numeric)` |  |  | sim |
 | pa_budgets_ano_check | CHECK | `CHECK (ano >= 2024 AND ano <= 2100)` |  |  | sim |
 | pa_budgets_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | pa_budgets_estados_nao_negativos | CHECK | `CHECK (verba_planejada >= 0::numeric AND verba_reservada >= 0::numeric AND verba_comprometida >= 0::numeric AND verba_consumida >= 0::numeric)` |  |  | sim |
@@ -56,7 +49,6 @@
 | pa_budgets_pa_id_ano_mes_key | UNIQUE | `UNIQUE (pa_id, ano, mes)` |  |  | sim |
 | pa_budgets_pa_id_fkey | FOREIGN KEY | `FOREIGN KEY (pa_id) REFERENCES postos_atendimento(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | pa_budgets_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| pa_budgets_verba_consumida_check | CHECK | `CHECK (verba_consumida >= 0::numeric)` |  |  | sim |
 | pa_budgets_verba_total_check | CHECK | `CHECK (verba_total >= 0::numeric)` |  |  | sim |
 
 

@@ -68,6 +68,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.coupon_redemptions](tables/public/coupon_redemptions.md) | table | sim | 2 | 10 | não |  |
 | [public.coupons](tables/public/coupons.md) | table | sim | 1 | 13 | não |  |
 | [public.crm_deals](tables/public/crm_deals.md) | table | sim | 4 | 19 | não | CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM). |
+| [public.cron_dispatch_runs](tables/public/cron_dispatch_runs.md) | table | sim | 1 | 9 | não | Uma linha por disparo HTTP assincrono feito por cron via pg_net. O resultado e materializado por collect_cron_dispatch_results(), porque net.http_post devolve request_id e nao status HTTP. |
 | [public.custom_kits](tables/public/custom_kits.md) | table | sim | 4 | 23 | sim |  |
 | [public.device_login_notifications](tables/public/device_login_notifications.md) | table | sim | 1 | 9 | sim |  |
 | [public.discount_approval_requests](tables/public/discount_approval_requests.md) | table | sim | 1 | 15 | sim |  |
@@ -105,6 +106,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.kit_templates](tables/public/kit_templates.md) | table | sim | 4 | 18 | não |  |
 | [public.kit_variants](tables/public/kit_variants.md) | table | sim | 4 | 11 | não |  |
 | [public.limit_increase_requests](tables/public/limit_increase_requests.md) | table | sim | 4 | 11 | não |  |
+| [public.local_products](tables/public/local_products.md) | table | sim | 4 | 24 | não | Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura. |
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 3 | 8 | sim |  |
 | [public.magic_up_brand_kits](tables/public/magic_up_brand_kits.md) | table | sim | 4 | 15 | não |  |
 | [public.magic_up_campaigns](tables/public/magic_up_campaigns.md) | table | sim | 4 | 15 | não |  |
@@ -114,7 +116,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.magic_up_reactions](tables/public/magic_up_reactions.md) | table | sim | 4 | 7 | não |  |
 | [public.manager_notification_config](tables/public/manager_notification_config.md) | table | sim | 1 | 6 | não |  |
 | [public.mcp_access_violations](tables/public/mcp_access_violations.md) | table | sim | 1 | 11 | não |  |
-| [public.mcp_api_keys](tables/public/mcp_api_keys.md) | table | sim | 4 | 13 | não |  |
+| [public.mcp_api_keys](tables/public/mcp_api_keys.md) | table | sim | 4 | 13 | sim |  |
 | [public.mcp_full_grantors](tables/public/mcp_full_grantors.md) | table | sim | 4 | 4 | não |  |
 | [public.mcp_key_auto_revocations](tables/public/mcp_key_auto_revocations.md) | table | sim | 1 | 7 | não |  |
 | [public.mockup_drafts](tables/public/mockup_drafts.md) | table | sim | 1 | 13 | não |  |
