@@ -12,6 +12,8 @@ import type { KitItem } from '@/lib/kit-builder';
 interface Props {
   items: KitItem[];
   kitQuantity: number;
+  /** PLA-T065: dias de folga somados à reposição. Padrão 3. */
+  bufferDays?: number;
 }
 
 function formatDate(iso: string | null) {
@@ -80,14 +82,24 @@ function ForecastRiskCard({ data }: { data: NonNullable<ReturnType<typeof useKit
             </li>
           ))}
         </ul>
+        {data.incertezas.length > 0 && (
+          <ul className="space-y-1 rounded border border-warning/40 bg-warning/5 px-2 py-1.5">
+            <li className="text-[11px] font-medium text-warning flex items-center gap-1">
+              <AlertTriangle className="h-3 w-3" /> O que essa data ainda não garante
+            </li>
+            {data.incertezas.map((texto) => (
+              <li key={texto} className="text-[11px] text-muted-foreground">{texto}</li>
+            ))}
+          </ul>
+        )}
         <p className="text-[11px] text-muted-foreground">A data é uma estimativa operacional baseada em estoque e reposições cadastradas; confirme-a com o fornecedor antes do fechamento.</p>
       </CardContent>
     </Card>
   );
 }
 
-export function KitStockForecastCard({ items, kitQuantity }: Props) {
-  const { data, isLoading, isError, refetch } = useKitStockForecast(items, kitQuantity);
+export function KitStockForecastCard({ items, kitQuantity, bufferDays }: Props) {
+  const { data, isLoading, isError, refetch } = useKitStockForecast(items, kitQuantity, { bufferDays });
   if (isLoading) return null;
   if (isError || !data) return <ForecastLookupError onRetry={() => { void refetch(); }} />;
   if (data.ready) return <StockReadyCard />;

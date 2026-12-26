@@ -19,6 +19,18 @@ export interface KitStockForecast {
   }>;
   ready: boolean;
   hasCompleteReplenishmentForecast: boolean;
+  /** PLA-T065: o que ainda não dá para afirmar sobre a data. Vazio = data confiável. */
+  incertezas: string[];
+}
+
+/**
+ * PLA-T065: o buffer é política do negócio, não constante de código. O padrão
+ * continua 3 dias; quem chamar pode endurecer (peça importada) ou afrouxar.
+ */
+export interface KitStockForecastOptions {
+  bufferDays?: number;
+  /** Tolerância, em dias, para declarar a data "incerta" quando o item não tem reposição prevista. */
+  incertezaDias?: number;
 }
 
 export interface ForecastProduct { id: string; stock_quantity: number | null }
@@ -41,7 +53,13 @@ export function kitStockForecastQueryKey(items: KitItem[], kitQuantity: number):
   return ['kit-stock-forecast', itemSignature, String(kitQuantity)];
 }
 
-const BUFFER_DAYS = 3;
+const BUFFER_DAYS_PADRAO = 3;
+const INCERTEZA_DIAS_PADRAO = 7;
+
+function diasValidos(valor: number | undefined, padrao: number): number {
+  if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < 0) return padrao;
+  return Math.round(valor);
+}
 
 interface Requirement {
   itemId: string;
@@ -205,15 +223,28 @@ export function calculateKitStockForecast(
   kitQuantity: number,
   { products, variants, sources }: ForecastData,
   hoje: string = hojeIso(),
+  opcoes: KitStockForecastOptions = {},
 ): KitStockForecast {
+  const bufferDays = diasValidos(opcoes.bufferDays, BUFFER_DAYS_PADRAO);
+  const incertezaDias = diasValidos(opcoes.incertezaDias, INCERTEZA_DIAS_PADRAO);
   const itemsAtRisk: KitStockForecast['itemsAtRisk'] = [];
+  const incertezas: string[] = [];
   let latestCoverageDate: string | null = null;
   const indexes = createIndexes({ products, variants, sources });
   for (const requirement of buildRequirements(items, kitQuantity)) {
     const risk = calculateRisk(requirement, indexes, hoje);
     if (!risk) continue;
     itemsAtRisk.push(risk.item);
-    if (risk.coverageDate && (!latestCoverageDate || risk.coverageDate > latestCoverageDate)) {
+    if (!risk.coverageDate) {
+      incertezas.push(`${risk.item.itemName}: sem reposição prevista — a data final pode escorregar.`);
+      continue;
+    }
+    // Reposição que chega depois do prazo que o comprador já considera certo: a
+    // data existe, mas é frágil. Dizer isso é melhor do que entregar um número firme.
+    if (incertezaDias > 0 && risk.coverageDate > addDays(hoje, incertezaDias)) {
+      incertezas.push(`${risk.item.itemName}: reposição só chega em ${risk.coverageDate}, depois da folga de ${incertezaDias} dias.`);
+    }
+    if (!latestCoverageDate || risk.coverageDate > latestCoverageDate) {
       latestCoverageDate = risk.coverageDate;
     }
   }
@@ -221,22 +252,28 @@ export function calculateKitStockForecast(
   const hasCompleteReplenishmentForecast = itemsAtRisk.every((item) => item.coveredByForecast);
   return {
     idealClosingDate: hasCompleteReplenishmentForecast && latestCoverageDate
-      ? addDays(latestCoverageDate, BUFFER_DAYS)
+      ? addDays(latestCoverageDate, bufferDays)
       : null,
-    bufferDays: BUFFER_DAYS,
+    bufferDays,
     itemsAtRisk,
     ready: itemsAtRisk.length === 0,
     hasCompleteReplenishmentForecast,
+    incertezas,
   };
 }
 
-export function useKitStockForecast(items: KitItem[], kitQuantity: number) {
+export function useKitStockForecast(
+  items: KitItem[],
+  kitQuantity: number,
+  opcoes: KitStockForecastOptions = {},
+) {
   const productIds = [...new Set(items.map((item) => item.id).filter(Boolean))].sort();
+  const bufferDays = diasValidos(opcoes.bufferDays, BUFFER_DAYS_PADRAO);
   return useQuery({
-    queryKey: kitStockForecastQueryKey(items, kitQuantity),
+    queryKey: [...kitStockForecastQueryKey(items, kitQuantity), String(bufferDays), String(opcoes.incertezaDias ?? INCERTEZA_DIAS_PADRAO)],
     queryFn: async (): Promise<KitStockForecast> => {
       if (productIds.length === 0) {
-        return { idealClosingDate: null, bufferDays: BUFFER_DAYS, itemsAtRisk: [], ready: true, hasCompleteReplenishmentForecast: true };
+        return { idealClosingDate: null, bufferDays, itemsAtRisk: [], ready: true, hasCompleteReplenishmentForecast: true, incertezas: [] };
       }
 
       const [productsResult, variantsResult] = await Promise.all([
@@ -262,7 +299,7 @@ export function useKitStockForecast(items: KitItem[], kitQuantity: number) {
         products: productsResult.records ?? [],
         variants: variantsResult.records ?? [],
         sources: sourcesResult.records ?? [],
-      });
+      }, undefined, opcoes);
     },
     enabled: productIds.length > 0 && kitQuantity > 0,
     staleTime: 2 * 60 * 1000,
