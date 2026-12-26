@@ -1,0 +1,9 @@
+{
+  "ficha": "EDG-30",
+  "medicao": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
+  "resultado": "116 funcoes, 74 invocadas pelo produto, 100 publicaveis, 0 invocadas sem caminho de publicacao (+1 so E2E: e2e-cleanup)",
+  "paridade_workflow_vs_requiredFunctions": "100 = 100, sem sobra nem falta",
+  "teste": "tests/scripts/edge-deploy-lista-do-manifesto.test.ts (3/3)",
+  "prova_negativa": "removendo webhook-inbound do laco do workflow: 1 falha ('faltando: [webhook-inbound]')",
+  "observacao": "actionlint limpo no workflow. As 5 falhas de tests/scripts/ sao herdadas (secrets inventory + arvore git), reproduzidas tambem sem minha mudanca."
+}
