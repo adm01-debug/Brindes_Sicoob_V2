@@ -37,6 +37,8 @@ PESSOAS = {
     "lima": ("Ana de Lima", "manager", True, None, None),
     "carla_souza": ("Carla de Souza", "manager", True, None, None),
     "carla_lima": ("Carla de Lima", "manager", True, None, None),
+    "teste_pa01": ("Teste Gerente PA 01", "manager", True, None, None),
+    "teste_pa02": ("Teste Gerente PA 02", "manager", True, None, None),
 }
 ID = {chave: uid(i) for i, chave in enumerate(PESSOAS, start=1)}
 CHAVE = {valor: chave for chave, valor in ID.items()}
@@ -156,6 +158,7 @@ try:
     checks["primeira_palavra"] = citar("@Maria, pode ver?") == {"manager"}
     checks["sobrenome"] = citar("@Gestora ok") == {"manager"}
     checks["duas_citacoes"] = citar("@Ana Admin e @Maria Gestora") == {"admin", "manager"}
+    checks["numero_no_nome_nao_avisa_homonimo"] = citar("@Teste Gerente PA 02 veja") == {"teste_pa02"}
 
     limpar()
     comentar_orcamento("sup_org", "vou olhar")
@@ -187,6 +190,13 @@ try:
     checks["pedido_link"] = sql(
         "SELECT DISTINCT action_url FROM public.workspace_notifications;") == [f"/pedidos/{PEDIDO}"]
     checks["rls_pedido_confirma"] = rls_confirma("order_comments", "orders", PEDIDO)
+
+    limpar()
+    sql(f"UPDATE public.profiles SET full_name = '' WHERE user_id = '{ID['vendedor']}';")
+    comentar_pedido("vendedor", "order_comments", PEDIDO, "@Ana Admin confira")
+    checks["autor_sem_nome_vira_alguem"] = sql(
+        "SELECT title FROM public.workspace_notifications;") == ["Alguém mencionou você em um pedido"]
+    sql(f"UPDATE public.profiles SET full_name = 'Sergio Vendedor' WHERE user_id = '{ID['vendedor']}';")
 
     limpar()
     sql(f"""
