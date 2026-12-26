@@ -254,7 +254,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 248 | EDG-13 | P2 | PRONTO | Recebimento de eventos do Bitrix (leads/negócios) |
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
 | 250 | EDG-18 | P2 | PRONTO | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
-| 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
+| 251 | EDG-19 | P2 | RESOLVIDO | Sem fila durável de webhooks: retry dentro da própria requisição |
 | 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | PRONTO | Omnichannel de notificações e canais push/SMS/WhatsApp |
 | 254 | EDG-24 | P2 | PRONTO | Relatórios agendados: UI cria, ninguém envia |
