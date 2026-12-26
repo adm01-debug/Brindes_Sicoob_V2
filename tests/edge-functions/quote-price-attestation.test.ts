@@ -170,6 +170,58 @@ describe('atestação de preço do orçamento', () => {
     },
   );
 
+  it.each([[null], [undefined], [0]])(
+    'aceita item sem custo (%s) quando o catálogo não tem custo cadastrado',
+    (unitCost) => {
+      for (const costPrice of [null, 0, '']) {
+        expect(verifyQuoteCatalogItem(
+          item({ unit_cost: unitCost }), { ...product, cost_price: costPrice }, undefined, undefined,
+        )).toMatchObject({ unitPrice: 10, unitCost: 0 });
+      }
+    },
+  );
+
+  it.each([[null], [0], [7]])(
+    'aceita o custo que a tela consegue enviar (%s) mesmo com custo no catálogo, que ela não recebe',
+    (unitCost) => {
+      expect(verifyQuoteCatalogItem(
+        item({ unit_cost: unitCost }), { ...product, cost_price: 5.25 }, undefined, undefined,
+      )).toMatchObject({ unitPrice: 10, unitCost: unitCost ?? 0 });
+    },
+  );
+
+  it('recusa custo inventado, com ou sem custo no catálogo', () => {
+    for (const costPrice of [null, 5.25]) {
+      expect(() => verifyQuoteCatalogItem(
+        item({ unit_cost: 5 }), { ...product, cost_price: costPrice }, undefined, undefined,
+      )).toThrow('Preço ou custo do item diverge');
+    }
+  });
+
+  it('aceita o sku público da variante, já que o supplier_sku não chega à tela', () => {
+    for (const supplierSku of ['FORN-VD', '']) {
+      expect(verifyQuoteCatalogItem(item({
+        source_variant_id: 'variante-1',
+        source_variant_sku: 'CAN-VD',
+        color_name: 'Verde',
+        color_hex: '#00A091',
+        unit_price: 12.5,
+        unit_cost: null,
+      }), product, { ...variant, sku: 'CAN-VD', supplier_sku: supplierSku }, undefined))
+        .toMatchObject({ unitPrice: 12.5, unitCost: 0 });
+    }
+  });
+
+  it.each([[null], [0], [6.3]])(
+    'preserva o preço de item salvo sem custo quando ele volta com custo %s',
+    (unitCost) => {
+      expect(verifyQuoteCatalogItem(
+        item({ unit_price: 9, unit_cost: unitCost }), product, undefined,
+        { product_id: 'produto-1', source_variant_id: null, unit_price: 9, unit_cost: 0 },
+      )).toEqual({ unitPrice: 9, unitCost: 0, snapshotPreserved: true });
+    },
+  );
+
   it('usa SKU da variante quando não há SKU de fornecedor e preserva variante sem SKU', () => {
     const semSkuFornecedor = { ...variant, supplier_sku: null };
     expect(verifyQuoteCatalogItem(item({

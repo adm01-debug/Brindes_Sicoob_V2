@@ -189,7 +189,7 @@ export function isQuoteCatalogSnapshotUnchanged(
     && previous.source_variant_id === (item.source_variant_id || null)
     && (previous.quantity === undefined || previous.quantity === item.quantity)
     && exactMoney(item.unit_price, previous.unit_price)
-    && exactMoney(item.unit_cost, previous.unit_cost)
+    && sameSnapshotCost(item.unit_cost, previous)
     && (previous.product_name === undefined || item.product_name === previous.product_name)
     && (previous.product_sku === undefined || textOrNull(item.product_sku) === previous.product_sku)
     && (previous.product_image_url === undefined || textOrNull(item.product_image_url) === previous.product_image_url)
@@ -230,6 +230,18 @@ function catalogCost(value: unknown, price: number): number {
   return cost === 0 ? fallbackCost(price) : cost;
 }
 
+// A tela não recebe o custo (a ponte do catálogo remove `cost_price`): ela envia null ou 0,
+// ou o estimado de 70%. `save_quote_atomic` grava null como 0.
+function isCostTheScreenCanSend(value: unknown, price: number): boolean {
+  return value === null || value === undefined || exactMoney(value, 0) || exactMoney(value, fallbackCost(price));
+}
+
+// Item salvo sem custo continua o mesmo quando volta sem custo ou com o estimado.
+function sameSnapshotCost(requested: unknown, previous: VerifiedSnapshot): boolean {
+  if (exactMoney(requested, previous.unit_cost)) return true;
+  return previous.unit_cost === 0 && isCostTheScreenCanSend(requested, previous.unit_price);
+}
+
 export function verifyQuoteCatalogItem(
   item: AttestableQuoteItem,
   product: QuoteCatalogProduct | undefined,
@@ -254,10 +266,11 @@ export function verifyQuoteCatalogItem(
 
   const sourcePrice = money(variant?.sale_price ?? product.sale_price, 'Preço unitário');
   const sourceCost = catalogCost(product.cost_price, sourcePrice);
+  const screenCost = isCostTheScreenCanSend(item.unit_cost, sourcePrice);
   const unitPrice = sourcePrice;
-  const unitCost = sourceCost;
+  const unitCost = screenCost ? Number(item.unit_cost ?? 0) : sourceCost;
 
-  if (!exactMoney(item.unit_price, unitPrice) || !exactMoney(item.unit_cost, unitCost)) {
+  if (!exactMoney(item.unit_price, unitPrice) || (!screenCost && !exactMoney(item.unit_cost, sourceCost))) {
     throw new Error('Preço ou custo do item diverge do catálogo. Atualize o preço ou use o desconto comercial aprovado.');
   }
   if (item.product_name.trim() !== product.name.trim() && !persistedIdentity) {
@@ -266,9 +279,10 @@ export function verifyQuoteCatalogItem(
   if (textOrNull(item.product_sku) !== textOrNull(product.sku) && !persistedIdentity) {
     throw new Error('O SKU do produto diverge do catálogo vigente. Atualize o item antes de salvar.');
   }
+  // A ponte também remove `supplier_sku`: a tela envia o `sku` da variante.
+  const variantSkus = [variant?.supplier_sku ?? variant?.sku, variant?.sku].map(textOrNull);
   if (variantId && (
-    (textOrNull(item.source_variant_sku) !== textOrNull(variant?.supplier_sku ?? variant?.sku)
-      && !persistedIdentity)
+    (!variantSkus.includes(textOrNull(item.source_variant_sku)) && !persistedIdentity)
     || ((textOrNull(item.color_name) !== textOrNull(variant?.color_name)
       || textOrNull(item.color_hex) !== textOrNull(variant?.color_hex)
       || textOrNull(item.size_code) !== textOrNull(variant?.size_code)) && !persistedIdentity)
