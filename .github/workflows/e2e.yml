@@ -7,6 +7,10 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Rodada noturna completa (QA-39): a PR roda por shards para caber no
+    # orçamento; a madrugada roda a suíte inteira numa passagem só.
+    - cron: '17 6 * * *' # 06:17 UTC (03:17 BRT), fora do minuto 0 e dos outros crons do repo
 
 permissions:
   contents: read
@@ -360,13 +364,13 @@ jobs:
 
       # SEM --max-failures: cada shard registra todas as falhas de sua parte.
       # O gate anterior já validou o smoke e a ausência de test.only.
+      # QA-19: sem --pass-with-no-tests. Shard sem teste é falha de seleção, não sucesso.
       - name: Run E2E regression (shard ${{ matrix.shard }}/3)
         run: |
           npx playwright test \
             --grep-invert '@smoke|@header-sticky' \
             --shard=${{ matrix.shard }}/3 \
             --workers=2 \
-            --pass-with-no-tests \
             --reporter=github,line,html,json,junit
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/results.json
@@ -418,3 +422,83 @@ jobs:
         run: |
           echo "::error title=Regression failed::Algumas specs do shard ${{ matrix.shard }}/3 falharam — veja o resumo acima e os artifacts do shard (HTML, screenshots, vídeos e trace)."
           exit 1
+
+  # QA-39: rodada noturna completa. A PR roda por shards para caber no limite
+  # hospedado; a madrugada roda tudo numa passagem, com a máquina inteira.
+  e2e-noturno:
+    name: E2E completo (noturno)
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+      FORCE_COLOR: '0'
+      PWTEST_FORBID_ONLY: '1'
+      E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
+      E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+      E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
+      E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
+      E2E_MANAGER_EMAIL: ${{ secrets.E2E_MANAGER_EMAIL }}
+      E2E_MANAGER_PASSWORD: ${{ secrets.E2E_MANAGER_PASSWORD }}
+      E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+      E2E_ADMIN_TOTP_SECRET: ${{ secrets.E2E_ADMIN_TOTP_SECRET }}
+      E2E_DEV_EMAIL: ${{ secrets.E2E_DEV_EMAIL }}
+      E2E_DEV_PASSWORD: ${{ secrets.E2E_DEV_PASSWORD }}
+      E2E_DEV_TOTP_SECRET: ${{ secrets.E2E_DEV_TOTP_SECRET }}
+      E2E_CLEANUP_TOKEN: ${{ secrets.E2E_CLEANUP_TOKEN }}
+      E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+      E2E_SUPABASE_PROJECT_ID: ${{ secrets.E2E_SUPABASE_PROJECT_ID }}
+      E2E_ALLOWED_PROJECT_ID: ${{ vars.E2E_ALLOWED_PROJECT_ID }}
+      E2E_CLEANUP_DRY_RUN: ${{ vars.E2E_CLEANUP_DRY_RUN }}
+      E2E_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_SUPABASE_PUBLISHABLE_KEY }}
+      E2E_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
+      VITE_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_SUPABASE_PUBLISHABLE_KEY }}
+      VITE_SUPABASE_PROJECT_ID: ${{ secrets.E2E_SUPABASE_PROJECT_ID }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Validar destino exclusivo de homologação
+        run: node scripts/validate-e2e-target.mjs
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: playwright-${{ runner.os }}-
+
+      - name: Install Playwright (chromium + webkit)
+        run: npx playwright install --with-deps chromium webkit
+
+      # Sem --shard: a rodada noturna cobre a suíte inteira de uma vez, o que
+      # a PR não pode fazer sem estourar o orçamento de minutos.
+      # QA-19: idem — suíte vazia falha em vez de passar em verde.
+      - name: Run suíte E2E completa
+        run: |
+          npx playwright test \
+            --workers=4 \
+            --reporter=github,line,html,json,junit
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/results.json
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: playwright-report/results.xml
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-noturno
+          path: playwright-report
+          retention-days: 14
