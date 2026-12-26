@@ -85,8 +85,13 @@ function LogisticsInfo() {
 }
 
 function ShipmentSummary({ shipment }: { shipment: ReturnType<typeof useSicoobShipment>["data"] }) {
-  const forecast = shipment?.estimated_delivery ? new Date(shipment.estimated_delivery).toLocaleDateString("pt-BR") : "N/A";
+  // Coluna `date`: sem o horário, o Date lê como UTC e mostra o dia anterior no Brasil.
+  const forecast = shipment?.estimated_delivery ? new Date(`${shipment.estimated_delivery}T00:00:00`).toLocaleDateString("pt-BR") : "N/A";
   return <div className="grid grid-cols-1 md:grid-cols-3 gap-4"><Card><CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><Truck className="h-4 w-4 text-muted-foreground" />Transportadora</CardTitle></CardHeader><CardContent><p className="text-2xl font-bold">{shipment?.carrier_name || "Não informada"}</p></CardContent></Card><Card><CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><Package className="h-4 w-4 text-muted-foreground" />Código de rastreio</CardTitle></CardHeader><CardContent><p className="text-2xl font-bold font-mono">{shipment?.tracking_code || "---"}</p></CardContent></Card><Card><CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" />Previsão de entrega</CardTitle></CardHeader><CardContent><p className="text-2xl font-bold">{forecast}</p></CardContent></Card></div>;
+}
+
+function ShipmentLoadError({ onRetry }: { onRetry: () => void }) {
+  return <div className="space-y-3 py-6"><p className="text-sm text-destructive">Não foi possível carregar a remessa deste pedido.</p><Button variant="outline" size="sm" onClick={onRetry}>Tentar novamente</Button></div>;
 }
 
 function TrackingCard({ form, canManage, pending, onSave }: { form: ReturnType<typeof useShipmentForm>; canManage: boolean; pending: boolean; onSave: () => void }) {
@@ -100,7 +105,7 @@ function DeliveryProofCard({ url, canUpload, uploading, inputRef, onUpload }: { 
 }
 
 export function OrderLogisticsTab({ orderId, orderStatus, canManage, cooperativeId }: OrderLogisticsTabProps) {
-  const { data: shipment, isLoading } = useSicoobShipment(orderId);
+  const { data: shipment, isLoading, isLoadingError, refetch } = useSicoobShipment(orderId);
   const updateShipment = useUpdateSicoobShipment();
   const form = useShipmentForm(shipment);
   const deliveryPhotoUrl = useDeliveryPhoto(shipment?.delivery_photo_path);
@@ -114,9 +119,13 @@ export function OrderLogisticsTab({ orderId, orderStatus, canManage, cooperative
   return (
     <div className="space-y-6">
       <LogisticsInfo />
-      <ShipmentSummary shipment={shipment} />
-      <TrackingCard form={form} canManage={canManageTracking} pending={updateShipment.isPending} onSave={actions.updateTracking} />
-      <DeliveryProofCard url={deliveryPhotoUrl} canUpload={canConfirmDelivery} uploading={actions.isUploadingPhoto} inputRef={fileInputRef} onUpload={actions.uploadPhoto} />
+      {isLoadingError ? <ShipmentLoadError onRetry={() => void refetch()} /> : (
+        <>
+          <ShipmentSummary shipment={shipment} />
+          <TrackingCard form={form} canManage={canManageTracking} pending={updateShipment.isPending} onSave={actions.updateTracking} />
+          <DeliveryProofCard url={deliveryPhotoUrl} canUpload={canConfirmDelivery} uploading={actions.isUploadingPhoto} inputRef={fileInputRef} onUpload={actions.uploadPhoto} />
+        </>
+      )}
       <OrderDeliveryDetailsCard orderId={orderId} canManage={canManage} />
       <OrderDestinationDistributionCard orderId={orderId} orderStatus={orderStatus} cooperativeId={cooperativeId ?? null} canManage={canManage} />
     </div>
