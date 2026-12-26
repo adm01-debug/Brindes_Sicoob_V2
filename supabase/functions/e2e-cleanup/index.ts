@@ -28,6 +28,17 @@ import { withStructuredLogging } from '../_shared/structured-logger.ts';
 // @ts-ignore - Deno runtime
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
+
+interface CorpoDeLimpeza {
+  email?: unknown;
+  dryRun?: unknown;
+  sellerScope?: unknown;
+  sellerId?: unknown;
+  nameFilterPrefix?: unknown;
+}
 
 type E2ERateLimitRow = {
   allowed: boolean;
@@ -241,16 +252,18 @@ Deno.serve(withStructuredLogging("e2e-cleanup", async (req: Request) => {
   }
 
   // --- parse body ---------------------------------------------------------
-  let body: {
-    email?: unknown;
-    dryRun?: unknown;
-    sellerScope?: unknown;
-    sellerId?: unknown;
-    nameFilterPrefix?: unknown;
-  };
-  try {
-    body = await req.json();
-  } catch {
+  // Contrato depois do rate limit e do token compartilhado (camada 1): quem nao
+  // tem o token recebe 401 e nao aprende a forma do corpo. SEM
+  // `allowEmptyBody`: corpo vazio ja era recusado aqui, porque `req.json()`
+  // estourava e caia no `invalid_json`. A auditoria da tentativa invalida
+  // continua sendo gravada antes de responder.
+  const contrato = await parseContractBody<CorpoDeLimpeza>(
+    req,
+    z,
+    EDGE_CONTRACTS["e2e-cleanup"],
+    { corsHeaders, legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["e2e-cleanup"] },
+  );
+  if (!contrato.ok) {
     await writeAudit(admin, {
       email: "",
       user_id: null,
@@ -264,8 +277,9 @@ Deno.serve(withStructuredLogging("e2e-cleanup", async (req: Request) => {
       errors: {},
       duration_ms: Date.now() - startedAt,
     });
-    return jsonResponse({ error: "invalid_json" }, 400);
+    return contrato.response;
   }
+  const body = contrato.data;
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const dryRun = body.dryRun === false ? false : true;
 
@@ -669,5 +683,5 @@ Deno.serve(withStructuredLogging("e2e-cleanup", async (req: Request) => {
     deleted,
     errorTables: Object.keys(errors),
     totalMs: duration,
-  });
+  }, 200, contractResponseHeaders(contrato.version));
 }));

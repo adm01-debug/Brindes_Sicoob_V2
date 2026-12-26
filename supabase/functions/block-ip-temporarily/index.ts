@@ -2,6 +2,15 @@ import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
+
+interface CorpoDeBloqueio {
+  ip?: string | null;
+  reason?: string | null;
+  hours?: unknown;
+}
 
 
 /**
@@ -43,7 +52,8 @@ Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
 
   const jsonRes = criarJsonRes(corsHeaders);
-  const log = createStructuredLogger({ fn: "block-ip-temporarily", requestId: getOrCreateRequestId(req), req });
+  const requestId = getOrCreateRequestId(req);
+  const log = createStructuredLogger({ fn: "block-ip-temporarily", requestId, req });
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -77,11 +87,23 @@ Deno.serve(async (req) => {
       return jsonRes({ error: "Apenas admins podem bloquear IPs" }, 403);
     }
 
-    let body: { ip?: string; reason?: string; hours?: number } = {};
-    try { body = await req.json(); } catch {
-      log.warn("ip_block_invalid_body", { reason: "not_json" });
-      return jsonRes({ error: "Body inválido" }, 400);
+    // Contrato depois da checagem de admin de propósito: quem não é admin
+    // recebe 403 e não aprende a forma do corpo.
+    const contrato = await parseContractBody<CorpoDeBloqueio>(
+      req,
+      z,
+      EDGE_CONTRACTS["block-ip-temporarily"],
+      {
+        corsHeaders,
+        requestId,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["block-ip-temporarily"],
+      },
+    );
+    if (!contrato.ok) {
+      log.warn("ip_block_invalid_body", { reason: "contract_rejected" });
+      return contrato.response;
     }
+    const body = contrato.data;
 
     const ip = (body.ip || "").trim();
     if (!ip || !IP_REGEX.test(ip) || ip.length > 45) {
@@ -123,7 +145,10 @@ Deno.serve(async (req) => {
     });
 
     log.info("ip_block_applied", { hours, expires_at: expiresAt });
-    return jsonRes({ success: true, ip, expires_at: expiresAt, hours });
+    return new Response(JSON.stringify({ success: true, ip, expires_at: expiresAt, hours }), {
+      status: 200,
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
+    });
   } catch (err) {
     log.error("ip_block_uncaught", { err: err instanceof Error ? err.message : String(err) });
     return jsonRes({ error: err instanceof Error ? err.message : "Erro interno" }, 500);

@@ -2,6 +2,13 @@ import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
+
+interface CorpoSeedQa {
+  scenario?: unknown;
+}
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -82,7 +89,22 @@ Deno.serve(async (req) => {
     }));
   }
 
-  const { scenario = "default" } = await req.json().catch(() => ({}));
+  // Contrato depois do `authorize` (papel dev) e da checagem do segredo da
+  // senha de QA: 401/503 antes de 400. `allowEmptyBody` porque chamada sem
+  // corpo ja semeava o cenario "default".
+  const contrato = await parseContractBody<CorpoSeedQa>(
+    req,
+    z,
+    EDGE_CONTRACTS["sicoob-seed-qa"],
+    {
+      corsHeaders,
+      requestId,
+      allowEmptyBody: true,
+      legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["sicoob-seed-qa"],
+    },
+  );
+  if (!contrato.ok) return log.respond(contrato.response);
+  const { scenario = "default" } = contrato.data;
   log.info("seed_qa_start", { scenario });
   
   const { data: run, error: runError } = await supabase
@@ -173,7 +195,7 @@ Deno.serve(async (req) => {
     log.info("seed_qa_success", { runId: run.id });
 
     return log.respond(new Response(JSON.stringify(report), { 
-      headers: { ...corsHeaders, "Content-Type": "application/json" } 
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
     }));
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

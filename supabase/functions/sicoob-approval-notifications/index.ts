@@ -3,6 +3,9 @@ import { deliverApprovalNotification, type ApprovalDelivery } from "../_shared/a
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -10,6 +13,20 @@ const corsHeaders = {
 };
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** Envelope do Database Webhook, direto ou embrulhado em `payload`. */
+interface EnvelopeDeAprovacao {
+  schema?: string;
+  table?: string;
+  record?: { id?: string };
+}
+
+interface EventoDeNotificacao extends EnvelopeDeAprovacao {
+  action?: string;
+  type?: string;
+  payload?: EnvelopeDeAprovacao;
+  old_record?: Record<string, unknown> | null;
+}
 
 function isApprovalDelivery(value: unknown): value is ApprovalDelivery {
   if (!value || typeof value !== "object") return false;
@@ -41,8 +58,19 @@ serve(withStructuredLogging("sicoob-approval-notifications", async (req) => {
   if (!serviceKey || !workerSecret) return json({ error: "servico_nao_configurado" }, 503);
   if (req.headers.get("Authorization") !== `Bearer ${workerSecret}`) return json({ error: "credencial_do_worker_necessaria" }, 401);
   try {
-    let event;
-    try { event = await req.json(); } catch { return json({ error: "json_invalido" }, 400); }
+    // Validação depois do teto por IP e da credencial do worker: quem não
+    // apresenta o segredo recebe 401 e não aprende a forma do corpo.
+    const contrato = await parseContractBody<EventoDeNotificacao>(
+      req,
+      z,
+      EDGE_CONTRACTS["sicoob-approval-notifications"],
+      {
+        corsHeaders: { ...corsHeaders, "Cache-Control": "no-store" },
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["sicoob-approval-notifications"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const event = contrato.data;
     const supabase = createClient(Deno.env.get("SUPABASE_URL") ?? "", serviceKey);
     let requestId: string | null = null;
     if (event?.action !== 'process_queue') {
@@ -50,7 +78,7 @@ serve(withStructuredLogging("sicoob-approval-notifications", async (req) => {
       if (event?.type !== 'INSERT' || (payload?.schema && payload.schema !== 'public') || payload?.table !== 'sicoob_approval_requests' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(payload?.record?.id ?? '')) {
         return json({ error: "evento_invalido" }, 400);
       }
-      requestId = payload.record.id;
+      requestId = payload.record?.id ?? null;
       const { data, error } = await supabase.from('sicoob_approval_requests').select('id').eq('id', requestId).maybeSingle();
       if (error) throw error;
       if (!data) return json({ error: 'solicitacao_nao_encontrada' }, 404);
@@ -95,7 +123,10 @@ serve(withStructuredLogging("sicoob-approval-notifications", async (req) => {
       : hasCurrentFailure;
     const status = hasRelevantFailure
       ? 503 : summary.pending ? 202 : 200;
-    return json({ success: status === 200, invocation, ...summary }, status);
+    return new Response(JSON.stringify({ success: status === 200, invocation, ...summary }), {
+      status,
+      headers: contractResponseHeaders(contrato.version, { ...corsHeaders, "Cache-Control": "no-store" }),
+    });
   } catch {
     return json({ error: "notificacao_indisponivel" }, 503);
   }
