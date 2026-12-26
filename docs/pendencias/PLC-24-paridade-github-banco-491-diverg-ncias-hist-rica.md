@@ -132,3 +132,25 @@ Duas únicas mensagens, ambas benignas e explicadas: `transaction_timeout` (par�
 ### O que continua aberto
 
 Só a curadoria semântica, uma a uma, das ~460 migrations fora do ledger. É arrumação de acervo, não impedimento de reconstrução: a capacidade de reconstruir está provada acima.
+
+## Remedido em 2026-12-24 (offline, sobre esta branch)
+
+Os três critérios de aceite técnico estão fechados; resta só a curadoria de acervo.
+
+1. **Job de `db diff` de schema**: existe e roda — `.github/workflows/schema-baseline-drift.yml:91`
+   executa `node scripts/db/dump-schema-baseline.mjs --check` e falha com instrução de correção
+   (linha 97) quando produção diverge do `supabase/schema-baseline.sql` versionado.
+2. **Migrations sem corpo**: o relatório falava em 19. Medi o diretório inteiro: **801 arquivos,
+   exatamente 1 sem corpo** — `20260504155449_2b27f38c-e3c0-44ba-ae53-eb6a72c626e6.sql`
+   (contém só comentário). As outras 18 foram preenchidas por agentes posteriores.
+3. **Reconstrução do banco**: provada contagem a contagem na seção acima (678 policies, 268 tabelas,
+   469 funções, 227 gatilhos).
+
+### O que não fecha nesta sessão (e por quê)
+
+A curadoria semântica das ~460 migrations fora do ledger exige ler o catálogo de produção para provar
+que o objeto sobreviveu por outra migration antes de mover o arquivo para `migrations_archive/`.
+**NÃO VERIFICADO**: esta sessão não tem credencial do Supabase (`SUPABASE_DB_URL`/`SUPABASE_ACCESS_TOKEN`).
+Empurrar 460 arquivos para o arquivo morto por heurística repetiria o erro do agente de 16/09, que
+classificou 42 de 503 e deixou os 461 restantes sem evidência — exatamente o que `classify-migrations-manifest.mjs:11-13`
+documenta como motivo de existir.

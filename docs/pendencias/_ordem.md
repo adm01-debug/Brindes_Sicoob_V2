@@ -110,7 +110,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 104 | PLB-09 | P1 | PARCIAL (era STUB/MOCK) | Frete por destino (tabela fixa) |
 | 105 | PLB-10 | P1 | IMPLEMENTADO | Tributos incluídos ou pendentes na proposta |
 | 106 | PLB-13 | P1 | RESOLVIDA | Campanha institucional com briefing — `AdminCampanhasPage` roteada em `src/routes/config/admin.ts` + migrations `plb13_campanha_institucional` / `plb13_campanha_no_orcamento` / `plb13_campanha_volta_ao_salvamento_atomico` |
-| 107 | PLB-18 | P1 | PARCIAL | Prova técnica ligada ao item, à especificação e à proposta |
+| 107 | PLB-18 | P1 | RESOLVIDO | Prova técnica ligada ao item, à especificação e à proposta |
 | 108 | PLB-19 | P1 | RESOLVIDA | Competência de marca e fila de aprovação de artes — `BrandCompetencesPage` em `/gestor/marketing/competencias` (`src/routes/config/sicoob-rbac.ts`) + migration `plb19_competencia_marca` |
 | 109 | PLB-23 | P1 | PARCIAL | Distribuição por destino definida pelo comprador |
 | 110 | PLB-27 | P1 | RESOLVIDO | Ocorrências de avaria, falta e troca até a solução |
@@ -217,11 +217,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 211 | DB-29 | P2 | RESOLVIDO | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | RESOLVIDO | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
-| 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
+| 214 | DB-35 | P2 | RESOLVIDO | Isolamento multi-tenant por `organization_id` prometido e não implementado |
 | 215 | DB-41 | P2 | RESOLVIDO | Política de retenção de dados incompleta |
 | 216 | DOC-03 | P2 | RESOLVIDO | Flow em "modo CRM" (análise do cliente) inalcançável |
 | 217 | DOC-04 | P2 | PRONTO | DOC-04 Login social Google |
-| 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
+| 218 | DOC-07 | P2 | RESOLVIDO | Multi-tenancy por `organization_id` "com isolamento completo" |
 | 219 | DOC-08 | P2 | PRONTO | Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa |
 | 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
 | 221 | DOC-12 | P3 | RESOLVIDO | BI não mais mostra dados simulados como reais para cliente sem histórico |

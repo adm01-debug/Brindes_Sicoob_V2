@@ -3,6 +3,21 @@
 > **Sistema Multi-tenant Gifts Store**  
 > Guia completo para criar e configurar sua primeira organização
 
+> ## ⛔ DESATUALIZADO — NÃO EXECUTE ESTES SQL
+>
+> Este guia foi escrito para um modelo multi-tenant **que não foi adotado**. Verificado em
+> 24/12/2026 contra `supabase/migrations/`:
+>
+> - **`public.user_organizations` não existe** em nenhuma migration (0 arquivos). Os `INSERT`/`JOIN`
+>   deste guia falham com `relation does not exist`.
+> - `public.organizations` e `public.organization_members` existem, mas **não são o eixo de
+>   isolamento** do portal. `organization_id` em `quotes`/`orders`/`order_items` é legado e anulável.
+> - O isolamento real é **por cooperativa** (`current_user_cooperativa_id()`) e posto de atendimento.
+>   Ver `README.md` (seção RLS) e `docs/pendencias/DB-35-*.md`.
+>
+> O guia fica preservado como registro histórico do modelo original. Para criar cooperativa e posto,
+> use as telas de administração do próprio sistema.
+
 ---
 
 ## 📋 O que você vai fazer:
