@@ -5,6 +5,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_shared/external-fetch.ts';
+import { acquireAiQuota, logAiUsage, QuotaExceededError } from '../_shared/ai-usage.ts';
 
 const VALID_VOICE_IDS = [
   '5lrBPYY4YvMbKHTo8kvZ', // Chosen voice (default)
@@ -75,6 +76,27 @@ Deno.serve(withStructuredLogging("elevenlabs-tts", async (req) => {
     // If voiceId provided but not in allowlist, still use it (custom voices)
     const selectedVoiceId = voiceId || '5lrBPYY4YvMbKHTo8kvZ';
 
+    // ADM-30: a ElevenLabs cobra por caractere, e esta edge era o unico gerador de
+    // custo fora da cota — qualquer usuario autenticado podia sintetizar 5.000
+    // caracteres por minuto sem limite de mes. A reserva e atomica e falha fechada:
+    // sem ela, a síntese nao acontece. TTS consome cota da mesma instancia usada
+    // pelos modelos de texto (a funcao `acquire_ai_quota` nao distingue provedor).
+    let quotaLogId: string | undefined;
+    const chamadaIniciada = Date.now();
+    try {
+      const quota = await acquireAiQuota(userId, 'elevenlabs-tts', 'elevenlabs/eleven_multilingual_v2');
+      if (!quota.allowed) throw new QuotaExceededError(quota);
+      quotaLogId = quota.log_id;
+    } catch (quotaErr) {
+      if (quotaErr instanceof QuotaExceededError) {
+        return new Response(
+          JSON.stringify({ error: 'Cota de IA esgotada. Tente novamente no proximo mes.' }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      throw quotaErr;
+    }
+
     const response = await fetchWithBreaker(
       "elevenlabs",
       `https://api.elevenlabs.io/v1/text-to-speech/${selectedVoiceId}?output_format=mp3_22050_32`,
@@ -101,6 +123,16 @@ Deno.serve(withStructuredLogging("elevenlabs-tts", async (req) => {
       const errorText = await response.text();
       console.error('ElevenLabs TTS error:', response.status, errorText);
 
+      // A reserva foi feita antes da chamada; como nada foi sintetizado, ela e
+      // devolvida para o usuario nao pagar por um erro do provedor.
+      if (quotaLogId) {
+        await logAiUsage({
+          userId, functionName: 'elevenlabs-tts', model: 'elevenlabs/eleven_multilingual_v2',
+          durationMs: Date.now() - chamadaIniciada, status: 'error',
+          errorMessage: `elevenlabs_${response.status}`, metadata: { release_log_id: quotaLogId },
+        });
+      }
+
       if (response.status === 429) {
         return new Response(
           JSON.stringify({ error: 'TTS rate limit exceeded. Try again shortly.' }),
@@ -116,6 +148,17 @@ Deno.serve(withStructuredLogging("elevenlabs-tts", async (req) => {
 
     // Return raw binary audio for best performance
     const audioBuffer = await response.arrayBuffer();
+
+    // ADM-30: registra o consumo real. A ElevenLabs cobra por caractere, entao o
+    // volume fica em `metadata.input_chars`; tokens ficam zerados para nao inflar
+    // a estimativa de custo da tabela de modelos de texto.
+    if (quotaLogId) {
+      await logAiUsage({
+        userId, functionName: 'elevenlabs-tts', model: 'elevenlabs/eleven_multilingual_v2',
+        durationMs: Date.now() - chamadaIniciada, status: 'success',
+        metadata: { input_chars: text.length, voice_id: selectedVoiceId, quota_log_id: quotaLogId },
+      });
+    }
 
     return new Response(audioBuffer, {
       headers: {
