@@ -160,7 +160,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 154 | QA-66 | P1 | BLOQUEADA_EXTERNA | Alegações de DR não verificadas (PITR, versionamento de buckets, replicação) |
 | 155 | SIC-010 | P3 | RESOLVIDO | A aba "Vínculos" grava papéis em `user_roles` |
 | 156 | SIC-017 | P1 | PARCIAL | Gestor da Singular sem acesso às configurações do próprio escopo |
-| 157 | SIC-020 | P1 | PARCIAL | Verba validada só no navegador na etapa de orçamento |
+| 157 | SIC-020 | P1 | RESOLVIDO | Verba validada só no navegador na etapa de orçamento |
 | 158 | SIC-022 | P1 | PARCIAL | Ciclo de verba incompleto (reserva, compromisso, consumo), sem fechamento nem li |
 | 159 | SIC-024 | P1 | PARCIAL | Pedido de aumento de verba quebrado e sem decisão |
 | 160 | SIC-026 | P1 | PARCIAL | Alçadas configuráveis que o servidor ignora |
