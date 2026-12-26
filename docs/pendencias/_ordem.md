@@ -58,7 +58,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 52 | EDG-16 | P3 | RESOLVIDO | Segredos HMAC criados pela UI não chegam às funções |
 | 53 | EDG-20 | P2 | RESOLVIDO | E-mail transacional |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
-| 55 | EDG-32 | P1 | PARCIAL | `verify-email` confirma e-mail de qualquer conta pelo UUID |
+| 55 | EDG-32 | P1 | RESOLVIDO | `verify-email` confirma e-mail de qualquer conta pelo UUID |
 | 56 | EDG-41 | P2 | RESOLVIDO | 13 rotinas "de cron" sem agendamento |
 | 57 | FE-002 | P1 | PRONTO | "Monte seu Kit" leva a rota inexistente `/kit-builder` |
 | 58 | FE-003 | P1 | PRONTO | Links para `/catalogo` (rota inexistente) |

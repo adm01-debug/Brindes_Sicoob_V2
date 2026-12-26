@@ -74,13 +74,6 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "system-healthcheck": { category: "dev", rationale: "Diagnóstico global revela topologia e latência internas" },
   "migration-health-check": { category: "dev", rationale: "Metadados administrativos restritos a desenvolvedor" },
   "get-visitor-info": { category: "public", rationale: "IP/cidade/país do visitante vindos do proxy (restrição por IP, geo-bloqueio); rate limit PLC-38" },
-  "verify-email": {
-    category: "authenticated",
-    rationale: "Endpoint legado inerte; confirmação ocorre somente pelo fluxo assinado do Supabase Auth",
-    gatewayVerifyJwt: true,
-    enforcedBy: "shared-authorize",
-    runtime: "source-only",
-  },
   "log-login-attempt": { category: "public", rationale: "Telemetria de login (anti-bruteforce)" },
   "auth-integrity-check": { category: "dev", rationale: "Diagnóstico de login de contas de teste (Pré-flight QA); dev + aal2, só leitura" },
   "rate-limit-check": { category: "public", rationale: "Consulta de limite por IP antes do login (pré-sessão); contagem durável via RPC check_rate_limit, fail-open" },
