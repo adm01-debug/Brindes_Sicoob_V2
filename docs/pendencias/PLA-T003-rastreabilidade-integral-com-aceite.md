@@ -55,3 +55,29 @@ Antes/depois do veredito: `RESOLVIDO` 151 → **212**; `INDICIO` 169 → 133;
 Resta medir 247 fichas sem veredito real (133 `INDICIO` + 114 `ABERTO`) e 81
 `BLOQUEADA_EXTERNA` sem data de revisão. Não é trabalho mecânico: cada uma
 exige abrir a ficha e conferir código, banco ou decisão.
+
+## Remédido em 2026-12-26 — segundo lote + saneamento do índice
+
+**Flips (14).** Fichas que o `_ordem.md` já dava como encerradas mas o índice de lacunas ainda
+marcava `INDICIO`/`ABERTO`: DOC-27, QA-02, QA-14, QA-15, PLA-T045, PLA-T050, PLA-T057, PLA-T070,
+FE-150, ADM-46, DB-23, ADM-39, EDG-56, DB-34. Amostra conferida no código antes do flip:
+`src/hooks/usePushNotifications.tsx` existe (FE-150) e `supabase/functions/send-notification/index.ts:7`
+importa `enviarPush` de `_shared/web-push.ts` (DOC-27/DB-23).
+
+**Saneamento (20 linhas).** `veredito_20261122` de 20 fichas guardava o *texto de evidência* em vez do
+veredito (ex.: PLB-09 tinha `freight-estimate.cotarPorTarifa + ...`). O veredito foi extraído do prefixo
+e o texto preservado em `evidencia_20261122` — nada foi descartado.
+
+**Distribuição:** RESOLVIDO 233 · INDICIO 135 · ABERTO 108 · BLOQUEADA_EXTERNA 81 ·
+ARTEFATO_EXISTE 31 · COMPLETA 14 · PARCIAL 12. Restam **243** sem veredito real.
+
+**Validação:** 686 linhas antes e depois, 0 duplicadas, cabeçalho `\xef\xbb\xbf"id";` intacto,
+0 vereditos com mais de 40 caracteres.
+
+### P1 medidos nesta rodada (não fechados)
+
+| Ficha | Evidência | Estado |
+|---|---|---|
+| FE-002 | `/montar-kit` → `KitBuilderPage` em `src/routes/config/tools.ts:33-35`; botão navega para lá em `ProductCategoryBadges.tsx:77` | **Resolvido** — o `/kit-builder` do título era o import de `@/lib/kit-builder`, não uma rota |
+| PLC-27 / QA-65 | Run 51833034226 (25/12) falhou com `Network unreachable` no IPv6; script corrigido para forçar IPv4 (82 linhas novas) e `SUPABASE_DB_URL` existe, mas o job tem `if: github.ref == 'refs/heads/main'` — run 51997742718 saiu `skipped` | **Não verificado** — só prova na `main`; cron é trimestral (1/1 e 1/7) |
+| PLC-03 / QA-40 | `.github/workflows/deploy-sicoob-functions.yml` publica por `workflow_dispatch` com `if: github.ref == 'refs/heads/main'` e **sem `needs:`** — não espera CI verde | **Aberto** — gate ausente no deploy |
