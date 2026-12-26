@@ -77,7 +77,8 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `VAPID_SUBJECT` | `send-notification`; contato exigido pelo RFC 8292 (`mailto:` ou URL). Quando ausente o codigo envia `mailto:suporte@sicoob.com.br` | **configurar nas Edge Functions antes de publicar** |
 | `INTERNAL_FUNCTION_SECRET` | `send-notification`, `process-batch-export`, `monthly-health-report` e `connections-auto-test`; autentica chamadas de cron/Edge antes de criar cliente service role | **configurar nas Edge Functions antes de publicar** |
 | `WEBHOOK_DISPATCHER_SECRET` | `webhook-dispatcher`; segredo interno dedicado para disparos operacionais e retries | **configurar na Edge Function e no Vault antes de publicar a migration** |
-| `VIRUSTOTAL_API_KEY` | scan de upload | **preencher** |
+| `VIRUSTOTAL_API_KEY` | `secure-upload`; consulta só o hash do arquivo. Hash desconhecido é aceito e auditado como **não analisado** — não substitui o scanner | **preencher** |
+| `UPLOAD_SCAN_REQUIRED` | `secure-upload`; `true` recusa todo upload sem parecer do scanner (503), mesmo se os segredos do scanner sumirem. Sem o scanner configurado, `true` **bloqueia todos os uploads** | opcional — ligar só depois do scanner homologado |
 | `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — fine-grained PAT com Contents e Pull requests (read & write); `github-fix-config` prefere o `GITHUB_TOKEN` de `/admin/conexoes`** |
 | `LOVABLE_API_KEY` | integração Lovable | **preencher** |
 | `N8N_PRODUCT_WEBHOOK_SECRET` | integração n8n | **preencher** |
@@ -92,7 +93,7 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `SICOOB_TEST_EMAIL_GESTOR` / `SICOOB_TEST_EMAIL_PA` / `SICOOB_TEST_EMAIL_SINGULAR` | `sicoob-seed`; e-mails das personas de simulação Sicoob (mesmo papel de `SICOOB_TEST_EMAIL_*` acima) | **preencher** |
 | `SICOOB_QA_USER_PASSWORD` | `sicoob-seed-qa`; senha das personas criadas no ambiente de QA | **preencher — só no ambiente de QA** |
 | `SICOOB_MONTHLY_REPORT_RECIPIENTS` | `monthly-health-report`; lista de destinatários separada por vírgula | **preencher** |
-| `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest`; scanner de anexos do portal Sicoob (endpoint e credencial) | **preencher** |
+| `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest` e `secure-upload`; scanner antimalware (endpoint e credencial). Assim que um dos dois existir, a `secure-upload` passa a exigir parecer limpo (falha fechada) — o scanner precisa aceitar qualquer tipo de arquivo, com `X-Document-Purpose: generic_upload` | **preencher** |
 | `GITHUB_FIX_REPO` | `github-fix-config`; repositório alvo do conserto automático (`owner/repo`), não é segredo, mas precisa existir por ambiente | **preencher** |
 | `TEST_USER_JWT` | testes de `external-db-bridge` (`lightweightSelect.e2e.test.ts`, `performance.test.ts`); JWT de usuário comum para medir latência por papel | **GitHub secret — só em teste** |
 | `ALLOW_HTTP_FETCH` | flag de dev (permite fetch não-HTTPS) | **confirmar que é `false`/ausente em produção** |
