@@ -60,9 +60,14 @@ export function useWizardDrafts() {
       if (linhas.error) throw linhas.error;
       return (linhas.data || []).map(d => ({
         ...d,
+        id: d.id as string,
+        title: d.title ?? '',
+        quantity: d.quantity ?? 1,
+        wizard_step: d.wizard_step ?? 'produto',
+        created_at: (d as { created_at?: string }).created_at ?? new Date().toISOString(),
         product_data: d.product_data as unknown as SelectedProduct,
-        personalizations: d.personalizations as unknown as Personalization[],
-      })) as WizardDraft[];
+        personalizations: (d.personalizations ?? []) as unknown as Personalization[],
+      })) as unknown as WizardDraft[];
     },
     staleTime: 5 * 60 * 1000,
   });
