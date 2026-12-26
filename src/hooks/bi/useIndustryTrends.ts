@@ -99,36 +99,9 @@ async function fetchRealCategoryNames(productIds: string[]): Promise<Map<string,
   const mapa = new Map<string, string>();
   if (ids.length === 0) return mapa;
   try {
-    const produtos = await invokeExternalDb<{ id: string; category_id: string | null; main_category_id: string | null }>({
-      table: "products",
-      operation: "select",
-      select: "id, category_id, main_category_id",
-      filters: { id: `in.(${ids.join(",")})` },
-      limit: ids.length,
-      countMode: "none",
-    });
-    const registros = produtos.records ?? [];
-    const categoriaPorProduto = new Map<string, string>();
-    const categoryIds = new Set<string>();
-    for (const p of registros) {
-      const catId = p.category_id || p.main_category_id;
-      if (!catId) continue;
-      categoriaPorProduto.set(p.id, catId);
-      categoryIds.add(catId);
-    }
-    if (categoryIds.size === 0) return mapa;
-    const categorias = await invokeExternalDb<{ id: string; name: string | null }>({
-      table: "categories",
-      operation: "select",
-      select: "id, name",
-      filters: { id: `in.(${Array.from(categoryIds).join(",")})` },
-      limit: categoryIds.size,
-      countMode: "none",
-    });
-    const nomePorId = new Map<string, string>();
-    for (const c of categorias.records ?? []) {
-      if (c.name) nomePorId.set(c.id, c.name);
-    }
+    const categoriaPorProduto = await fetchCategoryIdsByProduct(ids);
+    if (categoriaPorProduto.size === 0) return mapa;
+    const nomePorId = await fetchCategoryNames(Array.from(new Set(categoriaPorProduto.values())));
     for (const [productId, catId] of categoriaPorProduto) {
       const nome = nomePorId.get(catId);
       if (nome) mapa.set(productId, nome);
@@ -143,6 +116,44 @@ async function fetchRealCategoryNames(productIds: string[]): Promise<Map<string,
     return mapa;
   }
 }
+
+/** `products.id -> category_id` (a principal; a de catálogo quando ela falta). */
+async function fetchCategoryIdsByProduct(ids: string[]): Promise<Map<string, string>> {
+  const { records = [] } = await invokeExternalDb<{
+    id: string;
+    category_id: string | null;
+    main_category_id: string | null;
+  }>({
+    table: "products",
+    operation: "select",
+    select: "id, category_id, main_category_id",
+    filters: { id: `in.(${ids.join(",")})` },
+    limit: ids.length,
+  });
+  const mapa = new Map<string, string>();
+  for (const p of records) {
+    const catId = p.category_id || p.main_category_id;
+    if (catId) mapa.set(p.id, catId);
+  }
+  return mapa;
+}
+
+/** `categories.id -> name`, so das categorias realmente citadas. */
+async function fetchCategoryNames(ids: string[]): Promise<Map<string, string>> {
+  const { records = [] } = await invokeExternalDb<{ id: string; name: string | null }>({
+    table: "categories",
+    operation: "select",
+    select: "id, name",
+    filters: { id: `in.(${ids.join(",")})` },
+    limit: ids.length,
+  });
+  const mapa = new Map<string, string>();
+  for (const c of records) {
+    if (c.name) mapa.set(c.id, c.name);
+  }
+  return mapa;
+}
+
 
 /**
  * Variação de unidades contra a janela anterior. Sem quantidade anterior não há
