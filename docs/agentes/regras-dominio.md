@@ -52,6 +52,22 @@ upload ou cleanup de E2E.
   (`src/utils/price-freshness.ts:68-78`). Mudança nesse módulo roda com
   `npm run test:price-freshness` (+ `scripts/check-price-freshness-coverage.mjs`).
 
+## Imutabilidade pós-aprovação — é ela que protege arte e pedido
+
+O banco **não** tem o conceito de "arte aprovada" por item (nenhuma coluna `approved` em
+`quote_item_personalizations`, nenhuma tabela de aprovação de arte). O que impede o órfão é mais
+simples e mais forte: **um orçamento fora de rascunho não pode ser gravado.**
+
+- Servidor: `save_quote_atomic` (`20261013123000:198`) recusa qualquer gravação quando
+  `is_latest_version` é falso ou o status não está em `draft | revision | rejected | rejected_singular`.
+  A recusa vale para o orçamento inteiro, e remover item é uma gravação.
+- Cliente: `src/lib/quote-status-config.ts:107-112` (`EDITABLE_QUOTE_STATUSES`) fecha a mesma janela
+  na tela, para o usuário não chegar a uma ação fadada ao erro.
+
+Consequência prática: quando arte e pedido existem, o orçamento já está aprovado/convertido, ou seja,
+**não existe caminho** para remover o item que sustenta a arte ou o pedido. Mudar isso exige reabrir
+pelo fluxo formal (que registra a reabertura), nunca editar por cima.
+
 ## Autoridade do preço — a decisão é do servidor, em 3 camadas
 
 Nenhum total que o navegador manda é aceito como verdade. A cadeia é:

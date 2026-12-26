@@ -1,0 +1,83 @@
+{
+  "ambiente": "PostgreSQL 16 descartavel, sem rede e com dados sinteticos",
+  "migracao": "supabase/migrations/20261227120000_pla_t061_versionamento_de_kits.sql",
+  "banco_canonico_alterado": false,
+  "casos": [
+    {
+      "caso": "criar o kit gera a versao 1",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    },
+    {
+      "caso": "editar gera a versao 2",
+      "esperado": "2",
+      "obtido": "2",
+      "ok": true
+    },
+    {
+      "caso": "a versao 1 continua com o preco antigo",
+      "esperado": "300",
+      "obtido": "300",
+      "ok": true
+    },
+    {
+      "caso": "item que saiu e registrado como saiu",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    },
+    {
+      "caso": "item que entrou e registrado como entrou",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    },
+    {
+      "caso": "mudar quantidade vira registro de quantidade",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    },
+    {
+      "caso": "item que saiu NAO aparece como preco ou quantidade",
+      "esperado": "0",
+      "obtido": "0",
+      "ok": true
+    },
+    {
+      "caso": "mudar preco vira registro de preco",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    },
+    {
+      "caso": "mudar campo que nao e conteudo nao cria versao",
+      "esperado": "3",
+      "obtido": "3",
+      "ok": true
+    },
+    {
+      "caso": "cliente autenticado le a trilha",
+      "esperado": "t",
+      "obtido": "t",
+      "ok": true
+    },
+    {
+      "caso": "cliente autenticado nao escreve na trilha",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    },
+    {
+      "caso": "cliente autenticado nao mexe no trigger",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    }
+  ],
+  "resultado": "APROVADO",
+  "sha": "6e66bde49745024e096aa0c420ea29377d71f37f",
+  "data": "2026-12-26T13:19:07+00:00",
+  "origem": "postgres descartavel em conteiner (pla-t061-f6b9761cea)"
+}

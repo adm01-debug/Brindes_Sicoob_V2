@@ -327,8 +327,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 321 | PLA-T023 | P2 | PARCIAL | Tipos, APIs e inventário de runtime |
 | 322 | PLA-T030 | P2 | PARCIAL | Certificar banco e recursos Edge |
 | 323 | PLA-T033 | P2 | PARCIAL | Versão observada pela tela na transição de status |
-| 324 | PLA-T036 | P3 | PARCIAL | Remoção de item pós-aprovação já é bloqueada pelo guard geral de imutabilidade |
-| 325 | PLA-T038 | P3 | PARCIAL | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
+| 324 | PLA-T036 | P3 | RESOLVIDO | Remoção de item pós-aprovação já é bloqueada pelo guard geral de imutabilidade |
+| 325 | PLA-T038 | P3 | RESOLVIDO | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
 | 326 | PLA-T041 | P2 | PARCIAL | Identidade e recuperação de rascunhos |
 | 327 | PLA-T042 | P2 | PARCIAL | Formato, retenção e concorrência entre abas |
 | 328 | PLA-T045 | P2 | HOMOLOGADO | Homologar edição resiliente |
@@ -338,7 +338,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 332 | PLA-T050 | P2 | HOMOLOGADO | Homologar notificações ponta a ponta |
 | 333 | PLA-T051 | P2 | PARCIAL | Convites institucionais (homologação) |
 | 334 | PLA-T052 | P2 | PARCIAL | Alçada de verba de PA já tem tela com trilha e aprovação; falta unificar com as demais alçadas |
-| 335 | PLA-T053 | P3 | PARCIAL | Exclusão de delegado expirado e delegações sobrepostas já implementadas; falta o ensaio formal |
+| 335 | PLA-T053 | P3 | RESOLVIDO | Exclusão de delegado expirado e delegações sobrepostas já implementadas; falta o ensaio formal |
 | 336 | PLA-T054 | P2 | PRONTO | Propostas institucionais comparáveis |
 | 337 | PLA-T055 | P2 | PRONTO | Escolha e fornecedor único |
 | 338 | PLA-T057 | P2 | HOMOLOGADO | Homologar governança entre cooperativas |
@@ -609,7 +609,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 603 | PLA-T013 | P3 | PARCIAL | Dívida técnica residual |
 | 604 | PLA-T026 | P3 | PARCIAL | Integridade e desempenho do banco |
 | 605 | PLA-T028 | P3 | PARCIAL | Ensaiar evolução e compatibilidade |
-| 606 | PLA-T061 | P3 | PARCIAL | Templates, favoritos e coleções |
+| 606 | PLA-T061 | P3 | RESOLVIDO | Templates, favoritos e coleções |
 | 607 | PLA-T067 | P3 | PARCIAL | Persistência e compartilhamento de kits |
 | 608 | PLA-T078 | P3 | PRONTO | Colaboração Magic Up (decisão D09) |
 | 609 | PLA-T084 | P3 | RESOLVIDO | Rastreio manual explícito e comprovante de entrega implementados (#753/#754) |

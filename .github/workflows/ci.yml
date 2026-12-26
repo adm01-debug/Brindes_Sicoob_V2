@@ -251,6 +251,15 @@ jobs:
       - name: Simular vendas reais que alimentam o selo mais vendido
         run: python3 scripts/qa/simular-vendas-reais-sicoob.py
 
+      - name: Simular conversao idempotente de orcamento em pedido
+        run: python3 scripts/qa/simular-conversao-idempotente-sicoob.py
+
+      - name: Simular delegacao expirada na fila de aprovacao
+        run: python3 scripts/qa/simular-delegacao-expirada-sicoob.py
+
+      - name: Simular versionamento e itens removidos de kit
+        run: python3 scripts/qa/simular-versionamento-kits.py
+
       - name: Simular cotas de IA por papel e isolamento do ator
         run: python3 scripts/qa/simular-cotas-ia.py
 
