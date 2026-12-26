@@ -245,7 +245,8 @@ supabase/
 ### RLS
 - RLS é auditada por gates estáticos e remotos; a comprovação do ambiente exige credenciais administrativas e execução verde do workflow de compliance
 - Policies baseadas em `auth.uid()` e `has_role()`
-- Multi-tenancy via `organization_id` com isolamento completo
+- **Isolamento efetivo é por cooperativa** (e pelo posto de atendimento dentro dela): `current_user_cooperativa_id()` resolve o tenant do usuário e as policies de pedido, arte, aprovação, verba e entrega filtram por ela. A prova cruzada entre duas cooperativas roda em `scripts/qa/simular-rls-cruzada-sicoob.py`.
+- `organization_id` existe em `quotes`, `orders` e `order_items` (coluna **anulável**, `REFERENCES organizations`), mas **não** é o eixo de isolamento — é legado da promessa original de multi-tenancy, que não foi adotada. Não use essa coluna para autorizar acesso.
 
 ---
 
