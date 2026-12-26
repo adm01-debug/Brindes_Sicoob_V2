@@ -14,7 +14,8 @@ export type DossierSource =
   | 'payments'
   | 'shipment'
   | 'receipts'
-  | 'quote';
+  | 'quote'
+  | 'items';
 
 export const DOSSIER_SOURCE_LABELS: Record<DossierSource, string> = {
   history: 'Status',
@@ -26,6 +27,7 @@ export const DOSSIER_SOURCE_LABELS: Record<DossierSource, string> = {
   shipment: 'Remessa',
   receipts: 'Recebimentos',
   quote: 'Proposta de origem',
+  items: 'Itens do pedido',
 };
 
 export interface DossierEvent {
@@ -49,7 +51,7 @@ export interface OrderDossier {
 export const sourceList = (sources: DossierSource[]) =>
   sources.map((source) => DOSSIER_SOURCE_LABELS[source]).join(', ');
 
-type EventSource = Exclude<DossierSource, 'quote'>;
+type EventSource = Exclude<DossierSource, 'quote' | 'items'>;
 type RawEvent = Omit<DossierEvent, 'source' | 'actor'> & { actorId?: string | null };
 
 const ARTWORK_DECISIONS: Record<string, string> = {
