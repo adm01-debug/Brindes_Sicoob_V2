@@ -120,6 +120,7 @@ jobs:
           python3 scripts/qa/simular-recompra-arte-aprovada.py
           python3 scripts/qa/simular-catalogo-eventos-notificacao.py
           python3 scripts/qa/simular-agenda-health-check.py
+          python3 scripts/qa/simular-frete-na-criacao-do-kit.py
 
   experiencia:
     needs: escopo
