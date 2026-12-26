@@ -78,6 +78,11 @@ jobs:
         # baseline versionado. Roda mesmo quando o check de producao e pulado.
         run: node scripts/docs/gerar-dicionario-de-dados.mjs --check
 
+      - name: Manifesto de ambientes confere com o checkout (PLA-T039)
+        # Offline: compara docs/execucao/manifesto-ambientes.json com o HEAD. O
+        # manifesto tinha ficado 15 dias defasado porque nada rodava o --conferir.
+        run: node scripts/release/gerar-manifesto-ambientes.mjs --conferir
+
       - name: Comparar producao contra o baseline versionado
         if: env.SKIP != '1'
         env:
