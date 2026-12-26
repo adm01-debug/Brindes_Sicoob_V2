@@ -28,7 +28,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
 | 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
-| 25 | ADM-27 | P3 | PARCIAL | ADM-27: e-mail de DND/resumo via Resend; imediato só push; WhatsApp sem provedor |
+| 25 | ADM-27 | P3 | RESOLVIDO | ADM-27: e-mail de DND/resumo/imediato via Resend; WhatsApp sem provedor |
 | 26 | ADM-35 | P3 | RESOLVIDO | Notificação de "pico sazonal" disparada por dado simulado |
 | 27 | ADM-38 | P3 | RESOLVIDO | "Criar orçamento com sugestões" perde cliente e itens |
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
@@ -321,7 +321,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 315 | PLA-T015 | P2 | PARCIAL | Reorganizar execução e custo da CI |
 | 316 | PLA-T016 | P2 | PARCIAL | Artefato único e reproduzível |
 | 317 | PLA-T017 | P2 | PARCIAL | Endurecer Actions e dependências |
-| 318 | PLA-T020 | P2 | PARCIAL | Operação observável da CI |
+| 318 | PLA-T020 | P2 | RESOLVIDO | Operação observável da CI |
 | 319 | PLA-T021 | P2 | PARCIAL | Inventário completo de schema |
 | 320 | PLA-T022 | P2 | PARCIAL | Reconciliar migrations e baseline |
 | 321 | PLA-T023 | P2 | PARCIAL | Tipos, APIs e inventário de runtime |
