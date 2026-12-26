@@ -20,8 +20,7 @@ migration, por isso a tabela abaixo tem 8 entradas):
 | Relatório mensal (DOC-34) | `20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql` |
 | `cleanup-security-logs-daily` com nome errado (DB-32) | `20261207190000_corrigir_checks_hardening_db32.sql` — ver DB-32 |
 | Limpeza do cache de inteligência de mercado (DOC-25/DB-37) | `20261209260000_expurgo_cache_insights_ia.sql` (nesta sessão) — ver DB-37 |
-| Monitor de erros (QA-62/EDG-43) | `20261204120000_agenda_monitor_de_erros.sql` + `20261206233000` — **agendado, mas a edge `error-monitor`
-  nunca foi criada em produção** (teto do plano Supabase, ver EDG-55) |
+| Monitor de erros (QA-62/EDG-43) | `20261226134300_edg43_monitor_unico_de_erros.sql` — roda em SQL, sem a edge `error-monitor`; pendente de aplicação |
 
 ## O que falta (auditoria)
 

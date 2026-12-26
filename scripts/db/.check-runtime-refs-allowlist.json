@@ -13,6 +13,7 @@
         "crm_deals": "tabela criada na migration 20261221120000 (PLC-42, CRM nativo substitui o Bitrix24), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "seller_crm_map": "renomeada de seller_bitrix_map na migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Usada por src/hooks/useSellerCrmMap.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
-        "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
+        "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "run_error_monitor_now": "RPC da migration 20261226134300 (EDG-43, monitor de erros em SQL), pendente de aplicacao em producao. Usada por src/pages/admin/telemetry/useQaBlockMonitor.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
     }
 }

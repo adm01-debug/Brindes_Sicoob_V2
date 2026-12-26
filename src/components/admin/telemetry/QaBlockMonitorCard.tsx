@@ -1,9 +1,9 @@
 /**
  * QaBlockMonitorCard
  * --------------------------------------------------------------
- * "Bloqueios de QA": resultado do vigia `qa-block-monitor` (picos de erro,
- * violações de RLS e telemetria parada) com histórico das últimas verificações
- * (`qa_block_monitor_runs`) e o botão "Verificar agora".
+ * "Bloqueios de QA": resultado do monitor de erros (EDG-43: picos de erro de
+ * consulta) com histórico das últimas verificações (`qa_block_monitor_runs`) e
+ * o botão "Verificar agora". Violação de RLS não é monitorada.
  */
 import { AlertCircle, AlertTriangle, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
@@ -20,14 +20,25 @@ import {
 
 const ROTULO_DE_BLOCO: Record<QaBlockType, string> = {
   ERROR_SPIKE: 'Pico de erros',
-  RLS_VIOLATION: 'Violação de RLS',
-  TELEMETRY_OFFLINE: 'Telemetria parada',
 };
 
 const ROTULO_DE_ORIGEM: Record<QaBlockMonitorRun['trigger'], string> = {
   cron: 'Automática',
   manual: 'Manual',
 };
+
+// Erro do PostgREST chega como objeto simples, não como instância de Error.
+function mensagemDe(erro: unknown): string {
+  return (erro as { message?: string } | null)?.message ?? 'erro desconhecido';
+}
+
+// PGRST202: a RPC ainda não existe no banco (front publicado antes da migration).
+function mensagemDoDisparo(erro: unknown): string {
+  const codigo = (erro as { code?: string } | null)?.code;
+  if (codigo === '42501') return 'Apenas o papel dev pode disparar a verificação.';
+  if (codigo === 'PGRST202') return 'O monitor de erros ainda não foi ativado no banco.';
+  return `Falha ao verificar: ${mensagemDe(erro)}`;
+}
 
 function quando(iso: string): string {
   return new Date(iso).toLocaleString('pt-BR');
@@ -125,7 +136,7 @@ function CorpoDoCard({ historico }: { historico: ReturnType<typeof useQaBlockMon
   if (historico.error) {
     return (
       <FalhaDeLeitura
-        mensagem={historico.error instanceof Error ? historico.error.message : 'erro desconhecido'}
+        mensagem={mensagemDe(historico.error)}
         onTentarDeNovo={() => void historico.refetch()}
       />
     );
@@ -163,14 +174,7 @@ export function QaBlockMonitorCard() {
         resultado.blocks.length === 0
           ? toast.success('Verificação concluída: sem bloqueios.')
           : toast.warning(`Verificação concluída: ${resultado.blocks.length} bloqueio(s) encontrado(s).`),
-      onError: (erro) => {
-        const status = (erro as { context?: { status?: number } } | null)?.context?.status;
-        toast.error(
-          status === 401 || status === 403
-            ? 'Apenas o papel dev pode disparar a verificação.'
-            : `Falha ao verificar: ${erro instanceof Error ? erro.message : 'erro desconhecido'}`,
-        );
-      },
+      onError: (erro) => toast.error(mensagemDoDisparo(erro)),
     });
 
   return (
@@ -181,7 +185,7 @@ export function QaBlockMonitorCard() {
             <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Bloqueios de QA
           </CardTitle>
           <CardDescription>
-            Pico de erros, violação de RLS e telemetria parada (janela de 5 a 10 minutos)
+            Pico de erros de consulta nos últimos 5 minutos; roda sozinho a cada 5 minutos
           </CardDescription>
         </div>
         <Button size="sm" onClick={verificarAgora} disabled={verificar.isPending}>
