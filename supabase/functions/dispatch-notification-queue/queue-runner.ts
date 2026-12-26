@@ -30,6 +30,13 @@ export interface RunnerDeps {
   marcarAgendada: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   marcarDigest: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   logar: (entrada: Record<string, unknown>) => Promise<void>;
+  /**
+   * PLA-T047: o destinatário ainda está vigente? `profiles.is_active` sem
+   * `deleted_at`. Ausente = não filtra (compatibilidade com chamadas antigas).
+   * Sem esta guarda, um colaborador desligado continuava recebendo o aviso da
+   * cooperativa por e-mail, WhatsApp e SMS.
+   */
+  destinatarioAtivo?: (userId: string) => Promise<boolean>;
   /** Kill switch global (`notification_channels`). Ausente = canal ativo. */
   canalAtivo?: (canal: "email" | "whatsapp" | "sms") => Promise<boolean>;
   resendKey: string | undefined;
@@ -79,6 +86,16 @@ async function entregar(
 ): Promise<{ status: "success" | "skipped" | "error"; motivo?: string; canais: EntregaCanal[] }> {
   const prefs = await deps.buscarPreferencias(userId);
   const canais = canaisHabilitados(prefs);
+
+  // PLA-T047: desligado não recebe aviso. A checagem vem antes do sino e de
+  // qualquer canal externo — inclusive do WhatsApp, que é o mais intrusivo.
+  if (deps.destinatarioAtivo && !(await deps.destinatarioAtivo(userId))) {
+    return {
+      status: "skipped",
+      motivo: "destinatario_inativo",
+      canais: [],
+    };
+  }
 
   for (const n of notificacoes) {
     await deps.inserirNoApp(userId, n);

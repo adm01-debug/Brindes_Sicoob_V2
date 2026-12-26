@@ -321,7 +321,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 315 | PLA-T015 | P2 | PARCIAL | Reorganizar execução e custo da CI |
 | 316 | PLA-T016 | P2 | PARCIAL | Artefato único e reproduzível |
 | 317 | PLA-T017 | P2 | PARCIAL | Endurecer Actions e dependências |
-| 318 | PLA-T020 | P2 | PARCIAL | Operação observável da CI |
+| 318 | PLA-T020 | P2 | RESOLVIDO | Operação observável da CI |
 | 319 | PLA-T021 | P2 | PARCIAL | Inventário completo de schema |
 | 320 | PLA-T022 | P2 | PARCIAL | Reconciliar migrations e baseline |
 | 321 | PLA-T023 | P2 | PARCIAL | Tipos, APIs e inventário de runtime |
@@ -333,7 +333,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 327 | PLA-T042 | P2 | RESOLVIDO | Formato, retenção e concorrência entre abas |
 | 328 | PLA-T045 | P2 | HOMOLOGADO | Homologar edição resiliente |
 | 329 | PLA-T046 | P2 | RESOLVIDO | Eventos e outbox de notificações |
-| 330 | PLA-T047 | P2 | PARCIAL | Deduplicação e elegibilidade do destinatário |
+| 330 | PLA-T047 | P2 | RESOLVIDO | Deduplicação e elegibilidade do destinatário |
 | 331 | PLA-T049 | P2 | PARCIAL | Falhas de entrega e alertas |
 | 332 | PLA-T050 | P2 | HOMOLOGADO | Homologar notificações ponta a ponta |
 | 333 | PLA-T051 | P2 | PARCIAL | Convites institucionais (homologação) |
