@@ -275,6 +275,9 @@ jobs:
       - name: Simular ACL padrão, sobrecargas e herança de papéis
         run: python3 scripts/qa/simular-acl-efetiva.py
 
+      - name: Simular catálogo de eventos e conserto das notificações internas
+        run: python3 scripts/qa/simular-catalogo-eventos-notificacao.py
+
       - name: Simular teto de alçada superior na aprovação Sicoob
         run: python3 scripts/qa/simular-alcada-superior-sicoob.py
 

@@ -1,0 +1,50 @@
+{
+  "caso_de_teste": "agenda-health-check",
+  "total": 7,
+  "aprovados": 6,
+  "casos": [
+    {
+      "caso": "sem Vault nao cria job",
+      "obtido": "0",
+      "esperado": "0",
+      "ok": true
+    },
+    {
+      "caso": "com Vault cria exatamente 1 job",
+      "obtido": "1",
+      "esperado": "1",
+      "ok": true
+    },
+    {
+      "caso": "cadencia de 15 minutos",
+      "obtido": "7,22,37,52 * * * *",
+      "esperado": "7,22,37,52 * * * *",
+      "ok": true
+    },
+    {
+      "caso": "chama o despachante",
+      "obtido": "SELECT public.dispatch_sicoob_connections_health_check();",
+      "esperado": "SELECT public.dispatch_sicoob_connections_health_check();",
+      "ok": true
+    },
+    {
+      "caso": "job fica ativo",
+      "obtido": "t",
+      "esperado": "t",
+      "ok": true
+    },
+    {
+      "caso": "reaplicar mantem 1 job (nao duplica)",
+      "obtido": "1",
+      "esperado": "1",
+      "ok": true
+    },
+    {
+      "caso": "cadencia errada derruba a migration",
+      "obtido": false,
+      "esperado": true,
+      "ok": false
+    }
+  ],
+  "veredito": "REPROVADO"
+}

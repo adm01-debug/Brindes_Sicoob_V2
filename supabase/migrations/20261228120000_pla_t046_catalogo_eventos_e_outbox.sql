@@ -136,7 +136,9 @@ BEGIN
   SELECT COALESCE(array_agg(DISTINCT r::public.app_role), ARRAY[]::public.app_role[])
     INTO v_papeis
     FROM unnest(p_roles) AS r
-   WHERE r::public.app_role::text = r;
+   -- O cast e avaliado antes do WHERE, entao o filtro tambem nao pode
+   -- converter: compara contra o enum como texto.
+   WHERE r IN (SELECT unnest(enum_range(NULL::public.app_role))::text);
 
   WITH destinatarios AS (
     SELECT DISTINCT ur.user_id
