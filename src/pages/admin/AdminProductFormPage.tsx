@@ -8,6 +8,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { invokeExternalDbSingle, fetchPromobrindProductById, getProductImageUrl, getProductPrice, getProductStock, type PromobrindProduct } from '@/lib/external-db';
 import { CATALOG_MASTER_READ_ONLY } from '@/lib/external-db/bridge';
+import { normalizeOriginCountry } from '@/lib/external-db/product-types';
 import { useAuditLog } from '@/hooks/admin/useAuditLog';
 import { toast } from 'sonner';
 import { type ProductFormData } from '@/components/admin/products/ProductFormSchema';
@@ -92,7 +93,7 @@ function mapProductToFormData(product: EditableProduct): Partial<ProductFormData
     allows_personalization: valueOr(product.allows_personalization, true), has_gift_box: valueOr(product.has_gift_box, false),
     has_optional_packaging: valueOr(product.has_optional_packaging, false), ncm_code: valueOr(product.ncm_code, ''),
     ean: valueOr(product.ean, ''), gtin: valueOr(product.gtin, ''), ipi_rate: valueOr(product.ipi_rate, null),
-    country_of_origin: valueOr(product.country_of_origin, ''), cfop: valueOr(product.cfop, ''),
+    country_of_origin: normalizeOriginCountry(product.country_of_origin ?? product.origin_country), cfop: valueOr(product.cfop, ''),
     csosn: valueOr(product.csosn, ''), icms_rate: valueOr(product.icms_rate, null),
     pis_rate: valueOr(product.pis_rate, null), cofins_rate: valueOr(product.cofins_rate, null),
     tax_regime: valueOr(product.tax_regime, ''), cest: valueOr(product.cest, ''),

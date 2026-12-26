@@ -86,6 +86,12 @@ export interface PromobrindProduct {
   /** Campo futuro/derivado; ainda não faz parte dos selects do banco externo. */
   price_freshness_threshold_days?: number | null;
   lead_time_days?: number | null;
+  /** Dados fiscais intrínsecos do produto; só a ficha (`_DETAIL`) os pede. */
+  ncm_code?: string | null;
+  ipi_rate?: number | null;
+  origin_country?: string | null;
+  ean?: string | null;
+  gtin?: string | null;
   kit_components?: Array<{
     id: string; component_name: string | null; component_code: string | null;
     component_product_id: string | null; component_sku: string | null;
@@ -133,6 +139,12 @@ export function getProductStock(product: PromobrindProduct): number {
   return product.stock_quantity || 0;
 }
 
+/** O catálogo grava `India` sem acento; o formulário só tem a opção `Índia`. */
+export function normalizeOriginCountry(country: string | null | undefined): string {
+  if (country === 'India') return 'Índia';
+  return country ?? '';
+}
+
 // Select field constants
 // NOTE: `price_updated_at` is the SSOT for price freshness — populated via
 // trigger on the external Promobrind DB whenever any price field changes.
@@ -166,6 +178,7 @@ export const PRODUCT_SELECT_FIELDS_LEGACY =
 // `_LEGACY` segue sendo o mínimo seguro do fallback e não ganha colunas.
 export const PRODUCT_SELECT_FIELDS_DETAIL =
   `${PRODUCT_IDENTITY_FIELDS}, sale_price, ${PRODUCT_COMMON_FIELDS}, tags, lead_time_days, ` +
+  'ncm_code, ipi_rate, origin_country, ean, gtin, ' +
   `${PRODUCT_DIMENSION_FIELDS}, ${PRODUCT_PACKAGING_FIELDS}`;
 
 // #2: also trigger fallback when orderBy hits a missing column

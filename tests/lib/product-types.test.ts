@@ -3,6 +3,7 @@ import {
   getProductImageUrl,
   getProductPrice,
   getProductStock,
+  normalizeOriginCountry,
   PRODUCT_SELECT_FIELDS_DETAIL,
   PRODUCT_SELECT_FIELDS_LEGACY,
   PRODUCT_SELECT_FIELDS_WITH_SALE,
@@ -108,5 +109,27 @@ describe('contrato de seleção do catálogo', () => {
   ])('não solicita a coluna legada dimensions', (select) => {
     expect(select.split(',').map((field) => field.trim())).not.toContain('dimensions');
     expect(select).toContain('height_cm');
+  });
+});
+
+describe('dados fiscais do produto', () => {
+  const colunas = (select: string) => select.split(',').map((field) => field.trim());
+
+  it('a ficha pede as colunas fiscais que o formulário exibe', () => {
+    expect(colunas(PRODUCT_SELECT_FIELDS_DETAIL)).toEqual(
+      expect.arrayContaining(['ncm_code', 'ipi_rate', 'origin_country', 'ean', 'gtin']),
+    );
+    // Nome do formulário, não do catálogo: pedir isso derrubaria o select da ficha.
+    expect(colunas(PRODUCT_SELECT_FIELDS_DETAIL)).not.toContain('country_of_origin');
+  });
+
+  it.each([
+    ['India', 'Índia'],
+    ['China', 'China'],
+    ['Brasil', 'Brasil'],
+    [null, ''],
+    [undefined, ''],
+  ])('país de origem %s vira a opção %s do formulário', (catalogo, formulario) => {
+    expect(normalizeOriginCountry(catalogo)).toBe(formulario);
   });
 });
