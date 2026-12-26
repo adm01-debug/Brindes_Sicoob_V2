@@ -1105,6 +1105,10 @@ const TARGETS = [
     sha256: "73b24c97354b8a160b45d19a60a3aa11389778929182f8212304d9eb099cf4d0",
   },
   {
+    file: "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+    sha256: "9b3a7cffc9633cddf02503b39972a5ef75460af4092470f8d1a1e023bccfe850",
+  },
+  {
     file: "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
     sha256: "c399f9bfe5fb8338bbbc05b73e07102be2edc2a6cfe9ebcc21ce4d06a50c8aff",
   },
