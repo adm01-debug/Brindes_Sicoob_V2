@@ -133,9 +133,13 @@ BEGIN
     END IF;
     SELECT quote_number, total INTO v_quote_number, v_total
       FROM public.quotes WHERE id = v_existing.quote_id;
+    -- Repeticao idempotente: devolve o que ESTA gravado, nao o que veio agora.
+    -- Se o segundo pedido trouxe outro frete, o orcamento continua sendo o
+    -- primeiro; mentir aqui faria a tela mostrar um valor que nao foi salvo.
     RETURN jsonb_build_object('quote_id', v_existing.quote_id, 'quote_number', v_quote_number,
-      'shipping_cost', COALESCE(v_freight, 0),
-      'freight_uf', v_freight_uf, 'total', v_total);
+      'shipping_cost', COALESCE((SELECT shipping_cost FROM public.quotes WHERE id = v_existing.quote_id), 0),
+      'freight_uf', NULL,
+      'total', (SELECT total FROM public.quotes WHERE id = v_existing.quote_id));
   END IF;
 
   FOR v_item IN SELECT value FROM jsonb_array_elements(p_items)

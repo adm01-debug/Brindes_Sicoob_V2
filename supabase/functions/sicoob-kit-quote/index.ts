@@ -49,6 +49,8 @@ interface KitQuoteBody {
   kitName?: unknown;
   kitType?: unknown;
   kitQuantity?: unknown;
+  freight?: unknown;
+  freightUf?: unknown;
   identityTag?: unknown;
   idempotencyKey?: unknown;
   lines?: unknown;
@@ -199,6 +201,19 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
       return json(req, { error: 'A composição do kit é inválida.' }, 400);
     }
 
+    // PLB-09: frete escolhido no montador. Validado aqui para o erro ser 400 com
+    // mensagem, e nao uma excecao da RPC depois de o orcamento ja existir.
+    const freightRaw = typeof body.freight === 'number' ? body.freight : Number(body.freight);
+    const freight = Number.isFinite(freightRaw) && freightRaw > 0 ? Math.round(freightRaw * 100) / 100 : null;
+    if (body.freight != null && body.freight !== '' && freight == null) {
+      return json(req, { error: 'Frete inválido.' }, 400);
+    }
+    if (freight != null && freight > 1_000_000) return json(req, { error: 'Frete inválido.' }, 400);
+    const freightUfRaw = typeof body.freightUf === 'string' ? body.freightUf.trim().toUpperCase() : '';
+    if (freightUfRaw && !/^[A-Z]{2}$/.test(freightUfRaw)) {
+      return json(req, { error: 'Destino do frete inválido.' }, 400);
+    }
+
     const lines = body.lines as KitLineRequest[];
     const productIds = [...new Set(lines.map((line) => line.productId))];
     if (!productIds.length || productIds.length > 50) return json(req, { error: 'Quantidade de produtos inválida.' }, 400);
@@ -313,6 +328,8 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
         type: kitType,
         quantity: kitQuantity,
         identity_tag: identityTag || null,
+        freight,
+        freight_uf: freightUfRaw || null,
       },
       p_items: verifiedLines,
       p_personalizations: verifiedPersonalizations,
@@ -340,6 +357,7 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
     }
 
     return json(req, {
+      shippingCost: typeof result.shipping_cost === 'number' ? result.shipping_cost : freight ?? 0,
       ocupacaoPercent: conferencia.ocupacao_percent,
       conferenciaFisica: conferencia.calculavel ? 'completo' : 'revisao_tecnica',
       quoteId: result.quote_id,

@@ -86,7 +86,8 @@ export function useKitBuilderQuote() {
 
     setIsCreatingQuote(true);
     try {
-      const candidate = buildKitQuotePayload(kitState, kitQuantity, 'pending');
+      // PLB-09: o frete vai no payload; a URL abaixo continua por compatibilidade.
+      const candidate = buildKitQuotePayload(kitState, kitQuantity, 'pending', freightQuote);
       const fingerprint = kitQuoteFingerprint(candidate);
       idempotencyRef.current = idempotencyKey(idempotencyRef.current, fingerprint);
       const payload = { ...candidate, idempotencyKey: idempotencyRef.current.key };
