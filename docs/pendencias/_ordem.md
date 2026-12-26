@@ -200,7 +200,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 194 | ADM-47 | P2 | RESOLVIDO | ADM-47 — risco do produto já usa estado vazio real, não dado sintético |
 | 195 | ADM-49 | P2 | RESOLVIDO | ADM-49 — templates de mockup já salvam e reaplicam a configuração |
 | 196 | ADM-50 | P2 | PRONTO | ADM-50 Anexo de arquivo de arte vetorial ao mockup |
-| 197 | ADM-51 | P2 | PARCIAL | Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole fa |
+| 197 | ADM-51 | P2 | RESOLVIDO | Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole fa |
 | 198 | ADM-57 | P2 | RESOLVIDO | ADM-57 — dashboard pessoal já tem entrada 'Meu painel' no menu |
 | 199 | DB-03 | P2 | PRONTO | 35 migrations ativas sem ledger cujo efeito não existe no banco |
 | 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
