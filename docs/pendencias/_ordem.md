@@ -92,7 +92,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
 | 87 | PLA-T035 | P1 | RESOLVIDO | Criação idempotente: tabela e chave persistente |
 | 88 | PLA-T037 | P3 | RESOLVIDO | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
-| 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
+| 89 | PLA-T039 | P1 | RESOLVIDO | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
 | 91 | PLA-T043 | P1 | RESOLVIDO | Logout, revogação e troca de unidade |
 | 92 | PLA-T044 | P3 | RESOLVIDO | Autosave com estados local/remoto/confirmado/conflito já implementado (QuoteAutoSave.tsx) |
@@ -275,7 +275,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
 | 270 | EDG-47 | P2 | PRONTO | `connections-hub-audit` aprova sem verificar e executa rotinas |
 | 271 | EDG-50 | P2 | PARCIAL | `mcp-server` expõe só 4 ferramentas de leitura |
-| 272 | EDG-54 | P2 | PARCIAL | Inventário de segredos incompleto e verificador não criado |
+| 272 | EDG-54 | P2 | RESOLVIDO | Inventário de segredos incompleto e verificador não criado |
 | 273 | EDG-55 | P2 | PARCIAL | Capacidade esgotada: 106 fontes para 100 vagas |
 | 274 | FE-004 | P3 | RESOLVIDO | Itens de Marketing/QA da sidebar já têm rota registrada (sem 404) |
 | 275 | FE-006 | P3 | RESOLVIDO | Abas de Estrutura SICOOB já têm página dedicada cada (não caem em Cooperativas) |
@@ -288,7 +288,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
 | 283 | FE-022 | P2 | RESOLVIDO | Deep links para o Super Filtro com parâmetros não reconhecidos |
 | 284 | FE-031 | P2 | RESOLVIDO | Histórico de preço do produto não exibido |
-| 285 | FE-040 | P2 | PARCIAL | Busca global só procura produtos e clientes |
+| 285 | FE-040 | P2 | RESOLVIDO | Busca global só procura produtos e clientes |
 | 286 | FE-042 | P2 | PRONTO | Busca visual por foto e busca avançada não ligadas |
 | 287 | FE-050 | P3 | RESOLVIDO | Card 'Comprados juntos' ligado na pagina de produto |
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |
