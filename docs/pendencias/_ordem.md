@@ -609,7 +609,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 603 | PLA-T013 | P3 | PARCIAL | Dívida técnica residual |
 | 604 | PLA-T026 | P3 | PARCIAL | Integridade e desempenho do banco |
 | 605 | PLA-T028 | P3 | PARCIAL | Ensaiar evolução e compatibilidade |
-| 606 | PLA-T061 | P3 | PARCIAL | Templates, favoritos e coleções |
+| 606 | PLA-T061 | P3 | RESOLVIDO | Templates, favoritos e coleções |
 | 607 | PLA-T067 | P3 | PARCIAL | Persistência e compartilhamento de kits |
 | 608 | PLA-T078 | P3 | PRONTO | Colaboração Magic Up (decisão D09) |
 | 609 | PLA-T084 | P3 | RESOLVIDO | Rastreio manual explícito e comprovante de entrega implementados (#753/#754) |
