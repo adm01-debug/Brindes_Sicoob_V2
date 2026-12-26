@@ -41,3 +41,18 @@ RPC — validar (e, se a política pedir, reservar) a verba em `pending_singular
 - NAO INICIADO
 
 - Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`.
+
+## Prova de execução (2026-12-24)
+
+A verba não é validada no navegador: o servidor recusa o orçamento que estoura o saldo do PA.
+
+`supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql`:
+
+- `:42-105` — `pa_verba_estado_para_orcamento(uuid, timestamptz, uuid)` (SECURITY DEFINER) devolve o saldo livre nos quatro estados da verba e a soma dos orçamentos em voo. `REVOKE ALL FROM PUBLIC, anon`; `GRANT EXECUTE TO authenticated`.
+- `:167,173,186-189` — o gatilho levanta exceção com texto de negócio:
+  `'A verba do PA nesta competência não cobre este orçamento: saldo livre de %s, %s já comprometido em orçamentos em aberto e %s solicitado.'`
+- `:216-232` — preflight que aborta a migration se `quote_respects_pa_alcada` sumir, se ela voltar a declarar `quote_status[]`, se voltar a resolver o PA por `profiles.id`, se parar de consultar a verba, ou se o gatilho `zzzz_quote_respects_pa_alcada` desaparecer de `public.quotes`.
+
+O `indice-lacunas.csv` (fonte única) já marcava `RESOLVIDO`; a ficha estava desatualizada.
+
+**Estado:** RESOLVIDO.
