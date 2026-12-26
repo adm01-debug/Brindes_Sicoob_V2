@@ -67,7 +67,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 61 | FE-012 | P1 | PRONTO | Admin/supervisor cai em "acesso negado" logo após o login |
 | 62 | FE-015 | P1 | PRONTO | Link compartilhado de carrinho e `/carrinhos/novo` dão 404 |
 | 63 | FE-020 | P1 | PARCIAL | Filtros exibidos e contados, mas não aplicados |
-| 64 | FE-030 | P1 | STUB/MOCK | Selos de inteligência de mercado com dados fictícios na página do produto |
+| 64 | FE-030 | P1 | PARCIAL | selo "Mais vendido" lê is_bestseller (corrigido, com validade e catraca de 10 testes); faltam a MV de venda real e decidir o órfão SmartSuggestions.tsx (MOCK_SUGGESTIONS) |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
 | 67 | FE-086 | P2 | RESOLVIDO | E-mails transacionais (orçamento e pedido) |
@@ -273,13 +273,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
 | 268 | EDG-44 | P2 | NAO_INICIADA | Alertas Sentry e gates de observabilidade das Edge Functions |
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
-| 270 | EDG-47 | P2 | STUB/MOCK | `connections-hub-audit` aprova sem verificar e executa rotinas |
+| 270 | EDG-47 | P2 | RESOLVIDA | `connections-hub-audit/index.ts:142` le a RPC de evidencia operacional e confere o job em `cron.job`; sem credencial o probe falha explicado |
 | 271 | EDG-50 | P2 | PARCIAL | `mcp-server` expõe só 4 ferramentas de leitura |
 | 272 | EDG-54 | P2 | PARCIAL | Inventário de segredos incompleto e verificador não criado |
 | 273 | EDG-55 | P2 | PARCIAL | Capacidade esgotada: 106 fontes para 100 vagas |
 | 274 | FE-004 | P3 | RESOLVIDO | Itens de Marketing/QA da sidebar já têm rota registrada (sem 404) |
 | 275 | FE-006 | P3 | RESOLVIDO | Abas de Estrutura SICOOB já têm página dedicada cada (não caem em Cooperativas) |
-| 276 | FE-007 | P2 | STUB/MOCK | Command palette (⌘K) com destinos e ações sem efeito |
+| 276 | FE-007 | P2 | RESOLVIDA | `AdvancedSearch.tsx:107` roteia pelo `href` do resultado; palette usa `handleSelect(result.href)` em GlobalSearchPalette.tsx:32 |
 | 277 | FE-008 | P2 | RESOLVIDA | `HelpCenterPage` roteada em `/ajuda` (src/routes/config/tools.ts:10) |
 | 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
@@ -294,7 +294,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |
 | 289 | FE-070 | P2 | ORFA | "Onda C6" do comparador praticamente toda órfã |
 | 290 | FE-080 | P2 | PARCIAL | Kanban de orçamentos cobre 5 de 13 status |
-| 291 | FE-081 | P2 | STUB/MOCK | Limite de desconto exibido fixo em 10% |
+| 291 | FE-081 | P2 | RESOLVIDA | `seller_discount_limits` por vendedor; `NegotiationMarkupCard.tsx:33,44-48` compara desconto real x aparente e avisa quando excede a alcada |
 | 292 | FE-082 | P3 | RESOLVIDO | Insight de margem vs. historico do vendedor ligado no construtor de orcamento |
 | 293 | FE-084 | P2 | BLOQUEADA_EXTERNA | Sincronização com Bitrix24 no orçamento |
 | 294 | FE-090 | P3 | RESOLVIDO | Painel financeiro do pedido deixou de exibir margem inventada de 32% |
@@ -565,7 +565,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 559 | EDG-26 | P3 | STUB/MOCK | `cleanup-notifications` e `process-queue` redundantes/vazias |
 | 560 | EDG-31 | P3 | ORFA | Seeds e diagnóstico de QA sem caminho de uso |
 | 561 | EDG-37 | P3 | ORFA | Utilitários órfãos publicados |
-| 562 | EDG-46 | P3 | STUB/MOCK | `system-healthcheck` com resultado fixo |
+| 562 | EDG-46 | P3 | RESOLVIDA | `system-healthcheck/index.ts:72,94,114` deriva cada status de `res.ok` real, sem `healthy` literal |
 | 563 | EDG-48 | P3 | RESOLVIDO | Teste de conexão MCP faz ping real ao mcp-server, não mais fingido |
 | 564 | EDG-49 | P3 | RESOLVIDO | migration-health-check agora tem painel chamador (SystemStatusPage) |
 | 565 | EDG-51 | P3 | BLOQUEADA_EXTERNA | Voz depende de ElevenLabs e do gateway de IA |
