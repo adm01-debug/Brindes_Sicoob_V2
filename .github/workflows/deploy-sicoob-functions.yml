@@ -85,6 +85,7 @@ jobs:
             connections-health-check \
             webhook-inbound \
             inbound-webhook-processor \
+            recheck-file-scans \
             send-notification \
             trends-insights \
             send-newsletter \

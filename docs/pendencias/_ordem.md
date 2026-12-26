@@ -263,7 +263,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 257 | EDG-29 | P2 | RESOLVIDO | Aprovação pública descarta a observação do cliente |
 | 258 | EDG-30 | P2 | RESOLVIDO | Pipeline de publicação cobre 7 de 100 funções |
 | 259 | EDG-33 | P2 | PARCIAL | Desafio WebAuthn no servidor (`webauthn-challenge`) |
-| 260 | EDG-34 | P2 | PARCIAL | `secure-upload` não varre arquivos de fato |
+| 260 | EDG-34 | P2 | RESOLVIDO | `secure-upload` não varre arquivos de fato |
 | 261 | EDG-35 | P2 | BLOQUEADA_EXTERNA | `dropbox-list`: credencial ausente, sem renovação e sem autenticação |
 | 262 | EDG-36 | P2 | BLOQUEADA_EXTERNA | `cnpj-lookup` depende de `CNPJA_API_KEY` não configurada |
 | 263 | EDG-38 | P3 | RESOLVIDO | Dossiê BI compartilhável: link, conteúdo público e segredo dedicado já no ar |
@@ -511,7 +511,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
 | 506 | ADM-53 | P3 | PRONTO | Colaboração no Magic Up (comentários, link público, reações) |
 | 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
-| 508 | ADM-56 | P3 | PARCIAL | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
+| 508 | ADM-56 | P3 | RESOLVIDO | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | PARCIAL | 4 das 12 tabelas sao funcionais (scheduled_reports, rate_limits, feature_flags, analytics_events); 8 orfas aguardam decisao de arquivamento |
 | 510 | DB-04 | P3 | PARCIAL | Documentação de schema desatualizada em relação ao banco |
 | 511 | DB-08 | P3 | RESOLVIDO | DB-08 — filtros, alertas, histórico de preço e painel de qualidade já ligados |

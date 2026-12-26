@@ -1,73 +1,101 @@
-import { useCMS, type CMSSection } from "@/hooks/useCMS";
-import { Link } from "react-router-dom";
-import { cn } from "@/lib/utils";
+/**
+ * CmsSections — renderiza as seções livres do CMS na página pública.
+ *
+ * ADM-26: as abas SEO e Visual do CMS já eram aplicadas no app, mas 'Seções'
+ * gravava em `cms_sections` e **nada** lia de volta: o marketing criava bloco
+ * de texto e o site não mudava. Aqui as seções ativas são lidas em ordem e
+ * renderizadas; sem seção ativa o componente não ocupa espaço na página.
+ *
+ * Conteúdo vem de administrador, então `html` passa por sanitização — HTML
+ * livre não vira `<script>` na página de quem compra.
+ */
+import { useQuery } from "@tanstack/react-query";
+import type { ReactElement } from "react";
+import DOMPurify from "dompurify";
+import { supabase } from "@/integrations/supabase/client";
 
-function texto(valor: unknown): string | null {
-  return typeof valor === "string" && valor.trim().length > 0 ? valor.trim() : null;
+export interface CmsSectionRow {
+  id: string;
+  name: string;
+  type: string;
+  content: Record<string, unknown> | null;
+  sort_order: number | null;
 }
 
-function booleano(valor: unknown): boolean {
-  return valor === true;
+function texto(conteudo: Record<string, unknown>, chave: string): string | null {
+  const valor = conteudo[chave];
+  return typeof valor === "string" && valor.trim().length > 0 ? valor : null;
 }
 
-function SecaoHtml({ html }: { html: string | null }) {
-  return html ? <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: html }} /> : null;
+export async function listarSecoesAtivas(): Promise<CmsSectionRow[]> {
+  const { data, error } = await supabase
+    .from("cms_sections")
+    .select("id, name, type, content, sort_order")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true });
+  if (error) {
+    // Página comercial nunca cai por causa do CMS: fica sem as seções.
+    return [];
+  }
+  return (data ?? []) as CmsSectionRow[];
 }
 
-function ConteudoDaSecao({ secao }: { secao: CMSSection }) {
+function CorpoDaSecao({ corpo, html }: { corpo: string | null; html: boolean }): ReactElement | null {
+  if (!corpo) return null;
+  if (!html) return <p className="mt-4 whitespace-pre-line text-foreground/90">{corpo}</p>;
+  return (
+    <div
+      className="prose prose-sm mt-4 max-w-none"
+      // Sanitizado: HTML vem de administrador, mas não pode virar `<script>`.
+      dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(corpo) }}
+    />
+  );
+}
+
+export function CmsSection({ secao }: { secao: CmsSectionRow }): ReactElement {
   const conteudo = (secao.content ?? {}) as Record<string, unknown>;
-  const tipo = secao.type.trim().toLowerCase();
-
-  if (tipo === "html") return <SecaoHtml html={texto(conteudo.html)} />;
-
-  const titulo = texto(conteudo.title) ?? secao.name;
-  const subtitulo = texto(conteudo.subtitle);
-  const corpo = texto(conteudo.body) ?? texto(conteudo.text);
-  const imagem = texto(conteudo.image_url);
-  const linkUrl = texto(conteudo.link_url);
-  const linkTexto = texto(conteudo.link_text) ?? "Saiba mais";
+  const titulo = texto(conteudo, "title");
+  const subtitulo = texto(conteudo, "subtitle");
+  const corpo = texto(conteudo, "body");
+  const imagem = texto(conteudo, "image_url");
+  const linkUrl = texto(conteudo, "link_url");
+  const linkTexto = texto(conteudo, "link_text");
+  const ehHtml = secao.type === "html";
 
   return (
-    <section className="rounded-xl border bg-card p-6 shadow-sm sm:p-8">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-        {imagem ? (
-          <img
-            src={imagem}
-            alt={titulo}
-            loading="lazy"
-            className="h-40 w-full rounded-lg object-cover sm:h-32 sm:w-48"
-          />
-        ) : null}
-        <div className="min-w-0 flex-1 space-y-2">
-          <h2 className="font-display text-xl font-bold tracking-tight sm:text-2xl">{titulo}</h2>
-          {subtitulo ? <p className="text-sm font-medium text-primary">{subtitulo}</p> : null}
-          {corpo ? <p className="text-sm text-muted-foreground sm:text-base">{corpo}</p> : null}
-          {linkUrl ? (
-            <Link to={linkUrl} className="inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">
-              {linkTexto}
-            </Link>
-          ) : null}
-        </div>
-      </div>
+    <section
+      aria-label={titulo ?? secao.name}
+      data-cms-section={secao.name}
+      className="mx-auto w-full max-w-5xl px-4 py-10"
+    >
+      {imagem && (
+        <img src={imagem} alt={titulo ?? secao.name} loading="lazy" className="mb-6 w-full rounded-2xl object-cover" />
+      )}
+      {titulo && <h2 className="text-2xl font-semibold text-foreground">{titulo}</h2>}
+      {subtitulo && <p className="mt-1 text-muted-foreground">{subtitulo}</p>}
+      <CorpoDaSecao corpo={corpo} html={ehHtml} />
+      {linkUrl && linkTexto && (
+        <a href={linkUrl} className="mt-4 inline-block text-primary underline underline-offset-4">
+          {linkTexto}
+        </a>
+      )}
     </section>
   );
 }
 
-export function CmsSections({ className }: { className?: string }) {
-  const { sections, isLoading } = useCMS();
-
-  const visiveis = sections.filter((secao) => {
-    const conteudo = (secao.content ?? {}) as Record<string, unknown>;
-    if (booleano(conteudo.hide_home)) return false;
-    return conteudo && Object.keys(conteudo).length > 0;
+export function CmsSections(): ReactElement | null {
+  const { data } = useQuery({
+    queryKey: ["cms-sections-ativas"],
+    queryFn: listarSecoesAtivas,
+    staleTime: 5 * 60_000,
   });
 
-  if (isLoading || visiveis.length === 0) return null;
+  if (!data || data.length === 0) return null;
 
   return (
-    <div className={cn("space-y-4", className)} data-testid="cms-sections">
-      {visiveis.map((secao) => (
-        <ConteudoDaSecao key={secao.id} secao={secao} />
+    <div data-cms-sections>
+      {data.map((secao) => (
+        <CmsSection key={secao.id} secao={secao} />
       ))}
     </div>
   );

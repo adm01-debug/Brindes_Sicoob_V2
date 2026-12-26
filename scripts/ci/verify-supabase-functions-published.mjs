@@ -28,6 +28,8 @@ export const requiredFunctions = [
   // Recebe webhook externo: fora da allowlist nunca seria republicado nem
   // remedido, e a URL anunciada em `WebhooksTab` ficaria sem verificacao.
   'webhook-inbound',
+  // EDG-34: rechecagem da análise de arquivo (cron a cada 15 min).
+  'recheck-file-scans',
   // EDG-17: cron `inbound-webhook-processor` (2 em 2 min) consome
   // `inbound_webhook_events` e entrega ao `webhook-dispatcher`.
   'inbound-webhook-processor',
