@@ -142,3 +142,26 @@ test('policy de escrita desconhecida sem filtro aborta a aplicacao', async (t) =
     await assert.rejects(client.query(migration), /EDG-34.*sobra aberta/);
   }, `CREATE POLICY "sobra aberta" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = '${ART}');`);
 });
+
+test('o bloco Down devolve exatamente as policies anteriores', async (t) => {
+  if (!databaseUrl) return t.skip('SICOOB_TEST_DATABASE_URL ausente');
+  await comBanco(async (client, migration) => {
+    const policies = async () =>
+      (
+        await client.query(
+          `SELECT policyname, roles::text, cmd, qual, with_check FROM pg_policies
+            WHERE schemaname = 'storage' AND tablename = 'objects' ORDER BY policyname`,
+        )
+      ).rows;
+    const antes = await policies();
+    const down = migration
+      .split('-- Down (reversao)')[1]
+      .split('\n')
+      .filter((linha) => linha.startsWith('--   '))
+      .map((linha) => linha.slice(5))
+      .join('\n');
+    await client.query(migration);
+    await client.query(down);
+    assert.deepEqual(await policies(), antes);
+  });
+});

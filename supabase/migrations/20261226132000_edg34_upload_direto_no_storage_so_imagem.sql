@@ -119,4 +119,27 @@ END $edg34_assert$;
 --   CREATE POLICY "Authenticated upload personalization secondary" ON storage.objects
 --     FOR INSERT TO authenticated
 --     WITH CHECK (bucket_id = 'personalization-images-secondary');
---   As demais: DROP e CREATE sem as condicoes de pasta `verified` e extensao.
+--   DROP POLICY IF EXISTS "Users can upload own personalization images" ON storage.objects;
+--   CREATE POLICY "Users can upload own personalization images" ON storage.objects
+--     FOR INSERT TO authenticated
+--     WITH CHECK (bucket_id = 'personalization-images'
+--                 AND owner = (SELECT auth.uid())
+--                 AND (storage.foldername(name))[1] IS NOT NULL
+--                 AND (storage.foldername(name))[1] <> 'verified'
+--                 AND storage.extension(name) IN (
+--                   'jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'heic', 'bmp'));
+--   DROP POLICY IF EXISTS "Authenticated users can update own personalization images" ON storage.objects;
+--   CREATE POLICY "Authenticated users can update own personalization images" ON storage.objects
+--     FOR UPDATE TO authenticated
+--     USING (bucket_id = 'personalization-images' AND owner = auth.uid())
+--     WITH CHECK (bucket_id = 'personalization-images' AND owner = auth.uid());
+--   DROP POLICY IF EXISTS "Users upload own art files to storage" ON storage.objects;
+--   CREATE POLICY "Users upload own art files to storage" ON storage.objects
+--     FOR INSERT TO public
+--     WITH CHECK (bucket_id = 'mockup-art-files'
+--                 AND auth.uid()::text = (storage.foldername(name))[1]);
+--   DROP POLICY IF EXISTS "Users update own art files in storage" ON storage.objects;
+--   CREATE POLICY "Users update own art files in storage" ON storage.objects
+--     FOR UPDATE TO public
+--     USING (bucket_id = 'mockup-art-files'
+--            AND auth.uid()::text = (storage.foldername(name))[1]);
