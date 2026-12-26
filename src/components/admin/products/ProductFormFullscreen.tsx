@@ -436,7 +436,7 @@ export function ProductFormFullscreen({
   const expirations = buildProductExpirations(formValues);
 
   const { status: skuStatus, duplicateName } = useSkuValidation(skuValue, isEdit, (initialData?.sku));
-  const { clearDraft } = useProductFormDraft({ productId, setValue, formValues, images, stepIndex, setImages, setStepIndex });
+  const { clearDraft } = useProductFormDraft({ productId, setValue, formValues, images, stepIndex, setImages, setStepIndex, readOnly });
 
   // Effects
   useEffect(() => {
