@@ -21,6 +21,9 @@ export interface KitQuotePayload {
   identityTag: string | null;
   idempotencyKey: string;
   lines: KitQuoteLinePayload[];
+  /** PLB-09: frete escolhido no montador; o servidor grava no total do orçamento. */
+  freight: number | null;
+  freightUf: string | null;
 }
 
 function serializePersonalization(
@@ -39,10 +42,28 @@ function serializePersonalization(
   };
 }
 
+/**
+ * PLB-09: converte a cotação escolhida no orçamento em frete do servidor.
+ * Segue a mesma regra de `cotacaoParaOrcamento`: só conta tarifa real, com
+ * destino informado, valor finito e positivo. Sem isso, o orçamento nasce sem
+ * frete — o que é correto, e não um frete inventado.
+ */
+export function freteParaPayload(
+  freightQuote: { total?: unknown; uf?: unknown } | null | undefined,
+): { freight: number | null; freightUf: string | null } {
+  const total = Number(freightQuote?.total);
+  const uf = typeof freightQuote?.uf === 'string' ? freightQuote.uf.trim().toUpperCase() : '';
+  if (!freightQuote || !Number.isFinite(total) || total <= 0 || total > 1_000_000) {
+    return { freight: null, freightUf: null };
+  }
+  return { freight: Math.round(total * 100) / 100, freightUf: uf || null };
+}
+
 export function buildKitQuotePayload(
   kitState: KitState,
   kitQuantity: number,
   idempotencyKey: string,
+  freightQuote?: { total?: unknown; uf?: unknown } | null,
 ): KitQuotePayload {
   if (!kitState.isValid || !kitState.box) throw new Error('Conclua a composição do kit antes de criar o orçamento.');
 
@@ -52,6 +73,7 @@ export function buildKitQuotePayload(
     kitQuantity,
     identityTag: kitState.identity?.tag?.trim() || null,
     idempotencyKey,
+    ...freteParaPayload(freightQuote),
     lines: [
       {
         lineId: 'box',
