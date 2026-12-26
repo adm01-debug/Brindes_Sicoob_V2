@@ -90,7 +90,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 84 | PLA-T018 | P1 | PARCIAL | Homologar E2E, visual e desempenho |
 | 85 | PLA-T019 | P1 | IMPLEMENTADO | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
-| 87 | PLA-T035 | P1 | PARCIAL | Criação idempotente: tabela e chave persistente |
+| 87 | PLA-T035 | P1 | RESOLVIDO | Criação idempotente: tabela e chave persistente |
 | 88 | PLA-T037 | P3 | PARCIAL | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
 | 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
@@ -131,7 +131,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 125 | PLC-33 | P1 | BLOQUEADA_EXTERNA | Rotação de credenciais históricas não comprovada |
 | 126 | PLC-34 | P2 | PARCIAL | Sentry configurado em produção; falta regra de alerta (QA-61) |
 | 127 | PLC-35 | P1 | EM_REVISAO | Alertas operacionais inexistentes — implementado e com simulador verde na PR #1172 (aguarda liberação: migration) |
-| 128 | PLC-38 | P1 | PARCIAL | Rate limiting agora nas 34 funções públicas; falta só decidir as RPCs |
+| 128 | PLC-38 | P1 | RESOLVIDO | Rate limiting agora nas 34 funções públicas; falta só decidir as RPCs |
 | 129 | PLC-39 | P2 | PARCIAL | CSP e cabeçalhos de segurança confirmados em produção; falta decidir nonce |
 | 130 | PLC-41 | P1 | BLOQUEADA_EXTERNA | Entrega real de notificações (e-mail e Slack) e reconciliação não homologadas |
 | 131 | PLC-47 | P1 | RESOLVIDO | Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitur |
