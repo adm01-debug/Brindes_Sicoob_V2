@@ -41,3 +41,14 @@ Só falta documentar a regra (autoridade do preço, fórmula brl-v1, attestation
 
 - **RESOLVIDO**
 - Medido em producao (12/12/2026): `save_quote_atomic` deriva `total_cost = setup_cost + unit_cost x quantidade` e recusa divergencia acima da tolerancia (migration `20261204143000`, aplicada; o comentario `PLA-T037` esta dentro da funcao viva). A alcada por perfil e conferida no trigger `trg_validate_quote_real_discount` (migration `20261207430000`, aplicada), que usa o maior entre desconto em reais e percentual, aplica o padrao de 5% ao vendedor sem linha em `seller_discount_limits` e so aceita avanco acima do teto com pedido `approved` amarrado a `approved_quote_row_version`. Conferido em `pg_proc`, `pg_trigger` e `supabase_migrations.schema_migrations`.
+
+## Fechamento em 26/12/2026
+
+- **RESOLVIDO.** O código já estava pronto nas três camadas; faltava apenas a documentação que a
+  própria auditoria apontou como pendência.
+- `docs/agentes/regras-dominio.md` ganhou a seção "Autoridade do preço — a decisão é do servidor,
+  em 3 camadas": gravação (`save_quote_atomic`), alçada (`trg_validate_quote_real_discount`, maior
+  entre reais e percentual, padrão de 5%, liberação só com pedido `approved` amarrado à versão),
+  conversão (fórmula `brl-v1` em `convert_quote_to_sicoob_order`) e os dois complementos
+  (`tg_quote_respects_pa_alcada` e a edge `quote-price-attestation`).
+- Nenhuma linha de código mudou: a ficha pedia documentação, e é o que foi entregue.

@@ -1,0 +1,65 @@
+{
+  "ambiente": "PostgreSQL 16 descartavel, sem rede e com dados sinteticos",
+  "migracao": "supabase/migrations/20260927203000_sicoob_approval_delegations.sql",
+  "banco_canonico_alterado": false,
+  "casos": [
+    {
+      "caso": "delegacao vigente transfere a autoridade",
+      "esperado": "a1000000-0000-4000-8000-000000000001",
+      "obtido": "a1000000-0000-4000-8000-000000000001",
+      "ok": true
+    },
+    {
+      "caso": "delegacao expirada nao transfere",
+      "esperado": "0",
+      "obtido": "0",
+      "ok": true
+    },
+    {
+      "caso": "delegacao ainda nao iniciada nao transfere",
+      "esperado": "0",
+      "obtido": "0",
+      "ok": true
+    },
+    {
+      "caso": "delegacao revogada nao transfere",
+      "esperado": "0",
+      "obtido": "0",
+      "ok": true
+    },
+    {
+      "caso": "competencia diferente nao transfere",
+      "esperado": "0",
+      "obtido": "0",
+      "ok": true
+    },
+    {
+      "caso": "delegacao sobreposta e recusada",
+      "esperado": "true",
+      "obtido": "true",
+      "ok": true
+    },
+    {
+      "caso": "delegacao circular e recusada",
+      "esperado": "true",
+      "obtido": "true",
+      "ok": true
+    },
+    {
+      "caso": "com delegado expirado, o aprovador direto responde",
+      "esperado": "b2000000-0000-4000-8000-000000000002",
+      "obtido": "b2000000-0000-4000-8000-000000000002",
+      "ok": true
+    },
+    {
+      "caso": "fila nao ganha aprovador fantasma",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    }
+  ],
+  "resultado": "APROVADO",
+  "sha": "7ba1e0fa4b1c1c057db961eac489c95b1e565a1b",
+  "data": "2026-12-26T13:14:05+00:00",
+  "origem": "postgres descartavel em conteiner (pla-t053-728ff0c495)"
+}
