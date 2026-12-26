@@ -2912,7 +2912,7 @@
    "nome": "quote-price-attestation",
    "entrada": "supabase/functions/quote-price-attestation/index.ts",
    "arquivos": 3,
-   "linhas": 713,
+   "linhas": 722,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

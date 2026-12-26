@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5b64e2114b97f7cae4eaf07fb462317c704ed5e6",
+  "sha": "690e3b3a7a9897ed92febb1fa5775ffeba0f876f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 21:30 UTC",
+  "generated_at": "2026-12-26 22:49 UTC",
   "files_total": 6192,
   "code_files": 4625,
-  "code_lines": 670971
+  "code_lines": 671004
  },
  "version": "1.3.2",
- "facts_hash": "da9049f2c8cead7c",
+ "facts_hash": "c2d3959de370ff08",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77955,7 +77955,7 @@
   {
    "module": "supabase/functions",
    "files": 276,
-   "lines": 45633,
+   "lines": 45642,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78347,7 +78347,7 @@
   {
    "module": "tests",
    "files": 1077,
-   "lines": 127616,
+   "lines": 127640,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -133638,6 +133638,10 @@
     "line": "* Antes devolvia 100% quando nao havia pedido nenhum: um mes sem operacao"
    },
    {
+    "file": "supabase/functions/quote-price-attestation/contract.ts",
+    "line": "* bater com o catálogo ou, sem custo lá, com os 70% do front antigo."
+   },
+   {
     "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
     "line": "// `email_corporativo` e `cargo_id` estao nulos em 100% das linhas)."
    },
@@ -149305,7 +149309,19 @@
    },
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
-    "name": "aceita somente o preço vigente do produto e deriva custo conforme a regra do editor"
+    "name": "aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo"
+   },
+   {
+    "file": "tests/edge-functions/quote-price-attestation.test.ts",
+    "name": "aceita o front novo (nulo ou 0) com catálogo %s, sem estimar custo"
+   },
+   {
+    "file": "tests/edge-functions/quote-price-attestation.test.ts",
+    "name": "recusa os 70% quando o catálogo tem custo real"
+   },
+   {
+    "file": "tests/edge-functions/quote-price-attestation.test.ts",
+    "name": "preserva o snapshot gravado sem custo quando o front novo devolve nulo"
    },
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
@@ -284764,7 +284780,7 @@
   },
   "supabase/functions/quote-price-attestation/contract.ts": {
    "path": "supabase/functions/quote-price-attestation/contract.ts",
-   "lines": 297,
+   "lines": 306,
    "exports": [
     "interface QuoteCatalogProduct",
     "interface QuoteCatalogVariant",
@@ -284790,6 +284806,9 @@
     "O produto ou a variante não está ativo no catálogo vigente.",
     "Preço ou custo do item diverge do catálogo. Atualize o preço ou use o desconto comercial aprovado.",
     "Um produto do orçamento não existe no catálogo."
+   ],
+   "percents": [
+    "* bater com o catálogo ou, sem custo lá, com os 70% do front antigo."
    ]
   },
   "supabase/functions/quote-price-attestation/handler.ts": {
@@ -299047,13 +299066,16 @@
   },
   "tests/edge-functions/quote-price-attestation.test.ts": {
    "path": "tests/edge-functions/quote-price-attestation.test.ts",
-   "lines": 287,
+   "lines": 311,
    "is_test": true,
    "tests": [
     "atestação de preço do orçamento",
     "limita o corpo da solicitação enquanto lê o stream",
     "desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno",
-    "aceita somente o preço vigente do produto e deriva custo conforme a regra do editor",
+    "aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo",
+    "aceita o front novo (nulo ou 0) com catálogo %s, sem estimar custo",
+    "recusa os 70% quando o catálogo tem custo real",
+    "preserva o snapshot gravado sem custo quando o front novo devolve nulo",
     "usa o custo vigente do produto quando ele difere do percentual estimado",
     "recusa preço unitário adulterado mesmo que o cliente recalcule os totais",
     "recusa custo de produto adulterado",
@@ -312063,10 +312085,20 @@
   }
  },
  "git": {
-  "sha": "5b64e2114b97f7cae4eaf07fb462317c704ed5e6",
+  "sha": "690e3b3a7a9897ed92febb1fa5775ffeba0f876f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "690e3b3",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)",
+    "files": [
+     "supabase/functions/quote-price-attestation/contract.ts",
+     "tests/edge-functions/quote-price-attestation.test.ts"
+    ]
+   },
    {
     "sha": "5b64e21",
     "date": "2026-12-26",
@@ -312526,24 +312558,6 @@
      "src/services/sicoob/incidentService.ts",
      "tests/services/sicoob/incidentService.transicoes.test.ts"
     ]
-   },
-   {
-    "sha": "03d178e",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/quotes/QuoteSingularApprovalActions.tsx",
-     "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
-     "src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx",
-     "src/pages/sicoob/GestorApprovalsPage.tsx",
-     "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
-     "src/pages/sicoob/admin/CampaignsPage.tsx",
-     "src/pages/sicoob/admin/CostCentersPage.tsx",
-     "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
-     "src/pages/sicoob/orders/OrderDetailPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -312554,10 +312568,6 @@
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     4
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
-    3
    ],
    [
     ".github/workflows/sicoob-ci.yml",
@@ -312572,7 +312582,7 @@
     2
    ],
    [
-    "src/components/quotes/QuoteSingularApprovalActions.tsx",
+    "docs/auditoria-design/PLANO-150.md",
     2
    ],
    [
@@ -312608,6 +312618,14 @@
     2
    ],
    [
+    "supabase/functions/quote-price-attestation/contract.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/quote-price-attestation.test.ts",
+    1
+   ],
+   [
     ".github/workflows/bundle-check.yml",
     1
    ],
@@ -312621,10 +312639,6 @@
    ],
    [
     ".github/workflows/e2e.yml",
-    1
-   ],
-   [
-    ".github/workflows/lighthouse.yml",
     1
    ]
   ]

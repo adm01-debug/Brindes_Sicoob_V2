@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)",
    "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)",
    "feat: mostra ao gestor o que está esperando a ação dele (#1255)",
    "chore: libera a migration da recompra com arte na allowlist (#1257)",
-   "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)",
-   "fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)"
+   "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5b64e2114b` · branch `main` · 2026-12-26 21:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `690e3b3a7a` · branch `main` · 2026-12-26 22:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5128,6 +5128,7 @@ _nenhum item encontrado_
 | `score: Math.max(0.5, 0.8 - index * 0.05),` | `supabase/functions/ai-recommendations/index.ts` |
 | `* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira` | `supabase/functions/comparison-price-watcher/index.ts` |
 | `* Antes devolvia 100% quando nao havia pedido nenhum: um mes sem operacao` | `supabase/functions/monthly-health-report/report-data.ts` |
+| `* bater com o catálogo ou, sem custo lá, com os 70% do front antigo.` | `supabase/functions/quote-price-attestation/contract.ts` |
 | `// `email_corporativo` e `cargo_id` estao nulos em 100% das linhas).` | `supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `http_req_duration: ['p(95)<1000'], // 95% of requests should be below 1s` | `tests/load/basic-smoke.js` |
 | `http_req_failed: ['rate<0.01'], // Error rate below 1%` | `tests/load/basic-smoke.js` |
@@ -6321,7 +6322,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9526 testes em 1116 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9529 testes em 1116 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6368,6 +6369,7 @@ _nenhum item encontrado_
 | `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 26 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/hooks/useReplenishments.test.ts` | 26 | Replenishment utility functions · isReplenishment · returns true when updated_at is 1+ day after created_at · returns false when updated_at equals created_at (new product) … |
 | `tests/hooks/voice/retry.test.ts` | 25 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry on non-retryable error … |
+| `tests/edge-functions/quote-price-attestation.test.ts` | 24 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo … |
 | `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
 | `tests/lib/crm-db-fixed.test.ts` | 24 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
 | `tests/lib/query-config-extended.test.ts` | 24 | CACHE_TIMES constants · VERY_STABLE is 1 hour · STABLE is 30 min · TECNICAS is 15 min … |
@@ -6392,7 +6394,6 @@ _nenhum item encontrado_
 | `tests/components/GlobalExitGuard.test.tsx` | 21 | aviso global de saída · segura a navegação quando a tela declarou trabalho pendente · não descarta quando a navegação mantém a tela montada (só muda a query) · tela limpa sai sem ser interrogada … |
 | `tests/components/PriceFreshnessBadge.a11y.test.tsx` | 21 | PriceFreshnessBadge — acessibilidade · aria-label rico por status · fresh: menciona  · aging: menciona  … |
 | `tests/components/admin/connections/NotificationWebhooksPanel.test.tsx` | 21 | NotificationWebhooksPanel: estados · carregando: mostra esqueleto, sem lista nem aviso de vazio · erro: mostra a mensagem e deixa tentar de novo · vazio: convida a cadastrar o primeiro destino … |
-| `tests/edge-functions/quote-price-attestation.test.ts` | 21 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita somente o preço vigente do produto e deriva custo conforme a regra do editor … |
 | `tests/hooks/useNotificationWebhooks.test.tsx` | 21 | colunas lidas · nunca pede a coluna legada  · useNotificationWebhooks · lê webhook_configs sem select * e do mais novo para o mais antigo … |
 | `tests/hooks/useTechniquePricing.test.ts` | 21 | filterMatchingTables · filters by table_code match · filters by fullcode match · filters case-insensitively … |
 | `tests/scripts/check-smoke-tags.test.ts` | 21 | check-smoke-tags — teste FORA de describe @smoke precisa ser acusado · solto · geral · @smoke ok … |

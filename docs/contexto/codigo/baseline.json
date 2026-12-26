@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b64e2114b97f7cae4eaf07fb462317c704ed5e6",
+  "commit": "690e3b3a7a9897ed92febb1fa5775ffeba0f876f",
   "branch": "main",
-  "data_commit": "2026-12-26T16:17:59Z",
+  "data_commit": "2026-12-26T20:04:29Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "690e3b3",
+    "data": "2026-12-26",
+    "assunto": "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)"
+   },
    {
     "sha": "5b64e21",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "2a57d32",
     "data": "2026-12-23",
     "assunto": "fix(test): telemetria deixa de falhar na virada do bucket (#1217)"
-   },
-   {
-    "sha": "3254c27",
-    "data": "2026-12-23",
-    "assunto": "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)"
    }
   ],
-  "arquivos_mudados_7d": 563,
+  "arquivos_mudados_7d": 562,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "src/components/mockup",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6189,
   "arquivos_codigo": 3801,
-  "linhas_codigo": 585670,
+  "linhas_codigo": 585703,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -900,7 +900,7 @@
   },
   "supabase/functions": {
    "arquivos": 276,
-   "linhas": 45633
+   "linhas": 45642
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 52,
-   "linhas": 4484
+   "linhas": 4508
   },
   "tests/fixtures": {
    "arquivos": 1,
