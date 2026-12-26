@@ -92,7 +92,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
 | 87 | PLA-T035 | P1 | RESOLVIDO | Criação idempotente: tabela e chave persistente |
 | 88 | PLA-T037 | P3 | RESOLVIDO | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
-| 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
+| 89 | PLA-T039 | P1 | RESOLVIDO | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
 | 91 | PLA-T043 | P1 | RESOLVIDO | Logout, revogação e troca de unidade |
 | 92 | PLA-T044 | P3 | RESOLVIDO | Autosave com estados local/remoto/confirmado/conflito já implementado (QuoteAutoSave.tsx) |
