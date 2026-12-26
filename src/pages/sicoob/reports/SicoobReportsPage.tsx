@@ -198,7 +198,13 @@ function useReportExports({
       doc.setFontSize(10);
       doc.setTextColor(100, 100, 100);
       doc.text(`Período: ${getPeriodLabel(date)}`, 14, 28);
-      doc.text(`Escopo: ${scopeLabel}`, 14, 34);
+      // O nome da campanha pode ter até 200 caracteres: quebra a linha e empurra a tabela.
+      const scopeLines: string[] = doc.splitTextToSize(
+        `Escopo: ${scopeLabel}`,
+        doc.internal.pageSize.getWidth() - 28,
+      );
+      doc.text(scopeLines, 14, 34);
+      const extraHeight = ((scopeLines.length - 1) * doc.getLineHeight()) / doc.internal.scaleFactor;
 
       const tableData = buildExportRows(orders, campaignNames).map((row) => [
         row.Data,
@@ -209,7 +215,7 @@ function useReportExports({
       ]);
 
       autoTable(doc, {
-        startY: 40,
+        startY: 40 + extraHeight,
         head: [['Data', 'Pedido', 'Campanha', 'Status', 'Valor']],
         body: tableData,
         headStyles: { fillColor: [0, 54, 65] },
