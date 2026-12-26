@@ -13,6 +13,9 @@
         "crm_deals": "tabela criada na migration 20261221120000 (PLC-42, CRM nativo substitui o Bitrix24), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "seller_crm_map": "renomeada de seller_bitrix_map na migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Usada por src/hooks/useSellerCrmMap.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
-        "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
+        "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "sicoob_order_receipts": "tabela criada na migration 20261226131000 (SIC-131, conferencia de recebimento do pedido avulso), pendente de aplicacao em producao. Usada por src/services/sicoob/orderReceiptService.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "sicoob_order_receipt_items": "tabela criada na migration 20261226131000 (SIC-131), pendente de aplicacao em producao. Usada por src/services/sicoob/orderReceiptService.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "sicoob_record_order_receipt": "RPC da migration 20261226131000 (SIC-131), pendente de aplicacao em producao. Usada por src/services/sicoob/orderReceiptService.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
     }
 }

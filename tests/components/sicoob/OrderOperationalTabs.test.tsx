@@ -26,6 +26,16 @@ vi.mock('@/hooks/orders/extensions', () => ({
   }),
 }));
 
+vi.mock('@/hooks/sicoob/useOrderReceipt', () => ({
+  useOrderReceipt: () => ({
+    data: { consolidated: false, items: [], receipts: [] },
+    isLoading: false,
+    isError: false,
+    refetch: vi.fn(),
+  }),
+  useRecordOrderReceipt: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
 vi.mock('@/services/sicoob/documentIngestService', () => ({
   sicoobDocumentIngestService: { ingest: mocks.ingest },
 }));

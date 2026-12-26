@@ -1116,6 +1116,10 @@ const TARGETS = [
     file: "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
     sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },
+  {
+    file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+    sha256: "5eeb5a4ff622c3e99eb23965461073ebb596acde118639c2a3bedc2cf5530566",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
