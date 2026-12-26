@@ -288,7 +288,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
 | 283 | FE-022 | P2 | RESOLVIDO | Deep links para o Super Filtro com parâmetros não reconhecidos |
 | 284 | FE-031 | P2 | RESOLVIDO | Histórico de preço do produto não exibido |
-| 285 | FE-040 | P2 | PARCIAL | Busca global só procura produtos e clientes |
+| 285 | FE-040 | P2 | RESOLVIDO | Busca global só procura produtos e clientes |
 | 286 | FE-042 | P2 | PRONTO | Busca visual por foto e busca avançada não ligadas |
 | 287 | FE-050 | P3 | RESOLVIDO | Card 'Comprados juntos' ligado na pagina de produto |
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |

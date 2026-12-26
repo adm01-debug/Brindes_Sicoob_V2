@@ -26,6 +26,12 @@ vi.mock("@/hooks/useSearch", () => ({
 
 vi.mock("@/hooks/useDebounce", () => ({ useDebounce: (value: string) => value }));
 
+// O componente consulta o vocabulário do catálogo via React Query (PLB-03); o
+// teste monta o input isolado, sem QueryClient, então o hook é substituído.
+vi.mock("@/hooks/useExternalCategoriesQuery", () => ({
+  useExternalCategoriesQuery: () => ({ data: [], isLoading: false }),
+}));
+
 describe("SmartSearchInput", () => {
   afterEach(() => {
     Reflect.deleteProperty(window, "webkitSpeechRecognition");
