@@ -208,7 +208,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 202 | DB-07 | P2 | PRONTO | Previsão de estoque futuro (reposição) |
 | 203 | DB-09 | P2 | PRONTO | Trilha de auditoria de ações do orçamento não ligada |
 | 204 | DB-10 | P2 | RESOLVIDO | Numeração anual de orçamento à prova de concorrência |
-| 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
+| 205 | DB-13 | P2 | RESOLVIDO | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
 | 206 | DB-15 | P2 | PRONTO | Política unificada de soft-delete (lixeira) para entidades de negócio |
 | 207 | DB-16 | P3 | RESOLVIDO | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
 | 208 | DB-23 | P2 | RESOLVIDA | edges `send-notification`, `dispatch-notification-queue` e `cleanup-notifications`; web push em `public/sw.js:162` |
