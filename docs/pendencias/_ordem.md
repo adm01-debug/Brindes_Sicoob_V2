@@ -301,7 +301,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 295 | FE-092 | P2 | RESOLVIDO | FE-092 — Alçada superior da Diretoria aplicada e configurável (cliente + servidor) |
 | 296 | FE-111 | P2 | PRONTO | Estimativa de frete do kit com tabela fixa |
 | 297 | FE-120 | P3 | RESOLVIDO | FE-120 — Simulador por Tiragem usa preço real do produto selecionado |
-| 298 | FE-121 | P2 | ORFA | Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados |
+| 298 | FE-121 | P2 | PRONTO | Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados |
 | 299 | FE-131 | P2 | PARCIAL | "Visualizar com Logo" não pré-seleciona o produto no gerador |
 | 300 | FE-132 | P2 | PRONTO | Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos |
 | 301 | FE-141 | P3 | RESOLVIDO | Cards Oportunidades e Receita no período já estão na tela |
@@ -494,7 +494,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 488 | ADM-08 | P3 | PARCIAL | Auditoria Enterprise/Evidencias com dados reais; ledger imutavel nao iniciado |
 | 489 | ADM-12 | P3 | RESOLVIDO | Pagina de status de conexoes: remocao confirmada, hub cobre o assunto |
 | 490 | ADM-16 | P3 | RESOLVIDO | Metricas de templates de kit: rota e link no menu existem |
-| 491 | ADM-17 | P3 | ORFA | Página de exemplos de desafio MFA (dev) sem rota |
+| 491 | ADM-17 | P3 | PRONTO | Página de exemplos de desafio MFA (dev) sem rota |
 | 492 | ADM-20 | P3 | RESOLVIDO | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
@@ -519,7 +519,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 513 | DB-12 | P3 | PARCIAL | Evidência de aprovação pública: verificação e rotação de chave sem uso |
 | 514 | DB-14 | P3 | PRONTO | Enums de status de pedido sem coluna |
 | 515 | DB-17 | P3 | PRONTO | Alertas de gestor por Slack/e-mail |
-| 516 | DB-18 | P3 | ORFA | Templates de mockup, mídia de componente e buckets de arte planejados |
+| 516 | DB-18 | P3 | PRONTO | Templates de mockup, mídia de componente e buckets de arte planejados |
 | 517 | DB-20 | P3 | RESOLVIDO | DB-20 — relatório de performance Sicoob agora roda EXPLAIN real por papel |
 | 518 | DB-21 | P3 | PRONTO | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
 | 519 | DB-24 | P3 | RESOLVIDO | DB-24 — RPCs de notificação (contagem/marcar como lidas) agora em uso real |
@@ -538,7 +538,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 532 | DOC-13 | P3 | PARCIAL | Passkeys/WebAuthn: hook com retorno fixo |
 | 533 | DOC-14 | P3 | PARCIAL | CAPTCHA, reautenticação e página `Security.tsx` |
 | 534 | DOC-17 | P3 | RESOLVIDO | Painel de recomendações de IA já está no orçamento |
-| 535 | DOC-19 | P3 | ORFA | Gráfico de histórico de preços do produto |
+| 535 | DOC-19 | P3 | PRONTO | Gráfico de histórico de preços do produto |
 | 536 | DOC-22 | P3 | DOC_DIVERGENTE | Gamificação e loja de recompensas |
 | 537 | DOC-25 | P3 | PARCIAL | Inteligência de mercado: limpeza diária do cache e validação Zod |
 | 538 | DOC-26 | P3 | DOC_DIVERGENTE | Inventário de funcionalidades desatualizado (arquivos inexistentes e órfãos) |
