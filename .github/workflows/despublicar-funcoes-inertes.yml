@@ -49,6 +49,39 @@ jobs:
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/antes.json
           echo "Total publicado: $(python3 -c 'import json;print(len(json.load(open("/tmp/antes.json"))))')"
 
+      - name: Recusar lista com função viva
+        run: |
+          set -euo pipefail
+          # GUARD (25/12/2026): o OPTIONS abaixo devolve 200 para TODA função publicada
+          # (é o preflight de CORS), então ele nunca prova inércia. Esta checagem roda
+          # antes de qualquer exclusão: uma função só é aceita na lista se o código
+          # dela recusa tudo (endpoint_desativado) e ninguém a chama.
+          recusadas=""
+          for fn in $INERTES; do
+            if [ -f "supabase/functions/${fn}/index.ts" ] \
+               && ! grep -qE "endpoint_desa(bilitad|tivad)o|endpoint_descontinuado" "supabase/functions/${fn}/index.ts"; then
+              echo "::error::${fn} tem código no repositório e NÃO recusa tudo — está viva"
+              recusadas="${recusadas} ${fn}(codigo-vivo)"
+              continue
+            fi
+            chamadores=$(grep -rl --include='*.ts' --include='*.tsx' --include='*.sql' --include='*.yml' \
+              -e "functions/v1/${fn}" -e "\"${fn}\"" \
+              supabase src .github scripts 2>/dev/null \
+              | grep -v "supabase/functions/${fn}/" \
+              | grep -v "_shared/edge-authz-manifest.ts" \
+              | grep -v "scripts/qa/contrato" || true)
+            if [ -n "$chamadores" ]; then
+              echo "::error::${fn} ainda é chamada por:"
+              echo "$chamadores"
+              recusadas="${recusadas} ${fn}(tem-chamador)"
+            fi
+          done
+          if [ -n "$recusadas" ]; then
+            echo "::error::Lista recusada, nada foi removido:${recusadas}"
+            exit 1
+          fi
+          echo "Lista aprovada: nenhuma das funções tem código vivo nem chamador."
+
       - name: Despublicar (410 confirmados)
         run: |
           set -euo pipefail
@@ -66,7 +99,17 @@ jobs:
           # só responde 410 E que nenhum arquivo de src/, e2e/ ou supabase/functions/
           # o invoca (manifesto de autorização e script de contrato não contam como
           # chamador: são contabilidade).
-          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view cleanup-notifications quote-sync sicoob-artwork-register"
+          # GUARD (25/12/2026): duas funcoes sairam desta lista por estarem VIVAS.
+          # Rodar a lista anterior contra producao derrubaria as duas:
+          #   cleanup-notifications ..... cron semanal `cleanup-notifications` ('23 3 * * 0')
+          #     -> run_cleanup_notifications() -> dispatch_internal_edge, em
+          #     20261218240000_var102_crons_watchers_e_filas.sql:110. Exige
+          #     requireInternalService e devolve credencial_interna_necessaria — nao e 410.
+          #   sicoob-artwork-register ... 88 linhas de codigo real, chamada por
+          #     sicoob-document-ingest/index.ts:192; o banco exige
+          #     p_identity_snapshot->>'verifier' = 'sicoob-artwork-register'
+          #     (schema-baseline.sql:5819, 20261213170000:121).
+          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view quote-sync"
           for fn in $INERTES; do
             codigo=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS \
               "https://${SUPABASE_PROJECT_ID}.supabase.co/functions/v1/${fn}")
