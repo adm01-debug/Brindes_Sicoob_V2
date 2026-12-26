@@ -88,6 +88,7 @@ jobs:
           python3 scripts/qa/simular-politica-aprovacao-sicoob.py
           python3 scripts/qa/simular-delegacao-aprovacao-sicoob.py
           python3 scripts/qa/simular-delegacao-expirada-sicoob.py
+          python3 scripts/qa/simular-versionamento-kits.py
           python3 scripts/qa/simular-vendas-reais-sicoob.py
           python3 scripts/qa/simular-conversao-idempotente-sicoob.py
           python3 scripts/qa/simular-versionamento-orcamento-atomico.py
