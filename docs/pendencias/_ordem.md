@@ -212,7 +212,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 206 | DB-15 | P2 | PRONTO | Política unificada de soft-delete (lixeira) para entidades de negócio |
 | 207 | DB-16 | P3 | RESOLVIDO | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
 | 208 | DB-23 | P2 | RESOLVIDA | edges `send-notification`, `dispatch-notification-queue` e `cleanup-notifications`; web push em `public/sw.js:162` |
-| 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
+| 209 | DB-25 | P2 | RESOLVIDO | Assinaturas Realtime sem publicação correspondente |
 | 210 | DB-26 | P2 | EM_REVISAO | Log de acesso a dados sensíveis (LGPD) — trilha de acesso e RPCs na PR #1180 (aguarda liberação: migration) |
 | 211 | DB-29 | P2 | RESOLVIDO | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | RESOLVIDO | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
