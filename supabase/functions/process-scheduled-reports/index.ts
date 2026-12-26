@@ -20,6 +20,9 @@ import {
 } from "../send-scheduled-reports/report-eligibility.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 import {
   MANUAL_SEND_BUDGET,
   buildManualIdempotencyScope,
@@ -42,6 +45,10 @@ import {
  */
 const BATCH_LIMIT = 20;
 const MAX_BODY_BYTES = 4096;
+
+interface CorpoDeEnvioManual {
+  report_id: string;
+}
 
 type ReportRow = ScheduledReportRow & {
   is_active: boolean;
@@ -180,17 +187,26 @@ Deno.serve(withStructuredLogging("process-scheduled-reports", async (req: Reques
       const resendKey = Deno.env.get("RESEND_API_KEY");
 
       // Corpo mínimo ({ report_id }): leitura com teto, sem confiar no content-length.
-      let rawBody: unknown = null;
+      // O teto fica ANTES do contrato de propósito: `parseContractBody` lê o
+      // corpo inteiro, e aqui o chamador é público (só o JWT adiante). Corpo
+      // truncado vira JSON quebrado e cai no mesmo 400 report_id_invalido.
       const body = await readLimitedBody(req.body, MAX_BODY_BYTES);
-      if (!body.truncated) {
-        try {
-          rawBody = JSON.parse(decodeLimitedBody(body));
-        } catch {
-          rawBody = null;
-        }
-      }
+      const contrato = await parseContractBody<CorpoDeEnvioManual>(
+        new Request(req.url, {
+          method: req.method,
+          headers: req.headers,
+          body: decodeLimitedBody(body),
+        }),
+        z,
+        EDGE_CONTRACTS["process-scheduled-reports"],
+        {
+          corsHeaders,
+          legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["process-scheduled-reports"],
+        },
+      );
+      if (!contrato.ok) return contrato.response;
 
-      return await executeManualSend<ReportRow>(rawBody, {
+      return await executeManualSend<ReportRow>(contrato.data, {
         userId: auth.user.id,
         // Cliente do usuário: a RLS (auth.uid() = user_id) é a primeira barreira.
         loadOwnReport: async (reportId) => {
@@ -218,7 +234,7 @@ Deno.serve(withStructuredLogging("process-scheduled-reports", async (req: Reques
           );
           return outcome ?? { id: report.id, status: "error", error: "erro_interno" };
         },
-      }, corsHeaders);
+      }, contractResponseHeaders(contrato.version, corsHeaders));
     } catch (err) {
       console.error("process-scheduled-reports manual error:", err);
       return new Response(JSON.stringify({ error: "erro_interno" }), { status: 500, headers: jsonHeaders });

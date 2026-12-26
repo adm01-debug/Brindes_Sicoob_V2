@@ -2,6 +2,12 @@ import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import {
+  contractResponseHeaders,
+  parseContractBody,
+} from '../_shared/contract-envelope.ts';
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from '../_shared/edge-contracts.ts';
+import { z } from '../_shared/zod-validate.ts';
+import {
   ARTWORK_BUCKET,
   MAX_ARTWORK_BYTES,
   assertArtworkPath,
@@ -43,7 +49,19 @@ Deno.serve(withStructuredLogging("sicoob-artwork-register", async (req) => {
     const { data: authData, error: authError } = await userClient.auth.getUser();
     if (authError || !authData.user) return json(req, { error: 'Sessão inválida ou expirada.' }, 401);
 
-    const body = await req.json() as ArtworkRequest;
+    // Validação depois da autenticação de propósito: quem não está autenticado
+    // recebe 401 e não aprende a forma do corpo.
+    const contrato = await parseContractBody<ArtworkRequest>(
+      req,
+      z,
+      EDGE_CONTRACTS['sicoob-artwork-register'],
+      {
+        corsHeaders: getCorsHeaders(req),
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES['sicoob-artwork-register'],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const body = contrato.data;
     if (typeof body.orderId !== 'string' || typeof body.filePath !== 'string') {
       return json(req, { error: 'Pedido ou caminho da arte inválido.' }, 400);
     }
@@ -80,7 +98,10 @@ Deno.serve(withStructuredLogging("sicoob-artwork-register", async (req) => {
     if (registerError) throw registerError;
     if (!artworkId) throw new Error('O banco não confirmou o registro da arte.');
 
-    return json(req, { artworkId, sha256: hash });
+    return new Response(JSON.stringify({ artworkId, sha256: hash }), {
+      status: 200,
+      headers: contractResponseHeaders(contrato.version, getCorsHeaders(req)),
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Não foi possível registrar a arte.';
     return json(req, { error: message }, 400);

@@ -3,8 +3,25 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { RateLimiter, applyRateLimit } from "../_shared/rate-limiter.ts";
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from "../_shared/cors.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 const approvalLimiter = new RateLimiter({ maxRequests: 10, windowMs: 60_000, keyPrefix: 'quote-approval' });
+
+/**
+ * Forma que o handler lê. A v1 do contrato só exige `action` e `token` — o que a
+ * checagem de token/action já exigia, com a mesma recusa. `status`, `notes` e
+ * `signer` seguem decididos pelos checks adiante ("Resposta inválida." e
+ * "A assinatura do responsável é obrigatória."), que têm texto próprio.
+ */
+interface CorpoDeAprovacao {
+  action: "get_data" | "respond";
+  token: string;
+  status: string;
+  notes: string | null;
+  signer: { name: string; document: string; signatureDataUrl: string; notes?: string | null } | null;
+}
 
 function requestOrigin(req: Request) {
   const forwarded = req.headers.get("cf-connecting-ip")
@@ -29,9 +46,23 @@ serve(withStructuredLogging("quote-approval", async (req) => {
   try {
     const limited = await applyRateLimit(req, approvalLimiter);
     if (limited) return limited;
-    let body;
-    try { body = await req.json(); } catch { return json({ error: "JSON inválido." }, 400); }
-    const { action, token, status, notes, signer } = body ?? {};
+    // Contrato depois do teto por IP/token: validar antes daria ao anônimo uma
+    // resposta de validação por requisição, sem passar pelo rate limit.
+    const contrato = await parseContractBody<CorpoDeAprovacao>(
+      req,
+      z,
+      EDGE_CONTRACTS["quote-approval"],
+      {
+        corsHeaders: getCorsHeaders(req),
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["quote-approval"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const ok = (body: unknown) => new Response(JSON.stringify(body), {
+      status: 200,
+      headers: { ...contractResponseHeaders(contrato.version, getCorsHeaders(req)), "Cache-Control": "no-store" },
+    });
+    const { action, token, status, notes, signer } = contrato.data;
     if (typeof token !== 'string' || !token || token.length > 200 || !['get_data', 'respond'].includes(action)) {
       return json({ error: "Requisição inválida." }, 400);
     }
@@ -64,10 +95,10 @@ serve(withStructuredLogging("quote-approval", async (req) => {
       // Projeção pública sem custos, margens, documentos ou dados internos.
       const { data, error } = await supabase.rpc('get_public_quote_approval', { _token: token });
       if (error) return json({ error: "Consulta indisponível." }, 503);
-      if (!data) return json({ quote: null });
+      if (!data) return ok({ quote: null });
       // EDG-29: o vendedor vem da projecao (public.profiles via quotes.seller_id);
       // antes a resposta era `seller: null` fixo e o cliente ficava sem contato.
-      return json({ quote: data, approval: { status: data.status, response: data.response, responded_at: data.responded_at }, seller: data.seller ?? null });
+      return ok({ quote: data, approval: { status: data.status, response: data.response, responded_at: data.responded_at }, seller: data.seller ?? null });
     }
     if (!['approved', 'rejected'].includes(status) || (notes != null && (typeof notes !== 'string' || notes.length > 2000))) {
       return json({ error: "Resposta inválida." }, 400);
@@ -86,7 +117,7 @@ serve(withStructuredLogging("quote-approval", async (req) => {
     });
     if (result.error) return json({ error: "Não foi possível registrar a resposta." }, result.error.code === '22023' ? 400 : 503);
     if (result.data !== true) return json({ error: "Link expirado, revogado ou já respondido." }, 409);
-    return json({ success: true });
+    return ok({ success: true });
   } catch {
     return json({ error: "Serviço de aprovação indisponível." }, 503);
   }

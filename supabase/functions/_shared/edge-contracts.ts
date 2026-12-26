@@ -164,13 +164,133 @@ export const EDGE_CONTRACT_LEGACY_MESSAGES: Record<string, LegacyMessages> = {
  * em arquivo de PR alheia aberta. Ligar o contrato é uma linha em `index.ts`
  * (`parseContractBody` com `allowEmptyBody: true`) depois que aquela PR fechar.
  */
+/**
+ * Linha de composição do kit, como `validLine` já exige hoje em
+ * `sicoob-kit-quote/index.ts:65-76`.
+ */
+const KIT_LINE_FIELDS: readonly ContractFieldSpec[] = [
+  { name: "lineId", kind: "string", required: true },
+  { name: "productId", kind: "string", required: true },
+  { name: "kind", kind: "enum", required: true, values: ["box", "item"] },
+  { name: "unitsPerKit", kind: "int", required: true },
+  { name: "variantId", kind: "string", required: false, nullable: true },
+  {
+    name: "personalization",
+    kind: "object",
+    required: false,
+    nullable: true,
+    fields: [{ name: "techniqueId", kind: "string", required: true }],
+  },
+];
+
+/**
+ * v1 do kit: exige o que a função de hoje já exige (index.ts:166-178 devolve
+ * 400 sem nome, tipo, chave de idempotência ou composição), mas sem teto de
+ * tamanho e sem `enum`, para que valor fora da lista continue caindo no 400 da
+ * própria função, com o texto de lá. O ramo do atestado de preço (`op ===
+ * "price-attestation"`) desvia antes, em index.ts:106-108, e nunca chega aqui.
+ */
+const KIT_QUOTE_FIELDS_V1: readonly ContractFieldSpec[] = [
+  { name: "kitName", kind: "string", required: true },
+  { name: "kitType", kind: "string", required: true },
+  { name: "identityTag", kind: "string", required: false },
+  { name: "kitQuantity", kind: "unknown", required: false },
+  { name: "idempotencyKey", kind: "string", required: true },
+  { name: "lines", kind: "array", required: true, fields: KIT_LINE_FIELDS },
+];
+
+/** v2 do kit: os mesmos limites que o código já aplica à mão. */
+const KIT_QUOTE_FIELDS_V2: readonly ContractFieldSpec[] = [
+  { name: "kitName", kind: "string", required: true, min: 1, max: 120 },
+  {
+    name: "kitType",
+    kind: "enum",
+    required: true,
+    values: ["montado", "original", "simples"],
+  },
+  { name: "identityTag", kind: "string", required: false, max: 60 },
+  { name: "kitQuantity", kind: "int", required: false, min: 1 },
+  { name: "idempotencyKey", kind: "string", required: true, min: 8, max: 128 },
+  { name: "lines", kind: "array", required: true, min: 1, max: 50, fields: KIT_LINE_FIELDS },
+];
+
+/**
+ * Item do orçamento atestado, como `handler.ts:242-246` já exige hoje.
+ */
+const ATTESTATION_ITEM_FIELDS: readonly ContractFieldSpec[] = [
+  { name: "product_id", kind: "string", required: true, min: 1 },
+  { name: "product_name", kind: "string", required: true },
+  { name: "quantity", kind: "int", required: true, min: 1, max: 100_000 },
+];
+
+/**
+ * v1 do atestado: exige as tres chaves que `handler.ts:236-239` ja exige, e
+ * nada alem. Sem teto de itens e sem forma de item, porque cada um desses
+ * limites tem hoje um texto de 400 proprio que a v1 precisa preservar.
+ */
+const ATTESTATION_FIELDS_V1: readonly ContractFieldSpec[] = [
+  { name: "quote", kind: "record", required: true },
+  { name: "items", kind: "array", required: true },
+  { name: "history", kind: "array", required: true },
+];
+
+/** v2 do atestado: os mesmos limites que `handler.ts` aplica a mao. */
+const ATTESTATION_FIELDS_V2: readonly ContractFieldSpec[] = [
+  { name: "quote", kind: "record", required: true },
+  { name: "items", kind: "array", required: true, max: 200, fields: ATTESTATION_ITEM_FIELDS },
+  { name: "history", kind: "array", required: true },
+];
+
 export const EDGE_CONTRACTS_PENDENTES: Record<string, Record<ContractVersion, ContractSpec>> = {
   "inbound-webhook-processor": versionar(
     "inbound-webhook-processor",
     INBOUND_PROCESSOR_FIELDS,
     INBOUND_PROCESSOR_FIELDS,
-    "Chamado por pg_cron a cada 2 min via dispatch_inbound_webhook_processor().",
+    "Chamado por pg_cron a cada 2 min via dispatch_inbound_webhook_processor(). " +
+      "Nao ligado nesta entrega: a PR #1235 altera o index.ts dessa funcao.",
   ),
+  "sicoob-kit-quote": {
+    v1: {
+      endpoint: "sicoob-kit-quote",
+      version: "v1",
+      unknownKeys: "strip",
+      fields: KIT_QUOTE_FIELDS_V1,
+      observacao:
+        "Nao ligado nesta entrega por dois motivos: a PR #1235 altera o index.ts, " +
+        "e a funcao devolve tres textos de 400 diferentes (nome/tipo, identidade/" +
+        "idempotencia, composicao). Ligar sem preservar os tres quebra quem ja " +
+        "trata essas mensagens, e `legacyMessages` so carrega um texto por codigo.",
+    },
+    v2: {
+      endpoint: "sicoob-kit-quote",
+      version: "v2",
+      unknownKeys: "reject",
+      fields: KIT_QUOTE_FIELDS_V2,
+      observacao: "Mesmos limites que index.ts:166-178 ja aplica a mao.",
+    },
+  },
+  "quote-price-attestation": {
+    v1: {
+      endpoint: "quote-price-attestation",
+      version: "v1",
+      unknownKeys: "strip",
+      fields: ATTESTATION_FIELDS_V1,
+      observacao:
+        "O corpo e lido e validado a mao em handler.ts:229-246, nao em index.ts " +
+        "(que so faz Deno.serve). Nao ligado nesta entrega: a funcao devolve " +
+        "cinco respostas distintas para corpo invalido (413 de tamanho e quatro " +
+        "textos de 400), e `legacyMessages` carrega um texto por codigo; alem " +
+        "disso o handler atende tambem por dentro de sicoob-kit-quote, cujo " +
+        "index.ts esta sob a PR #1235.",
+    },
+    v2: {
+      endpoint: "quote-price-attestation",
+      version: "v2",
+      unknownKeys: "reject",
+      fields: ATTESTATION_FIELDS_V2,
+      observacao: "Mesmos limites que handler.ts:236-246 ja aplica a mao.",
+    },
+  },
 };
 
 /** Todos os contratos escritos, aplicados ou não — é o que a suíte exercita. */
@@ -185,6 +305,23 @@ export const TODOS_OS_CONTRATOS: Record<string, Record<ContractVersion, Contract
  * endpoint esquecido.
  */
 export const EDGE_CONTRACT_EXEMPTIONS: Record<string, { motivo: string; evidencia: string }> = {
+  "secure-upload": {
+    motivo:
+      "Corpo e multipart/form-data: o arquivo chega como File e os bytes vao " +
+      "direto para o SHA-256 e para o Storage. parseContractBody le req.text() " +
+      "e faz JSON.parse — aplica-lo consumiria o stream e quebraria o upload. " +
+      "A validacao de forma vive no handler, sobre os campos do FormData " +
+      "(file obrigatorio, bucket restrito a VERIFIED_UPLOAD_BUCKETS).",
+    evidencia: "supabase/functions/secure-upload/index.ts:53-63",
+  },
+  "sicoob-document-ingest": {
+    motivo:
+      "O corpo nao e JSON: e multipart/form-data com o arquivo da arte como " +
+      "File binario. `parseContractBody` le texto e faz JSON.parse, entao " +
+      "aplica-lo aqui recusaria toda requisicao real. A validacao de forma " +
+      "vive no proprio handler, sobre os campos do FormData.",
+    evidencia: "supabase/functions/sicoob-document-ingest/index.ts:90-96",
+  },
   "webhook-inbound": {
     motivo:
       "Repassador: guarda o corpo cru de terceiro em inbound_webhook_events sem desserializar, " +

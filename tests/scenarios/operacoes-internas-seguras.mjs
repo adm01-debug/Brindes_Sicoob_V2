@@ -86,9 +86,22 @@ test('chamadores do webhook-dispatcher leem segredo dedicado do Vault antes da c
 
   assert.ok(retryStart > 0, 'a migration deve substituir os dois chamadores protegidos');
   assert.match(dispatcher, /requireInternalService\(req, "WEBHOOK_DISPATCHER_SECRET"\)/);
-  assert.match(dispatcher, /target_webhook_id: z\.string\(\)\.uuid\(\)\.optional\(\)/);
-  assert.match(dispatcher, /retry_after_attempt: z\.number\(\)\.int\(\)\.min\(0\)\.max\(4\)\.optional\(\)/);
-  assert.match(dispatcher, /validateWebhookDispatchModes\(parsed\.data\)/);
+  // A forma do corpo saiu do `BodySchema` inline e virou especificação
+  // declarativa em `_shared/edge-contracts.ts`, de onde a edge monta o schema e
+  // a suíte de contrato gera os casos. As garantias são as mesmas; o que mudou
+  // é onde elas estão escritas.
+  const contratos = read('supabase/functions/_shared/edge-contracts.ts');
+  assert.match(
+    contratos,
+    /\{ name: "target_webhook_id", kind: "uuid", required: false \}/,
+    'target_webhook_id deve continuar exigindo uuid',
+  );
+  assert.match(
+    contratos,
+    /\{ name: "retry_after_attempt", kind: "int", required: false, min: 0, max: 4 \}/,
+    'retry_after_attempt deve continuar preso à faixa 0..4',
+  );
+  assert.match(dispatcher, /validateWebhookDispatchModes\(contrato\.data\)/);
   assert.match(dispatcherContract, /hasRetryTarget !== hasRetryAttempt/);
   assert.match(dispatcherContract, /Retry, teste e replay são modos exclusivos/);
   assert.match(dispatcher, /hooksQuery = hooksQuery\.eq\("id", target_webhook_id\)\.eq\("active", true\)/);

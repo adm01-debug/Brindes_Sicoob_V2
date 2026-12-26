@@ -12,6 +12,15 @@ import { authorize } from "../_shared/authorize.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
+
+interface CorpoOwnershipRepair {
+  report_id?: unknown;
+  dry_run?: unknown;
+  triggered_by?: string | null;
+}
 
 
 type RepairOrphansResult = {
@@ -22,7 +31,8 @@ type RepairOrphansResult = {
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const json = criarJson(corsHeaders);
-  const log = createStructuredLogger({ fn: "ownership-repair", requestId: getOrCreateRequestId(req), req });
+  const requestId = getOrCreateRequestId(req);
+  const log = createStructuredLogger({ fn: "ownership-repair", requestId, req });
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
   try {
@@ -42,8 +52,20 @@ Deno.serve(async (req) => {
 
     const userClient = auth.supabaseUser;
 
-    let body: { report_id?: string; dry_run?: boolean; triggered_by?: string } = {};
-    try { body = await req.json(); } catch { /* sem body */ }
+    // Contrato depois do `authorize` e da checagem de papel privilegiado: 403
+    // antes de 400, para nao revelar a forma do corpo a quem nao pode reparar.
+    // `allowEmptyBody` porque chamada sem corpo ja valia (dry run por default).
+    // Sem `legacyMessages`: esta funcao nunca teve texto generico de corpo
+    // invalido — os erros de hoje sao de autorizacao ou repassam a mensagem do
+    // Postgres (index.ts:62, :84).
+    const contrato = await parseContractBody<CorpoOwnershipRepair>(
+      req,
+      z,
+      EDGE_CONTRACTS["ownership-repair"],
+      { corsHeaders, requestId, allowEmptyBody: true },
+    );
+    if (!contrato.ok) return contrato.response;
+    const body = contrato.data;
 
     const dryRun = body.dry_run !== false; // default true
     const triggeredBy = (body.triggered_by ?? "manual_admin").slice(0, 64);
@@ -78,7 +100,7 @@ Deno.serve(async (req) => {
       totals: result?.totals,
     });
 
-    return json({ ok: true, result, logs: logs ?? [] });
+    return json({ ok: true, result, logs: logs ?? [] }, 200, contractResponseHeaders(contrato.version));
   } catch (e) {
     log.error("ownership_repair_uncaught", { err: e });
     return json({ error: (e as Error).message }, 500);
@@ -105,10 +127,10 @@ Deno.serve(async (req) => {
  * handler tem o mesmo nome do auxiliar de antes.
  */
 function criarJson(corsHeaders: Record<string, string>) {
-  return (body: unknown, status = 200) => {
+  return (body: unknown, status = 200, extras: Record<string, string> = {}) => {
     return new Response(JSON.stringify(body), {
       status,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json", ...extras },
     });
   };
 }

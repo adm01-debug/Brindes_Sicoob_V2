@@ -5,6 +5,9 @@ import { authenticateRequest } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { contractResponseHeaders, parseContractBody } from '../_shared/contract-envelope.ts';
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from '../_shared/edge-contracts.ts';
+import { z } from '../_shared/zod-validate.ts';
 // ============================================================
 // EDGE FUNCTION: kit-ai-builder
 // Recebe um prompt natural e devolve uma sugestão estruturada de kit
@@ -30,8 +33,22 @@ Deno.serve(withStructuredLogging("kit-ai-builder", async (req: Request) => {
   try {
     const auth = await authenticateRequest(req);
 
-    const body = (await req.json().catch(() => ({}))) as RequestBody;
-    const prompt = (body.prompt ?? '').trim();
+    // Contrato depois do authenticateRequest: validar antes entregaria a forma
+    // do corpo a quem nem está autenticado.
+    const contrato = await parseContractBody<RequestBody>(
+      req,
+      z,
+      EDGE_CONTRACTS['kit-ai-builder'],
+      {
+        corsHeaders,
+        // Corpo vazio era tolerado pelo `.catch(() => ({}))` e caía na mesma
+        // recusa de prompt ausente — a v1 devolve esse mesmo texto.
+        allowEmptyBody: true,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES['kit-ai-builder'],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const prompt = (contrato.data.prompt ?? '').trim();
     if (!prompt || prompt.length < 6 || prompt.length > 2000) {
       return new Response(JSON.stringify({ error: 'prompt inválido (6–2000 chars)' }), {
         status: 400,
@@ -160,7 +177,7 @@ Use português do Brasil. Seja conciso e prático.`;
 
     return new Response(JSON.stringify({ suggestion }), {
       status: 200,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
     });
   } catch (e) {
     console.error('kit-ai-builder error:', e);

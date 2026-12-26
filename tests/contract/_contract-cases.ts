@@ -197,10 +197,14 @@ export function casosNegativos(spec: ContractSpec): CasoDeContrato[] {
         nome: `${spec.endpoint} ${spec.version}: ${field.name} vazio`,
         payload: { ...base, [field.name]: "" },
         campoEsperado: field.name,
-        // String vazia em campo com `min(1)` é `empty`; em uuid/email/url/
-        // datetime/enum o vazio falha pelo formato/valor, não pelo tamanho.
+        // String vazia em campo com `min(1)` é `empty`; com `min` maior que 1
+        // o vazio falha por tamanho (`too_short`), que é o mesmo defeito dito
+        // com mais precisão. Em uuid/email/url/datetime/enum o vazio falha pelo
+        // formato/valor, não pelo tamanho.
         codigosAceitos: field.kind === "string"
-          ? [CONTRACT_FIELD_CODES.empty]
+          ? (field.min ?? 0) > 1
+            ? [CONTRACT_FIELD_CODES.empty, CONTRACT_FIELD_CODES.tooShort]
+            : [CONTRACT_FIELD_CODES.empty]
           : field.kind === "enum"
           ? [CONTRACT_FIELD_CODES.invalidValue]
           : [CONTRACT_FIELD_CODES.invalidFormat],
@@ -256,7 +260,9 @@ export function casosNegativos(spec: ContractSpec): CasoDeContrato[] {
         nome: `${spec.endpoint} ${spec.version}: sub-campo ${caminho} vazio`,
         payload: vazio,
         campoEsperado: caminho,
-        codigosAceitos: [CONTRACT_FIELD_CODES.empty],
+        codigosAceitos: (field.min ?? 0) > 1
+          ? [CONTRACT_FIELD_CODES.empty, CONTRACT_FIELD_CODES.tooShort]
+          : [CONTRACT_FIELD_CODES.empty],
       });
     }
   }
