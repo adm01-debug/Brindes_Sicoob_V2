@@ -97,12 +97,12 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 91 | PLA-T043 | P1 | PARCIAL | Logout, revogação e troca de unidade |
 | 92 | PLA-T044 | P3 | RESOLVIDO | Autosave com estados local/remoto/confirmado/conflito já implementado (QuoteAutoSave.tsx) |
 | 93 | PLA-T048 | P1 | BLOQUEADA_EXTERNA | Homologar provedores, templates e cron |
-| 94 | PLA-T056 | P1 | PARCIAL | Verba na aprovação (servidor e exceção) |
+| 94 | PLA-T056 | P1 | RESOLVIDO | Verba na aprovação (servidor e exceção) |
 | 95 | PLA-T058 | P1 | PARCIAL | Catálogo mestre somente leitura (prova de ACL na origem) |
 | 96 | PLA-T080 | P1 | HOMOLOGADO | Homologar arte e documentos no canônico |
 | 97 | PLA-T087 | P1 | RESOLVIDO | Ciclo financeiro da verba |
 | 98 | PLA-T088 | P1 | PRONTO | Fechamento de competência e conciliação financeira |
-| 99 | PLA-T095 | P1 | PARCIAL | Segurança e privacidade integradas |
+| 99 | PLA-T095 | P1 | RESOLVIDO | Segurança e privacidade integradas |
 | 100 | PLA-T096 | P1 | PARCIAL | Regressão e compra sintética integral |
 | 101 | PLA-T097 | P1 | PARCIAL | Reconciliar e publicar candidato de release |
 | 102 | PLA-T099 | P1 | BLOQUEADA_EXTERNA | Piloto e operação real (30 dias) |
@@ -166,7 +166,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 160 | SIC-026 | P1 | PARCIAL | Alçadas configuráveis que o servidor ignora |
 | 161 | SIC-031 | P1 | RESOLVIDA | Campanha ligada ao orçamento — `20261213030000_plb13_campanha_no_orcamento.sql` + `20261219020000_plb13_campanha_volta_ao_salvamento_atomico.sql` |
 | 162 | SIC-042 | P3 | RESOLVIDO | SIC-042 — /gestor/compras com indicadores reais e botões funcionais (RESOLVIDO) |
-| 163 | SIC-051 | P1 | PARCIAL | Idempotência do salvamento incompleta |
+| 163 | SIC-051 | P1 | RESOLVIDO | Idempotência do salvamento incompleta |
 | 164 | SIC-053 | P1 | PRONTO | Preços do orçamento sem autoridade no servidor |
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
@@ -286,14 +286,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 280 | FE-013 | P2 | RESOLVIDA | "Minha conta" / perfil: `src/pages/MeuPerfilPage.tsx` em `/perfil` e `/configuracoes` (App.tsx:124-125) e no menu do usuário (Header.tsx:131); avatar com policy `avatars_own_write` (20261130140000_fe013_avatar_proprio.sql), senha, 2FA e sessoes ativas |
 | 281 | FE-014 | P2 | RESOLVIDO | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
 | 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
-| 283 | FE-022 | P2 | PARCIAL | Deep links para o Super Filtro com parâmetros não reconhecidos |
+| 283 | FE-022 | P2 | RESOLVIDO | Deep links para o Super Filtro com parâmetros não reconhecidos |
 | 284 | FE-031 | P2 | RESOLVIDO | Histórico de preço do produto não exibido |
 | 285 | FE-040 | P2 | PARCIAL | Busca global só procura produtos e clientes |
 | 286 | FE-042 | P2 | PRONTO | Busca visual por foto e busca avançada não ligadas |
 | 287 | FE-050 | P3 | RESOLVIDO | Card 'Comprados juntos' ligado na pagina de produto |
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |
 | 289 | FE-070 | P2 | PRONTO | FE-070 "Onda C6" do comparador praticamente toda órfã |
-| 290 | FE-080 | P2 | PARCIAL | Kanban de orçamentos cobre 5 de 13 status |
+| 290 | FE-080 | P2 | RESOLVIDO | Kanban de orçamentos cobre 5 de 13 status |
 | 291 | FE-081 | P2 | PRONTO | Limite de desconto exibido fixo em 10% |
 | 292 | FE-082 | P3 | RESOLVIDO | Insight de margem vs. historico do vendedor ligado no construtor de orcamento |
 | 293 | FE-084 | P2 | BLOQUEADA_EXTERNA | Sincronização com Bitrix24 no orçamento |
@@ -302,14 +302,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 296 | FE-111 | P2 | PRONTO | Estimativa de frete do kit com tabela fixa |
 | 297 | FE-120 | P3 | RESOLVIDO | FE-120 — Simulador por Tiragem usa preço real do produto selecionado |
 | 298 | FE-121 | P2 | PRONTO | Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados |
-| 299 | FE-131 | P2 | PARCIAL | "Visualizar com Logo" não pré-seleciona o produto no gerador |
+| 299 | FE-131 | P2 | RESOLVIDO | "Visualizar com Logo" não pré-seleciona o produto no gerador |
 | 300 | FE-132 | P2 | PRONTO | Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos |
 | 301 | FE-141 | P3 | RESOLVIDO | Cards Oportunidades e Receita no período já estão na tela |
 | 302 | FE-143 | P3 | RESOLVIDO | Card de meta mensal já está no dashboard do vendedor |
 | 303 | FE-150 | P2 | RESOLVIDA | `public/sw.js` (201 linhas) com fetch offline e push; registro em `src/lib/sw-register.ts` |
 | 304 | FE-151 | P2 | RESOLVIDO | Relatórios agendados sem disparo |
 | 305 | FE-160 | P2 | RESOLVIDO | Login social (Google/SSO) desligado |
-| 306 | FE-170 | P2 | PARCIAL | PWA não instalável e "Instalar App" leva a 404 |
+| 306 | FE-170 | P2 | RESOLVIDO | PWA não instalável e "Instalar App" leva a 404 |
 | 307 | FE-181 | P2 | BLOQUEADA_EXTERNA | Variáveis de ambiente usadas e não documentadas (Sentry desligado) |
 | 308 | FE-191 | P2 | PRONTO | Painel "Saúde dos Testes & CI" com números fixos |
 | 309 | PLA-D01 | P2 | BLOQUEADA_EXTERNA | Sync Bitrix24 ativa ou abandonada |
@@ -533,7 +533,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 527 | DB-38 | P3 | PARCIAL | Monitoramento de entrega de webhooks com alerta |
 | 528 | DB-39 | P3 | PRONTO | Blog e portfólio (CMS) sem tela |
 | 529 | DB-42 | P3 | BLOQUEADA_EXTERNA | Decisões de arquitetura pendentes sobre objetos de schema |
-| 530 | DOC-09 | P3 | PARCIAL | Deep linking do catálogo não inclui o modo de visualização |
+| 530 | DOC-09 | P3 | RESOLVIDO | Deep linking do catálogo não inclui o modo de visualização |
 | 531 | DOC-10 | P3 | DOC_DIVERGENTE | Divergências descritivas do README |
 | 532 | DOC-13 | P3 | PARCIAL | Passkeys/WebAuthn: hook com retorno fixo |
 | 533 | DOC-14 | P3 | PARCIAL | CAPTCHA, reautenticação e página `Security.tsx` |
@@ -591,7 +591,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 585 | FE-162 | P3 | RESOLVIDO | Login rápido de personas de teste: já restrito a DEV, sem senha padrão |
 | 586 | FE-171 | P3 | PRONTO | Atalhos de teclado anunciados que não funcionam ou conflitam |
 | 587 | FE-172 | P3 | PARCIAL | Tour de onboarding aponta para elementos inexistentes |
-| 588 | FE-173 | P3 | PARCIAL | Navegação mobile sem as áreas Sicoob |
+| 588 | FE-173 | P3 | RESOLVIDO | Navegação mobile sem as áreas Sicoob |
 | 589 | FE-180 | P3 | RESOLVIDO | Decisão tomada: flags novas com fonte remota; legado documentado |
 | 590 | FE-182 | P3 | PRONTO | Criptografia de PII no cliente órfã (e com segredo público) |
 | 591 | FE-190 | P3 | BLOQUEADA_EXTERNA | Navegador Dropbox depende de token, só lista e não está no menu |
@@ -624,7 +624,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 618 | PLB-08 | P3 | PARCIAL | Catálogo personalizado por cooperativa sem bifurcar código |
 | 619 | PLB-12 | P3 | PRONTO | Análise manual quando o catálogo não tem dado suficiente |
 | 620 | PLB-17 | P3 | PARCIAL | Assistente de briefing estruturado para kits e campanhas |
-| 621 | PLB-22 | P3 | PARCIAL | Reordenar itens do kit por botões |
+| 621 | PLB-22 | P3 | RESOLVIDO | Reordenar itens do kit por botões |
 | 622 | PLB-37 | P3 | RESOLVIDO | Delegação restrita (sem arte e só no painel admin) |
 | 623 | PLB-47 | P3 | PRONTO | Troca de cooperativa sem aviso de trabalho não salvo |
 | 624 | PLB-52 | P3 | PARCIAL | Core Web Vitals das jornadas autenticadas no domínio de homologação |
