@@ -21,7 +21,10 @@ concurrency:
 
 jobs:
   restore:
-    if: github.ref == 'refs/heads/main'
+    # QA-65/PLC-27: o job so rodava na main, entao o conserto do IPv6 nunca pode
+    # ser provado. Dispatch manual passa a valer em qualquer branch; o cron
+    # continua preso a main por natureza do `schedule`.
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     name: Dump com hash e restore com contagens conferidas
     runs-on: ubuntu-latest
     timeout-minutes: 45
