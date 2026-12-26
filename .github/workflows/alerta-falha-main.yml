@@ -1,0 +1,111 @@
+name: Alerta de falha na main
+
+# PLC-10. Hoje uma run vermelha em main (ou num workflow agendado) fica só no
+# histórico do Actions: ninguém é avisado e o defeito é descoberto dias depois,
+# quando outra PR esbarra nele. Este workflow transforma a falha num item
+# rastreável: abre (ou reabre) uma issue por workflow e fecha sozinho quando a
+# run seguinte em main volta a passar.
+#
+# `workflow_run` exige o `name:` literal do workflow observado — renomear um
+# destes arquivos silencia o alerta. Ao criar um workflow novo que rode em main,
+# acrescente o nome dele em `workflows:`.
+
+on:
+  workflow_run:
+    workflows:
+      - "Qualidade contínua"
+      - "Portal Sicoob"
+      - "E2E (Playwright)"
+      - "Security Scan"
+      - "Enterprise Compliance & Audit Reporting"
+      - "Bundle Size Check"
+      - "Pipeline de entrega"
+      - "Schema baseline drift"
+      - "Migration ledger drift"
+      - "Edge published drift"
+      - "Aplicar migrations Sicoob"
+      - "Publicar funções Sicoob"
+      - "Inventário do estado real (semanal)"
+      - "Inventário de runtime (semanal)"
+      - "Prova de restauração (PLC-27)"
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: alerta-falha-main-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+
+jobs:
+  alertar:
+    name: alertar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Abrir, reabrir ou fechar a issue de falha
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          WF_NAME: ${{ github.event.workflow_run.name }}
+          WF_CONCLUSAO: ${{ github.event.workflow_run.conclusion }}
+          WF_URL: ${{ github.event.workflow_run.html_url }}
+          WF_EVENTO: ${{ github.event.workflow_run.event }}
+          WF_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::error::GITHUB_TOKEN ausente; não há como abrir a issue."
+            exit 1
+          fi
+
+          # Título estável = chave de deduplicação. Um alerta por workflow.
+          TITULO="CI vermelho em main: ${WF_NAME}"
+          case "$WF_CONCLUSAO" in
+            failure|timed_out|startup_failure) FALHOU=1 ;;
+            success) FALHOU=0 ;;
+            *)
+              echo "Conclusão '${WF_CONCLUSAO}' não é falha nem sucesso; nada a fazer."
+              exit 0
+              ;;
+          esac
+
+          # `gh issue create --label` falha se a label não existir no repositório.
+          gh label create "ci-falha-main" --repo "$REPO" --force \
+            --color "b60205" --description "Workflow vermelho em main (PLC-10)" >/dev/null 2>&1 || true
+
+          EXISTENTE=$(gh issue list --repo "$REPO" --state all --label "ci-falha-main" \
+            --search "in:title \"$TITULO\"" --json number,title,state \
+            --jq "[.[] | select(.title == \"$TITULO\")][0].number // empty")
+
+          if [ "$FALHOU" -eq 1 ]; then
+            CORPO=$(printf '%s\n' \
+              "O workflow **${WF_NAME}** terminou com \`${WF_CONCLUSAO}\` em \`main\` (evento \`${WF_EVENTO}\`)." \
+              "" \
+              "- Run: ${WF_URL}" \
+              "- Commit: \`${WF_SHA}\`" \
+              "" \
+              "Abra o run, corrija na causa e a issue fecha sozinha quando a próxima execução em \`main\` passar." \
+              "" \
+              "_Issue mantida pelo workflow \`.github/workflows/alerta-falha-main.yml\` (PLC-10)._")
+            if [ -z "$EXISTENTE" ]; then
+              gh issue create --repo "$REPO" --title "$TITULO" --label "ci-falha-main" --body "$CORPO"
+              echo "Issue criada."
+            else
+              gh issue comment "$EXISTENTE" --repo "$REPO" --body "$CORPO"
+              gh issue reopen "$EXISTENTE" --repo "$REPO" 2>/dev/null || true
+              echo "Issue #${EXISTENTE} comentada e reaberta."
+            fi
+          else
+            if [ -z "$EXISTENTE" ]; then
+              echo "Sem issue aberta para ${WF_NAME}; nada a fechar."
+              exit 0
+            fi
+            gh issue comment "$EXISTENTE" --repo "$REPO" \
+              --body "$(printf 'Verde de novo: %s' "$WF_URL")"
+            gh issue close "$EXISTENTE" --repo "$REPO" --reason completed
+            echo "Issue #${EXISTENTE} fechada."
+          fi
