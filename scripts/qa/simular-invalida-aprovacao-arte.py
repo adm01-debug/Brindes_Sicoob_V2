@@ -268,6 +268,12 @@ def quote_scenarios():
     for label, target in (('aprovada', approved), ('rejeitada', rejected)):
         r = as_seller(f"DELETE FROM art_file_attachments WHERE id='{target}';", check=False)
         expect(f'dono não apaga versão {label}', 'não pode ser excluída' in r.stderr, r.stderr or 'apagou')
+    for column, value in (('version_number', '99'), ('original_name', "'outro.pdf'"),
+                          ('mockup_id', 'gen_random_uuid()'), ('quote_id', 'gen_random_uuid()')):
+        r = as_seller(f"UPDATE art_file_attachments SET {column}={value} WHERE id='{approved}';", check=False)
+        expect(f'dono não altera {column} de prova decidida', 'fluxo de aprova' in r.stderr, r.stderr or 'aceito')
+    r = as_seller(f"UPDATE art_file_attachments SET original_name='outro.pdf' WHERE id='{pending}';", check=False)
+    expect('dono ainda renomeia versão pendente', r.returncode == 0, r.stderr)
     r = as_seller(f"DELETE FROM art_file_attachments WHERE id='{pending}';", check=False)
     expect('dono ainda apaga versão pendente', r.returncode == 0, r.stderr)
     loose = as_seller(
@@ -291,6 +297,29 @@ def quote_scenarios():
     as_seller(f"DELETE FROM storage.objects WHERE name='{free}' AND body='v2';")
     expect('arquivo sem versão de item segue editável e excluível',
            scalar(f"SELECT count(*) FROM storage.objects WHERE name='{free}';") == '0')
+
+    # Linha de outro usuário apontando para o arquivo não o trava para o dono.
+    foreign = f'{SELLER}/mockup-layouts/alheio.jpg'
+    as_seller(f"INSERT INTO storage.objects VALUES ('mockup-art-files', '{foreign}', 'v1');")
+    sql(f"SET ROLE authenticated; SET test.uid='{BOSS}'; INSERT INTO art_file_attachments(user_id, quote_item_id, "
+        f"file_url, file_path, original_name) VALUES ('{BOSS}', '{first}', 'u', '{foreign}', 'x.pdf');")
+    as_seller(f"UPDATE storage.objects SET body='v2' WHERE name='{foreign}';", check=False)
+    body = scalar(f"SELECT body FROM storage.objects WHERE name='{foreign}';")
+    expect('versão de outro usuário não trava a edição do arquivo do dono', body == 'v2', body)
+    as_seller(f"DELETE FROM storage.objects WHERE name='{foreign}';", check=False)
+    expect('versão de outro usuário não trava a exclusão do arquivo do dono',
+           scalar(f"SELECT count(*) FROM storage.objects WHERE name='{foreign}';") == '0')
+
+    # Caminho do envio real (secure-upload): trava mesmo que alguma policy libere a escrita.
+    scanned = 'verified/mockup-art/prova.pdf'
+    sql(f"INSERT INTO storage.objects VALUES ('mockup-art-files', '{scanned}', 'v1'); CREATE POLICY open_verified "
+        "ON storage.objects USING (name LIKE 'verified/%') WITH CHECK (name LIKE 'verified/%');")
+    upload(first, scanned)
+    as_seller(f"UPDATE storage.objects SET body='trocado' WHERE name='{scanned}';", check=False)
+    as_seller(f"DELETE FROM storage.objects WHERE name='{scanned}';", check=False)
+    body = scalar(f"SELECT coalesce((SELECT body FROM storage.objects WHERE name='{scanned}'), 'apagado');")
+    expect('prova em verified/ (secure-upload) não é sobrescrita nem apagada', body == 'v1', body)
+    sql("DROP POLICY open_verified ON storage.objects;")
 
     # Remover o item pela tela (RPC como o vendedor) ainda leva a arte junto.
     removed = items.pop(0)

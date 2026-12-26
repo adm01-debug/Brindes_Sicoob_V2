@@ -348,6 +348,9 @@ BEGIN
     OR NEW.quote_item_id IS DISTINCT FROM OLD.quote_item_id
     OR NEW.file_path IS DISTINCT FROM OLD.file_path
     OR NEW.file_url IS DISTINCT FROM OLD.file_url
+    -- Prova de item já decidida ou invalidada: só a observação continua editável.
+    OR (OLD.quote_item_id IS NOT NULL AND OLD.status <> 'pending_review'
+        AND to_jsonb(NEW) - ARRAY['notes', 'updated_at'] IS DISTINCT FROM to_jsonb(OLD) - ARRAY['notes', 'updated_at'])
   ) THEN
     RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'A decisão e a prova da arte só mudam pelo fluxo de aprovação.';
   END IF;
@@ -365,7 +368,10 @@ FOR EACH ROW EXECUTE FUNCTION public.protect_art_attachment_decision();
 -- O arquivo é a própria prova: com as policies de dono do bucket, o autor podia
 -- sobrescrever (ou apagar e subir outro) o arquivo de uma versão aprovada sem
 -- tocar na tabela. Policies RESTRICTIVE somam-se às existentes; arquivos sem
--- versão de item (mockups, logos) continuam como antes.
+-- versão de item (mockups, logos) continuam como antes. Na pasta de um usuário
+-- só conta a versão registrada por ele: a policy de INSERT aceita qualquer
+-- file_path, e sem isso um usuário travaria o arquivo de outro. `verified/` é
+-- onde a `secure-upload` grava e não é pasta de ninguém.
 CREATE OR REPLACE FUNCTION public.art_file_is_item_proof(p_path text)
 RETURNS boolean
 LANGUAGE sql
@@ -376,6 +382,7 @@ AS $$
   SELECT EXISTS (
     SELECT 1 FROM public.art_file_attachments a
      WHERE a.quote_item_id IS NOT NULL AND a.file_path = p_path
+       AND split_part(a.file_path, '/', 1) IN (a.user_id::text, 'verified')
   );
 $$;
 

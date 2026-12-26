@@ -1118,7 +1118,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261226130000_sic070_invalida_aprovacao_da_arte.sql",
-    sha256: "6d4065ac368649d67e1ff81d330df809cd029683f4e9973094b8634326e474a2",
+    sha256: "9a17ba3bb419bf2feefabfb9e5e73e424df22ae79e0b4febf8b712dc86f7318a",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
