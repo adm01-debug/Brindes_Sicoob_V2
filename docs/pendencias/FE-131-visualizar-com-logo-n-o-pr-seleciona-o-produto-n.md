@@ -1,12 +1,14 @@
 # FE-131 — "Visualizar com Logo" não pré-seleciona o produto no gerador
 
 - Origem: 13. Mockup, IA e Match (Frontend núcleo)
-- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO — conferido no codigo | Prioridade: P2 | Esforco: P
 - Impacto no negocio: o vendedor precisa procurar o produto de novo no gerador.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** O badge "Visualizar com Logo" abre `/mockup-generator?product_id=<id>`
+(`src/components/products/ProductCategoryBadges.tsx:76`), com `encodeURIComponent` no valor — o gerador recebe
+o produto direto em vez de abrir vazio.
 
 ## O que falta (auditoria)
 

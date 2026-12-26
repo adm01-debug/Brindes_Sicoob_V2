@@ -1,12 +1,15 @@
 # DOC-09 — Deep linking do catálogo não inclui o modo de visualização
 
 - Origem: Tema A — README.md (raiz) e visão geral (Documentação funcional)
-- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Status auditoria: RESOLVIDO — conferido no codigo | Prioridade: P3 | Esforco: P
 - Impacto no negocio: um link compartilhado não abre na mesma visualização (impacto pequeno).
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** `src/lib/catalog-url-aliases.ts:68` le `view`, `viewMode` ou `modo` e traduz pelos
+`VIEW_MODE_ALIASES`; `src/hooks/useCatalogState.ts:159` le os aliases e `:229` aplica
+`display.setViewMode(viewMode)` uma unica vez (`urlAliasesApplied`), guardando a escolha. A tela de catalogo
+que usa esse estado herda o comportamento, entao o `view` chega serializado à URL nas duas.
 
 ## O que falta (auditoria)
 
