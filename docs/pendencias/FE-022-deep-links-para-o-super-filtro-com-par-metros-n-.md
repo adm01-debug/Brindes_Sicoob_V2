@@ -1,16 +1,20 @@
 # FE-022 — Deep links para o Super Filtro com parâmetros não reconhecidos
 
 - Origem: 2. Catálogo e filtros (Frontend núcleo)
-- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO — aliases implementados e testados | Prioridade: P2 | Esforco: P
 - Impacto no negocio: a campanha sazonal sugerida no dashboard não filtra os produtos.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** `src/lib/catalog-url-aliases.ts` existe e traduz os nomes historicos dos produtores de
+deep link (`q` para busca, `categoria`/`category`, `fornecedor`, `sort` — incluindo `nome`, `preco_asc`,
+`estoque`, `recentes`) para os nomes canonicos que `/filtros` le. `src/hooks/useCatalogState.ts:28` importa
+`readCatalogUrlAliases` e aplica busca, categoria, fornecedor e ordenacao uma unica vez.
+`tests/lib/catalog-url-aliases.test.ts` cobre com 7 casos.
 
 ## O que falta (auditoria)
 
-aceitar os aliases ou corrigir os produtores dos links.
+**Nada.**
 
 ## Camadas afetadas
 
