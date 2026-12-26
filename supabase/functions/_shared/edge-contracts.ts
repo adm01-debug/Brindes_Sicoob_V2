@@ -14,6 +14,13 @@
 //        (`X-Contract-Version: v2`).
 
 import type { ContractFieldSpec, ContractSpec, ContractVersion } from "./contract-envelope.ts";
+import { versionar } from "./contracts/_base.ts";
+import { CONTRATOS as CONTRATOS_PEDIDOS, LEGADAS as LEGADAS_PEDIDOS } from "./contracts/sicoob-pedidos.ts";
+import { CONTRATOS as CONTRATOS_SEGURANCA, LEGADAS as LEGADAS_SEGURANCA } from "./contracts/seguranca.ts";
+import { CONTRATOS as CONTRATOS_RELATORIOS, LEGADAS as LEGADAS_RELATORIOS } from "./contracts/relatorios-bi.ts";
+import { CONTRATOS as CONTRATOS_OPERACAO, LEGADAS as LEGADAS_OPERACAO } from "./contracts/operacao.ts";
+import { CONTRATOS as CONTRATOS_COMUNICACAO, LEGADAS as LEGADAS_COMUNICACAO } from "./contracts/comunicacao.ts";
+import { CONTRATOS as CONTRATOS_APROVACOES, LEGADAS as LEGADAS_APROVACOES } from "./contracts/sicoob-aprovacoes.ts";
 
 // ========== admin-audit-hook ==========
 // Chamado pelo front autenticado em src/utils/adminAudit.ts:39-51.
@@ -85,26 +92,17 @@ const INBOUND_PROCESSOR_FIELDS: readonly ContractFieldSpec[] = [
  * já respondia antes de ter contrato. É o que mantém a retrocompatibilidade
  * para quem casa o texto do erro, não só o status.
  */
-export interface LegacyMessages {
-  validation_failed: string;
-  invalid_json: string;
-  empty_body: string;
-}
-
-function versionar(
-  endpoint: string,
-  fieldsV1: readonly ContractFieldSpec[],
-  fieldsV2: readonly ContractFieldSpec[],
-  observacao: string,
-): Record<ContractVersion, ContractSpec> {
-  return {
-    v1: { endpoint, version: "v1", unknownKeys: "strip", fields: fieldsV1, observacao },
-    v2: { endpoint, version: "v2", unknownKeys: "reject", fields: fieldsV2, observacao },
-  };
-}
+import type { LegacyMessages } from "./contracts/_base.ts";
+export type { LegacyMessages };
 
 /** Endpoints cujo contrato já é aplicado pela própria função. */
 export const EDGE_CONTRACTS: Record<string, Record<ContractVersion, ContractSpec>> = {
+  ...CONTRATOS_PEDIDOS,
+  ...CONTRATOS_SEGURANCA,
+  ...CONTRATOS_RELATORIOS,
+  ...CONTRATOS_OPERACAO,
+  ...CONTRATOS_COMUNICACAO,
+  ...CONTRATOS_APROVACOES,
   "admin-audit-hook": versionar(
     "admin-audit-hook",
     AUDIT_HOOK_FIELDS_V1,
@@ -124,6 +122,12 @@ export const EDGE_CONTRACTS: Record<string, Record<ContractVersion, ContractSpec
  * respondia antes de ter contrato.
  */
 export const EDGE_CONTRACT_LEGACY_MESSAGES: Record<string, LegacyMessages> = {
+  ...LEGADAS_PEDIDOS,
+  ...LEGADAS_SEGURANCA,
+  ...LEGADAS_RELATORIOS,
+  ...LEGADAS_OPERACAO,
+  ...LEGADAS_COMUNICACAO,
+  ...LEGADAS_APROVACOES,
   // Antes, QUALQUER falha (inclusive corpo não-JSON e INSERT sem campo
   // obrigatório) caía no mesmo catch: 400 {"error":"request_failed"}.
   "admin-audit-hook": {
