@@ -6,7 +6,16 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO nas duas metades.**
+1. *Saldo da competencia no carrinho*: `src/components/cart/CartPaBudgetBalance.tsx:34-47` le
+   `useSicoobBudget()` (competencia corrente, `budgetService.ts:41-52`) e mostra total, consumido, % e disponivel,
+   com alerta acima de 90%; esta montado no cabecalho do carrinho (`CartHeaderButton.tsx:317`).
+2. *Tipo incompativel na alcada por categoria*: `src/hooks/admin/useApprovalThreshold.ts:25` compara
+   `String(candidate.category_id) === item.category_id` — normaliza numero x string, que era a incompatibilidade.
+
+O aviso de alcada do mes fica ao lado, em `CartApprovalThresholdNotice.tsx` (`CartHeaderButton.tsx:318`), com
+mensagens distintas para "mes sem alcada", "alcada herdada" e "verba futura". O PA ve a falta de verba sem
+enviar o orcamento.
 
 ## O que falta (auditoria)
 
