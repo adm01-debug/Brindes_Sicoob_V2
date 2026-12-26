@@ -4,7 +4,7 @@
 > Fonte: `supabase/schema-baseline.sql` (schema-only, extraído do banco oficial por
 > `scripts/db/dump-schema-baseline.mjs`). A CI reprova se este arquivo ficar defasado.
 
-**Tabelas em `public`:** 267 · **Policies de RLS:** 678 · **Tabelas com RLS:** 268
+**Tabelas em `public`:** 268 · **Policies de RLS:** 678 · **Tabelas com RLS:** 268
 
 ## Convenções
 
@@ -19,7 +19,8 @@
 | [`_backup_custom_kits_pinned_20261118`](#_backup_custom_kits_pinned_20261118) | 6 | 1 |
 | [`access_blocked_log`](#access_blocked_log) | 10 | 2 |
 | [`access_security_settings`](#access_security_settings) | 8 | 1 |
-| [`admin_audit_log`](#admin_audit_log) | 38 | 2 |
+| [`admin_audit_log`](#admin_audit_log) | 18 | 2 |
+| [`admin_audit_log_default`](#admin_audit_log_default) | 18 | 2 |
 | [`admin_audit_log_y2024`](#admin_audit_log_y2024) | 18 | 2 |
 | [`admin_audit_log_y2025`](#admin_audit_log_y2025) | 18 | 2 |
 | [`admin_audit_log_y2026_m01`](#admin_audit_log_y2026_m01) | 18 | 2 |
@@ -353,8 +354,13 @@
 | `source` | `text` |
 | `previous_hash` | `text` |
 | `current_hash` | `text` |
-| `PARTITION` | `BY RANGE (created_at);` |
-| `CREATE` | `TABLE public.admin_audit_log_default (` |
+
+**RLS:** 2 policy(ies).
+
+### admin_audit_log_default
+
+| Coluna | Tipo |
+|--------|------|
 | `id` | `uuid DEFAULT gen_random_uuid() NOT NULL` |
 | `user_id` | `uuid NOT NULL` |
 | `action` | `text NOT NULL` |

@@ -21,13 +21,40 @@ const RAIZ = resolve(import.meta.dirname, "../..");
 const BASELINE = resolve(RAIZ, "supabase/schema-baseline.sql");
 const SAIDA = resolve(RAIZ, "docs/DATA_DICTIONARY_GERADO.md");
 
-/** Extrai tabelas e colunas do dump. */
+/**
+ * Extrai tabelas e colunas do dump.
+ *
+ * Parser por blocos, nao regex gulose: a regex `CREATE TABLE ... (([\s\S]*?)\n\);`
+ * consome o `);` de uma tabela como terminador da anterior quando o corpo contem
+ * a sequencia, e uma tabela inteira desaparece do dicionario (aconteceu com
+ * `admin_audit_log_default`). Aqui cada tabela e lida do seu proprio inicio ate
+ * o primeiro `\n);` depois dele.
+ */
+/**
+ * Posicao do `\n)` que fecha o corpo da tabela a partir de `de`.
+ *
+ * Nao basta procurar `\n);`: tabela particionada fecha com `\n) PARTITION BY ...`.
+ * Deixar de reconhecer isso fazia o parser tratar a particao DEFAULT
+ * (`admin_audit_log_default`) como continuação do pai e perde-la do dicionario.
+ */
+function primeiroFechamento(sql, de) {
+  const re = /\n\)(;|\s+PARTITION BY)/g;
+  re.lastIndex = de;
+  const m = re.exec(sql);
+  return m === null ? -1 : m.index;
+}
+
 export function extrairTabelas(sql) {
   const tabelas = new Map();
-  const re = /CREATE TABLE (?:IF NOT EXISTS )?public\.([a-z0-9_]+) \(([\s\S]*?)\n\);/g;
+  const inicio = /CREATE TABLE (?:IF NOT EXISTS )?public\.([a-z0-9_]+) \(/g;
   let m;
-  while ((m = re.exec(sql)) !== null) {
-    const [, nome, corpo] = m;
+  while ((m = inicio.exec(sql)) !== null) {
+    const nome = m[1];
+    if (tabelas.has(nome)) continue;
+    const corpoIni = inicio.lastIndex;
+    const corpoFim = primeiroFechamento(sql, corpoIni);
+    if (corpoFim === -1) continue;
+    const corpo = sql.slice(corpoIni, corpoFim);
     const colunas = corpo
       .split("\n")
       .map((l) => l.trim())
@@ -39,6 +66,8 @@ export function extrairTabelas(sql) {
       })
       .filter(Boolean);
     tabelas.set(nome, colunas);
+    // reposiciona para nao reler o corpo da tabela como cabecalho de outra
+    inicio.lastIndex = corpoFim;
   }
   return tabelas;
 }

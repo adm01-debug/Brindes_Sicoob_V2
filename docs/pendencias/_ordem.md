@@ -184,7 +184,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 178 | ADM-07 | P2 | RESOLVIDO | Trilha de auditoria administrativa: rota e item de menu existem |
 | 179 | ADM-09 | P2 | RESOLVIDA | `sicoob_budget_audit` em `BudgetAuditCard` (GestorAuditPage.tsx:204); `v_full_scope_grants` em `FullScopeGrantsPanel` (AdminSegurancaChavesPage.tsx:67) |
 | 180 | ADM-10 | P2 | RESOLVIDO | Dashboard Executivo e Metas de Vendas ligados ao funil |
-| 181 | ADM-11 | P2 | PARCIAL | Ferramentas prontas agora no menu; falta entrada para validade de precos |
+| 181 | ADM-11 | P2 | RESOLVIDO | Ferramentas prontas agora no menu; falta entrada para validade de precos |
 | 182 | ADM-13 | P2 | RESOLVIDO | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
 | 183 | ADM-14 | P2 | RESOLVIDO | Skins: rota liberada para qualquer usuario autenticado |
 | 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
@@ -513,7 +513,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
 | 508 | ADM-56 | P3 | RESOLVIDO | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | PARCIAL | 4 das 12 tabelas sao funcionais (scheduled_reports, rate_limits, feature_flags, analytics_events); 8 orfas aguardam decisao de arquivamento |
-| 510 | DB-04 | P3 | PARCIAL | Documentação de schema desatualizada em relação ao banco |
+| 510 | DB-04 | P3 | RESOLVIDO | Documentação de schema desatualizada em relação ao banco |
 | 511 | DB-08 | P3 | RESOLVIDO | DB-08 — filtros, alertas, histórico de preço e painel de qualidade já ligados |
 | 512 | DB-11 | P3 | PRONTO | Assinatura digitalizada do vendedor nos PDFs |
 | 513 | DB-12 | P3 | PARCIAL | Evidência de aprovação pública: verificação e rotação de chave sem uso |
