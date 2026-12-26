@@ -20,7 +20,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { ptBR } from 'date-fns/locale';
-import { endOfDay, format } from 'date-fns';
+import { format } from 'date-fns';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import type { DateRange } from 'react-day-picker';
@@ -39,9 +39,17 @@ import { OrderStatusBadge } from '@/components/sicoob/orders/OrderStatusBadge';
 import type { OrderStatus } from '@/types/sicoob/orders';
 import { toast } from 'sonner';
 import { formatMeasuredCurrency, SAVINGS_NOT_MEASURED } from '@/lib/sicoob/operationalMetrics';
-import type { Database } from '@/integrations/supabase/types';
-
-type SicoobOrderRow = Database['public']['Tables']['sicoob_orders']['Row'];
+import {
+  ALL_CAMPAIGNS,
+  buildExportRows,
+  buildSummaryRows,
+  fetchAllOrdersInRange,
+  filterByCampaign,
+  reportScopeLabel,
+  summarizeByStatus,
+  type SicoobReportOrder,
+} from '@/lib/sicoob/ordersReport';
+import { CampaignFilter, StatusBreakdown, useReportCampaigns } from '@/components/sicoob/ReportFilters';
 
 type BudgetHistoryRow = {
   id: string;
@@ -160,38 +168,18 @@ async function fetchBudgetHistory(paId?: string | null, cooperativeId?: string |
   return consolidateBudgetHistory(rows);
 }
 
-async function fetchOrdersInRange(
-  paId: string | null | undefined,
-  cooperativeId: string | null | undefined,
-  date?: DateRange,
-) {
-  if (!date?.from) return [];
-
-  let query = supabase.from('sicoob_orders').select('*').gte('created_at', date.from.toISOString());
-
-  if (paId) query = query.eq('pa_id', paId);
-  else if (cooperativeId) query = query.eq('cooperative_id', cooperativeId);
-  else return [];
-
-  if (date.to) {
-    query = query.lte('created_at', endOfDay(date.to).toISOString());
-  }
-
-  const { data, error } = await query.order('created_at', { ascending: false });
-  if (error) throw error;
-  return data;
-}
-
 function useReportExports({
   orders,
   date,
   scopeLabel,
   totalSpent,
+  campaignNames,
 }: {
-  orders: SicoobOrderRow[];
+  orders: SicoobReportOrder[];
   date?: DateRange;
   scopeLabel: string;
   totalSpent: number;
+  campaignNames: ReadonlyMap<string, string>;
 }) {
   const [isExporting, setIsExporting] = useState<'pdf' | 'xlsx' | null>(null);
 
@@ -210,27 +198,33 @@ function useReportExports({
       doc.setFontSize(10);
       doc.setTextColor(100, 100, 100);
       doc.text(`Período: ${getPeriodLabel(date)}`, 14, 28);
-      doc.text(`Escopo: ${scopeLabel}`, 14, 34);
+      // O nome da campanha pode ter até 200 caracteres: quebra a linha e empurra a tabela.
+      const scopeLines: string[] = doc.splitTextToSize(
+        `Escopo: ${scopeLabel}`,
+        doc.internal.pageSize.getWidth() - 28,
+      );
+      doc.text(scopeLines, 14, 34);
+      const extraHeight = ((scopeLines.length - 1) * doc.getLineHeight()) / doc.internal.scaleFactor;
 
-      const tableData = orders.map((order) => [
-        format(new Date(order.created_at), 'dd/MM/yyyy'),
-        `#${order.order_number || order.id.slice(0, 8)}`,
-        order.status.toUpperCase(),
-        `R$ ${Number(order.total_amount || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
+      const tableData = buildExportRows(orders, campaignNames).map((row) => [
+        row.Data,
+        `#${row.Pedido}`,
+        row.Campanha,
+        row.Status,
+        formatCurrency(row['Valor (R$)']),
       ]);
 
       autoTable(doc, {
-        startY: 40,
-        head: [['Data', 'Pedido', 'Status', 'Valor']],
+        startY: 40 + extraHeight,
+        head: [['Data', 'Pedido', 'Campanha', 'Status', 'Valor']],
         body: tableData,
         headStyles: { fillColor: [0, 54, 65] },
+        showFoot: 'lastPage',
         foot: [
-          [
-            '',
-            'TOTAL',
-            '',
-            `R$ ${totalSpent.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`,
-          ],
+          ['', 'TOTAL CONFIRMADO', '', '', formatCurrency(totalSpent)],
+          ...summarizeByStatus(orders)
+            .slice(1)
+            .map((bucket) => ['', bucket.label, '', '', formatCurrency(bucket.total)]),
         ],
         footStyles: {
           fillColor: [240, 240, 240],
@@ -257,15 +251,17 @@ function useReportExports({
 
     setIsExporting('xlsx');
     try {
-      const data = orders.map((order) => ({
-        Data: format(new Date(order.created_at), 'dd/MM/yyyy'),
-        Pedido: order.order_number || order.id.slice(0, 8),
-        Status: order.status.toUpperCase(),
-        'Valor (R$)': order.total_amount,
-      }));
-      const worksheet = XLSX.utils.json_to_sheet(data);
       const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, 'Extrato SICOOB');
+      XLSX.utils.book_append_sheet(
+        workbook,
+        XLSX.utils.json_to_sheet(buildExportRows(orders, campaignNames)),
+        'Extrato SICOOB',
+      );
+      XLSX.utils.book_append_sheet(
+        workbook,
+        XLSX.utils.json_to_sheet(buildSummaryRows(orders)),
+        'Resumo',
+      );
       XLSX.writeFile(workbook, `extrato_sicoob_${format(new Date(), 'yyyy-MM-dd')}.xlsx`);
       toast.success('Extrato exportado com sucesso (XLSX)');
     } catch (error: unknown) {
@@ -366,7 +362,7 @@ function ReportKpis({
   committedOrders,
   totalSpent,
 }: {
-  committedOrders: SicoobOrderRow[];
+  committedOrders: SicoobReportOrder[];
   totalSpent: number;
 }) {
   const averageTicket = committedOrders.length > 0 ? totalSpent / committedOrders.length : 0;
@@ -418,7 +414,7 @@ function OrdersExtract({
   isLoading,
   error,
 }: {
-  orders: SicoobOrderRow[];
+  orders: SicoobReportOrder[];
   isLoading: boolean;
   error: unknown;
 }) {
@@ -578,6 +574,7 @@ function useSicoobReportData(
   paId: string | null | undefined,
   cooperativeId: string | null | undefined,
   date?: DateRange,
+  campaignId: string = ALL_CAMPAIGNS,
 ) {
   const scopeId = paId ?? cooperativeId;
   const budgetQuery = useQuery({
@@ -587,10 +584,10 @@ function useSicoobReportData(
   });
   const ordersQuery = useQuery({
     queryKey: ['sicoob-orders-range', paId, cooperativeId, date?.from, date?.to],
-    queryFn: () => fetchOrdersInRange(paId, cooperativeId, date),
+    queryFn: () => fetchAllOrdersInRange(paId, cooperativeId, date),
     enabled: Boolean(scopeId && date?.from),
   });
-  const orders = ordersQuery.data ?? [];
+  const orders = filterByCampaign(ordersQuery.data ?? [], campaignId);
   const committedOrders = orders.filter(isCommittedSicoobOrder);
   return {
     budgetHistory: budgetQuery.data,
@@ -611,9 +608,18 @@ export default function SicoobReportsPage() {
     to: new Date(),
   });
 
+  const [campaignId, setCampaignId] = useState(ALL_CAMPAIGNS);
+
   const paId = profile?.pa_id;
   const cooperativeId = profile?.cooperativa_id;
-  const scopeLabel = getScopeLabel(paId, cooperativeId);
+  const campaignsQuery = useReportCampaigns(cooperativeId);
+  const campaigns = campaignsQuery.data ?? [];
+  const campaignNames = new Map(campaigns.map((campaign) => [campaign.id, campaign.nome]));
+  const scopeLabel = reportScopeLabel(
+    getScopeLabel(paId, cooperativeId),
+    campaignId,
+    campaignNames,
+  );
   const {
     budgetHistory,
     isBudgetLoading,
@@ -623,12 +629,13 @@ export default function SicoobReportsPage() {
     ordersError,
     committedOrders,
     totalSpent,
-  } = useSicoobReportData(paId, cooperativeId, date);
+  } = useSicoobReportData(paId, cooperativeId, date, campaignId);
   const { isExporting, handleExportPDF, handleExportExcel } = useReportExports({
     orders: ordersInRange,
     date,
     scopeLabel,
     totalSpent,
+    campaignNames,
   });
 
   return (
@@ -652,6 +659,14 @@ export default function SicoobReportsPage() {
           />
         </div>
 
+        <CampaignFilter
+          value={campaignId}
+          onChange={setCampaignId}
+          campaigns={campaigns}
+          isLoading={campaignsQuery.isLoading}
+          hasError={campaignsQuery.isError}
+        />
+
         <ReportKpis committedOrders={committedOrders} totalSpent={totalSpent} />
 
         <Tabs defaultValue="extract" className="w-full">
@@ -665,6 +680,9 @@ export default function SicoobReportsPage() {
           </TabsList>
 
           <TabsContent value="extract" className="space-y-6">
+            {!isOrdersLoading && !ordersError && (
+              <StatusBreakdown buckets={summarizeByStatus(ordersInRange)} />
+            )}
             <OrdersExtract orders={ordersInRange} isLoading={isOrdersLoading} error={ordersError} />
           </TabsContent>
 
