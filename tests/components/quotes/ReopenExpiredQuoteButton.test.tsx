@@ -58,6 +58,7 @@ describe('ReopenExpiredQuoteButton', () => {
         'quote-1',
         'draft',
         expect.stringMatching(/reaberto para revisão/i),
+        expect.objectContaining({ observedVersion: null }),
       ),
     );
     // Transição segura: enquanto a promessa não resolve, o usuário continua na
