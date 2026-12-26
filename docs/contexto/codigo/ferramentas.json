@@ -1386,7 +1386,7 @@
   {
    "arquivo": "docs/RUNBOOK.md",
    "titulo": "📘 Runbook Operacional — Promo Brindes",
-   "linhas": 211
+   "linhas": 255
   },
   {
    "arquivo": "docs/RUNBOOK_CONNECTIONS.md",
@@ -1761,7 +1761,7 @@
    },
    {
     "host": "cfmzkthhgliqelozlmwu.supabase.co",
-    "arquivos": 11
+    "arquivos": 10
    },
    {
     "host": "api.resend.com",

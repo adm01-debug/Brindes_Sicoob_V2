@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `735059c78a4ece6cea92ade62d9f6247edf36d9c` (2026-12-25T23:40:15Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f126830aab808f5fa3c1c20df2b0cbe917c084f7` (2026-12-26T01:44:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6185 |
 | arquivos_codigo | 3797 |
-| linhas_codigo | 585165 |
+| linhas_codigo | 585224 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -540,13 +540,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44600 nós · 75643 arestas · 3102 comunidades · grafo do commit `735059c7`
-- comunidades maiores: ref_components (737), ref_integrations (555), ref_lib (528), schema-baseline.sql (496), ref_hooks (399), lucide-react (360), ref_node_fs (338), structured-logger.ts (299), ref_pages (243), react-router-dom (237), framer-motion (231), ref_node_assert (225)
+- 44606 nós · 75655 arestas · 3079 comunidades · grafo do commit `f126830a`
+- comunidades maiores: ref_lib (822), ref_integrations (575), ref_components (571), schema-baseline.sql (496), ref_node_fs (328), lucide-react (322), react (271), getCorsHeaders (231), structured-logger.ts (222), ref_pages (220), ref_contexts (214), react-router-dom (213)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (51)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (50)
 - scripts/db/apply-sicoob-migrations.mjs (33)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (15)
@@ -559,8 +559,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (9)
 - .github/workflows/ci.yml (8)
 - src/components/layout/SidebarReorganized.tsx (8)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (7)
 - src/pages/QuoteBuilderPage.tsx (7)
+- supabase/functions/_shared/edge-authz-manifest.ts (7)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -768,7 +768,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/README.md` — Documentação do Portal de Brindes Sicoob V2 (57 linhas)
 - `docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md` — Estratégia para 5 migrations só no remoto (44 linhas)
 - `docs/ROUTES.md` — 🗺️ Mapa Automático de Rotas (184 linhas)
-- `docs/RUNBOOK.md` — 📘 Runbook Operacional — Promo Brindes (211 linhas)
+- `docs/RUNBOOK.md` — 📘 Runbook Operacional — Promo Brindes (255 linhas)
 - `docs/RUNBOOK_CONNECTIONS.md` — 🔌 Runbook — Módulo `/admin/conexoes` (184 linhas)
 - `docs/SCOPE_ALIGNMENT.md` — 🎯 Alinhamento de Escopo: Portal Sicoob Brindes (64 linhas)
 - `docs/SECURITY.md` — Security Best Practices (30 linhas)
@@ -793,6 +793,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-26 `f126830` chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)
 - 2026-12-25 `735059c` fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)
 - 2026-12-25 `cb59019` fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)
 - 2026-12-25 `3af7c48` docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)
@@ -807,7 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `8f6ec92` fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)
 - 2026-12-24 `bffd543` fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)
 - 2026-12-24 `b1ce8ba` fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)
-- 2026-12-24 `6f7acfa` fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

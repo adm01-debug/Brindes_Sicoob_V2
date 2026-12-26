@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)",
    "fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)",
    "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)",
    "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)",
-   "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)",
-   "fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)"
+   "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

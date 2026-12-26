@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "735059c78a4ece6cea92ade62d9f6247edf36d9c",
+  "sha": "f126830aab808f5fa3c1c20df2b0cbe917c084f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 02:18 UTC",
+  "generated_at": "2026-12-26 02:52 UTC",
   "files_total": 6188,
   "code_files": 4621,
-  "code_lines": 670466
+  "code_lines": 670525
  },
  "version": "1.3.2",
- "facts_hash": "0ca5d1b35f889708",
+ "facts_hash": "55dd9cf700ba33d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -66601,12 +66601,14 @@
      "cms_config",
      "favorite_item_reactions"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "favorites-public-react"
+    ],
     "rpc_transitive": [
      "get_public_favorite_list",
      "get_public_favorite_reactions"
     ],
-    "deps_count": 10
+    "deps_count": 11
    },
    {
     "path": "",
@@ -67846,13 +67848,14 @@
      "favorite_item_reactions"
     ],
     "invokes_transitive": [
-     "external-db-bridge"
+     "external-db-bridge",
+     "favorites-public-react"
     ],
     "rpc_transitive": [
      "get_public_favorite_list",
      "get_public_favorite_reactions"
     ],
-    "deps_count": 12
+    "deps_count": 13
    },
    {
     "path": "",
@@ -76794,7 +76797,7 @@
   {
    "module": "src/hooks",
    "files": 350,
-   "lines": 53680,
+   "lines": 53678,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78342,7 +78345,7 @@
   {
    "module": "tests",
    "files": 1075,
-   "lines": 127429,
+   "lines": 127490,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84896,6 +84899,9 @@
    "external-db-inspect": [
     "src/hooks/useExternalDbInspect.ts",
     "src/pages/admin/AdminExternalDbPage.tsx"
+   ],
+   "favorites-public-react": [
+    "src/hooks/useFavoriteReactions.ts"
    ],
    "fixture-edge": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -172021,6 +172027,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/hooks/useFavoriteReactions.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/useGitHubConfigDrift.ts",
     "call": "invoke("
    },
@@ -248839,7 +248849,7 @@
   },
   "src/hooks/useFavoriteReactions.ts": {
    "path": "src/hooks/useFavoriteReactions.ts",
-   "lines": 93,
+   "lines": 91,
    "exports": [
     "type ReactionRow",
     "function useFavoriteReactions",
@@ -248858,6 +248868,9 @@
      "list_id"
     ]
    },
+   "invokes": [
+    "favorites-public-react"
+   ],
    "errors": [
     "Lista não está pública"
    ],
@@ -248868,6 +248881,9 @@
    "hooks": [
     "useFavoriteReactions",
     "useMyListReactions"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useFavorites.ts": {
@@ -307836,7 +307852,7 @@
   },
   "tests/scenarios/csp-providers.mjs": {
    "path": "tests/scenarios/csp-providers.mjs",
-   "lines": 30
+   "lines": 91
   },
   "tests/scenarios/custom-kit-pinning-contract.scenario.mjs": {
    "path": "tests/scenarios/custom-kit-pinning-contract.scenario.mjs",
@@ -311886,10 +311902,22 @@
   }
  },
  "git": {
-  "sha": "735059c78a4ece6cea92ade62d9f6247edf36d9c",
+  "sha": "f126830aab808f5fa3c1c20df2b0cbe917c084f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f126830",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)",
+    "files": [
+     "docs/RUNBOOK.md",
+     "public/_headers",
+     "src/hooks/useFavoriteReactions.ts",
+     "tests/scenarios/csp-providers.mjs"
+    ]
+   },
    {
     "sha": "735059c",
     "date": "2026-12-25",
@@ -312345,17 +312373,6 @@
      "src/pages/QuoteViewPage.tsx",
      "tests/pages/quote-view-converter-na-faixa.test.tsx"
     ]
-   },
-   {
-    "sha": "31bd666",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "test(e2e): QA-14 jornada transacional orcamento->pedido (#1210)",
-    "files": [
-     "e2e/critical-flows/quote-to-order-journey.spec.ts",
-     "e2e/helpers/e2e-resources.ts",
-     "src/components/quotes/ClientPicker.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -312372,11 +312389,11 @@
     3
    ],
    [
-    "src/components/quotes/QuoteSingularApprovalActions.tsx",
+    "public/_headers",
     2
    ],
    [
-    "src/components/quotes/ClientPicker.tsx",
+    "src/components/quotes/QuoteSingularApprovalActions.tsx",
     2
    ],
    [
@@ -312412,6 +312429,18 @@
     2
    ],
    [
+    "docs/RUNBOOK.md",
+    1
+   ],
+   [
+    "src/hooks/useFavoriteReactions.ts",
+    1
+   ],
+   [
+    "tests/scenarios/csp-providers.mjs",
+    1
+   ],
+   [
     "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
     1
    ],
@@ -312425,18 +312454,6 @@
    ],
    [
     "src/components/cart/CartPaBudgetBalance.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/AdminVerbasPage.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
     1
    ]
   ]

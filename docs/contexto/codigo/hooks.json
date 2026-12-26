@@ -6332,7 +6332,7 @@
     "useFavoriteReactions",
     "useMyListReactions"
    ],
-   "linhas": 93,
+   "linhas": 91,
    "dominio": "hooks",
    "tabelas": [
     "favorite_item_reactions"

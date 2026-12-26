@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "735059c78a4ece6cea92ade62d9f6247edf36d9c",
+  "commit": "f126830aab808f5fa3c1c20df2b0cbe917c084f7",
   "branch": "main",
-  "data_commit": "2026-12-25T23:40:15Z",
+  "data_commit": "2026-12-26T01:44:18Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f126830",
+    "data": "2026-12-26",
+    "assunto": "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)"
+   },
    {
     "sha": "735059c",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "68eac0b",
     "data": "2026-12-23",
     "assunto": "docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)"
-   },
-   {
-    "sha": "a885afd",
-    "data": "2026-12-23",
-    "assunto": "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)"
    }
   ],
-  "arquivos_mudados_7d": 551,
+  "arquivos_mudados_7d": 553,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -160,11 +160,11 @@
     "mudancas": 99
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 96
+    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
+    "mudancas": 86
    },
    {
-    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 86
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -250,16 +250,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 6
    },
    {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/secrets.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/qa/simular-aprovacao-publica.py",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6185,
   "arquivos_codigo": 3797,
-  "linhas_codigo": 585165,
+  "linhas_codigo": 585224,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 350,
-   "linhas": 53680
+   "linhas": 53678
   },
   "src/integrations": {
    "arquivos": 2,
@@ -1044,7 +1044,7 @@
   },
   "tests/scenarios": {
    "arquivos": 53,
-   "linhas": 5984
+   "linhas": 6045
   },
   "tests/scripts": {
    "arquivos": 55,

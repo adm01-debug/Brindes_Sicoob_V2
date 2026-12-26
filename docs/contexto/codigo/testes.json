@@ -10149,9 +10149,9 @@
   {
    "arquivo": "tests/scenarios/csp-providers.mjs",
    "tipo": "unit",
-   "linhas": 30,
+   "linhas": 91,
    "testa": [],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "tests/scenarios/custom-kit-pinning-contract.scenario.mjs",

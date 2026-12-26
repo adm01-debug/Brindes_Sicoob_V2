@@ -9115,6 +9115,7 @@
   ],
   "src/hooks/useFavoriteReactions.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/edge-function-error.ts",
    "src/services/favorites/publicFavoriteListService.ts"
   ],
   "src/hooks/useFavorites.ts": [

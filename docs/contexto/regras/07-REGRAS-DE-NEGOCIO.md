@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `735059c78a` · branch `main` · 2026-12-26 02:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f126830aab` · branch `main` · 2026-12-26 02:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6718,6 +6718,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useExternalDatabase.ts` |
 | `invoke(` | `src/hooks/useExternalDbInspect.ts` |
 | `invoke(` | `src/hooks/useExternalSimulator.ts` |
+| `invoke(` | `src/hooks/useFavoriteReactions.ts` |
 | `invoke(` | `src/hooks/useGitHubConfigDrift.ts` |
 | `invoke(` | `src/hooks/useIPValidation.ts` |
 | `invoke(` | `src/hooks/useKitIdentitySuggestion.ts` |
