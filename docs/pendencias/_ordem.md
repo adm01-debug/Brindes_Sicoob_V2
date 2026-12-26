@@ -346,7 +346,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 340 | PLA-T060 | P2 | PARCIAL | Homologar descoberta e seleção na loja |
 | 341 | PLA-T063 | P2 | PRONTO | Modelar embalagem e capacidade física |
 | 342 | PLA-T064 | P2 | PRONTO | Validar embalagem no servidor |
-| 343 | PLA-T065 | P2 | PARCIAL | Previsão e prazo de reposição |
+| 343 | PLA-T065 | P2 | RESOLVIDO | Previsão e prazo de reposição |
 | 344 | PLA-T066 | P2 | PARCIAL | Cotação e publicação de kit |
 | 345 | PLA-T069 | P2 | PARCIAL | Diferenças comerciais da recompra (homologação) |
 | 346 | PLA-T070 | P2 | HOMOLOGADO | Homologar catálogo, kits e recompra conectados |
