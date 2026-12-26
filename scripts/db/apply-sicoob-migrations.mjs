@@ -1118,7 +1118,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261226014500_sic113_notificacoes_desconto_comentarios_no_servidor.sql",
-    sha256: "6d15b62bffb8ceff76b70ed9570932721eb9e3dd2d22827f64275581cc73f32c",
+    sha256: "1d290cb39a53a9cad7b9cb09b17309ce8bddb4eda8e547c9e2f5c897d5d29a7a",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

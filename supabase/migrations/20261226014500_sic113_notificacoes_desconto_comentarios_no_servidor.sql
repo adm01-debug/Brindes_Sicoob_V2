@@ -121,7 +121,7 @@ AS $function$
       ) AS palavras
     FROM regexp_matches(
       p_content,
-      '(?:^|[^[:alnum:]])@([[:alpha:]][[:alnum:]._''-]*(?:[[:blank:]]+[[:alpha:]][[:alnum:]._''-]*){0,7})',
+      '(?:^|[^[:alnum:]])@([[:alpha:]][[:alnum:]._''-]*(?:[[:blank:]]+[[:alnum:]][[:alnum:]._''-]*){0,7})',
       'g'
     ) WITH ORDINALITY AS c(m, posicao)
   ),
@@ -314,7 +314,7 @@ BEGIN
   )
   SELECT
     m,
-    COALESCE(v_author_name, 'Alguém') || ' mencionou você em um pedido',
+    COALESCE(NULLIF(btrim(v_author_name), ''), 'Alguém') || ' mencionou você em um pedido',
     CASE WHEN char_length(NEW.content) > 140 THEN left(NEW.content, 140) || '…' ELSE NEW.content END,
     'info',
     'order_mention',
