@@ -1093,6 +1093,30 @@ const TARGETS = [
     sha256: "51df96fda10291217cff2cd0ee4f3db7ecb319d91694668b0e7ea14acc7dda1f",
   },
   {
+    file: "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+    sha256: "7e918bfdc3e4e07854fb6be2959fdb171b48da12e4dd9c9a7ab18a167eca17e1",
+  },
+  {
+    file: "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+    sha256: "613dc0031fd778cbe300b675602ce34261a447ff7665efcb2e5ef1bd0a6f0599",
+  },
+  {
+    file: "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
+    sha256: "73b24c97354b8a160b45d19a60a3aa11389778929182f8212304d9eb099cf4d0",
+  },
+  {
+    file: "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+    sha256: "9b3a7cffc9633cddf02503b39972a5ef75460af4092470f8d1a1e023bccfe850",
+  },
+  {
+    file: "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
+    sha256: "c399f9bfe5fb8338bbbc05b73e07102be2edc2a6cfe9ebcc21ce4d06a50c8aff",
+  },
+  {
+    file: "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    sha256: "4e935d946416eb9ff3e45463e87eef1950b02f2d55b6894d09726c0865f2d1f2",
+  },
+  {
     file: "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
     sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },

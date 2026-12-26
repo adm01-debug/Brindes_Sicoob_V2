@@ -26,7 +26,10 @@ export function CartPaBudgetBalance() {
   const consumed = Number(budget.verba_consumida ?? 0);
   const available = Math.max(0, total - consumed);
   const percent = total > 0 ? Math.min((consumed / total) * 100, 100) : 0;
-  const isLow = percent >= 90;
+  // Verba zero e gravavel (migration 20261223235600): sem verba na competencia
+  // nenhum pedido entra, entao o painel precisa alertar, nao ficar em 0% calmo.
+  const semVerba = total <= 0;
+  const isLow = semVerba || percent >= 90;
   const styles = budgetStyles(isLow);
 
   return (
@@ -46,7 +49,7 @@ export function CartPaBudgetBalance() {
       {isLow && (
         <div className="flex items-center gap-1.5 mt-1 text-[10px] text-warning font-semibold bg-warning/10 p-1.5 rounded border border-warning/20" role="alert" aria-live="assertive">
           <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Verba acima de 90% — novos pedidos podem exigir aprovação</span>
+          <span>{semVerba ? "Sem verba nesta competência — novos pedidos serão bloqueados" : "Verba acima de 90% — novos pedidos podem exigir aprovação"}</span>
         </div>
       )}
     </div>
