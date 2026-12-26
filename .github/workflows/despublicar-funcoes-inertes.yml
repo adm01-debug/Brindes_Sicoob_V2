@@ -66,7 +66,17 @@ jobs:
           # só responde 410 E que nenhum arquivo de src/, e2e/ ou supabase/functions/
           # o invoca (manifesto de autorização e script de contrato não contam como
           # chamador: são contabilidade).
-          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view cleanup-notifications quote-sync sicoob-artwork-register"
+          # GUARD (25/12/2026): duas funcoes sairam desta lista por estarem VIVAS.
+          # Rodar a lista anterior contra producao derrubaria as duas:
+          #   cleanup-notifications ..... cron semanal `cleanup-notifications` ('23 3 * * 0')
+          #     -> run_cleanup_notifications() -> dispatch_internal_edge, em
+          #     20261218240000_var102_crons_watchers_e_filas.sql:110. Exige
+          #     requireInternalService e devolve credencial_interna_necessaria — nao e 410.
+          #   sicoob-artwork-register ... 88 linhas de codigo real, chamada por
+          #     sicoob-document-ingest/index.ts:192; o banco exige
+          #     p_identity_snapshot->>'verifier' = 'sicoob-artwork-register'
+          #     (schema-baseline.sql:5819, 20261213170000:121).
+          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view quote-sync"
           for fn in $INERTES; do
             codigo=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS \
               "https://${SUPABASE_PROJECT_ID}.supabase.co/functions/v1/${fn}")
