@@ -218,7 +218,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 212 | DB-31 | P2 | RESOLVIDO | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
 | 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
-| 215 | DB-41 | P2 | PARCIAL | Política de retenção de dados incompleta |
+| 215 | DB-41 | P2 | RESOLVIDO | Política de retenção de dados incompleta |
 | 216 | DOC-03 | P2 | RESOLVIDO | Flow em "modo CRM" (análise do cliente) inalcançável |
 | 217 | DOC-04 | P2 | PRONTO | DOC-04 Login social Google |
 | 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
