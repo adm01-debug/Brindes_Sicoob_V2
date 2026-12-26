@@ -48,12 +48,26 @@ function splitValues(value: string | undefined): string[] {
   return value?.split(',').map(item => item.trim()).filter(Boolean) || [];
 }
 
+/**
+ * Número como o brasileiro digita na planilha: "12,50", "R$ 1.234,56", "1.000".
+ * O CSV chega como texto e parseFloat cortava "12,50" em 12 sem avisar.
+ */
+function parseDecimal(value: string | number): number {
+  if (typeof value === 'number') return value;
+  const text = String(value).replace(/R\$|\s/g, '');
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(text) || /^-?\d+,\d+$/.test(text)) {
+    return Number(text.replace(/\./g, '').replace(',', '.'));
+  }
+  if (/^-?\d{1,3}(,\d{3})+\.\d+$/.test(text)) return Number(text.replace(/,/g, ''));
+  return /^-?\d+(\.\d+)?$/.test(text) ? Number(text) : NaN;
+}
+
 function optionalFloat(value: string | number | undefined): number | undefined {
-  return value ? parseFloat(String(value)) : undefined;
+  return value ? parseDecimal(value) : undefined;
 }
 
 function optionalInteger(value: string | number | undefined, fallback?: number): number | undefined {
-  return value ? parseInt(String(value)) : fallback;
+  return value ? Math.trunc(parseDecimal(value)) : fallback;
 }
 
 function validateText(value: string | undefined, label: string, max: number, errors: string[]): void {
@@ -73,7 +87,7 @@ function validateQuantities(row: BulkImportRow, errors: string[]): void {
     ['Estoque', optionalInteger(row.stock), 0],
     ['Quantidade mínima', optionalInteger(row.min_quantity), 1],
     ['Preço de custo', optionalFloat(row.cost_price), 0],
-    ['Peso', optionalInteger(row.weight_grams), 0],
+    ['Peso', optionalFloat(row.weight_grams), 0],
   ];
   for (const [label, value, min] of checks) {
     if (value !== undefined && (Number.isNaN(value) || value < min)) {
@@ -83,7 +97,7 @@ function validateQuantities(row: BulkImportRow, errors: string[]): void {
 }
 
 function parsePrice(value: string | number, errors: string[]): number {
-  const price = typeof value === 'string' ? parseFloat(value) : value;
+  const price = parseDecimal(value);
   if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero');
   return price;
 }
@@ -196,7 +210,7 @@ export function useProductImport(
         description: row.description?.trim(),
         cost_price: optionalFloat(row.cost_price),
         brand: row.brand?.trim(), model: row.model?.trim(),
-        weight_grams: optionalInteger(row.weight_grams),
+        weight_grams: optionalFloat(row.weight_grams),
         stock: optionalInteger(row.stock, 0),
         min_quantity: optionalInteger(row.min_quantity, 1),
         colors, materials, images,
