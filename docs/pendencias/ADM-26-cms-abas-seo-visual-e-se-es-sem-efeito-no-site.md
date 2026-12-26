@@ -49,3 +49,23 @@ renderizar as 'Seções' de conteúdo (`cms_sections`) no site público — hoje
   recarregar. Verificado: `tsc --noEmit -p tsconfig.app.json` exit 0 e
   `tests/components/cms/CmsSections.test.tsx` (4 casos: renderiza texto, não renderiza vazio,
   ignora seção sem conteúdo, renderiza html) verde.
+
+## Fechamento (2026-12-24)
+
+**Nada faltava em funcionalidade.** Conferido no código: a PR #1036 (`90a0d386a`) já entregou tudo —
+`CmsSections.tsx` é importado em `src/pages/Index.tsx:17` e renderizado em `:315`, lendo `cms_sections`
+por `useCMS.ts:45-57` (`is_active = true`, ordenado por `sort_order`), com 4 casos em
+`tests/components/cms/CmsSections.test.tsx`. A frase "nenhum componente público o renderiza" estava
+desatualizada.
+
+**O que faltava de verdade:** `SecaoHtml` fazia `dangerouslySetInnerHTML={{ __html: html }}` cru. O HTML
+vem do CMS (administrador), mas a home é pública — um `<script>` ou `onerror` gravado no CMS rodava no
+navegador de qualquer visitante. Corrigido com `DOMPurify.sanitize(html)` (já é dependência do projeto,
+`package.json:271`).
+
+**Evidência:** caso novo "sanitiza o HTML do CMS antes de renderizar na página pública" em
+`tests/components/cms/CmsSections.test.tsx` → **9/9** em `tests/components/cms/`. Prova negativa: trocando
+`DOMPurify.sanitize(html)` por `html`, **1 falha**. Restaurado → 9/9.
+
+**Residual:** `useCMS` ainda lê `cms_sections` com `select("*")`; nada quebra, mas expõe colunas
+internas ao cliente. Fora do escopo desta ficha.
