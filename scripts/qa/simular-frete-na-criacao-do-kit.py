@@ -23,6 +23,11 @@ C = "plb09-frete"
 casos: list[dict] = []
 
 
+def agora():
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def registrar(nome, obtido, esperado):
     ok = obtido == esperado
     casos.append({"caso": nome, "obtido": obtido, "esperado": esperado, "ok": ok})
@@ -51,7 +56,9 @@ def subir():
     docker("rm", "-f", C, check=False)
     docker("run", "-d", "--rm", "--name", C, "--network", "none",
            "-e", "POSTGRES_PASSWORD=postgres", "postgres:16-alpine")
-    for _ in range(90):
+    for _ in range(120):
+        # O socket so aparece depois do initdb; um SELECT no primeiro segundo
+        # falha por conexao, nao por schema.
         if _psql("SELECT 1;").returncode == 0:
             return
         time.sleep(1)
@@ -82,6 +89,30 @@ CREATE TABLE public.quotes (
   shipping_type text, shipping_cost numeric(14,2) DEFAULT 0,
   row_version int DEFAULT 1, created_at timestamptz DEFAULT now()
 );
+CREATE TABLE public.quote_items (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    quote_id uuid NOT NULL, product_id text, product_name text NOT NULL,
+    product_sku text, product_image_url text,
+    quantity integer NOT NULL DEFAULT 1, unit_price numeric NOT NULL DEFAULT 0,
+    subtotal numeric, color_name text, color_hex text, notes text,
+    sort_order integer DEFAULT 0, display_order integer,
+    created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
+    kit_group_id text, kit_name text, size_code text, gender text,
+    price_confirmed_at timestamptz, unit_cost numeric DEFAULT 0,
+    source_variant_id text, source_variant_sku text,
+    catalog_checked_at timestamptz, catalog_available_stock integer,
+    catalog_minimum_quantity integer, catalog_valid_until timestamptz,
+    historical_unit_price numeric(14,4), price_changed boolean NOT NULL DEFAULT false,
+    catalog_stock_is_reserved boolean NOT NULL DEFAULT false);
+CREATE TABLE public.quote_item_personalizations (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    quote_item_id uuid NOT NULL, technique_id text, technique_name text,
+    colors_count integer DEFAULT 1, positions_count integer DEFAULT 1,
+    area_cm2 numeric, width_cm numeric, height_cm numeric,
+    personalized_quantity integer, setup_cost numeric DEFAULT 0,
+    unit_cost numeric DEFAULT 0, total_cost numeric DEFAULT 0, notes text,
+    created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
+    catalog_checked_at timestamptz);
 CREATE TABLE public.sicoob_kit_quote_requests (
   actor_id uuid, idempotency_key text, payload_hash text, quote_id uuid,
   PRIMARY KEY (actor_id, idempotency_key)
@@ -112,10 +143,16 @@ RETURNS jsonb LANGUAGE sql AS $$ SELECT jsonb_build_object('name','Peca','sku','
 
     caixa = str(uuid.uuid4())
     peca = str(uuid.uuid4())
-    itens = json.dumps([
-        {"line_id": "box", "product_id": caixa, "variant_id": None, "units_per_kit": 1, "kind": "box"},
-        {"line_id": "item:0", "product_id": peca, "variant_id": None, "units_per_kit": 2, "kind": "item"},
-    ])
+    # Formato *verificado*: a edge revalida no catalogo antes e manda nome,
+    # preco e quantidade minima junto. A RPC confere esses campos.
+    def linha(line_id, product_id, kind, qtd):
+        return {"line_id": line_id, "product_id": product_id, "variant_id": None,
+                "kind": kind, "product_name": "Peca", "product_sku": "SKU-1",
+                "quantity": qtd, "unit_price": 10, "minimum_quantity": 1,
+                # A RPC exige consulta ao catalogo com menos de 5 min: e a prova
+                # de que o preco nao foi reaproveitado de uma sessao antiga.
+                "catalog_checked_at": agora()}
+    itens = json.dumps([linha("box", caixa, "box", 1), linha("item:0", peca, "item", 2)])
 
     def criar(freight=None, uf=None, chave=None):
         kit = json.dumps({"name": "Kit", "type": "montado", "quantity": 1,
@@ -126,10 +163,9 @@ RETURNS jsonb LANGUAGE sql AS $$ SELECT jsonb_build_object('name','Peca','sku','
         return r
 
     r = criar()
-    print("DBG:", (r.stdout + r.stderr)[:1200])
     registrar("sem frete o orcamento nasce sem frete", r.returncode, 0)
     registrar("sem frete: shipping_cost zerado",
-              sql("SELECT COALESCE(shipping_cost,0) FROM public.quotes ORDER BY created_at DESC LIMIT 1;"), "0")
+              sql("SELECT COALESCE(shipping_cost,0) FROM public.quotes ORDER BY created_at DESC LIMIT 1;"), "0.00")
 
     r = criar(freight=150.5, uf="sp")
     registrar("com frete: criacao aceita", r.returncode, 0)
