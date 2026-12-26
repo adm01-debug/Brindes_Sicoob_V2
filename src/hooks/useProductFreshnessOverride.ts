@@ -17,6 +17,8 @@ import { toast } from "sonner";
 export const ALLOWED_FRESHNESS_THRESHOLDS = [30, 60, 90] as const;
 export type FreshnessThreshold = (typeof ALLOWED_FRESHNESS_THRESHOLDS)[number];
 
+const SEM_PERMISSAO = "Nada foi alterado: seu usuário não tem permissão para mudar a validade deste produto.";
+
 const QK = (productId: string) => ["product-freshness-override", productId];
 const QK_ALL = ["product-freshness-overrides"] as const;
 
@@ -98,7 +100,7 @@ export function useUpsertFreshnessOverride() {
     onError: (err: unknown) => {
       const msg =
         err instanceof Error ? err.message : "Não foi possível salvar a validade.";
-      toast.error(msg);
+      toast.error(msg.includes("row-level security") ? SEM_PERMISSAO : msg);
     },
   });
 }
@@ -107,11 +109,14 @@ export function useDeleteFreshnessOverride() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (productId: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("product_price_freshness_overrides")
         .delete()
-        .eq("product_id", productId);
+        .eq("product_id", productId)
+        .select("product_id");
       if (error) throw error;
+      // A RLS recusa o DELETE sem erro: zero linhas é falha, não sucesso.
+      if (!data?.length) throw new Error(SEM_PERMISSAO);
       return productId;
     },
     onSuccess: (productId) => {
