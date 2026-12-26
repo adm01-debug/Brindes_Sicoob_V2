@@ -1,5 +1,14 @@
 # Data Dictionary — Promo Gifts (Local Supabase)
 
+> ⚠️ **Este documento está defasado e é mantido só como histórico curatorial.**
+> A fonte de verdade do schema é [`DATA_DICTIONARY_GERADO.md`](DATA_DICTIONARY_GERADO.md),
+> gerado de `supabase/schema-baseline.sql` por `scripts/docs/gerar-dicionario-de-dados.mjs`
+> (a CI reprova se o gerado ficar defasado). Este arquivo traz 42 tabelas e "80+ policies";
+> o banco tem **268 tabelas e 678 policies** (DB-04). Use-o para entender *por quê* das
+> tabelas principais, nunca para saber o que existe no banco.
+
+
+
 > SSOT externos (catálogo, CRM) **não** aparecem aqui — ver ADR 0001.
 > Tabelas locais: 63 · Última atualização: 2026-04-17
 
