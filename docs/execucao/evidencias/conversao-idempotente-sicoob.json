@@ -1,0 +1,65 @@
+{
+  "ambiente": "PostgreSQL 16 descartavel, sem rede e com dados sinteticos",
+  "migracao": "supabase/migrations/20260922224500_convert_quote_to_sicoob_order.sql",
+  "banco_canonico_alterado": false,
+  "casos": [
+    {
+      "caso": "primeira conversao cria o pedido",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    },
+    {
+      "caso": "retry devolve o mesmo pedido",
+      "esperado": "1910f74b-2b5a-4cb7-a271-aa6a1719de78",
+      "obtido": "1910f74b-2b5a-4cb7-a271-aa6a1719de78",
+      "ok": true
+    },
+    {
+      "caso": "retry nao cria pedido duplicado",
+      "esperado": "1",
+      "obtido": "1",
+      "ok": true
+    },
+    {
+      "caso": "retry e marcado como reaproveitado",
+      "esperado": "t",
+      "obtido": "t",
+      "ok": true
+    },
+    {
+      "caso": "indice unico barra segundo pedido sem passar pela checagem",
+      "esperado": "true",
+      "obtido": "true",
+      "ok": true
+    },
+    {
+      "caso": "trava e por orcamento, nao global",
+      "esperado": "0",
+      "obtido": "0",
+      "ok": true
+    },
+    {
+      "caso": "dois orcamentos distintos geram dois pedidos",
+      "esperado": "2",
+      "obtido": "2",
+      "ok": true
+    },
+    {
+      "caso": "falha no meio e recusada",
+      "esperado": "true",
+      "obtido": "true",
+      "ok": true
+    },
+    {
+      "caso": "falha nao deixa pedido orfao",
+      "esperado": "2",
+      "obtido": "2",
+      "ok": true
+    }
+  ],
+  "resultado": "APROVADO",
+  "sha": "7ba1e0fa4b1c1c057db961eac489c95b1e565a1b",
+  "data": "2026-12-26T13:11:47+00:00",
+  "origem": "postgres descartavel em conteiner (pla-t038-4fcbc323da)"
+}
