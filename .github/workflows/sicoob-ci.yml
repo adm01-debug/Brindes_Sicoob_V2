@@ -57,7 +57,7 @@ jobs:
 
   transacoes:
     needs: escopo
-    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.codigo != 'false' }}
     name: Verba e aprovação transacionais
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -124,7 +124,7 @@ jobs:
 
   experiencia:
     needs: escopo
-    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.codigo != 'false' }}
     name: Entrada e demonstração responsivas
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -184,7 +184,6 @@ jobs:
     # QA-09: 52 arquivos de teste Deno das Edge Functions existiam no repo e
     # nenhum era executado. Unitarios rodam sempre (sem rede); os que exigem
     # ambiente real se auto-pulam via `ignore: SEM_AMBIENTE`.
-    if: github.actor != 'Copilot'
     name: Contratos das Edge Functions (Deno)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -209,7 +208,7 @@ jobs:
     # NÃO está entre os 10 obrigatórios de `main` (medido em 02/12/2026 em
     # `branches/main/protection`). Se algum dia entrar, esta linha passa a poder
     # liberar merge sem cobertura e precisa ser repensada.
-    if: always() && !cancelled() && github.actor != 'Copilot'
+    if: always() && !cancelled()
     needs: [escopo, transacoes, experiencia]
     runs-on: ubuntu-latest
     timeout-minutes: 5

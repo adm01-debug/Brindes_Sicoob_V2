@@ -38,9 +38,40 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: node scripts/ci/escopo-codigo.mjs
 
+  # Os gates documentais precisam rodar JUSTAMENTE nas PRs que o job `qualidade`
+  # pula: `escopo-codigo.mjs` classifica `AGENTS.md`/`CLAUDE.md`/`docs/**` como
+  # doc-only, então o guard do AGENTS.md nunca rodava sobre uma mudança no
+  # AGENTS.md. Sem condição de escopo: é barato e tem de valer para toda PR.
+  documentacao:
+    name: Integridade documental
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências reproduzíveis
+        run: npm ci --no-audit --no-fund
+
+      - name: Integridade das instruções para agentes (AGENTS.md + docs/agentes/)
+        run: |
+          git fetch --no-tags origin main
+          AGENTS_MD_BASE=FETCH_HEAD npm run check:agents-md
+
+      - name: Mapa de rotas e consistência documental
+        run: |
+          npm run check:routes-map
+          npm run check:docs-consistency
+
   qualidade:
     needs: escopo
-    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.codigo != 'false' }}
     name: Segurança, contratos e build
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -363,7 +394,7 @@ jobs:
   # paralelo com `qualidade` (o mesmo comando lá dentro dobraria o tempo do job).
   strict-ref:
     needs: escopo
-    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.codigo != 'false' }}
     name: Gate de ref warnings do React
     runs-on: ubuntu-latest
     timeout-minutes: 30

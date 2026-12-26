@@ -110,7 +110,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 104 | PLB-09 | P1 | PARCIAL (era STUB/MOCK) | Frete por destino (tabela fixa) |
 | 105 | PLB-10 | P1 | IMPLEMENTADO | Tributos incluídos ou pendentes na proposta |
 | 106 | PLB-13 | P1 | RESOLVIDA | Campanha institucional com briefing — `AdminCampanhasPage` roteada em `src/routes/config/admin.ts` + migrations `plb13_campanha_institucional` / `plb13_campanha_no_orcamento` / `plb13_campanha_volta_ao_salvamento_atomico` |
-| 107 | PLB-18 | P1 | PARCIAL | Prova técnica ligada ao item, à especificação e à proposta |
+| 107 | PLB-18 | P1 | RESOLVIDO | Prova técnica ligada ao item, à especificação e à proposta |
 | 108 | PLB-19 | P1 | RESOLVIDA | Competência de marca e fila de aprovação de artes — `BrandCompetencesPage` em `/gestor/marketing/competencias` (`src/routes/config/sicoob-rbac.ts`) + migration `plb19_competencia_marca` |
 | 109 | PLB-23 | P1 | PARCIAL | Distribuição por destino definida pelo comprador |
 | 110 | PLB-27 | P1 | RESOLVIDO | Ocorrências de avaria, falta e troca até a solução |
