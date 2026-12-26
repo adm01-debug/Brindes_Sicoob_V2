@@ -20,10 +20,10 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 14 | QA-11 | P0 | RESOLVIDO | Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções |
 | 15 | QA-38 | P0 | RESOLVIDO | HEAD `dc08200` entrou na `main` sem CI concluído (PR #98 mesclado com gates verm |
 | 16 | QA-56 | P0 | PRONTO | `main` sem status checks obrigatórios; validação pós-configuração nunca feita |
-| 17 | SIC-021 | P0 | CONFIRMADO | RLS de pa_budgets permite autoalteração e acesso entre cooperativas |
+| 17 | SIC-021 | P0 | RESOLVIDO | RLS de pa_budgets permite autoalteração e acesso entre cooperativas |
 | 18 | SIC-040 | P0 | RESOLVIDO | Conversão de orçamento em pedido barrada pelo guard de governança |
-| 19 | SIC-041 | P0 | PARCIAL | Orçamento aprovado não congela itens nem valores |
-| 20 | SIC-060 | P0 | PARCIAL | Resposta pelo link público barrada pelo guard |
+| 19 | SIC-041 | P0 | RESOLVIDO | Orçamento aprovado não congela itens nem valores |
+| 20 | SIC-060 | P0 | RESOLVIDO | Resposta pelo link público barrada pelo guard |
 | 21 | ADM-01 | P1 | PRONTO | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
@@ -34,11 +34,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
 | 29 | ADM-43 | P3 | RESOLVIDO | ADM-43: Tendências já é dado real por padrão; demo só com ?demo=1 |
 | 30 | ADM-54 | P1 | BLOQUEADA_EXTERNA | Credenciais de IA e voz pendentes (Lovable AI Gateway e ElevenLabs) |
-| 31 | DB-01 | P1 | PARCIAL | Passivo de 491 divergências de ledger (repositório × banco) |
+| 31 | DB-01 | P1 | RESOLVIDO | Passivo de 491 divergências de ledger (repositório × banco) |
 | 32 | DB-19 | P3 | RESOLVIDO | DB-19 — teto de cooperativa, saldo no carrinho e tela de conciliação de verba entregues |
 | 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
 | 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
-| 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
+| 35 | DB-43 | P1 | RESOLVIDO | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
 | 36 | DOC-02 | P1 | PRONTO | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |

@@ -37,3 +37,27 @@ RLS e trigger — negar escrita direta em itens, personalizações e campos come
 ## Estado final
 
 - CODIGO em main (migracao 20261013120512). APLICACAO EM PRODUCAO CONFIRMADA em 2026-11-21: `assert_quote_content_editable(uuid)` presente e EXECUTADA em producao — chamada com uuid inexistente retornou 23503 real (cadeia de congelamento ativa, REVOKE de authenticated confirmado no codigo l.657: executa via trigger SECURITY DEFINER). Triggers `aaa_guard_quote_item_content_write`/`zzz_guard_quote_item_price_attestation` instalados em quote_items, `aaa_guard_quote_personalization_content_write` em personalizations. COMPORTAMENTO 42501 (editar item aprovado) NAO exercitado: quotes vazia em producao (0 linhas). Pendente: exercitar 42501 quando existirem orcamentos aprovados.
+
+## Comportamento EXERCITADO (fecha o que faltava)
+
+Reproduzido em Postgres 16 descartável com `assert_quote_content_editable` e
+`guard_quote_item_content_write` copiados da migration
+`20261013120512_*:620-695`, e o trigger `aaa_guard_quote_item_content_write` em
+`quote_items`:
+
+1. **rascunho aceita item** — `INSERT` num orçamento `draft` passa;
+2. **após aprovação, alterar é barrado** — `UPDATE quote_items SET qty` levanta
+   `42501` ("Os itens de um orçamento enviado ou decidido são imutáveis");
+3. **após aprovação, excluir é barrado** — o mesmo `42501` no `DELETE`;
+4. **após aprovação, incluir item novo é barrado** — o mesmo `42501` no `INSERT`;
+5. **em revisão volta a ser editável** — com `status='revision'` o `UPDATE`
+   passa, o que é o comportamento correto: a Singular reabre para ajuste.
+
+Os valores e a composição de um orçamento aprovado ficam congelados nas três
+operações; nenhuma ação pendente.
+
+## Nota de teste
+
+Um `DELETE` que não casa nenhuma linha não dispara trigger de linha — o teste
+só prova o congelamento se o item existir de fato antes da operação. A primeira
+tentativa falhou por isso, não por defeito no guard.
