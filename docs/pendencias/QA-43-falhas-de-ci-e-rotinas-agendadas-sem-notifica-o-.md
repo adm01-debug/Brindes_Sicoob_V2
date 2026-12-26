@@ -89,3 +89,39 @@ confirmado na primeira rotina vermelha.
 O relatório mensal de minutos de Actions (segunda metade da ficha) não foi feito. Custo real de
 desenvolver uma API de billing própria para um repo sem histórico de estouro não se justifica; se
 virar problema, é uma ficha nova.
+
+## Remédido em 2026-12-26 — o aviso existia, mas derrubava quem o chamava
+
+O job reutilizável `notificar-falha.yml` pedia `issues: write` no próprio job
+sem que os 7 chamadores concedessem esse escopo. Um workflow reutilizável não
+pode pedir permissão que o chamador não dá: o GitHub recusa a chamada inteira
+no startup e o run do chamador **não enfileira um único job**. O sintoma era
+`startup_failure` no `Qualidade contínua` em toda PR — parecia fila de runner,
+era o aviso de falha matando o run antes de começar.
+
+Provado com sonda descartável no mesmo repositório, um commit por hipótese:
+
+| Chamador | Reusável (workflow / job) | Resultado |
+|---|---|---|
+| `contents: read` | `contents: read` / — | rodou |
+| `contents: read` | `contents: read` / `pull-requests: write` | `startup_failure` |
+| `contents: read` | `contents: read` / `issues: write` | `startup_failure` |
+| `contents: read` + `issues: write` | `contents: read` + `issues: write` / `issues: write` | rodou |
+
+Descartei as duas hipóteses iniciais com a mesma sonda: não é `needs` junto
+com `uses` (funciona), e não é o teto do arquivo reutilizável sozinho.
+
+Corrigidos 7 chamadores: `ci.yml`, `security-compliance.yml`,
+`migration-ledger-drift.yml`, `edge-published-drift.yml`,
+`schema-baseline-drift.yml`, `inventario-estado-semanal.yml`,
+`db-performance-audit.yml`. `security.yml`, `prova-de-restore.yml`,
+`branch-protection-sentinel.yml`, `contexto.yml`, `codeql.yml`,
+`scorecard.yml` e `inventario-runtime-semanal.yml` já concediam.
+
+Verificado: `actionlint` verde nos 19 workflows tocados; todos os 14
+chamadores concedem `issues: write`; o run de `ci.yml` no commit `8d6b3ee5e`
+saiu de `startup_failure` para `queued` com os jobs `Escopo da mudança` e
+`Integridade documental` enfileirados — antes não havia job nenhum.
+
+Não verificado: os 7 workflows corrigidos só provam o conserto no próximo
+disparo, e a fila da conta está parada desde 18:32 (51 runs, 0 em execução).
