@@ -23,6 +23,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/contexts/AuthContext';
+import { useReauthentication } from '@/hooks/useReauthentication';
+import { ReauthDialog } from './ReauthDialog';
 import { useAllowedIPs } from '@/hooks/useAllowedIPs';
 
 interface IPRestrictionManagerProps {
@@ -118,7 +121,11 @@ function showAddIpResult(
 
 function useIpActions(removeIP: AllowedIpState['removeIP'], toggleIP: AllowedIpState['toggleIP']) {
   const { toast } = useToast();
+  const { user } = useAuth();
+  const reauth = useReauthentication();
   const remove = async (ipId: string) => {
+    // DOC-14: tirar um IP da lista muda quem consegue entrar na conta.
+    if (!(await reauth.pedir(user?.email ?? ''))) return;
     const result = await removeIP(ipId);
     toast(
       result.success
@@ -140,7 +147,7 @@ function useIpActions(removeIP: AllowedIpState['removeIP'], toggleIP: AllowedIpS
       });
     }
   };
-  return { remove, toggle };
+  return { remove, toggle, reauth };
 }
 
 function IpLoadingCard() {
@@ -181,6 +188,11 @@ function IpRestrictionCard({ data, form, actions, readOnly }: IpRestrictionCardP
         <AllowedIpsTable ips={data.allowedIPs} readOnly={readOnly} actions={actions} />
         {!readOnly && <AddIpDialog currentIP={data.currentIP} form={form} />}
       </CardContent>
+      <ReauthDialog
+        {...actions.reauth.dialogo}
+        titulo="Confirme sua senha para excluir o IP"
+        descricao="A lista de IPs controla de onde a conta pode ser acessada. Digite a senha para continuar."
+      />
     </Card>
   );
 }

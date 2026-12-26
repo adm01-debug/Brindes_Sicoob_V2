@@ -49,6 +49,39 @@ jobs:
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/antes.json
           echo "Total publicado: $(python3 -c 'import json;print(len(json.load(open("/tmp/antes.json"))))')"
 
+      - name: Recusar lista com função viva
+        run: |
+          set -euo pipefail
+          # GUARD (24/12/2026): a lista acima já teve dois nomes vivos — o cron semanal
+          # cleanup-notifications e sicoob-artwork-register. Este passo recusa a execução
+          # se algum nome listado ainda tiver pasta no repositório chamada por outro lugar,
+          # ou se não responder 410/404 da produção. Custa segundos e evita despublicar
+          # endpoint em uso.
+          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view quote-sync"
+          falhou=0
+          for fn in $INERTES; do
+            if [ -d "supabase/functions/$fn" ]; then
+              if ! grep -q "endpoint_desativado" "supabase/functions/$fn/index.ts" 2>/dev/null; then
+                echo "::error::$fn tem pasta e não responde 410 no código — não é inerte"
+                falhou=1
+              fi
+            fi
+            # Manifesto de autorização e scripts de contrato são contabilidade, não chamada.
+            fora_manifesto=$(grep -rl --include=*.ts --include=*.tsx "functions/v1/$fn\|\"$fn\"" \
+              src/ e2e/ supabase/functions/ 2>/dev/null \
+              | grep -v "^supabase/functions/$fn/" \
+              | grep -v "_shared/edge-authz-manifest.ts" || true)
+            if [ -n "$fora_manifesto" ]; then
+              echo "::error::$fn ainda é referenciada por: $(echo "$fora_manifesto" | tr '\n' ' ')"
+              falhou=1
+            fi
+          done
+          if [ "$falhou" = "1" ]; then
+            echo "Lista de inertes recusada: revise antes de despublicar."
+            exit 1
+          fi
+          echo "Lista de inertes conferida: nenhum chamador ativo no repositório."
+
       - name: Despublicar (410 confirmados)
         run: |
           set -euo pipefail
@@ -66,7 +99,18 @@ jobs:
           # só responde 410 E que nenhum arquivo de src/, e2e/ ou supabase/functions/
           # o invoca (manifesto de autorização e script de contrato não contam como
           # chamador: são contabilidade).
-          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view cleanup-notifications quote-sync sicoob-artwork-register"
+          #
+          # REVISTO em 24/12/2026 — dois nomes desta lista estavam VIVOS e foram
+          # retirados. Despublicá-los teria quebrado funcionalidade em produção:
+          #   cleanup-notifications ...... cron semanal ativo: cron.schedule(
+          #     'cleanup-notifications','23 3 * * 0') -> run_cleanup_notifications()
+          #     -> dispatch_internal_edge('cleanup-notifications'). Não responde 410;
+          #     exige credencial interna. Retirada da lista.
+          #   sicoob-artwork-register .... chamada por sicoob-document-ingest/index.ts:192
+          #     e exigida pelo banco (p_identity_snapshot->>'verifier'). Retirada.
+          # quote-sync segue aqui: a pasta não existe mais no repositório e a função
+          # publicada responde 410 (medido em 24/12/2026).
+          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view quote-sync"
           for fn in $INERTES; do
             codigo=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS \
               "https://${SUPABASE_PROJECT_ID}.supabase.co/functions/v1/${fn}")

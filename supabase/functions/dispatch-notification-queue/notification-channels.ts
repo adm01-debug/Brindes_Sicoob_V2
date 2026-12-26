@@ -3,12 +3,14 @@
  * gravadas na UI e nunca aplicadas — nada lia `notification_preferences`.
  * Este módulo concentra a decisão de canal usada pelo despachante.
  */
-export type NotificationChannel = "app" | "email" | "whatsapp";
+export type NotificationChannel = "app" | "email" | "whatsapp" | "sms";
 
 export interface NotificationPreferences {
   email_enabled?: boolean | null;
   push_enabled?: boolean | null;
   whatsapp_enabled?: boolean | null;
+  /** EDG-23: SMS (Twilio). Desligado por padrao — custa por mensagem. */
+  sms_enabled?: boolean | null;
   dnd_enabled?: boolean | null;
   dnd_start?: string | null;
   dnd_end?: string | null;
@@ -24,6 +26,8 @@ export function canaisHabilitados(prefs: NotificationPreferences | null): Notifi
   const canais: NotificationChannel[] = ["app"];
   if (prefs.email_enabled) canais.push("email");
   if (prefs.whatsapp_enabled) canais.push("whatsapp");
+  // EDG-23: SMS so entra quando o colaborador liga; nunca e padrao (custa por mensagem).
+  if (prefs.sms_enabled) canais.push("sms");
   return canais;
 }
 

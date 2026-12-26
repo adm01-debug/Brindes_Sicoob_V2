@@ -26,7 +26,16 @@ describe('allowlist CORS das Edge Functions', () => {
       headers: { Origin: origin },
     }));
 
-    expect(headers['Access-Control-Allow-Origin']).not.toBe(origin);
+    // EDG-39: a origem desconhecida não recebe header nenhum. Antes ela recebia
+    // o fallback da Lovable, que "bloqueava" o browser mas anunciava a origem do
+    // app que estamos retirando — em toda função sem Origin reconhecida.
+    expect(headers['Access-Control-Allow-Origin']).toBeUndefined();
+  });
+
+  it('requisição sem Origin também não recebe Access-Control-Allow-Origin', () => {
+    const headers = getCorsHeaders(new Request('https://edge.invalid'));
+
+    expect(headers['Access-Control-Allow-Origin']).toBeUndefined();
   });
 
   it.each([

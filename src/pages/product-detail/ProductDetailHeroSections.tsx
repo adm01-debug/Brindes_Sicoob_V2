@@ -8,6 +8,7 @@ import { GenderBadge } from "@/components/products/GenderBadge";
 import { ProductInfoBar } from "@/components/products/ProductInfoBar";
 import { PackagingBadge } from "@/components/products/PackagingBadge";
 import { ProductDimensions } from "@/components/products/ProductDimensions";
+import { TechnicalAnalysisRequest } from "@/components/products/TechnicalAnalysisRequest";
 import { QuickAddToQuote } from "@/components/products/QuickAddToQuote";
 import { BulkVariantWizard, type BulkVariantSelection } from "@/components/catalog/BulkVariantWizard";
 import { DynamicTrustBadges } from "@/components/common/SocialProof";
@@ -16,6 +17,7 @@ import { PriceFreshnessThresholdEditor } from "@/components/products/PriceFreshn
 import { useComparisonStore } from "@/stores/useComparisonStore";
 import { showUndoToast } from "@/utils/undoToast";
 import { useToast } from "@/hooks/use-toast";
+import { useProdutoMaisVendido } from "@/hooks/useProdutoMaisVendido";
 import { sortVariationsByColor } from "@/utils/colorSorting";
 import { cn } from "@/lib/utils";
 import { Clock, Eye, FileText, GitCompare, Heart, Layers, Package, Sparkles, Tag } from "lucide-react";
@@ -232,8 +234,10 @@ function compareProduct(product: Product, selectedVariation: ProductVariation | 
 function TrustActions(props: { product: Product; selectedVariation: ProductVariation | null; favorite: boolean; onToggleFavorite: () => void; viewCount: number }) {
   const { toast } = useToast();
   const isInCompare = useComparisonStore(state => state.compareIds.includes(props.product.id));
+  // FE-030: curadoria (acima e abaixo) OU venda real dos últimos 180 dias.
+  const bestsellerPorVendaReal = useProdutoMaisVendido(props.product.id);
   return <div className="space-y-2.5 pt-1">
-    <DynamicTrustBadges trust={supplierTrustFromProduct(props.product)} productFlags={{ newArrival: props.product.newArrival, onSale: props.product.onSale, bestseller: props.product.bestseller, minQuantity: props.product.minQuantity }} className="text-[10px]" />
+    <DynamicTrustBadges trust={supplierTrustFromProduct(props.product)} productFlags={{ newArrival: props.product.newArrival, onSale: props.product.onSale, bestseller: props.product.bestseller || bestsellerPorVendaReal, minQuantity: props.product.minQuantity }} className="text-[10px]" />
     <div className="flex items-center gap-3 pt-2 border-t border-border/30">
       <div className="flex items-center gap-1.5 text-xs text-muted-foreground"><Eye className="h-3.5 w-3.5" /><span className="font-semibold text-foreground">{props.viewCount}</span><span>visualizações</span></div>
       <div className="h-4 w-px bg-border/30" />
@@ -286,5 +290,6 @@ export function ProductSpecsCard({ product }: { product: Product }) {
       {product.materials.length > 0 && <div className="flex flex-wrap gap-1.5">{product.materials.map(material => <Badge key={material} variant="secondary" className="px-2.5 py-0.5 text-[11px] rounded-full">{material}</Badge>)}</div>}
       <ProductDimensions dimensions={product.dimensions} compact />
     </div>
+    <TechnicalAnalysisRequest product={product} />
   </div>;
 }

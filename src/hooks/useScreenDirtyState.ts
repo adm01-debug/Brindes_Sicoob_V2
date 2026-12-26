@@ -6,7 +6,9 @@
  */
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { declararEstadoDaRota, esquecerRota } from '@/lib/navigation/dirty-registry';
+import {
+  declararEstadoDaRota, esquecerRota, registrarTrabalhoPendente,
+} from '@/lib/navigation/dirty-registry';
 
 export function useScreenDirtyState(
   temTrabalhoNaoSalvo: boolean,
@@ -26,4 +28,11 @@ export function useScreenDirtyState(
     );
     return () => esquecerRota(pathname);
   }, [pathname, temTrabalhoNaoSalvo, mensagem, rotulo]);
+
+  // PLB-47: trocar de unidade nao muda a URL, entao o portao de navegacao nao
+  // ve. Quem ja declara estado a rota tambem declara aqui: a tela suja segura
+  // a troca de contexto pelo mesmo motivo que segura a saida.
+  const sujoRef = useRef(temTrabalhoNaoSalvo);
+  sujoRef.current = temTrabalhoNaoSalvo;
+  useEffect(() => registrarTrabalhoPendente(() => sujoRef.current), []);
 }

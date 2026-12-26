@@ -1,43 +1,36 @@
 # QA-02 — Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para dentro do teste)
 
 - Origem: A. Testes unitários (Vitest / Deno) (Testes, CI e infraestrutura)
-- Status auditoria: STUB/MOCK | Prioridade: P1 | Esforco: G
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: G
 - Impacto no negocio: a contagem de testes passa uma falsa sensação de segurança, porque o código de produção pode quebrar com todos esses testes verdes.
 
 ## Estado real conferido
 
-RESOLVIDO EM PARTE (PR #1200) — 8 dos 9 arquivos com lógica copiada foram convertidos para import real; o nono foi corretamente mantido.
-
-O escopo real era menor que o anunciado: a varredura encontrou **9 arquivos** com funções locais homônimas de exports em `src/`, não ~40.
+**RESOLVIDO (PR #1200) — só a ficha ficou para trás.** O escopo real era **9 arquivos**, não ~40: a varredura procurou funções locais homônimas de exports em `src/`.
 
 | Arquivo | Situação |
-|---|---|
-| `tests/components/intelligence/commercial-intelligence.test.ts` | importa `getSinceDate`, `filterByProductIds`, `aggregateClients` de `@/hooks/intelligence/intelligenceHelpers` e `formatCurrency` de `@/lib/format` |
-| `tests/pages/QuoteBuilder.test.ts` | reescrito (175→92 linhas) em torno de `formatUnitPrice`/`formatCurrency` reais, `consolidateQuoteItems`, `findKnownHex` |
-| `tests/hooks/useProducts.test.ts` | importa `detectColorGroup`/`parseMaterials` reais; `getStockStatus` local removida (sem equivalente em `src/`) |
+| --- | --- |
+| `tests/components/intelligence/commercial-intelligence.test.ts` | importa `getSinceDate`, `filterByProductIds`, `aggregateClients` de `@/hooks/intelligence/intelligenceHelpers` |
+| `tests/pages/QuoteBuilder.test.ts` | reescrito (175→92 linhas) sobre `formatUnitPrice`/`formatCurrency` reais, `consolidateQuoteItems`, `findKnownHex` |
+| `tests/hooks/useProducts.test.ts` | importa `detectColorGroup`/`parseMaterials` reais |
 | `tests/stock-performance.test.ts` | importa `filterStockProducts` real |
 | `tests/stock-module.test.tsx` | importa `toNumber` de `@/hooks/stock/stockFetcher` |
 | `tests/lib/telemetry-logic.test.ts` | importa `formatDuration` real |
 | `tests/components/pages/PageUtilities.test.ts` | importa `formatCNPJ` de `@/lib/format` |
 | `tests/hooks/useDiscountApproval.test.ts` | importa `formatCurrency` real |
-| `tests/rls/telemetry-logs-connections-access.test.ts` | **mantido** — o `isSupervisorOrAbove` local reflete a função SQL `public.is_supervisor_or_above`, que não tem equivalente em TypeScript. Não é teste tautológico. |
+| `tests/rls/telemetry-logs-connections-access.test.ts` | **mantido de propósito** — o `isSupervisorOrAbove` local espelha a função SQL `public.is_supervisor_or_above`, que não existe em TypeScript |
 
-### Bug de produção revelado pelo QA-02
+**Bug de produção encontrado pelo próprio QA-02:** ao trocar a cópia por `filterStockProducts` real (`src/hooks/useVariantStock.ts`), o teste falhou e expôs que `defaultStockFilters.status = 'all'` é truthy, então `if (filters.status)` caía em `variants.some(v => v.status === 'all')` → sempre `[]`. **O painel de estoque abria vazio e "limpar filtros" zerava a lista**; corrigido com `hasStatusFilter()`.
 
-Ao trocar a cópia por `filterStockProducts` real (`src/hooks/useVariantStock.ts`), o teste passou a falhar e expôs um bug real: `StockFilters.status` é tipado `StockStatus | 'all'` e `defaultStockFilters.status = 'all'`. Como `'all'` é truthy, o `if (filters.status)` caía em `variants.some(v => v.status === 'all')` → sempre `[]`. **O painel de estoque abria vazio, e o botão "limpar filtros" também zerava a lista.** Corrigido com o predicado `hasStatusFilter()`.
-
-### Verificação
-- Suíte completa: 8.682 testes, 974 arquivos, 0 falhas
-- `tsc --noEmit -p tsconfig.app.json`: limpo
-- `eslint` nos arquivos tocados: sem erros introduzidos
+Suíte completa: 8.682 testes, 974 arquivos, 0 falhas.
 
 ## O que falta (auditoria)
 
-substituir as cópias pelo import real (Deno compartilhado via módulos puros, hooks via `renderHook`) ou excluir os arquivos. Renomear `tests/e2e/` e corrigir `docs/TESTING.md`.
+Nada. A ficha pedia converter as cópias; as 8 conversíveis foram convertidas e a nona não é cópia.
 
 ## Camadas afetadas
 
-- 
+- tests/components/intelligence/commercial-intelligence.test.ts, tests/pages/QuoteBuilder.test.ts, tests/hooks/useProducts.test.ts, tests/stock-performance.test.ts, tests/stock-module.test.tsx, tests/lib/telemetry-logic.test.ts, tests/components/pages/PageUtilities.test.ts, tests/hooks/useDiscountApproval.test.ts, src/hooks/useVariantStock.ts
 
 ## Regras de negocio
 

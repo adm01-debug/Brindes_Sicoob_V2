@@ -15,7 +15,13 @@ vi.mock("@/integrations/supabase/client", () => ({
   },
 }));
 
-import { approveQuoteWithPdfAtomically, updateQuoteStatusAtomically } from "@/services/quoteStatusTransition";
+import {
+  QuoteVersionConflictError,
+  approveQuoteWithPdfAtomically,
+  detectVersionConflict,
+  isQuoteVersionConflict,
+  updateQuoteStatusAtomically,
+} from "@/services/quoteStatusTransition";
 
 describe("updateQuoteStatusAtomically", () => {
   beforeEach(() => {
@@ -66,6 +72,50 @@ describe("updateQuoteStatusAtomically", () => {
       p_expected_quote_row_version: 7,
       p_approved_pdf_url: "https://arquivos.test/assinada.pdf",
       p_notes: null,
+    });
+  });
+
+  // PLA-T033 — a tela olha a versão; não é só o servidor conferindo por ela.
+  describe("versão observada pela tela (PLA-T033)", () => {
+    it("aprova quando a tela e o banco estão na mesma versão", async () => {
+      await expect(updateQuoteStatusAtomically("quote-1", "sent", undefined, { observedVersion: 7 }))
+        .resolves.toMatchObject({ row_version: 8 });
+      expect(H.rpc).toHaveBeenCalledTimes(1);
+    });
+
+    it("para antes da RPC quando a tela mostra uma versão que já mudou", async () => {
+      await expect(updateQuoteStatusAtomically("quote-1", "sent", undefined, { observedVersion: 6 }))
+        .rejects.toBeInstanceOf(QuoteVersionConflictError);
+      expect(H.rpc).not.toHaveBeenCalled();
+    });
+
+    it("identifica o conflito por tipo, não por texto de erro", async () => {
+      const erro = await updateQuoteStatusAtomically("quote-1", "sent", undefined, { observedVersion: 6 })
+        .catch((e: unknown) => e);
+
+      expect(isQuoteVersionConflict(erro)).toBe(true);
+      expect(erro).toMatchObject({ expectedVersion: 6, currentVersion: 7, code: "QUOTE_VERSION_CONFLICT" });
+      expect(isQuoteVersionConflict(new Error("outro erro"))).toBe(false);
+    });
+
+    it("impede aprovar o PDF sobre uma versão diferente da exibida", async () => {
+      await expect(approveQuoteWithPdfAtomically("quote-1", "https://arquivos.test/x.pdf", undefined, { observedVersion: 3 }))
+        .rejects.toBeInstanceOf(QuoteVersionConflictError);
+      expect(H.rpc).not.toHaveBeenCalled();
+    });
+
+    it("sem versão observada mantém o comportamento antigo (quem só lê na hora)", async () => {
+      await expect(updateQuoteStatusAtomically("quote-1", "sent")).resolves.toMatchObject({ row_version: 8 });
+      expect(H.rpc).toHaveBeenCalledWith("bulk_update_quote_status_atomic", expect.objectContaining({
+        p_expected_row_versions: [7],
+      }));
+    });
+
+    it("detectVersionConflict só acusa quando as duas versões são conhecidas e divergem", () => {
+      expect(detectVersionConflict(7, 7)).toBeNull();
+      expect(detectVersionConflict(7, 8)).toMatchObject({ expectedVersion: 7, currentVersion: 8 });
+      expect(detectVersionConflict(null, 8)).toBeNull();
+      expect(detectVersionConflict(7, undefined)).toBeNull();
     });
   });
 });

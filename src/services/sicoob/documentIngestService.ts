@@ -1,5 +1,8 @@
 import { supabase } from '@/integrations/supabase/client';
 
+import { documentAvailable } from '@/lib/sicoob/notification-events';
+import { notifySicoobEvent } from '@/services/sicoob/notificationService';
+
 export type SicoobDocumentPurpose = 'invoice_pdf' | 'invoice_xml' | 'delivery_proof';
 
 interface IngestedDocument {
@@ -21,6 +24,12 @@ export const sicoobDocumentIngestService = {
     if (!data || typeof data.path !== 'string' || typeof data.documentId !== 'string') {
       throw new Error('O verificador não retornou a identidade do documento.');
     }
-    return data as IngestedDocument;
+    const document = data as IngestedDocument;
+    // SIC-114: documento passou pelo verificador e ficou disponivel — sem
+    // aviso, quem precisa dele (fiscal/logistica) so descobria entrando na tela.
+    await notifySicoobEvent(
+      documentAvailable({ orderId, documentName: file.name, docId: document.documentId }),
+    );
+    return document;
   },
 };

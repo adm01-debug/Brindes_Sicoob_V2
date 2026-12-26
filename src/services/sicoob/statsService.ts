@@ -5,6 +5,17 @@ function assertQuery(error: { message?: string } | null, label: string): void {
   if (error) throw new Error(`Não foi possível carregar ${label}: ${error.message || 'erro de consulta'}`);
 }
 
+/** SIC-014: união dos PAs dos pedidos próprios com os PAs da carteira formal. */
+function contarPasDaCarteira(
+  pedidos: Array<{ pa_id: string | null }> | null,
+  vinculos: Array<{ pa_id: string | null }> | null,
+): number {
+  const ids = [...(pedidos || []), ...(vinculos || [])]
+    .map((linha) => linha.pa_id)
+    .filter((paId): paId is string => Boolean(paId));
+  return new Set(ids).size;
+}
+
 export const sicoobStatsService = {
   async getPaDashboardStats(paId: string) {
     const now = new Date();
@@ -45,8 +56,9 @@ export const sicoobStatsService = {
   async getSellerDashboardStats(sellerUserId: string) {
     const now = new Date();
     const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
-    const [portfolioResult, activeResult, salesResult, historyResult] = await Promise.all([
+    const [portfolioResult, carteiraResult, activeResult, salesResult, historyResult] = await Promise.all([
       supabase.from("sicoob_orders").select("pa_id").eq("created_by", sellerUserId),
+      supabase.from("sicoob_carteira_vendedor" as never).select("pa_id").eq("vendedor_user_id", sellerUserId),
       supabase.from("sicoob_orders").select("*", { count: "exact", head: true })
         .eq("created_by", sellerUserId).in("status", ["pending", "waiting_approval", "confirmed", "logistic", "in_production", "in_separation", "in_transit", "delivered"]),
       supabase.from("sicoob_orders")
@@ -60,6 +72,7 @@ export const sicoobStatsService = {
     ]);
 
     assertQuery(portfolioResult.error, 'a carteira do vendedor');
+    assertQuery(carteiraResult.error, 'a carteira formal do vendedor');
     assertQuery(activeResult.error, 'os pedidos ativos do vendedor');
     assertQuery(salesResult.error, 'as vendas do mês');
     assertQuery(historyResult.error, 'a atividade recente do vendedor');
@@ -73,7 +86,10 @@ export const sicoobStatsService = {
     }
 
     return {
-      totalClients: new Set((portfolioResult.data || []).map(order => order.pa_id).filter(Boolean)).size,
+      totalClients: contarPasDaCarteira(
+        portfolioResult.data as Array<{ pa_id: string | null }> | null,
+        carteiraResult.data as unknown as Array<{ pa_id: string | null }> | null,
+      ),
       activeOrders: activeResult.count || 0,
       monthlySales,
       salesGoal: null as number | null,

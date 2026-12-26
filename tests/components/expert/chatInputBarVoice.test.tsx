@@ -5,6 +5,25 @@ import { toast } from "sonner";
 
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() } }));
 
+// ADM-56: a barra tenta o Scribe antes da Web Speech. Sem token, cai no Web
+// Speech — que é o caminho coberto pelos casos abaixo.
+const scribeMock = vi.hoisted(() => ({
+  connect: vi.fn(async () => {}),
+  disconnect: vi.fn(),
+  isConnected: false,
+  callbacks: null as null | { onPartialTranscript?: (d: { text: string }) => void; onCommittedTranscript?: (d: { text: string }) => void },
+}));
+vi.mock("@elevenlabs/react", () => ({
+  CommitStrategy: { VAD: "vad" },
+  useScribe: (cb: typeof scribeMock.callbacks) => {
+    scribeMock.callbacks = cb;
+    return scribeMock;
+  },
+}));
+vi.mock("@/hooks/voice/scribeTokenCache", () => ({
+  getScribeToken: vi.fn(async () => { throw new Error("sem token"); }),
+}));
+
 const mockToast = vi.mocked(toast);
 
 function instalarSpeechRecognition() {
@@ -105,6 +124,24 @@ describe("ChatInputBar — microfone do Flow (ADM-56)", () => {
         description: "Permissão do microfone negada.",
       }),
     );
+  });
+
+  it("o ditado usa o Scribe do agente quando ele conecta", async () => {
+    const { getScribeToken } = await import("@/hooks/voice/scribeTokenCache");
+    vi.mocked(getScribeToken).mockResolvedValueOnce("token-ok");
+    scribeMock.connect.mockClear();
+
+    const { setInput } = montarBarra();
+    await userEvent.click(screen.getByLabelText("Entrada por voz"));
+
+    await waitFor(() => expect(scribeMock.connect).toHaveBeenCalled());
+    // O microfone aceso fica visível para quem está falando.
+    await waitFor(() => expect(screen.getByLabelText("Entrada por voz").getAttribute("aria-pressed")).toBe("true"));
+
+    scribeMock.callbacks?.onCommittedTranscript?.({ text: "qual o prazo da proposta" });
+    await waitFor(() => expect(setInput).toHaveBeenCalledWith("qual o prazo da proposta"));
+    // A transcrição do agente não passa pela Web Speech.
+    expect(Fake.ultima).toBeNull();
   });
 
   it("sem suporte no navegador o erro é dito na hora", async () => {

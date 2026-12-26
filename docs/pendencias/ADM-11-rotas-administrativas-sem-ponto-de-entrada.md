@@ -46,3 +46,32 @@ Rotas registradas; falta um item de menu.
 A correcao depende de `src/components/layout/SidebarReorganized.tsx`, que e tocado pela PR #986 (DB-12) ainda aberta; editar agora geraria conflito com trabalho de outro fluxo.
 
 Medicao contra `origin/main` (88742ea9c) nesta data.
+
+## Revisao de 23/12/2026 — duas rotas sem porta de entrada
+
+O gate estava vermelho e a causa era real: `/admin/catalogo-cooperativa` (`src/routes/config/admin.ts:90`) e
+`/admin/lixeira` (`:46`) existiam com tela completa, mas nenhuma tela abria a outra. Corrigido:
+
+- `Catálogo por cooperativa` entrou no grupo **Estrutura SICOOB** do menu (`SidebarReorganized.tsx:364`).
+- `Lixeira` entrou no grupo **Cadastros** (`SidebarReorganized.tsx:346`) — e onde o ADR 0008 guarda o
+  soft-delete de orcamentos, com `listar_orcamentos_excluidos` / `restaurar_orcamento_excluido`
+  (`src/lib/rbac/route-matrix.ts:168`).
+
+Verificacao: `npx vitest run tests/components/layout/SidebarReorganized.admin-routes.test.ts tests/routes/app-router-parity.test.tsx`
+-> **8 testes, 8 passaram** (antes: 1 falhava com `["/admin/catalogo-cooperativa", "/admin/lixeira"]`).
+`tsc --noEmit` -> 0 erros.
+
+## Fechamento (2026-12-26)
+
+**Os dois problemas da ficha estão resolvidos no código:**
+
+1. **Entrada no menu** — `src/components/layout/SidebarReorganized.tsx:349`:
+   `{ icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' }`, dentro do bloco
+   `adminOnly`.
+2. **Guard incompatível** — a rota saiu de `dev.ts` (montado sob `DevRoute`) para
+   `src/routes/config/admin.ts:122`. O comentário em `admin.ts:118-121` registra a causa:
+   "`product_price_freshness_overrides` exigem `is_admin` (admin/dev/supervisor). Em `devRoutes` ela
+   ficava sob DevRoute e o supervisor recebia acesso negado por um link que o menu mostrava."
+
+**O que faltava:** teste. Criado `tests/components/layout/adm11-validade-de-precos.test.tsx` → **3/3**.
+Prova negativa: removendo a linha do menu, **1 falha**. Restaurado → 3/3.

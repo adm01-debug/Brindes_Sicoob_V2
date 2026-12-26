@@ -108,13 +108,21 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
 
   // ---------------- Cron / service-to-service ----------------
-  "cleanup-notifications": { category: "service", rationale: "Redundante: o unico efeito era supabase.rpc(cleanup_old_notifications), que o job cleanup-old-notifications ja executa direto no banco (medido: 0 funcoes no banco e 0 jobs citam o slug); fonte preservada, fora do runtime", enforcedBy: "shared-authorize", runtime: "source-only" },
+  // EDG-26: a medicao de 09/12 ("0 jobs citam o slug") deixou de valer quando a
+  // migration 20261218240000_var102 deu cron real a esta edge
+  // (job `cleanup-notifications`, `23 3 * * 0`), via `run_cleanup_notifications()`
+  // -> `dispatch_internal_edge('cleanup-notifications', ...)`. Com runtime
+  // "source-only" o cron HTTP batia em 404 toda semana.
+  "cleanup-notifications": { category: "service", rationale: "Expurgo semanal (`23 3 * * 0`) de notificacoes antigas via run_cleanup_notifications() -> dispatch_internal_edge. Precisa estar publicada: despublicada, o http_post do cron recebia 404 toda semana sem falhar (EDG-26)", enforcedBy: "shared-authorize" },
+  "outbound-event-worker": { category: "service", rationale: "EDG-18: drena outbound_event_queue para o webhook-dispatcher; chamada pela cron `outbound-event-worker`, autenticada por requireInternalService. Nao deve ser chamavel por usuario", enforcedBy: "shared-authorize" },
   "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
   "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "favorites-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "comparison-price-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
-  "process-queue": { category: "service", rationale: "uso manual, sem cron: dispara cleanup_old_notifications e conta scheduled_notifications pendentes; a entrega da fila e do dispatch-notification-queue (pg_cron notification-queue-dispatch); nao ha fila de jobs" },
+  // EDG-26: "sem cron" tambem ficou obsoleto\-\- a migration 20261218240000_var102
+  // agenda `process-queue` a cada 5 min (`*/5 * * * *`) via run_process_queue().
+  "process-queue": { category: "service", rationale: "Despachante da fila `scheduled_notifications`; cron `process-queue` a cada 5 min (migration 20261218240000_var102) via run_process_queue() -> dispatch_internal_edge. Nao e fila de jobs: conta pendentes e dispara o expurgo" },
   "process-scheduled-reports": {
     category: "authenticated",
     rationale: "\"Enviar agora\" por id: JWT do dono do agendamento (posse provada via RLS antes do service_role; sem cron, o job pg_cron aponta para send-scheduled-reports). Com x-sicoob-internal-secret roda o lote dos vencidos",
@@ -138,6 +146,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "sicoob-approval-notifications": {
     category: "service",
     rationale: "Worker periódico da outbox de aprovações; autentica com segredo dedicado e usa a service role somente no banco",
+    enforcedBy: "custom",
+    skipAnonBypassTest: true,
+  },
+  "recheck-file-scans": {
+    category: "service",
+    rationale: "EDG-34: cron `recheck-file-scans` — consulta o veredito da análise do VirusTotal e move para quarentena o arquivo detectado depois do upload",
     enforcedBy: "custom",
     skipAnonBypassTest: true,
   },

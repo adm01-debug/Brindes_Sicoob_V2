@@ -8,6 +8,8 @@
  * fluxo existente.
  */
 import { supabase } from "@/integrations/supabase/client";
+import { artDecided, artPendingDecision } from "@/lib/sicoob/notification-events";
+import { notifySicoobEvent } from "@/services/sicoob/notificationService";
 import type { Json } from "@/integrations/supabase/types";
 import { createPrivateStorageReference } from "@/lib/private-storage";
 import {
@@ -107,6 +109,14 @@ export async function uploadQuoteItemArtVersion(
     throw insertError ?? new Error(`Falha ao registrar ${file.name}`);
   }
 
+  // SIC-114: versao nova entra em `pending_review` e ninguem era avisado —
+  // a arte parava esperando alguem abrir o item por acaso.
+  if (quoteId) {
+    await notifySicoobEvent(
+      artPendingDecision({ orderId: quoteId, artName: (row as ArtFileAttachment).original_name ?? file.name }),
+    );
+  }
+
   return row as ArtFileAttachment;
 }
 
@@ -126,7 +136,20 @@ export async function reviewQuoteItemArtVersion(
     ...(notes ? { p_notes: notes } : {}),
   });
   if (error) throw error;
-  return data as ArtFileAttachment;
+  const row = data as ArtFileAttachment;
+  // `ArtFileAttachment` nao carrega `quote_id`; a referencia que temos e o
+  // proprio item da proposta, que basta para o link do aviso.
+  if (row.quote_item_id) {
+    await notifySicoobEvent(
+      artDecided({
+        orderId: row.quote_item_id,
+        artName: row.original_name,
+        approved: status === "approved",
+        reason: notes ?? null,
+      }),
+    );
+  }
+  return row;
 }
 
 /**

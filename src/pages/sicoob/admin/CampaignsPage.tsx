@@ -31,9 +31,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Plus, Pencil, Trash2, Megaphone, Link2, Unlink } from 'lucide-react';
+import { Plus, Pencil, Trash2, Megaphone, Link2, Unlink, PackageCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { askConfirm } from '@/stores/useConfirmDialogStore';
+import { CampaignClosingCard } from '@/components/sicoob/campaigns/CampaignClosingCard';
 import { useAuth } from '@/contexts/AuthContext';
 import {
   campaignService,
@@ -42,7 +43,12 @@ import {
   type SicoobCampaign,
 } from '@/services/sicoob/campaignService';
 import { costCenterService, type CostCenter } from '@/services/sicoob/costCenterService';
-import { calcularViabilidadeCampanha, rotuloViabilidade } from '@/lib/sicoob/campaignTimeline';
+import {
+  calcularCronogramaDaCampanha,
+  calcularViabilidadeCampanha,
+  rotuloMarco,
+  rotuloViabilidade,
+} from '@/lib/sicoob/campaignTimeline';
 
 const getErrorMessage = (error: unknown) =>
   error instanceof Error ? error.message : 'Erro desconhecido';
@@ -179,6 +185,60 @@ function ViabilidadeBadge({ campaign }: { campaign: SicoobCampaign }) {
   );
 }
 
+/** Duracao que a campanha ainda tem. Enquanto nao ha cronograma por etapa
+ *  cadastrado, a janela total informada e dividida pelos marcos na proporcao
+ *  de um cronograma tipico -- assim o painel mostra marcos coerentes sem
+ *  inventar numeros que o negocio nao definiu. */
+function distribuirPrazoTotal(prazoTotal: number) {
+  const total = Math.max(prazoTotal, 1);
+  return {
+    arte: Math.max(1, Math.round(total * 0.25)),
+    autorizacao: Math.max(1, Math.round(total * 0.1)),
+    producao: Math.max(1, Math.round(total * 0.5)),
+    transporte: Math.max(1, Math.round(total * 0.15)),
+  };
+}
+
+function CronogramaDaCampanhaPainel({
+  dataLimite,
+  prazoTotal,
+}: {
+  dataLimite: string;
+  prazoTotal: string;
+}) {
+  const dias = Number(prazoTotal);
+  if (!dataLimite || !Number.isFinite(dias) || dias <= 0) return null;
+
+  const cronograma = calcularCronogramaDaCampanha(dataLimite, distribuirPrazoTotal(dias));
+  if (cronograma.marcos.length === 0) return null;
+
+  return (
+    <div className="space-y-2 rounded-md border p-3">
+      <p className="text-sm font-medium">Cronograma sugerido (de tras para frente)</p>
+      <ul className="space-y-1 text-sm">
+        {cronograma.marcos.map((m) => (
+          <li
+            key={m.marco}
+            className={m.atrasado ? 'text-destructive' : 'text-muted-foreground'}
+          >
+            {rotuloMarco(m.marco)}: {m.inicio} a {m.fim}
+            {m.atrasado ? ' — ja passou do inicio previsto' : ''}
+          </li>
+        ))}
+      </ul>
+      {cronograma.proximaAcao ? (
+        <p className="text-sm">
+          Proxima acao: {rotuloMarco(cronograma.proximaAcao)}.
+        </p>
+      ) : (
+        <p className="text-sm text-destructive">
+          Nenhuma etapa cabe na janela ate a data limite de recebimento.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function CooperativaField({
   visivel,
   value,
@@ -273,6 +333,7 @@ function CampaignsTable({
   onEdit,
   onRemove,
   onManageQuotes,
+  onOpenClosing,
 }: {
   campaigns: SicoobCampaign[] | undefined;
   isLoading: boolean;
@@ -281,6 +342,7 @@ function CampaignsTable({
   onEdit: (row: SicoobCampaign) => void;
   onRemove: (row: SicoobCampaign) => void;
   onManageQuotes: (row: SicoobCampaign) => void;
+  onOpenClosing: (row: SicoobCampaign) => void;
 }) {
   if (isLoading) {
     return <p className="text-sm text-muted-foreground">Carregando…</p>;
@@ -332,6 +394,14 @@ function CampaignsTable({
               <ViabilidadeBadge campaign={row} />
             </TableCell>
             <TableCell className="sticky right-0 bg-card px-2 text-right">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => onOpenClosing(row)}
+                aria-label={`Ver fechamento da campanha ${row.nome}`}
+              >
+                <PackageCheck className="h-4 w-4" />
+              </Button>
               <Button variant="ghost" size="icon" onClick={() => onEdit(row)} aria-label="Editar campanha">
                 <Pencil className="h-4 w-4" />
               </Button>
@@ -698,6 +768,10 @@ function CampaignFormDialog({  isOpen,
             onChange={(v) => setForm((f) => ({ ...f, costCenterId: v }))}
             options={costCenters ?? []}
           />
+          <CronogramaDaCampanhaPainel
+            dataLimite={form.dataLimiteRecebimento}
+            prazoTotal={form.prazoPreparoDias}
+          />
           <StatusField value={form.status} onChange={(v) => setForm((f) => ({ ...f, status: v }))} />
         </div>
         <DialogFooter>
@@ -720,6 +794,7 @@ export default function CampaignsPage() {
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState<CampaignFormState>(ESTADO_INICIAL);
   const [campanhaOrcamentos, setCampanhaOrcamentos] = useState<SicoobCampaign | null>(null);
+  const [campanhaFechamento, setCampanhaFechamento] = useState<SicoobCampaign | null>(null);
 
   const { data: cooperatives } = useQuery({
     queryKey: ['cooperativas_options', cooperativaDoPerfil],
@@ -828,7 +903,8 @@ export default function CampaignsPage() {
             <CardTitle className="text-base">Cadastro</CardTitle>
             <CardDescription>
               O prazo de preparo (arte + producao + transporte) e informado por voce; o sistema
-              so avisa se a janela ate a data limite de recebimento ainda comporta esse prazo.
+              avisa se a janela ate a data limite comporta esse prazo e mostra o cronograma
+              sugerido de tras para frente, etapa por etapa.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -840,9 +916,25 @@ export default function CampaignsPage() {
               onEdit={openEdit}
               onRemove={(row) => void handleRemove(row)}
               onManageQuotes={setCampanhaOrcamentos}
+              onOpenClosing={setCampanhaFechamento}
             />
           </CardContent>
         </Card>
+
+        {campanhaFechamento && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold">{campanhaFechamento.nome}</h2>
+              <Button variant="ghost" size="sm" onClick={() => setCampanhaFechamento(null)}>
+                Fechar extrato
+              </Button>
+            </div>
+            <CampaignClosingCard
+              campaignId={campanhaFechamento.id}
+              campaignName={campanhaFechamento.nome}
+            />
+          </div>
+        )}
       </div>
 
       <CampaignQuotesDialog

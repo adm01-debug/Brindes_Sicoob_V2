@@ -16,13 +16,22 @@ import { Badge } from "@/components/ui/badge";
 import { Laptop, LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { useReauthentication } from "@/hooks/useReauthentication";
+import { ReauthDialog } from "./ReauthDialog";
 
 type Escopo = "others" | "global";
 
 export function ActiveSessionsCard() {
   const [saindo, setSaindo] = useState<Escopo | null>(null);
+  const { user } = useAuth();
+  const reauth = useReauthentication();
 
   const sair = async (escopo: Escopo) => {
+    // DOC-14: quem tiver a sessao aberta num aparelho alheio nao derruba as
+    // outras sessoes sem provar a senha.
+    const confirma = await reauth.pedir(user?.email ?? "");
+    if (!confirma) return;
     setSaindo(escopo);
     const { error } = await supabase.auth.signOut({ scope: escopo });
     setSaindo(null);
@@ -75,6 +84,11 @@ export function ActiveSessionsCard() {
           </Button>
         </div>
       </CardContent>
+      <ReauthDialog
+        {...reauth.dialogo}
+        titulo="Confirme sua senha para encerrar sessoes"
+        descricao="Encerrar sessoes derruba o acesso de outros aparelhos. Digite a senha para continuar."
+      />
     </Card>
   );
 }

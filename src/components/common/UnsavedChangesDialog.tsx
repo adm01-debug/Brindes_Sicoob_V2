@@ -14,6 +14,8 @@ interface UnsavedChangesDialogProps {
   onConfirm: () => void;
   onCancel: () => void;
   message?: string;
+  /** Titulo do dialogo quando a acao nao e bem uma saida (ex.: trocar de unidade). */
+  title?: string;
   /** O verbo do botão diz o que a saída faz com o trabalho: grava ou descarta. */
   confirmLabel?: string;
 }
@@ -23,13 +25,14 @@ export function UnsavedChangesDialog({
   onConfirm,
   onCancel,
   message = "Você tem alterações não salvas. Deseja realmente sair?",
+  title = "Alterações não salvas",
   confirmLabel = "Sair sem salvar",
 }: UnsavedChangesDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={(isOpen) => !isOpen && onCancel()}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Alterações não salvas</AlertDialogTitle>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{message}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

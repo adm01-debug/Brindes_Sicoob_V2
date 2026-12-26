@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import {
   INCIDENT_REOPEN_WINDOW_DAYS,
+  incidentDeadlineState,
+  incidentHoursLate,
+  incidentSuggestedDeadline,
   INCIDENT_STATUSES,
   allowedIncidentTransitions,
   canReopenIncident,
@@ -72,5 +75,39 @@ describe('ocorrências de pedido (PLB-27)', () => {
     expect(incidentSolutionLabel(null)).toBe('—');
     const statuses: IncidentStatus[] = ['aberta', 'resolvida'];
     expect(statuses.map((status) => allowedIncidentTransitions(status).length)).toEqual([2, 1]);
+  });
+});
+describe('PLA-T085 — prazo e responsável', () => {
+  it('sugere prazo por categoria', () => {
+    const agora = new Date('2026-12-31T12:00:00Z');
+    expect(incidentSuggestedDeadline('atraso', agora).getTime()).toBeGreaterThan(agora.getTime());
+    expect(
+      incidentSuggestedDeadline('avaria', agora).getTime() >
+        incidentSuggestedDeadline('atraso', agora).getTime(),
+    ).toBe(true);
+  });
+
+  it('classifica o estado do prazo', () => {
+    const agora = new Date('2026-12-31T12:00:00Z');
+    expect(incidentDeadlineState({ status: 'aberta', prazoEm: null })).toBe('sem_prazo');
+    expect(
+      incidentDeadlineState({ status: 'resolvida', prazoEm: '2026-01-01T00:00:00Z' }),
+    ).toBe('encerrada');
+    expect(
+      incidentDeadlineState({ status: 'aberta', prazoEm: '2026-12-30T12:00:00Z' }, agora),
+    ).toBe('atrasada');
+    expect(
+      incidentDeadlineState({ status: 'aberta', prazoEm: '2026-12-31T20:00:00Z' }, agora),
+    ).toBe('vence_hoje');
+    expect(
+      incidentDeadlineState({ status: 'aberta', prazoEm: '2027-01-10T12:00:00Z' }, agora),
+    ).toBe('no_prazo');
+  });
+
+  it('conta horas de atraso só depois de vencer', () => {
+    const agora = new Date('2026-12-31T12:00:00Z');
+    expect(incidentHoursLate(null, agora)).toBe(0);
+    expect(incidentHoursLate('2027-01-01T12:00:00Z', agora)).toBe(0);
+    expect(incidentHoursLate('2026-12-31T02:00:00Z', agora)).toBe(10);
   });
 });

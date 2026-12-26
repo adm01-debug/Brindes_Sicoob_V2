@@ -73,6 +73,16 @@ jobs:
             echo "SKIP=1" >> "$GITHUB_ENV"
           fi
 
+      - name: Dicionario de dados em dia com o baseline (DB-04)
+        # Offline e independente de credencial: compara o documento gerado com o
+        # baseline versionado. Roda mesmo quando o check de producao e pulado.
+        run: node scripts/docs/gerar-dicionario-de-dados.mjs --check
+
+      - name: Manifesto de ambientes confere com o checkout (PLA-T039)
+        # Offline: compara docs/execucao/manifesto-ambientes.json com o HEAD. O
+        # manifesto tinha ficado 15 dias defasado porque nada rodava o --conferir.
+        run: node scripts/release/gerar-manifesto-ambientes.mjs --conferir
+
       - name: Comparar producao contra o baseline versionado
         if: env.SKIP != '1'
         env:
@@ -86,3 +96,13 @@ jobs:
           echo "::error::O check de deriva nao concluiu — veja se foi deriva de schema ou rede no passo anterior."
           echo "Deriva de schema: regenere com SUPABASE_DB_URL=... node scripts/db/dump-schema-baseline.mjs, revise o diff (migration aplicada sem reextrair o baseline?) e commite."
           echo "Falha de rede: o host db.<ref>.supabase.co so tem IPv6; o script tenta o pooler aws-1-<ref:4>.pooler.supabase.com com sslmode=require. Se o prefixo real do projeto nao for aws-1-, configure SUPABASE_POOLER_PREFIX (host mostrado no dashboard da Supabase, sem .pooler.supabase.com)."
+
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - drift-check
+    if: failure() || cancelled()
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: schema-baseline-drift
+    secrets: inherit

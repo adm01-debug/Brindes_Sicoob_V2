@@ -7,6 +7,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Package,
+  Tag,
+  Trash2,
   Users,
   Filter,
   Heart,
@@ -42,6 +44,7 @@ import {
   X,
   LayoutGrid,
   Bell,
+  AlertTriangle,
   ClipboardCheck,
   Building,
   Globe,
@@ -56,6 +59,8 @@ import {
   Store,
   Network,
   Cloud,
+  ArrowRightLeft,
+  UserRoundCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -130,6 +135,12 @@ export const navGroups: NavGroup[] = [
         label: 'Alertas e avisos',
         href: '/gestor/alertas',
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
+      },
+      {
+        icon: AlertTriangle,
+        label: 'Ocorrências em atraso',
+        href: '/gestor/ocorrencias',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras'],
       },
       {
         icon: Palette,
@@ -326,12 +337,15 @@ export const navGroups: NavGroup[] = [
           { icon: Truck, label: 'Fornecedores', href: '/admin/cadastros?tab=suppliers' },
           { icon: Palette, label: 'Gravação', href: '/admin/cadastros?tab=personalizacao' },
           { icon: Network, label: 'Ramos e segmentos', href: '/admin/cadastros?tab=ramos' },
+          { icon: Truck, label: 'Regras de frete', href: '/admin/frete' },
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
           {
             icon: ClipboardCheck,
             label: 'Qualidade do catálogo',
             href: '/admin/qualidade-catalogo',
           },
+          { icon: Activity, label: 'Dívida técnica', href: '/admin/divida-tecnica' },
+          { icon: Trash2, label: 'Lixeira', href: '/admin/lixeira' },
           { icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
           { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
@@ -348,6 +362,8 @@ export const navGroups: NavGroup[] = [
           { icon: Building, label: 'Postos de Atendimento', href: '/admin/pas' },
           { icon: GitCompare, label: 'Estrutura legada', href: '/admin/estrutura-legada' },
           { icon: Users, label: 'Parceiros', href: '/admin/cooperativas' },
+          { icon: SlidersHorizontal, label: 'Parâmetros operacionais', href: '/admin/parametros-cooperativa' },
+          { icon: Tag, label: 'Catálogo por cooperativa', href: '/admin/catalogo-cooperativa' },
         ],
       },
       {
@@ -372,7 +388,11 @@ export const navGroups: NavGroup[] = [
         label: 'Financeiro',
         href: '',
         adminOnly: true,
-        children: [{ icon: Wallet, label: 'Verbas', href: '/admin/verbas' }],
+        children: [
+          { icon: Wallet, label: 'Verbas', href: '/admin/verbas' },
+          { icon: ArrowRightLeft, label: 'Remanejamento de verba', href: '/admin/remanejamento-verba' },
+          { icon: UserRoundCheck, label: 'Carteira do vendedor', href: '/admin/carteira-vendedor' },
+        ],
       },
       { icon: Activity, label: 'Telemetria', href: '/admin/telemetria', devOnly: true },
       { icon: ShieldCheck, label: 'Segurança', href: '/admin/seguranca', devOnly: true },

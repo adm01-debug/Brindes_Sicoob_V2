@@ -34,7 +34,7 @@ implementar os predicados que faltam nos dois pipelines, de preferência unifica
 
 ## Estado final
 
-- NAO INICIADO
+- PRONTO — ver a Remedicao de 17/12: os filtros aplicados ao resultado, com teste de contrato.
 
 ## Remedição 2026-12-17 (verificação própria)
 

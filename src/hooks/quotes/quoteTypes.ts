@@ -84,6 +84,14 @@ export interface Quote {
   shipping_cost?: number;
   /** PLB-13/SIC-031: campanha institucional a que o orçamento pertence (opcional). */
   campaign_id?: string | null;
+  /**
+   * SIC-090: resultado da conferência física do kit gravada no servidor.
+   * `revisao_tecnica` = falta dimensão/peso no catálogo e alguém precisa
+   * conferir a caixa antes de separar. Nulo = orçamento sem kit.
+   */
+  kit_conferencia_fisica?: 'completo' | 'revisao_tecnica' | null;
+  kit_conferencia_motivo?: string | null;
+  kit_ocupacao_percent?: number | null;
   taxes_included?: string[];
   taxes_pending?: string[];
   tax_note?: string | null;

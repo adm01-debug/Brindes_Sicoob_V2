@@ -88,5 +88,14 @@ popular e agendar a atualização das MVs e, sem dado real, não exibir selos de
 
 ## Estado final
 
-- PARCIAL — a coluna errada foi corrigida e travada por catraca; a origem do dado (venda real via MV)
-  continua não implementada.
+- RESOLVIDO em 26/12/2026. A origem agora é venda real, não curadoria nem número inventado.
+- Migration `supabase/migrations/20261226120000_fe030_vendas_reais_por_produto.sql` cria a view
+  materializada `mv_vendas_por_produto` (só pedidos em `delivered`/`completed`, janela de 180 dias),
+  a função `produto_e_mais_vendido(uuid)` (piso de 10 unidades) e o refresh diário às 03:47 via pg_cron.
+- A ficha do produto (`ProductDetailHeroSections.tsx`, `TrustActions`) soma a venda real à marcação
+  de curadoria: curadoria promove, venda real qualifica — nenhuma das duas origens foi perdida.
+- Prova: `scripts/qa/simular-vendas-reais-sicoob.py` — **12 casos, APROVADO**, rodando em Postgres
+  descartável dentro do `ci.yml` e do `sicoob-ci.yml`. Evidência em
+  `docs/execucao/evidencias/vendas-reais-sicoob.json`.
+- Catraca antiga preservada: o selo continua saindo de `is_bestseller` (nunca de `is_featured`),
+  travado por `tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx` (10/10 verdes).

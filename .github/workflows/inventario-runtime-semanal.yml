@@ -137,3 +137,22 @@ jobs:
               `- liberados: ${liberados.length > 0 ? liberados.join(', ') : 'nenhum'}`,
               ...(recusados.length > 0 ? [`- recusados: ${recusados.join(', ')} — aprovar na aba Actions`] : []),
             ].join('\n')).write();
+
+  # PLC-10: rotina agendada que quebra sem avisar e rotina que nao existe.
+  # Este workflow roda por schedule e nao tinha notificacao nenhuma — a falha
+  # ficava so na aba Actions.
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - renovar
+    if: failure() || cancelled()
+    # O `issues: write` mora no job chamado; aqui a permissao tambem precisa
+    # existir, senao o GITHUB_TOKEN chega sem `issues` e a issue nao abre.
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: inventario-runtime-semanal
+      workflow_nome: inventario-runtime-semanal
+    secrets: inherit

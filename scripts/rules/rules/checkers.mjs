@@ -13,6 +13,14 @@ const CHECKERS = [
   { id: 'aschild-aninhado', script: 'check-aschild-nesting.mjs', severity: 'media', kind: 'falha' },
   { id: 'rota-ref', script: 'check-route-ref-usage.mjs', severity: 'media', kind: 'falha' },
   { id: 'migration-imutavel', script: 'check-migration-immutability.mjs', severity: 'alta', kind: 'falha', staleSensitive: true },
+  { id: 'migration-segura', script: 'check-migration-safety.mjs', severity: 'alta', kind: 'falha' },
+  { id: 'sql-dialect', script: 'check-sql-dialect.mjs', severity: 'alta', kind: 'falha' },
+  { id: 'test-quarantine', script: 'check-test-quarantine.mjs', severity: 'media', kind: 'falha' },
+  { id: 'test-layout', script: 'check-test-layout.mjs', severity: 'media', kind: 'falha' },
+  { id: 'workflow-supply-chain', script: 'check-workflow-supply-chain.mjs', severity: 'alta', kind: 'falha' },
+  { id: 'workflow-alertas', script: 'check-workflow-alertas.mjs', severity: 'media', kind: 'falha' },
+  { id: 'readonly-mode', script: 'check-readonly-mode.mjs', severity: 'alta', kind: 'falha' },
+  { id: 'vercel-deployment-gate', script: 'check-vercel-deployment-gate.mjs', severity: 'alta', kind: 'falha' },
 ];
 
 export default CHECKERS.map((c) => ({

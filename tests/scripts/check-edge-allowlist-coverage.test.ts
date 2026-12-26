@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   CAMINHO_BASELINE,
@@ -86,13 +86,22 @@ describe('comparar — catraca, não relatório', () => {
 });
 
 describe('estado medido do repositório', () => {
+  // medirFuro() varre o repo inteiro e leva ~3s. Chamado dentro de cada `it`,
+  // sob carga da suíte completa passava do testTimeout de 5s e o teste falhava
+  // sem nenhum defeito real. O repositório não muda durante a execução, então
+  // mede-se uma vez só.
+  let medido: Awaited<ReturnType<typeof medirFuro>> = null as never;
+  beforeAll(async () => {
+    medido = await medirFuro();
+  }, 60_000);
+
   it('o baseline versionado bate com o furo de hoje', async () => {
-    const medida = await medirFuro();
+    const medida = medido;
     expect(lerBaseline()).toEqual(medida.furo);
   });
 
   it('não classifica auxiliar de QA como dívida de publicação', async () => {
-    const medida = await medirFuro();
+    const medida = medido;
     // `e2e-cleanup` é chamada só pelo E2E. Publicar em produção seria o erro
     // oposto ao que esta catraca vigia, então ela não pode entrar no furo.
     expect(medida.apenasE2E).toContain('e2e-cleanup');
@@ -103,7 +112,7 @@ describe('estado medido do repositório', () => {
     const { requiredFunctions } = await import(
       '../../scripts/ci/verify-supabase-functions-published.mjs'
     );
-    const medida = await medirFuro();
+    const medida = medido;
     for (const fn of medida.furo) expect(requiredFunctions).not.toContain(fn);
   });
 

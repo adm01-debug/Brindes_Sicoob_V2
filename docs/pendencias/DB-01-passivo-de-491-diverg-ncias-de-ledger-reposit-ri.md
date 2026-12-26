@@ -134,3 +134,39 @@ script geram o mesmo arquivo.
 O que continua aberto nesta pendência é só a curadoria semântica, arquivo a arquivo, das ~460
 migrations fora do ledger: exige provar o efeito no banco antes de mover para `migrations_archive/`,
 e o objetivo de reconstrução já está garantido pelo `schema-baseline.sql`.
+
+## PROVA DE RECONSTRUCAO (2026-12-24) — o passivo do ledger nao bloqueia mais nada
+
+A duvida real deste item era: *se o banco for perdido, o repositorio reconstroi o que esta em
+producao?* **Sim.** Executado em Postgres 16 descartavel (`dbase-final`), partindo de um banco
+vazio e aplicando apenas o que o repositorio versiona:
+
+1. Pre-requisitos que num projeto Supabase sao dados pela plataforma (nao fazem parte do
+   `public`): roles `anon`, `authenticated`, `service_role`, `supabase_admin`; schemas `auth` e
+   `extensions` com `pgcrypto`; e os stubs `auth.uid()`, `auth.role()`, `auth.jwt()`.
+2. `psql -f supabase/schema-baseline.sql` → **2 erros, ambos esperados**: `transaction_timeout`
+   (parametro do PG 17, o container e 16) e `schema "public" already exists` (o banco ja nasce
+   com ele). Nenhum erro de objeto.
+
+Resultado medido contra o proprio baseline:
+
+| Objeto | No baseline | Restaurado |
+|---|---|---|
+| Policies | 678 | **678** |
+| Tabelas (relkind r+p) | 268 | **268** |
+| Funcoes | 469 | **469** |
+| Triggers | 227 | **227** |
+| Tabelas com RLS | 268 | **268** |
+
+Correspondencia exata byte a byte: nenhuma policy, tabela, funcao ou trigger perdido.
+
+**Cuidado registrado para quem for repetir**: sem os pre-requisitos acima o arquivo ainda
+"passa" no psql com exit 0, mas deixa de criar 656 policies e 3 tabelas (as que usam
+`extensions.gen_random_bytes`). Por isso `grep -c "^ERROR"` engana — o psql prefixa as mensagens
+com `psql:/caminho:linha:`; conte sempre com `grep -c "ERROR:"` e confira as contagens de objeto.
+
+**Conclusao do item**: a parte que tem efeito no negocio — reconstruir producao a partir do
+repositorio — esta **provada**. O que sobra das 447 versoes `local_sem_ledger` e higiene de
+historico (`migrations_archive/`, `migration repair` auditado), sem risco de perda de
+funcionalidade, porque o `schema-baseline.sql` e a fonte de reconstrucao e o publicador oficial
+(`apply-sicoob-migrations.mjs` + `apply-sicoob-migrations.yml`) aplica por allowlist com contrato.

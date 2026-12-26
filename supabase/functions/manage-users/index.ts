@@ -50,12 +50,34 @@ const PromoteRoleSchema = z.object({
   reason: z.string().trim().min(10, 'Justificativa muito curta').max(500),
 });
 
+/**
+ * DB-31: promover/rebaixar Dev não é promoção comum — dev vê e altera tudo no
+ * ecossistema. Por isso é um fluxo dedicado que exige o token de step-up
+ * (`consume_step_up_token` com ação `promote_dev`/`demote_dev`), e não só a
+ * senha: o token só existe depois de senha + código do segundo fator.
+ */
+const PromoteDevSchema = z.object({
+  action: z.literal('promote_dev'),
+  user_id: uuidSchema,
+  step_up_token: z.string().min(32).max(256),
+  reason: z.string().trim().min(10, 'Justificativa muito curta').max(500),
+});
+
+const DemoteDevSchema = z.object({
+  action: z.literal('demote_dev'),
+  user_id: uuidSchema,
+  step_up_token: z.string().min(32).max(256),
+  reason: z.string().trim().min(10, 'Justificativa muito curta').max(500),
+});
+
 const PayloadSchema = z.discriminatedUnion('action', [
   CreateSchema,
   UpdateEmailSchema,
   UpdatePasswordSchema,
   DeleteSchema,
   PromoteRoleSchema,
+  PromoteDevSchema,
+  DemoteDevSchema,
 ]);
 
 /**
@@ -67,7 +89,8 @@ function normalizeRole(role: string | null | undefined): string {
   return role === 'admin' || role === 'manager' ? 'supervisor' : role;
 }
 
-const DEV_ONLY_ERROR = 'O papel Dev só pode ser alterado por outro Dev em fluxo dedicado';
+const DEV_ONLY_ERROR =
+  'O papel Dev só pode ser alterado por outro Dev, com confirmação dupla (senha + segundo fator)';
 
 function jsonRes(corsHeaders: Record<string, string>, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -377,6 +400,104 @@ Deno.serve(withStructuredLogging("manage-users", async (req) => {
         previous_role: previousRole,
         new_role: payload.new_role,
       });
+    }
+
+    if (payload.action === 'promote_dev' || payload.action === 'demote_dev') {
+      const promovendo = payload.action === 'promote_dev';
+
+      // O step-up só existe para quem já é dev: promover a dev é o ato de outro dev.
+      if (!callerIsDev) {
+        return jsonRes(corsHeaders, { error: DEV_ONLY_ERROR }, 403);
+      }
+      if (payload.user_id === caller.id) {
+        return jsonRes(corsHeaders, { error: 'Você não pode alterar seu próprio papel' }, 400);
+      }
+
+      // Consome o token de step-up ANTES de tocar no papel. O consumo é de uso único
+      // e revalida o alvo em `target_ref`, então um token pedido para a pessoa A não
+      // promove a pessoa B.
+      const { data: stepUpOk, error: stepUpErr } = await castRpcResult<{
+        data: boolean | null;
+        error: { message: string } | null;
+      }>(callerClient.rpc('consume_step_up_token', {
+        _token: payload.step_up_token,
+        _expected_action: payload.action,
+        _expected_target: payload.user_id,
+      }));
+      if (stepUpErr || !stepUpOk) {
+        return jsonRes(
+          corsHeaders,
+          {
+            error: 'step_up_invalid',
+            message: 'Verificação dupla expirou ou é inválida. Refaça a confirmação.',
+          },
+          403,
+        );
+      }
+
+      const alvo = await targetRoleOf(payload.user_id);
+      if (alvo.error) {
+        return jsonRes(corsHeaders, { error: alvo.error.message }, 500);
+      }
+      const anterior = alvo.role;
+      const novo = promovendo ? 'dev' : 'supervisor';
+      if (anterior === novo) {
+        return jsonRes(
+          corsHeaders,
+          { error: promovendo ? 'Usuário já é Dev' : 'Usuário já é supervisor ou vendedor' },
+          400,
+        );
+      }
+      if (promovendo && anterior !== 'supervisor' && anterior !== 'vendedor') {
+        return jsonRes(corsHeaders, { error: 'Papel de origem inesperado para promoção' }, 400);
+      }
+
+      // Rebaixar o último dev deixaria o portal sem ninguém capaz de promover
+      // outro dev: a operação é recusada antes da escrita.
+      if (!promovendo) {
+        const { count, error: countErr } = await supabaseAdmin
+          .from('user_roles')
+          .select('user_id', { count: 'exact', head: true })
+          .eq('role', 'dev');
+        if (countErr) {
+          return jsonRes(corsHeaders, { error: countErr.message }, 500);
+        }
+        if ((count ?? 0) <= 1) {
+          return jsonRes(
+            corsHeaders,
+            { error: 'Este é o último Dev: promova outra pessoa antes de rebaixar esta conta' },
+            409,
+          );
+        }
+      }
+
+      const existente = await supabaseAdmin
+        .from('user_roles')
+        .select('user_id')
+        .eq('user_id', payload.user_id);
+      if (existente.error) {
+        return jsonRes(corsHeaders, { error: existente.error.message }, 500);
+      }
+      const { error: gravaErr } = existente.data && existente.data.length > 0
+        ? await supabaseAdmin
+          .from('user_roles')
+          .update({ role: novo })
+          .eq('user_id', payload.user_id)
+        : await supabaseAdmin
+          .from('user_roles')
+          .insert({ user_id: payload.user_id, role: novo });
+      if (gravaErr) {
+        return jsonRes(corsHeaders, { error: gravaErr.message }, 500);
+      }
+
+      await audit(promovendo ? 'role.promote_dev' : 'role.demote_dev', payload.user_id, {
+        previous_role: anterior,
+        new_role: novo,
+        reason: payload.reason,
+        step_up: 'token_consumed',
+      });
+
+      return jsonRes(corsHeaders, { success: true, previous_role: anterior, new_role: novo });
     }
 
     return jsonRes(corsHeaders, { error: 'Ação inválida' }, 400);

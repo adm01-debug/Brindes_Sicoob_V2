@@ -126,6 +126,56 @@ jobs:
           node scripts/check-migration-immutability.mjs
           node scripts/db/apply-sicoob-migrations.mjs --verify-files
 
+      - name: Auditar o conteudo das migrations novas (QA-41)
+        # Imutabilidade diz que a antiga nao muda; este diz que a NOVA nao e perigosa:
+        # DROP sem ADR, CREATE INDEX travando tabela cheia, SECURITY DEFINER sem
+        # search_path, ALTER COLUMN TYPE sem USING.
+        run: node scripts/check-migration-safety.mjs
+
+      - name: Auditar o dialeto do SQL das migrations novas (PLC-22)
+        # Valida a SINTAXE antes de rodar em producao: dollar-quote desbalanceado,
+        # comentario de bloco aberto, parentese, aspa e comando MySQL/Oracle/SQL-Server
+        # dentro de um arquivo Postgres. Audita so as migrations novas desta PR.
+        run: node scripts/check-sql-dialect.mjs
+
+      - name: Vigiar a quarentena de testes instáveis (PLC-17)
+        # Teste flaky desligado com `it.skip` nao pode ficar desligado para sempre.
+        # Este gate exige marcador com dono e prazo, linha em tests/QUARENTENA.md e
+        # falha quando o prazo vence.
+        run: node scripts/check-test-quarantine.mjs
+
+      - name: Um diretório só para teste (PLC-16)
+        # `src/tests/` e `src/**/__tests__/` conviviam com `tests/` e o Vitest
+        # coletava os três — nada quebrava, então teste novo entrava em qualquer
+        # lugar e suíte esquecida em `src/` não aparecia em lugar nenhum.
+        run: node scripts/check-test-layout.mjs
+
+      - name: Rotina agendada que falha em silêncio (PLC-10)
+        # `notificar-falha.yml` (QA-43) só avisa quem o chama. Dos 25 workflows,
+        # 5 rodavam por schedule sem chamar nada: falha semanal ficava invisível.
+        run: node scripts/check-workflow-alertas.mjs
+
+      - name: Modo leitura nao pode ser decorativo (DOC-35)
+        # A flag de modo leitura precisa ter um leitor real (senao desligar no
+        # painel nao muda nada, ADM-19 de novo) e public/maintenance.json nao
+        # pode estar commitado: ele trava escrita de todos em producao.
+        run: node scripts/check-readonly-mode.mjs
+
+      - name: Escrita no banco tem caminho unico (PLC-28)
+        # Atalho de schema (`db push`, psql -c DDL, .sql solto) muda producao
+        # fora do controle de versao. Fixtures de QA sao reconhecidas e liberadas.
+        run: node scripts/check-single-write-path.mjs
+
+      - name: Guarda de cadeia de suprimentos dos workflows (QA-35)
+        # Action presa a tag movel, workflow sem permissions, write-all,
+        # pull_request_target e checkout que deixa o token do job com segredo no disco.
+        run: node scripts/check-workflow-supply-chain.mjs
+
+      - name: Gate do Vercel desligado para branches de agente (QA-40)
+        # Remover uma linha de git.deploymentEnabled nao quebra build nenhum,
+        # entao nenhum teste reclamava quando a lista encolhia.
+        run: node scripts/check-vercel-deployment-gate.mjs
+
       - name: Bloquear referências de runtime sem objeto correspondente no banco
         run: node scripts/db/check-runtime-refs.mjs
 
@@ -144,6 +194,16 @@ jobs:
           npm run check:search-imports
           npm run check:sicoob-colors
           npm run check:wcag-colors
+          # QA-49 (2a leva, 2026-12-23): os cinco abaixo tambem existiam no
+          # package.json sem nenhuma referencia de workflow. Medidos com exit 0
+          # contra a arvore desta data antes de entrar; check:client-logging
+          # reprovava QAPage.tsx e a tela foi corrigida junto.
+          npm run check:edge-request-id
+          npm run check:route-error-element
+          npm run check:aschild-nesting
+          npm run check:route-ref-usage
+          npm run check:client-logging
+          npm run check:docs-consistency
 
       - name: Verificar dependências e autorização das Edge Functions
         run: |
@@ -169,6 +229,23 @@ jobs:
         # a cobertura do resto do `src/` regrida em silêncio: o piso atual vive
         # em scripts/coverage-baseline.json e só pode subir.
         run: node scripts/coverage-ratchet.mjs
+
+      - name: Gerar o snapshot do painel de saúde da CI (FE-191)
+        # O painel /admin/saude-testes lê ci-health.json. Antes o arquivo só era
+        # regenerado à mão, então o painel exibia cobertura de uma execução
+        # antiga como se fosse a atual. Aqui ele é regerado a cada run, com o
+        # coverage-summary.json produzido pelo passo anterior.
+        run: |
+          node scripts/ci-health-snapshot.mjs
+          node scripts/ci-health-snapshot.mjs --check
+
+      - name: Publicar o snapshot do painel de saúde da CI
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-health-${{ github.run_id }}
+          path: ci-health.json
+          retention-days: 14
+          if-no-files-found: error
 
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
@@ -202,6 +279,18 @@ jobs:
       - name: Simular autoridade e isolamento das verbas Sicoob
         run: python3 scripts/qa/simular-autoridade-verbas-sicoob.py
 
+      - name: Simular vendas reais que alimentam o selo mais vendido
+        run: python3 scripts/qa/simular-vendas-reais-sicoob.py
+
+      - name: Simular conversao idempotente de orcamento em pedido
+        run: python3 scripts/qa/simular-conversao-idempotente-sicoob.py
+
+      - name: Simular delegacao expirada na fila de aprovacao
+        run: python3 scripts/qa/simular-delegacao-expirada-sicoob.py
+
+      - name: Simular versionamento e itens removidos de kit
+        run: python3 scripts/qa/simular-versionamento-kits.py
+
       - name: Simular cotas de IA por papel e isolamento do ator
         run: python3 scripts/qa/simular-cotas-ia.py
 
@@ -217,6 +306,15 @@ jobs:
       - name: Simular ACL padrão, sobrecargas e herança de papéis
         run: python3 scripts/qa/simular-acl-efetiva.py
 
+      - name: Simular catálogo de eventos e conserto das notificações internas
+        run: python3 scripts/qa/simular-catalogo-eventos-notificacao.py
+
+      - name: Simular agenda do health-check de conexões
+        run: python3 scripts/qa/simular-agenda-health-check.py
+
+      - name: Simular frete gravado na criação atômica do kit
+        run: python3 scripts/qa/simular-frete-na-criacao-do-kit.py
+
       - name: Simular teto de alçada superior na aprovação Sicoob
         run: python3 scripts/qa/simular-alcada-superior-sicoob.py
 
@@ -225,6 +323,17 @@ jobs:
 
       - name: Verificar inventário de segredos das Edge Functions
         run: node scripts/check-secrets-inventory.mjs
+
+      # DB-25: uma assinatura postgres_changes em tabela fora de supabase_realtime
+      # fica muda em silencio — a tela abre, carrega, e nunca atualiza sozinha.
+      - name: Verificar cobertura Realtime (assinaturas x tabelas publicadas)
+        run: node scripts/qa/check-realtime-coverage.mjs
+
+      # EDG-50: a tela de chaves anuncia quais tools cada escopo libera. Sem este
+      # guarda, um escopo pode prometer ferramenta inexistente (ou uma tool nova
+      # ficar visivel so para chave FULL) sem ninguem perceber.
+      - name: Verificar escopos MCP x ferramentas registradas
+        run: node scripts/qa/check-mcp-scopes-coverage.mjs
 
       - name: Simular aprovação pública, RLS e respostas concorrentes
         run: python3 scripts/qa/simular-aprovacao-publica.py
@@ -264,6 +373,9 @@ jobs:
 
       - name: Simular agendamento do worker de relatórios
         run: python3 scripts/qa/simular-relatorios-agendados-cron.py
+
+      - name: Simular projeção pública da aprovação de orçamento (EDG-29)
+        run: python3 scripts/qa/simular-projecao-aprovacao-publica.py
 
       - name: Simular prazo (SLA) dos pedidos Sicoob
         run: python3 scripts/qa/simular-sla-pedido-sicoob.py
@@ -308,3 +420,16 @@ jobs:
           path: coverage/console-snapshot.json
           retention-days: 14
           if-no-files-found: warn
+
+  # QA-43: falha nao fica so no painel. Em PR o autor ve o vermelho na hora;
+  # este job cobre o push na main e as runs que ninguem estava olhando.
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - escopo
+      - qualidade
+    if: failure() || cancelled()
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: qualidade-continua
+    secrets: inherit

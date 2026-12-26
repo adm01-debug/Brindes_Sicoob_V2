@@ -86,7 +86,7 @@ function getProposalClientName(quote: Quote) {
 function buildProposalData(
   quote: Quote,
   clientCnpj: string | undefined,
-  seller: { name: string; email?: string },
+  seller: { name: string; email?: string; signatureUrl?: string },
 ): ProposalTemplateData {
   const totals = quoteTotalsFromDatabase(quote);
   return {
@@ -243,6 +243,9 @@ function useProposalData(quote: Quote | null, clientCnpj: string | undefined) {
     return buildProposalData(quote, clientCnpj, {
       name: profile?.full_name || user?.email || 'Vendedor',
       email: user?.email || undefined,
+      // DB-11: sem assinatura cadastrada o PDF segue com a versao em fonte
+      // manuscrita, que e o fallback do rodape.
+      signatureUrl: profile?.signature_url || undefined,
     });
   }, [quote, user, profile, clientCnpj]);
 }

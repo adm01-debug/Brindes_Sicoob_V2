@@ -1,17 +1,16 @@
 name: Prova de restauração (PLC-27)
 
 # PLC-27/QA-65: prova de que o backup logico restaura com as mesmas contagens.
-# Roda a mao e nunca escreve no banco de origem: o dump e restaurado num Postgres
-# descartavel do proprio runner, comparando as linhas de `public`.
+# Roda no ensaio semestral (1o de janeiro e de julho) e sob demanda. Nunca escreve
+# no banco de origem: o dump e restaurado num Postgres descartavel do proprio
+# runner, comparando as linhas de `public`.
 on:
+  # QA-65: ensaio semestral. Restore que so roda quando alguem lembra nao e
+  # plano de recuperacao - e o dia do desastre e justamente o dia em que
+  # ninguem lembrou de ensaiar. 1o dia de janeiro e de julho, 04:00 UTC.
+  schedule:
+    - cron: '0 4 1 1,7 *'
   workflow_dispatch:
-    inputs:
-      tamanho_runners:
-        description: 'Tamanho do runner (o dump da producao nao cabe em disco pequeno)'
-        required: false
-        type: choice
-        options: [large]
-        default: large
 
 permissions:
   contents: read
@@ -30,6 +29,8 @@ jobs:
     steps:
       - name: Baixar fonte versionada da main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Configurar Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -39,7 +40,46 @@ jobs:
       - name: Conferir espaço em disco antes do dump
         run: df -h /
 
+      # O host direto do Supabase publica somente AAAA: sem rota IPv6 no runner
+      # o psql morre em "Network unreachable" e a prova falha por infraestrutura,
+      # nao por backup ruim. GitHub-hosted runners tem IPv6; um runner self-hosted
+      # ou rede sem IPv6 precisa disto visivel no log.
+      - name: Conferir rota IPv6 ate o banco
+        run: |
+          set -euo pipefail
+          host="$(node -e 'console.log(new URL(process.env.SUPABASE_DB_URL).hostname)' 2>/dev/null || true)"
+          if [ -z "$host" ]; then echo "SUPABASE_DB_URL ausente ou invalido"; exit 1; fi
+          echo "host=$host"
+          if getent ahostsv4 "$host" >/dev/null 2>&1; then
+            echo "host tem registro A (IPv4): prova usa IPv4"
+          elif getent ahostsv6 "$host" >/dev/null 2>&1; then
+            echo "host so tem AAAA (IPv6-only): a rota IPv6 deste runner e obrigatoria"
+            if ! ip -6 route get "$(getent ahostsv6 "$host" | awk 'NR==1{print $1}')" >/dev/null 2>&1; then
+              echo "::error::sem rota IPv6 para $host — prova de restore nao pode rodar neste runner"
+              exit 1
+            fi
+          else
+            echo "::error::DNS nao resolve $host"
+            exit 1
+          fi
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+
       - name: Dump com hash e restore em Postgres descartavel
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: node scripts/db/test-restore.mjs
+
+  # Ensaio agendado que falha em silencio nao e ensaio. Reaproveita o emissor
+  # de issues do QA-43 (agrupa por workflow + motivo, para nao inundar).
+  notificar-falha:
+    if: failure() || cancelled()
+    needs: [restore]
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      workflow_nome: Prova de restauração (PLC-27)
+      motivo: dump-ou-restore-divergente
+    secrets: inherit

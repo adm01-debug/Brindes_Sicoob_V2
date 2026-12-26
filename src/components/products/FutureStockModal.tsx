@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import { useProductVariantsWithStock, processStockEntries, calculateColorSummary } from "@/hooks/useVariantSupplierSources";
 import { sortColorSummary } from "@/utils/colorSorting";
+import { FutureStockInterno } from "@/components/products/FutureStockInterno";
 
 type SortOrder = "nearest" | "farthest" | "quantity-desc" | "quantity-asc";
 type DateFilter = "all" | "7days" | "30days" | "90days" | "past";
@@ -173,6 +174,7 @@ function ModalBody({ state }: { state: FutureStockState }) {
 export function FutureStockModal({ open, onOpenChange, productId, productName, productSku }: FutureStockModalProps) {
   const state = useFutureStockState(productId);
   return <Dialog open={open} onOpenChange={onOpenChange}><DialogContent className="max-w-3xl max-h-[85vh] p-0 gap-0 overflow-hidden"><ModalHeader name={productName} sku={productSku} />
-    <ScrollArea className="flex-1 max-h-[calc(85vh-120px)]"><div className="p-6 space-y-6"><ModalBody state={state} /></div></ScrollArea>
+    <ScrollArea className="flex-1 max-h-[calc(85vh-120px)]"><div className="p-6 space-y-6"><ModalBody state={state} />
+      <FutureStockInterno productId={productId} productName={productName} productSku={productSku} /></div></ScrollArea>
   </DialogContent></Dialog>;
 }

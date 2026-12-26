@@ -52,14 +52,29 @@ export const BASELINE_BY_FILE = {
   //     a exigir erro visível, sem tela branca.
   // 03: o cenário do Bitrix 502 saiu com a edge `bitrix-sync` (PLC-42, 21/12/2026);
   //     sobrou o do bridge de CRM offline, que depende de sessão.
-  // 23/12/2026: `fixme` entrou na regex (antes era invisível ao gate) e os
-  //     cenários de corpo vazio voltaram à contagem — 04 subiu de 1 para 3
-  //     (rollback após dedução de estoque; dupla submissão/idempotência) e 05
-  //     de 3 para 4 (revogação de MCP key refletida sem F5). Nada regrediu: a
-  //     dívida já existia e só agora é contada. Escrever esses corpos é outra PR.
+  // 05 (24/12/2026, QA-13): os três cenários de admin fora do ar foram destravados.
+  //     A UX de degradação já existia (toast do painel de diagnóstico e
+  //     superfície de erro dos painéis de conexão); o que estava errado era o
+  //     caminho — `/admin/diagnostico` e `/admin` não existem como rota. Foram
+  //     apontados para `/admin/seguranca/chaves`, `/admin/conexoes` e
+  //     `/admin/sicoob`, e a asserção passou a usar `errorSurface`, que cobre
+  //     banner, toast e `role="alert"`. Zero skips no arquivo.
+  // 04 (24/12/2026, QA-13): o cenário de dupla submissão deixou de ser `fixme`
+  //     (corpo nunca escrito) e virou teste real — intercepta a RPC e exige uma
+  //     única chamada. Ele precisa de sessão porque a tela de orçamentos e o
+  //     PostgREST só existem autenticados, então entra no orçamento. A guarda
+  //     que ele cobre (`useConversaoUnica` em `QuoteConvertToOrder.tsx`) tem
+  //     teste unitário próprio, `tests/components/quotes/
+  //     QuoteConvertToOrder.doubleclick.test.tsx`, que roda sem backend.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
+  // 04 (24/12/2026, merge da main): QA-13 destravou a dupla submissão, mas o
+  //     corpo de `fixme` do rollback de estoque continua vazio — 3 skips reais
+  //     no arquivo, contados pelo gate, não 2.
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
-  "e2e/flows/p0/05-admin-down.spec.ts": 4,
+  // 05 (24/12/2026, merge da main): QA-13 destravou os três cenários de admin
+  //     fora do ar, mas o `fixme` sem corpo da revogação de MCP key sem F5
+  //     (herdado, citado na justificativa de 23/12) segue visível ao gate.
+  "e2e/flows/p0/05-admin-down.spec.ts": 1,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
 };

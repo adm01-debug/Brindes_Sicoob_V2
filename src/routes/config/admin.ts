@@ -23,6 +23,10 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/AdminUsuariosPage')),
   }),
   defineRoute({
+    path: '/admin/frete',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminFretePage')),
+  }),
+  defineRoute({
     path: '/admin/cadastros',
     component: lazyWithRetry(() => import('@/pages/admin/AdminCadastrosPage')),
   }),
@@ -37,6 +41,14 @@ export const adminRoutes = [
   defineRoute({
     path: '/admin/categories',
     component: lazyWithRetry(() => import('@/pages/admin/AdminCategoriesPage')),
+  }),
+  defineRoute({
+    path: '/admin/lixeira',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminLixeiraPage')),
+  }),
+  defineRoute({
+    path: '/admin/divida-tecnica',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminDividaTecnicaPage')),
   }),
   defineRoute({
     path: '/admin/qualidade-catalogo',
@@ -71,6 +83,14 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/AdminCooperativasPage')),
   }),
   defineRoute({
+    path: '/admin/parametros-cooperativa',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminParametrosCooperativaPage')),
+  }),
+  defineRoute({
+    path: '/admin/catalogo-cooperativa',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminCatalogoCooperativaPage')),
+  }),
+  defineRoute({
     path: '/admin/cms',
     component: lazyWithRetry(() => import('@/pages/admin/AdminCMSPage')),
   }),
@@ -85,6 +105,14 @@ export const adminRoutes = [
   defineRoute({
     path: '/admin/verbas',
     component: lazyWithRetry(() => import('@/pages/admin/AdminVerbasPage')),
+  }),
+  defineRoute({
+    path: '/admin/remanejamento-verba',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminRemanejamentoVerbaPage')),
+  }),
+  defineRoute({
+    path: '/admin/carteira-vendedor',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminCarteiraVendedorPage')),
   }),
   // ADM-11: a tela declara-se admin-only e as policies de
   // `product_price_freshness_overrides` exigem `is_admin` (admin/dev/supervisor).

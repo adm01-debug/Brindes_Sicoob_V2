@@ -1,0 +1,14 @@
+-- PLC-25: dados de referencia do schema public.
+-- Gerado por scripts/db/dump-schema-baseline.mjs. NAO edite a mao.
+--
+-- Tabelas: sicoob_centrais, sicoob_temas, permissions, role_permissions, notification_templates, category_icons.
+-- Restrito de proposito: nenhuma tabela com dado pessoal entra aqui.
+-- Referencia e conferencia, nao migration aplicavel: `--check` compara este
+-- arquivo com a producao e falha se divergir.
+
+-- sicoob_centrais: 0 linha
+-- sicoob_temas: 0 linha
+-- permissions: 0 linha
+-- role_permissions: 0 linha
+-- notification_templates: 0 linha
+-- category_icons: 0 linha

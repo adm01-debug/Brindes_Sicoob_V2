@@ -6,9 +6,15 @@ import {
   type SecuritySource,
 } from '@/hooks/infrastructure/useSecurityLevels';
 
-const bot = (ip: string, blocked: boolean, at = '2026-12-10T00:00:00.000Z') => ({
+const bot = (
+  ip: string,
+  blocked: boolean,
+  at = '2026-12-10T00:00:00.000Z',
+  detection_reason: string = blocked ? 'rate_limit_exceeded' : 'bot_signature',
+) => ({
   ip_address: ip,
   blocked,
+  detection_reason,
   created_at: at,
 });
 const login = (ip: string, success: boolean) => ({
@@ -68,5 +74,27 @@ describe('SLO 4 medido (PLA-T089)', () => {
     expect(r.loginAttempts).toBe(2);
     expect(r.loginFailures).toBe(1);
     expect(r.failureRate).toBe(0.5);
+  });
+
+  it('requisicao legitima (blocked false, motivo ok) nao e deteccao nem incidente', () => {
+    // O log é compartilhado com o rate-limit: toda requisição boa entra como
+    // blocked:false / 'ok'. Antes da correção, 100 reações legítimas + 1 bloqueio
+    // davam unmitigated = 100 e o painel pintava 'atencao' para tráfego normal.
+    const legit = Array.from({ length: 100 }, (_, i) => bot(`172.16.0.${i}`, false, '2026-12-10T00:00:00.000Z', 'ok'));
+    const bloqueio = bot('203.0.113.7', true);
+    const r = buildSecurityLevels([...legit, bloqueio], [], 30);
+    expect(r.detections).toBe(1);
+    expect(r.mitigated).toBe(1);
+    expect(r.unmitigated).toBe(0);
+    expect(r.detectedIps).toBe(1);
+    expect(r.status).toBe('sem_dados');
+  });
+
+  it('deteccao com motivo proprio conta como nao mitigada mesmo com blocked false', () => {
+    const rows = Array.from({ length: 12 }, (_, i) => bot(`192.0.2.${i}`, false, '2026-12-10T00:00:00.000Z', 'suspicious_ua'));
+    const r = buildSecurityLevels(rows, [], 30);
+    expect(r.detections).toBe(12);
+    expect(r.unmitigated).toBe(12);
+    expect(r.status).toBe('atencao');
   });
 });

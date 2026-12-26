@@ -39,6 +39,7 @@ import { useUserManagement } from '@/components/admin/users/useUserManagement';
 import { UserStatsCards } from '@/components/admin/users/UserStatsCards';
 import { UserTable } from '@/components/admin/users/UserTable';
 import { RoleChangeDialog } from '@/components/admin/users/RoleChangeDialog';
+import { DevRoleChangeDialog } from '@/components/admin/users/DevRoleChangeDialog';
 import { EditUserDialog } from '@/components/admin/users/EditUserDialog';
 import { CreateUserDialog } from '@/components/admin/users/CreateUserDialog';
 import { DeleteUserDialog } from '@/components/admin/users/DeleteUserDialog';
@@ -248,6 +249,9 @@ export default function AdminUsuariosPage() {
     updatingUserId,
     fetchUsers,
     handleRoleChange,
+    confirmDevChange,
+    devChange,
+    setDevChange,
     handleCreateUser,
     handleDeleteUser,
     handleSaveEdit,
@@ -414,6 +418,12 @@ export default function AdminUsuariosPage() {
           user={roleDialogUser}
           onClose={() => setRoleDialogUser(null)}
           onConfirm={handleRoleChange}
+        />
+        <DevRoleChangeDialog
+          user={devChange ? users.find((u) => u.user_id === devChange.userId) ?? null : null}
+          flow={devChange?.flow ?? "promote_dev"}
+          onClose={() => setDevChange(null)}
+          onConfirm={confirmDevChange}
         />
         <EditUserDialog
           user={editDialogUser}

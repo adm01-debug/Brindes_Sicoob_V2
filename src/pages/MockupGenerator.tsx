@@ -307,7 +307,8 @@ function ConfigurationPanel({ mg, technique }: { mg: MockupState; technique: Tec
     onProductSelect={(selection) => updateProductSelection(selection, mg)} onTechniqueSelect={technique.handleTechniqueChange}
     onClientSelect={mg.setSelectedClient} onReset={mg.resetForm} activeAreaId={mg.activeAreaId}
     onAreasChange={mg.setPersonalizationAreas} onActiveAreaChange={mg.setActiveAreaId} onLogoUpload={mg.handleAreaLogoUpload}
-    onLogoRemove={mg.logoColorAnalysis.clearAnalysis} productLocations={mg.productLocations} logoColorAnalysis={mg.logoColorAnalysis} />;
+    onLogoRemove={mg.logoColorAnalysis.clearAnalysis} productLocations={mg.productLocations} logoColorAnalysis={mg.logoColorAnalysis}
+    mockupId={mg.lastSavedRecordId} />;
 }
 
 function GeneratorWorkspace({ mg, technique, profile }: { mg: MockupState; technique: TechniqueState; profile: Profile }) {
