@@ -12,19 +12,17 @@ import type {
 import type { ExternalSupplier, ExternalCategory } from './useExternalDatabase';
 import { toLocalProductRow, upsertLocalProducts, type LocalProductNames } from '@/lib/local-products';
 
-function resolveSupplierId(
-  row: BulkImportRow,
-  suppliers: ExternalSupplier[],
-  errors: string[],
-): string | undefined {
-  if (row.supplier_id) return row.supplier_id;
-  const supplier = row.supplier_name
-    ? suppliers.find(item => item.name.toLowerCase() === row.supplier_name?.toLowerCase())
-    : undefined;
+/** A célula pode trazer o id ou o nome; o que não existe no cadastro é recusado. */
+function findByIdOrName<T extends { id: string; name: string }>(items: T[], value: string): T | undefined {
+  const wanted = value.trim().toLowerCase();
+  return items.find(item => item.id.toLowerCase() === wanted || item.name.trim().toLowerCase() === wanted);
+}
+
+function resolveSupplierId(row: BulkImportRow, suppliers: ExternalSupplier[], errors: string[]): string | undefined {
+  const wanted = row.supplier_id || row.supplier_name;
+  const supplier = wanted ? findByIdOrName(suppliers, wanted) : undefined;
   if (supplier) return supplier.id;
-  errors.push(row.supplier_name
-    ? `Fornecedor "${row.supplier_name}" não encontrado`
-    : 'Fornecedor é obrigatório');
+  errors.push(wanted ? `Fornecedor "${wanted}" não encontrado` : 'Fornecedor é obrigatório');
   return undefined;
 }
 
@@ -34,12 +32,10 @@ function resolveCategoryId(
   errors: string[],
   warnings: string[],
 ): string | undefined {
-  if (row.category_id) return row.category_id;
-  const category = row.category_name
-    ? categories.find(item => item.name.toLowerCase() === row.category_name?.toLowerCase())
-    : undefined;
+  const wanted = row.category_id || row.category_name;
+  const category = wanted ? findByIdOrName(categories, wanted) : undefined;
   if (category) return category.id;
-  if (row.category_name) warnings.push(`Categoria "${row.category_name}" não encontrada`);
+  if (wanted) warnings.push(`Categoria "${wanted}" não encontrada`);
   errors.push('Categoria é obrigatória');
   return undefined;
 }
