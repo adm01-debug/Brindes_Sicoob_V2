@@ -97,12 +97,12 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 91 | PLA-T043 | P1 | PARCIAL | Logout, revogação e troca de unidade |
 | 92 | PLA-T044 | P3 | RESOLVIDO | Autosave com estados local/remoto/confirmado/conflito já implementado (QuoteAutoSave.tsx) |
 | 93 | PLA-T048 | P1 | BLOQUEADA_EXTERNA | Homologar provedores, templates e cron |
-| 94 | PLA-T056 | P1 | PARCIAL | Verba na aprovação (servidor e exceção) |
+| 94 | PLA-T056 | P1 | RESOLVIDO | Verba na aprovação (servidor e exceção) |
 | 95 | PLA-T058 | P1 | PARCIAL | Catálogo mestre somente leitura (prova de ACL na origem) |
 | 96 | PLA-T080 | P1 | HOMOLOGADO | Homologar arte e documentos no canônico |
 | 97 | PLA-T087 | P1 | RESOLVIDO | Ciclo financeiro da verba |
 | 98 | PLA-T088 | P1 | PRONTO | Fechamento de competência e conciliação financeira |
-| 99 | PLA-T095 | P1 | PARCIAL | Segurança e privacidade integradas |
+| 99 | PLA-T095 | P1 | RESOLVIDO | Segurança e privacidade integradas |
 | 100 | PLA-T096 | P1 | PARCIAL | Regressão e compra sintética integral |
 | 101 | PLA-T097 | P1 | PARCIAL | Reconciliar e publicar candidato de release |
 | 102 | PLA-T099 | P1 | BLOQUEADA_EXTERNA | Piloto e operação real (30 dias) |
@@ -247,7 +247,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 241 | DOC-54 | P2 | DOC_DIVERGENTE | order-workflow.md: testes citados não existem e status divergem |
 | 242 | DOC-55 | P2 | DOC_DIVERGENTE | SICOOB_TESTING.md: papéis de teste não existem no RBAC |
 | 243 | DOC-56 | P2 | BLOQUEADA_EXTERNA | SCOPE_ALIGNMENT contradiz README e inventário |
-| 244 | EDG-06 | P2 | PARCIAL | Seis funções leem o catálogo só por variável de ambiente |
+| 244 | EDG-06 | P2 | RESOLVIDO | Seis funções leem o catálogo só por variável de ambiente |
 | 245 | EDG-07 | P2 | RESOLVIDO | EDG-07 — price_history alimentado via catálogo externo; cron sicoob-price-watchers ativo em produção |
 | 246 | EDG-10 | P2 | PRONTO | `bitrix-sync` sem chamador e com ações de deal não implementadas |
 | 247 | EDG-11 | P2 | RESOLVIDO | EDG-11 — quote-sync desativada via flag (sempre 410); remoção definitiva aguarda desligamento do Bitrix |
@@ -269,7 +269,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 263 | EDG-38 | P3 | RESOLVIDO | Dossiê BI compartilhável: link, conteúdo público e segredo dedicado já no ar |
 | 264 | EDG-39 | P2 | PARCIAL | Padrão de CORS não aplicado |
 | 265 | EDG-40 | P2 | RESOLVIDO | `config.toml` não declara gateway das funções com autenticação própria |
-| 266 | EDG-42 | P2 | PARCIAL | Auditoria de órfãos: botão "Executar agora" sempre falha |
+| 266 | EDG-42 | P2 | RESOLVIDO | Auditoria de órfãos: botão "Executar agora" sempre falha |
 | 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
 | 268 | EDG-44 | P2 | PRONTO | Alertas Sentry e gates de observabilidade das Edge Functions |
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
@@ -286,7 +286,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 280 | FE-013 | P2 | RESOLVIDA | "Minha conta" / perfil: `src/pages/MeuPerfilPage.tsx` em `/perfil` e `/configuracoes` (App.tsx:124-125) e no menu do usuário (Header.tsx:131); avatar com policy `avatars_own_write` (20261130140000_fe013_avatar_proprio.sql), senha, 2FA e sessoes ativas |
 | 281 | FE-014 | P2 | RESOLVIDO | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
 | 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
-| 283 | FE-022 | P2 | PARCIAL | Deep links para o Super Filtro com parâmetros não reconhecidos |
+| 283 | FE-022 | P2 | RESOLVIDO | Deep links para o Super Filtro com parâmetros não reconhecidos |
 | 284 | FE-031 | P2 | RESOLVIDO | Histórico de preço do produto não exibido |
 | 285 | FE-040 | P2 | PARCIAL | Busca global só procura produtos e clientes |
 | 286 | FE-042 | P2 | PRONTO | Busca visual por foto e busca avançada não ligadas |
@@ -656,7 +656,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 650 | QA-27 | P3 | PRONTO | Teste de carga não operacional |
 | 651 | QA-28 | P3 | PRONTO | Notificações push da PWA |
 | 652 | QA-29 | P3 | PRONTO | Sincronização em segundo plano de orçamentos offline |
-| 653 | QA-30 | P3 | PARCIAL | Manifest PWA incompleto |
+| 653 | QA-30 | P3 | RESOLVIDO | Manifest PWA incompleto |
 | 654 | QA-37 | P3 | PARCIAL | Gitleaks: checklist de rotação e evidência em aberto |
 | 655 | QA-42 | P3 | PARCIAL | Higiene do `deploy-sicoob-functions.yml` |
 | 656 | QA-45 | P3 | PRONTO | Templates e CODEOWNERS com referências quebradas |
