@@ -23,7 +23,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 17 | SIC-021 | P0 | CONFIRMADO | RLS de pa_budgets permite autoalteração e acesso entre cooperativas |
 | 18 | SIC-040 | P0 | RESOLVIDO | Conversão de orçamento em pedido barrada pelo guard de governança |
 | 19 | SIC-041 | P0 | RESOLVIDO | Orçamento aprovado não congela itens nem valores |
-| 20 | SIC-060 | P0 | PARCIAL | Resposta pelo link público barrada pelo guard |
+| 20 | SIC-060 | P0 | RESOLVIDO | Resposta pelo link público barrada pelo guard |
 | 21 | ADM-01 | P1 | PRONTO | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
