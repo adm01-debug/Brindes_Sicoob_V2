@@ -41,11 +41,13 @@ um monitor agendado único que persista resultado e notifique (corrigindo a colu
 - A mesma migration revoga o INSERT direto do cliente em `query_telemetry` (permitia forjar o alerta); gravam
   apenas o `service_role` e `record_platform_failure`. Esta RPC segue aberta a usuário logado: 10 chamadas
   geram um aviso de pico (no máximo 1 por hora).
-- **Lacuna: violação de RLS não é monitorada.** Nada grava `query_telemetry.is_rls_violation`, e o único
-  caminho do front (`useErrorHandler` -> `telemetry_events`) não é usado por nenhuma tela (0 linhas
-  `database_error` em produção, 26/12/2026). A regra das edges não foi portada.
+- Regra "violação de RLS" das edges não foi portada: nada grava `query_telemetry.is_rls_violation`. Negação de
+  RLS é monitorada à parte pelo cron `sicoob-rls-denial-health` (`check_rls_denials()`, a cada 15 min, sobre
+  `rls_denial_log`; 25 negações numa tabela avisam os admins). Medido em 26/12/2026: cron ativo, 96 execuções
+  `succeeded` em 24 h, `rls_denial_log` com 0 linhas. Só `useOrders` e `useDiscountApproval` gravam nela pelo
+  front (`logRlsDenial`).
 - Regra "telemetria parada" não foi portada: `query_telemetry` só recebe anomalia (2005 de 2017 janelas de
   10 min vazias em 14 dias, medido em 26/12/2026), então ela acusaria quase sempre.
-- Falta: entrada na allowlist do aplicador + dispatch `APLICAR`; dono decidir a remoção das edges
-  `error-monitor` e `qa-block-monitor` (nunca publicadas, sem uso após isto). `monthly-health-report` já
+- Falta: dispatch `APLICAR` (a entrada na allowlist do aplicador já vai junto); dono decidir a remoção das
+  edges `error-monitor` e `qa-block-monitor` (nunca publicadas, sem uso após isto). `monthly-health-report` já
   persiste e envia (DOC-34).

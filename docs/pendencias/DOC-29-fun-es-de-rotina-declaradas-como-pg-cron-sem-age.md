@@ -43,3 +43,5 @@ ver EDG-41.
   `active=t` e `cron.job_run_details` sem nenhuma falha nas ultimas 48 h.
 - O que resta e a publicacao da edge `error-monitor`, que devolve **404** porque o plano estourou o teto de
   vagas de Edge Function. E a mesma decisao registrada em EDG-55 (despublicar + republicar), nao codigo.
+- 26/12/2026 (EDG-43): a publicação de `error-monitor` deixa de ser necessária; a migration `20261226134300`
+  (pendente de aplicação) roda o monitor em SQL.

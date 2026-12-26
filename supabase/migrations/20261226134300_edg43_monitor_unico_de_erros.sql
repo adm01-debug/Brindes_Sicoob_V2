@@ -11,7 +11,9 @@
 --     "TELEMETRY_OFFLINE" das edges nao foi portada: ela acusaria quase sempre;
 --   * a regra "RLS_VIOLATION" das edges tambem nao: nada grava
 --     `query_telemetry.is_rls_violation` (0 linhas, nenhuma funcao cita a coluna),
---     entao so um INSERT forjado a acionaria. Violacao de RLS segue sem monitor;
+--     entao so um INSERT forjado a acionaria. Negacao de RLS tem monitor proprio,
+--     que nao muda aqui: o cron `sicoob-rls-denial-health` (20261216230000) roda
+--     `check_rls_denials()` a cada 15 min sobre `rls_denial_log`;
 --   * `authenticated` podia inserir em `query_telemetry` com `created_at` livre e
 --     forjar o alerta. Nenhum cliente insere direto (os gravadores sao o
 --     service_role em `external-db-telemetry.ts` e a funcao SECURITY DEFINER

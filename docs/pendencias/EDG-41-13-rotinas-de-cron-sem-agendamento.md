@@ -61,3 +61,5 @@ deixe de falhar ao chamar o cron agendado.
   `sicoob-error-monitor` (*/10). `cron.job_run_details` das ultimas 48h **nao tem nenhuma
   execucao com status `failed`**. O unico residuo — a edge `error-monitor` nao estar publicada
   (HTTP 404) — e o teto de vagas do plano, e por isso segue no EDG-55, nao aqui.
+- 26/12/2026 (EDG-43): o resíduo da edge `error-monitor` some com a migration `20261226134300` (monitor em
+  SQL, pendente de aplicação); não depende mais do EDG-55.

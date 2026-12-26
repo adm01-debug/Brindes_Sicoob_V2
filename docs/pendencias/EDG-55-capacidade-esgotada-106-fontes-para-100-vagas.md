@@ -147,3 +147,9 @@ comm -23 /tmp/pub.txt /tmp/req.txt   # publicadas fora da allowlist
 ## Estado final
 
 - AUDITORIA CONCLUÍDA em 14/12/2026 (ver seção nova). Decisão de vaga pendente do dono.
+
+## Atualização 26/12/2026 (EDG-43)
+
+A migration `20261226134300` (pendente de aplicação) troca o monitor de erros por uma função em SQL.
+`error-monitor` e `qa-block-monitor` ficam sem chamador (nem cron, nem tela): publicá-las deixa de ser
+necessário. Retirá-las da allowlist e do laço de deploy é decisão do dono.

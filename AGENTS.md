@@ -130,8 +130,9 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   produto + `e2e-cleanup`, auxiliar de E2E). Confirme o run; nunca deploy manual.
   **EDG-55 (09/12/2026): o PUBLICAR falha em 4 delas** (`webauthn`, `magic-up-public-share`,
   `ai-workflow-step`, `error-monitor`) com `402 entitlement_required / function.max_count` — o plano do
-  Supabase está no teto e elas nunca foram criadas em produção, apesar de reais (PasskeyManager, Magic Up,
-  canvas Workflows IA, cron `dispatch_error_monitor()` a cada 10min). Resolve com o dono: upgrade do plano
+  Supabase está no teto e elas nunca foram criadas em produção. Três são reais (PasskeyManager, Magic Up,
+  canvas Workflows IA); `error-monitor` e `qa-block-monitor` ficam sem chamador com o EDG-43 (monitor em SQL,
+  migration `20261226134300`, pendente de aplicação). Resolve com o dono: upgrade do plano
   ou despublicação de função ACTIVE comprovadamente obsoleta para abrir vaga — nenhuma das duas é decisão
   de agente. `verify-email` foi despublicada pela #585; `health-check` e `qa-block-monitor` entraram.
   Entrar na allowlist é mudança de perímetro de produção: vai em lote, com o dono. A catraca

@@ -3,7 +3,8 @@
  * --------------------------------------------------------------
  * "Bloqueios de QA": resultado do monitor de erros (EDG-43: picos de erro de
  * consulta) com histórico das últimas verificações (`qa_block_monitor_runs`) e
- * o botão "Verificar agora". Violação de RLS não é monitorada.
+ * o botão "Verificar agora". Negação de RLS não aparece aqui: quem alerta é o cron
+ * `sicoob-rls-denial-health` (`check_rls_denials`, a cada 15 min).
  */
 import { AlertCircle, AlertTriangle, CheckCircle2, RefreshCw, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
