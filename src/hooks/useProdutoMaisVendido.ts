@@ -26,7 +26,7 @@ export function useProdutoMaisVendido(productId: string | null | undefined): boo
 
     void (async () => {
       const cliente = supabase as unknown as MaisVendidoRpcClient;
-      const { data, error } = await cliente.rpc("produto_e_mais_vendido", { p_produto: productId });
+      const { data, error } = await cliente.rpc("produto_e_mais_vendido", { p_product_id: productId });
       if (cancelado || error) return;
       setPorVendaReal(data === true);
     })();
