@@ -207,7 +207,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 201 | DB-06 | P2 | PRONTO | Busca visual por imagem chama RPC com assinatura inexistente |
 | 202 | DB-07 | P2 | PRONTO | Previsão de estoque futuro (reposição) |
 | 203 | DB-09 | P2 | PRONTO | Trilha de auditoria de ações do orçamento não ligada |
-| 204 | DB-10 | P2 | PARCIAL | Numeração anual de orçamento à prova de concorrência |
+| 204 | DB-10 | P2 | RESOLVIDO | Numeração anual de orçamento à prova de concorrência |
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
 | 206 | DB-15 | P2 | PRONTO | Política unificada de soft-delete (lixeira) para entidades de negócio |
 | 207 | DB-16 | P3 | PARCIAL | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
