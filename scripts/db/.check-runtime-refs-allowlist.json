@@ -13,6 +13,9 @@
         "crm_deals": "tabela criada na migration 20261221120000 (PLC-42, CRM nativo substitui o Bitrix24), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "seller_crm_map": "renomeada de seller_bitrix_map na migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Usada por src/hooks/useSellerCrmMap.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "consultar_dado_pessoal": "DB-26 - funcao criada em supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql, ainda nao aplicada em producao. Usada por src/services/lgpdAuditoriaService.ts. Remover assim que a migration rodar e o cache de inventario for renovado.",
+        "lgpd_resumo_acesso": "DB-26 - funcao criada em supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql, ainda nao aplicada em producao. Usada por src/pages/admin/AdminLgpdAcessoPage.tsx. Remover assim que a migration rodar e o cache de inventario for renovado."
+,
         "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
     }
 }
