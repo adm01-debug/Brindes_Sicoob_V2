@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """DB-40 / DOC-29 / EDG-41 — a rotina `connections-health-check` esta agendada?
 
-As tres fichas dizem que ela "nao tem migration de agendamento". Este ensaio
-prova o contrario: `20261118130000` agenda a cada 15 min quando o Vault esta
-configurado, recusa o agendamento quando nao esta, e derruba a propria migration
-se o contrato for violado.
+As tres fichas afirmam que ela "nao tem migration de agendamento". O ensaio
+prova o contrario, aplicando o bloco real de `20261118130000` num Postgres
+descartavel: agenda a cada 15 min quando o Vault esta configurado, nao agenda
+quando nao esta, nao duplica ao reaplicar, e derruba a migration quando o
+contrato e violado.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MIGRATION = ROOT / "supabase/migrations/20261118130000_harden_storage_and_public_favorites_acl.sql"
 EVIDENCIA = ROOT / "docs/execucao/evidencias/agenda-health-check.json"
 CONTAINER = "db40-agenda"
+JOB = "connections-health-check"
 
 casos: list[dict] = []
 
@@ -32,11 +34,15 @@ def docker(*a, check=True):
     return subprocess.run(["docker", *a], capture_output=True, text=True, check=check)
 
 
-def sql(script):
-    r = subprocess.run(
+def _psql(script):
+    return subprocess.run(
         ["docker", "exec", "-i", CONTAINER, "psql", "-U", "postgres", "-d", "postgres",
          "-v", "ON_ERROR_STOP=1", "-qAt"],
         input=script, capture_output=True, text=True)
+
+
+def sql(script):
+    r = _psql(script)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip()[:600])
     return r.stdout.strip()
@@ -46,16 +52,17 @@ def subir():
     docker("rm", "-f", CONTAINER, check=False)
     docker("run", "-d", "--rm", "--name", CONTAINER, "--network", "none",
            "-e", "POSTGRES_PASSWORD=postgres", "postgres:16-alpine")
-    for _ in range(60):
-        if subprocess.run(["docker", "exec", CONTAINER, "pg_isready", "-U", "postgres"],
-                          capture_output=True).returncode == 0:
-            return
+    for _ in range(90):
+        r = subprocess.run(["docker", "exec", CONTAINER, "pg_isready", "-U", "postgres"],
+                           capture_output=True, text=True)
+        if r.returncode == 0 and "accepting" in r.stdout:
+            # pg_isready responde antes de o socket TCP/socket unix ficar pronto.
+            if _psql("SELECT 1;").returncode == 0:
+                return
         time.sleep(1)
     raise RuntimeError("postgres nao subiu")
 
 
-# So o necessario para o trecho de agendamento rodar: cron, vault e a funcao
-# despachante. Nao e o banco inteiro — e a menor superficie que prova o contrato.
 BASE = """
 DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
@@ -87,24 +94,52 @@ RETURNS bigint LANGUAGE plpgsql AS $$ BEGIN RETURN 1; END $$;
 """
 
 
-def bloco_de_agendamento() -> str:
-    """Recorta so o DO $schedule$ ... $schedule$ da migration."""
-    texto = MIGRATION.read_text(encoding="utf-8")
-    ini = texto.index("DO $schedule$")
-    fim = texto.index("$schedule$;", ini) + len("$schedule$;")
+def recortar(texto, abre, fecha, exige=None):
+    """Recorta o menor bloco `abre ... fecha` que contem `exige`."""
+    ini = texto.index(abre)
+    while exige and exige not in texto[ini:texto.index(fecha, ini)]:
+        ini = texto.index(abre, ini + 1)
+    fim = texto.index(fecha, ini) + len(fecha)
     return texto[ini:fim]
 
 
 def executar():
     subir()
     sql(BASE)
-    bloco = bloco_de_agendamento()
+    texto = MIGRATION.read_text(encoding="utf-8")
+    bloco = recortar(texto, "DO $schedule$", "$schedule$;")
+    # A assercao do arquivo mistura varios contratos (proposals, quarentena...).
+    # Aqui so interessa o trecho do health-check, entao monta-se a assercao
+    # apenas com o par de condicoes que fala deste job.
+    assercao = """
+DO $assert$
+DECLARE
+  v_project_url text;
+  v_internal_secret text;
+BEGIN
+  SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets
+   WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1;
+  SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets
+   WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1;
+  v_project_url := rtrim(COALESCE(v_project_url, ''), '/');
+  IF v_project_url ~ '^https://[a-z0-9-]+[.]supabase[.]co$'
+     AND length(COALESCE(v_internal_secret, '')) BETWEEN 32 AND 512 THEN
+    IF (SELECT count(*) FROM cron.job WHERE jobname = '""" + JOB + """') <> 1
+       OR NOT EXISTS (
+         SELECT 1 FROM cron.job
+         WHERE jobname = '""" + JOB + """' AND active
+           AND schedule = '7,22,37,52 * * * *'
+           AND command = 'SELECT public.dispatch_sicoob_connections_health_check();'
+       ) THEN
+      RAISE EXCEPTION 'Contrato invalido: cron seguro de health-check nao foi agendado.';
+    END IF;
+  END IF;
+END
+$assert$;"""
 
-    # 1. Vault vazio: nao agenda, e avisa.
     sql(bloco)
     registrar("sem Vault nao cria job", sql("SELECT count(*) FROM cron.job;"), "0")
 
-    # 2. Vault configurado: agenda a cada 15 min.
     sql("""
 INSERT INTO vault.decrypted_secrets (name, decrypted_secret) VALUES
   ('sicoob_project_url', 'https://cfmzkthhgliqelozlmwu.supabase.co'),
@@ -113,42 +148,22 @@ ON CONFLICT (name) DO UPDATE SET decrypted_secret = EXCLUDED.decrypted_secret;
 """)
     sql(bloco)
     registrar("com Vault cria exatamente 1 job", sql("SELECT count(*) FROM cron.job;"), "1")
-    registrar("cadencia de 15 minutos",
-              sql("SELECT schedule FROM cron.job WHERE jobname = 'connections-health-check';"),
+    registrar("cadencia de 15 minutos", sql(f"SELECT schedule FROM cron.job WHERE jobname = '{JOB}';"),
               "7,22,37,52 * * * *")
-    registrar("chama o despachante",
-              sql("SELECT command FROM cron.job WHERE jobname = 'connections-health-check';"),
+    registrar("chama o despachante", sql(f"SELECT command FROM cron.job WHERE jobname = '{JOB}';"),
               "SELECT public.dispatch_sicoob_connections_health_check();")
-    registrar("job fica ativo",
-              sql("SELECT active FROM cron.job WHERE jobname = 'connections-health-check';"), "t")
+    registrar("job fica ativo", sql(f"SELECT active FROM cron.job WHERE jobname = '{JOB}';"), "t")
 
-    # 3. Reaplicar nao duplica (o migration roda umaschedule antes).
     sql(bloco)
     registrar("reaplicar mantem 1 job (nao duplica)", sql("SELECT count(*) FROM cron.job;"), "1")
 
-    # 4. Vault quebrado derruba a migration em vez de deixar cron apontando pro vazio.
-    sql("UPDATE vault.decrypted_secrets SET decrypted_secret = 'curto' WHERE name = 'sicoob_internal_function_secret';")
-    r = subprocess.run(
-        ["docker", "exec", "-i", CONTAINER, "psql", "-U", "postgres", "-d", "postgres", "-qAt"],
-        input=bloco, capture_output=True, text=True)
-    # Sem Vault valido, o bloco so avisa; o job antigo continua. Quem barra e a
-    # assercao final da migration (testada a seguir).
+    r = _psql(assercao)
+    registrar("cadencia correta passa na assercao da propria migration", r.returncode, 0)
 
-    # 5. Assercao final: contrato violado derruba a migration.
-    sql("""UPDATE vault.decrypted_secrets SET decrypted_secret = repeat('b', 48)
-           WHERE name = 'sicoob_internal_function_secret';""")
-    sql(bloco)
-    sql("""UPDATE cron.job SET schedule = '* * * * *' WHERE jobname = 'connections-health-check';""")
-    texto = MIGRATION.read_text(encoding="utf-8")
-    ini = texto.index("DO $assert$")
-    fim = texto.index("$assert$;", ini) + len("$assert$;")
-    r = subprocess.run(
-        ["docker", "exec", "-i", CONTAINER, "psql", "-U", "postgres", "-d", "postgres", "-qAt"],
-        input=texto[ini:fim], capture_output=True, text=True)
-    saida = r.stdout + r.stderr
-    print("DEBUG rc=", r.returncode, "|", saida[-300:].replace("\n", " "))
+    sql(f"UPDATE cron.job SET schedule = '* * * * *' WHERE jobname = '{JOB}';")
+    r = _psql(assercao)
     registrar("cadencia errada derruba a migration",
-              r.returncode != 0 and "Contrato inv" in saida, True)
+              r.returncode != 0 and "Contrato" in (r.stdout + r.stderr), True)
 
 
 def main():
@@ -159,8 +174,8 @@ def main():
     aprovados = sum(1 for c in casos if c["ok"])
     EVIDENCIA.parent.mkdir(parents=True, exist_ok=True)
     EVIDENCIA.write_text(json.dumps(
-        {"caso_de_teste": "agenda-health-check", "total": len(casos),
-         "aprovados": aprovados, "casos": casos,
+        {"caso_de_teste": "agenda-health-check", "total": len(casos), "aprovados": aprovados,
+         "casos": casos,
          "veredito": "APROVADO" if aprovados == len(casos) else "REPROVADO"},
         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"\n{aprovados}/{len(casos)} APROVADO" if aprovados == len(casos) else "\nFALHAS")

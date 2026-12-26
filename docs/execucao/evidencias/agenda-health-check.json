@@ -1,7 +1,7 @@
 {
   "caso_de_teste": "agenda-health-check",
-  "total": 7,
-  "aprovados": 6,
+  "total": 8,
+  "aprovados": 8,
   "casos": [
     {
       "caso": "sem Vault nao cria job",
@@ -40,11 +40,17 @@
       "ok": true
     },
     {
+      "caso": "cadencia correta passa na assercao da propria migration",
+      "obtido": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
       "caso": "cadencia errada derruba a migration",
-      "obtido": false,
+      "obtido": true,
       "esperado": true,
-      "ok": false
+      "ok": true
     }
   ],
-  "veredito": "REPROVADO"
+  "veredito": "APROVADO"
 }

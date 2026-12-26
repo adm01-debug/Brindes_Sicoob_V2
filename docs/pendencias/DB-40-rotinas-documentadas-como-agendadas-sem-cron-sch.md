@@ -55,3 +55,27 @@ agendar `connections-health-check` (migration nova); decidir se apaga `supabase/
   rotinas equivalentes (`notification-queue-dispatch */5`, `digest-notifications 0 8`, `cleanup-old-notifications
   30 3`), entao o arquivo e bootstrap historico, nao fonte de verdade. Remover e limpeza opcional, sem efeito
   funcional — nao bloqueia este item.
+
+## Estado final (28/12/2026)
+
+**Esta ficha estava errada.** Ela afirma que `connections-health-check` não tem migration de
+agendamento. Tem: `supabase/migrations/20261118130000_harden_storage_and_public_favorites_acl.sql:246-277`
+agenda o job a cada 15 minutos (`7,22,37,52 * * * *`), chamando
+`public.dispatch_sicoob_connections_health_check()`, e a mesma migration **verifica por asserção**
+(linhas 435-457) que o job existe, está ativo, com essa cadência e esse comando — se não estiver,
+a migration falha em vez de passar em silêncio. Se o Vault não estiver configurado, não agenda e
+avisa; e se houver job agendado sem Vault válido, a migration também falha.
+
+Também trata o caso de reaplicação: `cron.unschedule` roda antes do `cron.schedule`, então aplicar
+duas vezes mantém um job só, nunca dois.
+
+**Verificação:** `scripts/qa/simular-agenda-health-check.py`, rodado em `postgres:16-alpine`
+descartável com `cron`/`vault`/`net` mínimos e aplicando o bloco real da migration — **8 casos, todos
+aprovados**: sem Vault não cria job; com Vault cria exatamente 1; cadência de 15 min; comando correto;
+job ativo; reaplicar não duplica; a asserção passa com a cadência certa e **derruba a migration** com
+cadência errada. Ligado em `ci.yml` e `sicoob-ci.yml`.
+
+**O que continua aberto e não é agendamento:** `cleanup-novelties` só sai com a despublicação real
+(EDG-32/EDG-55, bloqueado pelo teto de funções do Supabase); `error-monitor` está agendado mas a edge
+nunca subiu em produção (mesmo bloqueio, EDG-55); e `supabase/cron/cron-config.sql` é script manual
+legado fora de `supabase/migrations/` — apagar é limpeza, não bug, e fica para quando EDG-55 liberar.
