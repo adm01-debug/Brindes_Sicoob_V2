@@ -1,10 +1,26 @@
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from "../_shared/cors.ts";
+// Contrato de entrada: `action` e `resource_type` são NOT NULL em
+// admin_audit_log, então corpo sem event_type/entity_type sempre falhava — só
+// que no INSERT, depois do hash, caindo no catch genérico como
+// 400 request_failed, sem dizer ao chamador qual campo faltou.
+import { parseContractBody, contractResponseHeaders } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from 'npm:@supabase/supabase-js@2.119.0'
 import { crypto } from "https://deno.land/std@0.177.0/crypto/mod.ts";
 import { encode as hexEncode } from "https://deno.land/std@0.177.0/encoding/hex.ts";
+
+interface CorpoDeAuditoria {
+  event_type: string
+  entity_type: string
+  entity_id?: string | null
+  payload?: unknown
+  previous_state?: unknown
+  metadata?: Record<string, unknown> | null
+}
 
 async function hash(data: string): Promise<string> {
   const msgUint8 = new TextEncoder().encode(data);
@@ -37,8 +53,21 @@ serve(withStructuredLogging("admin-audit-hook", async (req) => {
       })
     }
 
-    const body = await req.json()
-    const { event_type, entity_type, entity_id, payload, previous_state, metadata } = body
+    // Validação depois da autenticação de propósito: quem não está autenticado
+    // recebe 401 e não aprende a forma do corpo.
+    const contrato = await parseContractBody<CorpoDeAuditoria>(
+      req,
+      z,
+      EDGE_CONTRACTS['admin-audit-hook'],
+      {
+        corsHeaders: getCorsHeaders(req),
+        // A v1 segue respondendo 400 {"error":"request_failed"}, como antes:
+        // o front (src/utils/adminAudit.ts:53) só registra o erro no console.
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES['admin-audit-hook'],
+      },
+    )
+    if (!contrato.ok) return contrato.response
+    const { event_type, entity_type, entity_id, payload, previous_state, metadata } = contrato.data
     const traceparent = req.headers.get('traceparent')
 
     // Fetch previous log hash for chaining
@@ -95,7 +124,7 @@ serve(withStructuredLogging("admin-audit-hook", async (req) => {
     if (insertError) throw insertError
 
     return new Response(JSON.stringify({ success: true, hash: current_hash }), {
-      headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
+      headers: contractResponseHeaders(contrato.version, getCorsHeaders(req)),
       status: 200,
     })
   } catch (error) {
