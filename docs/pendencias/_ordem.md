@@ -332,7 +332,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 326 | PLA-T041 | P2 | PARCIAL | Identidade e recuperação de rascunhos |
 | 327 | PLA-T042 | P2 | PARCIAL | Formato, retenção e concorrência entre abas |
 | 328 | PLA-T045 | P2 | HOMOLOGADO | Homologar edição resiliente |
-| 329 | PLA-T046 | P2 | PARCIAL | Eventos e outbox de notificações |
+| 329 | PLA-T046 | P2 | RESOLVIDO | Eventos e outbox de notificações |
 | 330 | PLA-T047 | P2 | PARCIAL | Deduplicação e elegibilidade do destinatário |
 | 331 | PLA-T049 | P2 | PARCIAL | Falhas de entrega e alertas |
 | 332 | PLA-T050 | P2 | HOMOLOGADO | Homologar notificações ponta a ponta |
