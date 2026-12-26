@@ -81,3 +81,29 @@ ARTEFATO_EXISTE 31 · COMPLETA 14 · PARCIAL 12. Restam **243** sem veredito rea
 | FE-002 | `/montar-kit` → `KitBuilderPage` em `src/routes/config/tools.ts:33-35`; botão navega para lá em `ProductCategoryBadges.tsx:77` | **Resolvido** — o `/kit-builder` do título era o import de `@/lib/kit-builder`, não uma rota |
 | PLC-27 / QA-65 | Run 51833034226 (25/12) falhou com `Network unreachable` no IPv6; script corrigido para forçar IPv4 (82 linhas novas) e `SUPABASE_DB_URL` existe, mas o job tem `if: github.ref == 'refs/heads/main'` — run 51997742718 saiu `skipped` | **Não verificado** — só prova na `main`; cron é trimestral (1/1 e 1/7) |
 | PLC-03 / QA-40 | `.github/workflows/deploy-sicoob-functions.yml` publica por `workflow_dispatch` com `if: github.ref == 'refs/heads/main'` e **sem `needs:`** — não espera CI verde | **Aberto** — gate ausente no deploy |
+
+## Remédido em 2026-12-26 — terceiro lote
+
+**Flips (8).** 6 que o índice dava por `INDICIO`/`ABERTO` mas o `_ordem.md` marcava `RESOLVIDO`
+num formato que o cruzamento anterior não capturava (FE-004, FE-011, FE-060, EDG-39, SIC-023,
+SIC-110) e 2 conferidos no código:
+
+- **FE-003** — o `/catalogo` que sobra é *placeholder* de campo do CMS
+  (`src/components/admin/cms/CmsSectionFormDialog.tsx:225`), não link de navegação. Nenhuma rota
+  `/catalogo` resta no front.
+- **FE-015** — `/carrinhos/novo` e `/carrinhos/:cartId` estão declaradas em
+  `src/routes/config/quotes.ts:61-65`.
+
+**Amostra conferida antes do flip:** `preloadProducts` sai de `CollectionDetailPage.tsx:137,183` e
+`getDefaultRouteByRole` existe em `src/lib/auth/auth-utils.ts:57` (FE-060 e FE-011).
+
+**Não flipei `PRONTO` em bloco.** O status `PRONTO` do `_ordem.md` não é confiável: PLC-03, QA-40 e
+QA-65 estão marcados assim e **não** estão prontos — o deploy de produção publica sem `needs:`
+(PLC-03/QA-40) e a prova de restore nunca passou porque o job só roda na `main` (QA-65). Cada
+`PRONTO` restante exige leitura de código, como os três acima.
+
+**Restam 235** fichas sem veredito real (120 `PARCIAL`, 99 `PRONTO`, 10 `DOC_DIVERGENTE`, 4
+`NAO_INICIADA`, e casos isolados).
+
+**Validação:** 686 linhas antes e depois, 0 duplicadas, 8 alteradas, cabeçalho
+`\xef\xbb\xbf"id";` intacto.
