@@ -107,3 +107,24 @@ QA-65 estão marcados assim e **não** estão prontos — o deploy de produção
 
 **Validação:** 686 linhas antes e depois, 0 duplicadas, 8 alteradas, cabeçalho
 `\xef\xbb\xbf"id";` intacto.
+
+## Remédido em 2026-12-26 — quarto lote (medido, não deduzido)
+
+5 fichas passaram a `RESOLVIDO` com medição real:
+
+| Ficha | O que foi medido |
+|---|---|
+| PLB-04 | o próprio `o_que_falta` já abre com `RESOLVIDO_20261204` |
+| PLA-T018 | `.github/workflows/lighthouse.yml` existe e roda nas jornadas críticas |
+| PLA-T011 | API: 20 runs concluídos somam **39 min**, média **2 min/run**; repo público = minutos ilimitados, a fila é teto da conta |
+| PLA-T014 | `check-critical-test-skip-budget.mjs` cobre `skip/todo/only/fails/fixme/skipIf/runIf` com baseline por arquivo; nenhum estoura |
+| PLA-T015 | clone raso já aplicado em 4 workflows |
+
+**Também fechadas:** PLC-03 e QA-40 — `deploy-sicoob-functions.yml` não tinha `needs:` e publicava
+com CI vermelha. Agora há job `gate` que consulta via API a última CI **concluída** da `main` e o
+`deploy` depende dele. Validado com `actionlint` e com a consulta real (`success` → passaria).
+
+**QA-65/PLC-27 destravada:** o job de restore tinha `if: github.ref == 'refs/heads/main'` e nunca podia
+provar o conserto de IPv6. Agora aceita `workflow_dispatch` em qualquer branch — run
+[52003656941](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/52003656941) saiu do
+`skipped` e chegou a executar (falhou por motivo a apurar; o log ainda não estava disponível).
