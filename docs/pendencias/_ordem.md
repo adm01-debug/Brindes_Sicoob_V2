@@ -21,8 +21,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 15 | QA-38 | P0 | RESOLVIDO | HEAD `dc08200` entrou na `main` sem CI concluído (PR #98 mesclado com gates verm |
 | 16 | QA-56 | P0 | PRONTO | `main` sem status checks obrigatórios; validação pós-configuração nunca feita |
 | 17 | SIC-021 | P0 | CONFIRMADO | RLS de pa_budgets permite autoalteração e acesso entre cooperativas |
-| 18 | SIC-040 | P0 | PARCIAL | Conversão de orçamento em pedido barrada pelo guard de governança |
-| 19 | SIC-041 | P0 | PARCIAL | Orçamento aprovado não congela itens nem valores |
+| 18 | SIC-040 | P0 | RESOLVIDO | Conversão de orçamento em pedido barrada pelo guard de governança |
+| 19 | SIC-041 | P0 | RESOLVIDO | Orçamento aprovado não congela itens nem valores |
 | 20 | SIC-060 | P0 | PARCIAL | Resposta pelo link público barrada pelo guard |
 | 21 | ADM-01 | P1 | PRONTO | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
