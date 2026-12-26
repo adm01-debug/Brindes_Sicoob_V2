@@ -248,6 +248,9 @@ jobs:
       - name: Simular autoridade e isolamento das verbas Sicoob
         run: python3 scripts/qa/simular-autoridade-verbas-sicoob.py
 
+      - name: Simular vendas reais que alimentam o selo mais vendido
+        run: python3 scripts/qa/simular-vendas-reais-sicoob.py
+
       - name: Simular cotas de IA por papel e isolamento do ator
         run: python3 scripts/qa/simular-cotas-ia.py
 
