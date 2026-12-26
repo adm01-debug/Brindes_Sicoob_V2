@@ -86,7 +86,33 @@ export class UserService {
     });
   }
 
-  static async updateRole(userId: string, newRole: AppRole) {
+  /**
+   * DB-31: promover/rebaixar Dev passa pelo fluxo dedicado `promote_dev`/`demote_dev`,
+   * que consome um token de step-up (senha + segundo fator). A escrita direta em
+   * `user_roles` deixava qualquer sessão de supervisor de posse de um token elevar
+   * conta a Dev sem confirmação dupla.
+   *
+   * `targetRole` é o fluxo dedicado a executar: `promote_dev` sobe o alvo para Dev,
+   * `demote_dev` desce um Dev para supervisor. Os demais papéis seguem diretos.
+   */
+  static async updateRole(
+    userId: string,
+    newRole: AppRole,
+    stepUp?: { flow: "promote_dev" | "demote_dev"; token: string; reason: string },
+  ) {
+    if (stepUp) {
+      const { data, error } = await supabase.functions.invoke("manage-users", {
+        body: {
+          action: stepUp.flow,
+          user_id: userId,
+          step_up_token: stepUp.token,
+          reason: stepUp.reason,
+        },
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error((data as { message?: string }).message ?? data.error);
+      return data;
+    }
     const { error } = await supabase.from("user_roles").update({ role: toDatabaseRole(newRole) }).eq("user_id", userId);
     if (error) throw error;
   }
