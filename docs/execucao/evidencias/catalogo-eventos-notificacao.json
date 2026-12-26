@@ -1,0 +1,110 @@
+{
+  "caso_de_teste": "catalogo-de-eventos-e-conserto-sic114",
+  "total": 17,
+  "aprovados": 17,
+  "casos": [
+    {
+      "caso": "a funcao original falha por referenciar public.roles",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "avisa os dois admins ativos e exclui o chamador",
+      "obtido": "2",
+      "esperado": "2",
+      "ok": true
+    },
+    {
+      "caso": "nenhum aviso para o chamador",
+      "obtido": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "caso": "nenhum aviso para usuario inativo",
+      "obtido": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "caso": "admin A avisado",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "chamada sem sessao e recusada",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "titulo vazio e recusado",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "papel inexistente nao derruba a chamada",
+      "obtido": "0",
+      "esperado": "0",
+      "ok": true
+    },
+    {
+      "caso": "papel fora do enum e ignorado, o valido vale",
+      "obtido": "2",
+      "esperado": "2",
+      "ok": true
+    },
+    {
+      "caso": "catalogo tem 9 eventos",
+      "obtido": "9",
+      "esperado": "9",
+      "ok": true
+    },
+    {
+      "caso": "todo evento tem pelo menos um destino",
+      "obtido": "0",
+      "esperado": "0",
+      "ok": true
+    },
+    {
+      "caso": "so desconto e marcado como transacional",
+      "obtido": "desconto_decidido,desconto_solicitado",
+      "esperado": "desconto_decidido,desconto_solicitado",
+      "ok": true
+    },
+    {
+      "caso": "aplica a mesma migration duas vezes sem estragar o catalogo",
+      "obtido": "9",
+      "esperado": "9",
+      "ok": true
+    },
+    {
+      "caso": "authenticated so le o catalogo",
+      "obtido": "f",
+      "esperado": "f",
+      "ok": true
+    },
+    {
+      "caso": "authenticated pode ler o catalogo",
+      "obtido": "t",
+      "esperado": "t",
+      "ok": true
+    },
+    {
+      "caso": "policy de leitura existe",
+      "obtido": "1",
+      "esperado": "1",
+      "ok": true
+    },
+    {
+      "caso": "RLS ligada no catalogo",
+      "obtido": "t",
+      "esperado": "t",
+      "ok": true
+    }
+  ],
+  "veredito": "APROVADO"
+}
