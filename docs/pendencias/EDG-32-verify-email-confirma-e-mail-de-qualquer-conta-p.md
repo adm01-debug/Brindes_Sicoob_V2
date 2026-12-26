@@ -79,3 +79,28 @@ PARCIAL**, com a distincao que a ficha ja fazia:
 
 Falta apenas o disparo do workflow `despublicar-funcoes-inertes.yml` com `simular=n`. E mudanca
 de perimetro de producao — fica com o dono, como a ficha ja registrava.
+
+## Achado de 24/12/2026 — a lista de "inertes" tinha DUAS funções vivas
+
+Conferido por `curl` contra a produção (`cfmzkthhgliqelozlmwu`) e por leitura do código:
+
+| Função | OPTIONS | Veredito |
+|---|---|---|
+| `verify-email` | 200 | inerte: `index.ts:13-25` responde 410 a qualquer método |
+| `migrate-helper`, `generate-mockup-nanobanana`, `cleanup-novelties`, `product-webhook`, `quote-public-view` | 404 | já removidas |
+| `quote-sync` | 410 | inerte: pasta não existe mais no repositório |
+| **`cleanup-notifications`** | 200 | **VIVA** — cron semanal `23 3 * * 0` (`20261218240000_*:110` → `run_cleanup_notifications()` → `dispatch_internal_edge`) |
+| **`sicoob-artwork-register`** | 200 | **VIVA** — chamada por `sicoob-document-ingest/index.ts:192` e exigida pelo banco (`p_identity_snapshot->>'verifier'`) |
+
+**Corrigido.** As duas saíram da lista `INERTES` de
+`.github/workflows/despublicar-funcoes-inertes.yml`, e entrou o passo
+"Recusar lista com função viva", que aborta a execução quando algum nome listado tem
+pasta no repositório sem responder 410 no código ou continua referenciado fora de
+si mesmo e do manifesto de autorização. Testado nos dois sentidos: a guarda barra
+`cleanup-notifications` e `sicoob-artwork-register`, e aprova as sete inertes.
+`actionlint` no arquivo: exit 0.
+
+**O que continua pendente** é só o disparo com `simular=n`, que exige o secret
+`SUPABASE_ACCESS_TOKEN` (em rotação) e roda em `refs/heads/main`. Liberar as 4 vagas
+destrava o teto `402 function.max_count`, que hoje impede todo deploy novo de edge
+function do ecossistema.
