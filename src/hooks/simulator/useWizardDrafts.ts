@@ -24,17 +24,23 @@ export interface WizardDraft {
 
 export function useWizardDrafts() {
   const queryClient = useQueryClient();
+  const { cooperativaId } = useAuth();
 
   const { data: drafts, isLoading } = useQuery({
-    queryKey: WIZARD_DRAFTS_QUERY_KEY,
+    queryKey: [...WIZARD_DRAFTS_QUERY_KEY, cooperativaId],
     queryFn: async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return [];
 
-      const { data, error } = await supabase
+      // PLA-T043: rascunho vale por ator E unidade. A RLS ja limita ao dono; aqui
+      // a unidade ativa e o filtro, para nao misturar as cooperativas.
+      let consulta = supabase
         .from('simulator_wizard_drafts')
         .select('id, title, product_data, quantity, personalizations, wizard_step, created_at, updated_at')
-        .eq('user_id', user.id)
+        .eq('user_id', user.id);
+      if (cooperativaId) consulta = consulta.eq('unit_id', cooperativaId);
+
+      const { data, error } = await consulta
         .order('updated_at', { ascending: false })
         .limit(20);
 
@@ -58,6 +64,9 @@ export function useWizardDrafts() {
         .from('simulator_wizard_drafts')
         .insert({
           user_id: user.id,
+          // PLA-T043: guarda a unidade de origem; sem ela o rascunho so apareceria
+          // para quem nao tem unidade ativa.
+          unit_id: cooperativaId ?? null,
           title,
           product_data: state.selectedProduct as unknown as Json,
           quantity: state.quantity,

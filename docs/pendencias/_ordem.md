@@ -215,7 +215,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
 | 210 | DB-26 | P2 | EM_REVISAO | Log de acesso a dados sensíveis (LGPD) — trilha de acesso e RPCs na PR #1180 (aguarda liberação: migration) |
 | 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
-| 212 | DB-31 | P2 | PARCIAL | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
+| 212 | DB-31 | P2 | RESOLVIDO | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
 | 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
 | 215 | DB-41 | P2 | PARCIAL | Política de retenção de dados incompleta |
@@ -466,7 +466,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 460 | SIC-030 | P2 | PRONTO | Catálogo, curadoria e preço contratado por cooperativa |
 | 461 | SIC-033 | P2 | BLOQUEADA_EXTERNA | Certificação do catálogo mestre somente leitura na origem |
 | 462 | SIC-043 | P2 | PRONTO | SLA de pedido inerte |
-| 463 | SIC-044 | P2 | PARCIAL | Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo inc |
+| 463 | SIC-044 | P2 | RESOLVIDO | Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo inc |
 | 464 | SIC-045 | P2 | PARCIAL | Cancelamento parcial e regra pós-produção |
 | 465 | SIC-046 | P3 | RESOLVIDO | SIC-046 — consolidação de orçamentos agora desdobra em pedidos (RESOLVIDO) |
 | 466 | SIC-050 | P2 | RESOLVIDO | Autorização de status por escopo: corrigida no SQL, falta a versão da tela |

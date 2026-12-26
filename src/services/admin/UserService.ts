@@ -5,6 +5,8 @@ import type { Database } from "@/integrations/supabase/types";
 
 type DatabaseRole = Database["public"]["Enums"]["app_role"];
 
+const MANAGE_USERS_FN = "manage-users";
+
 function toDatabaseRole(role: AppRole): DatabaseRole {
   return role === "agente" ? "vendedor" : role;
 }
@@ -101,7 +103,7 @@ export class UserService {
     stepUp?: { flow: "promote_dev" | "demote_dev"; token: string; reason: string },
   ) {
     if (stepUp) {
-      const { data, error } = await supabase.functions.invoke("manage-users", {
+      const { data, error } = await supabase.functions.invoke(MANAGE_USERS_FN, {
         body: {
           action: stepUp.flow,
           user_id: userId,
@@ -118,7 +120,7 @@ export class UserService {
   }
 
   static async createUser(params: { full_name: string; email: string; password: string; role: AppRole }) {
-    const { data, error } = await supabase.functions.invoke("manage-users", {
+    const { data, error } = await supabase.functions.invoke(MANAGE_USERS_FN, {
       body: { 
         action: "create", 
         email: params.email.trim(), 
@@ -133,7 +135,7 @@ export class UserService {
   }
 
   static async deleteUser(userId: string) {
-    const { data, error } = await supabase.functions.invoke("manage-users", {
+    const { data, error } = await supabase.functions.invoke(MANAGE_USERS_FN, {
       body: { action: "delete", user_id: userId },
     });
     if (error) throw error;
