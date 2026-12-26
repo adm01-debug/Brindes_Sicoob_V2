@@ -1101,6 +1101,10 @@ const TARGETS = [
     sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
   },
   {
+    file: "supabase/migrations/20261231220000_sic002_papel_e_escopo_da_central.sql",
+    sha256: "06a9b831f6b2131b577c6e976e7fc01754ef65e4ede28ea9c87723488692e61a",
+  },
+  {
     file: "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
     sha256: "7e918bfdc3e4e07854fb6be2959fdb171b48da12e4dd9c9a7ab18a167eca17e1",
   },
