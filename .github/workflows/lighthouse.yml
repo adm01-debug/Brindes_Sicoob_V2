@@ -33,7 +33,7 @@ jobs:
 
   lighthouse:
     needs: escopo
-    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.codigo != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
