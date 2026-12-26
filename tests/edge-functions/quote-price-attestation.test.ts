@@ -170,6 +170,38 @@ describe('atestação de preço do orçamento', () => {
     },
   );
 
+  it.each([[null], [undefined], [0]])(
+    'aceita item sem custo (%s) quando o catálogo não tem custo cadastrado',
+    (unitCost) => {
+      for (const costPrice of [null, 0, '']) {
+        expect(verifyQuoteCatalogItem(
+          item({ unit_cost: unitCost }), { ...product, cost_price: costPrice }, undefined, undefined,
+        )).toMatchObject({ unitPrice: 10, unitCost: 0 });
+      }
+    },
+  );
+
+  it('não aceita item sem custo quando o catálogo tem custo, nem custo inventado quando não tem', () => {
+    for (const unitCost of [null, 0]) {
+      expect(() => verifyQuoteCatalogItem(
+        item({ unit_cost: unitCost }), { ...product, cost_price: 5.25 }, undefined, undefined,
+      )).toThrow('Preço ou custo do item diverge');
+    }
+    expect(() => verifyQuoteCatalogItem(
+      item({ unit_cost: 5 }), { ...product, cost_price: null }, undefined, undefined,
+    )).toThrow('Preço ou custo do item diverge');
+  });
+
+  it.each([[null], [0], [6.3]])(
+    'preserva o preço de item salvo sem custo quando ele volta com custo %s',
+    (unitCost) => {
+      expect(verifyQuoteCatalogItem(
+        item({ unit_price: 9, unit_cost: unitCost }), product, undefined,
+        { product_id: 'produto-1', source_variant_id: null, unit_price: 9, unit_cost: 0 },
+      )).toEqual({ unitPrice: 9, unitCost: 0, snapshotPreserved: true });
+    },
+  );
+
   it('usa SKU da variante quando não há SKU de fornecedor e preserva variante sem SKU', () => {
     const semSkuFornecedor = { ...variant, supplier_sku: null };
     expect(verifyQuoteCatalogItem(item({
