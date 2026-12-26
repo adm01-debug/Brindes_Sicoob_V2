@@ -156,6 +156,8 @@ export const requiredFunctions = [
   // (sem `createLivenessResponse`/`guardPublicEndpoint`). Sem allowlist a
   // sonda de liveness nunca seria republicada.
   'health-check',
+  // PLA-T074: coleta agendada de orfaos do Storage documental (cron 05:12).
+  'sicoob-document-orphans',
 ];
 
 function getFunctions(payload, label) {

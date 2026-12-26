@@ -131,7 +131,10 @@ describe('verifyPublishedFunctions', () => {
     // -3 em 21/12/2026 (PLC-42): o Bitrix24 saiu do runtime — `bitrix-sync`,
     // `sync-quote-bitrix` e `retry-quote-bitrix-sync` foram apagadas junto com o
     // espelho; o CRM nativo (`crm_deals` + RPC `sync_quote_to_crm`) faz o papel.
-    expect(requiredFunctions).toHaveLength(100);
+    // +1 em 22/12/2026 (PLA-T074): `sicoob-document-orphans` coleta orfaos do
+    // Storage documental pelo cron das 05:12; fora da allowlist a coleta nunca
+    // sairia do repo.
+    expect(requiredFunctions).toHaveLength(101);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
