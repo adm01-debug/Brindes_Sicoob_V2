@@ -499,7 +499,7 @@
   {
    "arquivo": "scripts/ci/escopo-codigo.mjs",
    "descricao": "Classifica a mudança de uma PR: toca código ou só documentação? Os workflows caros usam `codigo=false` para devolver o check obrigatório em segundos.",
-   "linhas": 70,
+   "linhas": 77,
    "env": [
     "BASE",
     "EVENTO",

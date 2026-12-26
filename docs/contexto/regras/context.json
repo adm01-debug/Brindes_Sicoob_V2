@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "690e3b3a7a9897ed92febb1fa5775ffeba0f876f",
+  "sha": "6c4130b0b15bb49f1d40850f7782e7cd01c1ea22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 22:49 UTC",
-  "files_total": 6192,
+  "generated_at": "2026-12-26 23:28 UTC",
+  "files_total": 6193,
   "code_files": 4625,
-  "code_lines": 671004
+  "code_lines": 671011
  },
  "version": "1.3.2",
- "facts_hash": "c2d3959de370ff08",
+ "facts_hash": "cece6dde49685552",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76207,7 +76207,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48208,
+   "lines": 48215,
    "tables": [
     "a",
     "admin_audit_log",
@@ -221451,7 +221451,7 @@
   },
   "scripts/ci/escopo-codigo.mjs": {
    "path": "scripts/ci/escopo-codigo.mjs",
-   "lines": 70,
+   "lines": 77,
    "external_urls": [
     "https://api.github.com/repos/${repo}/compare/…"
    ],
@@ -221469,7 +221469,7 @@
      "value": "300"
     }
    ],
-   "doc": "Classifica a mudança de uma PR: toca código ou só documentação? Os workflows caros usam `codigo=false` para devolver o check obrigatório em segundos. Fail-open: qualquer dúvida publica `true` e a suíte completa roda como hoje."
+   "doc": "Classifica a mudança de uma PR: toca código ou só documentação? Os workflows caros usam `codigo=false` para devolver o check obrigatório em segundos. Os que medem a tela (E2E, Lighthouse, bundle, warnings do React) usam `interface=false`: PR que só mexe em banco, Edge Function ou script do banco não …"
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
@@ -312085,10 +312085,28 @@
   }
  },
  "git": {
-  "sha": "690e3b3a7a9897ed92febb1fa5775ffeba0f876f",
+  "sha": "6c4130b0b15bb49f1d40850f7782e7cd01c1ea22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6c4130b",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci: verificações de tela só quando a PR muda a interface (#1268)",
+    "files": [
+     ".github/actions/escopo/action.yml",
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/bundle-check.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/dependency-review.yml",
+     ".github/workflows/e2e.yml",
+     ".github/workflows/lighthouse.yml",
+     ".github/workflows/pipeline-entrega.yml",
+     ".github/workflows/sicoob-ci.yml",
+     "scripts/ci/escopo-codigo.mjs"
+    ]
+   },
    {
     "sha": "690e3b3",
     "date": "2026-12-26",
@@ -312545,19 +312563,6 @@
      "docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "a885afd",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)",
-    "files": [
-     "docs/pendencias/PLB-27-ocorr-ncias-de-avaria-falta-e-troca-at-a-solu-o.md",
-     "src/components/orders/OrderDetailSheet.tsx",
-     "src/components/orders/OrderIncidentsPanel.tsx",
-     "src/services/sicoob/incidentService.ts",
-     "tests/services/sicoob/incidentService.transicoes.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -312571,6 +312576,22 @@
    ],
    [
     ".github/workflows/sicoob-ci.yml",
+    3
+   ],
+   [
+    ".github/workflows/bundle-check.yml",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    ".github/workflows/e2e.yml",
+    2
+   ],
+   [
+    ".github/workflows/lighthouse.yml",
     2
    ],
    [
@@ -312618,27 +312639,11 @@
     2
    ],
    [
-    "supabase/functions/quote-price-attestation/contract.ts",
+    ".github/actions/escopo/action.yml",
     1
    ],
    [
-    "tests/edge-functions/quote-price-attestation.test.ts",
-    1
-   ],
-   [
-    ".github/workflows/bundle-check.yml",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    ".github/workflows/codeql.yml",
-    1
-   ],
-   [
-    ".github/workflows/e2e.yml",
+    ".github/workflows/automation-local.yml",
     1
    ]
   ]
