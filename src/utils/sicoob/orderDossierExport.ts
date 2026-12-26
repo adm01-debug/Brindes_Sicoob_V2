@@ -1,11 +1,20 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
+import { toast } from "sonner";
+import {
+  DOSSIER_SOURCE_LABELS,
+  loadOrderDossier,
+  sourceList,
+  type OrderDossier,
+} from "@/services/sicoob/orderDossierService";
+import { sicoobOrderService } from "@/services/sicoob/orderService";
 import { ORDER_STATUS_CONFIG, type SicoobOrder, type SicoobOrderItem } from "@/types/sicoob/orders";
 import type { OrderHistory } from "@/hooks/useSicoobOrderHistory";
 
 interface ExportDossierOptions {
   orderData: SicoobOrder;
   orderItems: SicoobOrderItem[];
+  /** Enviado pela tela; o dossiê relê a trilha do banco para saber quando ela falha. */
   orderHistory: OrderHistory[];
   orderTotal: number;
 }
@@ -29,12 +38,32 @@ function commercialBreakdown(order: SicoobOrder): string[][] {
   ];
 }
 
-export const exportOrderDossier = ({
-  orderData,
-  orderItems,
-  orderHistory,
-  orderTotal,
-}: ExportDossierOptions) => {
+const PAGE_BOTTOM = 285;
+
+/** Devolve `y`, ou o topo de uma página nova quando o bloco não couber. */
+const fitY = (doc: jsPDF, y: number, height: number) => {
+  if (y + height <= PAGE_BOTTOM) return y;
+  doc.addPage();
+  return 20;
+};
+
+function timelineRows({ events, failed, restricted }: OrderDossier): string[][] {
+  return [
+    ...failed.map((source) => ["---", DOSSIER_SOURCE_LABELS[source], "Não foi possível carregar", "---"]),
+    ...restricted.map((source) => ["---", DOSSIER_SOURCE_LABELS[source], "Não incluído para o seu perfil", "---"]),
+    ...events.map((event) => [
+      new Date(event.at).toLocaleString("pt-BR"),
+      DOSSIER_SOURCE_LABELS[event.source],
+      event.detail ? `${event.title}\n${event.detail}` : event.title,
+      event.actor || "---",
+    ]),
+  ];
+}
+
+function saveDossierPdf(
+  { orderData, orderItems, orderTotal }: ExportDossierOptions,
+  dossier: OrderDossier,
+) {
   const doc = new jsPDF();
   const primaryColor = "#A2D45E";
   const darkColor = "#003641";
@@ -57,6 +86,11 @@ export const exportOrderDossier = ({
   doc.text(`Data de Emissão: ${new Date(orderData.created_at).toLocaleString("pt-BR")}`, 14, 67);
   doc.text(`Status Atual: ${ORDER_STATUS_CONFIG[orderData.status as keyof typeof ORDER_STATUS_CONFIG]?.label || orderData.status}`, 14, 72);
 
+  if (dossier.quote) {
+    const version = dossier.quote.version ? ` (versão ${dossier.quote.version})` : "";
+    doc.text(`Proposta de Origem: ${dossier.quote.number}${version}`, 14, 77);
+  }
+
   // Items Table
   const tableData =
     orderItems?.map((item) => [
@@ -71,7 +105,7 @@ export const exportOrderDossier = ({
     head: [["Produto", "Qtd", "Vlr Unit", "Subtotal"]],
     body: tableData,
     headStyles: { fillColor: darkColor },
-    foot: [["", "", "TOTAL", `R$ ${orderTotal.toLocaleString("pt-BR")}`]],
+    foot: [["", "", "TOTAL", currency(orderTotal)]],
     footStyles: { fillColor: primaryColor, textColor: darkColor, fontStyle: "bold" },
   });
 
@@ -87,27 +121,20 @@ export const exportOrderDossier = ({
   }
 
   // Audit Trail
-  const currentY = lastTableY(doc) + 20;
+  const currentY = fitY(doc, lastTableY(doc) + 20, 30);
   doc.setFontSize(14);
-  doc.text("TRILHA DE AUDITORIA (LOGS)", 14, currentY);
-
-  const logsData =
-    orderHistory?.map((log) => [
-      new Date(log.created_at).toLocaleString("pt-BR"),
-      log.comment || "Alteração de status",
-      log.previous_status || "---",
-      log.new_status || "---",
-    ]) || [];
+  doc.text("LINHA DO TEMPO DO PEDIDO", 14, currentY);
 
   autoTable(doc, {
     startY: currentY + 5,
-    head: [["Data/Hora", "Ação", "De", "Para"]],
-    body: logsData,
+    head: [["Data/Hora", "Origem", "Evento", "Responsável"]],
+    body: timelineRows(dossier),
     headStyles: { fillColor: darkColor },
+    columnStyles: { 0: { cellWidth: 30 }, 1: { cellWidth: 28 }, 3: { cellWidth: 35 } },
   });
 
   // Seal
-  const finalY = lastTableY(doc) + 30;
+  const finalY = fitY(doc, lastTableY(doc) + 30, 30);
   doc.setDrawColor(primaryColor);
   doc.setLineWidth(1);
   doc.rect(14, finalY, 182, 30);
@@ -123,4 +150,48 @@ export const exportOrderDossier = ({
   );
 
   doc.save(`Dossie-Sicoob-${orderData.order_number}.pdf`);
+}
+
+/** A tela manda lista vazia também quando a leitura falhou ou não terminou. `null` = falhou de novo. */
+async function resolveItems({ orderData, orderItems }: ExportDossierOptions) {
+  if (orderItems.length > 0) return orderItems;
+  return sicoobOrderService.getOrderItems(orderData.id).catch(() => null);
+}
+
+async function buildDossier(options: ExportDossierOptions) {
+  const loadingToast = toast.loading("Montando o dossiê do pedido...");
+  try {
+    const [dossier, items] = await Promise.all([
+      loadOrderDossier(options.orderData.id),
+      resolveItems(options),
+    ]);
+    if (!items) dossier.failed.push("items");
+    saveDossierPdf({ ...options, orderItems: items ?? [] }, dossier);
+    if (dossier.failed.length > 0) {
+      toast.warning("Dossiê gerado incompleto", {
+        description: `Não foi possível carregar: ${sourceList(dossier.failed)}.`,
+      });
+    }
+  } catch (error) {
+    toast.error("Não foi possível gerar o dossiê", {
+      description: error instanceof Error ? error.message : undefined,
+    });
+  } finally {
+    toast.dismiss(loadingToast);
+  }
+};
+
+const exportsInProgress = new Map<string, Promise<void>>();
+
+/**
+ * Gera o PDF mesmo com fonte indisponível, avisando o que ficou de fora.
+ * Novo pedido de exportação do mesmo pedido, com uma em andamento, não gera outro PDF.
+ */
+export const exportOrderDossier = (options: ExportDossierOptions): Promise<void> => {
+  const orderId = options.orderData.id;
+  const running = exportsInProgress.get(orderId);
+  if (running) return running;
+  const task = buildDossier(options).finally(() => exportsInProgress.delete(orderId));
+  exportsInProgress.set(orderId, task);
+  return task;
 };
