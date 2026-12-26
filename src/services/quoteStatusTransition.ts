@@ -22,14 +22,57 @@ type ApproveWithPdfArgs = {
 };
 
 /**
+ * PLA-T033 — a tela precisa olhar a versão, não só o servidor conferi-la.
+ *
+ * Antes, a versão era lida do banco e descartada: se outra pessoa salvasse o
+ * orçamento entre a leitura e o clique, a RPC recusava e o usuário via um
+ * "Erro ao..." genérico — sem saber que a tela mostrava algo velho.
+ */
+export type QuoteVersionConflict = {
+  /** O que a tela mostrava quando o usuário agiu. */
+  expectedVersion: number;
+  /** O que está gravado agora. */
+  currentVersion: number | null;
+  message: string;
+};
+
+export class QuoteVersionConflictError extends Error implements QuoteVersionConflict {
+  readonly code = "QUOTE_VERSION_CONFLICT";
+  constructor(readonly expectedVersion: number, readonly currentVersion: number | null, readonly quoteId: string, message = "O orçamento mudou desde que você abriu esta tela.") {
+    super(message);
+    this.name = "QuoteVersionConflictError";
+  }
+}
+
+export function isQuoteVersionConflict(error: unknown): error is QuoteVersionConflictError {
+  return error instanceof QuoteVersionConflictError;
+}
+
+/** Compara versões antes de agir; devolve o conflito quando existe, senão null. */
+export function detectVersionConflict(expectedVersion: number | null | undefined, currentVersion: number | null | undefined): QuoteVersionConflict | null {
+  if (typeof expectedVersion !== "number" || typeof currentVersion !== "number") return null;
+  if (expectedVersion === currentVersion) return null;
+  return {
+    expectedVersion,
+    currentVersion,
+    message: "O orçamento mudou desde que você abriu esta tela. Recarregue e compare antes de reaplicar.",
+  };
+}
+
+/**
  * Executa uma transição individual pela mesma RPC usada em operações em lote.
  * A leitura da versão ocorre imediatamente antes da chamada; o banco continua
  * sendo a autoridade para escopo, transição e concorrência.
+ *
+ * `observedVersion` é a versão que a tela já tinha em mãos. Quando informada e
+ * diferente da versão gravada, a chamada para aqui com `QuoteVersionConflictError`
+ * em vez de aprovar silenciosamente o conteúdo de outra pessoa.
  */
 export async function updateQuoteStatusAtomically(
   quoteId: string,
   status: Quote["status"],
   notes?: string,
+  options: { observedVersion?: number | null } = {},
 ): Promise<QuoteStatusTransition> {
   const { data: quote, error: quoteError } = await supabase
     // rls-allow: lookup pré-RPC por UUID; a RLS filtra o escopo e a RPC revalida sob lock.
@@ -38,6 +81,11 @@ export async function updateQuoteStatusAtomically(
     .eq("id", quoteId)
     .single();
   if (quoteError) throw quoteError;
+
+  const conflito = detectVersionConflict(options.observedVersion, quote.row_version);
+  if (conflito) {
+    throw new QuoteVersionConflictError(conflito.expectedVersion, conflito.currentVersion, quoteId);
+  }
 
   const rpcArgs = {
     p_quote_ids: [quoteId],
@@ -65,6 +113,7 @@ export async function approveQuoteWithPdfAtomically(
   quoteId: string,
   approvedPdfUrl: string,
   notes?: string,
+  options: { observedVersion?: number | null } = {},
 ): Promise<QuoteStatusTransition & { approved_pdf_url: string }> {
   const { data: quote, error: quoteError } = await supabase
     // rls-allow: lookup pré-RPC por UUID; a RLS filtra o escopo e a RPC revalida sob lock.
@@ -73,6 +122,11 @@ export async function approveQuoteWithPdfAtomically(
     .eq("id", quoteId)
     .single();
   if (quoteError) throw quoteError;
+
+  const conflito = detectVersionConflict(options.observedVersion, quote.row_version);
+  if (conflito) {
+    throw new QuoteVersionConflictError(conflito.expectedVersion, conflito.currentVersion, quoteId);
+  }
 
   const rpcArgs = {
     p_quote_id: quoteId,
