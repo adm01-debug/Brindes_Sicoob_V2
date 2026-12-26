@@ -40,7 +40,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 34 | DB-40 | P2 | RESOLVIDO | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | RESOLVIDO | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
 | 36 | DOC-02 | P1 | PRONTO | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
-| 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
+| 37 | DOC-05 | P1 | RESOLVIDO | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
 | 40 | DOC-27 | P1 | RESOLVIDA | dispatch-notification-queue com canais app/email/whatsapp, cron notification-queue-dispatch e fuso America/Sao_Paulo (notification-channels.ts:33) |
@@ -58,7 +58,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 52 | EDG-16 | P3 | RESOLVIDO | Segredos HMAC criados pela UI não chegam às funções |
 | 53 | EDG-20 | P2 | RESOLVIDO | E-mail transacional |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
-| 55 | EDG-32 | P1 | PARCIAL | `verify-email` confirma e-mail de qualquer conta pelo UUID |
+| 55 | EDG-32 | P1 | RESOLVIDO | `verify-email` confirma e-mail de qualquer conta pelo UUID |
 | 56 | EDG-41 | P2 | RESOLVIDO | 13 rotinas "de cron" sem agendamento |
 | 57 | FE-002 | P1 | PRONTO | "Monte seu Kit" leva a rota inexistente `/kit-builder` |
 | 58 | FE-003 | P1 | PRONTO | Links para `/catalogo` (rota inexistente) |
@@ -217,11 +217,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 211 | DB-29 | P2 | RESOLVIDO | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | RESOLVIDO | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
 | 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
-| 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
+| 214 | DB-35 | P2 | RESOLVIDO | Isolamento multi-tenant por `organization_id` prometido e não implementado |
 | 215 | DB-41 | P2 | RESOLVIDO | Política de retenção de dados incompleta |
 | 216 | DOC-03 | P2 | RESOLVIDO | Flow em "modo CRM" (análise do cliente) inalcançável |
 | 217 | DOC-04 | P2 | PRONTO | DOC-04 Login social Google |
-| 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
+| 218 | DOC-07 | P2 | RESOLVIDO | Multi-tenancy por `organization_id` "com isolamento completo" |
 | 219 | DOC-08 | P2 | PRONTO | Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa |
 | 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
 | 221 | DOC-12 | P3 | RESOLVIDO | BI não mais mostra dados simulados como reais para cliente sem histórico |
