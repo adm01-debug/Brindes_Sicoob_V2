@@ -54,6 +54,12 @@ jobs:
     needs:
       - performance-audit
     if: failure() || cancelled()
+    # O job chamado pede `issues: write`; um workflow reutilizavel NAO pode
+    # pedir escopo que o chamador nao concede - o run inteiro cai em
+    # `startup_failure` sem executar um unico job. Por isso o teto aqui.
+    permissions:
+      contents: read
+      issues: write
     uses: ./.github/workflows/notificar-falha.yml
     with:
       motivo: db-performance-audit
