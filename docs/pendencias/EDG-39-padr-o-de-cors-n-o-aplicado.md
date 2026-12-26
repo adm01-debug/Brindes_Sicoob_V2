@@ -61,3 +61,24 @@ merge dela.
 
 - PARCIAL — curingas de terceiro fechados e wildcard do `cleanup-notifications` removido
   (22/12/2026). Resta a desativação do host Lovable, que é decisão do dono.
+
+## Fechamento do item 1 (2026-12-27)
+
+**O `getCorsHeaders` compartilhado deixou de anunciar a Lovable para todo mundo.**
+
+Estado anterior (`supabase/functions/_shared/cors.ts:51-59`): quando a `Origin` não estava na allowlist,
+a resposta devolvia `Access-Control-Allow-Origin: https://vamos-build-awesome.lovable.app`. O comentário
+dizia que isso "blocks browser requests from unknown origins" — mas o browser bloqueia com `null` ou com
+qualquer valor estranho; devolver a origem da Lovable **anunciava o app que estamos desligando** em toda
+requisição sem `Origin` reconhecida, em **96 funções** que importam `getCorsHeaders`.
+
+Agora, origem não reconhecida (ou ausente) não recebe `Access-Control-Allow-Origin` nenhum.
+
+**Teste endurecido** — `tests/edge-functions/cors.test.ts` antes só exigia `not.toBe(origin)`, o que o
+fallback satisfazia. Agora exige `toBeUndefined()` para as cinco origens externas e para requisição sem
+`Origin`. Suíte de edge functions: **508/508**. Prova negativa: restaurando o `cors.ts` anterior, **6 falhas**.
+
+**Item 2 continua em aberto e é decisão do dono:** desativar `https://vamos-build-awesome.lovable.app`
+(o `EXACT_ALLOWED_ORIGINS` ainda lista as três origens dela). Nada foi removido da allowlist.
+
+**NÃO VERIFICADO:** as 96 funções não foram republicadas — a mudança só vale após deploy (PR #1235).
