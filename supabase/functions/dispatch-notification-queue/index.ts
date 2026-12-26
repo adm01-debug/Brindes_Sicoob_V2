@@ -100,6 +100,21 @@ Deno.serve(async (req: Request) => {
       const { data } = await supabase.auth.admin.getUserById(userId);
       return data?.user?.email ?? undefined;
     },
+    // PLA-T047: mesma regra do helper `sicoob_actor_is_active` (profiles
+    // is_active + sem deleted_at), mas aplicada aqui porque aquela função SQL
+    // libera `service_role` — e esta edge roda como service_role, então ela
+    // diria "ativo" para todo mundo.
+    destinatarioAtivo: async (userId) => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("is_active, deleted_at")
+        .or(`user_id.eq.${userId},id.eq.${userId}`)
+        .maybeSingle();
+      const perfil = data as { is_active?: boolean | null; deleted_at?: string | null } | null;
+      // Sem perfil = usuário de auth sem cadastro no portal; não é desligado.
+      if (!perfil) return true;
+      return perfil.is_active === true && !perfil.deleted_at;
+    },
     buscarWhatsapp: async (userId) => {
       const { data } = await supabase
         .from("profiles")
