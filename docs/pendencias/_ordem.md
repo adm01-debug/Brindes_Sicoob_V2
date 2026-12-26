@@ -270,7 +270,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 264 | EDG-39 | P2 | RESOLVIDO | Padrão de CORS não aplicado |
 | 265 | EDG-40 | P2 | RESOLVIDO | `config.toml` não declara gateway das funções com autenticação própria |
 | 266 | EDG-42 | P2 | RESOLVIDO | Auditoria de órfãos: botão "Executar agora" sempre falha |
-| 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
+| 267 | EDG-43 | P2 | RESOLVIDO | Monitores de erro sem execução e sem substituto |
 | 268 | EDG-44 | P2 | PRONTO | Alertas Sentry e gates de observabilidade das Edge Functions |
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
 | 270 | EDG-47 | P2 | PRONTO | `connections-hub-audit` aprova sem verificar e executa rotinas |
