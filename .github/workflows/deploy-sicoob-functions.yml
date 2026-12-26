@@ -86,6 +86,7 @@ jobs:
             webhook-inbound \
             inbound-webhook-processor \
             recheck-file-scans \
+            cleanup-notifications \
             send-notification \
             trends-insights \
             send-newsletter \

@@ -43,6 +43,7 @@ vi.mock("@/components/quotes/QuoteSingularApprovalActions", () => ({ QuoteSingul
 vi.mock("@/components/quotes/QuoteMobileActionBar", () => ({ QuoteMobileActionBar: vazio }));
 vi.mock("@/components/quotes/QuoteSingularRequestButton", () => ({ QuoteSingularRequestButton: vazio }));
 vi.mock("@/components/quotes/QuoteCommentsSection", () => ({ QuoteCommentsSection: vazio }));
+vi.mock("@/components/quotes/QuoteSupplierProposalsCard", () => ({ QuoteSupplierProposalsCard: vazio }));
 vi.mock("@/components/quotes/QuoteAccessLogCard", () => ({ QuoteAccessLogCard: vazio }));
 vi.mock("@/components/quotes/QuoteApprovalLinkCard", () => ({ QuoteApprovalLinkCard: vazio }));
 vi.mock("@/components/quotes/QuoteVersionHistory", () => ({ QuoteVersionHistory: vazio }));
