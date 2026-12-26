@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cb59019e9e` · branch `main` · 2026-12-26 00:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `735059c78a` · branch `main` · 2026-12-26 02:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
-| … +616 linhas — lista completa em `context.json` | | | | | | |
+| … +617 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `orders` | `fulfillment_status` | default 'unfulfilled'::text |
 | `orders` | `subtotal` | default 0 |
 | `orders` | `discount_amount` | default 0 |
-| … +2125 linhas — lista completa em `context.json` | | |
+| … +2127 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1169,6 +1169,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sicoob_order_incident_events` | `to_status` | **livre (sem enum/CHECK)** |  |
 | `sicoob_campaigns` | `status` | `ativa`, `cancelada`, `encerrada`, `rascunho` | `rascunho` |
 | `crm_deals` | `stage` | `em_negociacao`, `ganho`, `novo`, `perdido`, `proposta_enviada` | `novo` |
+| `cron_dispatch_runs` | `state` | `failed`, `queued`, `succeeded`, `timed_out` | `queued` |
 | `admin_audit_log_default` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2024` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2025` | `status` | **livre (sem enum/CHECK)** |  |
@@ -4999,7 +5000,7 @@ _nenhum item encontrado_
 | `priceFrom: Math.round(t.avgPrice * 0.9),` | `src/components/bi/ClientHealthHero.tsx` |
 | `* Heurística: empresas do mesmo ramo + (LTV agregado de quotes ±30% do cliente atual)` | `src/components/bi/ClientLookalikes.tsx` |
 | `// Heurística: cliente / (cliente + 1.5 × média setor) — capped 5..95%` | `src/components/bi/ClientVsIndustryComparison.tsx` |
-| `<span>Verba acima de 90% — novos pedidos podem exigir aprovação</span>` | `src/components/cart/CartPaBudgetBalance.tsx` |
+| `// nenhum pedido entra, entao o painel precisa alertar, nao ficar em 0% calmo.` | `src/components/cart/CartPaBudgetBalance.tsx` |
 | `transition={{ delay: index * 0.03 }}` | `src/components/cart/SortableCartItem.tsx` |
 | `transition={{ delay: idx * 0.03, type: "spring", stiffness: 400, damping: 25 }}` | `src/components/collections/AddToCollectionModal.tsx` |
 | `transition={{ delay: index * 0.035, type: "spring", stiffness: 380, damping: 28 }}` | `src/components/collections/CollectionGridCard.tsx` |
@@ -5743,7 +5744,7 @@ _nenhum item encontrado_
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
 | `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| … +150 linhas — lista completa em `context.json` | |
+| … +156 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6199,7 +6200,7 @@ _nenhum item encontrado_
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| … +1193 linhas — lista completa em `context.json` | |
+| … +1196 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

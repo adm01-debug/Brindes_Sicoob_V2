@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb59019e9eef628da8216db7858c9f1748534880",
+  "commit": "735059c78a4ece6cea92ade62d9f6247edf36d9c",
   "branch": "main",
-  "data_commit": "2026-12-25T21:22:58Z",
+  "data_commit": "2026-12-25T23:40:15Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "735059c",
+    "data": "2026-12-25",
+    "assunto": "fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)"
+   },
    {
     "sha": "cb59019",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "a885afd",
     "data": "2026-12-23",
     "assunto": "feat(ocorrencias): tela de ocorrência de pedido sobre o backend PLB-27 (#1219)"
-   },
-   {
-    "sha": "03d178e",
-    "data": "2026-12-23",
-    "assunto": "fix(sicoob): encaixar decisão e ações nas telas no celular (#1221)"
    }
   ],
-  "arquivos_mudados_7d": 544,
+  "arquivos_mudados_7d": 551,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -148,11 +148,11 @@
     "mudancas": 112
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 107
+    "pasta": "src/pages/admin",
+    "mudancas": 108
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/components/quotes",
     "mudancas": 107
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6180,
+  "arquivos_total": 6185,
   "arquivos_codigo": 3797,
-  "linhas_codigo": 585132,
+  "linhas_codigo": 585165,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -325,13 +325,13 @@
   "componentes": 1200,
   "hooks": 432,
   "edge_functions": 113,
-  "tabelas": 322,
-  "migrations": 758,
-  "cron_jobs": 58,
+  "tabelas": 323,
+  "migrations": 760,
+  "cron_jobs": 59,
   "testes": 1354,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1041
+  "docs_md": 1042
  },
  "por_pasta": {
   "docs/execucao": {
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5687
+   "linhas": 5695
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1142,
-   "linhas": 173843
+   "linhas": 173846
   },
   "src/constants": {
    "arquivos": 3,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 221,
-   "linhas": 59556
+   "linhas": 59578
   },
   "src/routes": {
    "arquivos": 9,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2695
+   "linhas": 2703
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

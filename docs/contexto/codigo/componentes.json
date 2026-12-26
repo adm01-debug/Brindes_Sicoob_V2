@@ -5032,7 +5032,7 @@
     "CartPaBudgetBalance"
    ],
    "export_default": null,
-   "linhas": 55,
+   "linhas": 58,
    "dominio": "components/cart",
    "hooks_locais": [
     "useAuth",
@@ -16705,7 +16705,7 @@
     "BudgetFormDialog"
    ],
    "export_default": "AdminVerbasPage",
-   "linhas": 603,
+   "linhas": 625,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [

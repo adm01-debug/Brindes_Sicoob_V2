@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 758,
+ "migrations": 760,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -203,6 +203,7 @@
   "cleanup_webhook_logs",
   "cleanup_workspace_notification_alerts",
   "close_sicoob_order_sla",
+  "collect_cron_dispatch_results",
   "collect_sicoob_portal_health",
   "complete_optimization",
   "confirm_sicoob_order",
@@ -2278,6 +2279,11 @@
    "nome": "sicoob-bitrix-sync-full",
    "agenda": "10 7 * * *",
    "migration": "20261207240000_edg10_agenda_sync_full_bitrix.sql"
+  },
+  {
+   "nome": "sicoob-cron-dispatch-collect",
+   "agenda": "3-57/6 * * * *",
+   "migration": "20261223235700_monitor_de_disparos_cron_pg_net.sql"
   },
   {
    "nome": "sicoob-cron-job-health",
@@ -9919,6 +9925,101 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "cron_dispatch_runs": {
+   "colunas": {
+    "completed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dispatcher": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "error_message": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "request_id": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "requested_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "clock_timestamp()",
+     "ref": null
+    },
+    "state": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'queued'",
+     "ref": null
+    },
+    "status_code": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "target": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "deny_non_service_role",
+     "comando": "all",
+     "para": "PUBLIC",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_cron_dispatch_runs_queued_request",
+     "colunas": "request_id, requested_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_cron_dispatch_runs_state",
+     "colunas": "state, requested_at",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261223235700_monitor_de_disparos_cron_pg_net.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "custom_kits": {
    "colunas": {

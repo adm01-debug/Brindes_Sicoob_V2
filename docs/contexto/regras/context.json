@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cb59019e9eef628da8216db7858c9f1748534880",
+  "sha": "735059c78a4ece6cea92ade62d9f6247edf36d9c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 00:31 UTC",
-  "files_total": 6183,
-  "code_files": 4617,
-  "code_lines": 669728
+  "generated_at": "2026-12-26 02:18 UTC",
+  "files_total": 6188,
+  "code_files": 4621,
+  "code_lines": 670466
  },
  "version": "1.3.2",
- "facts_hash": "887248436201648d",
+ "facts_hash": "0ca5d1b35f889708",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -424,7 +424,7 @@
   "languages": {
    ".ts": 1852,
    ".tsx": 1650,
-   ".sql": 872,
+   ".sql": 876,
    ".mjs": 190,
    ".py": 88,
    ".cjs": 10,
@@ -15091,11 +15091,7 @@
     ],
     "constraints": [
      "UNIQUE (cooperativa_id, ano, mes)",
-     "constraint check_verba_total_positive CHECK (verba_total > 0)",
-     "constraint check_limite_alcada_non_negative CHECK (limite_alcada >= 0)",
-     "constraint check_limite_alcada_within_budget CHECK (limite_alcada <= verba_total)",
-     "constraint check_ano_range CHECK (ano >= 2000 AND ano <= 2100)",
-     "constraint check_mes_range CHECK (mes >= 1 AND mes <= 12)"
+     "constraint check_limite_alcada_within_budget CHECK (limite_alcada <= verba_total)"
     ],
     "src": "supabase/migrations/20260502143127_cebe731a-273c-4205-8836-c8819504e437.sql",
     "comment": "",
@@ -24951,6 +24947,77 @@
     "constraints": [],
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
     "comment": "CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM).",
+    "origin": "migration"
+   },
+   "cron_dispatch_runs": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "dispatcher",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "target",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "request_id",
+      "type": "bigint NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "state",
+      "type": "text NOT NULL DEFAULT 'queued' CHECK (state IN ('queued', 'succeeded', 'failed', 'timed_out'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "status_code",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "error_message",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "requested_at",
+      "type": "timestamptz NOT NULL DEFAULT clock_timestamp()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     },
+     {
+      "name": "completed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "comment": "Uma linha por disparo HTTP assincrono feito por cron via pg_net. O resultado e materializado por collect_cron_dispatch_results(), porque net.http_post devolve request_id e nao status HTTP.",
     "origin": "migration"
    },
    "local_products": {
@@ -37353,6 +37420,16 @@
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
    },
    {
+    "name": "deny_non_service_role",
+    "table": "cron_dispatch_runs",
+    "cmd": "ALL",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
     "name": "local_products_select_supervisor",
     "table": "local_products",
     "cmd": "SELECT",
@@ -47003,6 +47080,24 @@
      "quote_items"
     ]
    },
+   "collect_cron_dispatch_results": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_alvo record; v_falhas integer; v_alerta_criado integer := 0; v_total_alertas integer := 0; BEGIN WITH respostas AS ( SELECT DISTINCT ON (r.id) d.id AS run_id, r.status_code, r.error_msg, r.content, r.timed_out, r.created FROM net._http_response r JOIN public.cron_dispatch_runs d ON d.request_id = r.id AND d.state = 'queued' AND r.created >= d.requested_at - interval '5 seconds' ORDER BY r.id, d.requested_at DESC, d.id DESC ) UPDATE public.cron_dispatch_runs d SET state = CASE WHEN resp.timed_out IS TRUE THEN 'timed_out' WHEN resp.error_msg IS NOT NULL THEN 'failed' WHEN COALESCE(resp.status_code, 0) NOT BETWEEN 200 AND 399 THEN 'failed' ELSE 'succeeded' END, status_code = resp.stat …",
+    "raises": [],
+    "tables": [
+     "cron_dispatch_runs",
+     "net",
+     "respostas",
+     "user_roles",
+     "v_falhas",
+     "workspace_notifications"
+    ]
+   },
    "set_local_products_updated_at": {
     "args": "",
     "returns": "trigger",
@@ -52744,6 +52839,22 @@
     "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
    },
    {
+    "name": "idx_cron_dispatch_runs_state",
+    "table": "cron_dispatch_runs",
+    "columns": "state, requested_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "name": "idx_cron_dispatch_runs_queued_request",
+    "table": "cron_dispatch_runs",
+    "columns": "request_id, requested_at DESC",
+    "unique": false,
+    "where": "WHERE state = 'queued'",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
     "name": "idx_local_products_created_at",
     "table": "local_products",
     "columns": "created_at DESC",
@@ -53691,6 +53802,8 @@
    "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
    "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
    "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+   "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
+   "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
@@ -54000,6 +54113,7 @@
    "seller_crm_map": "enabled",
    "crm_deals": "enabled",
    "_backup_quotes_bitrix_legado_20261221": "enabled",
+   "cron_dispatch_runs": "enabled",
    "local_products": "enabled"
   },
   "grants": [
@@ -63814,6 +63928,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cron_dispatch_runs",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "cron_dispatch_runs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collect_cron_dispatch_results",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collect_cron_dispatch_results",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "set_local_products_updated_at",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -65110,6 +65256,9 @@
    "column:seller_crm_map.user_id": "Usuario de auth.users resolvido pelo e-mail do vendedor (trigger seller_crm_map_fill_user_id).",
    "table:seller_crm_map": "CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes.",
    "table:crm_deals": "CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM).",
+   "column:pa_budgets.verba_total": "Verba do PA na competencia. Zero e valido (PA sem verba no mes), desde que limite_alcada seja 0 ou NULL: check_limite_alcada_within_budget (limite_alcada <= verba_total) continua valendo e e proposital. O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto.",
+   "column:cooperativa_budgets.verba_total": "Teto da cooperativa na competencia. Zero e valido, desde que limite_alcada seja 0 ou NULL (check_limite_alcada_within_budget segue em vigor). O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK.",
+   "table:cron_dispatch_runs": "Uma linha por disparo HTTP assincrono feito por cron via pg_net. O resultado e materializado por collect_cron_dispatch_results(), porque net.http_post devolve request_id e nao status HTTP.",
    "table:local_products": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura."
   },
   "types_file": "src/integrations/supabase/types.ts"
@@ -75754,8 +75903,8 @@
   },
   {
    "module": "docs",
-   "files": 71,
-   "lines": 9290,
+   "files": 73,
+   "lines": 9465,
    "tables": [
     "copilot_contacts",
     "copilot_conversations",
@@ -75828,6 +75977,8 @@
     "src/stores"
    ],
    "file_list": [
+    "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
+    "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
     "docs/execucao/auditoria-20260922/auditar-wrappers.cjs",
     "docs/execucao/auditoria-20260922/coletar.py",
     "docs/execucao/auditoria-20260922/inventario-remoto-pendente.sql",
@@ -76053,7 +76204,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48114,
+   "lines": 48122,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76289,7 +76440,7 @@
   {
    "module": "src/components",
    "files": 1142,
-   "lines": 173843,
+   "lines": 173846,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77114,7 +77265,7 @@
   {
    "module": "src/pages",
    "files": 221,
-   "lines": 59556,
+   "lines": 59578,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -78070,8 +78221,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 758,
-   "lines": 75363,
+   "files": 760,
+   "lines": 75893,
    "tables": [
     "products"
    ],
@@ -85481,6 +85632,7 @@
    "color_nuances",
    "color_variations",
    "company_contacts",
+   "cron_dispatch_runs",
    "entity_versions",
    "feature_flags",
    "future_stock_entries",
@@ -92685,6 +92837,14 @@
    },
    {
     "file": "src/pages/admin/AdminVerbasPage.tsx",
+    "msg": "Informe um valor de verba válido (zero ou maior)"
+   },
+   {
+    "file": "src/pages/admin/AdminVerbasPage.tsx",
+    "msg": "O limite de alçada não pode ser maior que a verba total"
+   },
+   {
+    "file": "src/pages/admin/AdminVerbasPage.tsx",
     "msg": "Preencha todos os campos"
    },
    {
@@ -94078,6 +94238,10 @@
    {
     "file": "supabase/functions/voice-agent/index.ts",
     "msg": "LOVABLE_API_KEY is not configured"
+   },
+   {
+    "file": "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
+    "msg": "Erro ao salvar verba"
    },
    {
     "file": "tests/helpers/react-warning-guard.ts",
@@ -104968,27 +105132,7 @@
    {
     "table": "cooperativa_budgets",
     "column": "(tabela)",
-    "rule": "constraint check_verba_total_positive CHECK (verba_total > 0)"
-   },
-   {
-    "table": "cooperativa_budgets",
-    "column": "(tabela)",
-    "rule": "constraint check_limite_alcada_non_negative CHECK (limite_alcada >= 0)"
-   },
-   {
-    "table": "cooperativa_budgets",
-    "column": "(tabela)",
     "rule": "constraint check_limite_alcada_within_budget CHECK (limite_alcada <= verba_total)"
-   },
-   {
-    "table": "cooperativa_budgets",
-    "column": "(tabela)",
-    "rule": "constraint check_ano_range CHECK (ano >= 2000 AND ano <= 2100)"
-   },
-   {
-    "table": "cooperativa_budgets",
-    "column": "(tabela)",
-    "rule": "constraint check_mes_range CHECK (mes >= 1 AND mes <= 12)"
    },
    {
     "table": "pa_budgets",
@@ -109859,6 +110003,36 @@
     "table": "crm_deals",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "cron_dispatch_runs",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "cron_dispatch_runs",
+    "column": "dispatcher",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron_dispatch_runs",
+    "column": "target",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron_dispatch_runs",
+    "column": "request_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron_dispatch_runs",
+    "column": "state",
+    "rule": "default 'queued'; CHECK state IN ('queued', 'succeeded', 'failed', 'timed_out')"
+   },
+   {
+    "table": "cron_dispatch_runs",
+    "column": "requested_at",
+    "rule": "default clock_timestamp()"
    },
    {
     "table": "local_products",
@@ -132767,6 +132941,30 @@
     "line": "v_janela interval := interval '15 minutes';"
    },
    {
+    "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "line": "-- `DISTINCT ON (r.id)` com `r.created >= d.requested_at - interval '5 seconds'`;"
+   },
+   {
+    "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "line": "AND r.created >= d.requested_at - interval '5 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "line": "AND requested_at < clock_timestamp() - interval '5 minutes';"
+   },
+   {
+    "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "line": "AND w.created_at > clock_timestamp() - interval '1 hour'"
+   },
+   {
+    "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "line": "WHERE requested_at < clock_timestamp() - interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "line": "WHERE requested_at > clock_timestamp() - interval '24 hours'"
+   },
+   {
     "file": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
     "line": "VALUES ($1,$2,$3,$4,ARRAY['approve_order'], now() - interval '1 day', now() + interval '1 day', 'ferias', now())`,"
    },
@@ -132890,7 +133088,7 @@
    },
    {
     "file": "src/components/cart/CartPaBudgetBalance.tsx",
-    "line": "<span>Verba acima de 90% — novos pedidos podem exigir aprovação</span>"
+    "line": "// nenhum pedido entra, entao o painel precisa alertar, nao ficar em 0% calmo."
    },
    {
     "file": "src/components/cart/SortableCartItem.tsx",
@@ -181397,6 +181595,16 @@
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
    },
    {
+    "name": "deny_non_service_role",
+    "table": "cron_dispatch_runs",
+    "cmd": "ALL",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
     "name": "local_products_select_supervisor",
     "table": "local_products",
     "cmd": "SELECT",
@@ -191047,6 +191255,24 @@
      "quote_items"
     ]
    },
+   "collect_cron_dispatch_results": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_alvo record; v_falhas integer; v_alerta_criado integer := 0; v_total_alertas integer := 0; BEGIN WITH respostas AS ( SELECT DISTINCT ON (r.id) d.id AS run_id, r.status_code, r.error_msg, r.content, r.timed_out, r.created FROM net._http_response r JOIN public.cron_dispatch_runs d ON d.request_id = r.id AND d.state = 'queued' AND r.created >= d.requested_at - interval '5 seconds' ORDER BY r.id, d.requested_at DESC, d.id DESC ) UPDATE public.cron_dispatch_runs d SET state = CASE WHEN resp.timed_out IS TRUE THEN 'timed_out' WHEN resp.error_msg IS NOT NULL THEN 'failed' WHEN COALESCE(resp.status_code, 0) NOT BETWEEN 200 AND 399 THEN 'failed' ELSE 'succeeded' END, status_code = resp.stat …",
+    "raises": [],
+    "tables": [
+     "cron_dispatch_runs",
+     "net",
+     "respostas",
+     "user_roles",
+     "v_falhas",
+     "workspace_notifications"
+    ]
+   },
    "set_local_products_updated_at": {
     "args": "",
     "returns": "trigger",
@@ -193990,6 +194216,19 @@
      ],
      "default": "novo",
      "type": "text NOT NULL DEFAULT 'novo' CHECK (stage IN ('novo', 'em_negociacao', 'proposta_enviada', 'ganho', 'perdido'))"
+    },
+    {
+     "table": "cron_dispatch_runs",
+     "column": "state",
+     "enum": "",
+     "allowed": [
+      "failed",
+      "queued",
+      "succeeded",
+      "timed_out"
+     ],
+     "default": "queued",
+     "type": "text NOT NULL DEFAULT 'queued' CHECK (state IN ('queued', 'succeeded', 'failed', 'timed_out'))"
     },
     {
      "table": "admin_audit_log_default",
@@ -197573,6 +197812,21 @@
     ],
     "DELETE": [
      "authenticated: public.can_manage_connections((SELECT auth.uid()))"
+    ]
+   },
+   "cron_dispatch_runs": {
+    "rls": "enabled",
+    "SELECT": [
+     "PUBLIC: false"
+    ],
+    "INSERT": [
+     "PUBLIC: false"
+    ],
+    "UPDATE": [
+     "PUBLIC: false"
+    ],
+    "DELETE": [
+     "PUBLIC: false"
     ]
    },
    "custom_kits": {
@@ -201498,6 +201752,7 @@
    "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
    "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
+   "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
@@ -201659,6 +201914,7 @@
    "cleanup_test_auth_orphans",
    "cleanup_webhook_logs",
    "cleanup_workspace_notification_alerts",
+   "collect_cron_dispatch_results",
    "collect_sicoob_portal_health",
    "complete_optimization",
    "confirm_sicoob_order",
@@ -211867,6 +212123,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cron_dispatch_runs",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "cron_dispatch_runs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "collect_cron_dispatch_results",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "collect_cron_dispatch_results",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "set_local_products_updated_at",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -213399,6 +213687,7 @@
     "created_by",
     "updated_at"
    ],
+   "cron_dispatch_runs": [],
    "local_products": [
     "created_at",
     "created_by",
@@ -215879,7 +216168,7 @@
    "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "281/321 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
+   "281/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -215999,6 +216288,14 @@
     "// QA-01: piso por módulo crítico. O gate de 80% acima (orçamento) cobre",
     "// hoje (77,77% de branches isolado), uma regressão que não existia."
    ]
+  },
+  "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql": {
+   "path": "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
+   "lines": 52
+  },
+  "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql": {
+   "path": "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
+   "lines": 123
   },
   "docs/execucao/auditoria-20260922/auditar-wrappers.cjs": {
    "path": "docs/execucao/auditoria-20260922/auditar-wrappers.cjs",
@@ -221097,7 +221394,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2695,
+   "lines": 2703,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -232146,7 +232443,7 @@
   },
   "src/components/cart/CartPaBudgetBalance.tsx": {
    "path": "src/components/cart/CartPaBudgetBalance.tsx",
-   "lines": 55,
+   "lines": 58,
    "exports": [
     "function CartPaBudgetBalance"
    ],
@@ -232154,7 +232451,7 @@
     " aria-live="
    ],
    "percents": [
-    "<span>Verba acima de 90% — novos pedidos podem exigir aprovação</span>"
+    "// nenhum pedido entra, entao o painel precisa alertar, nao ficar em 0% calmo."
    ]
   },
   "src/components/cart/CartTabsRich.tsx": {
@@ -266948,7 +267245,7 @@
   },
   "src/pages/admin/AdminVerbasPage.tsx": {
    "path": "src/pages/admin/AdminVerbasPage.tsx",
-   "lines": 603,
+   "lines": 625,
    "exports": [
     "function AdminVerbasPage",
     "function BudgetFormDialog"
@@ -267009,6 +267306,8 @@
     "Erro ao remover",
     "Erro ao salvar limite",
     "Erro ao salvar verba",
+    "Informe um valor de verba válido (zero ou maior)",
+    "O limite de alçada não pode ser maior que a verba total",
     "Preencha todos os campos"
    ],
    "percents": [
@@ -291474,6 +291773,26 @@
    "lines": 175,
    "uses_service_role": true
   },
+  "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql": {
+   "path": "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
+   "lines": 181,
+   "errors": [
+    "Erro ao salvar verba"
+   ]
+  },
+  "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql": {
+   "path": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+   "lines": 349,
+   "temporal": [
+    "-- `DISTINCT ON (r.id)` com `r.created >= d.requested_at - interval '5 seconds'`;",
+    "AND r.created >= d.requested_at - interval '5 seconds'",
+    "AND requested_at < clock_timestamp() - interval '5 minutes';",
+    "AND w.created_at > clock_timestamp() - interval '1 hour'",
+    "WHERE requested_at < clock_timestamp() - interval '30 days';",
+    "WHERE requested_at > clock_timestamp() - interval '24 hours'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261224190000_cria_tabela_local_products.sql": {
    "path": "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "lines": 118,
@@ -311567,10 +311886,26 @@
   }
  },
  "git": {
-  "sha": "cb59019e9eef628da8216db7858c9f1748534880",
+  "sha": "735059c78a4ece6cea92ade62d9f6247edf36d9c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "735059c",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)",
+    "files": [
+     "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
+     "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
+     "docs/db/reversoes/README.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/cart/CartPaBudgetBalance.tsx",
+     "src/pages/admin/AdminVerbasPage.tsx",
+     "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
+     "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
+    ]
+   },
    {
     "sha": "cb59019",
     "date": "2026-12-25",
@@ -312021,15 +312356,6 @@
      "e2e/helpers/e2e-resources.ts",
      "src/components/quotes/ClientPicker.tsx"
     ]
-   },
-   {
-    "sha": "dce63e0",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): indice reflete PLC-35, QA-14, QA-65, PLA-T008 e o fim do Sussurro (#1211)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -312043,7 +312369,7 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    2
+    3
    ],
    [
     "src/components/quotes/QuoteSingularApprovalActions.tsx",
@@ -312086,31 +312412,31 @@
     2
    ],
    [
-    "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md",
+    "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
     1
    ],
    [
-    "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
+    "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
     1
    ],
    [
-    "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+    "docs/db/reversoes/README.md",
     1
    ],
    [
-    "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql",
+    "src/components/cart/CartPaBudgetBalance.tsx",
     1
    ],
    [
-    "docs/pendencias/ADM-25-n8n-credenciais-de-api-configur-veis-sem-consumi.md",
+    "src/pages/admin/AdminVerbasPage.tsx",
     1
    ],
    [
-    "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md",
+    "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
     1
    ],
    [
-    "public/_headers",
+    "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
     1
    ]
   ]

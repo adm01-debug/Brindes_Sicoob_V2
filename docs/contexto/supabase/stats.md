@@ -16,25 +16,25 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
 | public.telemetry_events | ~98.5k | 48.4 MB | 43.3 MB | 5.1 MB | ~10 | ~30 | ~760 | 2026-10-30 |
-| public.workspace_notifications | ~20 | 46.7 MB | 31.9 MB | 14.8 MB | ~30 | ~50 | ~87.7k | 2026-12-10 |
-| public.query_telemetry | ~63.7k | 43.7 MB | 9.2 MB | 17.1 MB | 3 | ~30 | ~78.8k | 2026-10-30 |
+| public.workspace_notifications | ~20 | 46.7 MB | 31.9 MB | 14.8 MB | ~30 | ~60 | ~87.7k | 2026-12-10 |
+| public.query_telemetry | ~63.7k | 43.7 MB | 9.2 MB | 17.1 MB | 3 | ~40 | ~80.9k | 2026-10-30 |
 | private._backup_workspace_notifications_20261202 | ~89.1k | 33.5 MB | 33.5 MB | 0 B | 0 | ~10 |  | 2026-12-02 |
 | public.notification_logs | ~78.5k | 19.2 MB | 15.2 MB | 4.0 MB | 0 | ~40 | ~100 | 2026-12-02 |
 | public.admin_audit_log_y2026_m10 | ~20.3k | 17.9 MB | 9.1 MB | 8.8 MB | ~20 | ~20 | ~21.8k | 2026-10-28 |
-| public.sicoob_approval_worker_dispatches | ~43.2k | 16.7 MB | 10.5 MB | 6.1 MB | ~7.9k | ~106.2k | ~347.8k | 2026-12-23 |
+| public.sicoob_approval_worker_dispatches | ~43.2k | 16.7 MB | 10.5 MB | 6.1 MB | ~8.1k | ~106.3k | ~348.2k | 2026-12-23 |
 | public.e2e_cleanup_audit | ~10.5k | 6.6 MB | 3.6 MB | 3.0 MB | 7 | ~90 | ~40 | 2026-10-30 |
 | public.login_attempts | ~7.7k | 3.1 MB | 2.1 MB | 984.0 KB | 0 | ~920 | ~6.6k | 2026-10-18 |
 | public.espelho_fornecedores | ~1.9k | 1.8 MB | 1.3 MB | 472.0 KB | 0 | ~30 | ~34.9k | 2026-12-25 |
 | public.mcp_access_violations | ~2k | 1016.0 KB | 496.0 KB | 480.0 KB | ~180 | ~40 | ~4.2k | 2026-10-27 |
-| public.health_probe_runs | ~4.8k | 720.0 KB | 344.0 KB | 336.0 KB | ~20 | ~5k | ~33.6k | 2026-12-25 |
+| public.health_probe_runs | ~4.8k | 728.0 KB | 352.0 KB | 336.0 KB | ~30 | ~5k | ~33.8k | 2026-12-25 |
 | public.admin_audit_log_y2026_m09 | ~180 | 504.0 KB | 256.0 KB | 208.0 KB | 0 | ~880 | ~9.6k |  |
 | public.espelho_transportadoras | ~390 | 448.0 KB | 256.0 KB | 152.0 KB | 0 | ~40 | ~6.8k | 2026-12-25 |
 | public.quotes | 0 | 328.0 KB | 8.0 KB | 296.0 KB | ~10 | ~3k | ~45.6k | 2026-11-07 |
-| public.connection_test_history | ~400 | 264.0 KB | 72.0 KB | 152.0 KB | ~100 | ~11.4k | ~21.4k | 2026-12-25 |
+| public.connection_test_history | ~400 | 264.0 KB | 72.0 KB | 152.0 KB | ~110 | ~11.4k | ~21.4k | 2026-12-25 |
 | public.sicoob_orders | ~10 | 192.0 KB | 8.0 KB | 160.0 KB | 7 | ~6.6k | ~5.9k | 2026-10-16 |
 | public.sicoob_invitations | 0 | 184.0 KB | 8.0 KB | 168.0 KB | 0 | ~60 | ~130 |  |
 | public.orders | 0 | 160.0 KB | 8.0 KB | 144.0 KB | 0 | ~80 | ~12.3k |  |
-| public.request_rate_limits | ~70 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~1.9k | ~85.2k | 2026-12-26 |
+| public.request_rate_limits | ~80 | 160.0 KB | 16.0 KB | 104.0 KB | ~20 | ~1.9k | ~85.5k | 2026-12-26 |
 | public.admin_audit_log_default | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 0 | ~500 | ~10.9k |  |
 | public.admin_audit_log_y2026_m05 | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 0 | ~880 | ~160 |  |
 | public.admin_audit_log_y2026_m08 | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 0 | ~880 | ~160 |  |
@@ -42,14 +42,14 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.admin_audit_log_y2026_m11 | 0 | 136.0 KB | 8.0 KB | 120.0 KB | 3 | ~500 | ~10.9k |  |
 | public.admin_audit_log_y2026_m12 | 0 | 136.0 KB | 8.0 KB | 120.0 KB | 5 | ~500 | ~10.9k |  |
 | public.bot_detection_log | ~30 | 128.0 KB | 24.0 KB | 64.0 KB | ~30 | ~800 | ~2.8k | 2026-11-13 |
-| public.pa_budgets | 6 | 128.0 KB | 8.0 KB | 80.0 KB | 9 | ~150 | ~300 | 2026-12-03 |
+| public.pa_budgets | 6 | 128.0 KB | 8.0 KB | 80.0 KB | 9 | ~160 | ~300 | 2026-12-03 |
 | public.search_analytics | 0 | 128.0 KB | 8.0 KB | 112.0 KB | 3 | ~50 | ~810 |  |
 | public.ownership_audit_reports | 0 | 120.0 KB | 56.0 KB | 32.0 KB | 0 | ~30 | ~30 |  |
 | public.e2e_cleanup_rate_limit | ~390 | 112.0 KB | 32.0 KB | 40.0 KB | ~30 | ~240 | ~12.8k | 2026-10-29 |
 | public.product_views | ~60 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | ~840 | ~1.5k |  |
-| public.sicoob_approval_requests | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 5 | ~80 | ~103k |  |
+| public.sicoob_approval_requests | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 5 | ~80 | ~103.1k |  |
 | public.admin_config_audit | ~70 | 104.0 KB | 40.0 KB | 32.0 KB | ~40 | ~40 | ~30 |  |
-| public.external_connections | 2 | 104.0 KB | 8.0 KB | 88.0 KB | ~10 | ~36.4k | ~120 |  |
+| public.external_connections | 2 | 104.0 KB | 8.0 KB | 88.0 KB | 6 | ~36.5k | ~120 |  |
 | public.cooperativas | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 2 | ~270 | ~740 |  |
 | public.espelho_colaboradores | ~20 | 96.0 KB | 16.0 KB | 48.0 KB | ~20 | ~50 | ~340 |  |
 | public.favorite_items | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 6 | ~4.1k | ~10.1k |  |
@@ -78,7 +78,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.sicoob_delivery_receipt_events | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~30 | ~30 |  |
 | public.sicoob_order_artwork_versions | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~70 | ~90 |  |
 | public.sicoob_order_history | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | ~60 | ~130 |  |
-| public.sicoob_order_items | 0 | 80.0 KB | 16.0 KB | 32.0 KB | ~30 | ~40 | ~50 |  |
+| public.sicoob_order_items | 0 | 80.0 KB | 16.0 KB | 32.0 KB | ~30 | ~50 | ~50 |  |
 | public.sincronizacoes_execucoes | ~50 | 80.0 KB | 16.0 KB | 32.0 KB | 0 | ~30 | 0 |  |
 | public.product_component_location_techniques | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | ~30 | 0 |  |
 | public.product_group_location_techniques | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | ~30 | 0 |  |
@@ -98,7 +98,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.quote_approval_evidence_keys | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~50 | 3 |  |
 | public.quote_approval_tokens | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~880 | ~840 |  |
 | public.quote_history | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~650 | ~70 |  |
-| public.sicoob_approval_deliveries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~160.2k | ~467.2k |  |
+| public.sicoob_approval_deliveries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~160.3k | ~467.7k |  |
 | public.sicoob_approval_policies | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~30 | ~170 |  |
 | public.sicoob_order_comments | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~30 | 0 |  |
 | public.step_up_audit_log | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~40 | 0 |  |
@@ -115,7 +115,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.sicoob_order_invoices | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~60 | ~40 |  |
 | private.quote_price_attestations | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~20 | 0 |  |
 | public.ai_usage_logs | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~60 | ~1.5k |  |
-| public.art_file_attachments | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~70 | 0 |  |
+| public.art_file_attachments | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~90 | 0 |  |
 | public.audit_evidence | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | 4 |  |
 | public.collections | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~60 | ~75.3k |  |
 | public.custom_kits | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~1.9k | ~6.8k |  |
@@ -134,16 +134,16 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.quote_save_idempotency | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~40 | ~50 |  |
 | public.sales_goals | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~60 | 0 |  |
 | public.scheduled_notifications | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~80 | ~5.9k |  |
-| public.scheduled_reports | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~1.4k | ~4.1k |  |
+| public.scheduled_reports | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~1.4k | ~4.2k |  |
 | public.seller_cart_items | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~40 | ~16k | ~270 |  |
 | public.seller_carts | 2 | 48.0 KB | 8.0 KB | 32.0 KB | ~40 | ~39.2k | ~39.6k |  |
 | public.sicoob_centrais | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~50 | 3 |  |
-| public.sicoob_document_registry | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~30 |  |
+| public.sicoob_document_registry | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~60 | ~30 |  |
 | public.sicoob_manager_audit | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~30 | ~30 |  |
 | public.step_up_tokens | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~7.6k | 0 |  |
 | public.user_comparisons | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~910 | ~870 |  |
 | public.user_onboarding | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~50 | ~69.4k |  |
-| public.webhook_delivery_metrics | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~30 | ~12.1k |  |
+| public.webhook_delivery_metrics | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~30 | ~12.2k |  |
 | public.access_blocked_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~60 | ~60 |  |
 | public.access_security_settings | 1 | 40.0 KB | 8.0 KB | 32.0 KB | 0 | ~3.4k | 0 |  |
 | public.ai_usage_quotas | 0 | 40.0 KB | 8.0 KB | 32.0 KB | 0 | ~30 | ~1.1k |  |
@@ -155,7 +155,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.crm_deals | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
 | public.entity_versions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
 | public.follow_up_reminders | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~70 | ~30 |  |
-| public.ip_access_control | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~130 | ~7.2k |  |
+| public.ip_access_control | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~140 | ~7.2k |  |
 | public.ip_whitelist | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~660 | ~750 |  |
 | public.kit_collaborators | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | 0 |  |
 | public.limit_increase_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~70 |  |
@@ -165,7 +165,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.product_categories | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~30 | 2 |  |
 | public.product_price_freshness_overrides | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~340 | ~110 |  |
 | public.push_subscriptions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~70 | ~30 |  |
-| public.rls_denial_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | ~720 |  |
+| public.rls_denial_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~60 | ~730 |  |
 | public.role_migration_items | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | 0 |  |
 | public.sicoob_order_incidents | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~30 | 0 |  |
 | public.sicoob_order_item_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~50 | ~60 |  |
@@ -181,9 +181,9 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.cost_centers | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 3 |  |
 | public.coupon_redemptions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | 0 |  |
 | public.export_audit_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~60 |  |
-| public.export_jobs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~108k |  |
+| public.export_jobs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~108.2k |  |
 | public.favorite_items_trash | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~4.2k |  |
-| public.file_scan_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~20 |  |
+| public.file_scan_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~20 |  |
 | public.inbound_webhook_events | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~70 |  |
 | public.industry_recommendations | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.kit_comments | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | 0 |  |
@@ -257,11 +257,11 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.qa_block_monitor_runs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.qa_run_steps | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~30 | 0 |  |
 | public.quote_approval_evidence_key_rotations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 5 | 0 |  |
-| public.quote_item_personalizations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~30 | 8 |  |
+| public.quote_item_personalizations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 8 |  |
 | public.role_permissions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~61.7k | ~1.9k |  |
 | public.saved_filters | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~470 | ~4.6k |  |
 | public.saved_trends_views | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~50 | ~830 |  |
-| public.scheduled_exports | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~107.6k | ~550 |  |
+| public.scheduled_exports | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~107.7k | ~550 |  |
 | public.sensitive_access_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~60 | ~60 |  |
 | public.sicoob_approval_delivery_archive | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~30 | 0 |  |
 | public.sicoob_order_incident_events | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
@@ -324,18 +324,18 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~56.8k | ~45.2M | 796.89 | `SELECT public.monitor_sicoob_approval_worker()` |
-| postgres | ~109k | ~8.5M | 78.28 | `SELECT public.dispatch_sicoob_approval_worker()` |
-| postgres | ~113.7k | ~7.1M | 62.80 | `SELECT public.dispatch_sicoob_export_worker()` |
+| postgres | ~56.8k | ~45.3M | 796.99 | `SELECT public.monitor_sicoob_approval_worker()` |
+| postgres | ~109.1k | ~8.5M | 78.26 | `SELECT public.dispatch_sicoob_approval_worker()` |
+| postgres | ~113.8k | ~7.1M | 62.78 | `SELECT public.dispatch_sicoob_export_worker()` |
 | authenticated | ~105.4k | ~4.3M | 40.78 | `WITH pgrst_source AS (UPDATE "public"."profiles" SET "last_login_at" = "pgrst_body"."last_login_at" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "last_login_at" FROM json_to_record(pgrst_payload.json_data` |
 | authenticated | ~2.6k | ~3.8M | 1444.75 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry"."id" FROM "public"."query_telemetry" WHERE "public"."query_telemetry"."created_at" >= $1 LIMIT $2 OFFSET $3 ) , pgrst_source_count AS (SELECT $5 FROM "public"."que` |
-| service_role | ~102.8k | ~3.4M | 33.29 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_request_id" FROM json_to_record(pgrst_payload.json_data) AS _("p_request_id" uuid) LIMIT $4) pgrst_body , LATERA` |
-| postgres | ~1.1k | ~3.1M | 2813.71 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| service_role | ~102.9k | ~3.4M | 33.29 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_request_id" FROM json_to_record(pgrst_payload.json_data) AS _("p_request_id" uuid) LIMIT $4) pgrst_body , LATERA` |
+| postgres | ~1.1k | ~3.1M | 2812.96 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
 | authenticated | ~2.7k | ~2.6M | 972.64 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry"."id" FROM "public"."query_telemetry" WHERE "public"."query_telemetry"."cache_hit" = $1 AND "public"."query_telemetry"."created_at" >= $2 LIMIT $3 OFFSET $4 ) , pgr` |
 | authenticated | ~6.6k | ~2.1M | 323.78 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry".* FROM "public"."query_telemetry" WHERE "public"."query_telemetry"."severity" = $1 AND "public"."query_telemetry"."created_at" >= $2 LIMIT $3 OFFSET $4 ) , pgrst_s` |
-| authenticator | ~1.8k | ~2M | 1084.50 | `SELECT name FROM pg_timezone_names` |
+| authenticator | ~1.8k | ~2M | 1084.53 | `SELECT name FROM pg_timezone_names` |
 | authenticated | ~63.2k | ~1.7M | 27.68 | `WITH pgrst_source AS ( SELECT "public"."workspace_notifications".* FROM "public"."workspace_notifications" WHERE "public"."workspace_notifications"."user_id" = $1 ORDER BY "public"."workspace_notifications"."created_at" ` |
-| postgres | ~28.4k | ~1.7M | 59.51 | `SELECT public.dispatch_sicoob_external_db_keepalive()` |
+| postgres | ~28.4k | ~1.7M | 59.52 | `SELECT public.dispatch_sicoob_external_db_keepalive()` |
 | service_role | ~2k | ~1.7M | 819.47 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_user_id", "_reason", "_source", "_operation", "_target_key_id", "_ip", "_user_agent", "_request_id", "_d` |
 | authenticated | ~2.5k | ~1.5M | 607.74 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry"."duration_ms", "public"."query_telemetry"."severity", "public"."query_telemetry"."record_count", "public"."query_telemetry"."created_at", "public"."query_telemetry` |
 | authenticated | ~117k | ~1.4M | 12.19 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM "public"."get_sicoob_access_state"() pgrst_call) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), $4) ` |
@@ -344,9 +344,9 @@ _nenhum_
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 9 |
+| authenticator | idle | 8 |
 | pgbouncer | idle | 1 |
-| postgres | active | 2 |
-| supabase_admin | active | 1 |
-| supabase_admin | idle | 1 |
+| postgres | active | 1 |
+| postgres | idle | 1 |
+| supabase_admin | idle | 2 |
 | supabase_admin |  | 1 |

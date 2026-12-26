@@ -58485,7 +58485,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.dispatch_error_monitor();",
           "database": "postgres",
           "jobid": 67,
@@ -58548,7 +58548,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.dispatch_inbound_webhook_processor();",
           "database": "postgres",
           "jobid": 82,
@@ -59891,9 +59891,13 @@
             {
               "file": "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61526,9 +61530,13 @@
             {
               "file": "supabase/migrations/20260502152357_35e058ba-a7e7-43e4-80a4-a67de8324edf.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -70468,9 +70476,13 @@
             {
               "file": "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [
             "20:sicoob-approval-outbox-monitor"
           ],
@@ -71178,9 +71190,13 @@
             {
               "file": "supabase/migrations/20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.pa_budget_move_order",

@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 02:21 UTC
+
+- **cron jobs** alterado (2): `67:sicoob-error-monitor`, `82:inbound-webhook-processor`
+- **functions** alterado (4): `public.audit_empty_rls_policies()`, `public.check_order_constraints_trigger()`, `public.monitor_sicoob_approval_worker()`, `public.pa_budget_apply_state(p_order_id uuid, p_total numeric, p_cost_center_id uuid, p_para_estado text, p_motivo text, p_pa_id uuid, p_created_at timestamp with time zone)`
+
 ## 2026-12-26 00:33 UTC
 
 - **functions** alterado (5): `public.auto_block_extreme_offenders()`, `public.cleanup_old_notifications()`, `public.dispatch_sicoob_price_watchers()`, `public.notify_hardening_regression()`, `public.snapshot_hardening_status()`
