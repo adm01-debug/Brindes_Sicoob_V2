@@ -455,6 +455,7 @@ export class OrderService {
     if (!user) throw new Error("Sessão expirada: entre novamente para salvar o modelo.");
 
     const { data: order, error: orderError } = await supabase
+      // rls-allow: lookup por id; RLS valida ownership e organização
       .from("orders")
       .select("id, client_id, order_items(product_id, product_sku, product_name, unit_price)")
       .eq("id", orderId)

@@ -114,6 +114,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   // -> `dispatch_internal_edge('cleanup-notifications', ...)`. Com runtime
   // "source-only" o cron HTTP batia em 404 toda semana.
   "cleanup-notifications": { category: "service", rationale: "Expurgo semanal de notificacoes antigas; chamada pelo cron `cleanup-notifications` (23 3 * * 0) via run_cleanup_notifications() -> dispatch_internal_edge. Falha fechado quando a RPC de limpeza da erro", enforcedBy: "shared-authorize" },
+  "outbound-event-worker": { category: "service", rationale: "EDG-18: drena outbound_event_queue para o webhook-dispatcher; chamada pela cron `outbound-event-worker`, autenticada por requireInternalService. Nao deve ser chamavel por usuario", enforcedBy: "shared-authorize" },
   "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
   "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
