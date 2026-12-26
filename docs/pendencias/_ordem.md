@@ -494,7 +494,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 488 | ADM-08 | P3 | PARCIAL | Auditoria Enterprise/Evidencias com dados reais; ledger imutavel nao iniciado |
 | 489 | ADM-12 | P3 | RESOLVIDO | Pagina de status de conexoes: remocao confirmada, hub cobre o assunto |
 | 490 | ADM-16 | P3 | RESOLVIDO | Metricas de templates de kit: rota e link no menu existem |
-| 491 | ADM-17 | P3 | ORFA | Página de exemplos de desafio MFA (dev) sem rota |
+| 491 | ADM-17 | P3 | PRONTO | Página de exemplos de desafio MFA (dev) sem rota |
 | 492 | ADM-20 | P3 | RESOLVIDO | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
@@ -519,7 +519,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 513 | DB-12 | P3 | PARCIAL | Evidência de aprovação pública: verificação e rotação de chave sem uso |
 | 514 | DB-14 | P3 | PRONTO | Enums de status de pedido sem coluna |
 | 515 | DB-17 | P3 | PRONTO | Alertas de gestor por Slack/e-mail |
-| 516 | DB-18 | P3 | ORFA | Templates de mockup, mídia de componente e buckets de arte planejados |
+| 516 | DB-18 | P3 | PRONTO | Templates de mockup, mídia de componente e buckets de arte planejados |
 | 517 | DB-20 | P3 | RESOLVIDO | DB-20 — relatório de performance Sicoob agora roda EXPLAIN real por papel |
 | 518 | DB-21 | P3 | PRONTO | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
 | 519 | DB-24 | P3 | RESOLVIDO | DB-24 — RPCs de notificação (contagem/marcar como lidas) agora em uso real |
