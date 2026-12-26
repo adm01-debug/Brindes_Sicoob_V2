@@ -94,7 +94,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 88 | PLA-T037 | P3 | RESOLVIDO | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
 | 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
-| 91 | PLA-T043 | P1 | PARCIAL | Logout, revogação e troca de unidade |
+| 91 | PLA-T043 | P1 | RESOLVIDO | Logout, revogação e troca de unidade |
 | 92 | PLA-T044 | P3 | RESOLVIDO | Autosave com estados local/remoto/confirmado/conflito já implementado (QuoteAutoSave.tsx) |
 | 93 | PLA-T048 | P1 | BLOQUEADA_EXTERNA | Homologar provedores, templates e cron |
 | 94 | PLA-T056 | P1 | RESOLVIDO | Verba na aprovação (servidor e exceção) |
@@ -466,7 +466,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 460 | SIC-030 | P2 | PRONTO | Catálogo, curadoria e preço contratado por cooperativa |
 | 461 | SIC-033 | P2 | BLOQUEADA_EXTERNA | Certificação do catálogo mestre somente leitura na origem |
 | 462 | SIC-043 | P2 | PRONTO | SLA de pedido inerte |
-| 463 | SIC-044 | P2 | PARCIAL | Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo inc |
+| 463 | SIC-044 | P2 | RESOLVIDO | Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo inc |
 | 464 | SIC-045 | P2 | PARCIAL | Cancelamento parcial e regra pós-produção |
 | 465 | SIC-046 | P3 | RESOLVIDO | SIC-046 — consolidação de orçamentos agora desdobra em pedidos (RESOLVIDO) |
 | 466 | SIC-050 | P2 | RESOLVIDO | Autorização de status por escopo: corrigida no SQL, falta a versão da tela |
