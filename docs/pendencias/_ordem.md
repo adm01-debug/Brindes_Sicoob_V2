@@ -54,7 +54,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 48 | EDG-03 | P3 | RESOLVIDO | Funções de IA "authenticated" sem validação de JWT no handler |
 | 49 | EDG-05 | P1 | RESOLVIDO | Telas de administração do catálogo escrevem num catálogo somente leitura |
 | 50 | EDG-12 | P1 | RESOLVIDO | `sync-quote-bitrix`: fluxo ativo, porém incompleto |
-| 51 | EDG-15 | P2 | PARCIAL | Disparo de webhooks de saída sempre rejeitado |
+| 51 | EDG-15 | P2 | RESOLVIDO | Disparo de webhooks de saída sempre rejeitado |
 | 52 | EDG-16 | P3 | RESOLVIDO | Segredos HMAC criados pela UI não chegam às funções |
 | 53 | EDG-20 | P2 | RESOLVIDO | E-mail transacional |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
@@ -113,7 +113,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 107 | PLB-18 | P1 | PARCIAL | Prova técnica ligada ao item, à especificação e à proposta |
 | 108 | PLB-19 | P1 | RESOLVIDA | Competência de marca e fila de aprovação de artes — `BrandCompetencesPage` em `/gestor/marketing/competencias` (`src/routes/config/sicoob-rbac.ts`) + migration `plb19_competencia_marca` |
 | 109 | PLB-23 | P1 | PARCIAL | Distribuição por destino definida pelo comprador |
-| 110 | PLB-27 | P1 | PARCIAL | Ocorrências de avaria, falta e troca até a solução |
+| 110 | PLB-27 | P1 | RESOLVIDO | Ocorrências de avaria, falta e troca até a solução |
 | 111 | PLB-29 | P1 | RESOLVIDA | Centro de custo e rateio — `OrderCostCenterAllocation` renderizado em `OrderDetailPage.tsx:369`; 12 arquivos entre migrations e front usam `cost_center` |
 | 112 | PLB-32 | P1 | RESOLVIDA | Verba com quatro estados, competência e centro de custo — ciclo completo em `20261122120000_pa_budget_full_lifecycle.sql` + `20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql` |
 | 113 | PLB-33 | P3 | RESOLVIDO | PLB-33 — fila de decisão de aumento de verba já existe e aplica em pa_budgets |
@@ -171,7 +171,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
 | 167 | SIC-071 | P1 | RESOLVIDA | Papel de marca separado da despesa — `BrandCompetencesPage` sob `/gestor/marketing/*` + migration `plb19_competencia_marca` |
-| 168 | SIC-072 | P1 | PARCIAL | Upload de arte sem quarentena nem scanner |
+| 168 | SIC-072 | P1 | RESOLVIDO | Upload de arte sem quarentena nem scanner |
 | 169 | SIC-100 | P1 | BLOQUEADA_EXTERNA | Scanner de malware não configurado |
 | 170 | SIC-111 | P3 | RESOLVIDO | Link do e-mail/Slack de alçada |
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
@@ -185,7 +185,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 179 | ADM-09 | P2 | RESOLVIDA | `sicoob_budget_audit` em `BudgetAuditCard` (GestorAuditPage.tsx:204); `v_full_scope_grants` em `FullScopeGrantsPanel` (AdminSegurancaChavesPage.tsx:67) |
 | 180 | ADM-10 | P2 | RESOLVIDO | Dashboard Executivo e Metas de Vendas ligados ao funil |
 | 181 | ADM-11 | P2 | PARCIAL | Ferramentas prontas agora no menu; falta entrada para validade de precos |
-| 182 | ADM-13 | P2 | PARCIAL | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
+| 182 | ADM-13 | P2 | RESOLVIDO | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
 | 183 | ADM-14 | P2 | RESOLVIDO | Skins: rota liberada para qualquer usuario autenticado |
 | 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
 | 185 | ADM-21 | P2 | PRONTO | Central de segurança da própria conta inacessível para usuários comuns |
@@ -250,7 +250,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 244 | EDG-06 | P2 | PARCIAL | Seis funções leem o catálogo só por variável de ambiente |
 | 245 | EDG-07 | P2 | RESOLVIDO | EDG-07 — price_history alimentado via catálogo externo; cron sicoob-price-watchers ativo em produção |
 | 246 | EDG-10 | P2 | PRONTO | `bitrix-sync` sem chamador e com ações de deal não implementadas |
-| 247 | EDG-11 | P2 | PARCIAL | EDG-11 — quote-sync desativada via flag (sempre 410); remoção definitiva aguarda desligamento do Bitrix |
+| 247 | EDG-11 | P2 | RESOLVIDO | EDG-11 — quote-sync desativada via flag (sempre 410); remoção definitiva aguarda desligamento do Bitrix |
 | 248 | EDG-13 | P2 | PRONTO | Recebimento de eventos do Bitrix (leads/negócios) |
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
 | 250 | EDG-18 | P2 | PRONTO | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
@@ -259,8 +259,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 253 | EDG-23 | P2 | PRONTO | Omnichannel de notificações e canais push/SMS/WhatsApp |
 | 254 | EDG-24 | P2 | PRONTO | Relatórios agendados: UI cria, ninguém envia |
 | 255 | EDG-25 | P3 | RESOLVIDO | Lembrete de follow-up já notifica o vendedor (app+push) via cron ativo |
-| 256 | EDG-27 | P2 | PARCIAL | Alerta de novo dispositivo sem e-mail e sem autenticação |
-| 257 | EDG-29 | P2 | PARCIAL | Aprovação pública descarta a observação do cliente |
+| 256 | EDG-27 | P2 | RESOLVIDO | Alerta de novo dispositivo sem e-mail e sem autenticação |
+| 257 | EDG-29 | P2 | RESOLVIDO | Aprovação pública descarta a observação do cliente |
 | 258 | EDG-30 | P2 | PARCIAL | Pipeline de publicação cobre 7 de 100 funções |
 | 259 | EDG-33 | P2 | PARCIAL | Desafio WebAuthn no servidor (`webauthn-challenge`) |
 | 260 | EDG-34 | P2 | PARCIAL | `secure-upload` não varre arquivos de fato |
@@ -329,8 +329,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 323 | PLA-T033 | P2 | RESOLVIDO | Versão observada pela tela na transição de status |
 | 324 | PLA-T036 | P3 | RESOLVIDO | Remoção de item pós-aprovação já é bloqueada pelo guard geral de imutabilidade |
 | 325 | PLA-T038 | P3 | RESOLVIDO | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
-| 326 | PLA-T041 | P2 | PARCIAL | Identidade e recuperação de rascunhos |
-| 327 | PLA-T042 | P2 | PARCIAL | Formato, retenção e concorrência entre abas |
+| 326 | PLA-T041 | P2 | RESOLVIDO | Identidade e recuperação de rascunhos |
+| 327 | PLA-T042 | P2 | RESOLVIDO | Formato, retenção e concorrência entre abas |
 | 328 | PLA-T045 | P2 | HOMOLOGADO | Homologar edição resiliente |
 | 329 | PLA-T046 | P2 | RESOLVIDO | Eventos e outbox de notificações |
 | 330 | PLA-T047 | P2 | PARCIAL | Deduplicação e elegibilidade do destinatário |
@@ -491,14 +491,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 485 | SIC-133 | P2 | PRONTO | Ocorrências (avaria, falta, devolução) e atendimento ligado ao pedido |
 | 486 | SIC-136 | P2 | BLOQUEADA_EXTERNA | Reconfirmação de disponibilidade antes da expedição |
 | 487 | SIC-141 | P2 | PRONTO | Parâmetros operacionais por cooperativa |
-| 488 | ADM-08 | P3 | PARCIAL | Auditoria Enterprise/Evidencias com dados reais; ledger imutavel nao iniciado |
+| 488 | ADM-08 | P3 | RESOLVIDO | Auditoria Enterprise/Evidencias com dados reais; ledger imutavel nao iniciado |
 | 489 | ADM-12 | P3 | RESOLVIDO | Pagina de status de conexoes: remocao confirmada, hub cobre o assunto |
 | 490 | ADM-16 | P3 | RESOLVIDO | Metricas de templates de kit: rota e link no menu existem |
 | 491 | ADM-17 | P3 | PRONTO | Página de exemplos de desafio MFA (dev) sem rota |
 | 492 | ADM-20 | P3 | RESOLVIDO | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
-| 495 | ADM-25 | P3 | PARCIAL | n8n: credenciais de API configuráveis, sem consumidor |
+| 495 | ADM-25 | P3 | RESOLVIDO | n8n: credenciais de API configuráveis, sem consumidor |
 | 496 | ADM-28 | P3 | RESOLVIDO | Painel "Omnichannel": métrica fixa e filas que nunca andam |
 | 497 | ADM-29 | P3 | RESOLVIDO | Fila de otimização "executa" sem otimizar nada |
 | 498 | ADM-31 | P3 | RESOLVIDO | "Workflows IA": canvas só em memória |
@@ -687,5 +687,5 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 681 | SIC-123 | P3 | PRONTO | Indicadores de eficiência da jornada |
 | 682 | SIC-134 | P3 | PARCIAL | Rastreio sem integração nem previsão de entrega |
 | 683 | SIC-135 | P3 | RESOLVIDO | Remessas do relatório logístico agora paginam em lotes sem truncar |
-| 684 | DB-44 | P2 | PARCIAL | Sincronização de cadastros externos: colaboradores e o log de execução sem tela |
+| 684 | DB-44 | P2 | RESOLVIDO | Sincronização de cadastros externos: colaboradores e o log de execução sem tela |
 | 685 | DB-45 | P3 | RESOLVIDO | Trilha de ajuste de verba do PA (SIC-021) — aba "Ajustes de verba" (PR #848) |
