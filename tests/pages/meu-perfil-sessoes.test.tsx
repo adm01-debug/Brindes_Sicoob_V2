@@ -36,6 +36,13 @@ vi.mock('@/contexts/AuthContext', () => ({
 }));
 vi.mock('@/components/seo/PageSEO', () => ({ PageSEO: () => null }));
 vi.mock('@/components/security/MfaEnrollmentDialog', () => ({ MfaEnrollmentDialog: () => null }));
+vi.mock('@/hooks/useReauthentication', () => ({
+  useReauthentication: () => ({
+    pedir: vi.fn(async () => true),
+    dialogo: { aberto: false, email: '', segundosBloqueado: 0, cancelar: vi.fn(), confirmar: vi.fn() },
+  }),
+}));
+vi.mock('@/components/security/ReauthDialog', () => ({ ReauthDialog: () => null }));
 vi.mock('sonner', () => ({
   toast: { success: mocks.toastSuccess, error: mocks.toastError },
 }));
