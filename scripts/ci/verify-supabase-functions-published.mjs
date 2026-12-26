@@ -30,6 +30,10 @@ export const requiredFunctions = [
   'webhook-inbound',
   // EDG-34: rechecagem da análise de arquivo (cron a cada 15 min).
   'recheck-file-scans',
+  // EDG-26: o cron `cleanup-notifications` (23 3 * * 0) chama esta edge por
+  // `dispatch_internal_edge`; despublicada, o http_post recebia 404 toda semana
+  // em silencio. Publicada, o expurgo semanal de notificacoes antigas roda.
+  'cleanup-notifications',
   // EDG-17: cron `inbound-webhook-processor` (2 em 2 min) consome
   // `inbound_webhook_events` e entrega ao `webhook-dispatcher`.
   'inbound-webhook-processor',
