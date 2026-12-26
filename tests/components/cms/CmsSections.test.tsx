@@ -90,4 +90,30 @@ describe('CmsSections (ADM-26)', () => {
 
     expect(screen.getByText('Campanha de dezembro')).toBeInTheDocument();
   });
+
+  it('sanitiza o HTML do CMS antes de renderizar na página pública', () => {
+    // HTML vem do administrador, mas a home é pública: script e handler de
+    // evento gravados no CMS não podem rodar no navegador do comprador.
+    useCMSMock.mockReturnValue({
+      banners: [],
+      sections: [
+        secao({
+          id: 'h2',
+          type: 'html',
+          content: {
+            html: '<p>Promoção</p><script>alert(1)</script><img src=x onerror="alert(2)">',
+          },
+        }),
+      ] as never,
+      isLoading: false,
+      refetch: vi.fn(),
+    });
+
+    const { container } = envolver(<CmsSections />);
+
+    const html = container.querySelector('.prose')?.innerHTML ?? '';
+    expect(html).toContain('Promoção');
+    expect(html).not.toContain('<script');
+    expect(html).not.toContain('onerror');
+  });
 });
