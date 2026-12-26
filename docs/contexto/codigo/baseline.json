@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "244a09c143a06e6315bfc54e0be0bf160af17db4",
+  "commit": "5b64e2114b97f7cae4eaf07fb462317c704ed5e6",
   "branch": "main",
-  "data_commit": "2026-12-26T03:39:22Z",
+  "data_commit": "2026-12-26T16:17:59Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5b64e21",
+    "data": "2026-12-26",
+    "assunto": "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)"
+   },
    {
     "sha": "244a09c",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "3254c27",
     "data": "2026-12-23",
     "assunto": "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)"
-   },
-   {
-    "sha": "95436d4",
-    "data": "2026-12-23",
-    "assunto": "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)"
    }
   ],
-  "arquivos_mudados_7d": 558,
+  "arquivos_mudados_7d": 563,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 44
+    "mudancas": 41
    },
    {
     "pasta": "src/components/common",
@@ -218,6 +218,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     "mudancas": 11
    },
@@ -230,20 +234,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/RECUPERACAO/README.md",
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
+    "arquivo": "package-lock.json",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6189,
   "arquivos_codigo": 3801,
-  "linhas_codigo": 585588,
+  "linhas_codigo": 585670,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -528,7 +528,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "arquivos": 1,
-   "linhas": 152
+   "linhas": 155
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5699
+   "linhas": 5778
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1247,7 +1247,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 86
+  "arquivos_acima_500_linhas": 87
  },
  "todos": [
   {

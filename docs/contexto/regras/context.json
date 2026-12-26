@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "244a09c143a06e6315bfc54e0be0bf160af17db4",
+  "sha": "5b64e2114b97f7cae4eaf07fb462317c704ed5e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 04:00 UTC",
+  "generated_at": "2026-12-26 21:30 UTC",
   "files_total": 6192,
   "code_files": 4625,
-  "code_lines": 670889
+  "code_lines": 670971
  },
  "version": "1.3.2",
- "facts_hash": "54645dc33d773d14",
+ "facts_hash": "da9049f2c8cead7c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76207,7 +76207,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48126,
+   "lines": 48208,
    "tables": [
     "a",
     "admin_audit_log",
@@ -85201,6 +85201,10 @@
    {
     "file": "scripts/check-seller-scope.mjs",
     "count": 2
+   },
+   {
+    "file": "scripts/db/check-runtime-refs.mjs",
+    "count": 1
    },
    {
     "file": "scripts/inventario/gerar-banco.mjs",
@@ -215861,6 +215865,13 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
+     "scripts/db/check-runtime-refs.mjs"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
      "scripts/inventario/gerar-banco.mjs"
     ]
    },
@@ -219682,7 +219693,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "path": "scripts/check-critical-test-skip-budget.mjs",
-   "lines": 152,
+   "lines": 155,
    "exports": [
     "const roots",
     "const BASELINE_BY_FILE",
@@ -221682,11 +221693,12 @@
   },
   "scripts/db/check-runtime-refs.mjs": {
    "path": "scripts/db/check-runtime-refs.mjs",
-   "lines": 458,
+   "lines": 537,
    "exports": [
     "function assertInventoryFresh",
     "function analyzeSource"
    ],
+   "dyn_from": 1,
    "rpc": [
     "nome"
    ],
@@ -312051,10 +312063,28 @@
   }
  },
  "git": {
-  "sha": "244a09c143a06e6315bfc54e0be0bf160af17db4",
+  "sha": "5b64e2114b97f7cae4eaf07fb462317c704ed5e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "5b64e21",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)",
+    "files": [
+     ".github/workflows/bundle-check.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/codeql.yml",
+     ".github/workflows/e2e.yml",
+     ".github/workflows/lighthouse.yml",
+     ".github/workflows/security.yml",
+     ".github/workflows/sicoob-ci.yml",
+     "scripts/check-critical-test-skip-budget.mjs",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/check-runtime-refs.mjs"
+    ]
+   },
    {
     "sha": "244a09c",
     "date": "2026-12-26",
@@ -312514,15 +312544,6 @@
      "src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
      "src/pages/sicoob/orders/OrderDetailPage.tsx"
     ]
-   },
-   {
-    "sha": "f32809f",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(edg-10): fecha o item do Bitrix com a prova da remocao (#1220)",
-    "files": [
-     "docs/execucao/o-que-falta-2026-12-14/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -312537,6 +312558,14 @@
    [
     "docs/auditoria-design/PLANO-150.md",
     3
+   ],
+   [
+    ".github/workflows/sicoob-ci.yml",
+    2
+   ],
+   [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    2
    ],
    [
     "public/_headers",
@@ -312579,31 +312608,23 @@
     2
    ],
    [
-    "src/components/sicoob/PendenciasList.tsx",
+    ".github/workflows/bundle-check.yml",
     1
    ],
    [
-    "src/pages/sicoob/GestorDashboardPage.tsx",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/services/sicoob/pendenciasService.ts",
+    ".github/workflows/codeql.yml",
     1
    ],
    [
-    "tests/components/sicoob-pendencias-list.test.tsx",
+    ".github/workflows/e2e.yml",
     1
    ],
    [
-    "tests/components/sicoob-pendencias-service.test.ts",
-    1
-   ],
-   [
-    "docs/RUNBOOK.md",
-    1
-   ],
-   [
-    "src/hooks/useFavoriteReactions.ts",
+    ".github/workflows/lighthouse.yml",
     1
    ]
   ]

@@ -189,7 +189,7 @@
   {
    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
    "descricao": "* check-critical-test-skip-budget.mjs",
-   "linhas": 152,
+   "linhas": 155,
    "env": [
     "CI"
    ],
@@ -677,7 +677,7 @@
   {
    "arquivo": "scripts/db/check-runtime-refs.mjs",
    "descricao": "* check-runtime-refs.mjs",
-   "linhas": 458,
+   "linhas": 537,
    "env": [
     "RUNTIME_INVENTORY_MAX_AGE_DAYS"
    ],

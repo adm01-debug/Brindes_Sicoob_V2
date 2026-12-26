@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `244a09c143a06e6315bfc54e0be0bf160af17db4` (2026-12-26T03:39:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b64e2114b97f7cae4eaf07fb462317c704ed5e6` (2026-12-26T16:17:59Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6189 |
 | arquivos_codigo | 3801 |
-| linhas_codigo | 585588 |
+| linhas_codigo | 585670 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -540,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44628 nós · 75697 arestas · 3060 comunidades · grafo do commit `244a09c1`
-- comunidades maiores: ref_components (689), ref_lib (660), schema-baseline.sql (496), react (436), ref_integrations (435), @tanstack/react-query (319), ref_node_fs (296), ref_pages (279), lucide-react (267), getCorsHeaders (243), react-router-dom (239), framer-motion (238)
+- 44629 nós · 75700 arestas · 3054 comunidades · grafo do commit `5b64e211`
+- comunidades maiores: ref_lib (741), ref_components (665), schema-baseline.sql (496), react (478), ref_integrations (437), ref_node_fs (341), @tanstack/react-query (334), structured-logger.ts (266), ref_pages (240), ref_contexts (238), react-router-dom (227), withStructuredLogging (218)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -551,13 +551,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (15)
 - package.json (12)
+- .github/workflows/sicoob-ci.yml (11)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/QuoteViewPage.tsx (11)
-- .github/workflows/sicoob-ci.yml (10)
 - docs/RECUPERACAO/README.md (10)
+- .github/workflows/ci.yml (9)
 - package-lock.json (9)
-- .github/workflows/ci.yml (8)
 - src/components/layout/SidebarReorganized.tsx (8)
 - src/pages/QuoteBuilderPage.tsx (7)
 - supabase/functions/_shared/edge-authz-manifest.ts (7)
@@ -793,6 +793,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-26 `5b64e21` ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)
 - 2026-12-26 `244a09c` feat: mostra ao gestor o que está esperando a ação dele (#1255)
 - 2026-12-26 `d0376a3` chore: libera a migration da recompra com arte na allowlist (#1257)
 - 2026-12-26 `f126830` chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)
@@ -807,7 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `f3e66c1` chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)
 - 2026-12-24 `8ab7e11` feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)
 - 2026-12-24 `04d6cdf` fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)
-- 2026-12-24 `8f6ec92` fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

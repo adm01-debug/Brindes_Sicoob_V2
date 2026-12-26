@@ -346,6 +346,7 @@
    ],
    "jobs": [
     "escopo",
+    "documentacao",
     "qualidade",
     "strict-ref"
    ],
@@ -389,6 +390,7 @@
     "build",
     "check:agents-md",
     "check:critical-test-skips",
+    "check:docs-consistency",
     "check:npm-audit",
     "check:routes-map",
     "check:search-imports",
