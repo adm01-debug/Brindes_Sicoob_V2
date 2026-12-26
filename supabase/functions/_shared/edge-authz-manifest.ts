@@ -148,6 +148,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
     enforcedBy: "custom",
     skipAnonBypassTest: true,
   },
+  "recheck-file-scans": {
+    category: "service",
+    rationale: "EDG-34: cron `recheck-file-scans` — consulta o veredito da análise do VirusTotal e move para quarentena o arquivo detectado depois do upload",
+    enforcedBy: "custom",
+    skipAnonBypassTest: true,
+  },
   "inbound-webhook-processor": {
     category: "service",
     rationale: "EDG-17: cron `inbound-webhook-processor` — reivindica eventos de `inbound_webhook_events` com lease, roteia e entrega ao webhook-dispatcher por segredo interno",
