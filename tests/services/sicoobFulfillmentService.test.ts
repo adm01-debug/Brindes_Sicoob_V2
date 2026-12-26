@@ -2,8 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { rpc } = vi.hoisted(() => ({ rpc: vi.fn() }));
 
+// Como no supabase-js real, `rpc` depende de `this.rest`: chamado destacado, quebra.
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc },
+  supabase: {
+    rest: { rpc },
+    rpc(this: { rest: { rpc: typeof rpc } }, ...args: unknown[]) {
+      return this.rest.rpc(...args);
+    },
+  },
 }));
 
 import { sicoobFulfillmentService } from '@/services/sicoob/fulfillmentService';
@@ -74,5 +80,21 @@ describe('sicoobFulfillmentService', () => {
     await expect(sicoobFulfillmentService.updateShipment({
       orderId: 'order-1', expectedOrderStatus: 'in_transit', deliveryPhotoPath: 'proof.jpg',
     })).rejects.toBe(failure);
+  });
+
+  it('converte o erro do PostgREST, que é objeto simples, em Error com o motivo', async () => {
+    const message = 'O pedido mudou; atualize a página.';
+    rpc.mockResolvedValue({ data: null, error: { code: 'P0001', message } });
+
+    for (const chamar of [
+      () => sicoobFulfillmentService.getShipment('order-1'),
+      () => sicoobFulfillmentService.updateShipment({
+        orderId: 'order-1', expectedOrderStatus: 'in_transit', deliveryPhotoPath: 'proof.jpg',
+      }),
+    ]) {
+      const error = await chamar().catch((reason: unknown) => reason);
+      expect(error).toBeInstanceOf(Error);
+      expect((error as Error).message).toBe(message);
+    }
   });
 });
