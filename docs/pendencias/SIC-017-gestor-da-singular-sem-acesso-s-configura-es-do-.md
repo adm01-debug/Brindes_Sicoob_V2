@@ -45,3 +45,28 @@ UI — rotas `/gestor/verbas`, `/gestor/delegacoes`, `/gestor/alertas` restritas
 - NAO INICIADO
 
 - Status sincronizado com `docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv` (fonte unica): `RESOLVIDO`, veredito `RESOLVIDO`.
+
+## Fechamento (2026-12-26)
+
+**A ficha estava errada: as duas rotas existem desde a PR #468** (`269e7afa7`, "telas de verbas e
+alertas para o gestor da Singular (SIC-017)").
+
+- `/gestor/verbas` → `src/pages/sicoob/GestorBudgetsPage.tsx`, registrada em `src/routes/config/sicoob-rbac.ts:26`,
+  allowlist `BUDGET_AUTHORITY` em `src/lib/access/role-policy.ts:44`. Entrega `CooperativaCeilingCard` +
+  `BudgetsTab` dentro de `MfaGate` (distribuir verba exige reautenticação).
+- `/gestor/alertas` → `src/pages/sicoob/GestorAlertsPage.tsx`, rota em `sicoob-rbac.ts:28`, allowlist
+  `MANAGERS` em `role-policy.ts:50`. Entrega `NotificationSettingsTab` em modo `readOnly` — o gestor vê os
+  canais de aviso da unidade, mas não os altera.
+- Ligadas de ponta a ponta: menu `SidebarReorganized.tsx:124` e `:136`, breadcrumbs
+  `PersistentBreadcrumbs.tsx:46/48`, painel `GestorDashboardPage.tsx:283` (linka `/gestor/verbas`, não
+  mais `/admin/verbas`).
+
+**O que faltava de verdade:** nenhum teste travava isso — a ficha continuou dizendo "NÃO EXISTE" por
+meses. Criado `tests/components/sicoob/gestorVerbasEAlertas.test.tsx` com 6 casos (rotas, escopo por papel,
+MFA em verbas, alertas somente leitura, link do painel, menu).
+
+**Evidência:** 6/6. Prova negativa: removendo a rota `/gestor/alertas` do RBAC, **1 falha**. Restaurado → 6/6.
+
+**Residual:** `/gestor/alertas` reusa a tela de notificações em modo leitura; alertas operacionais de
+estoque/incidentes continuam em `/inventario` e `/admin/conexoes`. Se o dono quiser uma caixa de alertas
+unificada da Singular, é outro item (não estava no critério desta ficha).
