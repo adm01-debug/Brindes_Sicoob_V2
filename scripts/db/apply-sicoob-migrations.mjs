@@ -1123,12 +1123,18 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
     sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
+  },
+  {
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
   {
     file: "supabase/migrations/20261222120000_pla_t074_coleta_orfaos_storage.sql",
     sha256: "20fc5311a1cad21575b782faa67022bbc3114794c67c78b50d06f6c0c02c3933",
+  },
+  {
+    file: "supabase/migrations/20261226014500_sic113_notificacoes_desconto_comentarios_no_servidor.sql",
+    sha256: "6d15b62bffb8ceff76b70ed9570932721eb9e3dd2d22827f64275581cc73f32c",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
