@@ -1,0 +1,29 @@
+{
+  "ficha": "EDG-34",
+  "titulo": "secure-upload nao varre arquivos de fato",
+  "data": "2026-12-24",
+  "correcoes": [
+    "arquivo novo (404) e submetido ao VirusTotal em vez de liberado",
+    "sem VIRUSTOTAL_API_KEY o upload e recusado com 403 (fail-closed)",
+    "analysis_id guardado em file_scan_logs para rechecagem",
+    "worker recheck-file-scans fecha a analise: limpo, quarentena 451, expira em 24h",
+    "cron recheck-file-scans a cada 15 min + indice parcial da fila"
+  ],
+  "testes": {
+    "secure-upload-submeter-analise.test.ts": "4/4",
+    "recheck-file-scans.test.ts": "6/6",
+    "suite_edge_functions_e_paridade": "57 arquivos, 510 testes, 0 falhas"
+  },
+  "prova_negativa": {
+    "secure-upload-submeter-analise": "1 falha ao trocar a recusa e desligar analise_pendente"
+  },
+  "ratchets": {
+    "check-edge-allowlist-coverage": "101 publicaveis, 0 sem caminho de publicacao",
+    "actionlint": "limpo",
+    "tsc": "limpo"
+  },
+  "nao_verificado": [
+    "nenhuma migration aplicada em producao (sem credencial nesta sessao)",
+    "VIRUSTOTAL_API_KEY nao confirmada no dashboard"
+  ]
+}
