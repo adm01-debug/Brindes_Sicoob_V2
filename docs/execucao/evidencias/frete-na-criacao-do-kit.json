@@ -1,0 +1,80 @@
+{
+  "caso_de_teste": "frete-na-criacao-do-kit",
+  "total": 12,
+  "aprovados": 12,
+  "casos": [
+    {
+      "caso": "sem frete o orcamento nasce sem frete",
+      "obtido": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "caso": "sem frete: shipping_cost zerado",
+      "obtido": "0.00",
+      "esperado": "0.00",
+      "ok": true
+    },
+    {
+      "caso": "com frete: criacao aceita",
+      "obtido": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "caso": "frete gravado",
+      "obtido": "150.50",
+      "esperado": "150.50",
+      "ok": true
+    },
+    {
+      "caso": "tipo de envio vira fob",
+      "obtido": "fob",
+      "esperado": "fob",
+      "ok": true
+    },
+    {
+      "caso": "total inclui o frete",
+      "obtido": "t",
+      "esperado": "t",
+      "ok": true
+    },
+    {
+      "caso": "frete absurdo e recusado",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "e NAO cria orcamento pela metade",
+      "obtido": "2",
+      "esperado": "2",
+      "ok": true
+    },
+    {
+      "caso": "UF malformada e recusada",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "repeticao idempotente nao cria outro orcamento",
+      "obtido": "1",
+      "esperado": "1",
+      "ok": true
+    },
+    {
+      "caso": "e o frete continua o do primeiro pedido",
+      "obtido": "100.00",
+      "esperado": "100.00",
+      "ok": true
+    },
+    {
+      "caso": "a repeticao devolve o frete gravado, nao o do segundo pedido",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    }
+  ],
+  "veredito": "APROVADO"
+}
