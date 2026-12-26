@@ -22,7 +22,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuoteHistory } from "@/hooks/useQuoteHistory";
 
-import { approveQuoteWithPdfAtomically } from "@/services/quoteStatusTransition";
+import { approveQuoteWithPdfAtomically, isQuoteVersionConflict } from "@/services/quoteStatusTransition";
 import type { Json } from "@/integrations/supabase/types";
 
 type Stage = "preview" | "generating" | "ready";
@@ -48,6 +48,8 @@ interface PdfGenerationDialogProps {
   quoteStatus?: string;
   /** PLB-31: versão real do orçamento no banco (não um contador da sessão). */
   quoteVersion?: number;
+  /** PLA-T033: `row_version` do orçamento exibido; a aprovação confere antes de gravar. */
+  quoteRowVersion?: number | null;
   clientPhone?: string;
   approvalLink?: string | null;
   onWhatsApp?: () => void;
@@ -133,8 +135,10 @@ function usePdfDocument(data: ProposalTemplateData | null, options: PdfOptions, 
   return { stage, progress, progressLabel, blob, generate, reset, print };
 }
 
-function usePdfFinalization({ blob, quoteId, quoteNumber, version, onStatusUpdate, close }: {
+function usePdfFinalization({ blob, quoteId, quoteNumber, version, rowVersion, onStatusUpdate, close }: {
   blob: Blob | null; quoteId?: string; quoteNumber?: string; version: number;
+  /** PLA-T033: versão que a tela está exibindo; aprovar sobre outra versão seria aprovar outra proposta. */
+  rowVersion?: number | null;
   onStatusUpdate?: (status: string, url: string) => void; close: () => void;
 }) {
   const [finalizing, setFinalizing] = useState(false);
@@ -145,9 +149,19 @@ function usePdfFinalization({ blob, quoteId, quoteNumber, version, onStatusUpdat
       const filePath = `quotes/${quoteId}/${quoteNumber || quoteId}_v${version}_signed.pdf`;
       const { error } = await supabase.storage.from("proposals").upload(filePath, blob, { upsert: true });
       if (error) throw error;
-      await approveQuoteWithPdfAtomically(quoteId, filePath);
+      await approveQuoteWithPdfAtomically(quoteId, filePath, undefined, { observedVersion: rowVersion ?? null });
       toast.success("Orçamento aprovado e PDF da proposta salvo!"); onStatusUpdate?.("approved", filePath); close();
-    } catch (error) { console.error("Error finalizing quote:", error); toast.error("Erro ao finalizar orçamento"); }
+    } catch (error) {
+      console.error("Error finalizing quote:", error);
+      if (isQuoteVersionConflict(error)) {
+        toast.error("A proposta mudou antes da aprovação", {
+          description: "O PDF gerado não corresponde mais ao orçamento gravado. Recarregue, confira e gere novamente.",
+          action: { label: "Recarregar", onClick: () => window.location.reload() },
+        });
+        return;
+      }
+      toast.error("Erro ao finalizar orçamento");
+    }
     finally { setFinalizing(false); }
   };
   return { finalizing, finalize };
@@ -213,7 +227,7 @@ function ReadyStage({ document, finalizing, finalize, download, canFinalize }: {
   </div></div>;
 }
 
-export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteStatus, quoteVersion, onStatusUpdate, trigger }: PdfGenerationDialogProps) {
+export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteStatus, quoteVersion, quoteRowVersion, onStatusUpdate, trigger }: PdfGenerationDialogProps) {
   const { profile } = useAuth();
   const { logPdfGenerated } = useQuoteHistory();
   const [open, setOpen] = useState(false);
@@ -221,6 +235,7 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
   // PLB-31: imprime a versão real do orçamento; cada download é uma nova
   // emissão do documento e incrementa a versão impressa.
   const [version, setVersion] = useState(quoteVersion ?? proposalData?.version ?? 1);
+  const rowVersion = quoteRowVersion ?? null;
   const effectiveData = useMemo<ProposalTemplateData | null>(() => proposalData ? {
     ...proposalData,
     ...(quoteId ? { quoteId } : {}),
@@ -229,7 +244,7 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
   } : null, [proposalData, quoteId, quoteStatus, version]);
   const document = usePdfDocument(effectiveData, preferences.options, quoteId, logPdfGenerated);
   const finalization = usePdfFinalization({ blob: document.blob, quoteId, quoteNumber,
-    version, onStatusUpdate, close: () => setOpen(false) });
+    version, rowVersion, onStatusUpdate, close: () => setOpen(false) });
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
     if (!nextOpen) document.reset();

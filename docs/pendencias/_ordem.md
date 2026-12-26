@@ -326,7 +326,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 320 | PLA-T022 | P2 | PARCIAL | Reconciliar migrations e baseline |
 | 321 | PLA-T023 | P2 | PARCIAL | Tipos, APIs e inventário de runtime |
 | 322 | PLA-T030 | P2 | PARCIAL | Certificar banco e recursos Edge |
-| 323 | PLA-T033 | P2 | PARCIAL | Versão observada pela tela na transição de status |
+| 323 | PLA-T033 | P2 | RESOLVIDO | Versão observada pela tela na transição de status |
 | 324 | PLA-T036 | P3 | RESOLVIDO | Remoção de item pós-aprovação já é bloqueada pelo guard geral de imutabilidade |
 | 325 | PLA-T038 | P3 | RESOLVIDO | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
 | 326 | PLA-T041 | P2 | PARCIAL | Identidade e recuperação de rascunhos |
