@@ -282,7 +282,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 276 | FE-007 | P2 | PRONTO | Command palette (⌘K) com destinos e ações sem efeito |
 | 277 | FE-008 | P2 | RESOLVIDA | `HelpCenterPage` roteada em `/ajuda` (src/routes/config/tools.ts:10) |
 | 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
-| 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
+| 279 | FE-011 | P2 | RESOLVIDO | Contadores de pendência da sidebar nunca aparecem |
 | 280 | FE-013 | P2 | RESOLVIDA | "Minha conta" / perfil: `src/pages/MeuPerfilPage.tsx` em `/perfil` e `/configuracoes` (App.tsx:124-125) e no menu do usuário (Header.tsx:131); avatar com policy `avatars_own_write` (20261130140000_fe013_avatar_proprio.sql), senha, 2FA e sessoes ativas |
 | 281 | FE-014 | P2 | RESOLVIDO | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
 | 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
