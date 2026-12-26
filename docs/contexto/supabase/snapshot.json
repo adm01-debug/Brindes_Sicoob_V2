@@ -76074,9 +76074,13 @@
             {
               "file": "src/services/sicoob/approvalService.ts",
               "hits": 2
+            },
+            {
+              "file": "src/services/sicoob/pendenciasService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],

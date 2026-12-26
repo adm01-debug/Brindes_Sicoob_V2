@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 04:21 UTC
+
+- **functions** alterado (1): `public.sicoob_current_actor_approval_authority(p_order_id uuid, p_competence text)`
+
 ## 2026-12-26 02:21 UTC
 
 - **cron jobs** alterado (2): `67:sicoob-error-monitor`, `82:inbound-webhook-processor`
