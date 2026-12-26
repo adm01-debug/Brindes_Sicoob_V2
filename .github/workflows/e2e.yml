@@ -36,7 +36,6 @@ jobs:
         run: node scripts/ci/escopo-codigo.mjs
 
   validate-source:
-    if: github.actor != 'Copilot'
     name: Validar origem confiável
     runs-on: ubuntu-24.04
     steps:
@@ -52,7 +51,7 @@ jobs:
 
   # O check obrigatório `e2e` em PR executa somente specs públicos sem secrets.
   e2e:
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.escopo.outputs.codigo != 'false' }}
     needs: [validate-source, escopo]
     runs-on: ubuntu-24.04
     timeout-minutes: 25

@@ -73,5 +73,8 @@
         "user_active_unit": "tabela/view criado em 20261224180000_sic015_multiplos_vinculos_e_contexto_ativo.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache.",
         "user_unit_links": "tabela/view criado em 20261224180000_sic015_multiplos_vinculos_e_contexto_ativo.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache.",
         "vincular_usuario_central": "RPC criado em 20261222210000_sic002_papel_central.sql e ainda nao aplicado em producao. O cache .inventory-cache.json e anterior a ele. Remover desta allowlist depois de aplicar a migration e renovar o cache."
+,
+        "local_products": "tabela criada na migration 20261224190000 (importacao em massa de produtos na base local, decisao do dono 24/12/2026), pendente de aplicacao em producao. Usada por src/lib/local-products.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "reorder_sicoob_quote_as_quote_with_art": "RPC da migration 20261223235500 (SIC-080, recompra herda arte aprovada), mesclada na main pela PR #1196 e ainda nao aplicada em producao. Exposta em 23/12/2026, quando o gate passou a resolver nome de RPC vindo de variavel (supabase/functions/sicoob-reorder/index.ts:357-363). Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs."
     }
 }
