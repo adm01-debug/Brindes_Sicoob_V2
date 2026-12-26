@@ -21,7 +21,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 15 | QA-38 | P0 | RESOLVIDO | HEAD `dc08200` entrou na `main` sem CI concluído (PR #98 mesclado com gates verm |
 | 16 | QA-56 | P0 | PRONTO | `main` sem status checks obrigatórios; validação pós-configuração nunca feita |
 | 17 | SIC-021 | P0 | CONFIRMADO | RLS de pa_budgets permite autoalteração e acesso entre cooperativas |
-| 18 | SIC-040 | P0 | PARCIAL | Conversão de orçamento em pedido barrada pelo guard de governança |
+| 18 | SIC-040 | P0 | RESOLVIDO | Conversão de orçamento em pedido barrada pelo guard de governança |
 | 19 | SIC-041 | P0 | PARCIAL | Orçamento aprovado não congela itens nem valores |
 | 20 | SIC-060 | P0 | PARCIAL | Resposta pelo link público barrada pelo guard |
 | 21 | ADM-01 | P1 | PRONTO | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
@@ -420,7 +420,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 414 | PLC-46 | P2 | BLOQUEADA_EXTERNA | Catálogo externo: credencial somente leitura certificada e semântica de reserva  |
 | 415 | PLC-48 | P2 | PARCIAL | Login por passkey/WebAuthn exposto na UI, mas desativado |
 | 416 | PLC-49 | P3 | RESOLVIDO | PLC-49 — RESOLVIDO: trilha de auditoria roteada com guarda admin+MFA |
-| 417 | PLC-50 | P2 | ORFA | RPCs e tabelas prontas sem nenhuma tela |
+| 417 | PLC-50 | P2 | PRONTO | RPCs e tabelas prontas sem nenhuma tela |
 | 418 | PLC-51 | P2 | PRONTO | Views de auditoria sem painel (`sicoob_budget_audit`, `v_full_scope_grants`) |
 | 419 | PLC-55 | P2 | PRONTO | Decisões pendentes e backlog sem dono, prazo ou rastreio |
 | 420 | PLC-56 | P2 | PARCIAL | Documentação legada contradiz o estado real |
