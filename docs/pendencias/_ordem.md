@@ -538,7 +538,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 532 | DOC-13 | P3 | PARCIAL | Passkeys/WebAuthn: hook com retorno fixo |
 | 533 | DOC-14 | P3 | PARCIAL | CAPTCHA, reautenticação e página `Security.tsx` |
 | 534 | DOC-17 | P3 | RESOLVIDO | Painel de recomendações de IA já está no orçamento |
-| 535 | DOC-19 | P3 | ORFA | Gráfico de histórico de preços do produto |
+| 535 | DOC-19 | P3 | PRONTO | Gráfico de histórico de preços do produto |
 | 536 | DOC-22 | P3 | DOC_DIVERGENTE | Gamificação e loja de recompensas |
 | 537 | DOC-25 | P3 | PARCIAL | Inteligência de mercado: limpeza diária do cache e validação Zod |
 | 538 | DOC-26 | P3 | DOC_DIVERGENTE | Inventário de funcionalidades desatualizado (arquivos inexistentes e órfãos) |
