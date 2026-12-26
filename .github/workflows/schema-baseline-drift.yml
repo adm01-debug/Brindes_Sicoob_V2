@@ -73,6 +73,11 @@ jobs:
             echo "SKIP=1" >> "$GITHUB_ENV"
           fi
 
+      - name: Dicionario de dados em dia com o baseline (DB-04)
+        # Offline e independente de credencial: compara o documento gerado com o
+        # baseline versionado. Roda mesmo quando o check de producao e pulado.
+        run: node scripts/docs/gerar-dicionario-de-dados.mjs --check
+
       - name: Comparar producao contra o baseline versionado
         if: env.SKIP != '1'
         env:
