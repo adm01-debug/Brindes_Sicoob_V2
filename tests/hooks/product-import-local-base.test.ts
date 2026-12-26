@@ -100,4 +100,28 @@ describe('importação em massa → base local', () => {
     });
     expect(lib.upsert.mock.calls[0]?.[0]?.[0]).toMatchObject({ supplier_name: 'Fornecedor ABC', category_name: 'Canetas' });
   });
+
+  it('entende número como se digita no Brasil, sem cortar centavos nem milhar', async () => {
+    lib.upsert.mockResolvedValue({ saved: new Set(), failed: new Map() });
+    const { result } = renderHook(() => useProductImport(referencia));
+    await act(async () => {
+      await result.current.importProducts([
+        { ...linhaValida('BR'), price: 'R$ 1.234,56', cost_price: '12,50', stock: '1.000', min_quantity: '50', weight_grams: '0,500' },
+        { ...linhaValida('US'), price: '5.99', cost_price: '2.50', stock: '1000', weight_grams: '15' },
+      ]);
+    });
+    const [br, us] = lib.upsert.mock.calls[0]?.[0] ?? [];
+    expect(br).toMatchObject({ sale_price: 1234.56, cost_price: 12.5, stock_quantity: 1000, min_quantity: 50, weight_grams: 0.5 });
+    expect(us).toMatchObject({ sale_price: 5.99, cost_price: 2.5, stock_quantity: 1000, weight_grams: 15 });
+  });
+
+  it('recusa a linha em vez de adivinhar um número mal escrito', async () => {
+    lib.upsert.mockResolvedValue({ saved: new Set(), failed: new Map() });
+    const { result } = renderHook(() => useProductImport(referencia));
+    let saida: Awaited<ReturnType<typeof result.current.importProducts>> | undefined;
+    await act(async () => {
+      saida = await result.current.importProducts([{ ...linhaValida('R'), price: '12abc' }]);
+    });
+    expect(saida?.errors[0]?.errors).toContain('Preço deve ser um número maior que zero');
+  });
 });
