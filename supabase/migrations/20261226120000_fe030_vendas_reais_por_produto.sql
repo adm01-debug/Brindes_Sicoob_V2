@@ -59,22 +59,27 @@ GRANT EXECUTE ON FUNCTION public.produto_e_mais_vendido(uuid) TO authenticated, 
 COMMENT ON FUNCTION public.produto_e_mais_vendido(uuid) IS
   'FE-030: true quando o produto vendeu >= 10 unidades nos ultimos 180 dias (pedidos delivered/completed).';
 
-CREATE OR REPLACE FUNCTION public.refresh_mv_vendas_por_produto()
+CREATE OR REPLACE FUNCTION public.refresh_mv_vendas_por_produto(p_concorrente boolean DEFAULT true)
 RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  REFRESH MATERIALIZED VIEW CONCURRENTLY public.mv_vendas_por_produto;
+  -- CONCURRENTLY exige a MV ja populada uma vez; a primeira carga e simples.
+  IF p_concorrente THEN
+    REFRESH MATERIALIZED VIEW CONCURRENTLY public.mv_vendas_por_produto;
+  ELSE
+    REFRESH MATERIALIZED VIEW public.mv_vendas_por_produto;
+  END IF;
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.refresh_mv_vendas_por_produto() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.refresh_mv_vendas_por_produto() TO service_role;
+REVOKE ALL ON FUNCTION public.refresh_mv_vendas_por_produto(boolean) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.refresh_mv_vendas_por_produto(boolean) TO service_role;
 
-COMMENT ON FUNCTION public.refresh_mv_vendas_por_produto() IS
+COMMENT ON FUNCTION public.refresh_mv_vendas_por_produto(boolean) IS
   'FE-030: recalcula as vendas por produto. Agendado em pg_cron (diario) por esta migration.';
 
 -- Primeira carga fora do CONCURRENTLY (a MV nasce WITH NO DATA).
-SELECT public.refresh_mv_vendas_por_produto();
+SELECT public.refresh_mv_vendas_por_produto(false);
