@@ -55,7 +55,7 @@ describe('UserService.updateRole (DB-31)', () => {
       reason: 'saiu da operacao tecnica',
     });
 
-    expect((invoke.mock.calls[0][1] as { body: { action: string } }).body.action).toBe('demote_dev');
+    expect((invoke.mock.calls[0]?.[1] as { body: { action: string } }).body.action).toBe('demote_dev');
     expect(update).not.toHaveBeenCalled();
   });
 
