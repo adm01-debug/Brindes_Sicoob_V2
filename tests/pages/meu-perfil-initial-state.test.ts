@@ -18,8 +18,13 @@ describe("Meu perfil: estado inicial", () => {
     expect(deriveInitialState(null, 12345).name).toBe("");
   });
 
-  it("devolve telefone e avatar vazios por padrão", () => {
-    expect(deriveInitialState(null, "X")).toEqual({ name: "X", phone: "", avatar: null });
+  it("devolve telefone, avatar e assinatura vazios por padrão", () => {
+    expect(deriveInitialState(null, "X")).toEqual({ name: "X", phone: "", avatar: null, signature: null });
+  });
+
+  it("preserva a assinatura salva", () => {
+    const estado = deriveInitialState({ signature_url: "https://x/sig.png" }, undefined);
+    expect(estado.signature).toBe("https://x/sig.png");
   });
 
   it("preserva telefone e avatar existentes", () => {
