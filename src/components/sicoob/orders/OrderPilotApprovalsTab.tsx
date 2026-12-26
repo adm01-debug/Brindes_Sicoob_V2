@@ -163,6 +163,7 @@ export function OrderPilotApprovalsTab({ orderId }: OrderPilotApprovalsTabProps)
       case 'approved': return <Badge variant="success">Aprovado</Badge>;
       case 'rejected': return <Badge variant="destructive">Rejeitado</Badge>;
       case 'revision': return <Badge variant="warning">Revisão</Badge>;
+      case 'invalidated': return <Badge variant="warning">Aprovação invalidada</Badge>;
       case 'pending': return <Badge variant="outline" className="animate-pulse">Aguardando</Badge>;
       default: return <Badge variant="outline">{status}</Badge>;
     }
@@ -262,6 +263,13 @@ export function OrderPilotApprovalsTab({ orderId }: OrderPilotApprovalsTabProps)
                       Rejeitar
                     </Button>
                   </div>
+                </div>
+              )}
+
+              {approval.status === 'invalidated' && (
+                <div role="alert" className="rounded-lg border border-warning/40 bg-warning/5 p-4 text-sm">
+                  <p className="font-medium">{approval.invalidation_reason}</p>
+                  <p className="mt-1 text-muted-foreground">Envie uma nova versão da arte para aprovação.</p>
                 </div>
               )}
 
