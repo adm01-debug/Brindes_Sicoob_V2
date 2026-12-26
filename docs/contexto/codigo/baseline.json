@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f126830aab808f5fa3c1c20df2b0cbe917c084f7",
+  "commit": "d0376a3de932e8c21c2874cdff9b2cd2f9580ae2",
   "branch": "main",
-  "data_commit": "2026-12-26T01:44:18Z",
+  "data_commit": "2026-12-26T02:48:32Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0376a3",
+    "data": "2026-12-26",
+    "assunto": "chore: libera a migration da recompra com arte na allowlist (#1257)"
+   },
    {
     "sha": "f126830",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "d258f98",
     "data": "2026-12-23",
     "assunto": "docs(pla-t012): gates honestos ja estao implementados (#1223)"
-   },
-   {
-    "sha": "68eac0b",
-    "data": "2026-12-23",
-    "assunto": "docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)"
    }
   ],
   "arquivos_mudados_7d": 553,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 86
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6185,
   "arquivos_codigo": 3797,
-  "linhas_codigo": 585224,
+  "linhas_codigo": 585228,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5695
+   "linhas": 5699
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1146,7 +1146,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2703
+   "linhas": 2707
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

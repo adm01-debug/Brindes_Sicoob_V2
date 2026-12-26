@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: libera a migration da recompra com arte na allowlist (#1257)",
    "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)",
    "fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)",
    "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)",
-   "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)",
-   "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)"
+   "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

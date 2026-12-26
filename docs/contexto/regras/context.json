@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f126830aab808f5fa3c1c20df2b0cbe917c084f7",
+  "sha": "d0376a3de932e8c21c2874cdff9b2cd2f9580ae2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 02:52 UTC",
+  "generated_at": "2026-12-26 03:48 UTC",
   "files_total": 6188,
   "code_files": 4621,
-  "code_lines": 670525
+  "code_lines": 670529
  },
  "version": "1.3.2",
- "facts_hash": "55dd9cf700ba33d4",
+ "facts_hash": "cd2cf9a2184fd29f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76207,7 +76207,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48122,
+   "lines": 48126,
    "tables": [
     "a",
     "admin_audit_log",
@@ -221404,7 +221404,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2703,
+   "lines": 2707,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -311902,10 +311902,19 @@
   }
  },
  "git": {
-  "sha": "f126830aab808f5fa3c1c20df2b0cbe917c084f7",
+  "sha": "d0376a3de932e8c21c2874cdff9b2cd2f9580ae2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d0376a3",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore: libera a migration da recompra com arte na allowlist (#1257)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs"
+    ]
+   },
    {
     "sha": "f126830",
     "date": "2026-12-25",
@@ -312361,18 +312370,6 @@
     "files": [
      "scripts/db/.inventory-cache.json"
     ]
-   },
-   {
-    "sha": "2033ff3",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(orcamentos): \"Converter em Pedido\" da faixa volta a abrir a confirmação (#1214)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/quotes/QuoteConvertToOrder.tsx",
-     "src/pages/QuoteViewPage.tsx",
-     "tests/pages/quote-view-converter-na-faixa.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -312381,11 +312378,11 @@
     6
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "scripts/db/apply-sicoob-migrations.mjs",
     4
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/auditoria-design/PLANO-150.md",
     3
    ],
    [
