@@ -91,7 +91,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 85 | PLA-T019 | P1 | IMPLEMENTADO | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
 | 87 | PLA-T035 | P1 | RESOLVIDO | Criação idempotente: tabela e chave persistente |
-| 88 | PLA-T037 | P3 | PARCIAL | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
+| 88 | PLA-T037 | P3 | RESOLVIDO | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
 | 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
 | 91 | PLA-T043 | P1 | PARCIAL | Logout, revogação e troca de unidade |
@@ -327,8 +327,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 321 | PLA-T023 | P2 | PARCIAL | Tipos, APIs e inventário de runtime |
 | 322 | PLA-T030 | P2 | PARCIAL | Certificar banco e recursos Edge |
 | 323 | PLA-T033 | P2 | PARCIAL | Versão observada pela tela na transição de status |
-| 324 | PLA-T036 | P3 | PARCIAL | Remoção de item pós-aprovação já é bloqueada pelo guard geral de imutabilidade |
-| 325 | PLA-T038 | P3 | PARCIAL | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
+| 324 | PLA-T036 | P3 | RESOLVIDO | Remoção de item pós-aprovação já é bloqueada pelo guard geral de imutabilidade |
+| 325 | PLA-T038 | P3 | RESOLVIDO | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
 | 326 | PLA-T041 | P2 | PARCIAL | Identidade e recuperação de rascunhos |
 | 327 | PLA-T042 | P2 | PARCIAL | Formato, retenção e concorrência entre abas |
 | 328 | PLA-T045 | P2 | HOMOLOGADO | Homologar edição resiliente |
@@ -338,7 +338,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 332 | PLA-T050 | P2 | HOMOLOGADO | Homologar notificações ponta a ponta |
 | 333 | PLA-T051 | P2 | PARCIAL | Convites institucionais (homologação) |
 | 334 | PLA-T052 | P2 | PARCIAL | Alçada de verba de PA já tem tela com trilha e aprovação; falta unificar com as demais alçadas |
-| 335 | PLA-T053 | P3 | PARCIAL | Exclusão de delegado expirado e delegações sobrepostas já implementadas; falta o ensaio formal |
+| 335 | PLA-T053 | P3 | RESOLVIDO | Exclusão de delegado expirado e delegações sobrepostas já implementadas; falta o ensaio formal |
 | 336 | PLA-T054 | P2 | PRONTO | Propostas institucionais comparáveis |
 | 337 | PLA-T055 | P2 | PRONTO | Escolha e fornecedor único |
 | 338 | PLA-T057 | P2 | HOMOLOGADO | Homologar governança entre cooperativas |
