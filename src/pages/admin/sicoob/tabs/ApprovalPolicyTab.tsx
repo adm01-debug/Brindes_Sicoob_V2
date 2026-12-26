@@ -535,8 +535,53 @@ function PoliciesCard({
   );
 }
 
+/**
+ * Encerrar a política vigente devolve o escopo ao padrão global, ou seja, afrouxa
+ * a alcada de aprovacao dos proximos pedidos. Exige confirmacao explicita: antes
+ * o botao "Encerrar" chamava `onClose` direto e `closeScope` era guardado num
+ * estado que nenhum dialogo lia, entao o clique nao produzia efeito visivel.
+ */
+function ClosePolicyDialog({
+  scope,
+  onOpenChange,
+  onConfirm,
+  isPending,
+}: {
+  scope: PolicyScope | null;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: (scope: PolicyScope) => void;
+  isPending: boolean;
+}) {
+  return (
+    <Dialog open={scope !== null} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Encerrar a política vigente</DialogTitle>
+          <DialogDescription>
+            Escopo: {scope?.cooperativeName ?? "—"}. Os próximos pedidos deste escopo deixam de usar a
+            alçada de aprovação própria e voltam para a política global. O histórico de versões é
+            preservado.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
+            Cancelar
+          </Button>
+          <Button
+            variant="destructive"
+            onClick={() => scope && onConfirm(scope)}
+            disabled={isPending || !scope}
+          >
+            {isPending ? "Encerrando..." : "Encerrar política"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function PolicyGovernanceSections(props: GovernanceSectionsProps) {
-  const { publishScope, setPublishScope, publishMutation, policyList, scopeList } = props;
+  const { publishScope, setPublishScope, publishMutation, policyList, scopeList, closeScope, setCloseScope, closeMutation } = props;
   const { user } = useAuth();
   const podeDecidirExcecao = usePodeDecidirExcecao();
   return (
@@ -555,6 +600,14 @@ function PolicyGovernanceSections(props: GovernanceSectionsProps) {
         }}
         onSubmit={(input) => publishMutation.mutate(input)}
         isPending={publishMutation.isPending}
+      />
+      <ClosePolicyDialog
+        scope={closeScope}
+        onOpenChange={(open) => {
+          if (!open) setCloseScope(null);
+        }}
+        onConfirm={(scope) => closeMutation.mutate(scope)}
+        isPending={closeMutation.isPending}
       />
     </div>
   );

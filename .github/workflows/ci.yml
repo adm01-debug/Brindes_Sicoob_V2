@@ -311,6 +311,9 @@ jobs:
       - name: Simular agendamento do worker de relatórios
         run: python3 scripts/qa/simular-relatorios-agendados-cron.py
 
+      - name: Simular projeção pública da aprovação de orçamento (EDG-29)
+        run: python3 scripts/qa/simular-projecao-aprovacao-publica.py
+
       - name: Simular prazo (SLA) dos pedidos Sicoob
         run: python3 scripts/qa/simular-sla-pedido-sicoob.py
 

@@ -1,6 +1,10 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+// O helper tem de ser importado ANTES do componente: ele registra o `vi.mock` de
+// `@/contexts/AuthContext`. Importado depois, o componente resolve o AuthContext
+// real e `useAuth()` lanca "must be used within an AuthProvider".
+import { renderWithProviders } from "../render-helpers";
 import {
   ApprovalPolicyTab,
   policyStatusAt,
@@ -9,7 +13,6 @@ import type {
   ApprovalPolicy,
   PublishPolicyInput,
 } from "@/services/sicoob/approvalPolicyService";
-import { renderWithProviders } from "../render-helpers";
 
 const { list, listScopes, publish, closeActive } = vi.hoisted(() => ({
   list: vi.fn(),
