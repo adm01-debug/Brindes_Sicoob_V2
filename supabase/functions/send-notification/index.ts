@@ -12,6 +12,7 @@ import {
 } from "../_shared/notification-loop-guard.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { canalAtivo } from "../_shared/notification-channel-catalog.ts";
+import { enviarEmailNotificacoes } from "../dispatch-notification-queue/notification-email.ts";
 
 const NotificationSchema = z.object({
   user_id: z.string().uuid(),
@@ -128,6 +129,42 @@ Deno.serve(withStructuredLogging("send-notification", async (req) => {
   }
 }));
 
+/**
+ * ADM-27: entrega por e-mail do caminho imediato. Antes esta função só cobria
+ * push, então o toggle "e-mail" do usuário não tinha efeito fora de DND/resumo.
+ * Falha de e-mail nunca derruba o push: o resultado vai para `notification_logs`.
+ */
+async function enviarEmailImediato(
+  supabase: any,
+  payload: any,
+  notificationId: string,
+): Promise<{ status: string; motivo?: string }> {
+  const { data: prefs } = await supabase
+    .from('notification_preferences')
+    .select('email_enabled')
+    .eq('user_id', payload.user_id)
+    .maybeSingle();
+
+  if (prefs?.email_enabled === false) return { status: 'skipped', motivo: 'email desabilitado' };
+  if (!(await canalAtivo('email'))) return { status: 'skipped', motivo: 'canal_desativado' };
+
+  const { data: usuario, error: erroUsuario } = await supabase.auth.admin.getUserById(payload.user_id);
+  const destino = usuario?.user?.email ?? undefined;
+  if (erroUsuario || !destino) return { status: 'skipped', motivo: 'usuario sem e-mail' };
+
+  try {
+    return await enviarEmailNotificacoes(
+      Deno.env.get('RESEND_API_KEY'),
+      destino,
+      payload.title,
+      [{ id: notificationId, title: payload.title, message: payload.message, action_url: payload.action_url ?? null }],
+      `imediato-${notificationId}`,
+    );
+  } catch (error) {
+    return { status: 'error', motivo: error instanceof Error ? error.message : 'falha no envio' };
+  }
+}
+
 async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
   // TRAVA DE LAÇO. Esta edge é chamada SÓ por `enqueue_notification_push()`,
   // que roda num trigger `AFTER INSERT` de `workspace_notifications` — ou seja,
@@ -174,6 +211,12 @@ async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
   // tentada de fato — antes este log dizia 'success' sem enviar nada.
   const entrega = await enviarParaDispositivos(supabase, payload, notification.id);
 
+  // ADM-27: notificação imediata só saía por push — quem desligava o push (ou
+  // não tinha dispositivo inscrito) nunca recebia nada, mesmo com o e-mail
+  // ligado. O e-mail agora é entregue respeitando `email_enabled` e o canal
+  // global do catálogo, com idempotência derivada do id do sino.
+  const emailImediato = await enviarEmailImediato(supabase, payload, notification.id);
+
   await supabase.from('notification_logs').insert({
     user_id: payload.user_id,
     channel: 'push',
@@ -183,6 +226,7 @@ async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
       enviados: entrega.enviados,
       removidos: entrega.removidos,
       motivo: entrega.motivo ?? null,
+      email: emailImediato,
     },
     execution_time_ms: entrega.duracaoMs,
   });
