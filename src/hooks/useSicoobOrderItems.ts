@@ -44,6 +44,8 @@ export function useSicoobOrderItems(orderId?: string) {
       queryClient.invalidateQueries({ queryKey: ["sicoob_order", orderId] });
       queryClient.invalidateQueries({ queryKey: ["sicoob_order_items", orderId] });
       queryClient.invalidateQueries({ queryKey: ["sicoob_order_item_logs", orderId] });
+      // SIC-070: mudar item invalida a aprovacao da arte no banco.
+      queryClient.invalidateQueries({ queryKey: ["sicoob-order-artwork", orderId] });
     },
     onError: (error: unknown) => {
       console.error("Error adding item:", error);
@@ -80,6 +82,8 @@ export function useSicoobOrderItems(orderId?: string) {
       queryClient.invalidateQueries({ queryKey: ["sicoob_order", orderId] });
       queryClient.invalidateQueries({ queryKey: ["sicoob_order_items", orderId] });
       queryClient.invalidateQueries({ queryKey: ["sicoob_order_item_logs", orderId] });
+      // SIC-070: mudar item invalida a aprovacao da arte no banco.
+      queryClient.invalidateQueries({ queryKey: ["sicoob-order-artwork", orderId] });
     },
     onError: (error: unknown) => {
       console.error("Error removing item:", error);

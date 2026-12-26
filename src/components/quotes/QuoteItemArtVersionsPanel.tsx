@@ -20,6 +20,7 @@ const STATUS_LABEL: Record<ArtAttachmentStatus, string> = {
   approved: "Aprovada",
   rejected: "Rejeitada",
   revision_requested: "Revisão solicitada",
+  invalidated: "Aprovação invalidada",
 };
 
 const STATUS_BADGE_CLASS: Record<ArtAttachmentStatus, string> = {
@@ -27,6 +28,7 @@ const STATUS_BADGE_CLASS: Record<ArtAttachmentStatus, string> = {
   approved: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
   rejected: "bg-destructive/10 text-destructive border-destructive/20",
   revision_requested: "bg-orange-500/10 text-orange-600 border-orange-500/20",
+  invalidated: "bg-amber-500/10 text-amber-600 border-amber-500/20",
 };
 
 function StatusBadge({ status }: { status?: ArtAttachmentStatus }) {
@@ -104,7 +106,9 @@ function VersionRow({
   isReviewing: boolean;
   onReview: (status: "approved" | "rejected" | "revision_requested") => void;
 }) {
-  const canReview = (version.status ?? "pending_review") !== "approved";
+  // SIC-070: rejeitada ou em revisão mantém o status, mas o item mudou depois dela.
+  const invalidated = version.status === "invalidated" || Boolean(version.invalidation_reason);
+  const canReview = version.status !== "approved" && !invalidated;
   return (
     <div className="rounded-md border border-border p-3 space-y-2">
       <div className="flex items-center justify-between gap-2">
@@ -114,7 +118,13 @@ function VersionRow({
         </div>
         <StatusBadge status={version.status} />
       </div>
-      <SpecDiffWarning diff={diff} />
+      {invalidated ? (
+        <p role="alert" className="text-xs text-amber-600">
+          {version.invalidation_reason} Envie uma nova versão.
+        </p>
+      ) : (
+        <SpecDiffWarning diff={diff} />
+      )}
       {version.reviewer_notes && (
         <p className="text-xs text-muted-foreground italic">"{version.reviewer_notes}"</p>
       )}
@@ -174,8 +184,11 @@ function useArtVersionActions(quoteItemId: string) {
     try {
       await review(attachmentId, status);
       toast.success(status === "approved" ? "Versão aprovada" : status === "rejected" ? "Versão rejeitada" : "Revisão solicitada");
-    } catch {
-      toast.error("Sem permissão ou falha ao registrar a revisão");
+    } catch (error) {
+      // O banco explica a recusa (ex.: a especificação mudou desde o envio).
+      toast.error("Sem permissão ou falha ao registrar a revisão", {
+        description: (error as { message?: string } | null)?.message,
+      });
     } finally {
       setPendingReview(null);
     }

@@ -23,7 +23,7 @@ const ACCEPTED_MIME = [
 export const MAX_SIZE_MB = 25;
 export const ART_FILES_BUCKET = "mockup-art-files";
 
-export type ArtAttachmentStatus = "pending_review" | "approved" | "rejected" | "revision_requested";
+export type ArtAttachmentStatus = "pending_review" | "approved" | "rejected" | "revision_requested" | "invalidated";
 
 export interface ArtFileAttachment {
   id: string;
@@ -45,6 +45,8 @@ export interface ArtFileAttachment {
   reviewed_by?: string | null;
   reviewer_notes?: string | null;
   reviewed_at?: string | null;
+  // SIC-070: preenchido pelo banco quando o item muda depois do envio.
+  invalidation_reason?: string | null;
 }
 
 interface ArtFileUploadProps {
