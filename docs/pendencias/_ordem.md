@@ -168,7 +168,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 162 | SIC-042 | P3 | RESOLVIDO | SIC-042 — /gestor/compras com indicadores reais e botões funcionais (RESOLVIDO) |
 | 163 | SIC-051 | P1 | RESOLVIDO | Idempotência do salvamento incompleta |
 | 164 | SIC-053 | P1 | PRONTO | Preços do orçamento sem autoridade no servidor |
-| 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
+| 165 | SIC-054 | P1 | RESOLVIDO | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
 | 167 | SIC-071 | P1 | RESOLVIDA | Papel de marca separado da despesa — `BrandCompetencesPage` sob `/gestor/marketing/*` + migration `plb19_competencia_marca` |
 | 168 | SIC-072 | P1 | RESOLVIDO | Upload de arte sem quarentena nem scanner |
