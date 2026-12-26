@@ -36,9 +36,9 @@ jobs:
             echo "Disparo por CI verde na main."
             exit 0
           fi
-          concl=$(gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?branch=main&per_page=1" \
-            --jq '.workflow_runs[0].conclusion // "none"')
-          echo "Ultima CI da main: $concl"
+          concl=$(gh api "repos/${{ github.repository }}/actions/workflows/ci.yml/runs?branch=main&per_page=10" \
+            --jq '[.workflow_runs[] | select(.status=="completed")][0].conclusion // "none"')
+          echo "Ultima CI concluida da main: $concl"
           test "$concl" = "success"
 
   deploy:
