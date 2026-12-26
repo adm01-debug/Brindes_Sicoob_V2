@@ -30,3 +30,17 @@ usar o href correto e incluir o item "Aprovações Singular".
 ## Estado final
 
 IMPLEMENTADO e testado.
+## Fechamento (2026-12-27)
+
+**As duas coisas da ficha estão no código:**
+
+1. **Item no menu** — `src/components/layout/SidebarReorganized.tsx:209-213`, com o comentário `// FE-011:`
+   registrando a intenção: `label: 'Aprovações Singular'` →
+   `href: '/orcamentos?status=pending_singular_approval'`, restrito a
+   `['dev', 'gestor_compras', 'comprador_singular']` (vendedor não vê).
+2. **href correto** — o destino aplica o filtro: `src/pages/QuotesListPage.tsx:179` inicializa
+   `statusFilter` de `searchParams.get('status')` e `:199` ressincroniza quando a URL muda; `:128-129`
+   filtra a lista de fato. Sem isso o clique abriria a lista inteira.
+
+**O que faltava:** teste. Criado `tests/components/layout/fe011-aprovacoes-singular-no-menu.test.tsx` → **4/4**.
+Prova negativa: removendo a leitura de `?status=` da lista, **1 falha**. Restaurado → 4/4.
