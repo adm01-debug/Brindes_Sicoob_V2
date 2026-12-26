@@ -60,3 +60,18 @@ O gate estava vermelho e a causa era real: `/admin/catalogo-cooperativa` (`src/r
 Verificacao: `npx vitest run tests/components/layout/SidebarReorganized.admin-routes.test.ts tests/routes/app-router-parity.test.tsx`
 -> **8 testes, 8 passaram** (antes: 1 falhava com `["/admin/catalogo-cooperativa", "/admin/lixeira"]`).
 `tsc --noEmit` -> 0 erros.
+
+## Fechamento (2026-12-26)
+
+**Os dois problemas da ficha estão resolvidos no código:**
+
+1. **Entrada no menu** — `src/components/layout/SidebarReorganized.tsx:349`:
+   `{ icon: DollarSign, label: 'Validade de preços', href: '/admin/validade-precos' }`, dentro do bloco
+   `adminOnly`.
+2. **Guard incompatível** — a rota saiu de `dev.ts` (montado sob `DevRoute`) para
+   `src/routes/config/admin.ts:122`. O comentário em `admin.ts:118-121` registra a causa:
+   "`product_price_freshness_overrides` exigem `is_admin` (admin/dev/supervisor). Em `devRoutes` ela
+   ficava sob DevRoute e o supervisor recebia acesso negado por um link que o menu mostrava."
+
+**O que faltava:** teste. Criado `tests/components/layout/adm11-validade-de-precos.test.tsx` → **3/3**.
+Prova negativa: removendo a linha do menu, **1 falha**. Restaurado → 3/3.
