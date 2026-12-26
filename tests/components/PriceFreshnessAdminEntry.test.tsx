@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
-const auth = { isAdmin: true, isDev: true };
+const auth = { roles: ['dev'] as string[] };
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => auth }));
 
 vi.mock('@/components/seo/PageSEO', () => ({ PageSEO: () => null }));
@@ -37,8 +37,7 @@ function openEditor() {
 
 describe('entrada para /admin/validade-precos', () => {
   beforeEach(() => {
-    auth.isAdmin = true;
-    auth.isDev = true;
+    auth.roles = ['dev'];
     refetch.mockReset();
   });
 
@@ -48,12 +47,22 @@ describe('entrada para /admin/validade-precos', () => {
     expect(link.getAttribute('href')).toBe('/admin/validade-precos');
   });
 
-  it('admin sem papel dev também vê o link (a rota é AdminRoute)', () => {
-    auth.isDev = false;
+  it('supervisor sem papel dev também vê o link (a rota é AdminRoute)', () => {
+    auth.roles = ['supervisor'];
     openEditor();
     expect(screen.getByRole('link', { name: /ver todos os produtos/i }).getAttribute('href')).toBe(
       '/admin/validade-precos',
     );
+  });
+
+  it.each([['gestor_compras'], ['vendedor']])('%s não vê o editor: a rota recusa esse papel', (role) => {
+    auth.roles = [role];
+    render(
+      <MemoryRouter>
+        <PriceFreshnessThresholdEditor productId="p-1" currentEffectiveDays={60} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('button', { name: /configurar validade do preço/i })).toBeNull();
   });
 
   it('tela mostra erro e permite tentar de novo', () => {
