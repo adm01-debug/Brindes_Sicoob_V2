@@ -5,11 +5,25 @@
 import { useCallback } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { untypedFrom } from '@/lib/supabase-untyped';
+import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import type { SimulatorWizardState, SelectedProduct, Personalization } from '@/types/domain/simulator-wizard';
 import type { Json } from '@/integrations/supabase/types';
 
 const WIZARD_DRAFTS_QUERY_KEY = ['wizard-drafts'] as const;
+
+/** Linha de `simulator_wizard_drafts` com as colunas do PLA-T043, ainda fora do schema gerado. */
+interface WizardDraftRow {
+  id?: string;
+  user_id: string;
+  unit_id?: string | null;
+  title?: string;
+  product_data?: Json;
+  quantity?: number;
+  personalizations?: Json;
+  wizard_step?: string;
+}
 
 export interface WizardDraft {
   id: string;
@@ -32,26 +46,26 @@ export function useWizardDrafts() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return [];
 
-      // PLA-T043: rascunho vale por ator E unidade. A RLS ja limita ao dono; aqui
-      // a unidade ativa e o filtro, para nao misturar as cooperativas.
-      let consulta = supabase
-        .from('simulator_wizard_drafts')
+      // PLA-T043: rascunho vale por ator E unidade. `unit_id` nasceu depois do schema
+      // gerado, então a tabela é acessada sem tipos (padrão do repo).
+      const linhas = await untypedFrom<WizardDraftRow>('simulator_wizard_drafts')
         .select('id, title, product_data, quantity, personalizations, wizard_step, created_at, updated_at')
-        .eq('user_id', user.id);
-      if (cooperativaId) consulta = consulta.eq('unit_id', cooperativaId);
-
-      const { data, error } = await consulta
+        .eq('user_id', user.id)
+        .eq('unit_id', cooperativaId)
         .order('updated_at', { ascending: false })
         .limit(20);
 
-      if (error) throw error;
-      return (data || []).map(d => ({
+      if (linhas.error) throw linhas.error;
+      return (linhas.data || []).map(d => ({
         ...d,
         product_data: d.product_data as unknown as SelectedProduct,
         personalizations: d.personalizations as unknown as Personalization[],
       })) as WizardDraft[];
     },
     staleTime: 5 * 60 * 1000,
+    // Sem unidade resolvida a lista fica vazia de propósito: buscar antes traria
+    // "nenhum rascunho" e o vendedor concluiria errado que perdeu o trabalho.
+    enabled: Boolean(cooperativaId),
   });
 
   const saveDraftMutation = useMutation({
@@ -60,13 +74,12 @@ export function useWizardDrafts() {
       if (!user) throw new Error('Não autenticado');
       if (!state.selectedProduct) throw new Error('Nenhum produto selecionado');
 
-      const { error } = await supabase
-        .from('simulator_wizard_drafts')
+      // PLA-T043: `unit_id` precisa ir no mesmo INSERT — gravar depois exigiria uma
+      // segunda escrita e deixaria rascunho sem unidade se ela falhasse.
+      const { error } = await untypedFrom<WizardDraftRow>('simulator_wizard_drafts')
         .insert({
           user_id: user.id,
-          // PLA-T043: guarda a unidade de origem; sem ela o rascunho so apareceria
-          // para quem nao tem unidade ativa.
-          unit_id: cooperativaId ?? null,
+          unit_id: cooperativaId,
           title,
           product_data: state.selectedProduct as unknown as Json,
           quantity: state.quantity,

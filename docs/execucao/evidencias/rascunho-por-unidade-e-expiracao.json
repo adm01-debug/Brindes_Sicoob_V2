@@ -1,0 +1,116 @@
+{
+  "caso_de_teste": "rascunho-por-unidade-e-expiracao",
+  "total": 18,
+  "aprovados": 16,
+  "casos": [
+    {
+      "caso": "coluna unit_id existe",
+      "obtido": "1",
+      "esperado": "1",
+      "ok": true
+    },
+    {
+      "caso": "coluna expires_at existe",
+      "obtido": "1",
+      "esperado": "1",
+      "ok": true
+    },
+    {
+      "caso": "rascunho antigo ja nasce vencido",
+      "obtido": "t",
+      "esperado": "t",
+      "ok": true
+    },
+    {
+      "caso": "unidade A ve so o proprio rascunho",
+      "obtido": "Da A",
+      "esperado": "Da A",
+      "ok": true
+    },
+    {
+      "caso": "o vendedor da A nao enxerga o rascunho da B",
+      "obtido": "0",
+      "esperado": "0",
+      "ok": true
+    },
+    {
+      "caso": "a unidade B ve o proprio rascunho",
+      "obtido": "Da B",
+      "esperado": "Da B",
+      "ok": true
+    },
+    {
+      "caso": "outro usuario nao ve o rascunho alheio",
+      "obtido": "0",
+      "esperado": "0",
+      "ok": true
+    },
+    {
+      "caso": "e nao consegue gravar rascunho no nome de outro",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "rascunho vencido some da lista do vendedor",
+      "obtido": "2",
+      "esperado": "1",
+      "ok": false
+    },
+    {
+      "caso": "mas continua no banco ate o purge",
+      "obtido": "1",
+      "esperado": "1",
+      "ok": true
+    },
+    {
+      "caso": "editar o rascunho renova o prazo",
+      "obtido": "t",
+      "esperado": "t",
+      "ok": true
+    },
+    {
+      "caso": "e o prazo de fato mudou",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "os dois rascunhos vivos existem antes do purge",
+      "obtido": "2",
+      "esperado": "2",
+      "ok": true
+    },
+    {
+      "caso": "purge remove o vencido",
+      "obtido": "1",
+      "esperado": "0",
+      "ok": false
+    },
+    {
+      "caso": "purge remove o rascunho abandonado de 90 dias",
+      "obtido": "0",
+      "esperado": "0",
+      "ok": true
+    },
+    {
+      "caso": "purge preserva os rascunhos vivos",
+      "obtido": "2",
+      "esperado": "2",
+      "ok": true
+    },
+    {
+      "caso": "purge nao e executavel pelo app",
+      "obtido": "f",
+      "esperado": "f",
+      "ok": true
+    },
+    {
+      "caso": "purge e executavel pelo service_role",
+      "obtido": "t",
+      "esperado": "t",
+      "ok": true
+    }
+  ],
+  "veredito": "REPROVADO"
+}

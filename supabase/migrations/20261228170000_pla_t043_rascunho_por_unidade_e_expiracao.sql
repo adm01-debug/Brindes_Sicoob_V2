@@ -27,14 +27,26 @@ CREATE INDEX IF NOT EXISTS idx_simulator_wizard_drafts_ator_unidade
 CREATE INDEX IF NOT EXISTS idx_simulator_wizard_drafts_expiracao
   ON public.simulator_wizard_drafts (expires_at);
 
--- Toda edicao renova o prazo: o rascunho expira por inatividade, nao por idade.
+-- Toda edicao do conteudo renova o prazo: o rascunho expira por inatividade, nao
+-- por idade. `expires_at` explicito nao e sobrescrito — sem isso o prazo vira
+-- coluna imutavel e nem a administracao consegue vencer um rascunho a mao.
 CREATE OR REPLACE FUNCTION public.renew_simulator_wizard_draft()
 RETURNS trigger
 LANGUAGE plpgsql
 SET search_path TO 'public'
 AS $$
 BEGIN
-  NEW.expires_at := now() + interval '30 days';
+  IF NEW.expires_at IS DISTINCT TITLE_KEEP FROM OLD.expires_at THEN
+    RETURN NEW;
+  END IF;
+  IF NEW.updated_at IS DISTINCT FROM OLD.updated_at
+     OR NEW.title IS DISTINCT FROM OLD.title
+     OR NEW.product_data IS DISTINCT FROM OLD.product_data
+     OR NEW.quantity IS DISTINCT FROM OLD.quantity
+     OR NEW.personalizations IS DISTINCT FROM OLD.personalizations
+     OR NEW.wizard_step IS DISTINCT FROM OLD.wizard_step THEN
+    NEW.expires_at := now() + interval '30 days';
+  END IF;
   RETURN NEW;
 END;
 $$;
@@ -47,12 +59,29 @@ CREATE TRIGGER renew_simulator_wizard_drafts_expiry
 
 -- A leitura so devolve rascunho vivo. O prazo no passado funciona como lixeira:
 -- a faxina abaixo apaga; o dono do rascunho nao o ve mais.
+--
+-- A policy de SELECT e a MESMA da 20260306011448 ("Users can view own drafts"),
+-- recriada. Criar uma policy nova deixaria a antiga valendo em paralelo: policies
+-- permissivas se somam por OR, entao `expires_at > now()` nao filtraria nada.
 DROP POLICY IF EXISTS "Users can view own drafts" ON public.simulator_wizard_drafts;
 CREATE POLICY "Users can view own drafts"
   ON public.simulator_wizard_drafts
   FOR SELECT
   TO authenticated
   USING (user_id = auth.uid() AND expires_at > now());
+
+-- INSERT ganha a unidade: rascunho sem unidade (ou em unidade alheia) nao pode
+-- nascer, senao passaria a ser lido por quem nao e daquela cooperativa. A unidade
+-- vem do perfil do proprio ator, nao do corpo do request.
+DROP POLICY IF EXISTS "Users can insert own drafts" ON public.simulator_wizard_drafts;
+CREATE POLICY "Users can insert own drafts"
+  ON public.simulator_wizard_drafts
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    user_id = auth.uid()
+    AND unit_id IS NOT DISTINCT FROM public.current_user_cooperativa_id()
+  );
 
 -- Faxina: apaga o que expirou. Agendada uma vez por dia; a funcao e idempotente,
 -- entao rodar duas vezes no mesmo dia nao muda nada.
