@@ -1,0 +1,84 @@
+{
+  "ambiente": "PostgreSQL 16 descartável, sem rede e com dados sintéticos",
+  "migracao": "supabase/migrations/20261226120000_fe030_vendas_reais_por_produto.sql",
+  "banco_canonico_alterado": false,
+  "limiar_unidades": 10,
+  "casos": [
+    {
+      "caso": "pedido entregue conta unidades",
+      "esperado": "12",
+      "obtido": "12",
+      "ok": true
+    },
+    {
+      "caso": "pedido cancelado nao entra na MV",
+      "esperado": "0",
+      "obtido": "0",
+      "ok": true
+    },
+    {
+      "caso": "entregue acima do limiar e mais vendido",
+      "esperado": "t",
+      "obtido": "t",
+      "ok": true
+    },
+    {
+      "caso": "cancelado nao e mais vendido",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    },
+    {
+      "caso": "abaixo do limiar nao e mais vendido",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    },
+    {
+      "caso": "venda fora da janela de 180 dias nao conta",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    },
+    {
+      "caso": "produto inexistente devolve false",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    },
+    {
+      "caso": "refresh CONCURRENTLY reflete venda nova",
+      "esperado": "t",
+      "obtido": "t",
+      "ok": true
+    },
+    {
+      "caso": "anon nao le a MV",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    },
+    {
+      "caso": "anonymous nao executa produto_e_mais_vendido",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    },
+    {
+      "caso": "authenticated executa produto_e_mais_vendido",
+      "esperado": "t",
+      "obtido": "t",
+      "ok": true
+    },
+    {
+      "caso": "authenticated nao dispara o refresh",
+      "esperado": "f",
+      "obtido": "f",
+      "ok": true
+    }
+  ],
+  "resultado": "APROVADO",
+  "sha": "9ceecd88d1be012faac579aa9e59d342f19536d9",
+  "data": "2026-12-26T12:43:47+00:00",
+  "origem": "postgres descartavel em conteiner (fe030-vendas-66fafd577a)"
+}

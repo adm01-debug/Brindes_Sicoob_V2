@@ -169,5 +169,6 @@ except Exception as erro:  # noqa: BLE001 - a evidência precisa registrar a fal
     raise
 finally:
     subprocess.run(["docker", "rm", "-f", CONTAINER], capture_output=True, check=False)
-    gravar_evidencia(EVIDENCE, result)
+    gravar_evidencia(EVIDENCE, result, root=ROOT,
+                     origem=f"postgres descartavel em conteiner ({CONTAINER})")
     print(f"{len(result.get('casos', []))} casos: {result['resultado']}")
