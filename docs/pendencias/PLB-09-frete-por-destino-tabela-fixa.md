@@ -61,8 +61,13 @@ Fechado em `copilot/fix-plb09-frete-estimador-para-orcamento`:
 
 1. **Cotação por CEP** — hoje o cálculo é por UF e faixa de peso (`freight-estimate.ts`), não por CEP
    de destino. Depende de contratar/ligar uma API de cotação (decisão do dono: custo).
-2. **A edge `sicoob-kit-quote` não recebe o frete no payload** — o valor chega pela URL e é aplicado
-   no cliente; não há coluna de frete na criação atômica do kit.
+2. ~~A edge `sicoob-kit-quote` não recebe o frete no payload~~ — **resolvido**: o frete agora nasce dentro
+   do orçamento. `create_sicoob_kit_quote` grava `shipping_type = 'fob'` e `shipping_cost` na própria
+   criação atômica (migration `20261228140000_plb09_frete_na_criacao_atomica_do_kit.sql`), recusa valor
+   absurdo e UF malformada **antes** de escrever qualquer linha, e soma o frete ao `total`. A edge valida e
+   repassa `frete`/`freteUf`; `kitQuoteRequest.ts` monta o payload. A repetição idempotente devolve o frete
+   **gravado**, não o do segundo pedido. Ensaio `scripts/qa/simular-frete-na-criacao-do-kit.py`: 12/12.
+   O `?frete=` da URL continua aceito de propósito — é o caminho antigo, não código morto.
 3. ~~O editor da tabela está dentro de "Usuários"~~ — **resolvido**: rota própria `/admin/frete`
    (`src/pages/admin/AdminFretePage.tsx`, registrada em `src/routes/config/admin.ts`), com link de volta e
    preservando o gate `isAdmin` que existia na aba. O editor continua montado na aba antiga para não quebrar

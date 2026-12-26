@@ -281,6 +281,9 @@ jobs:
       - name: Simular agenda do health-check de conexões
         run: python3 scripts/qa/simular-agenda-health-check.py
 
+      - name: Simular frete gravado na criação atômica do kit
+        run: python3 scripts/qa/simular-frete-na-criacao-do-kit.py
+
       - name: Simular teto de alçada superior na aprovação Sicoob
         run: python3 scripts/qa/simular-alcada-superior-sicoob.py
 
