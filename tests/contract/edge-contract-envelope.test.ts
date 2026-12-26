@@ -24,7 +24,10 @@ import {
   contractFieldPath,
   legacyErrorBody,
   parseContractBody,
+  parseContractFormData,
+  parseContractText,
   resolveContractVersion,
+  validarContraContrato,
   toContractFields,
   type ContractSpec,
   type ContractVersion,
@@ -695,5 +698,329 @@ describe("isenções declaradas", () => {
       expect(EDGE_CONTRACTS[endpoint]).toBeUndefined();
       expect(EDGE_CONTRACTS_PENDENTES[endpoint]).toBeUndefined();
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Entradas para quem não pode usar `parseContractBody`
+//
+// `webhook-inbound` confere o HMAC sobre os bytes originais e
+// `quote-price-attestation` lê com teto de tamanho: os dois precisam validar
+// DEPOIS da própria leitura. `secure-upload` e `sicoob-document-ingest`
+// recebem `multipart/form-data`. Sem estas três entradas, esses quatro
+// endpoints ficariam sem validação por schema — que é o furo que elas fecham.
+// ---------------------------------------------------------------------------
+
+const SPEC_DE_PROVA: Record<ContractVersion, ContractSpec> = {
+  v1: {
+    endpoint: "prova",
+    version: "v1",
+    unknownKeys: "strip",
+    fields: [
+      { name: "nome", kind: "string", required: true },
+      { name: "extra", kind: "unknown", required: false },
+    ],
+  },
+  v2: {
+    endpoint: "prova",
+    version: "v2",
+    unknownKeys: "reject",
+    fields: [
+      { name: "nome", kind: "string", required: true, min: 1, max: 10 },
+      { name: "extra", kind: "unknown", required: false },
+    ],
+  },
+};
+
+const LEGADAS_DE_PROVA = {
+  validation_failed: "corpo_invalido",
+  invalid_json: "json_ruim",
+  empty_body: "json_ruim",
+} as const;
+
+function pedido(version?: ContractVersion, corpo = ""): Request {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (version) headers[CONTRACT_VERSION_HEADER] = version;
+  return new Request("https://exemplo.test/prova", {
+    method: "POST",
+    headers,
+    body: corpo || undefined,
+  });
+}
+
+describe("validarContraContrato: valida corpo já desserializado", () => {
+  it("aprova o que a spec aceita e devolve os dados tipados", () => {
+    const r = validarContraContrato<{ nome: string }>(
+      { nome: "ok" },
+      z,
+      SPEC_DE_PROVA.v2,
+      "v2",
+    );
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.data.nome).toBe("ok");
+  });
+
+  it("recusa com o mesmo envelope de campo do parseContractBody", async () => {
+    const r = validarContraContrato({ nome: 123 }, z, SPEC_DE_PROVA.v2, "v2");
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.response.status).toBe(422);
+    const corpo = await r.response.json();
+    expect(corpo.code).toBe(CONTRACT_ERROR_CODES.validationFailed);
+    expect(corpo.fields[0]).toMatchObject({
+      field: "nome",
+      code: CONTRACT_FIELD_CODES.invalidType,
+    });
+  });
+
+  it("honra a mensagem legada quando a versão é a v1", async () => {
+    const r = validarContraContrato({}, z, SPEC_DE_PROVA.v1, "v1", {
+      legacyMessage: LEGADAS_DE_PROVA.validation_failed,
+    });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.response.status).toBe(400);
+    expect((await r.response.json()).error).toBe("corpo_invalido");
+  });
+});
+
+describe("parseContractText: valida corpo lido pela própria função", () => {
+  it("aceita o texto que a função já tinha em mãos, sem tocar no stream", () => {
+    const req = pedido("v2");
+    const r = parseContractText<{ nome: string }>(
+      '{"nome":"ok"}',
+      req,
+      z,
+      SPEC_DE_PROVA,
+      { legacyMessages: LEGADAS_DE_PROVA },
+    );
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.data.nome).toBe("ok");
+    // O corpo do Request continua intocado: é isso que permite conferir o HMAC
+    // sobre os bytes originais antes de validar.
+    expect(req.bodyUsed).toBe(false);
+  });
+
+  it("recusa JSON quebrado com o texto legado na v1 e 400", async () => {
+    const r = parseContractText("{isso nao e json", pedido("v1"), z, SPEC_DE_PROVA, {
+      legacyMessages: LEGADAS_DE_PROVA,
+    });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.response.status).toBe(400);
+    expect((await r.response.json()).error).toBe("json_ruim");
+  });
+
+  it("recusa JSON quebrado com o envelope corrente na v2", async () => {
+    const r = parseContractText("{isso nao e json", pedido("v2"), z, SPEC_DE_PROVA, {
+      legacyMessages: LEGADAS_DE_PROVA,
+    });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.response.status).toBe(400);
+    expect((await r.response.json()).code).toBe(CONTRACT_ERROR_CODES.invalidJson);
+  });
+
+  it("texto vazio é recusado por padrão e aceito com allowEmptyBody", () => {
+    const recusado = parseContractText("", pedido("v2"), z, SPEC_DE_PROVA);
+    expect(recusado.ok).toBe(false);
+
+    const comVazio: Record<ContractVersion, ContractSpec> = {
+      v1: { ...SPEC_DE_PROVA.v1, fields: [] },
+      v2: { ...SPEC_DE_PROVA.v2, fields: [] },
+    };
+    const aceito = parseContractText("   ", pedido("v2"), z, comVazio, {
+      allowEmptyBody: true,
+    });
+    expect(aceito.ok).toBe(true);
+  });
+
+  it("falha de validação vira 422 na v2 e 400 legado na v1, pelo mesmo texto", async () => {
+    const v2 = parseContractText('{"nome":""}', pedido("v2"), z, SPEC_DE_PROVA, {
+      legacyMessages: LEGADAS_DE_PROVA,
+    });
+    expect(v2.ok).toBe(false);
+    if (!v2.ok) {
+      expect(v2.response.status).toBe(422);
+      const corpo = await v2.response.json();
+      expect(corpo.fields[0].field).toBe("nome");
+      expect(corpo.fields[0].code).toBe(CONTRACT_FIELD_CODES.empty);
+    }
+
+    // O mesmo texto na v1 passa, porque a v1 não tem `min`: é a regra de não
+    // endurecer a versão que os chamadores antigos usam.
+    const v1 = parseContractText('{"nome":""}', pedido("v1"), z, SPEC_DE_PROVA, {
+      legacyMessages: LEGADAS_DE_PROVA,
+    });
+    expect(v1.ok).toBe(true);
+  });
+
+  it("recusa versão inexistente antes de olhar o texto", async () => {
+    const req = new Request("https://exemplo.test/prova", {
+      method: "POST",
+      headers: { [CONTRACT_VERSION_HEADER]: "v9" },
+    });
+    const r = parseContractText("{}", req, z, SPEC_DE_PROVA);
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    const corpo = await r.response.json();
+    expect(corpo.code).toBe(CONTRACT_ERROR_CODES.unsupportedVersion);
+    expect(corpo.fields[0].field).toBe(CONTRACT_VERSION_HEADER);
+  });
+});
+
+describe("parseContractFormData: valida os campos de um multipart", () => {
+  const SPEC_UPLOAD: Record<ContractVersion, ContractSpec> = {
+    v1: {
+      endpoint: "upload-prova",
+      version: "v1",
+      unknownKeys: "strip",
+      fields: [
+        { name: "orderId", kind: "unknown", required: false },
+        {
+          name: "file",
+          kind: "object",
+          required: false,
+          fields: [
+            { name: "filename", kind: "string", required: true },
+            { name: "size", kind: "int", required: true },
+            { name: "type", kind: "string", required: true },
+          ],
+        },
+      ],
+    },
+    v2: {
+      endpoint: "upload-prova",
+      version: "v2",
+      unknownKeys: "reject",
+      fields: [
+        { name: "orderId", kind: "uuid", required: true },
+        {
+          name: "file",
+          kind: "object",
+          required: true,
+          fields: [
+            { name: "filename", kind: "string", required: true, min: 1, max: 255 },
+            { name: "size", kind: "int", required: true, min: 1, max: 32 },
+            { name: "type", kind: "string", required: true, min: 1 },
+          ],
+        },
+      ],
+    },
+  };
+
+  function formulario(campos: Record<string, string | File>, version?: ContractVersion) {
+    const form = new FormData();
+    for (const [chave, valor] of Object.entries(campos)) form.append(chave, valor);
+    const headers: Record<string, string> = {};
+    if (version) headers[CONTRACT_VERSION_HEADER] = version;
+    return new Request("https://exemplo.test/upload", { method: "POST", headers, body: form });
+  }
+
+  const arquivo = () =>
+    new File([new Uint8Array(12)], "arte.png", { type: "image/png" });
+
+  it("descreve cada arquivo por nome, tamanho e tipo, sem ler os bytes", async () => {
+    const r = await parseContractFormData<{
+      orderId: string;
+      file: { filename: string; size: number; type: string };
+    }>(
+      formulario({ orderId: "0b4a1f3e-2c5d-4a6b-8e7f-9a0b1c2d3e4f", file: arquivo() }, "v2"),
+      z,
+      SPEC_UPLOAD,
+    );
+    expect(r.ok).toBe(true);
+    if (!r.ok || !r.data) return;
+    expect(r.data.file).toEqual({ filename: "arte.png", size: 12, type: "image/png" });
+    // O FormData volta no resultado: o handler pega os bytes sem reler o stream.
+    expect(r.form?.get("file")).toBeInstanceOf(File);
+  });
+
+  it("recusa campo de texto inválido com o campo nomeado no envelope", async () => {
+    const r = await parseContractFormData(
+      formulario({ orderId: "nao-e-uuid", file: arquivo() }, "v2"),
+      z,
+      SPEC_UPLOAD,
+    );
+    expect(r.ok).toBe(false);
+    expect(r.response).toBeDefined();
+    if (!r.response) return;
+    const corpo = await r.response.json();
+    expect(corpo.code).toBe(CONTRACT_ERROR_CODES.validationFailed);
+    expect(corpo.fields.map((f: { field: string }) => f.field)).toContain("orderId");
+  });
+
+  it("recusa arquivo acima do teto pelo sub-campo size", async () => {
+    const grande = new File([new Uint8Array(64)], "grande.png", { type: "image/png" });
+    const r = await parseContractFormData(
+      formulario({ orderId: "0b4a1f3e-2c5d-4a6b-8e7f-9a0b1c2d3e4f", file: grande }, "v2"),
+      z,
+      SPEC_UPLOAD,
+    );
+    expect(r.ok).toBe(false);
+    expect(r.response).toBeDefined();
+    if (!r.response) return;
+    const corpo = await r.response.json();
+    expect(corpo.fields[0]).toMatchObject({
+      field: "file.size",
+      code: CONTRACT_FIELD_CODES.tooLarge,
+    });
+  });
+
+  it("na v1 o mesmo formulário frouxo continua passando", async () => {
+    const r = await parseContractFormData(
+      formulario({ orderId: "nao-e-uuid" }, "v1"),
+      z,
+      SPEC_UPLOAD,
+    );
+    expect(r.ok).toBe(true);
+  });
+
+  it("corpo que não é formulário vira recusa, com o texto legado na v1", async () => {
+    const req = new Request("https://exemplo.test/upload", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: '{"nao":"e form"}',
+    });
+    const r = await parseContractFormData(req, z, SPEC_UPLOAD, {
+      legacyMessages: LEGADAS_DE_PROVA,
+    });
+    expect(r.ok).toBe(false);
+    expect(r.response).toBeDefined();
+    if (!r.response) return;
+    expect(r.response.status).toBe(400);
+    expect((await r.response.json()).error).toBe("json_ruim");
+  });
+});
+
+describe("rastro da requisição sobrevive às duas versões", () => {
+  it("a v1 mantém o corpo legado e ganha o id no cabeçalho", async () => {
+    const r = parseContractText("{}", pedido("v1"), z, SPEC_DE_PROVA, {
+      requestId: "req-abc-123",
+      legacyMessages: LEGADAS_DE_PROVA,
+    });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.response.headers.get("X-Request-Id")).toBe("req-abc-123");
+    // O corpo da v1 continua sem campo novo: é o que a mantém legada.
+    const corpo = await r.response.json();
+    expect(Object.keys(corpo).sort()).toEqual(["details", "error"]);
+  });
+
+  it("a v2 traz o id no corpo e no cabeçalho", async () => {
+    const r = parseContractText("{}", pedido("v2"), z, SPEC_DE_PROVA, {
+      requestId: "req-abc-123",
+    });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.response.headers.get("X-Request-Id")).toBe("req-abc-123");
+    expect((await r.response.json()).request_id).toBe("req-abc-123");
+  });
+
+  it("sem id não inventa cabeçalho", () => {
+    const r = parseContractText("{}", pedido("v2"), z, SPEC_DE_PROVA);
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.response.headers.has("X-Request-Id")).toBe(false);
   });
 });

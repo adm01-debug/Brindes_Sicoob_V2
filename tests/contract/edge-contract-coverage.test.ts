@@ -29,15 +29,18 @@ const ARQUIVO_BASELINE = ".edge-contract-baseline.json";
 // leia por `req.clone().json()`; um `\breq\.` cru deixava a função nova passar
 // verde sem validação nenhuma.
 /** Leitura do corpo da requisição, em qualquer forma usada no repo. */
+// O `(?<!function )` separa CHAMAR de DECLARAR: `quote-price-attestation/contract.ts`
+// exporta o próprio `readBoundedBody`, e sem isso a declaração contava como
+// leitura de corpo, marcando a pasta como sem validação mesmo depois do contrato.
 const LE_CORPO =
-  /\b\w*[Rr]eq\w*\.(clone\(\)\.)?(json|text|formData|arrayBuffer)\s*\(|\breadLimitedBody\s*\(|\breadBoundedBody\s*\(|\bdecodeLimitedBody\s*\(|\bsafeParseBody\s*[<(]|\bparseBodyWithSchema\s*[<(]|\bparseContractBody\s*[<(]/;
+  /\b\w*[Rr]eq\w*\.(clone\(\)\.)?(json|text|formData|arrayBuffer)\s*\(|(?<!function )\b(?:readLimitedBody|readBoundedBody|decodeLimitedBody)\s*\(|\bsafeParseBody\s*[<(]|\bparseBodyWithSchema\s*[<(]|\bparseContractBody\s*[<(]/;
 /**
  * Validação por schema: Zod direto ou pelos ajudantes compartilhados. O `[<(]`
  * não é detalhe: `parseContractBody<CorpoDeDespacho>(` tem parâmetro de tipo e
  * um `\(` cru deixaria passar a função como não validada.
  */
 const VALIDA_COM_SCHEMA =
-  /\bsafeParse\s*\(|\bparseBodyWithSchema\s*[<(]|\bparseContractBody\s*[<(]/;
+  /\bsafeParse\s*\(|\bparseBodyWithSchema\s*[<(]|\bparseContractBody\s*[<(]|\bparseContractText\s*[<(]|\bparseContractFormData\s*[<(]|\bvalidarContraContrato\s*[<(]/;
 
 function arquivosDaFuncao(dir: string): string[] {
   const saida: string[] = [];

@@ -344,12 +344,18 @@ export function contractErrorStatus(version: ContractVersion, code: ContractErro
 export function contractResponseHeaders(
   version: ContractVersion,
   base: Record<string, string> = {},
+  requestId?: string | null,
 ): Record<string, string> {
   const headers: Record<string, string> = {
     ...base,
     "Content-Type": "application/json",
     "X-Contract-Version": version,
   };
+  // O envelope da v2 traz `request_id` no corpo; o corpo legado da v1 não pode
+  // ganhar campo novo sem deixar de ser legado. O cabeçalho serve às duas, e
+  // sem ele uma recusa na v1 ficaria sem rastro nenhum — foi o que aconteceria
+  // com o 500 do secure-upload, que respondia `{error, request_id}`.
+  if (requestId) headers["X-Request-Id"] = requestId;
   if (DEPRECATED_CONTRACT_VERSIONS.includes(version)) {
     headers["Deprecation"] = "true";
     headers["X-Contract-Current-Version"] = CURRENT_CONTRACT_VERSION;
@@ -385,7 +391,7 @@ export function contractErrorResponse(
     : contractErrorEnvelope(code, message, fields, { version, requestId: options.requestId });
   return new Response(JSON.stringify(body), {
     status: contractErrorStatus(version, code),
-    headers: contractResponseHeaders(version, options.corsHeaders ?? {}),
+    headers: contractResponseHeaders(version, options.corsHeaders ?? {}, options.requestId),
   });
 }
 
@@ -647,7 +653,32 @@ export async function parseContractBody<T = Record<string, unknown>>(
     };
   }
 
-  const schema = buildContractSchema(z, contracts[version]);
+  return validarContraContrato<T>(raw, z, contracts[version], version, {
+    corsHeaders,
+    requestId,
+    legacyMessage: legada(CONTRACT_ERROR_CODES.validationFailed),
+  });
+}
+
+/**
+ * Valida um corpo JÁ desserializado contra a especificação da versão. É o
+ * miolo comum de `parseContractBody`, `parseContractText` e
+ * `parseContractFormData`: quem já leu o corpo por conta própria (porque
+ * confere HMAC sobre os bytes originais, porque lê com teto de tamanho, ou
+ * porque o corpo é FormData) chega aqui com o valor em mãos.
+ */
+export function validarContraContrato<T = Record<string, unknown>>(
+  raw: unknown,
+  z: unknown,
+  spec: ContractSpec,
+  version: ContractVersion,
+  options: {
+    corsHeaders?: Record<string, string>;
+    requestId?: string | null;
+    legacyMessage?: string;
+  } = {},
+): ContractParseResult<T> {
+  const schema = buildContractSchema(z, spec);
   const result = schema.safeParse(raw);
   if (!result.success) {
     const fields = toContractFields(result.error?.issues as ZodLikeIssue[] | undefined, {
@@ -662,13 +693,211 @@ export async function parseContractBody<T = Record<string, unknown>>(
         fields,
         {
           version,
+          corsHeaders: options.corsHeaders,
+          requestId: options.requestId,
+          legacyMessage: options.legacyMessage,
+        },
+      ),
+    };
+  }
+  return { ok: true, data: result.data as T, version };
+}
+
+/**
+ * Valida um corpo que o chamador já leu como texto, sem tocar no stream.
+ *
+ * Existe para os endpoints em que ler o corpo pelo `parseContractBody` não é
+ * opção: `webhook-inbound` confere o HMAC sobre os bytes originais antes de
+ * desserializar, e `quote-price-attestation` lê com teto de tamanho. Nos dois,
+ * a validação por schema tem de acontecer DEPOIS da leitura própria — e é isso
+ * que esta função faz, com o mesmo envelope e os mesmos códigos.
+ */
+export function parseContractText<T = Record<string, unknown>>(
+  texto: string,
+  req: Request,
+  z: unknown,
+  contracts: Record<ContractVersion, ContractSpec>,
+  options: {
+    corsHeaders?: Record<string, string>;
+    requestId?: string | null;
+    allowEmptyBody?: boolean;
+    legacyMessages?: Partial<Record<ContractErrorCode, string>>;
+  } = {},
+): ContractParseResult<T> {
+  const { corsHeaders, requestId } = options;
+  const legada = (code: ContractErrorCode) => options.legacyMessages?.[code];
+  const negociada = resolveContractVersion(req);
+  const version = negociada.version;
+
+  if (!negociada.supported) {
+    return {
+      ok: false,
+      version,
+      response: contractErrorResponse(
+        CONTRACT_ERROR_CODES.unsupportedVersion,
+        `Versão de contrato não suportada: ${negociada.requested}. Aceitas: ${
+          CONTRACT_VERSIONS.join(", ")
+        }.`,
+        [{
+          field: CONTRACT_VERSION_HEADER,
+          code: CONTRACT_FIELD_CODES.invalidValue,
+          message: `Use uma de: ${CONTRACT_VERSIONS.join(", ")}.`,
+        }],
+        { version: CURRENT_CONTRACT_VERSION, corsHeaders, requestId },
+      ),
+    };
+  }
+
+  let raw: unknown;
+  if (texto.trim() === "") {
+    if (options.allowEmptyBody !== true) {
+      return {
+        ok: false,
+        version,
+        response: contractErrorResponse(
+          CONTRACT_ERROR_CODES.emptyBody,
+          "Corpo da requisição é obrigatório",
+          [],
+          {
+            version,
+            corsHeaders,
+            requestId,
+            legacyMessage: legada(CONTRACT_ERROR_CODES.emptyBody),
+          },
+        ),
+      };
+    }
+    raw = {};
+  } else {
+    try {
+      raw = JSON.parse(texto);
+    } catch {
+      return {
+        ok: false,
+        version,
+        response: contractErrorResponse(
+          CONTRACT_ERROR_CODES.invalidJson,
+          "Corpo da requisição não é JSON válido",
+          [],
+          {
+            version,
+            corsHeaders,
+            requestId,
+            legacyMessage: legada(CONTRACT_ERROR_CODES.invalidJson),
+          },
+        ),
+      };
+    }
+  }
+
+  return validarContraContrato<T>(raw, z, contracts[version], version, {
+    corsHeaders,
+    requestId,
+    legacyMessage: legada(CONTRACT_ERROR_CODES.validationFailed),
+  });
+}
+
+/** Descrição de um arquivo recebido por FormData, sem os bytes. */
+export interface ContractFileInfo {
+  filename: string;
+  size: number;
+  type: string;
+}
+
+export interface ContractFormDataResult<T> {
+  ok: boolean;
+  version: ContractVersion;
+  /** Os campos validados. Presente só quando `ok`. */
+  data?: T;
+  /** O FormData já lido, para o handler pegar os bytes sem reler o stream. */
+  form?: FormData;
+  /** A resposta de recusa, pronta. Presente só quando `!ok`. */
+  response?: Response;
+}
+
+/**
+ * Valida os CAMPOS de um corpo `multipart/form-data`.
+ *
+ * O arquivo em si não é JSON e não passa por schema — mas tudo ao redor dele é
+ * texto (`orderId`, `purpose`, `folder`, `bucket`) e estava sem validação
+ * nenhuma. Cada entrada `File` vira `{ filename, size, type }`, então a spec
+ * pode declarar teto de tamanho e tipo sem o conteúdo sair do lugar. O
+ * `FormData` já lido volta no resultado, para o handler usar os bytes.
+ */
+export async function parseContractFormData<T = Record<string, unknown>>(
+  req: Request,
+  z: unknown,
+  contracts: Record<ContractVersion, ContractSpec>,
+  options: {
+    corsHeaders?: Record<string, string>;
+    requestId?: string | null;
+    legacyMessages?: Partial<Record<ContractErrorCode, string>>;
+  } = {},
+): Promise<ContractFormDataResult<T>> {
+  const { corsHeaders, requestId } = options;
+  const legada = (code: ContractErrorCode) => options.legacyMessages?.[code];
+  const negociada = resolveContractVersion(req);
+  const version = negociada.version;
+
+  if (!negociada.supported) {
+    return {
+      ok: false,
+      version,
+      response: contractErrorResponse(
+        CONTRACT_ERROR_CODES.unsupportedVersion,
+        `Versão de contrato não suportada: ${negociada.requested}. Aceitas: ${
+          CONTRACT_VERSIONS.join(", ")
+        }.`,
+        [{
+          field: CONTRACT_VERSION_HEADER,
+          code: CONTRACT_FIELD_CODES.invalidValue,
+          message: `Use uma de: ${CONTRACT_VERSIONS.join(", ")}.`,
+        }],
+        { version: CURRENT_CONTRACT_VERSION, corsHeaders, requestId },
+      ),
+    };
+  }
+
+  let form: FormData;
+  try {
+    form = await req.formData();
+  } catch {
+    return {
+      ok: false,
+      version,
+      response: contractErrorResponse(
+        CONTRACT_ERROR_CODES.invalidJson,
+        "Corpo da requisição não é um formulário válido",
+        [],
+        {
+          version,
           corsHeaders,
           requestId,
-          legacyMessage: legada(CONTRACT_ERROR_CODES.validationFailed),
+          legacyMessage: legada(CONTRACT_ERROR_CODES.invalidJson),
         },
       ),
     };
   }
 
-  return { ok: true, data: result.data as T, version };
+  const campos: Record<string, unknown> = {};
+  for (const [chave, valor] of form.entries()) {
+    if (typeof valor === "string") {
+      campos[chave] = valor;
+      continue;
+    }
+    const arquivo = valor as unknown as { name?: string; size?: number; type?: string };
+    campos[chave] = {
+      filename: typeof arquivo.name === "string" ? arquivo.name : "",
+      size: typeof arquivo.size === "number" ? arquivo.size : 0,
+      type: typeof arquivo.type === "string" ? arquivo.type : "",
+    } satisfies ContractFileInfo;
+  }
+
+  const validado = validarContraContrato<T>(campos, z, contracts[version], version, {
+    corsHeaders,
+    requestId,
+    legacyMessage: legada(CONTRACT_ERROR_CODES.validationFailed),
+  });
+  if (!validado.ok) return { ok: false, version, response: validado.response };
+  return { ok: true, version, data: validado.data as T, form };
 }

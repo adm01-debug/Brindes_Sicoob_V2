@@ -21,6 +21,8 @@ import { CONTRATOS as CONTRATOS_RELATORIOS, LEGADAS as LEGADAS_RELATORIOS } from
 import { CONTRATOS as CONTRATOS_OPERACAO, LEGADAS as LEGADAS_OPERACAO } from "./contracts/operacao.ts";
 import { CONTRATOS as CONTRATOS_COMUNICACAO, LEGADAS as LEGADAS_COMUNICACAO } from "./contracts/comunicacao.ts";
 import { CONTRATOS as CONTRATOS_APROVACOES, LEGADAS as LEGADAS_APROVACOES } from "./contracts/sicoob-aprovacoes.ts";
+import { CONTRATOS as CONTRATOS_UPLOADS, LEGADAS as LEGADAS_UPLOADS } from "./contracts/uploads.ts";
+import { CONTRATOS as CONTRATOS_LEITURA, LEGADAS as LEGADAS_LEITURA } from "./contracts/leitura-propria.ts";
 
 // ========== admin-audit-hook ==========
 // Chamado pelo front autenticado em src/utils/adminAudit.ts:39-51.
@@ -103,6 +105,8 @@ export const EDGE_CONTRACTS: Record<string, Record<ContractVersion, ContractSpec
   ...CONTRATOS_OPERACAO,
   ...CONTRATOS_COMUNICACAO,
   ...CONTRATOS_APROVACOES,
+  ...CONTRATOS_UPLOADS,
+  ...CONTRATOS_LEITURA,
   "admin-audit-hook": versionar(
     "admin-audit-hook",
     AUDIT_HOOK_FIELDS_V1,
@@ -128,6 +132,8 @@ export const EDGE_CONTRACT_LEGACY_MESSAGES: Record<string, LegacyMessages> = {
   ...LEGADAS_OPERACAO,
   ...LEGADAS_COMUNICACAO,
   ...LEGADAS_APROVACOES,
+  ...LEGADAS_UPLOADS,
+  ...LEGADAS_LEITURA,
   // Antes, QUALQUER falha (inclusive corpo não-JSON e INSERT sem campo
   // obrigatório) caía no mesmo catch: 400 {"error":"request_failed"}.
   "admin-audit-hook": {
@@ -269,28 +275,6 @@ export const EDGE_CONTRACTS_PENDENTES: Record<string, Record<ContractVersion, Co
       observacao: "Mesmos limites que index.ts:166-178 ja aplica a mao.",
     },
   },
-  "quote-price-attestation": {
-    v1: {
-      endpoint: "quote-price-attestation",
-      version: "v1",
-      unknownKeys: "strip",
-      fields: ATTESTATION_FIELDS_V1,
-      observacao:
-        "O corpo e lido e validado a mao em handler.ts:229-246, nao em index.ts " +
-        "(que so faz Deno.serve). Nao ligado nesta entrega: a funcao devolve " +
-        "cinco respostas distintas para corpo invalido (413 de tamanho e quatro " +
-        "textos de 400), e `legacyMessages` carrega um texto por codigo; alem " +
-        "disso o handler atende tambem por dentro de sicoob-kit-quote, cujo " +
-        "index.ts esta sob a PR #1235.",
-    },
-    v2: {
-      endpoint: "quote-price-attestation",
-      version: "v2",
-      unknownKeys: "reject",
-      fields: ATTESTATION_FIELDS_V2,
-      observacao: "Mesmos limites que handler.ts:236-246 ja aplica a mao.",
-    },
-  },
 };
 
 /** Todos os contratos escritos, aplicados ou não — é o que a suíte exercita. */
@@ -305,29 +289,16 @@ export const TODOS_OS_CONTRATOS: Record<string, Record<ContractVersion, Contract
  * endpoint esquecido.
  */
 export const EDGE_CONTRACT_EXEMPTIONS: Record<string, { motivo: string; evidencia: string }> = {
-  "secure-upload": {
-    motivo:
-      "Corpo e multipart/form-data: o arquivo chega como File e os bytes vao " +
-      "direto para o SHA-256 e para o Storage. parseContractBody le req.text() " +
-      "e faz JSON.parse — aplica-lo consumiria o stream e quebraria o upload. " +
-      "A validacao de forma vive no handler, sobre os campos do FormData " +
-      "(file obrigatorio, bucket restrito a VERIFIED_UPLOAD_BUCKETS).",
-    evidencia: "supabase/functions/secure-upload/index.ts:53-63",
-  },
-  "sicoob-document-ingest": {
-    motivo:
-      "O corpo nao e JSON: e multipart/form-data com o arquivo da arte como " +
-      "File binario. `parseContractBody` le texto e faz JSON.parse, entao " +
-      "aplica-lo aqui recusaria toda requisicao real. A validacao de forma " +
-      "vive no proprio handler, sobre os campos do FormData.",
-    evidencia: "supabase/functions/sicoob-document-ingest/index.ts:90-96",
-  },
   "webhook-inbound": {
     motivo:
       "Repassador: guarda o corpo cru de terceiro em inbound_webhook_events sem desserializar, " +
       "porque a assinatura HMAC é conferida sobre os bytes originais. Impor schema ao corpo " +
       "quebraria a verificação e a própria função do endpoint. O contrato dele é de cabeçalho " +
-      "e slug (x-signature-256, x-event, ?slug=), já validado.",
+      "e slug (x-signature-256, x-event, ?slug=), já validado.\n" +
+      "Segundo motivo, independente do HMAC: não há schema a declarar. A função não lê " +
+      "campo nenhum do corpo, os endpoints são linha de inbound_webhook_endpoints (qualquer " +
+      "origem, nenhum formato documentado) e hoje corpo não-JSON com assinatura válida é " +
+      "ACEITO, gravado com payload null — exigir JSON endureceria a v1.",
     evidencia: "supabase/functions/webhook-inbound/index.ts:82-117",
   },
   "product-webhook": {
