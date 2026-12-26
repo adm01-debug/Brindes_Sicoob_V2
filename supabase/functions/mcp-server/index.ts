@@ -12,6 +12,24 @@ import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.t
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { summarizePayload } from "../_shared/audit-log.ts";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
+import { getReadOnlyCatalogClient } from "../_shared/catalog-client.ts";
+import {
+  LIMITE_MAXIMO,
+  normalizarLimite,
+  resumirPedido,
+  resumirProdutos,
+  termoDeBuscaValido,
+} from "./ferramentas.ts";
+import { resolveCredentials } from "../_shared/credentials.ts";
+import {
+  branchAceitaEscrita,
+  codificarConteudo,
+  decodificarConteudo,
+  leituraPermitida,
+  resumirEntradas,
+  validarCaminho,
+  validarRepositorio,
+} from "./codigo.ts";
 
 type ValidateMcpKeyRow = {
   key_id: string;
@@ -348,6 +366,260 @@ defineTool<{ limit?: number }>(
     ).order("created_at", { ascending: false }).limit(lim);
     if (error) throw new Error(error.message);
     return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+  },
+);
+
+// ────────────────────────────────────────────────────────────────────────────
+// EDG-50: catálogo, estoque e status de pedido
+// ────────────────────────────────────────────────────────────────────────────
+
+defineTool<{ termo: string; limit?: number }>(
+  "search_products",
+  { scope: "products:read", mode: "read" },
+  "Busca produtos do catálogo por nome, SKU ou categoria e devolve preço e estoque por variante.",
+  {
+    type: "object",
+    required: ["termo"],
+    properties: {
+      termo: { type: "string", description: "Nome, SKU ou categoria (mínimo 2 caracteres)" },
+      limit: { type: "number", description: `Máximo ${LIMITE_MAXIMO}`, default: 20 },
+    },
+  },
+  async ({ termo, limit }) => {
+    const termoOk = termoDeBuscaValido(termo);
+    if (!termoOk.ok) throw new Error(termoOk.motivo);
+    // `,` e `()` fecham o filtro `.or()` do PostgREST: precisam sair antes.
+    const seguro = termoOk.termo.replace(/[,()%*]/g, " ").trim();
+    if (seguro.length < 2) throw new Error("Termo de busca inválido.");
+
+    // O portal não tem tabela `products`: ela vive no catálogo externo.
+    const catalogo = await getReadOnlyCatalogClient();
+    if (!catalogo) throw new Error("Catálogo externo não configurado.");
+
+    const lim = normalizarLimite(limit);
+    const { data: produtos, error } = await catalogo
+      .from("products")
+      .select("id, name, sku, category_name, sale_price, price")
+      .eq("is_active", true)
+      .or(`name.ilike.%${seguro}%,sku.ilike.%${seguro}%,category_name.ilike.%${seguro}%`)
+      .limit(lim);
+    if (error) throw new Error(error.message);
+
+    const ids = (produtos ?? []).map((p) => String(p.id));
+    let variantes: Array<Record<string, unknown>> = [];
+    if (ids.length > 0) {
+      // `product_variants` é a fonte que o front já lê (`useProductVariants`),
+      // com `stock_quantity` por cor — o mesmo número que a tela mostra.
+      const { data: estoque, error: erroEstoque } = await catalogo
+        .from("product_variants")
+        .select("product_id, sku, color_name, stock_quantity")
+        .eq("is_active", true)
+        .in("product_id", ids)
+        .limit(LIMITE_MAXIMO * 20);
+      if (erroEstoque) throw new Error(erroEstoque.message);
+      variantes = estoque ?? [];
+    }
+
+    const resumo = resumirProdutos(produtos ?? [], variantes);
+    return { content: [{ type: "text", text: JSON.stringify(resumo, null, 2) }] };
+  },
+);
+
+defineTool<{ id?: string; numero?: string }>(
+  "get_order_status",
+  { scope: "orders:read", mode: "read" },
+  "Mostra status, entrega e rastreio de um pedido pelo id ou pelo número.",
+  {
+    type: "object",
+    properties: {
+      id: { type: "string", description: "UUID do pedido" },
+      numero: { type: "string", description: "Número do pedido (ex.: PED-123)" },
+    },
+  },
+  async ({ id, numero }) => {
+    const ident = String(id ?? "").trim();
+    const num = String(numero ?? "").trim();
+    if (!ident && !num) throw new Error("Informe o id ou o número do pedido.");
+
+    const colunas =
+      "id, order_number, status, fulfillment_status, total, created_at, updated_at, tracking_number, shipping_carrier, shipping_delivery_forecast, client_name";
+    let q = supabase.from("orders").select(colunas);
+    // Número de pedido não é único no banco: devolve a lista em vez de um
+    // `maybeSingle()` que estouraria em caso de duplicata.
+    q = ident ? q.eq("id", ident) : q.eq("order_number", num);
+    const { data, error } = await q.order("created_at", { ascending: false }).limit(LIMITE_MAXIMO);
+    if (error) throw new Error(error.message);
+    if (!data || data.length === 0) throw new Error("Pedido não encontrado.");
+
+    const pedidos = data.map((p) => resumirPedido(p as never));
+    return { content: [{ type: "text", text: JSON.stringify(ident ? pedidos[0] : pedidos, null, 2) }] };
+  },
+);
+
+// ────────────────────────────────────────────────────────────────────────────
+// EDG-50: código-fonte (GitHub) — as tools que a UI já anunciava
+// ────────────────────────────────────────────────────────────────────────────
+
+/** Credencial e repositório das tools de código (mesmos nomes do `McpTab`). */
+async function contextoGithub(): Promise<{ token: string; repositorio: string; branchPadrao: string }> {
+  const cred = await resolveCredentials(["GITHUB_TOKEN", "GITHUB_REPO", "GITHUB_DEFAULT_BRANCH"]);
+  const token = cred.GITHUB_TOKEN?.value ?? "";
+  if (!token) throw new Error("GITHUB_TOKEN não configurado: as tools de código ficam indisponíveis.");
+  const repo = validarRepositorio(cred.GITHUB_REPO?.value);
+  if (!repo.ok) throw new Error(repo.motivo);
+  return {
+    token,
+    repositorio: repo.repositorio,
+    branchPadrao: cred.GITHUB_DEFAULT_BRANCH?.value ?? "main",
+  };
+}
+
+async function chamarGithub(
+  ctx: { token: string; repositorio: string },
+  caminho: string,
+  init: RequestInit = {},
+): Promise<Response> {
+  return await fetch(`https://api.github.com/repos/${ctx.repositorio}${caminho}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${ctx.token}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "promogifts-mcp",
+      ...(init.headers ?? {}),
+    },
+  });
+}
+
+async function erroGithub(res: Response, acao: string): Promise<never> {
+  let detalhe = "";
+  try {
+    const corpo = await res.json();
+    detalhe = String(corpo?.message ?? "");
+  } catch (_) { /* corpo vazio */ }
+  throw new Error(`${acao} falhou (HTTP ${res.status})${detalhe ? `: ${detalhe}` : ""}.`);
+}
+
+defineTool<{ caminho?: string; branch?: string }>(
+  "list_repo_files",
+  { scope: "code:read", mode: "read" },
+  "Lista arquivos e pastas do repositório do app numa branch.",
+  {
+    type: "object",
+    properties: {
+      caminho: { type: "string", description: "Pasta relativa à raiz (vazio = raiz)" },
+      branch: { type: "string", description: "Branch a listar (padrão: a configurada)" },
+    },
+  },
+  async ({ caminho, branch }) => {
+    const alvo = String(caminho ?? "").trim();
+    let rel: string;
+    if (alvo.length === 0) {
+      rel = "";
+    } else {
+      const ok = validarCaminho(alvo);
+      if (!ok.ok) throw new Error(ok.motivo);
+      rel = `/${ok.caminho}`;
+    }
+    const ctx = await contextoGithub();
+    const ref = String(branch ?? "").trim() || ctx.branchPadrao;
+    const res = await chamarGithub(ctx, `/contents${rel}?ref=${encodeURIComponent(ref)}`);
+    if (!res.ok) await erroGithub(res, "Listar arquivos");
+    const dados = await res.json();
+    if (!Array.isArray(dados)) throw new Error("O caminho aponta para um arquivo; use read_repo_file.");
+    return {
+      content: [{ type: "text", text: JSON.stringify({ branch: ref, caminho: rel || "/", entradas: resumirEntradas(dados) }, null, 2) }],
+    };
+  },
+);
+
+defineTool<{ caminho: string; branch?: string }>(
+  "read_repo_file",
+  { scope: "code:read", mode: "read" },
+  "Lê o conteúdo de um arquivo do repositório do app.",
+  {
+    type: "object",
+    required: ["caminho"],
+    properties: {
+      caminho: { type: "string", description: "Caminho relativo do arquivo" },
+      branch: { type: "string", description: "Branch de origem (padrão: a configurada)" },
+    },
+  },
+  async ({ caminho, branch }) => {
+    const ok = validarCaminho(caminho);
+    if (!ok.ok) throw new Error(ok.motivo);
+    const ctx = await contextoGithub();
+    const ref = String(branch ?? "").trim() || ctx.branchPadrao;
+    const res = await chamarGithub(ctx, `/contents/${ok.caminho}?ref=${encodeURIComponent(ref)}`);
+    if (!res.ok) await erroGithub(res, "Ler arquivo");
+    const dados = await res.json();
+    if (Array.isArray(dados)) throw new Error("O caminho é uma pasta; use list_repo_files.");
+    if (!leituraPermitida(dados?.size)) {
+      throw new Error(`Arquivo grande demais para o MCP (${dados?.size} bytes). Leia um trecho menor.`);
+    }
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify(
+          { caminho: ok.caminho, branch: ref, sha: dados?.sha ?? null, tamanho: dados?.size ?? 0, conteudo: decodificarConteudo(dados?.content) },
+          null,
+          2,
+        ),
+      }],
+    };
+  },
+);
+
+defineTool<{ caminho: string; conteudo: string; branch: string; mensagem?: string; sha?: string }>(
+  "write_repo_file",
+  { scope: "code:write", mode: "write" },
+  "Cria ou atualiza um arquivo numa branch de trabalho (nunca em main/master).",
+  {
+    type: "object",
+    required: ["caminho", "conteudo", "branch"],
+    properties: {
+      caminho: { type: "string", description: "Caminho relativo do arquivo" },
+      conteudo: { type: "string", description: "Novo conteúdo completo do arquivo" },
+      branch: { type: "string", description: "Branch alvo (não pode ser main/master)" },
+      mensagem: { type: "string", description: "Mensagem do commit" },
+      sha: { type: "string", description: "sha do arquivo atual (obrigatório ao atualizar)" },
+    },
+  },
+  async ({ caminho, conteudo, branch, mensagem, sha }) => {
+    const okCaminho = validarCaminho(caminho);
+    if (!okCaminho.ok) throw new Error(okCaminho.motivo);
+    const okBranch = branchAceitaEscrita(branch, "");
+    if (!okBranch.ok) throw new Error(okBranch.motivo);
+    if (typeof conteudo !== "string" || conteudo.length === 0) throw new Error("Conteúdo vazio.");
+
+    const ctx = await contextoGithub();
+    // Atualizar exige o sha atual: sem ele o GitHub recusa, e é o que impede
+    // sobrescrever em silêncio o trabalho de outro agente.
+    if (!sha) {
+      const atual = await chamarGithub(ctx, `/contents/${okCaminho.caminho}?ref=${encodeURIComponent(okBranch.branch)}`);
+      if (atual.ok) {
+        throw new Error("O arquivo já existe nessa branch: informe o sha atual para atualizá-lo.");
+      }
+    }
+
+    const res = await chamarGithub(ctx, `/contents/${okCaminho.caminho}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: String(mensagem ?? "").trim() || `chore(mcp): atualiza ${okCaminho.caminho}`,
+        content: codificarConteudo(conteudo),
+        branch: okBranch.branch,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+    if (!res.ok) await erroGithub(res, "Gravar arquivo");
+    const dados = await res.json();
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({ caminho: okCaminho.caminho, branch: okBranch.branch, commit: dados?.commit?.sha ?? null }, null, 2),
+      }],
+    };
   },
 );
 
