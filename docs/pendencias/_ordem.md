@@ -67,7 +67,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 61 | FE-012 | P1 | PRONTO | Admin/supervisor cai em "acesso negado" logo após o login |
 | 62 | FE-015 | P1 | PRONTO | Link compartilhado de carrinho e `/carrinhos/novo` dão 404 |
 | 63 | FE-020 | P1 | PRONTO | Filtros exibidos e contados, mas não aplicados |
-| 64 | FE-030 | P1 | PARCIAL | Selos de inteligência de mercado com dados fictícios na página do produto |
+| 64 | FE-030 | P1 | RESOLVIDO | Selos de inteligência de mercado com dados fictícios na página do produto |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
 | 67 | FE-086 | P2 | RESOLVIDO | E-mails transacionais (orçamento e pedido) |
@@ -91,7 +91,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 85 | PLA-T019 | P1 | IMPLEMENTADO | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
 | 87 | PLA-T035 | P1 | RESOLVIDO | Criação idempotente: tabela e chave persistente |
-| 88 | PLA-T037 | P3 | PARCIAL | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
+| 88 | PLA-T037 | P3 | RESOLVIDO | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
 | 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
 | 91 | PLA-T043 | P1 | PARCIAL | Logout, revogação e troca de unidade |

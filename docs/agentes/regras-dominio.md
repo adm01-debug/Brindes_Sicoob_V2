@@ -52,6 +52,33 @@ upload ou cleanup de E2E.
   (`src/utils/price-freshness.ts:68-78`). Mudança nesse módulo roda com
   `npm run test:price-freshness` (+ `scripts/check-price-freshness-coverage.mjs`).
 
+## Autoridade do preço — a decisão é do servidor, em 3 camadas
+
+Nenhum total que o navegador manda é aceito como verdade. A cadeia é:
+
+1. **Gravação** — `save_quote_atomic` reaproveita `total_cost = setup_cost + unit_cost × quantidade`
+   e recusa divergência acima da tolerância (migration `20261204143000`). O navegador só envia a
+   intenção; o custo é recomputado.
+2. **Alçada de desconto** — o trigger `trg_validate_quote_real_discount` (migration `20261207430000`)
+   usa **o maior entre o desconto em reais e o percentual**. Vendedor sem linha em
+   `seller_discount_limits` cai no padrão de 5%. Passar do teto só avança com pedido `approved`
+   amarrado a `approved_quote_row_version` — não existe "aprovar e depois editar".
+3. **Conversão** — `convert_quote_to_sicoob_order` (`20260922224500:140-185`) recalcula mercadoria,
+   personalização, markup, desconto e frete a partir de `quote_items` pela fórmula **brl-v1** e
+   levanta `23514` se o total persistido divergir.
+
+Complementos:
+
+- **Alçada do PA na transição** — `tg_quote_respects_pa_alcada` (`20261205180000:7-35`) move a
+  checagem para o servidor quando o orçamento vai para `pending` ou `pending_singular_approval`;
+  o limite vem de `pa_budgets.limite_alcada`.
+- **Coerência com o catálogo** — a edge `quote-price-attestation` (`handler.ts`: `closeMoney`,
+  `verifyQuoteCatalogItem`, `samePersonalizationSnapshot`) reconsulta o catálogo externo e recusa
+  preço, custo de personalização ou snapshot de personalização divergentes.
+
+Regra para quem for mexer: se um campo de total chegar do cliente, ele é **entrada não confiável**.
+O servidor recomputa, compara e recusa — não corrige em silêncio.
+
 ## Kit, recompra e verba
 
 - **Conferência de catálogo do kit é tudo-ou-nada:** `assertCompleteVariantCatalog` falha se o catálogo

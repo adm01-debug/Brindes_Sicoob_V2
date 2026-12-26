@@ -79,6 +79,6 @@
   ],
   "resultado": "APROVADO",
   "sha": "9ceecd88d1be012faac579aa9e59d342f19536d9",
-  "data": "2026-12-26T12:43:47+00:00",
-  "origem": "postgres descartavel em conteiner (fe030-vendas-66fafd577a)"
+  "data": "2026-12-26T13:07:37+00:00",
+  "origem": "postgres descartavel em conteiner (fe030-vendas-71c9889d96)"
 }

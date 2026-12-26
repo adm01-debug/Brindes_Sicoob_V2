@@ -85,18 +85,19 @@ COMMENT ON FUNCTION public.refresh_mv_vendas_por_produto(boolean) IS
 SELECT public.refresh_mv_vendas_por_produto(false);
 
 -- Renovacao diaria: a janela de 180 dias anda com o calendario, entao a MV
--- precisa ser recalculada mesmo em dia sem venda nova. 03:47 evita a janela
--- dos crons de limpeza (03:23) e dos watchers (04:17).
-DO $$
+-- precisa ser recalculada mesmo em dia sem venda nova. 03:47 fica fora da
+-- janela dos crons de limpeza (03:23) e dos watchers (04:17).
+DO $fe030$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
-    PERFORM cron.unschedule('fe030-vendas-por-produto')
-      WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'fe030-vendas-por-produto');
+    IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'fe030-vendas-por-produto') THEN
+      PERFORM cron.unschedule('fe030-vendas-por-produto');
+    END IF;
     PERFORM cron.schedule(
       'fe030-vendas-por-produto',
       '47 3 * * *',
-      $$SELECT public.refresh_mv_vendas_por_produto();$$
+      'SELECT public.refresh_mv_vendas_por_produto();'
     );
   END IF;
 END;
-$$;
+$fe030$;
