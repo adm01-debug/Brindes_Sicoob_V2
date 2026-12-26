@@ -7,8 +7,8 @@ minimo de contexto que as funcoes tocam e executa a migration real:
   * `check_rls_denials()` -> cria aviso para admin quando `rls_denial_log`
     passa do piso de 25 negacoes em 15 min para a mesma tabela, e NAO duplica
     o aviso dentro da mesma janela;
-  * `check_cron_jobs_failing()` -> cria aviso quando um job falha 2+ vezes em
-    1 hora.
+  * `check_cron_jobs_failing()` -> cria aviso quando as 2 ultimas execucoes
+    concluidas de um job ativo falharam, 1 vez por job a cada 24 h.
 
 Nao toca em producao.
 """
@@ -25,6 +25,9 @@ from postgres_ready import wait_for_postgres
 
 RAIZ = Path(__file__).resolve().parents[2]
 MIGRATION = RAIZ / "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql"
+CORRECAO_CRON = (
+    RAIZ / "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+)
 CONTAINER = f"sicoob-plc35-{uuid.uuid4().hex[:10]}"
 ADMIN = str(uuid.uuid4())
 
@@ -48,6 +51,8 @@ CONTEXTO = f"""
 CREATE ROLE authenticated NOLOGIN;
 CREATE ROLE service_role NOLOGIN BYPASSRLS;
 CREATE ROLE anon NOLOGIN;
+-- Como no Supabase: funcao nova ja nasce com EXECUTE para anon/authenticated.
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated;
 
 CREATE TABLE public.user_roles (
   user_id uuid NOT NULL,
@@ -102,6 +107,7 @@ def main() -> int:
         # interessa o corpo das funcoes, nao o schedule (o CI cobre o schedule).
         cortado = corpo.split("DO $$", 1)[0]
         sql(cortado)
+        sql(CORRECAO_CRON.read_text(encoding="utf-8"))
 
         verificacoes: dict[str, bool] = {}
 
@@ -134,36 +140,73 @@ def main() -> int:
         """)
         verificacoes["dedupe_por_incident_key"] = repetido == "1"
 
-        # 4. Falha de cron: 2 falhas na ultima hora alertam.
+        # 4. Falha de cron: as 2 ultimas execucoes concluidas falharam, mesmo
+        #    com horas entre elas (job de hora em hora ou diario).
         sql("""
           CREATE SCHEMA cron;
-          CREATE TABLE cron.job_run_details (
-            jobname text, start_time timestamptz, status text, return_message text
+          -- Colunas lidas do pg_cron real: o nome do job so existe em cron.job.
+          CREATE TABLE cron.job (
+            jobid bigserial PRIMARY KEY, jobname text, active boolean NOT NULL DEFAULT true
           );
-          INSERT INTO cron.job_run_details VALUES
-            ('sicoob-rls-denial-health', now() - interval '20 minutes', 'failed', 'boom'),
-            ('sicoob-rls-denial-health', now() - interval '5 minutes', 'failed', 'boom'),
-            ('sicoob-webhook-health', now() - interval '5 minutes', 'succeeded', NULL);
+          CREATE TABLE cron.job_run_details (
+            jobid bigint, runid bigserial PRIMARY KEY, status text,
+            return_message text, start_time timestamptz
+          );
+          INSERT INTO cron.job (jobid, jobname, active) VALUES
+            (1, 'de-hora-em-hora', true), (2, 'diario', true), (3, 'recuperado', true),
+            (4, 'uma-falha-so', true), (5, 'desligado', false);
+          -- A ordem do INSERT define o runid: da execucao mais antiga para a mais nova.
+          INSERT INTO cron.job_run_details (jobid, status, return_message, start_time) VALUES
+            (1, 'failed', 'erro antigo', now() - interval '65 minutes'),
+            (1, 'failed', 'erro novo', now() - interval '5 minutes'),
+            (1, 'running', NULL, now()),
+            (2, 'failed', 'boom', now() - interval '25 hours'),
+            (2, 'failed', 'boom', now() - interval '1 hour'),
+            (3, 'failed', 'boom', now() - interval '3 hours'),
+            (3, 'failed', 'boom', now() - interval '2 hours'),
+            (3, 'succeeded', NULL, now() - interval '1 hour'),
+            (4, 'succeeded', NULL, now() - interval '2 hours'),
+            (4, 'failed', 'boom', now() - interval '1 hour'),
+            (5, 'failed', 'boom', now() - interval '2 hours'),
+            (5, 'failed', 'boom', now() - interval '1 hour');
+        """)
+        alertados = """
+          SELECT coalesce(string_agg(metadata ->> 'job', ',' ORDER BY metadata ->> 'job'), '')
+            FROM public.workspace_notifications
+           WHERE metadata ->> 'incident_key' LIKE 'cron_job_failing:%';
+        """
+        sql("SELECT public.check_cron_jobs_failing();")
+        verificacoes["cron_falhando_alerta"] = sql(alertados) == "de-hora-em-hora,diario"
+        verificacoes["aviso_traz_o_erro_mais_recente"] = sql("""
+          SELECT message LIKE '%Ultimo erro: erro novo' FROM public.workspace_notifications
+           WHERE metadata ->> 'job' = 'de-hora-em-hora';
+        """) == "t"
+
+        # 5. Nao repete dentro de 24 h; passado o prazo, avisa de novo.
+        sql("SELECT public.check_cron_jobs_failing();")
+        verificacoes["cron_nao_repete_em_24h"] = sql(alertados) == "de-hora-em-hora,diario"
+        sql("""
+          UPDATE public.workspace_notifications SET created_at = now() - interval '25 hours'
+           WHERE metadata ->> 'job' = 'diario';
         """)
         sql("SELECT public.check_cron_jobs_failing();")
-        cron = sql("""
-          SELECT count(*) FROM public.workspace_notifications
-           WHERE metadata ->> 'incident_key' = 'cron_job_failing:sicoob-rls-denial-health';
-        """)
-        verificacoes["cron_falhando_alerta"] = cron == "1"
-
-        # 5. Job bem-sucedido nao vira aviso.
-        silencioso = sql("""
-          SELECT count(*) FROM public.workspace_notifications
-           WHERE metadata ->> 'incident_key' = 'cron_job_failing:sicoob-webhook-health';
-        """)
-        verificacoes["cron_saudavel_nao_alerta"] = silencioso == "0"
+        verificacoes["cron_repete_depois_de_24h"] = (
+            sql(alertados) == "de-hora-em-hora,diario,diario"
+        )
 
         # 6. O aviso chega para o admin (o canal tem que ter destinatario).
         destinatarios = sql(f"""
           SELECT count(*) FROM public.workspace_notifications WHERE user_id = '{ADMIN}';
         """)
         verificacoes["aviso_chega_no_admin"] = int(destinatarios) >= 1
+
+        # 7. Visitante e usuario logado nao chamam as funcoes direto.
+        for nome, chave in (("check_cron_jobs_failing", "cron"), ("check_rls_denials", "rls")):
+            aberta = sql(f"""
+              SELECT has_function_privilege('anon', 'public.{nome}()', 'execute')
+                  OR has_function_privilege('authenticated', 'public.{nome}()', 'execute');
+            """)
+            verificacoes[f"{chave}_fechada_para_anon_e_authenticated"] = aberta == "f"
 
         ok = all(verificacoes.values())
         print(json.dumps({"resultado": "aprovado" if ok else "reprovado",
