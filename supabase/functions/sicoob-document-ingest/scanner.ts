@@ -7,7 +7,9 @@ export interface ScannerVerdict {
 }
 
 export class ScannerGateError extends Error {
-  constructor(message: string, readonly status: 422 | 503) {
+  // `rejected`: o scanner deu parecer e reprovou. Um 422 sem isso é resposta
+  // sem parecer conclusivo: bloqueia igual, mas o arquivo não conta como analisado.
+  constructor(message: string, readonly status: 422 | 503, readonly rejected = false) {
     super(message);
   }
 }
@@ -15,7 +17,8 @@ export class ScannerGateError extends Error {
 export async function requireCleanScannerVerdict(input: {
   bytes: Uint8Array;
   mime: string;
-  purpose: DocumentPurpose;
+  // `generic_upload` é o upload comum da `secure-upload` (EDG-34).
+  purpose: DocumentPurpose | 'generic_upload';
   sha256: string;
   url?: string;
   token?: string;
@@ -49,8 +52,12 @@ export async function requireCleanScannerVerdict(input: {
   } catch {
     throw new ScannerGateError('Scanner antimalware devolveu um parecer inválido.', 503);
   }
-  if (verdict.clean !== true || typeof verdict.engine !== 'string' || verdict.engine.trim() === '') {
-    throw new ScannerGateError('Arquivo reprovado ou sem parecer conclusivo do scanner.', 422);
+  if (verdict?.clean !== true || typeof verdict.engine !== 'string' || verdict.engine.trim() === '') {
+    throw new ScannerGateError(
+      'Arquivo reprovado ou sem parecer conclusivo do scanner.',
+      422,
+      verdict?.clean === false,
+    );
   }
   return {
     clean: true,
