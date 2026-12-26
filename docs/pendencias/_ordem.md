@@ -94,7 +94,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 88 | PLA-T037 | P3 | RESOLVIDO | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
 | 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
-| 91 | PLA-T043 | P1 | PARCIAL | Logout, revogação e troca de unidade |
+| 91 | PLA-T043 | P1 | RESOLVIDO | Logout, revogação e troca de unidade |
 | 92 | PLA-T044 | P3 | RESOLVIDO | Autosave com estados local/remoto/confirmado/conflito já implementado (QuoteAutoSave.tsx) |
 | 93 | PLA-T048 | P1 | BLOQUEADA_EXTERNA | Homologar provedores, templates e cron |
 | 94 | PLA-T056 | P1 | RESOLVIDO | Verba na aprovação (servidor e exceção) |
@@ -191,7 +191,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 185 | ADM-21 | P2 | PRONTO | Central de segurança da própria conta inacessível para usuários comuns |
 | 186 | ADM-23 | P2 | BLOQUEADA_EXTERNA | Varredura antivírus de uploads depende de chave ausente |
 | 187 | ADM-26 | P3 | PARCIAL | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
-| 188 | ADM-30 | P2 | PARCIAL | Consumo e cota de IA não cobre todas as funções |
+| 188 | ADM-30 | P2 | RESOLVIDO | Consumo e cota de IA não cobre todas as funções |
 | 189 | ADM-36 | P3 | RESOLVIDO | ADM-36: botão Exportar Dossiê PDF no cabeçalho do BI |
 | 190 | ADM-37 | P3 | RESOLVIDO | ADM-37: botão gera o link público do dossiê via bi-share-dossier |
 | 191 | ADM-44 | P3 | RESOLVIDO | ADM-44: gráfico de Inteligência de Mercado usa dado real, sem série aleatória |
@@ -207,7 +207,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 201 | DB-06 | P2 | PRONTO | Busca visual por imagem chama RPC com assinatura inexistente |
 | 202 | DB-07 | P2 | PRONTO | Previsão de estoque futuro (reposição) |
 | 203 | DB-09 | P2 | PRONTO | Trilha de auditoria de ações do orçamento não ligada |
-| 204 | DB-10 | P2 | PARCIAL | Numeração anual de orçamento à prova de concorrência |
+| 204 | DB-10 | P2 | RESOLVIDO | Numeração anual de orçamento à prova de concorrência |
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
 | 206 | DB-15 | P2 | PRONTO | Política unificada de soft-delete (lixeira) para entidades de negócio |
 | 207 | DB-16 | P3 | PARCIAL | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
@@ -254,7 +254,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 248 | EDG-13 | P2 | PRONTO | Recebimento de eventos do Bitrix (leads/negócios) |
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
 | 250 | EDG-18 | P2 | PRONTO | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
-| 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
+| 251 | EDG-19 | P2 | RESOLVIDO | Sem fila durável de webhooks: retry dentro da própria requisição |
 | 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | PRONTO | Omnichannel de notificações e canais push/SMS/WhatsApp |
 | 254 | EDG-24 | P2 | PRONTO | Relatórios agendados: UI cria, ninguém envia |

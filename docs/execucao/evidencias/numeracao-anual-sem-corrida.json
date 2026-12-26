@@ -1,0 +1,82 @@
+{
+  "caso_de_teste": "numeracao-anual-sem-corrida",
+  "total": 8,
+  "aprovados": 8,
+  "casos": [
+    {
+      "caso": "12 gravacoes concorrentes: nenhuma falha para o vendedor",
+      "obtido": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "caso": "12 gravacoes concorrentes: 12 orcamentos",
+      "obtido": 12,
+      "esperado": 12,
+      "ok": true
+    },
+    {
+      "caso": "nenhum numero repetido",
+      "obtido": "0",
+      "esperado": "0",
+      "ok": true
+    },
+    {
+      "caso": "a sequencia nao tem buraco nem repeticao",
+      "obtido": [
+        "10001",
+        "10002",
+        "10003",
+        "10004",
+        "10005",
+        "10006",
+        "10007",
+        "10008",
+        "10009",
+        "10010",
+        "10011",
+        "10012"
+      ],
+      "esperado": [
+        "10001",
+        "10002",
+        "10003",
+        "10004",
+        "10005",
+        "10006",
+        "10007",
+        "10008",
+        "10009",
+        "10010",
+        "10011",
+        "10012"
+      ],
+      "ok": true
+    },
+    {
+      "caso": "banco recusa numero repetido vindo de fora",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "a recusa e do indice unico",
+      "obtido": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "caso": "linha sem numero continua aceita",
+      "obtido": 0,
+      "esperado": 0,
+      "ok": true
+    },
+    {
+      "caso": "o ano anterior nao entra na sequencia do atual",
+      "obtido": "10013/26",
+      "esperado": "10013/26",
+      "ok": true
+    }
+  ],
+  "veredito": "APROVADO"
+}

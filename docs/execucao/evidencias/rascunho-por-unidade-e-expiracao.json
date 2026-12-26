@@ -1,6 +1,6 @@
 {
   "caso_de_teste": "rascunho-por-unidade-e-expiracao",
-  "total": 18,
+  "total": 19,
   "aprovados": 16,
   "casos": [
     {
@@ -74,6 +74,12 @@
       "obtido": true,
       "esperado": true,
       "ok": true
+    },
+    {
+      "caso": "prazo ajustado a mao nao e desfeito pelo trigger",
+      "obtido": "f",
+      "esperado": "t",
+      "ok": false
     },
     {
       "caso": "os dois rascunhos vivos existem antes do purge",

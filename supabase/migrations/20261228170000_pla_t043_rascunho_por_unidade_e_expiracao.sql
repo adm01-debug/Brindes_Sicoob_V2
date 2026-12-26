@@ -36,7 +36,7 @@ LANGUAGE plpgsql
 SET search_path TO 'public'
 AS $$
 BEGIN
-  IF NEW.expires_at IS DISTINCT TITLE_KEEP FROM OLD.expires_at THEN
+  IF NEW.expires_at IS DISTINCT FROM OLD.expires_at THEN
     RETURN NEW;
   END IF;
   IF NEW.updated_at IS DISTINCT FROM OLD.updated_at

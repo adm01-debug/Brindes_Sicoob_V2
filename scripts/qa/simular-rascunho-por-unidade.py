@@ -48,10 +48,10 @@ def sql(script):
 
 
 # Simula a sessao do PostgREST: a policy usa auth.uid(), que aqui vira um GUC.
-COMO_USUARIO = """
+COMO_USUARIO = r"""
 BEGIN;
 SET LOCAL ROLE authenticated;
-SELECT set_config('request.jwt.claims', json_build_object('sub', '{uid}')::text, true) \gset
+DO $$ BEGIN PERFORM set_config('request.jwt.claims', json_build_object('sub', '{uid}')::text, true); END $$;
 """
 
 
@@ -185,6 +185,11 @@ def executar():
     depois = sql("SELECT expires_at > now() + interval '29 days' FROM public.simulator_wizard_drafts WHERE title = 'Da A';")
     registrar("editar o rascunho renova o prazo", depois, "t")
     registrar("e o prazo de fato mudou", antes != sql("SELECT expires_at FROM public.simulator_wizard_drafts WHERE title = 'Da A';"), True)
+    # Sem esta guarda `expires_at` fica imutavel e o purge nunca teria o que apagar.
+    sql("UPDATE public.simulator_wizard_drafts SET expires_at = now() - interval '1 minute' WHERE title = 'Da A';")
+    registrar("prazo ajustado a mao nao e desfeito pelo trigger",
+              sql("SELECT expires_at < now() FROM public.simulator_wizard_drafts WHERE title = 'Da A';"), "t")
+    sql("UPDATE public.simulator_wizard_drafts SET expires_at = now() + interval '30 days' WHERE title = 'Da A';")
 
     # Purge: remove vencidos e apenas eles.
     restantes = sql("SELECT count(*) FROM public.simulator_wizard_drafts WHERE title IN ('Da A','Da B');")

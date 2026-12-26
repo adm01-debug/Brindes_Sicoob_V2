@@ -48,10 +48,12 @@ export function useWizardDrafts() {
 
       // PLA-T043: rascunho vale por ator E unidade. `unit_id` nasceu depois do schema
       // gerado, então a tabela é acessada sem tipos (padrão do repo).
-      const linhas = await untypedFrom<WizardDraftRow>('simulator_wizard_drafts')
+      // Sem unidade ativa (dev, admin) o filtro não é aplicado: esses perfis
+      // continuam vendo o que já viam, em vez de uma lista vazia.
+      const consulta = untypedFrom<WizardDraftRow>('simulator_wizard_drafts')
         .select('id, title, product_data, quantity, personalizations, wizard_step, created_at, updated_at')
-        .eq('user_id', user.id)
-        .eq('unit_id', cooperativaId)
+        .eq('user_id', user.id);
+      const linhas = await (cooperativaId ? consulta.eq('unit_id', cooperativaId) : consulta)
         .order('updated_at', { ascending: false })
         .limit(20);
 
@@ -63,9 +65,6 @@ export function useWizardDrafts() {
       })) as WizardDraft[];
     },
     staleTime: 5 * 60 * 1000,
-    // Sem unidade resolvida a lista fica vazia de propósito: buscar antes traria
-    // "nenhum rascunho" e o vendedor concluiria errado que perdeu o trabalho.
-    enabled: Boolean(cooperativaId),
   });
 
   const saveDraftMutation = useMutation({
