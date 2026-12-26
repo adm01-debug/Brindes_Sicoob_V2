@@ -1,7 +1,7 @@
 # 📘 Runbook Operacional — Promo Brindes
 
 > Guia de procedimentos para incidentes e operações de rotina  
-> **Última atualização:** 13/04/2026
+> **Última atualização:** 23/12/2026
 
 ---
 
@@ -37,16 +37,37 @@
 
 ### Deploy de Edge Functions
 
-```bash
-# Deploys são automáticos via Lovable Cloud.
-# Para deploy manual (emergência):
-npx supabase functions deploy <nome-da-funcao>
-```
+Não há deploy automático nem deploy manual pela CLI. `supabase functions deploy` direto é
+proibido (`AGENTS.md`). O único caminho é o workflow
+[`deploy-sicoob-functions.yml`](../.github/workflows/deploy-sicoob-functions.yml):
+**Actions → Publicar funções Sicoob → Run workflow**, branch `main`, confirmação `PUBLICAR`,
+environment protegido `construction`. Passo a passo em
+[`RUNBOOKS/EDGE_FUNCTION_DEPLOY.md`](./RUNBOOKS/EDGE_FUNCTION_DEPLOY.md).
+
+### Deploy do frontend
+
+O **Vercel** é o publicador oficial: merge em `main` publica em produção **sem esperar o CI**
+(decidido em 08/11/2026). Nenhum workflow deste repositório publica o front. Confirme o deploy
+antes de dar por concluída qualquer correção. Detalhe em
+[`DEPLOYMENT.md`](./DEPLOYMENT.md) e [`agentes/servicos.md`](./agentes/servicos.md).
+
+### Aplicação de migrations
+
+Somente pelo workflow
+[`apply-sicoob-migrations.yml`](../.github/workflows/apply-sicoob-migrations.yml)
+(Run workflow, confirmação `APLICAR`, environment `construction`), com a migration já na
+allowlist. `supabase db push` é proibido.
 
 ### Verificação de Saúde
 
 1. **Frontend:** Acessar a URL publicada e verificar carregamento
-2. **Backend:** Verificar status das Edge Functions no painel Lovable Cloud
+2. **Backend:** `node scripts/check-edge-functions-health.mjs` — é uma amostra, não um
+   varredor: ele só testa `ai-recommendations`, `sicoob-approval-notifications`,
+   `process-queue` e `health-check`
+   ([`scripts/check-edge-functions-health.mjs:48-53`](../scripts/check-edge-functions-health.mjs)),
+   e exige `VITE_SUPABASE_URL` e `SUPABASE_ANON_KEY` no ambiente — sem elas ele sai com
+   código 2 sem testar nada. Para log por função, o painel de Edge Functions do projeto
+   Supabase `cfmzkthhgliqelozlmwu`
 3. **Banco:** Executar query de healthcheck:
    ```sql
    SELECT count(*) FROM profiles WHERE is_active = true;
@@ -56,7 +77,9 @@ npx supabase functions deploy <nome-da-funcao>
 ### Rotação de Secrets
 
 1. Gerar nova chave no provedor (Dropbox, ElevenLabs, CNPJa, etc.)
-2. Atualizar via `secrets--update_secret` no Lovable
+2. Atualizar o segredo onde ele vive: dashboard do Supabase / `supabase secrets` (edge functions)
+   ou `integration_credentials` por `/admin/conexoes`. Procedimento em
+   [`RUNBOOKS/CREDENTIAL_ROTATION.md`](./RUNBOOKS/CREDENTIAL_ROTATION.md)
 3. Verificar Edge Functions afetadas
 4. Testar endpoints críticos
 
@@ -66,8 +89,10 @@ npx supabase functions deploy <nome-da-funcao>
 
 ### Backup e Restauração
 
-- **Backups automáticos:** Lovable Cloud mantém backups diários
-- **Point-in-Time Recovery:** Disponível via painel de administração
+- **Backups automáticos / PITR:** dependem do plano do projeto Supabase `cfmzkthhgliqelozlmwu` —
+  **não verificado** neste repositório; confirmar no painel do Supabase antes de contar com eles
+- **Prova de restauração versionada:** [`RUNBOOKS/DATABASE_RESTORE.md`](./RUNBOOKS/DATABASE_RESTORE.md)
+  (`scripts/db/test-restore.mjs`, restaura o dump num Postgres descartável e confere contagens)
 - **Exportação manual:**
   ```sql
   -- Exportar orçamentos dos últimos 30 dias
@@ -159,27 +184,46 @@ AND tablename NOT IN (
 ### Cenários e Procedimentos
 
 #### Cenário 1: Frontend Inacessível
-1. Verificar status do Lovable Cloud
+1. Verificar o deployment da `main` no projeto Vercel `brindes-sicoob-v2`
 2. Checar DNS e certificado SSL
 3. Verificar se o build está válido (último deploy)
-4. Restaurar versão anterior se necessário
+4. Promover o deployment anterior na Vercel (ver "Rollback" abaixo)
 
 #### Cenário 2: Edge Functions Falhando
 1. Verificar logs da função específica
 2. Checar se secrets estão configurados
 3. Verificar limites de memória/CPU
-4. Re-deploy da função
+4. Republicar pelo workflow `PUBLICAR` a partir do commit bom (ver "Rollback" abaixo)
 
 #### Cenário 3: Banco de Dados Corrompido
 1. **NÃO tente corrigir manualmente**
-2. Contactar suporte Lovable Cloud
-3. Solicitar restauração de backup
+2. Chamar o dono: restauração de banco não é decisão de agente
+3. Seguir [`RUNBOOKS/DATABASE_RESTORE.md`](./RUNBOOKS/DATABASE_RESTORE.md) e, se for preciso backup
+   do provedor, acionar o suporte do Supabase
 4. Validar integridade após restauração
 
 #### Cenário 4: CRM nativo indisponível
 1. Orçamentos continuam funcionando localmente (o CRM não é caminho obrigatório para salvar/aprovar)
 2. O envio ao cliente falha de forma visível: a RPC `sync_quote_to_crm` devolve erro e o orçamento não muda de status
 3. Reexecutar o envio pelo próprio orçamento (reprocessa `sync_quote_to_crm`)
+
+---
+
+## ↩️ Rollback
+
+São três camadas independentes. **Voltar o front não desfaz migration nem edge function.**
+
+| Camada | Como reverter |
+|---|---|
+| **Front (Vercel)** | Promover na Vercel o deployment anterior do projeto `brindes-sicoob-v2`. É a única camada com volta imediata. |
+| **Edge functions** | Não existe rollback automático: republicar pelo workflow `deploy-sicoob-functions.yml` (`PUBLICAR`) a partir do commit bom, ou PR que restaura a versão anterior da função e novo deploy (`RUNBOOKS/EDGE_FUNCTION_DEPLOY.md`). |
+| **Banco** | Migration mesclada é imutável. Reverter = **nova** migration pelo fluxo de `DEPLOYMENT.md` (allowlist + `apply-sicoob-migrations.yml` com `APLICAR`). Restauração de backup só com o dono (`RUNBOOKS/DATABASE_RESTORE.md`). |
+
+Ordem quando o incidente envolve front + edge: publique a edge primeiro e o front depois — na ordem
+inversa o front novo chama a versão antiga da função durante a janela (`agentes/servicos.md`).
+
+O tempo de propagação de cada camada **não foi verificado** aqui; confirme no painel antes de
+anunciar que o rollback surtiu efeito.
 
 ---
 
@@ -201,10 +245,10 @@ AND tablename NOT IN (
 |-------|------|--------|
 | L1 | Desenvolvedor de plantão | P2-P3 |
 | L2 | Tech Lead | P1 |
-| L3 | CTO + Suporte Lovable | P0 |
+| L3 | Dono + suporte Supabase/Vercel | P0 |
 
 ---
 
 **Mantido por:** Equipe de Desenvolvimento  
 **Revisão:** Trimestral  
-**Próxima revisão:** Julho 2026
+**Próxima revisão:** Março 2027
