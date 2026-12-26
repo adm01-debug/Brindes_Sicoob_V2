@@ -234,6 +234,9 @@ jobs:
       - name: Simular agendamento do worker de relatórios
         run: python3 scripts/qa/simular-relatorios-agendados-cron.py
 
+      - name: Simular numeração atômica do orçamento (DB-10)
+        run: python3 scripts/qa/simular-numeracao-orcamento.py
+
       - name: Simular prazo (SLA) dos pedidos Sicoob
         run: python3 scripts/qa/simular-sla-pedido-sicoob.py
 
