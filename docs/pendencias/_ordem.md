@@ -420,7 +420,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 414 | PLC-46 | P2 | BLOQUEADA_EXTERNA | Catálogo externo: credencial somente leitura certificada e semântica de reserva  |
 | 415 | PLC-48 | P2 | PARCIAL | Login por passkey/WebAuthn exposto na UI, mas desativado |
 | 416 | PLC-49 | P3 | RESOLVIDO | PLC-49 — RESOLVIDO: trilha de auditoria roteada com guarda admin+MFA |
-| 417 | PLC-50 | P2 | ORFA | RPCs e tabelas prontas sem nenhuma tela |
+| 417 | PLC-50 | P2 | PRONTO | RPCs e tabelas prontas sem nenhuma tela |
 | 418 | PLC-51 | P2 | PRONTO | Views de auditoria sem painel (`sicoob_budget_audit`, `v_full_scope_grants`) |
 | 419 | PLC-55 | P2 | PRONTO | Decisões pendentes e backlog sem dono, prazo ou rastreio |
 | 420 | PLC-56 | P2 | PARCIAL | Documentação legada contradiz o estado real |
