@@ -1,7 +1,7 @@
 # EDG-15 — Disparo de webhooks de saída sempre rejeitado
 
 - Origem: n8n / webhooks (Edge Functions e integrações)
-- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO — todo o código existe e está ligado; o que resta e cadastro na tela, nao desenvolvimento.| Prioridade: P2 | Esforco: P
 - Impacto no negocio: nenhum bug de código restante; falta um destino real cadastrado para homologar.
 
 ## Estado real conferido (09/12/2026)
@@ -14,7 +14,12 @@ destino cadastrado para homologar entrega ponta a ponta. Não é bug de código;
 
 ## O que falta (auditoria)
 
-cadastrar um destino real em `webhook_configs` (n8n, ERP ou Slack) e então disparar um evento de teste.
+**Nada de código.** A tela existe e está alcançável: `AdminConexoesPage` → aba "Webhooks" →
+`WebhooksTab` → `NotificationWebhooksPanel`, que cria (`useCreateNotificationWebhook`), liga/desliga
+(`useToggleNotificationWebhook`), remove (`useDeleteNotificationWebhook`) e testa
+(`useTestNotificationWebhook` → edge `webhook-dispatcher`), com `NotificationWebhookLogsDialog` para o
+histórico. O único pendente é **cadastro de negócio**: apontar um destino real (n8n, ERP ou Slack) em
+`webhook_configs` e disparar um evento de teste pela própria tela.
 
 ## Camadas afetadas
 
