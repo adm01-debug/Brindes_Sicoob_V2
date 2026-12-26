@@ -38,7 +38,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 32 | DB-19 | P3 | RESOLVIDO | DB-19 — teto de cooperativa, saldo no carrinho e tela de conciliação de verba entregues |
 | 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
 | 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
-| 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
+| 35 | DB-43 | P1 | RESOLVIDO | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
 | 36 | DOC-02 | P1 | PRONTO | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
