@@ -154,6 +154,7 @@ vi.mock('@/data/mockData', () => ({
 vi.mock('@/hooks/useCatalogState', () => ({
   useCatalogState: vi.fn().mockReturnValue({
     products: [],
+    realProducts: [],
     filteredProducts: [],
     loading: false,
     error: null,
