@@ -1,0 +1,8 @@
+{
+  "ficha": "EDG-17",
+  "migration": "supabase/migrations/20270101090000_edg17_reprocessar_evento_de_entrada.sql",
+  "harness": "scripts/qa/simular-reprocessar-evento-entrada.py",
+  "resultado": "8/8 APROVADO",
+  "prova_negativa": "com current_user em vez de session_user: 4/8 (a guarda nunca reconhece o chamador dentro de SECURITY DEFINER)",
+  "observacao": "Postgres descartavel (postgres:16-alpine, --network none). Nao substitui a aplicacao em producao."
+}
