@@ -168,7 +168,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 162 | SIC-042 | P3 | RESOLVIDO | SIC-042 — /gestor/compras com indicadores reais e botões funcionais (RESOLVIDO) |
 | 163 | SIC-051 | P1 | RESOLVIDO | Idempotência do salvamento incompleta |
 | 164 | SIC-053 | P1 | PRONTO | Preços do orçamento sem autoridade no servidor |
-| 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
+| 165 | SIC-054 | P1 | RESOLVIDO | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
 | 167 | SIC-071 | P1 | RESOLVIDA | Papel de marca separado da despesa — `BrandCompetencesPage` sob `/gestor/marketing/*` + migration `plb19_competencia_marca` |
 | 168 | SIC-072 | P1 | RESOLVIDO | Upload de arte sem quarentena nem scanner |
@@ -230,7 +230,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 224 | DOC-18 | P2 | PRONTO | Gerador de mockups: templates de posicionamento e upload de arquivo de arte |
 | 225 | DOC-20 | P2 | RESOLVIDO | Cadastros administrativos (produtos, fornecedores, preços de gravação) não grava |
 | 226 | DOC-21 | P2 | RESOLVIDO | Metas de vendas |
-| 227 | DOC-23 | P2 | PARCIAL | Notificações push (Web Push) |
+| 227 | DOC-23 | P2 | RESOLVIDO | Notificações push (Web Push) |
 | 228 | DOC-30 | P3 | RESOLVIDO | Botão de auditoria de propriedade já funciona, com cron equivalente |
 | 229 | DOC-31 | P2 | DOC_DIVERGENTE | Métricas de entrega de webhooks e painel `/admin/observabilidade` |
 | 230 | DOC-33 | P2 | PRONTO | SLO/SLI sem medição |
@@ -267,7 +267,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 261 | EDG-35 | P2 | BLOQUEADA_EXTERNA | `dropbox-list`: credencial ausente, sem renovação e sem autenticação |
 | 262 | EDG-36 | P2 | BLOQUEADA_EXTERNA | `cnpj-lookup` depende de `CNPJA_API_KEY` não configurada |
 | 263 | EDG-38 | P3 | RESOLVIDO | Dossiê BI compartilhável: link, conteúdo público e segredo dedicado já no ar |
-| 264 | EDG-39 | P2 | PARCIAL | Padrão de CORS não aplicado |
+| 264 | EDG-39 | P2 | RESOLVIDO | Padrão de CORS não aplicado |
 | 265 | EDG-40 | P2 | RESOLVIDO | `config.toml` não declara gateway das funções com autenticação própria |
 | 266 | EDG-42 | P2 | RESOLVIDO | Auditoria de órfãos: botão "Executar agora" sempre falha |
 | 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
@@ -282,7 +282,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 276 | FE-007 | P2 | PRONTO | Command palette (⌘K) com destinos e ações sem efeito |
 | 277 | FE-008 | P2 | RESOLVIDA | `HelpCenterPage` roteada em `/ajuda` (src/routes/config/tools.ts:10) |
 | 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
-| 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
+| 279 | FE-011 | P2 | RESOLVIDO | Contadores de pendência da sidebar nunca aparecem |
 | 280 | FE-013 | P2 | RESOLVIDA | "Minha conta" / perfil: `src/pages/MeuPerfilPage.tsx` em `/perfil` e `/configuracoes` (App.tsx:124-125) e no menu do usuário (Header.tsx:131); avatar com policy `avatars_own_write` (20261130140000_fe013_avatar_proprio.sql), senha, 2FA e sessoes ativas |
 | 281 | FE-014 | P2 | RESOLVIDO | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
 | 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
