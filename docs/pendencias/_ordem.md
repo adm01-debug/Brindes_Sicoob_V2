@@ -274,7 +274,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 268 | EDG-44 | P2 | PRONTO | Alertas Sentry e gates de observabilidade das Edge Functions |
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
 | 270 | EDG-47 | P2 | PRONTO | `connections-hub-audit` aprova sem verificar e executa rotinas |
-| 271 | EDG-50 | P2 | PARCIAL | `mcp-server` expõe só 4 ferramentas de leitura |
+| 271 | EDG-50 | P2 | RESOLVIDO | `mcp-server` expõe só 4 ferramentas de leitura |
 | 272 | EDG-54 | P2 | RESOLVIDO | Inventário de segredos incompleto e verificador não criado |
 | 273 | EDG-55 | P2 | PARCIAL | Capacidade esgotada: 106 fontes para 100 vagas |
 | 274 | FE-004 | P3 | RESOLVIDO | Itens de Marketing/QA da sidebar já têm rota registrada (sem 404) |
