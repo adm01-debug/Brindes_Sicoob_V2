@@ -190,7 +190,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
 | 185 | ADM-21 | P2 | PRONTO | Central de segurança da própria conta inacessível para usuários comuns |
 | 186 | ADM-23 | P2 | BLOQUEADA_EXTERNA | Varredura antivírus de uploads depende de chave ausente |
-| 187 | ADM-26 | P3 | PARCIAL | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
+| 187 | ADM-26 | P3 | RESOLVIDO | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
 | 188 | ADM-30 | P2 | RESOLVIDO | Consumo e cota de IA não cobre todas as funções |
 | 189 | ADM-36 | P3 | RESOLVIDO | ADM-36: botão Exportar Dossiê PDF no cabeçalho do BI |
 | 190 | ADM-37 | P3 | RESOLVIDO | ADM-37: botão gera o link público do dossiê via bi-share-dossier |

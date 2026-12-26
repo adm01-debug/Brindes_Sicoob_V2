@@ -1,6 +1,7 @@
 import { useCMS, type CMSSection } from "@/hooks/useCMS";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import DOMPurify from "dompurify";
 
 function texto(valor: unknown): string | null {
   return typeof valor === "string" && valor.trim().length > 0 ? valor.trim() : null;
@@ -11,7 +12,10 @@ function booleano(valor: unknown): boolean {
 }
 
 function SecaoHtml({ html }: { html: string | null }) {
-  return html ? <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: html }} /> : null;
+  // HTML vem do CMS (administrador), mas a página é pública: sem sanitizar,
+  // um `<script>` ou `onerror` gravado no CMS roda no navegador de quem compra.
+  if (!html) return null;
+  return <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }} />;
 }
 
 function ConteudoDaSecao({ secao }: { secao: CMSSection }) {
