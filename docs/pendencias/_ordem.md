@@ -28,7 +28,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
 | 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
-| 25 | ADM-27 | P3 | PARCIAL | ADM-27: e-mail de DND/resumo via Resend; imediato só push; WhatsApp sem provedor |
+| 25 | ADM-27 | P3 | RESOLVIDO | ADM-27: e-mail de DND/resumo/imediato via Resend; WhatsApp sem provedor |
 | 26 | ADM-35 | P3 | RESOLVIDO | Notificação de "pico sazonal" disparada por dado simulado |
 | 27 | ADM-38 | P3 | RESOLVIDO | "Criar orçamento com sugestões" perde cliente e itens |
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
@@ -40,7 +40,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 34 | DB-40 | P2 | RESOLVIDO | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | RESOLVIDO | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
 | 36 | DOC-02 | P1 | PRONTO | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
-| 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
+| 37 | DOC-05 | P1 | RESOLVIDO | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
 | 40 | DOC-27 | P1 | RESOLVIDA | dispatch-notification-queue com canais app/email/whatsapp, cron notification-queue-dispatch e fuso America/Sao_Paulo (notification-channels.ts:33) |
@@ -112,13 +112,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 106 | PLB-13 | P1 | RESOLVIDA | Campanha institucional com briefing — `AdminCampanhasPage` roteada em `src/routes/config/admin.ts` + migrations `plb13_campanha_institucional` / `plb13_campanha_no_orcamento` / `plb13_campanha_volta_ao_salvamento_atomico` |
 | 107 | PLB-18 | P1 | RESOLVIDO | Prova técnica ligada ao item, à especificação e à proposta |
 | 108 | PLB-19 | P1 | RESOLVIDA | Competência de marca e fila de aprovação de artes — `BrandCompetencesPage` em `/gestor/marketing/competencias` (`src/routes/config/sicoob-rbac.ts`) + migration `plb19_competencia_marca` |
-| 109 | PLB-23 | P1 | PARCIAL | Distribuição por destino definida pelo comprador |
+| 109 | PLB-23 | P1 | RESOLVIDO | Distribuição por destino definida pelo comprador |
 | 110 | PLB-27 | P1 | RESOLVIDO | Ocorrências de avaria, falta e troca até a solução |
 | 111 | PLB-29 | P1 | RESOLVIDA | Centro de custo e rateio — `OrderCostCenterAllocation` renderizado em `OrderDetailPage.tsx:369`; 12 arquivos entre migrations e front usam `cost_center` |
 | 112 | PLB-32 | P1 | RESOLVIDA | Verba com quatro estados, competência e centro de custo — ciclo completo em `20261122120000_pa_budget_full_lifecycle.sql` + `20261218140000_ext_aud10_09_competencia_fuso_brasilia.sql` |
 | 113 | PLB-33 | P3 | RESOLVIDO | PLB-33 — fila de decisão de aumento de verba já existe e aplica em pa_budgets |
 | 114 | PLB-40 | P1 | PARCIAL | Dois domínios de pedido e comentários Sicoob na tabela legada |
-| 115 | PLB-43 | P1 | PARCIAL | Conciliação de proposta, entrega e documento financeiro |
+| 115 | PLB-43 | P1 | RESOLVIDO | Conciliação de proposta, entrega e documento financeiro |
 | 116 | PLB-54 | P1 | BLOQUEADA_EXTERNA | Pesquisa e usabilidade com compradores e marketing |
 | 117 | PLB-55 | P1 | BLOQUEADA_EXTERNA | Responsáveis nominais, revisores e aceite das 100 etapas |
 | 118 | PLB-57 | P1 | BLOQUEADA_EXTERNA | Aceite da marca Sicoob (guia vigente, logo, tipografia, contraste) |
@@ -179,7 +179,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 173 | SIC-142 | P1 | BLOQUEADA_EXTERNA | Piloto, primeira compra real e segunda cooperativa |
 | 174 | ADM-03 | P2 | PARCIAL | Marketing: rotas/menu corrigidos; falta captacao publica e uso de campanhas |
 | 175 | ADM-04 | P2 | PRONTO | QA: Evidências de release, Auditoria RLS e detalhe de execução sem rota |
-| 176 | ADM-05 | P2 | PARCIAL | Estrutura Sicoob: Singulares, PAs, Parceiros e Centrais |
+| 176 | ADM-05 | P2 | RESOLVIDO | Estrutura Sicoob: Singulares, PAs, Parceiros e Centrais |
 | 177 | ADM-06 | P2 | RESOLVIDO | "Promover Agente": rota registrada, botao linka corretamente |
 | 178 | ADM-07 | P2 | RESOLVIDO | Trilha de auditoria administrativa: rota e item de menu existem |
 | 179 | ADM-09 | P2 | RESOLVIDA | `sicoob_budget_audit` em `BudgetAuditCard` (GestorAuditPage.tsx:204); `v_full_scope_grants` em `FullScopeGrantsPanel` (AdminSegurancaChavesPage.tsx:67) |

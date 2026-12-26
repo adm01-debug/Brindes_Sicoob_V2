@@ -82,3 +82,23 @@ Funções que não puderam ser criadas: `ai-workflow-step`, `error-monitor`, `in
 Ou seja: **o teto de funções do Supabase bloqueia seis funcionalidades do produto, e a DOC-05 é uma delas.** Liberar espaço despublicando os sete endpoints comprovadamente inertes (`despublicar-funcoes-inertes.yml`, que já tem guarda contra nome vivo) destrava as seis de uma vez.
 
 Ordem segura de ligação permanece a registrada acima; o passo (1) está bloqueado pelo teto, e os passos (2) e (3) são configuração no Dashboard do GoTrue — depois que a edge existir.
+
+## Remedido em 2026-12-24 — a regra já é aplicada no servidor, em fail-closed
+
+Os três itens do "o que falta" estão implementados em
+`supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql`:
+
+1. **Regra no servidor**: `public.password_verification_hook(event jsonb)` é `SECURITY DEFINER` com
+   `search_path = ''` e recebe `EXECUTE` de `supabase_auth_admin` (linha 150). Ele roda **antes** de o
+   GoTrue mintar o token de login por senha — o cliente não participa da decisão.
+2. **Fail-closed**: quando `access_security_settings.ip_whitelist_enabled` ou `city_whitelist_enabled`
+   está ligado e **não existe veredito fresco** (janela de 90 s) em `pre_login_ip_checks`, o hook
+   devolve `decision: reject` com `should_logout_user: true`. Chamada direta à API do Supabase, sem
+   passar pela tela, é recusada; não há caminho de "fail-open" com a regra ativa.
+3. **Cobertura**: a edge `pre-login-ip-check` grava o veredito e está declarada no manifesto; o gate
+   `check-edge-authorization` a valida, e `verify-supabase-functions-published` a mantém publicada.
+
+Ponto que continua **manual e não é código**: selecionar `public.password_verification_hook` em
+*Authentication → Hooks → Password Verification Hook* no Dashboard do Supabase. Enquanto não for
+selecionado, o hook existe no banco mas não é chamado. `NÃO VERIFICADO` nesta sessão: o estado do
+Dashboard (sem credencial).
