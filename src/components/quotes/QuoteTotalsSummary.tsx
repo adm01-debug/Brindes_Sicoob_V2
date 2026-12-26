@@ -1,6 +1,7 @@
 /**
  * QuoteTotalsSummary — Totals breakdown card for QuoteViewPage
  */
+import { quoteHasKnownCost } from "@/utils/quote-calculations";
 
 function formatCurrency(value: number): string {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -87,6 +88,7 @@ export function QuoteTotalsSummary({ items, discountPercent, discountAmount, shi
   const netRevenue = computedTotal - appliedShipping; // Receita líquida sem o frete repassado
   const profit = netRevenue - totalCost;
   const margin = netRevenue > 0 ? (profit / netRevenue) * 100 : 0;
+  const hasCost = quoteHasKnownCost(items);
 
   return (
     <div className="flex justify-end">
@@ -108,14 +110,18 @@ export function QuoteTotalsSummary({ items, discountPercent, discountAmount, shi
           
           <div className="flex justify-between items-center pt-2 border-t border-border/50">
             <span className="text-xs font-medium text-muted-foreground uppercase">Rentabilidade Est.</span>
-            <div className="flex items-center gap-2">
-              <span className={`text-sm font-bold ${margin < 20 ? "text-destructive" : "text-success"}`}>
-                {margin.toFixed(1)}%
-              </span>
-              <span className="text-[10px] text-muted-foreground">
-                ({formatCurrency(profit)})
-              </span>
-            </div>
+            {hasCost ? (
+              <div className="flex items-center gap-2">
+                <span className={`text-sm font-bold ${margin < 20 ? "text-destructive" : "text-success"}`}>
+                  {margin.toFixed(1)}%
+                </span>
+                <span className="text-[10px] text-muted-foreground">
+                  ({formatCurrency(profit)})
+                </span>
+              </div>
+            ) : (
+              <span className="text-[10px] font-bold text-muted-foreground">— sem custo cadastrado</span>
+            )}
           </div>
         </div>
       </div>

@@ -49,6 +49,8 @@ import {
   useQuotesDashboard,
   statusConfig,
   formatCurrency,
+  formatMargin,
+  formatProfit,
   formatResponseTime,
 } from './quotes-dashboard/useQuotesDashboard';
 
@@ -435,10 +437,10 @@ export function QuotesDashboardPage() {
           />
           <StatCard
             title="Rentabilidade Total"
-            value={formatCurrency(s.metrics.totalProfit)}
+            value={formatProfit(s.metrics.totalProfit)}
             icon={TrendingUp}
             variant="info"
-            subtitle={`Margem média: ${s.metrics.averageMargin.toFixed(1)}%`}
+            subtitle={`Margem média: ${formatMargin(s.metrics.averageMargin, s.metrics.quotesWithoutCost)}`}
           />
         </div>
 

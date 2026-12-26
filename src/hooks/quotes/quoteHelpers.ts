@@ -2,6 +2,14 @@
  * quoteHelpers — Cálculos e payloads reutilizáveis de orçamentos
  */
 import type { Json, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
+import {
+  clampDiscountAmount,
+  clampDiscountPercent,
+  clampMarkup,
+  clampQuantity,
+  clampShippingCost,
+  roundCents,
+} from '@/utils/quote-calculations';
 import type { Quote, QuoteItem } from './quoteTypes';
 
 // PLB-13/SIC-031: `quotes.campaign_id` existe no banco desde a migration
@@ -13,8 +21,12 @@ const emptyToNull = (value: string | null | undefined): string | null => value |
 const numberOr = (value: number | null | undefined, fallback: number): number => value ?? fallback;
 const nullableNumber = (value: number | null | undefined): number | null => value ?? null;
 const arrayOrEmpty = <T>(value: T[] | null | undefined): T[] => value ?? [];
-const quoteItemUnitCost = (item: QuoteItem): number =>
-  item.unit_cost || Math.round(item.unit_price * 70) / 100;
+/**
+ * Custo gravado do item: o que está cadastrado, ou zero quando não há custo.
+ * Nunca 70% do preço — esse custo inventado produzia margem de exatos 30% e ia
+ * para `quotes.total_cost` como se fosse medido.
+ */
+const quoteItemUnitCost = (item: QuoteItem): number => numberOr(item.unit_cost, 0);
 
 function personalizationTotal(item: QuoteItem): number {
   return arrayOrEmpty(item.personalizations).reduce(
@@ -25,7 +37,7 @@ function personalizationTotal(item: QuoteItem): number {
 
 function personalizationCost(item: QuoteItem): number {
   return arrayOrEmpty(item.personalizations).reduce((sum, personalization) => {
-    const quantity = numberOr(personalization.personalized_quantity, item.quantity);
+    const quantity = clampQuantity(personalization.personalized_quantity || item.quantity);
     return (
       sum +
       numberOr(personalization.unit_cost, 0) * quantity +
@@ -35,30 +47,21 @@ function personalizationCost(item: QuoteItem): number {
 }
 
 function clampNegotiationMarkup(quote: Partial<Quote>, requested?: number): number {
-  return Math.min(50, Math.max(0, requested ?? quote.negotiation_markup_percent ?? 0));
+  return clampMarkup(requested ?? quote.negotiation_markup_percent ?? 0);
 }
 
 function presentedSubtotal(realSubtotal: number, markup: number): number {
-  return markup > 0 ? Math.round(realSubtotal * (1 + markup / 100) * 100) / 100 : realSubtotal;
-}
-
-function discountAmountFor(
-  subtotal: number,
-  discountType: 'percent' | 'amount',
-  discountValue: number,
-): number {
-  return discountType === 'percent' ? subtotal * (discountValue / 100) : discountValue;
+  return markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal;
 }
 
 /**
  * Frete que de fato entra no total: só FOB e FOB pré-pago são cobrados à parte.
  * Exportado para a tela poder exibir exatamente o valor que `calculateQuoteTotals`
- * somou — mostrar outro número é o defeito de PLB-09.
+ * somou — mostrar outro número é o defeito de PLB-09. A regra mora em
+ * `quote-calculations.clampShippingCost`, uma só para tela e payload.
  */
 export function quoteShippingCost(quote: Partial<Quote>): number {
-  return quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre'
-    ? numberOr(quote.shipping_cost, 0)
-    : 0;
+  return clampShippingCost(quote.shipping_type, quote.shipping_cost);
 }
 
 // eslint-disable-next-line max-lines-per-function -- formatacao do prettier elevou a contagem; divisao fora do escopo desta recuperacao
@@ -73,16 +76,20 @@ export function calculateQuoteTotals(
 ) {
   const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options;
   // Subtotal real = soma direta dos itens + personalizações (sem markup)
-  const realSubtotal = items.reduce((sum, item) => {
-    const baseTotal = item.quantity * item.unit_price;
-    return sum + baseTotal + personalizationTotal(item);
-  }, 0);
+  const realSubtotal = roundCents(
+    items.reduce((sum, item) => {
+      const baseTotal = clampQuantity(item.quantity) * item.unit_price;
+      return sum + baseTotal + personalizationTotal(item);
+    }, 0),
+  );
 
   // Custo total = soma do custo dos produtos + custo das personalizações
-  const totalCost = items.reduce((sum, item) => {
-    const productCost = quoteItemUnitCost(item) * item.quantity;
-    return sum + productCost + personalizationCost(item);
-  }, 0);
+  const totalCost = roundCents(
+    items.reduce((sum, item) => {
+      const productCost = quoteItemUnitCost(item) * clampQuantity(item.quantity);
+      return sum + productCost + personalizationCost(item);
+    }, 0),
+  );
 
   // Margem de negociação (clamp 0–50)
   const markup = clampNegotiationMarkup(quote, negotiationMarkup);
@@ -93,10 +100,11 @@ export function calculateQuoteTotals(
   // Custo REAL (usado para calcular margem bruta correta)
   const realTotalCost = totalCost;
 
-  // Desconto APARENTE aplicado sobre subtotal apresentado
-  const discountAmount = discountAmountFor(subtotal, discountType, discountValue);
+  // Desconto APARENTE aplicado sobre subtotal apresentado, nos mesmos limites
+  // que `save_quote_atomic` valida: nunca negativo, nunca acima do subtotal.
+  const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue);
   const shippingCostValue = quoteShippingCost(quote);
-  const total = subtotal - discountAmount + shippingCostValue;
+  const total = roundCents(Math.max(0, subtotal - discountAmount + shippingCostValue));
 
   // Desconto REAL: comparado ao subtotal real (usado para alçada)
   const finalBeforeShipping = subtotal - discountAmount;
@@ -132,7 +140,7 @@ export function buildInsertPayload(
     organization_id: orgId,
     status: quote.status ?? 'draft',
     subtotal: totals.subtotal,
-    discount_percent: numberOr(quote.discount_percent, 0),
+    discount_percent: clampDiscountPercent(quote.discount_percent),
     discount_amount: totals.discountAmount,
     total: totals.total,
     total_cost: totals.totalCost,
@@ -160,7 +168,7 @@ export function buildUpdatePayload(
     client_company: emptyToNull(quote.client_company),
     status: quote.status,
     subtotal: totals.subtotal,
-    discount_percent: numberOr(quote.discount_percent, 0),
+    discount_percent: clampDiscountPercent(quote.discount_percent),
     discount_amount: totals.discountAmount,
     total: totals.total,
     total_cost: totals.totalCost,
@@ -256,7 +264,7 @@ export function buildAtomicQuoteItems(items: QuoteItem[]): Json[] {
     product_image_url: emptyToNull(item.product_image_url),
     quantity: item.quantity,
     unit_price: item.unit_price,
-    unit_cost: quoteItemUnitCost(item),
+    unit_cost: nullableNumber(item.unit_cost),
     color_name: emptyToNull(item.color_name),
     color_hex: emptyToNull(item.color_hex),
     size_code: emptyToNull(item.size_code),
