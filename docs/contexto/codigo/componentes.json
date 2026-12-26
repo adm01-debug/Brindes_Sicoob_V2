@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1200,
+ "total": 1201,
  "orfaos": 1,
  "nomes_duplicados": {
   "BulkAction": [
@@ -14682,6 +14682,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/sicoob/PendenciasList.tsx",
+   "exports": [
+    "PendenciasList"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "dominio": "components/sicoob",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/sicoob/SettlementAuditCard.tsx",
    "exports": [
     "SETTLEMENT_AUDIT_QUERY_KEY",
@@ -15158,7 +15174,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 681,
+   "usado_por": 682,
    "orfao": false
   },
   {
@@ -15192,7 +15208,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 422,
+   "usado_por": 423,
    "orfao": false
   },
   {
@@ -15690,7 +15706,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 184,
+   "usado_por": 185,
    "orfao": false
   },
   {
@@ -15971,7 +15987,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 179,
+   "usado_por": 180,
    "orfao": false
   },
   {
@@ -18716,7 +18732,7 @@
     "GestorDashboardPage"
    ],
    "export_default": "GestorDashboardPage",
-   "linhas": 302,
+   "linhas": 305,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

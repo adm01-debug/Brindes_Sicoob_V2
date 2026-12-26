@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0376a3de932e8c21c2874cdff9b2cd2f9580ae2",
+  "commit": "244a09c143a06e6315bfc54e0be0bf160af17db4",
   "branch": "main",
-  "data_commit": "2026-12-26T02:48:32Z",
+  "data_commit": "2026-12-26T03:39:22Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "244a09c",
+    "data": "2026-12-26",
+    "assunto": "feat: mostra ao gestor o que está esperando a ação dele (#1255)"
+   },
    {
     "sha": "d0376a3",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "95436d4",
     "data": "2026-12-23",
     "assunto": "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)"
-   },
-   {
-    "sha": "d258f98",
-    "data": "2026-12-23",
-    "assunto": "docs(pla-t012): gates honestos ja estao implementados (#1223)"
    }
   ],
-  "arquivos_mudados_7d": 553,
+  "arquivos_mudados_7d": 558,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/components/common",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6185,
-  "arquivos_codigo": 3797,
-  "linhas_codigo": 585228,
+  "arquivos_total": 6189,
+  "arquivos_codigo": 3801,
+  "linhas_codigo": 585588,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 138,
   "modulos": 148,
-  "componentes": 1200,
+  "componentes": 1201,
   "hooks": 432,
   "edge_functions": 113,
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1354,
+  "testes": 1356,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1042
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1142,
-   "linhas": 173846
+   "arquivos": 1143,
+   "linhas": 173966
   },
   "src/constants": {
    "arquivos": 3,
@@ -868,15 +868,15 @@
   },
   "src/pages": {
    "arquivos": 221,
-   "linhas": 59578
+   "linhas": 59581
   },
   "src/routes": {
    "arquivos": 9,
    "linhas": 625
   },
   "src/services": {
-   "arquivos": 41,
-   "linhas": 6201
+   "arquivos": 42,
+   "linhas": 6312
   },
   "src/stores": {
    "arquivos": 6,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 267,
-   "linhas": 39654
+   "arquivos": 269,
+   "linhas": 39780
   },
   "tests/constants": {
    "arquivos": 1,

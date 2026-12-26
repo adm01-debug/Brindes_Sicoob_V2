@@ -35287,7 +35287,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "sicoob-approval-notifications",
     "sicoob-seed-qa"
@@ -37512,7 +37512,7 @@
     "resolvido_por->auth"
    ],
    "criada_em": "20261210120000_plb27_ocorrencias_de_pedido.sql",
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "sicoob_order_incidents_before_write"
@@ -44805,7 +44805,7 @@
   {
    "nome": "sicoob_current_actor_approval_authority",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "sicoob_current_actor_can_manage_fulfillment",

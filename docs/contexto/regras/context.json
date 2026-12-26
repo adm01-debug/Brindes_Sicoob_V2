@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d0376a3de932e8c21c2874cdff9b2cd2f9580ae2",
+  "sha": "244a09c143a06e6315bfc54e0be0bf160af17db4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 03:48 UTC",
-  "files_total": 6188,
-  "code_files": 4621,
-  "code_lines": 670529
+  "generated_at": "2026-12-26 04:00 UTC",
+  "files_total": 6192,
+  "code_files": 4625,
+  "code_lines": 670889
  },
  "version": "1.3.2",
- "facts_hash": "cd2cf9a2184fd29f",
+ "facts_hash": "54645dc33d773d14",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1852,
-   ".tsx": 1650,
+   ".ts": 1854,
+   ".tsx": 1652,
    ".sql": 876,
    ".mjs": 190,
    ".py": 88,
@@ -73294,7 +73294,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1410,
+  "components_count": 1413,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -76442,8 +76442,8 @@
   },
   {
    "module": "src/components",
-   "files": 1142,
-   "lines": 173846,
+   "files": 1143,
+   "lines": 173966,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77268,7 +77268,7 @@
   {
    "module": "src/pages",
    "files": 221,
-   "lines": 59578,
+   "lines": 59581,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77537,8 +77537,8 @@
   },
   {
    "module": "src/services",
-   "files": 41,
-   "lines": 6201,
+   "files": 42,
+   "lines": 6312,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -77574,6 +77574,7 @@
     "sicoob_invitation_events",
     "sicoob_order_comments",
     "sicoob_order_history",
+    "sicoob_order_incidents",
     "sicoob_order_item_destinations",
     "sicoob_order_item_logs",
     "sicoob_order_items",
@@ -77620,10 +77621,10 @@
     "orderDistributionService.ts: OrderItemDistributionBalance, OrderItemDestinationInput, OrderItemDestinationRow, orderDistributionService",
     "orderService.ts: sicoobOrderService",
     "paBudgetCloseService.ts: BudgetCloseBlocker, CloseBlockersResult, blockerLabel, blockerValueText, RPC_AUSENTE, loadBudgetCloseBlockers",
+    "pendenciasService.ts: PendingIncident, GestorPendencias, loadGestorPendencias",
     "reorderIdempotency.ts: beginReorderIntent, completeReorderIntent",
     "salesGoalService.ts: SalesGoal, GoalProgress, computeGoalProgress, fetchCurrentMonthlyGoal, UpsertGoalInput, upsertMonthlyGoal",
-    "statsService.ts: sicoobStatsService",
-    "userService.ts: APP_ROLE_BY_UI_ROLE, PRESERVED_APP_ROLES, SICOOB_UI_ROLE_CHOICES, ROLE_GRANT_APP_ROLES, PROFILE_AUTHORITY_APP_ROLES, PROFILE_SELF_AUTHORITY_APP_ROLES"
+    "statsService.ts: sicoobStatsService"
    ],
    "docs": [
     "AiWorkflowRunner.ts: ADM-31: executor das etapas do canvas \"Workflows IA\". O canvas nunca teve motor: \"Ativar\" trocava um badge e nada rodava. Aqui as etapas sao executadas em ordem, com contrato explicito por tipo: - condition: avalia `config.expression` contra o contexto acumulado; - agent: chama a edge `ai-workflow-s …",
@@ -77680,6 +77681,7 @@
     "src/services/sicoob/orderDistributionService.ts",
     "src/services/sicoob/orderService.ts",
     "src/services/sicoob/paBudgetCloseService.ts",
+    "src/services/sicoob/pendenciasService.ts",
     "src/services/sicoob/reorderIdempotency.ts",
     "src/services/sicoob/salesGoalService.ts",
     "src/services/sicoob/statsService.ts",
@@ -78344,8 +78346,8 @@
   },
   {
    "module": "tests",
-   "files": 1075,
-   "lines": 127490,
+   "files": 1077,
+   "lines": 127616,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -80825,6 +80827,7 @@
     "select": [
      "src/hooks/useSicoobApprovals.ts",
      "src/services/sicoob/managerStatsService.ts",
+     "src/services/sicoob/pendenciasService.ts",
      "supabase/functions/sicoob-approval-notifications/index.ts"
     ],
     "ref": [
@@ -80938,7 +80941,8 @@
    },
    "sicoob_order_incidents": {
     "select": [
-     "src/hooks/sicoob/useOrderIncidents.ts"
+     "src/hooks/sicoob/useOrderIncidents.ts",
+     "src/services/sicoob/pendenciasService.ts"
     ]
    },
    "sicoob_order_invoices": {
@@ -82802,7 +82806,10 @@
     "incident_id"
    ],
    "sicoob_order_incidents": [
-    "order_id"
+    "id",
+    "order_id",
+    "protocol",
+    "status"
    ],
    "sicoob_order_invoices": [
     "amount",
@@ -84758,7 +84765,8 @@
     "src/services/sicoob/paBudgetCloseService.ts"
    ],
    "sicoob_current_actor_approval_authority": [
-    "src/services/sicoob/approvalService.ts"
+    "src/services/sicoob/approvalService.ts",
+    "src/services/sicoob/pendenciasService.ts"
    ],
    "sicoob_current_actor_can_manage_fulfillment": [
     "supabase/functions/sicoob-document-ingest/index.ts"
@@ -90964,6 +90972,10 @@
    {
     "file": "src/components/sicoob/ManagerNotificationChannelsCard.tsx",
     "msg": "Usuário não autenticado"
+   },
+   {
+    "file": "src/components/sicoob/PendenciasList.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/sicoob/SettlementAuditCard.tsx",
@@ -113208,6 +113220,11 @@
     "value": "\"PGRST202\""
    },
    {
+    "file": "src/services/sicoob/pendenciasService.ts",
+    "name": "INCIDENT_LIST_LIMIT",
+    "value": "5"
+   },
+   {
     "file": "src/stores/useComparisonStore.ts",
     "name": "MAX_COMPARE_ITEMS",
     "value": "4"
@@ -123599,6 +123616,18 @@
     "field": "estado",
     "value": "reservado",
     "kind": "escreve"
+   },
+   {
+    "file": "src/services/sicoob/pendenciasService.ts",
+    "field": "status",
+    "value": "aguardando_cooperado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/sicoob/pendenciasService.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
    },
    {
     "file": "src/services/sicoob/statsService.ts",
@@ -142177,6 +142206,34 @@
    {
     "file": "tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx",
     "name": "o produto mapeado alimenta o selo pelo campo certo, ponta a ponta"
+   },
+   {
+    "file": "tests/components/sicoob-pendencias-list.test.tsx",
+    "name": "pendências do gestor"
+   },
+   {
+    "file": "tests/components/sicoob-pendencias-list.test.tsx",
+    "name": "aponta cada pendência para a tela que resolve"
+   },
+   {
+    "file": "tests/components/sicoob-pendencias-list.test.tsx",
+    "name": "diz quando não há nada a fazer"
+   },
+   {
+    "file": "tests/components/sicoob-pendencias-list.test.tsx",
+    "name": "mostra erro em vez de zerar quando a consulta falha"
+   },
+   {
+    "file": "tests/components/sicoob-pendencias-list.test.tsx",
+    "name": "não consulta sem cooperativa"
+   },
+   {
+    "file": "tests/components/sicoob-pendencias-service.test.ts",
+    "name": "pendências do gestor: consulta"
+   },
+   {
+    "file": "tests/components/sicoob-pendencias-service.test.ts",
+    "name": "conta só o que o ator decide, na própria cooperativa"
    },
    {
     "file": "tests/components/supplier-trust-badges.test.tsx",
@@ -195459,6 +195516,7 @@
       "filtra:src/pages/admin/AdminUsuariosPage.tsx",
       "filtra:src/services/sicoob/approvalService.ts",
       "filtra:src/services/sicoob/managerStatsService.ts",
+      "filtra:src/services/sicoob/pendenciasService.ts",
       "filtra:src/services/sicoob/statsService.ts",
       "filtra:supabase/functions/dispatch-notification-queue/index.ts",
       "filtra:supabase/functions/send-notification/index.ts"
@@ -196260,6 +196318,9 @@
      ],
      "enviado_gestor": [
       "filtra:src/services/OrderService.ts"
+     ],
+     "aguardando_cooperado": [
+      "compara:src/services/sicoob/pendenciasService.ts"
      ],
      "slow": [
       "compara:supabase/functions/_shared/external-db-telemetry.ts"
@@ -243737,6 +243798,17 @@
     "function MonthlyGoalCard"
    ]
   },
+  "src/components/sicoob/PendenciasList.tsx": {
+   "path": "src/components/sicoob/PendenciasList.tsx",
+   "lines": 120,
+   "exports": [
+    "function buildPendenciaRows",
+    "function PendenciasList"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/sicoob/SettlementAuditCard.tsx": {
    "path": "src/components/sicoob/SettlementAuditCard.tsx",
    "lines": 241,
@@ -270208,7 +270280,7 @@
   },
   "src/pages/sicoob/GestorDashboardPage.tsx": {
    "path": "src/pages/sicoob/GestorDashboardPage.tsx",
-   "lines": 302,
+   "lines": 305,
    "exports": [
     "function GestorDashboardPage"
    ],
@@ -274084,6 +274156,59 @@
     }
    ],
    "doc": "PLB-43 - encerramento da competencia da verba do PA. O fechamento nao e mais um UPDATE do cliente: `pa_budget_close_competence` so encerra a competencia quando a conciliacao tripla fecha (documento fiscal, pagamento e recebimento fisico). Este servico transporta a decisao e os bloqueios calculados p …"
+  },
+  "src/services/sicoob/pendenciasService.ts": {
+   "path": "src/services/sicoob/pendenciasService.ts",
+   "lines": 111,
+   "exports": [
+    "interface PendingIncident",
+    "interface GestorPendencias",
+    "function loadGestorPendencias"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_approval_requests",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_incidents",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_approval_requests": [
+     "order_id",
+     "status"
+    ],
+    "sicoob_order_incidents": [
+     "id",
+     "order_id",
+     "protocol",
+     "status"
+    ]
+   },
+   "rpc": [
+    "sicoob_current_actor_approval_authority"
+   ],
+   "params": [
+    {
+     "name": "INCIDENT_LIST_LIMIT",
+     "value": "5"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "aguardando_cooperado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    }
+   ],
+   "doc": "Pendências que pedem ação do gestor da Singular (PLB-46): cada item aponta para a tela que resolve. A RLS já limita o que o ator enxerga; o filtro por cooperativa mantém o mesmo recorte dos indicadores do painel."
   },
   "src/services/sicoob/reorderIdempotency.ts": {
    "path": "src/services/sicoob/reorderIdempotency.ts",
@@ -294864,6 +294989,30 @@
     "o produto mapeado alimenta o selo pelo campo certo, ponta a ponta"
    ]
   },
+  "tests/components/sicoob-pendencias-list.test.tsx": {
+   "path": "tests/components/sicoob-pendencias-list.test.tsx",
+   "lines": 72,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "pendências do gestor",
+    "aponta cada pendência para a tela que resolve",
+    "diz quando não há nada a fazer",
+    "mostra erro em vez de zerar quando a consulta falha",
+    "não consulta sem cooperativa"
+   ]
+  },
+  "tests/components/sicoob-pendencias-service.test.ts": {
+   "path": "tests/components/sicoob-pendencias-service.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "pendências do gestor: consulta",
+    "conta só o que o ator decide, na própria cooperativa"
+   ]
+  },
   "tests/components/supplier-trust-badges.test.tsx": {
    "path": "tests/components/supplier-trust-badges.test.tsx",
    "lines": 97,
@@ -311902,10 +312051,23 @@
   }
  },
  "git": {
-  "sha": "d0376a3de932e8c21c2874cdff9b2cd2f9580ae2",
+  "sha": "244a09c143a06e6315bfc54e0be0bf160af17db4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "244a09c",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat: mostra ao gestor o que está esperando a ação dele (#1255)",
+    "files": [
+     "src/components/sicoob/PendenciasList.tsx",
+     "src/pages/sicoob/GestorDashboardPage.tsx",
+     "src/services/sicoob/pendenciasService.ts",
+     "tests/components/sicoob-pendencias-list.test.tsx",
+     "tests/components/sicoob-pendencias-service.test.ts"
+    ]
+   },
    {
     "sha": "d0376a3",
     "date": "2026-12-25",
@@ -312361,15 +312523,6 @@
     "files": [
      "docs/execucao/o-que-falta-2026-12-14/itens.csv"
     ]
-   },
-   {
-    "sha": "1fef76e",
-    "date": "2026-12-23",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): renova contrato da Data API [auto] (#1215)",
-    "files": [
-     "scripts/db/.inventory-cache.json"
-    ]
    }
   ],
   "hot_files": [
@@ -312426,31 +312579,31 @@
     2
    ],
    [
+    "src/components/sicoob/PendenciasList.tsx",
+    1
+   ],
+   [
+    "src/pages/sicoob/GestorDashboardPage.tsx",
+    1
+   ],
+   [
+    "src/services/sicoob/pendenciasService.ts",
+    1
+   ],
+   [
+    "tests/components/sicoob-pendencias-list.test.tsx",
+    1
+   ],
+   [
+    "tests/components/sicoob-pendencias-service.test.ts",
+    1
+   ],
+   [
     "docs/RUNBOOK.md",
     1
    ],
    [
     "src/hooks/useFavoriteReactions.ts",
-    1
-   ],
-   [
-    "tests/scenarios/csp-providers.mjs",
-    1
-   ],
-   [
-    "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
-    1
-   ],
-   [
-    "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
-    1
-   ],
-   [
-    "docs/db/reversoes/README.md",
-    1
-   ],
-   [
-    "src/components/cart/CartPaBudgetBalance.tsx",
     1
    ]
   ]

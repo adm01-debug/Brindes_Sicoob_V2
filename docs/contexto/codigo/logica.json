@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 290,
+ "total": 291,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
   "lib": 201,
   "python": 3,
-  "services": 41,
+  "services": 42,
   "stores": 6,
   "utils": 33
  },
@@ -391,7 +391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 468,
+   "usado_por": 469,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -5452,10 +5452,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/sicoob",
-    "hooks/sicoob"
+    "hooks/sicoob",
+    "services/sicoob"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -7233,11 +7234,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/sicoob",
     "hooks",
-    "pages/sicoob"
+    "pages/sicoob",
+    "services/sicoob"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -7266,9 +7268,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "pages/sicoob"
+    "pages/sicoob",
+    "services/sicoob"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -7755,6 +7758,36 @@
     "pages/admin"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/sicoob/pendenciasService.ts",
+   "camada": "services",
+   "exports": [
+    "GestorPendencias",
+    "PendingIncident",
+    "loadGestorPendencias"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [
+    "sicoob_approval_requests",
+    "sicoob_order_incidents"
+   ],
+   "rpcs": [
+    "sicoob_current_actor_approval_authority"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/sicoob"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

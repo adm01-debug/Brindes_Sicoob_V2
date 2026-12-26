@@ -7574,6 +7574,13 @@
    "src/lib/utils.ts",
    "src/services/sicoob/salesGoalService.ts"
   ],
+  "src/components/sicoob/PendenciasList.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/services/sicoob/pendenciasService.ts"
+  ],
   "src/components/sicoob/SettlementAuditCard.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -12502,6 +12509,7 @@
   ],
   "src/pages/sicoob/GestorDashboardPage.tsx": [
    "src/components/sicoob/HierarchyPath.tsx",
+   "src/components/sicoob/PendenciasList.tsx",
    "src/components/sicoob/SicoobStatusBadge.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
@@ -13132,6 +13140,12 @@
   ],
   "src/services/sicoob/paBudgetCloseService.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/services/sicoob/pendenciasService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/sicoob/orderIncidents.ts",
+   "src/services/sicoob/approvalService.ts",
+   "src/services/sicoob/brandCompetenceService.ts"
   ],
   "src/services/sicoob/salesGoalService.ts": [
    "src/integrations/supabase/client.ts",

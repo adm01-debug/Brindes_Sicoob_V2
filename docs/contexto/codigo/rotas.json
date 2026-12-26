@@ -7259,17 +7259,30 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "limit_increase_requests",
     "pa_budgets",
     "postos_atendimento",
     "profiles",
     "sicoob_approval_requests",
+    "sicoob_brand_competences",
     "sicoob_order_history",
+    "sicoob_order_incidents",
     "sicoob_orders",
     "user_roles",
     "v_sicoob_hierarchy"
    ],
    "rpcs": [
-    "get_sicoob_access_state"
+    "approve_sicoob_order",
+    "can_decide_limit_increase",
+    "decide_limit_increase_request",
+    "get_sicoob_access_state",
+    "grant_sicoob_brand_competence",
+    "list_sicoob_pending_artworks_for_brand_actor",
+    "reject_sicoob_order",
+    "reject_sicoob_order_without_approval",
+    "request_sicoob_order_approval",
+    "revoke_sicoob_brand_competence",
+    "sicoob_current_actor_approval_authority"
    ],
    "edges": [
     "crm-db-bridge",
@@ -7283,7 +7296,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,

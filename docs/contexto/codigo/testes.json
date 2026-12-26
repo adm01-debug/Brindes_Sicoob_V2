@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1354,
+ "total": 1356,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1100
+  "unit": 1102
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1049
+   "arquivos": 1051
   },
   {
    "padrao": "e2e/",
@@ -4860,6 +4860,24 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/components/sicoob-pendencias-list.test.tsx",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/components/sicoob/PendenciasList.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "tests/components/sicoob-pendencias-service.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/services/sicoob/pendenciasService.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "tests/components/sicoob/ApprovalPolicyTab.test.tsx",
@@ -12206,6 +12224,7 @@
   "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx": 1,
   "src/components/sicoob/GestorComprasMetrics.tsx": 1,
   "src/components/sicoob/LimitIncreaseApprovalsCard.tsx": 1,
+  "src/components/sicoob/PendenciasList.tsx": 1,
   "src/components/sicoob/invitations/InvitationEventsTimeline.tsx": 1,
   "src/components/sicoob/orders/AIOrderPredictor.tsx": 1,
   "src/components/sicoob/orders/OrderBudgetIntelligence.tsx": 2,
@@ -12668,6 +12687,7 @@
   "src/services/sicoob/managerNotificationConfigService.ts": 1,
   "src/services/sicoob/orderService.ts": 1,
   "src/services/sicoob/paBudgetCloseService.ts": 2,
+  "src/services/sicoob/pendenciasService.ts": 1,
   "src/services/sicoob/salesGoalService.ts": 1,
   "src/services/sicoob/statsService.ts": 1,
   "src/services/sicoob/userService.ts": 1,

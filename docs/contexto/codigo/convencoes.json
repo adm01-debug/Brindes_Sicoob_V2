@@ -6,7 +6,7 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1008)",
+   "src/components (1009)",
    "src/pages (179)",
    "src/contexts (10)"
   ],
@@ -17,11 +17,11 @@
   ],
   "servicos_logica": [
    "src/lib (201)",
-   "src/services (41)",
+   "src/services (42)",
    "src/utils (33)"
   ],
   "testes": [
-   "tests/ (1049)",
+   "tests/ (1051)",
    "e2e/ (160)",
    "outro (76)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1200)"
+  ".tsx (1201)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: mostra ao gestor o que está esperando a ação dele (#1255)",
    "chore: libera a migration da recompra com arte na allowlist (#1257)",
    "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)",
    "fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)",
-   "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)",
-   "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)"
+   "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
