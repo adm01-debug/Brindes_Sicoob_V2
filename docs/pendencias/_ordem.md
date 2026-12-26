@@ -263,7 +263,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 257 | EDG-29 | P2 | RESOLVIDO | Aprovação pública descarta a observação do cliente |
 | 258 | EDG-30 | P2 | RESOLVIDO | Pipeline de publicação cobre 7 de 100 funções |
 | 259 | EDG-33 | P2 | PARCIAL | Desafio WebAuthn no servidor (`webauthn-challenge`) |
-| 260 | EDG-34 | P2 | PARCIAL | `secure-upload` não varre arquivos de fato |
+| 260 | EDG-34 | P2 | RESOLVIDO | `secure-upload` não varre arquivos de fato |
 | 261 | EDG-35 | P2 | BLOQUEADA_EXTERNA | `dropbox-list`: credencial ausente, sem renovação e sem autenticação |
 | 262 | EDG-36 | P2 | BLOQUEADA_EXTERNA | `cnpj-lookup` depende de `CNPJA_API_KEY` não configurada |
 | 263 | EDG-38 | P3 | RESOLVIDO | Dossiê BI compartilhável: link, conteúdo público e segredo dedicado já no ar |
