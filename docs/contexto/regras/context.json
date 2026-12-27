@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6c4130b0b15bb49f1d40850f7782e7cd01c1ea22",
+  "sha": "89d7c34439d42d2b4c8fa8bea9b72329e521a5c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-26 23:28 UTC",
-  "files_total": 6193,
-  "code_files": 4625,
-  "code_lines": 671011
+  "generated_at": "2026-12-27 03:48 UTC",
+  "files_total": 6195,
+  "code_files": 4627,
+  "code_lines": 671187
  },
  "version": "1.3.2",
- "facts_hash": "cece6dde49685552",
+ "facts_hash": "9cf42a975622715b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1854,
-   ".tsx": 1652,
+   ".tsx": 1654,
    ".sql": 876,
    ".mjs": 190,
    ".py": 88,
@@ -76443,7 +76443,7 @@
   {
    "module": "src/components",
    "files": 1143,
-   "lines": 173966,
+   "lines": 173968,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76797,7 +76797,7 @@
   {
    "module": "src/hooks",
    "files": 350,
-   "lines": 53678,
+   "lines": 53706,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78346,8 +78346,8 @@
   },
   {
    "module": "tests",
-   "files": 1077,
-   "lines": 127640,
+   "files": 1079,
+   "lines": 127786,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78391,6 +78391,7 @@
    ],
    "deps": [
     "))\n      .join(",
+    "@e965/xlsx",
     "@playwright/test",
     "@supabase/supabase-js",
     "@tanstack/react-query",
@@ -78413,8 +78414,7 @@
     "node:fs",
     "node:http",
     "node:module",
-    "node:net",
-    "node:os"
+    "node:net"
    ],
    "imports_modules": [
     "e2e",
@@ -95724,6 +95724,10 @@
    {
     "file": "src/hooks/useAutoSave.ts",
     "text": "* Por que um rascunho guardado não pode ser restaurado."
+   },
+   {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "text": "* Colunas do modelo que a tela baixa; o valor é o nome, resolvido para o id na validação. */"
    },
    {
     "file": "src/hooks/useCatalogFiltering.ts",
@@ -118690,6 +118694,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useClientOrdersHistory.ts",
     "field": "status",
     "value": "cancelado",
@@ -128199,7 +128209,7 @@
     "file": "src/components/products/PriceFreshnessThresholdEditor.tsx",
     "name": "PriceFreshnessThresholdEditor",
     "params": "{ productId, currentEffectiveDays }: Props",
-    "body": "const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …"
+    "body": "const { roles } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); // Mesmo recorte da rota /admin/validade-precos: …"
    },
    {
     "file": "src/components/products/PriceHistoryChart.tsx",
@@ -128925,13 +128935,13 @@
     "file": "src/hooks/useProductRegistrationImport.ts",
     "name": "validateQuantities",
     "params": "row: BulkImportRow, errors: string[]",
-    "body": "const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalInteger(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }"
+    "body": "const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalFloat(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }"
    },
    {
     "file": "src/hooks/useProductRegistrationImport.ts",
     "name": "parsePrice",
     "params": "value: string | number, errors: string[]",
-    "body": "const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
+    "body": "const price = parseDecimal(value); if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
    },
    {
     "file": "src/hooks/useProductSeoAI.ts",
@@ -139889,7 +139899,11 @@
    },
    {
     "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
-    "name": "admin sem papel dev também vê o link (a rota é AdminRoute)"
+    "name": "supervisor sem papel dev também vê o link (a rota é AdminRoute)"
+   },
+   {
+    "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
+    "name": "%s não vê o editor: a rota recusa esse papel"
    },
    {
     "file": "tests/components/PriceFreshnessAdminEntry.test.tsx",
@@ -150180,6 +150194,14 @@
     "name": "grava o nome do fornecedor e da categoria resolvidos pela planilha"
    },
    {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "entende número como se digita no Brasil, sem cortar centavos nem milhar"
+   },
+   {
+    "file": "tests/hooks/product-import-local-base.test.ts",
+    "name": "recusa a linha em vez de adivinhar um número mal escrito"
+   },
+   {
     "file": "tests/hooks/product-intelligence-real-data.test.tsx",
     "name": "inteligência de produto baseada em dados reais"
    },
@@ -150678,6 +150700,18 @@
    {
     "file": "tests/hooks/useBridgeStatusBanner.test.ts",
     "name": "should unsubscribe from bridge status events and dismiss toasts when unmounted"
+   },
+   {
+    "file": "tests/hooks/useBulkImportFile.modelo.test.tsx",
+    "name": "importação pelo modelo da tela"
+   },
+   {
+    "file": "tests/hooks/useBulkImportFile.modelo.test.tsx",
+    "name": "resolve fornecedor e categoria pelo nome e aceita SKU numérico da planilha"
+   },
+   {
+    "file": "tests/hooks/useBulkImportFile.modelo.test.tsx",
+    "name": "recusa fornecedor que não existe no cadastro, dizendo qual"
    },
    {
     "file": "tests/hooks/useBulkSelection-extended.test.ts",
@@ -151614,6 +151648,18 @@
    {
     "file": "tests/hooks/useDebouncedFilters.test.ts",
     "name": "cancela debounce anterior em mudanças rápidas"
+   },
+   {
+    "file": "tests/hooks/useDeleteFreshnessOverride.test.tsx",
+    "name": "useDeleteFreshnessOverride"
+   },
+   {
+    "file": "tests/hooks/useDeleteFreshnessOverride.test.tsx",
+    "name": "confirma quando a linha foi apagada"
+   },
+   {
+    "file": "tests/hooks/useDeleteFreshnessOverride.test.tsx",
+    "name": "avisa falta de permissão quando nada foi apagado"
    },
    {
     "file": "tests/hooks/useDescartarRascunhoAoDesmontar.test.tsx",
@@ -194569,6 +194615,7 @@
      "number": [
       "compara:src/components/admin/common/ImportExportManager.tsx",
       "compara:src/components/admin/products/SupplierFiscalInfo.tsx",
+      "compara:src/hooks/useBulkImportFile.ts",
       "compara:src/lib/telemetry/bridgeCallMetrics.ts",
       "escreve:src/components/admin/categories/CategoriesManager.tsx",
       "escreve:src/components/admin/products/ProductFormFullscreen.tsx",
@@ -239764,7 +239811,7 @@
   },
   "src/components/products/PriceFreshnessThresholdEditor.tsx": {
    "path": "src/components/products/PriceFreshnessThresholdEditor.tsx",
-   "lines": 213,
+   "lines": 215,
    "exports": [
     "function PriceFreshnessThresholdEditor"
    ],
@@ -239776,7 +239823,7 @@
     {
      "name": "PriceFreshnessThresholdEditor",
      "params": "{ productId, currentEffectiveDays }: Props",
-     "body": "const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …"
+     "body": "const { roles } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); // Mesmo recorte da rota /admin/validade-precos: …"
     }
    ]
   },
@@ -246296,7 +246343,7 @@
   },
   "src/hooks/useBulkImportFile.ts": {
    "path": "src/hooks/useBulkImportFile.ts",
-   "lines": 161,
+   "lines": 174,
    "exports": [
     "type ImportMode",
     "type ImportStep",
@@ -246324,7 +246371,15 @@
      "field": "type",
      "value": "array",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "* Colunas do modelo que a tela baixa; o valor é o nome, resolvido para o id na validação. */"
    ],
    "doc": "useBulkImportFile — Encapsulates file parsing, column mapping, and data transformation for the BulkImportPanel component.",
    "hooks": [
@@ -251034,7 +251089,7 @@
   },
   "src/hooks/useProductFreshnessOverride.ts": {
    "path": "src/hooks/useProductFreshnessOverride.ts",
-   "lines": 129,
+   "lines": 134,
    "exports": [
     "const ALLOWED_FRESHNESS_THRESHOLDS",
     "type FreshnessThreshold",
@@ -251059,7 +251114,7 @@
     },
     {
      "table": "product_price_freshness_overrides",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -251555,7 +251610,7 @@
   },
   "src/hooks/useProductRegistrationImport.ts": {
    "path": "src/hooks/useProductRegistrationImport.ts",
-   "lines": 257,
+   "lines": 267,
    "exports": [
     "function useProductImport"
    ],
@@ -251584,12 +251639,12 @@
     {
      "name": "validateQuantities",
      "params": "row: BulkImportRow, errors: string[]",
-     "body": "const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalInteger(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }"
+     "body": "const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalFloat(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }"
     },
     {
      "name": "parsePrice",
      "params": "value: string | number, errors: string[]",
-     "body": "const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
+     "body": "const price = parseDecimal(value); if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
     }
    ]
   },
@@ -293853,13 +293908,14 @@
   },
   "tests/components/PriceFreshnessAdminEntry.test.tsx": {
    "path": "tests/components/PriceFreshnessAdminEntry.test.tsx",
-   "lines": 71,
+   "lines": 80,
    "is_test": true,
    "doc": "Entrada e estados da tela /admin/validade-precos: - o editor de validade do produto leva o admin (supervisor ou acima, como a AdminRoute) à tela de todos os overrides, com ou sem papel dev; - a tela mostra erro com \"Tentar novamente\" quando a consulta falha.",
    "tests": [
     "entrada para /admin/validade-precos",
     "admin vê o link para a lista de produtos customizados",
-    "admin sem papel dev também vê o link (a rota é AdminRoute)",
+    "supervisor sem papel dev também vê o link (a rota é AdminRoute)",
+    "%s não vê o editor: a rota recusa esse papel",
     "tela mostra erro e permite tentar de novo"
    ]
   },
@@ -299527,7 +299583,7 @@
   },
   "tests/hooks/product-import-local-base.test.ts": {
    "path": "tests/hooks/product-import-local-base.test.ts",
-   "lines": 104,
+   "lines": 128,
    "is_test": true,
    "doc": "Importação em massa grava na base local (decisão do dono, 24/12/2026): linha válida vai para upsertLocalProducts, linha inválida não sai do navegador, e o resultado conta só o que o banco confirmou (antes, a planilha anunciava sucesso sem gravar nada).",
    "calc_fns": [
@@ -299543,7 +299599,9 @@
     "conta como falha o que o banco não confirmou, com a mensagem dele",
     "recusa na própria linha o que a tabela recusaria (estoque inválido, mínimo 0, SKU longo)",
     "SKU repetido grava só a última linha e aponta as anteriores",
-    "grava o nome do fornecedor e da categoria resolvidos pela planilha"
+    "grava o nome do fornecedor e da categoria resolvidos pela planilha",
+    "entende número como se digita no Brasil, sem cortar centavos nem milhar",
+    "recusa a linha em vez de adivinhar um número mal escrito"
    ]
   },
   "tests/hooks/product-intelligence-real-data.test.tsx": {
@@ -299824,6 +299882,17 @@
     "should dismiss degraded toast when transitioning to unavailable",
     "should not show degraded toast if not allowed",
     "should unsubscribe from bridge status events and dismiss toasts when unmounted"
+   ]
+  },
+  "tests/hooks/useBulkImportFile.modelo.test.tsx": {
+   "path": "tests/hooks/useBulkImportFile.modelo.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "doc": "O modelo que a própria tela baixa precisa importar: supplier_name/category_name eram descartados no mapeamento e toda linha voltava \"Fornecedor é obrigatório\".",
+   "tests": [
+    "importação pelo modelo da tela",
+    "resolve fornecedor e categoria pelo nome e aceita SKU numérico da planilha",
+    "recusa fornecedor que não existe no cadastro, dizendo qual"
    ]
   },
   "tests/hooks/useBulkSelection-extended.test.ts": {
@@ -300383,6 +300452,17 @@
     "retorna o valor inicial sem delay",
     "aplica debounce em mudanças subsequentes",
     "cancela debounce anterior em mudanças rápidas"
+   ]
+  },
+  "tests/hooks/useDeleteFreshnessOverride.test.tsx": {
+   "path": "tests/hooks/useDeleteFreshnessOverride.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "doc": "A RLS recusa o DELETE de override sem devolver erro: zero linhas afetadas não pode virar \"validade restaurada\".",
+   "tests": [
+    "useDeleteFreshnessOverride",
+    "confirma quando a linha foi apagada",
+    "avisa falta de permissão quando nada foi apagado"
    ]
   },
   "tests/hooks/useDescartarRascunhoAoDesmontar.test.tsx": {
@@ -312085,10 +312165,26 @@
   }
  },
  "git": {
-  "sha": "6c4130b0b15bb49f1d40850f7782e7cd01c1ea22",
+  "sha": "89d7c34439d42d2b4c8fa8bea9b72329e521a5c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "89d7c34",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore: lote de 2 entregas (#1264, #1266) (#1269)",
+    "files": [
+     "src/components/products/PriceFreshnessThresholdEditor.tsx",
+     "src/hooks/useBulkImportFile.ts",
+     "src/hooks/useProductFreshnessOverride.ts",
+     "src/hooks/useProductRegistrationImport.ts",
+     "tests/components/PriceFreshnessAdminEntry.test.tsx",
+     "tests/hooks/product-import-local-base.test.ts",
+     "tests/hooks/useBulkImportFile.modelo.test.tsx",
+     "tests/hooks/useDeleteFreshnessOverride.test.tsx"
+    ]
+   },
    {
     "sha": "6c4130b",
     "date": "2026-12-26",
@@ -312553,22 +312649,12 @@
      "docs/pendencias/PLA-T012-gates-honestos-e-obrigat-rios.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "68eac0b",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(pla-t087): ficha do ciclo financeiro da verba sai de NAO_INICIADO (#1222)",
-    "files": [
-     "docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    6
+    5
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -312577,6 +312663,22 @@
    [
     ".github/workflows/sicoob-ci.yml",
     3
+   ],
+   [
+    "src/components/products/PriceFreshnessThresholdEditor.tsx",
+    2
+   ],
+   [
+    "src/hooks/useProductRegistrationImport.ts",
+    2
+   ],
+   [
+    "tests/components/PriceFreshnessAdminEntry.test.tsx",
+    2
+   ],
+   [
+    "tests/hooks/product-import-local-base.test.ts",
+    2
    ],
    [
     ".github/workflows/bundle-check.yml",
@@ -312629,22 +312731,6 @@
    [
     "tests/hooks/quoteHelpers-atomic.test.ts",
     2
-   ],
-   [
-    "tests/hooks/quoteHelpers.totais.test.ts",
-    2
-   ],
-   [
-    "tests/utils/quote-calculations.test.ts",
-    2
-   ],
-   [
-    ".github/actions/escopo/action.yml",
-    1
-   ],
-   [
-    ".github/workflows/automation-local.yml",
-    1
    ]
   ]
  }

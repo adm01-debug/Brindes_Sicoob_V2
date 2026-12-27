@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6c4130b0b1` · branch `main` · 2026-12-26 23:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89d7c34439` · branch `main` · 2026-12-27 03:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1326,7 +1326,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `new-arrival` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `normal` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `notebook` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/ProductFormFullscreen.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/hooks/useProductRegistration.ts`<br>… +4 |
+| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/ProductFormFullscreen.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/hooks/useBulkImportFile.ts`<br>… +5 |
 | `type` | `object` | compara, escreve | `src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/kit-identity-suggest/index.ts`<br>… +5 |
 | `type` | `on-sale` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `opaque` | compara | `public/sw.js` |
@@ -2959,7 +2959,7 @@ _nenhum item encontrado_
   ```
 - **PriceFreshnessThresholdEditor({ productId, currentEffectiveDays }: Props)** — `src/components/products/PriceFreshnessThresholdEditor.tsx`
   ```
-  const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …
+  const { roles } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); // Mesmo recorte da rota /admin/validade-precos: …
   ```
 - **PriceHistoryChart({ data, title = "Histórico de Preços", isLoading = false, isError = false, onRetry, }: PriceHistoryChartProps)** — `src/components/products/PriceHistoryChart.tsx`
   ```
@@ -3443,11 +3443,11 @@ _nenhum item encontrado_
   ```
 - **validateQuantities(row: BulkImportRow, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
   ```
-  const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalInteger(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }
+  const checks: Array<[string, number | undefined, number]> = [ ['Estoque', optionalInteger(row.stock), 0], ['Quantidade mínima', optionalInteger(row.min_quantity), 1], ['Preço de custo', optionalFloat(row.cost_price), 0], ['Peso', optionalFloat(row.weight_grams), 0], ]; for (const [label, value, min] of checks) { if (value !== undefined && (Number.isNaN(value) || value < min)) { errors.push(`${label} deve ser um número maior ou igual a ${min}`); } }
   ```
 - **parsePrice(value: string | number, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
   ```
-  const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;
+  const price = parseDecimal(value); if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;
   ```
 - **applySeoResult(data: SeoAIResult, setValue: UseFormSetValue<ProductFormData>,)** — `src/hooks/useProductSeoAI.ts`
   ```
@@ -6322,7 +6322,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9529 testes em 1116 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9538 testes em 1118 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6626,7 +6626,7 @@ _nenhum item encontrado_
 | `tests/components/products/ProductSparkline.labels.test.tsx` | 9 | ProductSparkline — origem dos dados · renders the sparkline SVG when real data is available · does NOT show old  · identifica as saídas de estoque na grade de métricas … |
 | `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
 | `tests/components/quotes/QuoteShareDialog.test.tsx` | 9 | QuoteShareDialog · reutiliza o token ativo e compartilha somente a rota pública · gera um novo token pelo fluxo canônico quando não há link · oferece novo link quando o token está %s … |
-| … +816 linhas — lista completa em `context.json` | | |
+| … +818 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7077,6 +7077,7 @@ _nenhum item encontrado_
 | * Mutation do diagnóstico `auth-integrity-check` (somente leitura no servidor). */ | `src/hooks/useAuthIntegrityCheck.ts` |
 | descarte nao pode apagar o que outra aba gravou. Duas origens contam como | `src/hooks/useAutoSave.ts` |
 | * Por que um rascunho guardado não pode ser restaurado. | `src/hooks/useAutoSave.ts` |
+| * Colunas do modelo que a tela baixa; o valor é o nome, resolvido para o id na validação. */ | `src/hooks/useBulkImportFile.ts` |
 | ⚠️ REGRA DE NEGÓCIO — NÃO ALTERAR — Ordem técnica Portal Sicoob | `src/hooks/useCatalogFiltering.ts` |
 | * Prefetch do catálogo SOMENTE após autenticação (#6). | `src/hooks/useCatalogPrefetch.ts` |
 | O label é apenas apresentação e pode ser "Grande" enquanto value é "G". | `src/hooks/useCatalogRelationFilters.ts` |
@@ -7137,5 +7138,4 @@ _nenhum item encontrado_
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
 | - Fuse index é recriado apenas quando os produtos mudam (referência estável) | `src/hooks/useProductFuzzySearch.ts` |
-| - Busca com debounce deve ser feita pelo consumidor (ex: useDebounce) | `src/hooks/useProductFuzzySearch.ts` |
-| … +625 linhas — lista completa em `context.json` | |
+| … +626 linhas — lista completa em `context.json` | |

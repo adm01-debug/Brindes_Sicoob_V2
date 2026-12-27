@@ -6078,7 +6078,8 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/radio-group.tsx",
    "src/contexts/AuthContext.tsx",
-   "src/hooks/useProductFreshnessOverride.ts"
+   "src/hooks/useProductFreshnessOverride.ts",
+   "src/lib/access/role-policy.ts"
   ],
   "src/components/products/PriceHistoryChart.tsx": [
    "src/components/ui/button.tsx",

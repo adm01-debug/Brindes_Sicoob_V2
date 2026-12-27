@@ -626,9 +626,10 @@
     "admin",
     "manager"
    ],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/layout",
+    "components/products",
     "hooks/auth",
     "lib/navigation",
     "pages/sicoob"
@@ -3046,7 +3047,7 @@
     "components/admin",
     "hooks"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

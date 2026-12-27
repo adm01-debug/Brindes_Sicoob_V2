@@ -4631,7 +4631,7 @@
    "hooks_exportados": [
     "useBulkImportFile"
    ],
-   "linhas": 161,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4645,7 +4645,7 @@
    "usado_por_arquivos": [
     "src/components/product-registration/BulkImportPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useBulkSelection.ts",
@@ -7804,7 +7804,7 @@
     "useProductFreshnessOverride",
     "useUpsertFreshnessOverride"
    ],
-   "linhas": 129,
+   "linhas": 134,
    "dominio": "hooks",
    "tabelas": [
     "product_price_freshness_overrides"
@@ -7823,7 +7823,7 @@
     "src/pages/admin/PriceFreshnessSettings.tsx",
     "src/pages/product-detail/ProductDetailHero.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useProductFuzzySearch.ts",
@@ -8033,7 +8033,7 @@
    "hooks_exportados": [
     "useProductImport"
    ],
-   "linhas": 257,
+   "linhas": 267,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -8046,7 +8046,7 @@
    "usado_por_arquivos": [
     "src/hooks/useProductRegistration.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useProducts.ts",

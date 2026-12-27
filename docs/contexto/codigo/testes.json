@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1356,
+ "total": 1358,
  "por_tipo": {
   "contrato": 14,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1102
+  "unit": 1104
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1051
+   "arquivos": 1053
   },
   {
    "padrao": "e2e/",
@@ -4149,12 +4149,12 @@
   {
    "arquivo": "tests/components/PriceFreshnessAdminEntry.test.tsx",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 80,
    "testa": [
     "src/components/products/PriceFreshnessThresholdEditor.tsx",
     "src/pages/admin/PriceFreshnessSettings.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "tests/components/PriceFreshnessBadge.a11y.test.tsx",
@@ -6013,12 +6013,12 @@
   {
    "arquivo": "tests/hooks/product-import-local-base.test.ts",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 128,
    "testa": [
     "src/hooks/useProductRegistrationImport.ts",
     "src/lib/local-products.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "tests/hooks/product-intelligence-real-data.test.tsx",
@@ -6353,6 +6353,17 @@
     "src/lib/external-db/bridge-status-events.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/hooks/useBulkImportFile.modelo.test.tsx",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/hooks/useBulkImportFile.ts",
+    "src/hooks/useProductRegistrationImport.ts",
+    "src/lib/local-products.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/hooks/useBulkSelection-extended.test.ts",
@@ -6731,6 +6742,15 @@
     "src/hooks/useDebouncedFilters.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/hooks/useDeleteFreshnessOverride.test.tsx",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/hooks/useProductFreshnessOverride.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/hooks/useDescartarRascunhoAoDesmontar.test.tsx",
@@ -12330,6 +12350,7 @@
   "src/hooks/useAutoSave.ts": 1,
   "src/hooks/useBlogPosts.ts": 1,
   "src/hooks/useBridgeStatusBanner.ts": 2,
+  "src/hooks/useBulkImportFile.ts": 1,
   "src/hooks/useBulkSelection.ts": 2,
   "src/hooks/useCMS.ts": 1,
   "src/hooks/useCatalogFiltering.ts": 2,
@@ -12403,12 +12424,13 @@
   "src/hooks/usePrintAreas.ts": 1,
   "src/hooks/useProductAnalytics.ts": 1,
   "src/hooks/useProductCustomizationOptions.ts": 1,
+  "src/hooks/useProductFreshnessOverride.ts": 1,
   "src/hooks/useProductIntelligenceBadges.ts": 6,
   "src/hooks/useProductMatch.ts": 1,
   "src/hooks/useProductPriceHistory.ts": 1,
   "src/hooks/useProductRecommendations.ts": 1,
   "src/hooks/useProductRegistration.ts": 3,
-  "src/hooks/useProductRegistrationImport.ts": 1,
+  "src/hooks/useProductRegistrationImport.ts": 2,
   "src/hooks/useProducts.ts": 9,
   "src/hooks/useProductsByCategory.ts": 1,
   "src/hooks/useProductsByColor.ts": 1,
@@ -12516,7 +12538,7 @@
   "src/lib/kit-builder/types.ts": 3,
   "src/lib/kit-builder/volume-calculator.ts": 1,
   "src/lib/kit-library/buildCustomKitInsert.ts": 1,
-  "src/lib/local-products.ts": 2,
+  "src/lib/local-products.ts": 3,
   "src/lib/locale-config.ts": 1,
   "src/lib/logger.ts": 1,
   "src/lib/masked-suffix.ts": 2,
@@ -13030,7 +13052,6 @@
    "src/hooks/useAdminKitTemplates.ts",
    "src/hooks/useAdvancedFilters.ts",
    "src/hooks/useAiUsage.ts",
-   "src/hooks/useBulkImportFile.ts",
    "src/hooks/useCatalogPrefetch.ts",
    "src/hooks/useCategoriesTree.ts",
    "src/hooks/useCategoryIcons.ts",
@@ -13082,7 +13103,6 @@
    "src/hooks/usePilotApprovals.ts",
    "src/hooks/usePositionHistory.ts",
    "src/hooks/useProductBounds.ts",
-   "src/hooks/useProductFreshnessOverride.ts",
    "src/hooks/useProductFuzzySearch.ts",
    "src/hooks/useProductImages.ts",
    "src/hooks/useProductInsights.ts",

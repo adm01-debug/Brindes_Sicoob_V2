@@ -21,7 +21,7 @@
    "src/utils (33)"
   ],
   "testes": [
-   "tests/ (1051)",
+   "tests/ (1053)",
    "e2e/ (160)",
    "outro (76)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: lote de 2 entregas (#1264, #1266) (#1269)",
    "ci: verificações de tela só quando a PR muda a interface (#1268)",
    "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)",
    "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)",
-   "feat: mostra ao gestor o que está esperando a ação dele (#1255)",
-   "chore: libera a migration da recompra com arte na allowlist (#1257)"
+   "feat: mostra ao gestor o que está esperando a ação dele (#1255)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
