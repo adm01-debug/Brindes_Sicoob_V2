@@ -169,7 +169,6 @@ export function UnitContextSwitcher() {
       />
       <UnsavedChangesDialog
         open={pendente !== null}
-        title="Trabalho não salvo"
         message={mensagemDeTroca(pendente)}
         confirmLabel="Trocar e descartar"
         onConfirm={confirmarTroca}

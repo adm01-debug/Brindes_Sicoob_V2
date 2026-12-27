@@ -10,7 +10,7 @@ import { AlertTriangle, Box } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import type { Quote } from '@/hooks/quotes/quoteTypes';
 
-export function KitPhysicalReviewBanner({ quote }: { quote: Pick<Quote, 'kit_conferencia_fisica' | 'kit_conferencia_motivo' | 'kit_ocupacao_percent'> }) {
+export function KitPhysicalReviewBanner({ quote }: { quote: Quote }) {
   if (quote.kit_conferencia_fisica !== 'revisao_tecnica') return null;
   return (
     <Alert variant="default" className="border-amber-500/50 bg-amber-50 text-amber-900">

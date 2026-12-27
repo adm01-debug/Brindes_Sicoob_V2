@@ -5,14 +5,14 @@
  * - Form de perfil do cliente (colapsável)
  * - Lista de produtos selecionada (resumo)
  * - Botão para gerar recomendações
- * - Grid de cards com posição no ranking, produto e motivo
+ * - Grid de cards com produto, score (%), motivo
  * - Bloco de insights gerais
  * - Estados: loading, error, empty
  *
  * Tokens: Outfit, var(--primary), border-[1.5px], rounded-xl, animate-fade-in.
  */
 import { useState, useCallback, useMemo, type ChangeEvent } from "react";
-import { Sparkles, AlertCircle, RefreshCcw, Package, Info } from "lucide-react";
+import { Sparkles, AlertCircle, RefreshCcw, TrendingUp, Package, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -48,12 +48,14 @@ export interface AIRecommendationsPanelProps {
 
 interface RecommendationCardProps {
   product: ProductForRecommendation;
+  score: number;
   reason: string;
   rank: number;
   onClick?: () => void;
 }
 
-function RecommendationCard({ product, reason, rank, onClick }: RecommendationCardProps) {
+function RecommendationCard({ product, score, reason, rank, onClick }: RecommendationCardProps) {
+  const scorePct = Math.round(score * 100);
   const interactive = Boolean(onClick);
 
   return (
@@ -78,19 +80,28 @@ function RecommendationCard({ product, reason, rank, onClick }: RecommendationCa
       aria-label={interactive ? `Ver produto ${product.name}` : undefined}
     >
       <CardHeader className="p-4 pb-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span
-            className={cn(
-              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] text-xs font-bold font-display",
-              rank <= 3
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-muted text-muted-foreground border-border"
-            )}
-            aria-label={`Posição ${rank}`}
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              className={cn(
+                "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] text-xs font-bold font-display",
+                rank <= 3
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-muted text-muted-foreground border-border"
+              )}
+              aria-label={`Posição ${rank}`}
+            >
+              {rank}
+            </span>
+            <CardTitle className="text-base font-display truncate">{product.name}</CardTitle>
+          </div>
+          <div
+            className="flex items-center gap-1 rounded-full border-[1.5px] border-primary/30 bg-primary/5 px-2 py-0.5 text-xs font-bold text-primary font-display"
+            aria-label={`Score ${scorePct} por cento`}
           >
-            {rank}
-          </span>
-          <CardTitle className="text-base font-display truncate">{product.name}</CardTitle>
+            <TrendingUp className="h-3 w-3" />
+            {scorePct}%
+          </div>
         </div>
       </CardHeader>
       <CardContent className="p-4 pt-2 space-y-2">
@@ -136,7 +147,7 @@ function ClientForm({ visible, client, onFieldChange }: ClientFormProps) {
             <Input placeholder="Empresa" value={client.company ?? ""} onChange={onFieldChange("company")} aria-label="Empresa" />
             <Input placeholder="Segmento (ex: tecnologia)" value={client.industry ?? ""} onChange={onFieldChange("industry")} aria-label="Segmento" />
             <Input placeholder="Orçamento (ex: até R$ 5.000)" value={client.budget ?? ""} onChange={onFieldChange("budget")} aria-label="Orçamento" />
-            <Input className="sm:col-span-2" placeholder="Preferências separadas por vírgula" value={(client.preferences ?? []).join(",")} onChange={onFieldChange("preferences")} aria-label="Preferências" />
+            <Input className="sm:col-span-2" placeholder="Preferências separadas por vírgula" value={(client.preferences ?? []).join(", ")} onChange={onFieldChange("preferences")} aria-label="Preferências" />
           </div>
         </FormSection>
       </CardContent>
@@ -203,7 +214,7 @@ function RecommendationResults({ visible, recommendations, productMap, insights,
           const product = productMap.get(recommendation.productId);
           if (!product) return null;
           const handleClick = onProductClick ? () => onProductClick(recommendation.productId) : undefined;
-          return <RecommendationCard key={recommendation.productId} product={product} reason={recommendation.reason} rank={index + 1} onClick={handleClick} />;
+          return <RecommendationCard key={recommendation.productId} product={product} score={recommendation.score} reason={recommendation.reason} rank={index + 1} onClick={handleClick} />;
         })}
       </div>
       {insights && <Card className="border-[1.5px] border-primary/30 bg-primary/5 rounded-2xl"><CardHeader className="p-5 pb-2"><CardTitle className="text-base font-display flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />{isFallback ? "Notas da seleção" : "Insights da IA"}</CardTitle></CardHeader><CardContent className="p-5 pt-2"><p className="text-sm leading-relaxed text-foreground/90">{insights}</p></CardContent></Card>}
@@ -233,8 +244,7 @@ function initialClientProfile(initialClient: Partial<ClientProfile> = {}): Clien
 
 function normalizeClientField(field: keyof ClientProfile, value: string) {
   if (field !== "preferences") return value;
-  // Sem aparar aqui: o campo é controlado e perderia a vírgula e o espaço recém-digitados.
-  return value.split(",");
+  return value.split(",").map(item => item.trim()).filter(Boolean);
 }
 
 function canGenerateRecommendations(client: ClientProfile, productCount: number, isLoading: boolean) {
@@ -287,8 +297,7 @@ export function AIRecommendationsPanel({
 
   const handleGenerate = useCallback(() => {
     if (!client.name.trim() || products.length === 0) return;
-    const preferences = (client.preferences ?? []).map(item => item.trim()).filter(Boolean);
-    fetchRecommendations({ ...client, preferences }, products);
+    fetchRecommendations(client, products);
   }, [client, products, fetchRecommendations]);
 
   const canGenerate = canGenerateRecommendations(client, products.length, isLoading);
