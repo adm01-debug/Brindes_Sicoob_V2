@@ -86,8 +86,8 @@ supabase/.temp/*
 bundle-stats/
 
 # relatório do scripts/rules (gerado)
-reports/
-reports/gaps/
+/reports/
+/reports/gaps/
 # Saídas dos scripts de auditoria (artifact do security-compliance.yml; os relatórios
 # antigos já versionados continuam rastreados)
 reports/*.pdf
