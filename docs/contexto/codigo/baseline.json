@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7bafb41bdc78a7372daa969fea4418ca93448b85",
+  "commit": "1d9900913000dba3d9c5a9ace2d767946db5902f",
   "branch": "main",
-  "data_commit": "2026-12-27T17:22:21Z",
+  "data_commit": "2026-12-27T21:08:22Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d99009",
+    "data": "2026-12-27",
+    "assunto": "chore(graph): regenera o grafo de código para a main atual (#1274)"
+   },
    {
     "sha": "7bafb41",
     "data": "2026-12-27",
@@ -126,11 +131,6 @@
     "sha": "bffd543",
     "data": "2026-12-24",
     "assunto": "fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)"
-   },
-   {
-    "sha": "b1ce8ba",
-    "data": "2026-12-24",
-    "assunto": "fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)"
    }
   ],
   "arquivos_mudados_7d": 661,
@@ -192,7 +192,7 @@
     "mudancas": 37
    },
    {
-    "pasta": "src/components/common",
+    "pasta": "src/components/orders",
     "mudancas": 36
    }
   ],
