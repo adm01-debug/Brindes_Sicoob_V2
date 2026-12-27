@@ -118,7 +118,7 @@ describe("AIRecommendationsPanel", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Falha na conexão com a IA");
   });
 
-  it("renderiza recomendações conhecidas com ranking, score e motivo", () => {
+  it("renderiza recomendações conhecidas com ranking e motivo, sem percentual", () => {
     vi.mocked(useAIRecommendations).mockReturnValue({
       ...baseHookState,
       data: { recommendations: [], insights: "" },
@@ -131,7 +131,7 @@ describe("AIRecommendationsPanel", () => {
     renderWithProviders(<AIRecommendationsPanel products={products} />);
 
     expect(screen.getByText("Caneta Esferográfica")).toBeInTheDocument();
-    expect(screen.getByText("91%")).toBeInTheDocument();
+    expect(screen.queryByText(/%/)).not.toBeInTheDocument();
     expect(screen.getByText("Boa aderência à marca")).toBeInTheDocument();
     expect(screen.queryByText("Não deve renderizar")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Posição 1")).toBeInTheDocument();
