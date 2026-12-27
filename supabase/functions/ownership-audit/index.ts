@@ -14,12 +14,20 @@ import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
+
+interface CorpoOwnershipAudit {
+  triggered_by?: unknown;
+}
 
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const json = criarJson(corsHeaders);
-  const log = createStructuredLogger({ fn: "ownership-audit", requestId: getOrCreateRequestId(req), req });
+  const requestId = getOrCreateRequestId(req);
+  const log = createStructuredLogger({ fn: "ownership-audit", requestId, req });
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
   // PLC-38: sonda de liveness com teto alto por IP (check_rate_limit).
@@ -42,13 +50,23 @@ Deno.serve(async (req) => {
       return json({ error: "missing_env" }, 500);
     }
 
+    // Contrato depois do rate limit e da autorizacao mista (cron ou dev): quem
+    // nao passou por eles nao aprende a forma do corpo. `allowEmptyBody` porque
+    // o cron chama sem corpo e o default "cron" ja cobria isso.
+    const contrato = await parseContractBody<CorpoOwnershipAudit>(
+      req,
+      z,
+      EDGE_CONTRACTS["ownership-audit"],
+      {
+        corsHeaders,
+        requestId,
+        allowEmptyBody: true,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["ownership-audit"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
     let triggeredBy = "cron";
-    try {
-      const body = await req.json();
-      if (body && typeof body.triggered_by === "string") triggeredBy = body.triggered_by;
-    } catch {
-      // sem body — ok, usa default "cron"
-    }
+    if (typeof contrato.data.triggered_by === "string") triggeredBy = contrato.data.triggered_by;
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -74,7 +92,11 @@ Deno.serve(async (req) => {
 
     if (fetchErr) {
       log.error("ownership_audit_report_fetch_failed", { err: fetchErr });
-      return json({ report_id: reportId, warning: "report saved but fetch failed" }, 200);
+      return json(
+        { report_id: reportId, warning: "report saved but fetch failed" },
+        200,
+        contractResponseHeaders(contrato.version),
+      );
     }
 
     log.info("ownership_audit_done", {
@@ -100,7 +122,7 @@ Deno.serve(async (req) => {
       },
       details: report.details,
       rls_coverage: report.rls_coverage ?? [],
-    });
+    }, 200, contractResponseHeaders(contrato.version));
   } catch (e) {
     log.error("ownership_audit_uncaught", { err: e });
     return json({ error: "erro_interno" }, 500);
@@ -127,10 +149,10 @@ Deno.serve(async (req) => {
  * handler tem o mesmo nome do auxiliar de antes.
  */
 function criarJson(corsHeaders: Record<string, string>) {
-  return (body: unknown, status = 200) => {
+  return (body: unknown, status = 200, extras: Record<string, string> = {}) => {
     return new Response(JSON.stringify(body), {
       status,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, "Content-Type": "application/json", ...extras },
     });
   };
 }

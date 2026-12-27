@@ -1,6 +1,6 @@
 # Workflow de Pedidos — Documentação Técnica
 
-> Medido em 13/12/2026 contra a `main` e contra o banco de produção.
+> Medido em 13/12/2026 contra a `main` e contra o banco de produção (seções 2 e 3 reconferidas em 26/12/2026).
 > Este documento descreve **dois workflows distintos**. Confundi-los é o erro mais comum aqui,
 > porque os dois arquivos exportam um tipo chamado `OrderStatus` — em idiomas diferentes.
 
@@ -75,7 +75,9 @@ Desvios:
 - `waiting_approval` pode ir para `escalated_to_board` (alçada superior), que resolve em `confirmed` ou `rejected`.
 - `confirmed` também aceita `logistic` (fluxo legado, resolve em `completed`).
 - `rejected` volta para `draft` ou `pending` (reenvio após correção).
-- `cancelled` a partir de qualquer status ativo; `completed` e `cancelled` são terminais.
+- `pending → confirmed` existe no mapa do front (botão "Aprovar" dentro da alçada). O trigger não aceita
+  o salto direto: a RPC `confirm_sicoob_order` passa por `waiting_approval` na mesma chamada.
+- `cancelled` a partir de qualquer status ativo, exceto `rejected`; `completed` e `cancelled` são terminais.
 
 A edição de itens só é permitida em `draft` (`canEditSicoobOrderItems`).
 
@@ -86,13 +88,19 @@ A edição de itens só é permitida em `draft` (`canEditSicoobOrderItems`).
 
 ## 3. Auditoria e timeline
 
-Ambas as tabelas alimentam uma trilha de auditoria por trigger:
+Cada fluxo tem a própria trilha, em tabelas diferentes:
 
-- `orders` → `src/components/orders/OrderAuditTimeline.tsx`, usado por `OrderDetailSheet.tsx` e `OrderDetailPage.tsx`.
-- `sicoob_orders` → `src/components/sicoob/orders/OrderAuditTimeline.tsx`, usado pela página de detalhe Sicoob.
+- `orders` → tabela `order_audit_events`. O trigger `trg_log_order_status_change` grava mudanças de
+  `status` e `fulfillment_status`; a UI também grava pela RPC `log_order_audit_event`
+  (`src/hooks/orders/useOrders.ts`). Exibida por `src/components/orders/OrderAuditTimeline.tsx`, usado por
+  `src/components/orders/OrderDetailSheet.tsx` e `src/pages/OrderDetailPage.tsx`.
+- `sicoob_orders` → tabela `sicoob_order_history`. O trigger `tr_record_sicoob_order_status_event` grava as
+  mudanças de `status`. Lida por `src/hooks/useSicoobOrderHistory.ts` e exibida por
+  `src/components/orders/OrderHistoryTimeline.tsx` na aba Timeline de
+  `src/pages/sicoob/orders/OrderDetailPage.tsx`.
 
-Os eventos são gravados pelo banco, não pela UI: uma mudança de status feita por edge function ou por
-SQL aparece na timeline do mesmo jeito.
+Como os triggers gravam no banco, uma mudança de status feita por edge function ou por SQL também aparece
+na timeline.
 
 ## 4. Testes
 

@@ -1,6 +1,9 @@
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { authorize } from "../_shared/authorize.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { deliverTransactionalEmail } from "./deliver.ts";
@@ -18,6 +21,26 @@ const supportedEvents = new Set([
 
 /** O cliente só indica a referência; estes campos seriam o destinatário e o texto do e-mail. */
 const CLIENT_CONTROLLED_FIELDS = ["recipient_email", "recipient_name", "data", "action_url"];
+
+/**
+ * Forma que o handler lê. A v1 do contrato deixa qualquer valor passar (os
+ * checks abaixo é que decidem); os quatro CLIENT_CONTROLLED_FIELDS são
+ * declarados só para sobreviverem ao `strip` da v1 e seguirem caindo no 422
+ * que recusa o contrato antigo.
+ */
+interface CorpoDeEmailTransacional {
+  event_type?: unknown;
+  quote_id?: unknown;
+  order_id?: unknown;
+  approval_request_id?: unknown;
+  reason?: unknown;
+  notes?: unknown;
+  recipient_email?: unknown;
+  recipient_name?: unknown;
+  data?: unknown;
+  action_url?: unknown;
+  [key: string]: unknown;
+}
 
 function randomToken(): string {
   const bytes = new Uint8Array(32);
@@ -62,12 +85,19 @@ serve(withStructuredLogging("send-transactional-email", async (req) => {
   const auth = await authorize(req);
   if (!auth.ok) return auth.response;
 
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ error: "json_invalido" }, 400);
-  }
+  // Contrato depois do authorize() de propósito: responder 422 de validação a
+  // quem não passou pela autorização entregaria a forma do corpo a qualquer um.
+  const contrato = await parseContractBody<CorpoDeEmailTransacional>(
+    req,
+    z,
+    EDGE_CONTRACTS["send-transactional-email"],
+    {
+      corsHeaders,
+      legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["send-transactional-email"],
+    },
+  );
+  if (!contrato.ok) return contrato.response;
+  const body = contrato.data;
 
   const eventType = typeof body?.event_type === "string" ? body.event_type : "";
   if (!supportedEvents.has(eventType)) return json({ error: "payload_invalido" }, 422);
@@ -187,10 +217,13 @@ serve(withStructuredLogging("send-transactional-email", async (req) => {
     }, result.errorCode === "email_not_configured" ? 503 : 502);
   }
 
-  return json({
+  return new Response(JSON.stringify({
     success: true,
     delivery_status: "accepted",
     provider_id: result.providerId,
     event_type: eventType,
-  }, 200);
+  }), {
+    status: 200,
+    headers: { ...contractResponseHeaders(contrato.version, corsHeaders), "Cache-Control": "no-store" },
+  });
 }));
