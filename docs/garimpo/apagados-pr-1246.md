@@ -98,6 +98,10 @@ Sete arquivos voltaram pela tag `arquivo/2026-12-26/antes-da-pr-1246`, por ordem
 operação. Nenhum deles está importado hoje: foram devolvidos justamente porque a função que faziam
 não existe em lugar vivo. O conteúdo é preservado íntegro; ligar cada um é trabalho de outra tarefa.
 
+Além deles voltaram as **5 dependências diretas** do `BulkImportDialog`, apagadas pela mesma #1246 e
+necessárias para ele compilar: `src/components/admin/products/bulk-import/{types.ts,StepUpload,StepMapping,StepPreview,StepComplete}.tsx`.
+Sem elas o diálogo não fecha e o erro de import seria propagado a qualquer arquivo que o ligue.
+
 | Ordem | Arquivo devolvido | Função que NÃO existe hoje | Onde deveria estar | O que falta para ligar |
 |-------|-------------------|----------------------------|--------------------|------------------------|
 | 1 | `src/pages/GestorApprovalsPage.tsx` | Histórico de decisões do gestor (decisão, gestor, justificativa, data) e exportação CSV da fila/decisões | `/gestor/aprovacoes` (`src/pages/sicoob/GestorApprovalsPage.tsx`), aba "Histórico" | Criar a aba na página viva lendo `OrderService.getApprovalHistory` (`:442`); o componente antigo não estava roteado, então precisa ser portado para a página viva, não roteado direto |
