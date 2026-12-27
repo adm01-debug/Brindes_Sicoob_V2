@@ -8,7 +8,7 @@
  * Estratégia:
  *  - Varre `tests/p0`, `tests/rls`, `tests/security` e `e2e/flows/p0` (arquivos
  *    `.test.` e `.spec.`) contando skip declarado em TODAS as formas:
- *    `.skip`, `.todo`, `.only` (desliga os demais), `.fails`, `skipIf`, `runIf`,
+ *    `.skip`, `.todo`, `.only` (desliga os demais), `.fails`, `.fixme`, `skipIf`, `runIf`,
  *    encadeados (`it.concurrent.skip`), `{ skip: true }`, `ctx.skip()` e `xit`/`xdescribe`.
  *  - O orçamento é POR ARQUIVO (`BASELINE_BY_FILE`; arquivo ausente = 0). Um total
  *    agregado deixava trocar um skip antigo por outro novo sem ninguém ver.
@@ -49,20 +49,23 @@ export const BASELINE_BY_FILE = {
   // "esqueci a senha" que existe na UI) e por isso não aparecem mais abaixo.
   // A catraca só aperta: ao destravar um cenário, baixe o número aqui.
   // 02: cenário do bridge não exigia banner (que só existe autenticado) — passa
-  //     a exigir erro visível, sem tela branca. 04 e 05: os cenários cujo corpo
-  //     nunca foi escrito viraram `test.fixme` (dívida visível, não verde falso)
-  //     e saíram da contagem; o que sobrou é só o que depende de sessão.
+  //     a exigir erro visível, sem tela branca.
   // 03: o cenário do Bitrix 502 saiu com a edge `bitrix-sync` (PLC-42, 21/12/2026);
   //     sobrou o do bridge de CRM offline, que depende de sessão.
+  // 23/12/2026: `fixme` entrou na regex (antes era invisível ao gate) e os
+  //     cenários de corpo vazio voltaram à contagem — 04 subiu de 1 para 3
+  //     (rollback após dedução de estoque; dupla submissão/idempotência) e 05
+  //     de 3 para 4 (revogação de MCP key refletida sem F5). Nada regrediu: a
+  //     dívida já existia e só agora é contada. Escrever esses corpos é outra PR.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
-  "e2e/flows/p0/04-checkout-blocked.spec.ts": 1,
-  "e2e/flows/p0/05-admin-down.spec.ts": 3,
+  "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
+  "e2e/flows/p0/05-admin-down.spec.ts": 4,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
 };
 export const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/;
 export const skipPattern =
-  /\b(?:describe|it|test|suite|bench)(?:\.\w+)*\.(?:skip|todo|only|fails|skipIf|runIf)\b|\bskip\s*:\s*true\b|\b\w+\.skip\(\s*\)|\bx(?:it|describe|test)\s*\(|\bskipIf\b|\benabled\s*\?\s*describe\s*:\s*describe\.skip/g;
+  /\b(?:describe|it|test|suite|bench)(?:\.\w+)*\.(?:skip|todo|only|fails|fixme|skipIf|runIf)\b|\bskip\s*:\s*true\b|\b\w+\.skip\(\s*\)|\bx(?:it|describe|test)\s*\(|\bskipIf\b|\benabled\s*\?\s*describe\s*:\s*describe\.skip/g;
 
 /** Ocorrências de skip em um fonte de teste. */
 export function findSkips(source) {

@@ -15,6 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/contexts/AuthContext';
+import { hasRequiredRole } from '@/lib/access/role-policy';
 import {
   ALLOWED_FRESHNESS_THRESHOLDS,
   useProductFreshnessOverride,
@@ -169,7 +170,7 @@ function AllOverridesLink({ onNavigate }: { onNavigate: () => void }) {
 }
 
 export function PriceFreshnessThresholdEditor({ productId, currentEffectiveDays }: Props) {
-  const { isAdmin } = useAuth();
+  const { roles } = useAuth();
   const [open, setOpen] = useState(false);
   const { data: override, isLoading } = useProductFreshnessOverride(productId);
   const upsert = useUpsertFreshnessOverride();
@@ -179,7 +180,8 @@ export function PriceFreshnessThresholdEditor({ productId, currentEffectiveDays 
   const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays);
   const [selected, setSelected] = useState<FreshnessThreshold>(initial);
 
-  if (!isAdmin) return null;
+  // Mesmo recorte da rota /admin/validade-precos: gestor de compras não grava aqui.
+  if (!hasRequiredRole(roles, 'supervisor')) return null;
 
   const isOverride = !!override;
   const busy = [upsert.isPending, remove.isPending, isLoading].some(Boolean);

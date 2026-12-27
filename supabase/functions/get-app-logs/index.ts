@@ -3,8 +3,18 @@ import { escapeIlikeSearchTerm } from "../_shared/ilike-pattern.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 const MAX_LIMIT = 500;
+
+interface CorpoDeLogs {
+  severity?: string;
+  table_name?: string;
+  limit?: number;
+  offset?: number;
+}
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
@@ -19,15 +29,20 @@ Deno.serve(async (req) => {
     if (!auth.ok) return log.respond(auth.response);
     const supabase = auth.supabaseAdmin;
 
-    let body: { severity?: string; table_name?: string; limit?: number; offset?: number };
-    try {
-      body = await req.json();
-    } catch {
-      return log.respond(new Response(JSON.stringify({ error: "Corpo da requisição inválido." }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 400,
-      }));
-    }
+    // Contrato depois do authorize: 422 de validação para quem não tem papel
+    // `dev` revelaria a forma do corpo.
+    const contrato = await parseContractBody<CorpoDeLogs>(
+      req,
+      z,
+      EDGE_CONTRACTS["get-app-logs"],
+      {
+        corsHeaders,
+        requestId,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["get-app-logs"],
+      },
+    );
+    if (!contrato.ok) return log.respond(contrato.response);
+    const body = contrato.data;
     const { severity, table_name } = body;
     const limit = Math.min(Math.max(Number(body.limit) || 100, 1), MAX_LIMIT);
     const offset = Math.max(Number(body.offset) || 0, 0);
@@ -58,7 +73,7 @@ Deno.serve(async (req) => {
     log.info("fetch_logs_ok", { count: data?.length, total: count });
 
     return log.respond(new Response(JSON.stringify({ logs: data, total: count }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
       status: 200,
     }));
   } catch (e) {
