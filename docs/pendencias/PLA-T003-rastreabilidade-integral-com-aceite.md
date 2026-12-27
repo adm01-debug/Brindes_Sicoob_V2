@@ -107,3 +107,45 @@ QA-65 estão marcados assim e **não** estão prontos — o deploy de produção
 
 **Validação:** 686 linhas antes e depois, 0 duplicadas, 8 alteradas, cabeçalho
 `\xef\xbb\xbf"id";` intacto.
+
+## Remédido em 2026-12-26 — quarto lote (medido, não deduzido)
+
+5 fichas passaram a `RESOLVIDO` com medição real:
+
+| Ficha | O que foi medido |
+|---|---|
+| PLB-04 | o próprio `o_que_falta` já abre com `RESOLVIDO_20261204` |
+| PLA-T018 | `.github/workflows/lighthouse.yml` existe e roda nas jornadas críticas |
+| PLA-T011 | API: 20 runs concluídos somam **39 min**, média **2 min/run**; repo público = minutos ilimitados, a fila é teto da conta |
+| PLA-T014 | `check-critical-test-skip-budget.mjs` cobre `skip/todo/only/fails/fixme/skipIf/runIf` com baseline por arquivo; nenhum estoura |
+| PLA-T015 | clone raso já aplicado em 4 workflows |
+
+**Também fechadas:** PLC-03 e QA-40 — `deploy-sicoob-functions.yml` não tinha `needs:` e publicava
+com CI vermelha. Agora há job `gate` que consulta via API a última CI **concluída** da `main` e o
+`deploy` depende dele. Validado com `actionlint` e com a consulta real (`success` → passaria).
+
+**QA-65/PLC-27 destravada:** o job de restore tinha `if: github.ref == 'refs/heads/main'` e nunca podia
+provar o conserto de IPv6. Agora aceita `workflow_dispatch` em qualquer branch — run
+[52003656941](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/52003656941) saiu do
+`skipped` e chegou a executar (falhou por motivo a apurar; o log ainda não estava disponível).
+
+## Remédido em 2026-12-26 — quinto lote (varredura do status)
+
+**Flips (50).** Toda ficha cujo `_ordem.md` diz `RESOLVIDO`, `RESOLVIDA`, `HOMOLOGADO` ou
+`IMPLEMENTADO` e que o índice ainda dava como aberta. Antes de flopar em bloco, amostrei 5 no código:
+
+- DOC-51 → `src/routes/config/tools.ts:17` declara `/instalar`
+- PLA-X02 → `AuditEvidenceDashboard.tsx:493` e o roteamento em `config/admin.ts:167`
+- FE-112 → `KitLibraryPage.tsx:624` tem o botão `Comparar (n)` com `KitComparisonDialog`
+- QA-62 → migration `agenda_monitor_de_erros.sql`
+- PLC-06 → `scripts/check-edge-published-source.mjs`
+
+**Saneamento do vocabulário.** 21 fichas usavam veredito fora do vocabulário
+(`RESOLVIDO_20261213`, `IMPLEMENTADO ? 20261222`, `CONFIRMADO`, `LIGADA`, `verificado 2026-12-07`,
+`ORFA`, etc.). Todas foram normalizadas para os 8 valores padrão e o texto original ficou preservado em
+`evidencia_20261122` como `Veredito original preservado: …` — nada foi perdido.
+
+**Estado do índice (686 fichas):** RESOLVIDO 326 · INDICIO 124 · ABERTO 103 · BLOQUEADA_EXTERNA 81 ·
+ARTEFATO_EXISTE 31 · COMPLETA 14 · PARCIAL 6 · BLOQUEADA_DECISAO 1.
+
+**Restantes reais: 227** (eram 247 no início desta etapa).
