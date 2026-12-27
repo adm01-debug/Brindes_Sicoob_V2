@@ -1,10 +1,17 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { OrderStatus, SicoobOrderShipment } from '@/types/sicoob/orders';
 
-type ShipmentResponse = { data: unknown; error: Error | null };
+type ShipmentResponse = { data: unknown; error: Error | { message: string } | null };
 type ShipmentRpc = (name: string, args: Record<string, unknown>) => Promise<ShipmentResponse>;
 
-const shipmentRpc = supabase.rpc as unknown as ShipmentRpc;
+// Chamar a partir do client: `rpc` usa `this.rest` e quebra se for destacado.
+const shipmentRpc: ShipmentRpc = (name, args) =>
+  (supabase as unknown as { rpc: ShipmentRpc }).rpc(name, args);
+
+// O erro do PostgREST é um objeto simples; sem virar Error, a tela descarta o motivo.
+function toShipmentError(error: Error | { message: string }): Error {
+  return error instanceof Error ? error : new Error(error.message);
+}
 
 export interface UpdateSicoobShipmentInput {
   orderId: string;
@@ -43,7 +50,7 @@ function parseShipment(data: unknown): SicoobOrderShipment | null {
 export const sicoobFulfillmentService = {
   async getShipment(orderId: string): Promise<SicoobOrderShipment | null> {
     const { data, error } = await shipmentRpc('get_sicoob_order_shipment', { p_order_id: orderId });
-    if (error) throw error;
+    if (error) throw toShipmentError(error);
     return parseShipment(data);
   },
 
@@ -56,7 +63,7 @@ export const sicoobFulfillmentService = {
       p_estimated_delivery: input.estimatedDelivery ?? null,
       p_delivery_photo_path: input.deliveryPhotoPath ?? null,
     });
-    if (error) throw error;
+    if (error) throw toShipmentError(error);
     const shipment = parseShipment(data);
     if (!shipment) throw new Error('A logística não retornou um registro válido.');
     return shipment;

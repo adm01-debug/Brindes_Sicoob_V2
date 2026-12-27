@@ -8,6 +8,18 @@ import { PRODUCT_FIELDS, type BulkImportRow, type ColumnMapping } from '@/hooks/
 const getXLSX = () => import('@e965/xlsx');
 import Papa from 'papaparse';
 
+/** Colunas do modelo que a tela baixa; o valor é o nome, resolvido para o id na validação. */
+const TEMPLATE_ALIASES: Record<string, string> = {
+  supplier_name: 'supplier_id',
+  category_name: 'category_id',
+};
+
+/** O XLSX entrega número onde o campo é texto (SKU 12345); os numéricos ficam como vieram. */
+function cellValue(field: string, value: unknown): unknown {
+  const numeric = PRODUCT_FIELDS.some(item => item.key === field && item.type === 'number');
+  return typeof value === 'number' && !numeric ? String(value) : value;
+}
+
 export type ImportMode = 'template' | 'custom';
 export type ImportStep = 'upload' | 'mapping' | 'preview' | 'importing' | 'results';
 
@@ -27,8 +39,9 @@ export function useBulkImportFile() {
 
   const autoMapColumns = useCallback((headers: string[]) => {
     const mappings: ColumnMapping[] = headers.map(header => {
+      const wanted = TEMPLATE_ALIASES[header.toLowerCase()] ?? header.toLowerCase();
       const matchingField = PRODUCT_FIELDS.find(
-        field => field.key.toLowerCase() === header.toLowerCase() ||
+        field => field.key.toLowerCase() === wanted ||
                  field.label.toLowerCase() === header.toLowerCase()
       );
       return {
@@ -117,7 +130,7 @@ export function useBulkImportFile() {
       const transformed: BulkImportRow = { name: '', sku: '', price: 0 };
       columnMappings.forEach(mapping => {
         if (mapping.targetField && row[mapping.sourceColumn] !== undefined) {
-          (transformed as Record<string, unknown>)[mapping.targetField] = row[mapping.sourceColumn];
+          (transformed as Record<string, unknown>)[mapping.targetField] = cellValue(mapping.targetField, row[mapping.sourceColumn]);
         }
       });
       return transformed;

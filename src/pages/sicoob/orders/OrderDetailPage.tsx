@@ -231,7 +231,7 @@ function useOrderDetailController() {
   const canManageFulfillment = canManageSicoobOrderFulfillment(order, resources.auth.profile, resources.auth.roles);
   const boardCeiling = useBoardCeilingEscalation(resources, order);
   const context = { orderId, order, dialogs, resources, activeRequest, orderTotal, isOverBudget };
-  const exportDossier = () => { if (!order) return; exportOrderDossier({ orderData: order, orderItems: resources.details.items ?? [], orderHistory: resources.history.history ?? [], orderTotal }); toast.success("Dossiê exportado com sucesso"); };
+  const exportDossier = () => { if (!order) return; void exportOrderDossier({ orderData: order, orderItems: resources.details.items ?? [], orderHistory: resources.history.history ?? [], orderTotal }); };
   return { orderId, navigate, dialogs, resources, order, activeRequest, orderTotal, isOverThreshold, isOverBudget, boardCeiling, canManageFulfillment, slaCycleStartedAt, canApprove: canApproveOrder(resources, order), canEditItems: Boolean(order && canManageFulfillment && canEditSicoobOrderItems(order.status)), allowedTabs: allowedOrderTabs(canManageFulfillment, resources.auth.isSupervisorOrAbove), actions: { requestApproval: requestApprovalAction(context), approve: approveAction(context), reject: rejectAction(context), escalate: escalateAction(context), updateStatus: statusUpdateAction(context), exportDossier } };
 }
 

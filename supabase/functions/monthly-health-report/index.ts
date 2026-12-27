@@ -2,6 +2,9 @@ import { createClient } from "npm:@supabase/supabase-js@2.42.7"
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { sendScheduledReportEmail } from "../_shared/scheduled-report-email.ts";
 import {
@@ -14,6 +17,10 @@ import {
 } from "./report-data.ts";
 
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : "erro_desconhecido";
+
+interface CorpoDoRelatorioMensal {
+  trigger?: string;
+}
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -91,10 +98,16 @@ Deno.serve(async (req) => {
 
   const requestId = getOrCreateRequestId(req);
   const log = createStructuredLogger({ fn: "monthly-health-report", requestId, req });
-  const isCron = await req.clone().json().then(
-    (body: { trigger?: string }) => body?.trigger === 'cron',
-    () => false,
+  // `allowEmptyBody` porque a consulta manual chega sem corpo nenhum e o cron
+  // manda apenas {"trigger":"cron"}; corpo ausente segue valendo "manual".
+  const contrato = await parseContractBody<CorpoDoRelatorioMensal>(
+    req,
+    z,
+    EDGE_CONTRACTS["monthly-health-report"],
+    { corsHeaders, requestId, allowEmptyBody: true },
   );
+  if (!contrato.ok) return log.respond(contrato.response);
+  const isCron = contrato.data.trigger === 'cron';
   log.info("report_generation_start", { trigger: isCron ? "cron" : "manual" });
 
   try {
@@ -114,7 +127,7 @@ Deno.serve(async (req) => {
     // Consulta manual: devolve sem gravar e sem enviar.
     if (!isCron) {
       return log.respond(new Response(JSON.stringify(report), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        headers: contractResponseHeaders(contrato.version, corsHeaders)
       }));
     }
 
@@ -126,7 +139,7 @@ Deno.serve(async (req) => {
         delivered: false,
         reason: "sem_destinatario_configurado",
       }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        headers: contractResponseHeaders(contrato.version, corsHeaders)
       }));
     }
 
@@ -142,7 +155,7 @@ Deno.serve(async (req) => {
         delivered: false,
         reason: "ciclo_ja_registrado",
       }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+        headers: contractResponseHeaders(contrato.version, corsHeaders)
       }));
     }
 
@@ -167,7 +180,7 @@ Deno.serve(async (req) => {
       recipients: recipients.length,
       provider_message_id: emailSent,
     }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      headers: contractResponseHeaders(contrato.version, corsHeaders)
     }));
 
   } catch (error) {

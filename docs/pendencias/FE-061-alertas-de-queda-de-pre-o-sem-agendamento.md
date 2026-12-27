@@ -55,13 +55,24 @@ base estavam exatamente nesse estado.
 - Exibicao: `useWorkspaceNotifications.tsx` le `workspace_notifications` por `user_id`;
   o `user_id` gravado por cada edge e o do dono do favorito. Caminho de leitura sadio.
 
-### O que NAO esta aplicado
+### Resolvido em 23/12/2026
 
 `20261218240000_var102_crons_watchers_e_filas.sql` (VAR-102) **nao esta em producao** —
-`run_process_queue` responde `PGRST202` (funcao inexistente). Consequencia: se e quando for
-aplicada sobre a EDG-41, as mesmas tres edges passarao a ser agendadas **duas vezes**
-(despachante EDG-41 + jobs individuais VAR-102). O dedupe de 24 h evita notificacao
-duplicada, mas e carga dobrada. Ver pendencia separada.
+`run_process_queue` responde `PGRST202` (funcao inexistente). Se fosse aplicada como estava,
+as mesmas tres edges passariam a ser agendadas **duas vezes** (despachante EDG-41 + jobs
+individuais VAR-102). O dedupe de 24 h evitaria notificacao duplicada, mas seria carga dobrada
+no catalogo externo, que tem teto de requisicoes.
+
+Por isso a VAR-102 **nao sera aplicada como estava**. Foi substituida por
+`20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql`, que nao cria job novo:
+apenas confere que `sicoob-price-watchers` existe e o recria se alguem apagar no painel.
+As outras cinco rotinas da redacao original ficam de fora por decisao ja medida em
+`20261202013000` — `process-queue`, `process-scheduled-reports` e `cleanup-notifications`
+sao redundantes com jobs vigentes. Prova de idempotencia (Postgres descartavel, 3 execucoes
+seguidas): 4 jobs, `sicoob-price-watchers` nunca duplicado.
+
+O arquivo antigo `20261218240000` permanece no repo como registro da analise, mas fica **fora
+do allowlist** de proposito — o aplicador so executa o que esta em `TARGETS`.
 
 ### Ainda pendente
 
@@ -74,7 +85,10 @@ agora cobre no ciclo seguinte, mas o correto e gravar o snapshot na criacao.
 - `supabase/functions/favorites-watcher/{index.ts,price-drop-core.ts,price-drop-core.test.ts}`
 - `supabase/functions/collections-watcher/index.ts`
 - `supabase/migrations/20261201220000_agenda_watchers_de_preco.sql` (EDG-41, vigente)
-- `supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql` (VAR-102, nao aplicada)
+- `supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql`
+  (VAR-102 revisada: rede de seguranca, sem job duplicado)
+- `supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql` (redacao original,
+  superada e fora do allowlist)
 - `src/hooks/useWorkspaceNotifications.tsx` (leitura, sadia)
 - `src/hooks/useFavoriteLists.ts:498` (migracao legada, pendente)
 
