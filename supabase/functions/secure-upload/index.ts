@@ -2,6 +2,10 @@ import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
+import {
+  requireCleanScannerVerdict,
+  ScannerGateError,
+} from "../sicoob-document-ingest/scanner.ts";
 
 function privateStorageReference(bucket: string, path: string): string {
   const encodedPath = path.split("/").map(encodeURIComponent).join("/");
@@ -78,8 +82,12 @@ Deno.serve(async (req) => {
     };
 
     let isSuspicious = false;
+    let blockMessage = "Arquivo bloqueado: Malware detectado";
+    // A auditoria só diz `scanned: true` quando algum antivírus deu parecer.
     let scanDetails: Record<string, unknown> = {
-      source: "VirusTotal",
+      source: "nenhum",
+      scanned: false,
+      reason: "Nenhum scanner configurado: arquivo NÃO analisado",
       checked_at: new Date().toISOString(),
     };
     let targetBucket = destinationBucket;
@@ -87,6 +95,7 @@ Deno.serve(async (req) => {
     const vtApiKey = Deno.env.get("VIRUSTOTAL_API_KEY");
 
     if (vtApiKey) {
+      scanDetails.source = "VirusTotal";
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000);
@@ -101,7 +110,11 @@ Deno.serve(async (req) => {
 
         if (vtRes.ok) {
           const vtData = await vtRes.json();
-          scanDetails = { ...scanDetails, ...vtData.data.attributes.last_analysis_stats };
+          scanDetails = {
+            ...scanDetails,
+            ...vtData.data.attributes.last_analysis_stats,
+            scanned: true,
+          };
           const malicious = (scanDetails.malicious as number | undefined) ?? 0;
           const suspicious = (scanDetails.suspicious as number | undefined) ?? 0;
           if (malicious > 0 || suspicious > 0) {
@@ -112,7 +125,7 @@ Deno.serve(async (req) => {
           }
         } else if (vtRes.status === 404) {
           scanDetails.reason =
-            "Arquivo novo no VirusTotal (análise pendente). Permitido upload inicial.";
+            "Hash desconhecido no VirusTotal: arquivo NÃO analisado (upload permitido)";
         } else {
           throw new Error(`Falha na API de segurança (Status: ${vtRes.status})`);
         }
@@ -138,12 +151,68 @@ Deno.serve(async (req) => {
       }
     }
 
+    // EDG-34: o mesmo scanner obrigatório de EDG-28. Com URL, token ou
+    // UPLOAD_SCAN_REQUIRED=true, só parecer limpo libera o arquivo.
+    const scannerUrl = Deno.env.get("SICOOB_MALWARE_SCANNER_URL");
+    const scannerToken = Deno.env.get("SICOOB_MALWARE_SCANNER_TOKEN");
+    const scannerRequired = Boolean(scannerUrl || scannerToken) ||
+      Deno.env.get("UPLOAD_SCAN_REQUIRED") === "true";
+
+    if (scannerRequired && !isSuspicious) {
+      try {
+        const verdict = await requireCleanScannerVerdict({
+          bytes: new Uint8Array(fileBuffer),
+          mime: file.type || "application/octet-stream",
+          purpose: "generic_upload",
+          sha256: hashHex,
+          url: scannerUrl,
+          token: scannerToken,
+        });
+        scanDetails = {
+          ...scanDetails,
+          source: verdict.engine,
+          signatureVersion: verdict.signatureVersion,
+          scanned: true,
+          reason: "Arquivo limpo (scanner antimalware)",
+        };
+      } catch (err) {
+        if (!(err instanceof ScannerGateError)) throw err;
+        scanDetails = { ...scanDetails, source: "scanner", reason: err.message };
+
+        if (err.status === 422) {
+          isSuspicious = true;
+          scanDetails.scanned = err.rejected;
+          blockMessage = `Arquivo bloqueado: ${err.message}`;
+        } else {
+          log.error("security_check_failed", {
+            err,
+            reason: err.message,
+            user_id: auth.userId,
+          });
+          await supabaseAdmin.from("file_scan_logs").insert({
+            ...auditData,
+            status_code: err.status,
+            scan_result: { ...scanDetails, scanned: false, error: true },
+          });
+          return log.respond(
+            new Response(JSON.stringify({ error: err.message, request_id: requestId }), {
+              status: err.status,
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+            }),
+          );
+        }
+      }
+    }
+
     if (isSuspicious) {
       targetBucket = "quarantine";
       targetPrefix = "suspect";
     }
 
-    const fileName = `${targetPrefix}/${folder}/${Date.now()}-${
+    // Em `mockup-art-files` a leitura e a remoção são por pasta de usuário: sem o
+    // id no início do caminho quem enviou não abre o próprio arquivo.
+    const ownerFolder = targetBucket === "mockup-art-files" ? `${auth.userId}/` : "";
+    const fileName = `${ownerFolder}${targetPrefix}/${folder}/${Date.now()}-${
       Math.random().toString(36).substring(7)
     }.${file.name.split(".").pop()}`;
     const { data: uploadData, error: uploadError } = await supabaseAdmin.storage
@@ -167,7 +236,7 @@ Deno.serve(async (req) => {
       });
       return log.respond(
         new Response(
-          JSON.stringify({ error: "Arquivo bloqueado: Malware detectado", request_id: requestId }),
+          JSON.stringify({ error: blockMessage, request_id: requestId }),
           { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
         ),
       );
