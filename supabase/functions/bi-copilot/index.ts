@@ -5,6 +5,9 @@ import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { rateLimiters, applyRateLimit } from "../_shared/rate-limiter.ts";
 import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
 import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 /**
  * Edge function `bi-copilot` — responde perguntas do vendedor sobre um cliente
  * com base no contexto BI (score, sazonalidade, afinidade, tendências, benchmarks).
@@ -54,15 +57,19 @@ Deno.serve(withStructuredLogging("bi-copilot", async (req) => {
       );
     }
 
-    let body: RequestBody;
-    try {
-      body = (await req.json()) as RequestBody;
-    } catch {
-      return new Response(JSON.stringify({ error: "Corpo da requisição inválido." }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    // Contrato depois do auth e do rate limit: validar antes diria a forma do
+    // corpo a quem nem passou pelo guard de custo.
+    const contrato = await parseContractBody<RequestBody>(
+      req,
+      z,
+      EDGE_CONTRACTS["bi-copilot"],
+      {
+        corsHeaders,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["bi-copilot"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const body = contrato.data;
     // body.question vem do corpo da requisição: exige string antes do escape.
     if (typeof body.question !== "string" || !body.question || body.question.length > 500) {
       return new Response(JSON.stringify({ error: "Pergunta inválida." }), {
@@ -182,7 +189,7 @@ ${contextoSeguro}
 
     return new Response(JSON.stringify({ answer }), {
       status: 200,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
     });
   } catch (e) {
     // Erros de autenticação (401/403) já vêm formatados
