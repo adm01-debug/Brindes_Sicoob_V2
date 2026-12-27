@@ -12,6 +12,10 @@ export default defineConfig({
 
   resolve: {
     alias: {
+      // As edge functions importam `zod` pelo specifier do Deno
+      // (`npm:zod@3.23.8`), que o Vite não resolve. Sem o alias, qualquer teste
+      // que carregue `_shared/zod-validate.ts` quebra no import.
+      'npm:zod@3.23.8': path.resolve(__dirname, './node_modules/zod'),
       '@': path.resolve(__dirname, './src'),
       react: path.resolve(__dirname, './node_modules/react'),
       'react-dom': path.resolve(__dirname, './node_modules/react-dom'),
