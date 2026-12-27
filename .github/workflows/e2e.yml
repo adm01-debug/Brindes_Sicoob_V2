@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       codigo: ${{ steps.calc.outputs.codigo }}
+      interface: ${{ steps.calc.outputs.interface }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,7 +52,7 @@ jobs:
 
   # O check obrigatório `e2e` em PR executa somente specs públicos sem secrets.
   e2e:
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.escopo.outputs.interface != 'false' }}
     needs: [validate-source, escopo]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
