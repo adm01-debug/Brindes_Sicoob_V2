@@ -446,6 +446,26 @@ export class OrderService {
    * sim, quantidade e observação do pedido original não — o modelo vira ponto
    * de partida, não cópia. O `user_id` é sempre o usuário da sessão, que é o
    * que a política `templates_insert_self` exige.
+  /**
+   * Carrega o pedido e devolve so os itens de catalogo. Pedido sem item de
+   * catalogo nao vira modelo: o botao salvaria um modelo vazio.
+   */
+  private static async carregarPedidoParaModelo(orderId: string) {
+    const { data: order, error: orderError } = await supabase
+      // rls-allow: lookup por id; RLS valida ownership e organizacao
+      .from("orders")
+      .select("id, client_id, order_items(product_id, product_sku, product_name, unit_price)")
+      .eq("id", orderId)
+      .maybeSingle();
+    if (orderError) throw orderError;
+    if (!order) throw new Error("Pedido nao encontrado.");
+
+    const itens = ((order as unknown as { order_items?: Array<Record<string, unknown>> }).order_items ?? [])
+      .filter((i) => i.product_id);
+    if (itens.length === 0) throw new Error("Este pedido nao tem itens de catalogo para salvar como modelo.");
+    return { order, itens };
+  }
+
    */
   /** Converte os itens do pedido nas linhas do modelo, uma por item vendavel. */
   private static montarItensDoModelo(itens: Array<Record<string, unknown>>, templateId: string) {
@@ -467,18 +487,7 @@ export class OrderService {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) throw new Error("Sessão expirada: entre novamente para salvar o modelo.");
 
-    const { data: order, error: orderError } = await supabase
-      // rls-allow: lookup por id; RLS valida ownership e organização
-      .from("orders")
-      .select("id, client_id, order_items(product_id, product_sku, product_name, unit_price)")
-      .eq("id", orderId)
-      .maybeSingle();
-    if (orderError) throw orderError;
-    if (!order) throw new Error("Pedido não encontrado.");
-
-    const itens = ((order as unknown as { order_items?: Array<Record<string, unknown>> }).order_items ?? [])
-      .filter((i) => i.product_id);
-    if (itens.length === 0) throw new Error("Este pedido não tem itens de catálogo para salvar como modelo.");
+    const { order, itens } = await OrderService.carregarPedidoParaModelo(orderId);
 
     const { data: template, error: templateError } = await supabase
       .from("order_templates")
