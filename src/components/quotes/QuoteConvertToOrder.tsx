@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from "react";
 import { Package, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -41,8 +42,30 @@ function useOrderConversion(quoteId: string, onConverted?: () => void) {
   return { convertQuote, isPending };
 }
 
+/**
+ * Guarda síncrona contra duplo clique.
+ *
+ * `isConverting` (de `useMutation`) só vira `true` no próximo render, então dois
+ * cliques no mesmo tick passavam os dois e a RPC `convert_quote_to_sicoob_order`
+ * era chamada duas vezes — o segundo toast de sucesso aparecia duplicado. O
+ * `ref` barra antes de sair do handler, e o efeito o destrava quando a mutação
+ * termina, para que uma falha (rede, permissão) não deixe o botão morto.
+ */
+function useConversaoUnica(converter: () => void, convertendo: boolean) {
+  const emCurso = useRef(false);
+  useEffect(() => {
+    if (!convertendo) emCurso.current = false;
+  }, [convertendo]);
+  return useCallback(() => {
+    if (emCurso.current) return;
+    emCurso.current = true;
+    converter();
+  }, [converter]);
+}
+
 export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpenChange, hideTrigger = false }: QuoteConvertToOrderProps) {
   const { convertQuote: handleConvert, isPending: isConverting } = useOrderConversion(quoteId, onConverted);
+  const converterUmaVez = useConversaoUnica(handleConvert, isConverting);
 
   if (status !== "approved" && status !== "approved_singular") return null;
 
@@ -69,7 +92,8 @@ export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpen
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
           <AlertDialogAction
-            onClick={handleConvert}
+            onClick={converterUmaVez}
+            data-testid="quote-convert-confirm"
             className="bg-primary hover:bg-primary/90"
             disabled={isConverting}
           >

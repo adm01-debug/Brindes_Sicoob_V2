@@ -3,6 +3,11 @@ name: Branch Protection Sentinel
 on:
   push:
     branches: [main]
+  # PLC-10: o gatilho de push inspeciona so o ultimo commit. Um push direto que
+  # caia num commit antigo (ou numa janela sem execucao) passava despercebido.
+  # A varredura semanal relê a janela inteira.
+  schedule:
+    - cron: '30 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -31,8 +36,13 @@ jobs:
 
           # Padroes aceitos:
           # 1. Squash merge: termina em "(#NNN)"
-          # 2. Merge commit: comeca com "Merge pull request #NNN"
-          # 3. Bot oficial: github-actions[bot], dependabot[bot], lovable-dev[bot]
+          # 2. Merge commit: comeca com "Merge pull request #NNN" (historico antigo; o repo
+          #    e squash-only desde 18/12/2026, nenhum merge novo cai aqui)
+          # 3. Bot oficial: github-actions[bot] e dependabot[bot] apenas.
+          # lovable-dev[bot], gpt-engineer-app[bot] e renovate[bot] sairam da lista (QA-58):
+          # `enforce_admins: true` e historico linear ja bloqueiam push direto, e o Lovable
+          # deixou de ser publicador (docs/DEPLOYMENT.md). Se algum deles precisar entrar
+          # em `main`, e por PR, como qualquer autor.
           # 4. Tag de release: comeca com "chore(release):"
 
           if echo "$MSG" | head -1 | grep -qE '\(#[0-9]+\)$'; then
@@ -46,7 +56,7 @@ jobs:
           fi
 
           case "$AUTHOR" in
-            "github-actions[bot]"|"dependabot[bot]"|"lovable-dev[bot]"|"gpt-engineer-app[bot]"|"renovate[bot]")
+            "github-actions[bot]"|"dependabot[bot]")
               echo "OK: bot oficial ($AUTHOR)" >> $GITHUB_STEP_SUMMARY
               exit 0
               ;;
@@ -65,3 +75,52 @@ jobs:
           echo "Verificar se branch protection esta ativa em:" >> $GITHUB_STEP_SUMMARY
           echo "https://github.com/${{ github.repository }}/settings/branches" >> $GITHUB_STEP_SUMMARY
           exit 1
+
+  # PLC-10: auditoria semanal de "commit sem PR".
+  audit-historico:
+    name: Auditoria semanal de commit sem PR
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Varrer os ultimos 50 commits de main
+        run: |
+          LIMITE=50
+          FORA=$(git log origin/main -$LIMITE --pretty='%h|%an|%s' \
+            | grep -vE '\(#[0-9]+\)$|^[0-9a-f]+\|Merge pull request|^[0-9a-f]+\|chore\(release\):|^[0-9a-f]+\|github-actions\[bot\]|^[0-9a-f]+\|dependabot\[bot\]' \
+            || true)
+
+          echo "### Últimos $LIMITE commits de main" >> $GITHUB_STEP_SUMMARY
+          if [ -z "$FORA" ]; then
+            echo "Todos vieram de PR, bot oficial ou release." >> $GITHUB_STEP_SUMMARY
+            exit 0
+          fi
+
+          echo "### Commits sem PR detectados" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "$FORA" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Pode ser squash de uma branch publicada com mensagem reescrita. Confira se" >> $GITHUB_STEP_SUMMARY
+          echo "existe PR correspondente antes de tratar como push direto." >> $GITHUB_STEP_SUMMARY
+          echo "::warning::$(echo "$FORA" | wc -l) commit(s) de main sem padrao de PR na janela auditada."
+
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - verify-merge-pattern
+      - audit-historico
+    if: failure() || cancelled()
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: branch-protection-sentinel
+      workflow_nome: branch-protection-sentinel
+    secrets: inherit
