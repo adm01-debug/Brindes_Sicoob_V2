@@ -23,9 +23,38 @@ import type { Database, Json } from '@/integrations/supabase/types';
 
 type FileScanLog = Database['public']['Tables']['file_scan_logs']['Row'];
 
+// `scanned: false` = nenhum antivírus deu parecer (EDG-34). Registro antigo não tem o campo.
+function getScanned(scanResult: Json): boolean | undefined {
+  if (!scanResult || typeof scanResult !== 'object' || Array.isArray(scanResult)) return undefined;
+  return typeof scanResult.scanned === 'boolean' ? scanResult.scanned : undefined;
+}
+
+function wasNotScanned(scanResult: Json): boolean {
+  return getScanned(scanResult) === false;
+}
+
+function getScannerLabel(latest: FileScanLog | undefined): string {
+  const scanned = latest ? getScanned(latest.scan_result) : undefined;
+  if (scanned === undefined) return 'Sem registro';
+  return scanned ? 'Último envio analisado' : 'Último envio sem análise';
+}
+
 function getMaliciousCount(scanResult: Json): number {
   if (!scanResult || typeof scanResult !== 'object' || Array.isArray(scanResult)) return 0;
   return typeof scanResult.malicious === 'number' ? scanResult.malicious : 0;
+}
+
+// "0" em verde só para envio aceito: bloqueado não pode aparecer como zero detecções.
+function MaliciousCell({ log }: { log: FileScanLog }) {
+  const count = getMaliciousCount(log.scan_result);
+  if (count > 0) return <span className="font-bold text-destructive">{count}!</span>;
+  if (log.status_code === 200 && !wasNotScanned(log.scan_result)) {
+    return <span className="text-success">0</span>;
+  }
+  if (log.status_code === 403 && getScanned(log.scan_result)) {
+    return <span className="text-destructive">Reprovado</span>;
+  }
+  return <span className="text-muted-foreground">—</span>;
 }
 
 export function SecureUploadManager() {
@@ -80,7 +109,7 @@ export function SecureUploadManager() {
         return;
       }
 
-      toast.success('Upload realizado com sucesso e verificado!');
+      toast.success('Upload concluído. Confira no log se o arquivo foi analisado.');
       fetchLogs();
     } catch (error: unknown) {
       console.error('Test upload error:', error);
@@ -108,7 +137,7 @@ export function SecureUploadManager() {
               Teste de Upload Seguro
             </CardTitle>
             <CardDescription>
-              Simule um upload para validar a lógica de verificação VirusTotal e auditoria.
+              Simule um upload para validar a verificação antimalware e a auditoria.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -179,8 +208,8 @@ export function SecureUploadManager() {
               </div>
               <div className="flex items-center justify-between p-2">
                 <span className="text-sm text-muted-foreground">Verificação Antimalware</span>
-                <Badge className="border-primary/30 bg-primary/20 text-primary">
-                  VirusTotal V3
+                <Badge variant="outline">
+                  {isLoading ? 'Carregando...' : getScannerLabel(logs[0])}
                 </Badge>
               </div>
             </div>
@@ -263,7 +292,11 @@ export function SecureUploadManager() {
                         </Badge>
                       </td>
                       <td className="p-3">
-                        {log.status_code === 200 ? (
+                        {log.status_code === 200 && wasNotScanned(log.scan_result) ? (
+                          <Badge variant="outline" className="gap-1">
+                            <ShieldAlert className="h-3 w-3 text-warning" /> Não analisado
+                          </Badge>
+                        ) : log.status_code === 200 ? (
                           <Badge className="gap-1 border-success/20 bg-success/10 text-success hover:bg-success/20">
                             <CheckCircle2 className="h-3 w-3" /> OK
                           </Badge>
@@ -275,13 +308,7 @@ export function SecureUploadManager() {
                         )}
                       </td>
                       <td className="p-3">
-                        {getMaliciousCount(log.scan_result) > 0 ? (
-                          <span className="font-bold text-destructive">
-                            {getMaliciousCount(log.scan_result)}!
-                          </span>
-                        ) : (
-                          <span className="text-success">0</span>
-                        )}
+                        <MaliciousCell log={log} />
                       </td>
                     </tr>
                   ))

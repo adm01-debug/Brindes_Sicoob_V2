@@ -12,6 +12,7 @@ import { OrderService } from "@/services/OrderService";
 
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { UPLOAD_EXTENSIONS } from "@/lib/upload-extensions";
 
 interface PilotApprovalPanelProps {
   order: OrderRow;
@@ -40,7 +41,7 @@ function ApprovalContent({ approval, canReview, notes, pending, onNotesChange, o
 
 function PilotUpload({ visible, uploading, onUpload }: { visible: boolean; uploading: boolean; onUpload: (event: ChangeEvent<HTMLInputElement>) => void }) {
   if (!visible) return null;
-  return <div className="pt-2 border-t border-border/40"><label className="block w-full cursor-pointer"><div className={cn("flex flex-col items-center justify-center py-4 border-2 border-dashed border-primary/30 rounded-lg hover:bg-primary/5 transition-colors", uploading && "opacity-50 pointer-events-none")}>{uploading ? <Loader2 className="h-6 w-6 animate-spin text-primary" /> : <><Upload className="h-6 w-6 text-primary mb-1" /><span className="text-[10px] font-bold text-primary uppercase">Enviar Novo Piloto</span></>}</div><input type="file" className="hidden" accept="image/*" onChange={onUpload} disabled={uploading} /></label></div>;
+  return <div className="pt-2 border-t border-border/40"><label className="block w-full cursor-pointer"><div className={cn("flex flex-col items-center justify-center py-4 border-2 border-dashed border-primary/30 rounded-lg hover:bg-primary/5 transition-colors", uploading && "opacity-50 pointer-events-none")}>{uploading ? <Loader2 className="h-6 w-6 animate-spin text-primary" /> : <><Upload className="h-6 w-6 text-primary mb-1" /><span className="text-[10px] font-bold text-primary uppercase">Enviar Novo Piloto</span></>}</div><input type="file" className="hidden" accept={UPLOAD_EXTENSIONS.map((ext) => `.${ext}`).join(',')} onChange={onUpload} disabled={uploading} /></label></div>;
 }
 
 function mayUploadPilot(isSeller: boolean, approval?: PilotApproval): boolean {
