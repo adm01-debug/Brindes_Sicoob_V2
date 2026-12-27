@@ -40,15 +40,10 @@ export interface DiscountApprovalWithQuote extends DiscountApprovalRequest {
 
 interface ApprovalRpcRow {
   request_id: string;
-  max_allowed_percent: number;
-  negotiation_markup_percent: number | null;
-  real_discount_percent: number;
 }
 
 interface DecisionRpcRow {
-  seller_id: string;
-  requested_discount_percent: number;
-  quote_id: string;
+  request_id: string;
 }
 
 async function requireApprovalRow(
@@ -74,92 +69,6 @@ async function requireApprovalRow(
   return result[0];
 }
 
-async function notifyAdminsOfApprovalRequest(
-  userId: string,
-  quoteId: string,
-  requestedPercent: number,
-  approval: ApprovalRpcRow,
-) {
-  const authoritativeLimit = Number(approval.max_allowed_percent);
-  const markup = Number(approval.negotiation_markup_percent ?? 0);
-  await logNegotiationMarkup(userId, quoteId, approval, markup, authoritativeLimit);
-  const { data: admins, error: rolesError } = await supabase
-    .from("user_roles")
-    .select("user_id")
-    .eq("role", "admin");
-  if (rolesError) throw rolesError;
-  if (!admins?.length) return;
-  const { data: profile, error: profileError } = await supabase
-    .from("profiles")
-    .select("full_name")
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (profileError) throw profileError;
-  const sellerName = profile?.full_name || "Vendedor";
-  const message = approvalRequestMessage(sellerName, requestedPercent, markup, authoritativeLimit);
-  const { error } = await supabase.from("workspace_notifications").insert(
-    admins.map((admin) => ({
-      user_id: admin.user_id,
-      title: "Solicitação de desconto",
-      message,
-      type: "warning",
-      category: "discount",
-      action_url: "/admin/usuarios?tab=discounts",
-    })),
-  );
-  if (error) throw error;
-}
-
-async function logNegotiationMarkup(
-  userId: string,
-  quoteId: string,
-  approval: ApprovalRpcRow,
-  ...pricing: [markup: number, authoritativeLimit: number]
-) {
-  const [markup, authoritativeLimit] = pricing;
-  if (markup <= 0) return;
-  const { error } = await supabase.from("admin_audit_log").insert({
-    user_id: userId,
-    action: "quote_negotiation_markup_applied",
-    resource_type: "quote",
-    resource_id: quoteId,
-    details: {
-      negotiation_markup_percent: markup,
-      real_discount_percent: approval.real_discount_percent,
-      max_allowed_percent: authoritativeLimit,
-      request_id: approval.request_id,
-      context: "discount_approval_request",
-    },
-  });
-  if (error) throw error;
-}
-
-function approvalRequestMessage(
-  sellerName: string,
-  requestedPercent: number,
-  markup: number,
-  authoritativeLimit: number,
-) {
-  if (markup > 0) {
-    return `${sellerName} solicitou desconto real de ${requestedPercent.toFixed(2)}% (markup +${markup.toFixed(1)}%, limite ${authoritativeLimit}%).`;
-  }
-  return `${sellerName} solicitou ${requestedPercent.toFixed(1)}% de desconto (limite ${authoritativeLimit}%).`;
-}
-
-async function notifyRequestBestEffort(
-  userId: string,
-  quoteId: string,
-  requestedPercent: number,
-  approval: ApprovalRpcRow,
-) {
-  try {
-    await notifyAdminsOfApprovalRequest(userId, quoteId, requestedPercent, approval);
-  } catch (error) {
-    console.error("A solicitação foi registrada, mas a notificação falhou:", error);
-    toast.warning("Solicitação registrada, mas a notificação precisa ser reenviada.");
-  }
-}
-
 async function requireDecisionRow(
   result: DecisionRpcRow[] | null,
   error: PostgrestError | null,
@@ -181,48 +90,14 @@ async function requireDecisionRow(
   return result[0];
 }
 
-async function notifySellerOfDecision(
-  decision: DecisionRpcRow,
-  approved: boolean,
-  adminNotes?: string,
-) {
-  const rejectionSuffix = adminNotes
-    ? ` Motivo: ${adminNotes}`
-    : " Ajuste o desconto e tente novamente.";
-  const { error } = await supabase.from("workspace_notifications").insert({
-    user_id: decision.seller_id,
-    title: approved ? "Desconto aprovado ✅" : "Desconto rejeitado ❌",
-    message: approved
-      ? `Seu desconto de ${decision.requested_discount_percent}% foi aprovado. O orçamento está pronto para envio.`
-      : `Seu desconto de ${decision.requested_discount_percent}% foi rejeitado.${rejectionSuffix}`,
-    type: approved ? "success" : "error",
-    category: "discount",
-    action_url: `/orcamentos/${decision.quote_id}`,
-  });
-  if (error) throw error;
-}
-
-async function notifyDecisionBestEffort(
-  decision: DecisionRpcRow,
-  approved: boolean,
-  adminNotes?: string,
-) {
-  try {
-    await notifySellerOfDecision(decision, approved, adminNotes);
-  } catch (error) {
-    console.error("A decisão foi registrada, mas a notificação falhou:", error);
-    toast.warning("Decisão registrada, mas a notificação precisa ser reenviada.");
-  }
-}
-
 export function useDiscountApproval() {
   const { user } = useAuth();
   const [pendingRequests, setPendingRequests] = useState<DiscountApprovalWithQuote[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   // O núcleo da aprovação é uma RPC: pedido, status e histórico precisam
-  // confirmar juntos. Notificação é deliberadamente posterior até a outbox
-  // transacional estar integrada; uma falha dela fica visível ao operador.
+  // confirmar juntos. O aviso (e a trilha de markup) nascem na mesma transação,
+  // pelo trigger notify_discount_approval_trigger (SIC-113).
   const requestApproval = useCallback(async (
     quoteId: string,
     requestedPercent: number,
@@ -245,8 +120,7 @@ export function useDiscountApproval() {
         p_requested_discount_percent: requestedPercent,
         p_seller_notes: sellerNotes || undefined,
       });
-      const approval = await requireApprovalRow(result, error, quoteId, user.id, requestedPercent);
-      await notifyRequestBestEffort(user.id, quoteId, requestedPercent, approval);
+      await requireApprovalRow(result, error, quoteId, user.id, requestedPercent);
 
       toast.success("Solicitação de aprovação enviada ao admin!");
       return true;
@@ -290,8 +164,7 @@ export function useDiscountApproval() {
         p_approved: approved,
         p_admin_notes: adminNotes || undefined,
       });
-      const decision = await requireDecisionRow(result, error, requestId, approved);
-      await notifyDecisionBestEffort(decision, approved, adminNotes);
+      await requireDecisionRow(result, error, requestId, approved);
 
       toast.success(approved ? "Desconto aprovado!" : "Desconto rejeitado");
       return true;

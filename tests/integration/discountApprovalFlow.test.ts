@@ -1,7 +1,8 @@
 /**
  * E2E/Integration test: Discount Approval Workflow
  *
- * Testa o fluxo completo: vendedor solicita > admin aprova/rejeita > notificações.
+ * Testa o fluxo completo: vendedor solicita > admin aprova/rejeita.
+ * As notificações são do trigger no banco (SIC-113), não do navegador.
  *
  * Modos:
  *  1) MOCK (default em CI): simula a sequência de chamadas ao Supabase com mocks
@@ -216,7 +217,7 @@ beforeEach(() => {
 // 1. Vendedor solicita aprovação (happy path)
 // ─────────────────────────────────────────────────────────────
 describe("E2E: Vendedor solicita aprovação de desconto", () => {
-  it("confirma pedido, status e histórico em uma RPC e só então notifica admins", async () => {
+  it("confirma pedido, status e histórico em uma RPC, sem gravar aviso pelo navegador", async () => {
     setUser("seller");
     const { result } = renderHook(() => useDiscountApproval());
 
@@ -241,15 +242,9 @@ describe("E2E: Vendedor solicita aprovação de desconto", () => {
     });
     expect(ops.some(o => ["discount_approval_requests", "quote_history"].includes(o.table) && ["insert", "update"].includes(o.method))).toBe(false);
 
-    // Operação 4: notificações para admins
-    const notifs = ops.find(o => o.table === "workspace_notifications" && o.method === "insert");
-    expect(notifs).toBeDefined();
-    const payload = notifs?.payload as Array<{ user_id: string; category: string }>;
-    expect(Array.isArray(payload)).toBe(true);
-    expect(payload[0]).toMatchObject({
-      user_id: ADMIN_ID,
-      category: "discount",
-    });
+    // SIC-113: o aviso é do trigger; o navegador não grava notificação nem trilha.
+    expect(ops.some(o => ["workspace_notifications", "admin_audit_log"].includes(o.table))).toBe(false);
+    expect(toast.warning).not.toHaveBeenCalled();
   });
 
   it("retorna false se não houver usuário autenticado", async () => {
@@ -261,24 +256,13 @@ describe("E2E: Vendedor solicita aprovação de desconto", () => {
     });
     expect(success).toBe(false);
   });
-
-  it("não envia notificação se nenhum admin existir", async () => {
-    setUser("seller");
-    H.setOverride("user_roles", { list: [] });
-    const { result } = renderHook(() => useDiscountApproval());
-    await act(async () => {
-      await result.current.requestApproval(QUOTE_ID, 15, 10);
-    });
-    const notifs = ops.find(o => o.table === "workspace_notifications" && o.method === "insert");
-    expect(notifs).toBeUndefined();
-  });
 });
 
 // ─────────────────────────────────────────────────────────────
 // 2. Admin aprova
 // ─────────────────────────────────────────────────────────────
 describe("E2E: Admin aprova solicitação", () => {
-  it("confirma decisão, status e histórico em uma RPC e só então notifica vendedor", async () => {
+  it("confirma decisão, status e histórico em uma RPC, sem gravar aviso pelo navegador", async () => {
     setUser("admin");
     const { result } = renderHook(() => useDiscountApproval());
 
@@ -300,14 +284,8 @@ describe("E2E: Admin aprova solicitação", () => {
       },
     });
 
-    // Notificação ao vendedor
-    const notif = ops.find(o => o.table === "workspace_notifications" && o.method === "insert");
-    expect(notif?.payload).toMatchObject({
-      user_id: SELLER_ID,
-      type: "success",
-      category: "discount",
-    });
-    expect((notif?.payload as { title: string }).title).toContain("aprovado");
+    expect(ops.some(o => o.table === "workspace_notifications")).toBe(false);
+    expect(toast.warning).not.toHaveBeenCalled();
   });
 });
 
@@ -315,7 +293,7 @@ describe("E2E: Admin aprova solicitação", () => {
 // 3. Admin rejeita
 // ─────────────────────────────────────────────────────────────
 describe("E2E: Admin rejeita solicitação", () => {
-  it("muda quote para 'draft' e notifica vendedor com type=error", async () => {
+  it("envia o motivo na RPC, sem gravar aviso pelo navegador", async () => {
     setUser("admin");
     H.setOverride("discount_approval_requests", {
       single: {
@@ -348,13 +326,7 @@ describe("E2E: Admin rejeita solicitação", () => {
       },
     });
 
-    const notif = ops.find(o => o.table === "workspace_notifications" && o.method === "insert");
-    expect(notif?.payload).toMatchObject({
-      user_id: SELLER_ID,
-      type: "error",
-      category: "discount",
-    });
-    expect((notif?.payload as { message: string }).message).toContain("Margem insuficiente");
+    expect(ops.some(o => o.table === "workspace_notifications")).toBe(false);
   });
 });
 
