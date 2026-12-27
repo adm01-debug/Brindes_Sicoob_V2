@@ -3,6 +3,7 @@
  * Covers: useDiscountApproval, useSellerDiscountLimits, DiscountApprovalHeaderBadge
  */
 import { describe, it, expect, vi } from "vitest";
+import { formatCurrency } from "@/lib/format";
 
 // ── Supabase mock with chainable query builder ──
 const mockChain = () => {
@@ -422,9 +423,6 @@ describe("Request enrichment (N+1 prevention)", () => {
 // 11. Currency formatting
 // ─────────────────────────────────────────────────────────────
 describe("Currency formatting", () => {
-  const formatCurrency = (v: number) =>
-    new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
-
   it("formats BRL correctly", () => {
     const result = formatCurrency(1500.50);
     expect(result).toContain("1.500,50");

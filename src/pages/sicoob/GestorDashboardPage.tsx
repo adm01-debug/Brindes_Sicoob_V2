@@ -19,6 +19,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Skeleton } from '@/components/ui/skeleton';
 import { SicoobStatusBadge } from '@/components/sicoob/SicoobStatusBadge';
 import { HierarchyPath } from '@/components/sicoob/HierarchyPath';
+import { PendenciasList } from '@/components/sicoob/PendenciasList';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import {
   getCooperativeDashboardStats,
@@ -242,6 +243,8 @@ export default function GestorDashboardPage() {
         {isError && <GestorLoadError onRetry={() => refetch()} />}
 
         <GestorMetrics stats={stats} isLoading={isLoading} budgetProgress={budgetProgress} />
+
+        <PendenciasList cooperativeId={cooperativeId} />
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <RecentGestorOrders orders={stats?.recentOrders} isLoading={isLoading} />

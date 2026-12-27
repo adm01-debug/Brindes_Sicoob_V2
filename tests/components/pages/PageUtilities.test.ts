@@ -4,15 +4,9 @@
  * so we test their utility logic and data transformations.
  */
 import { describe, it, expect } from "vitest";
+import { formatCNPJ } from '@/lib/format';
 
 // Replicate formatCNPJ from QuoteViewPage
-function formatCNPJ(cnpj: string): string {
-  const digits = cnpj.replace(/\D/g, "");
-  if (digits.length === 14) {
-    return `${digits.slice(0,2)}.${digits.slice(2,5)}.${digits.slice(5,8)}/${digits.slice(8,12)}-${digits.slice(12,14)}`;
-  }
-  return cnpj;
-}
 
 // Cart status logic from SellerCartsPage
 type CartStatus = "rascunho" | "aberto" | "enviado" | "aprovado" | "cancelado";

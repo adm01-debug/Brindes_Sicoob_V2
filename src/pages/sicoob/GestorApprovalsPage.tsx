@@ -273,7 +273,7 @@ export default function GestorApprovalsPage() {
                       <TableHead>Valor Pedido</TableHead>
                       <TableHead>Motivo</TableHead>
                       <TableHead>Excesso</TableHead>
-                      <TableHead className="text-right">Ações</TableHead>
+                      <TableHead className="sticky right-0 bg-card bg-gradient-to-r from-muted/50 to-muted/50 px-2 text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -323,7 +323,7 @@ export default function GestorApprovalsPage() {
                               {formatCurrency(excess)}
                             </Badge>
                           </TableCell>
-                          <TableCell className="text-right">
+                          <TableCell className="sticky right-0 bg-card px-2 text-right">
                             <div className="flex flex-col items-end gap-2">
                               {delegated && (
                                 <Badge variant="secondary" className="gap-1 text-sicoob-green-dark">

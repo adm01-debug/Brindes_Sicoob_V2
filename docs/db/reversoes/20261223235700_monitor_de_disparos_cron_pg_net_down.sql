@@ -1,0 +1,122 @@
+-- Reversao de supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql
+-- NAO esta na allowlist de aplicacao (scripts/db/apply-sicoob-migrations.mjs).
+-- Rodar manualmente no SQL Editor do Supabase oficial (cfmzkthhgliqelozlmwu),
+-- so com decisao do dono. Ver docs/db/reversoes/README.md.
+--
+-- O QUE A MIGRATION FEZ: criou `public.cron_dispatch_runs` + o coletor
+-- `collect_cron_dispatch_results()` (agendado a cada 6 min) e reescreveu
+-- `dispatch_error_monitor()` e `dispatch_inbound_webhook_processor()` para
+-- registrarem o `request_id` do `net.http_post` nessa tabela.
+--
+-- EFEITO DESTA REVERSAO: o cron volta a reportar sucesso so por ter enfileirado
+-- o POST, sem conferir a resposta -- que e exatamente o problema que a migration
+-- corrigiu. Reverter so faz sentido se o coletor estiver causando dano
+-- (ex.: tabela crescendo demais ou o job travando o pg_cron).
+--
+-- ORDEM: BLOCO 1 estanca sozinho (para o coletor). Os BLOCOS 2 e 3 so sao
+-- precisos se a intencao for apagar o rastro e voltar as funcoes ao corpo
+-- anterior. BLOCO 3 restaura os corpos exatos do schema-baseline.sql:6467-6554.
+
+-- BLOCO 1 -- estancar: desagenda o coletor (sem apagar nada).
+DO $desagenda$
+BEGIN
+  PERFORM cron.unschedule(jobid)
+  FROM cron.job
+  WHERE jobname = 'sicoob-cron-dispatch-collect';
+END
+$desagenda$;
+
+-- BLOCO 2 -- apagar coletor e tabela. Faca o backup antes (regra do repo:
+-- docs/agentes/banco.md:122-124 -- backup em _backup_<tabela>_YYYYMMDD antes de DROP).
+-- CREATE TABLE public._backup_cron_dispatch_runs_YYYYMMDD AS
+--   SELECT * FROM public.cron_dispatch_runs;
+-- DROP FUNCTION IF EXISTS public.collect_cron_dispatch_results();
+-- DROP TABLE IF EXISTS public.cron_dispatch_runs;
+
+-- BLOCO 3 -- voltar os dois disparadores ao corpo anterior. So depois do
+-- BLOCO 2: enquanto a tabela existir, o corpo novo e o util. Corpos copiados de
+-- schema-baseline.sql:6467-6558. Para a `main`, o caminho certo e uma migration
+-- nova com este delta (migration mesclada e imutavel, CONTRIBUTING.md:90).
+--
+-- CREATE OR REPLACE FUNCTION public.dispatch_error_monitor() RETURNS bigint
+--     LANGUAGE plpgsql SECURITY DEFINER
+--     SET search_path TO 'pg_catalog', 'public', 'vault', 'net'
+--     AS $_$
+-- DECLARE
+--   v_project_url text;
+--   v_internal_secret text;
+--   v_request_id bigint;
+-- BEGIN
+--   SELECT decrypted_secret INTO v_project_url
+--   FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url'
+--   ORDER BY updated_at DESC LIMIT 1;
+--
+--   SELECT decrypted_secret INTO v_internal_secret
+--   FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret'
+--   ORDER BY updated_at DESC LIMIT 1;
+--
+--   v_project_url := rtrim(COALESCE(v_project_url, ''), '/');
+--   IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$'
+--      OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN
+--     RAISE WARNING 'Monitor de erros nao configurado no Vault';
+--     RETURN NULL;
+--   END IF;
+--
+--   SELECT net.http_post(
+--     url := v_project_url || '/functions/v1/error-monitor',
+--     headers := jsonb_build_object(
+--       'Content-Type', 'application/json',
+--       'x-sicoob-internal-secret', v_internal_secret
+--     ),
+--     body := jsonb_build_object('trigger', 'cron'),
+--     timeout_milliseconds := 60000
+--   ) INTO v_request_id;
+--
+--   RETURN v_request_id;
+-- END
+-- $_$;
+--
+-- COMMENT ON FUNCTION public.dispatch_error_monitor() IS 'QA-62: dispara error-monitor a cada 10 minutos para detectar picos de erro de consulta na telemetria.';
+--
+-- CREATE OR REPLACE FUNCTION public.dispatch_inbound_webhook_processor() RETURNS bigint
+--     LANGUAGE plpgsql SECURITY DEFINER
+--     SET search_path TO 'pg_catalog', 'public', 'vault', 'net'
+--     AS $_$
+-- DECLARE
+--   v_project_url text;
+--   v_processor_secret text;
+--   v_request_id bigint;
+-- BEGIN
+--   SELECT decrypted_secret INTO v_project_url
+--   FROM vault.decrypted_secrets
+--   WHERE name = 'sicoob_project_url'
+--   ORDER BY updated_at DESC
+--   LIMIT 1;
+--
+--   SELECT decrypted_secret INTO v_processor_secret
+--   FROM vault.decrypted_secrets
+--   WHERE name = 'sicoob_internal_function_secret'
+--   ORDER BY updated_at DESC
+--   LIMIT 1;
+--
+--   v_project_url := rtrim(COALESCE(v_project_url, ''), '/');
+--   IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$'
+--      OR length(COALESCE(v_processor_secret, '')) NOT BETWEEN 32 AND 512 THEN
+--     RAISE WARNING 'Processador de webhooks de entrada sem sicoob_project_url/sicoob_internal_function_secret no Vault';
+--     RETURN NULL;
+--   END IF;
+--
+--   SELECT net.http_post(
+--     url := v_project_url || '/functions/v1/inbound-webhook-processor',
+--     headers := jsonb_build_object(
+--       'Content-Type', 'application/json',
+--       'Authorization', 'Bearer ' || v_processor_secret,
+--       'x-sicoob-internal-secret', v_processor_secret
+--     ),
+--     body := '{"action":"process","origem":"cron-edg17"}'::jsonb,
+--     timeout_milliseconds := 40000
+--   ) INTO v_request_id;
+--
+--   RETURN v_request_id;
+-- END;
+-- $_$;

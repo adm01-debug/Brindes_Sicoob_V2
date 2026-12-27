@@ -2,51 +2,8 @@
  * Tests for parseAiResponse module extracted from voice-agent edge function.
  */
 import { describe, it, expect } from "vitest";
-
-// Since parseAiResponse lives in Deno edge function, we replicate its logic for testing.
-// This validates the contract of the response parser.
-
-interface VoiceCommandResult {
-  action: string;
-  response: string;
-  data?: Record<string, unknown>;
-}
-
-function parseAiResponse(aiData: Record<string, unknown>): VoiceCommandResult {
-  const FALLBACK = { action: "answer", response: "Desculpe, não entendi. Pode repetir?", data: {} };
-  const choices = aiData.choices as Array<{
-    message?: {
-      tool_calls?: Array<{ function?: { arguments?: string } }>;
-      content?: string;
-    };
-  }> | undefined;
-  const message = choices?.[0]?.message;
-  if (!message) return FALLBACK;
-
-  const toolCall = message.tool_calls?.[0];
-  if (toolCall?.function?.arguments) {
-    try {
-      const result = JSON.parse(toolCall.function.arguments) as VoiceCommandResult;
-      if (!result.action || !result.response) {
-        return { action: "answer", response: result.response || "Desculpe, ocorreu um erro.", data: result.data || {} };
-      }
-      return result;
-    } catch {
-      return FALLBACK;
-    }
-  }
-
-  const content = message.content || "";
-  try {
-    const result = JSON.parse(content) as VoiceCommandResult;
-    if (!result.action || !result.response) {
-      return { action: "answer", response: result.response || "Desculpe, ocorreu um erro.", data: result.data || {} };
-    }
-    return result;
-  } catch {
-    return { action: "answer", response: content || "Desculpe, não entendi.", data: {} };
-  }
-}
+// Importa o parser real da edge function em vez de replicar a lógica inline.
+import { parseAiResponse } from "../../supabase/functions/voice-agent/parseAiResponse";
 
 describe("parseAiResponse", () => {
   it("parses tool call arguments correctly", () => {

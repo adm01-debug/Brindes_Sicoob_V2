@@ -299,7 +299,7 @@ function CampaignsTable({
           <TableHead>Orcamentos</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Viabilidade</TableHead>
-          <TableHead className="text-right">Acoes</TableHead>
+          <TableHead className="sticky right-0 bg-card bg-gradient-to-r from-primary/5 to-primary/5 px-2 text-right">Acoes</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -331,7 +331,7 @@ function CampaignsTable({
             <TableCell>
               <ViabilidadeBadge campaign={row} />
             </TableCell>
-            <TableCell className="text-right">
+            <TableCell className="sticky right-0 bg-card px-2 text-right">
               <Button variant="ghost" size="icon" onClick={() => onEdit(row)} aria-label="Editar campanha">
                 <Pencil className="h-4 w-4" />
               </Button>

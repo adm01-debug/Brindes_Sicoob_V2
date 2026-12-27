@@ -59,3 +59,8 @@ decidir uma página canônica. Ou `/orcamentos/:id` passa a montar `QuoteViewPag
   `src/components/quotes/ConvertedQuoteNotice.tsx` (novo, com atalho "Abrir pedido") e
   `QuoteOrderBadge` no cabecalho de `src/pages/QuoteViewPage.tsx:112,117`, com teste em
   `tests/components/quotes/ConvertedQuoteNotice.test.tsx`.
+
+- RESUMIDO em 2026-12-23: `src/pages/QuoteDetailPage.tsx` nao existe mais e `grep -rn QuoteDetailPage src`
+  retorna so um comentario historico em `ConvertedQuoteNotice.tsx:5`, que cita a pagina apagada. Rotas
+  canonicas confirmadas em `src/routes/config/quotes.ts:44` (`/orcamentos/:id` -> QuoteViewPage) e `:52`
+  (`/orcamentos/:id/visualizar` -> QuoteViewPage). Nenhuma acao pendente.

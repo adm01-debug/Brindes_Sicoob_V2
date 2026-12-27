@@ -8,6 +8,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { castSupabaseClient } from "../_shared/supabase-client-adapter.ts";
 import { getReadOnlyCatalogClient, precoDoCatalogo } from "../_shared/catalog-client.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { agruparQuedasPorUsuario, selecionarSemSnapshot } from "./price-drop-core.ts";
 
 const DEDUPE_WINDOW_HOURS = 24;
 const DROP_THRESHOLD_PCT = 5;
@@ -56,9 +57,13 @@ Deno.serve(withStructuredLogging("favorites-watcher", async (req) => {
 
     // Busca todos favoritos com snapshot de preço
     const { data: favs, error: favErr } = await service
+      // FE-061: o filtro `.not("price_at_save", "is", null)` saía antes de ler
+      // o catálogo. Favorito sem snapshot (criado antes do quick-add gravar o
+      // preço, ou migrado do localStorage) nunca voltava a ser lido, então
+      // nunca ganhava ponto base e o alerta nunca acontecia para ele.
+      // Agora todos entram e o snapshot ausente é semeado mais abaixo.
       .from("favorite_items")
-      .select("id, user_id, list_id, product_id, price_at_save")
-      .not("price_at_save", "is", null);
+      .select("id, user_id, list_id, product_id, price_at_save");
     if (favErr) throw favErr;
     const items = (favs ?? []) as FavRow[];
 
@@ -95,24 +100,32 @@ Deno.serve(withStructuredLogging("favorites-watcher", async (req) => {
       if (preco !== null) priceMap.set(p.id, { name: p.name ?? "Produto", price: preco });
     });
 
-    // Agrupa drops por usuário
-    const userDrops = new Map<string, Array<{ name: string; pct: number; productId: string; listId: string }>>();
-    let totalDrops = 0;
-
-    for (const item of items) {
-      const current = priceMap.get(item.product_id);
-      if (!current || !item.price_at_save) continue;
-      const diffPct = ((current.price - item.price_at_save) / item.price_at_save) * 100;
-      if (diffPct >= -DROP_THRESHOLD_PCT) continue; // só drops significativos
-      totalDrops++;
-      if (!userDrops.has(item.user_id)) userDrops.set(item.user_id, []);
-      userDrops.get(item.user_id)!.push({
-        name: current.name,
-        pct: Math.abs(diffPct),
-        productId: item.product_id,
-        listId: item.list_id,
-      });
+    // FE-061: favorito sem snapshot recebe aqui o preço de hoje como ponto base.
+    // Sem isso ele ficava fora do cálculo para sempre (o `continue` abaixo) e o
+    // usuário nunca era avisado de nenhuma queda. A referência passa a valer da
+    // próxima execução em diante -- este ciclo ainda não tem com o que comparar.
+    const semSnapshot = selecionarSemSnapshot(items, priceMap);
+    let semeados = 0;
+    for (const item of semSnapshot) {
+      const { error: seedErr } = await service
+        .from("favorite_items")
+        .update({ price_at_save: priceMap.get(item.product_id)!.price })
+        .eq("id", item.id)
+        .is("price_at_save", null);
+      if (seedErr) {
+        console.warn("[favorites-watcher] falha ao semear price_at_save:", seedErr.message);
+        continue;
+      }
+      item.price_at_save = priceMap.get(item.product_id)!.price;
+      semeados++;
     }
+
+    // Agrupa drops por usuário (regra pura em price-drop-core.ts, testada)
+    const { porUsuario: userDrops, totalQuedas: totalDrops } = agruparQuedasPorUsuario(
+      items,
+      priceMap,
+      DROP_THRESHOLD_PCT,
+    );
 
     // Cria 1 notificação por usuário (agregada) com dedupe diário
     let notified = 0;
@@ -148,6 +161,7 @@ Deno.serve(withStructuredLogging("favorites-watcher", async (req) => {
       JSON.stringify({
         ok: true,
         scanned: items.length,
+        seeded: semeados,
         drops: totalDrops,
         users_notified: notified,
       }),

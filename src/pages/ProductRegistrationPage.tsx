@@ -5,7 +5,7 @@
  * importacao em massa. O modo completo envia o payload integral para o banco externo.
  */
 import { useCallback, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { ProductRegistrationForm } from "@/components/product-registration/ProductRegistrationForm";
 import { BulkImportPanel } from "@/components/product-registration/BulkImportPanel";
 import { ProductFormFullscreen } from "@/components/admin/products/ProductFormFullscreen";
@@ -59,7 +59,8 @@ function toQuickFormValues(data: AdminProductFormData, images: string[]): HookPr
 export default function ProductRegistrationPage() {
   const navigate = useNavigate();
   const { createProduct, isSubmitting } = useProductRegistration();
-  const [tab, setTab] = useState("single");
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState(() => (searchParams.get("tab") === "bulk" ? "bulk" : "single"));
 
   const handleFullSubmit = useCallback(async (data: AdminProductFormData, images: string[]) => {
     if (CATALOG_READ_ONLY) {
@@ -91,8 +92,9 @@ export default function ProductRegistrationPage() {
           <AlertTitle>Catálogo somente leitura</AlertTitle>
           <AlertDescription>
             Os produtos deste catálogo são mantidos no Promo Gifts V4 e chegam aqui pela
-            sincronização. O cadastro precisa ser feito lá: as três abas abaixo não gravam neste
-            catálogo.
+            sincronização. O cadastro precisa ser feito lá: as abas Individual e Catálogo completo
+            não gravam neste catálogo. A Importação em massa grava na base local, que aparece em
+            Cadastros, aba Base local.
           </AlertDescription>
         </Alert>
       )}

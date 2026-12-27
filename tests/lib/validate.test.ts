@@ -1,27 +1,11 @@
 import { describe, it, expect } from 'vitest';
-
-// Inline copies of the validation functions for testing (edge function code not importable in vitest)
-async function safeParseBody<T = Record<string, unknown>>(req: Request): Promise<T | null> {
-  try {
-    const text = await req.text();
-    if (!text || text.trim() === '') return null;
-    return JSON.parse(text) as T;
-  } catch { return null; }
-}
-
-function validateRequired(body: Record<string, unknown> | null, fields: string[]): string | null {
-  if (!body) return 'Request body is required';
-  const missing = fields.filter(f => { const v = body[f]; return v === undefined || v === null || v === ''; });
-  return missing.length > 0 ? `Missing required fields: ${missing.join(', ')}` : null;
-}
-
-function isNonEmptyString(val: unknown): val is string {
-  return typeof val === 'string' && val.trim().length > 0;
-}
-
-function isPositiveNumber(val: unknown): val is number {
-  return typeof val === 'number' && val > 0 && Number.isFinite(val);
-}
+// Importa o código real da edge function compartilhada em vez de uma cópia inline.
+import {
+  safeParseBody,
+  validateRequired,
+  isNonEmptyString,
+  isPositiveNumber,
+} from '../../supabase/functions/_shared/validate';
 
 describe('safeParseBody', () => {
   it('parses valid JSON', async () => {

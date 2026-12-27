@@ -12,6 +12,7 @@
 
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { getCorsHeaders } from "./cors.ts";
+import { findClientIp } from "./client-ip.ts";
 
 export interface PublicEndpointBudget {
   /** Teto de requisicoes por janela, por identificador. */
@@ -33,9 +34,7 @@ function serviceClient(): SupabaseClient | null {
 
 /** Identidade para o contador: IP do chamador quando houver, senao a funcao. */
 export function callerIdentifier(req: Request, fallback: string): string {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || req.headers.get("x-real-ip")?.trim()
-    || "";
+  const ip = findClientIp(req);
   return ip ? `ip:${ip}` : `fn:${fallback}`;
 }
 

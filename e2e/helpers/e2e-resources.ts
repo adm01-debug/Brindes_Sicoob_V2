@@ -88,8 +88,10 @@ export async function createE2eQuote(
   const field = page.locator('[data-testid="quote-client-name"]').first();
   await fillResourceNameField(field, name, "quote.client_name", opts.prefix);
   if (opts.submit) {
+    // O botao primario do resumo alterna entre "Criar" (novo) e "Salvar" (edicao),
+    // e para gestor vira "Enviar p/ Aprovacao Singular" (QuoteBuilderSummaryColumn:270-271).
     const submit = page
-      .locator('[data-testid="quote-submit"], [data-testid="quote-save"]')
+      .getByRole("button", { name: /^(Criar|Salvar|Enviar p\/ Aprova\u00e7\u00e3o Singular)$/ })
       .first();
     await submit.waitFor({ state: "visible", timeout: 8_000 });
     await submit.click();

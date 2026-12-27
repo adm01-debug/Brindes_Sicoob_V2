@@ -4281,6 +4281,87 @@ export type Database = {
           },
         ]
       }
+      local_products: {
+        Row: {
+          brand: string | null
+          category_id: string | null
+          category_name: string | null
+          colors: string[]
+          cost_price: number | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          images: string[]
+          is_active: boolean
+          materials: string[]
+          min_quantity: number
+          model: string | null
+          name: string
+          price_updated_at: string
+          primary_image_url: string | null
+          sale_price: number
+          sku: string
+          stock_quantity: number
+          supplier_id: string | null
+          supplier_name: string | null
+          updated_at: string
+          weight_grams: number | null
+        }
+        Insert: {
+          brand?: string | null
+          category_id?: string | null
+          category_name?: string | null
+          colors?: string[]
+          cost_price?: number | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          materials?: string[]
+          min_quantity?: number
+          model?: string | null
+          name: string
+          price_updated_at?: string
+          primary_image_url?: string | null
+          sale_price?: number
+          sku: string
+          stock_quantity?: number
+          supplier_id?: string | null
+          supplier_name?: string | null
+          updated_at?: string
+          weight_grams?: number | null
+        }
+        Update: {
+          brand?: string | null
+          category_id?: string | null
+          category_name?: string | null
+          colors?: string[]
+          cost_price?: number | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          materials?: string[]
+          min_quantity?: number
+          model?: string | null
+          name?: string
+          price_updated_at?: string
+          primary_image_url?: string | null
+          sale_price?: number
+          sku?: string
+          stock_quantity?: number
+          supplier_id?: string | null
+          supplier_name?: string | null
+          updated_at?: string
+          weight_grams?: number | null
+        }
+        Relationships: []
+      }
       login_attempts: {
         Row: {
           created_at: string

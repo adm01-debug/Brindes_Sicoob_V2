@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageSEO } from '@/components/seo/PageSEO';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -273,7 +274,7 @@ function RunsCard({
   );
 }
 
-function PageHeader() {
+function TestSuitesPageHeader() {
   return (
     <>
       <PageSEO
@@ -282,12 +283,10 @@ function PageHeader() {
         path="/admin/qualidade/suites"
         noIndex
       />
-      <div>
-        <h1 className="font-display text-2xl font-bold text-foreground">Execuções de testes</h1>
-        <p className="text-muted-foreground">
-          Histórico das suítes não funcionais, para acompanhar regressão de latência e de erro.
-        </p>
-      </div>
+      <PageHeader
+        title="Execuções de testes"
+        description="Histórico das suítes não funcionais, para acompanhar regressão de latência e de erro."
+      />
     </>
   );
 }
@@ -306,7 +305,7 @@ export default function AdminTestSuitesPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1920px] animate-fade-in space-y-3 px-3 py-3 pb-24 sm:space-y-4 sm:px-4 sm:py-4 md:pb-6 lg:px-6 xl:px-8">
-      <PageHeader />
+      <TestSuitesPageHeader />
       <RunFilters
         testType={testType}
         period={period}
