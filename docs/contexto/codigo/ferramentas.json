@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3525)",
+   "TypeScript (3539)",
    "Markdown (1043)",
    "SQL (876)",
    "JSON (301)",
-   "JavaScript (205)",
+   "JavaScript (206)",
    "Python (88)",
    "YAML (31)",
    "CSS (7)"
@@ -1775,7 +1775,7 @@
    },
    {
     "host": "exemplo.test",
-    "arquivos": 7
+    "arquivos": 8
    },
    {
     "host": "hooks.slack.com",
@@ -1814,6 +1814,10 @@
     "arquivos": 4
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 4
+   },
+   {
     "host": "test.supabase.co",
     "arquivos": 4
    },
@@ -1831,10 +1835,6 @@
    },
    {
     "host": "imagedelivery.net",
-    "arquivos": 3
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 3
    },
    {
@@ -2051,6 +2051,10 @@
    },
    {
     "host": "example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.com.br",
     "arquivos": 1
    },
    {

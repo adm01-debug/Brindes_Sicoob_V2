@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e3e2561855a0dca96b1632025f23f24de37189d6",
+  "sha": "dfde3057e720b7f3d441f4c78964bd68136e4aa3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-27 05:02 UTC",
-  "files_total": 6208,
-  "code_files": 4639,
-  "code_lines": 674236
+  "generated_at": "2026-12-27 14:00 UTC",
+  "files_total": 6224,
+  "code_files": 4654,
+  "code_lines": 679358
  },
  "version": "1.3.2",
- "facts_hash": "ae475298cac84403",
+ "facts_hash": "723f6be03432a985",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,10 +422,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1855,
+   ".ts": 1869,
    ".tsx": 1665,
    ".sql": 876,
-   ".mjs": 190,
+   ".mjs": 191,
    ".py": 88,
    ".cjs": 10,
    ".js": 6
@@ -77984,8 +77984,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 276,
-   "lines": 45642,
+   "files": 287,
+   "lines": 49092,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78125,10 +78125,12 @@
     "comparison-price-watcher-contract.ts: DEDUPE_WINDOW_HOURS, CATEGORIA, QuedaDeProduto, incidentKeyDoDia, agregarQuedasPorUsuario, NotificacaoDeQueda",
     "connection-test-runner.ts: TriggeredBy, ErrorKind, RunOptions, TRANSIENT_ERROR_KINDS, isTransientFailure, RunResult",
     "connection-timeouts.ts: ConnectionType, DEFAULT_TIMEOUTS_MS, MIN_TIMEOUT_MS, MAX_TIMEOUT_MS, resolveTimeout",
+    "contract-envelope.ts: CONTRACT_VERSION_HEADER, CONTRACT_VERSION_QUERY, CONTRACT_VERSIONS, ContractVersion, DEFAULT_CONTRACT_VERSION, CURRENT_CONTRACT_VERSION",
     "cors.ts: getCorsHeaders, handleCorsPreflightIfNeeded, restrictiveCorsHeaders, publicCorsHeaders",
     "credential-placeholder.ts: EXTERNAL_SUPABASE_KEY_NAMES, isValidExternalSupabaseKey, hostEhPlaceholderDeTemplate, sanitizeResolvedCredential",
     "credentials.ts: CredentialSource, CredentialResolution, CacheMetricsSnapshot, getCredentialCacheMetrics, CredentialHealthEntry, CredentialsHealthSummary",
     "edge-authz-manifest.ts: AuthzCategory, AuthzEntry, EDGE_AUTHZ_MANIFEST",
+    "edge-contracts.ts: EDGE_CONTRACTS, EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS_PENDENTES, TODOS_OS_CONTRATOS, EDGE_CONTRACT_EXEMPTIONS",
     "expert-chat-contract.ts: EXPERT_CHAT_CLIENT_MESSAGE_ROLES, EXPERT_CHAT_MESSAGE_MAX_CHARS",
     "external-db-aliases.ts: isTechniqueTableAlias, isTechniqueOptionsAlias, isTechniqueVarianteAlias, isCustomizationPriceTablesAlias, sanitizeExternalWriteData, mapPriceTableFiltersToExternal",
     "external-db-cache.ts: getCached, setCache",
@@ -78146,9 +78148,7 @@
     "notification-channel-catalog.ts: CanalCatalogo, LinhaCanal, ClienteCanais, CACHE_CANAIS_MS, canalAtivoNoCatalogo, limparCacheDeCanais",
     "notification-loop-guard.ts: JANELA_LINHA_RECENTE_SEGUNDOS, CHAVE_ECO_DO_PUSH, metadataComEcoDoPush, TITULO_MAX, MENSAGEM_MAX, PayloadNotificacao",
     "notification-template.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
-    "pgrest-filter.ts: sanitizeIlikeValue",
-    "pii-redaction.ts: redactPotentialPii",
-    "portal-access-policy.ts: CrmAccessRequest, PortalMembershipProfile, canReadCrm, canWriteCrm, isQuoteDirectoryRequest, canAccessCrmRequest"
+    "pgrest-filter.ts: sanitizeIlikeValue"
    ],
    "docs": [
     "ai-usage-pricing.ts: ai-usage-pricing — tabela de preços e cálculo de custo por uso de IA. Extraído de ai-usage.ts (edge function, Deno) para um módulo puro importável pelo Vitest. Nenhuma mudança de comportamento.",
@@ -78195,11 +78195,13 @@
     "supabase/functions/_shared/connection-test-runner.ts",
     "supabase/functions/_shared/connection-timeouts.test.ts",
     "supabase/functions/_shared/connection-timeouts.ts",
+    "supabase/functions/_shared/contract-envelope.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/credential-placeholder.ts",
     "supabase/functions/_shared/credentials.test.ts",
     "supabase/functions/_shared/credentials.ts",
     "supabase/functions/_shared/edge-authz-manifest.ts",
+    "supabase/functions/_shared/edge-contracts.ts",
     "supabase/functions/_shared/expert-chat-contract.ts",
     "supabase/functions/_shared/external-db-aliases.ts",
     "supabase/functions/_shared/external-db-cache.ts",
@@ -78246,12 +78248,10 @@
     "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
     "supabase/functions/_shared/webhook-dispatcher-contract.ts",
     "supabase/functions/_shared/zod-validate.ts",
-    "supabase/functions/admin-audit-hook/index.ts",
-    "supabase/functions/ai-recommendations/index.ts",
-    "supabase/functions/ai-workflow-step/index.ts",
-    "supabase/functions/analyze-logo-colors/index.ts",
-    "supabase/functions/auth-integrity-check/index.ts",
-    "supabase/functions/bi-copilot/index.ts"
+    "supabase/functions/_shared/contracts/_base.ts",
+    "supabase/functions/_shared/contracts/comunicacao.ts",
+    "supabase/functions/_shared/contracts/leitura-propria.ts",
+    "supabase/functions/_shared/contracts/operacao.ts"
    ]
   },
   {
@@ -78376,8 +78376,8 @@
   },
   {
    "module": "tests",
-   "files": 1079,
-   "lines": 127786,
+   "files": 1083,
+   "lines": 129458,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78398,6 +78398,7 @@
     "axe-helper.ts: axe",
     "route-error-element-checker.test.ts: App, ErrorBoundaryView, App, Tmp, Tmp, App",
     "render-helpers.tsx: createTestQueryClient, renderWithProviders",
+    "_contract-cases.ts: exemploValido, payloadMinimo, payloadCompleto, CasoDeContrato, camposAchatados, casosNegativos",
     "personalization-payloads.ts: PRICE_PAYLOAD_PT_V6, PRICE_PAYLOAD_EN_FUTURE, PRICE_PAYLOAD_HYBRID, OPTIONS_PAYLOAD_PT, TECNICA_ROW_PT, TECNICA_ROW_EN",
     "react-warning-guard.ts: ReactWarningGuard, installReactWarningGuard",
     "supabase-mock.ts: MutationCall, UpdateCall, SupabaseMock, createSupabaseMock",
@@ -78407,6 +78408,7 @@
     "basic-smoke.js: options, function",
     "_contracts.ts: source, expectContract, expectInOrder, filesRecursively",
     "_mocks.ts: SupabaseFnInvokeResult, createSupabaseClientMock, EdgeFnResponseSpec, mockEdgeFunctionFetch, n8nWebhookOk, n8nWebhookFail",
+    "_modulos-edge.mjs: carregarModuloEdge, carregarCompartilhado, stubsDeContrato",
     "test_postgres_ready_wait.py: resultado, FakeDocker, TestWaitForPostgres",
     "test_start_supabase_postgres.py: resultado, FakeDocker, TestStartSupabasePostgres",
     "deterministicTime.ts: DeterministicClock, installDeterministicClock"
@@ -83213,6 +83215,9 @@
    "CONSOLE_SNAPSHOT_PATH": [
     "tests/setup-ref-warning-capture.ts"
    ],
+   "CONTRACT_BASELINE_UPDATE": [
+    "tests/contract/edge-contract-coverage.test.ts"
+   ],
    "COVERAGE_TOLERANCE_PP": [
     "scripts/check-price-freshness-coverage.mjs"
    ],
@@ -86636,14 +86641,6 @@
     "body": "{ transcript: z.string().min(1, 'transcript cannot be empty').max(1000, 'transcript too long'), }",
     "refines": [],
     "chain": []
-   },
-   {
-    "file": "supabase/functions/webhook-dispatcher/index.ts",
-    "name": "BodySchema",
-    "kind": "object",
-    "body": "{ event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker. test_config_id: z.string().uuid().optional(), }",
-    "refines": [],
-    "chain": []
    }
   ],
   "rhf": [
@@ -88225,6 +88222,16 @@
     "file": "supabase/functions/_shared/connection-timeouts.ts",
     "name": "ConnectionType",
     "values": "supabase | n8n | mcp | webhook_outbound"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "name": "ContractFieldKind",
+    "values": "string | uuid | email | url | datetime | int | number | boolean | enum | object | record | array | unknown"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "name": "CONTRACT_VERSIONS",
+    "values": "\"v1\", \"v2\""
    },
    {
     "file": "supabase/functions/_shared/credentials.ts",
@@ -93656,6 +93663,10 @@
     "msg": "history"
    },
    {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "msg": "Contrato inválido: campo "
+   },
+   {
     "file": "supabase/functions/_shared/external-read-only.ts",
     "msg": "CATALOG_READ_ONLY: acesso externo fora do contrato de consulta"
    },
@@ -93714,6 +93725,10 @@
    {
     "file": "supabase/functions/_shared/web-push.ts",
     "msg": "salt do Web Push precisa ter 16 bytes"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/uploads.ts",
+    "msg": "Arquivo obrigatório"
    },
    {
     "file": "supabase/functions/ai-recommendations/index.ts",
@@ -94364,6 +94379,10 @@
     "msg": "React warnings detectados${where}:\\n"
    },
    {
+    "file": "tests/scenarios/_modulos-edge.mjs",
+    "msg": "Dependência inesperada: ${nome}"
+   },
+   {
     "file": "tests/scenarios/aprovacao-publica-roteamento.mjs",
     "msg": "dependência inesperada: ${name}"
    },
@@ -94382,10 +94401,6 @@
    {
     "file": "tests/scenarios/notificacoes-aprovacao.mjs",
     "msg": "Dependência inesperada: ${name}"
-   },
-   {
-    "file": "tests/scenarios/notificacoes-aprovacao.mjs",
-    "msg": "Dependência inesperada: ${nome}"
    },
    {
     "file": "tests/scenarios/notificacoes-aprovacao.mjs",
@@ -97580,6 +97595,58 @@
     "text": "~2x o p99 e continua abaixo do limite do provedor."
    },
    {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "erro de validação e tradução das issues do Zod em lista de campos."
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "URL inválida não deve derrubar a negociação: segue no padrão."
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "corpo é o único jeito de o envelope dizer `required` nas duas versões de Zod"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "`invalid_type` vira `required` quando o campo não veio."
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "`invalid_value`. Quem não mandou o campo precisa ler \"required\", senão"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "* Status da falha de validação por versão: v1 mantém 400 (o que os chamadores"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "O envelope da v2 traz `request_id` no corpo; o corpo legado da v1 não pode"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "* Texto que a v1 deve devolver em `error`, quando difere da mensagem nova."
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "* Mínimo de caracteres (string), itens (array) ou valor (number/int). */"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "sentido na v2, e só para campo que a v1 declara apenas para poder recusar"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "========== Leitura e validação do corpo =========="
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "a validação por schema tem de acontecer DEPOIS da leitura própria — e é isso"
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "text": "texto (`orderId`, `purpose`, `folder`, `bucket`) e estava sem validação"
+   },
+   {
     "file": "supabase/functions/_shared/cors.ts",
     "text": "* Returns CORS headers with origin validation."
    },
@@ -97602,6 +97669,22 @@
    {
     "file": "supabase/functions/_shared/edge-authz-manifest.ts",
     "text": "\"custom\" = implementação própria legítima (validação inline de"
+   },
+   {
+    "file": "supabase/functions/_shared/edge-contracts.ts",
+    "text": "// Regra de versão:"
+   },
+   {
+    "file": "supabase/functions/_shared/edge-contracts.ts",
+    "text": "`limit`/`max_attempts` com `Number.isInteger` e cai no default quando o tipo"
+   },
+   {
+    "file": "supabase/functions/_shared/edge-contracts.ts",
+    "text": "está errado — sem teto para `limit`."
+   },
+   {
+    "file": "supabase/functions/_shared/edge-contracts.ts",
+    "text": "sem a função validar é contrato de fachada — o endpoint promete `limit` entre"
    },
    {
     "file": "supabase/functions/_shared/expert-chat-contract.ts",
@@ -97748,6 +97831,94 @@
     "text": "* Shared Zod validation utilities for edge functions."
    },
    {
+    "file": "supabase/functions/_shared/contracts/comunicacao.ts",
+    "text": "declarar `required` aqui mudaria o status para quem só manda referência"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/comunicacao.ts",
+    "text": "texto que a v1 do envelope devolve, então aqui `required` não endurece nada."
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/leitura-propria.ts",
+    "text": "`O conteúdo do orçamento não pode ser atestado.` — `quote` objeto, `items`"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/leitura-propria.ts",
+    "text": "personalizacao e de historico (handler.ts:254-259) e a regra de"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/operacao.ts",
+    "text": "recusado — cai no default. `email` NÃO é `required` aqui de propósito: quem"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/operacao.ts",
+    "text": "linha de auditoria** (index.ts:296-314); marcar `required: true` na v1"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/operacao.ts",
+    "text": "no default \"check\" pelo `??` (index.ts:32), e sem `required` pelo mesmo"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/operacao.ts",
+    "text": "honrar. Os erros de hoje são de autorização (\"forbidden\","
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/relatorios-bi.ts",
+    "text": "`question` já é obrigatória e não pode ser vazia (index.ts:67); `context` cai"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/relatorios-bi.ts",
+    "text": "(index.ts:31,41-48) e `limit`/`offset` passam por `Number(...) || default`"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/relatorios-bi.ts",
+    "text": "* v2: `limit` ganha a faixa que a função já recorta (1 a MAX_LIMIT = 500,"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/seguranca.ts",
+    "text": "`target_ref` é TEXT sem limite no banco (migration :21) e vai inteiro para a"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+    "text": "Database Webhook, e `schema`/`table` são identificadores de Postgres (limite"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+    "text": "é um evento reconhecido (index.ts:51), que é o que a validação de forma"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/sicoob-pedidos.ts",
+    "text": "recusado: ele some do `filter` e o pedido cai na regra de origem única"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/sicoob-pedidos.ts",
+    "text": "(ou `null`) que a função de hoje simplesmente o ignora e responde pela regra"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/uploads.ts",
+    "text": "nada — o limite de tamanho de cada endpoint continua sendo o do handler."
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/uploads.ts",
+    "text": "o único `required` aqui. `folder` e `bucket` ficam `unknown`: hoje qualquer"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/uploads.ts",
+    "text": "maior limite que algum chamador real já aplica (MAX_SIZE_MB = 25 em"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/uploads.ts",
+    "text": "isso aqui `required: true` não endurece nada: o que falta já é recusado, com"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/uploads.ts",
+    "text": "Sem teto em `size`: o limite por finalidade de `MAX_BYTES` responde 413"
+   },
+   {
+    "file": "supabase/functions/admin-audit-hook/index.ts",
+    "text": "Validação depois da autenticação de propósito: quem não está autenticado"
+   },
+   {
     "file": "supabase/functions/ai-recommendations/index.ts",
     "text": "Anti-scraping: bot UA check + rate limit por IP (camada externa antes do auth)"
    },
@@ -97766,6 +97937,10 @@
    {
     "file": "supabase/functions/bi-copilot/index.ts",
     "text": "Rate limit: 20 req/min por usuário"
+   },
+   {
+    "file": "supabase/functions/bi-copilot/index.ts",
+    "text": "Contrato depois do auth e do rate limit: validar antes diria a forma do"
    },
    {
     "file": "supabase/functions/bi-copilot/index.ts",
@@ -97893,6 +98068,10 @@
    },
    {
     "file": "supabase/functions/e2e-cleanup/index.ts",
+    "text": "Contrato depois do rate limit e do token compartilhado (camada 1): quem nao"
+   },
+   {
+    "file": "supabase/functions/e2e-cleanup/index.ts",
     "text": "\"explicit\" exige sellerId no body — porém o sellerId DEVE bater com o"
    },
    {
@@ -98008,6 +98187,10 @@
     "text": "O limite acompanha o `max` do schema para não cortar texto que antes"
    },
    {
+    "file": "supabase/functions/get-app-logs/index.ts",
+    "text": "Contrato depois do authorize: 422 de validação para quem não tem papel"
+   },
+   {
     "file": "supabase/functions/get-visitor-info/index.ts",
     "text": "PLC-38: cada chamada gasta uma consulta paga ao ip-api.com. Sem limite, a"
    },
@@ -98112,12 +98295,24 @@
     "text": "Ausência, erro de permissão e RLS desligado impedem resultado positivo."
    },
    {
+    "file": "supabase/functions/monthly-health-report/index.ts",
+    "text": "manda apenas {\"trigger\":\"cron\"}; corpo ausente segue valendo \"manual\"."
+   },
+   {
     "file": "supabase/functions/ownership-audit/index.ts",
     "text": "(`audit_ownership_orphans`) verifica permissão internamente quando"
    },
    {
+    "file": "supabase/functions/ownership-audit/index.ts",
+    "text": "Contrato depois do rate limit e da autorizacao mista (cron ou dev): quem"
+   },
+   {
     "file": "supabase/functions/ownership-repair/index.ts",
     "text": "pelo último relatório de `ownership-audit`. Apenas admins/devs."
+   },
+   {
+    "file": "supabase/functions/ownership-repair/index.ts",
+    "text": "antes de 400, para nao revelar a forma do corpo a quem nao pode reparar."
    },
    {
     "file": "supabase/functions/process-queue/index.ts",
@@ -98150,6 +98345,10 @@
    {
     "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
     "text": "* Mesmo limite do error-monitor (QA-62): o aviso de erro nao e duplicado aqui. */"
+   },
+   {
+    "file": "supabase/functions/quote-approval/index.ts",
+    "text": "resposta de validação por requisição, sem passar pelo rate limit."
    },
    {
     "file": "supabase/functions/rate-limit-check/contract.ts",
@@ -98208,6 +98407,10 @@
     "text": "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    },
    {
+    "file": "supabase/functions/secure-upload/index.ts",
+    "text": "Validação depois da autenticação de propósito: quem não está autenticado"
+   },
+   {
     "file": "supabase/functions/semantic-search/index.ts",
     "text": "Anti-scraping (UA blacklist + IP rate limit + bot logging)"
    },
@@ -98241,11 +98444,31 @@
    },
    {
     "file": "supabase/functions/send-transactional-email/index.ts",
+    "text": "Contrato depois do authorize() de propósito: responder 422 de validação a"
+   },
+   {
+    "file": "supabase/functions/send-transactional-email/index.ts",
     "text": "A cota acompanha a transicao que o servidor acabou de ler, nao apenas o"
    },
    {
     "file": "supabase/functions/send-transactional-email/resolve.ts",
     "text": "* O cliente envia apenas `event_type` + a referência (`quote_id`, `order_id` ou"
+   },
+   {
+    "file": "supabase/functions/sicoob-approval-notifications/index.ts",
+    "text": "Validação depois do teto por IP e da credencial do worker: quem não"
+   },
+   {
+    "file": "supabase/functions/sicoob-approval-reconciliation/index.ts",
+    "text": "Validação depois do `authorize`: quem não é supervisor recebe 401/403 e não"
+   },
+   {
+    "file": "supabase/functions/sicoob-artwork-register/index.ts",
+    "text": "Validação depois da autenticação de propósito: quem não está autenticado"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/index.ts",
+    "text": "Validação depois da autenticação de propósito: sessão inválida recebe 401"
    },
    {
     "file": "supabase/functions/sicoob-kit-quote/index.ts",
@@ -98282,6 +98505,10 @@
    {
     "file": "supabase/functions/sicoob-reorder/catalog.ts",
     "text": "em revisão no pedido original não pode ser apresentada como aprovada no novo"
+   },
+   {
+    "file": "supabase/functions/sicoob-reorder/index.ts",
+    "text": "Validação depois da autenticação de propósito: quem não está autenticado"
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
@@ -98334,6 +98561,18 @@
    {
     "file": "supabase/functions/webhook-dispatcher/index.ts",
     "text": "/admin/conexoes grava) antes do ambiente da edge. A regra de \"pode entregar?\""
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/index.ts",
+    "text": "`validateWebhookDispatchModes`: é regra entre campos, não de forma."
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/index.ts",
+    "text": "Regra entre campos usa o mesmo envelope da falha de forma: o chamador"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/index.ts",
+    "text": "não precisa tratar dois formatos de erro de validação."
    },
    {
     "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
@@ -98438,6 +98677,18 @@
    {
     "file": "tests/admin/__strict-ref-gate-smoke.skip.ts",
     "text": "Em modo padrão (sem STRICT_REF_WARNINGS=1) o setup global apenas grava"
+   },
+   {
+    "file": "tests/contract/_contract-cases.ts",
+    "text": "* Payload mínimo que passa: só os campos obrigatórios. */"
+   },
+   {
+    "file": "tests/contract/_contract-cases.ts",
+    "text": "* Campo que o envelope deve apontar. */"
+   },
+   {
+    "file": "tests/contract/_contract-cases.ts",
+    "text": "- campo obrigatório ausente  -> `required`"
    },
    {
     "file": "tests/helpers/react-warning-guard.ts",
@@ -113373,6 +113624,26 @@
     "value": "30000"
    },
    {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "name": "CONTRACT_VERSION_HEADER",
+    "value": "\"x-contract-version\""
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "name": "DEFAULT_CONTRACT_VERSION",
+    "value": "\"v1\""
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "name": "CURRENT_CONTRACT_VERSION",
+    "value": "\"v2\""
+   },
+   {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "name": "CONTRACT_BODY_FIELD",
+    "value": "\"_body\""
+   },
+   {
     "file": "supabase/functions/_shared/credentials.ts",
     "name": "TTL_MS",
     "value": "60"
@@ -113951,6 +114222,11 @@
     "file": "supabase/functions/webhook-inbound/router.ts",
     "name": "MAX_EVENT_TYPE_LENGTH",
     "value": "100"
+   },
+   {
+    "file": "tests/contract/_contract-cases.ts",
+    "name": "UUID_EXEMPLO",
+    "value": "\"11111111-2222-4333-8444-555555555555\""
    },
    {
     "file": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
@@ -124387,6 +124663,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/external-db-telemetry.ts",
     "field": "status",
     "value": "ok",
@@ -124462,6 +124744,12 @@
     "file": "supabase/functions/_shared/mfa.ts",
     "field": "status",
     "value": "verified",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+    "field": "type",
+    "value": "INSERT",
     "kind": "compara"
    },
    {
@@ -131193,6 +131481,12 @@
     "body": "const now = Date.now(); if (this.state === \"OPEN\") { if (now - this.openedAt >= this.cfg.openDurationMs) { this.state = \"HALF_OPEN\"; return true; } return false; } return true;"
    },
    {
+    "file": "supabase/functions/_shared/contract-envelope.ts",
+    "name": "valorNoCaminho",
+    "params": "input: unknown, path: ReadonlyArray<string | number> | undefined,",
+    "body": "encontrado: boolean; valor: unknown"
+   },
+   {
     "file": "supabase/functions/_shared/credentials.ts",
     "name": "invalidateCredentialCache",
     "params": "name?: string",
@@ -131455,6 +131749,18 @@
     "name": "validateResult",
     "params": "result: VoiceCommandResult",
     "body": "if (!result.action || !result.response) { return { action: 'answer', response: result.response || 'Desculpe, ocorreu um erro.', data: result.data || {}, }; } return result;"
+   },
+   {
+    "file": "tests/contract/_contract-cases.ts",
+    "name": "exemploValido",
+    "params": "field: ContractFieldSpec",
+    "body": "switch (field.kind) { case \"uuid\": return UUID_EXEMPLO; case \"email\": return \"contato@exemplo.com.br\"; case \"url\": return \"https://exemplo.com.br/hook\"; case \"datetime\": return \"2026-12-25T12:00:00.000Z\"; case \"string\": return \"x\".repeat(Math.max(field.min ?? 1, 1)); case \"int\": return Math.max(field.min ?? 1, 1); case \"number\": return Math.max(field.min ?? 1, 1); case \"boolean\": return true; case \"enum\": return (field.values ?? [\"valor\"])[0]; case \"object\": return Object.fromEntries( (field.fie …"
+   },
+   {
+    "file": "tests/contract/_contract-cases.ts",
+    "name": "valorDeTipoErrado",
+    "params": "field: ContractFieldSpec",
+    "body": "switch (field.kind) { case \"int\": case \"number\": return \"não é número\"; case \"boolean\": return \"não é booleano\"; case \"object\": return \"não é objeto\"; case \"array\": return \"não é lista\"; case \"unknown\": // `unknown` aceita qualquer coisa: não existe tipo errado. return undefined; default: // string, uuid, email, url, datetime e enum: número nunca é aceito. return 42; }"
    },
    {
     "file": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
@@ -147713,6 +148019,310 @@
    {
     "file": "tests/contexts/ProductsContext.test.tsx",
     "name": "resposta vazia (falha total) não dispara nova consulta"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "catraca de validação de entrada das edge functions"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "a linha de base existe e explica por que existe"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "nenhuma função nova lê o corpo sem validar por schema"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "a dívida não cresce: a linha de base é exatamente o que ainda falta"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "todo endpoint com contrato declarado de fato valida por schema"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "endpoint isento existe e continua sem validar o corpo por schema"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "contrato pendente está declarado como pendente, não como aplicado"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "os webhooks do projeto têm contrato declarado ou isenção justificada"
+   },
+   {
+    "file": "tests/contract/edge-contract-coverage.test.ts",
+    "name": "toda dívida restante tem motivo declarado: ou contrato pendente, ou isenção"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "negociação de versão do contrato"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "sem cabeçalho fica na v1: é a resposta que trigger, cron e n8n já tratam"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita a versão %s no cabeçalho"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita a versão na query, para chamador sem controle de cabeçalho"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "versão desconhecida não cai em silêncio no padrão"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa a versão desconhecida em 400, sem validar com o contrato errado"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "envelope único de erro"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "a v2 responde 422 com código, mensagem e lista de campos"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "a v1 mantém 400 e o corpo legado "
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "agrupa mensagens do mesmo campo no corpo legado"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "não inventa "
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "JSON malformado segue 400 nas duas versões: a requisição é que está errada"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "corpo vazio é recusado, salvo onde o endpoint aceita (cron sem corpo)"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "tradução das issues do Zod em campos"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "monta o caminho do campo com objeto aninhado e índice de lista"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "Zod 3: %o vira %s"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "Zod 4: %o vira %s"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita "
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "com o corpo em mãos, separa campo ausente de campo com tipo errado"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "abre uma entrada por chave desconhecida"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "nunca devolve campo sem mensagem"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "contrato do endpoint %s"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "declara v1 e v2, e só a v2 recusa chave desconhecida"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita o payload mínimo na %s"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita o payload completo na %s"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "v1 descarta chave desconhecida e v2 a recusa com unknown_field"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "gera caso negativo para todo campo da especificação"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "corpo que não é objeto é recusado apontando o corpo inteiro"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "especificação do webhook-dispatcher continua a mesma que a função aplica"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita o corpo que o trigger envia: só event e payload"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa event vazio, como o BodySchema original já recusava"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "mantém o intervalo de retry_after_attempt em 0..4"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita payload nulo, como z.unknown().optional() aceitava"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "retrocompatibilidade da v1: a mensagem de erro também"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "%s responde "
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "a v2 do mesmo endpoint não usa a mensagem legada"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "a v1 do admin-audit-hook não endurece o que o banco já aceitava"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "a v2 do admin-audit-hook aplica teto e exige metadata objeto"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "montagem do schema a partir da especificação"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa enum sem valores na montagem, não a cada requisição"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "lista sem item declarado aceita valor escalar em vez de apagar o conteúdo"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "v2 recusa chave desconhecida também dentro de objeto e de item de lista"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "v1 continua descartando chave desconhecida dentro de objeto"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "o gerador cobre sub-campo de objeto e campo de item de lista"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "isenções declaradas"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "toda isenção diz o motivo e cita a evidência"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "validarContraContrato: valida corpo já desserializado"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aprova o que a spec aceita e devolve os dados tipados"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa com o mesmo envelope de campo do parseContractBody"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "honra a mensagem legada quando a versão é a v1"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "parseContractText: valida corpo lido pela própria função"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "aceita o texto que a função já tinha em mãos, sem tocar no stream"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa JSON quebrado com o texto legado na v1 e 400"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa JSON quebrado com o envelope corrente na v2"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "texto vazio é recusado por padrão e aceito com allowEmptyBody"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "falha de validação vira 422 na v2 e 400 legado na v1, pelo mesmo texto"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa versão inexistente antes de olhar o texto"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "parseContractFormData: valida os campos de um multipart"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "descreve cada arquivo por nome, tamanho e tipo, sem ler os bytes"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa campo de texto inválido com o campo nomeado no envelope"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "recusa arquivo acima do teto pelo sub-campo size"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "na v1 o mesmo formulário frouxo continua passando"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "corpo que não é formulário vira recusa, com o texto legado na v1"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "rastro da requisição sobrevive às duas versões"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "a v1 mantém o corpo legado e ganha o id no cabeçalho"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "a v2 traz o id no corpo e no cabeçalho"
+   },
+   {
+    "file": "tests/contract/edge-contract-envelope.test.ts",
+    "name": "sem id não inventa cabeçalho"
    },
    {
     "file": "tests/contract/sicoob-sync.test.ts",
@@ -172703,6 +173313,10 @@
     "call": "slack.com"
    },
    {
+    "file": "supabase/functions/_shared/contracts/comunicacao.ts",
+    "call": "invoke("
+   },
+   {
     "file": "supabase/functions/connections-health-check/index.ts",
     "call": "notifyAdmins"
    },
@@ -195443,6 +196057,7 @@
      "string": [
       "compara:src/lib/error-reporter.ts",
       "compara:src/lib/telemetry/bridgeCallMetrics.ts",
+      "compara:supabase/functions/_shared/contract-envelope.ts",
       "escreve:supabase/functions/comparison-ai-advisor/index.ts",
       "escreve:supabase/functions/generate-product-seo/index.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
@@ -195519,6 +196134,11 @@
      "webhook_outbound": [
       "compara:supabase/functions/_shared/connection-test-runner.ts"
      ],
+     "INSERT": [
+      "compara:supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+      "compara:supabase/functions/sicoob-approval-notifications/index.ts",
+      "escreve:tests/scenarios/notificacoes-aprovacao.mjs"
+     ],
      "json_object": [
       "escreve:supabase/functions/ai-recommendations/index.ts"
      ],
@@ -195586,10 +196206,6 @@
      "TELEMETRY_OFFLINE": [
       "compara:supabase/functions/qa-block-monitor/verificacoes.ts",
       "escreve:supabase/functions/qa-block-monitor/verificacoes.ts"
-     ],
-     "INSERT": [
-      "compara:supabase/functions/sicoob-approval-notifications/index.ts",
-      "escreve:tests/scenarios/notificacoes-aprovacao.mjs"
      ],
      "tag": [
       "escreve:tests/a11y/axe-helper.ts"
@@ -214830,16 +215446,6 @@
   "issues": [
    {
     "kind": "status",
-    "msg": "valor `number` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/admin/ImageUploadButton.tsx",
-     "compara:src/components/admin/connections/SecretsManagerHealthPanel.tsx",
-     "compara:src/components/admin/connections/TestAllConnectionsButton.tsx",
-     "compara:src/components/admin/telemetry/BridgeCallDetailDrawer.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `step_up_error` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/admin/connections/IssueMcpKeyForm.tsx",
@@ -215031,16 +215637,6 @@
     "msg": "valor `disconnected` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useVoiceAgent.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/lib/cloud-status.ts",
-     "compara:src/lib/quote-status-config.ts",
-     "compara:supabase/functions/process-batch-export/index.ts",
-     "compara:supabase/functions/send-transactional-email/index.ts"
     ]
    },
    {
@@ -215367,20 +215963,6 @@
     "where": [
      "compara:supabase/functions/step-up-verify/index.ts",
      "escreve:src/hooks/useStepUpAuth.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `string` para `old_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/orders/OrderAuditTimeline.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `string` para `new_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/orders/OrderAuditTimeline.tsx"
     ]
    },
    {
@@ -277436,6 +278018,111 @@
    ],
    "doc": "SSOT for per-connection-type timeouts. Shared between `connection-tester` (manual) and `connections-auto-test` (cron). Keeps defaults realistic per destination latency profile and clamps user-provided overrides."
   },
+  "supabase/functions/_shared/contract-envelope.ts": {
+   "path": "supabase/functions/_shared/contract-envelope.ts",
+   "lines": 904,
+   "exports": [
+    "const CONTRACT_VERSION_HEADER",
+    "const CONTRACT_VERSION_QUERY",
+    "const CONTRACT_VERSIONS",
+    "type ContractVersion",
+    "const DEFAULT_CONTRACT_VERSION",
+    "const CURRENT_CONTRACT_VERSION",
+    "const DEPRECATED_CONTRACT_VERSIONS",
+    "function isContractVersion",
+    "function resolveContractVersion",
+    "const CONTRACT_ERROR_CODES",
+    "type ContractErrorCode",
+    "const CONTRACT_FIELD_CODES",
+    "type ContractFieldCode",
+    "interface ContractFieldError",
+    "interface ContractErrorEnvelope",
+    "interface LegacyErrorBody",
+    "const CONTRACT_BODY_FIELD",
+    "interface ZodLikeIssue",
+    "function contractFieldPath",
+    "interface CorpoRecebido",
+    "function contractFieldCode",
+    "function toContractFields",
+    "function contractErrorEnvelope",
+    "function legacyErrorBody",
+    "function contractErrorStatus",
+    "function contractResponseHeaders",
+    "function contractErrorResponse",
+    "type ContractFieldKind",
+    "interface ContractFieldSpec",
+    "interface ContractSpec",
+    "function buildContractSchema",
+    "type ContractParseResult",
+    "function parseContractBody",
+    "function validarContraContrato",
+    "function parseContractText",
+    "interface ContractFileInfo",
+    "interface ContractFormDataResult",
+    "function parseContractFormData"
+   ],
+   "errors": [
+    "Contrato inválido: campo "
+   ],
+   "enums": [
+    {
+     "name": "ContractFieldKind",
+     "values": "string | uuid | email | url | datetime | int | number | boolean | enum | object | record | array | unknown"
+    },
+    {
+     "name": "CONTRACT_VERSIONS",
+     "values": "\"v1\", \"v2\""
+    }
+   ],
+   "params": [
+    {
+     "name": "CONTRACT_VERSION_HEADER",
+     "value": "\"x-contract-version\""
+    },
+    {
+     "name": "DEFAULT_CONTRACT_VERSION",
+     "value": "\"v1\""
+    },
+    {
+     "name": "CURRENT_CONTRACT_VERSION",
+     "value": "\"v2\""
+    },
+    {
+     "name": "CONTRACT_BODY_FIELD",
+     "value": "\"_body\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "erro de validação e tradução das issues do Zod em lista de campos.",
+    "URL inválida não deve derrubar a negociação: segue no padrão.",
+    "corpo é o único jeito de o envelope dizer `required` nas duas versões de Zod",
+    "`invalid_type` vira `required` quando o campo não veio.",
+    "`invalid_value`. Quem não mandou o campo precisa ler \"required\", senão",
+    "* Status da falha de validação por versão: v1 mantém 400 (o que os chamadores",
+    "O envelope da v2 traz `request_id` no corpo; o corpo legado da v1 não pode",
+    "* Texto que a v1 deve devolver em `error`, quando difere da mensagem nova.",
+    "* Mínimo de caracteres (string), itens (array) ou valor (number/int). */",
+    "sentido na v2, e só para campo que a v1 declara apenas para poder recusar",
+    "========== Leitura e validação do corpo ==========",
+    "a validação por schema tem de acontecer DEPOIS da leitura própria — e é isso",
+    "texto (`orderId`, `purpose`, `folder`, `bucket`) e estava sem validação"
+   ],
+   "doc": "Contrato de entrada das edge functions: versão negociada, envelope único de erro de validação e tradução das issues do Zod em lista de campos. Este módulo NÃO importa nada de propósito (nem Zod, nem std do Deno): é o mesmo padrão de `expert-chat-contract.ts`, e é o que permite a suíte do Vitest (Nod …",
+   "calc_fns": [
+    {
+     "name": "valorNoCaminho",
+     "params": "input: unknown, path: ReadonlyArray<string | number> | undefined,",
+     "body": "encontrado: boolean; valor: unknown"
+    }
+   ]
+  },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
    "lines": 99,
@@ -277582,6 +278269,24 @@
     "\"custom\" = implementação própria legítima (validação inline de"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/edge-contracts.ts": {
+   "path": "supabase/functions/_shared/edge-contracts.ts",
+   "lines": 309,
+   "exports": [
+    "const EDGE_CONTRACTS",
+    "const EDGE_CONTRACT_LEGACY_MESSAGES",
+    "const EDGE_CONTRACTS_PENDENTES",
+    "const TODOS_OS_CONTRATOS",
+    "const EDGE_CONTRACT_EXEMPTIONS"
+   ],
+   "rule_comments": [
+    "// Regra de versão:",
+    "`limit`/`max_attempts` com `Number.isInteger` e cai no default quando o tipo",
+    "está errado — sem teto para `limit`.",
+    "sem a função validar é contrato de fachada — o endpoint promete `limit` entre"
+   ],
+   "doc": "Registro dos contratos de entrada das edge functions, por endpoint e versão. Fonte única: a edge monta o schema Zod daqui (`buildContractSchema`) e a suíte de contrato gera os casos (válido, campo ausente, tipo errado, valor vazio) da mesma especificação. Contrato só muda aqui. Regra de versão: v1 = …"
   },
   "supabase/functions/_shared/expert-chat-contract.ts": {
    "path": "supabase/functions/_shared/expert-chat-contract.ts",
@@ -278829,9 +279534,142 @@
    ],
    "doc": "Shared Zod validation utilities for edge functions. Provides type-safe request body parsing with clear error messages."
   },
+  "supabase/functions/_shared/contracts/_base.ts": {
+   "path": "supabase/functions/_shared/contracts/_base.ts",
+   "lines": 48,
+   "exports": [
+    "interface LegacyMessages",
+    "function versionar",
+    "function mesmaForma",
+    "function legadaUnica"
+   ],
+   "doc": "Base dos contratos por grupo. Fica separado de `edge-contracts.ts` para que cada arquivo de grupo importe o ajudante sem criar ciclo com o agregador. Sem import de runtime: estes arquivos são lidos pelas edges (Deno, Zod 3) e pela suíte de contrato da raiz (Node, Zod 4)."
+  },
+  "supabase/functions/_shared/contracts/comunicacao.ts": {
+   "path": "supabase/functions/_shared/contracts/comunicacao.ts",
+   "lines": 247,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "rule_comments": [
+    "declarar `required` aqui mudaria o status para quem só manda referência",
+    "texto que a v1 do envelope devolve, então aqui `required` não endurece nada."
+   ],
+   "doc": "Contratos de entrada do grupo \"comunicacao\". Preenchido por lote.",
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "supabase/functions/_shared/contracts/leitura-propria.ts": {
+   "path": "supabase/functions/_shared/contracts/leitura-propria.ts",
+   "lines": 158,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "rule_comments": [
+    "`O conteúdo do orçamento não pode ser atestado.` — `quote` objeto, `items`",
+    "personalizacao e de historico (handler.ts:254-259) e a regra de"
+   ],
+   "doc": "Contratos de entrada do grupo \"leitura-propria\": endpoints que leem o corpo por conta propria (teto de tamanho, assinatura sobre os bytes originais) e por isso validam com `parseContractText`, nao com `parseContractBody`. `webhook-inbound` NAO esta aqui de proposito: segue isento. Ele nao le campo n …"
+  },
+  "supabase/functions/_shared/contracts/operacao.ts": {
+   "path": "supabase/functions/_shared/contracts/operacao.ts",
+   "lines": 221,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "rule_comments": [
+    "recusado — cai no default. `email` NÃO é `required` aqui de propósito: quem",
+    "linha de auditoria** (index.ts:296-314); marcar `required: true` na v1",
+    "no default \"check\" pelo `??` (index.ts:32), e sem `required` pelo mesmo",
+    "honrar. Os erros de hoje são de autorização (\"forbidden\","
+   ],
+   "doc": "Contratos de entrada do grupo \"operacao\". Preenchido por lote."
+  },
+  "supabase/functions/_shared/contracts/relatorios-bi.ts": {
+   "path": "supabase/functions/_shared/contracts/relatorios-bi.ts",
+   "lines": 186,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "rule_comments": [
+    "`question` já é obrigatória e não pode ser vazia (index.ts:67); `context` cai",
+    "(index.ts:31,41-48) e `limit`/`offset` passam por `Number(...) || default`",
+    "* v2: `limit` ganha a faixa que a função já recorta (1 a MAX_LIMIT = 500,"
+   ],
+   "doc": "Contratos de entrada do grupo \"relatorios-bi\". Preenchido por lote."
+  },
+  "supabase/functions/_shared/contracts/seguranca.ts": {
+   "path": "supabase/functions/_shared/contracts/seguranca.ts",
+   "lines": 299,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "rule_comments": [
+    "`target_ref` é TEXT sem limite no banco (migration :21) e vai inteiro para a"
+   ],
+   "doc": "Contratos de entrada do grupo \"seguranca\". Preenchido por lote."
+  },
+  "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts": {
+   "path": "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+   "lines": 130,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "INSERT",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Database Webhook, e `schema`/`table` são identificadores de Postgres (limite",
+    "é um evento reconhecido (index.ts:51), que é o que a validação de forma"
+   ],
+   "doc": "Contratos de entrada do grupo \"sicoob-aprovacoes\". Preenchido por lote."
+  },
+  "supabase/functions/_shared/contracts/sicoob-pedidos.ts": {
+   "path": "supabase/functions/_shared/contracts/sicoob-pedidos.ts",
+   "lines": 94,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "rule_comments": [
+    "recusado: ele some do `filter` e o pedido cai na regra de origem única",
+    "(ou `null`) que a função de hoje simplesmente o ignora e responde pela regra"
+   ],
+   "doc": "Contratos de entrada do grupo \"sicoob-pedidos\". Preenchido por lote."
+  },
+  "supabase/functions/_shared/contracts/uploads.ts": {
+   "path": "supabase/functions/_shared/contracts/uploads.ts",
+   "lines": 174,
+   "exports": [
+    "const CONTRATOS",
+    "const LEGADAS"
+   ],
+   "errors": [
+    "Arquivo obrigatório"
+   ],
+   "rule_comments": [
+    "nada — o limite de tamanho de cada endpoint continua sendo o do handler.",
+    "o único `required` aqui. `folder` e `bucket` ficam `unknown`: hoje qualquer",
+    "maior limite que algum chamador real já aplica (MAX_SIZE_MB = 25 em",
+    "isso aqui `required: true` não endurece nada: o que falta já é recusado, com",
+    "Sem teto em `size`: o limite por finalidade de `MAX_BYTES` responde 413"
+   ],
+   "doc": "Contratos de entrada do grupo \"uploads\": os dois endpoints cujo corpo é `multipart/form-data`. O arquivo em si não passa por schema — os bytes vão direto para o SHA-256 e para o Storage — mas cada entrada `File` é descrita como `{ filename, size, type }` (`ContractFileInfo`), então teto de tamanho e …"
+  },
   "supabase/functions/admin-audit-hook/index.ts": {
    "path": "supabase/functions/admin-audit-hook/index.ts",
-   "lines": 110,
+   "lines": 139,
    "tables": [
     {
      "table": "admin_audit_log",
@@ -278850,6 +279688,9 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "Validação depois da autenticação de propósito: quem não está autenticado"
    ],
    "pagination": [
     "1"
@@ -279016,7 +279857,7 @@
   },
   "supabase/functions/auth-integrity-check/index.ts": {
    "path": "supabase/functions/auth-integrity-check/index.ts",
-   "lines": 77,
+   "lines": 96,
    "rpc": [
     "get_test_auth_integrity"
    ],
@@ -279031,7 +279872,7 @@
   },
   "supabase/functions/bi-copilot/index.ts": {
    "path": "supabase/functions/bi-copilot/index.ts",
-   "lines": 199,
+   "lines": 206,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -279086,6 +279927,7 @@
    ],
    "rule_comments": [
     "Rate limit: 20 req/min por usuário",
+    "Contrato depois do auth e do rate limit: validar antes diria a forma do",
     "`body.context` era o unico campo do corpo sem validacao nenhuma (compare"
    ],
    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
@@ -279107,7 +279949,7 @@
   },
   "supabase/functions/bi-share-dossier/index.ts": {
    "path": "supabase/functions/bi-share-dossier/index.ts",
-   "lines": 234,
+   "lines": 250,
    "rpc": [
     "get_client_seasonality_para_lembrete"
    ],
@@ -279132,7 +279974,7 @@
   },
   "supabase/functions/block-ip-temporarily/index.ts": {
    "path": "supabase/functions/block-ip-temporarily/index.ts",
-   "lines": 132,
+   "lines": 157,
    "tables": [
     {
      "table": "user_roles",
@@ -281033,7 +281875,7 @@
   },
   "supabase/functions/e2e-cleanup/index.ts": {
    "path": "supabase/functions/e2e-cleanup/index.ts",
-   "lines": 674,
+   "lines": 688,
    "tables": [
     {
      "table": "e2e_cleanup_audit",
@@ -281156,6 +281998,7 @@
     "service-role client (precisamos cedo para rate limit + audit)",
     "--- rate limit por IP (antes de tudo, exceto CORS) ---------------------",
     "Falha do rate-limit não bloqueia a requisição, mas é registrada.",
+    "Contrato depois do rate limit e do token compartilhado (camada 1): quem nao",
     "\"explicit\" exige sellerId no body — porém o sellerId DEVE bater com o",
     "dados criados manualmente fora do escopo dos testes — apenas tabelas",
     "escopadas apenas por user_id/seller_id (são internas/órfãs por",
@@ -282182,7 +283025,7 @@
   },
   "supabase/functions/force-global-logout/index.ts": {
    "path": "supabase/functions/force-global-logout/index.ts",
-   "lines": 206,
+   "lines": 232,
    "tables": [
     {
      "table": "profiles",
@@ -282695,7 +283538,7 @@
   },
   "supabase/functions/get-app-logs/index.ts": {
    "path": "supabase/functions/get-app-logs/index.ts",
-   "lines": 73,
+   "lines": 88,
    "tables": [
     {
      "table": "query_telemetry",
@@ -282712,6 +283555,9 @@
      "name": "MAX_LIMIT",
      "value": "500"
     }
+   ],
+   "rule_comments": [
+    "Contrato depois do authorize: 422 de validação para quem não tem papel"
    ]
   },
   "supabase/functions/get-visitor-info/index.ts": {
@@ -282812,7 +283658,7 @@
   },
   "supabase/functions/github-fix-config/index.ts": {
    "path": "supabase/functions/github-fix-config/index.ts",
-   "lines": 108,
+   "lines": 136,
    "tables": [
     {
      "table": "admin_audit_log",
@@ -283027,7 +283873,7 @@
   },
   "supabase/functions/kit-ai-builder/index.ts": {
    "path": "supabase/functions/kit-ai-builder/index.ts",
-   "lines": 173,
+   "lines": 190,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -284593,7 +285439,7 @@
   },
   "supabase/functions/monthly-health-report/index.ts": {
    "path": "supabase/functions/monthly-health-report/index.ts",
-   "lines": 181,
+   "lines": 194,
    "tables": [
     {
      "table": "user_roles",
@@ -284625,6 +285471,9 @@
      "value": "admin",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "manda apenas {\"trigger\":\"cron\"}; corpo ausente segue valendo \"manual\"."
    ],
    "uses_service_role": true
   },
@@ -284734,7 +285583,7 @@
   },
   "supabase/functions/ownership-audit/index.ts": {
    "path": "supabase/functions/ownership-audit/index.ts",
-   "lines": 137,
+   "lines": 159,
    "tables": [
     {
      "table": "ownership_audit_reports",
@@ -284754,13 +285603,14 @@
     "SUPABASE_URL"
    ],
    "rule_comments": [
-    "(`audit_ownership_orphans`) verifica permissão internamente quando"
+    "(`audit_ownership_orphans`) verifica permissão internamente quando",
+    "Contrato depois do rate limit e da autorizacao mista (cron ou dev): quem"
    ],
    "uses_service_role": true
   },
   "supabase/functions/ownership-repair/index.ts": {
    "path": "supabase/functions/ownership-repair/index.ts",
-   "lines": 115,
+   "lines": 137,
    "tables": [
     {
      "table": "user_roles",
@@ -284793,7 +285643,8 @@
     }
    ],
    "rule_comments": [
-    "pelo último relatório de `ownership-audit`. Apenas admins/devs."
+    "pelo último relatório de `ownership-audit`. Apenas admins/devs.",
+    "antes de 400, para nao revelar a forma do corpo a quem nao pode reparar."
    ]
   },
   "supabase/functions/pre-login-ip-check/index.ts": {
@@ -285029,7 +285880,7 @@
   },
   "supabase/functions/process-scheduled-reports/index.ts": {
    "path": "supabase/functions/process-scheduled-reports/index.ts",
-   "lines": 274,
+   "lines": 290,
    "tables": [
     {
      "table": "user_roles",
@@ -285363,7 +286214,7 @@
   },
   "supabase/functions/quote-approval/index.ts": {
    "path": "supabase/functions/quote-approval/index.ts",
-   "lines": 94,
+   "lines": 125,
    "rpc": [
     "check_rate_limit",
     "get_public_quote_approval",
@@ -285372,6 +286223,9 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "resposta de validação por requisição, sem passar pelo rate limit."
    ],
    "uses_service_role": true
   },
@@ -285480,7 +286334,7 @@
   },
   "supabase/functions/quote-price-attestation/handler.ts": {
    "path": "supabase/functions/quote-price-attestation/handler.ts",
-   "lines": 406,
+   "lines": 420,
    "exports": [
     "function handleQuotePriceAttestation"
    ],
@@ -286119,7 +286973,7 @@
   },
   "supabase/functions/secure-upload/index.ts": {
    "path": "supabase/functions/secure-upload/index.ts",
-   "lines": 211,
+   "lines": 241,
    "tables": [
     {
      "table": "file_scan_logs",
@@ -286144,6 +286998,9 @@
    "errors": [
     "Arquivo obrigatório",
     "Falha na API de segurança (Status: ${vtRes.status})"
+   ],
+   "rule_comments": [
+    "Validação depois da autenticação de propósito: quem não está autenticado"
    ],
    "temporal": [
     "const timeoutId = setTimeout(() => controller.abort(), 10000);"
@@ -286330,7 +287187,7 @@
   },
   "supabase/functions/send-newsletter/index.ts": {
    "path": "supabase/functions/send-newsletter/index.ts",
-   "lines": 126,
+   "lines": 153,
    "tables": [
     {
      "table": "newsletter_subscribers",
@@ -286828,7 +287685,7 @@
   },
   "supabase/functions/send-transactional-email/index.ts": {
    "path": "supabase/functions/send-transactional-email/index.ts",
-   "lines": 197,
+   "lines": 230,
    "tables": [
     {
      "table": "quote_approval_tokens",
@@ -286902,6 +287759,7 @@
     "supervisor"
    ],
    "rule_comments": [
+    "Contrato depois do authorize() de propósito: responder 422 de validação a",
     "A cota acompanha a transicao que o servidor acabou de ler, nao apenas o"
    ],
    "pagination": [
@@ -286953,7 +287811,7 @@
   },
   "supabase/functions/sicoob-approval-notifications/index.ts": {
    "path": "supabase/functions/sicoob-approval-notifications/index.ts",
-   "lines": 103,
+   "lines": 134,
    "tables": [
     {
      "table": "sicoob_approval_requests",
@@ -286987,11 +287845,14 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "Validação depois do teto por IP e da credencial do worker: quem não"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/sicoob-approval-reconciliation/index.ts": {
    "path": "supabase/functions/sicoob-approval-reconciliation/index.ts",
-   "lines": 66,
+   "lines": 97,
    "tables": [
     {
      "table": "sicoob_approval_deliveries",
@@ -287037,6 +287898,9 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "Validação depois do `authorize`: quem não é supervisor recebe 401/403 e não"
+   ],
    "webhook_events": [
     "list"
    ],
@@ -287077,7 +287941,7 @@
   },
   "supabase/functions/sicoob-artwork-register/index.ts": {
    "path": "supabase/functions/sicoob-artwork-register/index.ts",
-   "lines": 89,
+   "lines": 110,
    "dyn_from": 1,
    "rpc": [
     "create_sicoob_order_artwork_version"
@@ -287090,11 +287954,14 @@
    "errors": [
     "O banco não confirmou o registro da arte."
    ],
+   "rule_comments": [
+    "Validação depois da autenticação de propósito: quem não está autenticado"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/sicoob-document-ingest/index.ts": {
    "path": "supabase/functions/sicoob-document-ingest/index.ts",
-   "lines": 264,
+   "lines": 301,
    "tables": [
     {
      "table": "sicoob_order_items",
@@ -287150,6 +288017,9 @@
    ],
    "role_checks": [
     "true"
+   ],
+   "rule_comments": [
+    "Validação depois da autenticação de propósito: sessão inválida recebe 401"
    ],
    "uses_service_role": true
   },
@@ -287454,7 +288324,7 @@
   },
   "supabase/functions/sicoob-reorder/index.ts": {
    "path": "supabase/functions/sicoob-reorder/index.ts",
-   "lines": 465,
+   "lines": 495,
    "tables": [
     {
      "table": "sicoob_orders",
@@ -287575,6 +288445,9 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "Validação depois da autenticação de propósito: quem não está autenticado"
+   ],
    "side_effects": [
     "invoke("
    ],
@@ -287669,7 +288542,7 @@
   },
   "supabase/functions/sicoob-seed-qa/index.ts": {
    "path": "supabase/functions/sicoob-seed-qa/index.ts",
-   "lines": 193,
+   "lines": 215,
    "tables": [
     {
      "table": "profiles",
@@ -287872,7 +288745,7 @@
   },
   "supabase/functions/step-up-verify/index.ts": {
    "path": "supabase/functions/step-up-verify/index.ts",
-   "lines": 394,
+   "lines": 413,
    "tables": [
     {
      "table": "step_up_audit_log",
@@ -288497,7 +289370,7 @@
   },
   "supabase/functions/webauthn/index.ts": {
    "path": "supabase/functions/webauthn/index.ts",
-   "lines": 337,
+   "lines": 381,
    "tables": [
     {
      "table": "webauthn_challenges",
@@ -288662,7 +289535,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 486,
+   "lines": 527,
    "tables": [
     {
      "table": "webhook_logs",
@@ -288736,15 +289609,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "zod": [
-    {
-     "name": "BodySchema",
-     "kind": "object",
-     "body": "{ event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker. test_config_id: z.string().uuid().optional(), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
    "params": [
     {
      "name": "MAX_RESPONSE_BODY_BYTES",
@@ -288769,7 +289633,10 @@
     }
    ],
    "rule_comments": [
-    "/admin/conexoes grava) antes do ambiente da edge. A regra de \"pode entregar?\""
+    "/admin/conexoes grava) antes do ambiente da edge. A regra de \"pode entregar?\"",
+    "`validateWebhookDispatchModes`: é regra entre campos, não de forma.",
+    "Regra entre campos usa o mesmo envelope da falha de forma: o chamador",
+    "não precisa tratar dois formatos de erro de validação."
    ],
    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
    "uses_service_role": true
@@ -298771,6 +299638,175 @@
     "resposta vazia (falha total) não dispara nova consulta"
    ]
   },
+  "tests/contract/_contract-cases.ts": {
+   "path": "tests/contract/_contract-cases.ts",
+   "lines": 272,
+   "exports": [
+    "function exemploValido",
+    "function payloadMinimo",
+    "function payloadCompleto",
+    "interface CasoDeContrato",
+    "function camposAchatados",
+    "function casosNegativos"
+   ],
+   "params": [
+    {
+     "name": "UUID_EXEMPLO",
+     "value": "\"11111111-2222-4333-8444-555555555555\""
+    }
+   ],
+   "rule_comments": [
+    "* Payload mínimo que passa: só os campos obrigatórios. */",
+    "* Campo que o envelope deve apontar. */",
+    "- campo obrigatório ausente  -> `required`"
+   ],
+   "doc": "Gerador de casos de contrato a partir da especificação declarativa. Por que gerado e não escrito à mão: o pedido é cobrir, para TODO endpoint, payload válido + campo ausente + tipo errado + valor vazio. Escrever isso à mão por campo envelhece mal (campo novo entra sem caso) e inflaria o diff. Aqui c …",
+   "calc_fns": [
+    {
+     "name": "exemploValido",
+     "params": "field: ContractFieldSpec",
+     "body": "switch (field.kind) { case \"uuid\": return UUID_EXEMPLO; case \"email\": return \"contato@exemplo.com.br\"; case \"url\": return \"https://exemplo.com.br/hook\"; case \"datetime\": return \"2026-12-25T12:00:00.000Z\"; case \"string\": return \"x\".repeat(Math.max(field.min ?? 1, 1)); case \"int\": return Math.max(field.min ?? 1, 1); case \"number\": return Math.max(field.min ?? 1, 1); case \"boolean\": return true; case \"enum\": return (field.values ?? [\"valor\"])[0]; case \"object\": return Object.fromEntries( (field.fie …"
+    },
+    {
+     "name": "valorDeTipoErrado",
+     "params": "field: ContractFieldSpec",
+     "body": "switch (field.kind) { case \"int\": case \"number\": return \"não é número\"; case \"boolean\": return \"não é booleano\"; case \"object\": return \"não é objeto\"; case \"array\": return \"não é lista\"; case \"unknown\": // `unknown` aceita qualquer coisa: não existe tipo errado. return undefined; default: // string, uuid, email, url, datetime e enum: número nunca é aceito. return 42; }"
+    }
+   ]
+  },
+  "tests/contract/edge-contract-coverage.test.ts": {
+   "path": "tests/contract/edge-contract-coverage.test.ts",
+   "lines": 257,
+   "is_test": true,
+   "env": [
+    "CONTRACT_BASELINE_UPDATE"
+   ],
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "\"supabase/functions\""
+    },
+    {
+     "name": "ARQUIVO_BASELINE",
+     "value": "\".edge-contract-baseline.json\""
+    }
+   ],
+   "rule_comments": [
+    "garante, daqui para a frente, que nenhum endpoint fique sem validação.",
+    "verde sem validação nenhuma.",
+    "leitura de corpo, marcando a pasta como sem validação mesmo depois do contrato.",
+    "* Validação por schema: Zod direto ou pelos ajudantes compartilhados. O `[<(]`",
+    "Esta é a catraca que dá sentido a \"nenhum endpoint fica sem validação\"."
+   ],
+   "doc": "Catraca: nenhuma edge function NOVA pode ler o corpo da requisição sem validar por schema. O repo tem dívida: funções que leem `req.json()` e confiam em cast. Essa dívida fica medida em `.edge-contract-baseline.json` e só pode diminuir. Função fora da linha de base que leia corpo sem schema reprova …",
+   "tests": [
+    "catraca de validação de entrada das edge functions",
+    "a linha de base existe e explica por que existe",
+    "nenhuma função nova lê o corpo sem validar por schema",
+    "a dívida não cresce: a linha de base é exatamente o que ainda falta",
+    "todo endpoint com contrato declarado de fato valida por schema",
+    "endpoint isento existe e continua sem validar o corpo por schema",
+    "contrato pendente está declarado como pendente, não como aplicado",
+    "os webhooks do projeto têm contrato declarado ou isenção justificada",
+    "toda dívida restante tem motivo declarado: ou contrato pendente, ou isenção"
+   ]
+  },
+  "tests/contract/edge-contract-envelope.test.ts": {
+   "path": "tests/contract/edge-contract-envelope.test.ts",
+   "lines": 1032,
+   "is_test": true,
+   "errors": [
+    "contrato não declarado para ${endpoint}",
+    "payload completo recusado: ${await r.response.clone().text()}",
+    "payload mínimo recusado: ${await r.response.clone().text()}"
+   ],
+   "rule_comments": [
+    "ausente sairia como `invalid_type` aqui e como `required` na edge (Zod 3).",
+    "obrigatório. O que ela NÃO pode é deixar de aceitar entrada que a v1",
+    "O conteúdo de cada item não pode sumir no caminho.",
+    "Endpoint isento não pode ter contrato de campos: seria contradição.",
+    "Entradas para quem não pode usar `parseContractBody`",
+    "endpoints ficariam sem validação por schema — que é o furo que elas fecham.",
+    "O mesmo texto na v1 passa, porque a v1 não tem `min`: é a regra de não"
+   ],
+   "doc": "@vitest-environment node Ambiente `node`, não o `jsdom` padrão do repo: este arquivo exercita a runtime das edges (Request, FormData, File), e o `req.formData()` do jsdom não resolve — os três casos de multipart travavam em timeout. Contrato de entrada das edge functions: envelope único, 422 na v2, …",
+   "calc_fns": [
+    {
+     "name": "invalido",
+     "params": "s",
+     "body": "nome: string; req: Request"
+    }
+   ],
+   "tests": [
+    "negociação de versão do contrato",
+    "sem cabeçalho fica na v1: é a resposta que trigger, cron e n8n já tratam",
+    "aceita a versão %s no cabeçalho",
+    "aceita a versão na query, para chamador sem controle de cabeçalho",
+    "versão desconhecida não cai em silêncio no padrão",
+    "recusa a versão desconhecida em 400, sem validar com o contrato errado",
+    "envelope único de erro",
+    "a v2 responde 422 com código, mensagem e lista de campos",
+    "a v1 mantém 400 e o corpo legado ",
+    "agrupa mensagens do mesmo campo no corpo legado",
+    "não inventa ",
+    "JSON malformado segue 400 nas duas versões: a requisição é que está errada",
+    "corpo vazio é recusado, salvo onde o endpoint aceita (cron sem corpo)",
+    "tradução das issues do Zod em campos",
+    "monta o caminho do campo com objeto aninhado e índice de lista",
+    "Zod 3: %o vira %s",
+    "Zod 4: %o vira %s",
+    "aceita ",
+    "com o corpo em mãos, separa campo ausente de campo com tipo errado",
+    "abre uma entrada por chave desconhecida",
+    "nunca devolve campo sem mensagem",
+    "contrato do endpoint %s",
+    "declara v1 e v2, e só a v2 recusa chave desconhecida",
+    "aceita o payload mínimo na %s",
+    "aceita o payload completo na %s",
+    "v1 descarta chave desconhecida e v2 a recusa com unknown_field",
+    "gera caso negativo para todo campo da especificação",
+    "corpo que não é objeto é recusado apontando o corpo inteiro",
+    "especificação do webhook-dispatcher continua a mesma que a função aplica",
+    "aceita o corpo que o trigger envia: só event e payload",
+    "recusa event vazio, como o BodySchema original já recusava",
+    "mantém o intervalo de retry_after_attempt em 0..4",
+    "aceita payload nulo, como z.unknown().optional() aceitava",
+    "retrocompatibilidade da v1: a mensagem de erro também",
+    "%s responde ",
+    "a v2 do mesmo endpoint não usa a mensagem legada",
+    "a v1 do admin-audit-hook não endurece o que o banco já aceitava",
+    "a v2 do admin-audit-hook aplica teto e exige metadata objeto",
+    "montagem do schema a partir da especificação",
+    "recusa enum sem valores na montagem, não a cada requisição",
+    "lista sem item declarado aceita valor escalar em vez de apagar o conteúdo",
+    "v2 recusa chave desconhecida também dentro de objeto e de item de lista",
+    "v1 continua descartando chave desconhecida dentro de objeto",
+    "o gerador cobre sub-campo de objeto e campo de item de lista",
+    "isenções declaradas",
+    "toda isenção diz o motivo e cita a evidência",
+    "validarContraContrato: valida corpo já desserializado",
+    "aprova o que a spec aceita e devolve os dados tipados",
+    "recusa com o mesmo envelope de campo do parseContractBody",
+    "honra a mensagem legada quando a versão é a v1",
+    "parseContractText: valida corpo lido pela própria função",
+    "aceita o texto que a função já tinha em mãos, sem tocar no stream",
+    "recusa JSON quebrado com o texto legado na v1 e 400",
+    "recusa JSON quebrado com o envelope corrente na v2",
+    "texto vazio é recusado por padrão e aceito com allowEmptyBody",
+    "falha de validação vira 422 na v2 e 400 legado na v1, pelo mesmo texto",
+    "recusa versão inexistente antes de olhar o texto",
+    "parseContractFormData: valida os campos de um multipart",
+    "descreve cada arquivo por nome, tamanho e tipo, sem ler os bytes",
+    "recusa campo de texto inválido com o campo nomeado no envelope",
+    "recusa arquivo acima do teto pelo sub-campo size",
+    "na v1 o mesmo formulário frouxo continua passando",
+    "corpo que não é formulário vira recusa, com o texto legado na v1",
+    "rastro da requisição sobrevive às duas versões",
+    "a v1 mantém o corpo legado e ganha o id no cabeçalho",
+    "a v2 traz o id no corpo e no cabeçalho",
+    "sem id não inventa cabeçalho"
+   ]
+  },
   "tests/contract/sicoob-sync.test.ts": {
    "path": "tests/contract/sicoob-sync.test.ts",
    "lines": 34,
@@ -308558,6 +309594,19 @@
     "toda rota tem path absoluto e componente lazy definido"
    ]
   },
+  "tests/scenarios/_modulos-edge.mjs": {
+   "path": "tests/scenarios/_modulos-edge.mjs",
+   "lines": 87,
+   "exports": [
+    "function carregarModuloEdge",
+    "function carregarCompartilhado",
+    "function stubsDeContrato"
+   ],
+   "errors": [
+    "Dependência inesperada: ${nome}"
+   ],
+   "doc": "Carregador dos módulos de `supabase/functions/**` para os harnesses de cenário, que rodam o código da edge em `vm` depois de transpilar o TS. Existe porque os resolvedores antigos de cada harness achatavam o caminho (`nome.slice(lastIndexOf('/') + 1)`), então `./contracts/_base.ts` virava `_shared/_ …"
+  },
   "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs": {
    "path": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
    "lines": 223,
@@ -308755,7 +309804,7 @@
   },
   "tests/scenarios/edge-aprovacao-publica.mjs": {
    "path": "tests/scenarios/edge-aprovacao-publica.mjs",
-   "lines": 109,
+   "lines": 117,
    "status_values": [
     {
      "field": "status",
@@ -308816,7 +309865,7 @@
   },
   "tests/scenarios/email-transacional-legado.mjs": {
    "path": "tests/scenarios/email-transacional-legado.mjs",
-   "lines": 211,
+   "lines": 219,
    "errors": [
     "nao_autenticado"
    ],
@@ -308960,10 +310009,9 @@
   },
   "tests/scenarios/notificacoes-aprovacao.mjs": {
    "path": "tests/scenarios/notificacoes-aprovacao.mjs",
-   "lines": 284,
+   "lines": 279,
    "errors": [
     "Dependência inesperada: ${name}",
-    "Dependência inesperada: ${nome}",
     "RPC inesperada: ${name}",
     "detalhe-sigiloso"
    ],
@@ -309045,7 +310093,7 @@
   },
   "tests/scenarios/operacoes-internas-seguras.mjs": {
    "path": "tests/scenarios/operacoes-internas-seguras.mjs",
-   "lines": 201,
+   "lines": 214,
    "temporal": [
     "assert.match(migration, /DELETE FROM public\\.webhook_retry_claims[\\s\\S]*claimed_at < now\\(\\) - interval '90 days'/);"
    ],
@@ -312777,10 +313825,69 @@
   }
  },
  "git": {
-  "sha": "e3e2561855a0dca96b1632025f23f24de37189d6",
+  "sha": "dfde3057e720b7f3d441f4c78964bd68136e4aa3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "dfde305",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)",
+    "files": [
+     ".edge-contract-baseline.json",
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json",
+     "supabase/functions/_shared/contract-envelope.ts",
+     "supabase/functions/_shared/contracts/_base.ts",
+     "supabase/functions/_shared/contracts/comunicacao.ts",
+     "supabase/functions/_shared/contracts/leitura-propria.ts",
+     "supabase/functions/_shared/contracts/operacao.ts",
+     "supabase/functions/_shared/contracts/relatorios-bi.ts",
+     "supabase/functions/_shared/contracts/seguranca.ts",
+     "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+     "supabase/functions/_shared/contracts/sicoob-pedidos.ts",
+     "supabase/functions/_shared/contracts/uploads.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/_shared/edge-contracts.ts",
+     "supabase/functions/admin-audit-hook/index.ts",
+     "supabase/functions/auth-integrity-check/index.ts",
+     "supabase/functions/bi-copilot/index.ts",
+     "supabase/functions/bi-share-dossier/index.ts",
+     "supabase/functions/block-ip-temporarily/index.ts",
+     "supabase/functions/e2e-cleanup/index.ts",
+     "supabase/functions/force-global-logout/index.ts",
+     "supabase/functions/get-app-logs/index.ts",
+     "supabase/functions/github-fix-config/index.ts",
+     "supabase/functions/kit-ai-builder/index.ts",
+     "supabase/functions/monthly-health-report/index.ts",
+     "supabase/functions/ownership-audit/index.ts",
+     "supabase/functions/ownership-repair/index.ts",
+     "supabase/functions/process-scheduled-reports/index.ts",
+     "supabase/functions/quote-approval/index.ts",
+     "supabase/functions/quote-price-attestation/handler.ts",
+     "supabase/functions/secure-upload/index.ts",
+     "supabase/functions/send-newsletter/index.ts",
+     "supabase/functions/send-transactional-email/index.ts",
+     "supabase/functions/sicoob-approval-notifications/index.ts",
+     "supabase/functions/sicoob-approval-reconciliation/index.ts",
+     "supabase/functions/sicoob-artwork-register/index.ts",
+     "supabase/functions/sicoob-document-ingest/index.ts",
+     "supabase/functions/sicoob-reorder/index.ts",
+     "supabase/functions/sicoob-seed-qa/index.ts",
+     "supabase/functions/step-up-verify/index.ts",
+     "supabase/functions/webauthn/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts",
+     "tests/contract/_contract-cases.ts",
+     "tests/contract/edge-contract-coverage.test.ts",
+     "tests/contract/edge-contract-envelope.test.ts",
+     "tests/scenarios/_modulos-edge.mjs",
+     "tests/scenarios/edge-aprovacao-publica.mjs",
+     "tests/scenarios/email-transacional-legado.mjs",
+     "tests/scenarios/notificacoes-aprovacao.mjs",
+     "tests/scenarios/operacoes-internas-seguras.mjs"
+    ]
+   },
    {
     "sha": "e3e2561",
     "date": "2026-12-27",
@@ -313262,16 +314369,6 @@
     "files": [
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "95436d4",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(pla-t001): manifesto de ambientes ja esta entregue e invalidando (#1224)",
-    "files": [
-     "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
@@ -313280,12 +314377,28 @@
     4
    ],
    [
-    "docs/pendencias/_ordem.md",
-    4
-   ],
-   [
     ".github/workflows/sicoob-ci.yml",
     3
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    3
+   ],
+   [
+    "supabase/functions/monthly-health-report/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/sicoob-approval-notifications/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/sicoob-reorder/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/sicoob-seed-qa/index.ts",
+    2
    ],
    [
     "src/components/admin/products/BulkImportDialog.tsx",
@@ -313337,22 +314450,6 @@
    ],
    [
     "src/components/products/PriceFreshnessThresholdEditor.tsx",
-    2
-   ],
-   [
-    "src/hooks/useProductRegistrationImport.ts",
-    2
-   ],
-   [
-    "tests/components/PriceFreshnessAdminEntry.test.tsx",
-    2
-   ],
-   [
-    "tests/hooks/product-import-local-base.test.ts",
-    2
-   ],
-   [
-    ".github/workflows/bundle-check.yml",
     2
    ]
   ]

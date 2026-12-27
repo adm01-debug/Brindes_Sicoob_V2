@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3e2561855` · branch `main` · 2026-12-27 05:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfde3057e7` · branch `main` · 2026-12-27 14:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1232,7 +1232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `DUPLICATE_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `EDIT_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `ERROR_SPIKE` | escreve | `supabase/functions/qa-block-monitor/verificacoes.ts` |
-| `type` | `INSERT` | compara, escreve | `supabase/functions/sicoob-approval-notifications/index.ts`<br>`tests/scenarios/notificacoes-aprovacao.mjs` |
+| `type` | `INSERT` | compara, escreve | `supabase/functions/_shared/contracts/sicoob-aprovacoes.ts`<br>`supabase/functions/sicoob-approval-notifications/index.ts`<br>`tests/scenarios/notificacoes-aprovacao.mjs` |
 | `type` | `RECALC_PERSONALIZATION_PRICING` | compara, escreve | `src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `REMOVE_ALL_PERSONALIZATIONS` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `REMOVE_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
@@ -1369,7 +1369,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `spring` | escreve | `src/components/admin/connections/RotateSecretConfirmDialog.tsx`<br>`src/components/admin/connections/SaveSecretConfirmDialog.tsx`<br>`src/components/catalog/CatalogToolbar.tsx`<br>`src/components/collections/AddToCollectionModal.tsx`<br>`src/components/collections/CollectionDetailHeader.tsx`<br>… +29 |
 | `type` | `stock` | compara, escreve | `src/components/inventory/StockAlertsIndicator.tsx` |
 | `type` | `stockout_predicted` | escreve | `src/hooks/stock/stockAlerts.ts` |
-| `type` | `string` | compara, escreve | `src/lib/error-reporter.ts`<br>`src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>… +6 |
+| `type` | `string` | compara, escreve | `src/lib/error-reporter.ts`<br>`src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/_shared/contract-envelope.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>… +7 |
 | `type` | `success` | escreve | `src/components/a11y/AriaLive.tsx`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`supabase/functions/collections-watcher/index.ts`<br>`supabase/functions/favorites-watcher/index.ts`<br>`supabase/functions/process-batch-export/index.ts` |
 | `type` | `supabase` | compara, escreve | `src/components/admin/connections/SecretField.tsx`<br>`src/hooks/useConnectionsOverview.ts`<br>`src/hooks/useConsecutiveFailures.ts`<br>`supabase/functions/_shared/connection-test-runner.ts` |
 | `type` | `supplier` | compara, escreve | `src/components/search/AdvancedSearch.tsx`<br>`src/components/search/SearchResultGroups.tsx`<br>`src/hooks/useSearch.ts`<br>`src/pages/Index.tsx` |
@@ -1738,6 +1738,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TriggeredBy | manual \| cron \| webhook | `supabase/functions/_shared/connection-test-runner.ts` |
 | ErrorKind | timeout \| network \| dns \| http \| auth \| config \| unknown | `supabase/functions/_shared/connection-test-runner.ts` |
 | ConnectionType | supabase \| n8n \| mcp \| webhook_outbound | `supabase/functions/_shared/connection-timeouts.ts` |
+| ContractFieldKind | string \| uuid \| email \| url \| datetime \| int \| number \| boolean \| enum \| object \| record \| array \| unknown | `supabase/functions/_shared/contract-envelope.ts` |
+| CONTRACT_VERSIONS | "v1", "v2" | `supabase/functions/_shared/contract-envelope.ts` |
 | CredentialSource | db \| env \| none | `supabase/functions/_shared/credentials.ts` |
 | AuthzCategory | public \| authenticated \| supervisor \| dev \| service \| scoped | `supabase/functions/_shared/edge-authz-manifest.ts` |
 | EXPERT_CHAT_CLIENT_MESSAGE_ROLES | "user", "assistant" | `supabase/functions/_shared/expert-chat-contract.ts` |
@@ -2120,10 +2122,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **TranscriptSchema** (`supabase/functions/voice-agent/index.ts`, z.object):
   ```ts
   { transcript: z.string().min(1, 'transcript cannot be empty').max(1000, 'transcript too long'), }
-  ```
-- **BodySchema** (`supabase/functions/webhook-dispatcher/index.ts`, z.object):
-  ```ts
-  { event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker. test_config_id: z.string().uuid().optional(), }
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -4814,6 +4812,10 @@ _nenhum item encontrado_
   ```
   const now = Date.now(); if (this.state === "OPEN") { if (now - this.openedAt >= this.cfg.openDurationMs) { this.state = "HALF_OPEN"; return true; } return false; } return true;
   ```
+- **valorNoCaminho(input: unknown, path: ReadonlyArray<string | number> | undefined,)** — `supabase/functions/_shared/contract-envelope.ts`
+  ```
+  encontrado: boolean; valor: unknown
+  ```
 - **invalidateCredentialCache(name?: string)** — `supabase/functions/_shared/credentials.ts`
   ```
   if (name) { CACHE.delete(name); METRICS.invalidations_single += 1; for (const [canonical] of Object.entries(ALIASES)) { if (canonical === name) CACHE.delete(canonical); } } else { CACHE.clear(); METRICS.invalidations_full += 1; }
@@ -4989,6 +4991,14 @@ _nenhum item encontrado_
 - **validateResult(result: VoiceCommandResult)** — `supabase/functions/voice-agent/parseAiResponse.ts`
   ```
   if (!result.action || !result.response) { return { action: 'answer', response: result.response || 'Desculpe, ocorreu um erro.', data: result.data || {}, }; } return result;
+  ```
+- **exemploValido(field: ContractFieldSpec)** — `tests/contract/_contract-cases.ts`
+  ```
+  switch (field.kind) { case "uuid": return UUID_EXEMPLO; case "email": return "contato@exemplo.com.br"; case "url": return "https://exemplo.com.br/hook"; case "datetime": return "2026-12-25T12:00:00.000Z"; case "string": return "x".repeat(Math.max(field.min ?? 1, 1)); case "int": return Math.max(field.min ?? 1, 1); case "number": return Math.max(field.min ?? 1, 1); case "boolean": return true; case "enum": return (field.values ?? ["valor"])[0]; case "object": return Object.fromEntries( (field.fie …
+  ```
+- **valorDeTipoErrado(field: ContractFieldSpec)** — `tests/contract/_contract-cases.ts`
+  ```
+  switch (field.kind) { case "int": case "number": return "não é número"; case "boolean": return "não é booleano"; case "object": return "não é objeto"; case "array": return "não é lista"; case "unknown": // `unknown` aceita qualquer coisa: não existe tipo errado. return undefined; default: // string, uuid, email, url, datetime e enum: número nunca é aceito. return 42; }
   ```
 - **podeLer(client, uid)** — `tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs`
   ```
@@ -5462,7 +5472,7 @@ _nenhum item encontrado_
 | `UNPOPULATED_VIEW_MESSAGE` | `'not been populated'` | `src/hooks/useStockHistory.ts` |
 | `MAX_STACK` | `10` | `src/hooks/useUndoStack.ts` |
 | `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
-| … +391 linhas — lista completa em `context.json` | | |
+| … +396 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6224,7 +6234,7 @@ _nenhum item encontrado_
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| … +1209 linhas — lista completa em `context.json` | |
+| … +1211 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6345,7 +6355,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9538 testes em 1118 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9614 testes em 1120 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6359,6 +6369,7 @@ _nenhum item encontrado_
 | `tests/lib/external-db-bridge-telemetry.test.ts` | 80 | external-db-bridge — getResourceGroup · classifies product tables correctly · classifies views correctly · classifies company tables correctly … |
 | `tests/lib/telemetry-logic.test.ts` | 80 | formatDuration · formats 0ms · formats 1ms · formats 999ms … |
 | `tests/lib/theme-presets.test.ts` | 80 | §1 Catálogo THEME_PRESETS · expõe exatamente 19 skins (10 clássicas + 9 GX) · IDs são únicos · todos os presets têm name, description, emoji, swatches[4], light, dark … |
+| `tests/contract/edge-contract-envelope.test.ts` | 67 | negociação de versão do contrato · sem cabeçalho fica na v1: é a resposta que trigger, cron e n8n já tratam · aceita a versão %s no cabeçalho · aceita a versão na query, para chamador sem controle de cabeçalho … |
 | `tests/hooks/useDiscountApproval.test.ts` | 66 | DiscountApprovalRequest interface · defines all required fields · supports all three statuses · Seller Discount Limit logic … |
 | `tests/hooks/useProductMatch.test.ts` | 65 | normalizeText · lowercases text · removes accents · handles empty string … |
 | `tests/pages/AdminTelemetriaPage.test.tsx` | 56 | AdminTelemetriaPage - Rendering · renders page title and description · delega o MainLayout para a composição de rotas, sem duplicá-lo · renders all 4 stat cards … |
@@ -6648,8 +6659,7 @@ _nenhum item encontrado_
 | `tests/components/command/GlobalCommandBar.test.tsx` | 9 | GlobalCommandBar · exports GlobalCommandBar component · exports useCommandBar hook · abre a barra global com Ctrl+K … |
 | `tests/components/products/ProductSparkline.labels.test.tsx` | 9 | ProductSparkline — origem dos dados · renders the sparkline SVG when real data is available · does NOT show old  · identifica as saídas de estoque na grade de métricas … |
 | `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
-| `tests/components/quotes/QuoteShareDialog.test.tsx` | 9 | QuoteShareDialog · reutiliza o token ativo e compartilha somente a rota pública · gera um novo token pelo fluxo canônico quando não há link · oferece novo link quando o token está %s … |
-| … +818 linhas — lista completa em `context.json` | | |
+| … +820 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6819,6 +6829,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/utils/cnpj-lookup.ts` |
 | `enqueue(` | `supabase/functions/_shared/ai-usage.ts` |
 | `slack.com` | `supabase/functions/_shared/approval-delivery.ts` |
+| `invoke(` | `supabase/functions/_shared/contracts/comunicacao.ts` |
 | `notifyAdmins` | `supabase/functions/connections-health-check/index.ts` |
 | `invoke(` | `supabase/functions/sicoob-kit-quote/index.ts` |
 | `invoke(` | `supabase/functions/sicoob-reorder/index.ts` |
@@ -7162,4 +7173,4 @@ _nenhum item encontrado_
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
 | - Fuse index é recriado apenas quando os produtos mudam (referência estável) | `src/hooks/useProductFuzzySearch.ts` |
-| … +626 linhas — lista completa em `context.json` | |
+| … +685 linhas — lista completa em `context.json` | |

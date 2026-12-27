@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3e2561855` · branch `main` · 2026-12-27 05:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfde3057e7` · branch `main` · 2026-12-27 14:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `template_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `test_suites_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `two_factor_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| … +260 linhas — lista completa em `context.json` | | | |
+| … +262 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -321,7 +321,6 @@
 
 | Tipo | Problema | Onde |
 |---|---|---|
-| status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/ImageUploadButton.tsx`<br>`compara:src/components/admin/connections/SecretsManagerHealthPanel.tsx`<br>`compara:src/components/admin/connections/TestAllConnectionsButton.tsx`<br>`compara:src/components/admin/telemetry/BridgeCallDetailDrawer.tsx` |
 | status | valor `step_up_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`compara:src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`compara:src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`compara:src/pages/admin/DevChallengeExamplesPage.tsx` |
 | status | valor `passed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/SmokeTestChecklist.tsx`<br>`escreve:src/components/admin/connections/SmokeTestChecklist.tsx` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/audit/AuditHistory.tsx` |
@@ -347,7 +346,6 @@
 | status | valor `deactivated` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useScheduledReports.ts`<br>`compara:supabase/functions/process-scheduled-reports/manual-send.ts`<br>`escreve:supabase/functions/send-scheduled-reports/report-eligibility.ts` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |
 | status | valor `disconnected` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |
-| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/cloud-status.ts`<br>`compara:src/lib/quote-status-config.ts`<br>`compara:supabase/functions/process-batch-export/index.ts`<br>`compara:supabase/functions/send-transactional-email/index.ts` |
 | status | valor `archived` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/KitLibraryPage.tsx` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/pages/admin/RLSAuditPage.tsx` |
 | status | valor `pending_seller` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
@@ -393,8 +391,6 @@
 | status | valor `verify_password` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/step-up-verify/index.ts`<br>`escreve:src/hooks/useStepUpAuth.ts`<br>`escreve:supabase/functions/step-up-verify/index.ts` |
 | status | valor `verify_otp` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/step-up-verify/index.ts`<br>`escreve:src/hooks/useStepUpAuth.ts`<br>`escreve:supabase/functions/step-up-verify/index.ts` |
 | status | valor `cancel` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/step-up-verify/index.ts`<br>`escreve:src/hooks/useStepUpAuth.ts` |
-| status | valor `string` para `old_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/OrderAuditTimeline.tsx` |
-| status | valor `string` para `new_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/OrderAuditTimeline.tsx` |
 | status | valor `restrito` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/system/MigrationHealthCard.tsx`<br>`escreve:src/components/system/MigrationHealthCard.tsx` |
 | status | valor `vencido` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
 | status | valor `ilegivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2458,
- "arestas": 10224,
+ "nos": 2469,
+ "arestas": 10326,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -141,8 +141,16 @@
    "importado_por": 40
   },
   {
+   "arquivo": "supabase/functions/_shared/zod-validate.ts",
+   "importado_por": 40
+  },
+  {
    "arquivo": "src/stores/useConfirmDialogStore.ts",
    "importado_por": 35
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contract-envelope.ts",
+   "importado_por": 32
   },
   {
    "arquivo": "src/components/admin/utils/nullish.ts",
@@ -155,14 +163,6 @@
   {
    "arquivo": "src/types/product-catalog.ts",
    "importado_por": 31
-  },
-  {
-   "arquivo": "src/hooks/quotes/useQuotes.ts",
-   "importado_por": 30
-  },
-  {
-   "arquivo": "supabase/functions/_shared/public-endpoint-guard.ts",
-   "importado_por": 29
   }
  ],
  "ciclos": {

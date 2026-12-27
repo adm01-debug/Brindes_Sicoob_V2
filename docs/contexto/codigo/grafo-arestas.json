@@ -13393,8 +13393,47 @@
    "supabase/functions/_shared/connection-timeouts.ts",
    "supabase/functions/_shared/credentials.ts"
   ],
+  "supabase/functions/_shared/contracts/_base.ts": [
+   "supabase/functions/_shared/contract-envelope.ts"
+  ],
+  "supabase/functions/_shared/contracts/comunicacao.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
+  "supabase/functions/_shared/contracts/leitura-propria.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
+  "supabase/functions/_shared/contracts/operacao.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
+  "supabase/functions/_shared/contracts/relatorios-bi.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
+  "supabase/functions/_shared/contracts/seguranca.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
+  "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
+  "supabase/functions/_shared/contracts/sicoob-pedidos.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
+  "supabase/functions/_shared/contracts/uploads.ts": [
+   "supabase/functions/_shared/contracts/_base.ts"
+  ],
   "supabase/functions/_shared/credentials.ts": [
    "supabase/functions/_shared/credential-placeholder.ts"
+  ],
+  "supabase/functions/_shared/edge-contracts.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
+   "supabase/functions/_shared/contracts/_base.ts",
+   "supabase/functions/_shared/contracts/comunicacao.ts",
+   "supabase/functions/_shared/contracts/leitura-propria.ts",
+   "supabase/functions/_shared/contracts/operacao.ts",
+   "supabase/functions/_shared/contracts/relatorios-bi.ts",
+   "supabase/functions/_shared/contracts/seguranca.ts",
+   "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+   "supabase/functions/_shared/contracts/sicoob-pedidos.ts",
+   "supabase/functions/_shared/contracts/uploads.ts"
   ],
   "supabase/functions/_shared/external-fetch.ts": [
    "supabase/functions/_shared/circuit-breaker.ts"
@@ -13416,8 +13455,11 @@
    "supabase/functions/_shared/request-id.ts"
   ],
   "supabase/functions/admin-audit-hook/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/edge-contracts.ts",
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/ai-recommendations/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
@@ -13450,28 +13492,40 @@
   ],
   "supabase/functions/auth-integrity-check/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/bi-copilot/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/rate-limiter.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/bi-share-dossier/index.ts": [
    "supabase/functions/_shared/bot-protection.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/bi-share-dossier/contract.ts"
   ],
   "supabase/functions/block-ip-temporarily/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/categories-api/index.ts": [
    "supabase/functions/_shared/bot-protection.ts",
@@ -13607,8 +13661,11 @@
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/e2e-cleanup/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/supabase-client-adapter.ts"
+   "supabase/functions/_shared/supabase-client-adapter.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/elevenlabs-scribe-token/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -13691,8 +13748,11 @@
    "supabase/functions/favorites-watcher/price-drop-core.ts"
   ],
   "supabase/functions/force-global-logout/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/edge-contracts.ts",
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/full-op-diagnostics/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -13737,10 +13797,13 @@
   ],
   "supabase/functions/get-app-logs/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/ilike-pattern.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/get-visitor-info/index.ts": [
    "supabase/functions/_shared/bot-protection.ts",
@@ -13757,9 +13820,12 @@
   ],
   "supabase/functions/github-fix-config/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/github-fix-config/fluxo.ts",
    "supabase/functions/github-fix-config/verificacoes.ts"
   ],
@@ -13787,10 +13853,13 @@
   "supabase/functions/kit-ai-builder/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/kit-identity-suggest/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
@@ -13903,28 +13972,37 @@
    "supabase/functions/migration-health-check/contract.ts"
   ],
   "supabase/functions/monthly-health-report/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/scheduled-report-email.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/monthly-health-report/report-data.ts"
   ],
   "supabase/functions/ownership-audit/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/supabase-client-adapter.ts"
+   "supabase/functions/_shared/supabase-client-adapter.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/ownership-repair/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/supabase-client-adapter.ts"
+   "supabase/functions/_shared/supabase-client-adapter.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/pre-login-ip-check/index.ts": [
    "supabase/functions/_shared/client-ip.ts",
@@ -13949,13 +14027,16 @@
   ],
   "supabase/functions/process-scheduled-reports/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/read-limited-body.ts",
    "supabase/functions/_shared/scheduled-report-data.ts",
    "supabase/functions/_shared/scheduled-report-email.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/process-scheduled-reports/manual-send.ts",
    "supabase/functions/send-scheduled-reports/report-delivery.ts",
    "supabase/functions/send-scheduled-reports/report-eligibility.ts",
@@ -13977,9 +14058,12 @@
    "supabase/functions/qa-block-monitor/verificacoes.ts"
   ],
   "supabase/functions/quote-approval/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/rate-limiter.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/quote-followup-reminders/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
@@ -13990,9 +14074,12 @@
   "supabase/functions/quote-price-attestation/handler.ts": [
    "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/circuit-breaker.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
+   "supabase/functions/_shared/contracts/leitura-propria.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/external-product-contract.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/quote-price-attestation/contract.ts",
    "supabase/functions/sicoob-kit-quote/catalog.ts"
   ],
@@ -14044,9 +14131,12 @@
   ],
   "supabase/functions/secure-upload/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/semantic-search/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
@@ -14068,8 +14158,11 @@
   ],
   "supabase/functions/send-newsletter/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/send-newsletter/newsletter-mail.ts",
    "supabase/functions/send-transactional-email/deliver.ts"
   ],
@@ -14094,33 +14187,48 @@
   ],
   "supabase/functions/send-transactional-email/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/send-transactional-email/deliver.ts",
    "supabase/functions/send-transactional-email/resolve.ts",
    "supabase/functions/send-transactional-email/templates.ts"
   ],
   "supabase/functions/sicoob-approval-notifications/index.ts": [
    "supabase/functions/_shared/approval-delivery.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/sicoob-approval-reconciliation/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/edge-contracts.ts",
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/sicoob-artwork-register/identity.ts": [
    "supabase/functions/sicoob-document-ingest/inspection.ts"
   ],
   "supabase/functions/sicoob-artwork-register/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/sicoob-artwork-register/identity.ts"
   ],
   "supabase/functions/sicoob-document-ingest/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/sicoob-document-ingest/inspection.ts",
    "supabase/functions/sicoob-document-ingest/registration-state.ts",
    "supabase/functions/sicoob-document-ingest/scanner.ts"
@@ -14141,9 +14249,12 @@
    "supabase/functions/sicoob-kit-quote/idempotency.ts"
   ],
   "supabase/functions/sicoob-reorder/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/external-product-contract.ts",
    "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts",
    "supabase/functions/sicoob-kit-quote/catalog.ts",
    "supabase/functions/sicoob-reorder/catalog.ts",
    "supabase/functions/sicoob-reorder/idempotency.ts"
@@ -14154,8 +14265,11 @@
   ],
   "supabase/functions/sicoob-seed-qa/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/sicoob-seed/index.ts": [
    "supabase/functions/_shared/authorize.ts",
@@ -14173,10 +14287,13 @@
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/step-up-verify/index.ts": [
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/step-up-otp-delivery.ts",
    "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/supabase-client-adapter.ts"
+   "supabase/functions/_shared/supabase-client-adapter.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/system-healthcheck/index.ts": [
    "supabase/functions/_shared/authorize.ts",
@@ -14229,14 +14346,19 @@
   ],
   "supabase/functions/webauthn/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/webhook-dispatcher/index.ts": [
    "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/contract-envelope.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
+   "supabase/functions/_shared/edge-contracts.ts",
    "supabase/functions/_shared/external-fetch.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",

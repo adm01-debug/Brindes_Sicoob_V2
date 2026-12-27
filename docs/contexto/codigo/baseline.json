@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e3e2561855a0dca96b1632025f23f24de37189d6",
+  "commit": "dfde3057e720b7f3d441f4c78964bd68136e4aa3",
   "branch": "main",
-  "data_commit": "2026-12-27T04:53:15Z",
+  "data_commit": "2026-12-27T13:38:32Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "dfde305",
+    "data": "2026-12-27",
+    "assunto": "Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)"
+   },
    {
     "sha": "e3e2561",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "9047b72",
     "data": "2026-12-24",
     "assunto": "chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)"
-   },
-   {
-    "sha": "b9414f8",
-    "data": "2026-12-23",
-    "assunto": "fix(edge): paginas publicas voltam a falar com o servidor (#1242)"
    }
   ],
-  "arquivos_mudados_7d": 572,
+  "arquivos_mudados_7d": 616,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -148,16 +148,16 @@
     "mudancas": 112
    },
    {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 111
+   },
+   {
     "pasta": "src/pages/admin",
     "mudancas": 108
    },
    {
     "pasta": "src/components/quotes",
     "mudancas": 107
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 99
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6205,
-  "arquivos_codigo": 3815,
-  "linhas_codigo": 588935,
+  "arquivos_total": 6220,
+  "arquivos_codigo": 3830,
+  "linhas_codigo": 594057,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1358,
+  "testes": 1362,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1043
@@ -899,8 +899,8 @@
    "linhas": 4746
   },
   "supabase/functions": {
-   "arquivos": 276,
-   "linhas": 45642
+   "arquivos": 287,
+   "linhas": 49092
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -951,8 +951,8 @@
    "linhas": 519
   },
   "tests/contract": {
-   "arquivos": 1,
-   "linhas": 34
+   "arquivos": 4,
+   "linhas": 1595
   },
   "tests/contracts": {
    "arquivos": 1,
@@ -1043,8 +1043,8 @@
    "linhas": 291
   },
   "tests/scenarios": {
-   "arquivos": 53,
-   "linhas": 6045
+   "arquivos": 54,
+   "linhas": 6156
   },
   "tests/scripts": {
    "arquivos": 55,
@@ -1197,6 +1197,10 @@
    "linhas": 913
   },
   {
+   "arquivo": "supabase/functions/_shared/contract-envelope.ts",
+   "linhas": 904
+  },
+  {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
    "linhas": 881
   },
@@ -1235,19 +1239,15 @@
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",
    "linhas": 745
-  },
-  {
-   "arquivo": "src/pages/Auth.tsx",
-   "linhas": 743
   }
  ],
  "qualidade": {
-  "any": 478,
-  "console_log": 539,
+  "any": 483,
+  "console_log": 540,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 18,
-  "arquivos_acima_500_linhas": 88
+  "todos": 22,
+  "arquivos_acima_500_linhas": 90
  },
  "todos": [
   {
@@ -1287,6 +1287,12 @@
    "texto": "ou PARTE do bloqueio. */"
   },
   {
+   "arquivo": "supabase/functions/_shared/contract-envelope.ts",
+   "linha": 508,
+   "tipo": "TODO",
+   "texto": "valor:"
+  },
+  {
    "arquivo": "supabase/functions/_shared/credential-placeholder.ts",
    "linha": 81,
    "tipo": "TODO",
@@ -1321,6 +1327,24 @@
    "linha": 88,
    "tipo": "XXX",
    "texto": "\"');"
+  },
+  {
+   "arquivo": "tests/contract/_contract-cases.ts",
+   "linha": 3,
+   "tipo": "TODO",
+   "texto": "endpoint,"
+  },
+  {
+   "arquivo": "tests/contract/edge-contract-envelope.test.ts",
+   "linha": 70,
+   "tipo": "TODO",
+   "texto": "contrato escrito, inclusive o que a função ainda não"
+  },
+  {
+   "arquivo": "tests/contract/edge-contract-envelope.test.ts",
+   "linha": 576,
+   "tipo": "TODO",
+   "texto": "valor: o endpoint quebraria inteiro"
   },
   {
    "arquivo": "tests/edge-functions/credencial-placeholder.test.ts",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1358,
+ "total": 1362,
  "por_tipo": {
-  "contrato": 14,
+  "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1104
+  "unit": 1105
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1053
+   "arquivos": 1057
   },
   {
    "padrao": "e2e/",
@@ -5189,6 +5189,34 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/contract/_contract-cases.ts",
+   "tipo": "contrato",
+   "linhas": 272,
+   "testa": [
+    "supabase/functions/_shared/contract-envelope.ts"
+   ],
+   "casos": 0
+  },
+  {
+   "arquivo": "tests/contract/edge-contract-coverage.test.ts",
+   "tipo": "contrato",
+   "linhas": 257,
+   "testa": [
+    "supabase/functions/_shared/edge-contracts.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "tests/contract/edge-contract-envelope.test.ts",
+   "tipo": "contrato",
+   "linhas": 1032,
+   "testa": [
+    "supabase/functions/_shared/contract-envelope.ts",
+    "supabase/functions/_shared/edge-contracts.ts"
+   ],
+   "casos": 57
+  },
+  {
    "arquivo": "tests/contract/sicoob-sync.test.ts",
    "tipo": "contrato",
    "linhas": 34,
@@ -10073,6 +10101,13 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/scenarios/_modulos-edge.mjs",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
    "tipo": "unit",
    "linhas": 223,
@@ -10215,7 +10250,7 @@
   {
    "arquivo": "tests/scenarios/edge-aprovacao-publica.mjs",
    "tipo": "unit",
-   "linhas": 109,
+   "linhas": 117,
    "testa": [],
    "casos": 9
   },
@@ -10254,7 +10289,7 @@
   {
    "arquivo": "tests/scenarios/email-transacional-legado.mjs",
    "tipo": "unit",
-   "linhas": 211,
+   "linhas": 219,
    "testa": [],
    "casos": 9
   },
@@ -10326,7 +10361,7 @@
   {
    "arquivo": "tests/scenarios/notificacoes-aprovacao.mjs",
    "tipo": "unit",
-   "linhas": 284,
+   "linhas": 279,
    "testa": [],
    "casos": 23
   },
@@ -10351,7 +10386,7 @@
   {
    "arquivo": "tests/scenarios/operacoes-internas-seguras.mjs",
    "tipo": "unit",
-   "linhas": 201,
+   "linhas": 214,
    "testa": [],
    "casos": 9
   },
@@ -12753,10 +12788,12 @@
   "supabase/functions/_shared/comparison-price-watcher-contract.ts": 1,
   "supabase/functions/_shared/connection-test-runner.ts": 3,
   "supabase/functions/_shared/connection-timeouts.ts": 1,
+  "supabase/functions/_shared/contract-envelope.ts": 2,
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/credential-placeholder.ts": 1,
   "supabase/functions/_shared/credentials.ts": 1,
   "supabase/functions/_shared/edge-authz-manifest.ts": 2,
+  "supabase/functions/_shared/edge-contracts.ts": 2,
   "supabase/functions/_shared/expert-chat-contract.ts": 1,
   "supabase/functions/_shared/external-db-aliases.ts": 2,
   "supabase/functions/_shared/external-db-config.ts": 2,

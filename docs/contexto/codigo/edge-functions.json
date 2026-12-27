@@ -66,11 +66,22 @@
   "supabase/functions/_shared/connection-test-runner.ts",
   "supabase/functions/_shared/connection-timeouts.test.ts",
   "supabase/functions/_shared/connection-timeouts.ts",
+  "supabase/functions/_shared/contract-envelope.ts",
+  "supabase/functions/_shared/contracts/_base.ts",
+  "supabase/functions/_shared/contracts/comunicacao.ts",
+  "supabase/functions/_shared/contracts/leitura-propria.ts",
+  "supabase/functions/_shared/contracts/operacao.ts",
+  "supabase/functions/_shared/contracts/relatorios-bi.ts",
+  "supabase/functions/_shared/contracts/seguranca.ts",
+  "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
+  "supabase/functions/_shared/contracts/sicoob-pedidos.ts",
+  "supabase/functions/_shared/contracts/uploads.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/credential-placeholder.ts",
   "supabase/functions/_shared/credentials.test.ts",
   "supabase/functions/_shared/credentials.ts",
   "supabase/functions/_shared/edge-authz-manifest.ts",
+  "supabase/functions/_shared/edge-contracts.ts",
   "supabase/functions/_shared/expert-chat-contract.ts",
   "supabase/functions/_shared/external-db-aliases.ts",
   "supabase/functions/_shared/external-db-cache.ts",
@@ -123,7 +134,7 @@
    "nome": "admin-audit-hook",
    "entrada": "supabase/functions/admin-audit-hook/index.ts",
    "arquivos": 1,
-   "linhas": 110,
+   "linhas": 139,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -138,8 +149,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/utils/adminAudit.ts"
@@ -256,7 +270,7 @@
    "nome": "auth-integrity-check",
    "entrada": "supabase/functions/auth-integrity-check/index.ts",
    "arquivos": 1,
-   "linhas": 77,
+   "linhas": 96,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -274,9 +288,12 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "request-id.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/services/authIntegrityService.ts"
@@ -290,7 +307,7 @@
    "nome": "bi-copilot",
    "entrada": "supabase/functions/bi-copilot/index.ts",
    "arquivos": 1,
-   "linhas": 199,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -306,10 +323,13 @@
    "usa_shared": [
     "ai-usage.ts",
     "auth.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "prompt-safety.ts",
     "rate-limiter.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/bi/BIAiCopilot.tsx"
@@ -323,7 +343,7 @@
    "nome": "bi-share-dossier",
    "entrada": "supabase/functions/bi-share-dossier/index.ts",
    "arquivos": 2,
-   "linhas": 275,
+   "linhas": 291,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -345,8 +365,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "bot-protection.ts",
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/bi/useClientSeasonality.ts",
@@ -361,7 +384,7 @@
    "nome": "block-ip-temporarily",
    "entrada": "supabase/functions/block-ip-temporarily/index.ts",
    "arquivos": 1,
-   "linhas": 132,
+   "linhas": 157,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -381,9 +404,12 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "request-id.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/security/BlockIpButton.tsx"
@@ -1068,7 +1094,7 @@
    "nome": "e2e-cleanup",
    "entrada": "supabase/functions/e2e-cleanup/index.ts",
    "arquivos": 1,
-   "linhas": 674,
+   "linhas": 688,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1095,8 +1121,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
+    "edge-contracts.ts",
     "structured-logger.ts",
-    "supabase-client-adapter.ts"
+    "supabase-client-adapter.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1456,7 +1485,7 @@
    "nome": "force-global-logout",
    "entrada": "supabase/functions/force-global-logout/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 232,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1476,8 +1505,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/security/ForceGlobalLogoutDialog.tsx"
@@ -1686,7 +1718,7 @@
    "nome": "get-app-logs",
    "entrada": "supabase/functions/get-app-logs/index.ts",
    "arquivos": 1,
-   "linhas": 73,
+   "linhas": 88,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1701,10 +1733,13 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "ilike-pattern.ts",
     "request-id.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/telemetry/AppLogsTable.tsx"
@@ -1784,7 +1819,7 @@
    "nome": "github-fix-config",
    "entrada": "supabase/functions/github-fix-config/index.ts",
    "arquivos": 3,
-   "linhas": 499,
+   "linhas": 527,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1804,9 +1839,12 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
     "credentials.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useGitHubConfigDrift.ts"
@@ -1912,7 +1950,7 @@
    "nome": "kit-ai-builder",
    "entrada": "supabase/functions/kit-ai-builder/index.ts",
    "arquivos": 1,
-   "linhas": 173,
+   "linhas": 190,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1928,10 +1966,13 @@
    "usa_shared": [
     "ai-usage.ts",
     "auth.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "prompt-safety.ts",
     "public-endpoint-guard.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/kit-builder/KitAIPromptDialog.tsx"
@@ -2497,7 +2538,7 @@
    "nome": "monthly-health-report",
    "entrada": "supabase/functions/monthly-health-report/index.ts",
    "arquivos": 2,
-   "linhas": 422,
+   "linhas": 435,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2521,11 +2562,14 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
+    "edge-contracts.ts",
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
     "request-id.ts",
     "scheduled-report-email.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -2537,7 +2581,7 @@
    "nome": "ownership-audit",
    "entrada": "supabase/functions/ownership-audit/index.ts",
    "arquivos": 1,
-   "linhas": 137,
+   "linhas": 159,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2558,12 +2602,15 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts",
-    "supabase-client-adapter.ts"
+    "supabase-client-adapter.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/pages/admin/OwnershipAuditAdminPage.tsx"
@@ -2577,7 +2624,7 @@
    "nome": "ownership-repair",
    "entrada": "supabase/functions/ownership-repair/index.ts",
    "arquivos": 1,
-   "linhas": 115,
+   "linhas": 137,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2595,10 +2642,13 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "request-id.ts",
     "structured-logger.ts",
-    "supabase-client-adapter.ts"
+    "supabase-client-adapter.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/OwnershipRepairDialog.tsx"
@@ -2735,7 +2785,7 @@
    "nome": "process-scheduled-reports",
    "entrada": "supabase/functions/process-scheduled-reports/index.ts",
    "arquivos": 3,
-   "linhas": 373,
+   "linhas": 389,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2757,13 +2807,16 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
     "read-limited-body.ts",
     "scheduled-report-data.ts",
     "scheduled-report-email.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useScheduledReports.ts"
@@ -2838,7 +2891,7 @@
    "nome": "quote-approval",
    "entrada": "supabase/functions/quote-approval/index.ts",
    "arquivos": 1,
-   "linhas": 94,
+   "linhas": 125,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -2857,9 +2910,12 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "rate-limiter.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useQuoteApprovalToken.ts",
@@ -2912,7 +2968,7 @@
    "nome": "quote-price-attestation",
    "entrada": "supabase/functions/quote-price-attestation/index.ts",
    "arquivos": 3,
-   "linhas": 722,
+   "linhas": 736,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2942,9 +2998,12 @@
    "usa_shared": [
     "catalog-client.ts",
     "circuit-breaker.ts",
+    "contract-envelope.ts",
     "cors.ts",
     "external-product-contract.ts",
-    "structured-logger.ts"
+    "leitura-propria.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3192,7 +3251,7 @@
    "nome": "secure-upload",
    "entrada": "supabase/functions/secure-upload/index.ts",
    "arquivos": 1,
-   "linhas": 211,
+   "linhas": 241,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3211,9 +3270,12 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "request-id.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/components/admin/ImageUploadButton.tsx",
@@ -3304,7 +3366,7 @@
    "nome": "send-newsletter",
    "entrada": "supabase/functions/send-newsletter/index.ts",
    "arquivos": 2,
-   "linhas": 214,
+   "linhas": 241,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3322,8 +3384,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/pages/admin/AdminNewsletterPage.tsx"
@@ -3418,7 +3483,7 @@
    "nome": "send-transactional-email",
    "entrada": "supabase/functions/send-transactional-email/index.ts",
    "arquivos": 4,
-   "linhas": 782,
+   "linhas": 815,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3443,8 +3508,11 @@
    ],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useTransactionalEmail.ts"
@@ -3458,7 +3526,7 @@
    "nome": "sicoob-approval-notifications",
    "entrada": "supabase/functions/sicoob-approval-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 103,
+   "linhas": 134,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3483,8 +3551,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "approval-delivery.ts",
+    "contract-envelope.ts",
+    "edge-contracts.ts",
     "public-endpoint-guard.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3496,7 +3567,7 @@
    "nome": "sicoob-approval-reconciliation",
    "entrada": "supabase/functions/sicoob-approval-reconciliation/index.ts",
    "arquivos": 1,
-   "linhas": 66,
+   "linhas": 97,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3515,8 +3586,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx"
@@ -3530,7 +3604,7 @@
    "nome": "sicoob-artwork-register",
    "entrada": "supabase/functions/sicoob-artwork-register/index.ts",
    "arquivos": 2,
-   "linhas": 163,
+   "linhas": 184,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3548,8 +3622,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3561,7 +3638,7 @@
    "nome": "sicoob-document-ingest",
    "entrada": "supabase/functions/sicoob-document-ingest/index.ts",
    "arquivos": 4,
-   "linhas": 461,
+   "linhas": 498,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3586,8 +3663,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
-    "structured-logger.ts"
+    "edge-contracts.ts",
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
@@ -3639,7 +3719,7 @@
    "nome": "sicoob-reorder",
    "entrada": "supabase/functions/sicoob-reorder/index.ts",
    "arquivos": 3,
-   "linhas": 781,
+   "linhas": 811,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -3666,9 +3746,12 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "external-product-contract.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/services/QuoteService.ts",
@@ -3751,7 +3834,7 @@
    "nome": "sicoob-seed-qa",
    "entrada": "supabase/functions/sicoob-seed-qa/index.ts",
    "arquivos": 1,
-   "linhas": 193,
+   "linhas": 215,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3778,8 +3861,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
+    "edge-contracts.ts",
     "request-id.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/lib/qa-seed.ts"
@@ -3834,7 +3920,7 @@
    "nome": "step-up-verify",
    "entrada": "supabase/functions/step-up-verify/index.ts",
    "arquivos": 1,
-   "linhas": 394,
+   "linhas": 413,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3858,10 +3944,13 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "step-up-otp-delivery.ts",
     "structured-logger.ts",
-    "supabase-client-adapter.ts"
+    "supabase-client-adapter.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -4090,7 +4179,7 @@
    "nome": "webauthn",
    "entrada": "supabase/functions/webauthn/index.ts",
    "arquivos": 1,
-   "linhas": 337,
+   "linhas": 381,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -4111,9 +4200,12 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
+    "edge-contracts.ts",
     "request-id.ts",
-    "structured-logger.ts"
+    "structured-logger.ts",
+    "zod-validate.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWebAuthn.ts"
@@ -4127,7 +4219,7 @@
    "nome": "webhook-dispatcher",
    "entrada": "supabase/functions/webhook-dispatcher/index.ts",
    "arquivos": 4,
-   "linhas": 972,
+   "linhas": 1013,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -4151,8 +4243,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "contract-envelope.ts",
     "cors.ts",
     "credentials.ts",
+    "edge-contracts.ts",
     "external-fetch.ts",
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
