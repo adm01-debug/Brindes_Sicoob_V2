@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "42d58aff7b9e0767da9812a752726353f826dd1a",
+  "sha": "7bafb41bdc78a7372daa969fea4418ca93448b85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-27 15:07 UTC",
+  "generated_at": "2026-12-27 21:23 UTC",
   "files_total": 6238,
   "code_files": 4668,
   "code_lines": 681667
@@ -314934,10 +314934,23 @@
   }
  },
  "git": {
-  "sha": "42d58aff7b9e0767da9812a752726353f826dd1a",
+  "sha": "7bafb41bdc78a7372daa969fea4418ca93448b85",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7bafb41",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)",
+    "files": [
+     "docs/pendencias/ADM-29-fila-de-otimiza-o-executa-sem-otimizar-nada.md",
+     "docs/pendencias/ADM-30-consumo-e-cota-de-ia-n-o-cobre-todas-as-fun-es.md",
+     "docs/pendencias/ADM-31-workflows-ia-canvas-s-em-mem-ria.md",
+     "docs/pendencias/ADM-41-alertas-inteligentes-com-lista-fixa-e-rf-o.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "42d58af",
     "date": "2026-12-27",
@@ -315514,21 +315527,16 @@
      "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
      "supabase/schema-baseline.sql"
     ]
-   },
-   {
-    "sha": "2a57d32",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(test): telemetria deixa de falhar na virada do bucket (#1217)",
-    "files": [
-     "tests/lib/telemetry-logic.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     4
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    3
    ],
    [
     "src/pages/QuoteBuilderPage.tsx",
@@ -315600,10 +315608,6 @@
    ],
    [
     "src/pages/GestorApprovalsPage.tsx",
-    2
-   ],
-   [
-    "src/components/products/PriceFreshnessThresholdEditor.tsx",
     2
    ]
   ]

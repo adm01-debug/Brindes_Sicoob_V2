@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `42d58aff7b9e0767da9812a752726353f826dd1a` (2026-12-27T14:44:37Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7bafb41bdc78a7372daa969fea4418ca93448b85` (2026-12-27T17:22:21Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -540,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45127 nós · 76961 arestas · 3063 comunidades · grafo do commit `42d58aff`
-- comunidades maiores: ref_lib (743), ref_components (661), react (525), schema-baseline.sql (496), ref_integrations (428), @tanstack/react-query (365), ref_node_fs (296), ref_pages (284), structured-logger.ts (257), req (238), react-router-dom (237), ref_contexts (220)
+- 45127 nós · 76966 arestas · 3060 comunidades · grafo do commit `7bafb41b`
+- comunidades maiores: ref_lib (747), ref_components (659), react (546), schema-baseline.sql (496), ref_integrations (440), @tanstack/react-query (343), structured-logger.ts (335), ref_node_fs (312), ref_pages (284), react-router-dom (248), sonner (236), date-fns (201)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -549,7 +549,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (49)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
-- docs/pendencias/_ordem.md (15)
+- docs/pendencias/_ordem.md (16)
 - .github/workflows/sicoob-ci.yml (12)
 - package.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
@@ -793,6 +793,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `7bafb41` docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)
 - 2026-12-27 `42d58af` feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)
 - 2026-12-27 `dfde305` Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)
 - 2026-12-27 `e3e2561` fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)
@@ -807,7 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `cb59019` fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)
 - 2026-12-25 `3af7c48` docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)
 - 2026-12-25 `399ea0a` docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)
-- 2026-12-25 `ac2c298` fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "42d58aff7b9e0767da9812a752726353f826dd1a",
+  "commit": "7bafb41bdc78a7372daa969fea4418ca93448b85",
   "branch": "main",
-  "data_commit": "2026-12-27T14:44:37Z",
+  "data_commit": "2026-12-27T17:22:21Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7bafb41",
+    "data": "2026-12-27",
+    "assunto": "docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)"
+   },
    {
     "sha": "42d58af",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "b1ce8ba",
     "data": "2026-12-24",
     "assunto": "fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)"
-   },
-   {
-    "sha": "6f7acfa",
-    "data": "2026-12-24",
-    "assunto": "fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)"
    }
   ],
-  "arquivos_mudados_7d": 657,
+  "arquivos_mudados_7d": 661,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -152,12 +152,12 @@
     "mudancas": 111
    },
    {
-    "pasta": "src/components/quotes",
+    "pasta": "src/pages/admin",
     "mudancas": 109
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 109
+    "pasta": "src/components/quotes",
+    "mudancas": 108
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",

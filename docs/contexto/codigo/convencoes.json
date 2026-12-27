@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)",
    "feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)",
    "Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)",
    "fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)",
-   "chore: lote de 2 entregas (#1264, #1266) (#1269)",
-   "ci: verificações de tela só quando a PR muda a interface (#1268)"
+   "chore: lote de 2 entregas (#1264, #1266) (#1269)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
