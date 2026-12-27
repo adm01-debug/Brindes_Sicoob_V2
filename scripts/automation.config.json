@@ -1833,6 +1833,22 @@
       "manual": ["python3", "scripts/qa/simular-views-notifications-hardening.py"],
       "triggers": ["manual"],
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-simular-invalida-aprovacao-arte",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-invalida-aprovacao-arte.py"],
+      "manual": ["python3", "scripts/qa/simular-invalida-aprovacao-arte.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador da invalidacao de aprovacao de arte (SIC-070); roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-simular-notificacoes-sic113",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-notificacoes-sic113.py"],
+      "manual": ["python3", "scripts/qa/simular-notificacoes-sic113.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador dos avisos de desconto e comentarios no servidor (SIC-113); tambem roda no ci.yml em PostgreSQL descartavel."
     }
   ],
   "ci": [
