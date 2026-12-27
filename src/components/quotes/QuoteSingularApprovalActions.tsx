@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAuth } from "@/contexts/AuthContext";
+import { askConfirm } from "@/stores/useConfirmDialogStore";
 import { useQuotes } from "@/hooks/quotes/useQuotes";
 import { toast } from "sonner";
 
@@ -22,7 +23,7 @@ interface Props {
   onActionComplete?: () => void;
 }
 
-function useApprovalActions({ quoteId, onActionComplete }: Pick<Props, "quoteId" | "onActionComplete">) {
+function useApprovalActions({ quoteId, quoteNumber, onActionComplete }: Pick<Props, "quoteId" | "quoteNumber" | "onActionComplete">) {
   const { updateQuoteStatus } = useQuotes();
   const [isProcessing, setIsProcessing] = useState(false);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
@@ -42,7 +43,14 @@ function useApprovalActions({ quoteId, onActionComplete }: Pick<Props, "quoteId"
     const fullNotes = suggestedItems.trim() ? `${notes}\n\nModificações sugeridas:\n${suggestedItems}` : notes;
     await runStatus("rejected_singular", fullNotes, "Solicitação de ajuste enviada ao PAC", () => setAdjustDialogOpen(false));
   };
-  const handleApprove = () => runStatus("approved_singular", undefined, "Orçamento aprovado!");
+  const handleApprove = async () => {
+    if (!(await askConfirm({
+      title: quoteNumber ? `Aprovar o orçamento ${quoteNumber}?` : "Aprovar este orçamento?",
+      description: "A aprovação fica registrada em seu nome.",
+      confirmLabel: "Aprovar orçamento",
+    }))) return;
+    await runStatus("approved_singular", undefined, "Orçamento aprovado!");
+  };
   const handleReject = async () => {
     if (!notes.trim()) return void toast.error("Por favor, informe o motivo da rejeição");
     await runStatus("rejected_singular", notes, "Orçamento devolvido para o PAC", () => setRejectDialogOpen(false));
@@ -105,7 +113,7 @@ function RejectionDialog({ actions }: { actions: ApprovalActions }) {
 
 export function QuoteSingularApprovalActions({ quoteId, status, quoteNumber, onActionComplete }: Props) {
   const { isGestorCompras, isCompradorSingular, isDev } = useAuth();
-  const actions = useApprovalActions({ quoteId, onActionComplete });
+  const actions = useApprovalActions({ quoteId, quoteNumber, onActionComplete });
   if (!(isGestorCompras || isCompradorSingular || isDev) || status !== "pending_singular_approval") return null;
 
   return <><ApprovalToolbar actions={actions} quoteNumber={quoteNumber} />

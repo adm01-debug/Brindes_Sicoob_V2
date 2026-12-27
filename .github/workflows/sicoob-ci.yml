@@ -42,6 +42,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       codigo: ${{ steps.calc.outputs.codigo }}
+      interface: ${{ steps.calc.outputs.interface }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,7 +58,7 @@ jobs:
 
   transacoes:
     needs: escopo
-    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.codigo != 'false' }}
     name: Verba e aprovação transacionais
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -113,11 +114,12 @@ jobs:
           python3 scripts/qa/simular-helper-vinculo-ativo.py
           python3 scripts/qa/simular-plc35-alertas-operacionais.py
           python3 scripts/qa/simular-jornada-receita.py
+          python3 scripts/qa/simular-recompra-arte-aprovada.py
           python3 scripts/qa/simular-plc35-consulta-negada.py
 
   experiencia:
     needs: escopo
-    if: ${{ !cancelled() && github.actor != 'Copilot' && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.interface != 'false' }}
     name: Entrada e demonstração responsivas
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -177,7 +179,6 @@ jobs:
     # QA-09: 52 arquivos de teste Deno das Edge Functions existiam no repo e
     # nenhum era executado. Unitarios rodam sempre (sem rede); os que exigem
     # ambiente real se auto-pulam via `ignore: SEM_AMBIENTE`.
-    if: github.actor != 'Copilot'
     name: Contratos das Edge Functions (Deno)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -202,7 +203,7 @@ jobs:
     # NÃO está entre os 10 obrigatórios de `main` (medido em 02/12/2026 em
     # `branches/main/protection`). Se algum dia entrar, esta linha passa a poder
     # liberar merge sem cobertura e precisa ser repensada.
-    if: always() && !cancelled() && github.actor != 'Copilot'
+    if: always() && !cancelled()
     needs: [escopo, transacoes, experiencia]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -212,6 +213,7 @@ jobs:
           RESULTADO_ESCOPO: ${{ needs.escopo.result }}
           RESULTADO_TRANSACOES: ${{ needs.transacoes.result }}
           RESULTADO_EXPERIENCIA: ${{ needs.experiencia.result }}
+          INTERFACE: ${{ needs.escopo.outputs.interface }}
         run: |
           if [[ "$RESULTADO_ESCOPO" != "success" ]]; then
             echo "::error::Classificação de escopo falhou: $RESULTADO_ESCOPO"
@@ -220,6 +222,11 @@ jobs:
           # PR só de documentação: o escopo pulou os contratos de propósito; `skipped` aqui não é falha.
           if [[ "$RESULTADO_TRANSACOES" == "skipped" && "$RESULTADO_EXPERIENCIA" == "skipped" ]]; then
             echo "Escopo sem código (só documentação): contratos Sicoob não se aplicam a esta PR."
+            exit 0
+          fi
+          # PR que não muda a tela (só banco ou Edge Function): vale o contrato transacional.
+          if [[ "$RESULTADO_TRANSACOES" == "success" && "$RESULTADO_EXPERIENCIA" == "skipped" && "$INTERFACE" == "false" ]]; then
+            echo "Contratos transacionais aprovados; a PR não muda a interface."
             exit 0
           fi
           if [[ "$RESULTADO_TRANSACOES" != "success" || "$RESULTADO_EXPERIENCIA" != "success" ]]; then

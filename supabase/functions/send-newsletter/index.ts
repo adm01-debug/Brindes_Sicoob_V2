@@ -1,5 +1,8 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { authorize } from "../_shared/authorize.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { deliverTransactionalEmail } from "../send-transactional-email/deliver.ts";
@@ -23,6 +26,18 @@ import { parseNewsletterPayload, renderNewsletterHtml } from "./newsletter-mail.
 const ENDPOINT = "send-newsletter";
 const MAX_SENDS_PER_HOUR = 5;
 
+/**
+ * Forma que o handler lê. `parseNewsletterPayload` continua sendo quem recusa
+ * (com os textos de sempre), então a v1 do contrato não impõe tipo a nada.
+ */
+interface CorpoDeNewsletter {
+  subject?: unknown;
+  message?: unknown;
+  includeInactive?: unknown;
+  batchSize?: unknown;
+  [key: string]: unknown;
+}
+
 function criarJsonRes(corsHeaders: Record<string, string>) {
   return (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
@@ -43,12 +58,24 @@ serve(withStructuredLogging(ENDPOINT, async (req) => {
 
   const { supabaseAdmin, user } = auth;
 
-  let raw: unknown;
-  try {
-    raw = await req.json();
-  } catch {
-    return jsonRes({ error: "json_invalido" }, 400);
-  }
+  // Contrato depois do authorize() de propósito: quem não é supervisor recebe a
+  // recusa dele e não aprende a forma do corpo.
+  const contrato = await parseContractBody<CorpoDeNewsletter>(
+    req,
+    z,
+    EDGE_CONTRACTS["send-newsletter"],
+    {
+      corsHeaders,
+      legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["send-newsletter"],
+    },
+  );
+  if (!contrato.ok) return contrato.response;
+  const raw: unknown = contrato.data;
+  const sucesso = (body: unknown) =>
+    new Response(JSON.stringify(body), {
+      status: 200,
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
+    });
 
   const parsed = parseNewsletterPayload(raw);
   if (!parsed.ok) return jsonRes({ error: parsed.error }, 400);
@@ -78,7 +105,7 @@ serve(withStructuredLogging(ENDPOINT, async (req) => {
 
   const recipients = (subscribers ?? []) as Array<{ id: string; email: string; full_name: string | null }>;
   if (recipients.length === 0) {
-    return jsonRes({ ok: true, total: 0, sent: 0, failed: 0, remaining: 0, failures: [] });
+    return sucesso({ ok: true, total: 0, sent: 0, failed: 0, remaining: 0, failures: [] });
   }
 
   const failures: Array<{ email: string; errorCode: string }> = [];
@@ -114,7 +141,7 @@ serve(withStructuredLogging(ENDPOINT, async (req) => {
     .select("id", { count: "exact", head: true })
     .eq("is_active", true);
 
-  return jsonRes({
+  return sucesso({
     ok: failures.length === 0,
     total: recipients.length,
     sent,

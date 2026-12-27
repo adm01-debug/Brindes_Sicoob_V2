@@ -1,5 +1,4 @@
 // Barrel export para hooks de Gravação
-export { useTecnicasGravacao, useTecnicaGravacao } from './useTecnicasGravacao';
 export { useVariantesGravacao } from './useVariantesGravacao';
 export { useFornecedoresGravacao } from './useFornecedoresGravacao';
 
