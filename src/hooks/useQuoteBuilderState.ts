@@ -799,9 +799,12 @@ export function useQuoteBuilderState() {
     deliveryDate,
     shippingType,
     shippingCost,
+    taxesIncluded,
+    taxesPending,
     discountType,
     discountValue,
     negotiationMarkup,
+    campaignId,
   });
   formSnapshotRef.current = {
     clientId,
@@ -817,9 +820,12 @@ export function useQuoteBuilderState() {
     deliveryDate,
     shippingType,
     shippingCost,
+    taxesIncluded,
+    taxesPending,
     discountType,
     discountValue,
     negotiationMarkup,
+    campaignId,
   };
   // Estado, não ref: `hasUnsavedData` é um useMemo sobre os campos do
   // formulário. Escrever num ref não muda dependência nenhuma, então o valor
@@ -853,6 +859,7 @@ export function useQuoteBuilderState() {
       discountType,
       discountValue,
       negotiationMarkup,
+      campaignId,
     });
     return current !== baselineSalvo;
   }, [
@@ -875,6 +882,7 @@ export function useQuoteBuilderState() {
     discountType,
     discountValue,
     negotiationMarkup,
+    campaignId,
   ]);
 
   // ── Actions ──
@@ -1140,7 +1148,7 @@ export function useQuoteBuilderState() {
     navigate, quoteId, isEditMode, loadingQuote, quoteLoadError, hasUnsavedData, user, draftScopeId,
     recarregarOrcamento: () => setQuoteReloadKey((chave) => chave + 1),
     /** O formulário bate com o que o servidor confirmou no último salvamento. */
-    salvoNoServidor: baselineSalvo !== null && !hasUnsavedData,
+    salvoNoServidor: isEditMode && baselineSalvo !== null && !hasUnsavedData,
     clientId, setClientId, contactId, setContactId,
     companyInfo, setCompanyInfo, contactInfo, setContactInfo,
     validityDays, setValidityDays, validUntil, setValidUntil,

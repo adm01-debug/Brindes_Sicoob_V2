@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { stubsDeContrato } from './_modulos-edge.mjs';
 import { webcrypto } from 'node:crypto';
+
+// Módulos de contrato carregados de verdade, não falsificados: o envelope é a
+// resposta que estes cenários conferem.
+const MODULOS_DE_CONTRATO = stubsDeContrato();
 
 function app(targetResult, rateResult = { data: { allowed: true }, error: null }) {
   let handler;
@@ -24,6 +29,9 @@ function app(targetResult, rateResult = { data: { allowed: true }, error: null }
       if (name.includes('structured-logger')) return { withStructuredLogging: (_name, fn) => fn };
       if (name.includes('rate-limiter')) return { RateLimiter: class {}, applyRateLimit: async () => null };
       if (name.includes('cors')) return { getCorsHeaders: () => ({}), handleCorsPreflightIfNeeded: () => null };
+      for (const [trecho, valor] of Object.entries(MODULOS_DE_CONTRATO)) {
+        if (name.includes(trecho)) return valor;
+      }
       throw new Error(name);
     },
   });

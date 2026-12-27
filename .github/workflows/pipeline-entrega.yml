@@ -17,6 +17,14 @@ name: Pipeline de entrega
 on:
   pull_request:
     branches: [main]
+    # Ensaio de publicação: só o que ele confere. Não é check obrigatório.
+    paths:
+      - 'supabase/**'
+      - 'scripts/**'
+      - 'tests/scenarios/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/**'
   workflow_dispatch:
     inputs:
       confirmar:
@@ -29,7 +37,8 @@ permissions:
 
 concurrency:
   group: pipeline-de-entrega-${{ github.ref }}
-  cancel-in-progress: false
+  # Na PR é só ensaio e a rodada antiga é cancelada; a entrega pela main nunca é.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   dry-run:

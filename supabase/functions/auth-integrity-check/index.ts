@@ -3,6 +3,13 @@ import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
+
+interface CorpoDeIntegridade {
+  emails: string[];
+}
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
@@ -18,8 +25,20 @@ Deno.serve(async (req) => {
     if (!actor.ok) return actor.response;
 
     // Validação de entrada = 400; falha da RPC/infra = 500 (catch abaixo).
-    const body = await req.json().catch(() => null);
-    const emails = body?.emails;
+    // O contrato entra depois do `authorize` de propósito: quem não é dev com
+    // AAL2 recebe 403 e não aprende a forma do corpo.
+    const contrato = await parseContractBody<CorpoDeIntegridade>(
+      req,
+      z,
+      EDGE_CONTRACTS["auth-integrity-check"],
+      {
+        corsHeaders,
+        requestId,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["auth-integrity-check"],
+      },
+    );
+    if (!contrato.ok) return log.respond(contrato.response);
+    const emails = contrato.data.emails;
     if (
       !Array.isArray(emails) ||
       emails.length === 0 ||
@@ -63,7 +82,7 @@ Deno.serve(async (req) => {
     log.info("check_ok", { results_count: Object.keys(results).length });
 
     return log.respond(new Response(JSON.stringify(results), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
       status: 200,
     }));
   } catch (err) {

@@ -1,8 +1,24 @@
 import { authorize } from "../_shared/authorize.ts";
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from "../_shared/cors.ts";
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/**
+ * Só `action` tem forma fixa: os outros campos continuam `unknown` porque o
+ * caminho `list` não os validava, e a checagem de `reconcile` (linhas abaixo)
+ * segue sendo a que os estreita.
+ */
+interface CorpoDeReconciliacao {
+  action: string;
+  deliveryId?: unknown;
+  resolution?: unknown;
+  reason?: unknown;
+  providerId?: unknown;
+}
 
 Deno.serve(withStructuredLogging("sicoob-approval-reconciliation", async (req) => {
   const preflight = handleCorsPreflightIfNeeded(req);
@@ -15,8 +31,19 @@ Deno.serve(withStructuredLogging("sicoob-approval-reconciliation", async (req) =
 
   const auth = await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
   if (!auth.ok) return auth.response;
-  let body: Record<string, unknown>;
-  try { body = await req.json(); } catch { return json({ error: "json_invalido" }, 400); }
+  // Validação depois do `authorize`: quem não é supervisor recebe 401/403 e não
+  // aprende a forma do corpo.
+  const contrato = await parseContractBody<CorpoDeReconciliacao>(
+    req,
+    z,
+    EDGE_CONTRACTS["sicoob-approval-reconciliation"],
+    {
+      corsHeaders: { ...getCorsHeaders(req), "Cache-Control": "no-store" },
+      legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["sicoob-approval-reconciliation"],
+    },
+  );
+  if (!contrato.ok) return contrato.response;
+  const body = contrato.data;
 
   if (body.action === "list") {
     const health = await auth.supabaseAdmin.rpc("monitor_sicoob_approval_worker");
@@ -42,7 +69,9 @@ Deno.serve(withStructuredLogging("sicoob-approval-reconciliation", async (req) =
       .limit(50);
     if (erroDispatches) return json({ error: "historico_indisponivel" }, 503);
 
-    return json({ deliveries, workerHealth: health.data, dispatches: dispatches ?? [] });
+    return new Response(JSON.stringify({ deliveries, workerHealth: health.data, dispatches: dispatches ?? [] }), {
+      headers: contractResponseHeaders(contrato.version, { ...getCorsHeaders(req), "Cache-Control": "no-store" }),
+    });
   }
 
   if (body.action !== "reconcile" || typeof body.deliveryId !== "string" || !uuid.test(body.deliveryId)
@@ -61,5 +90,7 @@ Deno.serve(withStructuredLogging("sicoob-approval-reconciliation", async (req) =
     p_operator: operator,
   });
   if (error) return json({ error: "reconciliacao_recusada" }, error.code === "P0002" ? 404 : 409);
-  return json({ success: true, deliveryId: data });
+  return new Response(JSON.stringify({ success: true, deliveryId: data }), {
+    headers: contractResponseHeaders(contrato.version, { ...getCorsHeaders(req), "Cache-Control": "no-store" }),
+  });
 }));

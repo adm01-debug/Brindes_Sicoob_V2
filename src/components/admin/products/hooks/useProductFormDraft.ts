@@ -14,6 +14,8 @@ interface ProductFormDraftOptions {
   stepIndex: number;
   setImages: (images: string[]) => void;
   setStepIndex: (index: number) => void;
+  /** Ficha somente leitura não restaura nem grava rascunho: valem os dados do catálogo. */
+  readOnly?: boolean;
 }
 
 interface ProductDraft {
@@ -37,6 +39,11 @@ function useDraftRestore(options: ProductFormDraftOptions, draftKey: string, onR
     if (restoredRef.current) return;
     restoredRef.current = true;
     try {
+      if (options.readOnly) {
+        // `product-draft-new` é compartilhado com o cadastro completo, que grava rascunho: fica.
+        if (options.productId) localStorage.removeItem(draftKey);
+        return;
+      }
       const raw = localStorage.getItem(draftKey);
       if (!raw) return;
       const draft = JSON.parse(raw) as ProductDraft;
@@ -49,12 +56,12 @@ function useDraftRestore(options: ProductFormDraftOptions, draftKey: string, onR
   }, [draftKey, onRestored, options]);
 }
 
-function useDraftPersistence(formValues: ProductFormData, images: string[], stepIndex: number, draftKey: string) {
+function useDraftPersistence(formValues: ProductFormData, images: string[], stepIndex: number, draftKey: string | null) {
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     saveTimerRef.current = setTimeout(() => {
-      if (!formValues.name && !formValues.sku) return;
+      if (!draftKey || (!formValues.name && !formValues.sku)) return;
       try { localStorage.setItem(draftKey, JSON.stringify({ formData: formValues, images, stepIndex, savedAt: Date.now() })); } catch { /* quota excedida */ }
     }, 2000);
     return () => { if (saveTimerRef.current) clearTimeout(saveTimerRef.current); };
@@ -62,12 +69,12 @@ function useDraftPersistence(formValues: ProductFormData, images: string[], step
 }
 
 export function useProductFormDraft({
-  productId, setValue, formValues, images, stepIndex, setImages, setStepIndex,
+  productId, setValue, formValues, images, stepIndex, setImages, setStepIndex, readOnly = false,
 }: ProductFormDraftOptions) {
   const DRAFT_KEY = `product-draft-${productId || 'new'}`;
   const [hasDraft, setHasDraft] = useState(false);
   const markRestored = useCallback(() => setHasDraft(true), []);
-  useDraftRestore({ productId, setValue, formValues, images, stepIndex, setImages, setStepIndex }, DRAFT_KEY, markRestored);
+  useDraftRestore({ productId, setValue, formValues, images, stepIndex, setImages, setStepIndex, readOnly }, DRAFT_KEY, markRestored);
 
   // Show draft restored notification
   useEffect(() => {
@@ -85,7 +92,7 @@ export function useProductFormDraft({
     });
   }, [hasDraft, DRAFT_KEY]);
 
-  useDraftPersistence(formValues, images, stepIndex, DRAFT_KEY);
+  useDraftPersistence(formValues, images, stepIndex, readOnly ? null : DRAFT_KEY);
 
   const clearDraft = useCallback(() => {
     localStorage.removeItem(DRAFT_KEY);
