@@ -122,6 +122,10 @@ jobs:
           python3 scripts/qa/simular-catalogo-eventos-notificacao.py
           python3 scripts/qa/simular-agenda-health-check.py
           python3 scripts/qa/simular-frete-na-criacao-do-kit.py
+          # Simulacoes que existiam no repositorio sem gatilho (QA-51).
+          python3 scripts/qa/simular-numeracao-anual.py
+          python3 scripts/qa/simular-rascunho-por-unidade.py
+          python3 scripts/qa/simular-reprocessar-evento-entrada.py
 
   experiencia:
     needs: escopo

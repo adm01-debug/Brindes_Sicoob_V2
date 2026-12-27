@@ -1,7 +1,7 @@
 {
   "caso_de_teste": "rascunho-por-unidade-e-expiracao",
   "total": 19,
-  "aprovados": 16,
+  "aprovados": 19,
   "casos": [
     {
       "caso": "coluna unit_id existe",
@@ -53,9 +53,9 @@
     },
     {
       "caso": "rascunho vencido some da lista do vendedor",
-      "obtido": "2",
+      "obtido": "1",
       "esperado": "1",
-      "ok": false
+      "ok": true
     },
     {
       "caso": "mas continua no banco ate o purge",
@@ -77,9 +77,9 @@
     },
     {
       "caso": "prazo ajustado a mao nao e desfeito pelo trigger",
-      "obtido": "f",
+      "obtido": "t",
       "esperado": "t",
-      "ok": false
+      "ok": true
     },
     {
       "caso": "os dois rascunhos vivos existem antes do purge",
@@ -89,9 +89,9 @@
     },
     {
       "caso": "purge remove o vencido",
-      "obtido": "1",
+      "obtido": "0",
       "esperado": "0",
-      "ok": false
+      "ok": true
     },
     {
       "caso": "purge remove o rascunho abandonado de 90 dias",
@@ -118,5 +118,5 @@
       "ok": true
     }
   ],
-  "veredito": "REPROVADO"
+  "veredito": "APROVADO"
 }
