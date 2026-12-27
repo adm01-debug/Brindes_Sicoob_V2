@@ -1132,6 +1132,10 @@ const TARGETS = [
     file: "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
     sha256: "cdfa737acd44f1039863685e73429e7befb8605ccc1db62aebbb645b040b7120",
   },
+  {
+    file: "supabase/migrations/20261226013000_sic080_heranca_de_arte_aprovada_funciona.sql",
+    sha256: "41832f2f6ee0ef526d0e147a088204b284c654f3c8e7fadb48ed1a1a1b9196ff",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
