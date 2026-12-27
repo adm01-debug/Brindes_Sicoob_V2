@@ -3,6 +3,9 @@ import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { runBotProtection } from "../_shared/bot-protection.ts";
 import { constantTimeEqual, createBiShareUnavailableResponse, resolveBiShareSecret } from "./contract.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 /**
  * bi-share-dossier — gera token assinado HMAC para compartilhamento público
  * do dossiê BI (read-only, expira em 7 dias).
@@ -59,6 +62,13 @@ async function hmac(payloadB64: string): Promise<string> {
   );
   const sig = await crypto.subtle.sign("HMAC", key, toArrayBuffer(utf8(payloadB64)));
   return b64urlEncode(new Uint8Array(sig));
+}
+
+interface CorpoDeCompartilhamento {
+  clientId: string;
+  clientName: string;
+  ramoAtividade?: string | null;
+  expiresInDays?: number;
 }
 
 interface Payload {
@@ -189,13 +199,19 @@ Deno.serve(withStructuredLogging("bi-share-dossier", async (req) => {
         });
       }
 
-      const body = await req.json().catch(() => null);
-      if (!body || typeof body.clientId !== "string" || typeof body.clientName !== "string") {
-        return new Response(JSON.stringify({ error: "Invalid body" }), {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
+      // Contrato depois do Bearer e do getClaims: validar antes entregaria a
+      // forma do corpo a quem não está autenticado.
+      const contrato = await parseContractBody<CorpoDeCompartilhamento>(
+        req,
+        z,
+        EDGE_CONTRACTS["bi-share-dossier"],
+        {
+          corsHeaders,
+          legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["bi-share-dossier"],
+        },
+      );
+      if (!contrato.ok) return contrato.response;
+      const body = contrato.data;
 
       const expiresInDays = Math.min(Math.max(Number(body.expiresInDays ?? 7), 1), 30);
       const now = Math.floor(Date.now() / 1000);
@@ -217,7 +233,7 @@ Deno.serve(withStructuredLogging("bi-share-dossier", async (req) => {
           url: shareUrl,
           expiresAt: new Date(payload.exp * 1000).toISOString(),
         }),
-        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        { status: 200, headers: contractResponseHeaders(contrato.version, corsHeaders) },
       );
     }
 
