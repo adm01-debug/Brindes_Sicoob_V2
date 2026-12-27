@@ -200,6 +200,7 @@ describe('exportOrderDossier', () => {
     await exportOrderDossier(options);
 
     expect(mocks.save).toHaveBeenCalledWith('Dossie-Sicoob-42.pdf');
+    expect(mocks.toast.success).toHaveBeenCalledWith('Dossiê exportado com sucesso');
     expect(mocks.toast.warning).not.toHaveBeenCalled();
     expect(mocks.toast.error).not.toHaveBeenCalled();
   });
@@ -218,6 +219,7 @@ describe('exportOrderDossier', () => {
       description: 'Não foi possível carregar: Pagamentos.',
     });
     expect(mocks.toast.dismiss).toHaveBeenCalledWith('toast-id');
+    expect(mocks.toast.success).not.toHaveBeenCalled();
   });
 
   it('gera um único PDF quando a exportação é repetida antes de terminar', async () => {
@@ -272,5 +274,6 @@ describe('exportOrderDossier', () => {
     expect(mocks.toast.error).toHaveBeenCalledWith('Não foi possível gerar o dossiê', {
       description: 'bloqueado',
     });
+    expect(mocks.toast.success).not.toHaveBeenCalled();
   });
 });

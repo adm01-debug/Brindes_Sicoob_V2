@@ -171,6 +171,8 @@ async function buildDossier(options: ExportDossierOptions) {
       toast.warning("Dossiê gerado incompleto", {
         description: `Não foi possível carregar: ${sourceList(dossier.failed)}.`,
       });
+    } else {
+      toast.success("Dossiê exportado com sucesso");
     }
   } catch (error) {
     toast.error("Não foi possível gerar o dossiê", {
