@@ -23,6 +23,10 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/AdminUsuariosPage')),
   }),
   defineRoute({
+    path: '/admin/frete',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminFretePage')),
+  }),
+  defineRoute({
     path: '/admin/cadastros',
     component: lazyWithRetry(() => import('@/pages/admin/AdminCadastrosPage')),
   }),
@@ -69,6 +73,10 @@ export const adminRoutes = [
   defineRoute({
     path: '/admin/cooperativas',
     component: lazyWithRetry(() => import('@/pages/admin/AdminCooperativasPage')),
+  }),
+  defineRoute({
+    path: '/admin/parametros-cooperativa',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminParametrosCooperativaPage')),
   }),
   defineRoute({
     path: '/admin/cms',
