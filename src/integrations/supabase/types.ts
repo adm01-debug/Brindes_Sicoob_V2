@@ -13729,6 +13729,7 @@ export type Database = {
         Args: { p_vault_secret_name: string; p_origem?: string }
         Returns: string
       }
+      run_error_monitor_now: { Args: never; Returns: Json }
       salvar_verba_pa: {
         Args: {
           p_ano: number
