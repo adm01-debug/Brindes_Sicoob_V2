@@ -8,7 +8,8 @@
 export type SystemFeatureKey =
   | "feature_cart_system"
   | "feature_marketing_newsletter"
-  | "feature_budget_enforcement";
+  | "feature_budget_enforcement"
+  | "feature_readonly_mode";
 
 export interface SystemFeatureDefinition {
   key: SystemFeatureKey;
@@ -44,6 +45,15 @@ export const SYSTEM_FEATURES: readonly SystemFeatureDefinition[] = [
     key: "feature_budget_enforcement",
     defaultValue: true,
     description: "Ativa a validação de verbas (PAC) no checkout",
+  },
+  {
+    // DOC-35: durante um incidente ou logo após um restore, a escrita precisa
+    // parar antes de o banco ser restaurado — senão o que se escreve no meio
+    // do processo se perde no restore seguinte. Desligada por padrão: ligar
+    // isto é uma ação de incidente, nunca um estado normal.
+    key: "feature_readonly_mode",
+    defaultValue: false,
+    description: "Modo leitura: bloqueia escrita de usuários durante incidente/restore",
   },
 ] as const;
 
