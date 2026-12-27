@@ -446,6 +446,7 @@ export class OrderService {
    * sim, quantidade e observação do pedido original não — o modelo vira ponto
    * de partida, não cópia. O `user_id` é sempre o usuário da sessão, que é o
    * que a política `templates_insert_self` exige.
+   */
   /**
    * Carrega o pedido e devolve so os itens de catalogo. Pedido sem item de
    * catalogo nao vira modelo: o botao salvaria um modelo vazio.
@@ -466,7 +467,6 @@ export class OrderService {
     return { order, itens };
   }
 
-   */
   /** Converte os itens do pedido nas linhas do modelo, uma por item vendavel. */
   private static montarItensDoModelo(itens: Array<Record<string, unknown>>, templateId: string) {
     return itens.map((item, position) => ({
