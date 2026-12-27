@@ -24,7 +24,6 @@ concurrency:
 
 jobs:
   analyze:
-    if: github.actor != 'Copilot'
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
