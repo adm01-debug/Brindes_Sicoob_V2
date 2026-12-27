@@ -78,4 +78,27 @@ describe("QuoteItemArtVersionsPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /^aprovar$/i }));
     await waitFor(() => expect(hook.review).toHaveBeenCalledWith("v1", "approved"));
   });
+
+  it("mostra o motivo da invalidacao e nao oferece aprovar", () => {
+    hook.versions = [{
+      id: "v1", version_number: 1, original_name: "logo.ai", status: "invalidated", file_path: "p/v1.ai",
+      invalidation_reason: "Item alterado: quantidade de 10 para 50.",
+    }];
+    hook.diffFor.mockReturnValue([{ field: "colors_count" }]);
+    render(<QuoteItemArtVersionsPanel quoteItemId="item-1" />);
+    expect(screen.getByText("Aprovação invalidada")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("quantidade de 10 para 50");
+    expect(screen.queryByRole("button", { name: /^aprovar$/i })).not.toBeInTheDocument();
+  });
+
+  it("versao rejeitada antes da mudanca do item nao volta a ser aprovavel", () => {
+    hook.versions = [{
+      id: "v1", version_number: 1, original_name: "logo.ai", status: "rejected", file_path: "p/v1.ai",
+      invalidation_reason: "Item alterado: quantidade de 10 para 500.",
+    }];
+    render(<QuoteItemArtVersionsPanel quoteItemId="item-1" />);
+    expect(screen.getByText("Rejeitada")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("quantidade de 10 para 500");
+    expect(screen.queryByRole("button", { name: /^aprovar$/i })).not.toBeInTheDocument();
+  });
 });

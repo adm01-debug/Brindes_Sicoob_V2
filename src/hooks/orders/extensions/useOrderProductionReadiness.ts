@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 export type LatestArtworkDecision = {
-  status: 'pending' | 'approved' | 'rejected' | 'revision';
+  status: 'pending' | 'approved' | 'rejected' | 'revision' | 'invalidated';
   version: number;
 } | null;
 

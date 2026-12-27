@@ -24,6 +24,7 @@ const artworkStatusLabels = {
   approved: 'Aprovada',
   rejected: 'Rejeitada',
   revision: 'Revisão solicitada',
+  invalidated: 'Invalidada por mudança no item',
 } as const;
 
 function getArtworkLabel(

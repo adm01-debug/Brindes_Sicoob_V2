@@ -18,7 +18,7 @@ import {
   type ArtFileAttachment,
 } from "@/components/mockup/ArtFileUpload";
 
-export type ArtReviewStatus = Exclude<ArtAttachmentStatus, "pending_review">;
+export type ArtReviewStatus = Exclude<ArtAttachmentStatus, "pending_review" | "invalidated">;
 
 export interface QuoteItemSpecSnapshot {
   technique_id: string | null;
