@@ -29,21 +29,7 @@ export function CooperativeIdentityBadge() {
           className="hidden lg:flex items-center gap-1.5 rounded-full border border-brand/20 bg-brand/5 px-2.5 h-6 max-w-[190px]"
           style={estiloBadge}
         >
-          {identity.centralLogoUrl ? (
-            <img
-              src={identity.centralLogoUrl}
-              alt=""
-              aria-hidden="true"
-              className="h-3.5 w-3.5 shrink-0 object-contain"
-            />
-          ) : (
-            <Building2
-              className="h-3 w-3 shrink-0 text-brand"
-              strokeWidth={2}
-              aria-hidden="true"
-              style={corCentral ? { color: corCentral } : undefined}
-            />
-          )}
+          <MarcaDaCentral logoUrl={identity.centralLogoUrl} cor={corCentral} />
           <span className="text-[11px] font-medium leading-none truncate text-foreground">
             {identity.nome}
           </span>
@@ -69,5 +55,29 @@ export function CooperativeIdentityBadge() {
         )}
       </TooltipContent>
     </Tooltip>
+  );
+}
+/**
+ * SIC-005: logo da Central quando cadastrado; sem ele, o icone generico pinta
+ * com a mesma cor, para nao misturar marca real e token do tema na mesma tela.
+ */
+function MarcaDaCentral({ logoUrl, cor }: { logoUrl: string | null; cor?: string }) {
+  if (logoUrl) {
+    return (
+      <img
+        src={logoUrl}
+        alt=""
+        aria-hidden="true"
+        className="h-3.5 w-3.5 shrink-0 object-contain"
+      />
+    );
+  }
+  return (
+    <Building2
+      className="h-3 w-3 shrink-0 text-brand"
+      strokeWidth={2}
+      aria-hidden="true"
+      style={cor ? { color: cor } : undefined}
+    />
   );
 }
