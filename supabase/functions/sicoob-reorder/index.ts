@@ -196,7 +196,7 @@ async function loadApprovedSourceArt(
     if (!itemId || approved.has(itemId)) continue;
     approved.set(itemId, {
       file_path: row.file_path,
-      file_sha256: typeof row.file_sha256 === "string" ? row.file_sha256 : null,
+      file_sha256: null, // art_file_attachments não guarda hash do arquivo
       version_number: Number(row.version_number ?? 0),
       spec_snapshot: (row.spec_snapshot ?? null) as Record<string, unknown> | null,
     });
