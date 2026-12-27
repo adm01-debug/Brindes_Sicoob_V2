@@ -2,6 +2,19 @@
 import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import {
+  contractResponseHeaders,
+  parseContractBody,
+  type ContractVersion,
+} from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
+
+interface CorpoDeLogout {
+  confirm?: string;
+  scope?: string | null;
+  cooperativa_id?: string | null;
+}
 
 
 /**
@@ -45,6 +58,7 @@ async function revogarSessoesDaUnidade(
   cooperativaId: string,
   req: Request,
   jsonRes: (body: unknown, status?: number) => Response,
+  version: ContractVersion,
 ) {
   const { data: membros, error: membrosError } = await supabaseAdmin
     .from("profiles")
@@ -72,7 +86,10 @@ async function revogarSessoesDaUnidade(
     falhas,
   });
 
-  return jsonRes({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas });
+  return new Response(
+    JSON.stringify({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas }),
+    { status: 200, headers: contractResponseHeaders(version, getCorsHeaders(req)) },
+  );
 }
 
 Deno.serve(withStructuredLogging("force-global-logout", async (req) => {
@@ -115,13 +132,19 @@ Deno.serve(withStructuredLogging("force-global-logout", async (req) => {
       return jsonRes({ error: "Apenas administradores ou desenvolvedores podem forçar logout global" }, 403);
     }
 
-    // Parse confirmation
-    let body: { confirm?: string; scope?: string; cooperativa_id?: string } = {};
-    try {
-      body = await req.json();
-    } catch {
-      return jsonRes({ error: "Body inválido" }, 400);
-    }
+    // Parse confirmation — depois da checagem de perfil privilegiado de
+    // propósito: quem não é admin/dev recebe 403 e não aprende a forma do corpo.
+    const contrato = await parseContractBody<CorpoDeLogout>(
+      req,
+      z,
+      EDGE_CONTRACTS["force-global-logout"],
+      {
+        corsHeaders,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["force-global-logout"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const body = contrato.data;
 
     if (body.scope === "cooperativa") {
       if (body.confirm !== "FORCE_LOGOUT_COOPERATIVA") {
@@ -131,7 +154,7 @@ Deno.serve(withStructuredLogging("force-global-logout", async (req) => {
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cooperativaId)) {
         return jsonRes({ error: "Informe uma cooperativa valida" }, 400);
       }
-      return revogarSessoesDaUnidade(supabaseAdmin, caller.id, cooperativaId, req, jsonRes);
+      return revogarSessoesDaUnidade(supabaseAdmin, caller.id, cooperativaId, req, jsonRes, contrato.version);
     }
 
     if (body.confirm !== "FORCE_LOGOUT_ALL") {
@@ -173,7 +196,10 @@ Deno.serve(withStructuredLogging("force-global-logout", async (req) => {
       user_agent: req.headers.get("user-agent") || null,
     });
 
-    return jsonRes({ success: true, signed_out: totalSignedOut, errors });
+    return new Response(JSON.stringify({ success: true, signed_out: totalSignedOut, errors }), {
+      status: 200,
+      headers: contractResponseHeaders(contrato.version, corsHeaders),
+    });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Erro interno";
     return jsonRes({ error: msg }, 500);
