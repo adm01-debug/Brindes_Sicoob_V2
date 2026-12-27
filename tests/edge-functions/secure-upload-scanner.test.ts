@@ -33,6 +33,38 @@ vi.mock('../../supabase/functions/_shared/auth.ts', () => ({
   authErrorResponse: () => new Response('', { status: 401 }),
 }));
 
+vi.mock('../../supabase/functions/_shared/zod-validate.ts', () => ({
+  // `zod-validate.ts` importa `zod` pelo specifier do Deno (`npm:zod@3.23.8`),
+  // que o vitest não resolve (não é pacote Node). O teste mede o scanner, não
+  // a validação de corpo, então o stub basta.
+  z: {},
+  parseJsonBody: async () => ({ ok: true }),
+  validateBody: () => ({ ok: true }),
+}));
+
+vi.mock('../../supabase/functions/_shared/contract-envelope.ts', () => ({
+  // O envelope de contrato vive na `main` e importa `zod` por specifier do
+  // Deno (`npm:zod@3.23.8`), que o runner do vitest não resolve. Aqui basta
+  // devolver o FormData cru no formato que o handler espera.
+  parseContractFormData: async (req: Request) => {
+    const form = await req.formData();
+    const file = form.get('file') as File | null;
+    return {
+      ok: true,
+      form,
+      file: file
+        ? { filename: file.name, size: file.size, type: file.type }
+        : { filename: '', size: 0, type: '' },
+    };
+  },
+  contractResponseHeaders: () => ({}),
+}));
+
+vi.mock('../../supabase/functions/_shared/edge-contracts.ts', () => ({
+  EDGE_CONTRACTS: { 'secure-upload': {} },
+  EDGE_CONTRACT_LEGACY_MESSAGES: {},
+}));
+
 const SCANNER = {
   SICOOB_MALWARE_SCANNER_URL: 'https://scanner.test/scan',
   SICOOB_MALWARE_SCANNER_TOKEN: 'token-de-teste',
