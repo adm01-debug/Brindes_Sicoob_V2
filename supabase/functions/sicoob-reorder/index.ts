@@ -24,6 +24,13 @@ import {
   EXTERNAL_ACTIVE_PRODUCT_FILTER,
   EXTERNAL_PRODUCT_REORDER_SELECT,
 } from "../_shared/external-product-contract.ts";
+import {
+  contractResponseHeaders,
+  parseContractBody,
+  type ContractVersion,
+} from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 type SupabaseClient = SupabaseJsClient<any, "public", any>;
 
@@ -46,6 +53,17 @@ function json(req: Request, body: Record<string, unknown>, status = 200): Respon
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...getCorsHeaders(req), "Content-Type": "application/json" },
+  });
+}
+
+function jsonVersionado(
+  req: Request,
+  version: ContractVersion,
+  body: Record<string, unknown>,
+): Response {
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: contractResponseHeaders(version, getCorsHeaders(req)),
   });
 }
 
@@ -393,7 +411,19 @@ Deno.serve(withStructuredLogging("sicoob-reorder", async (req) => {
     const { data: authData, error: authError } = await userClient.auth.getUser();
     if (authError || !authData.user) return json(req, { error: "Sessão inválida ou expirada." }, 401);
 
-    const body = await req.json() as ReorderRequestBody;
+    // Validação depois da autenticação de propósito: quem não está autenticado
+    // recebe 401 e não aprende a forma do corpo.
+    const contrato = await parseContractBody<ReorderRequestBody>(
+      req,
+      z,
+      EDGE_CONTRACTS["sicoob-reorder"],
+      {
+        corsHeaders: getCorsHeaders(req),
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["sicoob-reorder"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const body = contrato.data;
     const createSelectors = [body.orderId, body.sourceQuoteId]
       .filter((value) => typeof value === "string");
     const isRevalidation = typeof body.revalidateQuoteId === "string";
@@ -416,7 +446,7 @@ Deno.serve(withStructuredLogging("sicoob-reorder", async (req) => {
         p_actor_id: authData.user.id,
       });
       if (result.error) throw result.error;
-      return json(req, {
+      return jsonVersionado(req, contrato.version, {
         quoteId: body.revalidateQuoteId,
         revalidated: true,
         catalogValidUntil: currentItems[0]?.catalog_valid_until,
@@ -437,7 +467,7 @@ Deno.serve(withStructuredLogging("sicoob-reorder", async (req) => {
       requestHash,
     );
     if (existingQuoteId) {
-      return json(req, { quoteId: existingQuoteId, idempotentReplay: true });
+      return jsonVersionado(req, contrato.version, { quoteId: existingQuoteId, idempotentReplay: true });
     }
 
     const quoteId = await persistReorder(
@@ -448,7 +478,7 @@ Deno.serve(withStructuredLogging("sicoob-reorder", async (req) => {
       body.idempotencyKey,
       requestHash,
     );
-    return json(req, {
+    return jsonVersionado(req, contrato.version, {
       quoteId,
       catalogValidUntil: currentItems[0]?.catalog_valid_until,
       priceChangedItems: currentItems.filter((item) => item.price_changed).length,
