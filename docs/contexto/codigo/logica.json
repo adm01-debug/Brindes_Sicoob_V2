@@ -391,7 +391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 469,
+   "usado_por": 470,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -1830,8 +1830,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "components/admin",
     "lib/external-db"
    ],
    "coberto_por_testes": 0,
@@ -2096,7 +2097,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "usado_por_modulos": [
     "components/admin",
     "components/expert",
@@ -2549,7 +2550,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "usado_por_modulos": [
     "components/admin",
     "components/bi",
@@ -3091,7 +3092,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "usado_por_modulos": [
     "components/admin",
     "components/compare",
@@ -6227,7 +6228,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 522,
+   "usado_por": 530,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",

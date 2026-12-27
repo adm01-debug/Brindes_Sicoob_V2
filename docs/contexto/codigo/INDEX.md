@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89d7c34439d42d2b4c8fa8bea9b72329e521a5c2` (2026-12-27T03:48:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e3e2561855a0dca96b1632025f23f24de37189d6` (2026-12-27T04:53:15Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3513), Markdown (1042), SQL (876), JSON (301), JavaScript (205), Python (88), YAML (31), CSS (7)
+- linguagens: TypeScript (3525), Markdown (1043), SQL (876), JSON (301), JavaScript (205), Python (88), YAML (31), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,16 +34,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6192 |
-| arquivos_codigo | 3803 |
-| linhas_codigo | 585886 |
+| arquivos_total | 6205 |
+| arquivos_codigo | 3815 |
+| linhas_codigo | 588935 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
 | itens_menu | 138 |
 | modulos | 148 |
-| componentes | 1201 |
-| hooks | 432 |
+| componentes | 1212 |
+| hooks | 434 |
 | edge_functions | 113 |
 | tabelas | 323 |
 | migrations | 760 |
@@ -51,12 +51,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1358 |
 | workflows | 23 |
 | scripts | 136 |
-| docs_md | 1042 |
+| docs_md | 1043 |
 
 ## Onde ficam as coisas
 - telas: src/pages (148)
-- componentes: src/components (1009), src/pages (179), src/contexts (10)
-- hooks: src/hooks (324), src/components (62), src/pages (26)
+- componentes: src/components (1019), src/pages (180), src/contexts (10)
+- hooks: src/hooks (324), src/components (64), src/pages (26)
 - servicos_logica: src/lib (201), src/services (42), src/utils (33)
 - testes: tests/ (1053), e2e/ (160), outro (76)
 - edge_functions: supabase/functions
@@ -70,7 +70,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | components/a11y | 0 | 0 | 5 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 320 | 163 | 25 | 73 |
+| components/admin | 0 | 0 | 326 | 163 | 25 | 73 |
 | components/auth | 0 | 0 | 5 | 11 | 4 | 4 |
 | components/bi | 0 | 0 | 24 | 24 | 5 | 5 |
 | components/cart | 0 | 0 | 17 | 10 | 3 | 11 |
@@ -82,7 +82,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/dev | 0 | 0 | 7 | 6 | 3 | 2 |
 | components/expert | 0 | 0 | 13 | 13 | 6 | 9 |
 | components/favorites | 0 | 0 | 14 | 16 | 4 | 5 |
-| components/filters | 0 | 0 | 20 | 81 | 4 | 7 |
+| components/filters | 0 | 0 | 21 | 81 | 4 | 7 |
 | components/intelligence | 0 | 0 | 27 | 57 | 6 | 12 |
 | components/inventory | 0 | 0 | 16 | 17 | 2 | 1 |
 | components/kit-builder | 0 | 0 | 42 | 26 | 6 | 10 |
@@ -95,10 +95,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/pdf | 0 | 0 | 14 | 0 | 0 | 0 |
 | components/pricing | 0 | 0 | 23 | 38 | 4 | 2 |
 | components/product-registration | 0 | 0 | 8 | 34 | 4 | 4 |
-| components/products | 0 | 0 | 77 | 57 | 5 | 16 |
+| components/products | 0 | 0 | 78 | 57 | 5 | 16 |
 | components/quotes | 0 | 0 | 70 | 40 | 8 | 34 |
 | components/replenishments | 0 | 0 | 7 | 34 | 5 | 8 |
-| components/search | 0 | 0 | 24 | 57 | 7 | 16 |
+| components/search | 0 | 0 | 26 | 57 | 7 | 16 |
 | components/security | 0 | 0 | 12 | 13 | 6 | 11 |
 | components/settings | 0 | 0 | 6 | 7 | 3 | 6 |
 | components/sicoob | 0 | 0 | 35 | 36 | 7 | 44 |
@@ -127,7 +127,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sicoob | 0 | 0 | 14 | 0 | 0 | 0 |
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 49 | 86 | 70 | 446 | 39 | 131 |
+| pages | 49 | 86 | 71 | 446 | 39 | 131 |
 | pages/admin | 52 | 55 | 83 | 214 | 35 | 117 |
 | pages/quotes | 0 | 1 | 1 | 6 | 5 | 9 |
 | pages/sicoob | 24 | 27 | 27 | 51 | 8 | 56 |
@@ -512,7 +512,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Sentry, Supabase, react-query, zod
-- hosts mais citados: wa.me, cfmzkthhgliqelozlmwu.supabase.co, api.resend.com, exemplo.test, simulacao.invalid, api.supabase.com, hooks.slack.com, qa-sicoob-123.supabase.co, brindes-sicoob-v2.vercel.app, crm.exemplo.com, doufsxqlfjyuvxuezpln.supabase.co, ipwho.is, portal.invalid, test.supabase.co, exemplo.invalid
+- hosts mais citados: wa.me, cfmzkthhgliqelozlmwu.supabase.co, api.resend.com, exemplo.test, hooks.slack.com, simulacao.invalid, api.supabase.com, qa-sicoob-123.supabase.co, brindes-sicoob-v2.vercel.app, crm.exemplo.com, doufsxqlfjyuvxuezpln.supabase.co, ipwho.is, portal.invalid, test.supabase.co, exemplo.com
 - webhooks recebidos: cleanup-notifications, collections-watcher, comparison-price-watcher, connections-auto-test, connections-health-check, crm-db-bridge, detect-new-device, dispatch-notification-queue, e2e-cleanup, error-monitor, expert-chat, external-db-bridge, favorites-watcher, health-check, inbound-webhook-processor, kit-ai-builder, kit-identity-suggest, magic-up-public-share, mcp-server, migrate-helper, monthly-health-report, ownership-audit, pre-login-ip-check, process-batch-export, process-queue, process-scheduled-reports, qa-block-monitor, quote-approval, quote-followup-reminders, seasonal-peak-reminders, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, sincronizar-cadastros-externos, webhook-dispatcher, webhook-inbound
 - env de integração (só nomes): BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, GITHUB_TOKEN, INTERNAL_FUNCTION_SECRET, LOVABLE_API_KEY, RESEND_API_KEY, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN, ZAPP_MENSAGENS_SECRET
 
@@ -532,21 +532,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 16 — ex.: avatars, categories_tree_visual, contacts
 - tabelas_com_drift_migration_vs_types: 36 — ex.: admin_settings, cms_config, collections
 - rpcs_sem_definicao: 10 — ex.: fn_get_customization_price, fn_get_product_customization_options, get_active_commemorative_dates
-- componentes_orfaos: 1 — ex.: src/components/effects/SkeletonTransition.tsx
-- componentes_com_nome_duplicado: 25 — ex.: BulkAction, CompareCartsDialog, DashboardSkeleton
+- componentes_orfaos: 7 — ex.: src/components/admin/products/BulkImportDialog.tsx, src/components/effects/SkeletonTransition.tsx, src/components/filters/SavedFilters.tsx
+- componentes_com_nome_duplicado: 28 — ex.: BulkAction, CompareCartsDialog, DashboardSkeleton
 - scripts_orfaos: 0
 - env_usadas_nao_declaradas: 12 — ex.: DEV, MODE, PROD
 - ciclos_de_import: 14
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 44643 nós · 75732 arestas · 3079 comunidades · grafo do commit `89d7c344`
-- comunidades maiores: ref_lib (869), ref_integrations (680), ref_components (507), schema-baseline.sql (496), ref_hooks (376), react (341), ref_node_fs (306), structured-logger.ts (303), react-router-dom (208), ref_pages (193), framer-motion (192), ref_stores (184)
+- 44812 nós · 76127 arestas · 3051 comunidades · grafo do commit `e3e25618`
+- comunidades maiores: schema-baseline.sql (496), ref_lib (416), @testing-library/react (339), react (326), ref_node_fs (304), ref_hooks (303), ref_components (265), structured-logger.ts (255), render-helpers.tsx (248), lucide-react (227), react-router-dom (227), framer-motion (213)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (50)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (49)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (15)
@@ -789,10 +789,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (164 linhas)
-- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/audits (16), docs/adr (11), docs/pesquisa (11), docs/agentes (7), docs/RUNBOOKS (6), docs/qa (6), docs/auditoria-design (4), docs/architecture (2), docs/security (2), docs/testing (2), docs/db (1), docs/externo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/audits (16), docs/adr (11), docs/pesquisa (11), docs/agentes (7), docs/RUNBOOKS (6), docs/qa (6), docs/auditoria-design (4), docs/architecture (2), docs/security (2), docs/testing (2), docs/db (1), docs/externo (1), docs/garimpo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-27 `e3e2561` fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)
 - 2026-12-27 `89d7c34` chore: lote de 2 entregas (#1264, #1266) (#1269)
 - 2026-12-26 `6c4130b` ci: verificações de tela só quando a PR muda a interface (#1268)
 - 2026-12-26 `690e3b3` fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)
@@ -807,7 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `ac2c298` fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)
 - 2026-12-25 `0a73154` docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)
 - 2026-12-25 `a2432e8` fix(design): restaurar contraste do texto secundário no tema escuro (#1251)
-- 2026-12-25 `e0f26bc` fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

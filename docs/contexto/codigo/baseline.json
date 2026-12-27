@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "89d7c34439d42d2b4c8fa8bea9b72329e521a5c2",
+  "commit": "e3e2561855a0dca96b1632025f23f24de37189d6",
   "branch": "main",
-  "data_commit": "2026-12-27T03:48:00Z",
+  "data_commit": "2026-12-27T04:53:15Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e3e2561",
+    "data": "2026-12-27",
+    "assunto": "fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)"
+   },
    {
     "sha": "89d7c34",
     "data": "2026-12-27",
@@ -126,22 +131,17 @@
     "sha": "b9414f8",
     "data": "2026-12-23",
     "assunto": "fix(edge): paginas publicas voltam a falar com o servidor (#1242)"
-   },
-   {
-    "sha": "ed8bc4f",
-    "data": "2026-12-23",
-    "assunto": "feat(orfaos): liga PageHeader e LimitedStockBadge aos pontos de uso (#1227)"
    }
   ],
-  "arquivos_mudados_7d": 571,
+  "arquivos_mudados_7d": 572,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 373
+    "mudancas": 379
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 117
+    "mudancas": 118
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 84
+    "mudancas": 80
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,16 +314,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6192,
-  "arquivos_codigo": 3803,
-  "linhas_codigo": 585886,
+  "arquivos_total": 6205,
+  "arquivos_codigo": 3815,
+  "linhas_codigo": 588935,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 138,
   "modulos": 148,
-  "componentes": 1201,
-  "hooks": 432,
+  "componentes": 1212,
+  "hooks": 434,
   "edge_functions": 113,
   "tabelas": 323,
   "migrations": 760,
@@ -331,7 +331,7 @@
   "testes": 1358,
   "workflows": 23,
   "scripts": 136,
-  "docs_md": 1042
+  "docs_md": 1043
  },
  "por_pasta": {
   "docs/execucao": {
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1143,
-   "linhas": 173968
+   "arquivos": 1154,
+   "linhas": 176622
   },
   "src/constants": {
    "arquivos": 3,
@@ -867,8 +867,8 @@
    "linhas": 129
   },
   "src/pages": {
-   "arquivos": 221,
-   "linhas": 59581
+   "arquivos": 222,
+   "linhas": 59976
   },
   "src/routes": {
    "arquivos": 9,
@@ -1247,7 +1247,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 87
+  "arquivos_acima_500_linhas": 88
  },
  "todos": [
   {
@@ -1497,7 +1497,13 @@
    "get_variants_for_commemorative_date"
   ],
   "componentes_orfaos": [
-   "src/components/effects/SkeletonTransition.tsx"
+   "src/components/admin/products/BulkImportDialog.tsx",
+   "src/components/effects/SkeletonTransition.tsx",
+   "src/components/filters/SavedFilters.tsx",
+   "src/components/personalization/TechniqueSelector.tsx",
+   "src/components/products/RelatedProducts.tsx",
+   "src/components/search/GlobalSearch.tsx",
+   "src/components/search/SmartSuggestions.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "BulkAction",
@@ -1505,6 +1511,7 @@
    "DashboardSkeleton",
    "DeleteConfirmDialog",
    "FadeInView",
+   "GestorApprovalsPage",
    "GroupSeparator",
    "HighlightMatch",
    "HoverCard",
@@ -1522,7 +1529,9 @@
    "SaveTemplateDialog",
    "Skeleton",
    "SkipToContent",
+   "SmartSuggestions",
    "StatCard",
+   "TechniqueSelector",
    "Toaster",
    "UnsavedChangesDialog"
   ],

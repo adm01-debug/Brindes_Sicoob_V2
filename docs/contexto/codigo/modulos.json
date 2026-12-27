@@ -169,13 +169,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 320,
+   "arquivos": 326,
    "testes": 1,
-   "linhas": 56058,
+   "linhas": 56979,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 262,
+   "componentes": 267,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminPermissions",
@@ -2592,13 +2592,13 @@
   },
   {
    "modulo": "components/filters",
-   "arquivos": 20,
+   "arquivos": 21,
    "testes": 0,
-   "linhas": 3429,
+   "linhas": 3905,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 16,
+   "componentes": 17,
    "hooks_locais": [
     "useActiveCommemorativeDates",
     "useAdvancedFilters",
@@ -2684,7 +2684,8 @@
    ],
    "hooks_definidos": [
     "useFilterPanelState",
-    "useFilterPresets"
+    "useFilterPresets",
+    "useSavedFilters"
    ],
    "edges": [
     "crm-db-bridge",
@@ -5490,18 +5491,19 @@
   },
   {
    "modulo": "components/personalization",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 325,
+   "linhas": 534,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useProductPrintAreasV2",
-    "useTechniqueRecommendations"
+    "useTechniqueRecommendations",
+    "useTechniques"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5783,13 +5785,13 @@
   },
   {
    "modulo": "components/products",
-   "arquivos": 77,
+   "arquivos": 78,
    "testes": 2,
-   "linhas": 10014,
+   "linhas": 10170,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 70,
+   "componentes": 71,
    "hooks_locais": [
     "useAIRecommendations",
     "useAllFreshnessOverrides",
@@ -6618,13 +6620,13 @@
   },
   {
    "modulo": "components/search",
-   "arquivos": 24,
+   "arquivos": 26,
    "testes": 0,
-   "linhas": 5529,
+   "linhas": 6421,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 19,
+   "componentes": 21,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -6685,6 +6687,7 @@
     "useVoiceSearchAction"
    ],
    "hooks_definidos": [
+    "useGlobalSearch",
     "useGlobalSearch",
     "usePhaseColors"
    ],
@@ -12822,9 +12825,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 70,
+   "arquivos": 71,
    "testes": 0,
-   "linhas": 21251,
+   "linhas": 21646,
    "itens_menu": [
     "Análise de Tendências",
     "Aprovações Singular",
@@ -12965,7 +12968,7 @@
     "/verificacao/:id"
    ],
    "rotas_http": [],
-   "componentes": 70,
+   "componentes": 71,
    "hooks_locais": [
     "useA11y",
     "useAIRecommendations",
@@ -13737,6 +13740,7 @@
      "generated_mockups",
      "kit_templates",
      "login_attempts",
+     "order_approval_history",
      "orders",
      "permissions",
      "product_views",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89d7c34439` · branch `main` · 2026-12-27 03:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3e2561855` · branch `main` · 2026-12-27 05:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1262,7 +1262,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `add_position` | escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `type` | `agent` | compara, escreve | `src/components/workflows/WorkflowCanvas.tsx`<br>`src/components/workflows/WorkflowEditDialog.tsx`<br>`src/services/AiWorkflowRunner.ts` |
 | `type` | `apparel` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `array` | escreve | `src/hooks/useBulkImportFile.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>`supabase/functions/process-batch-export/index.ts`<br>… +1 |
+| `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`src/hooks/useBulkImportFile.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>… +2 |
 | `type` | `art_file` | escreve | `src/components/search/useGlobalSearch.ts` |
 | `type` | `asset` | escreve | `vite.config.ts` |
 | `type` | `auth_error` | escreve | `tests/p0/_mocks.ts` |
@@ -1340,6 +1340,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `popular` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `price_drop` | escreve | `supabase/functions/comparison-price-watcher/index.ts` |
 | `type` | `product` | compara, escreve | `src/components/command/commandActions.tsx`<br>`src/components/search/AdvancedSearch.tsx`<br>`src/components/search/SearchResultGroups.tsx`<br>`src/components/search/useGlobalSearch.ts`<br>`src/hooks/useSearch.ts`<br>… +2 |
+| `type` | `promotion` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `qty` | compara, escreve | `src/components/cart/CartUtilComponents.tsx`<br>`src/pages/seller-carts/useSellerCartsPage.ts` |
 | `type` | `quantity_tier` | compara, escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts`<br>`src/components/simulator/wizard/UpsellSuggestions.tsx` |
 | `type` | `quarterly` | compara | `src/hooks/useSalesGoals.ts` |
@@ -1347,8 +1348,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `quote_comment` | escreve | `src/hooks/useQuoteComments.ts` |
 | `type` | `quote_mention` | escreve | `src/hooks/useQuoteComments.ts` |
 | `type` | `react_error_boundary` | escreve | `src/components/common/ErrorBoundary.tsx`<br>`src/components/errors/EnhancedErrorBoundary.tsx` |
+| `type` | `recent` | escreve | `src/components/search/SmartSuggestions.tsx` |
+| `type` | `recommended` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `recovered` | compara, escreve | `src/hooks/useBridgeStatusBanner.ts`<br>`src/lib/error-reporter.ts`<br>`src/lib/external-db/bridge-status-events.ts`<br>`src/lib/external-db/bridge-telemetry-client.ts`<br>`src/lib/external-db/cold-start-recorder.ts`<br>… +2 |
 | `type` | `region` | escreve | `src/lib/visitorInfo.ts` |
+| `type` | `related` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `reminder` | escreve | `src/components/search/useGlobalSearch.ts` |
 | `type` | `remove` | compara, escreve | `src/components/cart/CartUtilComponents.tsx`<br>`src/pages/seller-carts/useSellerCartsPage.ts` |
 | `type` | `request` | compara | `src/components/dev/DiagnosticOverlay.tsx`<br>`src/lib/diagnostics.ts` |
@@ -1379,6 +1383,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `toggle_active` | compara, escreve | `src/components/admin/products/useProductVariants.ts`<br>`src/components/products/VariantGridMatrix.tsx` |
 | `type` | `tool` | compara | `src/components/workflows/WorkflowCanvas.tsx`<br>`supabase/functions/ai-workflow-step/index.ts` |
 | `type` | `transient_edge_runtime` | escreve | `src/lib/error-reporter.ts` |
+| `type` | `trending` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `umbrella` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `unavailable` | compara, escreve | `src/hooks/useBridgeStatusBanner.ts`<br>`src/lib/external-db/bridge-status-events.ts`<br>`src/lib/external-db/bridge-telemetry-client.ts`<br>`src/lib/external-db/cold-start-recorder.ts`<br>`src/lib/external-db/health-check.ts`<br>… +1 |
 | `type` | `unhandled_error` | escreve | `src/lib/error-reporter.ts`<br>`src/main.tsx` |
@@ -1415,6 +1420,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `user` | compara, escreve | `src/components/ai/AIChat.tsx`<br>`src/components/bi/BIAiCopilot.tsx`<br>`src/components/expert/chat/ChatMessageList.tsx`<br>`src/components/expert/chat/useExpertChat.ts`<br>`src/hooks/useExpertConversations.tsx`<br>… +20 |
 | `role` | `vendedor` | compara, escreve, filtra | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/CreateUserDialog.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/components/admin/users/UserTable.tsx`<br>… +8 |
 | `status` | `Healthy` | escreve | `src/components/admin/connections/MonthlyHealthReportHistory.tsx` |
+| `status` | `Pendente` | escreve | `src/components/search/GlobalSearch.tsx` |
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useRealtimeSync.ts` |
 | `status` | `Status` | escreve | `src/components/audit/AuditHistory.tsx` |
 | `status` | `accepted` | compara | `src/pages/sicoob/SicoobInvitationsPage.tsx` |
@@ -1426,13 +1432,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +12 |
 | `status` | `approved` | compara, escreve, filtra | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +24 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuoteViewPage.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
+| `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
 | `status` | `atencao` | compara | `src/components/admin/telemetry/SecurityLevelsCard.tsx`<br>`src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | `status` | `ativa` | compara | `src/pages/sicoob/admin/CampaignsPage.tsx` |
 | `status` | `blocked` | compara, escreve | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/process-scheduled-reports/manual-send.ts`<br>… +2 |
 | `status` | `bom` | compara, escreve | `src/components/admin/telemetry/SecurityLevelsCard.tsx`<br>`src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`src/hooks/infrastructure/useServiceLevels.ts` |
 | `status` | `cancelada` | compara | `src/pages/sicoob/admin/CampaignsPage.tsx` |
-| `status` | `cancelado` | compara, filtra | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderTrackingTimeline.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts` |
+| `status` | `cancelado` | compara, escreve, filtra | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderTrackingTimeline.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts`<br>… +1 |
 | `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>… +5 |
 | `status` | `clean` | compara | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
 | `status` | `client-only` | escreve | `src/components/bi/ClientCategoryRadar.tsx` |
@@ -1461,7 +1468,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `duplicate` | compara | `src/components/newsletter/NewsletterSignupSection.tsx` |
 | `status` | `em_andamento` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx` |
 | `status` | `em_dia` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
-| `status` | `enviado_gestor` | filtra | `src/services/OrderService.ts` |
+| `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
 | `status` | `erro` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx`<br>`src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts`<br>`supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `status` | `error` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/newsletter/NewsletterSignupSection.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx`<br>… +20 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
@@ -1514,14 +1521,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
 | `status` | `pr_aberta` | escreve | `supabase/functions/github-fix-config/index.ts` |
 | `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
-| `status` | `pronto_orcamento` | compara | `src/components/cart/CartHealthChecklist.tsx` |
-| `status` | `quote` | compara | `src/components/dashboard/MyClientsWidget.tsx` |
-| `status` | `rascunho` | compara, escreve | `src/components/orders/OrderStatsBar.tsx`<br>`src/pages/sicoob/admin/CampaignsPage.tsx` |
-| `status` | `rate_limited` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
-| `status` | `received` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
-| `status` | `received_with_issues` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
-| `status` | `refunded` | compara | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
-| … +161 linhas — lista completa em `context.json` | | | |
+| … +169 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1552,6 +1552,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ZoneId | health \| operation \| connections | `src/components/admin/connections/useZoneVisibility.ts` |
 | StepId | essentials \| commercial \| packaging \| fiscal \| engraving \| classification \| kits \| media \| content | `src/components/admin/products/HorizontalStepper.tsx` |
 | SectionId | info \| price \| commercial \| flags \| dimensions \| packaging \| fiscal \| seo \| marketing \| classification \| media | `src/components/admin/products/ProductFormHelpers.tsx` |
+| Step | upload \| mapping \| preview \| importing \| complete | `src/components/admin/products/bulk-import/types.ts` |
 | FilterMode | all \| general \| by-variant | `src/components/admin/products/image-gallery/types.ts` |
 | CONTACT_ROLES | 'Proprietário', 'Diretor', 'Gerente', 'Vendedor', 'Financeiro', 'Compras', 'Logística', 'Suporte', 'Outro', | `src/components/admin/products/new-supplier/types.ts` |
 | WizardStep | list \| component \| location \| technique \| details | `src/components/admin/products/sections/engraving/types.ts` |
@@ -2405,6 +2406,18 @@ _nenhum item encontrado_
   ```
   if (state.muted[severity] || state.acked[severity]) return false; if (Date.now() < state.snoozedUntil[severity]) return false; return previous === null || previous !== severity;
   ```
+- **validateRequiredFields(mapped: SpreadsheetRow, requiredFields: string[])** — `src/components/admin/products/BulkImportDialog.tsx`
+  ```
+  return requiredFields.flatMap((field) => { const value = mapped[field]; return value === undefined || value === null || String(value).trim() === '' ? [`"${fieldLabel(field)}" obrigatório`] : []; });
+  ```
+- **validateUrlFields(mapped: SpreadsheetRow)** — `src/components/admin/products/BulkImportDialog.tsx`
+  ```
+  return URL_FIELDS.flatMap((field) => { const value = mapped[field]; if (!value || typeof value !== 'string') return []; const url = value.trim(); return url && !url.startsWith('http://') && !url.startsWith('https://') ? [`"${fieldLabel(field)}" não parece ser uma URL válida`] : []; });
+  ```
+- **validateSpreadsheetRow(row: SpreadsheetRow, index: number, context: SpreadsheetValidationContext)** — `src/components/admin/products/BulkImportDialog.tsx`
+  ```
+  const { mapping, requiredFields, seenSkus } = context; const mapped = mapSpreadsheetRow(row, mapping); const errors = validateRequiredFields(mapped, requiredFields); const warnings = validateUrlFields(mapped); normalizeSalePrice(mapped, errors); normalizeNumericFields(mapped, warnings); normalizeBooleanFields(mapped); const sku = normalizeIdentity(mapped, errors, warnings); if (seenSkus.has(sku) && sku) warnings.push('SKU duplicado dentro do arquivo'); if (sku) seenSkus.add(sku); return { row: i …
+  ```
 - **PriceFilterBadge({ filters, update }: { filters: ProductFilters; update: UpdateFilters })** — `src/components/admin/products/ProductFiltersBar.tsx`
   ```
   const minimum = filters.price_min ?? 0; const maximum = filters.price_max ?? 0; if (minimum <= 0 && maximum <= 0) return null; return ( <Badge variant="secondary" className="text-xs gap-1"> R$ {minimum} – {maximum > 0 ? maximum : '∞'} <X className="h-3 w-3 cursor-pointer" onClick={() => update({ price_min: undefined, price_max: undefined })} /> </Badge> );
@@ -2865,6 +2878,10 @@ _nenhum item encontrado_
   ```
   const total = calculateTotalCost(technique, quantity); return total >= range[0] && (range[1] >= PRICE_CEILING || total <= range[1]);
   ```
+- **formatCurrency(value: number | null)** — `src/components/personalization/TechniqueSelector.tsx`
+  ```
+  if (!value) return "—"; return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
+  ```
 - **PrecoIndisponivelAlert({ nome }: { readonly nome: string })** — `src/components/pricing/PrecoIndisponivelAlert.tsx`
   ```
   return ( <Alert variant="destructive"> <AlertTriangle className="h-4 w-4" /> <AlertTitle>Produto sem preço de venda no catálogo</AlertTitle> <AlertDescription> {nome} está sem preço de venda válido no catálogo (zero, negativo, infinito ou ausente). A simulação e a criação de orçamento ficam bloqueadas até o preço ser corrigido no cadastro do produto. </AlertDescription> </Alert> );
@@ -2992,6 +3009,10 @@ _nenhum item encontrado_
 - **formatPrice(price: number)** — `src/components/products/ProductTableView.tsx`
   ```
   
+  ```
+- **recommendationScore(product: Product, current: Product, currentTags: string[])** — `src/components/products/RelatedProducts.tsx`
+  ```
+  const tags = [...product.tags.publicoAlvo, ...product.tags.datasComemorativas, ...product.tags.nicho]; let score = tags.filter((tag) => currentTags.includes(tag)).length * 2; if (product.supplier.id === current.supplier.id) score += 1; if (product.featured) score += 1; if (Math.abs(product.price - current.price) < current.price * 0.3) score += 1; return score;
   ```
 - **shouldHideRecommendations({ candidateCount, isLoading, hasError, hasData, visibleCount }: RecommendationVisibility)** — `src/components/products/SmartRecommendations.tsx`
   ```
@@ -5028,6 +5049,7 @@ _nenhum item encontrado_
 | `/** Limiar: só sugere próxima faixa se faltar ≤30% da quantidade atual */` | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `transition: { delay: i * 0.04, type: "spring", stiffness: 500, damping: 30 },` | `src/components/products/BulkActionBar.tsx` |
 | `* o sufixo poluiria a UI de >99% do catálogo que ainda não tem o campo.` | `src/components/products/PriceFreshnessBadge.tsx` |
+| `if (Math.abs(product.price - current.price) < current.price * 0.3) score += 1;` | `src/components/products/RelatedProducts.tsx` |
 | `* - 0–50% de markup` | `src/components/quote/NegotiationMarkupCard.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/quote/QuickQuoteFAB.tsx` |
 | `// FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca` | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
@@ -5037,6 +5059,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.02, duration: 0.15 }}` | `src/components/search/SearchResultGroups.tsx` |
 | `transition={{ delay: index * 0.03 }}` | `src/components/search/SmartSearchInput.tsx` |
 | `transition={{ delay: index * 0.04 }}` | `src/components/search/SmartSearchInput.tsx` |
+| `transition={{ delay: index * 0.05 }}` | `src/components/search/SmartSuggestions.tsx` |
 | `const lineAlpha = (1 - distance / CONNECTION_DIST) * Math.min(firstAlpha, secondAlpha) * 0.6;` | `src/components/search/voice/FloatingParticles.tsx` |
 | `const speed = (Math.random() * 0.5 + 0.5) * config.speed;` | `src/components/search/voice/FloatingParticles.tsx` |
 | `context.arc(particle.x, particle.y, particle.size * 0.6, 0, Math.PI * 2);` | `src/components/search/voice/FloatingParticles.tsx` |
@@ -5177,6 +5200,7 @@ _nenhum item encontrado_
 | `EXTERNAL_DB_BRIDGE` | `'external-db-bridge'` | `src/components/admin/products/ProductMaterialsSection.tsx` |
 | `EXTERNAL_DB_BRIDGE` | `'external-db-bridge'` | `src/components/admin/products/ProductTagsSection.tsx` |
 | `EXTERNAL_DB_BRIDGE` | `'external-db-bridge'` | `src/components/admin/products/useProductVariants.ts` |
+| `MAX_ROWS` | `10` | `src/components/admin/products/bulk-import/types.ts` |
 | `VARIANT_FILTER` | `'by-variant'` | `src/components/admin/products/image-gallery/ImageFilterBar.tsx` |
 | `PRIMARY_TEXT` | `'text-primary'` | `src/components/admin/products/image-gallery/types.ts` |
 | `EXTERNAL_DB_BRIDGE` | `'external-db-bridge'` | `src/components/admin/products/image-gallery/useProductImageGallery.ts` |
@@ -5438,8 +5462,7 @@ _nenhum item encontrado_
 | `UNPOPULATED_VIEW_MESSAGE` | `'not been populated'` | `src/hooks/useStockHistory.ts` |
 | `MAX_STACK` | `10` | `src/hooks/useUndoStack.ts` |
 | `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
-| `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
-| … +390 linhas — lista completa em `context.json` | | |
+| … +391 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5541,6 +5564,7 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => setShouldShake(false), 1000);` | `src/components/notifications/NotificationDrawer.tsx` |
 | `window.setTimeout(() => el.removeAttribute("data-jump-flash"), 1500);` | `src/components/notifications/NotificationsBadgeStatsPanel.tsx` |
 | `setTimeout(() => URL.revokeObjectURL(url), 1000);` | `src/components/notifications/badge-stats/utils.ts` |
+| `staleTime: 10 * 60 * 1000,` | `src/components/personalization/TechniqueSelector.tsx` |
 | `cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);` | `src/components/presentation/PresentationMode.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/pricing/ProductPriceSimulator.tsx` |
 | `setTimeout(() => setCopied(null), 2000);` | `src/components/pricing/simulator/MultiEngravingResult.tsx` |
@@ -5744,8 +5768,7 @@ _nenhum item encontrado_
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| … +156 linhas — lista completa em `context.json` | |
+| … +157 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6201,7 +6224,7 @@ _nenhum item encontrado_
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| … +1197 linhas — lista completa em `context.json` | |
+| … +1209 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6767,6 +6790,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/lib/security/sanitize-error.ts` |
 | `notify` | `src/lib/telemetry/instrumentationControl.ts` |
 | `invoke(` | `src/lib/telemetry/requestId.ts` |
+| `slack.com` | `src/pages/GestorApprovalsPage.tsx` |
 | `invoke(` | `src/pages/PublicFavoriteListPage.tsx` |
 | `invoke(` | `src/pages/PublicKitViewPage.tsx` |
 | `invoke(` | `src/pages/QuoteApprovalPage.tsx` |

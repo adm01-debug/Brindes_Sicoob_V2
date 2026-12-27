@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 432,
+ "total": 434,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1262,6 +1262,26 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/components/filters/SavedFilters.tsx",
+   "hooks_exportados": [
+    "useSavedFilters"
+   ],
+   "linhas": 476,
+   "dominio": "components/filters",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/components/mockup/KeyboardShortcuts.tsx",
    "hooks_exportados": [
     "useKeyboardShortcuts"
@@ -1466,6 +1486,33 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/components/search/GlobalSearch.tsx",
+   "hooks_exportados": [
+    "useGlobalSearch"
+   ],
+   "linhas": 530,
+   "dominio": "components/search",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useDebouncedSearch",
+    "useEffect",
+    "useNavigate",
+    "useResultSelection",
+    "useSearchController",
+    "useSearchKeyboard",
+    "useSearchLifecycle",
+    "useSearchModel",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/components/search/useGlobalSearch.ts",
    "hooks_exportados": [
     "useGlobalSearch"
@@ -1647,7 +1694,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 180,
+   "usado_por": 181,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -8062,7 +8109,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "usado_por_arquivos": [
     "src/components/catalog/BulkAddToCartModal.tsx",
     "src/components/catalog/BulkVariantWizard.tsx",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1201,
- "orfaos": 1,
+ "total": 1212,
+ "orfaos": 7,
  "nomes_duplicados": {
   "BulkAction": [
    "src/components/common/BulkActionsBar.tsx",
@@ -23,6 +23,10 @@
   "FadeInView": [
    "src/components/common/MicroInteractions.tsx",
    "src/components/effects/PageTransition.tsx"
+  ],
+  "GestorApprovalsPage": [
+   "src/pages/GestorApprovalsPage.tsx",
+   "src/pages/sicoob/GestorApprovalsPage.tsx"
   ],
   "GroupSeparator": [
    "src/components/expert/FlowFilterPrimitives.tsx",
@@ -94,9 +98,17 @@
    "src/components/a11y/AccessibilityProvider.tsx",
    "src/components/common/SkipToContent.tsx"
   ],
+  "SmartSuggestions": [
+   "src/components/cart/CartUtilComponents.tsx",
+   "src/components/search/SmartSuggestions.tsx"
+  ],
   "StatCard": [
    "src/components/inventory/StockStatCard.tsx",
    "src/components/ui/StatCard.tsx"
+  ],
+  "TechniqueSelector": [
+   "src/components/personalization/TechniqueSelector.tsx",
+   "src/components/pricing/simulator/TechniqueSelector.tsx"
   ],
   "Toaster": [
    "src/components/ui/sonner.tsx",
@@ -2241,6 +2253,77 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepComplete.tsx",
+   "exports": [
+    "StepComplete",
+    "StepImporting"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepMapping.tsx",
+   "exports": [
+    "StepMapping"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepPreview.tsx",
+   "exports": [
+    "StepPreview"
+   ],
+   "export_default": null,
+   "linhas": 108,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/products/bulk-import/StepUpload.tsx",
+   "exports": [
+    "StepUpload"
+   ],
+   "export_default": null,
+   "linhas": 150,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/products/BulkImportDialog.tsx",
+   "exports": [
+    "BulkImportDialog"
+   ],
+   "export_default": null,
+   "linhas": 336,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/admin/products/CategoryCascadeSelector.tsx",
@@ -7382,6 +7465,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/filters/SavedFilters.tsx",
+   "exports": [
+    "ActiveFiltersBar",
+    "ActiveFiltersBarProps",
+    "FilterChip",
+    "FilterChipProps",
+    "SavedFilter",
+    "SavedFilters",
+    "SavedFiltersProps"
+   ],
+   "export_default": null,
+   "linhas": 476,
+   "dominio": "components/filters",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/components/filters/StickyFilterBar.tsx",
    "exports": [
     "InlineFilterBar",
@@ -10854,6 +10957,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/personalization/TechniqueSelector.tsx",
+   "exports": [
+    "TechniqueSelector"
+   ],
+   "export_default": null,
+   "linhas": 209,
+   "dominio": "components/personalization",
+   "hooks_locais": [
+    "useTechniques"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/components/personalization/TechniqueSLACard.tsx",
    "exports": [
     "TechniqueSLACard"
@@ -11988,6 +12107,21 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/products/RelatedProducts.tsx",
+   "exports": [
+    "RecommendedProducts",
+    "RelatedProducts"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "components/products",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/products/ReplenishmentBadge.tsx",
@@ -13614,6 +13748,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/search/GlobalSearch.tsx",
+   "exports": [
+    "GlobalSearch"
+   ],
+   "export_default": null,
+   "linhas": 530,
+   "dominio": "components/search",
+   "hooks_locais": [
+    "useGlobalSearch"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/components/search/GlobalSearchHelpers.tsx",
    "exports": [
     "NavCard",
@@ -13736,6 +13886,22 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/search/SmartSuggestions.tsx",
+   "exports": [
+    "InlineSuggestions",
+    "SmartFilters",
+    "SmartSuggestions"
+   ],
+   "export_default": null,
+   "linhas": 362,
+   "dominio": "components/search",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/search/VisualSearchButton.tsx",
@@ -14076,7 +14242,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 126,
+   "usado_por": 127,
    "orfao": false
   },
   {
@@ -15092,7 +15258,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -15139,7 +15305,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 544,
+   "usado_por": 550,
    "orfao": false
   },
   {
@@ -15174,7 +15340,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 682,
+   "usado_por": 690,
    "orfao": false
   },
   {
@@ -15208,7 +15374,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 423,
+   "usado_por": 424,
    "orfao": false
   },
   {
@@ -15305,7 +15471,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -15456,7 +15622,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 289,
+   "usado_por": 292,
    "orfao": false
   },
   {
@@ -15484,7 +15650,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -15535,7 +15701,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -15549,7 +15715,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -15564,7 +15730,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -15593,7 +15759,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -15616,7 +15782,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 152,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -15706,7 +15872,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 185,
+   "usado_por": 186,
    "orfao": false
   },
   {
@@ -15720,7 +15886,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -15766,7 +15932,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "orfao": false
   },
   {
@@ -15787,7 +15953,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -15804,7 +15970,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -15901,7 +16067,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 147,
    "orfao": false
   },
   {
@@ -15987,7 +16153,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 180,
+   "usado_por": 181,
    "orfao": false
   },
   {
@@ -17610,6 +17776,26 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/GestorApprovalsPage.tsx",
+   "exports": [
+    "GestorApprovalsPage"
+   ],
+   "export_default": "GestorApprovalsPage",
+   "linhas": 395,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "order_approval_history",
+    "orders",
+    "profiles"
+   ],
+   "edges": [],
+   "usado_por": 0,
    "orfao": false
   },
   {

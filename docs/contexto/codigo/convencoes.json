@@ -6,13 +6,13 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1009)",
-   "src/pages (179)",
+   "src/components (1019)",
+   "src/pages (180)",
    "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (324)",
-   "src/components (62)",
+   "src/components (64)",
    "src/pages (26)"
   ],
   "servicos_logica": [
@@ -47,7 +47,7 @@
  },
  "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1201)"
+  ".tsx (1212)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)",
    "chore: lote de 2 entregas (#1264, #1266) (#1269)",
    "ci: verificações de tela só quando a PR muda a interface (#1268)",
    "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)",
-   "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)",
-   "feat: mostra ao gestor o que está esperando a ação dele (#1255)"
+   "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

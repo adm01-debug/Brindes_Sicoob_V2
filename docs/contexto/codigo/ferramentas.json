@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3513)",
-   "Markdown (1042)",
+   "TypeScript (3525)",
+   "Markdown (1043)",
    "SQL (876)",
    "JSON (301)",
    "JavaScript (205)",
@@ -1557,6 +1557,10 @@
    "arquivos_md": 1
   },
   {
+   "pasta": "docs/garimpo",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/historico",
    "arquivos_md": 1
   },
@@ -1774,15 +1778,15 @@
     "arquivos": 7
    },
    {
+    "host": "hooks.slack.com",
+    "arquivos": 6
+   },
+   {
     "host": "simulacao.invalid",
     "arquivos": 6
    },
    {
     "host": "api.supabase.com",
-    "arquivos": 5
-   },
-   {
-    "host": "hooks.slack.com",
     "arquivos": 5
    },
    {
@@ -1812,6 +1816,10 @@
    {
     "host": "test.supabase.co",
     "arquivos": 4
+   },
+   {
+    "host": "exemplo.com",
+    "arquivos": 3
    },
    {
     "host": "exemplo.invalid",
@@ -1847,10 +1855,6 @@
    },
    {
     "host": "edge.test",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.com",
     "arquivos": 2
    },
    {

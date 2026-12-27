@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "89d7c34439d42d2b4c8fa8bea9b72329e521a5c2",
+  "sha": "e3e2561855a0dca96b1632025f23f24de37189d6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-27 03:48 UTC",
-  "files_total": 6195,
-  "code_files": 4627,
-  "code_lines": 671187
+  "generated_at": "2026-12-27 05:02 UTC",
+  "files_total": 6208,
+  "code_files": 4639,
+  "code_lines": 674236
  },
  "version": "1.3.2",
- "facts_hash": "9cf42a975622715b",
+ "facts_hash": "ae475298cac84403",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1854,
-   ".tsx": 1654,
+   ".ts": 1855,
+   ".tsx": 1665,
    ".sql": 876,
    ".mjs": 190,
    ".py": 88,
@@ -65691,6 +65691,27 @@
    },
    {
     "path": "",
+    "file": "src/pages/GestorApprovalsPage.tsx",
+    "component": "GestorApprovalsPage",
+    "tables_transitive": [
+     "cms_config",
+     "seller_cart_items",
+     "seller_carts",
+     "system_settings",
+     "user_onboarding",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "get_sicoob_access_state"
+    ],
+    "deps_count": 73
+   },
+   {
+    "path": "",
     "file": "src/pages/GestorCompras.tsx",
     "component": "GestorCompras",
     "tables_transitive": [
@@ -73294,7 +73315,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1413,
+  "components_count": 1424,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -73501,6 +73522,10 @@
     "file": "src/components/filters/FilterPresets.ts"
    },
    {
+    "name": "useSavedFilters",
+    "file": "src/components/filters/SavedFilters.tsx"
+   },
+   {
     "name": "useFilterPanelState",
     "file": "src/components/filters/filter-panel/useFilterPanelState.ts"
    },
@@ -73539,6 +73564,10 @@
    {
     "name": "useLinkedOrder",
     "file": "src/components/quotes/QuoteOrderBadge.tsx"
+   },
+   {
+    "name": "useGlobalSearch",
+    "file": "src/components/search/GlobalSearch.tsx"
    },
    {
     "name": "useGlobalSearch",
@@ -76442,8 +76471,8 @@
   },
   {
    "module": "src/components",
-   "files": 1143,
-   "lines": 173968,
+   "files": 1154,
+   "lines": 176622,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77267,8 +77296,8 @@
   },
   {
    "module": "src/pages",
-   "files": 221,
-   "lines": 59581,
+   "files": 222,
+   "lines": 59976,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77294,6 +77323,7 @@
     "kit_templates",
     "login_attempts",
     "newsletter_subscribers",
+    "order_approval_history",
     "order_consolidations",
     "orders",
     "ownership_audit_reports",
@@ -77348,6 +77378,7 @@
     "FavoritesPage.tsx: FavoritesPage",
     "FiltersPage.tsx: FiltersPage",
     "ForbiddenPage.tsx: ForbiddenPage",
+    "GestorApprovalsPage.tsx: GestorApprovalsPage",
     "GestorCompras.tsx: GestorCompras",
     "GestorOrcamentos.tsx: GestorOrcamentos",
     "HelpCenterPage.tsx: HelpCenterPage",
@@ -77368,8 +77399,7 @@
     "OrderDetailPage.tsx: OrderDetailPage",
     "OrdersPage.tsx: OrdersContent, filtersFromSearchParams, filtersToSearchParams, OrdersPage",
     "PWAInstallPage.tsx: PWAInstallPage",
-    "PermissionsPage.tsx: PermissionsPage",
-    "PersonalizationSimulator.tsx: PersonalizationSimulator"
+    "PermissionsPage.tsx: PermissionsPage"
    ],
    "docs": [
     "AdvancedPriceSearchPage.tsx: Página: Busca Avançada por Preço Refatorada: lógica em useAdvancedPriceSearch, views em ResultViews, tipos em types.ts",
@@ -77436,6 +77466,7 @@
     "src/pages/FavoritesPage.tsx",
     "src/pages/FiltersPage.tsx",
     "src/pages/ForbiddenPage.tsx",
+    "src/pages/GestorApprovalsPage.tsx",
     "src/pages/GestorCompras.tsx",
     "src/pages/GestorOrcamentos.tsx",
     "src/pages/HelpCenterPage.tsx",
@@ -77496,8 +77527,7 @@
     "src/pages/admin/AdminCampanhasPage.tsx",
     "src/pages/admin/AdminCategoriesPage.tsx",
     "src/pages/admin/AdminCentraisPage.tsx",
-    "src/pages/admin/AdminConexoesPage.tsx",
-    "src/pages/admin/AdminCooperativasPage.tsx"
+    "src/pages/admin/AdminConexoesPage.tsx"
    ]
   },
   {
@@ -79843,7 +79873,11 @@
    },
    "order_approval_history": {
     "select": [
+     "src/pages/GestorApprovalsPage.tsx",
      "src/services/OrderService.ts"
+    ],
+    "insert": [
+     "src/pages/GestorApprovalsPage.tsx"
     ]
    },
    "order_audit_events": {
@@ -79952,6 +79986,7 @@
      "src/hooks/useSalesHistory.ts",
      "src/hooks/useSalesHistoryMacro.ts",
      "src/pages/CustomizableDashboard.tsx",
+     "src/pages/GestorApprovalsPage.tsx",
      "src/services/OrderService.ts",
      "src/utils/orderExportUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
@@ -79961,6 +79996,7 @@
      "tests/scripts/check-seller-scope.test.ts"
     ],
     "update": [
+     "src/pages/GestorApprovalsPage.tsx",
      "src/services/OrderService.ts"
     ],
     "ref": [
@@ -80311,6 +80347,7 @@
      "src/hooks/useSalesHistory.ts",
      "src/hooks/useScheduledReports.ts",
      "src/hooks/useSimulatorPreferences.ts",
+     "src/pages/GestorApprovalsPage.tsx",
      "src/pages/QuotesKanbanPage.tsx",
      "src/pages/SystemStatusPage.tsx",
      "src/pages/admin/SellerDiscountLimitsAdminPage.tsx",
@@ -87260,6 +87297,11 @@
     "values": "info | price | commercial | flags | dimensions | packaging | fiscal | seo | marketing | classification | media"
    },
    {
+    "file": "src/components/admin/products/bulk-import/types.ts",
+    "name": "Step",
+    "values": "upload | mapping | preview | importing | complete"
+   },
+   {
     "file": "src/components/admin/products/image-gallery/types.ts",
     "name": "FilterMode",
     "values": "all | general | by-variant"
@@ -89746,6 +89788,18 @@
     "msg": "Erro ao remover produto"
    },
    {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "msg": "${result.failed} produto(s) falharam"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "msg": "Nenhuma linha para importar"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "msg": "Não foi possível verificar SKUs existentes"
+   },
+   {
     "file": "src/components/admin/products/ProductMaterialsSection.tsx",
     "msg": "Registro não encontrado"
    },
@@ -89772,6 +89826,30 @@
    {
     "file": "src/components/admin/products/useProductsManager.ts",
     "msg": "Erro ao carregar produtos"
+   },
+   {
+    "file": "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "msg": "Arquivo excede o limite de ${MAX_ROWS.toLocaleString()} linhas"
+   },
+   {
+    "file": "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "msg": "Erro ao gerar template Excel"
+   },
+   {
+    "file": "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "msg": "Erro ao ler o arquivo. Verifique o formato."
+   },
+   {
+    "file": "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "msg": "Formato não suportado. Use CSV, XLSX ou XLS."
+   },
+   {
+    "file": "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "msg": "Nenhuma linha de dados encontrada"
+   },
+   {
+    "file": "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "msg": "Planilha vazia ou sem abas"
    },
    {
     "file": "src/components/admin/products/image-gallery/useProductImageGallery.ts",
@@ -90488,6 +90566,10 @@
    {
     "file": "src/components/filters/PresetsBar.tsx",
     "msg": "Digite um nome para o preset"
+   },
+   {
+    "file": "src/components/filters/SavedFilters.tsx",
+    "msg": "Digite um nome para o filtro"
    },
    {
     "file": "src/components/filters/filter-panel/sections/SizeFilter.tsx",
@@ -92444,6 +92526,14 @@
    {
     "file": "src/pages/CommercialIntelligencePage.tsx",
     "msg": "Nada para exportar em ${rotulo.toLowerCase()}."
+   },
+   {
+    "file": "src/pages/GestorApprovalsPage.tsx",
+    "msg": "Nenhum dado para exportar."
+   },
+   {
+    "file": "src/pages/GestorApprovalsPage.tsx",
+    "msg": "Pedido reprovado."
    },
    {
     "file": "src/pages/GestorOrcamentos.tsx",
@@ -110803,6 +110893,11 @@
     "value": "'external-db-bridge'"
    },
    {
+    "file": "src/components/admin/products/bulk-import/types.ts",
+    "name": "MAX_ROWS",
+    "value": "10"
+   },
+   {
     "file": "src/components/admin/products/image-gallery/ImageFilterBar.tsx",
     "name": "VARIANT_FILTER",
     "value": "'by-variant'"
@@ -115010,6 +115105,48 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "field": "step",
+    "value": "mapping",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "field": "step",
+    "value": "complete",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "field": "step",
+    "value": "upload",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "field": "step",
+    "value": "mapping",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "field": "step",
+    "value": "preview",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "field": "step",
+    "value": "importing",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "field": "step",
+    "value": "complete",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/admin/products/ProductFormFullscreen.tsx",
     "field": "type",
     "value": "number",
@@ -115038,6 +115175,12 @@
     "field": "type",
     "value": "toggle_active",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "field": "type",
+    "value": "array",
+    "kind": "escreve"
    },
    {
     "file": "src/components/admin/products/image-gallery/ProductImageGallery.tsx",
@@ -117422,6 +117565,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/search/GlobalSearch.tsx",
+    "field": "status",
+    "value": "Pendente",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/search/GlobalSearchIdleState.tsx",
     "field": "type",
     "value": "filter",
@@ -117480,6 +117629,42 @@
     "field": "type",
     "value": "history",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/search/SmartSuggestions.tsx",
+    "field": "type",
+    "value": "trending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/SmartSuggestions.tsx",
+    "field": "type",
+    "value": "trending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/SmartSuggestions.tsx",
+    "field": "type",
+    "value": "recommended",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/SmartSuggestions.tsx",
+    "field": "type",
+    "value": "promotion",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/SmartSuggestions.tsx",
+    "field": "type",
+    "value": "related",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/search/SmartSuggestions.tsx",
+    "field": "type",
+    "value": "recent",
+    "kind": "escreve"
    },
    {
     "file": "src/components/search/VisualSearchButton.tsx",
@@ -122034,6 +122219,24 @@
     "field": "type",
     "value": "product",
     "kind": "compara"
+   },
+   {
+    "file": "src/pages/GestorApprovalsPage.tsx",
+    "field": "status",
+    "value": "aprovado_gestor",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/GestorApprovalsPage.tsx",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/GestorApprovalsPage.tsx",
+    "field": "status",
+    "value": "enviado_gestor",
+    "kind": "filtra"
    },
    {
     "file": "src/pages/Index.tsx",
@@ -127378,6 +127581,24 @@
     "body": "if (state.muted[severity] || state.acked[severity]) return false; if (Date.now() < state.snoozedUntil[severity]) return false; return previous === null || previous !== severity;"
    },
    {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "name": "validateRequiredFields",
+    "params": "mapped: SpreadsheetRow, requiredFields: string[]",
+    "body": "return requiredFields.flatMap((field) => { const value = mapped[field]; return value === undefined || value === null || String(value).trim() === '' ? [`\"${fieldLabel(field)}\" obrigatório`] : []; });"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "name": "validateUrlFields",
+    "params": "mapped: SpreadsheetRow",
+    "body": "return URL_FIELDS.flatMap((field) => { const value = mapped[field]; if (!value || typeof value !== 'string') return []; const url = value.trim(); return url && !url.startsWith('http://') && !url.startsWith('https://') ? [`\"${fieldLabel(field)}\" não parece ser uma URL válida`] : []; });"
+   },
+   {
+    "file": "src/components/admin/products/BulkImportDialog.tsx",
+    "name": "validateSpreadsheetRow",
+    "params": "row: SpreadsheetRow, index: number, context: SpreadsheetValidationContext",
+    "body": "const { mapping, requiredFields, seenSkus } = context; const mapped = mapSpreadsheetRow(row, mapping); const errors = validateRequiredFields(mapped, requiredFields); const warnings = validateUrlFields(mapped); normalizeSalePrice(mapped, errors); normalizeNumericFields(mapped, warnings); normalizeBooleanFields(mapped); const sku = normalizeIdentity(mapped, errors, warnings); if (seenSkus.has(sku) && sku) warnings.push('SKU duplicado dentro do arquivo'); if (sku) seenSkus.add(sku); return { row: i …"
+   },
+   {
     "file": "src/components/admin/products/ProductFiltersBar.tsx",
     "name": "PriceFilterBadge",
     "params": "{ filters, update }: { filters: ProductFilters; update: UpdateFilters }",
@@ -128068,6 +128289,12 @@
     "body": "const total = calculateTotalCost(technique, quantity); return total >= range[0] && (range[1] >= PRICE_CEILING || total <= range[1]);"
    },
    {
+    "file": "src/components/personalization/TechniqueSelector.tsx",
+    "name": "formatCurrency",
+    "params": "value: number | null",
+    "body": "if (!value) return \"—\"; return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
+   },
+   {
     "file": "src/components/pricing/PrecoIndisponivelAlert.tsx",
     "name": "PrecoIndisponivelAlert",
     "params": "{ nome }: { readonly nome: string }",
@@ -128258,6 +128485,12 @@
     "name": "formatPrice",
     "params": "price: number",
     "body": ""
+   },
+   {
+    "file": "src/components/products/RelatedProducts.tsx",
+    "name": "recommendationScore",
+    "params": "product: Product, current: Product, currentTags: string[]",
+    "body": "const tags = [...product.tags.publicoAlvo, ...product.tags.datasComemorativas, ...product.tags.nicho]; let score = tags.filter((tag) => currentTags.includes(tag)).length * 2; if (product.supplier.id === current.supplier.id) score += 1; if (product.featured) score += 1; if (Math.abs(product.price - current.price) < current.price * 0.3) score += 1; return score;"
    },
    {
     "file": "src/components/products/SmartRecommendations.tsx",
@@ -131622,6 +131855,10 @@
     "line": "setTimeout(() => URL.revokeObjectURL(url), 1000);"
    },
    {
+    "file": "src/components/personalization/TechniqueSelector.tsx",
+    "line": "staleTime: 10 * 60 * 1000,"
+   },
+   {
     "file": "src/components/presentation/PresentationMode.tsx",
     "line": "cursorTimer.current = setTimeout(() => setCursorHidden(true), 3000);"
    },
@@ -133248,6 +133485,10 @@
     "line": "* o sufixo poluiria a UI de >99% do catálogo que ainda não tem o campo."
    },
    {
+    "file": "src/components/products/RelatedProducts.tsx",
+    "line": "if (Math.abs(product.price - current.price) < current.price * 0.3) score += 1;"
+   },
+   {
     "file": "src/components/quote/NegotiationMarkupCard.tsx",
     "line": "* - 0–50% de markup"
    },
@@ -133282,6 +133523,10 @@
    {
     "file": "src/components/search/SmartSearchInput.tsx",
     "line": "transition={{ delay: index * 0.04 }}"
+   },
+   {
+    "file": "src/components/search/SmartSuggestions.tsx",
+    "line": "transition={{ delay: index * 0.05 }}"
    },
    {
     "file": "src/components/search/voice/FloatingParticles.tsx",
@@ -172342,6 +172587,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/pages/GestorApprovalsPage.tsx",
+    "call": "slack.com"
+   },
+   {
     "file": "src/pages/PublicFavoriteListPage.tsx",
     "call": "invoke("
    },
@@ -194711,6 +194960,15 @@
      "update_stock": [
       "compara:src/components/admin/products/useProductVariants.ts"
      ],
+     "array": [
+      "escreve:src/components/admin/products/bulk-import/StepUpload.tsx",
+      "escreve:src/hooks/useBulkImportFile.ts",
+      "escreve:supabase/functions/comparison-ai-advisor/index.ts",
+      "escreve:supabase/functions/kit-ai-builder/index.ts",
+      "escreve:supabase/functions/market-intelligence-insights/index.ts",
+      "escreve:supabase/functions/process-batch-export/index.ts",
+      "escreve:supabase/functions/semantic-search/index.ts"
+     ],
      "bulk": [
       "compara:src/components/admin/products/image-gallery/ProductImageGallery.tsx",
       "escreve:src/components/admin/products/image-gallery/ProductImageGallery.tsx"
@@ -194888,6 +195146,21 @@
       "escreve:src/components/search/useGlobalSearch.ts",
       "escreve:supabase/functions/semantic-search/index.ts"
      ],
+     "trending": [
+      "escreve:src/components/search/SmartSuggestions.tsx"
+     ],
+     "recommended": [
+      "escreve:src/components/search/SmartSuggestions.tsx"
+     ],
+     "promotion": [
+      "escreve:src/components/search/SmartSuggestions.tsx"
+     ],
+     "related": [
+      "escreve:src/components/search/SmartSuggestions.tsx"
+     ],
+     "recent": [
+      "escreve:src/components/search/SmartSuggestions.tsx"
+     ],
      "dragenter": [
       "compara:src/components/search/VisualSearchButton.tsx"
      ],
@@ -194990,14 +195263,6 @@
       "escreve:src/lib/external-db/bridge-status-events.ts",
       "escreve:src/lib/external-db/health-check.ts",
       "escreve:src/lib/external-db/invoke.ts"
-     ],
-     "array": [
-      "escreve:src/hooks/useBulkImportFile.ts",
-      "escreve:supabase/functions/comparison-ai-advisor/index.ts",
-      "escreve:supabase/functions/kit-ai-builder/index.ts",
-      "escreve:supabase/functions/market-intelligence-insights/index.ts",
-      "escreve:supabase/functions/process-batch-export/index.ts",
-      "escreve:supabase/functions/semantic-search/index.ts"
      ],
      "runtime": [
       "escreve:src/hooks/useErrorHandler.ts"
@@ -196162,6 +196427,7 @@
       "compara:src/components/orders/OrderTrackingTimeline.tsx",
       "compara:src/hooks/bi/useClientBI.ts",
       "compara:src/hooks/useClientOrdersHistory.ts",
+      "escreve:src/pages/GestorApprovalsPage.tsx",
       "filtra:src/hooks/useClientsPortfolioKpis.ts"
      ],
      "rascunho": [
@@ -196224,6 +196490,9 @@
       "compara:src/components/quotes/QuoteKanbanBoard.tsx",
       "compara:src/components/quotes/QuoteStatusTimeline.tsx",
       "compara:src/pages/QuoteViewPage.tsx"
+     ],
+     "Pendente": [
+      "escreve:src/components/search/GlobalSearch.tsx"
      ],
      "verified": [
       "compara:src/components/security/MfaChallengeDialog.tsx",
@@ -196313,6 +196582,13 @@
       "compara:supabase/functions/process-batch-export/index.ts",
       "compara:supabase/functions/send-transactional-email/index.ts"
      ],
+     "aprovado_gestor": [
+      "escreve:src/pages/GestorApprovalsPage.tsx"
+     ],
+     "enviado_gestor": [
+      "filtra:src/pages/GestorApprovalsPage.tsx",
+      "filtra:src/services/OrderService.ts"
+     ],
      "archived": [
       "compara:src/pages/KitLibraryPage.tsx"
      ],
@@ -196382,9 +196658,6 @@
      "escalated_to_board": [
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
       "compara:src/pages/sicoob/orders/OrdersPage.tsx"
-     ],
-     "enviado_gestor": [
-      "filtra:src/services/OrderService.ts"
      ],
      "aguardando_cooperado": [
       "compara:src/services/sicoob/pendenciasService.ts"
@@ -196700,6 +196973,25 @@
      ]
     },
     "step": {
+     "mapping": [
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
+     ],
+     "complete": [
+      "compara:src/components/admin/products/BulkImportDialog.tsx"
+     ],
+     "upload": [
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
+     ],
+     "preview": [
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
+     ],
+     "importing": [
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
+     ],
      "loading": [
       "compara:src/components/auth/StepUpAuthDialog.tsx"
      ],
@@ -196708,18 +197000,6 @@
      ],
      "otp": [
       "compara:src/components/auth/StepUpAuthDialog.tsx"
-     ],
-     "upload": [
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
-     ],
-     "mapping": [
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
-     ],
-     "preview": [
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
-     ],
-     "importing": [
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
      ],
      "results": [
       "compara:src/components/product-registration/BulkImportPanel.tsx"
@@ -214654,13 +214934,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `complete` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/mockup/GeneratingOverlay.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `current` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/mockup/GeneratingOverlay.tsx",
@@ -214704,6 +214977,13 @@
     "msg": "valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/quotes/QuoteAutoSave.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/components/search/GlobalSearch.tsx"
     ]
    },
    {
@@ -228328,6 +228608,73 @@
     "const productsQuery = useQuery({ queryKey: [\"all-products-promobrind-full\"], queryFn: async () => { const { fetchPromobrindProducts } = await import('@/lib/exte …"
    ]
   },
+  "src/components/admin/products/BulkImportDialog.tsx": {
+   "path": "src/components/admin/products/BulkImportDialog.tsx",
+   "lines": 336,
+   "exports": [
+    "function BulkImportDialog"
+   ],
+   "errors": [
+    "${result.failed} produto(s) falharam",
+    "Nenhuma linha para importar",
+    "Não foi possível verificar SKUs existentes"
+   ],
+   "status_values": [
+    {
+     "field": "step",
+     "value": "mapping",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "complete",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "upload",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "mapping",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "preview",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "importing",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "complete",
+     "kind": "compara"
+    }
+   ],
+   "doc": "BulkImportDialog — Sistema robusto de importação em massa de produtos. Refatorado em sub-componentes para manutenibilidade.",
+   "calc_fns": [
+    {
+     "name": "validateRequiredFields",
+     "params": "mapped: SpreadsheetRow, requiredFields: string[]",
+     "body": "return requiredFields.flatMap((field) => { const value = mapped[field]; return value === undefined || value === null || String(value).trim() === '' ? [`\"${fieldLabel(field)}\" obrigatório`] : []; });"
+    },
+    {
+     "name": "validateUrlFields",
+     "params": "mapped: SpreadsheetRow",
+     "body": "return URL_FIELDS.flatMap((field) => { const value = mapped[field]; if (!value || typeof value !== 'string') return []; const url = value.trim(); return url && !url.startsWith('http://') && !url.startsWith('https://') ? [`\"${fieldLabel(field)}\" não parece ser uma URL válida`] : []; });"
+    },
+    {
+     "name": "validateSpreadsheetRow",
+     "params": "row: SpreadsheetRow, index: number, context: SpreadsheetValidationContext",
+     "body": "const { mapping, requiredFields, seenSkus } = context; const mapped = mapSpreadsheetRow(row, mapping); const errors = validateRequiredFields(mapped, requiredFields); const warnings = validateUrlFields(mapped); normalizeSalePrice(mapped, errors); normalizeNumericFields(mapped, warnings); normalizeBooleanFields(mapped); const sku = normalizeIdentity(mapped, errors, warnings); if (seenSkus.has(sku) && sku) warnings.push('SKU duplicado dentro do arquivo'); if (sku) seenSkus.add(sku); return { row: i …"
+    }
+   ]
+  },
   "src/components/admin/products/CategoryCascadeSelector.tsx": {
    "path": "src/components/admin/products/CategoryCascadeSelector.tsx",
    "lines": 393,
@@ -228716,6 +229063,78 @@
    "doc": "useProductsManager — Business logic hook for ProductsManager. Manages fetching, pagination, filtering, bulk selection, and CRUD operations.",
    "hooks": [
     "useProductsManager"
+   ]
+  },
+  "src/components/admin/products/bulk-import/StepComplete.tsx": {
+   "path": "src/components/admin/products/bulk-import/StepComplete.tsx",
+   "lines": 111,
+   "exports": [
+    "function StepImporting",
+    "function StepComplete"
+   ]
+  },
+  "src/components/admin/products/bulk-import/StepMapping.tsx": {
+   "path": "src/components/admin/products/bulk-import/StepMapping.tsx",
+   "lines": 69,
+   "exports": [
+    "function StepMapping"
+   ]
+  },
+  "src/components/admin/products/bulk-import/StepPreview.tsx": {
+   "path": "src/components/admin/products/bulk-import/StepPreview.tsx",
+   "lines": 108,
+   "exports": [
+    "function StepPreview"
+   ]
+  },
+  "src/components/admin/products/bulk-import/StepUpload.tsx": {
+   "path": "src/components/admin/products/bulk-import/StepUpload.tsx",
+   "lines": 150,
+   "exports": [
+    "function StepUpload"
+   ],
+   "errors": [
+    "Arquivo excede o limite de ${MAX_ROWS.toLocaleString()} linhas",
+    "Erro ao gerar template Excel",
+    "Erro ao ler o arquivo. Verifique o formato.",
+    "Formato não suportado. Use CSV, XLSX ou XLS.",
+    "Nenhuma linha de dados encontrada",
+    "Planilha vazia ou sem abas"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "array",
+     "kind": "escreve"
+    }
+   ]
+  },
+  "src/components/admin/products/bulk-import/types.ts": {
+   "path": "src/components/admin/products/bulk-import/types.ts",
+   "lines": 147,
+   "exports": [
+    "type Step",
+    "type SpreadsheetCell",
+    "type SpreadsheetRow",
+    "type TargetFieldKey",
+    "interface ColumnMapping",
+    "interface ValidationResult",
+    "const MAX_ROWS",
+    "const TARGET_FIELDS",
+    "const TEMPLATE_EXAMPLES",
+    "const ALIAS_MAP"
+   ],
+   "enums": [
+    {
+     "name": "Step",
+     "values": "upload | mapping | preview | importing | complete"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_ROWS",
+     "value": "10"
+    }
    ]
   },
   "src/components/admin/products/hooks/useProductFormDraft.ts": {
@@ -235246,6 +235665,26 @@
     "Digite um nome para o preset"
    ]
   },
+  "src/components/filters/SavedFilters.tsx": {
+   "path": "src/components/filters/SavedFilters.tsx",
+   "lines": 476,
+   "exports": [
+    "interface SavedFilter",
+    "interface SavedFiltersProps",
+    "function useSavedFilters",
+    "function SavedFilters",
+    "interface FilterChipProps",
+    "function FilterChip",
+    "interface ActiveFiltersBarProps",
+    "function ActiveFiltersBar"
+   ],
+   "errors": [
+    "Digite um nome para o filtro"
+   ],
+   "hooks": [
+    "useSavedFilters"
+   ]
+  },
   "src/components/filters/StickyFilterBar.tsx": {
    "path": "src/components/filters/StickyFilterBar.tsx",
    "lines": 246,
@@ -239050,6 +239489,23 @@
     }
    ]
   },
+  "src/components/personalization/TechniqueSelector.tsx": {
+   "path": "src/components/personalization/TechniqueSelector.tsx",
+   "lines": 209,
+   "exports": [
+    "function TechniqueSelector"
+   ],
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "value: number | null",
+     "body": "if (!value) return \"—\"; return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
+    }
+   ],
+   "temporal": [
+    "staleTime: 10 * 60 * 1000,"
+   ]
+  },
   "src/components/personalization/ThemeCustomization.tsx": {
    "path": "src/components/personalization/ThemeCustomization.tsx",
    "lines": 62,
@@ -240221,6 +240677,28 @@
    ],
    "navigates": [
     "/produto/"
+   ]
+  },
+  "src/components/products/RelatedProducts.tsx": {
+   "path": "src/components/products/RelatedProducts.tsx",
+   "lines": 156,
+   "exports": [
+    "function RelatedProducts",
+    "function RecommendedProducts"
+   ],
+   "navigates": [
+    "/?category=",
+    "/produto/"
+   ],
+   "calc_fns": [
+    {
+     "name": "recommendationScore",
+     "params": "product: Product, current: Product, currentTags: string[]",
+     "body": "const tags = [...product.tags.publicoAlvo, ...product.tags.datasComemorativas, ...product.tags.nicho]; let score = tags.filter((tag) => currentTags.includes(tag)).length * 2; if (product.supplier.id === current.supplier.id) score += 1; if (product.featured) score += 1; if (Math.abs(product.price - current.price) < current.price * 0.3) score += 1; return score;"
+    }
+   ],
+   "percents": [
+    "if (Math.abs(product.price - current.price) < current.price * 0.3) score += 1;"
    ]
   },
   "src/components/products/ReplenishmentBadge.tsx": {
@@ -242488,6 +242966,24 @@
    ],
    "doc": "EmptySearchState — empty state inteligente do GlobalSearchPalette. Mostrado quando há query (>= 2 chars) mas zero resultados."
   },
+  "src/components/search/GlobalSearch.tsx": {
+   "path": "src/components/search/GlobalSearch.tsx",
+   "lines": 530,
+   "exports": [
+    "function GlobalSearch",
+    "function useGlobalSearch"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "Pendente",
+     "kind": "escreve"
+    }
+   ],
+   "hooks": [
+    "useGlobalSearch"
+   ]
+  },
   "src/components/search/GlobalSearchHelpers.tsx": {
    "path": "src/components/search/GlobalSearchHelpers.tsx",
    "lines": 123,
@@ -242638,6 +243134,50 @@
    "percents": [
     "transition={{ delay: index * 0.03 }}",
     "transition={{ delay: index * 0.04 }}"
+   ]
+  },
+  "src/components/search/SmartSuggestions.tsx": {
+   "path": "src/components/search/SmartSuggestions.tsx",
+   "lines": 362,
+   "exports": [
+    "function SmartSuggestions",
+    "function InlineSuggestions",
+    "function SmartFilters"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "trending",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "trending",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "recommended",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "promotion",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "related",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "recent",
+     "kind": "escreve"
+    }
+   ],
+   "percents": [
+    "transition={{ delay: index * 0.05 }}"
    ]
   },
   "src/components/search/VisualSearchButton.tsx": {
@@ -265179,6 +265719,78 @@
    "lines": 49,
    "exports": [
     "default ForbiddenPage"
+   ]
+  },
+  "src/pages/GestorApprovalsPage.tsx": {
+   "path": "src/pages/GestorApprovalsPage.tsx",
+   "lines": 395,
+   "exports": [
+    "function GestorApprovalsPage"
+   ],
+   "tables": [
+    {
+     "table": "orders",
+     "op": "select"
+    },
+    {
+     "table": "order_approval_history",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "orders",
+     "op": "update"
+    },
+    {
+     "table": "order_approval_history",
+     "op": "insert"
+    },
+    {
+     "table": "orders",
+     "op": "update"
+    },
+    {
+     "table": "order_approval_history",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "orders": [
+     "id",
+     "status"
+    ],
+    "profiles": [
+     "email",
+     "full_name",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Nenhum dado para exportar.",
+    "Pedido reprovado."
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "aprovado_gestor",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "enviado_gestor",
+     "kind": "filtra"
+    }
+   ],
+   "side_effects": [
+    "slack.com"
    ]
   },
   "src/pages/GestorCompras.tsx": {
@@ -312165,10 +312777,31 @@
   }
  },
  "git": {
-  "sha": "89d7c34439d42d2b4c8fa8bea9b72329e521a5c2",
+  "sha": "e3e2561855a0dca96b1632025f23f24de37189d6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e3e2561",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)",
+    "files": [
+     "docs/garimpo/apagados-pr-1246.md",
+     "src/components/admin/products/BulkImportDialog.tsx",
+     "src/components/admin/products/bulk-import/StepComplete.tsx",
+     "src/components/admin/products/bulk-import/StepMapping.tsx",
+     "src/components/admin/products/bulk-import/StepPreview.tsx",
+     "src/components/admin/products/bulk-import/StepUpload.tsx",
+     "src/components/admin/products/bulk-import/types.ts",
+     "src/components/filters/SavedFilters.tsx",
+     "src/components/personalization/TechniqueSelector.tsx",
+     "src/components/products/RelatedProducts.tsx",
+     "src/components/search/GlobalSearch.tsx",
+     "src/components/search/SmartSuggestions.tsx",
+     "src/pages/GestorApprovalsPage.tsx"
+    ]
+   },
    {
     "sha": "89d7c34",
     "date": "2026-12-27",
@@ -312639,30 +313272,68 @@
      "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "d258f98",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(pla-t012): gates honestos ja estao implementados (#1223)",
-    "files": [
-     "docs/pendencias/PLA-T012-gates-honestos-e-obrigat-rios.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/pendencias/_ordem.md",
-    5
-   ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     4
    ],
    [
+    "docs/pendencias/_ordem.md",
+    4
+   ],
+   [
     ".github/workflows/sicoob-ci.yml",
     3
+   ],
+   [
+    "src/components/admin/products/BulkImportDialog.tsx",
+    2
+   ],
+   [
+    "src/components/admin/products/bulk-import/StepComplete.tsx",
+    2
+   ],
+   [
+    "src/components/admin/products/bulk-import/StepMapping.tsx",
+    2
+   ],
+   [
+    "src/components/admin/products/bulk-import/StepPreview.tsx",
+    2
+   ],
+   [
+    "src/components/admin/products/bulk-import/StepUpload.tsx",
+    2
+   ],
+   [
+    "src/components/admin/products/bulk-import/types.ts",
+    2
+   ],
+   [
+    "src/components/filters/SavedFilters.tsx",
+    2
+   ],
+   [
+    "src/components/personalization/TechniqueSelector.tsx",
+    2
+   ],
+   [
+    "src/components/products/RelatedProducts.tsx",
+    2
+   ],
+   [
+    "src/components/search/GlobalSearch.tsx",
+    2
+   ],
+   [
+    "src/components/search/SmartSuggestions.tsx",
+    2
+   ],
+   [
+    "src/pages/GestorApprovalsPage.tsx",
+    2
    ],
    [
     "src/components/products/PriceFreshnessThresholdEditor.tsx",
@@ -312682,54 +313353,6 @@
    ],
    [
     ".github/workflows/bundle-check.yml",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    ".github/workflows/e2e.yml",
-    2
-   ],
-   [
-    ".github/workflows/lighthouse.yml",
-    2
-   ],
-   [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    2
-   ],
-   [
-    "public/_headers",
-    2
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
-    2
-   ],
-   [
-    "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-    2
-   ],
-   [
-    "src/components/quotes/QuoteSummary.tsx",
-    2
-   ],
-   [
-    "src/hooks/quotes/quoteHelpers.ts",
-    2
-   ],
-   [
-    "src/pages/QuoteBuilderPage.tsx",
-    2
-   ],
-   [
-    "src/utils/quote-calculations.ts",
-    2
-   ],
-   [
-    "tests/hooks/quoteHelpers-atomic.test.ts",
     2
    ]
   ]
