@@ -447,6 +447,19 @@ export class OrderService {
    * de partida, não cópia. O `user_id` é sempre o usuário da sessão, que é o
    * que a política `templates_insert_self` exige.
    */
+  /** Converte os itens do pedido nas linhas do modelo, uma por item vendavel. */
+  private static montarItensDoModelo(itens: Array<Record<string, unknown>>, templateId: string) {
+    return itens.map((item, position) => ({
+      template_id: templateId,
+      product_id: String(item.product_id),
+      variant_sku: (item.product_sku as string | null) ?? null,
+      product_name: (item.product_name as string | null) ?? null,
+      quantity: 1,
+      unit_price: (item.unit_price as number | null) ?? null,
+      position,
+    }));
+  }
+
   static async createTemplateFromOrder(orderId: string, name: string, description?: string) {
     const nome = name.trim();
     if (!nome) throw new Error("Informe um nome para o modelo.");
@@ -480,15 +493,7 @@ export class OrderService {
       .single();
     if (templateError) throw templateError;
 
-    const linhas = itens.map((item, position) => ({
-      template_id: template.id,
-      product_id: String(item.product_id),
-      variant_sku: (item.product_sku as string | null) ?? null,
-      product_name: (item.product_name as string | null) ?? null,
-      quantity: 1,
-      unit_price: (item.unit_price as number | null) ?? null,
-      position,
-    }));
+    const linhas = OrderService.montarItensDoModelo(itens, template.id);
 
     const { error: itemsError } = await supabase.from("order_template_items").insert(linhas);
     if (itemsError) {
