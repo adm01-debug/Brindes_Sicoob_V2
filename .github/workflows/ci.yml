@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       codigo: ${{ steps.calc.outputs.codigo }}
+      interface: ${{ steps.calc.outputs.interface }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -394,7 +395,7 @@ jobs:
   # paralelo com `qualidade` (o mesmo comando lá dentro dobraria o tempo do job).
   strict-ref:
     needs: escopo
-    if: ${{ !cancelled() && needs.escopo.outputs.codigo != 'false' }}
+    if: ${{ !cancelled() && needs.escopo.outputs.interface != 'false' }}
     name: Gate de ref warnings do React
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -1,15 +1,18 @@
 // Classifica a mudança de uma PR: toca código ou só documentação?
 // Os workflows caros usam `codigo=false` para devolver o check obrigatório em segundos.
+// Os que medem a tela (E2E, Lighthouse, bundle, warnings do React) usam `interface=false`: PR que
+// só mexe em banco, Edge Function ou script do banco não muda o que o navegador recebe.
 // Fail-open: qualquer dúvida publica `true` e a suíte completa roda como hoje.
 import { appendFileSync } from "node:fs";
 
 const LIMITE_ARQUIVOS_DA_API = 300;
 const SO_DOCUMENTACAO = /^(docs\/|.*\.md$)/i;
+const FORA_DA_INTERFACE = /^(docs\/|supabase\/|scripts\/db\/|scripts\/.*\.py$|.*\.md$)/i;
 
-function publicar(codigo, motivo) {
-  const linha = `codigo=${codigo}\n`;
+function publicar(codigo, motivo, tela = codigo) {
+  const linha = `codigo=${codigo}\ninterface=${tela}\n`;
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, linha);
-  console.log(`escopo: codigo=${codigo} — ${motivo}`);
+  console.log(`escopo: codigo=${codigo} interface=${tela} — ${motivo}`);
 }
 
 async function classificar() {
@@ -63,7 +66,11 @@ async function classificar() {
     publicar("false", `PR só de documentação (${arquivos.length} arquivo(s))`);
     return;
   }
-  publicar("true", `${codigo.length} arquivo(s) de código, ex.: ${codigo[0]}`);
+  // Arquivo movido conta pelos dois nomes: sair de `src/` também muda a tela.
+  const tela = arquivos
+    .flatMap((arquivo) => [arquivo.filename, arquivo.previous_filename])
+    .find((nome) => nome && !FORA_DA_INTERFACE.test(nome));
+  publicar("true", `${codigo.length} arquivo(s) de código, ex.: ${tela ?? codigo[0]}`, tela ? "true" : "false");
 }
 
 await classificar();
