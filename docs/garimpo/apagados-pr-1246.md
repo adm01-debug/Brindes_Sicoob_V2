@@ -94,9 +94,19 @@ Resultado: **69 A**, **7 C**, **0 B**. Os 7 C voltaram ao caminho original nesta
 
 ## Classes C (devolvidas ao caminho original nesta PR)
 
-Nenhuma: os 76 arquivos têm equivalente vivo. Os 3 candidatos a C que a análise inicial levantou
-(`ProductIntelligence`, `GlobalSearch`, `SmartSuggestions`) foram fechados como **A** porque as
-capacidades existem em telas vivas — ver itens 33, 54 e 55 da tabela.
+Sete arquivos voltaram pela tag `arquivo/2026-12-26/antes-da-pr-1246`, por ordem de valor para a
+operação. Nenhum deles está importado hoje: foram devolvidos justamente porque a função que faziam
+não existe em lugar vivo. O conteúdo é preservado íntegro; ligar cada um é trabalho de outra tarefa.
+
+| Ordem | Arquivo devolvido | Função que NÃO existe hoje | Onde deveria estar | O que falta para ligar |
+|-------|-------------------|----------------------------|--------------------|------------------------|
+| 1 | `src/pages/GestorApprovalsPage.tsx` | Histórico de decisões do gestor (decisão, gestor, justificativa, data) e exportação CSV da fila/decisões | `/gestor/aprovacoes` (`src/pages/sicoob/GestorApprovalsPage.tsx`), aba "Histórico" | Criar a aba na página viva lendo `OrderService.getApprovalHistory` (`:442`); o componente antigo não estava roteado, então precisa ser portado para a página viva, não roteado direto |
+| 2 | `src/components/filters/SavedFilters.tsx` | Marcar um preset como favorito/padrão e reaplicá-lo sozinho ao abrir a tela | Barra de presets da página de filtros do catálogo (`src/pages/FiltersPage.tsx`, `PresetsBar.tsx`) | Ligar `setDefault`/`getDefaultPreset` de `FilterPresets.ts:196` no `PresetsBar.tsx` (a coluna `is_default` já existe em `saved_filters`) |
+| 3 | `src/components/admin/products/BulkImportDialog.tsx` | Checar SKU já existente no catálogo antes de importar, com aviso por linha | Importação em massa de produtos (`BulkImportPanel.tsx`, aba "Importação rápida") | Chamar `checkExistingSkus` (`src/lib/external-db/batch-import.ts:125`, hoje órfão) no passo de revisão do `useBulkImportFile` e marcar as linhas existentes |
+| 4 | `src/components/personalization/TechniqueSelector.tsx` | Filtrar técnicas por prazo de produção (Express ≤3 / Normal 4-7 / Estendido) e por faixa de preço, com busca e "Limpar filtros" | Selecionador de técnica do simulador (`src/components/pricing/simulator/TechniqueSelector.tsx`) e/ou `MockupConfigPanel` | Adicionar os filtros na lista de técnicas vivida; o componente antigo não é drop-in porque o fluxo vivo é passo-a-passo |
+| 5 | `src/components/products/RelatedProducts.tsx` | "Recomendados para você" por pontuação de tags (público-alvo, datas comemorativas, nicho) | Página do produto (`src/pages/ProductDetail.tsx`), abaixo dos similares | Alimentar `recommendationScore` com as tags reais do catálogo no lugar do dado de exemplo e renderizar ao lado de `SimilarProducts` |
+| 6 | `src/components/search/GlobalSearch.tsx` | Filtrar resultado da busca global por tipo (chips Produtos/Orçamentos/Clientes/Fornecedores) | Busca global (`GlobalSearchPalette.tsx`), aberta pelo atalho do cabeçalho | Portar os chips de tipo para a paleta viva sobre os grupos que `useGlobalSearch` já devolve; descartar as `MOCK_RESULTS` do antigo |
+| 7 | `src/components/search/SmartSuggestions.tsx` | Autocompletar inline no campo enquanto se digita (completar o termo com Tab/Enter) | Campo de busca de produto (`SmartSearchInput.tsx`) | A lógica já existe em `src/components/search/SearchWithSuggestions.tsx` (hoje sem importador): importar dentro de `SmartSearchInput` ou reaproveitar o componente |
 
 ## Pendência registrada
 
