@@ -84,6 +84,25 @@ describe("AIRecommendationsPanel", () => {
     );
   });
 
+  it("aceita vírgula e espaço enquanto as preferências são digitadas", () => {
+    renderWithProviders(
+      <AIRecommendationsPanel products={products} initialClient={{ name: "Sicoob" }} />,
+    );
+    const campo = screen.getByLabelText("Preferências");
+
+    // Uma tecla por vez: o campo é controlado e devolve o próprio valor.
+    for (const tecla of "azul, verde claro,") {
+      fireEvent.change(campo, { target: { value: `${(campo as HTMLInputElement).value}${tecla}` } });
+    }
+    expect(campo).toHaveValue("azul, verde claro,");
+
+    fireEvent.click(screen.getByRole("button", { name: "Gerar recomendações" }));
+    expect(mockFetchRecommendations).toHaveBeenCalledWith(
+      expect.objectContaining({ preferences: ["azul", "verde claro"] }),
+      products,
+    );
+  });
+
   it("mantém a ação desabilitada quando o catálogo está vazio", () => {
     renderWithProviders(
       <AIRecommendationsPanel products={[]} initialClient={{ name: "Sicoob" }} />,
