@@ -213,7 +213,7 @@ def main() -> int:
                           "verificacoes": verificacoes}, ensure_ascii=False))
         return 0 if ok else 1
     finally:
-        subprocess.run(["docker", "rm", "-f", CONTAINER], capture_output=True, text=True)
+        subprocess.run(["docker", "rm", "-f", "-v", CONTAINER], capture_output=True, text=True)
 
 
 if __name__ == "__main__":
