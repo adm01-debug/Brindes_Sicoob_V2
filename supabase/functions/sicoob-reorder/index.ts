@@ -168,7 +168,7 @@ async function loadApprovedSourceArt(
   if (!quoteItems.length) return approved;
   const { data, error } = await userClient
     .from("art_file_attachments")
-    .select("quote_item_id, file_path, file_sha256, version_number, spec_snapshot, status")
+    .select("quote_item_id, file_path, version_number, spec_snapshot, status")
     .in("quote_item_id", quoteItems.map((item) => item.id))
     .eq("status", "approved")
     .order("version_number", { ascending: false });
