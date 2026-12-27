@@ -255,12 +255,10 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
     setVersion((current) => current + 1);
   };
   if (!proposalData || !effectiveData) return null;
-  const stage = document.stage === "preview"
-    ? <PreviewStage data={effectiveData} draft={quoteStatus === "draft"} preferences={preferences} generate={document.generate} />
-    : document.stage === "generating"
-      ? <GeneratingStage progress={document.progress} label={document.progressLabel} />
-      : <ReadyStage document={document} finalizing={finalization.finalizing} finalize={finalization.finalize}
-        download={download} canFinalize={Boolean(quoteId && quoteStatus !== "approved")} />;
+  const stage = renderStage({
+    document, preferences, quoteStatus, quoteId, data: effectiveData,
+    finalizing: finalization.finalizing, finalize: finalization.finalize, download,
+  });
   return <Dialog open={open} onOpenChange={handleOpenChange}>
     <DialogTrigger asChild>{trigger || <Button className="gap-2"><FileText className="h-4 w-4" />Gerar Proposta</Button>}</DialogTrigger>
     <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col p-0 gap-0">
@@ -268,6 +266,27 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
       <div className="flex-1 overflow-hidden">{stage}</div>
     </DialogContent>
   </Dialog>;
+}
+function renderStage({
+  document, preferences, quoteStatus, quoteId, finalizing, finalize, download, data,
+}: {
+  document: ReturnType<typeof usePdfDocument>;
+  preferences: ReturnType<typeof usePdfPreferences>;
+  quoteStatus?: PdfGenerationDialogProps["quoteStatus"];
+  quoteId?: string | null;
+  finalizing: boolean;
+  finalize: () => void;
+  download: () => void;
+  data: ProposalTemplateData;
+}) {
+  if (document.stage === "preview") {
+    return <PreviewStage data={data} draft={quoteStatus === "draft"} preferences={preferences} generate={document.generate} />;
+  }
+  if (document.stage === "generating") {
+    return <GeneratingStage progress={document.progress} label={document.progressLabel} />;
+  }
+  return <ReadyStage document={document} finalizing={finalizing} finalize={finalize}
+    download={download} canFinalize={Boolean(quoteId && quoteStatus !== "approved")} />;
 }
 function ActionButton({
   icon,

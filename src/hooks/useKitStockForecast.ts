@@ -217,6 +217,44 @@ function calculateRisk(requirement: Requirement, indexes: ForecastIndexes, hoje:
   };
 }
 
+interface ColetaDeRiscos {
+  itemsAtRisk: KitStockForecast['itemsAtRisk'];
+  incertezas: string[];
+  latestCoverageDate: string | null;
+}
+
+/**
+ * Percorre os requisitos e acumula o que entrou em risco, as fragilidades da
+ * data final e a reposicao mais tardia. Extraida do calculo principal para
+ * manter os dois lacoes de decisao legiveis.
+ */
+function coletarRiscos(
+  requirements: Requirement[],
+  { indexes, hoje, incertezaDias }: { indexes: ForecastIndexes; hoje: string; incertezaDias: number },
+): ColetaDeRiscos {
+  const itemsAtRisk: KitStockForecast['itemsAtRisk'] = [];
+  const incertezas: string[] = [];
+  let latestCoverageDate: string | null = null;
+  for (const requirement of requirements) {
+    const risk = calculateRisk(requirement, indexes, hoje);
+    if (!risk) continue;
+    itemsAtRisk.push(risk.item);
+    if (!risk.coverageDate) {
+      incertezas.push(`${risk.item.itemName}: sem reposicao prevista, a data final pode escorregar.`);
+      continue;
+    }
+    // Reposicao que chega depois do prazo que o comprador ja considera certo: a
+    // data existe, mas e fragil. Dizer isso e melhor do que entregar um numero firme.
+    if (incertezaDias > 0 && risk.coverageDate > addDays(hoje, incertezaDias)) {
+      incertezas.push(`${risk.item.itemName}: reposicao so chega em ${risk.coverageDate}, depois da folga de ${incertezaDias} dias.`);
+    }
+    if (!latestCoverageDate || risk.coverageDate > latestCoverageDate) {
+      latestCoverageDate = risk.coverageDate;
+    }
+  }
+  return { itemsAtRisk, incertezas, latestCoverageDate };
+}
+
 /** Exportada para que a regra de disponibilidade seja testada sem rede. */
 export function calculateKitStockForecast(
   items: KitItem[],
@@ -227,27 +265,11 @@ export function calculateKitStockForecast(
 ): KitStockForecast {
   const bufferDays = diasValidos(opcoes.bufferDays, BUFFER_DAYS_PADRAO);
   const incertezaDias = diasValidos(opcoes.incertezaDias, INCERTEZA_DIAS_PADRAO);
-  const itemsAtRisk: KitStockForecast['itemsAtRisk'] = [];
-  const incertezas: string[] = [];
-  let latestCoverageDate: string | null = null;
   const indexes = createIndexes({ products, variants, sources });
-  for (const requirement of buildRequirements(items, kitQuantity)) {
-    const risk = calculateRisk(requirement, indexes, hoje);
-    if (!risk) continue;
-    itemsAtRisk.push(risk.item);
-    if (!risk.coverageDate) {
-      incertezas.push(`${risk.item.itemName}: sem reposição prevista — a data final pode escorregar.`);
-      continue;
-    }
-    // Reposição que chega depois do prazo que o comprador já considera certo: a
-    // data existe, mas é frágil. Dizer isso é melhor do que entregar um número firme.
-    if (incertezaDias > 0 && risk.coverageDate > addDays(hoje, incertezaDias)) {
-      incertezas.push(`${risk.item.itemName}: reposição só chega em ${risk.coverageDate}, depois da folga de ${incertezaDias} dias.`);
-    }
-    if (!latestCoverageDate || risk.coverageDate > latestCoverageDate) {
-      latestCoverageDate = risk.coverageDate;
-    }
-  }
+  const { itemsAtRisk, incertezas, latestCoverageDate } = coletarRiscos(
+    buildRequirements(items, kitQuantity),
+    { indexes, hoje, incertezaDias },
+  );
 
   const hasCompleteReplenishmentForecast = itemsAtRisk.every((item) => item.coveredByForecast);
   return {
