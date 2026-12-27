@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dfde3057e720b7f3d441f4c78964bd68136e4aa3",
+  "sha": "42d58aff7b9e0767da9812a752726353f826dd1a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-27 14:00 UTC",
-  "files_total": 6224,
-  "code_files": 4654,
-  "code_lines": 679358
+  "generated_at": "2026-12-27 15:07 UTC",
+  "files_total": 6238,
+  "code_files": 4668,
+  "code_lines": 681667
  },
  "version": "1.3.2",
- "facts_hash": "723f6be03432a985",
+ "facts_hash": "902e131a636c4118",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1869,
-   ".tsx": 1665,
+   ".ts": 1876,
+   ".tsx": 1672,
    ".sql": 876,
    ".mjs": 191,
    ".py": 88,
@@ -65800,7 +65800,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 159
+    "deps_count": 160
    },
    {
     "path": "",
@@ -66508,6 +66508,7 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "sicoob_order_items",
      "system_settings",
      "user_onboarding",
      "user_roles"
@@ -66521,7 +66522,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 195
+    "deps_count": 197
    },
    {
     "path": "",
@@ -66669,65 +66670,6 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 17
-   },
-   {
-    "path": "",
-    "file": "src/pages/QuoteBuilderPage.tsx",
-    "component": "QuoteBuilderPage",
-    "tables_transitive": [
-     "admin_audit_log",
-     "cms_config",
-     "discount_approval_requests",
-     "organization_members",
-     "organizations",
-     "pa_budgets",
-     "profiles",
-     "quote_item_personalizations",
-     "quote_items",
-     "quote_templates",
-     "quotes",
-     "role_permissions",
-     "seller_cart_items",
-     "seller_carts",
-     "seller_discount_limits",
-     "sicoob_campaigns",
-     "sicoob_order_comments",
-     "sicoob_order_item_logs",
-     "sicoob_order_items",
-     "sicoob_orders",
-     "system_settings",
-     "telemetry_logs",
-     "user_onboarding",
-     "user_roles",
-     "workspace_notifications"
-    ],
-    "invokes_transitive": [
-     "crm-db-bridge",
-     "external-db-bridge",
-     "log-login-attempt",
-     "send-transactional-email",
-     "sicoob-reorder"
-    ],
-    "rpc_transitive": [
-     "append_quote_history_note",
-     "bulk_update_quote_status_atomic",
-     "confirm_sicoob_order",
-     "consolidate_sicoob_quotes",
-     "create_organization_with_owner",
-     "escalate_sicoob_order_above_board_ceiling",
-     "get_quote_save_idempotent_replay",
-     "get_sicoob_access_state",
-     "log_rls_denial",
-     "prepare_sicoob_order_confirmation",
-     "request_discount_approval_atomic",
-     "request_sicoob_order_approval",
-     "respond_discount_approval_atomic",
-     "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested",
-     "transition_sicoob_order_status",
-     "update_quote_atomic_idempotent_attested"
-    ],
-    "deps_count": 195
    },
    {
     "path": "",
@@ -67797,6 +67739,7 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "sicoob_order_items",
      "system_settings",
      "user_onboarding"
     ],
@@ -67807,7 +67750,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 164
+    "deps_count": 166
    },
    {
     "path": "",
@@ -67890,6 +67833,31 @@
     ],
     "rpc_transitive": [],
     "deps_count": 18
+   },
+   {
+    "path": "",
+    "file": "tests/pages/SicoobReportsPage.pdfScope.test.tsx",
+    "component": "SicoobReportsPage.pdfScope.test",
+    "tables_transitive": [
+     "pa_budgets",
+     "profiles",
+     "quotes",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_campaigns",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "get_sicoob_access_state"
+    ],
+    "deps_count": 74
    },
    {
     "path": "",
@@ -68027,6 +67995,63 @@
    },
    {
     "path": "",
+    "file": "tests/pages/quote-builder-reconsulta-rascunho.test.tsx",
+    "component": "quote-builder-reconsulta-rascunho.test",
+    "tables_transitive": [
+     "admin_audit_log",
+     "cms_config",
+     "discount_approval_requests",
+     "organization_members",
+     "organizations",
+     "pa_budgets",
+     "profiles",
+     "quote_item_personalizations",
+     "quote_items",
+     "quote_templates",
+     "quotes",
+     "role_permissions",
+     "seller_cart_items",
+     "seller_carts",
+     "seller_discount_limits",
+     "sicoob_campaigns",
+     "sicoob_order_comments",
+     "sicoob_order_item_logs",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt",
+     "send-transactional-email",
+     "sicoob-reorder"
+    ],
+    "rpc_transitive": [
+     "append_quote_history_note",
+     "bulk_update_quote_status_atomic",
+     "confirm_sicoob_order",
+     "consolidate_sicoob_quotes",
+     "create_organization_with_owner",
+     "escalate_sicoob_order_above_board_ceiling",
+     "get_quote_save_idempotent_replay",
+     "get_sicoob_access_state",
+     "log_rls_denial",
+     "prepare_sicoob_order_confirmation",
+     "request_discount_approval_atomic",
+     "request_sicoob_order_approval",
+     "respond_discount_approval_atomic",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested",
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
+    ],
+    "deps_count": 169
+   },
+   {
+    "path": "",
     "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
     "component": "quote-builder-somente-leitura.test",
     "tables_transitive": [
@@ -68080,7 +68105,64 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 167
+    "deps_count": 168
+   },
+   {
+    "path": "",
+    "file": "tests/pages/quote-builder-sugestoes-ia.test.tsx",
+    "component": "quote-builder-sugestoes-ia.test",
+    "tables_transitive": [
+     "admin_audit_log",
+     "cms_config",
+     "discount_approval_requests",
+     "organization_members",
+     "organizations",
+     "pa_budgets",
+     "profiles",
+     "quote_item_personalizations",
+     "quote_items",
+     "quote_templates",
+     "quotes",
+     "role_permissions",
+     "seller_cart_items",
+     "seller_carts",
+     "seller_discount_limits",
+     "sicoob_campaigns",
+     "sicoob_order_comments",
+     "sicoob_order_item_logs",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt",
+     "send-transactional-email",
+     "sicoob-reorder"
+    ],
+    "rpc_transitive": [
+     "append_quote_history_note",
+     "bulk_update_quote_status_atomic",
+     "confirm_sicoob_order",
+     "consolidate_sicoob_quotes",
+     "create_organization_with_owner",
+     "escalate_sicoob_order_above_board_ceiling",
+     "get_quote_save_idempotent_replay",
+     "get_sicoob_access_state",
+     "log_rls_denial",
+     "prepare_sicoob_order_confirmation",
+     "request_discount_approval_atomic",
+     "request_sicoob_order_approval",
+     "respond_discount_approval_atomic",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested",
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
+    ],
+    "deps_count": 169
    },
    {
     "path": "",
@@ -68155,7 +68237,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 174
+    "deps_count": 175
    },
    {
     "path": "",
@@ -68410,7 +68492,66 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 191
+    "deps_count": 192
+   },
+   {
+    "path": "/orcamentos/:id/editar",
+    "file": "src/pages/QuoteBuilderPage.tsx",
+    "component": "QuoteBuilderPage",
+    "tables_transitive": [
+     "admin_audit_log",
+     "cms_config",
+     "discount_approval_requests",
+     "organization_members",
+     "organizations",
+     "pa_budgets",
+     "profiles",
+     "quote_item_personalizations",
+     "quote_items",
+     "quote_templates",
+     "quotes",
+     "role_permissions",
+     "seller_cart_items",
+     "seller_carts",
+     "seller_discount_limits",
+     "sicoob_campaigns",
+     "sicoob_order_comments",
+     "sicoob_order_item_logs",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "system_settings",
+     "telemetry_logs",
+     "user_onboarding",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "external-db-bridge",
+     "log-login-attempt",
+     "send-transactional-email",
+     "sicoob-reorder"
+    ],
+    "rpc_transitive": [
+     "append_quote_history_note",
+     "bulk_update_quote_status_atomic",
+     "confirm_sicoob_order",
+     "consolidate_sicoob_quotes",
+     "create_organization_with_owner",
+     "escalate_sicoob_order_above_board_ceiling",
+     "get_quote_save_idempotent_replay",
+     "get_sicoob_access_state",
+     "log_rls_denial",
+     "prepare_sicoob_order_confirmation",
+     "request_discount_approval_atomic",
+     "request_sicoob_order_approval",
+     "respond_discount_approval_atomic",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested",
+     "transition_sicoob_order_status",
+     "update_quote_atomic_idempotent_attested"
+    ],
+    "deps_count": 196
    },
    {
     "path": "/reset-password",
@@ -72773,6 +72914,13 @@
     "file": "src/routes/config/quotes.ts"
    },
    {
+    "path": "/orcamentos/:id/editar",
+    "component": "QuoteBuilderPage",
+    "guard": "",
+    "roles": [],
+    "file": "tests/pages/quote-builder-reconsulta-rascunho.test.tsx"
+   },
+   {
     "path": "/orcamentos/:id/visualizar",
     "component": "lazyWithRetry",
     "guard": "",
@@ -73315,7 +73463,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1424,
+  "components_count": 1427,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -73580,6 +73728,10 @@
    {
     "name": "useSecurityData",
     "file": "src/components/security/useSecurityData.ts"
+   },
+   {
+    "name": "useReportCampaigns",
+    "file": "src/components/sicoob/ReportFilters.tsx"
    },
    {
     "name": "useAuth",
@@ -75302,6 +75454,10 @@
     "file": "src/hooks/useRecentProducts.ts"
    },
    {
+    "name": "useRecommendationCriteria",
+    "file": "src/hooks/useRecommendationCriteria.ts"
+   },
+   {
     "name": "useReducedMotion",
     "file": "src/hooks/useReducedMotion.ts"
    },
@@ -76471,8 +76627,8 @@
   },
   {
    "module": "src/components",
-   "files": 1154,
-   "lines": 176622,
+   "files": 1155,
+   "lines": 176888,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76825,8 +76981,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 350,
-   "lines": 53706,
+   "files": 351,
+   "lines": 53770,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77125,12 +77281,13 @@
   },
   {
    "module": "src/lib",
-   "files": 203,
-   "lines": 26730,
+   "files": 205,
+   "lines": 26914,
    "tables": [
     "local_products",
     "push_subscriptions",
     "quotes",
+    "sicoob_orders",
     "telemetry_events",
     "telemetry_logs",
     "workspace_notifications"
@@ -77196,6 +77353,7 @@
     "lucide-react",
     "pptxgenjs",
     "react",
+    "react-day-picker",
     "sonner",
     "tailwind-merge",
     "uuid",
@@ -77209,7 +77367,8 @@
     "src/hooks",
     "src/integrations",
     "src/stores",
-    "src/types"
+    "src/types",
+    "src/utils"
    ],
    "file_list": [
     "src/lib/ai-error-copy.ts",
@@ -77265,6 +77424,7 @@
     "src/lib/query-config.ts",
     "src/lib/quote-status-config.ts",
     "src/lib/rateLimitCheck.ts",
+    "src/lib/recommendation-criteria.ts",
     "src/lib/request-id-injection.ts",
     "src/lib/roles.ts",
     "src/lib/routePrefetch.ts",
@@ -77290,14 +77450,13 @@
     "src/lib/uxMetrics.ts",
     "src/lib/variant-matching.ts",
     "src/lib/visitorInfo.ts",
-    "src/lib/webhook-events-catalog.ts",
-    "src/lib/webhook-events-payload-samples.ts"
+    "src/lib/webhook-events-catalog.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 222,
-   "lines": 59976,
+   "lines": 59994,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77567,8 +77726,8 @@
   },
   {
    "module": "src/services",
-   "files": 42,
-   "lines": 6312,
+   "files": 43,
+   "lines": 6723,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -77588,6 +77747,7 @@
     "order_templates",
     "orders",
     "pa_budget_allocations",
+    "pa_budget_entries",
     "pa_budgets",
     "postos_atendimento",
     "profiles",
@@ -77601,13 +77761,17 @@
     "sicoob_brand_competences",
     "sicoob_budget_audit",
     "sicoob_campaigns",
+    "sicoob_delivery_receipt_events",
     "sicoob_invitation_events",
+    "sicoob_order_artwork_versions",
     "sicoob_order_comments",
     "sicoob_order_history",
     "sicoob_order_incidents",
+    "sicoob_order_invoices",
     "sicoob_order_item_destinations",
     "sicoob_order_item_logs",
     "sicoob_order_items",
+    "sicoob_order_payments",
     "sicoob_order_settlement_audit",
     "sicoob_order_shipments",
     "sicoob_orders",
@@ -77649,12 +77813,12 @@
     "managerNotificationConfigService.ts: SLACK_WEBHOOK_PREFIX, ManagerNotificationConfig, DEFAULT_MANAGER_NOTIFICATION_CONFIG, normalizeSlackWebhookUrl, validateSlackWebhookUrl, readConfig",
     "managerStatsService.ts: GestorOrderSummary, GestorStats, getCooperativeDashboardStats, loadPurchasingOrders, loadManagerApprovalHistory",
     "orderDistributionService.ts: OrderItemDistributionBalance, OrderItemDestinationInput, OrderItemDestinationRow, orderDistributionService",
+    "orderDossierService.ts: DossierSource, DOSSIER_SOURCE_LABELS, DossierEvent, OrderDossier, sourceList, loadOrderDossier",
     "orderService.ts: sicoobOrderService",
     "paBudgetCloseService.ts: BudgetCloseBlocker, CloseBlockersResult, blockerLabel, blockerValueText, RPC_AUSENTE, loadBudgetCloseBlockers",
     "pendenciasService.ts: PendingIncident, GestorPendencias, loadGestorPendencias",
     "reorderIdempotency.ts: beginReorderIntent, completeReorderIntent",
-    "salesGoalService.ts: SalesGoal, GoalProgress, computeGoalProgress, fetchCurrentMonthlyGoal, UpsertGoalInput, upsertMonthlyGoal",
-    "statsService.ts: sicoobStatsService"
+    "salesGoalService.ts: SalesGoal, GoalProgress, computeGoalProgress, fetchCurrentMonthlyGoal, UpsertGoalInput, upsertMonthlyGoal"
    ],
    "docs": [
     "AiWorkflowRunner.ts: ADM-31: executor das etapas do canvas \"Workflows IA\". O canvas nunca teve motor: \"Ativar\" trocava um badge e nada rodava. Aqui as etapas sao executadas em ordem, com contrato explicito por tipo: - condition: avalia `config.expression` contra o contexto acumulado; - agent: chama a edge `ai-workflow-s …",
@@ -77709,6 +77873,7 @@
     "src/services/sicoob/managerNotificationConfigService.ts",
     "src/services/sicoob/managerStatsService.ts",
     "src/services/sicoob/orderDistributionService.ts",
+    "src/services/sicoob/orderDossierService.ts",
     "src/services/sicoob/orderService.ts",
     "src/services/sicoob/paBudgetCloseService.ts",
     "src/services/sicoob/pendenciasService.ts",
@@ -77866,7 +78031,7 @@
   {
    "module": "src/utils",
    "files": 33,
-   "lines": 4746,
+   "lines": 4819,
    "tables": [
     "orders",
     "quotes"
@@ -78376,8 +78541,8 @@
   },
   {
    "module": "tests",
-   "files": 1083,
-   "lines": 129458,
+   "files": 1092,
+   "lines": 130751,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78436,6 +78601,7 @@
     "framer-motion",
     "https:",
     "jest-axe",
+    "jspdf",
     "jszip",
     "k6",
     "logger",
@@ -78445,8 +78611,7 @@
     "node:crypto",
     "node:fs",
     "node:http",
-    "node:module",
-    "node:net"
+    "node:module"
    ],
    "imports_modules": [
     "e2e",
@@ -80058,7 +80223,8 @@
    },
    "pa_budget_entries": {
     "select": [
-     "src/components/sicoob/BudgetEntriesDialog.tsx"
+     "src/components/sicoob/BudgetEntriesDialog.tsx",
+     "src/services/sicoob/orderDossierService.ts"
     ]
    },
    "pa_budgets": {
@@ -80363,6 +80529,7 @@
      "src/services/sicoob/approvalDelegationService.ts",
      "src/services/sicoob/approvalService.ts",
      "src/services/sicoob/invitationEventsService.ts",
+     "src/services/sicoob/orderDossierService.ts",
      "src/services/sicoob/orderService.ts",
      "src/services/sicoob/userService.ts",
      "supabase/functions/crm-db-bridge/index.ts",
@@ -80555,6 +80722,7 @@
    "quote_items": {
     "select": [
      "src/components/quotes/QuoteVersionCompare.tsx",
+     "src/components/quotes/ReorderCatalogValidityBanner.tsx",
      "src/hooks/quote/useQuotesStockStatus.ts",
      "src/hooks/useCommercialIntelligence.ts",
      "src/hooks/useProductInsights.ts",
@@ -80606,6 +80774,7 @@
      "src/services/QuoteService.ts",
      "src/services/quoteStatusTransition.ts",
      "src/services/sicoob/campaignService.ts",
+     "src/services/sicoob/orderDossierService.ts",
      "src/utils/quoteExportUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
      "supabase/functions/crm-db-bridge/index.ts",
@@ -80866,6 +81035,7 @@
     "select": [
      "src/hooks/useSicoobApprovals.ts",
      "src/services/sicoob/managerStatsService.ts",
+     "src/services/sicoob/orderDossierService.ts",
      "src/services/sicoob/pendenciasService.ts",
      "supabase/functions/sicoob-approval-notifications/index.ts"
     ],
@@ -80927,6 +81097,9 @@
    "sicoob_delivery_receipt_events": {
     "select": [
      "src/hooks/sicoob/useDeliveryReceiptEvents.ts"
+    ],
+    "ref": [
+     "src/services/sicoob/orderDossierService.ts"
     ]
    },
    "sicoob_document_registry": {
@@ -80952,7 +81125,8 @@
    "sicoob_order_artwork_versions": {
     "select": [
      "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
-     "src/hooks/orders/extensions/useOrderProductionReadiness.ts"
+     "src/hooks/orders/extensions/useOrderProductionReadiness.ts",
+     "src/services/sicoob/orderDossierService.ts"
     ]
    },
    "sicoob_order_comments": {
@@ -80967,7 +81141,8 @@
     "select": [
      "src/hooks/useSicoobOrderHistory.ts",
      "src/pages/sicoob/reports/SicoobKpiPage.tsx",
-     "src/services/sicoob/managerStatsService.ts"
+     "src/services/sicoob/managerStatsService.ts",
+     "src/services/sicoob/orderDossierService.ts"
     ],
     "ref": [
      "src/services/sicoob/statsService.ts"
@@ -80987,6 +81162,7 @@
    "sicoob_order_invoices": {
     "select": [
      "src/hooks/orders/extensions/useOrderInvoices.ts",
+     "src/services/sicoob/orderDossierService.ts",
      "supabase/functions/_shared/scheduled-report-data.ts"
     ]
    },
@@ -81009,6 +81185,7 @@
     "select": [
      "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
      "src/hooks/sicoob/useAIOrderPredictor.ts",
+     "src/hooks/useRecommendationCriteria.ts",
      "src/pages/sicoob/reports/SicoobKpiPage.tsx",
      "src/services/sicoob/orderService.ts",
      "supabase/functions/sicoob-document-ingest/index.ts",
@@ -81017,7 +81194,8 @@
    },
    "sicoob_order_payments": {
     "select": [
-     "src/hooks/orders/extensions/useOrderPayments.ts"
+     "src/hooks/orders/extensions/useOrderPayments.ts",
+     "src/services/sicoob/orderDossierService.ts"
     ]
    },
    "sicoob_order_settlement_audit": {
@@ -81027,7 +81205,8 @@
    },
    "sicoob_order_shipments": {
     "select": [
-     "src/services/sicoob/logisticsReportService.ts"
+     "src/services/sicoob/logisticsReportService.ts",
+     "src/services/sicoob/orderDossierService.ts"
     ]
    },
    "sicoob_orders": {
@@ -81036,12 +81215,13 @@
      "src/components/search/useGlobalSearch.ts",
      "src/hooks/bi/useSmartAlerts.ts",
      "src/hooks/sicoob/useAIOrderPredictor.ts",
+     "src/lib/sicoob/ordersReport.ts",
      "src/pages/sicoob/GestorAuditPage.tsx",
      "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
      "src/pages/sicoob/orders/SellerPanelPage.tsx",
-     "src/pages/sicoob/reports/SicoobReportsPage.tsx",
      "src/services/sicoob/campaignService.ts",
      "src/services/sicoob/managerStatsService.ts",
+     "src/services/sicoob/orderDossierService.ts",
      "src/services/sicoob/orderService.ts",
      "src/services/sicoob/statsService.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
@@ -81539,7 +81719,6 @@
    ],
    "art_file_attachments": [
     "file_path",
-    "file_sha256",
     "id",
     "original_name",
     "quote_id",
@@ -82340,6 +82519,7 @@
     "valor"
    ],
    "pa_budget_entries": [
+    "actor_id",
     "competencia_ano",
     "competencia_mes",
     "created_at",
@@ -82610,13 +82790,17 @@
     "width_cm"
    ],
    "quote_items": [
+    "catalog_available_stock",
+    "catalog_minimum_quantity",
     "color_hex",
     "color_name",
     "created_at",
     "gender",
+    "historical_unit_price",
     "id",
     "kit_group_id",
     "kit_name",
+    "price_changed",
     "product_id",
     "product_image_url",
     "product_name",
@@ -82824,6 +83008,12 @@
     "previous_personalization_snapshot"
    ],
    "sicoob_order_artwork_versions": [
+    "created_at",
+    "created_by",
+    "decided_at",
+    "decided_by",
+    "feedback",
+    "id",
     "is_latest",
     "order_id",
     "status",
@@ -82853,7 +83043,9 @@
    "sicoob_order_invoices": [
     "amount",
     "created_at",
+    "created_by",
     "file_path",
+    "file_type",
     "id",
     "invoice_number",
     "issued_at",
@@ -82890,6 +83082,8 @@
    ],
    "sicoob_order_payments": [
     "amount",
+    "created_at",
+    "created_by",
     "due_date",
     "external_reference",
     "id",
@@ -82925,12 +83119,16 @@
     "valor_pendente"
    ],
    "sicoob_order_shipments": [
+    "actual_delivery_at",
     "carrier_name",
+    "created_at",
+    "created_by",
     "delivery_photo_path",
     "estimated_delivery",
     "id",
     "order_id",
-    "status"
+    "status",
+    "tracking_code"
    ],
    "sicoob_orders": [
     "campaign_id",
@@ -82944,6 +83142,7 @@
     "pa_id",
     "seller_id",
     "sla_status",
+    "source_quote_id",
     "source_quote_snapshot",
     "status",
     "total_amount",
@@ -85783,10 +85982,6 @@
     "column": "product_id"
    },
    {
-    "table": "art_file_attachments",
-    "column": "file_sha256"
-   },
-   {
     "table": "categories",
     "column": "id"
    },
@@ -86952,6 +87147,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+    "field": "estimated-delivery",
+    "rules": "type=date, min=FORECAST_MIN, max=FORECAST_MAX"
+   },
+   {
     "file": "src/components/sicoob/orders/OrderPaymentsTab.tsx",
     "field": "payment-installment",
     "rules": "type=number, min=1, step=1, readOnly, readonly=true"
@@ -88092,6 +88292,11 @@
     "file": "src/services/sicoob/logisticsReportService.ts",
     "name": "SicoobLogisticsStatus",
     "values": "pending | in_transit | delivered"
+   },
+   {
+    "file": "src/services/sicoob/orderDossierService.ts",
+    "name": "DossierSource",
+    "values": "history | approvals | artworks | budget | invoices | payments | shipment | receipts | quote | items"
    },
    {
     "file": "src/services/sicoob/userService.ts",
@@ -90799,6 +91004,10 @@
     "msg": "Selecione ao menos 2 orçamentos para consolidar"
    },
    {
+    "file": "src/components/orders/OrderHistoryTimeline.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/orders/OrderIncidentsPanel.tsx",
     "msg": "Não foi possível abrir a ocorrência"
    },
@@ -90940,6 +91149,10 @@
    },
    {
     "file": "src/components/quotes/ReorderCatalogValidityBanner.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/quotes/ReorderCatalogValidityBanner.tsx",
     "msg": "Não foi possível revalidar a recompra"
    },
    {
@@ -91068,6 +91281,10 @@
    },
    {
     "file": "src/components/sicoob/PendenciasList.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/sicoob/ReportFilters.tsx",
     "msg": " className="
    },
    {
@@ -93611,6 +93828,14 @@
     "msg": "Orçamento ${quote.quote_number} sem PDF aprovado"
    },
    {
+    "file": "src/utils/sicoob/orderDossierExport.ts",
+    "msg": "Dossiê gerado incompleto"
+   },
+   {
+    "file": "src/utils/sicoob/orderDossierExport.ts",
+    "msg": "Não foi possível gerar o dossiê"
+   },
+   {
     "file": "supabase/functions/_shared/authorize_test.ts",
     "msg": "A mensagem da resposta não corresponde"
    },
@@ -95123,6 +95348,10 @@
     "text": "* useProductsManager — Business logic hook for ProductsManager."
    },
    {
+    "file": "src/components/admin/products/hooks/useProductFormDraft.ts",
+    "text": "* Ficha somente leitura não restaura nem grava rascunho: valem os dados do catálogo. */"
+   },
+   {
     "file": "src/components/admin/products/kit-components/api.ts",
     "text": "// O catálogo externo é somente leitura e não tem tabela de mídia de componente;"
    },
@@ -96163,6 +96392,10 @@
     "text": "- 'dev' → apenas dev"
    },
    {
+    "file": "src/hooks/useRecommendationCriteria.ts",
+    "text": "erro apenas deixa o respectivo selo de fora; o carrossel continua."
+   },
+   {
     "file": "src/hooks/useSalesHistory.ts",
     "text": "Fetch quote items for this product (handle 1000-row limit)"
    },
@@ -96597,6 +96830,10 @@
    {
     "file": "src/lib/rateLimitCheck.ts",
     "text": "É apenas UX: a barreira real continua no servidor. Fail-open: qualquer falha"
+   },
+   {
+    "file": "src/lib/recommendation-criteria.ts",
+    "text": "Folga de meio centavo para o limite exato não cair por arredondamento binário."
    },
    {
     "file": "src/lib/sentry.ts",
@@ -97421,6 +97658,10 @@
    {
     "file": "src/services/sicoob/invitationEventsService.ts",
     "text": "alvo e gestor emissor. Faltava apenas quem lesse."
+   },
+   {
+    "file": "src/services/sicoob/orderDossierService.ts",
+    "text": "* Mesma regra das abas do pedido. `null` = não foi possível confirmar o perfil. */"
    },
    {
     "file": "src/services/sicoob/orderService.ts",
@@ -111794,6 +112035,11 @@
     "value": "'sem-campanha'"
    },
    {
+    "file": "src/components/quotes/ReorderCatalogValidityBanner.tsx",
+    "name": "NOT_INFORMED",
+    "value": "'não informado'"
+   },
+   {
     "file": "src/components/quotes/company-contact/CompanySearchDropdown.tsx",
     "name": "COMPANY_PAGE_SIZE",
     "value": "100"
@@ -111867,6 +112113,16 @@
     "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
     "name": "MAX_EVIDENCES",
     "value": "5"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+    "name": "FORECAST_MIN",
+    "value": "\"2000-01-01\""
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+    "name": "FORECAST_MAX",
+    "value": "\"9999-12-31\""
    },
    {
     "file": "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
@@ -112894,6 +113150,11 @@
     "value": "60"
    },
    {
+    "file": "src/lib/recommendation-criteria.ts",
+    "name": "PRICE_BAND",
+    "value": "0.2"
+   },
+   {
     "file": "src/lib/roles.ts",
     "name": "SUPERVISOR_DESCRIPTION",
     "value": "\"Aprova orçamentos e descontos, gerencia equipe e operação.\""
@@ -113254,6 +113515,21 @@
     "value": "30"
    },
    {
+    "file": "src/lib/sicoob/ordersReport.ts",
+    "name": "ALL_CAMPAIGNS",
+    "value": "'all'"
+   },
+   {
+    "file": "src/lib/sicoob/ordersReport.ts",
+    "name": "NO_CAMPAIGN",
+    "value": "'none'"
+   },
+   {
+    "file": "src/lib/sicoob/ordersReport.ts",
+    "name": "PAGE_SIZE",
+    "value": "1000"
+   },
+   {
     "file": "src/lib/telemetry/bridgeCallMetrics.ts",
     "name": "MAX_SAMPLES",
     "value": "500"
@@ -113602,6 +113878,11 @@
     "file": "src/utils/price-freshness.ts",
     "name": "MS_PER_DAY",
     "value": "1000"
+   },
+   {
+    "file": "src/utils/sicoob/orderDossierExport.ts",
+    "name": "PAGE_BOTTOM",
+    "value": "285"
    },
    {
     "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
@@ -122407,6 +122688,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/sicoob/ordersReport.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/sicoob/ordersReport.ts",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/sicoob/paBudgetState.ts",
     "field": "state",
     "value": "configured",
@@ -124073,6 +124366,18 @@
     "field": "status",
     "value": "waiting_approval",
     "kind": "filtra"
+   },
+   {
+    "file": "src/services/sicoob/orderDossierService.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/sicoob/orderDossierService.ts",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
    },
    {
     "file": "src/services/sicoob/orderService.ts",
@@ -129076,6 +129381,18 @@
    },
    {
     "file": "src/components/quotes/ReorderCatalogValidityBanner.tsx",
+    "name": "usePriceChangedItems",
+    "params": "quoteId: string, record: ReorderCatalogState",
+    "body": "const [result, setResult] = useState<{ items: PriceChangedItem[] | null; failed: boolean }>( { items: null, failed: false }, ); const [attempt, setAttempt] = useState(0); useEffect(() => { let active = true; setResult({ items: null, failed: false }); const fetchItems = async () => { // rls-allow: itens de um orçamento específico; RLS valida o acesso pelo orçamento const { data, error } = await supabase.from('quote_items') .select('id,product_name,color_name,size_code,quantity,unit_price,historic …"
+   },
+   {
+    "file": "src/components/quotes/ReorderCatalogValidityBanner.tsx",
+    "name": "PriceChangedItems",
+    "params": "{ quoteId, record, readOnly }: { quoteId: string; record: ReorderCatalogState; readOnly: boolean; }",
+    "body": "const { items, failed, retry } = usePriceChangedItems(quoteId, record); if (failed) { return <p role=\"alert\" className=\"text-xs\">Não foi possível carregar os itens que mudaram de preço.{' '} <button type=\"button\" className=\"font-semibold underline\" onClick={retry}>Tentar novamente</button></p>; } if (!items) return <p role=\"status\" className=\"text-xs opacity-90\">Carregando itens que mudaram de preço...</p>; if (items.length === 0) { // Lista vazia sem erro: o RLS de quote_items esconde os itens …"
+   },
+   {
+    "file": "src/components/quotes/ReorderCatalogValidityBanner.tsx",
     "name": "revalidateCatalog",
     "params": "args: { quoteId: string; load: (",
     "body": "Promise<void>; onRevalidated?: () => void | Promise<void>;"
@@ -130081,6 +130398,12 @@
     "name": "canBulkMarkQuotesPending",
     "params": "quotes: Array<{ status: string | null | undefined; is_latest_version?: boolean }>,",
     "body": "return quotes.length > 0 && quotes.every( (quote) => quote.status === \"draft\" && quote.is_latest_version !== false, );"
+   },
+   {
+    "file": "src/lib/recommendation-criteria.ts",
+    "name": "inPriceBand",
+    "params": "price?: number | null, reference?: number | null",
+    "body": "if (!price || !reference) return false; // Folga de meio centavo para o limite exato não cair por arredondamento binário. return Math.abs(price - reference) <= reference * PRICE_BAND + 0.005;"
    },
    {
     "file": "src/lib/sentry.ts",
@@ -132538,6 +132861,10 @@
    },
    {
     "file": "src/hooks/useRBAC.tsx",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useRecommendationCriteria.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
@@ -143074,6 +143401,22 @@
    },
    {
     "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+    "name": "useProductFormDraft — ficha somente leitura"
+   },
+   {
+    "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+    "name": "não restaura o rascunho antigo, apaga a chave e não grava de novo"
+   },
+   {
+    "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+    "name": "preserva o rascunho de produto novo, compartilhado com o cadastro completo"
+   },
+   {
+    "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+    "name": "continua restaurando quando a ficha aceita escrita"
+   },
+   {
+    "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
     "name": "ProductFormFullscreen — rótulo do botão de salvar (EDG-05/PLC-47)"
    },
    {
@@ -145717,6 +146060,66 @@
     "name": "nao quebra a consolidacao quando o desdobramento falha"
    },
    {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "loadOrderDossier"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "une as fontes em ordem decrescente, com ator conhecido ou identificado pelo ID"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "usa o número gravado no pedido quando a RLS esconde a proposta"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "não consulta pagamentos nem notas para quem não vê essas abas"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "OrderHistoryTimeline"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "mostra o que carregou e aponta a fonte que falhou"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "mostra o estado vazio quando não há evento"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "exportOrderDossier"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "salva o PDF completo sem aviso de falha"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "gera o PDF e avisa quando uma fonte falha"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "gera um único PDF quando a exportação é repetida antes de terminar"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "marca o dossiê como incompleto quando os itens não podem ser lidos"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "relê os itens quando a tela ainda não os tem"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "mostra o total do rodapé com os centavos"
+   },
+   {
+    "file": "tests/components/orders/OrderDossier.test.tsx",
+    "name": "mostra erro quando o PDF não pode ser salvo"
+   },
+   {
     "file": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
     "name": "OrderStatsBar"
    },
@@ -146598,6 +147001,10 @@
    },
    {
     "file": "tests/components/quotes/AIRecommendationsPanel.test.tsx",
+    "name": "aceita vírgula e espaço enquanto as preferências são digitadas"
+   },
+   {
+    "file": "tests/components/quotes/AIRecommendationsPanel.test.tsx",
     "name": "mantém a ação desabilitada quando o catálogo está vazio"
    },
    {
@@ -146610,7 +147017,7 @@
    },
    {
     "file": "tests/components/quotes/AIRecommendationsPanel.test.tsx",
-    "name": "renderiza recomendações conhecidas com ranking, score e motivo"
+    "name": "renderiza recomendações conhecidas com ranking e motivo, sem percentual"
    },
    {
     "file": "tests/components/quotes/AIRecommendationsPanel.test.tsx",
@@ -146947,6 +147354,34 @@
    {
     "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
     "name": "ReorderCatalogValidityBanner"
+   },
+   {
+    "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+    "name": "lista preço antigo, novo, quantidade, mínimo e estoque de cada item alterado"
+   },
+   {
+    "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+    "name": "distingue variantes do mesmo produto por cor e tamanho"
+   },
+   {
+    "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+    "name": "avisa que reconsultar substitui o que foi salvo quando há contagem sem detalhe"
+   },
+   {
+    "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+    "name": "não sugere reconsulta sem detalhe quando a versão é somente leitura"
+   },
+   {
+    "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+    "name": "mostra carregamento e, na falha, permite tentar novamente"
+   },
+   {
+    "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+    "name": "recarrega os itens depois de reconsultar"
+   },
+   {
+    "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+    "name": "não busca itens quando nenhum mudou de preço"
    },
    {
     "file": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
@@ -147681,6 +148116,18 @@
     "name": "bloqueia valor zero, que não é nota fiscal"
    },
    {
+    "file": "tests/components/sicoob/OrderLogisticsTab.test.tsx",
+    "name": "OrderLogisticsTab"
+   },
+   {
+    "file": "tests/components/sicoob/OrderLogisticsTab.test.tsx",
+    "name": "mostra erro com nova tentativa em vez de fingir que não há remessa"
+   },
+   {
+    "file": "tests/components/sicoob/OrderLogisticsTab.test.tsx",
+    "name": "exibe a previsão de entrega sem recuar um dia no fuso do Brasil"
+   },
+   {
     "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
     "name": "controles operacionais de pedidos"
    },
@@ -147691,6 +148138,34 @@
    {
     "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
     "name": "bloqueia rastreio e comprovante mesmo se um evento for disparado fora da interface"
+   },
+   {
+    "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "name": "mostra a previsão salva sem voltar um dia e envia a data trocada"
+   },
+   {
+    "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "name": "avisa que a data salva é mantida quando o campo é esvaziado"
+   },
+   {
+    "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "name": "não envia previsão quando a remessa não tem data"
+   },
+   {
+    "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "name": "não envia ano com mais de quatro dígitos ou anterior a 2000"
+   },
+   {
+    "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "name": "não quebra a aba com um ano inválido já salvo e deixa corrigir"
+   },
+   {
+    "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "name": "bloqueia o envio quando a data está incompleta, mesmo sem evento de mudança"
+   },
+   {
+    "file": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    "name": "descarta o relatório de logística em cache ao salvar o rastreio"
    },
    {
     "file": "tests/components/sicoob/OrderPaymentReceiptsCard.test.tsx",
@@ -151286,6 +151761,10 @@
    },
    {
     "file": "tests/hooks/useAIRecommendations.test.ts",
+    "name": "asks the AI again when company, budget or preferences change"
+   },
+   {
+    "file": "tests/hooks/useAIRecommendations.test.ts",
     "name": "exposes isFallback when the backend returned the deterministic selection"
    },
    {
@@ -154671,6 +155150,22 @@
    {
     "file": "tests/hooks/useQuoteApprovalToken.test.ts",
     "name": "propaga erro como isError"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx",
+    "name": "alterações não salvas no editor de orçamento"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx",
+    "name": "não acusa alteração num orçamento recém-aberto, e acusa ao mexer nos impostos"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx",
+    "name": "acusa a troca de campanha"
+   },
+   {
+    "file": "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx",
+    "name": "não afirma que um orçamento ainda não gravado está no servidor"
    },
    {
     "file": "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts",
@@ -160641,6 +161136,18 @@
     "name": "não solicita a coluna legada dimensions"
    },
    {
+    "file": "tests/lib/product-types.test.ts",
+    "name": "dados fiscais do produto"
+   },
+   {
+    "file": "tests/lib/product-types.test.ts",
+    "name": "a ficha pede as colunas fiscais que o formulário exibe"
+   },
+   {
+    "file": "tests/lib/product-types.test.ts",
+    "name": "país de origem %s vira a opção %s do formulário"
+   },
+   {
     "file": "tests/lib/purchasing-sla.test.ts",
     "name": "métricas canônicas da gestão de compras"
    },
@@ -161103,6 +161610,34 @@
    {
     "file": "tests/lib/rbac-permissions.test.ts",
     "name": "toda rota mapeada libera dev"
+   },
+   {
+    "file": "tests/lib/recommendation-criteria.test.ts",
+    "name": "recommendationCriteria"
+   },
+   {
+    "file": "tests/lib/recommendation-criteria.test.ts",
+    "name": "não exibe selo quando nenhum critério é atendido"
+   },
+   {
+    "file": "tests/lib/recommendation-criteria.test.ts",
+    "name": "marca recompra por product_id ou por SKU"
+   },
+   {
+    "file": "tests/lib/recommendation-criteria.test.ts",
+    "name": "aceita preço dentro de 20% do produto atual, inclusive no limite"
+   },
+   {
+    "file": "tests/lib/recommendation-criteria.test.ts",
+    "name": "compara categoria pelo id e ignora o preenchimento de produto sem categoria"
+   },
+   {
+    "file": "tests/lib/recommendation-criteria.test.ts",
+    "name": "useRecommendationCriteria"
+   },
+   {
+    "file": "tests/lib/recommendation-criteria.test.ts",
+    "name": "não reaproveita a recompra de um usuário no login seguinte"
    },
    {
     "file": "tests/lib/saida-da-tela.test.ts",
@@ -165041,6 +165576,14 @@
     "name": "pagina o consolidado por join da cooperativa dentro de dois anos"
    },
    {
+    "file": "tests/pages/SicoobReportsPage.pdfScope.test.tsx",
+    "name": "PDF do relatório Sicoob"
+   },
+   {
+    "file": "tests/pages/SicoobReportsPage.pdfScope.test.tsx",
+    "name": "quebra o escopo com nome de campanha longo sem sobrepor a tabela"
+   },
+   {
     "file": "tests/pages/TrendsAccess.test.ts",
     "name": "estado de acesso às tendências"
    },
@@ -165345,6 +165888,14 @@
     "name": "não quebra com rascunho vazio ou com lixo"
    },
    {
+    "file": "tests/pages/quote-builder-reconsulta-rascunho.test.tsx",
+    "name": "reconsulta do catálogo numa recompra"
+   },
+   {
+    "file": "tests/pages/quote-builder-reconsulta-rascunho.test.tsx",
+    "name": "apaga o rascunho local antes de recarregar a tela"
+   },
+   {
     "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
     "name": "QuoteBuilderPage — somente leitura alcanca o teclado"
    },
@@ -165363,6 +165914,14 @@
    {
     "file": "tests/pages/quote-builder-somente-leitura.test.tsx",
     "name": "nao cria caixa propria: o layout das colunas fica igual"
+   },
+   {
+    "file": "tests/pages/quote-builder-sugestoes-ia.test.tsx",
+    "name": "sugestões de IA no orçamento novo"
+   },
+   {
+    "file": "tests/pages/quote-builder-sugestoes-ia.test.tsx",
+    "name": "permite sugerir sem abrir a busca antes e leva a sugestão ao seletor de cor"
    },
    {
     "file": "tests/pages/quote-view-converter-na-faixa.test.tsx",
@@ -165443,6 +166002,34 @@
    {
     "file": "tests/pages/sicoob-management-aba-na-url.test.tsx",
     "name": "clicar numa aba grava ?aba= na URL e preserva o resto da query"
+   },
+   {
+    "file": "tests/pages/sicoob-reports-orders.test.ts",
+    "name": "relatório Sicoob: pedidos do período"
+   },
+   {
+    "file": "tests/pages/sicoob-reports-orders.test.ts",
+    "name": "busca todas as páginas quando o período passa de 1000 pedidos"
+   },
+   {
+    "file": "tests/pages/sicoob-reports-orders.test.ts",
+    "name": "não consulta sem escopo ou sem início de período"
+   },
+   {
+    "file": "tests/pages/sicoob-reports-orders.test.ts",
+    "name": "filtra por campanha"
+   },
+   {
+    "file": "tests/pages/sicoob-reports-orders.test.ts",
+    "name": "diz no escopo qual recorte de campanha foi aplicado"
+   },
+   {
+    "file": "tests/pages/sicoob-reports-orders.test.ts",
+    "name": "reconcilia confirmados, em aberto e cancelados com o total do período"
+   },
+   {
+    "file": "tests/pages/sicoob-reports-orders.test.ts",
+    "name": "exporta o nome da campanha de cada pedido"
    },
    {
     "file": "tests/pages/test-dashboard-sem-dados-fixos.test.ts",
@@ -169629,6 +170216,10 @@
     "name": "propaga erros das RPCs de consulta e atualização"
    },
    {
+    "file": "tests/services/sicoobFulfillmentService.test.ts",
+    "name": "converte o erro do PostgREST, que é objeto simples, em Error com o motivo"
+   },
+   {
     "file": "tests/services/sicoobLogisticsReportService.test.ts",
     "name": "listSicoobLogisticsTracking"
    },
@@ -169887,6 +170478,18 @@
    {
     "file": "tests/services/sicoob/incidentService.transicoes.test.ts",
     "name": "resolvida e recusada so saem por reabertura"
+   },
+   {
+    "file": "tests/services/sicoob/orderService.revalidacao.test.ts",
+    "name": "sicoobOrderService.revalidateReorderQuote"
+   },
+   {
+    "file": "tests/services/sicoob/orderService.revalidacao.test.ts",
+    "name": "repassa a mensagem de negócio do 409"
+   },
+   {
+    "file": "tests/services/sicoob/orderService.revalidacao.test.ts",
+    "name": "não expõe o código interno de uma falha do servidor"
    },
    {
     "file": "tests/services/sicoob/userService.syncUserRole.test.ts",
@@ -196434,6 +197037,7 @@
       "compara:src/pages/quotes/QuoteApprovalHistoryPage.tsx",
       "compara:src/pages/sicoob/SicoobInvitationsPage.tsx",
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
+      "compara:src/services/sicoob/orderDossierService.ts",
       "compara:supabase/functions/send-transactional-email/resolve.ts",
       "escreve:src/components/orders/MultiLevelTracker.tsx",
       "escreve:src/components/orders/OrderTrackingTimeline.tsx",
@@ -196517,11 +197121,13 @@
       "compara:src/hooks/usePilotApprovals.ts",
       "compara:src/lib/external-db-prewarm.ts",
       "compara:src/lib/sicoob/operationalMetrics.ts",
+      "compara:src/lib/sicoob/ordersReport.ts",
       "compara:src/pages/admin/SellerDiscountLimitsAdminPage.tsx",
       "compara:src/pages/quotes-dashboard/useQuotesDashboard.ts",
       "compara:src/pages/quotes/QuoteApprovalHistoryPage.tsx",
       "compara:src/pages/sicoob/PAWalletPage.tsx",
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
+      "compara:src/services/sicoob/orderDossierService.ts",
       "compara:src/services/sicoob/orderService.ts",
       "escreve:src/hooks/usePasswordResetRequests.ts"
      ],
@@ -196688,6 +197294,7 @@
       "compara:src/components/sicoob/orders/OrderPaymentsTab.tsx",
       "compara:src/lib/auth/invoke-full-scope.ts",
       "compara:src/lib/orders/purchasing-sla.ts",
+      "compara:src/lib/sicoob/ordersReport.ts",
       "compara:src/pages/admin/DevChallengeExamplesPage.tsx",
       "escreve:src/hooks/useNotificationOmnichannel.ts",
       "escreve:src/lib/auth/invoke-full-scope.ts",
@@ -216067,11 +216674,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `file_sha256` usada no código não existe no schema de `art_file_attachments`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `id` usada no código não existe no schema de `categories`",
     "where": []
    },
@@ -229721,9 +230323,12 @@
   },
   "src/components/admin/products/hooks/useProductFormDraft.ts": {
    "path": "src/components/admin/products/hooks/useProductFormDraft.ts",
-   "lines": 96,
+   "lines": 103,
    "exports": [
     "function useProductFormDraft"
+   ],
+   "rule_comments": [
+    "* Ficha somente leitura não restaura nem grava rascunho: valem os dados do catálogo. */"
    ],
    "doc": "useProductFormDraft — Auto-save / restore form drafts from localStorage",
    "hooks": [
@@ -232835,7 +233440,7 @@
   },
   "src/components/ai/AIRecommendationsPanel.tsx": {
    "path": "src/components/ai/AIRecommendationsPanel.tsx",
-   "lines": 317,
+   "lines": 308,
    "exports": [
     "interface AIRecommendationsPanelProps",
     "function AIRecommendationsPanel"
@@ -232846,7 +233451,7 @@
    "rule_comments": [
     "\" value={client.name} onChange={onFieldChange(\"name\")} aria-label=\"Nome do cliente\" required />"
    ],
-   "doc": "AIRecommendationsPanel — Painel completo de recomendações de IA. Consome o hook `useAIRecommendations` (já existente) e apresenta: - Form de perfil do cliente (colapsável) - Lista de produtos selecionada (resumo) - Botão para gerar recomendações - Grid de cards com produto, score (%), motivo - Bloco …",
+   "doc": "AIRecommendationsPanel — Painel completo de recomendações de IA. Consome o hook `useAIRecommendations` (já existente) e apresenta: - Form de perfil do cliente (colapsável) - Lista de produtos selecionada (resumo) - Botão para gerar recomendações - Grid de cards com posição no ranking, produto e moti …",
    "calc_fns": [
     {
      "name": "canGenerateRecommendations",
@@ -239510,9 +240115,12 @@
   },
   "src/components/orders/OrderHistoryTimeline.tsx": {
    "path": "src/components/orders/OrderHistoryTimeline.tsx",
-   "lines": 56,
+   "lines": 127,
    "exports": [
     "function OrderHistoryTimeline"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/orders/OrderIncidentsPanel.tsx": {
@@ -241328,7 +241936,7 @@
   },
   "src/components/products/SmartRecommendations.tsx": {
    "path": "src/components/products/SmartRecommendations.tsx",
-   "lines": 221,
+   "lines": 232,
    "exports": [
     "interface SmartRecommendationsProps",
     "function SmartRecommendations"
@@ -241336,7 +241944,7 @@
    "rule_comments": [
     "- Limite configurável (`maxResults`)"
    ],
-   "doc": "SmartRecommendations — Carrossel contextual de produtos recomendados pela IA. Uso típico: páginas de detalhe/catálogo. Recebe `currentProductId` + `category` e produtos candidatos, dispara `useAIRecommendations` automaticamente e exibe um carrossel horizontal compacto. - Skeleton elegante durante ca …",
+   "doc": "SmartRecommendations — Carrossel contextual de produtos recomendados pela IA. Uso típico: páginas de detalhe/catálogo. Recebe `currentProductId` + `category` e produtos candidatos, dispara `useAIRecommendations` automaticamente e exibe um carrossel horizontal compacto. - Selos só para critérios veri …",
    "calc_fns": [
     {
      "name": "shouldHideRecommendations",
@@ -242048,7 +242656,7 @@
     "interface QuoteAIRecommendationsDialogProps",
     "function QuoteAIRecommendationsDialog"
    ],
-   "doc": "Diálogo de sugestões de IA dentro do construtor de orçamento. O `AIRecommendationsPanel` existia completo (formulário de perfil, ranking com score, motivos, insights, estados de carregando/erro/vazio) e nenhuma tela o usava — só aparecia no barrel `components/ai/index.ts`. Aqui ele é ligado ao fluxo …"
+   "doc": "Diálogo de sugestões de IA dentro do construtor de orçamento. O `AIRecommendationsPanel` existia completo (formulário de perfil, ranking por posição, motivos, insights, estados de carregando/erro/vazio) e nenhuma tela o usava — só aparecia no barrel `components/ai/index.ts`. Aqui ele é ligado ao flu …"
   },
   "src/components/quotes/QuoteAccessLogCard.tsx": {
    "path": "src/components/quotes/QuoteAccessLogCard.tsx",
@@ -243176,17 +243784,34 @@
   },
   "src/components/quotes/ReorderCatalogValidityBanner.tsx": {
    "path": "src/components/quotes/ReorderCatalogValidityBanner.tsx",
-   "lines": 131,
+   "lines": 202,
    "exports": [
     "function ReorderCatalogValidityBanner"
    ],
    "tables": [
+    {
+     "table": "quote_items",
+     "op": "select"
+    },
     {
      "table": "quotes",
      "op": "select"
     }
    ],
    "table_cols": {
+    "quote_items": [
+     "catalog_available_stock",
+     "catalog_minimum_quantity",
+     "color_name",
+     "historical_unit_price",
+     "id",
+     "price_changed",
+     "product_name",
+     "quantity",
+     "quote_id",
+     "size_code",
+     "unit_price"
+    ],
     "quotes": [
      "catalog_revalidated_at",
      "catalog_stock_is_reserved",
@@ -243198,13 +243823,30 @@
     ]
    },
    "errors": [
+    " className=",
     "Não foi possível revalidar a recompra"
+   ],
+   "params": [
+    {
+     "name": "NOT_INFORMED",
+     "value": "'não informado'"
+    }
    ],
    "calc_fns": [
     {
      "name": "ValidityIcon",
      "params": "{ expired }: { expired: boolean }",
      "body": "return expired ? <AlertTriangle className=\"mt-0.5 h-5 w-5 shrink-0\" aria-hidden=\"true\" /> : <CheckCircle2 className=\"mt-0.5 h-5 w-5 shrink-0\" aria-hidden=\"true\" />;"
+    },
+    {
+     "name": "usePriceChangedItems",
+     "params": "quoteId: string, record: ReorderCatalogState",
+     "body": "const [result, setResult] = useState<{ items: PriceChangedItem[] | null; failed: boolean }>( { items: null, failed: false }, ); const [attempt, setAttempt] = useState(0); useEffect(() => { let active = true; setResult({ items: null, failed: false }); const fetchItems = async () => { // rls-allow: itens de um orçamento específico; RLS valida o acesso pelo orçamento const { data, error } = await supabase.from('quote_items') .select('id,product_name,color_name,size_code,quantity,unit_price,historic …"
+    },
+    {
+     "name": "PriceChangedItems",
+     "params": "{ quoteId, record, readOnly }: { quoteId: string; record: ReorderCatalogState; readOnly: boolean; }",
+     "body": "const { items, failed, retry } = usePriceChangedItems(quoteId, record); if (failed) { return <p role=\"alert\" className=\"text-xs\">Não foi possível carregar os itens que mudaram de preço.{' '} <button type=\"button\" className=\"font-semibold underline\" onClick={retry}>Tentar novamente</button></p>; } if (!items) return <p role=\"status\" className=\"text-xs opacity-90\">Carregando itens que mudaram de preço...</p>; if (items.length === 0) { // Lista vazia sem erro: o RLS de quote_items esconde os itens …"
     },
     {
      "name": "revalidateCatalog",
@@ -245006,6 +245648,21 @@
     " className="
    ]
   },
+  "src/components/sicoob/ReportFilters.tsx": {
+   "path": "src/components/sicoob/ReportFilters.tsx",
+   "lines": 76,
+   "exports": [
+    "function useReportCampaigns",
+    "function CampaignFilter",
+    "function StatusBreakdown"
+   ],
+   "errors": [
+    " className="
+   ],
+   "hooks": [
+    "useReportCampaigns"
+   ]
+  },
   "src/components/sicoob/SettlementAuditCard.tsx": {
    "path": "src/components/sicoob/SettlementAuditCard.tsx",
    "lines": 241,
@@ -245376,7 +246033,7 @@
   },
   "src/components/sicoob/orders/OrderLogisticsTab.tsx": {
    "path": "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-   "lines": 125,
+   "lines": 164,
    "exports": [
     "function OrderLogisticsTab"
    ],
@@ -245388,6 +246045,22 @@
     "Não foi possível registrar o comprovante.",
     "Não foi possível salvar o rastreio.",
     "O comprovante deve ter no máximo 5 MB."
+   ],
+   "html_constraints": [
+    {
+     "field": "estimated-delivery",
+     "rules": "type=date, min=FORECAST_MIN, max=FORECAST_MAX"
+    }
+   ],
+   "params": [
+    {
+     "name": "FORECAST_MIN",
+     "value": "\"2000-01-01\""
+    },
+    {
+     "name": "FORECAST_MAX",
+     "value": "\"9999-12-31\""
+    }
    ],
    "rule_comments": [
     "1024 * 1024) { toast.error(\"O comprovante deve ter no máximo 5 MB.\"); return; }"
@@ -253191,7 +253864,7 @@
   },
   "src/hooks/useQuoteBuilderState.ts": {
    "path": "src/hooks/useQuoteBuilderState.ts",
-   "lines": 1232,
+   "lines": 1240,
    "exports": [
     "function validateBudgetForSubmission",
     "function validateMonthlyBudget",
@@ -253828,6 +254501,35 @@
    "doc": "Hook para gerenciar produtos recentes do usuário Usa localStorage para persistência simples",
    "hooks": [
     "useRecentProducts"
+   ]
+  },
+  "src/hooks/useRecommendationCriteria.ts": {
+   "path": "src/hooks/useRecommendationCriteria.ts",
+   "lines": 52,
+   "exports": [
+    "function useRecommendationCriteria"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_order_items",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_order_items": [
+     "product_id",
+     "product_sku"
+    ]
+   },
+   "rule_comments": [
+    "erro apenas deixa o respectivo selo de fora; o carrossel continua."
+   ],
+   "doc": "Busca os dados dos critérios exibidos nas recomendações (PLB-06). Consulta com erro apenas deixa o respectivo selo de fora; o carrossel continua.",
+   "hooks": [
+    "useRecommendationCriteria"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/useReducedMotion.ts": {
@@ -257846,7 +258548,7 @@
   },
   "src/hooks/quote/useQuoteProductSearch.ts": {
    "path": "src/hooks/quote/useQuoteProductSearch.ts",
-   "lines": 96,
+   "lines": 100,
    "exports": [
     "function mapQuoteSearchProduct",
     "function loadQuoteProductsByIds",
@@ -261048,6 +261750,34 @@
     "invoke("
    ]
   },
+  "src/lib/recommendation-criteria.ts": {
+   "path": "src/lib/recommendation-criteria.ts",
+   "lines": 50,
+   "exports": [
+    "const PRICE_BAND",
+    "interface CriteriaProduct",
+    "interface CriteriaContext",
+    "interface RecommendationCriterion",
+    "function recommendationCriteria"
+   ],
+   "params": [
+    {
+     "name": "PRICE_BAND",
+     "value": "0.2"
+    }
+   ],
+   "rule_comments": [
+    "Folga de meio centavo para o limite exato não cair por arredondamento binário."
+   ],
+   "doc": "Critérios verificáveis exibidos nos cards de recomendação (PLB-06). Substituem o percentual do modelo, que não tem base de cálculo que o usuário possa conferir.",
+   "calc_fns": [
+    {
+     "name": "inPriceBand",
+     "params": "price?: number | null, reference?: number | null",
+     "body": "if (!price || !reference) return false; // Folga de meio centavo para o limite exato não cair por arredondamento binário. return Math.abs(price - reference) <= reference * PRICE_BAND + 0.005;"
+    }
+   ]
+  },
   "src/lib/request-id-injection.ts": {
    "path": "src/lib/request-id-injection.ts",
    "lines": 44,
@@ -262802,12 +263532,13 @@
   },
   "src/lib/external-db/product-types.ts": {
    "path": "src/lib/external-db/product-types.ts",
-   "lines": 176,
+   "lines": 189,
    "exports": [
     "interface PromobrindProduct",
     "function getProductImageUrl",
     "function getProductPrice",
     "function getProductStock",
+    "function normalizeOriginCountry",
     "const PRODUCT_SELECT_FIELDS_WITH_SALE",
     "const PRODUCT_SELECT_FIELDS_LEGACY",
     "const PRODUCT_SELECT_FIELDS_DETAIL",
@@ -265461,6 +266192,59 @@
     "return new Date(base.getTime() + INCIDENT_REOPEN_WINDOW_DAYS * 24 * 60 * 60 * 1000);"
    ]
   },
+  "src/lib/sicoob/ordersReport.ts": {
+   "path": "src/lib/sicoob/ordersReport.ts",
+   "lines": 121,
+   "exports": [
+    "type SicoobReportOrder",
+    "const ALL_CAMPAIGNS",
+    "const NO_CAMPAIGN",
+    "function fetchAllOrdersInRange",
+    "function filterByCampaign",
+    "function reportScopeLabel",
+    "interface StatusBucket",
+    "function summarizeByStatus",
+    "function buildExportRows",
+    "function buildSummaryRows"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_orders",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_orders": [
+     "created_at"
+    ]
+   },
+   "params": [
+    {
+     "name": "ALL_CAMPAIGNS",
+     "value": "'all'"
+    },
+    {
+     "name": "NO_CAMPAIGN",
+     "value": "'none'"
+    },
+    {
+     "name": "PAGE_SIZE",
+     "value": "1000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/lib/sicoob/paBudgetState.ts": {
    "path": "src/lib/sicoob/paBudgetState.ts",
    "lines": 191,
@@ -267140,7 +267924,7 @@
   },
   "src/pages/QuoteBuilderPage.tsx": {
    "path": "src/pages/QuoteBuilderPage.tsx",
-   "lines": 283,
+   "lines": 282,
    "exports": [
     "function montarRascunhoDoOrcamento",
     "function restoreQuoteDraft",
@@ -268255,7 +269039,7 @@
   },
   "src/pages/admin/AdminProductFormPage.tsx": {
    "path": "src/pages/admin/AdminProductFormPage.tsx",
-   "lines": 447,
+   "lines": 448,
    "exports": [
     "function AdminProductFormPage"
    ],
@@ -272331,7 +273115,7 @@
   },
   "src/pages/sicoob/reports/SicoobReportsPage.tsx": {
    "path": "src/pages/sicoob/reports/SicoobReportsPage.tsx",
-   "lines": 685,
+   "lines": 703,
    "exports": [
     "function fetchAllBudgetHistoryRows",
     "function SicoobReportsPage"
@@ -272339,10 +273123,6 @@
    "tables": [
     {
      "table": "pa_budgets",
-     "op": "select"
-    },
-    {
-     "table": "sicoob_orders",
      "op": "select"
     }
    ],
@@ -272354,9 +273134,6 @@
      "pa_id",
      "verba_consumida",
      "verba_total"
-    ],
-    "sicoob_orders": [
-     "created_at"
     ]
    },
    "errors": [
@@ -274386,7 +275163,7 @@
   },
   "src/services/quotes/quoteVersionService.ts": {
    "path": "src/services/quotes/quoteVersionService.ts",
-   "lines": 47,
+   "lines": 49,
    "exports": [
     "const quoteVersionService"
    ],
@@ -274936,7 +275713,7 @@
   },
   "src/services/sicoob/fulfillmentService.ts": {
    "path": "src/services/sicoob/fulfillmentService.ts",
-   "lines": 65,
+   "lines": 72,
    "exports": [
     "interface UpdateSicoobShipmentInput",
     "const sicoobFulfillmentService"
@@ -275243,9 +276020,181 @@
     "get_sicoob_order_items_distribution_balance"
    ]
   },
+  "src/services/sicoob/orderDossierService.ts": {
+   "path": "src/services/sicoob/orderDossierService.ts",
+   "lines": 399,
+   "exports": [
+    "type DossierSource",
+    "const DOSSIER_SOURCE_LABELS",
+    "interface DossierEvent",
+    "interface OrderDossier",
+    "const sourceList",
+    "function loadOrderDossier"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_order_history",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_approval_requests",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_artwork_versions",
+     "op": "select"
+    },
+    {
+     "table": "pa_budget_entries",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_invoices",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_payments",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_shipments",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_delivery_receipt_events",
+     "op": "ref"
+    },
+    {
+     "table": "sicoob_orders",
+     "op": "select"
+    },
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_order_history": [
+     "comment",
+     "created_at",
+     "id",
+     "new_status",
+     "order_id",
+     "previous_status",
+     "user_id"
+    ],
+    "sicoob_approval_requests": [
+     "amount_at_request",
+     "approver_id",
+     "created_at",
+     "id",
+     "order_id",
+     "rejection_reason",
+     "request_reason",
+     "requester_id",
+     "status",
+     "updated_at"
+    ],
+    "sicoob_order_artwork_versions": [
+     "created_at",
+     "created_by",
+     "decided_at",
+     "decided_by",
+     "feedback",
+     "id",
+     "order_id",
+     "status",
+     "version"
+    ],
+    "pa_budget_entries": [
+     "actor_id",
+     "created_at",
+     "id",
+     "motivo",
+     "order_id",
+     "tipo",
+     "valor"
+    ],
+    "sicoob_order_invoices": [
+     "amount",
+     "created_at",
+     "created_by",
+     "file_type",
+     "id",
+     "invoice_number",
+     "issued_at",
+     "order_id"
+    ],
+    "sicoob_order_payments": [
+     "amount",
+     "created_at",
+     "created_by",
+     "due_date",
+     "id",
+     "installment_number",
+     "order_id",
+     "paid_at",
+     "refund_reason",
+     "refunded_at",
+     "refunded_by"
+    ],
+    "sicoob_order_shipments": [
+     "actual_delivery_at",
+     "carrier_name",
+     "created_at",
+     "created_by",
+     "estimated_delivery",
+     "id",
+     "order_id",
+     "tracking_code"
+    ],
+    "sicoob_orders": [
+     "cooperative_id",
+     "created_by",
+     "id",
+     "pa_id",
+     "source_quote_id",
+     "source_quote_snapshot"
+    ],
+    "quotes": [
+     "id",
+     "quote_number",
+     "version"
+    ],
+    "profiles": [
+     "full_name",
+     "user_id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "DossierSource",
+     "values": "history | approvals | artworks | budget | invoices | payments | shipment | receipts | quote | items"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Mesma regra das abas do pedido. `null` = não foi possível confirmar o perfil. */"
+   ]
+  },
   "src/services/sicoob/orderService.ts": {
    "path": "src/services/sicoob/orderService.ts",
-   "lines": 401,
+   "lines": 404,
    "exports": [
     "const sicoobOrderService"
    ],
@@ -277297,9 +278246,19 @@
   },
   "src/utils/sicoob/orderDossierExport.ts": {
    "path": "src/utils/sicoob/orderDossierExport.ts",
-   "lines": 127,
+   "lines": 200,
    "exports": [
     "const exportOrderDossier"
+   ],
+   "errors": [
+    "Dossiê gerado incompleto",
+    "Não foi possível gerar o dossiê"
+   ],
+   "params": [
+    {
+     "name": "PAGE_BOTTOM",
+     "value": "285"
+    }
    ]
   },
   "src/utils/sicoob/orderFinancials.ts": {
@@ -288400,7 +289359,6 @@
     ],
     "art_file_attachments": [
      "file_path",
-     "file_sha256",
      "quote_item_id",
      "spec_snapshot",
      "status",
@@ -296734,9 +297692,13 @@
   },
   "tests/components/admin/ProductFormFullscreen.readonly.test.tsx": {
    "path": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
-   "lines": 16,
+   "lines": 92,
    "is_test": true,
    "tests": [
+    "useProductFormDraft — ficha somente leitura",
+    "não restaura o rascunho antigo, apaga a chave e não grava de novo",
+    "preserva o rascunho de produto novo, compartilhado com o cadastro completo",
+    "continua restaurando quando a ficha aceita escrita",
     "ProductFormFullscreen — rótulo do botão de salvar (EDG-05/PLC-47)",
     "bloqueia o salvamento deixando explícito que é somente leitura",
     "mantém os rótulos originais quando o catálogo aceita escrita"
@@ -298367,6 +299329,33 @@
     "nao quebra a consolidacao quando o desdobramento falha"
    ]
   },
+  "tests/components/orders/OrderDossier.test.tsx": {
+   "path": "tests/components/orders/OrderDossier.test.tsx",
+   "lines": 280,
+   "is_test": true,
+   "errors": [
+    ")).not.toBeInTheDocument();\n  });\n});\n\ndescribe(",
+    ")).toHaveTextContent(\n      ",
+    "bloqueado"
+   ],
+   "tests": [
+    "loadOrderDossier",
+    "une as fontes em ordem decrescente, com ator conhecido ou identificado pelo ID",
+    "usa o número gravado no pedido quando a RLS esconde a proposta",
+    "não consulta pagamentos nem notas para quem não vê essas abas",
+    "OrderHistoryTimeline",
+    "mostra o que carregou e aponta a fonte que falhou",
+    "mostra o estado vazio quando não há evento",
+    "exportOrderDossier",
+    "salva o PDF completo sem aviso de falha",
+    "gera o PDF e avisa quando uma fonte falha",
+    "gera um único PDF quando a exportação é repetida antes de terminar",
+    "marca o dossiê como incompleto quando os itens não podem ser lidos",
+    "relê os itens quando a tela ainda não os tem",
+    "mostra o total do rodapé com os centavos",
+    "mostra erro quando o PDF não pode ser salvo"
+   ]
+  },
   "tests/components/orders/OrderStatsBar.error-state.test.tsx": {
    "path": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
    "lines": 99,
@@ -298814,7 +299803,7 @@
   },
   "tests/components/quotes/AIRecommendationsPanel.test.tsx": {
    "path": "tests/components/quotes/AIRecommendationsPanel.test.tsx",
-   "lines": 209,
+   "lines": 228,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
@@ -298824,10 +299813,11 @@
     "exibe perfil, total de produtos e estado inicial",
     "habilita a ação com cliente inicial e catálogo disponível",
     "envia o perfil editado e os produtos ao hook",
+    "aceita vírgula e espaço enquanto as preferências são digitadas",
     "mantém a ação desabilitada quando o catálogo está vazio",
     "apresenta o estado de carregamento",
     "apresenta erro da recomendação em região de alerta",
-    "renderiza recomendações conhecidas com ranking, score e motivo",
+    "renderiza recomendações conhecidas com ranking e motivo, sem percentual",
     "aciona o callback do produto por clique",
     "permite acionar um produto pelo teclado",
     "exibe insights e permite limpar resultados",
@@ -299063,10 +300053,17 @@
   },
   "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx": {
    "path": "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
-   "lines": 84,
+   "lines": 196,
    "is_test": true,
    "tests": [
     "ReorderCatalogValidityBanner",
+    "lista preço antigo, novo, quantidade, mínimo e estoque de cada item alterado",
+    "distingue variantes do mesmo produto por cor e tamanho",
+    "avisa que reconsultar substitui o que foi salvo quando há contagem sem detalhe",
+    "não sugere reconsulta sem detalhe quando a versão é somente leitura",
+    "mostra carregamento e, na falha, permite tentar novamente",
+    "recarrega os itens depois de reconsultar",
+    "não busca itens quando nenhum mudou de preço",
     "explica validade, mudança de preço e ausência de reserva",
     "reconsulta o servidor e atualiza a tela somente depois da confirmação",
     "protege alterações locais ainda não salvas",
@@ -299414,14 +300411,31 @@
     "bloqueia valor zero, que não é nota fiscal"
    ]
   },
+  "tests/components/sicoob/OrderLogisticsTab.test.tsx": {
+   "path": "tests/components/sicoob/OrderLogisticsTab.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "OrderLogisticsTab",
+    "mostra erro com nova tentativa em vez de fingir que não há remessa",
+    "exibe a previsão de entrega sem recuar um dia no fuso do Brasil"
+   ]
+  },
   "tests/components/sicoob/OrderOperationalTabs.test.tsx": {
    "path": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-   "lines": 89,
+   "lines": 206,
    "is_test": true,
    "tests": [
     "controles operacionais de pedidos",
     "não oferece anexar NF para quem não gerencia o pedido",
-    "bloqueia rastreio e comprovante mesmo se um evento for disparado fora da interface"
+    "bloqueia rastreio e comprovante mesmo se um evento for disparado fora da interface",
+    "mostra a previsão salva sem voltar um dia e envia a data trocada",
+    "avisa que a data salva é mantida quando o campo é esvaziado",
+    "não envia previsão quando a remessa não tem data",
+    "não envia ano com mais de quatro dígitos ou anterior a 2000",
+    "não quebra a aba com um ano inválido já salvo e deixa corrigir",
+    "bloqueia o envio quando a data está incompleta, mesmo sem evento de mudança",
+    "descarta o relatório de logística em cache ao salvar o rastreio"
    ]
   },
   "tests/components/sicoob/OrderPaymentReceiptsCard.test.tsx": {
@@ -301384,7 +302398,7 @@
   },
   "tests/hooks/useAIRecommendations.test.ts": {
    "path": "tests/hooks/useAIRecommendations.test.ts",
-   "lines": 304,
+   "lines": 328,
    "is_test": true,
    "rule_comments": [
     "Fake timers SOMENTE neste teste para pular os backoffs exponenciais (500ms + 1000ms)"
@@ -301392,6 +302406,7 @@
    "tests": [
     "useAIRecommendations",
     "returns recommendations on success",
+    "asks the AI again when company, budget or preferences change",
     "exposes isFallback when the backend returned the deterministic selection",
     "keeps isFallback false when the provider answered normally",
     "uses cache on repeated identical requests",
@@ -303208,6 +304223,21 @@
     "retorna resumo do orçamento sem consulta anônima à tabela",
     "preserva ausência de dados para token inválido ou expirado",
     "propaga erro como isError"
+   ]
+  },
+  "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx": {
+   "path": "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "rule_comments": [
+    "* O editor não pode nascer \"alterado\": a foto de referência e a comparação do"
+   ],
+   "doc": "O editor não pode nascer \"alterado\": a foto de referência e a comparação do guarda de saída precisam olhar os mesmos campos.",
+   "tests": [
+    "alterações não salvas no editor de orçamento",
+    "não acusa alteração num orçamento recém-aberto, e acusa ao mexer nos impostos",
+    "acusa a troca de campanha",
+    "não afirma que um orçamento ainda não gravado está no servidor"
    ]
   },
   "tests/hooks/useQuoteBuilderState.budgetValidation.test.ts": {
@@ -306304,7 +307334,7 @@
   },
   "tests/lib/product-types.test.ts": {
    "path": "tests/lib/product-types.test.ts",
-   "lines": 113,
+   "lines": 136,
    "is_test": true,
    "tests": [
     "getProductImageUrl",
@@ -306328,7 +307358,10 @@
     "should return false for unrelated errors",
     "should handle string errors",
     "contrato de seleção do catálogo",
-    "não solicita a coluna legada dimensions"
+    "não solicita a coluna legada dimensions",
+    "dados fiscais do produto",
+    "a ficha pede as colunas fiscais que o formulário exibe",
+    "país de origem %s vira a opção %s do formulário"
    ]
   },
   "tests/lib/purchasing-sla.test.ts": {
@@ -306513,6 +307546,20 @@
     "SICOOB_ROUTE_ACCESS",
     "a verba do PA é restrita e não inclui vendedor",
     "toda rota mapeada libera dev"
+   ]
+  },
+  "tests/lib/recommendation-criteria.test.ts": {
+   "path": "tests/lib/recommendation-criteria.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "recommendationCriteria",
+    "não exibe selo quando nenhum critério é atendido",
+    "marca recompra por product_id ou por SKU",
+    "aceita preço dentro de 20% do produto atual, inclusive no limite",
+    "compara categoria pelo id e ignora o preenchimento de produto sem categoria",
+    "useRecommendationCriteria",
+    "não reaproveita a recompra de um usuário no login seguinte"
    ]
   },
   "tests/lib/saida-da-tela.test.ts": {
@@ -308592,6 +309639,15 @@
     "pagina o consolidado por join da cooperativa dentro de dois anos"
    ]
   },
+  "tests/pages/SicoobReportsPage.pdfScope.test.tsx": {
+   "path": "tests/pages/SicoobReportsPage.pdfScope.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "PDF do relatório Sicoob",
+    "quebra o escopo com nome de campanha longo sem sobrepor a tabela"
+   ]
+  },
   "tests/pages/TrendsAccess.test.ts": {
    "path": "tests/pages/TrendsAccess.test.ts",
    "lines": 22,
@@ -308812,6 +309868,24 @@
     "não quebra com rascunho vazio ou com lixo"
    ]
   },
+  "tests/pages/quote-builder-reconsulta-rascunho.test.tsx": {
+   "path": "tests/pages/quote-builder-reconsulta-rascunho.test.tsx",
+   "lines": 123,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/orcamentos/:id/editar",
+     "component": "QuoteBuilderPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "doc": "\"Reconsultar agora\" recarrega a tela. O rascunho local precisa sair antes, ou ele é restaurado por cima do preço que o servidor acabou de revalidar.",
+   "tests": [
+    "reconsulta do catálogo numa recompra",
+    "apaga o rascunho local antes de recarregar a tela"
+   ]
+  },
   "tests/pages/quote-builder-somente-leitura.test.tsx": {
    "path": "tests/pages/quote-builder-somente-leitura.test.tsx",
    "lines": 69,
@@ -308825,6 +309899,16 @@
     "tira do caminho do Tab, nao so do clique",
     "nao atrapalha nada quando pode editar",
     "nao cria caixa propria: o layout das colunas fica igual"
+   ]
+  },
+  "tests/pages/quote-builder-sugestoes-ia.test.tsx": {
+   "path": "tests/pages/quote-builder-sugestoes-ia.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "doc": "\"Sugerir\" num orçamento novo: o botão já nasce ativo (carrega o catálogo ao abrir o diálogo) e clicar numa sugestão abre o fluxo de adicionar o produto.",
+   "tests": [
+    "sugestões de IA no orçamento novo",
+    "permite sugerir sem abrir a busca antes e leva a sugestão ao seletor de cor"
    ]
   },
   "tests/pages/quote-view-converter-na-faixa.test.tsx": {
@@ -308894,6 +309978,20 @@
     "link direto ?aba=pas abre a aba de Postos de Atendimento",
     "valor inválido cai na aba padrão em vez de tela vazia",
     "clicar numa aba grava ?aba= na URL e preserva o resto da query"
+   ]
+  },
+  "tests/pages/sicoob-reports-orders.test.ts": {
+   "path": "tests/pages/sicoob-reports-orders.test.ts",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "relatório Sicoob: pedidos do período",
+    "busca todas as páginas quando o período passa de 1000 pedidos",
+    "não consulta sem escopo ou sem início de período",
+    "filtra por campanha",
+    "diz no escopo qual recorte de campanha foi aplicado",
+    "reconcilia confirmados, em aberto e cancelados com o total do período",
+    "exporta o nome da campanha de cada pedido"
    ]
   },
   "tests/pages/test-dashboard-sem-dados-fixos.test.ts": {
@@ -312327,7 +313425,7 @@
   },
   "tests/services/quoteVersionService.test.ts": {
    "path": "tests/services/quoteVersionService.test.ts",
-   "lines": 50,
+   "lines": 56,
    "is_test": true,
    "tests": [
     "quoteVersionService",
@@ -312431,7 +313529,7 @@
   },
   "tests/services/sicoobFulfillmentService.test.ts": {
    "path": "tests/services/sicoobFulfillmentService.test.ts",
-   "lines": 79,
+   "lines": 101,
    "is_test": true,
    "tests": [
     "sicoobFulfillmentService",
@@ -312439,7 +313537,8 @@
     "não trata retorno inválido como atualização bem-sucedida: %j",
     "aceita uma remessa completa retornada pelo contrato canônico",
     "consulta a remessa pelo RPC e aceita ausência de registro",
-    "propaga erros das RPCs de consulta e atualização"
+    "propaga erros das RPCs de consulta e atualização",
+    "converte o erro do PostgREST, que é objeto simples, em Error com o motivo"
    ]
   },
   "tests/services/sicoobLogisticsReportService.test.ts": {
@@ -312574,6 +313673,16 @@
     "cobre todos os status do dominio",
     "espelha o servidor para %s",
     "resolvida e recusada so saem por reabertura"
+   ]
+  },
+  "tests/services/sicoob/orderService.revalidacao.test.ts": {
+   "path": "tests/services/sicoob/orderService.revalidacao.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "sicoobOrderService.revalidateReorderQuote",
+    "repassa a mensagem de negócio do 409",
+    "não expõe o código interno de uma falha do servidor"
    ]
   },
   "tests/services/sicoob/userService.syncUserRole.test.ts": {
@@ -313825,10 +314934,64 @@
   }
  },
  "git": {
-  "sha": "dfde3057e720b7f3d441f4c78964bd68136e4aa3",
+  "sha": "42d58aff7b9e0767da9812a752726353f826dd1a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "42d58af",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)",
+    "files": [
+     "docs/05_ROADMAP_PROXIMOS_PASSOS.md",
+     "docs/order-workflow.md",
+     "docs/pendencias/SIC-120-relat-rio-sicoob-sem-pagina-o-e-sem-os-recortes-.md",
+     "src/components/admin/products/ProductFormFullscreen.tsx",
+     "src/components/admin/products/hooks/useProductFormDraft.ts",
+     "src/components/ai/AIRecommendationsPanel.tsx",
+     "src/components/orders/OrderHistoryTimeline.tsx",
+     "src/components/products/SmartRecommendations.tsx",
+     "src/components/quotes/QuoteAIRecommendationsDialog.tsx",
+     "src/components/quotes/ReorderCatalogValidityBanner.tsx",
+     "src/components/sicoob/ReportFilters.tsx",
+     "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+     "src/hooks/quote/useQuoteProductSearch.ts",
+     "src/hooks/useAIRecommendations.ts",
+     "src/hooks/useQuoteBuilderState.ts",
+     "src/hooks/useRecommendationCriteria.ts",
+     "src/lib/external-db/product-types.ts",
+     "src/lib/recommendation-criteria.ts",
+     "src/lib/sicoob/ordersReport.ts",
+     "src/pages/QuoteBuilderPage.tsx",
+     "src/pages/admin/AdminProductFormPage.tsx",
+     "src/pages/sicoob/orders/OrderDetailPage.tsx",
+     "src/pages/sicoob/reports/SicoobReportsPage.tsx",
+     "src/services/quotes/quoteVersionService.ts",
+     "src/services/sicoob/fulfillmentService.ts",
+     "src/services/sicoob/orderDossierService.ts",
+     "src/services/sicoob/orderService.ts",
+     "src/utils/sicoob/orderDossierExport.ts",
+     "supabase/functions/sicoob-reorder/index.ts",
+     "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+     "tests/components/orders/OrderDossier.test.tsx",
+     "tests/components/quotes/AIRecommendationsPanel.test.tsx",
+     "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
+     "tests/components/sicoob/OrderLogisticsTab.test.tsx",
+     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+     "tests/hooks/useAIRecommendations.test.ts",
+     "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx",
+     "tests/lib/product-types.test.ts",
+     "tests/lib/recommendation-criteria.test.ts",
+     "tests/pages/SicoobReportsPage.pdfScope.test.tsx",
+     "tests/pages/quote-builder-reconsulta-rascunho.test.tsx",
+     "tests/pages/quote-builder-sugestoes-ia.test.tsx",
+     "tests/pages/sicoob-reports-orders.test.ts",
+     "tests/services/quoteVersionService.test.ts",
+     "tests/services/sicoob/orderService.revalidacao.test.ts",
+     "tests/services/sicoobFulfillmentService.test.ts"
+    ]
+   },
    {
     "sha": "dfde305",
     "date": "2026-12-27",
@@ -314360,15 +315523,6 @@
     "files": [
      "tests/lib/telemetry-logic.test.ts"
     ]
-   },
-   {
-    "sha": "3254c27",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore(docs): PLA-T007 como RESOLVIDO na ordem de pendencias (#1226)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
@@ -314377,11 +315531,15 @@
     4
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
+    "src/pages/QuoteBuilderPage.tsx",
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "supabase/functions/sicoob-reorder/index.ts",
+    3
+   ],
+   [
+    ".github/workflows/sicoob-ci.yml",
     3
    ],
    [
@@ -314390,10 +315548,6 @@
    ],
    [
     "supabase/functions/sicoob-approval-notifications/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/sicoob-reorder/index.ts",
     2
    ],
    [

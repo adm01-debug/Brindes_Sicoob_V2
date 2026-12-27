@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 291,
+ "total": 294,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
-  "lib": 201,
+  "lib": 203,
   "python": 3,
-  "services": 42,
+  "services": 43,
   "stores": 6,
   "utils": 33
  },
@@ -391,7 +391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 470,
+   "usado_por": 473,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -442,6 +442,7 @@
     "lib/external-db",
     "lib/personalization",
     "lib/security",
+    "lib/sicoob",
     "pages",
     "pages/admin",
     "pages/kit-builder",
@@ -503,9 +504,9 @@
     "hooks/simulator",
     "integrations/supabase",
     "lib",
+    "lib/sicoob",
     "pages",
     "pages/admin",
-    "pages/sicoob",
     "services",
     "services/admin",
     "services/favorites",
@@ -626,13 +627,14 @@
     "admin",
     "manager"
    ],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/layout",
     "components/products",
     "hooks/auth",
     "lib/navigation",
-    "pages/sicoob"
+    "pages/sicoob",
+    "services/sicoob"
    ],
    "coberto_por_testes": 8,
    "orfao": false
@@ -825,11 +827,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "contexts",
     "lib",
-    "pages"
+    "pages",
+    "services/sicoob"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1720,10 +1723,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "hooks",
-    "pages"
+    "pages",
+    "services/sicoob"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2211,10 +2215,11 @@
     "getProductImageUrl",
     "getProductPrice",
     "getProductStock",
+    "normalizeOriginCountry",
     "shouldFallbackSelect"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 189,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2223,12 +2228,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/admin",
     "components/inventory",
     "lib/external-db",
-    "pages"
+    "pages",
+    "pages/admin"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -2550,7 +2556,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 57,
+   "usado_por": 59,
    "usado_por_modulos": [
     "components/admin",
     "components/bi",
@@ -4744,6 +4750,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/recommendation-criteria.ts",
+   "camada": "lib",
+   "exports": [
+    "CriteriaContext",
+    "CriteriaProduct",
+    "PRICE_BAND",
+    "RecommendationCriterion",
+    "recommendationCriteria"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/products",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/request-id-injection.ts",
    "camada": "lib",
    "exports": [
@@ -5331,9 +5365,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "pages/sicoob"
+    "pages/sicoob",
+    "services/sicoob"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -5461,6 +5496,44 @@
     "services/sicoob"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sicoob/ordersReport.ts",
+   "camada": "lib",
+   "exports": [
+    "ALL_CAMPAIGNS",
+    "NO_CAMPAIGN",
+    "SicoobReportOrder",
+    "StatusBucket",
+    "buildExportRows",
+    "buildSummaryRows",
+    "fetchAllOrdersInRange",
+    "filterByCampaign",
+    "reportScopeLabel",
+    "summarizeByStatus"
+   ],
+   "export_default": null,
+   "linhas": 121,
+   "tabelas": [
+    "sicoob_orders"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns",
+    "react-day-picker"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/sicoob",
+    "pages/sicoob"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -6686,9 +6759,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "hooks/auth"
+    "hooks/auth",
+    "services/sicoob"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -7025,7 +7099,7 @@
     "quoteVersionService"
    ],
    "export_default": null,
-   "linhas": 47,
+   "linhas": 49,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7337,8 +7411,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components/sicoob",
     "hooks/quote",
     "pages/sicoob"
    ],
@@ -7472,7 +7547,7 @@
     "sicoobFulfillmentService"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 72,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7680,13 +7755,54 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/sicoob/orderDossierService.ts",
+   "camada": "services",
+   "exports": [
+    "DOSSIER_SOURCE_LABELS",
+    "DossierEvent",
+    "DossierSource",
+    "OrderDossier",
+    "loadOrderDossier",
+    "sourceList"
+   ],
+   "export_default": null,
+   "linhas": 399,
+   "tabelas": [
+    "pa_budget_entries",
+    "profiles",
+    "quotes",
+    "sicoob_approval_requests",
+    "sicoob_delivery_receipt_events",
+    "sicoob_order_artwork_versions",
+    "sicoob_order_history",
+    "sicoob_order_invoices",
+    "sicoob_order_payments",
+    "sicoob_order_shipments",
+    "sicoob_orders"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/orders",
+    "utils/sicoob"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/sicoob/orderService.ts",
    "camada": "services",
    "exports": [
     "sicoobOrderService"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 404,
    "tabelas": [
     "profiles",
     "sicoob_order_comments",
@@ -7709,16 +7825,17 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/orders",
     "components/quotes",
     "hooks",
     "hooks/sicoob",
     "pages/sicoob",
-    "services/sicoob"
+    "services/sicoob",
+    "utils/sicoob"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -8905,14 +9022,15 @@
     "exportOrderDossier"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 200,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
    "externos": [
     "jspdf",
-    "jspdf-autotable"
+    "jspdf-autotable",
+    "sonner"
    ],
    "zod_schemas": 0,
    "flags": [],
@@ -8921,7 +9039,7 @@
    "usado_por_modulos": [
     "pages/sicoob"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -8942,9 +9060,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/sicoob",
+    "lib/sicoob",
     "pages/sicoob"
    ],
    "coberto_por_testes": 1,

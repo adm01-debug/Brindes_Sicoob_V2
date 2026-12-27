@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3539)",
+   "TypeScript (3553)",
    "Markdown (1043)",
    "SQL (876)",
    "JSON (301)",
@@ -1173,7 +1173,7 @@
   {
    "arquivo": "docs/05_ROADMAP_PROXIMOS_PASSOS.md",
    "titulo": "🚀 Roadmap - Próximos Passos",
-   "linhas": 728
+   "linhas": 731
   },
   {
    "arquivo": "docs/ACCESSIBILITY.md",
@@ -1473,7 +1473,7 @@
   {
    "arquivo": "docs/order-workflow.md",
    "titulo": "Workflow de Pedidos — Documentação Técnica",
-   "linhas": 107
+   "linhas": 115
   },
   {
    "arquivo": "docs/plano-melhorias-50-etapas.md",
@@ -2366,11 +2366,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 103
+    "ocorrencias": 106
    },
    {
     "papel": "status",
-    "ocorrencias": 65
+    "ocorrencias": 66
    },
    {
     "papel": "dev",
@@ -2378,7 +2378,7 @@
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 35
+    "ocorrencias": 36
    },
    {
     "papel": "user",
@@ -2386,7 +2386,7 @@
    },
    {
     "papel": "vendedor",
-    "ocorrencias": 29
+    "ocorrencias": 30
    },
    {
     "papel": "admin",

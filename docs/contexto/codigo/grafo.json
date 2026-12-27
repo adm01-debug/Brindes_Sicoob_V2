@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2469,
- "arestas": 10326,
+ "nos": 2474,
+ "arestas": 10354,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 696
+   "importado_por": 697
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -18,11 +18,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 496
+   "importado_por": 499
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 429
+   "importado_por": 430
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 193
+   "importado_por": 194
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
-   "importado_por": 83
+   "importado_por": 84
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/lib/format.ts",
-   "importado_por": 64
+   "importado_por": 66
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
@@ -365,7 +365,7 @@
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "modulo": "pages",
@@ -380,7 +380,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 0,
-   "importado_por": 65
+   "importado_por": 66
   },
   {
    "modulo": "contexts",
@@ -430,7 +430,7 @@
   {
    "modulo": "services",
    "depende_de": 11,
-   "importado_por": 14
+   "importado_por": 15
   },
   {
    "modulo": "stores",

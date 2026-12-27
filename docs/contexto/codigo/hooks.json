@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 434,
+ "total": 436,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -538,7 +538,7 @@
    "hooks_exportados": [
     "useProductFormDraft"
    ],
-   "linhas": 96,
+   "linhas": 103,
    "dominio": "components/admin",
    "tabelas": [],
    "rpcs": [],
@@ -556,7 +556,7 @@
    "usado_por_arquivos": [
     "src/components/admin/products/ProductFormFullscreen.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/admin/products/hooks/useSkuValidation.ts",
@@ -1616,6 +1616,26 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/components/sicoob/ReportFilters.tsx",
+   "hooks_exportados": [
+    "useReportCampaigns"
+   ],
+   "linhas": 76,
+   "dominio": "components/sicoob",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/sicoob/reports/SicoobReportsPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/components/ui/form.tsx",
    "hooks_exportados": [
     "useFormField"
@@ -1694,7 +1714,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 181,
+   "usado_por": 182,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -3440,7 +3460,7 @@
    "hooks_exportados": [
     "useQuoteProductSearch"
    ],
-   "linhas": 96,
+   "linhas": 100,
    "dominio": "hooks/quote",
    "tabelas": [],
    "rpcs": [],
@@ -8109,7 +8129,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 74,
+   "usado_por": 75,
    "usado_por_arquivos": [
     "src/components/catalog/BulkAddToCartModal.tsx",
     "src/components/catalog/BulkVariantWizard.tsx",
@@ -8465,7 +8485,7 @@
    "hooks_exportados": [
     "useQuoteBuilderState"
    ],
-   "linhas": 1232,
+   "linhas": 1240,
    "dominio": "hooks",
    "tabelas": [
     "pa_budgets"
@@ -8496,7 +8516,7 @@
    "usado_por_arquivos": [
     "src/pages/QuoteBuilderPage.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useQuoteComments.ts",
@@ -8864,6 +8884,29 @@
     "src/components/pricing/simulator/ProductSearch.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRecommendationCriteria.ts",
+   "hooks_exportados": [
+    "useRecommendationCriteria"
+   ],
+   "linhas": 52,
+   "dominio": "hooks",
+   "tabelas": [
+    "sicoob_order_items"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/products/SmartRecommendations.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useReducedMotion.ts",
@@ -9431,9 +9474,8 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/orders/OrderHistoryTimeline.tsx",
     "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "src/utils/sicoob/orderDossierExport.ts"
    ],
@@ -9497,9 +9539,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/products/SimilarProducts.tsx",
+    "src/components/products/SmartRecommendations.tsx",
     "src/pages/ProductDetail.tsx"
    ],
    "coberto_por_testes": 1

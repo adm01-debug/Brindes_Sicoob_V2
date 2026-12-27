@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dfde3057e720b7f3d441f4c78964bd68136e4aa3",
+  "commit": "42d58aff7b9e0767da9812a752726353f826dd1a",
   "branch": "main",
-  "data_commit": "2026-12-27T13:38:32Z",
+  "data_commit": "2026-12-27T14:44:37Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "42d58af",
+    "data": "2026-12-27",
+    "assunto": "feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)"
+   },
    {
     "sha": "dfde305",
     "data": "2026-12-27",
@@ -126,22 +131,17 @@
     "sha": "6f7acfa",
     "data": "2026-12-24",
     "assunto": "fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)"
-   },
-   {
-    "sha": "9047b72",
-    "data": "2026-12-24",
-    "assunto": "chore(docs): PLB-10, PLB-19 e SIC-031 saem da fila de NAO_INICIADA (#1218)"
    }
   ],
-  "arquivos_mudados_7d": 616,
+  "arquivos_mudados_7d": 657,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 379
+    "mudancas": 381
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 118
+    "mudancas": 119
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -152,12 +152,12 @@
     "mudancas": 111
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 108
+    "pasta": "src/components/quotes",
+    "mudancas": 109
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 107
+    "pasta": "src/pages/admin",
+    "mudancas": 109
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -176,23 +176,23 @@
     "mudancas": 46
    },
    {
+    "pasta": "src/components/sicoob",
+    "mudancas": 46
+   },
+   {
     "pasta": "src/components/mockup",
     "mudancas": 45
    },
    {
-    "pasta": "src/components/sicoob",
-    "mudancas": 44
-   },
-   {
     "pasta": "src/pages/sicoob",
-    "mudancas": 41
-   },
-   {
-    "pasta": "src/components/common",
-    "mudancas": 36
+    "mudancas": 43
    },
    {
     "pasta": "tests/components/admin",
+    "mudancas": 37
+   },
+   {
+    "pasta": "src/components/common",
     "mudancas": 36
    }
   ],
@@ -251,7 +251,7 @@
    },
    {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6220,
-  "arquivos_codigo": 3830,
-  "linhas_codigo": 594057,
+  "arquivos_total": 6234,
+  "arquivos_codigo": 3844,
+  "linhas_codigo": 596366,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 138,
   "modulos": 148,
-  "componentes": 1212,
-  "hooks": 434,
+  "componentes": 1213,
+  "hooks": 436,
   "edge_functions": 113,
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1362,
+  "testes": 1371,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1043
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1154,
-   "linhas": 176622
+   "arquivos": 1155,
+   "linhas": 176888
   },
   "src/constants": {
    "arquivos": 3,
@@ -851,16 +851,16 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 350,
-   "linhas": 53706
+   "arquivos": 351,
+   "linhas": 53770
   },
   "src/integrations": {
    "arquivos": 2,
    "linhas": 14433
   },
   "src/lib": {
-   "arquivos": 203,
-   "linhas": 26730
+   "arquivos": 205,
+   "linhas": 26914
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -868,15 +868,15 @@
   },
   "src/pages": {
    "arquivos": 222,
-   "linhas": 59976
+   "linhas": 59994
   },
   "src/routes": {
    "arquivos": 9,
    "linhas": 625
   },
   "src/services": {
-   "arquivos": 42,
-   "linhas": 6312
+   "arquivos": 43,
+   "linhas": 6723
   },
   "src/stores": {
    "arquivos": 6,
@@ -896,7 +896,7 @@
   },
   "src/utils": {
    "arquivos": 33,
-   "linhas": 4746
+   "linhas": 4819
   },
   "supabase/functions": {
    "arquivos": 287,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 269,
-   "linhas": 39789
+   "arquivos": 271,
+   "linhas": 40452
   },
   "tests/constants": {
    "arquivos": 1,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 218,
-   "linhas": 23614
+   "arquivos": 219,
+   "linhas": 23697
   },
   "tests/integration": {
    "arquivos": 3,
@@ -999,8 +999,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 134,
-   "linhas": 13301
+   "arquivos": 135,
+   "linhas": 13399
   },
   "tests/load": {
    "arquivos": 1,
@@ -1019,8 +1019,8 @@
    "linhas": 1028
   },
   "tests/pages": {
-   "arquivos": 63,
-   "linhas": 6329
+   "arquivos": 67,
+   "linhas": 6713
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1059,8 +1059,8 @@
    "linhas": 1759
   },
   "tests/services": {
-   "arquivos": 27,
-   "linhas": 3089
+   "arquivos": 28,
+   "linhas": 3154
   },
   "tests/settings": {
    "arquivos": 1,
@@ -1170,7 +1170,7 @@
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-   "linhas": 1232
+   "linhas": 1240
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

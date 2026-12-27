@@ -7957,7 +7957,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 172
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,
@@ -10286,6 +10286,7 @@
     "usePdfFinalization",
     "usePdfPreferences",
     "usePresentationController",
+    "usePriceChangedItems",
     "useProductPrintAreasV2",
     "useProposalData",
     "useQuery",
@@ -10432,7 +10433,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 179
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -10478,6 +10479,7 @@
     "useOrganization",
     "useParams",
     "usePersonalizationEditor",
+    "usePriceChangedItems",
     "useProduct",
     "useProductCustomizationOptions",
     "useProductPrintAreasV2",
@@ -10619,7 +10621,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 184
+   "arquivos_puxados": 185
   },
   {
    "protegida": true,
@@ -10674,6 +10676,7 @@
     "usePdfFinalization",
     "usePdfPreferences",
     "usePresentationController",
+    "usePriceChangedItems",
     "useProductPrintAreasV2",
     "useProposalData",
     "useQuery",
@@ -10820,7 +10823,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 179
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -11004,7 +11007,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -11280,6 +11283,7 @@
     "useOrganization",
     "useParams",
     "usePersonalizationEditor",
+    "usePriceChangedItems",
     "useProduct",
     "useProductCustomizationOptions",
     "useProductPrintAreasV2",
@@ -11421,7 +11425,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 184
+   "arquivos_puxados": 185
   },
   {
    "protegida": true,
@@ -12266,6 +12270,7 @@
     "useQuery",
     "useQueryClient",
     "useRecentlyViewedStore",
+    "useRecommendationCriteria",
     "useRef",
     "useRelatedProducts",
     "useSalesHistory",
@@ -12327,6 +12332,7 @@
     "useProductsContext",
     "useProductsContextSafe",
     "useRecentlyViewedStore",
+    "useRecommendationCriteria",
     "useRelatedProducts",
     "useSalesHistory",
     "useSalesScope",
@@ -12359,6 +12365,7 @@
     "quotes",
     "seller_cart_items",
     "seller_carts",
+    "sicoob_order_items",
     "user_roles"
    ],
    "rpcs": [
@@ -12385,7 +12392,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 203
+   "arquivos_puxados": 205
   },
   {
    "protegida": true,
@@ -13128,6 +13135,7 @@
     "useMemo",
     "useQuery",
     "useRef",
+    "useReportCampaigns",
     "useReportExports",
     "useSicoobReportData",
     "useState",
@@ -13137,12 +13145,15 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useReportCampaigns",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
     "pa_budgets",
     "profiles",
+    "quotes",
+    "sicoob_campaigns",
     "sicoob_orders",
     "user_roles"
    ],
@@ -13161,7 +13172,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -13549,7 +13560,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -13628,7 +13639,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -13768,11 +13779,14 @@
     "order_templates",
     "orders",
     "pa_budget_allocations",
+    "pa_budget_entries",
     "pa_budgets",
     "pa_category_thresholds",
     "postos_atendimento",
     "profiles",
+    "quotes",
     "sicoob_approval_requests",
+    "sicoob_delivery_receipt_events",
     "sicoob_order_artwork_version_changes",
     "sicoob_order_artwork_versions",
     "sicoob_order_comments",
@@ -13785,6 +13799,7 @@
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_order_payments",
+    "sicoob_order_shipments",
     "sicoob_orders",
     "user_roles",
     "workspace_notifications"
@@ -13838,7 +13853,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 158
+   "arquivos_puxados": 160
   },
   {
    "protegida": true,
@@ -13915,7 +13930,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,

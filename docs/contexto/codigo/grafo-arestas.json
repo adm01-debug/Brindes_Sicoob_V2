@@ -5645,8 +5645,9 @@
    "src/hooks/orders/extensions/index.ts"
   ],
   "src/components/orders/OrderHistoryTimeline.tsx": [
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/hooks/useSicoobOrderHistory.ts"
+   "src/services/sicoob/orderDossierService.ts"
   ],
   "src/components/orders/OrderIncidentsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -6430,6 +6431,10 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAIRecommendations.ts",
+   "src/hooks/useProducts.ts",
+   "src/hooks/useRecommendationCriteria.ts",
+   "src/hooks/useSimilarProducts.ts",
+   "src/lib/recommendation-criteria.ts",
    "src/lib/utils.ts"
   ],
   "src/components/products/StatsPopover.tsx": [
@@ -7084,6 +7089,7 @@
   "src/components/quotes/ReorderCatalogValidityBanner.tsx": [
    "src/components/ui/button.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/format.ts",
    "src/services/sicoob/orderService.ts"
   ],
   "src/components/quotes/SalesCoachCard.tsx": [
@@ -7658,6 +7664,13 @@
    "src/components/ui/skeleton.tsx",
    "src/contexts/AuthContext.tsx",
    "src/services/sicoob/pendenciasService.ts"
+  ],
+  "src/components/sicoob/ReportFilters.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/lib/format.ts",
+   "src/lib/sicoob/ordersReport.ts",
+   "src/services/sicoob/campaignService.ts"
   ],
   "src/components/sicoob/SettlementAuditCard.tsx": [
    "src/components/ui/alert.tsx",
@@ -9650,6 +9663,11 @@
    "src/contexts/AuthContext.tsx",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useRecommendationCriteria.ts": [
+   "src/contexts/AuthContext.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/recommendation-criteria.ts"
+  ],
   "src/hooks/useReplenishments.ts": [
    "src/lib/external-db/bridge.ts",
    "src/lib/external-db/product-record-images.ts"
@@ -10312,6 +10330,11 @@
   ],
   "src/lib/sicoob/orderDistribution.ts": [
    "src/types/sicoob/orders.ts"
+  ],
+  "src/lib/sicoob/ordersReport.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/utils/sicoob/orderFinancials.ts"
   ],
   "src/lib/sicoob/paBudgetState.ts": [
    "src/lib/sicoob/orderBudgetProjection.ts",
@@ -11738,6 +11761,7 @@
    "src/hooks/admin/useAuditLog.ts",
    "src/lib/external-db/bridge.ts",
    "src/lib/external-db/index.ts",
+   "src/lib/external-db/product-types.ts",
    "src/lib/lazyWithRetry.ts",
    "src/utils/productPdfExport.ts"
   ],
@@ -12873,6 +12897,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/sicoob/reports/SicoobReportsPage.tsx": [
+   "src/components/sicoob/ReportFilters.tsx",
    "src/components/sicoob/orders/OrderStatusBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -12883,9 +12908,9 @@
    "src/components/ui/tabs.tsx",
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts",
    "src/lib/format.ts",
    "src/lib/sicoob/operationalMetrics.ts",
+   "src/lib/sicoob/ordersReport.ts",
    "src/lib/utils.ts",
    "src/types/sicoob/orders.ts",
    "src/utils/sicoob/orderFinancials.ts"
@@ -13223,9 +13248,18 @@
   "src/services/sicoob/orderDistributionService.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/services/sicoob/orderDossierService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/access/role-policy.ts",
+   "src/lib/auth/auth-utils.ts",
+   "src/lib/sicoob/order-permissions.ts",
+   "src/services/authService.ts",
+   "src/types/sicoob/orders.ts"
+  ],
   "src/services/sicoob/orderService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/edge-function-error.ts",
    "src/lib/sicoob/sla-cycle.ts",
    "src/services/sicoob/reorderIdempotency.ts",
    "src/types/sicoob/orders.ts"
@@ -13353,6 +13387,8 @@
   ],
   "src/utils/sicoob/orderDossierExport.ts": [
    "src/hooks/useSicoobOrderHistory.ts",
+   "src/services/sicoob/orderDossierService.ts",
+   "src/services/sicoob/orderService.ts",
    "src/types/sicoob/orders.ts"
   ],
   "src/utils/sicoob/orderFinancials.ts": [

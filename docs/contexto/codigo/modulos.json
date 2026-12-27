@@ -171,7 +171,7 @@
    "modulo": "components/admin",
    "arquivos": 326,
    "testes": 1,
-   "linhas": 56979,
+   "linhas": 56986,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -698,7 +698,7 @@
    "modulo": "components/ai",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 1183,
+   "linhas": 1174,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5237,7 +5237,7 @@
    "modulo": "components/orders",
    "arquivos": 33,
    "testes": 0,
-   "linhas": 3737,
+   "linhas": 3808,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5288,7 +5288,6 @@
     "useRealtimeSync",
     "useSalesScope",
     "useSellerScopeFilter",
-    "useSicoobOrderHistory",
     "useSicoobOrdersOptimistic",
     "useSmartAlerts",
     "useUnreadNotificationsCount",
@@ -5333,6 +5332,7 @@
     "orders",
     "organization_members",
     "organizations",
+    "pa_budget_entries",
     "pa_budgets",
     "pa_category_thresholds",
     "postos_atendimento",
@@ -5343,6 +5343,8 @@
     "quotes",
     "role_permissions",
     "scheduled_exports",
+    "sicoob_approval_requests",
+    "sicoob_delivery_receipt_events",
     "sicoob_order_artwork_version_changes",
     "sicoob_order_artwork_versions",
     "sicoob_order_comments",
@@ -5353,6 +5355,7 @@
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_order_payments",
+    "sicoob_order_shipments",
     "sicoob_orders",
     "telemetry_logs",
     "user_roles",
@@ -5787,7 +5790,7 @@
    "modulo": "components/products",
    "arquivos": 78,
    "testes": 2,
-   "linhas": 10170,
+   "linhas": 10181,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5833,6 +5836,7 @@
     "useProductsContext",
     "useProductsContextSafe",
     "useRecentlyViewedStore",
+    "useRecommendationCriteria",
     "useReducedMotion",
     "useRelatedProducts",
     "useSalesHistory",
@@ -5878,6 +5882,7 @@
     "quotes",
     "seller_cart_items",
     "seller_carts",
+    "sicoob_order_items",
     "user_roles"
    ],
    "rpcs": [
@@ -6151,7 +6156,7 @@
    "modulo": "components/quotes",
    "arquivos": 70,
    "testes": 0,
-   "linhas": 9727,
+   "linhas": 9798,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7021,13 +7026,13 @@
   },
   {
    "modulo": "components/sicoob",
-   "arquivos": 35,
+   "arquivos": 36,
    "testes": 0,
-   "linhas": 7032,
+   "linhas": 7147,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 34,
+   "componentes": 35,
    "hooks_locais": [
     "useAIOrderPredictor",
     "useAuth",
@@ -7055,6 +7060,7 @@
     "usePurchasingMetrics",
     "useRegisterIncidentItemOutcome",
     "useRelatedProducts",
+    "useReportCampaigns",
     "useRevokeIncidentItemOutcome",
     "useScrollLockFix",
     "useSicoobBudget",
@@ -7066,7 +7072,9 @@
     "useUserProfile",
     "useUserRoles"
    ],
-   "hooks_definidos": [],
+   "hooks_definidos": [
+    "useReportCampaigns"
+   ],
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
@@ -7098,10 +7106,12 @@
     "pa_budgets",
     "postos_atendimento",
     "profiles",
+    "quotes",
     "sales_goals",
     "sicoob_approval_requests",
     "sicoob_brand_competences",
     "sicoob_budget_audit",
+    "sicoob_campaigns",
     "sicoob_delivery_receipt_events",
     "sicoob_invitation_events",
     "sicoob_order_artwork_version_changes",
@@ -7866,9 +7876,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 230,
+   "arquivos": 231,
    "testes": 0,
-   "linhas": 38807,
+   "linhas": 38867,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8188,6 +8198,7 @@
     "useRamosAtividadeGroups",
     "useRealtimeSync",
     "useRecentProducts",
+    "useRecommendationCriteria",
     "useReducedMotion",
     "useRelatedProducts",
     "useRemoverModelo",
@@ -8591,6 +8602,7 @@
     "useRBAC",
     "useRealtimeSync",
     "useRecentProducts",
+    "useRecommendationCriteria",
     "useReducedMotion",
     "useReplenishmentCount",
     "useReplenishmentStats",
@@ -9003,6 +9015,7 @@
      "seller_discount_limits",
      "sicoob_approval_requests",
      "sicoob_order_history",
+     "sicoob_order_items",
      "system_settings",
      "telemetry_events",
      "test_suites_runs",
@@ -10195,7 +10208,7 @@
    "modulo": "hooks/quote",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1203,
+   "linhas": 1207,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11064,6 +11077,7 @@
     "lib/external-db",
     "lib/personalization",
     "lib/security",
+    "lib/sicoob",
     "pages",
     "pages/admin",
     "pages/kit-builder",
@@ -11088,9 +11102,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 78,
+   "arquivos": 79,
    "testes": 2,
-   "linhas": 10335,
+   "linhas": 10385,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11779,6 +11793,7 @@
     "routes/config",
     "services",
     "services/admin",
+    "services/sicoob",
     "stores",
     "types",
     "utils"
@@ -11856,7 +11871,8 @@
     "components/products",
     "hooks/auth",
     "lib/navigation",
-    "pages/sicoob"
+    "pages/sicoob",
+    "services/sicoob"
    ],
    "depende_de_modulos": [
     "integrations/supabase",
@@ -11963,7 +11979,8 @@
     "lib",
     "pages",
     "pages/admin",
-    "services"
+    "services",
+    "services/sicoob"
    ],
    "depende_de_modulos": [
     "contexts",
@@ -12083,7 +12100,7 @@
    "modulo": "lib/external-db",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 4023,
+   "linhas": 4036,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12638,9 +12655,9 @@
   },
   {
    "modulo": "lib/sicoob",
-   "arquivos": 14,
+   "arquivos": 15,
    "testes": 0,
-   "linhas": 1202,
+   "linhas": 1323,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12648,16 +12665,23 @@
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
-   "tabelas": [],
+   "tabelas": [
+    "sicoob_orders"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "sicoob_orders"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -12670,9 +12694,14 @@
     "services/sicoob"
    ],
    "depende_de_modulos": [
-    "types/sicoob"
+    "integrations/supabase",
+    "types/sicoob",
+    "utils/sicoob"
    ],
-   "pacotes_externos": []
+   "pacotes_externos": [
+    "date-fns",
+    "react-day-picker"
+   ]
   },
   {
    "modulo": "lib/system",
@@ -12827,7 +12856,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21646,
+   "linhas": 21645,
    "itens_menu": [
     "Análise de Tendências",
     "Aprovações Singular",
@@ -13318,6 +13347,7 @@
     "useRealtimeSync",
     "useRecentProducts",
     "useRecentlyViewedStore",
+    "useRecommendationCriteria",
     "useReducedMotion",
     "useRefetchOnRevision",
     "useRelatedProducts",
@@ -13870,7 +13900,7 @@
    "modulo": "pages/admin",
    "arquivos": 83,
    "testes": 4,
-   "linhas": 20898,
+   "linhas": 20899,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -15891,7 +15921,7 @@
    "modulo": "pages/sicoob",
    "arquivos": 27,
    "testes": 0,
-   "linhas": 9424,
+   "linhas": 9442,
    "itens_menu": [
     "Acompanhamento",
     "Agregados e recebimentos",
@@ -15983,6 +16013,7 @@
     "useProductsLightweight",
     "useRegisterIncidentItemOutcome",
     "useRelatedProducts",
+    "useReportCampaigns",
     "useRevokeIncidentItemOutcome",
     "useScrollLockFix",
     "useSellerCartContext",
@@ -16727,6 +16758,7 @@
     "useRecentIncidents",
     "useRecentProducts",
     "useRecentlyViewedStore",
+    "useRecommendationCriteria",
     "useReducedMotion",
     "useRefetchOnRevision",
     "useRegisterIncidentItemOutcome",
@@ -16737,6 +16769,7 @@
     "useReplenishmentStats",
     "useReplenishmentsSelectionMode",
     "useReplenishmentsWithDetails",
+    "useReportCampaigns",
     "useResolveProductsSelectComparison",
     "useRetestCooldownSetting",
     "useRevenueTrend",
@@ -17495,6 +17528,7 @@
     "hooks/quotes",
     "pages",
     "pages/quote-view",
+    "services/sicoob",
     "utils"
    ],
    "depende_de_modulos": [
@@ -17687,7 +17721,7 @@
    "modulo": "services/quotes",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 47,
+   "linhas": 49,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -17720,16 +17754,24 @@
   },
   {
    "modulo": "services/sicoob",
-   "arquivos": 24,
+   "arquivos": 25,
    "testes": 0,
-   "linhas": 3269,
+   "linhas": 3678,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useUserProfile",
+    "useUserRoles"
+   ],
    "hooks_definidos": [],
    "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt",
     "sicoob-document-ingest",
     "sicoob-reorder"
    ],
@@ -17739,6 +17781,7 @@
     "cost_centers",
     "limit_increase_requests",
     "pa_budget_allocations",
+    "pa_budget_entries",
     "pa_budgets",
     "postos_atendimento",
     "profiles",
@@ -17750,14 +17793,18 @@
     "sicoob_brand_competences",
     "sicoob_budget_audit",
     "sicoob_campaigns",
+    "sicoob_delivery_receipt_events",
     "sicoob_invitation_events",
+    "sicoob_order_artwork_versions",
     "sicoob_order_comments",
     "sicoob_order_history",
     "sicoob_order_incident_events",
     "sicoob_order_incidents",
+    "sicoob_order_invoices",
     "sicoob_order_item_destinations",
     "sicoob_order_item_logs",
     "sicoob_order_items",
+    "sicoob_order_payments",
     "sicoob_order_settlement_audit",
     "sicoob_order_shipments",
     "sicoob_orders",
@@ -17772,6 +17819,7 @@
     "decide_limit_increase_request",
     "distribute_sicoob_order_items",
     "escalate_sicoob_order_above_board_ceiling",
+    "get_sicoob_access_state",
     "get_sicoob_order_items_distribution_balance",
     "grant_sicoob_brand_competence",
     "list_sicoob_approval_delegate_candidates",
@@ -17796,13 +17844,20 @@
     "sicoob-orders-realtime:${crypto.randomUUID()}"
    ],
    "env": [
+    "DEV",
+    "MODE",
+    "PROD",
+    "VITE_LOVABLE_PREVIEW",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "gestor_pa",
     "gestor_singular",
+    "manager",
     "supervisor",
     "vendedor"
    ],
@@ -17817,6 +17872,7 @@
      "cost_centers",
      "limit_increase_requests",
      "pa_budget_allocations",
+     "pa_budget_entries",
      "pa_budgets",
      "postos_atendimento",
      "profiles",
@@ -17828,14 +17884,18 @@
      "sicoob_brand_competences",
      "sicoob_budget_audit",
      "sicoob_campaigns",
+     "sicoob_delivery_receipt_events",
      "sicoob_invitation_events",
+     "sicoob_order_artwork_versions",
      "sicoob_order_comments",
      "sicoob_order_history",
      "sicoob_order_incident_events",
      "sicoob_order_incidents",
+     "sicoob_order_invoices",
      "sicoob_order_item_destinations",
      "sicoob_order_item_logs",
      "sicoob_order_items",
+     "sicoob_order_payments",
      "sicoob_order_settlement_audit",
      "sicoob_order_shipments",
      "sicoob_orders",
@@ -17881,12 +17941,17 @@
     "hooks/sicoob",
     "pages/admin",
     "pages/sicoob",
-    "services"
+    "services",
+    "utils/sicoob"
    ],
    "depende_de_modulos": [
     "integrations/supabase",
+    "lib",
+    "lib/access",
+    "lib/auth",
     "lib/orders",
     "lib/sicoob",
+    "services",
     "types/sicoob"
    ],
    "pacotes_externos": []
@@ -18408,26 +18473,65 @@
    "modulo": "utils/sicoob",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 154,
+   "linhas": 227,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [
-    "sicoob_order_history"
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useUserProfile",
+    "useUserRoles"
    ],
-   "rpcs": [],
+   "hooks_definidos": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt",
+    "sicoob-reorder"
+   ],
+   "tabelas": [
+    "pa_budget_entries",
+    "profiles",
+    "quotes",
+    "sicoob_approval_requests",
+    "sicoob_delivery_receipt_events",
+    "sicoob_order_artwork_versions",
+    "sicoob_order_comments",
+    "sicoob_order_history",
+    "sicoob_order_invoices",
+    "sicoob_order_item_logs",
+    "sicoob_order_items",
+    "sicoob_order_payments",
+    "sicoob_order_shipments",
+    "sicoob_orders",
+    "user_roles"
+   ],
+   "rpcs": [
+    "confirm_sicoob_order",
+    "escalate_sicoob_order_above_board_ceiling",
+    "get_sicoob_access_state",
+    "prepare_sicoob_order_confirmation",
+    "request_sicoob_order_approval",
+    "transition_sicoob_order_status"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "DEV",
+    "MODE",
+    "PROD",
+    "VITE_LOVABLE_PREVIEW",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin",
+    "manager"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -18435,15 +18539,18 @@
    },
    "importado_por_outros_modulos": [
     "components/sicoob",
+    "lib/sicoob",
     "pages/sicoob"
    ],
    "depende_de_modulos": [
     "hooks",
+    "services/sicoob",
     "types/sicoob"
    ],
    "pacotes_externos": [
     "jspdf",
-    "jspdf-autotable"
+    "jspdf-autotable",
+    "sonner"
    ]
   }
  ]

@@ -6,22 +6,22 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1019)",
+   "src/components (1020)",
    "src/pages (180)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (324)",
-   "src/components (64)",
+   "src/hooks (325)",
+   "src/components (65)",
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (201)",
-   "src/services (42)",
+   "src/lib (203)",
+   "src/services (43)",
    "src/utils (33)"
   ],
   "testes": [
-   "tests/ (1057)",
+   "tests/ (1066)",
    "e2e/ (160)",
    "outro (76)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1212)"
+  ".tsx (1213)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)",
    "Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)",
    "fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)",
    "chore: lote de 2 entregas (#1264, #1266) (#1269)",
-   "ci: verificações de tela só quando a PR muda a interface (#1268)",
-   "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)"
+   "ci: verificações de tela só quando a PR muda a interface (#1268)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

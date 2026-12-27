@@ -23788,7 +23788,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_pa_budget_entries_competencia",
@@ -27863,7 +27863,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 43,
+   "usada_no_front": 44,
    "usada_em_edges": [
     "crm-db-bridge",
     "dispatch-notification-queue",
@@ -30618,7 +30618,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 10,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "_shared",
     "quote-price-attestation",
@@ -31665,7 +31665,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 21,
+   "usada_no_front": 22,
    "usada_em_edges": [
     "_shared",
     "crm-db-bridge",
@@ -35287,7 +35287,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "sicoob-approval-notifications",
     "sicoob-seed-qa"
@@ -36072,7 +36072,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "tr_protect_delivery_receipts"
@@ -36992,7 +36992,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "tr_protect_sicoob_order_artwork_version"
@@ -37270,7 +37270,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -37649,7 +37649,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "_shared"
    ],
@@ -38174,7 +38174,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "sicoob-document-ingest",
     "sicoob-reorder"
@@ -38380,7 +38380,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "tr_protect_sicoob_order_payment"
@@ -38544,7 +38544,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -38941,7 +38941,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 11,
+   "usada_no_front": 12,
    "usada_em_edges": [
     "_shared",
     "monthly-health-report",

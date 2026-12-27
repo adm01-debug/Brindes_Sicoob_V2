@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfde3057e7` · branch `main` · 2026-12-27 14:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42d58aff7b` · branch `main` · 2026-12-27 15:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1440,7 +1440,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bom` | compara, escreve | `src/components/admin/telemetry/SecurityLevelsCard.tsx`<br>`src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`src/hooks/infrastructure/useServiceLevels.ts` |
 | `status` | `cancelada` | compara | `src/pages/sicoob/admin/CampaignsPage.tsx` |
 | `status` | `cancelado` | compara, escreve, filtra | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderTrackingTimeline.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts`<br>… +1 |
-| `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>… +5 |
+| `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>… +6 |
 | `status` | `clean` | compara | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
 | `status` | `client-only` | escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `complete` | compara | `src/components/mockup/GeneratingOverlay.tsx` |
@@ -1515,7 +1515,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `passed` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx` |
 | `status` | `paused` | compara | `src/pages/admin/AdminCampanhasPage.tsx` |
 | `status` | `pendente` | compara | `src/pages/admin/AuditEvidenceDashboard.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>… +40 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>… +41 |
 | `status` | `pending_approval` | compara | `src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuoteViewPage.tsx` |
 | `status` | `pending_seller` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
@@ -1712,6 +1712,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | INCIDENT_STATUSES | "aberta", "em_analise", "aguardando_cooperado", "resolvida", "recusada", "reaberta", | `src/services/sicoob/incidentService.ts` |
 | INCIDENT_SOLUTIONS | "reposicao", "coleta", "credito", "reembolso", "sem_acao" | `src/services/sicoob/incidentService.ts` |
 | SicoobLogisticsStatus | pending \| in_transit \| delivered | `src/services/sicoob/logisticsReportService.ts` |
+| DossierSource | history \| approvals \| artworks \| budget \| invoices \| payments \| shipment \| receipts \| quote \| items | `src/services/sicoob/orderDossierService.ts` |
 | SICOOB_UI_ROLE_CHOICES | { role: "gestor_singular", label: "Gestor Singular" }, { role: "gestor_pa", label: "Gestor PA" }, { role: "vendedor", label: "Vendedor" }, { role: "supervisor", label: "Supervisor" }, | `src/services/sicoob/userService.ts` |
 | SocialPlatform | instagram \| linkedin \| facebook \| twitter \| youtube \| tiktok \| whatsapp \| telegram \| outro | `src/types/crm.ts` |
 | AreaShape | rectangle \| circle \| oval \| triangle \| custom | `src/types/gravacao.ts` |
@@ -2194,6 +2195,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `visual-search-input` | accept=image/*, disabled=controller.isLoading | `src/components/search/VisualSearchButton.tsx` |
 | `teto-cooperativa` | type=number, min=0, step=0.01 | `src/components/sicoob/CooperativaCeilingCard.tsx` |
 | `issuedAt` | type=date | `src/components/sicoob/orders/OrderInvoicesTab.tsx` |
+| `estimated-delivery` | type=date, min=FORECAST_MIN, max=FORECAST_MAX | `src/components/sicoob/orders/OrderLogisticsTab.tsx` |
 | `payment-installment` | type=number, min=1, step=1, readOnly, readonly=true | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `payment-due-date` | type=date | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `login-email` | type=email | `src/pages/Auth.tsx` |
@@ -3208,6 +3210,14 @@ _nenhum item encontrado_
   ```
   return expired ? <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /> : <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />;
   ```
+- **usePriceChangedItems(quoteId: string, record: ReorderCatalogState)** — `src/components/quotes/ReorderCatalogValidityBanner.tsx`
+  ```
+  const [result, setResult] = useState<{ items: PriceChangedItem[] | null; failed: boolean }>( { items: null, failed: false }, ); const [attempt, setAttempt] = useState(0); useEffect(() => { let active = true; setResult({ items: null, failed: false }); const fetchItems = async () => { // rls-allow: itens de um orçamento específico; RLS valida o acesso pelo orçamento const { data, error } = await supabase.from('quote_items') .select('id,product_name,color_name,size_code,quantity,unit_price,historic …
+  ```
+- **PriceChangedItems({ quoteId, record, readOnly }: { quoteId: string; record: ReorderCatalogState; readOnly: boolean; })** — `src/components/quotes/ReorderCatalogValidityBanner.tsx`
+  ```
+  const { items, failed, retry } = usePriceChangedItems(quoteId, record); if (failed) { return <p role="alert" className="text-xs">Não foi possível carregar os itens que mudaram de preço.{' '} <button type="button" className="font-semibold underline" onClick={retry}>Tentar novamente</button></p>; } if (!items) return <p role="status" className="text-xs opacity-90">Carregando itens que mudaram de preço...</p>; if (items.length === 0) { // Lista vazia sem erro: o RLS de quote_items esconde os itens …
+  ```
 - **revalidateCatalog(args: { quoteId: string; load: ()** — `src/components/quotes/ReorderCatalogValidityBanner.tsx`
   ```
   Promise<void>; onRevalidated?: () => void | Promise<void>;
@@ -3879,6 +3889,10 @@ _nenhum item encontrado_
 - **canBulkMarkQuotesPending(quotes: Array<{ status: string | null | undefined; is_latest_version?: boolean }>,)** — `src/lib/quote-status-config.ts`
   ```
   return quotes.length > 0 && quotes.every( (quote) => quote.status === "draft" && quote.is_latest_version !== false, );
+  ```
+- **inPriceBand(price?: number | null, reference?: number | null)** — `src/lib/recommendation-criteria.ts`
+  ```
+  if (!price || !reference) return false; // Folga de meio centavo para o limite exato não cair por arredondamento binário. return Math.abs(price - reference) <= reference * PRICE_BAND + 0.005;
   ```
 - **shouldLoadSentry()** — `src/lib/sentry.ts`
   ```
@@ -5340,6 +5354,7 @@ _nenhum item encontrado_
 | `MAX_MARKUP` | `50` | `src/components/quote/NegotiationMarkupCard.tsx` |
 | `CONFLICT_MESSAGE_FRAGMENT` | `'alterado em outra aba'` | `src/components/quotes/QuoteAutoSave.tsx` |
 | `SEM_CAMPANHA` | `'sem-campanha'` | `src/components/quotes/QuoteCampaignField.tsx` |
+| `NOT_INFORMED` | `'não informado'` | `src/components/quotes/ReorderCatalogValidityBanner.tsx` |
 | `COMPANY_PAGE_SIZE` | `100` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `COMPANY_MAX_PAGES` | `5` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `MAX_ENTRIES` | `50` | `src/components/search/searchCache.ts` |
@@ -5355,6 +5370,8 @@ _nenhum item encontrado_
 | `VAZIO` | `'Nenhum detalhe de entrega informado.'` | `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx` |
 | `EVIDENCE_FOLDER` | `'order-incidents'` | `src/components/sicoob/orders/OrderIncidentDialog.tsx` |
 | `MAX_EVIDENCES` | `5` | `src/components/sicoob/orders/OrderIncidentDialog.tsx` |
+| `FORECAST_MIN` | `"2000-01-01"` | `src/components/sicoob/orders/OrderLogisticsTab.tsx` |
+| `FORECAST_MAX` | `"9999-12-31"` | `src/components/sicoob/orders/OrderLogisticsTab.tsx` |
 | `BUCKET_DOCUMENTOS` | `'sicoob-order-documents'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `SEM_INFORMACAO` | `'—'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `LISTA_VAZIA` | `'Nenhuma baixa registrada.'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
@@ -5469,10 +5486,7 @@ _nenhum item encontrado_
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
 | `STEP_UP_VERIFY_FUNCTION` | `"step-up-verify"` | `src/hooks/useStepUpAuth.ts` |
-| `UNPOPULATED_VIEW_MESSAGE` | `'not been populated'` | `src/hooks/useStockHistory.ts` |
-| `MAX_STACK` | `10` | `src/hooks/useUndoStack.ts` |
-| `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
-| … +396 linhas — lista completa em `context.json` | | |
+| … +404 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5669,6 +5683,7 @@ _nenhum item encontrado_
 | `return (end - start) / (1000 * 60 * 60 * 24);` | `src/hooks/useQuoteFunnel.ts` |
 | `gcTime: 10 * 60 * 1000,` | `src/hooks/useRBAC.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useRBAC.tsx` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useRecommendationCriteria.ts` |
 | `return Math.max(0, Math.floor((Date.now() - updated) / (1000 * 60 * 60 * 24)));` | `src/hooks/useReplenishments.ts` |
 | `staleTime: 2 * 60 * 1000,` | `src/hooks/useReplenishments.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useReplenishments.ts` |
@@ -5777,8 +5792,7 @@ _nenhum item encontrado_
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
-| `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| … +157 linhas — lista completa em `context.json` | |
+| … +158 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6234,7 +6248,7 @@ _nenhum item encontrado_
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| … +1211 linhas — lista completa em `context.json` | |
+| … +1216 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6355,7 +6369,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9614 testes em 1120 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9683 testes em 1129 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6403,6 +6417,7 @@ _nenhum item encontrado_
 | `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 26 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/hooks/useReplenishments.test.ts` | 26 | Replenishment utility functions · isReplenishment · returns true when updated_at is 1+ day after created_at · returns false when updated_at equals created_at (new product) … |
 | `tests/hooks/voice/retry.test.ts` | 25 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry on non-retryable error … |
+| `tests/lib/product-types.test.ts` | 25 | getProductImageUrl · should prefer primary_image_url · should fallback to image_url · should fallback to first image in images array … |
 | `tests/edge-functions/quote-price-attestation.test.ts` | 24 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo … |
 | `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
 | `tests/lib/crm-db-fixed.test.ts` | 24 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
@@ -6422,7 +6437,6 @@ _nenhum item encontrado_
 | `tests/functions/portal-access-policy.test.ts` | 22 | papéis de leitura e escrita do CRM · não dá leitura genérica a vendedor nem a agente · restringe escrita a dev e admin · nega tudo para quem não tem papel … |
 | `tests/hooks/useSearch.test.ts` | 22 | useSearch · Histórico · isola o histórico por escopo de usuário e cooperativa · adiciona termo ao histórico … |
 | `tests/hooks/useSimulatorWizard.test.ts` | 22 | WIZARD_STEPS · has exactly 4 steps in correct order · getStepIndex · returns correct indices … |
-| `tests/lib/product-types.test.ts` | 22 | getProductImageUrl · should prefer primary_image_url · should fallback to image_url · should fallback to first image in images array … |
 | `tests/rls/telemetry-logs-connections-access.test.ts` | 22 | Helpers semânticos — alinhamento com gates primitivos · can_view_audit_logs(${r}) === is_dev(${r}) · can_view_telemetry(${r}) === is_supervisor_or_above(${r}) · can_view_connections(${r}) === is_supervisor_or_above(${r}) … |
 | `tests/utils/price-freshness.extreme-thresholds.test.ts` | 22 | getPriceFreshness — thresholds inválidos voltam ao default 60d · threshold $label → default 60d e classifica corretamente · getPriceFreshness — threshold = 1 dia (cotação volátil) · hoje (0d) ainda é fresh — vendedor não é alarmado no mesmo dia … |
 | `tests/components/GlobalExitGuard.test.tsx` | 21 | aviso global de saída · segura a navegação quando a tela declarou trabalho pendente · não descarta quando a navegação mantém a tela montada (só muda a query) · tela limpa sai sem ser interrogada … |
@@ -6467,6 +6481,7 @@ _nenhum item encontrado_
 | `tests/components/products/ColumnSelector.test.tsx` | 17 | ColumnSelector · shows all 5 options on a 1600px screen · hides options whose minWidth exceeds screen width · shows only 3-col option on a 400px screen (mobile) … |
 | `tests/edge-functions/hub-notificacoes-edge.test.ts` | 17 | catálogo de canais · linha ausente = ativo; só is_active=false desliga; NULL conta como ativo · lê só name e is_active (config nunca sai do banco) e usa cache de 60 s · catálogo fora do ar não cala ninguém: canal segue ativo e o erro é logado … |
 | `tests/edge-functions/rate-limit-check-contrato.test.ts` | 17 | rate-limit-check (contrato puro) · mantém os limites originais por endpoint · monta os argumentos da RPC com chave própria e bloqueio de uma janela · permitido: remaining vem da RPC e resetAt é agora + janela … |
+| `tests/hooks/useAIRecommendations.test.ts` | 17 | useAIRecommendations · returns recommendations on success · asks the AI again when company, budget or preferences change · exposes isFallback when the backend returned the deterministic selection … |
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
 | `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
@@ -6478,13 +6493,13 @@ _nenhum item encontrado_
 | `tests/components/admin/SecretField.test.tsx` | 16 | SecretField — banner de sufixo inválido (<4 chars) · constante MIN_SUFFIX_LENGTH é 4 (premissa do banner) · não exibe banner quando o input está vazio · exibe banner para %i char(s) com a contagem correta (%s) … |
 | `tests/edge-functions/injecao-prompt-cerca-e-template.test.ts` | 16 | o mecanismo: cadeia de .replace reexpande e interpreta $ · a cadeia deixa o nome de produto virar MARCADOR do template · uma passada não: o marcador injetado continua texto · a cadeia interpreta $ … |
 | `tests/edge-functions/injecao-prompt-escape-de-linha.test.ts` | 16 | o mecanismo: por que a função de bloco não serve para prompt de linha · escapePromptDataBlock DEIXA o dado externo forjar linhas · escapePromptField NÃO deixa: o valor continua uma linha só · as duas escapam os delimitadores de cerca, que é o outro vetor … |
-| `tests/hooks/useAIRecommendations.test.ts` | 16 | useAIRecommendations · returns recommendations on success · exposes isFallback when the backend returned the deterministic selection · keeps isFallback false when the provider answered normally … |
 | `tests/hooks/useProducts.test.ts` | 16 | findKnownHex · finds exact match · is case insensitive · handles accents (NFD normalization) … |
 | `tests/lib/rbac-permissions.test.ts` | 16 | normalizeAssignedRoles · mapeia admin e manager para supervisor · preserva papéis que já pertencem à hierarquia · descarta papéis desconhecidos … |
 | `tests/lib/validate.test.ts` | 16 | safeParseBody · parses valid JSON · returns null for empty body · returns null for invalid JSON … |
 | `tests/migrations/db12-rotacao-chave-evidencia.test.ts` | 16 | DB-12 — histórico de rotação · cria a tabela com FK para as chaves e origem auditável · nega tudo para anon/authenticated e concede SELECT só a service_role · DB-12 — rotação … |
 | `tests/unit/fuzzing.test.ts` | 16 | Fuzz Testing — productFormSchema · Campos de texto · rejeita string gigante no nome · preserva unicode e emojis no nome … |
 | `tests/components/PriceFreshnessBadge.labels-parity.test.tsx` | 15 | PriceFreshnessBadge — paridade de rótulos com getPriceFreshness · rótulo principal sem threshold explícito (catálogo padrão) · usa  · usa singular  … |
+| `tests/components/orders/OrderDossier.test.tsx` | 15 | loadOrderDossier · une as fontes em ordem decrescente, com ator conhecido ou identificado pelo ID · usa o número gravado no pedido quando a RLS esconde a proposta · não consulta pagamentos nem notas para quem não vê essas abas … |
 | `tests/components/pages/PageUtilities.test.ts` | 15 | Page Utilities - SellerCartsPage · calculates cart total correctly · handles empty cart · returns correct status colors … |
 | `tests/deploy/contrato-publicacao.test.ts` | 15 | parseFunctionConfig · lê verify_jwt do bloco certo, sem vazar para o seguinte · bloco sem verify_jwt herda o padrão true da CLI · nome com hífen não vira expressão regular … |
 | `tests/edge-functions/log-login-attempt-contrato.test.ts` | 15 | resolveAttemptSuccess · recusa sucesso alegado sem sessão em vez de gravar como falha · recusa sucesso de sessão de outro e-mail · aceita sucesso provado pela sessão do mesmo e-mail, ignorando caixa e espaços … |
@@ -6521,6 +6536,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx` | 13 | Quick View / hosts compactos — alwaysShow=false respeita aging\|stale · variant=%s sem alwaysShow · fresh: NÃO renderiza badge · unknown: NÃO renderiza badge … |
 | `tests/components/compare-custo-total-quantidade-normalizada.test.ts` | 13 | quantidadeNormalizada · usa o maior minimo, que e a menor quantidade que todos atendem · ignora minimo ausente, zero ou invalido em vez de zerar a conta · cai em 1 quando nenhum produto tem minimo utilizavel … |
 | `tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx` | 13 | bestsellerVigente — a marcacao so vale enquanto a curadoria mantem · nao marca quando o catalogo nao marcou · marca sem data de validade · deixa de marcar depois da validade … |
+| `tests/components/quotes/AIRecommendationsPanel.test.tsx` | 13 | AIRecommendationsPanel · exibe perfil, total de produtos e estado inicial · habilita a ação com cliente inicial e catálogo disponível · envia o perfil editado e os produtos ao hook … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
 | `tests/components/sicoob/OrderInvoicesTab.amount.test.ts` | 13 | parseAmountBR · lê milhar sem decimais como milhar · lê o separador decimal correto · lê milhar no formato US com centavos … |
 | `tests/hooks/useConnectionTester.test.tsx` | 13 | webhook_outbound · useConnectionTester · Timeout: preserva error_kind, timeout_ms, latency e dispara toast  · Network error: kind preservado e toast  … |
@@ -6548,7 +6564,7 @@ _nenhum item encontrado_
 | `tests/components/admin/MaskedSuffixBadge.test.tsx` | 12 | MaskedSuffixBadge — UI por tamanho de sufixo · 0 chars (missing) sem length → mostra  · 0 chars + length=12 → mostra placeholder derivado  · 0 chars + length=5 →  … |
 | `tests/components/admin/pluralization.test.tsx` | 12 | diagnoseMaskedSuffix — pluralização (1 caractere vs N caracteres) · 1 char → singular ( · 2 chars → plural ( · 3 chars → plural ( … |
 | `tests/components/admin/connections/SellerCrmMapPanel.test.tsx` | 12 | parseSellerCrmInput · normaliza e-mail em minúsculas, sem cor · normaliza a cor hexadecimal em maiúsculas · recusa e-mail inválido e cor fora do formato hexadecimal … |
-| `tests/components/quotes/AIRecommendationsPanel.test.tsx` | 12 | AIRecommendationsPanel · exibe perfil, total de produtos e estado inicial · habilita a ação com cliente inicial e catálogo disponível · envia o perfil editado e os produtos ao hook … |
+| `tests/components/quotes/ReorderCatalogValidityBanner.test.tsx` | 12 | ReorderCatalogValidityBanner · lista preço antigo, novo, quantidade, mínimo e estoque de cada item alterado · distingue variantes do mesmo produto por cor e tamanho · avisa que reconsultar substitui o que foi salvo quando há contagem sem detalhe … |
 | `tests/components/sicoob/ApprovalPolicyTab.test.tsx` | 12 | ApprovalPolicyTab · mostra o padrão do sistema quando nenhuma versão foi publicada · mostra a versão vigente e as regras em vigor da Singular · publica nova versão com as regras escolhidas … |
 | `tests/components/sicoob/CooperativaCeilingCard.test.tsx` | 12 | teto da cooperativa · mostra teto, distribuído e disponível da competência · avisa quando as verbas dos PAs passam do teto · sem teto definido, deixa o gestor definir o valor … |
 | `tests/components/simulator/UpsellPlusPlus.test.ts` | 12 | UpsellPlusPlus generateSuggestions · suggests adding position when unused locations exist · does NOT suggest position when no engravings exist · suggests technique upgrade when premium option available … |
@@ -6611,6 +6627,7 @@ _nenhum item encontrado_
 | `tests/components/admin/connections/ZoneSection.test.tsx` | 10 | ZoneSection — colapso · renderiza conteúdo visível quando expandido (default) · oculta conteúdo via atributo hidden quando collapsed=true · não renderiza botão de toggle se onToggleCollapse não for fornecido … |
 | `tests/components/bi/BIDataSourceBadge.test.tsx` | 10 | biDataSourceKind · simulado tem precedência sobre falha e sobre histórico vazio · falha de consulta não é  · dado real só quando a consulta deu certo e há histórico … |
 | `tests/components/replenishments/ReplenishmentCards.test.tsx` | 10 | ReplenishmentGridCard — label changes (PR) · renders  · does NOT render the old  · renders the ProductSparkline for the product … |
+| `tests/components/sicoob/OrderOperationalTabs.test.tsx` | 10 | controles operacionais de pedidos · não oferece anexar NF para quem não gerencia o pedido · bloqueia rastreio e comprovante mesmo se um evento for disparado fora da interface · mostra a previsão salva sem voltar um dia e envia a data trocada … |
 | `tests/contexts/AuthContext.test.tsx` | 10 | AuthContext · throws error when useAuth is used outside AuthProvider · starts with isLoading=true then sets false when no session · sets up auth listener and calls getSession … |
 | `tests/edge-functions/connections-hub-audit.test.ts` | 10 | isCronEvidenceHealthy · aprova job ativo, bem-sucedido e dentro da janela · reprova job inativo · reprova ?ltima execu??o com falha … |
 | `tests/edge-functions/sicoob-reorder-catalog.test.ts` | 10 | catálogo vigente da recompra Sicoob · soma linhas da mesma variante antes de validar o estoque · usa o preço vigente da variante e preserva cada item de origem · usa o maior mínimo vigente informado pelo catálogo … |
@@ -6656,10 +6673,7 @@ _nenhum item encontrado_
 | `tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx` | 9 | QaBlockMonitorCard · mostra skeleton enquanto carrega · falha de leitura aparece como alerta e permite tentar de novo · sem histórico mostra o estado vazio … |
 | `tests/components/admin/telemetry/UsageEventsPanel.test.tsx` | 9 | UsageEventsPanel · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi registrado quando a consulta volta vazia · avisa quando carrega … |
 | `tests/components/cart/cart-company-picker-dialog.error.test.tsx` | 9 | CartCompanyPickerDialog — erro no diretório · mostra erro + Tentar novamente quando o fetch falha, e recupera no retry · não inventa vazio no erro (a mensagem de vazio é exclusiva do sucesso) · picker inline: erro mostra Tentar novamente em vez de vazio … |
-| `tests/components/command/GlobalCommandBar.test.tsx` | 9 | GlobalCommandBar · exports GlobalCommandBar component · exports useCommandBar hook · abre a barra global com Ctrl+K … |
-| `tests/components/products/ProductSparkline.labels.test.tsx` | 9 | ProductSparkline — origem dos dados · renders the sparkline SVG when real data is available · does NOT show old  · identifica as saídas de estoque na grade de métricas … |
-| `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
-| … +820 linhas — lista completa em `context.json` | | |
+| … +829 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6935,6 +6949,7 @@ _nenhum item encontrado_
 | * EDG-05/PLC-47: o catálogo mestre é somente leitura; os botões de salvar ficam bloqueados. */ | `src/components/admin/products/ProductFormFullscreen.tsx` |
 | Expirações dos flags (null = sem limite) | `src/components/admin/products/ProductFormSchema.ts` |
 | * useProductsManager — Business logic hook for ProductsManager. | `src/components/admin/products/useProductsManager.ts` |
+| * Ficha somente leitura não restaura nem grava rascunho: valem os dados do catálogo. */ | `src/components/admin/products/hooks/useProductFormDraft.ts` |
 | // O catálogo externo é somente leitura e não tem tabela de mídia de componente; | `src/components/admin/products/kit-components/api.ts` |
 | 1024 * 1024) return 'Máximo 2MB'; | `src/components/admin/products/new-supplier/useNewSupplierForm.ts` |
 | * useEngravingWizard — Business logic for the engraving wizard | `src/components/admin/products/sections/engraving/useEngravingWizard.ts` |
@@ -7172,5 +7187,4 @@ _nenhum item encontrado_
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
 | - Escrita: somente admin (RLS). | `src/hooks/useProductFreshnessOverride.ts` |
-| - Fuse index é recriado apenas quando os produtos mudam (referência estável) | `src/hooks/useProductFuzzySearch.ts` |
-| … +685 linhas — lista completa em `context.json` | |
+| … +689 linhas — lista completa em `context.json` | |

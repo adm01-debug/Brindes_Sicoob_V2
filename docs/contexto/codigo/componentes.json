@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1212,
+ "total": 1213,
  "orfaos": 7,
  "nomes_duplicados": {
   "BulkAction": [
@@ -4422,7 +4422,7 @@
     "AIRecommendationsPanelProps"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 308,
    "dominio": "components/ai",
    "hooks_locais": [
     "useAIRecommendations"
@@ -10558,11 +10558,9 @@
     "OrderHistoryTimeline"
    ],
    "export_default": null,
-   "linhas": 56,
+   "linhas": 127,
    "dominio": "components/orders",
-   "hooks_locais": [
-    "useSicoobOrderHistory"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12287,10 +12285,13 @@
     "SmartRecommendationsProps"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 232,
    "dominio": "components/products",
    "hooks_locais": [
-    "useAIRecommendations"
+    "useAIRecommendations",
+    "useProduct",
+    "useRecommendationCriteria",
+    "useSimilarProducts"
    ],
    "tabelas": [],
    "edges": [],
@@ -13480,10 +13481,11 @@
     "ReorderCatalogValidityBanner"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 202,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [
+    "quote_items",
     "quotes"
    ],
    "edges": [],
@@ -14743,7 +14745,7 @@
     "OrderLogisticsTab"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 164,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useSicoobShipment",
@@ -14857,6 +14859,23 @@
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/sicoob/ReportFilters.tsx",
+   "exports": [
+    "CampaignFilter",
+    "StatusBreakdown"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "dominio": "components/sicoob",
+   "hooks_locais": [
+    "useReportCampaigns"
    ],
    "tabelas": [],
    "edges": [],
@@ -15340,7 +15359,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 690,
+   "usado_por": 691,
    "orfao": false
   },
   {
@@ -15374,7 +15393,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 424,
+   "usado_por": 425,
    "orfao": false
   },
   {
@@ -15782,7 +15801,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -16153,7 +16172,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 181,
+   "usado_por": 182,
    "orfao": false
   },
   {
@@ -16654,7 +16673,7 @@
     "AdminProductFormPage"
    ],
    "export_default": "AdminProductFormPage",
-   "linhas": 447,
+   "linhas": 448,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuditLog"
@@ -18537,7 +18556,7 @@
     "ReadOnlyFieldset"
    ],
    "export_default": "QuoteBuilderPage",
-   "linhas": 283,
+   "linhas": 282,
    "dominio": "pages",
    "hooks_locais": [
     "useDescartarRascunhoAoDesmontar",
@@ -19128,14 +19147,14 @@
     "SicoobReportsPage"
    ],
    "export_default": "SicoobReportsPage",
-   "linhas": 685,
+   "linhas": 703,
    "dominio": "pages/sicoob",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useReportCampaigns"
    ],
    "tabelas": [
-    "pa_budgets",
-    "sicoob_orders"
+    "pa_budgets"
    ],
    "edges": [],
    "usado_por": 1,

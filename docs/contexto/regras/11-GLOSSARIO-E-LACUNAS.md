@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dfde3057e7` · branch `main` · 2026-12-27 14:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42d58aff7b` · branch `main` · 2026-12-27 15:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `template_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `test_suites_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `two_factor_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| … +262 linhas — lista completa em `context.json` | | | |
+| … +263 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -407,7 +407,6 @@
 | coluna | coluna `seller_name` usada no código não existe no schema de `orders` |  |
 | coluna | coluna `category_id` usada no código não existe no schema de `product_categories` |  |
 | coluna | coluna `product_id` usada no código não existe no schema de `product_categories` |  |
-| coluna | coluna `file_sha256` usada no código não existe no schema de `art_file_attachments` |  |
 | coluna | coluna `id` usada no código não existe no schema de `categories` |  |
 | coluna | coluna `level` usada no código não existe no schema de `categories` |  |
 | coluna | coluna `name` usada no código não existe no schema de `categories` |  |
