@@ -5,6 +5,7 @@
  * e produtos candidatos, dispara `useAIRecommendations` automaticamente e exibe
  * um carrossel horizontal compacto.
  *
+ * - Selos só para critérios verificáveis (recompra, preço, categoria)
  * - Skeleton elegante durante carregamento
  * - Fallback silencioso se IA falhar (não polui UX)
  * - Limite configurável (`maxResults`)
@@ -20,6 +21,10 @@ import {
   type ClientProfile,
   type ProductForRecommendation,
 } from "@/hooks/useAIRecommendations";
+import { useRecommendationCriteria } from "@/hooks/useRecommendationCriteria";
+import type { RecommendationCriterion } from "@/lib/recommendation-criteria";
+import { useProduct } from "@/hooks/useProducts";
+import { useSimilarProducts } from "@/hooks/useSimilarProducts";
 
 // ============================================
 // PROPS
@@ -47,13 +52,12 @@ export interface SmartRecommendationsProps {
 
 interface MiniCardProps {
   product: ProductForRecommendation;
-  score: number;
+  criteria: RecommendationCriterion[];
   reason: string;
   onClick?: () => void;
 }
 
-function MiniCard({ product, score, reason, onClick }: MiniCardProps) {
-  const scorePct = Math.round(score * 100);
+function MiniCard({ product, criteria, reason, onClick }: MiniCardProps) {
   const interactive = Boolean(onClick);
 
   return (
@@ -79,15 +83,16 @@ function MiniCard({ product, score, reason, onClick }: MiniCardProps) {
       aria-label={interactive ? `Ver ${product.name}` : undefined}
     >
       <CardContent className="p-3 space-y-2">
-        <div className="flex items-start justify-between gap-2">
-          <h4 className="text-sm font-semibold font-display line-clamp-2 flex-1">{product.name}</h4>
-          <span
-            className="shrink-0 rounded-full border-[1.5px] border-primary/30 bg-primary/5 px-1.5 py-0.5 text-[10px] font-bold text-primary font-display"
-            aria-label={`Score ${scorePct} por cento`}
-          >
-            {scorePct}%
-          </span>
-        </div>
+        <h4 className="text-sm font-semibold font-display line-clamp-2">{product.name}</h4>
+        {criteria.length > 0 && (
+          <ul className="flex flex-wrap gap-1" aria-label="Critérios atendidos">
+            {criteria.map((criterion) => (
+              <li key={criterion.key} className="rounded-full border-[1.5px] border-primary/30 bg-primary/5 px-1.5 py-0.5 text-[10px] font-bold text-primary font-display">
+                {criterion.label}
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="text-xs text-muted-foreground font-display line-clamp-3">{reason}</p>
       </CardContent>
     </Card>
@@ -122,13 +127,13 @@ function CarouselControls({ visible, scrollBy }: { visible: boolean; scrollBy: (
   );
 }
 
-function RecommendationList({ isLoading, maxResults, recommendations, productMap, onProductClick }: { isLoading: boolean; maxResults: number; recommendations: Recommendation[]; productMap: Map<string, ProductForRecommendation>; onProductClick?: (productId: string) => void }) {
+function RecommendationList({ isLoading, maxResults, recommendations, productMap, criteriaMap, onProductClick }: { isLoading: boolean; maxResults: number; recommendations: Recommendation[]; productMap: Map<string, ProductForRecommendation>; criteriaMap: Map<string, RecommendationCriterion[]>; onProductClick?: (productId: string) => void }) {
   if (isLoading) return <CarouselSkeleton count={Math.min(maxResults, 4)} />;
   return recommendations.map((recommendation) => {
     const product = productMap.get(recommendation.productId);
     if (!product) return null;
     const onClick = onProductClick ? () => onProductClick(recommendation.productId) : undefined;
-    return <div key={recommendation.productId} className="snap-start" role="listitem"><MiniCard product={product} score={recommendation.score} reason={recommendation.reason} onClick={onClick} /></div>;
+    return <div key={recommendation.productId} className="snap-start" role="listitem"><MiniCard product={product} criteria={criteriaMap.get(recommendation.productId) ?? []} reason={recommendation.reason} onClick={onClick} /></div>;
   });
 }
 
@@ -153,12 +158,13 @@ interface RecommendationCarouselProps {
   maxResults: number;
   recommendations: Recommendation[];
   productMap: Map<string, ProductForRecommendation>;
+  criteriaMap: Map<string, RecommendationCriterion[]>;
   onProductClick?: (productId: string) => void;
   scrollerRef: RefObject<HTMLDivElement>;
   isFallback?: boolean;
 }
 
-function RecommendationCarousel({ title, className, isLoading, maxResults, recommendations, productMap, onProductClick, scrollerRef, isFallback = false }: RecommendationCarouselProps) {
+function RecommendationCarousel({ title, className, isLoading, maxResults, recommendations, productMap, criteriaMap, onProductClick, scrollerRef, isFallback = false }: RecommendationCarouselProps) {
   const scrollBy = (delta: number) => scrollerRef.current?.scrollBy({ left: delta, behavior: "smooth" });
   return (
     <section className={cn("space-y-3 font-display animate-fade-in", className)} aria-label={title}>
@@ -169,7 +175,7 @@ function RecommendationCarousel({ title, className, isLoading, maxResults, recom
           Assistente indisponivel no momento. Selecao automatica por categoria, sem personalizacao por IA.
         </p>
       )}
-      <div ref={scrollerRef} className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-thin" role="list"><RecommendationList isLoading={isLoading} maxResults={maxResults} recommendations={recommendations} productMap={productMap} onProductClick={onProductClick} /></div>
+      <div ref={scrollerRef} className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-thin" role="list"><RecommendationList isLoading={isLoading} maxResults={maxResults} recommendations={recommendations} productMap={productMap} criteriaMap={criteriaMap} onProductClick={onProductClick} /></div>
     </section>
   );
 }
@@ -196,6 +202,11 @@ export function SmartRecommendations({ currentProductId, candidateProducts, clie
   }, [filteredCandidates]);
   const candidateIds = useMemo(() => filteredCandidates.map((product) => product.id).join(","), [filteredCandidates]);
 
+  // Produto visualizado e similares (mesma queryKey da página: vêm do cache) alimentam os selos.
+  const { data: referenceProduct } = useProduct(currentProductId ?? "");
+  const { data: similarItems } = useSimilarProducts(referenceProduct);
+  const criteriaMap = useRecommendationCriteria(similarItems?.slice(0, 12) ?? [], referenceProduct ?? undefined);
+
   // Dispara IA quando candidatos mudam
   useEffect(() => {
     if (filteredCandidates.length === 0) return;
@@ -216,5 +227,5 @@ export function SmartRecommendations({ currentProductId, candidateProducts, clie
   // Fallback silencioso: nada para mostrar
   if (shouldHideRecommendations({ candidateCount: filteredCandidates.length, isLoading, hasError: Boolean(error), hasData: Boolean(data), visibleCount: visibleRecs.length })) return null;
 
-  return <RecommendationCarousel title={title} className={className} isLoading={isLoading} maxResults={maxResults} recommendations={visibleRecs} productMap={productMap} onProductClick={onProductClick} scrollerRef={scrollerRef} isFallback={isFallback} />;
+  return <RecommendationCarousel title={title} className={className} isLoading={isLoading} maxResults={maxResults} recommendations={visibleRecs} productMap={productMap} criteriaMap={criteriaMap} onProductClick={onProductClick} scrollerRef={scrollerRef} isFallback={isFallback} />;
 }

@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useSicoobShipment, useUpdateSicoobShipment } from '@/hooks/sicoob/useSicoobFulfillment';
@@ -38,11 +39,33 @@ function useDeliveryPhoto(path: string | null | undefined) {
   return url;
 }
 
+// `estimated_delivery` é uma data sem hora (YYYY-MM-DD): formatar em UTC para não voltar um dia no Brasil.
+function formatForecast(value: string | null | undefined): string {
+  if (!value) return "N/A";
+  const date = new Date(`${value}T00:00:00Z`);
+  // Ano com mais de quatro dígitos gera data inválida, e `format` lançaria no render.
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" }).format(date);
+}
+
+const FORECAST_MIN = "2000-01-01";
+const FORECAST_MAX = "9999-12-31";
+
+function forecastError(value: string, incomplete: boolean): string | null {
+  if (incomplete) return "Data incompleta ou inválida. Corrija para confirmar o rastreio.";
+  if (!value || (/^\d{4}-\d{2}-\d{2}$/.test(value) && value >= FORECAST_MIN)) return null;
+  return "Informe o ano com quatro dígitos, a partir de 2000.";
+}
+
 function useShipmentForm(shipment: ReturnType<typeof useSicoobShipment>["data"]) {
   const [trackingCode, setTrackingCode] = useState("");
   const [carrier, setCarrier] = useState("");
-  useEffect(() => { setTrackingCode(shipment?.tracking_code || ""); setCarrier(shipment?.carrier_name || ""); }, [shipment]);
-  return { trackingCode, setTrackingCode, carrier, setCarrier };
+  const [estimatedDelivery, setEstimatedDelivery] = useState("");
+  const [incompleteDate, setIncompleteDate] = useState(false);
+  useEffect(() => { setTrackingCode(shipment?.tracking_code || ""); setCarrier(shipment?.carrier_name || ""); setEstimatedDelivery(shipment?.estimated_delivery || ""); setIncompleteDate(false); }, [shipment]);
+  // Data pela metade ou inexistente chega como value="" (às vezes sem `change`): só `badInput` a revela.
+  const readEstimatedDelivery = (input: HTMLInputElement) => { setEstimatedDelivery(input.value); setIncompleteDate(input.validity.badInput); };
+  return { trackingCode, setTrackingCode, carrier, setCarrier, estimatedDelivery, incompleteDate, readEstimatedDelivery, savedEstimatedDelivery: shipment?.estimated_delivery ?? null };
 }
 
 interface LogisticsActionsContext {
@@ -56,10 +79,13 @@ interface LogisticsActionsContext {
 
 function useLogisticsActions(context: LogisticsActionsContext) {
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const queryClient = useQueryClient();
   const updateTracking = async () => {
     if (!context.canManageTracking) return;
     try {
-      await context.updateShipment.mutateAsync({ orderId: context.orderId, expectedOrderStatus: context.orderStatus, carrierName: context.form.carrier, trackingCode: context.form.trackingCode });
+      await context.updateShipment.mutateAsync({ orderId: context.orderId, expectedOrderStatus: context.orderStatus, carrierName: context.form.carrier, trackingCode: context.form.trackingCode, estimatedDelivery: context.form.estimatedDelivery || undefined });
+      // O relatório de logística não refaz a busca ao montar (`refetchOnMount: false`): descartar o cache dele.
+      queryClient.removeQueries({ queryKey: ['sicoob-logistics'] });
       toast.success("Rastreio salvo e pedido encaminhado para logística.");
     } catch (error) { toast.error("Não foi possível salvar o rastreio.", { description: error instanceof Error ? error.message : undefined }); }
   };
@@ -85,13 +111,22 @@ function LogisticsInfo() {
 }
 
 function ShipmentSummary({ shipment }: { shipment: ReturnType<typeof useSicoobShipment>["data"] }) {
-  const forecast = shipment?.estimated_delivery ? new Date(shipment.estimated_delivery).toLocaleDateString("pt-BR") : "N/A";
+  const forecast = formatForecast(shipment?.estimated_delivery);
   return <div className="grid grid-cols-1 md:grid-cols-3 gap-4"><Card><CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><Truck className="h-4 w-4 text-muted-foreground" />Transportadora</CardTitle></CardHeader><CardContent><p className="text-2xl font-bold">{shipment?.carrier_name || "Não informada"}</p></CardContent></Card><Card><CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><Package className="h-4 w-4 text-muted-foreground" />Código de rastreio</CardTitle></CardHeader><CardContent><p className="text-2xl font-bold font-mono">{shipment?.tracking_code || "---"}</p></CardContent></Card><Card><CardHeader className="pb-2"><CardTitle className="text-sm font-medium flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" />Previsão de entrega</CardTitle></CardHeader><CardContent><p className="text-2xl font-bold">{forecast}</p></CardContent></Card></div>;
 }
 
+function ShipmentLoadError({ onRetry }: { onRetry: () => void }) {
+  return <div className="space-y-3 py-6"><p className="text-sm text-destructive">Não foi possível carregar a remessa deste pedido.</p><Button variant="outline" size="sm" onClick={onRetry}>Tentar novamente</Button></div>;
+}
+
 function TrackingCard({ form, canManage, pending, onSave }: { form: ReturnType<typeof useShipmentForm>; canManage: boolean; pending: boolean; onSave: () => void }) {
-  const disabled = !canManage || pending || !form.trackingCode.trim() || !form.carrier.trim();
-  return <Card><CardHeader><CardTitle className="text-lg">Atualizar informações de rastreio</CardTitle></CardHeader><CardContent className="space-y-4"><div className="grid grid-cols-1 md:grid-cols-2 gap-4"><div className="space-y-2"><Label htmlFor="carrier">Transportadora</Label><Input id="carrier" placeholder="Ex.: Braspress, Correios" value={form.carrier} onChange={event => form.setCarrier(event.target.value)} disabled={!canManage} /></div><div className="space-y-2"><Label htmlFor="tracking">Código de rastreio</Label><Input id="tracking" placeholder="Código de rastreamento" value={form.trackingCode} onChange={event => form.setTrackingCode(event.target.value)} disabled={!canManage} /></div></div><Button className="bg-sicoob-green hover:bg-sicoob-green-dark text-white" onClick={onSave} disabled={disabled}>{pending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Salvando...</> : "Confirmar rastreio"}</Button></CardContent></Card>;
+  const dateError = forecastError(form.estimatedDelivery, form.incompleteDate);
+  const disabled = !canManage || pending || !form.trackingCode.trim() || !form.carrier.trim() || Boolean(dateError);
+  // O banco mantém a data salva quando o envio vai vazio: avisar em vez de sugerir que ela foi apagada.
+  const forecastHint = dateError ?? (form.savedEstimatedDelivery && !form.estimatedDelivery
+    ? `A previsão salva (${formatForecast(form.savedEstimatedDelivery)}) não pode ser apagada, só trocada. Ao confirmar, ela é mantida.`
+    : "Salva junto com transportadora e rastreio.");
+  return <Card><CardHeader><CardTitle className="text-lg">Atualizar informações de rastreio</CardTitle></CardHeader><CardContent className="space-y-4"><div className="grid grid-cols-1 md:grid-cols-3 gap-4"><div className="space-y-2"><Label htmlFor="carrier">Transportadora</Label><Input id="carrier" placeholder="Ex.: Braspress, Correios" value={form.carrier} onChange={event => form.setCarrier(event.target.value)} disabled={!canManage} /></div><div className="space-y-2"><Label htmlFor="tracking">Código de rastreio</Label><Input id="tracking" placeholder="Código de rastreamento" value={form.trackingCode} onChange={event => form.setTrackingCode(event.target.value)} disabled={!canManage} /></div><div className="space-y-2"><Label htmlFor="estimated-delivery">Previsão de entrega</Label><Input id="estimated-delivery" type="date" min={FORECAST_MIN} max={FORECAST_MAX} value={form.estimatedDelivery} onChange={event => form.readEstimatedDelivery(event.currentTarget)} onKeyUp={event => form.readEstimatedDelivery(event.currentTarget)} onBlur={event => form.readEstimatedDelivery(event.currentTarget)} disabled={!canManage} aria-invalid={Boolean(dateError)} aria-describedby="estimated-delivery-hint" /><p id="estimated-delivery-hint" className={dateError ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>{forecastHint}</p></div></div><Button className="bg-sicoob-green hover:bg-sicoob-green-dark text-white" onClick={onSave} disabled={disabled}>{pending ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Salvando...</> : "Confirmar rastreio"}</Button></CardContent></Card>;
 }
 
 function DeliveryProofCard({ url, canUpload, uploading, inputRef, onUpload }: { url: string | null; canUpload: boolean; uploading: boolean; inputRef: RefObject<HTMLInputElement>; onUpload: (event: ChangeEvent<HTMLInputElement>) => void }) {
@@ -100,7 +135,7 @@ function DeliveryProofCard({ url, canUpload, uploading, inputRef, onUpload }: { 
 }
 
 export function OrderLogisticsTab({ orderId, orderStatus, canManage, cooperativeId }: OrderLogisticsTabProps) {
-  const { data: shipment, isLoading } = useSicoobShipment(orderId);
+  const { data: shipment, isLoading, isLoadingError, refetch } = useSicoobShipment(orderId);
   const updateShipment = useUpdateSicoobShipment();
   const form = useShipmentForm(shipment);
   const deliveryPhotoUrl = useDeliveryPhoto(shipment?.delivery_photo_path);
@@ -114,9 +149,13 @@ export function OrderLogisticsTab({ orderId, orderStatus, canManage, cooperative
   return (
     <div className="space-y-6">
       <LogisticsInfo />
-      <ShipmentSummary shipment={shipment} />
-      <TrackingCard form={form} canManage={canManageTracking} pending={updateShipment.isPending} onSave={actions.updateTracking} />
-      <DeliveryProofCard url={deliveryPhotoUrl} canUpload={canConfirmDelivery} uploading={actions.isUploadingPhoto} inputRef={fileInputRef} onUpload={actions.uploadPhoto} />
+      {isLoadingError ? <ShipmentLoadError onRetry={() => void refetch()} /> : (
+        <>
+          <ShipmentSummary shipment={shipment} />
+          <TrackingCard form={form} canManage={canManageTracking} pending={updateShipment.isPending} onSave={actions.updateTracking} />
+          <DeliveryProofCard url={deliveryPhotoUrl} canUpload={canConfirmDelivery} uploading={actions.isUploadingPhoto} inputRef={fileInputRef} onUpload={actions.uploadPhoto} />
+        </>
+      )}
       <OrderDeliveryDetailsCard orderId={orderId} canManage={canManage} />
       <OrderDestinationDistributionCard orderId={orderId} orderStatus={orderStatus} cooperativeId={cooperativeId ?? null} canManage={canManage} />
     </div>

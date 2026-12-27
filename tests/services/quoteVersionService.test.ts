@@ -2,8 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { rpc } = vi.hoisted(() => ({ rpc: vi.fn() }));
 
+// Como no supabase-js real, `rpc` depende de `this.rest`: chamado destacado, quebra.
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc },
+  supabase: {
+    rest: { rpc },
+    rpc(this: { rest: { rpc: typeof rpc } }, ...args: unknown[]) {
+      return this.rest.rpc(...args);
+    },
+  },
 }));
 
 import { quoteVersionService } from '@/services/quotes/quoteVersionService';
