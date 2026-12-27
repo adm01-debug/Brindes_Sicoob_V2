@@ -10,6 +10,9 @@ const state = vi.hoisted(() => ({
   logs: [] as { status_code: number; scan_result: Record<string, unknown> }[],
 }));
 
+// A edge carrega o zod pelo especificador `npm:` do Deno, que o vite não resolve.
+vi.mock('../../supabase/functions/_shared/zod-validate.ts', async () => await import('zod'));
+
 vi.mock('../../supabase/functions/_shared/auth.ts', () => ({
   authenticateRequest: async () => ({
     userId: 'u-1',

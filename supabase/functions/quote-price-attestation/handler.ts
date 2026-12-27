@@ -5,6 +5,12 @@ import {
   prepareAuthenticatedCatalogRequest,
 } from '../_shared/catalog-client.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { contractResponseHeaders, parseContractText } from '../_shared/contract-envelope.ts';
+import {
+  CONTRATOS as CONTRATOS_LEITURA_PROPRIA,
+  LEGADAS as LEGADAS_LEITURA_PROPRIA,
+} from '../_shared/contracts/leitura-propria.ts';
+import { z } from '../_shared/zod-validate.ts';
 import { getBreaker } from '../_shared/circuit-breaker.ts';
 import {
   EXTERNAL_PRODUCT_CORE_SELECT,
@@ -229,12 +235,18 @@ export async function handleQuotePriceAttestation(req: Request): Promise<Respons
   try {
     const rawBody = await readBoundedBody(req, 524_288);
     if (rawBody === null) return json(req, { error: 'O orçamento excede o limite de validação.' }, 413);
-    let body: QuoteAttestationBody;
-    try {
-      body = JSON.parse(rawBody) as QuoteAttestationBody;
-    } catch {
-      return json(req, { error: 'O corpo da solicitação não contém JSON válido.' }, 400);
-    }
+    const contrato = parseContractText<QuoteAttestationBody>(
+      rawBody,
+      req,
+      z,
+      CONTRATOS_LEITURA_PROPRIA['quote-price-attestation'],
+      {
+        corsHeaders: getCorsHeaders(req),
+        legacyMessages: LEGADAS_LEITURA_PROPRIA['quote-price-attestation'],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const body = contrato.data;
     if (!isRecord(body) || !isRecord(body.quote) || !Array.isArray(body.items)
         || body.items.length > 200 || !Array.isArray(body.history)) {
       return json(req, { error: 'O conteúdo do orçamento não pode ser atestado.' }, 400);
@@ -397,7 +409,9 @@ export async function handleQuotePriceAttestation(req: Request): Promise<Respons
       return json(req, { error: 'Não foi possível registrar a validação de preço. Tente novamente.' }, 503);
     }
     if (typeof attestationId !== 'string') throw new Error('O banco não retornou o atestado de preço.');
-    return json(req, { attestationId, expiresInSeconds: 300 });
+    return new Response(JSON.stringify({ attestationId, expiresInSeconds: 300 }), {
+      headers: contractResponseHeaders(contrato.version, getCorsHeaders(req)),
+    });
   } catch (error) {
     console.error('[quote-price-attestation] Falha interna na validação.', error);
     return json(req, { error: 'Não foi possível validar o orçamento. Tente novamente.' }, 500);
