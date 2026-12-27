@@ -85,7 +85,6 @@ describe('contrato de runtime — manifesto real', () => {
       'quote-public-view',
       'sicoob-artwork-register',
       'sicoob-seed-debug',
-      'verify-email',
     ]);
   });
 });

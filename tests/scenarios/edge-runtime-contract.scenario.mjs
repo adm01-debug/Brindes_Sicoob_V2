@@ -60,9 +60,9 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
   // decisão escrita, não um efeito colateral de edição no manifesto.
   // Ordem alfabética: a lista abaixo é comparada com a saída ordenada.
   assert.deepEqual(somenteFonte, [
-    // EDG-55: provadas sem chamador real (repo, 628 pg_proc, 40 cron.job) e
-    // retiradas do runtime para reciclar vaga. Fonte preservada.
-    'cleanup-notifications',
+    // `cleanup-notifications` voltou a ser publicada (EDG-26): o cron
+    // `23 3 * * 0` batia em 404 sem falhar. `verify-email` foi apagada do
+    // repositorio (EDG-32). Nenhuma das duas e mais `source-only`.
     // Stubs inertes (respondem 410): fonte preservada, fora do runtime.
     'cleanup-novelties',
     // Preservadas para uso local/dev; retiradas do runtime por capacidade.
@@ -74,6 +74,5 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
     // quote-sync apagada em 21/12/2026 (PLC-42): era stub 410 do fluxo Bitrix.
     'sicoob-artwork-register',
     'sicoob-seed-debug',
-    'verify-email',
   ]);
 });
