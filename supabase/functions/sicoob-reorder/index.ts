@@ -186,7 +186,7 @@ async function loadApprovedSourceArt(
   if (!quoteItems.length) return approved;
   const { data, error } = await userClient
     .from("art_file_attachments")
-    .select("quote_item_id, file_path, file_sha256, version_number, spec_snapshot, status")
+    .select("quote_item_id, file_path, version_number, spec_snapshot, status")
     .in("quote_item_id", quoteItems.map((item) => item.id))
     .eq("status", "approved")
     .order("version_number", { ascending: false });
@@ -196,7 +196,7 @@ async function loadApprovedSourceArt(
     if (!itemId || approved.has(itemId)) continue;
     approved.set(itemId, {
       file_path: row.file_path,
-      file_sha256: typeof row.file_sha256 === "string" ? row.file_sha256 : null,
+      file_sha256: null, // art_file_attachments não guarda hash do arquivo
       version_number: Number(row.version_number ?? 0),
       spec_snapshot: (row.spec_snapshot ?? null) as Record<string, unknown> | null,
     });
