@@ -74,7 +74,7 @@
     "propria_cooperativa": "criado",
     "outra_cooperativa": "ERROR:  new row violates row-level security policy for table \"cost_centers\""
   },
-  "rateio_centro_alheio": "ERROR:  Centro de custo 5aff71cb-1d34-4e4f-ae38-f92da004910c nao pertence a cooperativa do pedido.",
+  "rateio_centro_alheio": "ERROR:  Centro de custo 8f3593a4-0796-4340-96e3-db61140b40bb nao pertence a cooperativa do pedido.",
   "rateio_oraculo": {
     "inexistente": "ERROR:  Pedido 00000000-0000-4000-8000-0000000002ff nao encontrado ou sem permissao para ratear.",
     "fora_do_escopo": "ERROR:  Pedido 00000000-0000-4000-8000-000000000208 nao encontrado ou sem permissao para ratear."
@@ -136,7 +136,7 @@
     "janeiro_apos_pedido_15_01": "100.00|0.00"
   },
   "resultado": "aprovado",
-  "sha": "d3f0d1e1f13351422170a68031a7a513af2ae506",
-  "data": "2026-12-14T16:07:40+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-verba-life-a357738384)"
+  "sha": "56866889f6e0771fc5f0759179f01fa7b68a34ff",
+  "data": "2026-12-27T14:48:14+00:00",
+  "origem": "postgres descartavel em conteiner (sicoob-verba-life-f6e41c6eaf)"
 }
