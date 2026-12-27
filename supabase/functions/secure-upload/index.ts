@@ -2,6 +2,16 @@ import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
+// Contrato de entrada do FormData: o arquivo é validado pela descrição
+// (`{ filename, size, type }`), não pelos bytes — eles seguem vindo do FormData
+// já lido, que o contrato devolve em `form`.
+import {
+  type ContractFileInfo,
+  contractResponseHeaders,
+  parseContractFormData,
+} from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 function privateStorageReference(bucket: string, path: string): string {
   const encodedPath = path.split("/").map(encodeURIComponent).join("/");
@@ -11,6 +21,13 @@ function privateStorageReference(bucket: string, path: string): string {
 // Buckets que aceitam upload verificado. Qualquer outro valor vindo do cliente
 // cai em `personalization-images`, para que o formData não escolha destino.
 const VERIFIED_UPLOAD_BUCKETS = ["personalization-images", "mockup-art-files"] as const;
+
+interface CorpoDeUploadSeguro {
+  file: ContractFileInfo;
+  /** Na v1 `folder` e `bucket` seguem sem forma: qualquer valor já passava. */
+  folder?: unknown;
+  bucket?: unknown;
+}
 
 interface ScanLog {
   user_id: string;
@@ -50,7 +67,20 @@ Deno.serve(async (req) => {
   };
 
   try {
-    const formData = await req.formData();
+    // Validação depois da autenticação de propósito: quem não está autenticado
+    // recebe 401 e não aprende a forma do formulário.
+    const contrato = await parseContractFormData<CorpoDeUploadSeguro>(
+      req,
+      z,
+      EDGE_CONTRACTS["secure-upload"],
+      {
+        corsHeaders,
+        requestId,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["secure-upload"],
+      },
+    );
+    if (!contrato.ok) return log.respond(contrato.response!);
+    const formData = contrato.form!;
     const file = formData.get("file") as File;
     const folder = (formData.get("folder") as string) || "uploads";
     const requestedBucket = formData.get("bucket") as string | null;
@@ -187,7 +217,7 @@ Deno.serve(async (req) => {
           path: uploadData.path,
           request_id: requestId,
         }),
-        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 },
+        { headers: contractResponseHeaders(contrato.version, corsHeaders), status: 200 },
       ),
     );
   } catch (error) {
