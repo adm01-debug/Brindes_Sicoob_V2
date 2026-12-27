@@ -1,8 +1,8 @@
 /**
  * Diálogo de sugestões de IA dentro do construtor de orçamento.
  *
- * O `AIRecommendationsPanel` existia completo (formulário de perfil, ranking com
- * score, motivos, insights, estados de carregando/erro/vazio) e nenhuma tela o
+ * O `AIRecommendationsPanel` existia completo (formulário de perfil, ranking por
+ * posição, motivos, insights, estados de carregando/erro/vazio) e nenhuma tela o
  * usava — só aparecia no barrel `components/ai/index.ts`. Aqui ele é ligado ao
  * fluxo real: sugere produtos do catálogo já carregado e devolve o escolhido
  * para o orçamento em edição.

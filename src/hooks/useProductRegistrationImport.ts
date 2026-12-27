@@ -12,19 +12,17 @@ import type {
 import type { ExternalSupplier, ExternalCategory } from './useExternalDatabase';
 import { toLocalProductRow, upsertLocalProducts, type LocalProductNames } from '@/lib/local-products';
 
-function resolveSupplierId(
-  row: BulkImportRow,
-  suppliers: ExternalSupplier[],
-  errors: string[],
-): string | undefined {
-  if (row.supplier_id) return row.supplier_id;
-  const supplier = row.supplier_name
-    ? suppliers.find(item => item.name.toLowerCase() === row.supplier_name?.toLowerCase())
-    : undefined;
+/** A célula pode trazer o id ou o nome; o que não existe no cadastro é recusado. */
+function findByIdOrName<T extends { id: string; name: string }>(items: T[], value: string): T | undefined {
+  const wanted = value.trim().toLowerCase();
+  return items.find(item => item.id.toLowerCase() === wanted || item.name.trim().toLowerCase() === wanted);
+}
+
+function resolveSupplierId(row: BulkImportRow, suppliers: ExternalSupplier[], errors: string[]): string | undefined {
+  const wanted = row.supplier_id || row.supplier_name;
+  const supplier = wanted ? findByIdOrName(suppliers, wanted) : undefined;
   if (supplier) return supplier.id;
-  errors.push(row.supplier_name
-    ? `Fornecedor "${row.supplier_name}" não encontrado`
-    : 'Fornecedor é obrigatório');
+  errors.push(wanted ? `Fornecedor "${wanted}" não encontrado` : 'Fornecedor é obrigatório');
   return undefined;
 }
 
@@ -34,12 +32,10 @@ function resolveCategoryId(
   errors: string[],
   warnings: string[],
 ): string | undefined {
-  if (row.category_id) return row.category_id;
-  const category = row.category_name
-    ? categories.find(item => item.name.toLowerCase() === row.category_name?.toLowerCase())
-    : undefined;
+  const wanted = row.category_id || row.category_name;
+  const category = wanted ? findByIdOrName(categories, wanted) : undefined;
   if (category) return category.id;
-  if (row.category_name) warnings.push(`Categoria "${row.category_name}" não encontrada`);
+  if (wanted) warnings.push(`Categoria "${wanted}" não encontrada`);
   errors.push('Categoria é obrigatória');
   return undefined;
 }
@@ -48,12 +44,26 @@ function splitValues(value: string | undefined): string[] {
   return value?.split(',').map(item => item.trim()).filter(Boolean) || [];
 }
 
+/**
+ * Número como o brasileiro digita na planilha: "12,50", "R$ 1.234,56", "1.000".
+ * O CSV chega como texto e parseFloat cortava "12,50" em 12 sem avisar.
+ */
+function parseDecimal(value: string | number): number {
+  if (typeof value === 'number') return value;
+  const text = String(value).replace(/R\$|\s/g, '');
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(text) || /^-?\d+,\d+$/.test(text)) {
+    return Number(text.replace(/\./g, '').replace(',', '.'));
+  }
+  if (/^-?\d{1,3}(,\d{3})+\.\d+$/.test(text)) return Number(text.replace(/,/g, ''));
+  return /^-?\d+(\.\d+)?$/.test(text) ? Number(text) : NaN;
+}
+
 function optionalFloat(value: string | number | undefined): number | undefined {
-  return value ? parseFloat(String(value)) : undefined;
+  return value ? parseDecimal(value) : undefined;
 }
 
 function optionalInteger(value: string | number | undefined, fallback?: number): number | undefined {
-  return value ? parseInt(String(value)) : fallback;
+  return value ? Math.trunc(parseDecimal(value)) : fallback;
 }
 
 function validateText(value: string | undefined, label: string, max: number, errors: string[]): void {
@@ -73,7 +83,7 @@ function validateQuantities(row: BulkImportRow, errors: string[]): void {
     ['Estoque', optionalInteger(row.stock), 0],
     ['Quantidade mínima', optionalInteger(row.min_quantity), 1],
     ['Preço de custo', optionalFloat(row.cost_price), 0],
-    ['Peso', optionalInteger(row.weight_grams), 0],
+    ['Peso', optionalFloat(row.weight_grams), 0],
   ];
   for (const [label, value, min] of checks) {
     if (value !== undefined && (Number.isNaN(value) || value < min)) {
@@ -83,7 +93,7 @@ function validateQuantities(row: BulkImportRow, errors: string[]): void {
 }
 
 function parsePrice(value: string | number, errors: string[]): number {
-  const price = typeof value === 'string' ? parseFloat(value) : value;
+  const price = parseDecimal(value);
   if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero');
   return price;
 }
@@ -196,7 +206,7 @@ export function useProductImport(
         description: row.description?.trim(),
         cost_price: optionalFloat(row.cost_price),
         brand: row.brand?.trim(), model: row.model?.trim(),
-        weight_grams: optionalInteger(row.weight_grams),
+        weight_grams: optionalFloat(row.weight_grams),
         stock: optionalInteger(row.stock, 0),
         min_quantity: optionalInteger(row.min_quantity, 1),
         colors, materials, images,

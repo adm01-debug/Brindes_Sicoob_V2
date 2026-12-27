@@ -63,6 +63,11 @@ const CALL_RE = /([A-Za-z_$][\w$]*(?:\.storage)?)\s*\.\s*(from|rpc)\s*\(\s*['"](
 const INDIRECTION_RE =
   /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([A-Za-z_$][\w$]*)\s*\.\s*(rpc|from)\b/g;
 
+// `.rpc(nomeVariavel, {...})` / `.from(nomeVariavel)` — o nome não é literal.
+// Resolvido só no caso simples e dominante (variável declarada no mesmo arquivo
+// com literal, ternário ou `||`/`??` de literais); o resto segue ignorado.
+const CALL_IDENT_RE = /([A-Za-z_$][\w$]*(?:\.storage)?)\s*\.\s*(from|rpc)\s*\(\s*([A-Za-z_$][\w$]*)\s*[,)]/gs;
+
 function walk(dir, out = []) {
   let entries;
   try {
@@ -205,9 +210,52 @@ function maskNonCode(text, ast) {
   return out;
 }
 
+// Valores possíveis de uma expressão quando ela é literal, ternário de
+// literais ou `||`/`??` de literais. Qualquer outra forma devolve [] e o nome
+// continua não-resolvido (o gate não afirma nada sobre ele).
+function literalValues(node) {
+  if (ts.isAsExpression(node) || ts.isParenthesizedExpression(node) || ts.isTypeAssertionExpression(node))
+    return literalValues(node.expression);
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return [node.text];
+  if (ts.isConditionalExpression(node))
+    return [...literalValues(node.whenTrue), ...literalValues(node.whenFalse)];
+  if (
+    ts.isBinaryExpression(node) &&
+    (node.operatorToken.kind === ts.SyntaxKind.BarBarToken ||
+      node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken)
+  )
+    return [...literalValues(node.left), ...literalValues(node.right)];
+  return [];
+}
+
 export function analyzeSource(text, filePath) {
   const findings = [];
   const ast = ts.createSourceFile(filePath, text, ts.ScriptTarget.Latest, true);
+
+  // nome da variável -> declarações literais, em ordem de posição no arquivo.
+  // O mesmo nome costuma ser redeclarado em funções diferentes (`rpcName` em
+  // `sicoob-reorder`), então a resolução escolhe a declaração mais próxima
+  // ANTES da chamada — um mapa plano atribuiria o valor da última declaração a
+  // todas as chamadas do arquivo.
+  const literalVars = new Map();
+  (function collectLiteralVars(node) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+      const values = literalValues(node.initializer);
+      if (values.length > 0) {
+        const list = literalVars.get(node.name.text) ?? [];
+        list.push({ pos: node.getStart(ast), values });
+        literalVars.set(node.name.text, list);
+      }
+    }
+    ts.forEachChild(node, collectLiteralVars);
+  })(ast);
+  const resolveLiteralVar = (name, index) => {
+    const list = literalVars.get(name);
+    if (!list) return null;
+    let chosen = null;
+    for (const decl of list) if (decl.pos < index && (!chosen || decl.pos > chosen.pos)) chosen = decl;
+    return chosen?.values ?? null;
+  };
   const maskedText = maskNonCode(text, ast);
   const wrappers = new Set();
   const namespaces = new Set();
@@ -366,6 +414,37 @@ export function analyzeSource(text, filePath) {
       kind: isStorage ? 'storage' : method,
       name,
     });
+  }
+
+  // Mesma varredura, mas com o nome vindo de variável local resolvida acima.
+  const identRe = new RegExp(CALL_IDENT_RE.source, CALL_IDENT_RE.flags);
+  let im;
+  while ((im = identRe.exec(maskedText))) {
+    const [, baseExpr, method, ident] = im;
+    const names = resolveLiteralVar(ident, im.index);
+    if (!names) continue; // nome não resolvido -> não afirma nada
+
+    const baseIdMatch = baseExpr.match(/^([A-Za-z_$][\w$]*)/);
+    const baseId = baseIdMatch ? baseIdMatch[1] : baseExpr;
+    if (externalVars.has(baseId)) continue;
+
+    const isStorage = baseExpr.includes('.storage');
+    const isInternal =
+      baseId === internalName ||
+      (method === 'rpc' && indirectRpcVars.has(baseId)) ||
+      (method === 'from' && !isStorage && indirectFromVars.has(baseId)) ||
+      (isStorage && (baseId === internalName || indirectFromVars.has(baseId)));
+    if (!isInternal) continue;
+
+    const line = maskedText.slice(0, im.index).split('\n').length;
+    for (const name of new Set(names)) {
+      findings.push({
+        file: relative(ROOT, filePath),
+        line,
+        kind: isStorage ? 'storage' : method,
+        name,
+      });
+    }
   }
 
   return findings;
