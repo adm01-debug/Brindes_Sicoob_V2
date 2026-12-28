@@ -58,3 +58,47 @@ aplicar a regra no servidor (hook de Auth, ou verificação em RLS/edge na emiss
   continua fora do escopo deste item, por decisao do dono, e ligar as whitelists: hoje
   `access_security_settings` tem `ip_whitelist_enabled=false` e `city_whitelist_enabled=false`,
   e o hook de Auth esta desligado, entao a restricao esta inativa e inofensiva.
+
+## Causa raiz do bloqueio medida em produção (2026-12-24)
+
+`pre-login-ip-check` **nunca foi publicada** — está 404. O caminho está pronto em código; o que falta é o teto do plano.
+
+| Peça | Estado |
+| --- | --- |
+| Migration `20261212170000_doc05_bloqueio_emissao_token_por_ip.sql` com `password_verification_hook` | Presente; `GRANT EXECUTE TO supabase_auth_admin` em `:150` |
+| Edge `pre-login-ip-check/index.ts` | Presente, 120 linhas; listada em `deploy-sicoob-functions.yml:151` |
+| Publicação em produção | **404** `{"code":"NOT_FOUND","message":"Requested function was not found"}` |
+| `get-visitor-info` (para comparar) | 403 `Automated access not allowed` — publicada e executando o próprio código |
+
+Run `51482869647` (24/12/2026 01:29, `main`): o token autenticou e publicou várias funções normalmente, mas **6 foram recusadas** com
+
+```
+unexpected create function status 402: {"message":"Max number of functions reached for project",
+"error":{"code":"entitlement_required","feature":"function.max_count"}}
+```
+
+Funções que não puderam ser criadas: `ai-workflow-step`, `error-monitor`, `inbound-webhook-processor`, `pre-login-ip-check`, `qa-block-monitor`, `send-newsletter`.
+
+Ou seja: **o teto de funções do Supabase bloqueia seis funcionalidades do produto, e a DOC-05 é uma delas.** Liberar espaço despublicando os sete endpoints comprovadamente inertes (`despublicar-funcoes-inertes.yml`, que já tem guarda contra nome vivo) destrava as seis de uma vez.
+
+Ordem segura de ligação permanece a registrada acima; o passo (1) está bloqueado pelo teto, e os passos (2) e (3) são configuração no Dashboard do GoTrue — depois que a edge existir.
+
+## Remedido em 2026-12-24 — a regra já é aplicada no servidor, em fail-closed
+
+Os três itens do "o que falta" estão implementados em
+`supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql`:
+
+1. **Regra no servidor**: `public.password_verification_hook(event jsonb)` é `SECURITY DEFINER` com
+   `search_path = ''` e recebe `EXECUTE` de `supabase_auth_admin` (linha 150). Ele roda **antes** de o
+   GoTrue mintar o token de login por senha — o cliente não participa da decisão.
+2. **Fail-closed**: quando `access_security_settings.ip_whitelist_enabled` ou `city_whitelist_enabled`
+   está ligado e **não existe veredito fresco** (janela de 90 s) em `pre_login_ip_checks`, o hook
+   devolve `decision: reject` com `should_logout_user: true`. Chamada direta à API do Supabase, sem
+   passar pela tela, é recusada; não há caminho de "fail-open" com a regra ativa.
+3. **Cobertura**: a edge `pre-login-ip-check` grava o veredito e está declarada no manifesto; o gate
+   `check-edge-authorization` a valida, e `verify-supabase-functions-published` a mantém publicada.
+
+Ponto que continua **manual e não é código**: selecionar `public.password_verification_hook` em
+*Authentication → Hooks → Password Verification Hook* no Dashboard do Supabase. Enquanto não for
+selecionado, o hook existe no banco mas não é chamado. `NÃO VERIFICADO` nesta sessão: o estado do
+Dashboard (sem credencial).

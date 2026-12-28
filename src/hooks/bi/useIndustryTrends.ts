@@ -9,7 +9,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchIndustryPeerIds } from "@/lib/crm-db";
+import { invokeExternalDb } from "@/lib/external-db";
 import { resolveBICategory } from "@/lib/bi/categoryResolver";
+import { logger } from "@/lib/logger";
 import { isDemoClient } from "@/lib/bi/demoClient";
 import { getMockIndustryTrends, type MockIndustryTrend } from "@/lib/bi/mockData";
 
@@ -78,6 +80,80 @@ const MAX_TRENDS = 10;
 export function deriveCategory(name: string): string {
   return resolveBICategory(name).label;
 }
+
+/**
+ * Categoria real do produto no catálogo (`products.category_id → categories.name`).
+ *
+ * A heurística por nome erra em produto fora do vocabulário das regras — "Kit
+ * Executivo" vira "Kits", "Caneca Inox" vira "Outros" mesmo estando na categoria
+ * real "Casa e Cozinha". O ranking setorial agrupa por categoria, então o rótulo
+ * adivinhado punha produtos de setores diferentes na mesma pilha.
+ *
+ * Fonte: catálogo externo, pelo mesmo caminho que a ficha de produto já usa
+ * (`invokeExternalDb`, tabela `products` e `categories`). A leitura é opcional:
+ * se o catálogo não responder, o ranking continua com a heurística em vez de
+ * sumir — categoria aproximada é melhor que setor vazio.
+ */
+async function fetchRealCategoryNames(productIds: string[]): Promise<Map<string, string>> {
+  const ids = Array.from(new Set(productIds.filter(Boolean)));
+  const mapa = new Map<string, string>();
+  if (ids.length === 0) return mapa;
+  try {
+    const categoriaPorProduto = await fetchCategoryIdsByProduct(ids);
+    if (categoriaPorProduto.size === 0) return mapa;
+    const nomePorId = await fetchCategoryNames(Array.from(new Set(categoriaPorProduto.values())));
+    for (const [productId, catId] of categoriaPorProduto) {
+      const nome = nomePorId.get(catId);
+      if (nome) mapa.set(productId, nome);
+    }
+    return mapa;
+  } catch (error) {
+    logger.warn(
+      `[BI] categoria real do catálogo indisponível; ranking usa heurística por nome: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
+    );
+    return mapa;
+  }
+}
+
+/** `products.id -> category_id` (a principal; a de catálogo quando ela falta). */
+async function fetchCategoryIdsByProduct(ids: string[]): Promise<Map<string, string>> {
+  const { records = [] } = await invokeExternalDb<{
+    id: string;
+    category_id: string | null;
+    main_category_id: string | null;
+  }>({
+    table: "products",
+    operation: "select",
+    select: "id, category_id, main_category_id",
+    filters: { id: `in.(${ids.join(",")})` },
+    limit: ids.length,
+  });
+  const mapa = new Map<string, string>();
+  for (const p of records) {
+    const catId = p.category_id || p.main_category_id;
+    if (catId) mapa.set(p.id, catId);
+  }
+  return mapa;
+}
+
+/** `categories.id -> name`, so das categorias realmente citadas. */
+async function fetchCategoryNames(ids: string[]): Promise<Map<string, string>> {
+  const { records = [] } = await invokeExternalDb<{ id: string; name: string | null }>({
+    table: "categories",
+    operation: "select",
+    select: "id, name",
+    filters: { id: `in.(${ids.join(",")})` },
+    limit: ids.length,
+  });
+  const mapa = new Map<string, string>();
+  for (const c of records) {
+    if (c.name) mapa.set(c.id, c.name);
+  }
+  return mapa;
+}
+
 
 /**
  * Variação de unidades contra a janela anterior. Sem quantidade anterior não há
@@ -157,6 +233,9 @@ export function useIndustryTrends(ramoAtividade?: string | null, clientId?: stri
           .filter((p) => (Number(p.unique_clients) || 0) >= MIN_SECTOR_COMPANIES)
           .slice(0, MAX_TRENDS);
         if (sample.length > 0) {
+          const categoriasReais = await fetchRealCategoryNames(
+            sample.map((p) => p.product_id).filter((id): id is string => !!id),
+          );
           return {
             isMock: false,
             dataStatus: "available",
@@ -165,7 +244,12 @@ export function useIndustryTrends(ramoAtividade?: string | null, clientId?: stri
               productName: p.product_name,
               productId: p.product_id,
               imageUrl: p.product_image_url,
-              category: deriveCategory(p.product_name),
+              // A categoria real tem precedência; a heurística só cobre o que o
+              // catálogo não devolveu (produto sem categoria ou bridge fora).
+              category: resolveBICategory(
+                p.product_name,
+                p.product_id ? categoriasReais.get(p.product_id) : null,
+              ).label,
               unitsSold: Number(p.total_quantity) || 0,
               ordersCount: Number(p.unique_clients) || 0,
               avgPrice: Number(p.avg_unit_price) || 0,

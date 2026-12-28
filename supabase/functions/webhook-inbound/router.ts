@@ -63,3 +63,14 @@ export function routeInboundEvent(input: InboundRouteInput): InboundRouteDecisio
 
   return { action: "forward", targetEvent: `inbound.${source}.${event}` };
 }
+/**
+ * EDG-13: fontes que devem virar negocio no CRM nativo, em vez de so repassar o
+ * evento para o dispatcher. O Bitrix saiu do projeto, mas a fonte "bitrix" fica
+ * mapeada durante a migracao: evento que ainda chegar da ferramenta antiga
+ * entra no mesmo `crm_deals` e nao se perde.
+ */
+export const FONTES_DE_CRM: readonly string[] = ["bitrix", "crm", "bitrix24"];
+
+export function ehFonteDeCrm(sourceSystem: string | null | undefined): boolean {
+  return FONTES_DE_CRM.includes(normalizeIdentifier(sourceSystem));
+}

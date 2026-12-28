@@ -31,7 +31,7 @@ workflow falhar de forma estranha.
 
 | Campo | Estado canônico (ao vivo) |
 |---|---|
-| Branch protection — required checks | **10**: `Gitleaks — Secret Scan` · `npm audit — CVE Scan` · `Analyze (javascript-typescript)` · `Segurança, contratos e build` · `e2e` · `bundle-stats` · `lighthouse` · `Verba e aprovação transacionais` · `Entrada e demonstração responsivas` · `Validar origem confiável` |
+| Branch protection — required checks | **14**: `Gitleaks — Secret Scan` · `npm audit — CVE Scan` · `Analyze (javascript-typescript)` · `Segurança, contratos e build` · `sicoob-gate` · `Gate de ref warnings do React` · `Contratos das Edge Functions (Deno)` · `Contratos da automação local` · `e2e` · `bundle-stats` · `lighthouse` · `Verba e aprovação transacionais` · `Entrada e demonstração responsivas` · `Validar origem confiável` (medido ao vivo em 24/12/2026 — eram 10 em 29/11) |
 | Branch protection — `strict` | **`true`** (branch tem de estar atualizada) |
 | Branch protection — `enforce_admins` | `true` |
 | Branch protection — histórico linear | `true` |
@@ -39,6 +39,7 @@ workflow falhar de forma estranha.
 | Branch protection — conversas | **`required_conversation_resolution: true`** — comentário de bot não resolvido **bloqueia** o merge |
 | Force push / deleção / assinatura | `allow_force_pushes: false` · `allow_deletions: false` · `required_signatures: false` · `lock_branch: false` |
 | Rulesets | **nenhum** (`GET /rulesets` → `[]`) — a proteção é só o branch protection clássico |
+| Quem pode empurrar em `main` | só o robô do GitHub para merge de PR. `enforce_admins: true` + `allow_force_pushes: false` + `allow_deletions: false` fecham a porta para humano e para bot; o `branch-protection-sentinel.yml` registra no resumo do job qualquer push em `main` que não caia em squash de PR, release ou bot oficial (`github-actions[bot]`, `dependabot[bot]` — QA-58 removeu `lovable-dev[bot]`, `gpt-engineer-app[bot]` e `renovate[bot]` da lista) |
 | Merge | `allow_squash_merge: true` · `allow_merge_commit: false` · `allow_rebase_merge: false` · `allow_auto_merge: true` · `delete_branch_on_merge: true`. **É squash-only** (verificado na API em 18/12/2026): o único caminho de merge é squash, o que já garante na prática o histórico linear exigido abaixo |
 | Squash | `squash_merge_commit_title: COMMIT_OR_PR_TITLE` · `squash_merge_commit_message: COMMIT_MESSAGES` · `use_squash_pr_title_as_default: false` |
 | Environments | **7**: `construction` (branch policy = só branches protegidas, sem revisor) · `copilot` · `e2e-qa` (criado em 08/11/2026, sem secrets — ver abaixo) · `e2e-staging` (revisor obrigatório `adm01-debug`, `can_admins_bypass: false`) · `Preview` · `Production` · `Production – sicoob-csp-…` |

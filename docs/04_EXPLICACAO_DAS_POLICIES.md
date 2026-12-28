@@ -1,5 +1,14 @@
 # 🔐 Explicação das Policies (RLS)
 
+> ## ⚠️ AVISO DE DESATUALIZAÇÃO (24/12/2026)
+>
+> Este documento descreve o modelo multi-tenant original por `user_organizations`, **que não foi adotado**.
+> Verificado contra `supabase/migrations/`: a tabela `public.user_organizations` **não existe** (0 migrations),
+> então os trechos de código que a consultam não funcionam no banco atual.
+>
+> O isolamento real é **por cooperativa** (`current_user_cooperativa_id()`) e posto de atendimento —
+> ver `README.md` (RLS) e `docs/pendencias/DB-35-*.md`. O corpo abaixo fica preservado como registro histórico.
+
 > **Sistema Multi-tenant Gifts Store**  
 > Guia completo de todas as 80+ policies de Row Level Security
 

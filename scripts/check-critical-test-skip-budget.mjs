@@ -31,6 +31,9 @@ export const roots = ["tests/p0", "tests/rls", "tests/security", "e2e/flows/p0"]
 // suites condicionais de RLS/segurança que só executam com credenciais de um
 // banco efêmero; elas continuam visíveis e contabilizadas pelo gate.
 export const BASELINE_BY_FILE = {
+  // Cenário de queda do admin (P0): o `test.fixme` cobre o caminho de
+  // `05-admin-down`, que exige derrubar o backend de propósito.
+  "e2e/flows/p0/05-admin-down.spec.ts": 1,
   "tests/rls/e2e-cleanup-rate-limit.test.ts": 1,
   "tests/rls/no-empty-rls-policies.test.ts": 1,
   "tests/rls/personas.test.ts": 1,
@@ -59,7 +62,6 @@ export const BASELINE_BY_FILE = {
   //     dívida já existia e só agora é contada. Escrever esses corpos é outra PR.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
-  "e2e/flows/p0/05-admin-down.spec.ts": 4,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
 };

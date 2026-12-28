@@ -10,9 +10,12 @@ import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, Upload, Trash2, KeyRound, User, ShieldCheck, ShieldOff } from "lucide-react";
+import { Loader2, Upload, Trash2, KeyRound, User, ShieldCheck, ShieldOff, PenLine } from "lucide-react";
 import { MfaEnrollmentDialog } from "@/components/security/MfaEnrollmentDialog";
 import { ActiveSessionsCard } from "@/components/security/ActiveSessionsCard";
+import { ReauthDialog } from "@/components/security/ReauthDialog";
+import { useReauthentication } from "@/hooks/useReauthentication";
+import { MSG_REDEFINICAO_ENVIADA, baseUrlDeRedefinicao, podeSolicitarRedefinicao } from "@/lib/security/senha";
 import { toast } from "sonner";
 import { PageSEO } from "@/components/seo/PageSEO";
 
@@ -22,6 +25,8 @@ const AVATAR_MIME_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MIN_PASSWORD_LENGTH = 8;
 const SESSION_EXPIRED_MESSAGE = "Sessão expirada. Entre novamente.";
 const AVATAR_ACCEPT = AVATAR_MIME_TYPES.join(",");
+// DB-11: bucket criado em 20260220174735 — publico, escrita restrita ao dono.
+const SIGNATURE_BUCKET = "signatures";
 
 function initialsOf(name: string | null | undefined): string {
   const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
@@ -35,6 +40,39 @@ function validateAvatarFile(file: File): string | null {
   if (!AVATAR_MIME_TYPES.includes(file.type)) return "Use uma imagem PNG, JPG ou WEBP.";
   if (file.size > AVATAR_MAX_BYTES) return "A imagem precisa ter no máximo 2 MB.";
   return null;
+}
+
+function usePickFile(onFile: (file: File) => void) {
+  return (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (file) onFile(file);
+  };
+}
+
+/**
+ * DB-11: remove a URL da coluna indicada em `profiles`. Fica num hook para
+ * nao duplicar a mesma mutacao entre foto e assinatura.
+ */
+function useClearProfileField(
+  userId: string | undefined,
+  column: "avatar_url" | "signature_url",
+  messages: { success: string; failure: string },
+  onCleared: (url: null) => void,
+) {
+  return useMutation({
+    mutationFn: async () => {
+      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
+      const payload = { [column]: null } as never;
+      const { error } = await supabase.from("profiles").update(payload).eq("user_id", userId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      onCleared(null);
+      toast.success(messages.success);
+    },
+    onError: (error: Error) => toast.error(error.message || messages.failure),
+  });
 }
 
 interface AvatarSectionProps {
@@ -73,24 +111,14 @@ function AvatarSection({ userId, avatarUrl, displayName, onSaved }: AvatarSectio
     onError: (error: Error) => toast.error(error.message || "Falha ao enviar a foto."),
   });
 
-  const remove = useMutation({
-    mutationFn: async () => {
-      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
-      const { error } = await supabase.from("profiles").update({ avatar_url: null }).eq("user_id", userId);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      onSaved(null);
-      toast.success("Foto removida.");
-    },
-    onError: (error: Error) => toast.error(error.message || "Falha ao remover a foto."),
-  });
+  const remove = useClearProfileField(
+    userId,
+    "avatar_url",
+    { success: "Foto removida.", failure: "Falha ao remover a foto." },
+    onSaved,
+  );
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (file) upload.mutate(file);
-  };
+  const handleFileChange = usePickFile((file) => upload.mutate(file));
 
   return (
     <Card>
@@ -121,6 +149,93 @@ function AvatarSection({ userId, avatarUrl, displayName, onSaved }: AvatarSectio
             Enviar foto
           </Button>
           {avatarUrl ? (
+            <Button type="button" variant="ghost" disabled={remove.isPending} onClick={() => remove.mutate()}>
+              <Trash2 className="h-4 w-4" /> Remover
+            </Button>
+          ) : null}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+interface SignatureSectionProps {
+  userId: string | undefined;
+  signatureUrl: string | null;
+  displayName: string;
+  onSaved: (url: string | null) => void;
+}
+
+/**
+ * DB-11: assinatura digitalizada do vendedor. Sem imagem cadastrada o PDF
+ * continua saindo com o nome em fonte manuscrita (fallback do rodape).
+ */
+function SignatureSection({ userId, signatureUrl, displayName, onSaved }: SignatureSectionProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const upload = useMutation({
+    mutationFn: async (file: File) => {
+      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
+      const invalid = validateAvatarFile(file);
+      if (invalid) throw new Error(invalid);
+
+      const ext = file.name.split(".").pop()?.toLowerCase() ?? "png";
+      const path = `${userId}/assinatura.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from(SIGNATURE_BUCKET)
+        .upload(path, file, { upsert: true, contentType: file.type });
+      if (uploadError) throw uploadError;
+
+      const { data } = supabase.storage.from(SIGNATURE_BUCKET).getPublicUrl(path);
+      const publicUrl = `${data.publicUrl}?t=${Date.now()}`;
+      const { error } = await supabase
+        .from("profiles")
+        .update({ signature_url: publicUrl } as never)
+        .eq("user_id", userId);
+      if (error) throw error;
+      return publicUrl;
+    },
+    onSuccess: (url) => {
+      onSaved(url);
+      toast.success("Assinatura atualizada nas propostas.");
+    },
+    onError: (error: Error) => toast.error(error.message || "Falha ao enviar a assinatura."),
+  });
+
+  const remove = useClearProfileField(
+    userId,
+    "signature_url",
+    { success: "Assinatura removida.", failure: "Falha ao remover a assinatura." },
+    onSaved,
+  );
+
+  const handleFileChange = usePickFile((file) => upload.mutate(file));
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base flex items-center gap-2">
+          <PenLine className="h-4 w-4" /> Assinatura nas propostas
+        </CardTitle>
+        <CardDescription>
+          Imagem com fundo transparente, PNG ou JPG até 2 MB. Aparece no rodapé do PDF da proposta.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center gap-4">
+        <div className="flex h-20 min-w-[160px] items-center justify-center rounded-md border bg-muted/30 px-3">
+          {signatureUrl ? (
+            <img src={signatureUrl} alt={`Assinatura de ${displayName || "vendedor"}`} className="max-h-16 max-w-[180px] object-contain" />
+          ) : (
+            <span className="text-xs text-muted-foreground">Sem assinatura — o PDF usa o nome em fonte manuscrita.</span>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <input ref={fileInputRef} type="file" accept={AVATAR_ACCEPT} className="hidden" onChange={handleFileChange} />
+          <Button type="button" variant="outline" disabled={upload.isPending} onClick={() => fileInputRef.current?.click()}>
+            {upload.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+            Enviar assinatura
+          </Button>
+          {signatureUrl ? (
             <Button type="button" variant="ghost" disabled={remove.isPending} onClick={() => remove.mutate()}>
               <Trash2 className="h-4 w-4" /> Remover
             </Button>
@@ -230,6 +345,21 @@ function UsabilityNote() {
 function PasswordCard() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  // DOC-14: sem a senha atual, a troca passa pelo link por e-mail.
+  const reauth = useReauthentication();
+  const { user } = useAuth();
+  const [linkEnviado, setLinkEnviado] = useState(false);
+  const pedirLink = useMutation({
+    mutationFn: async () => {
+      if (!user?.email) throw new Error("Conta sem e-mail cadastrado.");
+      const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+        redirectTo: baseUrlDeRedefinicao(window.location.origin),
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => setLinkEnviado(true),
+    onError: (error: Error) => toast.error(error.message || "Não foi possível enviar o link."),
+  });
 
   const change = useMutation({
     mutationFn: async (password: string) => {
@@ -244,7 +374,7 @@ function PasswordCard() {
     onError: (error: Error) => toast.error(error.message || "Não foi possível trocar a senha."),
   });
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (newPassword.length < MIN_PASSWORD_LENGTH) {
       toast.error(`A senha precisa ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`);
@@ -254,6 +384,7 @@ function PasswordCard() {
       toast.error("As senhas não conferem.");
       return;
     }
+    if (!(await reauth.pedir(user?.email ?? ""))) return;
     change.mutate(newPassword);
   };
 
@@ -292,8 +423,31 @@ function PasswordCard() {
             {change.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Trocar senha
           </Button>
+          <Separator />
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground">
+              Não lembra a senha atual? Mandamos um link por e-mail para você criar uma nova.
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              disabled={pedirLink.isPending || !podeSolicitarRedefinicao(user?.email)}
+              onClick={() => pedirLink.mutate()}
+            >
+              {pedirLink.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              Enviar link para criar nova senha
+            </Button>
+            {linkEnviado && (
+              <p role="status" className="text-sm text-muted-foreground">{MSG_REDEFINICAO_ENVIADA}</p>
+            )}
+          </div>
         </form>
       </CardContent>
+      <ReauthDialog
+        {...reauth.dialogo}
+        titulo="Confirme sua senha atual"
+        descricao="Digite a senha atual para trocar por uma nova. Se não lembrar, peça o link por e-mail."
+      />
     </Card>
   );
 }
@@ -416,17 +570,25 @@ interface InitialProfileState {
   name: string;
   phone: string;
   avatar: string | null;
+  signature: string | null;
 }
 
 export function deriveInitialState(
-  profile: { full_name?: string | null; phone?: string | null; avatar_url?: string | null } | null,
+  profile: {
+    full_name?: string | null;
+    phone?: string | null;
+    avatar_url?: string | null;
+    signature_url?: string | null;
+  } | null,
   metadataName: unknown,
 ): InitialProfileState {
   const metadata = typeof metadataName === "string" ? metadataName : "";
+  const orNull = (value: string | null | undefined) => (value ? value : null);
   return {
     name: profile?.full_name || metadata || "",
     phone: profile?.phone || "",
-    avatar: profile?.avatar_url || null,
+    avatar: orNull(profile?.avatar_url),
+    signature: orNull(profile?.signature_url),
   };
 }
 
@@ -434,14 +596,16 @@ export default function MeuPerfilPage() {
   const { user, profile, refreshProfile } = useAuth();
   const [form, setForm] = useState<ProfileFormData>({ full_name: "", phone: "" });
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [signatureUrl, setSignatureUrl] = useState<string | null>(null);
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
 
   const initial = deriveInitialState(profile, user?.user_metadata?.full_name);
-  const initialKey = `${initial.name}\u0000${initial.phone}\u0000${initial.avatar ?? ""}`;
+  const initialKey = [initial.name, initial.phone, initial.avatar, initial.signature].join("\u0000");
 
   useEffect(() => {
     setForm({ full_name: initial.name, phone: initial.phone });
     setAvatarUrl(initial.avatar);
+    setSignatureUrl(initial.signature);
   }, [initialKey]);
 
   const handleSaved = () => void refreshProfile();
@@ -465,6 +629,16 @@ export default function MeuPerfilPage() {
           displayName={form.full_name}
           onSaved={(url) => {
             setAvatarUrl(url);
+            handleSaved();
+          }}
+        />
+
+        <SignatureSection
+          userId={user?.id}
+          signatureUrl={signatureUrl}
+          displayName={form.full_name}
+          onSaved={(url) => {
+            setSignatureUrl(url);
             handleSaved();
           }}
         />

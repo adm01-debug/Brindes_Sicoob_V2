@@ -1,7 +1,7 @@
 # DOC-02 — "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação
 
 - Origem: Tema A — README.md (raiz) e visão geral (Documentação funcional)
-- Status auditoria: STUB/MOCK | Prioridade: P1 | Esforco: P
+- Status auditoria: PRONTO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: o cliente recebe um link que pede login e não consegue ver nem aprovar a proposta.
 
 ## Estado real conferido
@@ -44,3 +44,7 @@ gerar ou reutilizar o token de `quote_approval_tokens` (`useQuoteApproval`) e en
   passa por `normalizePhoneForWhatsApp`.
 - `src/components/quotes/QuoteApprovalLinkCard.tsx:100` faz a mesma copia na tela de detalhe.
   Nenhum ponto de compartilhamento usa mais rota interna que pede login.
+
+- **PRONTO (conferido em codigo).** O estado descrito acima continua valido: o unico link
+  compartilhavel sai de `QuoteShareDialog`, que le `quote_approval_tokens` via `useQuoteApproval` e monta
+  `/proposta/<token>` (`QuoteShareDialog.tsx:25`). Nenhum ponto de compartilhamento usa rota interna.

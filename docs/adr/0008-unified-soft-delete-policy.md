@@ -42,3 +42,13 @@ Verificado no banco de produção (`information_schema`/`pg_trigger`/`pg_policy`
 
 Pendências reais desta ADR (não bloqueiam o uso atual): trigger de coerência em `profiles` e coluna
 `deleted_at` nas tabelas de produto de catálogo quando a exclusão lógica passar a ser necessária lá.
+
+## Complemento (2026-12-24) — DB-15
+
+- Trigger de coerência aplicado também em `profiles` (`sync_profiles_is_active`), fechando a
+  pendência acima.
+- **Restauração**: as policies de SELECT escondem o excluído para todo mundo, inclusive admin, então
+  o caminho de volta passou a ser explícito por RPC `SECURITY DEFINER` restrita a `admin`/`dev`
+  (`listar_orcamentos_excluidos`, `restaurar_orcamento_excluido`) e tela `/admin/lixeira`.
+- Continua faltando: lixeira para produtos/categorias, expurgo após a retenção e o motivo da
+  exclusão.

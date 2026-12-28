@@ -40,6 +40,8 @@ interface ComparisonActions {
   clearCompare: () => void;
   reorderCompare: (fromIndex: number, toIndex: number) => void;
   getCompareVariant: (productId: string) => CompareVariantInfo | undefined;
+  /** Produtos comparados resolvidos pelo chamador. Veio do hook `useComparison`, desligado por ser duplicata deste store. */
+  getCompareProductsFromMap: <T>(getProductsByIds: (ids: string[]) => T[]) => T[];
 }
 
 interface ComparisonStore extends ComparisonState, ComparisonActions {
@@ -177,6 +179,9 @@ export const useComparisonStore = create<ComparisonStore>((set, get) => {
 
     getCompareVariant: (productId: string) =>
       get().compareItems.find((i) => i.productId === productId)?.variant,
+
+    getCompareProductsFromMap: <T,>(getProductsByIds: (ids: string[]) => T[]) =>
+      getProductsByIds(get().compareIds),
 
     clearCompare: () => {
       saveToStorage([]);

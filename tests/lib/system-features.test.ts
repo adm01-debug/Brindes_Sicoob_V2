@@ -15,6 +15,7 @@ describe("catálogo de feature flags (ADM-19)", () => {
       "feature_budget_enforcement",
       "feature_cart_system",
       "feature_marketing_newsletter",
+      "feature_readonly_mode",
     ]);
   });
 
@@ -22,6 +23,8 @@ describe("catálogo de feature flags (ADM-19)", () => {
     expect(isSystemFeatureKey("feature_cart_system")).toBe(true);
     // DOC-37: existia em system_settings e nenhum código a lia.
     expect(isSystemFeatureKey("feature_budget_enforcement")).toBe(true);
+    // DOC-35: desligada por padrão — ligar é ação de incidente.
+    expect(isSystemFeatureKey("feature_readonly_mode")).toBe(true);
     expect(isSystemFeatureKey("feature_inexistente")).toBe(false);
     expect(isSystemFeatureKey("")).toBe(false);
   });
@@ -33,6 +36,7 @@ describe("resolveFeatureState", () => {
       feature_budget_enforcement: true,
       feature_cart_system: true,
       feature_marketing_newsletter: true,
+      feature_readonly_mode: false,
     });
     expect(resolveFeatureState([])).toEqual(defaultFeatureState());
     expect(resolveFeatureState(null)).toEqual(defaultFeatureState());
@@ -64,6 +68,7 @@ describe("resolveFeatureState", () => {
       "feature_budget_enforcement",
       "feature_cart_system",
       "feature_marketing_newsletter",
+      "feature_readonly_mode",
     ]);
   });
 });

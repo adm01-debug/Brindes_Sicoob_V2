@@ -36,4 +36,15 @@ rota `/minha-conta` ou `/seguranca` sob `ProtectedRoute`.
 
 ## Estado final
 
-- NAO INICIADO
+- PRONTO (23/12/2026). **Resolvido depois da auditoria.**
+
+| Peca | Evidencia |
+|---|---|
+| Rota do usuario comum | `src/App.tsx:130` — `<Route path="/seguranca" element={<MinhaSegurancaPage />} />` |
+| Atalho no menu do avatar | `src/components/layout/Header.tsx:132` — item "Seguranca" -> `navigate('/seguranca')` |
+| Central do admin (continua existindo) | `src/routes/config/dev.ts:19-20` e `:72-73` — `/admin/seguranca` e `/admin/seguranca/chaves` |
+
+O que a ficha pedia — "rota `/minha-conta` ou `/seguranca` sob `ProtectedRoute`" — existe com o nome
+`/seguranca`. O usuario comum chega la pelo menu do proprio avatar, sem precisar ser admin.
+A aba "Chaves MCP" (`<McpKeysList />`) continua em `/admin/seguranca/chaves`, restrita a admin/dev, que e
+o correto: chave MCP e credencial de servico, nao de usuario final.

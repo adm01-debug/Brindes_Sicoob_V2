@@ -213,7 +213,17 @@ export function FooterSection({ data }: { data: ProposalTemplateData }) {
         </div>
         <div style={{ fontFamily: MONTSERRAT, fontSize: "16px", fontWeight: 700, color: BLUE, fontStyle: "italic", marginTop: "8px" }}>adm01@promobrindes.com.br</div>
         <div style={{ position: "absolute", top: "10px", right: "50px", textAlign: "center" }}>
-          <div style={{ fontFamily: "'Sacramento', cursive", fontSize: "34px", color: BLUE, marginBottom: "-5px", transform: "rotate(-3deg)" }}>{data.seller.name}</div>
+          {data.seller.signatureUrl ? (
+            // DB-11: assinatura digitalizada do vendedor, quando cadastrada em Meu Perfil.
+            <img
+              src={data.seller.signatureUrl}
+              alt={`Assinatura de ${data.seller.name}`}
+              style={{ height: "46px", maxWidth: "180px", objectFit: "contain", marginBottom: "-5px" }}
+              crossOrigin="anonymous"
+            />
+          ) : (
+            <div style={{ fontFamily: "'Sacramento', cursive", fontSize: "34px", color: BLUE, marginBottom: "-5px", transform: "rotate(-3deg)" }}>{data.seller.name}</div>
+          )}
           <div style={{ fontWeight: 800, fontSize: "12px", textTransform: "uppercase", marginTop: "5px", color: "#000" }}>{data.seller.name}</div>
           <div style={{ width: "180px", height: "1px", backgroundColor: "#333", margin: "2px auto" }} />
           <div style={{ fontSize: "11px", color: "#666" }}>Executivo de Vendas</div>

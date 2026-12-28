@@ -61,6 +61,10 @@ Deno.serve(async (req: Request) => {
     resendKey: Deno.env.get("RESEND_API_KEY"),
     zappUrl: Deno.env.get("ZAPP_MENSAGENS_URL"),
     zappSecret: Deno.env.get("ZAPP_MENSAGENS_SECRET"),
+    // EDG-23: SMS pela Twilio; sem as tres variaveis o canal fica desligado.
+    twilioAccountSid: Deno.env.get("TWILIO_ACCOUNT_SID"),
+    twilioAuthToken: Deno.env.get("TWILIO_AUTH_TOKEN"),
+    twilioFrom: Deno.env.get("TWILIO_SMS_FROM"),
     canalAtivo: (canal) => canalAtivo(supabase as unknown as ClienteCanais, canal),
     buscarVencidas: async (limite) => {
       const { data, error } = await supabase
@@ -87,7 +91,7 @@ Deno.serve(async (req: Request) => {
     buscarPreferencias: async (userId) => {
       const { data } = await supabase
         .from("notification_preferences")
-        .select("email_enabled, push_enabled, whatsapp_enabled, dnd_enabled, dnd_start, dnd_end, digest_enabled, digest_frequency")
+        .select("email_enabled, push_enabled, whatsapp_enabled, sms_enabled, phone_number, dnd_enabled, dnd_start, dnd_end, digest_enabled, digest_frequency")
         .eq("user_id", userId)
         .maybeSingle();
       return (data ?? null) as NotificationPreferences | null;
@@ -95,6 +99,21 @@ Deno.serve(async (req: Request) => {
     buscarEmail: async (userId) => {
       const { data } = await supabase.auth.admin.getUserById(userId);
       return data?.user?.email ?? undefined;
+    },
+    // PLA-T047: mesma regra do helper `sicoob_actor_is_active` (profiles
+    // is_active + sem deleted_at), mas aplicada aqui porque aquela função SQL
+    // libera `service_role` — e esta edge roda como service_role, então ela
+    // diria "ativo" para todo mundo.
+    destinatarioAtivo: async (userId) => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("is_active, deleted_at")
+        .or(`user_id.eq.${userId},id.eq.${userId}`)
+        .maybeSingle();
+      const perfil = data as { is_active?: boolean | null; deleted_at?: string | null } | null;
+      // Sem perfil = usuário de auth sem cadastro no portal; não é desligado.
+      if (!perfil) return true;
+      return perfil.is_active === true && !perfil.deleted_at;
     },
     buscarWhatsapp: async (userId) => {
       const { data } = await supabase
@@ -104,6 +123,22 @@ Deno.serve(async (req: Request) => {
         .maybeSingle();
       const telefone = (data as { phone?: string | null } | null)?.phone ?? undefined;
       return telefone?.trim() || undefined;
+    },
+    buscarTelefoneSms: async (userId) => {
+      // O numero escolhido pelo proprio colaborador vence o telefone do perfil.
+      const { data: prefs } = await supabase
+        .from("notification_preferences")
+        .select("phone_number")
+        .eq("user_id", userId)
+        .maybeSingle();
+      const escolhido = (prefs as { phone_number?: string | null } | null)?.phone_number;
+      if (escolhido?.trim()) return escolhido.trim();
+      const { data: perfil } = await supabase
+        .from("profiles")
+        .select("phone")
+        .eq("user_id", userId)
+        .maybeSingle();
+      return (perfil as { phone?: string | null } | null)?.phone?.trim() || undefined;
     },
     inserirNoApp: async (userId, notificacao) => {
       await supabase.from("workspace_notifications").insert({

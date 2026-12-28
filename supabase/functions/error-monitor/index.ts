@@ -4,6 +4,7 @@ import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { avaliarVerificacao, linhaDoHistorico, type GatilhoMonitor } from "./verificacao.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -25,10 +26,13 @@ Deno.serve(async (req) => {
 
   // QA-62: o cron entra por credencial interna; humanos seguem exigindo supervisor.
   const recusa = await requireInternalService(req);
-  const auth = recusa === null
+  const ehCron = recusa === null;
+  const auth = ehCron
     ? { ok: true as const, user: { id: "cron" }, role: null }
     : await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
   if (!auth.ok) return log.respond(auth.response);
+  const trigger: GatilhoMonitor = ehCron ? "cron" : "manual";
+  const triggeredBy = ehCron ? null : auth.user.id;
 
   try {
     const supabaseClient = createClient(
@@ -37,24 +41,39 @@ Deno.serve(async (req) => {
     )
 
     const now = new Date();
-    const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000).toISOString();
+
+    // EDG-43: toda verificacao deixa rastro em `error_monitor_runs`. Sem isso, um
+    // monitor vivo mas cego (telemetria parada) responde `ok` com zero erros e
+    // ninguem tem como distinguir de "nenhum erro de verdade".
+    const registrar = async (
+      r: ReturnType<typeof avaliarVerificacao>,
+      entregues: number,
+    ) => {
+      const { error: runError } = await supabaseClient
+        .from('error_monitor_runs')
+        .insert(linhaDoHistorico(r, entregues));
+      if (runError) log.error("run_insert_failed", { err: runError.message });
+    };
 
     const { count: errorCount, error: telError } = await supabaseClient
       .from('telemetry_query_performance')
       .select('*', { count: 'exact', head: true })
       .eq('severity', 'error')
-      .gte('created_at', fiveMinutesAgo);
+      .gte('created_at', new Date(now.getTime() - 5 * 60 * 1000).toISOString());
 
     if (telError) {
       log.error("telemetry_query_failed", { err: telError.message });
+      const falhou = avaliarVerificacao({
+        trigger, triggeredBy, errorCount: null, falhaTelemetria: telError.message,
+      });
+      await registrar(falhou, 0);
       throw telError;
     }
 
-    const currentCount = errorCount || 0;
-    const threshold = 10; 
+    const veredito = avaliarVerificacao({ trigger, triggeredBy, errorCount });
 
-    if (currentCount >= threshold) {
-      log.warn("threshold_exceeded", { count: currentCount, threshold });
+    if (veredito.deveAlertar) {
+      log.warn("threshold_exceeded", { count: veredito.errorCount, threshold: veredito.threshold });
 
       const { data: admins } = await supabaseClient
         .from('user_roles')
@@ -71,9 +90,10 @@ Deno.serve(async (req) => {
             .insert({
               user_id: admin.user_id,
               title: '🚨 Alerta de Erro Crítico',
-              message: `Detectamos ${currentCount} erros nos últimos 5 minutos. Verifique o dashboard de telemetria imediatamente.`,
+              message: `Detectamos ${veredito.errorCount} erros nos últimos ${veredito.windowMinutes} minutos. Verifique o dashboard de telemetria imediatamente.`,
               type: 'system',
-              metadata: { errorCount: currentCount, period: '5m' }
+              action_url: '/admin/telemetria',
+              metadata: { errorCount: veredito.errorCount, period: '5m', source: 'error-monitor' }
             });
           if (insertError) {
             log.error("alert_insert_failed", { err: insertError.message });
@@ -82,16 +102,20 @@ Deno.serve(async (req) => {
           }
         }
         log.info("alerts_sent", { admin_count: admins.length, delivered: sent });
+        await registrar(veredito, sent);
+      } else {
+        await registrar(veredito, 0);
       }
       
-      return log.respond(new Response(JSON.stringify({ status: 'alert_sent', errorCount: currentCount }), {
+      return log.respond(new Response(JSON.stringify({ status: 'alert_sent', errorCount: veredito.errorCount }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       }));
     }
 
-    log.info("monitor_ok", { errorCount: currentCount });
+    log.info("monitor_ok", { errorCount: veredito.errorCount });
+    await registrar(veredito, 0);
 
-    return log.respond(new Response(JSON.stringify({ status: 'ok', errorCount: currentCount }), {
+    return log.respond(new Response(JSON.stringify({ status: 'ok', errorCount: veredito.errorCount }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' }
     }));
 

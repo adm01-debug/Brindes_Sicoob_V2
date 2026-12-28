@@ -84,6 +84,42 @@ function depsFake(extra: Partial<RunnerDeps> = {}) {
   return { deps, marcas, logs, noApp: () => noApp };
 }
 
+describe('PLA-T047: destinatário desligado não recebe aviso', () => {
+  it('inativo: nenhum canal sai, nada vai para o sino e a agendada é marcada como enviada', async () => {
+    const fetcher = vi.fn(async () => new Response('{}', { status: 200 }));
+    const { deps, logs, marcas, noApp } = depsFake({
+      destinatarioAtivo: async () => false,
+      fetcher: fetcher as unknown as typeof fetch,
+    });
+    await processarFila(deps);
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(noApp()).toBe(0);
+    expect(marcas).toEqual(['s1:sent']);
+    expect(logs).toEqual([]);
+  });
+
+  it('ativo ou sem a dependência: entrega normal', async () => {
+    for (const extra of [{ destinatarioAtivo: async () => true }, {}]) {
+      const fetcher = vi.fn(async () => new Response('{}', { status: 200 }));
+      const { deps, logs } = depsFake({ ...extra, fetcher: fetcher as unknown as typeof fetch });
+      await processarFila(deps);
+      expect(fetcher).toHaveBeenCalledTimes(1);
+      expect(logs[0]).toMatchObject({ status: 'success' });
+    }
+  });
+
+  it('a checagem vem antes do Não Perturbe e do kill switch: desligado não consulta canal', async () => {
+    const canalAtivoFn = vi.fn(async () => true);
+    const { deps, noApp } = depsFake({
+      destinatarioAtivo: async () => false,
+      canalAtivo: canalAtivoFn,
+    });
+    await processarFila(deps);
+    expect(canalAtivoFn).not.toHaveBeenCalled();
+    expect(noApp()).toBe(0);
+  });
+});
+
 describe('dispatch-notification-queue com o kill switch', () => {
   it('canal e-mail desativado: não envia, registra skipped/canal_desativado e o sino segue', async () => {
     const fetcher = vi.fn(async () => new Response('{}', { status: 200 }));

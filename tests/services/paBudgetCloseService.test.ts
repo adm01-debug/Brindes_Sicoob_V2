@@ -67,4 +67,39 @@ describe("PLB-43 - competencia da verba do PA", () => {
 
     expect(rpc).toHaveBeenCalledWith("pa_budget_close_competence", expect.objectContaining({ p_fechar: false }));
   });
+
+  it("PLA-T088 - leva a justificativa da sobreposicao para a trilha de auditoria", async () => {
+    rpc.mockResolvedValue({ data: null, error: null });
+
+    await changeBudgetCompetence({
+      paId: "pa-1",
+      ano: 2026,
+      mes: 12,
+      fechar: true,
+      ignorarDivergencias: true,
+      motivo: "  NF 4471 reemitida, entra no próximo mês  ",
+    });
+
+    expect(rpc).toHaveBeenCalledWith("pa_budget_close_competence", {
+      p_pa_id: "pa-1",
+      p_ano: 2026,
+      p_mes: 12,
+      p_fechar: true,
+      p_ignorar_divergencias: true,
+      p_motivo: "NF 4471 reemitida, entra no próximo mês",
+    });
+  });
+
+  it("PLA-T088 - nao envia justificativa vazia nem para reabertura", async () => {
+    rpc.mockResolvedValue({ data: null, error: null });
+
+    await changeBudgetCompetence({ paId: "pa-1", ano: 2026, mes: 12, fechar: false, motivo: "   " });
+
+    expect(rpc).toHaveBeenCalledWith("pa_budget_close_competence", {
+      p_pa_id: "pa-1",
+      p_ano: 2026,
+      p_mes: 12,
+      p_fechar: false,
+    });
+  });
 });

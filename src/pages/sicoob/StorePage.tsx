@@ -10,7 +10,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useSellerCartContext } from "@/contexts/SellerCartContext";
 import { useProductsCatalog } from "@/hooks/useProductsLightweight";
 import type { Product } from "@/types/product-catalog";
+import { StoreHero } from "@/components/sicoob/store/StoreHero";
+import { StoreOccasions, productMatchesOccasion, type OccasionId } from "@/components/sicoob/store/StoreOccasions";
+import { StorePurchaseSteps } from "@/components/sicoob/store/StorePurchaseSteps";
 import { cn } from "@/lib/utils";
+
+const OCCASION_IDS: readonly OccasionId[] = ["boas-vindas", "eventos", "relacionamento", "sustentaveis"];
 
 const BUDGETS = [
   { label: "Até R$ 25", min: 0, max: 25 },
@@ -208,6 +213,7 @@ export default function StorePage() {
   const { addToActiveCart } = useSellerCartContext();
   const [search, setSearch] = useState("");
   const [activeBudget, setActiveBudget] = useState<(typeof BUDGETS)[number] | null>(null);
+  const [activeOccasion, setActiveOccasion] = useState<OccasionId | null>(null);
   const [added, setAdded] = useState<string[]>([]);
 
   const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage, error } = useProductsCatalog({ search });
@@ -217,12 +223,28 @@ export default function StorePage() {
     [data],
   );
 
+  const occasionCounts = useMemo(() => {
+    const counts = { "boas-vindas": 0, eventos: 0, relacionamento: 0, sustentaveis: 0 } as Record<OccasionId, number>;
+    for (const product of allProducts) {
+      const matcher = { tags: product.tags as unknown as Record<string, string[]>, categoryName: product.category?.name ?? "" };
+      for (const id of OCCASION_IDS) {
+        if (productMatchesOccasion(id, matcher)) counts[id] += 1;
+      }
+    }
+    return counts;
+  }, [allProducts]);
+
   const visibleProducts = useMemo(() => {
-    const filtered = allProducts.filter((product) => (
-      !activeBudget || (product.price >= activeBudget.min && product.price <= activeBudget.max)
-    ));
+    const filtered = allProducts.filter((product) => {
+      if (activeBudget && !(product.price >= activeBudget.min && product.price <= activeBudget.max)) return false;
+      if (activeOccasion) {
+        const matcher = { tags: product.tags as unknown as Record<string, string[]>, categoryName: product.category?.name ?? "" };
+        return productMatchesOccasion(activeOccasion, matcher);
+      }
+      return true;
+    });
     return filtered.slice(0, PAGE_SIZE);
-  }, [activeBudget, allProducts]);
+  }, [activeBudget, activeOccasion, allProducts]);
 
   const handleAdd = (product: Product) => {
     addToActiveCart({
@@ -276,7 +298,10 @@ export default function StorePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6 lg:px-8">
+      <StoreHero />
+      <StoreOccasions counts={occasionCounts} active={activeOccasion} onSelect={setActiveOccasion} />
+
+      <main id="produtos" className="mx-auto max-w-[1500px] scroll-mt-24 px-4 py-8 sm:px-6 lg:px-8">
         <section aria-labelledby="loja-titulo">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#007A70]">Catálogo real</p>
           <h1 id="loja-titulo" className="mt-1.5 text-2xl font-bold tracking-tight text-[#003641] sm:text-3xl">
@@ -308,6 +333,8 @@ export default function StorePage() {
             showClearBudget={Boolean(activeBudget)}
           />
         </section>
+
+        <StorePurchaseSteps />
       </main>
     </div>
   );

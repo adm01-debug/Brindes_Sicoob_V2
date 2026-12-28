@@ -14,8 +14,11 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDevGate } from "@/hooks/useDevGate";
 import { devInfraGate } from "@/lib/system/dev-gate/DevInfraGate";
+import { createClientLogger } from "@/lib/telemetry/structuredLogger";
 
 export default function QAPage() {
+  const log = createClientLogger('qa.console');
+  log.debug('qa.console.view');
   const [viewportWidth, setViewportWidth] = useState("100%");
   const [renderCount, setRenderCount] = useState(0);
   const lastRenderCountRef = useRef(0);

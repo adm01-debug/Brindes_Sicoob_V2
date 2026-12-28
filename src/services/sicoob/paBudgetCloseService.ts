@@ -68,6 +68,8 @@ export interface ChangeCompetenceInput {
   mes: number;
   fechar: boolean;
   ignorarDivergencias?: boolean;
+  /** Justificativa exibida em auditoria; o RPC nao a recebe. */
+  motivo?: string;
 }
 
 export async function changeBudgetCompetence(input: ChangeCompetenceInput): Promise<void> {
@@ -77,6 +79,7 @@ export async function changeBudgetCompetence(input: ChangeCompetenceInput): Prom
     p_mes: number;
     p_fechar: boolean;
     p_ignorar_divergencias?: boolean;
+    p_motivo?: string;
   } = {
     p_pa_id: input.paId,
     p_ano: input.ano,
@@ -85,6 +88,9 @@ export async function changeBudgetCompetence(input: ChangeCompetenceInput): Prom
   };
   // O overload de 4 argumentos nao conhece a sobreposicao: so envie se usada.
   if (input.ignorarDivergencias) args.p_ignorar_divergencias = true;
+  // PLA-T088: a justificativa vai para a trilha de auditoria; vazia nao viaja.
+  const motivo = input.motivo?.trim();
+  if (motivo) args.p_motivo = motivo;
 
   const { error } = await supabase.rpc("pa_budget_close_competence", args);
   if (error) throw error;
